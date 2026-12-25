@@ -376,7 +376,8 @@ func speed_mult(_cls: StringName) -> float:
 
 ## Maszyna przyjmuje ofiare: idle albo occupied z wolnym miejscem Serii.
 static func accepts(m: MachineSystem.MachineInst) -> bool:
-	return (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED) and m.victims.size() < m.series_size
+	return not MachineSystem.is_trap(m) and m.victims.size() < m.series_size \
+		and (m.state == MachineSystem.IDLE or m.state == MachineSystem.OCCUPIED)
 
 
 ## Wybor ofiary (mechaniki/07 §2.4, D205): dowolna, nie zarezerwowana przez innego pomocnika,

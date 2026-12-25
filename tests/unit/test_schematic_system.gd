@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # SchematicSystem po decyzjach autora 21.12.2026: na start zycia schematy wszystkich Maszyn tier I; tier II–III
 # tylko z bonusu automatu (test_reel_bonus.gd); zakupu, Stolu kreslarskiego, celow i oferty demona nie ma.
 

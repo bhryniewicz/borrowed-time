@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Q-308 (P-099, decyzja autora 15.11.2026): przelaczniki rozdzialu stylow w balance.json → streak.
 # (1) break_on_spare: false = kanon (ocalenie nie rusza Passy), true = ocalenie zeruje Passe (reason "spare").
 

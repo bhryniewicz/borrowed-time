@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Wybor ofiary przez pomocnika (D205 – Z03, mechaniki/07 §2.4): DOWOLNA zwykla (nie rzadka), waluta zgodna z rodzina
 # Maszyny, bez wyboru „najlepszej” (najstarsza, potem nizszy pierscien), idle+no_match gdy brak; fetch_s 0 (Q50,
 # ROBOCZE) – ofiara wchodzi w tym samym ticku, Maszyna rusza bez przestoju; fetch_s > 0 (--override) – droga,

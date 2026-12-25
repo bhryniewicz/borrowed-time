@@ -314,6 +314,17 @@ func victim_feet(victim_id: int) -> Vector2:
 	return d.position if d != null else Vector2.INF
 
 
+## Obrys stwora przy pierścieniu (stopy = środek dolnej krawędzi) – kotwica efektów pułapek; pusty, gdy go nie ma.
+func victim_box(victim_id: int) -> Rect2:
+	if victim_id >= 0 and victim_id == _boss.victim_id:
+		return _boss.box()
+	var d: Damned = _victims.get(victim_id, null)
+	if d == null:
+		return Rect2()
+	var h := d.fig_h()
+	return Rect2(d.position - Vector2(h * 0.25, h), Vector2(h * 0.5, h))
+
+
 ## Dane ofiary przy pierścieniu (dla drogi do Maszyny).
 func victim_data(victim_id: int) -> Dictionary:
 	if victim_id >= 0 and victim_id == _boss.victim_id:

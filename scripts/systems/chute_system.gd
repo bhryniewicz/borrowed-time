@@ -393,6 +393,7 @@ func _fall(n: int, start: bool, dragnet: bool = false, extra: int = 0,
 
 ## Ofiara laduje na pierscieniu k (victim_arrived po wave_fell – _emit_arrived).
 func _land(v: VictimSystem.VictimInst, k: int) -> void:
+	TrapSystem.arm(v)
 	rings[k] = v
 	v.arrived_tick = Run.life_time_ticks
 

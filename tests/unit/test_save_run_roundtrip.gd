@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M12 §12 (D29): zapis zycia w toku – round-trip stanu (hash pol wszystkich systemow), kontynuacja = ciagly przebieg
 # (ten sam dziennik zdarzen dla seedu z save/load w srodku), czyszczenie po smierci, brak zapisu w pauzie decyzji,
 # migracja (wersja/nieaktualny zapis), menu glowne → CONTINUE, LIFE n po wczytaniu (Q-036).

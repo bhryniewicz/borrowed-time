@@ -34,7 +34,7 @@ const AUDIO_PATH := "res://data/audio.json"
 ## Kategorie definicji (= foldery w data/). Puste/nieistniejace foldery sa dozwolone.
 const CATEGORIES: Array[StringName] = [
 	&"machines", &"crystals", &"parts", &"victims", &"helpers", &"characters",
-	&"schematics", &"perks", &"shackles",
+	&"schematics", &"perks", &"shackles", &"decrees",
 ]
 
 var balance: Balance = null
@@ -62,6 +62,9 @@ var levels: Dictionary = {}
 var floors: Dictionary = {}
 ## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
 var share_track: Dictionary = {}
+## Tylko testy: podmiana folderow i plikow danych na inne ({kategoria: folder, "share_track": plik, "balance":
+## {sciezka: wartosc}}) – stare Maszyny z data/_archiwum (tests/fixtures/legacy_machines.gd). W grze puste.
+var test_world: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -74,6 +77,8 @@ func _ready() -> void:
 ## Wczytuje wszystko od nowa z plikow (kasuje nadpisania balansu; nadpisania definicji stosuje ponownie).
 func reload() -> void:
 	load_balance()
+	for path: String in test_world.get("balance", {}):
+		balance.override(path, test_world["balance"][path])
 	stats = _load_list(STATS_PATH, "stats")
 	stat_index = {}
 	for st: Variant in stats:
@@ -85,7 +90,7 @@ func reload() -> void:
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	levels = _load_whole(LEVELS_PATH)
 	floors = _load_whole(FLOORS_PATH)
-	share_track = _load_whole(SHARE_TRACK_PATH)
+	share_track = _load_whole(test_world.get("share_track", SHARE_TRACK_PATH))
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
@@ -93,7 +98,7 @@ func reload() -> void:
 		chute_upgrades[path] = _load_list(CHUTE_UPGRADES_PATH, String(path))
 	defs.clear()
 	for category: StringName in CATEGORIES:
-		scan("%s/%s" % [DATA_DIR, category], category)
+		scan(test_world.get(category, "%s/%s" % [DATA_DIR, category]), category)
 	_apply_def_overrides()
 
 
@@ -377,6 +382,7 @@ func validate() -> Array[String]:
 	out.append_array(LevelSystem.validate(_string_keys()))
 	out.append_array(PhaseSystem.validate())
 	out.append_array(BattleReelSystem.validate())
+	out.append_array(DecreeOffer.validate(_string_keys()))
 	out.append_array(ShareTrackSystem.validate(_string_keys()))
 	out.append_array(CreditSystem.validate(_string_keys()))
 	for category: StringName in defs:

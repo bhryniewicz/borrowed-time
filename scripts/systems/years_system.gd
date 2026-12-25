@@ -5,6 +5,8 @@
 # (raz na zycie) -> stage_counts[etap] wyborow Kajdan (data/circles.json). Oferta 1 z shackle_choices w pauzie shackles;
 # GameAPI.available_actions = tylko pick_shackle.
 # Drugi wyzwalacz oferty: symbol kontrolera na automacie (ControllerVisit w polu visit; wpis pending z source, stage 0).
+# Rozporzadzenia (25.12.2026, DecreeDef): kary na tym, co gracz ma – pozycje oferty kontrolera obok dawnych Kajdan; ich
+# konkrety trzyma offer.decrees, wykonuje DecreeOffer. Blokada perka (blocks) trwa do nastepnego pietra.
 # Tagi oferty: balance.json → years.style_* / general_tags. Kajdany z Godziny na kredyt: wear_random().
 class_name YearsSystem
 extends RefCounted
@@ -28,7 +30,7 @@ var stages_done: Array[bool] = []
 var unrest_stage: int = 0
 ## Kolejka wyborow: {stage, n, of, source? (controller)}.
 var pending: Array[Dictionary] = []
-## Otwarta oferta: {cards: Array[String], stage, n, of} albo {}.
+## Otwarta oferta: {cards: Array[String], stage, n, of, decrees {id: DecreeOffer.build}} albo {}.
 var offer: Dictionary = {}
 var offers_shown: int = 0
 ## Noszone Kajdany – id; log wyborow do metryk.
@@ -38,9 +40,12 @@ var picks: Array[Dictionary] = []
 var visit: ControllerVisit = ControllerVisit.new()
 ## Ekran nakladki ogloszony przez screen_opened (Q-170).
 var _screen: StringName = &""
+## Trwajace blokady perkow: {offer: konkret kary, stash: PerkBlock}.
+var blocks: Array[Dictionary] = []
 
 
 func _init() -> void:
+	EventBus.floor_entered.connect(_on_floor)
 	circle = DB.circle(Run.circle)
 	for i in stage_counts().size():
 		stages_done.append(false)
@@ -52,7 +57,19 @@ func runs_in_pause() -> bool:
 
 
 func dispose() -> void:
-	pass
+	if EventBus.floor_entered.is_connected(_on_floor):
+		EventBus.floor_entered.disconnect(_on_floor)
+
+
+## Nowe pietro: zablokowane perki wracaja, bezpieczniki wizyty od zera.
+func _on_floor(_payload: Dictionary) -> void:
+	visit.on_floor()
+	var over := blocks
+	blocks = []
+	for b in over:
+		PerkBlock.restore(b["stash"])
+		var o: Dictionary = b["offer"]
+		EventBus.emit(&"decree_expired", {"id": o["id"], "kind": o["kind"], "perk": o["perk"]})
 
 
 func tick(_ticks: int = 1) -> void:
@@ -113,8 +130,8 @@ func on_wave() -> void:
 
 
 ## Wybor rozporzadzenia od kontrolera (ControllerVisit): poza etapami Niepokoju (stage 0).
-func open_visit_offer() -> void:
-	pending.append({"stage": 0, "n": 1, "of": 1, "source": ControllerVisit.SOURCE})
+func open_visit_offer(controllers: int = 1) -> void:
+	pending.append({"stage": 0, "n": 1, "of": 1, "source": ControllerVisit.SOURCE, "controllers": controllers})
 	_maybe_open()
 
 
@@ -185,6 +202,11 @@ func wearable() -> Array[ShackleDef]:
 	return pool
 
 
+## Kontroler ma co wreczyc: dawne Kajdany albo wykonalna kara.
+func has_visit_offer() -> bool:
+	return not wearable().is_empty() or not DecreeOffer.roll(1, []).is_empty()
+
+
 ## Zaklada od razu losowe Kajdany z puli (strumien shackles) poza etapami Niepokoju – warunek Godziny na kredyt ->
 ## shackle_picked {stage: 0, source}. &"" = pula pusta.
 func wear_random(source: StringName) -> StringName:
@@ -244,7 +266,17 @@ static func _cands(pool: Array[ShackleDef], taken: Array[StringName], pred: Call
 ## Otwiera oferte dla pierwszego wyboru z kolejki. false = pula pusta (wybor pominiety – shackle_skipped).
 func _open_offer() -> bool:
 	var p: Dictionary = pending[0]
-	var cards := offer_shackles(int(circle.get("shackle_choices", 0)))
+	var decrees := {}
+	var cards: Array[StringName] = []
+	if str(p.get("source", "")) == ControllerVisit.SOURCE:
+		var n := ControllerVisit.choices_for(int(p.get("controllers", 1)))
+		var mix := DecreeOffer.roll(n, offer_shackles(n))
+		cards.assign(mix.keys())
+		for c: StringName in mix:
+			if not (mix[c] as Dictionary).is_empty():
+				decrees[String(c)] = mix[c]
+	else:
+		cards = offer_shackles(int(circle.get("shackle_choices", 0)))
 	if cards.is_empty():
 		pending.remove_at(0)
 		EventBus.emit(&"shackle_skipped", {"stage": int(p["stage"]), "n": int(p["n"]), "reason": "pool_empty",
@@ -254,11 +286,11 @@ func _open_offer() -> bool:
 	for c in cards:
 		ids.append(String(c))
 	offer = {"cards": ids, "stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"]),
-		"source": str(p.get("source", ""))}
+		"source": str(p.get("source", "")), "decrees": decrees}
 	offers_shown += 1
 	Hourglass.push_pause(OVERLAY_PICK)
 	EventBus.emit(&"shackle_offer", {
-		"cards": ids.duplicate(), "tags": cards.map(func(c: StringName) -> String: return String(shackle(c).tag)),
+		"cards": ids.duplicate(), "tags": cards.map(_tag_of), "decrees": decrees.duplicate(true),
 		"stage": int(p["stage"]), "n": int(p["n"]), "of": int(p["of"]), "source": str(p.get("source", "")),
 		"profile": Run.profile.shares_json() if Run.profile != null else {},
 		"styles": styles().map(func(t: StringName) -> String: return String(t)),
@@ -278,23 +310,40 @@ func can_pick(id: StringName) -> Dictionary:
 func pick_shackle(id: StringName) -> Dictionary:
 	var d := shackle(id)
 	var o := offer.duplicate(true)
-	_wear(d)
+	var decree: Dictionary = (o.get("decrees", {}) as Dictionary).get(String(id), {})
+	if decree.is_empty():
+		_wear(d)
 	var top := Run.profile.top_tag() if Run.profile != null else &""
 	var row := {
-		"shackle": String(id), "tag": String(d.tag), "stage": int(o["stage"]), "n": int(o["n"]), "of": int(o["of"]),
+		"shackle": String(id), "tag": _tag_of(id), "stage": int(o["stage"]), "n": int(o["n"]), "of": int(o["of"]),
 		"cards": (o["cards"] as Array).duplicate(), "top_tag": String(top),
 		"top_share": Run.profile.share(top) if Run.profile != null and top != &"" else 0.0,
-		"in_style": styles().has(d.tag), "source": str(o.get("source", "")),
+		"in_style": d != null and styles().has(d.tag), "source": str(o.get("source", "")),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks),
 	}
+	if not decree.is_empty():
+		row["decree"] = decree
 	picks.append(row)
 	EventBus.emit(&"shackle_picked", row.duplicate(true))
 	pending.remove_at(0)
 	offer = {}
+	if not decree.is_empty():
+		_apply_decree(decree)
 	# Nastepna oferta przed zdjeciem pauzy (bez migniecia pause_changed).
 	_maybe_open()
 	Hourglass.pop_pause(OVERLAY_PICK)
 	return row
+
+
+func _apply_decree(decree: Dictionary) -> void:
+	var stash := DecreeOffer.apply(decree)
+	if not stash.is_empty():
+		blocks.append({"offer": decree, "stash": stash})
+
+
+static func _tag_of(id: StringName) -> String:
+	var d := shackle(id)
+	return String(d.tag) if d != null else String(DecreeOffer.TAG)
 
 
 func _wear(d: ShackleDef) -> void:
@@ -323,10 +372,9 @@ func to_json() -> Dictionary:
 	var cards: Array = []
 	var st := styles() if not offer.is_empty() else ([] as Array[StringName])
 	for c: Variant in offer.get("cards", []):
-		var cd := shackle(StringName(str(c)))
-		if cd != null:
-			var cj := cd.to_json()
-			cj["style"] = st.has(cd.tag)
+		var cj := card_json(StringName(str(c)))
+		if not cj.is_empty():
+			cj["style"] = st.has(StringName(str(cj["tag"])))
 			cards.append(cj)
 	var next := stages_done.find(false)
 	return {
@@ -334,7 +382,9 @@ func to_json() -> Dictionary:
 		"label_key": label_key(unrest_stage), "stage_count": counts.size(), "stage_counts": counts.duplicate(),
 		"stages_done": stages_done.duplicate(), "stages": stages, "stage_waves": marks,
 		"next_stage_wave": marks[next] if next >= 0 and next < marks.size() else -1,
-		"shackles": shackles.map(_worn_json), "overlay": String(overlay()), "screen": String(_screen),
+		"shackles": shackles.map(_worn_json) + blocks.map(
+			func(b: Dictionary) -> Dictionary: return DecreeOffer.to_json(b["offer"])),
+		"overlay": String(overlay()), "screen": String(_screen),
 		"pending_picks": pending.size(),
 		"offer": {"cards": cards, "stage": int(offer["stage"]), "n": int(offer["n"]), "of": int(offer["of"]),
 			"pick_index": int(offer["n"]), "pick_count": int(offer["of"]),
@@ -342,6 +392,15 @@ func to_json() -> Dictionary:
 		"say_key": "SHACKLE_SAY_%d" % int(offer["stage"]) if int(offer.get("stage", 0)) > 0 else "",
 		"rule_key": str(circle.get("rule_key", "")), "rule_args": DB.circle_rule_args(Run.circle),
 	}
+
+
+## Druk z otwartej oferty (ten sam ksztalt dla Kajdan i kar DecreeDef) albo {}.
+func card_json(id: StringName) -> Dictionary:
+	var decree: Dictionary = (offer.get("decrees", {}) as Dictionary).get(String(id), {})
+	if not decree.is_empty():
+		return DecreeOffer.to_json(decree)
+	var d := shackle(id)
+	return d.to_json() if d != null else {}
 
 
 func _worn_json(id: StringName) -> Dictionary:

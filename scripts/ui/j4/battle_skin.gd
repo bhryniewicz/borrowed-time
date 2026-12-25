@@ -19,6 +19,9 @@
 #   PRZEŁADOWANIE”), a po zaklęciu jego nazwę; `spell_cast.overload` = czerwona wnęka z promieniami i „×n” przy nazwie.
 # * Klik w wajchę albo Spacja, gdy bębny jadą: bębny stają od razu (ReelGrid.skip_play), bez nowego pociągnięcia.
 # * Zakładki: ołtarz łapie kliknięcia od początku przemiany; otwarta zakładka zamyka się na wejściu w walkę.
+# * ROLETA (25.12.2026, `ui.reel_mode_swap`; false = przemiana jak wyżej): przejście zasłania roleta na oknie bębnów
+#   (ReelModeSwap). Krąg i ołtarz wchodzą pod nią (SWAP_*), symbole, stawki i tabliczkę trybu podmienia klatka 4;
+#   BattleReelView czeka na nią przez `shows()`. Do końca rolety wajcha stoi. Bez odwracania kamieni kolumn.
 # „Ogranicz ruch”: podmiana od razu, płomienie stoją, bez mrugania.
 class_name BattleSkin
 extends Control
@@ -38,6 +41,11 @@ const REVEAL := [Vector2(0.08, 0.5), Vector2(0.18, 0.52)]
 const RISE := [Vector2(0.14, 0.48), Vector2(0.06, 0.34)]
 const RUNES_T := [Vector2(0.45, 0.9), Vector2(0.0, 0.25)]
 const CANDLES_T := [Vector2(0.48, 0.8), Vector2(0.0, 0.08)]
+## Te same osie przemiany z roletą (zakryte okno: ReelModeSwap.SHUT_AT…OPEN_AT).
+const SWAP_REVEAL := [Vector2(0.14, 0.44), Vector2(0.26, 0.5)]
+const SWAP_RISE := [Vector2(0.14, 0.44), Vector2(0.14, 0.44)]
+const SWAP_RUNES_T := [Vector2(0.32, 0.5), Vector2(0.06, 0.2)]
+const SWAP_CANDLES_T := [Vector2(0.4, 0.74), Vector2(0.0, 0.08)]
 const FLIP_AT := [0.04, 0.24]  # pierwsza kolumna
 const FLIP_STEP := [0.11, 0.07]
 const FLIP_S := [0.24, 0.2]
@@ -120,6 +128,12 @@ var _stakes := BattleStakes.new()
 var _note_t := STAKE_NOTE_S  # od zmiany stawki
 var _count := {}  # id → ile razy rzucone ostatnim kręceniem
 var _over := {}  # id → komora przeładowana
+var _swap: ReelModeSwap  # roleta i tabliczka trybu (null – `ui.reel_mode_swap` wyłączone)
+var _look := false  # wygląd bitewny już podmieniony
+var _reveal := REVEAL
+var _rise := RISE
+var _runes_t := RUNES_T
+var _candles_t := CANDLES_T
 
 
 ## Podpina skórę do panelu: rama tuż nad ramą v6 (`over`), ołtarz i odwracane kamienie nad całą resztą.
@@ -144,11 +158,18 @@ func _init() -> void:
 
 func _ready() -> void:
 	EventBus.phase_changed.connect(func(_p: Dictionary) -> void: _poll = 0.0)
+	EventBus.reel_mode_changed.connect(func(_p: Dictionary) -> void: _poll = 0.0)
 	EventBus.spell_cast.connect(_on_cast)
 	EventBus.battle_reels_spun.connect(_on_spun)
 	EventBus.battle_stake_changed.connect(func(_p: Dictionary) -> void: _note_t = 0.0)
 	panel.lever().gui_input.connect(_on_lever_input)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _snap(false))
+	battle.gate = shows
+
+
+## Czy panel wygląda już jak tryb `live` (BattleReelView podmienia symbole dopiero wtedy). Bez rolety zawsze.
+func shows(live: bool) -> bool:
+	return _swap == null or _look == live
 
 
 ## Skóra na panelu (także w czasie przemiany) – sonda, testy.
@@ -174,6 +195,7 @@ func niche_lit(id: String) -> bool:
 # --- stan ------------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_step_swap()
 	if _state == State.OFF and not BattleReelSystem.active():
 		if panel.is_visible_in_tree():
 			_remember()
@@ -189,10 +211,10 @@ func _process(delta: float) -> void:
 		State.OFF:
 			return
 		State.ENTER:
-			if _t >= ENTER_S:
+			if _t >= (ENTER_S if _swap == null else ReelModeSwap.LENGTH_S):
 				_settle()
 		State.LEAVE:
-			if _t >= LEAVE_S:
+			if _t >= (LEAVE_S if _swap == null else ReelModeSwap.LENGTH_S):
 				_snap(false)
 				return
 		State.ON:
@@ -215,13 +237,47 @@ func _sync() -> void:
 	elif _state == State.ON and not grid.busy():  # po walce: krąg odczyniony, zaklęcia zdjęte
 		_purge_goal = _rune_count() if Run.is_alive else _purge_goal
 		_left.clear()
-	if live and _state == State.OFF and _free():
+	if live and _state == State.OFF and _free() and (_swap == null or not grid.busy()):
 		_begin(true)
-	elif not live and (_state == State.ON or _state == State.ENTER) and not grid.busy() and not battle.winning():
+	elif not live and (_state == State.ON or _state == State.ENTER and _swap == null) and not grid.busy() \
+			and not battle.winning():
 		if Settings.reduce_motion or not Run.phase.phase in PhaseHud.DECISIONS or not Run.is_alive:
 			_begin(false)
 		else:
-			_hold = _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
+			_hold = _swap == null and _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
+
+
+## Roleta: buduje się przy pierwszym włączonym `ui.reel_mode_swap`; wygląd zmienia się pod nią.
+func _step_swap() -> void:
+	var on := bool(DB.balance.get_value("ui.reel_mode_swap", false))
+	if on and _swap == null and _state == State.OFF:
+		_swap = ReelModeSwap.new()
+		panel.add_child(_swap)
+		panel.move_child(_swap, battle.get_index() + 1)
+		_look = false
+		_reveal = SWAP_REVEAL
+		_rise = SWAP_RISE
+		_runes_t = SWAP_RUNES_T
+		_candles_t = SWAP_CANDLES_T
+	elif not on and _swap != null and _state == State.OFF:
+		_swap.queue_free()
+		_swap = null
+		_reveal = REVEAL
+		_rise = RISE
+		_runes_t = RUNES_T
+		_candles_t = CANDLES_T
+	if _swap == null:
+		return
+	if morphing():
+		_set_look(_t >= ReelModeSwap.SWAP_AT if _state == State.ENTER else _t < ReelModeSwap.SWAP_AT)
+		panel.lever().busy = true
+	_swap.pose(_t if morphing() else -1.0, _look, Run.is_alive and PhaseSystem.enabled() and _free())
+
+
+func _set_look(on: bool) -> void:
+	if _look != on:
+		_look = on
+		battle.resync()
 
 
 ## Maszyna bonusowa zajmuje cały panel – przemiana po niej.
@@ -245,7 +301,7 @@ func _begin(enter: bool) -> void:
 	_state = State.ENTER if enter else State.LEAVE
 	_t = 0.0
 	_hold = false
-	_flip = not grid.busy() and _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
+	_flip = _swap == null and not grid.busy() and _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
 	visible = true
 	_altar.visible = true
 	_fly.visible = true
@@ -256,6 +312,7 @@ func _begin(enter: bool) -> void:
 
 ## Stan końcowy bez animacji.
 func _snap(on: bool) -> void:
+	_set_look(on)
 	if not on:
 		_wait.clear()
 		_lit.clear()
@@ -276,14 +333,22 @@ func _snap(on: bool) -> void:
 		_settle()
 		_pose()
 	else:
+		_free_lever()
 		_state = State.OFF
 		_show_tabs(true)
 
 
 func _settle() -> void:
+	_free_lever()
 	_state = State.ON
 	_flip = false
 	_show_tabs(false)
+
+
+## Roleta trzymała wajchę – oddaje ją, chyba że bębny jadą.
+func _free_lever() -> void:
+	if _swap != null and morphing():
+		panel.lever().busy = grid.busy()
 
 
 ## Pod ołtarzem zakładki są schowane – na wyższym oknie wnęka stoi niżej i wystawałaby spod niego.
@@ -365,6 +430,8 @@ func _read_meters() -> void:
 
 
 func _on_spun(_p: Dictionary) -> void:
+	if _swap != null and _state == State.ENTER:  # bot nie czeka na roletę
+		_snap(true)
 	_end_gain()
 	_wait.clear()
 	_spun = true
@@ -475,9 +542,9 @@ func _pose() -> void:
 	var moving := morphing()
 	var r := 9999.0
 	if moving:
-		var u := _ease(_part(REVEAL[k]))
+		var u := _ease(_part(_reveal[k]))
 		r = snappedf(lerpf(R_FROM, R_TO, 1.0 - u if k == 1 else u), R_STEP)
-		if (k == 0 and _t < REVEAL[0].x) or (k == 1 and u >= 1.0):
+		if (k == 0 and _t < _reveal[0].x) or (k == 1 and u >= 1.0):
 			r = -9999.0
 		elif u >= 1.0 or (k == 1 and u <= 0.0):
 			r = 9999.0
@@ -492,8 +559,9 @@ func _pose() -> void:
 	_marks.queue_redraw()
 	_niches.queue_redraw()
 	_fly.queue_redraw()
-	_stakes.visible = _state == State.ON and _stakes.any() and not _hold
-	_cost.visible = _state == State.ON and _cost_key != "" and not _stakes.any()
+	var bridge := _state == State.ON or _swap != null and _look
+	_stakes.visible = bridge and _stakes.any() and not _hold
+	_cost.visible = bridge and _cost_key != "" and not _stakes.any()
 	_plaque.text = _plaque_text()
 	var calm := _lit.is_empty() and not _stake_note()
 	_plaque.add_theme_color_override(&"font_color", Pal.ASH_LIGHT if calm else Pal.BONE)
@@ -509,9 +577,9 @@ func _pose_altar(k: int, moving: bool) -> void:
 	_altar.size = Vector2(_frame.size.x, maxf(0.0, panel.size.y - cut))
 	var dy := 0.0
 	if moving:
-		var u := _part(RISE[k])
+		var u := _part(_rise[k])
 		dy = (1.0 - u if k == 0 else u * u) * _altar.size.y  # wjazd równy (kamień po kamieniu), opadanie z rozpędem
-		if k == 0 and u >= 1.0 and _t < RISE[0].y + THUD_S:
+		if k == 0 and u >= 1.0 and _t < _rise[0].y + THUD_S:
 			dy = THUD_PX
 	_slab.position.y = roundf(dy)
 
@@ -529,9 +597,9 @@ func _candles_on() -> int:
 	var n := _points().size()
 	match _state:
 		State.ENTER:
-			return int(_part(CANDLES_T[0]) * n)
+			return int(_part(_candles_t[0]) * n)
 		State.LEAVE:
-			return n - ceili(_part(CANDLES_T[1]) * n)
+			return n - ceili(_part(_candles_t[1]) * n)
 	return n
 
 
@@ -539,9 +607,9 @@ func _runes_on() -> int:
 	var n := _rune_count()
 	match _state:
 		State.ENTER:
-			return int(_part(RUNES_T[0]) * n)
+			return int(_part(_runes_t[0]) * n)
 		State.LEAVE:
-			return n - ceili(_part(RUNES_T[1]) * n)
+			return n - ceili(_part(_runes_t[1]) * n)
 	return n
 
 
@@ -589,7 +657,7 @@ func _draw_marks() -> void:
 func _flame_frame(i: int, on: int, f: Dictionary) -> int:
 	if i < on:
 		if _state == State.ENTER:
-			var lit_at: float = lerpf(CANDLES_T[0].x, CANDLES_T[0].y, float(i + 1) / _points().size())
+			var lit_at: float = lerpf(_candles_t[0].x, _candles_t[0].y, float(i + 1) / _points().size())
 			if _t - lit_at < SPARK_S:
 				return int(f["spark"])
 		return 0 if Settings.reduce_motion else (int(_clock * FLAME_FPS) + i * 3) % int(f["loop"])

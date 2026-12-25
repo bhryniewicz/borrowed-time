@@ -36,6 +36,7 @@ func _init(effect_system: EffectSystem) -> void:
 	_listen(&"trial_resolved", _on_trial)
 	_listen(&"victim_died", _on_processed)
 	_listen(&"victim_spared", _on_processed)
+	_listen(&"enemy_killed", _on_enemy_killed)
 	var list: Variant = DB.balance.get_value("life.scar_sources", [])
 	if list is Array:
 		for e: Variant in list:
@@ -219,6 +220,11 @@ func _on_trial(p: Dictionary) -> void:
 	trials_total += 1
 	if bool(p.get("survived", false)):
 		trials_won += 1
+
+
+func _on_enemy_killed(_p: Dictionary) -> void:
+	if Run.is_alive:
+		victims_processed += 1
 
 
 func _on_processed(p: Dictionary) -> void:

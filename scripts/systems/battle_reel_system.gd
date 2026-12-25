@@ -1,4 +1,5 @@
-# Automat bitewny (24.12.2026; dziala tylko w petli pietra – PhaseSystem, tryb battle). Akcja battle_pull placi
+# Automat bitewny (24.12.2026; tylko petla pietra). Dziala w kazdej fali i hordzie (phase.battle_reel_every_wave,
+# PhaseSystem.reel_battle), poza walka automat jest zwykly; zmiana = reel_mode_changed. Akcja battle_pull placi
 # (battle_reels.pay: currency – slownik battle_reels.cost, charges – 1 ladunek, both), losuje siatke wagami
 # battle_reels.symbols (strumien Rng battle_reels) i odpala zaklecia wg battle_reels.mode:
 #  - collect (domyslny): wszystkie symbole siatki wpadaja do komor (meters, jedna na zaklecie); komora, ktora zbierze
@@ -11,6 +12,8 @@
 # Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
 # koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
 # przekroczy prog, rzuca o battle_reels.overload_count razy mocniej.
+# Deszcz monet (blood_rain, reel_convert): dziala na zwykly automat po walce – ReelCoinRain; n razy mocniej = n razy
+# wiecej krecen.
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
@@ -22,6 +25,8 @@ const ACTION_PULL: StringName = &"battle_pull"
 const ACTION_STAKE: StringName = &"battle_set_stake"
 const WHY_BATTLE_MODE: StringName = &"battle_mode"
 const WHY_NO_CHARGE: StringName = &"no_charge"
+const REEL_BATTLE: StringName = &"battle"
+const REEL_CALM: StringName = &"calm"
 const MODE_COLLECT := "collect"
 const MODE_LINES := "lines"
 const PAY_CURRENCY := "currency"
@@ -83,7 +88,12 @@ static func enabled() -> bool:
 
 ## Automat bitewny zastepuje teraz zwykly.
 static func active() -> bool:
-	return enabled() and Run.phase.mode() == PhaseSystem.MODE_BATTLE
+	return enabled() and Run.phase.reel_battle()
+
+
+## Tryb automatu dla UI (snapshot phase.reel_mode).
+static func reel_mode() -> StringName:
+	return REEL_BATTLE if active() else REEL_CALM
 
 
 static func collects() -> bool:
@@ -170,6 +180,12 @@ static func spells_for(g: Array) -> Array:
 	return by_id.values()
 
 
+## Efekt zaklecia: spells.<id>.effect_<reels.rain_mode>, gdy taki wpis jest, inaczej spells.<id>.effect.
+static func spell_effect(id: String) -> Dictionary:
+	var spec: Dictionary = (_cfg("spells", {}) as Dictionary).get(id, {})
+	return spec.get("effect_" + ReelCoinRain.mode(), spec.get("effect", {}))
+
+
 ## Pozostaly czas dzialania zaklecia (0 = nie trwa) – z modow i boostow EffectSystem o jego zrodle.
 static func spell_left_s(id: String) -> float:
 	var until := 0
@@ -230,6 +246,9 @@ func sync() -> void:
 		Run.effects.remove_all(SOURCE_PREFIX)
 		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE:
 			meters = {}
+	EventBus.emit(&"reel_mode_changed", {"mode": String(reel_mode()),
+		"prev": String(REEL_CALM if in_battle else REEL_BATTLE), "phase": String(Run.phase.phase),
+		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
 ## PhaseSystem: nowe pietro zaczyna z pustymi komorami.
@@ -299,9 +318,13 @@ func _collect() -> Array:
 
 ## applied false = zaklecie nie mialo na czym dzialac (np. Piorun bez pracujacej Maszyny).
 func _cast(id: String, count: int, overload: bool = false) -> void:
-	var effect := EffectSystem.resolve_numbers((_cfg("spells", {}) as Dictionary)[id]["effect"])
+	var effect := EffectSystem.resolve_numbers(spell_effect(id))
 	var applied := false
-	if effect.has("duration_s"):
+	var rains := StringName(str(effect["type"])) == ReelCoinRain.EFFECT
+	if rains:
+		effect["spins"] = int(effect["spins"]) * count
+		applied = Run.effects.apply_effect(effect, _source(id))
+	elif effect.has("duration_s"):
 		effect["duration_s"] = maxf(float(effect["duration_s"]) * count, spell_left_s(id))
 		applied = Run.effects.apply_effect(effect, _source(id))
 	else:
@@ -310,7 +333,7 @@ func _cast(id: String, count: int, overload: bool = false) -> void:
 				Run.phase.refill()  # Maszyny biora nastepnych, zanim zaklecie uderzy drugi raz
 			applied = Run.effects.apply_effect(effect, _source(id)) or applied
 	EventBus.emit(&"spell_cast", {"id": id, "count": count, "overload": overload, "applied": applied,
-		"duration_s": spell_left_s(id),
+		"duration_s": spell_left_s(id), "spins": Run.reels.rain.spins_left if rains else 0,
 		"source": FROM_METER if collects() else FROM_LINE, "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
@@ -411,7 +434,14 @@ static func validate() -> Array[String]:
 	for id: String in spells:
 		if int((spells[id] as Dictionary).get("charge_need", 0)) < 1:
 			out.append("balance.json battle_reels.spells.%s: charge_need musi byc >= 1" % id)
-		var effect: Dictionary = (spells[id] as Dictionary).get("effect", {})
-		if not EffectSystem.is_implemented(StringName(str(effect.get("type", "")))):
-			out.append("balance.json battle_reels.spells.%s: efekt nie jest implemented" % id)
+		var effects := [(spells[id] as Dictionary).get("effect", {}), spell_effect(id)]
+		for effect: Dictionary in effects:
+			var type := StringName(str(effect.get("type", "")))
+			if not EffectSystem.is_implemented(type):
+				out.append("balance.json battle_reels.spells.%s: efekt nie jest implemented" % id)
+			if type == ReelCoinRain.EFFECT:
+				for msg in ReelCoinRain.validate(effect):
+					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+	if not [ReelCoinRain.MODE_CONVERT, ReelCoinRain.MODE_LEGACY].has(ReelCoinRain.mode()):
+		out.append("balance.json reels.rain_mode: dozwolone convert, legacy")
 	return out

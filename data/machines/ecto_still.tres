@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ecto_still"
+name_key = "MACHINE_ECTO_STILL_NAME"
+desc_key = "MACHINE_ECTO_STILL_DESC"
+desc_args = {"h": ["@power", "num"], "s": ["@work_time_s", "num"]}
+family = &"ecto"
+tier = 2
+slot_size = 1
+cost_sand_s = 30.0
+cost_blood = 80
+cost_souls = 0
+work_time_s = 1.0
+role = &"defend"
+effect = &"repair_neighbors"
+damage = 0.0
+power = 3.0
+effect_s = 0.0
+targets = 1
+hp_mult = 1.0
+souls = 0
+crystal_slots = 1
+art_id = &"machine_ecto_still"
+icon_id = &"icon_machine_ecto_still"
+note = "Destylator ektoplazmy · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

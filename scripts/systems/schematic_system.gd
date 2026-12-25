@@ -1,6 +1,8 @@
 # Schematy Maszyn (M5, mechaniki/09): drzewko resetowane co zycie. Decyzje autora 21.12.2026: zakupu nie ma, Stol
 # kreslarski, cele schematow i oferta demona usuniete. Na starcie zycia gracz ma schematy wszystkich Maszyn tier I
-# (zrodlo start); tier II–III odblokowuje tylko bonus automatu (ReelSystem -> grant(id, "reels")) albo debug.
+# (zrodlo start) poza rodzinami zamknietymi (machines.locked_families); te otwiera w calosci unlock_family (towar
+# Sklepu, zrodlo counter:<id>; stan: Run.families_unlocked); reszte tieru II–III
+# odblokowuje tylko bonus automatu (ReelSystem -> grant(id, "reels")) albo debug.
 # Schemat tylko odblokowuje Maszyne – kazda sztuka platna kosztem budowy (D15).
 # Stany wezla: bought / available (kandydat bonusu: niezdobyty, z poprzednikiem) / locked / legendary_locked.
 # Definicje data/schematics/*.tres (pola cost/goal/offerable – martwe od 21.12.2026). Instancja: Run.schematics.
@@ -19,7 +21,7 @@ const SOURCE_DEBUG: StringName = &"debug"
 ## Akcja „obejrzane” (zakladka Maszyn: nowe schematy podswietlone, dopoki gracz ich nie obejrzy).
 const ACTION_MARK_SEEN: StringName = &"schematics_mark_seen"
 const WHY_NONE_NEW: StringName = &"none_new"
-const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES
 ## Tiery (stale techniczne ksztaltu drzewka – S1, D4).
 const TIER_I := 1
 const TIER_II := 2
@@ -51,7 +53,7 @@ func start_life() -> void:
 	bought_source = {}
 	new_ids = []
 	for d in all_defs():
-		if d.tier == TIER_I and not d.legendary:
+		if d.tier == TIER_I and not d.legendary and not Run.is_family_locked(d.family):
 			_grant(d.id, SOURCE_START)
 	var start_id := start_machine_id()
 	if def_of(start_id) != null and not bought.has(start_id):
@@ -114,6 +116,27 @@ func grant(id: StringName, source: StringName) -> Dictionary:
 	if d == null or d.legendary or bought.has(id):
 		return {}
 	return _grant(id, source)
+
+
+## Otwiera zamknieta rodzine: wszystkie jej schematy od razu -> family_unlocked. false = nie byla zamknieta.
+func unlock_family(family: StringName, source: StringName) -> bool:
+	if not Run.is_family_locked(family):
+		return false
+	Run.families_unlocked.append(family)
+	var ids: Array = []
+	for d in all_defs():
+		if d.family == family and not grant(d.id, source).is_empty():
+			ids.append(String(d.id))
+	EventBus.emit(&"family_unlocked", {"family": String(family), "source": String(source), "machines": ids})
+	return true
+
+
+## Rodziny pulapek dla UI (snapshot run.families).
+static func families_json() -> Array:
+	return FAMILIES.map(func(f: StringName) -> Dictionary:
+		return {"id": String(f), "name_key": "FAMILY_%s_NAME" % String(f).to_upper(), "locked": Run.is_family_locked(f),
+			"machines": all_defs().filter(func(d: SchematicDef) -> bool: return d.family == f).map(
+				func(d: SchematicDef) -> String: return String(d.machine_id))})
 
 
 ## Payload schematic_bought zachowuje dawne pola zakupu (free true, cost {}, crystals [], sand_saved_s 0,

@@ -195,7 +195,7 @@ func _fill_photo() -> void:
 	_sheet.add_child(_light)
 	var at := Vector2(PHOTO.get_center().x, FLOOR_Y)
 	var tex := UiAssets.texture(def.art_id, Vector2i(int(ART_PX), int(ART_PX)))
-	_art = LevelPaper.art(tex, Rect2((at - ART_FOOT * ART_K).round(), Vector2.ONE * ART_PX * ART_K))
+	_art = LevelPaper.art(tex, UiAssets.canvas_rect(def.art_id, at, ART_FOOT, ART_K))
 	_art.name = "Art"
 	_sheet.add_child(_art)
 	_anim = UiAnim.new(_art)
@@ -205,8 +205,9 @@ func _fill_photo() -> void:
 func _photo_room() -> Texture2D:
 	if not photo_backdrop:
 		return UiAssets.texture(StringName("mbuild_permit_hall_%s" % def.family), Vector2i(PHOTO.size))
+	var own := StringName("machine_backdrop_%s" % def.id)
 	var cut := AtlasTexture.new()
-	cut.atlas = LevelPaper.scaled(StringName("machine_backdrop_%s" % def.id), BACKDROP_PX)
+	cut.atlas = LevelPaper.scaled(own if UiAssets.has_file(own) else MachinePanel.FALLBACK_BG, BACKDROP_PX)
 	cut.region = Rect2(BACKDROP_AT, PHOTO.size)
 	return cut
 

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"seal_generator"
+name_key = "MACHINE_SEAL_GENERATOR_NAME"
+desc_key = "MACHINE_SEAL_GENERATOR_DESC"
+desc_args = {"t": ["@effect_s", "num"], "s": ["@work_time_s", "num"]}
+family = &"seal"
+tier = 1
+slot_size = 1
+cost_sand_s = 20.0
+cost_blood = 0
+cost_souls = 0
+work_time_s = 10.0
+role = &"defend"
+effect = &"immune_neighbors"
+damage = 0.0
+power = 0.0
+effect_s = 3.0
+targets = 1
+hp_mult = 1.0
+souls = 0
+crystal_slots = 1
+art_id = &"machine_seal_generator"
+icon_id = &"icon_machine_seal_generator"
+note = "Generator pieczęci · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

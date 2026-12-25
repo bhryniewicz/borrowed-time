@@ -25,6 +25,8 @@ const SCAB_DARK := Color("#3a1416")
 const SCAB_DEEP := Color("#2a1517")
 const GOLD := Color("#c79f52")
 const GOLD_DARK := Color("#7f5f30")
+const VOLT := Color("#6aa9d8")
+const VOLT_DARK := Color("#325a82")
 const BULB_GLOW := Color("#f3d8d8", 0.08)
 
 # Role (M0 §5, grafika/00_styl_i_zasady.md §2).

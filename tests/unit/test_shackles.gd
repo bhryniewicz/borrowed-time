@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M9 §12: 18 Kajdan (fixture tests/fixtures/shackles – format dla data/shackles/) – efekt kazdego (po jednym testcie),
 # Ostatnie nie do zerwania i nie do zapieczetowania, Zerwanie zdejmuje zrodlo shackle:<id>, typy periodic i
 # once_per_life (effects_catalog implemented).

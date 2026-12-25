@@ -25,6 +25,10 @@
 # doszła do Maszyny (ofiara jest już w taśmie). Puls bezczynności (`idle_long`) = miganie obrysu.
 # 25.12.2026 (pętla piętra): życie, zepsucie i przycisk naprawy – MachineHealthView (`health`). Gdy Maszyny nie płacą
 # (ResolveSystem.pays), po cyklu zostaje sama ikona zabójstwa, bez liczb.
+# 25.12.2026 (pułapki, TrapSystem): w walce stoi na `idle`, a taśmę `work` gra RAZ na uderzenie – rusza tyle przed
+# końcem ładowania (`work_left_s`), żeby `hit_frame` wypadł w chwili zdarzenia `trap_effect`; naładowana bez celu
+# czeka klatkę przed ciosem, a po STRIKE_HOLD_S wraca do spoczynku. Zdarzenie zawsze ustawia `hit_frame`. Pułapki
+# działające stale (`interval_s` 0) grają `work` w pętli, Archiwum Grzechów – raz na zabójstwo.
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
 class_name MachineView
 extends Control
@@ -60,6 +64,8 @@ const IDLE_BLINK_S := 0.5  # puls bezczynności v6: obrys miga co tyle (zamiast 
 const SHOW_STATUS := false
 ## Pasek cyklu pracy (`progress` w stanie `active`) – też stan „pracuje”, ukryty razem ze statusami.
 const SHOW_CYCLE_BAR := false
+const STRIKE_HOLD_S := 0.4  # tyle pułapka czeka przed ciosem, gdy nie ma celu
+const ON_KILL: StringName = &"stacking_buff"  # Archiwum: działa przy zabójstwie, nie co czas
 
 var machine_id := -1
 var machine: Dictionary = {}
@@ -113,6 +119,11 @@ var _lift := 0.0  # v6: o ile pasek cyklu i łup idą wyżej, żeby nie chowały
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var _blink_t := 0.0
 var health: MachineHealthView
+var _strike_t := -1.0  # czas taśmy uderzenia; < 0 – nie bije
+var _struck := false  # cios tej taśmy już padł
+var _held := 0.0
+var _fresh := false  # klatka gry, w której padł cios, pokazuje `hit_frame`
+var _spent := false  # naładowana, ale bez celu – następna taśma dopiero po zdarzeniu
 
 
 func _ready() -> void:
@@ -178,6 +189,13 @@ func _ready() -> void:
 		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
 	add_child(_curse)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
+	EventBus.trap_effect.connect(func(p: Dictionary) -> void:
+		if int(p.get("machine", -1)) == machine_id:
+			strike())
+	EventBus.enemy_killed.connect(func(p: Dictionary) -> void:
+		if str(machine.get("effect", "")) == ON_KILL and bool(machine.get("working", false)) \
+				and str(p.get("cause", "")) != String(TrapSystem.CAUSE_SPELL):
+			strike())
 
 
 func setup(m: Dictionary) -> void:
@@ -191,7 +209,7 @@ func setup(m: Dictionary) -> void:
 	_lift = 0.0
 	if _v6:  # pasek BAR_GAP px nad górą bryły (obrys alfa idle ×_zoom), nie w stałym BAR_Y nad płytą
 		var tex := UiAssets.texture(art)
-		var top := V6_BASE.y - (V6_FOOT.y - CellarArt.bbox(tex, String(art)).position.y) * _zoom
+		var top := V6_BASE.y - (V6_FOOT.y - CellarArt.bbox(tex, String(art)).position.y * _art_px()) * _zoom
 		_lift = maxf(0.0, roundf(BAR_Y - (top - BAR_GAP - BAR.y)))
 	_bar.position.y = BAR_Y - _lift
 	_layout_bubbles()
@@ -235,6 +253,10 @@ func sync(m: Dictionary) -> void:
 	health.sync(m, _sprite, BAR_Y - _lift)
 	if fell and _finishing >= 0:
 		_finishing = -1  # zepsuta staje od razu, bez dogrywania cyklu
+	if _strike_t >= 0.0 and not bool(m.get("working", false)):
+		_end_strike()
+	elif _strike_due():
+		_begin_strike()
 	_apply_visual(fell)
 
 
@@ -404,6 +426,105 @@ func show_hit() -> void:
 		_apply_visual(true)
 
 
+## Pułapka uderzyła (`trap_effect`): od tej chwili leci druga część taśmy, od `hit_frame`.
+func strike() -> void:
+	_spent = false
+	if Settings.reduce_motion or not _is_trap():
+		return
+	if _strike_t < 0.0:
+		_begin_strike()
+	_struck = true
+	_strike_t = _hit_s()
+	_step_strike(0.0)
+	_fresh = true
+
+
+func _is_trap() -> bool:
+	return str(machine.get("effect", "")) != ""
+
+
+## Ładowanie dobiega końca, a na sali ktoś stoi: taśma rusza tak, żeby zdążyć na cios.
+func _strike_due() -> bool:
+	if _strike_t >= 0.0 or not _is_trap() or not bool(machine.get("working", false)) or Settings.reduce_motion:
+		return false
+	if float(machine.get("interval_s", 0.0)) <= 0.0 or float(machine.get("work_total_s", 0.0)) <= 0.0:
+		return false
+	var left := float(machine.get("work_left_s", 0.0)) / maxf(float(machine.get("speed", 1.0)), 0.01)
+	if left > _hit_s() / _strike_pace():
+		_spent = false
+		return false
+	return not _spent and not Run.chute.waiting().is_empty()
+
+
+func _begin_strike() -> void:
+	if not _anim.play(art, &"work"):
+		return
+	_anim.paused = true  # klatki prowadzi _step_strike
+	_mode = &"strike"
+	_finishing = 0
+	_strike_t = 0.0
+	_held = 0.0
+	_struck = false
+
+
+func _end_strike() -> void:
+	_strike_t = -1.0
+	_anim.paused = false
+	_apply_visual(true)
+
+
+func _hit_s() -> float:
+	return float(_anim_hit()) / _work_fps()
+
+
+func _anim_hit() -> int:
+	return int(UiAssets.entry(art).get("hit_frame", 0))
+
+
+func _work_fps() -> float:
+	return maxf(float(UiAssets.entry(art).get("fps", 1.0)), 1.0)
+
+
+## Pułapka bijąca częściej, niż trwa taśma, gra ją szybciej.
+func _strike_pace() -> float:
+	var every := float(machine.get("interval_s", 0.0)) / maxf(float(machine.get("speed", 1.0)), 0.01)
+	return maxf(1.0, CellarArt.anim_seconds(art, &"work") / every) if every > 0.0 else 1.0
+
+
+func _step_strike(delta: float) -> void:
+	_strike_t += delta * _strike_pace() * _anim.speed_scale
+	var i := int(_strike_t * _work_fps() + 0.001)
+	if not _struck and i >= _anim_hit():
+		i = maxi(0, _anim_hit() - 1)
+		_held += delta
+		if _held > STRIKE_HOLD_S:
+			_spent = true
+			_end_strike()
+			return
+	if i >= _anim.frame_count():
+		_end_strike()
+		return
+	_anim.show_frame(i)
+
+
+## Bryła z kierunkiem (`turns` we wpisie, rysunek patrzy w prawo) odwraca się do celu; `x` w układzie rodzica.
+func aim(x: float) -> void:
+	if not bool(UiAssets.entry(art).get("turns", false)):
+		return
+	var left := x < position.x + V6_BASE.x
+	_sprite.flip_h = left
+	_outline.flip_h = left
+
+
+## Punkt pliku Maszyny (px płótna) w układzie rodzica: `muzzle` wpisu – skąd wychodzi efekt; brak – środek bryły.
+func muzzle_point() -> Vector2:
+	var e := UiAssets.entry(art)
+	var foot := V6_FOOT / _art_px()
+	var at: Array = e.get("muzzle", [foot.x, foot.y * 0.5])
+	var off := (Vector2(float(at[0]), float(at[1])) - foot) * _art_px() * _zoom
+	return position + V6_BASE + (off * Vector2(-1, 1) if _sprite.flip_h else off)
+
+
 ## Prostokąt dymka celu w układzie rodzica dla danego miejsca; pusty, gdy dymek ukryty.
 func hint_rect_at(below: bool, lift := 0) -> Rect2:
 	if _hint == null or not _hint.visible:
@@ -429,10 +550,15 @@ func is_working() -> bool:
 	return _v6 and String(_mode).begins_with("work")
 
 
+## v6: ile jednostek płótna 128 ma piksel pliku (`display_scale` – pułapki z arkuszy 25.12.2026 mają gęstsze płótno).
+func _art_px() -> float:
+	return float(UiAssets.entry(art).get("display_scale", 1.0))
+
+
 ## v6: grafika `id` (płótno 128×128 albo obrys z marginesem) ×_zoom, podstawa płótna na V6_BASE, filtr `floor_filter`.
 func _place_v6(r: TextureRect, id: StringName) -> void:
 	UiAssets.set_sprite(r, id)
-	var ts := Vector2(r.texture.get_size())
+	var ts := Vector2(r.texture.get_size()) * _art_px()
 	var pad := (ts - Vector2(V6_FRAME, V6_FRAME)) * 0.5
 	r.custom_minimum_size = (ts * _zoom).round()
 	r.size = r.custom_minimum_size
@@ -452,11 +578,17 @@ func _process_blink(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if _strike_t >= 0.0:
+		if Settings.reduce_motion:
+			_end_strike()
+		elif not _fresh:
+			_step_strike(delta)
+		_fresh = false
 	if _v6:
 		_process_blink(delta)
 		if _finishing > 0:
 			var last := _anim.frame_count() - 1
-			if str(machine.get("state", "idle")) == "active":  # nowy cykl przed dograniem – praca trwa
+			if str(machine.get("state", "idle")) == "active" and not _is_trap():  # nowy cykl przed dograniem – praca trwa
 				_finishing = 0
 			elif _finishing == 1 and _anim.frame() >= last:
 				_finishing = 2
@@ -487,9 +619,12 @@ func _place_pop(rise: int) -> void:
 
 ## Animacja wg stanu: active → `work`, inaczej `idle` albo sprite statyczny.
 func _apply_visual(force: bool) -> void:
-	if _hit_t > 0.0 or _back_t > 0.0:
+	if _hit_t > 0.0 or _back_t > 0.0 or _strike_t >= 0.0:
 		return
 	var active := str(machine.get("state", "idle")) == "active"
+	if _is_trap():  # stałe działanie = praca w pętli; reszta stoi i bije przez strike()
+		active = bool(machine.get("working", false)) and float(machine.get("interval_s", 0.0)) <= 0.0 \
+			and str(machine["effect"]) != ON_KILL
 	var anim: StringName = (&"work" if active else &"idle")
 	# v6: koniec cyklu – `work` gra dalej do ostatniej klatki, potem `_process` wraca do `idle` (_finishing = −1)
 	if _v6 and not active and _mode.begins_with("work") and _finishing >= 0 and not Settings.reduce_motion \

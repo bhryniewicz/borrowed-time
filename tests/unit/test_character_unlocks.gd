@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M11 §12: odblokowania postaci (H3) – tylko na rozliczeniu zycia, postep laczny w Meta, any/all, kolejka plansz,
 # stary zapis = Skazaniec.
 

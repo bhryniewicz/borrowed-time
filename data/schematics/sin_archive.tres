@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sin_archive"
+machine_id = &"sin_archive"
+family = &"seal"
+tier = 3
+requires = Array[StringName]([&"cleansing_furnace", &"curse_splitter"])
+requires_any = 1
+offerable = false
+pos = Vector2(9, 1)
+note = "Pułapka Archiwum grzechów (25.12.2026) · tier I od startu, wyżej z bonusu automatu; rodzina seal w całości z towaru Sklepu · ROBOCZE"

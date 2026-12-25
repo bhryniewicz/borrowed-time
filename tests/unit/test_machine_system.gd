@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # MachineSystem (M2 §12): budowa, koszt, Gniazda, stany cyklu w tickach, pauza, rozbiorka, bezczynnosc.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")

@@ -1,8 +1,10 @@
 # Zycie Maszyn w petli pietra (25.12.2026, wersja probna; pole PhaseSystem.health). Liczby: phase.machine_hp,
 # phase.repair; atak stworow: data/floors.json (attack, boss_attack – punkty zycia na sekunde).
-# Kto bije kogo (attacks): stwor w Maszynie bije te Maszyne; stwor na pierscieniu k bije k-ta dzialajaca Maszyne
-# (modulo ich liczba). Kolejka bez pierscienia nie bije.
-# hp 0 = stan MachineSystem.BROKEN: Maszyna nie pracuje i nie przyjmuje, jej stwory wracaja na pierscienie.
+# Kto przy kim stoi (assignments): stwor na pierscieniu k przy k-tej dzialajacej Maszynie (modulo ich liczba), chyba
+# ze sciaga go Kompresor Mgly (efekt taunt) w jej sasiedztwie. Bije (attacks) po dojsciu, nietrzymany, a spowolniony
+# slabiej. Kolejka bez pierscienia nie bije. Ciosy po drodze: podzial Rozdzielacza (share_damage) -> niewrazliwosc
+# (immune_until) -> oslona Projektora -> krysztaly Kompresora i Rozdzielacza (dostaja tyle razy mniej).
+# hp 0 = stan MachineSystem.BROKEN: Maszyna nie dziala, a stwory ida do nastepnej.
 # Naprawa do pelna: akcja repair_machine (Zlom, tylko fazy phase.repair.phases) albo zaklecie repair (wszystkie).
 # Wszystkie zepsute w fali lub hordzie = koniec zycia machines_destroyed (LifeSystem).
 class_name MachineHealth
@@ -19,8 +21,12 @@ const BY_SPELL: StringName = &"spell"
 ## Nowa Maszyna: pelne zycie wg tieru (poza petla pietra hp_max 0 = bez zycia).
 static func setup(m: MachineSystem.MachineInst) -> void:
 	if PhaseSystem.on():
-		m.hp_max = maxi(1, roundi(_num("machine_hp.base") + _num("machine_hp.per_tier") * (m.tier - 1)))
+		m.hp_max = max_hp(DB.machine(m.def_id) as MachineDef)
 		m.hp = m.hp_max
+
+
+static func max_hp(def: MachineDef) -> int:
+	return maxi(1, roundi((_num("machine_hp.base") + _num("machine_hp.per_tier") * (def.tier - 1)) * def.hp_mult))
 
 
 ## Punkty zycia do pokazania (0 tylko przy zepsutej).
@@ -36,20 +42,36 @@ static func working() -> Array[MachineSystem.MachineInst]:
 	return Run.machines.instances.filter(func(m: MachineSystem.MachineInst) -> bool: return not is_broken(m))
 
 
+## Stwory na pierscieniach i Maszyny, przy ktorych stoja: [{victim: VictimInst, machine: MachineInst}].
+static func assignments() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var alive := working()
+	if alive.is_empty():
+		return out
+	var lures := TrapSystem.active_with(&"taunt")
+	for k in Run.chute.rings.size():
+		var v: VictimSystem.VictimInst = Run.chute.rings[k]
+		if v == null:
+			continue
+		var m := alive[k % alive.size()]
+		for t in lures:
+			if t == m or TrapSystem.neighbors(t).has(m):
+				m = t
+				break
+		out.append({"victim": v, "machine": m})
+	return out
+
+
 ## Ataki w tej chwili: [{victim, machine, attack}].
 static func attacks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var alive := working()
-	if alive.is_empty() or not Run.phase.is_fighting():
+	if not Run.phase.is_fighting():
 		return out
-	for m in alive:
-		for v: VictimSystem.VictimInst in m.victims:
-			if v.attack > 0.0:
-				out.append({"victim": v.id, "machine": m.id, "attack": v.attack})
-	for k in Run.chute.rings.size():
-		var w: VictimSystem.VictimInst = Run.chute.rings[k]
-		if w != null and w.attack > 0.0:
-			out.append({"victim": w.id, "machine": alive[k % alive.size()].id, "attack": w.attack})
+	var pace := 1.0 - TrapSystem.slow()
+	for a in assignments():
+		var v: VictimSystem.VictimInst = a["victim"]
+		if v.attack > 0.0 and v.walk_left <= 0.0 and not v.is_held():
+			out.append({"victim": v.id, "machine": a["machine"].id, "attack": v.attack * pace})
 	return out
 
 
@@ -65,8 +87,32 @@ func tick() -> void:
 	var harm := {}
 	for a in attacks():
 		harm[a["machine"]] = float(harm.get(a["machine"], 0.0)) + float(a["attack"])
+	_share(harm)
 	for id: int in harm:
-		_hurt(Run.machines.get_inst(id), float(harm[id]) * DB.balance.tick_seconds)
+		var m := Run.machines.get_inst(id)
+		if m.immune_until <= Run.life_time_ticks:
+			_hurt(m, float(harm[id]) * DB.balance.tick_seconds * (1.0 - TrapSystem.shield(m)) / _toughness(m))
+
+
+## Rozdzielacz Klatw: ciosy w jego sasiadow dziela sie po rowno miedzy nich i niego; ciosy w niego zostaja jego.
+static func _share(harm: Dictionary) -> void:
+	for t in TrapSystem.active_with(&"share_damage"):
+		var near := TrapSystem.neighbors(t)
+		var pool := 0.0
+		for o in near:
+			pool += float(harm.get(o.id, 0.0))
+		if pool <= 0.0:
+			continue
+		var part := pool / (near.size() + 1)
+		for o in near:
+			harm[o.id] = part
+		harm[t.id] = float(harm.get(t.id, 0.0)) + part
+
+
+## Ile razy mniej obrazen dostaje pulapka, ktora sama bierze ciosy na siebie (sila z krysztalow).
+static func _toughness(m: MachineSystem.MachineInst) -> float:
+	var def := DB.machine(m.def_id) as MachineDef
+	return TrapSystem.crystal_power(m) if def.effect == &"taunt" or def.effect == &"share_damage" else 1.0
 
 
 ## Przegrana: trwa fala albo horda, a zadna Maszyna nie dziala.
@@ -140,8 +186,7 @@ func _hurt(m: MachineSystem.MachineInst, harm: float) -> void:
 	if now > 0:
 		return
 	m.hp = 0.0
-	for v: VictimSystem.VictimInst in Run.machines.break_down(m):
-		Run.phase.send_back(v)
+	Run.machines.break_down(m)
 	EventBus.emit(&"machine_broken", {"machine": m.id, "def": String(m.def_id), "family": String(m.family),
 		"working": working().size(), "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 

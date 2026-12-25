@@ -5,7 +5,9 @@ extends RefCounted
 
 const PERK_ICON := "perk_pick_icon_"  # dokładniejszy zestaw ikon perków
 const PHOTO_CUT := Rect2(0.025, 0.03, 0.95, 0.94)  # odbitka `form_photo_*` bez ramki i zszywek
+const CURRENCY_ICONS := {"blood": &"icon_blood", "souls": &"icon_soul", "scrap": &"icon_scrap"}
 const SHACKLE_STAMP := &"stamp_control_paper"  # karę podbija kontroler, nie firma (autor 24.12.2026)
+const DECREE := "decree"  # tag kary DecreeDef w ofercie (reszta to dawne Kajdany)
 const ICON_CUT := Rect2(0.07, 0.14, 0.86, 0.715)  # ikona Kajdan bez ramki kafla, na wysokość obiektu
 
 
@@ -57,7 +59,37 @@ static func shackle_head(by_controller: bool) -> Dictionary:
 static func shackles() -> Array:
 	var out: Array = []
 	for c: Dictionary in (ShackleBits.shackle_state().get("offer", {}) as Dictionary).get("cards", []):
-		out.append({"key": str(c.get("id", "")), "doc": _t("UI_DECREE_NO_FMT"), "name": ShackleBits.shackle_name(c),
+		var it := {"key": str(c.get("id", "")), "doc": _t("UI_DECREE_NO_FMT"), "name": ShackleBits.shackle_name(c),
 			"desc": ShackleBits.shackle_desc(c), "photo": String(ShackleBits.icon_id(c)), "cut": ICON_CUT,
-			"stamp": SHACKLE_STAMP})
+			"stamp": SHACKLE_STAMP}
+		if str(c.get("tag", "")) == DECREE:
+			it.erase("cut")
+			it.merge(decree_photo(c), true)
+		out.append(it)
 	return out
+
+
+## Zdjęcie kary: rysunek kary (DecreeDef.icon) i mały znak tego, co zabiera (`badge`: perk, pułapka, kryształ, waluta).
+## Bez pliku rysunku – zastępczy z pól `fallback` i `badge` wpisu w manifeście, a bez niego duży sam przedmiot kary.
+static func decree_photo(c: Dictionary) -> Dictionary:
+	var def := DB.get_def(&"decrees", StringName(str(c.get("id", "")))) as DecreeDef
+	var art := def.icon if def != null else &""
+	var what := _decree_subject(c, art)
+	if not UiAssets.has_file(art):
+		var e := UiAssets.entry(art)
+		art = StringName(str(e.get("fallback", "")))
+		what = StringName(str(e.get("badge", ""))) if what == &"" else what
+	if art == &"":
+		return {"photo": String(what), "pixel_fit": true}
+	return {"photo": String(art), "pixel_fit": true, "badge": String(what)}
+
+
+## Ikona tego, co kara zabiera; `&""` – nie ma czego pokazać (zamknięcie piętra).
+static func _decree_subject(c: Dictionary, art: StringName) -> StringName:
+	if c.has("currency"):
+		return CurrencySkin.icon(CURRENCY_ICONS.get(str(c["currency"]), &""))
+	var fine := StringName(PERK_ICON + str(c.get("perk", "")))
+	if c.has("perk") and UiAssets.has(fine):
+		return fine
+	var ic := ShackleBits.icon_id(c)
+	return ic if ic != art else &""

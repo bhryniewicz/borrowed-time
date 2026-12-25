@@ -323,6 +323,7 @@
       "desc_key": "COUNTER_GRACE_DESC",
       "say_key": "COUNTER_GRACE_SAY",
       "icon_id": "counter_grace",
+      "requires_unlock": true,
       "desc_args": {
         "pts": [
           "counter.grace_pts",
@@ -337,7 +338,7 @@
           "pct"
         ]
       },
-      "note": "Wrócił do puli 22.12.2026 (decyzja autora: reset sklepu zmienia przedmioty) · dawne liczby sprzed 21.12.2026 · ROBOCZE"
+      "note": "WYŁĄCZONY Z PÓŁKI 25.12.2026 (Prób nie ma – Maszyny to pułapki); przywrócenie: usuń pole requires_unlock · Wrócił do puli 22.12.2026 (decyzja autora: reset sklepu zmienia przedmioty) · dawne liczby sprzed 21.12.2026 · ROBOCZE"
     },
     {
       "id": "soul_wick",
@@ -412,6 +413,32 @@
         ]
       },
       "note": "Wrócił do puli 22.12.2026 (decyzja autora: reset sklepu zmienia przedmioty) · dawne liczby sprzed 21.12.2026 · ROBOCZE"
+    },
+    {
+      "id": "seal_kit",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.seal_kit_cost"
+      },
+      "limit": 1,
+      "effect": {
+        "type": "family_unlock",
+        "family": "seal"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_SEAL_KIT_NAME",
+      "desc_key": "COUNTER_SEAL_KIT_DESC",
+      "say_key": "COUNTER_SEAL_KIT_SAY",
+      "icon_id": "icon_machine_seal_generator",
+      "desc_args": {
+        "n": [
+          4,
+          "int"
+        ]
+      },
+      "note": "Decyzja autora 25.12.2026: rodzina pułapek Pieczęcie zamknięta, dopóki gracz nie kupi przedmiotu w Sklepie · cena ROBOCZA"
     }
   ]
 }

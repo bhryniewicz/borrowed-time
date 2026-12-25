@@ -1,14 +1,15 @@
 # Krysztal (data/crystals/*.tres): efekt zalezy od rodziny Maszyny, do ktorej trafi (M7). Efekty to wpisy
 # {effect: <id z effects_catalog.json, kind "crystal">, value: liczba albo sciezka balance.json}. Czyta je
-# MachineSystem (cycle_mult, repeat_cycle_chance) i ResolveSystem (reszta) – krysztal to referencja do definicji.
+# TrapSystem (trap_*), a w dawnych rodzinach MachineSystem (cycle_mult, repeat_cycle_chance) i ResolveSystem (reszta).
+# Krysztal to referencja do definicji.
 # Specyfikacja: docs/mechaniki/04_czesci_i_krysztaly.md §2.3–2.5; kamien M4 §5–7.
 class_name CrystalDef
 extends Resource
 
-const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
 ## Kilka krysztalow w jednej Maszynie (gniazda > 1): te efekty sie mnoza / licza najwyzsza wartosc, reszta sie sumuje.
 ## ROBOCZE – sklada sie w Maszynach tier III (2 gniazda, autor 24.12.2026).
-const STACK_MULT: Array[StringName] = [&"cycle_mult"]
+const STACK_MULT: Array[StringName] = [&"cycle_mult", &"trap_rate_mult"]
 const STACK_MAX: Array[StringName] = [&"loot_x3_mult", &"backfire_s", &"survive_rolls"]
 
 @export var id: StringName = &""
@@ -95,7 +96,7 @@ func _validate() -> PackedStringArray:
 			var v: Variant = e.get("value", null)
 			if v is String and DB.balance != null and not DB.balance.has_value(v):
 				out.append("%s.%s: brak sciezki '%s' w balance.json" % [fam, eid, v])
-	for fam in FAMILIES:
+	for fam in MachineDef.FAMILIES:
 		if not effects.has(String(fam)):
 			out.append("brak efektow dla rodziny %s (M7)" % fam)
 	return out

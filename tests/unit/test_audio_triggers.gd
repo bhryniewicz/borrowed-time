@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M12 §12: Audio (szkielet) – kazdy trigger wskazuje istniejacy dzwiek, pliki (ok) istnieja, brak pliku = cisza,
 # throttling, glosnosci z Settings, audio nie rusza strumieni Rng gry.
 

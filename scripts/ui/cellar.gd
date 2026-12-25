@@ -65,6 +65,7 @@ const SHOW_WAVE_TIMER := false
 @onready var _walkers: Control = %Walkers
 @onready var _overlay: Control = %Overlay
 
+var _trap_fx: TrapFx
 var _selected := -1
 var _sel_machine := -1  # Z12: zaznaczona Maszyna (klik Maszyny → klik ofiary)
 var _press_victim := -1
@@ -138,6 +139,7 @@ func _ready() -> void:
 			v.show_backfire(float(p.get("removed_s", 0.0))))
 	_floor.walk_layer = _walkers
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
+	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_wall.victim_pressed.connect(_on_victim_pressed)
 	_wall.victim_released.connect(_on_victim_released)
@@ -192,6 +194,7 @@ func _process(delta: float) -> void:
 		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
+		_trap_fx.sync(snap)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_wave.anchor = _play.get_global_transform().affine_inverse() * _wall.chute_center_global()
 		_wave.sync(snap, delta)
@@ -509,7 +512,7 @@ func _sync_perks(snap: Dictionary) -> void:
 		if d != null and str(d.get(&"icon_id")) != "":
 			items.append(PerkStrip.perk_item(d))
 	for sh: Variant in shackles:
-		if sh is Dictionary:
+		if sh is Dictionary and not PerkStrip.block_item(items, sh):
 			items.append(PerkStrip.shackle_item(sh))
 	_perk_strip.set_items(items)
 

@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Koszty budowy tier II/III (M5 §12, D14, D15): waluta rodziny + ~20% drugiej + Zlom, Proba po polowie, tier I tylko
 # piasek, kazda sztuka platna, Zlom tymczasowo 0 (22.12.2026), definicje 12 Maszyn spojne z danymi.
 

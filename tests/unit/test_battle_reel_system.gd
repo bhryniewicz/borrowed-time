@@ -4,7 +4,7 @@ extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
-const BOSS_HP := 20
+const BOSS_HP := 100000
 const LINES := 8
 const CELLS := 9
 const RICH := 1000
@@ -17,7 +17,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
-	rec = Recorder.new(["battle_reels_spun", "spell_cast", "boss_hit", "machine_cycle_finished", "sand_added"])
+	rec = Recorder.new(["battle_reels_spun", "spell_cast", "boss_hit", "trap_hit", "sand_added"])
 
 
 func after_each() -> void:
@@ -68,9 +68,18 @@ func _cast_one(spell: String) -> void:
 	Run.battle._cast(spell, 1)
 
 
-func _until_working() -> void:
-	while Run.machines.instances[0].state != MachineSystem.ACTIVE:
+## Boss i pierwszy stwor stoja na pierscieniach.
+func _until_landed() -> void:
+	while Run.chute.waiting().size() < 2:
 		GameAPI.advance(1)
+
+
+func _boss() -> VictimSystem.VictimInst:
+	return Run.chute.victim_at_ring(Run.phase.boss_id)
+
+
+func _other() -> VictimSystem.VictimInst:
+	return Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool: return v.boss == &"")[0]
 
 
 func test_modes_switch_actions() -> void:
@@ -147,71 +156,71 @@ func test_lines_mode_casts_and_reports() -> void:
 	assert_eq(j["last"]["spells"], spun["spells"])
 
 
-func test_bolt_finishes_cycle_and_hits_boss_outside() -> void:
+func test_bolt_damages_everyone_on_field() -> void:
 	_horde()
-	_until_working()
-	while Run.machines.instances[0].victims[0].boss != &"":
-		GameAPI.advance(1)
-		_until_working()
+	_cast_one("bolt")
+	assert_false(bool(rec.call(&"of", "spell_cast")[0]["applied"]), "pusta sala")
+	_until_landed()
+	TrapSystem.set_hp(_other(), 1000.0)
 	rec.call(&"clear")
 	var hp := Run.phase.boss_hp
 	_cast_one("bolt")
-	assert_eq(rec.call(&"count", "machine_cycle_finished"), 1)
-	assert_eq(Run.phase.boss_hp, hp - 1)
+	var value := roundi(_spell_num("bolt", "value"))
+	assert_eq(Run.phase.boss_hp, hp - value)
+	assert_eq(TrapSystem.points(_other()), 1000 - value)
 	assert_eq(int(rec.call(&"of", "boss_hit")[0]["machine"]), -1)
+	assert_eq(str(rec.call(&"of", "trap_hit")[0]["effect"]), "spell:bolt")
 	assert_true(bool(rec.call(&"of", "spell_cast")[0]["applied"]))
-	_cast_one("bolt")
-	assert_eq(Run.phase.boss_hp, hp - 1, "bez pracujacej Maszyny nic")
-	assert_false(bool(rec.call(&"of", "spell_cast")[1]["applied"]))
 
 
-func test_bolt_with_boss_inside_hits_once() -> void:
+func test_bolt_grows_with_depth() -> void:
 	_horde()
-	_until_working()
-	assert_ne(Run.machines.instances[0].victims[0].boss, &"", "boss wchodzi pierwszy")
+	_until_landed()
+	Run.phase.depth = 2
+	var hp := Run.phase.boss_hp
 	_cast_one("bolt")
-	assert_eq(Run.phase.boss_hp, BOSS_HP - 1)
+	assert_eq(hp - Run.phase.boss_hp, roundi(_spell_num("bolt", "value") * TrapSystem.depth_mult()))
 
 
 func test_spell_never_finishes_boss() -> void:
 	_horde()
-	_until_working()
-	while Run.machines.instances[0].victims[0].boss != &"":
-		GameAPI.advance(1)
-		_until_working()
-	Run.phase.boss_hp = 2
+	_until_landed()
+	_boss().hp = 2.0
 	_cast_one("blast")
 	assert_eq(Run.phase.boss_hp, 1)
+	assert_not_null(_boss())
 
 
-func test_mark_doubles_machine_hits() -> void:
+func test_mark_doubles_boss_damage() -> void:
 	_horde()
-	_until_working()
+	_until_landed()
 	_cast_one("mark")
 	assert_almost_eq(BattleReelSystem.spell_left_s("mark"), _spell_num("mark", "duration_s"), 0.001)
+	var hp := Run.phase.boss_hp
 	_cast_one("bolt")
-	assert_eq(Run.phase.boss_hp, BOSS_HP - int(_spell_num("mark", "value")))
+	assert_eq(hp - Run.phase.boss_hp, roundi(_spell_num("bolt", "value") * _spell_num("mark", "value")))
 	GameAPI.advance(DB.balance.s_to_ticks(_spell_num("mark", "duration_s")))
 	assert_eq(Run.effects.stat(&"boss_damage_mult"), 1.0)
 
 
-func test_mark_without_boss_takes_first_unmarked() -> void:
-	_horde({"phase.auto_feed": false})
-	GameAPI.advance(DB.balance.s_to_ticks(10.0))
-	for v: VictimSystem.VictimInst in Run.chute.waiting():
-		if v.boss != &"":
-			Run.chute.take(v.id)
+func test_mark_without_boss_takes_healthiest() -> void:
+	_horde()
+	_until_landed()
+	Run.chute.take(Run.phase.boss_id)
 	Run.phase.boss_hp = 0
-	var waiting := Run.chute.waiting()
-	assert_gt(waiting.size(), 1)
-	for i in 2:
-		_cast_one("mark")
-		assert_almost_eq((waiting[i] as VictimSystem.VictimInst).work_time_mult, 1.0 / _spell_num("mark", "value"),
-			0.001, "kolejne Pietno bierze nastepnego")
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
+	var v := _other()
+	TrapSystem.set_hp(v, 1000.0)
+	_cast_one("mark")
+	assert_true(v.is_marked())
+	assert_true(v.to_json()["marked"])
+	assert_eq(TrapSystem.taken_mult(v), _spell_num("mark", "value"))
+	GameAPI.advance(DB.balance.s_to_ticks(_spell_num("mark", "duration_s")))
+	assert_eq(TrapSystem.taken_mult(v), 1.0)
 
 
 func test_frenzy_and_blood_rain_expire() -> void:
-	_horde()
+	_horde({"reels.rain_mode": "legacy"})
 	var m := Run.machines.instances[0]
 	_cast_one("frenzy")
 	_cast_one("blood_rain")
@@ -227,7 +236,7 @@ func test_frenzy_and_blood_rain_expire() -> void:
 
 
 func test_leaving_battle_ends_spells() -> void:
-	Flow.start({}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
+	Flow.start({"reels.rain_mode": "legacy"}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.HORDE))
 	Run.battle._cast("blood_rain", LINES)
 	assert_true(Flow.until(PhaseSystem.OFFER))
@@ -352,7 +361,7 @@ func test_meters_persist() -> void:
 
 func test_save_mid_horde_keeps_spells_and_rng() -> void:
 	_horde()
-	_until_working()
+	_until_landed()
 	Flow.act(&"battle_pull")
 	_cast_one("frenzy")
 	GameAPI.advance(20)

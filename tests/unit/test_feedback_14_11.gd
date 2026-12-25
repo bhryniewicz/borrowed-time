@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): B – pomocnicy bez limitu miejsc (no_free_machine);
 # C – Lada +1 SLOT; D – 6 etapow Niepokoju; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 

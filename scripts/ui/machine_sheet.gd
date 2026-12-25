@@ -1,7 +1,8 @@
 # MachineSheet – KARTA MASZYNY M-nn: druk stojącej Maszyny w panelu (autor 27.12.2026: „tylko widok wejścia, jeżeli ją
 # otwieramy faktycznie zbudowaną”; budowanie jest w spisie). Arkusz `machine_sheet_<rodzina>`
 # (art/v3/gen_machine_sheet.py – te same współrzędne), pismo DocFont. Od góry: pasek z numerem; małe zdjęcie (Maszyna
-# z manifestu w taśmie `work`), obok nazwa, rodzaj z walutą i poziom; opis z regułą; sześć parametrów w dwóch kolumnach;
+# z manifestu w taśmie `work`), obok nazwa, rodzaj (dawna Maszyna: z walutą) i poziom; opis; do sześciu parametrów
+# w dwóch kolumnach (pułapka: TrapInfo – tylko te, które ma);
 # w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), na samym dole ROZBIÓRKA (`dismantle`).
 # Liczby tylko z definicji Maszyny, `DB.balance` (TextFmt) i wpisu snapshotu – nic nie liczy. `update()` podmienia same
 # parametry, gniazda i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika zamiast jechać, bez taśmy.
@@ -89,6 +90,8 @@ func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}) -
 func update(inst: Dictionary, act: Dictionary) -> void:
 	_inst = inst
 	var sig := str([inst.get("cycles", 0), inst.get("last_loot", {}), inst.get("p_survive", 0.0)])
+	if def.is_trap():
+		sig = str(_cells())
 	if sig != _table_sig:
 		_table_sig = sig
 		_fill_table()
@@ -129,7 +132,7 @@ func _fill_photo() -> void:
 	disc.modulate = Color(Pal.VOID_DEEP, 0.85)
 	_sheet.add_child(disc)
 	var tex := UiAssets.texture(def.art_id, Vector2i(128, 128))
-	var art := LevelPaper.art(tex, Rect2((at - ART_FOOT * ART_K).round(), tex.get_size() * ART_K))
+	var art := LevelPaper.art(tex, UiAssets.canvas_rect(def.art_id, at, ART_FOOT, ART_K))
 	art.name = "Machine"
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.modulate = Color(ART_LIT, ART_LIT, ART_LIT)
@@ -172,6 +175,9 @@ func _draw_kind(ci: Control) -> void:
 	var y := roundf((KIND_H + f.get_ascent(KIND_PX) - f.get_descent(KIND_PX)) * 0.5)
 	var fam := tr("UI_FAMILY_%s" % String(def.family).to_upper())
 	ci.draw_string(f, Vector2(0, y), fam, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.BLOOD)
+	if def.is_trap():  # niczym nie płaci – sam rodzaj; rola jest w parametrach
+		_draw_tier(ci, y + KIND_H)
+		return
 	var x := _text_w(fam, KIND_PX) + 12.0
 	var cy := y - roundf(KIND_PX * 0.34)
 	ci.draw_rect(Rect2(x, cy - 1.5, 20, 3), Pal.BLOOD)
@@ -188,9 +194,12 @@ func _draw_kind(ci: Control) -> void:
 		var word := tr(cur[1])
 		ci.draw_string(f, Vector2(x + ICON.x + 6, y), word, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.INK)
 		x += ICON.x + 20.0 + _text_w(word, KIND_PX)
+	_draw_tier(ci, y + KIND_H)
+
+
+func _draw_tier(ci: Control, y: float) -> void:
 	var tier := tr("UI_SCHEM_TIER_FMT").format({"t": tr("UI_TIER_%d" % def.tier)})
-	ci.draw_string(f, Vector2(0, y + KIND_H), tier, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX,
-		Pal.SCAB_DEEP)
+	ci.draw_string(DocFont.BOLD, Vector2(0, y), tier, HORIZONTAL_ALIGNMENT_LEFT, -1, KIND_PX, Pal.SCAB_DEEP)
 
 
 ## Czym płaci rodzaj: [ikona, nazwa, waluta].
@@ -207,8 +216,10 @@ func _currencies() -> Array:
 
 # --- parametry -----------------------------------------------------------------------------------------------------
 
-## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu.
+## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu. Pułapka – tylko te, które ma (TrapInfo).
 func _cells() -> Array:
+	if def.is_trap():
+		return TrapInfo.rows(def, _inst)
 	var p := float(_inst.get("p_survive", float(def.trial_base_survive) / TextFmt.PCT))
 	var icons: Array = _currencies().map(func(c: Array) -> StringName: return c[0])
 	return [

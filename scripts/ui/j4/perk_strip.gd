@@ -17,6 +17,8 @@
 # Poziomy: wpis niesie `level` i `max_level` (1…MAX_LEVEL). Pod ikoną, przy dolnej krawędzi kamienia, tyle kropek, ile
 # poziomów ma perk: zdobyte – jasna szarość, niezdobyte – wyryty dołek (bez tła pod kropkami). Perk jednopoziomowy
 # nie ma kropek (`single_dot` = pokaż jedną).
+# Perk zablokowany karą kontrolera (`blocked` – block_item): kamień i ikona przygaszone, w rogu kłódka, na papirusie
+# powód zamiast poziomu; Kajdany bez perka na pasku mają jak dotąd własną płytkę.
 # `set_level(i, n)` – animacja ulepszenia: kamień rozbłyska, kropka wbija się z góry w dołek, podskok.
 class_name PerkStrip
 extends Control
@@ -48,6 +50,9 @@ const GLOW_SLICE := GLOW_PAD + 16.0  # nieskalowany brzeg poświaty (kamień pos
 const GLOW_HOVER := 0.7  # siła poświaty: najechany; kamień z otwartym papirusem i ulepszany = 1
 const STONE_ID := &"side_panel_v6_top"
 const STONE_SLOTS := 9  # reel_0 … reel_8 – różne wycinki kamienia
+const LOCK_ID := &"mbuild_permit_lock"
+const LOCK_PAD := Vector2(5, 6)  # kłódka od prawego dolnego rogu kamienia
+const BLOCKED_DIM := 0.62  # ile zablokowany perk ciemnieje
 const DEMO_COUNT := 10
 # zestaw demonstracyjny [poziom, liczba poziomów] – logika nie ma jeszcze poziomów
 const DEMO_LEVELS: Array = [[1, 2], [2, 3], [1, 1], [3, 3], [1, 3], [2, 2], [1, 1], [2, 3], [1, 2], [3, 3]]
@@ -244,6 +249,13 @@ func set_items(items: Array) -> void:
 			face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		face.draw.connect(_draw_face.bind(face, t, i))
 		t.add_child(face)
+		if is_blocked(_items[i]):
+			var sz := Vector2(UiAssets.texture(LOCK_ID).get_size())
+			var lock := LevelPaper.art(UiAssets.texture(LOCK_ID),
+				Rect2(Vector2.ONE * OUTLINE + TILE - sz - LOCK_PAD, sz))
+			lock.name = "Lock"
+			lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			t.add_child(lock)
 		t.mouse_entered.connect(_on_enter.bind(i))
 		t.mouse_exited.connect(_on_exit.bind(i))
 		t.gui_input.connect(_on_tile_input.bind(i))
@@ -374,6 +386,25 @@ static func shackle_item(s: Dictionary) -> Dictionary:
 		"name_key": str(s.get("name_key", "")), "desc_key": str(s.get("desc_key", "")),
 		"desc": ShackleBits.shackle_desc(s), "kind": "shackle", "level": 1,
 		"max_level": 1}
+
+
+## Oznacza w `items` perk zablokowany karą `s` (wpis `shackles[]` z polem `perk`); false – nie ma go na pasku.
+static func block_item(items: Array, s: Dictionary) -> bool:
+	for it: Dictionary in items:
+		if s.has("perk") and str(it.get("id", "")) == str(s["perk"]) and str(it.get("kind", "")) == "perk":
+			it["blocked"] = true
+			it["blocked_text"] = ShackleBits.shackle_desc(s)
+			return true
+	return false
+
+
+static func is_blocked(it: Dictionary) -> bool:
+	return bool(it.get("blocked", false))
+
+
+## Barwa przygaszenia zablokowanego perka (mnożnik; zwykły – biel).
+static func _dim(it: Dictionary) -> Color:
+	return LevelPaper.shade(BLOCKED_DIM if is_blocked(it) else 0.0)
 
 
 func _layout() -> void:
@@ -609,6 +640,7 @@ func _draw_tile(t: Control, i: int) -> void:
 	for p in pts:
 		uvs.append((src.position + (p - inner.position) / inner.size * src.size) / tsz)
 	var tint := Color.WHITE.lerp(Pal.VOID_DEEP, CharStoneRow.DIM_IDLE) * lit
+	tint *= _dim(_items[i])
 	t.draw_polygon(pts, PackedColorArray([Color(tint, 1.0)]), uvs, _stone)
 
 
@@ -631,12 +663,13 @@ func _draw_face(face: Control, t: Control, i: int) -> void:
 	var at := inner.get_center() - Vector2.ONE * ICON_BOX * 0.5
 	if n > 0:
 		at.y = inner.position.y + ICON_TOP
-	_draw_icon(face, Rect2(at.round(), Vector2.ONE * ICON_BOX), StringName(str(it.get("icon_id", ""))), _lit(i, f))
+	_draw_icon(face, Rect2(at.round(), Vector2.ONE * ICON_BOX), StringName(str(it.get("icon_id", ""))), _lit(i, f),
+		_dim(it))
 	if n > 0:
 		_draw_dots(face, inner, it, n, f, int(t.get_meta(&"up_from", 0)))
 
 
-func _draw_icon(t: Control, area: Rect2, id: StringName, lit: float) -> void:
+func _draw_icon(t: Control, area: Rect2, id: StringName, lit: float, dim: Color) -> void:
 	var tex := UiAssets.texture(id, Vector2i(area.size))
 	var src := icon_src(id, tex)
 	var sc := minf(area.size.x / src.size.x, area.size.y / src.size.y)
@@ -647,7 +680,7 @@ func _draw_icon(t: Control, area: Rect2, id: StringName, lit: float) -> void:
 	if not _icon_framed.has(id):  # twardy cień; ikona z własnym tłem – bez
 		t.draw_texture_rect_region(tex, Rect2(r.position + Vector2(2, 3), sz), src, Pal.INK)
 	var k := ICON_LIT * lit
-	t.draw_texture_rect_region(tex, r, src, Color(k, k, k))
+	t.draw_texture_rect_region(tex, r, src, Color(k, k, k) * dim)
 
 
 ## Kropki przy dolnej krawędzi kamienia: zdobyte – jasna szarość z cieniem, puste – wyryty dołek; w ulepszeniu nowa

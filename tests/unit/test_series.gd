@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Seria (M5 §12): Maszyna przyjmuje do series_size ofiar, start przy komplecie albo po machines.series_wait_s,
 # czas pracy grupy = max mult, Gniazda 2 (sasiednie) / 4 (2×2), rozstrzyganie kazdej ofiary, Kolowrot +20%/+40%.
 

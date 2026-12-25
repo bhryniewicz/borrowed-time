@@ -36,7 +36,7 @@ func setup(def: MachineDef) -> void:
 	_shadow.modulate = Color(Pal.VOID_DEEP, 0.95)
 	add_child(_shadow)
 	var tex := UiAssets.texture(_id, Vector2i(128, 128))
-	_art = LevelPaper.art(tex, Rect2((-MachineSheet.ART_FOOT * K).round(), tex.get_size() * K))
+	_art = LevelPaper.art(tex, UiAssets.canvas_rect(_id, Vector2.ZERO, MachineSheet.ART_FOOT, K))
 	_art.name = "Machine"
 	_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_art)

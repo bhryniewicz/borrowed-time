@@ -22,17 +22,36 @@ class VictimInst:
 	var blood: int = 0
 	var souls: int = 0
 	var only: StringName = &""
-	## Mnoznik czasu pracy Maszyny (Pietno – PhaseSystem.mark_target).
+	## Mnoznik czasu pracy dawnej Maszyny.
 	var work_time_mult: float = 1.0
 	var arrived_tick: int = 0
 	var source: StringName = &"chute"
 	## M8: przyzwana karta (Wezwij Ciezkiego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
 	var summoned: bool = false
 	var value_mult: float = 1.0
-	## Petla pietra: "mini" / "main" / "" (hp – PhaseSystem).
+	## Petla pietra: "mini" / "main" / "".
 	var boss: StringName = &""
-	## Petla pietra: obrazenia na sekunde zadawane Maszynie (MachineHealth; 0 = nie atakuje).
+	## Petla pietra: obrazenia na sekunde zadawane pulapce (MachineHealth; 0 = nie atakuje).
 	var attack: float = 0.0
+	## Petla pietra (TrapSystem): zycie (hp_max 0 = poza walka) i dojscie do pulapki – ile tickow jeszcze idzie.
+	var hp: float = 0.0
+	var hp_max: int = 0
+	var walk_left: float = 0.0
+	## Stany do ticku Run.life_time_ticks: oslabienie (o weak_pct wiecej obrazen), przytrzymanie, Pietno (× mark_mult).
+	var weak_until: int = 0
+	var weak_pct: float = 0.0
+	var held_until: int = 0
+	var mark_until: int = 0
+	var mark_mult: float = 1.0
+
+	func is_weak() -> bool:
+		return weak_until > Run.life_time_ticks
+
+	func is_held() -> bool:
+		return held_until > Run.life_time_ticks
+
+	func is_marked() -> bool:
+		return mark_until > Run.life_time_ticks
 
 	func to_json() -> Dictionary:
 		var j := {
@@ -44,6 +63,9 @@ class VictimInst:
 			j["boss"] = String(boss)
 		if attack > 0.0:
 			j["attack"] = attack
+		if hp_max > 0:
+			j.merge({"hp": TrapSystem.points(self), "hp_max": hp_max, "walking": walk_left > 0.0,
+				"slowed": Run.traps.slow() > 0.0, "weakened": is_weak(), "held": is_held(), "marked": is_marked()})
 		return j
 
 

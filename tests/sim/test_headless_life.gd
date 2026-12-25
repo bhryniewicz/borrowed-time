@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
 

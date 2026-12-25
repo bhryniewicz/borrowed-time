@@ -1,10 +1,13 @@
-# Wizyta kontrolera (decyzja autora 23.12.2026): jeden symbol z polem "visit" gdziekolwiek na siatce zwyklego spinu
-# (takze w kolumnie po respinie) -> zewnetrzny kontroler naklada rozporzadzenie: ta sama oferta Kajdan co przy progach
-# (YearsSystem.open_visit_offer -> shackle_offer / pick_shackle). Drugi wyzwalacz obok progow fal; Niepokoj bez zmian.
+# Wizyta kontrolera = Nieprawidlowosc (decyzje autora 23. i 25.12.2026): symbol z polem "visit" na siatce zwyklego spinu
+# (takze w kolumnie po respinie) -> wybor rozporzadzenia ta sama oferta co przy progach (YearsSystem.open_visit_offer
+# -> shackle_offer / pick_shackle). Liczba kontrolerow -> liczba drukow (choices: 1 -> 3, 2 -> 2, 3+ -> 1).
+# Pula: dawne Kajdany i kary DecreeDef (DecreeOffer). Drugi wyzwalacz obok progow fal; Niepokoj bez zmian.
+# Bezpieczniki petli pietra (allowed): kontroler wchodzi na bebny tylko, gdy wizyta jest dozwolona, wiec kazdy widoczny
+# cos znaczy.
 # Kolejnosc: reels_spun (visit_cells) -> wyplata spinu -> controller_visit -> delay_s -> shackle_offer + screen_opened.
 #  - kilka symboli naraz albo wizyta w toku = jedna wizyta;
 #  - bonus z tego samego spinu, wybor Ocalonego, otwarta oferta i inne pauzy maja pierwszenstwo: wizyta czeka (QUEUED);
-#  - pusta pula Kajdan: controller_visit {offer: false} i shackle_skipped, bez wyboru;
+#  - pusta pula: controller_visit {offer: false} i shackle_skipped, bez wyboru;
 #  - spin bonusowy ma wlasny worek – kontrolera tam nie ma.
 # Piasek leci od spinu do otwarcia oferty (decyzja autora 23.12.2026: animacje kosztuja czas), potem pauza shackles.
 # UI: w handlerze controller_visit zglasza PAUSE_CONTROLLER_ANIM (push_pause; tylko znacznik – Hourglass.anim_running)
@@ -25,6 +28,10 @@ var phase: String = IDLE
 var cells: Array[int] = []
 var spin_n: int = 0
 var wait: int = 0
+## Bezpieczniki: krecenie ostatniej wizyty (-1 = nie bylo), krecenia zrobione przed tym pietrem, wizyty na pietrze.
+var last_spin: int = -1
+var floor_spin: int = 0
+var count_floor: int = 0
 
 
 ## Czy symbol wzywa kontrolera (reels.symbols[].visit).
@@ -35,12 +42,48 @@ static func is_visit_sym(id: String) -> bool:
 ## Pola siatki z symbolem kontrolera; col >= 0 – tylko ta kolumna (respin).
 static func cells_in(g: Array, cols: int, col: int = -1) -> Array[int]:
 	var out: Array[int] = []
-	if PhaseSystem.on():
-		return out  # petla pietra: kontroler wylaczony
 	for i in g.size():
 		if is_visit_sym(str(g[i])) and (col < 0 or i % cols == col):
 			out.append(i)
 	return out
+
+
+## Czy symbol jest teraz w worku. Bezpieczniki licza sie tylko w petli pietra.
+func allowed() -> bool:
+	if not PhaseSystem.on():
+		return true
+	if active() or Run.phase.is_fighting() or count_floor >= int(_cfg("max_per_floor")):
+		return false
+	var done := Run.reels.spins
+	if last_spin >= 0 and done - last_spin < int(_cfg("min_spins_between")):
+		return false
+	return Run.phase.depth > 1 or done - floor_spin + 1 >= int(_cfg("first_floor_min_spins"))
+
+
+func on_floor() -> void:
+	floor_spin = Run.reels.spins
+	count_floor = 0
+
+
+## Kontroler na siatce sprowadza kolejnych: kazda kolumna bez niego z szansa extra_chance.
+static func bring_more(g: Array[String], cols: int) -> void:
+	var at := cells_in(g, cols)
+	if at.is_empty():
+		return
+	var sym := g[at[0]]
+	for c in cols:
+		if cells_in(g, cols, c).is_empty() and Rng.roll(DecreeOffer.STREAM, _cfg("extra_chance")):
+			g[Rng.randi_range(DecreeOffer.STREAM, 0, floori(g.size() / float(cols)) - 1) * cols + c] = sym
+
+
+## Liczba drukow w ofercie dla n kontrolerow.
+static func choices_for(n: int) -> int:
+	var table: Array = DB.balance.get_value("reels.visit.choices", [])
+	return int(table[clampi(n, 1, table.size()) - 1]) if not table.is_empty() else 0
+
+
+static func _cfg(key: String) -> float:
+	return float(DB.balance.get_value("reels.visit." + key, 0.0))
 
 
 func active() -> bool:
@@ -53,6 +96,8 @@ func request(at: Array[int], spin: int) -> void:
 		return
 	cells = at.duplicate()
 	spin_n = spin
+	last_spin = spin
+	count_floor += 1
 	phase = QUEUED
 	_try_begin()
 
@@ -82,7 +127,7 @@ func _try_begin() -> void:
 	if _blocked():
 		return
 	var delay := maxf(0.0, float(DB.balance.get_value("reels.visit.delay_s", 0.0)))
-	var offer := not Run.years_sys.wearable().is_empty()
+	var offer := Run.years_sys.has_visit_offer()
 	phase = SHOW if offer else IDLE
 	wait = DB.balance.s_to_ticks(delay)
 	EventBus.emit(&"controller_visit", {"cells": cells.duplicate(), "spin_n": spin_n, "offer": offer,
@@ -93,7 +138,7 @@ func _try_begin() -> void:
 
 func _finish() -> void:
 	phase = IDLE
-	Run.years_sys.open_visit_offer()  # od tej chwili pauza shackles
+	Run.years_sys.open_visit_offer(cells.size())  # od tej chwili pauza shackles
 
 
 ## Snapshot reels.visit.

@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Cewka Losu (M5 §12): 10 000 grup po 3 – ofiara 1 ginie 100%, ofiara 2 przezywa 100%, ofiara 3 ≈ p z preview ± 1 pp.
 
 const N := 10000

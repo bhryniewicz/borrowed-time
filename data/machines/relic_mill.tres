@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"relic_mill"
+name_key = "MACHINE_RELIC_MILL_NAME"
+desc_key = "MACHINE_RELIC_MILL_DESC"
+desc_args = {"p": ["@power", "pct"]}
+family = &"mech"
+tier = 3
+slot_size = 1
+cost_sand_s = 45.0
+cost_blood = 200
+cost_souls = 30
+work_time_s = 0.0
+role = &"buff"
+effect = &"buff_neighbors"
+damage = 0.0
+power = 0.4
+effect_s = 0.0
+targets = 1
+hp_mult = 1.0
+souls = 0
+crystal_slots = 2
+art_id = &"machine_relic_mill"
+icon_id = &"icon_machine_relic_mill"
+note = "Młyn relikwii · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

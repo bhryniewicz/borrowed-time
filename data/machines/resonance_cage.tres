@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"resonance_cage"
+name_key = "MACHINE_RESONANCE_CAGE_NAME"
+desc_key = "MACHINE_RESONANCE_CAGE_DESC"
+desc_args = {"t": ["@effect_s", "num"], "s": ["@work_time_s", "num"], "m": ["phase.traps.held_damage_mult", "mult"]}
+family = &"ecto"
+tier = 1
+slot_size = 1
+cost_sand_s = 15.0
+cost_blood = 0
+cost_souls = 0
+work_time_s = 8.0
+role = &"defend"
+effect = &"hold"
+damage = 0.0
+power = 0.0
+effect_s = 3.0
+targets = 1
+hp_mult = 1.2
+souls = 0
+crystal_slots = 1
+art_id = &"machine_resonance_cage"
+icon_id = &"icon_machine_resonance_cage"
+note = "Klatka rezonansu · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

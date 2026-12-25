@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"butcher"
+order = 2
+name_key = "CHAR_BUTCHER_NAME"
+motto_key = "CHAR_BUTCHER_MOTTO"
+style_key = "CHAR_BUTCHER_STYLE"
+locked_hint_key = "CHAR_BUTCHER_LOCKED_HINT"
+boon_key = "CHAR_BUTCHER_BOON"
+bane_key = "CHAR_BUTCHER_BANE"
+boon_args = {"pct": ["@boon.0.value", "inv_pct"]}
+bane_args = {"pct": ["@bane.0.value", "over_pct"]}
+start_machine = &"sand_cage"
+boon = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_verdict", "op": "mult", "value": "characters.butcher_verdict_cost"}])
+bane = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_penance", "op": "mult", "value": "characters.butcher_penance_cost"}])
+unlock = {"mode": "all", "goals": [{"kind": "shares", "text_key": "CHAR_UNLOCK_SHARES"}]}
+thumb_id = &"thumb_char_butcher"
+boon_icon = &"icon_boon_butcher"
+bane_icon = &"icon_bane_butcher"
+note = "H2, H3 · plus: Wyroki ×characters.butcher_verdict_cost, minus: Pokuta ×characters.butcher_penance_cost – ceny budowy sztuk Maszyn, nie schematy · odblokowanie: jedno życie poprzednią postacią (condemned; autor 21.12.2026) · styl: krwawy · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

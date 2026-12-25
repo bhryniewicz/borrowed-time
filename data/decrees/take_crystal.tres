@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecreeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/decree_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"take_crystal"
+kind = &"take_crystals"
+name_key = "DECREE_TAKE_CRYSTAL_NAME"
+desc_key = "DECREE_TAKE_CRYSTAL_DESC"
+icon = &"icon_decree_take_crystal"
+weight = 2.0
+crystals = 1
+crystals_min = 1
+note = "1 kryształ, najpierw z zapasu · ROBOCZE"

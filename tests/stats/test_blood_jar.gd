@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Sloj Krwi (M5 §12): 10 000 rzutow – przezycie / smierc / odbicie = liczby z preview (40 / 45 / 15) ± 1 pp (F9).
 
 const N := 10000

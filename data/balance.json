@@ -44,7 +44,9 @@
     "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%). Autor 19.12.2026: bez przerwy po cyklu (cooldown_s 1 s usunięte – active → idle od razu) i bez pulsu bezczynności (idle_pulse_after_s usunięte). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci) · M5: series_wait_s 12 – Seria startuje z niepełną grupą po tylu sekundach od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12, Klatka pełna 43% → 68–75% cykli · ROBOCZE)",
     "place_walk_s": 1.0,
     "dismantle_refund": 0.5,
-    "start_machine": "key_chest",
+    "start_machine": "horn_crusher",
+    "_note_families": "locked_families: rodziny pułapek zamknięte na starcie życia; otwiera je towar Sklepu (efekt family_unlock). Decyzja autora 25.12.2026",
+    "locked_families": ["seal"],
     "series_wait_s": 12,
     "_note_z25": "Z25 (D226, autor 14.11.2026): kolejna Maszyna tego samego tieru × same_tier_growth^n (n = stojące Maszyny tego tieru; piasek, waluta i Złom – Złom zaokr. do 1) · ROBOCZE: liczone stojące (rozbiórka obniża cenę następnej)",
     "same_tier_growth": 1.3
@@ -179,6 +181,7 @@
     "soul_wick_sand_s": 30,
     "soul_wick_limit": 6,
     "garnet_cost": 150,
+    "seal_kit_cost": 250,
     "offer_garnet": 2,
     "hour_vial_limit": 6
   },
@@ -231,7 +234,14 @@
     "opal_verdict_souls": 1,
     "_note_amethyst": "Ametyst (5. kryształ, decyzja autora 24.12.2026) – we wszystkich rodzinach: większy łup za dłuższą pracę; działanie i liczby ROBOCZE do projektu kryształów od nowa",
     "amethyst_loot_pct": 1.0,
-    "amethyst_cycle": 1.5
+    "amethyst_cycle": 1.5,
+    "_note_traps": "Pułapki (25.12.2026) · ROBOCZE. Kwarc: czas między uderzeniami × rate; Granat: +power obrażeń (bez obrażeń: siły efektu); Onyks: szansa na drugie uderzenie; Opal: +reach celów albo zasięgu; Ametyst: +power i dłuższy czas",
+    "trap_quartz_rate": 0.75,
+    "trap_garnet_power": 0.5,
+    "trap_onyx_double": 0.25,
+    "trap_opal_reach": 1,
+    "trap_amethyst_power": 1.0,
+    "trap_amethyst_rate": 1.5
   },
   "schematics": {
     "_note": "M5 · mechaniki/09. Decyzje autora 21.12.2026: zakup, Stół kreślarski, cele schematów i oferta demona usunięte z logiki; na start życia schematy wszystkich Maszyn tier I, tier II–III tylko z bonusu automatu (reels.bonus, nagroda schematic). goal_* – MARTWE (logika ich nie czyta): zostają, bo wskazują je data/schematics/*.tres (pole goal) i opis perka torn_corner (desc_args) – do sprzątnięcia przez Projektanta perków. Usunięte: offer_*, reroll_*, cost.<profil> (ceny odblokowania).",
@@ -354,6 +364,8 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "_note_reel_mode_swap": "Przemiana automatu zwykły/bitewny (25.12.2026): true = roleta i tabliczka, false = dawna",
+    "reel_mode_swap": true,
     "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie)",
     "victim_fall_s": 0.35,
     "victim_squash_y": 0.92,
@@ -420,18 +432,19 @@
     "frenzy_families": ["verdict", "trial"]
   },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. enabled false = dzisiejsza gra bez zmian; próba: --override=phase.enabled=true. floor_time_s 10–15 min (autor 24.12), break_s 15 (autor 24.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. auto_feed: bezczynna Maszyna sama bierze ofiarę z pierścienia. decision_pauses: zegar stoi na wyborze zejścia. boss.hit: hp zabierane jednym cyklem Maszyny · ROBOCZE pozostałe liczby",
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. enabled false = dzisiejsza gra bez zmian; próba: --override=phase.enabled=true. floor_time_s 10–15 min (autor 24.12), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "enabled": false,
     "depths": 3,
     "floor_time_s": {
       "min": 600,
       "max": 900
     },
-    "prep_start_s": 60,
-    "break_s": 15,
+    "break_seconds_min": 15,
+    "break_seconds_max": 30,
+    "_note_reel": "Autor 25.12.2026: battle_reel_every_wave true = automat bitewny w każdej fali (zwykła, mini-boss, boss), w przygotowaniach i przerwie zwykły; false = tylko w fazach battle_phases (horda). Nie zmienia blokad zakupów: battle_locks dalej idą za battle_phases",
+    "battle_reel_every_wave": true,
     "spawn_batch": 2,
     "spawn_every_s": 4,
-    "auto_feed": true,
     "battle_phases": [
       "horde"
     ],
@@ -443,9 +456,8 @@
     "descend_offers_max": 2,
     "decision_pauses": true,
     "boss": {
-      "mini_hp": 5,
-      "main_hp": 12,
-      "hit": 1,
+      "mini_hp": 900,
+      "main_hp": 4500,
       "_note": "FALA 2 · ROBOCZE. Mini-boss: walka na zegarze piętra, zabity dolewa mini_kill_time_s (źródło boss_kill w time_sources). Boss główny: zegar = min(limit_max_s, limit_s.main + 1 s za każde surplus_s_per_time_s s, które zostały na zegarze piętra) (autor: każde 10–15 s = 1 s, najwyżej 2:15–2:30); limit_s.main 0 = walka na zegarze piętra. surplus_blood_per_s: Krew za czas ponad limit, wyłączone (0), najwyżej surplus_blood_max. Boss zabierający czas: time_drain_s w data/floors.json",
       "mini_kill_time_s": 10,
       "limit_s": {
@@ -464,6 +476,19 @@
       "mini": {"blood": 50, "scrap": 1},
       "main": {"blood": 150, "scrap": 5}
     },
+    "creature": {
+      "_note": "Stwory pętli piętra (25.12.2026, TrapSystem) · ROBOCZE. Życie bazowe: pole hp w data/victims/*.tres, razy depth_hp_mult[piętro − 1] (nie dotyczy bossów; tyle samo rosną obrażenia zaklęć). walk_s: ile stwór idzie od pierścienia do pułapki, zanim zacznie ją bić (trafić go można od razu)",
+      "depth_hp_mult": [1.0, 1.6, 2.4],
+      "walk_s": 1.5
+    },
+    "traps": {
+      "_note": "Pułapki (25.12.2026, TrapSystem; liczby pułapek w data/machines/*.tres) · ROBOCZE. fraction_cap: najwyższa osłona, spowolnienie i próg dobicia po kryształach. held_damage_mult: obrażenia w stwora trzymanego w Klatce. boss_hold_mult: jaką część czasu Klatka trzyma bossa. stack_cap: największa premia Archiwum Grzechów na piętrze. reach_power_pct: +siła za punkt zasięgu z kryształu, gdy efekt i tak obejmuje całą salę",
+      "fraction_cap": 0.8,
+      "held_damage_mult": 1.5,
+      "boss_hold_mult": 0.5,
+      "stack_cap": 0.5,
+      "reach_power_pct": 0.25
+    },
     "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna za ceil(brakujące życie × scrap_per_hp) Złomu, tylko w fazach phases. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
     "machine_hp": {"base": 100, "per_tier": 50},
     "repair": {"scrap_per_hp": 0.04, "phases": ["prep_start", "break", "horde_ready"]},
@@ -471,13 +496,12 @@
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
       "choices": 3,
       "max_perks": 10,
-      "pool": [ "careful_hands", "chalk_outline", "mercy_ledger",
-        "prayer_bones", "richer_damned", "ripe_sinners", "quartz_seed"
-      ]
+      "_note_pool": "Wycięte 25.12.2026, bo pułapki nie wydają wyroków ani nie płacą za ofiary: mercy_ledger, prayer_bones, richer_damned",
+      "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed" ]
     }
   },
   "battle_reels": {
-    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i traci próg; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n progów albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). boss_hits: ciosy phase.boss.hit w bossa (dobija zawsze Maszyna)",
+    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i traci próg; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n progów albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). enemies_damage_all: value punktów życia każdemu stworowi na sali (razy phase.creature.depth_hp_mult); boss zostaje z 1 punktem – dobija go pułapka",
     "enabled": true,
     "mode": "collect",
     "meters_persist": "floor",
@@ -502,12 +526,13 @@
       {"id": "blast", "weight": 0, "spell": "blast"}
     ],
     "spells": {
-      "bolt": {"charge_need": 5, "effect": {"type": "machines_finish_cycle", "boss_hits": 1}},
+      "bolt": {"charge_need": 5, "effect": {"type": "enemies_damage_all", "value": 60}},
       "mark": {"charge_need": 6, "effect": {"type": "mark_timed", "value": 2.0, "duration_s": 10}},
       "frenzy": {"charge_need": 6, "effect": {"type": "machines_boost_timed", "boost": "spell_frenzy", "value": 2.0, "duration_s": 10}},
-      "blood_rain": {"charge_need": 7, "effect": {"type": "timed_stat_mod", "stat": "blood_mult", "op": "mult", "value": 2.0, "duration_s": 15}},
+      "blood_rain": {"charge_need": 7, "effect": {"type": "timed_stat_mod", "stat": "blood_mult", "op": "mult", "value": 2.0, "duration_s": 15},
+        "effect_convert": {"type": "reel_convert", "symbol": "blood", "spins": 3, "cells": 3, "keep": ["survivor"]}},
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
-      "blast": {"charge_need": 8, "effect": {"type": "machines_finish_cycle", "boss_hits": 3}},
+      "blast": {"charge_need": 8, "effect": {"type": "enemies_damage_all", "value": 160}},
       "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}}
     }
   },
@@ -556,6 +581,8 @@
     "rows": 3,
     "cost_sand": 5,
     "skip_anim": 0,
+    "_note_rain": "Deszcz monet (autor 25.12.2026; ReelCoinRain) · ROBOCZE liczby. rain_mode: convert = battle_reels.spells.blood_rain.effect_convert – przez spins zwykłych kręceń najwyżej cells losowych pól zamienia się w symbol przed liczeniem linii (keep: symbole nietykane; Pieczęć i kontroler nigdy); legacy = dawne effect (Krew z Maszyn × value przez duration_s)",
+    "rain_mode": "convert",
     "symbols": [
       {
         "id": "blood",
@@ -616,7 +643,7 @@
       },
       {
         "id": "controller",
-        "weight": 0.01,
+        "weight": 0.03,
         "visit": true,
         "grade": 1,
         "note": "Wizyta kontrolera (decyzja autora 23.12.2026): jeden na całej siatce = wybór rozporządzenia (ControllerVisit); nie płaci, wild go nie zastępuje w wygranej. Szansa na spin = 1 − (1 − waga/suma wag)^9 · waga ROBOCZE"
@@ -697,8 +724,14 @@
       ]
     },
     "visit": {
-      "_note": "Wizyta kontrolera (ControllerVisit): delay_s – ile mija między controller_visit a otwarciem wyboru rozporządzenia, gdy UI nie gra własnej animacji; piasek w tym czasie leci (decyzja autora 23.12.2026) · ROBOCZE",
-      "delay_s": 3.0
+      "_note": "Wizyta kontrolera (ControllerVisit): delay_s – ile mija między controller_visit a otwarciem wyboru rozporządzenia, gdy UI nie gra własnej animacji; piasek w tym czasie leci (decyzja autora 23.12.2026) · ROBOCZE. Decyzja autora 25.12.2026: choices = liczba druków dla 1, 2, 3+ kontrolerów na siatce. extra_chance: gdy jeden wypadł, każda kolumna bez kontrolera dostaje go z tą szansą (przy tak niskiej wadze dwóch naraz inaczej prawie nie ma; 0 = wyłączone). debuff_chance: szansa, że pozycja oferty to dawne Kajdany (data/shackles) zamiast kary z data/decrees; w pętli piętra dawnych nie ma. Bezpieczniki pętli piętra: min_spins_between kręceń między wizytami, max_per_floor na piętro, na piętrze 1 najwcześniej w kręceniu nr first_floor_min_spins, w walce wcale",
+      "delay_s": 3.0,
+      "choices": [3, 2, 1],
+      "extra_chance": 0.25,
+      "debuff_chance": 0.35,
+      "min_spins_between": 15,
+      "max_per_floor": 1,
+      "first_floor_min_spins": 8
     },
     "hot_streak": {
       "_note": "Gorąca seria automatu (decyzja autora 23.12.2026: tylko Hazardzista – cecha CharacterDef.traits, flaga reels_hot_streak) · ReelHotStreak. wins_to_start wygranych pociągnięć pod rząd (pusty zeruje) włącza serię; kolejne wygrane płacą × mult (mult_start, potem +mult_step za każdą, do mult_max); pierwsze puste kończy. res = waluty z premią (bez piasku – D151: postać nie daje czasu). wins_to_start 0 = wyłączone. Szacunek: 28% pociągnięć wygrywa, seria raz na ok. 18 pociągnięć, ok. +11% Krwi i Dusz z linii automatu · ROBOCZE",

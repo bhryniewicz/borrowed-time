@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Szansa pokazywana graczowi = szansa w kodzie (F9, M2 §12): 10 000 Prob przez ResolveSystem dla p ∈ {5, 30, 50,
 # 70, 95} -> czestosc przezycia w ±1 pp od p z trial_resolved.p_survive (ta sama liczba co w preview akcji).
 

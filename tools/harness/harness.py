@@ -3,7 +3,7 @@
 Użycie: python3 tools/harness/harness.py [all|dane|grafika|gd|testy|sym|selftest] [-q]
   all      – wszystko (domyślnie)
   dane     – data/**/*.json, stats/effects_catalog/balance/assets, locale/strings.csv, .tres + DB.validate()
-  grafika  – tokeny palety (assets/palette/tokens.json, 23), assets/palette/palette.json, scripts/autoload/pal.gd, piksele PNG/WebP
+  grafika  – tokeny palety (assets/palette/tokens.json, 25), assets/palette/palette.json, scripts/autoload/pal.gd, piksele PNG/WebP
              UI pixel art; ilustracje v3 (harness_config.json „v3”: assets/sprites/v3/**, assets/anim/**,
              filter linear / source "v3:" w data/assets.json) – tylko czy się otwierają;
              opcjonalnie tools/art/anim_v3.py check, gdy istnieje

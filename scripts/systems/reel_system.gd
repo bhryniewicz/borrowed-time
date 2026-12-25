@@ -8,7 +8,7 @@
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
 # Goraca seria (Hazardzista; ReelHotStreak w polu hot): premia do wyplaty zwyklego spinu – reels_spun.hot_streak.
-# Symbol "visit" (kontroler; ControllerVisit, Run.years_sys.visit): 1 na siatce = wizyta i wybor rozporzadzenia.
+# Symbol "visit" (kontroler; ControllerVisit, Run.years_sys.visit): na siatce = wizyta i wybor rozporzadzenia.
 # Logika natychmiastowa (animacja, blokada wajchy i dzwieki – UI). Nie tickuje (poza Run.systems).
 # Wszystkie liczby: DB.balance reels.* (ROBOCZE). Zdarzenie reels_spun.
 # Maszyna bonusowa (reels.bonus, zyczenie autora 16.12.2026): zwykly spin z trafiona linia 3×
@@ -114,6 +114,8 @@ var last_shout: Dictionary = _no_shout()
 var class_power: ReelClassPower = ReelClassPower.new()
 ## Goraca seria (tylko postac z cecha reels_hot_streak; snapshot reels.hot_streak).
 var hot: ReelHotStreak = ReelHotStreak.new()
+## Deszcz monet (efekt reel_convert; snapshot reels.rain).
+var rain: ReelCoinRain = ReelCoinRain.new()
 
 
 static func enabled() -> bool:
@@ -142,9 +144,14 @@ static func cost_sand_s() -> float:
 static func symbol_ids() -> Array[String]:
 	var out: Array[String] = []
 	for s: Variant in _arr("reels.symbols"):
-		if s is Dictionary:
+		if s is Dictionary and _in_bag(s):
 			out.append(str((s as Dictionary).get("id", "")))
 	return out
+
+
+## Kontroler wchodzi do worka tylko, gdy bezpieczniki pozwalaja na wizyte (ControllerVisit.allowed).
+static func _in_bag(s: Dictionary) -> bool:
+	return not bool(s.get("visit", false)) or Run.years_sys == null or Run.years_sys.visit.allowed()
 
 
 ## Symbole tasmy dla UI (snapshot reels.symbols): bez kontrolera – UI wypelnia nimi krecace sie bebny i siatke startowa
@@ -157,7 +164,7 @@ static func _tape_ids() -> Array[String]:
 static func symbol_weights() -> Array:
 	var out: Array = []
 	for s: Variant in _arr("reels.symbols"):
-		if s is Dictionary:
+		if s is Dictionary and _in_bag(s):
 			var d: Dictionary = s
 			out.append(float(d.get("weight", 0.0)))
 	return out
@@ -311,6 +318,8 @@ func spin_normal() -> Dictionary:
 	for _i in cols() * rows():
 		var v: Variant = Rng.pick_weighted(STREAM, ids, weights)
 		g.append(str(v) if v != null else "")
+	ControllerVisit.bring_more(g, cols())
+	var rained := rain.convert(g)
 	_set_result(g)
 	var cp := _armed_effect(fx, cost_s)
 	spins += 1
@@ -337,6 +346,8 @@ func spin_normal() -> Dictionary:
 		payload["class_power"] = cp
 	if not hs.is_empty():
 		payload["hot_streak"] = hs.duplicate(true)
+	if not rained.is_empty():
+		payload["rain"] = rained.duplicate(true)
 	EventBus.emit(&"reels_spun", payload)
 	_announce_bonus(payload)
 	_pay(last_total)
@@ -347,6 +358,7 @@ func spin_normal() -> Dictionary:
 		class_power.resolved(fx, cp)
 	class_power.on_spin(last_wins, fx)
 	hot.announce(hs)
+	rain.announce(rained, spins)
 	Run.years_sys.visit.request(payload["visit_cells"], spins)
 	return payload.duplicate(true)
 
@@ -417,6 +429,7 @@ func _respin(reel: int) -> Dictionary:
 	for r in rows():
 		var v: Variant = Rng.pick_weighted(STREAM, ids, weights)
 		g[r * c + col] = str(v) if v != null else ""
+	rain.drop_col(col, c)
 	_set_result(g)
 	var paid := _zero_total()
 	for k: Variant in paid:
@@ -505,7 +518,7 @@ func to_json() -> Dictionary:
 		"survivor_pending": survivor_pending,
 		"streak": streak, "class_power": class_power.to_json(),
 		"hot_streak": hot.to_json(streak), "visit": Run.years_sys.visit.to_json(),
-		"skip_anim": skip_anim(),
+		"skip_anim": skip_anim(), "rain": rain.to_json(),
 	}.merged(last_shout)
 
 
@@ -764,7 +777,7 @@ static func schematic_candidates() -> Array[StringName]:
 		return out
 	for d in SchematicSystem.all_defs():
 		if d.legendary or Run.schematics.is_bought(d.id) or not Run.schematics.prereq_ok(d) \
-				or d.goal_kind() == &"not_in_mvp" \
+				or d.goal_kind() == &"not_in_mvp" or Run.is_family_locked(d.family) \
 				or not ShareTrackSystem.is_unlocked(ShareTrackSystem.KIND_MACHINE, d.machine_id):
 			continue
 		out.append(d.id)

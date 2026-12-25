@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Reguly szczegolne M5 (§12): Sloj Krwi (3 wyniki, odbicie −0:15 z progiem), Cewka Losu (role), Klatka Wstydu (piasek
 # −20% przez 10 s, odswiezanie), Komora Oddechu (Ocalony),
 # slot krysztalu tylko tier II+, Kwarc w Zelaznej Pannie. Liczby z danych.

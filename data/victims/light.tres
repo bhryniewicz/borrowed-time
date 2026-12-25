@@ -9,5 +9,6 @@ name_key = "WEIGHT_LIGHT"
 weight_share = 0.2
 blood = 5
 souls = 15
+hp = 60.0
 only = &""
 art_id = &"victim_light"

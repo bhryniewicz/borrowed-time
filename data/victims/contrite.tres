@@ -9,5 +9,6 @@ name_key = "WEIGHT_CONTRITE"
 weight_share = 0.1
 blood = 0
 souls = 20
+hp = 50.0
 only = &"souls"
 art_id = &"victim_contrite"

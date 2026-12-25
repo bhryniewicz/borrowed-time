@@ -28,7 +28,8 @@ var allow_distill: bool = false
 var cache_reads: bool = true
 ## Oferta „postaw premie” na raporcie: false = bot zawsze odmawia, true = zawsze stawia (runner: --gamble).
 var gamble: bool = false
-## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac; wait_phases = nie skracaj przygotowania i przerw.
+## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac; wait_phases = nie skracaj przerw
+## (przygotowania bez limitu bot konczy zawsze, inaczej bieg stanalby do konca zegara).
 var descend_chance: float = 0.5  # ROBOCZE
 var wait_phases: bool = false
 ## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
@@ -153,7 +154,7 @@ func phase_step() -> void:
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])
 	var start := legal_of(PhaseSystem.ACTION_START_HORDE)
-	if start.is_empty() and not wait_phases:
+	if start.is_empty() and (not wait_phases or bool(state()["phase"]["untimed"])):
 		start = legal_of(PhaseSystem.ACTION_START_WAVE)
 	if not start.is_empty():
 		decide(start[0])

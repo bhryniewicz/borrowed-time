@@ -153,6 +153,8 @@ func _fill(s: ReelScroll, it: Dictionary) -> void:
 	if int(it.get("level", 0)) > 0 and PerkStrip.max_level(it) > 1:  # poziom perka: „LEVEL 2/3”
 		texts.append([tr("UI_PERK_STRIP_LEVEL_FMT").format({"n": int(it["level"]),
 			"max": PerkStrip.max_level(it)}), Pal.SCAB])
+	if PerkStrip.is_blocked(it):  # kara kontrolera: powód blokady
+		texts.append([str(it.get("blocked_text", "")), Pal.SCAB])
 	texts.append([str(it.get("desc", "")), Pal.SCAB_DEEP])
 	if str(it.get("price", "")) != "":
 		texts.append([str(it["price"]), Pal.SCAB])

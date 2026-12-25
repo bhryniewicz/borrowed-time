@@ -186,6 +186,9 @@ func _item_block(id: StringName) -> StringName:
 	var lim := limit_of(id)
 	if (lim > 0 and int(uses.get(id, 0)) >= lim) or price(id) < 0:
 		return WHY_LIMIT
+	var family := StringName(str((it.get("effect", {}) as Dictionary).get("family", "")))
+	if type == &"family_unlock" and not Run.is_family_locked(family):
+		return WHY_LIMIT
 	if type == &"add_floor_slot" and (Run.floor_sys == null or Run.slots_total >= Run.floor_sys.max_slots()):
 		return WHY_FLOOR_FULL
 	return &""

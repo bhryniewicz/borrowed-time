@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # TextFmt (Q-095, M5): liczby w opisach z danych – formaty, zrodla (sciezka, @pole, iloczyn), --override, walidacja.
 
 

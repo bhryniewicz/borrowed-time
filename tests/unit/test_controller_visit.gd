@@ -65,7 +65,7 @@ func test_visit_then_delay_then_offer_then_pick() -> void:
 	var o := rec.of("shackle_offer")[0]
 	assert_eq(o["source"], "controller")
 	assert_eq(int(o["stage"]), 0)
-	assert_eq((o["cards"] as Array).size(), int(ys.circle["shackle_choices"]))
+	assert_eq((o["cards"] as Array).size(), ControllerVisit.choices_for(9), "liczba drukow z liczby kontrolerow")
 	assert_true(Hourglass.is_paused_by(&"shackles"))
 	sand -= _delay_ticks()
 	assert_eq(Run.sand_ticks, sand, "piasek lecial do otwarcia wyboru")

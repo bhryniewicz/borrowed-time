@@ -6,7 +6,7 @@
 class_name SchematicDef
 extends Resource
 
-const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
 ## Rodzaje celu (D5b): none (tier I), family_victims (tier II: ofiary w rodzinie), family_victims_plus_loot
 ## (tier III: ofiary + Ocalony z Maszyny rodziny), not_in_mvp (legendarne – zawsze zamkniete).
 const GOAL_KINDS: Array[StringName] = [&"none", &"family_victims", &"family_victims_plus_loot", &"not_in_mvp"]
@@ -16,7 +16,7 @@ const TIER_LEGENDARY := 4
 @export var id: StringName = &""
 ## Maszyna odblokowywana schematem (pusta tylko dla legendarnej zaslepki).
 @export var machine_id: StringName = &""
-@export var family: StringName = &"verdict"
+@export var family: StringName = &"mech"
 @export_range(1, 4) var tier: int = 1
 ## Poprzednicy (id schematow). requires_any = 0 → wszyscy kupieni; > 0 → co najmniej tylu (tier III: 1 z 2 tier II).
 @export var requires: Array[StringName] = []

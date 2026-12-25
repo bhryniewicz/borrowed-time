@@ -33466,6 +33466,4394 @@
       "filter": "linear",
       "dy": 10,
       "note": "wnęka zaklęcia zapalona; środek grafiki = środek wnęki w poziomie, `dy` – góra względem ołtarza"
+    },
+    {
+      "id": "machine_horn_crusher",
+      "file": "assets/sprites/v3/roj/trap_horn_crusher.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_horn_crusher.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_horn_crusher",
+      "note": "pułapka, rodzina mech"
+    },
+    {
+      "id": "machine_horn_crusher_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_horn_crusher_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_horn_crusher",
+      "file": "assets/sprites/v3/roj/trap_horn_crusher.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_horn_crusher",
+      "note": "pułapka, rodzina mech; duży kadr"
+    },
+    {
+      "id": "icon_machine_horn_crusher",
+      "file": "assets/sprites/v3/roj/icons_traps_horn_crusher.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina mech; miniatura"
+    },
+    {
+      "id": "machine_salt_pump",
+      "file": "assets/sprites/v3/roj/trap_salt_pump.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_salt_pump.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 4,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_salt_pump",
+      "note": "pułapka, rodzina mech",
+      "muzzle": [
+        54,
+        188
+      ]
+    },
+    {
+      "id": "machine_salt_pump_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_salt_pump_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_salt_pump",
+      "file": "assets/sprites/v3/roj/trap_salt_pump.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_salt_pump",
+      "note": "pułapka, rodzina mech; duży kadr"
+    },
+    {
+      "id": "icon_machine_salt_pump",
+      "file": "assets/sprites/v3/roj/icons_traps_salt_pump.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina mech; miniatura"
+    },
+    {
+      "id": "machine_exorcism_bell",
+      "file": "assets/sprites/v3/roj/trap_exorcism_bell.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_exorcism_bell.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 2,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_exorcism_bell",
+      "note": "pułapka, rodzina mech",
+      "muzzle": [
+        120,
+        214
+      ]
+    },
+    {
+      "id": "machine_exorcism_bell_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_exorcism_bell_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_exorcism_bell",
+      "file": "assets/sprites/v3/roj/trap_exorcism_bell.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_exorcism_bell",
+      "note": "pułapka, rodzina mech; duży kadr"
+    },
+    {
+      "id": "icon_machine_exorcism_bell",
+      "file": "assets/sprites/v3/roj/icons_traps_exorcism_bell.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina mech; miniatura"
+    },
+    {
+      "id": "machine_relic_mill",
+      "file": "assets/sprites/v3/roj/trap_relic_mill.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_relic_mill.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_relic_mill",
+      "note": "pułapka, rodzina mech"
+    },
+    {
+      "id": "machine_relic_mill_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_relic_mill_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_relic_mill",
+      "file": "assets/sprites/v3/roj/trap_relic_mill.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_relic_mill",
+      "note": "pułapka, rodzina mech; duży kadr"
+    },
+    {
+      "id": "icon_machine_relic_mill",
+      "file": "assets/sprites/v3/roj/icons_traps_relic_mill.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina mech; miniatura"
+    },
+    {
+      "id": "machine_fear_condenser",
+      "file": "assets/sprites/v3/roj/trap_fear_condenser.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_fear_condenser.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_fear_condenser",
+      "note": "pułapka, rodzina tesla",
+      "muzzle": [
+        120,
+        120
+      ]
+    },
+    {
+      "id": "machine_fear_condenser_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_fear_condenser_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_fear_condenser",
+      "file": "assets/sprites/v3/roj/trap_fear_condenser.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_fear_condenser",
+      "note": "pułapka, rodzina tesla; duży kadr"
+    },
+    {
+      "id": "icon_machine_fear_condenser",
+      "file": "assets/sprites/v3/roj/icons_traps_fear_condenser.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina tesla; miniatura"
+    },
+    {
+      "id": "machine_sacred_light",
+      "file": "assets/sprites/v3/roj/trap_sacred_light.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_sacred_light.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sacred_light",
+      "note": "pułapka, rodzina tesla",
+      "muzzle": [
+        156,
+        58
+      ],
+      "turns": true
+    },
+    {
+      "id": "machine_sacred_light_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_sacred_light_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_sacred_light",
+      "file": "assets/sprites/v3/roj/trap_sacred_light.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sacred_light",
+      "note": "pułapka, rodzina tesla; duży kadr"
+    },
+    {
+      "id": "icon_machine_sacred_light",
+      "file": "assets/sprites/v3/roj/icons_traps_sacred_light.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina tesla; miniatura"
+    },
+    {
+      "id": "machine_sigil_projector",
+      "file": "assets/sprites/v3/roj/trap_sigil_projector.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 4,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sigil_projector",
+      "note": "pułapka, rodzina tesla"
+    },
+    {
+      "id": "machine_sigil_projector_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_sigil_projector_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_sigil_projector",
+      "file": "assets/sprites/v3/roj/trap_sigil_projector.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sigil_projector",
+      "note": "pułapka, rodzina tesla; duży kadr"
+    },
+    {
+      "id": "icon_machine_sigil_projector",
+      "file": "assets/sprites/v3/roj/icons_traps_sigil_projector.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina tesla; miniatura"
+    },
+    {
+      "id": "machine_penance_clock",
+      "file": "assets/sprites/v3/roj_gra/trap_penance_clock.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_penance_clock.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 6,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_penance_clock",
+      "note": "pułapka, rodzina tesla"
+    },
+    {
+      "id": "machine_penance_clock_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_penance_clock_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_penance_clock",
+      "file": "assets/sprites/v3/roj_gra/trap_penance_clock.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_penance_clock",
+      "note": "pułapka, rodzina tesla; duży kadr"
+    },
+    {
+      "id": "icon_machine_penance_clock",
+      "file": "assets/sprites/v3/roj/icons_traps_penance_clock.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina tesla; miniatura"
+    },
+    {
+      "id": "machine_resonance_cage",
+      "file": "assets/sprites/v3/roj/trap_resonance_cage.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_resonance_cage.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 4,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_resonance_cage",
+      "note": "pułapka, rodzina ecto"
+    },
+    {
+      "id": "machine_resonance_cage_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_resonance_cage_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_resonance_cage",
+      "file": "assets/sprites/v3/roj/trap_resonance_cage.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_resonance_cage",
+      "note": "pułapka, rodzina ecto; duży kadr"
+    },
+    {
+      "id": "icon_machine_resonance_cage",
+      "file": "assets/sprites/v3/roj/icons_traps_resonance_cage.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina ecto; miniatura"
+    },
+    {
+      "id": "machine_mist_compressor",
+      "file": "assets/sprites/v3/roj/trap_mist_compressor.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_mist_compressor.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_mist_compressor",
+      "note": "pułapka, rodzina ecto"
+    },
+    {
+      "id": "machine_mist_compressor_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_mist_compressor_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_mist_compressor",
+      "file": "assets/sprites/v3/roj/trap_mist_compressor.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_mist_compressor",
+      "note": "pułapka, rodzina ecto; duży kadr"
+    },
+    {
+      "id": "icon_machine_mist_compressor",
+      "file": "assets/sprites/v3/roj/icons_traps_mist_compressor.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina ecto; miniatura"
+    },
+    {
+      "id": "machine_soul_separator",
+      "file": "assets/sprites/v3/roj/trap_soul_separator.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_soul_separator.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 4,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_soul_separator",
+      "note": "pułapka, rodzina ecto"
+    },
+    {
+      "id": "machine_soul_separator_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_soul_separator_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_soul_separator",
+      "file": "assets/sprites/v3/roj/trap_soul_separator.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_soul_separator",
+      "note": "pułapka, rodzina ecto; duży kadr"
+    },
+    {
+      "id": "icon_machine_soul_separator",
+      "file": "assets/sprites/v3/roj/icons_traps_soul_separator.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina ecto; miniatura"
+    },
+    {
+      "id": "machine_ecto_still",
+      "file": "assets/sprites/v3/roj/trap_ecto_still.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_ecto_still.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 6,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_ecto_still",
+      "note": "pułapka, rodzina ecto"
+    },
+    {
+      "id": "machine_ecto_still_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_ecto_still_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_ecto_still",
+      "file": "assets/sprites/v3/roj/trap_ecto_still.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_ecto_still",
+      "note": "pułapka, rodzina ecto; duży kadr"
+    },
+    {
+      "id": "icon_machine_ecto_still",
+      "file": "assets/sprites/v3/roj/icons_traps_ecto_still.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina ecto; miniatura"
+    },
+    {
+      "id": "machine_seal_generator",
+      "file": "assets/sprites/v3/roj/trap_seal_generator.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_seal_generator.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_seal_generator",
+      "note": "pułapka, rodzina seal"
+    },
+    {
+      "id": "machine_seal_generator_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_seal_generator_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_seal_generator",
+      "file": "assets/sprites/v3/roj/trap_seal_generator.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_seal_generator",
+      "note": "pułapka, rodzina seal; duży kadr"
+    },
+    {
+      "id": "icon_machine_seal_generator",
+      "file": "assets/sprites/v3/roj/icons_traps_seal_generator.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina seal; miniatura"
+    },
+    {
+      "id": "machine_cleansing_furnace",
+      "file": "assets/sprites/v3/roj/trap_cleansing_furnace.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_cleansing_furnace.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 3,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_cleansing_furnace",
+      "note": "pułapka, rodzina seal"
+    },
+    {
+      "id": "machine_cleansing_furnace_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_cleansing_furnace_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_cleansing_furnace",
+      "file": "assets/sprites/v3/roj/trap_cleansing_furnace.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_cleansing_furnace",
+      "note": "pułapka, rodzina seal; duży kadr"
+    },
+    {
+      "id": "icon_machine_cleansing_furnace",
+      "file": "assets/sprites/v3/roj/icons_traps_cleansing_furnace.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina seal; miniatura"
+    },
+    {
+      "id": "mbuild_glyph_mech",
+      "file": "assets/ui/machines/build/glyph_mech.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
+      "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): koło zębate i młot.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_glyph_tesla",
+      "file": "assets/ui/machines/build/glyph_tesla.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
+      "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): cewka i błyskawica.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_glyph_ecto",
+      "file": "assets/ui/machines/build/glyph_ecto.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
+      "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): duch w latarni.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_glyph_seal",
+      "file": "assets/ui/machines/build/glyph_seal.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
+      "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): matryca z sigilem.",
+      "filter": "nearest"
+    },
+    {
+      "id": "mbuild_glyph_seal_locked",
+      "file": "assets/ui/machines/build/glyph_seal_locked.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
+      "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): matryca zgaszona, kłódka (rodzina przed zakupem w Sklepie).",
+      "filter": "nearest"
+    },
+    {
+      "id": "machine_horn_crusher_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-horn_crusher.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_horn_crusher_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-horn_crusher-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_horn_crusher_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-horn_crusher-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_horn_crusher_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_horn_crusher.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_horn_crusher",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_horn_crusher.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_horn_crusher",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_horn_crusher.png",
+      "size": [
+        128,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_horn_crusher_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_horn_crusher_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_horn_crusher.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_horn_crusher",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_horn_crusher_work",
+      "file": "assets/sprites/v3/roj/anim_trap_horn_crusher_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_horn_crusher.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_horn_crusher",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_salt_pump_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-salt_pump.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_salt_pump_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-salt_pump-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_salt_pump_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-salt_pump-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_salt_pump_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_salt_pump.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_salt_pump",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_salt_pump.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_salt_pump",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_salt_pump.png",
+      "size": [
+        132,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_salt_pump_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_salt_pump_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_salt_pump.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_salt_pump",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_salt_pump_work",
+      "file": "assets/sprites/v3/roj/anim_trap_salt_pump_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_salt_pump.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_salt_pump",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_exorcism_bell_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-exorcism_bell.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_exorcism_bell_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-exorcism_bell-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_exorcism_bell_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-exorcism_bell-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_exorcism_bell_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_exorcism_bell.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_exorcism_bell",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_exorcism_bell.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_exorcism_bell",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_exorcism_bell.png",
+      "size": [
+        122,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_exorcism_bell_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_exorcism_bell_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_exorcism_bell.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_exorcism_bell",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_exorcism_bell_work",
+      "file": "assets/sprites/v3/roj/anim_trap_exorcism_bell_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 2,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_exorcism_bell.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_exorcism_bell",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_relic_mill_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-relic_mill.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_relic_mill_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-relic_mill-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_relic_mill_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-relic_mill-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_relic_mill_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_relic_mill.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_relic_mill",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_relic_mill.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_relic_mill",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_relic_mill.png",
+      "size": [
+        118,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_relic_mill_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_relic_mill_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_relic_mill.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_relic_mill",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_relic_mill_work",
+      "file": "assets/sprites/v3/roj/anim_trap_relic_mill_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_relic_mill.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_relic_mill",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_fear_condenser_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-fear_condenser.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_fear_condenser_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-fear_condenser-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_fear_condenser_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-fear_condenser-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_fear_condenser_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_fear_condenser.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_fear_condenser",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_fear_condenser.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_fear_condenser",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_fear_condenser.png",
+      "size": [
+        122,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_fear_condenser_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_fear_condenser_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_fear_condenser.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_fear_condenser",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_fear_condenser_work",
+      "file": "assets/sprites/v3/roj/anim_trap_fear_condenser_work_volt.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_fear_condenser.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_fear_condenser",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_sacred_light_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-sacred_light.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_sacred_light_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-sacred_light-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_sacred_light_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-sacred_light-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_sacred_light_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_sacred_light.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_sacred_light",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_sacred_light.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_sacred_light",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_sacred_light.png",
+      "size": [
+        96,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_sacred_light_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_sacred_light_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sacred_light.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sacred_light",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_sacred_light_work",
+      "file": "assets/sprites/v3/roj/anim_trap_sacred_light_work_volt.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sacred_light.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sacred_light",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_sigil_projector_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-sigil_projector.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_sigil_projector_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-sigil_projector-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_sigil_projector_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-sigil_projector-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_sigil_projector_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_sigil_projector.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_sigil_projector",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_sigil_projector.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_sigil_projector",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_sigil_projector.png",
+      "size": [
+        132,
+        132
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_sigil_projector_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_sigil_projector_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sigil_projector",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_sigil_projector_work",
+      "file": "assets/sprites/v3/roj/anim_trap_sigil_projector_work_volt.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sigil_projector",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_penance_clock_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-penance_clock.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_penance_clock_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-penance_clock-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_penance_clock_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-penance_clock-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_penance_clock_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_penance_clock.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_penance_clock",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_penance_clock.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_penance_clock",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_penance_clock.png",
+      "size": [
+        105,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_penance_clock_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_penance_clock_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_penance_clock.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_penance_clock",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_penance_clock_work",
+      "file": "assets/sprites/v3/roj/anim_trap_penance_clock_work_volt.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_penance_clock.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_penance_clock",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_resonance_cage_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-resonance_cage.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_resonance_cage_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-resonance_cage-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_resonance_cage_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-resonance_cage-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_resonance_cage_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_resonance_cage.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_resonance_cage",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_resonance_cage.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_resonance_cage",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_resonance_cage.png",
+      "size": [
+        120,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_resonance_cage_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_resonance_cage_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_resonance_cage.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_resonance_cage",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_resonance_cage_work",
+      "file": "assets/sprites/v3/roj/anim_trap_resonance_cage_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_resonance_cage.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_resonance_cage",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_mist_compressor_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-mist_compressor.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_mist_compressor_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-mist_compressor-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_mist_compressor_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-mist_compressor-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_mist_compressor_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_mist_compressor.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_mist_compressor",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_mist_compressor.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_mist_compressor",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_mist_compressor.png",
+      "size": [
+        116,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_mist_compressor_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_mist_compressor_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_mist_compressor.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_mist_compressor",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_mist_compressor_work",
+      "file": "assets/sprites/v3/roj/anim_trap_mist_compressor_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_mist_compressor.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_mist_compressor",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_soul_separator_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-soul_separator.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_soul_separator_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-soul_separator-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_soul_separator_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-soul_separator-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_soul_separator_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_soul_separator.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_soul_separator",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_soul_separator.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_soul_separator",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_soul_separator.png",
+      "size": [
+        130,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_soul_separator_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_soul_separator_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_soul_separator.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_soul_separator",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_soul_separator_work",
+      "file": "assets/sprites/v3/roj/anim_trap_soul_separator_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_soul_separator.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_soul_separator",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_ecto_still_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-ecto_still.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_ecto_still_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-ecto_still-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_ecto_still_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-ecto_still-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_ecto_still_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_ecto_still.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_ecto_still",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_ecto_still.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_ecto_still",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_ecto_still.png",
+      "size": [
+        140,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_ecto_still_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_ecto_still_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_ecto_still.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_ecto_still",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_ecto_still_work",
+      "file": "assets/sprites/v3/roj/anim_trap_ecto_still_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 6,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_ecto_still.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_ecto_still",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_seal_generator_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-seal_generator.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_seal_generator_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-seal_generator-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_seal_generator_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-seal_generator-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_seal_generator_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_seal_generator.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_seal_generator",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_seal_generator.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_seal_generator",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_seal_generator.png",
+      "size": [
+        130,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_seal_generator_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_seal_generator_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_seal_generator.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_seal_generator",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_seal_generator_work",
+      "file": "assets/sprites/v3/roj/anim_trap_seal_generator_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_seal_generator.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_seal_generator",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_cleansing_furnace_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/idle/trap-cleansing_furnace.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_cleansing_furnace_outline_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/outline/trap-cleansing_furnace-outline.png",
+      "size": [
+        330,
+        330
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "style": "v6",
+      "display_scale": 0.4,
+      "floor_scale": 1.225,
+      "floor_filter": "linear",
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "obrys celu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "machine_hd_cleansing_furnace_sheet",
+      "file": "assets/sprites/v6_3/machines/traps/hd/trap-cleansing_furnace-hd.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; duży kadr do panelu; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "icon_machine_cleansing_furnace_sheet",
+      "file": "assets/ui/machines/icons/icon_machine_cleansing_furnace.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
+      "note": "pułapka, rodzina seal; miniatura; wariant z arkusza, nieużywany"
+    },
+    {
+      "id": "schem_card_cleansing_furnace",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_cleansing_furnace.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_cleansing_furnace",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_cleansing_furnace.png",
+      "size": [
+        130,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_cleansing_furnace_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_cleansing_furnace_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_cleansing_furnace.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_cleansing_furnace",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_cleansing_furnace_work",
+      "file": "assets/sprites/v3/roj/anim_trap_cleansing_furnace_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_cleansing_furnace.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_cleansing_furnace",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_curse_splitter",
+      "file": "assets/sprites/v3/roj/trap_curse_splitter.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_curse_splitter.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_curse_splitter",
+      "note": "pułapka, rodzina seal"
+    },
+    {
+      "id": "machine_curse_splitter_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_curse_splitter_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_curse_splitter",
+      "file": "assets/sprites/v3/roj/trap_curse_splitter.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_curse_splitter",
+      "note": "pułapka, rodzina seal; duży kadr"
+    },
+    {
+      "id": "icon_machine_curse_splitter",
+      "file": "assets/sprites/v3/roj/icons_traps_curse_splitter.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina seal; miniatura"
+    },
+    {
+      "id": "schem_card_curse_splitter",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_curse_splitter.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_curse_splitter",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_curse_splitter.png",
+      "size": [
+        130,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_curse_splitter_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_curse_splitter_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_curse_splitter.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_curse_splitter",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_curse_splitter_work",
+      "file": "assets/sprites/v3/roj/anim_trap_curse_splitter_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_curse_splitter.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_curse_splitter",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_sin_archive",
+      "file": "assets/sprites/v3/roj/trap_sin_archive.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+      "animations": [
+        "idle",
+        "work"
+      ],
+      "fps": 10.0,
+      "hit_frame": 5,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sin_archive",
+      "note": "pułapka, rodzina seal"
+    },
+    {
+      "id": "machine_sin_archive_outline",
+      "file": "assets/sprites/v3/roj_gra/trap_sin_archive_outline.png",
+      "size": [
+        248,
+        248
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "style": "v6",
+      "display_scale": 0.533333,
+      "floor_scale": 0.9375,
+      "floor_filter": "nearest",
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "obrys celu"
+    },
+    {
+      "id": "machine_hd_sin_archive",
+      "file": "assets/sprites/v3/roj/trap_sin_archive.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/trap_sin_archive",
+      "note": "pułapka, rodzina seal; duży kadr"
+    },
+    {
+      "id": "icon_machine_sin_archive",
+      "file": "assets/sprites/v3/roj/icons_traps_sin_archive.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_traps",
+      "note": "pułapka, rodzina seal; miniatura"
+    },
+    {
+      "id": "schem_card_sin_archive",
+      "file": "assets/sprites/v3/roj/cards_schematics_all_sin_archive.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/cards_schematics_all",
+      "note": "karta schematu; miejsca na teksty: README źródła"
+    },
+    {
+      "id": "schem_ink_sin_archive",
+      "file": "assets/sprites/v3/roj_gra/schem_ink_sin_archive.png",
+      "size": [
+        118,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Drzewka",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "art/v3/roj_traps_wire.py",
+      "note": "sama kreska z karty schematu – pokaz wygranej w wielkim bębnie (ReelBonusPrize)"
+    },
+    {
+      "id": "machine_sin_archive_idle",
+      "file": "assets/sprites/v3/roj/anim_trap_sin_archive_idle.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 6,
+      "fps": 5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+      "animations": [
+        "idle"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sin_archive",
+      "note": "taśma idle"
+    },
+    {
+      "id": "machine_sin_archive_work",
+      "file": "assets/sprites/v3/roj/anim_trap_sin_archive_work.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        240
+      ],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 5,
+      "gore": "full",
+      "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+      "animations": [
+        "work"
+      ],
+      "filter": "nearest",
+      "display_scale": 0.533333,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/anim_trap_sin_archive",
+      "note": "taśma work"
+    },
+    {
+      "id": "machine_sheet_mech",
+      "file": "assets/ui/form/machine_sheet_trial.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_tesla",
+      "file": "assets/ui/form/machine_sheet_trial.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_ecto",
+      "file": "assets/ui/form/machine_sheet_penance.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "pożyczony druk machine_sheet_penance; własny papier rodziny do narysowania",
+      "filter": "linear"
+    },
+    {
+      "id": "machine_sheet_seal",
+      "file": "assets/ui/form/machine_sheet_verdict.png",
+      "size": [
+        540,
+        1030
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "note": "pożyczony druk machine_sheet_verdict; własny papier rodziny do narysowania",
+      "filter": "linear"
+    },
+    {
+      "id": "icon_decree_block_perk",
+      "file": "assets/sprites/v3/roj/icons_decrees_block_perk.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: zawieszenie perka (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_take_machine",
+      "file": "assets/sprites/v3/roj/icons_decrees_take_machine.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: zajęcie pułapki (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_take_crystal",
+      "file": "assets/sprites/v3/roj/icons_decrees_take_crystal.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: jeden kryształ (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_take_crystals",
+      "file": "assets/sprites/v3/roj/icons_decrees_take_crystals.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: kilka kryształów (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_take_currency",
+      "file": "assets/sprites/v3/roj/icons_decrees_take_currency.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: danina w walucie (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_end_floor",
+      "file": "assets/sprites/v3/roj/icons_decrees_end_floor.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: zamknięcie piętra (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest",
+      "fallback": "perk_pick_icon_open_door",
+      "badge": "mbuild_permit_lock"
+    },
+    {
+      "id": "icon_decree_fine",
+      "file": "assets/sprites/v3/roj/icons_decrees_fine.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: grzywna (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "icon_decree_audit",
+      "file": "assets/sprites/v3/roj/icons_decrees_audit.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/icons_decrees",
+      "note": "kara: rekwizycja najdroższej pułapki (druk kontrolera, ChoiceOffers.decree_photo)",
+      "filter": "nearest"
+    },
+    {
+      "id": "reel_mode_swap_shutter",
+      "file": "assets/sprites/v3/roj/reel_mode_swap_shutter.png",
+      "size": [
+        2432,
+        352
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
+      "display_scale": 1,
+      "filter": "nearest",
+      "cell_size": [
+        304,
+        352
+      ],
+      "at": [
+        107,
+        226
+      ],
+      "note": "roleta na oknie bębnów (ReelModeSwap); `at` – px panelu"
+    },
+    {
+      "id": "reel_mode_swap_steam",
+      "file": "assets/sprites/v3/roj/reel_mode_swap_steam.png",
+      "size": [
+        2640,
+        220
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
+      "display_scale": 1,
+      "filter": "nearest",
+      "cell_size": [
+        440,
+        220
+      ],
+      "at": [
+        39,
+        292
+      ],
+      "note": "para ze szwu rolety (ReelModeSwap); `at` – px panelu"
+    },
+    {
+      "id": "reel_mode_swap_badge_battle",
+      "file": "assets/sprites/v3/roj/reel_mode_swap_badge_battle.png",
+      "size": [
+        168,
+        56
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
+      "display_scale": 1,
+      "filter": "nearest",
+      "at": [
+        175,
+        180
+      ],
+      "text": [
+        84,
+        34
+      ],
+      "note": "tabliczka trybu bitewnego; `text` – środek napisu"
+    },
+    {
+      "id": "reel_mode_swap_badge_calm",
+      "file": "assets/sprites/v3/roj/reel_mode_swap_badge_calm.png",
+      "size": [
+        168,
+        56
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
+      "display_scale": 1,
+      "filter": "nearest",
+      "at": [
+        175,
+        180
+      ],
+      "text": [
+        84,
+        34
+      ],
+      "note": "tabliczka trybu zwykłego; `text` – środek napisu"
+    },
+    {
+      "id": "fx_trap_bolt",
+      "file": "assets/sprites/v3/roj/fx_chain_lightning_volt.png",
+      "size": [
+        256,
+        96
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 18,
+      "anchor": [
+        0,
+        48
+      ],
+      "still": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_bolt_hit",
+      "file": "assets/sprites/v3/roj/fx_chain_lightning_hit_volt.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 18,
+      "anchor": [
+        32,
+        32
+      ],
+      "still": 1,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_beam",
+      "file": "assets/sprites/v3/roj/fx_light_beam_volt.png",
+      "size": [
+        256,
+        48
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 12,
+      "anchor": [
+        0,
+        24
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_beam_hit",
+      "file": "assets/sprites/v3/roj/fx_light_beam_hit_volt.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 12,
+      "anchor": [
+        32,
+        32
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_salt",
+      "file": "assets/sprites/v3/roj/fx_salt_splash.png",
+      "size": [
+        192,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [
+        96,
+        100
+      ],
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_bell",
+      "file": "assets/sprites/v3/roj/fx_bell_wave.png",
+      "size": [
+        256,
+        128
+      ],
+      "scale": 3,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [
+        128,
+        64
+      ],
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_weak",
+      "file": "assets/sprites/v3/roj/fx_bell_wave_mark.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "fps": 1,
+      "anchor": [
+        12,
+        24
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_slow",
+      "file": "assets/sprites/v3/roj/fx_slow_mark.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "fps": 1,
+      "anchor": [
+        12,
+        24
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_cage_back",
+      "file": "assets/sprites/v3/roj/fx_cage_hold_back.png",
+      "size": [
+        128,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 10,
+      "anchor": [
+        64,
+        138
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_cage_front",
+      "file": "assets/sprites/v3/roj/fx_cage_hold_front.png",
+      "size": [
+        128,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 10,
+      "anchor": [
+        64,
+        138
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_soul",
+      "file": "assets/sprites/v3/roj/fx_soul_pull.png",
+      "size": [
+        96,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [
+        48,
+        120
+      ],
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_shield",
+      "file": "assets/sprites/v3/roj/fx_sigil_shield.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 7,
+      "anchor": [
+        80,
+        80
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "fx_trap_immune",
+      "file": "assets/sprites/v3/roj/fx_sigil_shield_immune.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 7,
+      "anchor": [
+        80,
+        80
+      ],
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
     }
   ]
 }

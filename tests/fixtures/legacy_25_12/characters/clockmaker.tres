@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clockmaker"
+order = 5
+name_key = "CHAR_CLOCKMAKER_NAME"
+motto_key = "CHAR_CLOCKMAKER_MOTTO"
+style_key = "CHAR_CLOCKMAKER_STYLE"
+locked_hint_key = "CHAR_CLOCKMAKER_LOCKED_HINT"
+boon_key = "CHAR_CLOCKMAKER_BOON"
+bane_key = "CHAR_CLOCKMAKER_BANE"
+boon_args = {}
+bane_args = {"mult": ["@bane.0.value", "mult"], "blood": ["helpers.executioner_upkeep_blood*@bane.0.value", "int"], "every": ["helpers.upkeep_every_s", "mmss"]}
+start_machine = &"key_chest"
+boon = Array[Dictionary]([{"type": "start_with_helper", "class": "executioner"}])
+bane = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_upkeep_mult_executioner", "op": "mult", "value": "characters.clockmaker_upkeep_mult"}])
+unlock = {"mode": "all", "goals": [{"kind": "shares", "text_key": "CHAR_UNLOCK_SHARES"}]}
+thumb_id = &"thumb_char_clockmaker"
+boon_icon = &"icon_boon_clockmaker"
+bane_icon = &"icon_bane_clockmaker"
+note = "H2, D22, D22b · plus: Kat przy Skrzyni Kluczy od startu (start_with_helper), minus (P-073 A, D83): utrzymanie Kata × characters.clockmaker_upkeep_mult (helper_upkeep_mult_executioner; 5 → 15 Krwi co 30 s) · odblokowanie: jedno życie poprzednią postacią (gambler; autor 21.12.2026) · styl: automatyzacja · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

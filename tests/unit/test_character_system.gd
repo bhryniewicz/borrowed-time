@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M11 §12: CharacterSystem – plus/minus przez EffectSystem (zrodlo character:<id>), Maszyna startowa, kolejnosc
 # postac → perki, walidator 1 plus + 1 minus (H2, D22, D22b).
 

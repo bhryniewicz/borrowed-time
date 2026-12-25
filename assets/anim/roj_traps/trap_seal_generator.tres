@@ -1,0 +1,78 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/anim_trap_seal_generator_idle.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/v3/roj/anim_trap_seal_generator_work.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="A1"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A2"]
+atlas = ExtResource("1")
+region = Rect2(240, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A3"]
+atlas = ExtResource("1")
+region = Rect2(480, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A4"]
+atlas = ExtResource("1")
+region = Rect2(720, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A5"]
+atlas = ExtResource("1")
+region = Rect2(960, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A6"]
+atlas = ExtResource("1")
+region = Rect2(1200, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A7"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A8"]
+atlas = ExtResource("2")
+region = Rect2(240, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A9"]
+atlas = ExtResource("2")
+region = Rect2(480, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A10"]
+atlas = ExtResource("2")
+region = Rect2(720, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A11"]
+atlas = ExtResource("2")
+region = Rect2(960, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A12"]
+atlas = ExtResource("2")
+region = Rect2(1200, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A13"]
+atlas = ExtResource("2")
+region = Rect2(1440, 0, 240, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="A14"]
+atlas = ExtResource("2")
+region = Rect2(1680, 0, 240, 240)
+filter_clip = true
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("A1")}, {"duration": 1.0, "texture": SubResource("A2")}, {"duration": 1.0, "texture": SubResource("A3")}, {"duration": 1.0, "texture": SubResource("A4")}, {"duration": 1.0, "texture": SubResource("A5")}, {"duration": 1.0, "texture": SubResource("A6")}], "loop": true, "name": &"idle", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A7")}, {"duration": 1.0, "texture": SubResource("A8")}, {"duration": 1.0, "texture": SubResource("A9")}, {"duration": 1.0, "texture": SubResource("A10")}, {"duration": 1.0, "texture": SubResource("A11")}, {"duration": 1.0, "texture": SubResource("A12")}, {"duration": 1.0, "texture": SubResource("A13")}, {"duration": 1.0, "texture": SubResource("A14")}], "loop": true, "name": &"work", "speed": 10.0}]
+metadata/hit_frame = {"work": 5}

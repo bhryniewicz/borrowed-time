@@ -97,7 +97,7 @@ func test_frenzy_is_shown_and_asks_for_machine() -> void:
 	await wait_process_frames(3)
 	assert_eq(s._slots.size(), 2, "cała półka widoczna – towar z celem też")
 	assert_eq(str(s._find("w:frenzy")["why"]), "no_machine")
-	for id: StringName in [&"iron_maiden", &"key_chest"]:
+	for id: StringName in [&"exorcism_bell", &"fear_condenser"]:
 		assert_not_null(Run.machines.build(id, true))
 	s.refresh()
 	s.buy("w:frenzy")

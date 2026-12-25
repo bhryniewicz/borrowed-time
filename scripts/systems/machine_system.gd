@@ -1,3 +1,5 @@
+# Od 25.12.2026 Maszyny to pulapki (MachineDef.effect) – nie biora ofiar, dziala za nie TrapSystem; tu zostaje budowa,
+# rozbiorka, gniazda i postoj. Cykl z ofiarami nizej dotyczy dawnych Maszyn (effect "", tylko testy).
 # Maszyny na posadzce (M1–M5, M11, M12): budowa (koszt, Gniazda, miejsce), rozbiorka (zwrot Zlomu w dol), stany
 # idle -> occupied -> active -> idle, cykl w tickach (Run.life_time_ticks – stoi w pauzie). Wynik cyklu liczy
 # ResolveSystem. Autor 19.12.2026: bez przerwy po cyklu (dawny stan cooldown, machines.cooldown_s) i bez licznika
@@ -27,8 +29,6 @@ const LEGACY_COOLDOWN: StringName = &"cooldown"
 const PLACED_BY_PLAYER: StringName = &"player"
 ## M6: pomocnik kladzie ofiare ta sama sciezka (place_from_ring) – victim_placed {by: helper}.
 const PLACED_BY_HELPER: StringName = &"helper"
-## Petla pietra: Maszyna sama wziela ofiare (phase.auto_feed).
-const PLACED_BY_AUTO: StringName = &"auto"
 ## M4: drugi cykl Onyksu w Pokucie (placed_by w machine_cycle_started).
 const PLACED_BY_CRYSTAL: StringName = &"crystal"
 ## M4: strumien Rng efektow krysztalow (nie przesuwa lupu/Prob).
@@ -38,6 +38,7 @@ const WHY_NO_SLOT: StringName = &"no_slot"
 const WHY_OCCUPIED: StringName = &"occupied"
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
 const WHY_LAST_MACHINE: StringName = &"last_machine"
+const WHY_FAMILY_LOCKED: StringName = &"family_locked"
 
 
 ## Maszyna postawiona w zyciu.
@@ -78,6 +79,9 @@ class MachineInst:
 	## Zycie (MachineHealth; hp_max 0 = Maszyna bez zycia, poza petla pietra).
 	var hp: float = 0.0
 	var hp_max: int = 0
+	## Pulapka (TrapSystem): niewrazliwosc do ticku czasu zycia; id stworow ostatniego celu (promien, przytrzymanie).
+	var immune_until: int = 0
+	var fx_victims: Array[int] = []
 
 	## Wszystkie wlozone krysztaly w kolejnosci gniazd.
 	func crystals() -> Array[StringName]:
@@ -161,6 +165,8 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	for m in instances.duplicate():
+		if is_trap(m):
+			continue
 		if is_stalled(m) and (m.state == ACTIVE or m.state == OCCUPIED):
 			continue
 		match m.state:
@@ -226,10 +232,12 @@ func has_slots_for(def: MachineDef) -> bool:
 	return Run.slots_used + def.slot_size <= Run.slots_total
 
 
-## {ok: bool, why: StringName} – kolejnosc powodow: locked, no_slots (tylko slots_block), no_place,
+## {ok: bool, why: StringName} – kolejnosc powodow: family_locked, locked, no_slots (tylko slots_block), no_place,
 ## no_scrap, no_blood, no_souls, no_sand.
 func can_build(def_id: StringName) -> Dictionary:
 	var def := DB.machine(def_id) as MachineDef
+	if def != null and Run.is_family_locked(def.family):
+		return {"ok": false, "why": WHY_FAMILY_LOCKED}
 	if def == null or not is_unlocked(def):
 		return {"ok": false, "why": &"locked"}
 	if not has_slots_for(def):
@@ -380,11 +388,21 @@ func get_inst(inst_id: int) -> MachineInst:
 	return null
 
 
-## Maszyny przyjmujace ofiare: idle albo occupied (Seria niepelna; M5).
+static func is_trap(m: MachineInst) -> bool:
+	var def := DB.machine(m.def_id) as MachineDef
+	return def != null and def.is_trap()
+
+
+## Pulapka w walce (active) albo poza nia (idle).
+func set_working(m: MachineInst, on: bool) -> void:
+	_set_state(m, ACTIVE if on else IDLE)
+
+
+## Maszyny przyjmujace ofiare: idle albo occupied (Seria niepelna; M5); pulapki nie przyjmuja.
 func idle_machines() -> Array[MachineInst]:
 	var out: Array[MachineInst] = []
 	for m in instances:
-		if (m.state == IDLE or m.state == OCCUPIED) and m.victims.size() < m.series_size:
+		if not is_trap(m) and (m.state == IDLE or m.state == OCCUPIED) and m.victims.size() < m.series_size:
 			out.append(m)
 	return out
 
@@ -533,7 +551,7 @@ func _start_cycle(m: MachineInst) -> void:
 func to_json() -> Array:
 	var out: Array = []
 	for m in instances:
-		var d := m.to_json().merged(MachineHealth.json(m))
+		var d := m.to_json().merged(MachineHealth.json(m)).merged(Run.traps.json(m))
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null and def.family == &"trial":
 			d["p_survive"] = resolver.trial_chance(m)
@@ -557,20 +575,7 @@ func to_json() -> Array:
 	return out
 
 
-## Natychmiastowy koniec cyklu wszystkich pracujacych Maszyn (stojace pomija). Zwraca ich liczbe.
-func finish_active() -> int:
-	var n := 0
-	for m: MachineInst in instances.duplicate():
-		if m.state == ACTIVE and not is_stalled(m):
-			n += 1
-			m.work_left_ticks = 0
-			_finish_cycle(m)
-	return n
-
-
 func _finish_cycle(m: MachineInst) -> void:
-	if PhaseSystem.on():
-		Run.phase.on_cycle(m)
 	var outcomes := resolver.resolve(m)
 	m.cycles += 1
 	# Onyks w Pokucie (M4): z szansa ofiary zostaja na drugi cykl (raz) – Maszyna rusza od razu bez nowej ofiary.
@@ -604,17 +609,12 @@ func _to_idle(m: MachineInst) -> void:
 	_set_state(m, IDLE)
 
 
-## Maszyna psuje sie w pracy: cykl przepada, stan broken. Zwraca nierozliczone stwory z jej srodka.
-func break_down(m: MachineInst) -> Array:
-	var out: Array = [] if m.repeating else m.victims.duplicate()  # drugi cykl Onyksu – ofiary juz rozliczone
-	m.victims.clear()
-	m.repeat_victims = []
-	m.repeating = false
+## Pulapka psuje sie w walce: ladowanie przepada, stan broken.
+func break_down(m: MachineInst) -> void:
 	m.work_total_ticks = 0
 	m.work_left_ticks = 0
-	m.series_wait_left_ticks = 0
+	m.immune_until = 0
 	_set_state(m, BROKEN)
-	return out
 
 
 ## Naprawiona Maszyna wraca do pracy.

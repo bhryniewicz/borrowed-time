@@ -129,6 +129,262 @@
       "status": "placeholder",
       "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – cztery szybkie igły"
     },
+    "machine_horn_crusher_work": {
+      "file": "res://assets/sfx/v3/machine_iron_maiden_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny iron_maiden"
+    },
+    "machine_horn_crusher_hit": {
+      "file": "res://assets/sfx/v3/machine_iron_maiden_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny iron_maiden"
+    },
+    "machine_salt_pump_work": {
+      "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+    },
+    "machine_salt_pump_hit": {
+      "file": "res://assets/sfx/v3/machine_acid_vat_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+    },
+    "machine_exorcism_bell_work": {
+      "file": "res://assets/sfx/v3/machine_glass_walk_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+    },
+    "machine_exorcism_bell_hit": {
+      "file": "res://assets/sfx/v3/machine_glass_walk_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+    },
+    "machine_relic_mill_work": {
+      "file": "res://assets/sfx/v3/machine_great_wheel_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny great_wheel"
+    },
+    "machine_relic_mill_hit": {
+      "file": "res://assets/sfx/v3/machine_great_wheel_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny great_wheel"
+    },
+    "machine_fear_condenser_work": {
+      "file": "res://assets/sfx/v3/machine_coil_of_fate_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny coil_of_fate"
+    },
+    "machine_fear_condenser_hit": {
+      "file": "res://assets/sfx/v3/machine_coil_of_fate_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny coil_of_fate"
+    },
+    "machine_sacred_light_work": {
+      "file": "res://assets/sfx/v3/machine_glass_walk_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+    },
+    "machine_sacred_light_hit": {
+      "file": "res://assets/sfx/v3/machine_glass_walk_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+    },
+    "machine_sigil_projector_work": {
+      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
+    "machine_sigil_projector_hit": {
+      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
+    "machine_penance_clock_work": {
+      "file": "res://assets/sfx/v3/machine_clock_collar_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+    },
+    "machine_penance_clock_hit": {
+      "file": "res://assets/sfx/v3/machine_clock_collar_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+    },
+    "machine_resonance_cage_work": {
+      "file": "res://assets/sfx/v3/machine_cage_of_shame_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny cage_of_shame"
+    },
+    "machine_resonance_cage_hit": {
+      "file": "res://assets/sfx/v3/machine_cage_of_shame_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny cage_of_shame"
+    },
+    "machine_mist_compressor_work": {
+      "file": "res://assets/sfx/v3/machine_breath_chamber_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny breath_chamber"
+    },
+    "machine_mist_compressor_hit": {
+      "file": "res://assets/sfx/v3/machine_breath_chamber_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny breath_chamber"
+    },
+    "machine_soul_separator_work": {
+      "file": "res://assets/sfx/v3/machine_needle_chair_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny needle_chair"
+    },
+    "machine_soul_separator_hit": {
+      "file": "res://assets/sfx/v3/machine_needle_chair_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny needle_chair"
+    },
+    "machine_ecto_still_work": {
+      "file": "res://assets/sfx/v3/machine_blood_jar_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny blood_jar"
+    },
+    "machine_ecto_still_hit": {
+      "file": "res://assets/sfx/v3/machine_blood_jar_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny blood_jar"
+    },
+    "machine_seal_generator_work": {
+      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
+    "machine_seal_generator_hit": {
+      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
+    "machine_cleansing_furnace_work": {
+      "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+    },
+    "machine_cleansing_furnace_hit": {
+      "file": "res://assets/sfx/v3/machine_acid_vat_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+    },
+    "machine_curse_splitter_work": {
+      "file": "res://assets/sfx/v3/machine_clock_collar_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+    },
+    "machine_curse_splitter_hit": {
+      "file": "res://assets/sfx/v3/machine_clock_collar_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+    },
+    "machine_sin_archive_work": {
+      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
+    "machine_sin_archive_hit": {
+      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.05,
+      "status": "placeholder",
+      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+    },
     "machine_sand_cage_work": {
       "file": "res://assets/sfx/v3/machine_sand_cage_work.wav",
       "bus": "SFX",

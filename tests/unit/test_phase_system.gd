@@ -32,18 +32,16 @@ func test_flag_off_keeps_old_game() -> void:
 	assert_eq(_phases(), [])
 
 
-func test_prep_counts_down_to_wave() -> void:
+func test_prep_ends_only_by_action() -> void:
 	Flow.start()
 	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)
 	assert_eq(Run.chute.waiting().size(), 0, "bez ofiar startowych")
-	var left := Run.phase.phase_left_ticks
-	assert_eq(left, DB.balance.s_to_ticks(float(DB.balance.get_value("phase.prep_start_s"))))
-	GameAPI.advance(left - 1)
+	GameAPI.advance(DB.balance.s_to_ticks(120.0))
 	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)
-	GameAPI.advance(1)
+	assert_true(Flow.act(&"start_wave"))
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 	GameAPI.advance(1)
-	assert_gt(Run.phase.to_spawn + Run.phase.queue + Run.machines.placed_total + Run.chute.waiting().size(), 0)
+	assert_gt(Run.phase.to_spawn + Run.phase.queue + Run.chute.waiting().size(), 0)
 
 
 func test_break_counts_down_and_clock_flows() -> void:
@@ -90,10 +88,10 @@ func test_horde_ready_waits_forever_clock_flows() -> void:
 
 
 func test_surplus_waits_in_queue() -> void:
-	Flow.start({"phase.auto_feed": false, "phase.spawn_batch": 3, "phase.spawn_every_s": 1.0},
+	Flow.start({"phase.spawn_batch": 3, "phase.spawn_every_s": 0.1},
 		[[{"kind": "wave", "count": 9}, {"kind": "horde", "count": 1}]])
 	Flow.act(&"start_wave")
-	GameAPI.advance(DB.balance.s_to_ticks(5.0))
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	var rings := Run.chute.rings.size()
 	assert_eq(Run.chute.waiting().size(), rings)
 	assert_eq(Run.phase.to_spawn, 0)
@@ -106,35 +104,21 @@ func test_surplus_waits_in_queue() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 
 
-func test_auto_feed_and_manual_place() -> void:
-	Flow.start({"phase.auto_feed": false})
-	Flow.act(&"start_wave")
-	GameAPI.advance(2)
-	assert_eq(Run.machines.placed_total, 0)
-	assert_true(Flow.act_place())
-	assert_eq(Run.machines.instances[0].placed_by, MachineSystem.PLACED_BY_PLAYER)
-	Flow.stop()
-	Flow.start()
-	Flow.act(&"start_wave")
-	GameAPI.advance(2)
-	assert_eq(Run.machines.instances[0].placed_by, MachineSystem.PLACED_BY_AUTO)
-
-
-func test_boss_takes_hits_and_returns_to_ring() -> void:
-	Flow.start({"phase.boss.mini_hp": 3}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
-	assert_true(Flow.until(PhaseSystem.HORDE_READY))
+func test_boss_takes_damage_until_dead() -> void:
+	var damage := roundi((DB.machine(&"horn_crusher") as MachineDef).damage)
+	Flow.start({"phase.boss.mini_hp": 3 * damage}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.HORDE))
-	assert_eq(Run.phase.boss_hp, 3)
+	assert_eq(Run.phase.boss_hp, 3 * damage)
 	while (rec.call(&"of", "boss_hit") as Array).is_empty():
 		GameAPI.advance(1)
-	assert_eq(Run.phase.boss_hp, 2)
-	assert_not_null(Run.phase.boss_out)
-	assert_eq(Run.kills + Run.spared, 0, "zywy boss nie jest rozliczony")
+	assert_eq(Run.phase.boss_hp, 2 * damage)
+	assert_ne(Run.chute.ring_of(Run.phase.boss_id), -1, "zostaje na pierscieniu")
+	assert_eq(Run.kills, 0)
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	var hps: Array = rec.call(&"of", "boss_hit").map(func(p: Dictionary) -> int: return int(p["hp"]))
-	assert_eq(hps, [2, 1, 0])
+	assert_eq(hps, [2 * damage, damage, 0])
 	assert_eq(rec.call(&"count", "boss_killed"), 1)
-	assert_eq(Run.kills + Run.spared, 2, "boss i jeden stwor")
+	assert_eq(Run.kills, 2, "boss i jeden stwor")
 
 
 func test_offer_limit_then_final() -> void:
@@ -158,11 +142,11 @@ func test_mode_follows_battle_phases() -> void:
 	assert_eq(Run.phase.mode(), PhaseSystem.MODE_PREP)
 
 
-func test_shackles_controller_helpers_off() -> void:
+func test_shackles_helpers_off() -> void:
 	Flow.start()
 	assert_eq(Run.years_sys.wearable().size(), 0)
 	assert_false(Run.helpers.can_add())
-	assert_eq(ControllerVisit.cells_in(["controller"], 1).size(), 0)
+	assert_eq(ControllerVisit.cells_in(["controller"], 1).size(), 1, "kontroler dziala (kary DecreeDef, 25.12.2026)")
 
 
 func test_data_valid() -> void:

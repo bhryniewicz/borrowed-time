@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # ResolveSystem (M2 §12): Wyrok/Pokuta/Proba, ×2, clamp 5–95, zla waluta = nic (+1 s zostaje), Passa przed
 # podniesieniem, min 5, Chor-zaslepka, profil runu.
 

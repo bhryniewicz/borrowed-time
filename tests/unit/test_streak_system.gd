@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # StreakSystem (K2, M2 §12): +1 stopien w oknie streak.window_s (dane),
 # zero po oknie bez zabojstwa, max 20, premia 5%/stopien.
 # W danych Passa jest wygaszona (max_level 0) – testy mechaniki wlaczaja ja nadpisaniem, test_off_in_data pilnuje 0.

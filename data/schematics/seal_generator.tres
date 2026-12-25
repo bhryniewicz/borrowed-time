@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SchematicDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/schematic_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"seal_generator"
+machine_id = &"seal_generator"
+family = &"seal"
+tier = 1
+requires = Array[StringName]([])
+requires_any = 0
+offerable = false
+pos = Vector2(9, 3)
+note = "Pułapka Generator pieczęci (25.12.2026) · tier I od startu, wyżej z bonusu automatu; rodzina seal w całości z towaru Sklepu · ROBOCZE"

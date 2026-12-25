@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="HelperDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/helper_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"executioner"
+name_key = "HELPER_EXECUTIONER_NAME"
+desc_key = "HELPER_EXECUTIONER_DESC"
+families = Array[StringName]([&"verdict", &"trial"])
+trial_points = "helpers.trial_points"
+trial_points_sign = -1
+loot_mult_blood = "helpers.executioner_blood_mult"
+upkeep_currency = &"blood"
+upkeep_amount = "helpers.executioner_upkeep_blood"
+upkeep_every_s = "helpers.upkeep_every_s"
+fetch_s = "helpers.fetch_s"
+icon_id = &"icon_executioner_32"
+art_id = &"helper_executioner"
+note = "Kat · P6, D16/D91 (−10 pkt przeżycia w Próbie), +15% Krwi w swojej Maszynie, 5 Krwi / 30 s · D205: bierze dowolną zwykłą ofiarę (bez filtra Ciężaru)"

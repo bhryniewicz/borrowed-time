@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Onyks (M4 §12, statystyka): 10 000 Wyrokow – ×3 w 15% ± 1 pp, odbicie 5% ± 0,5 pp; 10 000 Prob przy p = 40% →
 # przezycie ≈ 64% ± 1 pp i rowne liczbie pokazanej w UI (F9).
 

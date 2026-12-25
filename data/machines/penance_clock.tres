@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"penance_clock"
+name_key = "MACHINE_PENANCE_CLOCK_NAME"
+desc_key = "MACHINE_PENANCE_CLOCK_DESC"
+desc_args = {"p": ["@power", "pct"]}
+family = &"tesla"
+tier = 2
+slot_size = 1
+cost_sand_s = 30.0
+cost_blood = 100
+cost_souls = 0
+work_time_s = 0.0
+role = &"defend"
+effect = &"slow"
+damage = 0.0
+power = 0.35
+effect_s = 0.0
+targets = 1
+hp_mult = 1.0
+souls = 0
+crystal_slots = 1
+art_id = &"machine_penance_clock"
+icon_id = &"icon_machine_penance_clock"
+note = "Zegar pokuty · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

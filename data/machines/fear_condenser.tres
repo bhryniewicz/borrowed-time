@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fear_condenser"
+name_key = "MACHINE_FEAR_CONDENSER_NAME"
+desc_key = "MACHINE_FEAR_CONDENSER_DESC"
+desc_args = {"d": ["@damage", "int"], "n": ["@targets", "int"], "s": ["@work_time_s", "num"], "p": ["@power", "pct"]}
+family = &"tesla"
+tier = 1
+slot_size = 1
+cost_sand_s = 15.0
+cost_blood = 0
+cost_souls = 0
+work_time_s = 3.0
+role = &"attack"
+effect = &"chain"
+damage = 26.0
+power = 0.7
+effect_s = 0.0
+targets = 3
+hp_mult = 1.0
+souls = 0
+crystal_slots = 1
+art_id = &"machine_fear_condenser"
+icon_id = &"icon_machine_fear_condenser"
+note = "Kondensator strachu · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

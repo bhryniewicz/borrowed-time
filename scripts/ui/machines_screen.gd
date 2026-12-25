@@ -3,7 +3,7 @@
 #
 # Układ (27.12.2026, wytyczne autora): najwyżej MAX_SLOTS małych druków Maszyn wybranej kategorii w jednym rzędzie
 # (MachinePermit – pozwolenie na budowę), a na samym dole kamienie kategorii – te same co na wyborze postaci
-# (MachineFamilyStones: WYROK czerwony, PRÓBA biała, POKUTA zielona; bez nazw i bez dymków).
+# (MachineFamilyStones: mechaniczne, Tesla, widmowe, pieczęcie – zgaszone do zakupu; bez nazw i bez dymków).
 # Klik w druk = stempel i dopiero po nim `build_machine` (jedyna droga budowy); zakładka się
 # zamyka i w Piwnicy rusza przywołanie (MachineSummonFx). Nie stać – czerwona liczba w cenie, po kliku czerwona obwódka.
 # Karteczka „stoi: n” na zdjęciu otwiera kartę stojącej sztuki (MachinePanel) – osobny
@@ -27,7 +27,7 @@ signal close_requested
 @warning_ignore("unused_signal")
 signal tab_requested(id: StringName, args: Dictionary)
 
-const FAMS: Array[StringName] = [&"verdict", &"trial", &"penance"]
+const FAMS: Array[StringName] = MachineDef.FAMILIES  # rodziny pułapek (25.12.2026)
 const BG_ID := &"machines_room_bg"
 const MAX_SLOTS := 4  # najwyżej tyle Maszyn naraz (autor 26.12.2026)
 const SLOT_GAP := 36.0
@@ -121,6 +121,7 @@ func _ready() -> void:
 	_field.add_child(dim)
 	_stones = MachineFamilyStones.new()
 	_stones.setup(FAMS, FAMS.find(_family))
+	_stones.set_locked(FAMS.filter(func(f: StringName) -> bool: return Run.is_family_locked(f)))
 	_stones.picked.connect(func(i: int) -> void: pick(FAMS[i]))
 	_stones.hovered.connect(func(i: int) -> void:
 		if i >= 0 and panel() == null:
@@ -566,6 +567,9 @@ func _slot_state(id: StringName) -> Dictionary:
 ## Linie informacji druku – to samo, co na karcie stojącej Maszyny (nieznana: `?`).
 func _info(id: StringName) -> Array:
 	var d := DB.machine(id) as MachineDef
+	if d.is_trap():
+		var rows := TrapInfo.rows(d, TrapSystem.def_json(d))
+		return rows if _known(id) else rows.map(func(r: Array) -> Array: return [r[0], "?"])
 	var out := [
 		[tr("UI_MSHEET_CYCLE"), tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")})],
 		[tr("UI_MSHEET_AT_ONCE"), MachineSheet.at_once_text(d)],
@@ -665,6 +669,8 @@ func _tip_lines(d: MachineDef) -> Array[String]:
 		return out
 	var prev: Dictionary = a.get("preview", {})
 	out.append(tr(d.desc_key).format(prev.get("desc_args", {})))
+	if d.is_trap():  # liczby są na druku
+		return out
 	out.append("%s: %s · %s: %d" % [tr("UI_MSHEET_CYCLE"),
 		tr("UI_MSHEET_SECONDS_FMT").format({"s": TextFmt.fmt(d.work_time_s, "num")}), tr("UI_MSHEET_AT_ONCE"),
 		d.series_size])

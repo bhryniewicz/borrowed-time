@@ -32,6 +32,8 @@ var character: StringName = Meta.DEFAULT_CHARACTER
 ## Perki TEGO zycia (data/perks/ – pula przyszlych perkow w biegu; miedzy zyciami nic nie zostaje). Na razie tylko
 ## z opts startu (testy, symulacja) – wybor perka w biegu jest jeszcze makieta.
 var perks: Array[StringName] = []
+## Zamkniete rodziny pulapek (machines.locked_families) otwarte w tym zyciu – SchematicSystem.unlock_family.
+var families_unlocked: Array[StringName] = []
 var circle: int = 1
 ## Poziom trudnosci Kregu (1–3, LevelSystem) i jego mnoznik tempa piasku (Hourglass.rate).
 var level: int = 1
@@ -83,6 +85,8 @@ var years_sys: YearsSystem = null
 var trough: TroughSystem = null
 ## Petla pietra (phase.enabled, domyslnie wylaczona).
 var phase: PhaseSystem = null
+## Walka pulapek ze stworami (tylko petla pietra).
+var traps: TrapSystem = null
 ## Automat bitewny (tylko petla pietra, tryb battle).
 var battle: BattleReelSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
@@ -111,6 +115,7 @@ func start(opts: Dictionary = {}) -> void:
 	run_seed = int(opts.get("seed", 0))
 	life_index = int(opts.get("life_index", Meta.lives_played + 1))
 	perks = []
+	families_unlocked = []
 	for p: Variant in opts.get("perks", []):
 		perks.append(StringName(str(p)))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
@@ -120,6 +125,7 @@ func start(opts: Dictionary = {}) -> void:
 	end_reason = &""
 	effects = EffectSystem.new()
 	phase = PhaseSystem.new()
+	traps = TrapSystem.new()
 	battle = BattleReelSystem.new()
 	demon = DemonSystem.new()
 	life = LifeSystem.new(effects)
@@ -140,7 +146,7 @@ func start(opts: Dictionary = {}) -> void:
 	counter = CounterSystem.new(effects)
 	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
-	systems = [effects, years_sys, phase, battle, chute, machines, survivors, helpers, streak, trough, counter,
+	systems = [effects, years_sys, phase, battle, chute, machines, traps, survivors, helpers, streak, trough, counter,
 		credit, schematics, life]
 	is_alive = true
 
@@ -258,6 +264,12 @@ func take_crystal_general(id: StringName, target: StringName = &"schematic") -> 
 	return true
 
 
+## Rodzina pulapek zamknieta w tym zyciu (nie da sie jej budowac).
+func is_family_locked(family: StringName) -> bool:
+	return (DB.balance.get_value("machines.locked_families", []) as Array).has(String(family)) \
+		and not families_unlocked.has(family)
+
+
 func currency_value(currency: StringName) -> int:
 	match currency:
 		&"blood":
@@ -352,6 +364,7 @@ func snapshot() -> Dictionary:
 		"screen": String(screen()),
 		"floor": floor_sys.to_json() if floor_sys != null else {},
 		"machines": machines.to_json() if machines != null else [],
+		"families": SchematicSystem.families_json(),
 		"chute": chute.to_json() if chute != null else {},
 		"streak": streak.to_json() if streak != null else {},
 		"phase": phase.to_json() if phase != null else {"enabled": false},

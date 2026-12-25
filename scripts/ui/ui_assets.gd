@@ -341,12 +341,29 @@ static func is_v5(id: StringName) -> bool:
 ## Maszyna pixel art (v5 albo v6, tools/art/machines_v6.py): w UI zawsze skala całkowita (`_fit_pixel`); v6 ma
 ## `ui_max_scale` (instrukcja paczki: idle ×2–×3), żeby duże kadry nie robiły z 48 px klocków ×6.
 static func is_pixel(id: StringName) -> bool:
-	return is_v5(id) or is_v6(id)
+	return (is_v5(id) or is_v6(id)) and String(entry(id).get("filter", "")) != "linear"
 
 
 ## Maszyna v6 (taśmy idle/work w SpriteFrames wpisu, płótno ×`floor_scale` w Piwnicy).
 static func is_v6(id: StringName) -> bool:
 	return String(entry(id).get("style", "")) == "v6"
+
+
+## Skala pliku Maszyny, gdy ekran liczy w płótnie 128 px powiększonym `k` razy. Gęstsze płótno (`display_scale`, pułapki
+## 25.12.2026) – przeliczone; przy filtrze nearest zaokrąglone do połówek (piksel rysunku = 2 px pliku).
+static func canvas_scale(id: StringName, k: float) -> float:
+	var e := entry(id)
+	if not is_v6(id) or not e.has("display_scale"):
+		return k
+	var out := k * float(e["display_scale"])
+	return maxf(0.5, roundf(out * 2.0) * 0.5) if String(e.get("filter", "")) == "nearest" else out
+
+
+## Prostokąt grafiki Maszyny w płótnie ×`k`, której podstawa (`foot` w płótnie 128) stoi w punkcie `at`.
+static func canvas_rect(id: StringName, at: Vector2, foot: Vector2, k: float) -> Rect2:
+	var f := canvas_scale(id, k)
+	var unit := float(entry(id).get("display_scale", 1.0)) if is_v6(id) else 1.0
+	return Rect2((at - foot / unit * f).round(), Vector2(texture(id, Vector2i(128, 128)).get_size()) * f)
 
 
 static func _tex_file(file: String) -> Texture2D:

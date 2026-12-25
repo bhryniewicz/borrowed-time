@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"garnet"
 name_key = "CRYSTAL_GARNET_NAME"
-desc_key_by_family = {"penance": "CRYSTAL_GARNET_PENANCE_DESC", "trial": "CRYSTAL_GARNET_TRIAL_DESC", "verdict": "CRYSTAL_GARNET_VERDICT_DESC"}
-desc_args = {"vloot": ["@effects.verdict.0.value", "pct"], "ploot": ["@effects.penance.0.value", "pct"], "other": ["@effects.trial.0.value", "pct"]}
+desc_key_by_family = {"penance": "CRYSTAL_GARNET_PENANCE_DESC", "trial": "CRYSTAL_GARNET_TRIAL_DESC", "verdict": "CRYSTAL_GARNET_VERDICT_DESC", "mech": "CRYSTAL_GARNET_TRAP_DESC", "tesla": "CRYSTAL_GARNET_TRAP_DESC", "ecto": "CRYSTAL_GARNET_TRAP_DESC", "seal": "CRYSTAL_GARNET_TRAP_DESC"}
+desc_args = {"vloot": ["@effects.verdict.0.value", "pct"], "ploot": ["@effects.penance.0.value", "pct"], "other": ["@effects.trial.0.value", "pct"], "pow": ["crystals.trap_garnet_power", "pct"]}
 rarity = 3
-effects = {"penance": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}], "trial": [{"effect": "cross_currency_pct", "value": "crystals.garnet_trial_other"}], "verdict": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}]}
+effects = {"penance": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}], "trial": [{"effect": "cross_currency_pct", "value": "crystals.garnet_trial_other"}], "verdict": [{"effect": "loot_bonus_pct", "value": "crystals.garnet_loot_pct"}], "mech": [{"effect": "trap_power_pct", "value": "crystals.trap_garnet_power"}], "tesla": [{"effect": "trap_power_pct", "value": "crystals.trap_garnet_power"}], "ecto": [{"effect": "trap_power_pct", "value": "crystals.trap_garnet_power"}], "seal": [{"effect": "trap_power_pct", "value": "crystals.trap_garnet_power"}]}
 icon_id = &"crystal_garnet_32"
 art_id = &"crystal_garnet_16"
 note = "Granat · rzadki · M7, M8 (Lada 150 Dusz) · Próba 25% drugiej waluty ROBOCZE"

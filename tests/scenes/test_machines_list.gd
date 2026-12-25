@@ -26,7 +26,7 @@ func _open() -> MachinesScreen:
 
 
 func _rich() -> void:
-	Run.schematics.grant(&"iron_maiden", &"debug")
+	Run.schematics.grant(&"exorcism_bell", &"debug")
 	Run.earn(&"blood", 500, &"test")
 	Run.earn(&"souls", 500, &"test")
 
@@ -71,13 +71,13 @@ func test_category_stones_are_character_stones() -> void:
 
 func test_locked_has_no_price_and_no_entry() -> void:
 	var ms := await _open()
-	var s := ms.slot(&"great_wheel")
+	var s := ms.slot(&"relic_mill")
 	assert_eq(s.state, &"locked")
 	assert_true(s.costs.is_empty(), "bez ceny")
 	assert_eq(s._title, "???", "nieodkryta – bez nazwy")
-	ms.press(&"great_wheel")
+	ms.press(&"relic_mill")
 	assert_null(ms.panel(), "bez wejścia")
-	ms.build(&"great_wheel")
+	ms.build(&"relic_mill")
 	assert_false(s.is_stamping(), "bez schematu nie ma stempla")
 
 
@@ -86,18 +86,18 @@ func test_stamp_then_build() -> void:
 	var ms := await _open()
 	var closed := [false]
 	ms.close_requested.connect(func() -> void: closed[0] = true)
-	var s := ms.slot(&"iron_maiden")
+	var s := ms.slot(&"exorcism_bell")
 	assert_eq(s.state, &"ready")
-	var paid := (ms._acts[&"iron_maiden"]["cost"] as Dictionary).values().filter(
+	var paid := (ms._acts[&"exorcism_bell"]["cost"] as Dictionary).values().filter(
 		func(v: Variant) -> bool: return float(v) > 0.0)
 	assert_eq(s.costs.size(), paid.size(), "koszt z logiki")
 	assert_false(s.card_button().visible, "nic nie stoi – bez karteczki")
 	var n := Run.machines.instances.size()
-	s.build_pressed.emit(&"iron_maiden")
+	s.build_pressed.emit(&"exorcism_bell")
 	assert_true(s.is_stamping(), "klik – stempel spada")
 	assert_eq(Run.machines.instances.size(), n, "budowa dopiero po odcisku")
-	ms.build(&"sand_cage")
-	assert_false(ms.slot(&"sand_cage").is_stamping(), "drugi druk czeka")
+	ms.build(&"horn_crusher")
+	assert_false(ms.slot(&"horn_crusher").is_stamping(), "drugi druk czeka")
 	s._process(MachinePermit.FALL_S)
 	assert_true(s._stamp.visible, "odcisk w polu")
 	s._process(MachinePermit.READ_S)
@@ -109,7 +109,7 @@ func test_closing_during_stamp_still_builds() -> void:
 	_rich()
 	var ms := await _open()
 	var n := Run.machines.instances.size()
-	ms.build(&"iron_maiden")
+	ms.build(&"exorcism_bell")
 	ms.get_parent().remove_child(ms)
 	assert_eq(Run.machines.instances.size(), n + 1, "podbite pozwolenie jest ważne")
 	ms.free()
@@ -119,8 +119,8 @@ func test_reduced_motion_stamps_at_once() -> void:
 	_rich()
 	Settings.reduce_motion = true
 	var ms := await _open()
-	ms.build(&"iron_maiden")
-	var s := ms.slot(&"iron_maiden")
+	ms.build(&"exorcism_bell")
+	var s := ms.slot(&"exorcism_bell")
 	assert_true(s._stamp.visible, "odcisk od razu")
 	assert_false(s._tool.visible, "bez spadającego stempla")
 	s._process(MachinePermit.SHAKE_STEP_S)
@@ -129,9 +129,9 @@ func test_reduced_motion_stamps_at_once() -> void:
 
 func test_standing_machine_opens_card_and_builds_next() -> void:
 	_rich()
-	Run.machines.build(&"iron_maiden", true)
+	Run.machines.build(&"exorcism_bell", true)
 	var ms := await _open()
-	var s := ms.slot(&"iron_maiden")
+	var s := ms.slot(&"exorcism_bell")
 	assert_eq(s.count, 1)
 	assert_true(s.card_button().visible, "karteczka „stoi: 1”")
 	assert_eq(s.state, &"ready", "kolejną nadal można zbudować")
@@ -145,7 +145,7 @@ func test_standing_machine_opens_card_and_builds_next() -> void:
 ## Klik prawdziwą myszą w karteczkę uniesionego druku: karta, nie druga Maszyna.
 func test_card_tag_stays_under_cursor_on_lifted_permit() -> void:
 	_rich()
-	Run.machines.build(&"iron_maiden", true)
+	Run.machines.build(&"exorcism_bell", true)
 	var vp := SubViewport.new()
 	vp.size = Vector2i(1920, 1080)
 	add_child_autofree(vp)
@@ -154,7 +154,7 @@ func test_card_tag_stays_under_cursor_on_lifted_permit() -> void:
 	vp.add_child(ms)
 	await get_tree().process_frame
 	ms.refresh()
-	var s := ms.slot(&"iron_maiden")
+	var s := ms.slot(&"exorcism_bell")
 	var hit := s.card_button().get_global_rect()
 	var n := Run.machines.instances.size()
 	var low := s._tag_art.get_global_transform() * MachinePermit.TAG
@@ -193,22 +193,22 @@ func _mouse(vp: SubViewport, at: Vector2, press := 0) -> void:
 
 
 func test_refused_build_shows_red_number_and_frame() -> void:
-	Run.schematics.grant(&"iron_maiden", &"debug")
+	Run.schematics.grant(&"exorcism_bell", &"debug")
 	Run.spend(&"blood", Run.blood, &"test")
 	Run.spend(&"souls", Run.souls, &"test")
 	var ms := await _open()
-	var s := ms.slot(&"iron_maiden")
+	var s := ms.slot(&"exorcism_bell")
 	assert_eq(s.state, &"poor")
 	for c: Array in s.costs:
 		assert_eq(c[2], c[0] != "sand_s", "brakuje wszystkiego poza czasem: %s" % c[0])
 		var num := s._print.get_children().filter(func(x: Node) -> bool: return x is Label and (x as Label).text == c[1])
 		assert_eq((num[0] as Label).get_theme_color(&"font_color"), Pal.BLOOD if c[2] else Pal.INK, "liczba: %s" % c[1])
 	assert_eq(s.why, "", "bez napisu „brak…”")
-	ms.hover(&"iron_maiden")
+	ms.hover(&"exorcism_bell")
 	assert_false(s._stamp.visible, "bez zapowiedzi stempla")
 	var n := Run.machines.instances.size()
 	assert_false(s._frame.visible, "obwódka dopiero po kliknięciu")
-	s.build_pressed.emit(&"iron_maiden")
+	s.build_pressed.emit(&"exorcism_bell")
 	assert_true(s._frame.visible, "klik – czerwona obwódka")
 	assert_false(s.is_stamping(), "odmowa bez stempla")
 	assert_eq(Run.machines.instances.size(), n, "nic nie zbudowano")
@@ -225,19 +225,19 @@ func test_refused_build_shows_red_number_and_frame() -> void:
 
 
 func test_scrap_in_price() -> void:
-	Run.schematics.grant(&"iron_maiden", &"debug")
-	var d := DB.machine(&"iron_maiden") as MachineDef
+	Run.schematics.grant(&"exorcism_bell", &"debug")
+	var d := DB.machine(&"exorcism_bell") as MachineDef
 	var was := d.cost_scrap
 	d.cost_scrap = 3
 	var ms := await _open()
-	assert_true(ms.slot(&"iron_maiden").costs.any(func(c: Array) -> bool: return c[0] == "scrap" and c[1] == "3"),
+	assert_true(ms.slot(&"exorcism_bell").costs.any(func(c: Array) -> bool: return c[0] == "scrap" and c[1] == "3"),
 		"Złom w cenie, gdy podają go dane")
 	d.cost_scrap = was
 
 
 func test_tip_above_the_row() -> void:
 	var ms := await _open()
-	for id: StringName in [&"sand_cage", &"great_wheel"]:
+	for id: StringName in [&"horn_crusher", &"relic_mill"]:
 		ms.hover(id)
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -251,14 +251,14 @@ func test_tip_above_the_row() -> void:
 
 func test_tip_leaves_with_its_category() -> void:
 	var ms := await _open()
-	ms.hover(&"sand_cage")
-	ms.pick(&"trial")
+	ms.hover(&"horn_crusher")
+	ms.pick(&"tesla")
 	await get_tree().process_frame
 	assert_eq(ms.find_children("*SlotTip*", "", true, false).size(), 0, "bez osieroconego dymka")
 
 
 func test_info_rows_fit_the_permit() -> void:
-	Run.schematics.grant(&"coil_of_fate", &"debug")
+	Run.schematics.grant(&"sacred_light", &"debug")
 	var ms := await _open()
 	for f: StringName in MachinesScreen.FAMS:
 		ms.pick(f)
@@ -280,7 +280,7 @@ func test_row_centred_between_banner_and_stones() -> void:
 func test_costs_centred_with_digits_on_the_icon_axis() -> void:
 	_rich()
 	var ms := await _open()
-	for id: StringName in [&"sand_cage", &"iron_maiden"]:
+	for id: StringName in [&"horn_crusher", &"exorcism_bell"]:
 		var s := ms.slot(id)
 		var row := Rect2()
 		for c: Control in s._print.get_children():
@@ -295,5 +295,5 @@ func test_costs_centred_with_digits_on_the_icon_axis() -> void:
 
 func test_stamp_sits_inside_the_field() -> void:
 	var ms := await _open()
-	var s := ms.slot(&"sand_cage")
+	var s := ms.slot(&"horn_crusher")
 	assert_true(MachinePermit.FIELD.encloses(s._stamp.get_transform() * Rect2(Vector2.ZERO, s._stamp.size)))

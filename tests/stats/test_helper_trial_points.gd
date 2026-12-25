@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Pomocnik przy Probie (M6 §12, D16, D91): 10 000 Prob przy bazie 50% ze Spowiednikiem → 50 + trial_points
 # (balance.helpers.trial_points, dzis 10 → ≈ 60%), z Katem → 50 − trial_points (≈ 40%). Szansa w preview (popup
 # `50% +10`) = szansa w rzucie (F9).

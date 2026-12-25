@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Typy efektow na czas i na ladunki (EffectSystem.M8_TYPES, effects_catalog.json → implemented): ladunki
 # (charges/on/where), set, zegary, delayed, postoj Maszyn, przyzwania, przetasowanie, rozbiorka, Passa.
 # Do 22.12.2026 uzywaly ich Karty Losu (usuniete) – typy zostaja w silniku jako klocki dla perkow.

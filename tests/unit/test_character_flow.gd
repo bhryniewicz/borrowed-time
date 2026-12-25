@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # M11 §12, 21.12.2026: przeplyw startu (StartFlow, 24.12.2026) – postac → zycie, zablokowana nie
 # startuje (poza --allow-locked), PLAY AS zaznacza postac, Zegarmistrz ze Skrzynia Kluczy i Katem (D22b).
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecreeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/decree_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"take_machine"
+kind = &"take_machine"
+name_key = "DECREE_TAKE_MACHINE_NAME"
+desc_key = "DECREE_TAKE_MACHINE_DESC"
+icon = &"icon_decree_take_machine"
+weight = 2.0
+pick = &"random"
+return_crystals = true
+note = "Losowa pułapka; kryształy wracają do zapasu · ROBOCZE"

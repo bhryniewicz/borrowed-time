@@ -46,35 +46,16 @@ func test_main_boss_pays_before_win() -> void:
 	assert_eq(rec.call(&"of", "wave_paid")[0]["pay"], _sum(["horde", "main"]))
 
 
-## Zabojstwo i ocalenie, wszystkie krysztaly, DOUBLE i Dusze za smierc w Probie: zero walut z Maszyn, podglad tez 0.
-func test_machines_pay_nothing() -> void:
+## Zabojstwo pulapka nie placi walutami (zarabia sie na falach); wyjatek: Dusze Separatora (test_trap_system).
+func test_kills_pay_nothing() -> void:
 	Flow.start()
-	Run.effects.add_mod(&"double_cycle_chance_pct", &"add", 1.0, &"test:double")
-	Run.effects.add_mod(&"trial_death_souls_pct", &"add", 1.0, &"test:souls")
-	for def_id: StringName in [&"sand_cage", &"glass_walk", &"key_chest"]:
-		var m := Run.machines.build(def_id, true)
-		for c: StringName in [&"", &"quartz", &"garnet", &"amethyst", &"onyx", &"opal"]:
-			m.crystal = c
-			for i in 5:
-				var v := Run.victims.make_victim(&"medium", &"plain")
-				assert_eq(int(Run.resolve.preview(m, v).get("blood", 0)), 0)
-				m.victims.append(v)
-				var o: Dictionary = Run.resolve.resolve(m)[0]
-				assert_eq(int(o.get("blood", 0)) + int(o.get("souls", 0)), 0)
-				assert_eq(m.last_loot, {"blood": 0, "souls": 0})
-				m.victims.clear()
-	assert_gt(Run.kills, 0)
-	assert_gt(Run.spared, 0)
+	assert_true(Flow.until(PhaseSystem.WAVE))
+	while Run.kills == 0:
+		GameAPI.advance(1)
 	assert_eq([Run.blood, Run.souls], [0, 0])
 	assert_eq(rec.call(&"count", "currency_changed"), 0)
 
 
-func test_switch_in_data_and_old_game_pay() -> void:
-	Flow.start({"phase.machine_loot": true})
-	var m := Run.machines.build(&"sand_cage", true)
-	m.victims.append(Run.victims.make_victim(&"medium", &"plain"))
-	Run.resolve.resolve(m)
-	assert_gt(Run.blood, 0)
-	Flow.stop()
+func test_old_game_still_pays() -> void:
 	GameAPI.start_life({"seed": 1})
 	assert_true(ResolveSystem.pays(), "poza petla pietra bez zmian")

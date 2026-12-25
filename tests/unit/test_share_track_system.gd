@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Kurs udzialow (24.12.2026): progi z data/share_track.json, kilka rzeczy na progu, brama Maszyn i postaci, akcje
 # ekranu, snapshot w ksztalcie ShareTrackScreen.setup, walidacja danych.
 

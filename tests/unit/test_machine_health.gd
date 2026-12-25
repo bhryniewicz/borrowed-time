@@ -11,7 +11,7 @@ var rec: RefCounted = null
 
 func before_each() -> void:
 	rec = Recorder.new(["machine_hit", "machine_broken", "machine_repaired", "life_ended", "spell_cast",
-		"machine_state_changed", "victim_died", "victim_spared"])
+		"machine_state_changed"])
 
 
 func after_each() -> void:
@@ -24,7 +24,7 @@ func _wave(attack: float, count: int, machines: int, overrides: Dictionary = {})
 	Flow.start(overrides, [[{"kind": "wave", "count": count, "attack": attack}, {"kind": "wave", "count": 1},
 		{"kind": "horde", "count": 1}]])
 	for i in machines - 1:
-		Run.machines.build(&"key_chest", true)
+		Run.machines.build(&"horn_crusher", true)
 	assert_true(Flow.act(&"start_wave"))
 
 
@@ -34,6 +34,13 @@ func _m(i: int) -> MachineSystem.MachineInst:
 
 func _repair_actions() -> Array:
 	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == &"repair_machine")
+
+
+## Stwory nieprzebijalne i juz przy pulapkach – sam atak.
+func _immortal() -> void:
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		TrapSystem.set_hp(v, 1000000.0)
+		v.walk_left = 0.0
 
 
 func _until_event(name: String, max_s: float = 200.0) -> void:
@@ -46,8 +53,8 @@ func _until_event(name: String, max_s: float = 200.0) -> void:
 func test_hp_per_tier_and_off_outside_loop() -> void:
 	Flow.start()
 	var base := int(DB.balance.get_value(HP))
-	assert_eq(_m(0).hp_max, base)
-	var t2 := Run.machines.build(&"acid_vat", true)
+	assert_eq(_m(0).hp_max, roundi(base * (DB.machine(_m(0).def_id) as MachineDef).hp_mult))
+	var t2 := Run.machines.build(&"penance_clock", true)
 	assert_eq(t2.hp_max, base + int(DB.balance.get_value("phase.machine_hp.per_tier")))
 	var j: Dictionary = GameAPI.snapshot()["run"]["machines"][1]
 	assert_eq([j["hp"], j["hp_max"], j["broken"]], [t2.hp_max, t2.hp_max, false])
@@ -77,29 +84,31 @@ func test_harmless_wave_does_no_damage() -> void:
 	assert_eq(_m(0).hp, float(_m(0).hp_max))
 
 
-## Jeden stwor w Maszynie z atakiem 2/s: 2 punkty na sekunde, zdarzenie na pelny punkt, a nie co tick.
+## Stwor z atakiem 2/s: 2 punkty na sekunde od dojscia, zdarzenie na pelny punkt, a nie co tick.
 func test_attack_per_second_and_grouped_events() -> void:
 	_wave(2.0, 1, 1)
-	while _m(0).state != MachineSystem.ACTIVE:
-		GameAPI.advance(1)
+	GameAPI.advance(2)
+	assert_eq(Run.phase.to_json()["attackers"], [], "jeszcze idzie")
+	_immortal()
 	var hp := _m(0).hp
-	var before := int(rec.call(&"count", "machine_hit"))
 	GameAPI.advance(DB.balance.s_to_ticks(2.0))
 	assert_almost_eq(hp - _m(0).hp, 4.0, 0.001)
-	assert_eq(int(rec.call(&"count", "machine_hit")) - before, 4)
-	assert_eq(Run.phase.to_json()["attackers"], [{"victim": _m(0).victims[0].id, "machine": _m(0).id, "attack": 2.0}])
+	assert_eq(int(rec.call(&"count", "machine_hit")), 4)
+	assert_eq(Run.phase.to_json()["attackers"], [{"victim": (Run.chute.waiting()[0] as VictimSystem.VictimInst).id,
+		"machine": _m(0).id, "attack": 2.0}])
 
 
 func test_waiting_attack_by_ring() -> void:
-	_wave(1.0, 4, 2, {"phase.auto_feed": false, "phase.spawn_batch": 4})
+	_wave(1.0, 4, 2, {"phase.spawn_batch": 4, "phase.creature.walk_s": 0})
 	GameAPI.advance(2)
 	var hit: Array = MachineHealth.attacks().map(func(a: Dictionary) -> int: return int(a["machine"]))
 	assert_eq(hit, [_m(0).id, _m(1).id, _m(0).id, _m(1).id])
 
 
 func test_pause_stops_damage() -> void:
-	_wave(5.0, 3, 1)
+	_wave(5.0, 3, 1, {"phase.creature.walk_s": 0})
 	GameAPI.advance(20)
+	assert_lt(_m(0).hp, float(_m(0).hp_max))
 	var hp := _m(0).hp
 	Hourglass.push_pause(&"debug")
 	GameAPI.advance(40)
@@ -107,25 +116,25 @@ func test_pause_stops_damage() -> void:
 	Hourglass.pop_pause(&"debug")
 
 
-func test_broken_machine_returns_victims_and_takes_none() -> void:
-	_wave(0.5, 6, 2)
-	while _m(0).state != MachineSystem.ACTIVE:
-		GameAPI.advance(1)
-	var inside: int = _m(0).victims[0].id
+func test_broken_trap_stops_and_creatures_move_on() -> void:
+	_wave(0.5, 6, 2, {"phase.creature.walk_s": 0})
+	GameAPI.advance(2)
+	_immortal()
 	_m(0).hp = 0.01
 	GameAPI.advance(1)
 	assert_eq(_m(0).state, MachineSystem.BROKEN)
-	assert_true(_m(0).victims.is_empty())
 	var ev: Dictionary = rec.call(&"of", "machine_broken")[0]
 	assert_eq([ev["machine"], ev["working"]], [_m(0).id, 1])
 	assert_true(bool(Run.snapshot()["machines"][0]["broken"]))
-	assert_false(Run.machines.idle_machines().has(_m(0)))
-	assert_eq(Run.phase.returned.map(func(v: VictimSystem.VictimInst) -> int: return v.id), [inside])
+	for a in MachineHealth.attacks():
+		assert_eq(a["machine"], _m(1).id)
+	var cycles := _m(0).cycles
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		v.hp = 1.0
 	_m(1).hp = 100000.0
 	assert_true(Flow.until(PhaseSystem.BREAK))
-	assert_true(Run.is_alive)
-	assert_eq(_m(0).cycles, 0)
-	assert_eq(Run.kills + Run.spared, 6, "kazdy stwor rozliczony raz, takze wypchniety")
+	assert_eq(_m(0).cycles, cycles)
+	assert_eq(Run.kills, 6)
 
 
 func test_repair_only_between_waves_for_scrap() -> void:
@@ -159,7 +168,7 @@ func test_repair_brings_broken_back() -> void:
 
 
 func test_all_broken_in_wave_loses() -> void:
-	_wave(5.0, 8, 1, {HP: 10})
+	_wave(5.0, 8, 1, {HP: 2})
 	_until_event("life_ended")
 	assert_false(Run.is_alive)
 	assert_eq(str(rec.call(&"of", "life_ended")[0]["reason"]), "machines_destroyed")
@@ -187,7 +196,7 @@ func test_last_working_machine_stays() -> void:
 
 func test_repair_spell_fixes_all_and_has_highest_need() -> void:
 	Flow.start({}, [[{"kind": "horde", "count": 30}]])
-	Run.machines.build(&"key_chest", true)
+	Run.machines.build(&"horn_crusher", true)
 	assert_true(Flow.until(PhaseSystem.HORDE))
 	Run.battle._cast("repair", 1)
 	assert_false(bool(rec.call(&"of", "spell_cast")[0]["applied"]), "nic do naprawy")
@@ -206,19 +215,15 @@ func test_repair_spell_fixes_all_and_has_highest_need() -> void:
 			assert_gt(BattleReelSystem.charge_need("repair"), BattleReelSystem.charge_need(id), id)
 
 
-func test_boss_attacks_and_returns_from_broken() -> void:
-	Flow.start({"phase.boss.mini_hp": 30},
+func test_boss_attacks() -> void:
+	Flow.start({"phase.boss.mini_hp": 30000, "phase.creature.walk_s": 0},
 		[[{"kind": "horde", "count": 1, "boss_attack": 3}], [{"kind": "horde", "count": 1}]])
-	Run.machines.build(&"key_chest", true)
 	assert_true(Flow.until(PhaseSystem.HORDE))
-	while not _m(0).victims.any(func(v: VictimSystem.VictimInst) -> bool: return v.boss != &""):
-		GameAPI.advance(1)
-	assert_eq(float(MachineHealth.attacks()[0]["attack"]), 3.0)
-	_m(0).hp = 0.01
-	GameAPI.advance(1)
-	assert_eq(Run.phase.boss_out.id, Run.phase.boss_id)
 	GameAPI.advance(2)
-	assert_null(Run.phase.boss_out, "wrocil na pierscien albo do drugiej Maszyny")
+	assert_eq(MachineHealth.attacks(), [{"victim": Run.phase.boss_id, "machine": _m(0).id, "attack": 3.0}] as Array[Dictionary])
+	var hp := _m(0).hp
+	GameAPI.advance(DB.balance.s_to_ticks(1.0))
+	assert_almost_eq(hp - _m(0).hp, 3.0, 0.001)
 
 
 func test_save_keeps_health() -> void:

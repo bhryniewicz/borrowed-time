@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Zetony EffectChip (M4 §12, E6): to samo zrodlo odswieza, rozne zrodla tego samego statu dodaja sie (nie mnoza),
 # licznik stoi w pauzie, wygasniecie emituje boost_ended / effect_removed.
 

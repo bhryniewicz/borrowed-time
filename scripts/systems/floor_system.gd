@@ -67,6 +67,12 @@ func add_slot(source: StringName) -> bool:
 	return true
 
 
+## Odleglosc miejsc siatki: roznica kolumn + roznica rzedow (sasiad bokiem = 1).
+func distance(a: int, b: int) -> int:
+	@warning_ignore("integer_division")
+	return absi(a % cols - b % cols) + absi(a / cols - b / cols)
+
+
 func free_count() -> int:
 	return cells.count(FREE)
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecreeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/decree_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"take_best_machine"
+kind = &"take_machine"
+name_key = "DECREE_TAKE_BEST_MACHINE_NAME"
+desc_key = "DECREE_TAKE_BEST_MACHINE_DESC"
+icon = &"icon_decree_audit"
+weight = 1.0
+pick = &"priciest"
+return_crystals = false
+note = "Najdroższa pułapka; kryształy przepadają · ROBOCZE"

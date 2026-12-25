@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MachineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/machine_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mist_compressor"
+name_key = "MACHINE_MIST_COMPRESSOR_NAME"
+desc_key = "MACHINE_MIST_COMPRESSOR_DESC"
+desc_args = {"h": ["@hp_mult", "mult"]}
+family = &"ecto"
+tier = 1
+slot_size = 1
+cost_sand_s = 15.0
+cost_blood = 0
+cost_souls = 0
+work_time_s = 0.0
+role = &"defend"
+effect = &"taunt"
+damage = 0.0
+power = 0.0
+effect_s = 0.0
+targets = 1
+hp_mult = 2.5
+souls = 0
+crystal_slots = 1
+art_id = &"machine_mist_compressor"
+icon_id = &"icon_machine_mist_compressor"
+note = "Kompresor mgły · pułapka z listy autora (25.12.2026) · ROBOCZE wszystkie liczby"

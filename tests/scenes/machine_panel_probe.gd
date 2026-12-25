@@ -13,6 +13,7 @@
 #   --tour=1        wejście → strzałka w prawo → powrót do Piwnicy → karta z posadzki → rozbiórka → Piwnica
 #                   (klatki kroków w dzienniku: PROBE_AT)
 #   --shot=<png>    zapis ostatniej klatki i koniec (bez --write-movie, z --fixed-fps)
+#   --phase – życie z pętlą piętra (pułapki mają życie)
 #   --locale=pl|en, --motion=reduced
 extends Node
 
@@ -46,7 +47,7 @@ func _list(key: String) -> PackedStringArray:
 
 
 func _setup() -> void:
-	GameAPI.start_life({"seed": 3})
+	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": true} if _o.has("phase") else {}})
 	Run.earn(&"blood", int(_o["blood"]), &"probe")
 	Run.earn(&"souls", 100, &"probe")
 	if _o.has("slots"):

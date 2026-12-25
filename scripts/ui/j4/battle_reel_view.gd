@@ -25,6 +25,7 @@ const CURRENCIES: Array[StringName] = [&"blood", &"souls"]
 var grid: ReelGrid
 var res_row: ResourceRowJ4
 var niche: HourglassNiche
+var gate := Callable()  # (live) → czy wolno już podmienić symbole; BattleSkin pod roletą (pusty – od razu)
 
 var _on := false
 var _data := {}
@@ -104,12 +105,18 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
-## Wejście w tryb i wyjście z niego czekają, aż bębny staną (i zgasną linie).
-func _sync() -> void:
+## Sprawdza tryb w najbliższej klatce, bez czekania na POLL_S.
+func resync() -> void:
+	_poll = 0.0
+
+
+## Wejście w tryb i wyjście z niego czekają, aż bębny staną (i zgasną linie) oraz na `gate` (chyba że `force`).
+func _sync(force := false) -> void:
 	var live := BattleReelSystem.active() and Run.is_alive
 	if live:
 		_data = Run.battle.to_json()
-	if live != _on and not grid.busy() and _wins.is_empty():
+	var open := force or not gate.is_valid() or bool(gate.call(live))
+	if live != _on and open and not grid.busy() and _wins.is_empty():
 		_on = live
 		if live:
 			grid.show_symbols(_data["symbols"], _rest_grid())
@@ -143,7 +150,7 @@ func _on_spun(p: Dictionary) -> void:
 		grid.skip_play()
 	if not _on:
 		_poll = 0.0
-		_sync()
+		_sync(true)
 	_wins = []
 	_pending = p["spells"]
 	grid.spin_to(p["grid"], int(Run.battle.spins))

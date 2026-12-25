@@ -88,7 +88,18 @@ signal floor_entered(payload: Dictionary)
 ## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
 @warning_ignore("unused_signal")
 signal floor_descended(payload: Dictionary)
-## {depth, wave, kind (wave|horde), count (bez bossa)}.
+## Przygotowania bez limitu, koniec tylko akcja start_wave / start_horde: {depth, wave, waves, kind (wave|mini|main –
+## co czeka), untimed (true)}. Zegar pietra leci.
+@warning_ignore("unused_signal")
+signal prep_started(payload: Dictionary)
+## Przerwa po zwyklej fali albo po „zostaje”: {depth, wave (nastepna), waves, left_s,
+## total_s (wylosowana dlugosc)}.
+@warning_ignore("unused_signal")
+signal break_started(payload: Dictionary)
+## {depth, wave (ktora rusza), left_s (niewykorzystane), early (true = gracz ruszyl sam)} – przed wave_started.
+@warning_ignore("unused_signal")
+signal break_ended(payload: Dictionary)
+## {depth, wave, kind (wave|horde), boss (""|mini|main), count (bez bossa)}.
 @warning_ignore("unused_signal")
 signal wave_started(payload: Dictionary)
 ## {depth, wave, kind, time_s}.
@@ -97,6 +108,20 @@ signal wave_cleared(payload: Dictionary)
 ## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile}, depth, wave}.
 @warning_ignore("unused_signal")
 signal wave_paid(payload: Dictionary)
+## Pulapki (TrapSystem). machine -1 = zaklecie (effect spell:<id>); boss "" | mini | main.
+## {machine, def, effect, victim, ring, boss, damage (ile zycia ubylo), hp, hp_max, killed}.
+@warning_ignore("unused_signal")
+signal trap_hit(payload: Dictionary)
+## Pulapka zadzialala: {machine, def, effect, value (obrazenia albo sila), duration_s, victims [id], machines [id]};
+## przed trap_hit tego uderzenia.
+@warning_ignore("unused_signal")
+signal trap_effect(payload: Dictionary)
+## {victim, machine, def, ring (przed smiercia), weight, look, boss, cause (trap|execute|spell), stacks_pct}.
+@warning_ignore("unused_signal")
+signal enemy_killed(payload: Dictionary)
+## Otwarta rodzina pulapek: {family, source, machines [id definicji]}.
+@warning_ignore("unused_signal")
+signal family_unlocked(payload: Dictionary)
 ## Zycie Maszyn (MachineHealth). Pelne punkty, nie co tick: {machine, def, damage, hp, hp_max}.
 @warning_ignore("unused_signal")
 signal machine_hit(payload: Dictionary)
@@ -132,7 +157,13 @@ signal reward_offered(payload: Dictionary)
 ## {id, depth, wave}.
 @warning_ignore("unused_signal")
 signal reward_picked(payload: Dictionary)
+## {id, kind, perk} – koniec pietra: perk zablokowany rozporzadzeniem (YearsSystem) znow dziala.
+@warning_ignore("unused_signal")
+signal decree_expired(payload: Dictionary)
 # Automat bitewny (BattleReelSystem).
+## Automat zmienia tryb: {mode (battle|calm), prev, phase, depth, wave} – tuz przed phase_changed tej fazy.
+@warning_ignore("unused_signal")
+signal reel_mode_changed(payload: Dictionary)
 ## {grid [9 id], mode, stake (1–3), pay, cost {waluta: ile}, charges,
 ## meters [{id, have, need}] (po kreceniu), gained {id: n}, fired [id], lines [indeksy reels.lines],
 ## spells [{id, count, lines, overload}]} – przed spell_cast.
@@ -143,7 +174,7 @@ signal battle_reels_spun(payload: Dictionary)
 signal battle_stake_changed(payload: Dictionary)
 ## {id, count (sila: progi albo linie + przeladowanie), overload (bool),
 ## source (meter|line), applied (false = brak celu),
-## duration_s (0 = natychmiastowe), depth, wave}.
+## duration_s (0 = natychmiastowe), spins (krecenia Deszczu monet, inaczej 0), depth, wave}.
 @warning_ignore("unused_signal")
 signal spell_cast(payload: Dictionary)
 ## P-100 A: Koryto (TroughSystem, trough.enabled – domyslnie wylaczone).
@@ -172,8 +203,9 @@ signal trough_deepened(payload: Dictionary)
 ## full_total, class_power, hot_streak (tylko postac z goraca seria – ReelHotStreak.on_spin: {mult na tym spinie, extra
 ## {blood, souls} juz wliczone w total (wins[].amount bez premii), change ""|started|stepped|ended, level,
 ## next_mult}), visit_cells (pola z symbolem kontrolera; przy respinie tylko nowe – niepuste = zaraz po wyplacie
-## przyjdzie controller_visit)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora 23.12.2026) – zadnej pauzy
-## w chwili pociagniecia.
+## przyjdzie controller_visit), rain (tylko w Deszczu monet: {symbol, cells (zamienione pola), from (co na nich
+## wypadlo), spins_left}; grid jest juz po zamianie)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora
+## 23.12.2026) – zadnej pauzy w chwili pociagniecia.
 @warning_ignore("unused_signal")
 signal reels_spun(payload: Dictionary)
 ## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target executioner|
@@ -219,6 +251,17 @@ signal reels_hot_stepped(payload: Dictionary)
 ## {blood, souls} – suma premii w serii}.
 @warning_ignore("unused_signal")
 signal reels_hot_ended(payload: Dictionary)
+## Deszcz monet na zwyklym automacie (ReelCoinRain, efekt reel_convert). Start albo przedluzenie: {symbol, spins_left,
+## cells_per_spin, extended (juz padalo), source}.
+@warning_ignore("unused_signal")
+signal reels_rain_started(payload: Dictionary)
+## Kazde krecenie w deszczu (po reels_spun i wyplacie): {symbol, cells ([] = nie bylo czego zamienic), from
+## (poprzednie symbole tych pol), spins_left, spin_n}.
+@warning_ignore("unused_signal")
+signal reels_rain_spun(payload: Dictionary)
+## Koniec (tuz po ostatnim reels_rain_spun; koniec zycia go nie wysyla): {symbol, spins, cells (ile pol razem), source}.
+@warning_ignore("unused_signal")
+signal reels_rain_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal currency_changed(payload: Dictionary)
 @warning_ignore("unused_signal")
@@ -375,7 +418,8 @@ signal unrest_stage(payload: Dictionary)
 ## Wizyta kontrolera (ControllerVisit; symbol na automacie, po reels_spun i wyplacie; przy bonusie albo Ocalonym z tego
 ## samego spinu – dopiero po nich): {cells (pola siatki 0–8), spin_n, offer (false = pula pusta, wyboru nie bedzie),
 ## delay_s}. Piasek leci (animacja kosztuje czas); pauza dopiero z otwarciem wyboru: shackle_offer {source "controller",
-## stage 0} + screen_opened – po delay_s albo, gdy UI zglosi PAUSE_CONTROLLER_ANIM (push_pause), zaraz po pop_pause.
+## stage 0, decrees {id: konkret kary – DecreeOffer.build}} + screen_opened –
+## po delay_s albo, gdy UI zglosi PAUSE_CONTROLLER_ANIM (push_pause), zaraz po pop_pause.
 @warning_ignore("unused_signal")
 signal controller_visit(payload: Dictionary)
 @warning_ignore("unused_signal")

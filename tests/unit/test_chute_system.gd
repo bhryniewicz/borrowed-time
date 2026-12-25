@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # ChuteSystem (M2 §12, D204 – Z07): start 2, fala 2 co chute.wave_interval_s (dane); fale bez kumulacji – nadwyzka
 # bez wolnego pierscienia przepada od razu (licznik lost, zdarzenie wave_lost), bez rynny; licznik fali nie stoi.
 

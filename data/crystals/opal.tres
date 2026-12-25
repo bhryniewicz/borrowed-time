@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"opal"
 name_key = "CRYSTAL_OPAL_NAME"
-desc_key_by_family = {"penance": "CRYSTAL_OPAL_PENANCE_DESC", "trial": "CRYSTAL_OPAL_TRIAL_DESC", "verdict": "CRYSTAL_OPAL_VERDICT_DESC"}
-desc_args = {"souls": ["@effects.verdict.0.value", "int"]}
+desc_key_by_family = {"penance": "CRYSTAL_OPAL_PENANCE_DESC", "trial": "CRYSTAL_OPAL_TRIAL_DESC", "verdict": "CRYSTAL_OPAL_VERDICT_DESC", "mech": "CRYSTAL_OPAL_TRAP_DESC", "tesla": "CRYSTAL_OPAL_TRAP_DESC", "ecto": "CRYSTAL_OPAL_TRAP_DESC", "seal": "CRYSTAL_OPAL_TRAP_DESC"}
+desc_args = {"souls": ["@effects.verdict.0.value", "int"], "reach": ["crystals.trap_opal_reach", "int"]}
 rarity = 5
-effects = {"penance": [], "trial": [], "verdict": [{"effect": "souls_per_kill", "value": "crystals.opal_verdict_souls"}]}
+effects = {"penance": [], "trial": [], "verdict": [{"effect": "souls_per_kill", "value": "crystals.opal_verdict_souls"}], "mech": [{"effect": "trap_reach_add", "value": "crystals.trap_opal_reach"}], "tesla": [{"effect": "trap_reach_add", "value": "crystals.trap_opal_reach"}], "ecto": [{"effect": "trap_reach_add", "value": "crystals.trap_opal_reach"}], "seal": [{"effect": "trap_reach_add", "value": "crystals.trap_opal_reach"}]}
 icon_id = &"crystal_opal_32"
 art_id = &"crystal_opal_16"
 note = "Opal · legendarny · Pokuta i Próba bez efektu od 22.12.2026 (Ocaleni tylko z automatu – nowy efekt: pytanie do autora) · ROBOCZE"

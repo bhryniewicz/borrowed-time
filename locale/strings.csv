@@ -1012,3 +1012,115 @@ UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
 UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
 UI_BOSS_MAIN_NAME,Auditor General,Audytor generalny
+DECREE_BLOCK_PERK_NAME,SUSPENDED PRIVILEGE,ZAWIESZENIE UPRAWNIEŃ
+DECREE_BLOCK_PERK_DESC,Suspended until the end of the floor: {perk}.,Zawieszone do końca piętra: {perk}.
+DECREE_TAKE_MACHINE_NAME,TRAP SEIZURE,ZAJĘCIE PUŁAPKI
+DECREE_TAKE_MACHINE_DESC,The company takes: {machine}. Its crystals return to your stock.,Firma zabiera: {machine}. Kryształy wracają do zapasu.
+DECREE_TAKE_BEST_MACHINE_NAME,REQUISITION,REKWIZYCJA
+DECREE_TAKE_BEST_MACHINE_DESC,The company takes your most expensive trap: {machine}. Its crystals are lost.,Firma zabiera najdroższą pułapkę: {machine}. Kryształy przepadają.
+DECREE_TAKE_CRYSTAL_NAME,CRYSTAL DEPOSIT,DEPOZYT KRYSZTAŁU
+DECREE_TAKE_CRYSTAL_DESC,Crystals to hand over: {n}.,Kryształy do oddania: {n}.
+DECREE_TAKE_CRYSTALS_NAME,CRYSTAL CONFISCATION,KONFISKATA KRYSZTAŁÓW
+DECREE_TAKE_CRYSTALS_DESC,Crystals to hand over: {n}.,Kryształy do oddania: {n}.
+DECREE_TAKE_BLOOD_NAME,FINE,GRZYWNA
+DECREE_TAKE_BLOOD_DESC,Payable to the company: {n} Blood.,Do kasy firmy: {n} Krwi.
+DECREE_TAKE_SOULS_NAME,SOUL LEVY,DANINA W DUSZACH
+DECREE_TAKE_SOULS_DESC,Souls to hand over: {n}.,Dusze do oddania: {n}.
+DECREE_TAKE_SCRAP_NAME,RETURN OF MATERIALS,ZWROT MATERIAŁÓW
+DECREE_TAKE_SCRAP_DESC,Scrap to hand over: {n}.,Złom do oddania: {n}.
+DECREE_END_FLOOR_NAME,FLOOR CLOSURE,ZAMKNIĘCIE PIĘTRA
+DECREE_END_FLOOR_DESC,"The floor closes at once. No pay, no reward.",Piętro zamknięte od zaraz. Bez zapłaty i bez nagrody.
+MACHINE_HORN_CRUSHER_NAME,HORN CRUSHER,KRUSZARKA ROGÓW
+MACHINE_HORN_CRUSHER_DESC,"Crushes one creature for {d} every {s} s. Slow, but nothing walks away whole.","Miażdży jednego stwora za {d} co {s} s. Powolna, ale nikt nie wychodzi z niej cały."
+MACHINE_SALT_PUMP_NAME,SALT PUMP,POMPA SOLNA
+MACHINE_SALT_PUMP_DESC,Sprays every creature standing at it for {d} every {s} s.,"Zalewa solą wszystkie stwory, które przy niej stoją: {d} co {s} s."
+MACHINE_EXORCISM_BELL_NAME,EXORCISM BELL,DZWONNICA EGZORCYZMÓW
+MACHINE_EXORCISM_BELL_DESC,Rings every {s} s: all creatures take {p}% more damage for {t} s.,Bije co {s} s: wszystkie stwory dostają o {p}% więcej obrażeń przez {t} s.
+MACHINE_RELIC_MILL_NAME,RELIC MILL,MŁYN RELIKWII
+MACHINE_RELIC_MILL_DESC,Does not hit. Neighbouring traps deal {p}% more damage.,Sam nie bije. Sąsiednie pułapki zadają o {p}% więcej obrażeń.
+MACHINE_FEAR_CONDENSER_NAME,FEAR CONDENSER,KONDENSATOR STRACHU
+MACHINE_FEAR_CONDENSER_DESC,"Lightning every {s} s: {d} to the first creature, then jumps on, up to {n} in all. Each jump keeps {p}% of its force.","Piorun co {s} s: {d} w pierwszego stwora, potem skacze dalej, razem najwyżej {n}. Każdy skok zachowuje {p}% siły."
+MACHINE_SACRED_LIGHT_NAME,SACRED LIGHT GENERATOR,GENERATOR ŚWIATŁA SAKRALNEGO
+MACHINE_SACRED_LIGHT_DESC,A steady beam on the creature with the most life: {d} every {s} s. Made for bosses.,"Ciągły promień w stwora, który ma najwięcej życia: {d} co {s} s. Stworzony na bossów."
+MACHINE_SIGIL_PROJECTOR_NAME,SIGIL PROJECTOR,PROJEKTOR SIGILI
+MACHINE_SIGIL_PROJECTOR_DESC,Shields neighbouring traps: absorbs {p}% of every hit.,Osłania sąsiednie pułapki: pochłania {p}% każdego ciosu.
+MACHINE_PENANCE_CLOCK_NAME,PENANCE CLOCK,ZEGAR POKUTY
+MACHINE_PENANCE_CLOCK_DESC,All creatures walk and strike {p}% slower.,Wszystkie stwory chodzą i biją o {p}% wolniej.
+MACHINE_RESONANCE_CAGE_NAME,RESONANCE CAGE,KLATKA REZONANSU
+MACHINE_RESONANCE_CAGE_DESC,Every {s} s locks up one creature for {t} s: it cannot strike and takes {m} damage.,Co {s} s zamyka jednego stwora na {t} s: nie może bić i dostaje obrażenia {m}.
+MACHINE_MIST_COMPRESSOR_NAME,MIST COMPRESSOR,KOMPRESOR MGŁY
+MACHINE_MIST_COMPRESSOR_DESC,Draws creatures away from neighbouring traps. Has {h} life.,Ściąga na siebie stwory od sąsiednich pułapek. Ma {h} życia.
+MACHINE_SOUL_SEPARATOR_NAME,SOUL SEPARATOR,SEPARATOR DUSZ
+MACHINE_SOUL_SEPARATOR_DESC,Every {s} s finishes off a creature with {p}% life or less. Souls for each: {n}. Bosses resist.,"Co {s} s dobija stwora, któremu zostało najwyżej {p}% życia. Dusze za każdego: {n}. Bossowie się opierają."
+MACHINE_ECTO_STILL_NAME,ECTOPLASM STILL,DESTYLATOR EKTOPLAZMY
+MACHINE_ECTO_STILL_DESC,Slowly mends damaged neighbouring traps: {h} life every {s} s.,Powoli łata uszkodzone sąsiednie pułapki: {h} życia co {s} s.
+MACHINE_SEAL_GENERATOR_NAME,SEAL GENERATOR,GENERATOR PIECZĘCI
+MACHINE_SEAL_GENERATOR_DESC,Every {s} s seals neighbouring traps: nothing can hurt them for {t} s.,Co {s} s pieczętuje sąsiednie pułapki: przez {t} s nic ich nie rani.
+MACHINE_CLEANSING_FURNACE_NAME,CLEANSING FURNACE,PIEC OCZYSZCZENIA
+MACHINE_CLEANSING_FURNACE_DESC,Burns every creature in the hall for {d} every {s} s.,Wypala wszystkie stwory na sali: {d} co {s} s.
+MACHINE_CURSE_SPLITTER_NAME,CURSE SPLITTER,ROZDZIELACZ KLĄTW
+MACHINE_CURSE_SPLITTER_DESC,Damage dealt to neighbouring traps is split equally between them and the Splitter.,Obrażenia zadane sąsiednim pułapkom dzielą się po równo między nie i Rozdzielacz.
+MACHINE_SIN_ARCHIVE_NAME,ARCHIVE OF SINS,ARCHIWUM GRZECHÓW
+MACHINE_SIN_ARCHIVE_DESC,"Files away every kill: all traps deal {p}% more damage until the end of the floor, up to {c}%.","Kataloguje każde zabójstwo: wszystkie pułapki zadają o {p}% więcej obrażeń do końca piętra, najwyżej o {c}%."
+FAMILY_MECH_NAME,MECHANICAL,MECHANICZNE
+FAMILY_TESLA_NAME,TESLA,TESLA
+FAMILY_ECTO_NAME,SPECTRAL,WIDMOWE
+FAMILY_SEAL_NAME,SEALS,PIECZĘCIE
+UI_FAMILY_MECH,MECHANICAL,MECHANICZNE
+UI_FAMILY_TESLA,TESLA,TESLA
+UI_FAMILY_ECTO,SPECTRAL,WIDMOWE
+UI_FAMILY_SEAL,SEALS,PIECZĘCIE
+WHY_FAMILY_LOCKED,BUY THE SEAL KIT IN THE SHOP,KUP ZESTAW PIECZĘCI W SKLEPIE
+CRYSTAL_QUARTZ_TRAP_DESC,Trap: time between strikes {rate}. A trap that works all the time gets stronger instead.,Pułapka: czas między uderzeniami {rate}. Pułapka działająca stale jest za to silniejsza.
+CRYSTAL_GARNET_TRAP_DESC,Trap: +{pow}% damage. A trap that does not hit gets a stronger effect.,"Pułapka: +{pow}% obrażeń. Pułapka, która nie bije, ma silniejszy efekt."
+CRYSTAL_ONYX_TRAP_DESC,Trap: {dbl}% chance to strike twice.,"Pułapka: {dbl}% szansy, że uderzy dwa razy."
+CRYSTAL_OPAL_TRAP_DESC,Trap: reaches {reach} further: more targets or more neighbours.,Pułapka: zasięg większy o {reach}: więcej celów albo sąsiadów.
+CRYSTAL_AMETHYST_TRAP_DESC,"Trap: +{pow}% damage or effect, but time between strikes {rate}.","Pułapka: +{pow}% obrażeń albo efektu, ale czas między uderzeniami {rate}."
+COUNTER_SEAL_KIT_NAME,SEAL KIT,ZESTAW PIECZĘCI
+COUNTER_SEAL_KIT_DESC,Opens the Seals family: {n} new traps to build in this job.,Otwiera rodzinę Pieczęci: nowe pułapki do budowy w tym zleceniu ({n}).
+COUNTER_SEAL_KIT_SAY,Do not lick the wax.,Nie liż wosku.
+CHAR_BUTCHER_BOON_TRAPS,Mechanical traps cost {pct}% less to build.,Mechaniczne pułapki kosztują {pct}% mniej przy budowie.
+CHAR_BUTCHER_BANE_TRAPS,Spectral traps cost {pct}% more to build.,Widmowe pułapki kosztują {pct}% więcej przy budowie.
+CHAR_PENITENT_BOON_TRAPS,Spectral traps cost {pct}% less to build.,Widmowe pułapki kosztują {pct}% mniej przy budowie.
+CHAR_PENITENT_BANE_TRAPS,Mechanical traps cost {pct}% more to build.,Mechaniczne pułapki kosztują {pct}% więcej przy budowie.
+CHAR_CLOCKMAKER_BOON_TRAPS,Every job starts with an Executioner at your first trap.,Każde zlecenie zaczyna się z Katem przy pierwszej pułapce.
+UI_SHARES_D_EXORCISM_BELL,One strike and they remember every sin.,Jedno uderzenie i przypominają sobie każdy grzech.
+UI_SHARES_D_ECTO_STILL,It drips day and night. Do not ask from whom.,Kapie dzień i noc. Nie pytaj z kogo.
+UI_SHARES_D_PENANCE_CLOCK,It runs late on purpose.,Spóźnia się celowo.
+UI_SHARES_D_RELIC_MILL,Grinds saints into ammunition. Fully licensed.,Mieli świętych na amunicję. Pełna licencja.
+UI_SHARES_D_SACRED_LIGHT,Bright enough to read the fine print.,"Dość jasne, żeby przeczytać drobny druk."
+UI_SHARES_D_SOUL_SEPARATOR,"Two rings, one soul, no refunds.","Dwa pierścienie, jedna dusza, bez zwrotów."
+UI_REEL_MODE_BATTLE,BATTLE,BOJOWY
+UI_REEL_MODE_CALM,BREAK,PRZERWA
+UI_PHASE_UNTIMED,NO LIMIT,BEZ LIMITU
+UI_TRAP_ROLE,Role,Rola
+UI_TRAP_ROLE_ATTACK,attack,atak
+UI_TRAP_ROLE_DEFEND,defence,obrona
+UI_TRAP_ROLE_BUFF,support,wsparcie
+UI_TRAP_DAMAGE,Damage,Obrażenia
+UI_TRAP_EVERY,Works every,Działa co
+UI_TRAP_ALWAYS,all the time,cały czas
+UI_TRAP_TARGET,Target,Cel
+UI_TRAP_AT_ONE,one creature,jeden stwór
+UI_TRAP_AT_MANY_FMT,creatures: {n},stwory: {n}
+UI_TRAP_AT_GROUP,all standing at it,wszyscy przy niej
+UI_TRAP_AT_HALL,whole hall,cała sala
+UI_TRAP_AT_NEAR,traps next to it,pułapki obok
+UI_TRAP_AT_REACH_FMT,"traps, reach {n}","pułapki, zasięg {n}"
+UI_TRAP_AT_TRAPS,all traps,wszystkie pułapki
+UI_TRAP_POWER_CHAIN,Next target takes,Następny cel dostaje
+UI_TRAP_POWER_WEAKEN_ALL,Damage they take,Obrażenia stworów
+UI_TRAP_POWER_BUFF_NEIGHBORS,Damage bonus,Premia do obrażeń
+UI_TRAP_POWER_SHIELD_NEIGHBORS,Hits reduced by,Zdejmuje z ciosu
+UI_TRAP_POWER_SLOW,Slows down by,Spowalnia o
+UI_TRAP_POWER_EXECUTE,Kills below life,Dobija od życia
+UI_TRAP_POWER_REPAIR_NEIGHBORS,Life restored,Naprawia życia
+UI_TRAP_POWER_STACKING_BUFF,Damage per kill,Obrażenia za zabicie
+UI_TRAP_LASTS,Lasts,Trwa
+UI_TRAP_SOULS,Per kill,Za dobicie
+UI_TRAP_LIFE,Life,Życie
+UI_TRAP_EFFECT,Effect,Efekt
+UI_TRAP_DOES_TAUNT,draws creatures in,ściąga stwory
+UI_TRAP_DOES_SHARE_DAMAGE,splits their hits,dzieli ich ciosy
+UI_TRAP_DOES_HOLD,holds it still,unieruchamia
+UI_TRAP_DOES_IMMUNE_NEIGHBORS,cannot be hurt,nietykalne

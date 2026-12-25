@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Krysztaly (M4 §12): efekty per rodzina (Kwarc, Granat, Ametyst, Onyks, Opal), gniazda (kazda Maszyna >= 1),
 # insert, rozbiorka,
 # zapas machines_only (Quartz Seed). Liczby z danych (balance.json → crystals), nie z testu.

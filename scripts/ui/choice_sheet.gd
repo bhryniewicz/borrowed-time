@@ -3,7 +3,8 @@
 # współrzędne): bordowy pasek, wydarte zdjęcie, nazwa, opis, kreska, pole pieczątki.
 # Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, stamp?, kind?, level?, next_level?,
 # was_text?, will_text?, delta_text?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
-# `cut` – kadr (ułamki), `pixel` – ikona na mgle; `kind` – dopisek pod nazwą („NOWY PERK”); `level` > 0 –
+# `cut` – kadr (ułamki), `pixel` – ikona na mgle; `pixel_fit` – ikona dowolnej wielkości na mgle, w całości i w skali
+# całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `kind` – dopisek pod nazwą („NOWY PERK”); `level` > 0 –
 # ulepszenie: odcisk poziomu i duże „było → będzie” zamiast opisu (ChoiceChange); `stamp` – czyj odcisk zostaje po
 # wyborze (domyślnie znak firmy).
 # Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
@@ -36,6 +37,11 @@ const DESC_LEAD := 2
 const FIELD := Rect2(91, 626, 260, 124)
 const FOG := &"choice_sheet_fog"
 const ICON_K := 3.0  # piksel ikony na ekranie
+const FIT_BOX := Vector2(330, 256)  # pole ikony `pixel_fit` w zdjęciu
+const FIT_K_MAX := 5
+const BADGE_BOX := Vector2(112, 104)
+const BADGE_PAD := Vector2(24, 20)  # od brzegu otworu – znak nie wchodzi pod wydarty papier
+const BADGE_DX := -34.0  # ikona odsuwa się od znaku
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const MUTED := 0.3
@@ -65,6 +71,8 @@ var _lit := false
 var _muted := false
 var _stamped := false
 var _t := -1.0  # czas stempla; < 0 – nie stempluje
+
+static var _used_rects := {}  # id ikony → Rect2 treści pliku
 
 
 ## `no` – numer druku na ekranie (1…4).
@@ -157,6 +165,13 @@ func _place_tool() -> void:
 
 func _fill_photo(to: Control) -> void:
 	var id := StringName(str(opt.get("photo", "")))
+	if bool(opt.get("pixel_fit", false)):
+		to.add_child(LevelPaper.art(UiAssets.texture(FOG, Vector2i(PHOTO.size)), PHOTO))
+		var badge := StringName(str(opt.get("badge", "")))
+		_fit_icon(to, id, PIC.get_center() + Vector2(0.0 if badge == &"" else BADGE_DX, 0), FIT_BOX)
+		if badge != &"":
+			_fit_icon(to, badge, PIC.end - BADGE_PAD - BADGE_BOX * 0.5, BADGE_BOX)
+		return
 	var tex := UiAssets.texture(id, Vector2i(PIC.size))
 	if bool(opt.get("pixel", false)):
 		to.add_child(LevelPaper.art(UiAssets.texture(FOG, Vector2i(PHOTO.size)), PHOTO))
@@ -175,6 +190,38 @@ func _fill_photo(to: Control) -> void:
 	var t := LevelPaper.art(cut, PIC)
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	to.add_child(t)
+
+
+## Pole treści pliku (bez przezroczystych marginesów), zapamiętane po id.
+static func _used(id: StringName, tex: Texture2D) -> Rect2:
+	if not _used_rects.has(id):
+		var img := tex.get_image()
+		if img.is_compressed():
+			img.decompress()
+		var u := img.get_used_rect()
+		_used_rects[id] = Rect2(u) if u.has_area() else Rect2(Vector2.ZERO, tex.get_size())
+	return _used_rects[id]
+
+
+## Ikona w największej skali całkowitej mieszczącej się w `box`, wyśrodkowana treścią pliku na `at`, z twardym cieniem.
+## Za duża do małego kadru – jej osobny mały rysunek (`small` w manifeście).
+static func _fit_icon(to: Control, id: StringName, at: Vector2, box: Vector2) -> void:
+	var tex := UiAssets.texture(id, Vector2i(48, 48))
+	var src := _used(id, tex)
+	var small := StringName(str(UiAssets.entry(id).get("small", "")))
+	if small != &"" and (src.size.x > box.x or src.size.y > box.y):
+		_fit_icon(to, small, at, box)
+		return
+	var k := clampi(floori(minf(box.x / src.size.x, box.y / src.size.y)), 1, FIT_K_MAX)
+	var cut := AtlasTexture.new()
+	cut.atlas = tex
+	cut.region = src
+	var sz := src.size * k
+	for shade: bool in [true, false]:
+		var ic := LevelPaper.art(cut, Rect2((at - sz * 0.5).round() + (Vector2(5, 6) if shade else Vector2.ZERO), sz))
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ic.self_modulate = Pal.INK if shade else Color.WHITE
+		to.add_child(ic)
 
 
 func _fill_text() -> void:

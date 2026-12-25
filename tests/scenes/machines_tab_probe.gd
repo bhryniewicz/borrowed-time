@@ -2,7 +2,7 @@
 # żeby część Maszyn była do kupienia. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/machines_tab_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 8 -- [opcje]
-#   --fam=verdict|trial|penance – wybrana kategoria; --stone=<rodzina> – najechany kamień kategorii;
+#   --fam=mech|tesla|ecto|seal – wybrana kategoria; --stone=<rodzina> – najechany kamień kategorii;
 #   --hover=<machine_id> – najechanie (dymek; przełącza na kategorię tej Maszyny);
 #   --tag=<machine_id> – prawdziwa mysz na karteczce „stoi: n” (z --build; --click: i klik – karta sztuki);
 #   --stamp=<machine_id> – klik w druk (stempel, budowa; z --poor: odmowa);
@@ -13,6 +13,7 @@
 #   --poor – bez dosypanych zasobów; --blood=n, --souls=n – ile dosypać; --locale=pl|en; --motion=reduced;
 #   --film – prawdziwą myszą: Piwnica → zębatka → trzy kategorie → najechania → odmowa → stempel → Piwnica z Maszyną
 #     (sama kończy nagranie; czas kroków wypisuje jako `FILM <s> <opis>`).
+#   --phase – życie z pętlą piętra;
 #   --short – film bez kategorii i bez druku z kłódką: najechanie, odmowa, stempel;
 #   --hold=<s> – film: po wejściu w zakładkę sonda stoi jeszcze <s> sekund (odsłuch tła zakładki).
 extends Node
@@ -54,7 +55,7 @@ func _list(key: String) -> PackedStringArray:
 
 
 func _build() -> void:
-	GameAPI.start_life({"seed": 3})
+	GameAPI.start_life({"seed": 3, "overrides": {"phase.enabled": true} if _o.has("phase") else {}})
 	AudioHub.hold_music(false)  # życie startuje w trakcie intra menu, które wstrzymało muzykę i już jej nie zwolni
 	var film := _o.has("film")
 	if not _o.has("poor"):

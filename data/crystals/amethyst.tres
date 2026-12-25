@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"amethyst"
 name_key = "CRYSTAL_AMETHYST_NAME"
-desc_key_by_family = {"penance": "CRYSTAL_AMETHYST_PENANCE_DESC", "trial": "CRYSTAL_AMETHYST_TRIAL_DESC", "verdict": "CRYSTAL_AMETHYST_VERDICT_DESC"}
-desc_args = {"loot": ["@effects.verdict.0.value", "pct"], "cyc": ["@effects.verdict.1.value", "mult"]}
+desc_key_by_family = {"penance": "CRYSTAL_AMETHYST_PENANCE_DESC", "trial": "CRYSTAL_AMETHYST_TRIAL_DESC", "verdict": "CRYSTAL_AMETHYST_VERDICT_DESC", "mech": "CRYSTAL_AMETHYST_TRAP_DESC", "tesla": "CRYSTAL_AMETHYST_TRAP_DESC", "ecto": "CRYSTAL_AMETHYST_TRAP_DESC", "seal": "CRYSTAL_AMETHYST_TRAP_DESC"}
+desc_args = {"loot": ["@effects.verdict.0.value", "pct"], "cyc": ["@effects.verdict.1.value", "mult"], "pow": ["crystals.trap_amethyst_power", "pct"], "rate": ["crystals.trap_amethyst_rate", "mult"]}
 rarity = 3
-effects = {"penance": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}], "trial": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}], "verdict": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}]}
+effects = {"penance": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}], "trial": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}], "verdict": [{"effect": "loot_bonus_pct", "value": "crystals.amethyst_loot_pct"}, {"effect": "cycle_mult", "value": "crystals.amethyst_cycle"}], "mech": [{"effect": "trap_power_pct", "value": "crystals.trap_amethyst_power"}, {"effect": "trap_rate_mult", "value": "crystals.trap_amethyst_rate"}], "tesla": [{"effect": "trap_power_pct", "value": "crystals.trap_amethyst_power"}, {"effect": "trap_rate_mult", "value": "crystals.trap_amethyst_rate"}], "ecto": [{"effect": "trap_power_pct", "value": "crystals.trap_amethyst_power"}, {"effect": "trap_rate_mult", "value": "crystals.trap_amethyst_rate"}], "seal": [{"effect": "trap_power_pct", "value": "crystals.trap_amethyst_power"}, {"effect": "trap_rate_mult", "value": "crystals.trap_amethyst_rate"}]}
 icon_id = &"icon_crystal_amethyst"
 art_id = &"icon_crystal_amethyst_s"
 note = "Ametyst · 5. kryształ (decyzja autora 24.12.2026) · większy łup za dłuższą pracę · działanie, liczby i rarity (jak Granat) ROBOCZE – kryształy nie są drabiną rzadkości"

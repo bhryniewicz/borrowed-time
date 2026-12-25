@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"onyx"
 name_key = "CRYSTAL_ONYX_NAME"
-desc_key_by_family = {"penance": "CRYSTAL_ONYX_PENANCE_DESC", "trial": "CRYSTAL_ONYX_TRIAL_DESC", "verdict": "CRYSTAL_ONYX_VERDICT_DESC"}
-desc_args = {"x3": ["@effects.verdict.0.value", "pct"], "x3m": ["@effects.verdict.1.value", "mult"], "bite": ["@effects.verdict.2.value", "pct"], "bite_s": ["@effects.verdict.3.value", "mmss"], "rep": ["@effects.penance.0.value", "pct"], "rolls": ["@effects.trial.0.value", "int"], "cap": ["resolve.trial_survive_cap", "pct"]}
+desc_key_by_family = {"penance": "CRYSTAL_ONYX_PENANCE_DESC", "trial": "CRYSTAL_ONYX_TRIAL_DESC", "verdict": "CRYSTAL_ONYX_VERDICT_DESC", "mech": "CRYSTAL_ONYX_TRAP_DESC", "tesla": "CRYSTAL_ONYX_TRAP_DESC", "ecto": "CRYSTAL_ONYX_TRAP_DESC", "seal": "CRYSTAL_ONYX_TRAP_DESC"}
+desc_args = {"x3": ["@effects.verdict.0.value", "pct"], "x3m": ["@effects.verdict.1.value", "mult"], "bite": ["@effects.verdict.2.value", "pct"], "bite_s": ["@effects.verdict.3.value", "mmss"], "rep": ["@effects.penance.0.value", "pct"], "rolls": ["@effects.trial.0.value", "int"], "cap": ["resolve.trial_survive_cap", "pct"], "dbl": ["crystals.trap_onyx_double", "pct"]}
 rarity = 4
-effects = {"penance": [{"effect": "repeat_cycle_chance", "value": "crystals.onyx_penance_repeat"}], "trial": [{"effect": "survive_rolls", "value": "crystals.onyx_trial_rolls"}], "verdict": [{"effect": "loot_x3_chance", "value": "crystals.onyx_verdict_x3"}, {"effect": "loot_x3_mult", "value": "crystals.onyx_verdict_x3_mult"}, {"effect": "backfire_chance", "value": "crystals.onyx_verdict_backfire"}, {"effect": "backfire_s", "value": "crystals.onyx_backfire_s"}]}
+effects = {"penance": [{"effect": "repeat_cycle_chance", "value": "crystals.onyx_penance_repeat"}], "trial": [{"effect": "survive_rolls", "value": "crystals.onyx_trial_rolls"}], "verdict": [{"effect": "loot_x3_chance", "value": "crystals.onyx_verdict_x3"}, {"effect": "loot_x3_mult", "value": "crystals.onyx_verdict_x3_mult"}, {"effect": "backfire_chance", "value": "crystals.onyx_verdict_backfire"}, {"effect": "backfire_s", "value": "crystals.onyx_backfire_s"}], "mech": [{"effect": "trap_double_chance", "value": "crystals.trap_onyx_double"}], "tesla": [{"effect": "trap_double_chance", "value": "crystals.trap_onyx_double"}], "ecto": [{"effect": "trap_double_chance", "value": "crystals.trap_onyx_double"}], "seal": [{"effect": "trap_double_chance", "value": "crystals.trap_onyx_double"}]}
 icon_id = &"crystal_onyx_32"
 art_id = &"crystal_onyx_16"
 note = "Onyks · epicki · M7 (tylko Alembik/Czarna Koperta) · Próba „lepszy = przeżycie” ROBOCZE"

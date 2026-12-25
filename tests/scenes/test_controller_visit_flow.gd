@@ -26,7 +26,7 @@ func after_each() -> void:
 
 
 func _visit(cards: int) -> void:
-	Run.years_sys.circle = Run.years_sys.circle.merged({"shackle_choices": cards}, true)
+	DB.balance.override("reels.visit.choices", [cards])
 	DB.balance.override("reels.symbols", [VISIT])
 	GameAPI.decide({"id": "pull_lever"})
 	assert_true(Hourglass.anim_running(Hourglass.PAUSE_CONTROLLER_ANIM), "oferta czeka na wejście")

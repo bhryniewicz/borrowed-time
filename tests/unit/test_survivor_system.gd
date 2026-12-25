@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # SurvivorSystem po 22.12.2026: Ocalony tylko z automatu – ocalenie w Maszynie go nie daje; spawn → recruited / brew,
 # liczniki wyborow i zdarzenia do metryk.
 

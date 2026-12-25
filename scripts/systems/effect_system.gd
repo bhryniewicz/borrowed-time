@@ -18,6 +18,7 @@
 # M9: periodic (co every_s czasu zycia efekt), once_per_life
 # (event_hook z limitem uses) – _apply_m9.
 # M10: cycle_double – _apply_m10.
+# 25.12.2026: family_unlock (Sklep – SchematicSystem.unlock_family).
 # Feedback 14.11.2026: add_floor_slot (Sklep +1 SLOT – FloorSystem.add_slot).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
@@ -33,11 +34,11 @@ const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy M10 – _apply_m10.
 const M10_TYPES: Array[StringName] = [&"cycle_double"]
 ## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
-const BATTLE_TYPES: Array[StringName] = [&"machines_finish_cycle", &"machines_boost_timed", &"mark_timed",
-	&"machines_repair_all"]
+const BATTLE_TYPES: Array[StringName] = [&"enemies_damage_all", &"machines_boost_timed", &"mark_timed",
+	&"machines_repair_all", ReelCoinRain.EFFECT]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
-	"count", "every_s", "uses", "mult"]
+	"count", "every_s", "uses", "mult", "spins", "cells"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): ResolveSystem (loot, trial),
 ## MachineSystem (crystal_insert).
 const ON_LOOT: StringName = &"loot"
@@ -474,7 +475,8 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, efekty na czas i ladunki, Kajdany).
-	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot":
+	if M9_TYPES.has(type) or M10_TYPES.has(type) or type == &"add_floor_slot" \
+			or type == &"family_unlock":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
 
@@ -490,13 +492,13 @@ func _apply_sand(v: float, kill_capped: bool, source: StringName) -> bool:
 	return true
 
 
-## Zaklecia automatu bitewnego (dzialaja na Maszyny i bossa petli pietra). false = brak celu.
+## Zaklecia automatu bitewnego (dzialaja na pulapki i stwory petli pietra). false = brak celu.
 func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	var value := float(effect.get("value", 0.0))
 	var dur := DB.balance.s_to_ticks(float(effect.get("duration_s", 0.0)))
 	match type:
-		&"machines_finish_cycle":
-			return Run.phase.finish_cycles(int(effect.get("boss_hits", 0)))
+		&"enemies_damage_all":
+			return Run.traps.hurt_all(value, StringName(str(source)))
 		&"machines_boost_timed":
 			for m in Run.machines.instances:
 				add_machine_boost(StringName(str(effect.get("boost", ""))), m.id, value, source, dur)
@@ -505,6 +507,8 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 			return Run.phase.mark_target(value, dur, source)
 		&"machines_repair_all":
 			return Run.phase.health.repair_all()
+		ReelCoinRain.EFFECT:
+			return Run.reels.rain.start(effect, source)
 	return false
 
 
@@ -583,6 +587,8 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if M10_TYPES.has(type):
 		return _apply_m10(type, effect, source)
+	if type == &"family_unlock":
+		return Run.schematics.unlock_family(StringName(str(effect.get("family", ""))), source)
 	if type == &"add_floor_slot":  # Sklep „+1 SLOT”
 		return Run.floor_sys != null and Run.floor_sys.add_slot(source)
 	match type:

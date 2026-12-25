@@ -54,3 +54,4 @@ UI_FLOOR_GAIN_BLOOD_FMT,+{n} COINS,+{n} MONET
 UI_STAY_BLOOD,COINS,MONET
 UI_SPELL_BLOOD_RAIN_NAME,Coin rain,Deszcz monet
 UI_PHASE_SURPLUS_FMT,+{n} Coins for time left over,+{n} monet za zapas czasu
+DECREE_TAKE_BLOOD_DESC,Payable to the company: {n} Coins.,Do kasy firmy: {n} monet.

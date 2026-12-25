@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Model premii (M7 §12, mechaniki/02 §2.3, ROBOCZE): premie procentowe (Passa, Kat, stala premia Maszyny)
 # w JEDNEJ sumie – Passa +50%, Kat +15%, premia Maszyny +50% (fixture)
 # -> ×2,15; loot_mult Maszyny mnozy. Granat (+50%) wchodzi

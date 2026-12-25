@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DecreeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/decree_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"block_perk"
+kind = &"block_perk"
+name_key = "DECREE_BLOCK_PERK_NAME"
+desc_key = "DECREE_BLOCK_PERK_DESC"
+icon = &"icon_decree_block_perk"
+weight = 3.0
+note = "Losowy posiadany perk wyłączony do końca piętra · ROBOCZE"

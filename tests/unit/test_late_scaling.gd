@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # Z25 (D226): +1 ofiara w fali co chute.years_wave_every lat (max years_wave_max), kolejna Maszyna tego samego tieru
 # × machines.same_tier_growth (piasek, waluta, Zlom).
 

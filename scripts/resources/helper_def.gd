@@ -4,7 +4,7 @@
 class_name HelperDef
 extends Resource
 
-const FAMILIES: Array[StringName] = [&"verdict", &"penance", &"trial"]
+const FAMILIES: Array[StringName] = MachineDef.FAMILIES + MachineDef.LEGACY_FAMILIES
 const UPKEEP_CURRENCIES: Array[StringName] = [&"blood", &"sand", &"souls"]
 const SIGNS: Array[int] = [-1, 1]
 
@@ -14,7 +14,7 @@ const SIGNS: Array[int] = [-1, 1]
 ## Liczby w opisie (TextFmt, Q-125): {nazwa: [zrodlo, format]}, np. {"pts": ["@trial_points", "int"]};
 ## {} = opis bez liczb.
 @export var desc_args: Dictionary = {}
-## Rodziny Maszyn, przy ktorych moze stac (Kat: Wyrok, Proba; Spowiednik: Pokuta, Proba).
+## Rodziny Maszyn, przy ktorych moze stac (przy pulapce daje tylko tempo: stat helper_machine_speed_mult).
 @export var families: Array[StringName] = []
 ## Punkty przezycia w Probie: znak × balance[trial_points] (D16: Spowiednik +, Kat −).
 @export var trial_points: String = "helpers.trial_points"

@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 ## M3 §12: LifeSystem – wzor Blizn, Borrowed Minute, premie, Blizny znalezione, machines_known, stan miedzy zyciami.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")

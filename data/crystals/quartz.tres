@@ -6,10 +6,10 @@
 script = ExtResource("1")
 id = &"quartz"
 name_key = "CRYSTAL_QUARTZ_NAME"
-desc_key_by_family = {"penance": "CRYSTAL_QUARTZ_PENANCE_DESC", "trial": "CRYSTAL_QUARTZ_TRIAL_DESC", "verdict": "CRYSTAL_QUARTZ_VERDICT_DESC"}
-desc_args = {"cyc": ["@effects.verdict.0.value", "mult"], "sand": ["@effects.penance.0.value", "mmss"], "pts": ["@effects.trial.0.value", "int"]}
+desc_key_by_family = {"penance": "CRYSTAL_QUARTZ_PENANCE_DESC", "trial": "CRYSTAL_QUARTZ_TRIAL_DESC", "verdict": "CRYSTAL_QUARTZ_VERDICT_DESC", "mech": "CRYSTAL_QUARTZ_TRAP_DESC", "tesla": "CRYSTAL_QUARTZ_TRAP_DESC", "ecto": "CRYSTAL_QUARTZ_TRAP_DESC", "seal": "CRYSTAL_QUARTZ_TRAP_DESC"}
+desc_args = {"cyc": ["@effects.verdict.0.value", "mult"], "sand": ["@effects.penance.0.value", "mmss"], "pts": ["@effects.trial.0.value", "int"], "rate": ["crystals.trap_quartz_rate", "mult"]}
 rarity = 2
-effects = {"penance": [{"effect": "sand_per_victim_s", "value": "crystals.quartz_penance_sand_s"}], "trial": [{"effect": "trial_points", "value": "crystals.quartz_trial_pts"}], "verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}]}
+effects = {"penance": [{"effect": "sand_per_victim_s", "value": "crystals.quartz_penance_sand_s"}], "trial": [{"effect": "trial_points", "value": "crystals.quartz_trial_pts"}], "verdict": [{"effect": "cycle_mult", "value": "crystals.quartz_verdict_cycle"}], "mech": [{"effect": "trap_rate_mult", "value": "crystals.trap_quartz_rate"}], "tesla": [{"effect": "trap_rate_mult", "value": "crystals.trap_quartz_rate"}], "ecto": [{"effect": "trap_rate_mult", "value": "crystals.trap_quartz_rate"}], "seal": [{"effect": "trap_rate_mult", "value": "crystals.trap_quartz_rate"}]}
 icon_id = &"crystal_quartz_32"
 art_id = &"crystal_quartz_16"
 note = "Kwarc · niepospolity · M7, M8 (Lada 75 Krwi) · ROBOCZE"

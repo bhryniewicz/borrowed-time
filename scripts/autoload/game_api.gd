@@ -294,7 +294,7 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 		"ACTION_CLOSE_SCREEN"))
 	for def: Resource in DB.all(&"machines"):
 		var md := def as MachineDef
-		if md == null or not Run.machines.is_unlocked(md):
+		if md == null or not (Run.machines.is_unlocked(md) or Run.is_family_locked(md.family)):
 			continue
 		var can := Run.machines.can_build(md.id)
 		var a := _action(&"build_machine", KIND_BUILD, {"machine": String(md.id)}, Run.machines.build_cost(md),
@@ -307,6 +307,8 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			"work_time_s": md.work_time_s, "series_size": md.series_size, "crystal_slots": Run.machines.crystal_slots_of(md),
 			"rule": String(md.special_rule), "loot_bonus_pct": md.loot_bonus_pct, "built": built,
 			"desc_args": TextFmt.args(md.desc_args, md)}
+		if md.is_trap():
+			(a["preview"] as Dictionary).merge(TrapSystem.def_json(md))
 		out.append(a)
 	for m in Run.machines.instances:
 		var cd := Run.machines.can_dismantle(m.id)
@@ -563,11 +565,10 @@ func _overlay_actions(out: Array[Dictionary]) -> void:
 	var ys := Run.years_sys
 	for c: Variant in ys.offer["cards"]:
 		var id := StringName(str(c))
-		var d := YearsSystem.shackle(id)
 		var cp := ys.can_pick(id)
 		var a := _action(&"pick_shackle", KIND_SHACKLE, {"shackle": String(id)}, {}, bool(cp["ok"]), cp["why"],
 			"ACTION_PICK_SHACKLE")
-		a["preview"] = d.to_json() if d != null else {}
+		a["preview"] = ys.card_json(id)
 		out.append(a)
 
 

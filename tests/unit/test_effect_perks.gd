@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 ## M3 §12 (test_effect_system – rozszerzenie): perki na starcie zycia, minusy perkow, hooki, flagi, typy M3.
 
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")

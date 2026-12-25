@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 
 const TMP := preload("res://tests/tmp_paths.gd")
 

@@ -278,6 +278,9 @@ func _setup_light() -> void:
 	for id: Variant in _p["ids"]:  # rysunek mówi, KTÓRY schemat zdobyto
 		if _ink_id == &"" and UiAssets.has_file(StringName(INK_ID % str(id))):
 			_ink_id = StringName(INK_ID % str(id))
+			var fine := _ink_fine()  # kreska 1 px z karty schematu – bez przeliczania na komórki, ostre piksele
+			_ink_mat.set_shader_parameter(&"cells", 0.0 if fine else INK_H / 4.0)
+			_ink.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if fine else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 
 
 ## Chwila pokazu `a` (s od jego startu; wołane co klatkę z ReelBonusDrum.advance).
@@ -522,11 +525,16 @@ func _update_ink() -> void:
 	_ink.queue_redraw()
 
 
+func _ink_fine() -> bool:
+	return String(UiAssets.entry(_ink_id).get("filter", "")) == "nearest"
+
+
 func _draw_ink() -> void:
 	var tex := UiAssets.texture(_ink_id)
 	if tex == null:
 		return
-	var sz := tex.get_size() * (INK_H / maxf(1.0, tex.get_size().y))
+	var k := INK_H / maxf(1.0, tex.get_size().y)
+	var sz := tex.get_size() * (floorf(k) if _ink_fine() else k)
 	_ink.draw_texture_rect(tex, Rect2((_pos() + INK_OFF - sz * 0.5).round(), sz), false)
 
 

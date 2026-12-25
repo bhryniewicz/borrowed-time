@@ -91,6 +91,11 @@ static func art_of(boss: Dictionary) -> StringName:
 	return own if UiAssets.has(own) else StringName(ART_FMT % str(boss.get("kind", "mini")))
 
 
+## Obrys figury w układzie rodzica (kotwica efektów pułapek).
+func box() -> Rect2:
+	return Rect2(position + _hit.position, _hit.size)
+
+
 func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	clear()
 	_art = art_of(boss)

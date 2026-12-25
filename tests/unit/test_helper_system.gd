@@ -1,4 +1,4 @@
-extends GutTest
+extends "res://tests/fixtures/legacy_test.gd"
 # HelperSystem (M6 §12, P4–P7, D16, Z5, Z6): miejsca 2 (+Third Hand, −Dlon), rekrutacja 0:15 × mult, najem 100 ×1,5
 # (licznik wspolny), przypisanie tylko do pasujacej rodziny, jeden pomocnik na Maszyne, utrzymanie Kata 5 Krwi /
 # 30 s, UNPAID stoi, utrzymanie Spowiednika (piasek), dismiss, One Stays, wybor klasy pomocnika, Steady Hand.

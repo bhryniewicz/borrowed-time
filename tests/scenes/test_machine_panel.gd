@@ -55,7 +55,7 @@ func test_only_for_standing_machine() -> void:
 	var p := MachinePanel.new()
 	add_child_autofree(p)
 	watch_signals(p)
-	p.open(Vector2(1401, 1080), {"def": DB.machine(&"iron_maiden"), "sheet_no": 3, "inst": {}, "inserts": {},
+	p.open(Vector2(1401, 1080), {"def": DB.machine(&"exorcism_bell"), "sheet_no": 3, "inst": {}, "inserts": {},
 		"dismantle": {}, "stock": {}})
 	assert_false(p.visible, "bez stojącej sztuki karty nie ma")
 	await get_tree().process_frame
@@ -63,8 +63,8 @@ func test_only_for_standing_machine() -> void:
 
 
 func test_sheet_has_no_building_and_shows_sockets() -> void:
-	var id := _stand(&"iron_maiden")
-	var p := await _open(&"iron_maiden", id)
+	var id := _stand(&"exorcism_bell")
+	var p := await _open(&"exorcism_bell", id)
 	assert_not_null(p, "setup ze stojącą Maszyną otwiera kartę")
 	for n: String in ["Build", "Stamp", "Why", "Cost_0", "Arm"]:
 		assert_null(p.find_child(n, true, false), "bez: %s" % n)
@@ -75,16 +75,16 @@ func test_sheet_has_no_building_and_shows_sockets() -> void:
 	for n in [2, 3]:
 		var s := MachineSheet.new()
 		add_child_autofree(s)
-		s.setup(DB.machine(&"iron_maiden") as MachineDef, 3, {"crystal_slots": n, "crystals": ["garnet"]})
+		s.setup(DB.machine(&"exorcism_bell") as MachineDef, 3, {"crystal_slots": n, "crystals": ["garnet"]})
 		assert_eq(s.find_children("Socket_*", "", true, false).size(), n)
 		assert_true(s.sockets.occupied(0))
 		assert_eq(s.sockets.next_free(), 1, "następny kryształ – do pierwszej wolnej")
 
 
 func test_click_socket_then_crystal_sets_it_and_closes() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 2, &"test")
-	var p := await _open(&"iron_maiden", id)
+	var p := await _open(&"exorcism_bell", id)
 	var sockets := p.sheet().sockets
 	_click(sockets.find_child("Socket_0", true, false) as Control)
 	assert_true(p.tray_open(), "klik w oprawę wysuwa zasobnik")
@@ -108,9 +108,9 @@ func test_click_socket_then_crystal_sets_it_and_closes() -> void:
 
 
 func test_escape_and_outside_click_close_tray_without_change() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 1, &"test")
-	var p := await _open(&"iron_maiden", id)
+	var p := await _open(&"exorcism_bell", id)
 	var socket := p.sheet().sockets.find_child("Socket_0", true, false) as Control
 	_click(socket)
 	_press(KEY_ESCAPE)
@@ -125,9 +125,9 @@ func test_escape_and_outside_click_close_tray_without_change() -> void:
 
 
 func test_leaving_during_flight_keeps_choice() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 1, &"test")
-	var p := await _open(&"iron_maiden", id)
+	var p := await _open(&"exorcism_bell", id)
 	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
 	_click(p.find_child("Crystal_garnet", true, false) as Control)
 	assert_eq(Run.crystal_count(&"garnet"), 1, "w locie jeszcze nie zapisany")
@@ -137,9 +137,9 @@ func test_leaving_during_flight_keeps_choice() -> void:
 
 func test_reduced_motion_sets_at_once() -> void:
 	Settings.reduce_motion = true
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 1, &"test")
-	var p := await _open(&"iron_maiden", id)
+	var p := await _open(&"exorcism_bell", id)
 	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
 	_click(p.find_child("Crystal_garnet", true, false) as Control)
 	assert_null(p.find_child("FlyingGem", true, false), "bez lotu")
@@ -152,13 +152,13 @@ func test_nav_only_between_standing() -> void:
 	var p := await _open(first.get(&"def_id"), int(first.get(&"id")))
 	var nav := p.find_child("Nav", true, false) as MachinePanelNav
 	assert_false(nav.visible, "stoi jedna – nawigacji nie ma")
-	Run.schematics.grant(&"iron_maiden", &"debug")  # schemat jest, Maszyny nie ma
+	Run.schematics.grant(&"exorcism_bell", &"debug")  # schemat jest, Maszyny nie ma
 	_ms.refresh()
 	_press(KEY_RIGHT)
 	assert_eq(p.def().id, first.get(&"def_id"), "strzałka nie prowadzi do niezbudowanych")
 	assert_false(nav.visible, "sam schemat strzałek nie daje")
-	var a := _stand(&"iron_maiden")
-	var b := _stand(&"sand_cage")
+	var a := _stand(&"exorcism_bell")
+	var b := _stand(&"horn_crusher")
 	_ms.refresh()
 	assert_true(nav.visible)
 	assert_eq(nav.count(), 3)
@@ -179,10 +179,10 @@ func test_nav_only_between_standing() -> void:
 
 
 func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	Run.add_crystal(&"garnet", 1, &"test")
-	var p := await _open(&"iron_maiden", id)
-	assert_eq(p._bg.texture, UiAssets.texture(&"machine_backdrop_iron_maiden"), "wejście: tło od razu gotowe")
+	var p := await _open(&"exorcism_bell", id)
+	assert_eq(p._bg.texture, UiAssets.texture(&"machine_backdrop_exorcism_bell"), "wejście: tło od razu gotowe")
 	assert_null(p._bg.material, "bez malowania pędzlem")
 	_click(p.sheet().sockets.find_child("Socket_0", true, false) as Control)
 	assert_true(p.tray_open())
@@ -196,8 +196,8 @@ func test_switch_shows_ready_backdrop_and_one_sheet() -> void:
 
 
 func test_dismantle_asks_then_ends_card() -> void:
-	var id := _stand(&"iron_maiden")
-	var p := await _open(&"iron_maiden", id)
+	var id := _stand(&"exorcism_bell")
+	var p := await _open(&"exorcism_bell", id)
 	var row := p.sheet().dismantle
 	assert_true(row.visible, "pozycja na druku")
 	_click(row.find_child("Field", true, false) as Control)
@@ -256,12 +256,12 @@ func _in_cellar(tabs: PanelTabs, pauses: Array, how: String) -> void:
 
 
 func test_back_and_escape_lead_to_cellar_from_both_entries() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	var tabs := await _cellar()
 	var pauses := Hourglass.pause_reasons()
 	for from_list: bool in [true, false]:
 		for esc: bool in [false, true]:
-			var p := await _enter(tabs, &"iron_maiden", id, from_list)
+			var p := await _enter(tabs, &"exorcism_bell", id, from_list)
 			assert_eq(Hourglass.pause_reasons(), pauses, "karta nie zatrzymuje piasku")
 			if esc:
 				_press(KEY_ESCAPE)
@@ -275,9 +275,9 @@ func test_dismantle_leads_to_cellar_even_with_other_machines() -> void:
 	var tabs := await _cellar()
 	var pauses := Hourglass.pause_reasons()
 	for from_list: bool in [true, false]:
-		var id := _stand(&"iron_maiden")
+		var id := _stand(&"exorcism_bell")
 		assert_gt(Run.machines.instances.size(), 1, "zostaje sąsiednia Maszyna")
-		var p := await _enter(tabs, &"iron_maiden", id, from_list)
+		var p := await _enter(tabs, &"exorcism_bell", id, from_list)
 		_click(p.find_child("Field", true, false) as Control)
 		_click(p.find_child("Yes", true, false) as Control)
 		assert_null(Run.machines.get_inst(id), "rozebrana")
@@ -301,12 +301,12 @@ func test_dismantle_last_machine_leads_to_cellar() -> void:
 
 
 func test_card_from_floor_keeps_new_schematic_signal() -> void:
-	var id := _stand(&"iron_maiden")
+	var id := _stand(&"exorcism_bell")
 	var tabs := await _cellar()
-	Run.schematics.grant(&"great_wheel", &"debug")
+	Run.schematics.grant(&"relic_mill", &"debug")
 	var fresh := Run.schematics.new_ids.duplicate()
 	assert_eq(fresh.size(), 2, "warunek testu: Maszyna z karty i ta druga")
-	await _enter(tabs, &"iron_maiden", id, false)
+	await _enter(tabs, &"exorcism_bell", id, false)
 	_press(KEY_ESCAPE)
 	await get_tree().process_frame
 	assert_eq(Run.schematics.new_ids, [fresh[1]] as Array[StringName], "spisu nie było – nowy schemat dalej nieobejrzany")

@@ -446,7 +446,7 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	Run.earn(&"blood", 2000, &"test")
 	Run.earn(&"souls", 2000, &"test")
 	Run.scrap = 60
-	Run.schematics.grant(&"iron_maiden", &"debug")
+	Run.schematics.grant(&"exorcism_bell", &"debug")
 	var cellar := (load(CELLAR) as PackedScene).instantiate() as Control
 	add_child_autofree(cellar)
 	await get_tree().process_frame
@@ -460,9 +460,9 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
 	# 27.12.2026: buduje się wprost ze spisu – klik w druk, stempel, budowa
-	assert_true(ms.can_build(&"iron_maiden"), "Maszyna do kupienia")
+	assert_true(ms.can_build(&"exorcism_bell"), "Maszyna do kupienia")
 	var n := Run.machines.instances.size()
-	ms.slot(&"iron_maiden").build_pressed.emit(&"iron_maiden")
+	ms.slot(&"exorcism_bell").build_pressed.emit(&"exorcism_bell")
 	ms.finish_stamp()
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
 	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
@@ -808,8 +808,8 @@ func test_tab_signal_motion_and_active_look() -> void:
 func test_machine_card_steps_over_standing() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
-	Run.schematics.grant(&"iron_maiden", &"debug")
-	Run.machines.build(&"iron_maiden", true)
+	Run.schematics.grant(&"exorcism_bell", &"debug")
+	Run.machines.build(&"exorcism_bell", true)
 	var ms := MachinesScreen.new()
 	ms.size = Vector2(1920, 1080)
 	add_child_autofree(ms)
@@ -884,8 +884,8 @@ func test_schematic_prize_v6_ink_white_straight() -> void:
 			continue
 		assert_true(UiAssets.has_file(StringName("schem_ink_%s" % str(d.get("id")))), "rysunek tuszem: %s" % f)
 	var pz := ReelBonusPrize.new()
-	pz.prepare(ReelBonusPrize.pick({"sym": "schematic", "res": "schematic", "amount": 1, "ids": ["iron_maiden"]}))
-	assert_eq(pz._ink_id, &"schem_ink_iron_maiden", "Maszyna tuszem na pergaminie")
+	pz.prepare(ReelBonusPrize.pick({"sym": "schematic", "res": "schematic", "amount": 1, "ids": ["exorcism_bell"]}))
+	assert_eq(pz._ink_id, &"schem_ink_exorcism_bell", "Maszyna tuszem na pergaminie")
 	for c: Color in pz._big.blast_colors.values() + pz._big.accents.values():
 		assert_false(c in red, "wybuch bez czerwieni: %s" % c.to_html())
 	pz.stop()

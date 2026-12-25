@@ -57,13 +57,17 @@ func test_waits_for_the_floor_sign() -> void:
 
 func test_counter_reads_the_snapshot() -> void:
 	await _start()
-	assert_true(_hud.timer.visible, "przygotowanie odlicza")
-	assert_eq(_hud.timer.text(), Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
+	assert_eq(_hud.timer.text(), tr("UI_PHASE_UNTIMED").to_upper(), "przygotowanie bez limitu – napis, nic nie odlicza")
 	assert_eq(_hud.plaque.cells(), [1, 5, 2, 5] as Array[int], "bieżąca fala, horda, fala, horda")
 	assert_true(FLOW.until(PhaseSystem.HORDE_READY))
 	_sync()
 	assert_false(_hud.timer.visible, "horda czeka na gracza – nic nie odlicza")
 	assert_eq(_hud.plaque.cells(), [0, 4, 2, 5] as Array[int])
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	FLOW.act(PhaseSystem.ACTION_STAY)
+	_sync()
+	assert_true(_hud.timer.visible, "przerwa odlicza")
+	assert_eq(_hud.timer.text(), Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
 
 
 func test_bar_click_and_enter_start_the_right_thing() -> void:

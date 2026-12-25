@@ -648,15 +648,58 @@
       "note": "D269 N10: skraca bieżące sączenie Alembiku o value s (np. event_hook choir_joined → CHÓR KARMI KOCIOŁ floor_ch_3). Do wdrożenia węzeł planned · ROBOCZE"
     },
     {
-      "id": "machines_finish_cycle",
+      "id": "enemies_damage_all",
       "kind": "instant",
-      "params": [
-        "boss_hits"
-      ],
+      "params": ["value"],
       "status": "implemented",
       "owner": "phase",
-      "milestone": "FALA 2",
-      "note": "Automat bitewny (Piorun, Wybuch): każda pracująca Maszyna od razu kończy cykl; boss dostaje razem boss_hits ciosów (dobija zawsze Maszyna). Nic, gdy żadna Maszyna nie pracuje. Test: test_battle_reel_system.gd"
+      "milestone": "25.12.2026",
+      "note": "Automat bitewny (Piorun, Wybuch): value punktów życia każdemu stworowi na sali, razy phase.creature.depth_hp_mult i stan stwora; bossa zostawia z 1 punktem. Nic przy pustej sali. Zastępuje machines_finish_cycle. Test: test_battle_reel_system.gd"
+    },
+    {
+      "id": "family_unlock",
+      "kind": "instant",
+      "params": ["family"],
+      "status": "implemented",
+      "owner": "schematic",
+      "milestone": "25.12.2026",
+      "note": "Otwiera zamkniętą rodzinę pułapek (machines.locked_families) do końca życia: wszystkie jej schematy naraz -> family_unlocked. Towar Sklepu seal_kit. Test: test_family_unlock.gd"
+    },
+    {
+      "id": "trap_rate_mult",
+      "kind": "crystal",
+      "params": ["value"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "25.12.2026",
+      "note": "Kryształ w pułapce: czas między uderzeniami × value (mnożą się); pułapka działająca stale ma siłę / value. Test: test_trap_system.gd"
+    },
+    {
+      "id": "trap_power_pct",
+      "kind": "crystal",
+      "params": ["value"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "25.12.2026",
+      "note": "Kryształ w pułapce: +value obrażeń; bez obrażeń +value siły efektu, a gdy efekt nie ma siły – czasu trwania; Kompresor i Rozdzielacz dostają tyle razy mniej obrażeń. Test: test_trap_system.gd"
+    },
+    {
+      "id": "trap_double_chance",
+      "kind": "crystal",
+      "params": ["value"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "25.12.2026",
+      "note": "Kryształ w pułapce: szansa na drugie uderzenie od razu (strumień traps); pułapka działająca stale ma siłę × (1 + value). Test: test_trap_system.gd"
+    },
+    {
+      "id": "trap_reach_add",
+      "kind": "crystal",
+      "params": ["value"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "25.12.2026",
+      "note": "Kryształ w pułapce: +value celów albo miejsc zasięgu sąsiedztwa; efekt na całą salę: siła + value × phase.traps.reach_power_pct. Test: test_trap_system.gd"
     },
     {
       "id": "machines_boost_timed",
@@ -681,7 +724,7 @@
       "status": "implemented",
       "owner": "phase",
       "milestone": "FALA 2",
-      "note": "Automat bitewny (Piętno): boss dostaje od Maszyn × value (stat boss_damage_mult); bez bossa najwytrzymalszy (remis: pierwszy) stwór na pierścieniu schodzi z Maszyny value razy szybciej. Test: test_battle_reel_system.gd"
+      "note": "Automat bitewny (Piętno): boss dostaje obrażenia × value (stat boss_damage_mult); bez bossa × value dostaje stwór z największym życiem na sali (remis: pierwszy). Test: test_battle_reel_system.gd"
     },
     {
       "id": "machines_repair_all",
@@ -691,6 +734,15 @@
       "owner": "phase",
       "milestone": "25.12.2026",
       "note": "Automat bitewny (Naprawa): wszystkie Maszyny do pełnego życia, zepsute wracają do pracy (MachineHealth.repair_all). Nic, gdy żadna nie jest uszkodzona. Test: test_machine_health.gd"
+    },
+    {
+      "id": "reel_convert",
+      "kind": "instant",
+      "params": ["symbol", "spins", "cells", "keep?"],
+      "status": "implemented",
+      "owner": "reels",
+      "milestone": "25.12.2026",
+      "note": "Deszcz monet (ReelCoinRain): przez spins zwykłych kręceń automatu najwyżej cells losowych pól zamienia się w symbol, przed liczeniem linii. Nie rusza Pieczęci, kontrolera i symboli z keep. Test: test_coin_rain.gd"
     }
   ]
 }

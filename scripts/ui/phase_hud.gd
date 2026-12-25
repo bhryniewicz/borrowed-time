@@ -193,7 +193,7 @@ func _place() -> void:
 		dy = ENTER_STEPS[mini(int(_t / STEP_S), ENTER_STEPS.size() - 1)]
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
 	var under := TOP + PhasePlaque.HEIGHT + 3.0
-	timer.position = Vector2(roundf((size.x - PhaseTimer.SIZE.x) * 0.5), under + dy)
+	timer.position = Vector2(roundf((size.x - timer.size.x) * 0.5), under + dy)
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), BOSS_TOP + PhaseBossBar.SKULL_UP)
 	calls.size = Vector2(size.x, 0.0)
 	var y := boss.position.y + PhaseBossBar.FULL.y + BAR_GAP
