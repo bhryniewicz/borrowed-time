@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+try { window.api = (await import('./scene.js')).make(); window.ready = true; } catch (e) { window.failed = String(e && e.stack || e); }
+</script>
