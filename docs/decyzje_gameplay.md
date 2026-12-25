@@ -215,3 +215,8 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Zapłata za falę** w nowej pętli; Maszyny przestają płacić.
 - **Życie Maszyn z naprawą** – wersja próbna: stwory z atakiem od piętra 2, naprawa za Złom w przerwie, przegrana przy wszystkich zepsutych, umiejętność „naprawa" w automacie.
 - Usunięte: dźwięk wieszania na Haku w generatorze i dwie ramki z makiety Hakowni.
+
+## Dopisane 25.12.2026 – kierunek świata (myśl autora, do rozwinięcia)
+- **Maszyny i postacie bardziej „korporacyjne".** Klasy Rzeźnik i Pokutnik najpewniej wypadną – nie pasują do konwencji.
+- **Klimat:** średniowiecze z domieszką steampunku i łowców duchów – dotyczy pułapek (Maszyn) i postaci.
+- Stan: kierunek do przemyślenia, bez zmian w grze.
