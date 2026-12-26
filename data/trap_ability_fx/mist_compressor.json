@@ -1,0 +1,21 @@
+{
+  "_note": "Efekt umiejętności pułapki ZIMNA MGŁA (scripts/ui/trap_abilities/mist_compressor.gd) · ROBOCZE. cast i fog w stopach pułapki (cast wstecz = sprężarka wciąga mgłę), wisp w stopach stwora. params: czasy w s; own_delay_s / fog_delay_s = kiedy wchodzi mgła pod kompresorem / pod sąsiadem, spread_s = pełznięcie od kompresora i z powrotem, fade_* = krycie skokami, wisp_up = o ile px kłąb nad stopami",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_cast.png",
+      "frame_w": 320, "frame_h": 208, "frames": 10, "fps": 14, "anchor": [160, 144], "hit_frame": 3, "still": 4, "scale": 1, "layer": "under", "loop": false, "filter": "nearest"
+    },
+    "fog": {
+      "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_fog.png",
+      "frame_w": 288, "frame_h": 168, "frames": 12, "fps": 7, "anchor": [144, 104], "hit_frame": 0, "still": 0, "scale": 1, "layer": "under", "loop": true, "filter": "nearest"
+    },
+    "wisp": {
+      "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_wisp.png",
+      "frame_w": 144, "frame_h": 104, "frames": 10, "fps": 8, "anchor": [72, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"
+    }
+  },
+  "params": {
+    "own_delay_s": 0.4, "fog_delay_s": 0.25, "spread_s": 0.5, "fade_s": 0.3, "fade_steps": 4,
+    "suck_delay_s": 0.2, "boss_scale": 2, "wisp_up": 10
+  }
+}

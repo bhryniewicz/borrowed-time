@@ -15,7 +15,7 @@ const DO := {
 	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "break": [&"start_wave"],
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
-	"a_decree": [&"pick_shackle"],
+	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
 }
 
 var _events: Array[Dictionary] = []
@@ -95,7 +95,7 @@ func _play_one(t: Dictionary) -> void:
 		return
 	var id := str(t["aside"]) if t["aside"] != "" else (str(t["step"]) if t["text_key"] != "" else "")
 	var want: Array = DO.get(id, [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle",
-		&"side_deal_decline"])
+		&"side_deal_decline", &"leave_shop"])
 	for a in GameAPI.available_actions():
 		if want.has(a["id"]) and bool(a["enabled"]):
 			GameAPI.decide({"id": a["id"], "params": a["params"]})
@@ -121,7 +121,7 @@ func _play_until(stop: String, max_steps: int = 4000) -> bool:
 
 func test_data_valid() -> void:
 	assert_eq(Run.TutorialSystem.validate(DB._string_keys()), [] as Array[String])
-	assert_eq(DB.tutorial["steps"].size(), 20)
+	assert_eq(DB.tutorial["steps"].size(), 19)
 
 
 func test_whole_tutorial_by_actions_only() -> void:
@@ -134,7 +134,7 @@ func test_whole_tutorial_by_actions_only() -> void:
 	assert_eq(_tut()["call_state"], "ringing")
 	assert_true(_act(&"tutorial_answer_call"))
 	var t := _tut()
-	assert_eq([t["call_state"], t["step"], t["text_key"], t["index"], t["total"]], ["call", "hello", "TUT_HELLO", 1, 20])
+	assert_eq([t["call_state"], t["step"], t["text_key"], t["index"], t["total"]], ["call", "hello", "TUT_HELLO", 1, 19])
 	assert_false(Run.is_alive)
 	assert_true(_act(&"tutorial_next"))
 	Rng.set_seed(SEED)
@@ -150,7 +150,7 @@ func test_whole_tutorial_by_actions_only() -> void:
 	assert_eq(_tut()["text_key"], "TUT_END_WON")
 	assert_true(_act(&"tutorial_next"))
 	assert_false(_tut()["active"])
-	assert_eq(_payloads(&"tutorial_done"), [{"reason": "completed", "step": "life_end", "index": 20}])
+	assert_eq(_payloads(&"tutorial_done"), [{"reason": "completed", "step": "life_end", "index": 19}])
 	var done := _payloads(&"tutorial_step_done").map(func(p: Dictionary) -> String: return str(p["step"]))
 	var order := done.filter(func(id: String) -> bool: return not id.begins_with("a_"))
 	assert_eq(order, DB.tutorial["steps"].map(func(s: Dictionary) -> String: return str(s["id"])), "kazdy krok raz")
@@ -347,3 +347,20 @@ func test_inactive_is_silent() -> void:
 	var t := _tut()
 	assert_eq([t["active"], t["call_state"], t["step"], t["text_key"]], [false, "none", "", ""])
 	assert_true(_listed(&"tutorial_skip").is_empty())
+
+
+## Losowa trasa ze Sklepem i drzwiami obcych firm: szkolenie zawsze dochodzi do konca, wtracenia raz.
+func test_random_routes_with_shop_and_doors() -> void:
+	var seen := {}
+	for life_seed in [3, 7, 21]:
+		before_each_again()
+		DB.balance.override("phase.route.shop_every_floors", 1)
+		DB.balance.override("phase.route.event.enabled", true)
+		_to_job()
+		Rng.set_seed(life_seed)
+		assert_true(_play_until(""), "ziarno %d: koniec szkolenia" % life_seed)
+		assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
+		for p: Dictionary in _payloads(&"tutorial_step_done"):
+			seen[p["step"]] = true
+	assert_true(seen.has("a_shop"), "Sklep")
+	assert_true(seen.has("a_event"), "drzwi obcych firm")

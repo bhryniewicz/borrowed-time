@@ -15,7 +15,7 @@ enum View { NONE, ASK, RING, CALL }
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const PORTRAIT := preload("res://scripts/ui/tutorial/tut_portrait.gd")
-const BUBBLE := preload("res://scripts/ui/tutorial/tut_bubble.gd")
+const NOTE := preload("res://scripts/ui/tutorial/tut_note.gd")
 const ASK := preload("res://scenes/ui/tutorial/ask_form.tscn")
 const BLUR := preload("res://shaders/tutorial_blur.gdshader")
 const BG := &"tut_bg_office"
@@ -188,7 +188,7 @@ func _build_call() -> void:
 	x.tooltip_text = tr("UI_TUT_CLOSE_TIP")
 	x.pressed.connect(func() -> void: skip_pressed.emit())
 	_body.add_child(x)
-	bubble = BUBBLE.new(&"tut_bubble", BUBBLE_W, 30)
+	bubble = NOTE.new(BUBBLE_W, 30)
 	bubble.position = BUBBLE_AT
 	bubble.next_pressed.connect(func() -> void: next_pressed.emit())
 	bubble.skip_pressed.connect(func() -> void: skip_pressed.emit())

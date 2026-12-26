@@ -1,5 +1,5 @@
 {
-  "_note": "Efekt umiejętności pułapki PRASA PANCERNA (scripts/ui/trap_abilities/horn_crusher.gd) · ROBOCZE. params: *_s = sekundy, *_px = px świata, boss_scale = całkowita skala taśm na bossie, fade_s = tyle przed końcem stanu pęknięcia migają",
+  "_note": "Efekt umiejętności pułapki PRASA PANCERNA (scripts/ui/trap_abilities/horn_crusher.gd) · ROBOCZE. params: *_s = sekundy, *_px = px świata, boss_scale = całkowita skala taśm na bossie, fade_s = tyle przed końcem stanu pęknięcia migocą (przygasają)",
   "tapes": {
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_horn_crusher_cast.png",

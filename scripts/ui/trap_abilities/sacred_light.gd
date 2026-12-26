@@ -19,7 +19,8 @@ func play_cast(ctx: RefCounted) -> void:
 	var me: Dictionary = ctx.trap_at()
 	var muzzle: Vector2 = me["muzzle"]
 	_darkness(ctx)
-	await ctx.tape("cast", muzzle).hit
+	var right: bool = muzzle.x > (me["center"] as Vector2).x  # taśma: przysłona po lewej stronie lufy
+	await ctx.tape("cast", muzzle, {"flip": right}).hit
 	ctx.tape("rays", me["feet"])
 	ctx.flash(Pal.BONE, ctx.param("flash_alpha"), ctx.param("flash_s"))
 	for id in _stunned:
@@ -30,7 +31,7 @@ func play_cast(ctx: RefCounted) -> void:
 			continue
 		var k := _scale(ctx, g)
 		var side: float = ctx.param("stun_side") if int(t["id"]) in _stunned else 0.0  # nie zasłania znaku ogłuszenia
-		ctx.tape("hit", g["head"] + Vector2(-side, ctx.param("hit_down") * k),
+		ctx.tape("hit", g["head"] + Vector2(-side, ctx.param("hit_down") * k),  # oko zakrywa znak ramy
 			{"scale": k, "z": 1, "delay": ctx.param("hit_delay_s")})
 	ctx.impact()
 
@@ -119,9 +120,10 @@ static func _scale(ctx: RefCounted, g: Dictionary) -> float:
 class Cover:
 	extends Control
 
-	const BAND := [Vector2(14, 6), Vector2(12, 10), Vector2(8, 12)]  # połowa szerokości × wysokość
-	const SPOTS := [Vector2(-7, 0), Vector2(5, 0), Vector2(-3, 2), Vector2(9, 2)]
+	const BAND := [Vector2(12, 6), Vector2(10, 10), Vector2(6, 12)]  # połowa szerokości × wysokość
+	const SPOTS := [Vector2(-7, 0), Vector2(5, 0), Vector2(-3, 2), Vector2(7, 2)]
 	const SPOT_S := 0.18
+	const EDGE := 2.0  # stalowa krawędź: czerń ginie na ciemnej sali
 
 	var k := 1.0
 	var wait_s := 0.0
@@ -139,12 +141,14 @@ class Cover:
 	func _draw() -> void:
 		if _t < wait_s or dim:
 			return
-		for b: Vector2 in BAND:
-			draw_rect(Rect2(-b.x * k, -b.y * 0.5 * k, b.x * 2.0 * k, b.y * k), Pal.VOID)
+		for edge: float in [EDGE, 0.0]:
+			for b: Vector2 in BAND:
+				draw_rect(Rect2(-b.x * k, -b.y * 0.5 * k, b.x * 2.0 * k, b.y * k).grow(edge * k),
+					Pal.STEEL_DARK if edge > 0.0 else Pal.VOID)
 		var lit := 0 if still else int(_t / SPOT_S)
 		for i in SPOTS.size():
 			var on := (i + lit) % SPOTS.size()
-			var at := SPOTS[i] * k
+			var at: Vector2 = SPOTS[i] * k
 			if on == 0:  # powidok: iskra w krzyż
 				draw_rect(Rect2(at - Vector2(5, 1) * k, Vector2(10, 2) * k), Pal.STEEL)
 				draw_rect(Rect2(at - Vector2(1, 5) * k, Vector2(2, 10) * k), Pal.STEEL)

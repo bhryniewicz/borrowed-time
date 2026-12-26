@@ -360,6 +360,12 @@ func test_hood_follows_bonus_curtain() -> void:
 	assert_eq(c.open_band(), Vector2(0, h), "zwykła maszyna – cały kaptur")
 	b.state = ReelBonus.St.BACK
 	b.morph.t_out = 0.0
+	assert_true(b.volt(), "domyślna skórka bonusu – elektryczna (powrót od dołu)")
+	while b.morph.band().y >= h:
+		b.morph.t_out += 0.02
+	assert_eq(c.open_band(), Vector2(b.morph.band().y, h), "powrót elektryczny: kaptur pod czołem łuku")
+	b.morph.volt = null  # dawna krwawa skórka: kurtyna zabiera ramę od góry
+	b.morph.t_out = 0.0
 	while b.morph.band().x <= 0.0:
 		b.morph.t_out += 0.02
 	assert_eq(c.open_band(), Vector2(0, b.morph.band().x), "powrót: kaptur od pierwszego odsłoniętego piksela ramy")

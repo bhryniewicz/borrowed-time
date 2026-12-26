@@ -14,6 +14,7 @@ const HEIGHT := 92.0  # razem z wózkiem wystającym pod ramę
 const BOARD_H := 88.0
 const HERE_TOP := Vector2(14, 68)  # wózek od środka węzła
 const TUBE := Rect2(0, 148, 24, 20)  # rurka w pliku łącznika
+const TUBE_X := 29.0  # początek rurki na lewym końcu paska
 const CHECK_AT := Vector2(12, 34)  # pieczątka od środka węzła
 const GLASS := Rect2(20, 24, 176, 42)  # szyba tabliczki piętra (px ekranu)
 const NO_PX := 16
@@ -45,7 +46,12 @@ var hot := false:  # kursor nad bieżącym węzłem
 			hot = v
 			queue_redraw()
 
+## Miejsce na pasek (px); długa trasa zmniejsza cały pasek, a gdy `may_fold`, najpierw składa tabliczkę piętra.
+var max_w := INF
+var may_fold := false
+
 var _route: Array = []
+var _folded := false
 var _depth := 0
 var _at := -1  # węzeł, przy którym stoi wózek
 var _x := 0.0  # wózek teraz
@@ -80,7 +86,10 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 	var depth := int(phase.get("depth", 1))
 	var here := spot(_route)
 	_floor_name = ScreenBanner.title_case(LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % Run.circle))
+	_folded = false
+	_folded = may_fold and _width() > max_w
 	size = Vector2(_width(), HEIGHT)
+	scale = Vector2.ONE * minf(1.0, max_w / size.x)
 	if here != _at or depth != _depth:
 		var ride := _at >= 0 and here > _at and depth == _depth and not Settings.reduce_motion
 		_from = _x
@@ -92,10 +101,19 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 		_depth = depth
 	_ride(delta)
 	_dim = ready_to_start and not hot and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
-	var sig := "%s|%d|%s|%s|%s" % [states(), depth, _x, _dim, _floor_name]
+	var sig := "%s|%d|%s|%s|%s|%s" % [states(), depth, _x, _dim, _floor_name, _folded]
 	if sig != _sig:
 		_sig = sig
 		queue_redraw()
+
+
+## Nowy pasek od razu przy węźle poprzednim – pierwsze `sync` podjeżdża do bieżącego.
+func arrive(phase: Dictionary) -> void:
+	_route = phase.get("route", [])
+	_depth = int(phase.get("depth", 1))
+	_at = maxi(spot(_route) - 1, -1)
+	if _at >= 0:
+		_x = node_rect(_at).get_center().x
 
 
 func _ride(delta: float) -> void:
@@ -143,7 +161,7 @@ func floor_text() -> String:
 
 ## Miejsce węzła na pasku (px paska).
 func node_rect(i: int) -> Rect2:
-	var x := _w(&"route_cap_l") + _w(&"route_plate")
+	var x := _w(&"route_cap_l") + _plate_w()
 	for k in i + 1:
 		x += _w(&"route_link")
 		if k < i:
@@ -161,7 +179,11 @@ func current_rect() -> Rect2:
 
 func node_text(i: int) -> String:
 	var n: Dictionary = _route[i]
-	return "%s\n%s" % [tr("UI_ROUTE_" + str(n["kind"]).to_upper()), tr("UI_ROUTE_" + str(n["state"]).to_upper())]
+	var title := tr("UI_ROUTE_" + str(n["kind"]).to_upper())
+	var door := str(n.get("door", ""))  # firma, której drzwi gracz wybrał (węzeł oferty)
+	if door != "":
+		title += " · " + tr("UI_ROUTE_EVENT_" + door.to_upper())
+	return "%s\n%s" % [title, tr("UI_ROUTE_" + str(n["state"]).to_upper())]
 
 
 ## Nazwa bieżącego węzła.
@@ -173,7 +195,7 @@ func _get_tooltip(at: Vector2) -> String:
 	for i in _route.size():
 		if node_rect(i).has_point(at):
 			return node_text(i)
-	if at.x < _w(&"route_cap_l") + _w(&"route_plate"):
+	if at.x < _w(&"route_cap_l") + _plate_w():
 		return tr("UI_ROUTE_FLOOR_TIP_FMT").format({"n": _depth, "name": _floor_name})
 	return ""
 
@@ -189,12 +211,23 @@ static func _w(id: StringName) -> float:
 	return UiAssets.texture(id).get_width() * SC
 
 
+func _plate_w() -> float:
+	return 0.0 if _folded else _w(&"route_plate")
+
+
 func _node_w(i: int) -> float:
 	return _w(_node_id(i))
 
 
 func _node_id(i: int) -> StringName:
-	return StringName(FMT % [_route[i]["kind"], _route[i]["state"]])
+	return node_id(_route[i])
+
+
+## Grafika węzła; oferta po wyborze drzwi ma znak firmy, przed wyborem i po ominięciu – teczkę z dwiema rozetami.
+static func node_id(n: Dictionary) -> StringName:
+	var door := str(n.get("door", ""))
+	var own := StringName(FMT % ["event_" + door, n["state"]])
+	return own if door != "" and UiAssets.has(own) else StringName(FMT % [n["kind"], n["state"]])
 
 
 func _width() -> float:
@@ -204,8 +237,11 @@ func _width() -> float:
 func _draw() -> void:
 	if _route.is_empty():
 		return
-	var x := _put(&"route_plate", _put(&"route_cap_l", 0.0))
-	_draw_floor(_w(&"route_cap_l"))
+	var x := _put(&"route_cap_l", 0.0)
+	if not _folded:
+		x = _put(&"route_plate", x)
+		_draw_floor(_w(&"route_cap_l"))
+	_tube(&"route_link_done", TUBE_X, x)  # droga od początku trasy, pod tabliczką
 	x = _put(&"route_link_done", x)
 	for i in _route.size():
 		var st := str(_route[i]["state"])
@@ -215,7 +251,7 @@ func _draw() -> void:
 			x = _put(&"route_link_done" if st == DONE else &"route_link", x, FAR if far else Color.WHITE)
 	_put(&"route_cap_r", x)
 	if _riding:
-		_empty_tube(_x, node_rect(_at).get_center().x)
+		_tube(&"route_link", _x, node_rect(_at).get_center().x)
 	for i in _route.size():
 		if str(_route[i]["state"]) == DONE:
 			_sprite(&"route_check", node_rect(i).get_center() + CHECK_AT - Vector2(0, BOARD_H * 0.5 - 14.0))
@@ -245,9 +281,9 @@ func _sprite(id: StringName, at: Vector2, col := Color.WHITE) -> void:
 	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC), false, col)
 
 
-## Droga przed jadącym wózkiem jest jeszcze pusta.
-func _empty_tube(from: float, to: float) -> void:
-	var tex := UiAssets.texture(&"route_link")
+## Odcinek rurki pod węzłami: `route_link_done` – przebyty, `route_link` – pusty (przed jadącym wózkiem).
+func _tube(id: StringName, from: float, to: float) -> void:
+	var tex := UiAssets.texture(id)
 	var x := from
 	while x < to:
 		var w := minf(TUBE.size.x * SC, to - x)

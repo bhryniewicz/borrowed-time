@@ -1,13 +1,15 @@
 # Sonda przejść sal i pięter (scripts/ui/transitions/) w prawdziwej grze: prawdziwa akcja logiki, zrzuty, wyjście.
 #   GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . --fixed-fps 60 res://tests/scenes/transition_probe.tscn -- --floor --shots=<kat>
-# Opcje: --room (domyślnie; koniec fali) | --floor (zejście); --dir=left|right|up|down – drzwi sali; --rm – „Ogranicz
+# Opcje: --room (domyślnie; koniec fali) | --title (zejście, plansza tytułowa) | --floor (zejście windą) | --start
+#   (plansza na starcie życia); --dir=left|right|up|down – drzwi sali; --rm – „Ogranicz
 #   ruch”; --skip=<s> – klik po tylu s; --at=0,0.33,0.67,1 – chwile zrzutów (części czasu) albo --every=<n> – co n
 #   klatek; --shots=<katalog>; --lang=pl|en; --depth=<n> – z którego piętra. Bez --shots gra zostaje otwarta.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const HUB := preload("res://scripts/ui/transitions/_hub.gd")
 const ENTRY := {"room": [PhaseSystem.WAVE, 1], "floor": [PhaseSystem.OFFER, 7]}  # faza, wpis planu
+const PASSAGE_S := 0.4
 
 var _hub: HUB
 var _n := 0
@@ -15,21 +17,30 @@ var _n := 0
 
 func _setup() -> void:
 	_arg.merge({"dir": "", "skip": "", "at": "0.02,0.33,0.67,0.98", "every": "0", "shots": ""}, false)
-	var kind := "floor" if "--floor" in _flags else "room"
+	var kind := "room"
+	for k: String in ["floor", "title", "start"]:
+		if "--" + k in _flags:
+			kind = k
+	if kind == "start":
+		await _start()
+		get_tree().quit()
+		return
 	_arg["phase"] = "prep_start"
 	await super._setup()
 	DB.balance.override("phase.route.event.enabled", false)  # przystanki po drodze zatrzymałyby sondę
 	DB.balance.override("phase.route.shop_every_floors", 0)
 	_hub = get_tree().root.find_child("Transitions", true, false) as HUB
 	_hud.sign_view.clear()
+	DB.balance.override("phase.transitions.floor_style", "lift" if kind == "floor" else "title")
 	if _arg["dir"] != "":
 		DB.balance.override("phase.transitions.room_dirs", [_arg["dir"]])
 	RenderingServer.render_loop_enabled = _arg["shots"] == ""
-	_skip_to(ENTRY[kind][0], ENTRY[kind][1], int(_arg["depth"]))
+	var entry: Array = ENTRY["room" if kind == "room" else "floor"]
+	_skip_to(entry[0], entry[1], int(_arg["depth"]))
 	_hud.sign_view.clear()
 	await _wait(0.8)
 	var t0 := Time.get_ticks_msec()
-	if kind == "floor":
+	if kind != "room":
 		_hud.offer.drop()
 		GameAPI.decide({"id": PhaseSystem.ACTION_DESCEND})
 	else:
@@ -44,8 +55,34 @@ func _setup() -> void:
 		get_tree().quit()
 
 
+## Prawdziwa droga: wybór postaci → pieczątka → plansza piętra 1 → gra. Zrzuty pieczątki co PASSAGE_S.
+func _start() -> void:
+	GameAPI.decide({"id": "next_life"})
+	if GameAPI.between_screen != GameAPI.SCREEN_CHARACTER_SELECT:  # pytanie o szkolenie
+		GameAPI.decide({"id": "tutorial_skip"})
+	_hub = get_tree().root.find_child("Transitions", true, false) as HUB
+	await _wait(1.0)
+	var screens := get_tree().root.find_children("*", "CharacterSelectScreen", true, false)
+	(screens.back() as CharacterSelectScreen)._begin()
+	RenderingServer.render_loop_enabled = false
+	var t := 0.0
+	var next := PASSAGE_S
+	while SceneTransition3D.covering(get_tree()):
+		t += get_process_delta_time()
+		if _arg["shots"] != "" and t >= next:
+			next += PASSAGE_S
+			await _shot("start_pieczatka", t)
+		await get_tree().process_frame
+	print("pieczątka: %.2f s, życie: %s, plansza: %s" % [t, Run.is_alive, _hub.title.active()])
+	if _arg["shots"] == "":
+		RenderingServer.render_loop_enabled = true
+		await _wait(6.0)
+		return
+	await _record("start")
+
+
 func _record(kind: String) -> void:
-	var view: Control = _hub.lift if kind == "floor" else _hub.room
+	var view: Control = {"room": _hub.room, "floor": _hub.lift}.get(kind, _hub.title)
 	var s := float(view.get(&"_s"))
 	var at := Array(str(_arg["at"]).split(",", false)).map(func(x: String) -> float: return float(x) * s)
 	var every := int(_arg["every"])

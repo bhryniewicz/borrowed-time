@@ -12,13 +12,13 @@
     {"id": "families", "text_key": "TUT_FAMILIES", "highlight": ["floor"], "pause": true, "next": true},
     {"id": "start_wave", "text_key": "TUT_START_WAVE", "face": "impatient", "highlight": ["plaque"], "pause": true,
       "done_on": [{"event": "wave_started"}], "need_action": "start_wave", "retro": true},
-    {"id": "fight", "text_key": "TUT_FIGHT", "highlight": ["floor", "wall"],
+    {"id": "fight", "text_key": "TUT_FIGHT", "highlight": ["wall", "floor"],
       "done_on": [{"event": "enemy_killed"}], "retro": true},
-    {"id": "bars", "text_key": "TUT_BARS", "highlight": ["wall", "floor"], "pause": true, "next": true},
     {"id": "pay", "text_key": "TUT_PAY", "face": "smile", "highlight": ["currencies"], "pause": true, "next": true,
       "phases": ["break", "horde_ready"],
       "args": {"coins": "phase.wave_pay.wave.blood", "valves": "phase.wave_pay.wave.scrap"}},
-    {"id": "break", "text_key": "TUT_BREAK", "face": "impatient", "highlight": ["clock", "plaque"],
+    {"id": "break", "text_key": "TUT_BREAK", "face": "impatient", "highlight": ["plaque", "clock"],
+      "phases": ["break"],
       "args": {"min": "phase.break_seconds_min", "max": "phase.break_seconds_max"},
       "done_on": [{"event": "wave_started"}], "pass_phases": ["wave", "horde_ready", "horde"]},
     {"id": "battle_pull", "text_key": "TUT_BATTLE_PULL", "highlight": ["lever", "currencies"], "pause": true,
@@ -26,9 +26,9 @@
       "done_on": [{"event": "battle_reels_spun"}], "need_action": "battle_pull", "retro": true},
     {"id": "spells", "text_key": "TUT_SPELLS", "face": "smile", "highlight": ["chambers", "stakes"], "pause": true,
       "next": true, "phases": ["wave", "horde"]},
-    {"id": "horde", "text_key": "TUT_HORDE", "face": "scared", "highlight": ["route", "plaque"], "pause": true,
+    {"id": "horde", "text_key": "TUT_HORDE", "face": "scared", "highlight": ["route"], "pause": true,
       "next": true, "phases": ["horde_ready"], "pass_phases": ["horde", "reward", "offer"]},
-    {"id": "tabs", "text_key": "TUT_TABS", "highlight": ["tab_shop", "tab_alembic"], "pause": true, "next": true,
+    {"id": "tabs", "text_key": "TUT_TABS", "highlight": ["tab_alembic"], "pause": true, "next": true,
       "phases": ["horde_ready"], "pass_phases": ["horde", "reward", "offer"]},
     {"id": "start_horde", "text_key": "TUT_START_HORDE", "face": "impatient", "highlight": ["plaque"],
       "done_on": [{"event": "wave_started", "where": {"kind": "horde"}}], "pass_phases": ["horde", "reward", "offer"]},
@@ -38,7 +38,7 @@
       "done_on": [{"event": "action", "where": {"id": "stay_floor", "ok": true}},
         {"event": "action", "where": {"id": "descend_floor", "ok": true}}]},
     {"id": "rules", "text_key": "TUT_RULES", "highlight": ["clock", "floor"], "pause": true, "next": true,
-      "phases": ["prep_start", "break", "horde_ready", "shop"], "then": "mark_seen"},
+      "phases": ["prep_start", "break", "horde_ready"], "then": "mark_seen"},
     {"id": "life_end", "highlight": ["report"], "next": true, "next_key": "UI_TUT_HANG_UP", "variants": {
       "sand_out": {"text_key": "TUT_END_TIME", "face": "neutral"},
       "machines_destroyed": {"text_key": "TUT_END_TRAPS", "face": "scared"},
@@ -59,6 +59,8 @@
     {"id": "a_decree", "on": {"event": "shackle_offer"}, "text_key": "TUT_A_DECREE", "face": "scared",
       "highlight": ["forms"], "done_on": [{"event": "shackle_picked"}], "late": true},
     {"id": "a_shop", "on": {"event": "route_node_entered", "where": {"kind": "shop"}}, "text_key": "TUT_A_SHOP",
-      "face": "smile", "highlight": ["tab_shop"], "pause": true, "next": true, "late": true}
+      "face": "smile", "highlight": ["shop_exit"], "pause": true, "next": true, "late": true},
+    {"id": "a_event", "on": {"event": "event_doors_offered"}, "text_key": "TUT_A_EVENT", "face": "scared",
+      "highlight": ["forms"], "done_on": [{"event": "event_door_chosen"}, {"event": "side_deal_declined"}], "late": true}
   ]
 }

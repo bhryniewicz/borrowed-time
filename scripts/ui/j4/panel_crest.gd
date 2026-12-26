@@ -264,7 +264,8 @@ func open_band() -> Vector2:
 	if Settings.reduce_motion:
 		return Vector2.ZERO if b.morph.fade() >= 1.0 else all
 	var band := b.morph.band()
-	return Vector2(band.y, all.y) if b.morph.entering() else Vector2(0, band.x)
+	# skórka elektryczna wraca od dołu (pasmo zwija się ku górze), krwawa – od góry
+	return Vector2(band.y, all.y) if b.morph.entering() or b.volt() else Vector2(0, band.x)
 
 
 func _apply_open(o: Vector2) -> void:

@@ -486,8 +486,8 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
-				&"debug_skip_phase", &"skip_transition", &"leave_shop", \
-				&"side_deal_accept", &"side_deal_decline":
+				&"debug_skip_phase", &"skip_transition", &"leave_shop", &"boss_card_done", \
+				&"side_deal_accept", &"side_deal_decline", &"choose_event_door":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -588,7 +588,8 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal) albo "" – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal, boss_card)
+## albo "" – UI i boty.
 func overlay() -> StringName:
 	if not Run.is_alive or Run.years_sys == null:
 		return &""

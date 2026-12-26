@@ -22,6 +22,9 @@ const WHY_MAX: StringName = &"max"
 var summons: Array[Dictionary] = []
 ## Atak stworow biezacej fali (PhaseSystem, data/floors.json).
 var spawn_attack: float = 0.0
+## Ile stworow biezacej fali ma jeszcze wyjsc z Ciezarem elite_weight (szablon elite, FloorGen).
+var elite_left: int = 0
+var elite_weight: StringName = &""
 
 
 func _init(victim_system: VictimSystem, effect_system: EffectSystem) -> void:
@@ -45,6 +48,7 @@ func start_life() -> void:
 	rings.resize(rings_count())
 	waves = 0
 	summons.clear()
+	elite_left = 0
 
 
 func tick(_ticks: int = 1) -> void:
@@ -229,6 +233,9 @@ func _roll_next(lead: StringName) -> VictimSystem.VictimInst:
 		return victims.summon_victim(s["weight"], float(s["value_mult"]))
 	if lead != &"" and DB.victim(lead) != null:
 		return victims.roll_victim_as(lead)
+	if elite_left > 0 and DB.victim(elite_weight) != null:
+		elite_left -= 1
+		return victims.roll_victim_as(elite_weight)
 	return victims.roll_victim()
 
 

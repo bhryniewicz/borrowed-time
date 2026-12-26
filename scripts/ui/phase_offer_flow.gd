@@ -3,6 +3,7 @@
 # „Co dalej?”: nakładka `phase_offer` (GameAPI.overlay) → StayScreen z danymi z `snapshot.run.phase.offer`,
 # po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor`. Zegar stoi, dopóki nakładka jest otwarta
 # (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
+# Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
 # Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
 extends CanvasLayer
@@ -10,10 +11,13 @@ extends CanvasLayer
 const LAYER := SurvivorForms.CHOICE_LAYER
 const ACTIONS := {&"stay": PhaseSystem.ACTION_STAY, &"descend": PhaseSystem.ACTION_DESCEND}
 const PHOTO_FMT := "level_photo_%d_%d"
+const SIDE_DEAL := preload("res://scenes/screens/side_deal/side_deal_screen.tscn")
+const DEAL_SCREEN := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
 const PHOTOS := 3  # zdjęcia na Krąg
 
 var screen := StayScreen.new()
 var reward := ChoiceFullscreen.new()
+var deals: DEAL_SCREEN = SIDE_DEAL.instantiate()
 var _perks: Array = []  # id druków nagrody
 var _perk := ""
 var _option := &""
@@ -31,6 +35,7 @@ func _ready() -> void:
 	add_child(reward)
 	reward.picked.connect(func(i: int) -> void: _perk = str(_perks[i]))
 	reward.closed.connect(_decide_reward)
+	add_child(deals)
 	for s: Signal in [EventBus.life_started, EventBus.run_loaded, EventBus.life_ended]:
 		s.connect(func(_p: Dictionary) -> void: drop())
 
@@ -40,10 +45,12 @@ func drop() -> void:
 	_perk = ""
 	screen.drop()
 	reward.drop()
+	deals.drop()
 
 
 ## Co klatkę z Piwnicy: snapshot `run`.
 func sync(snap: Dictionary) -> void:
+	deals.sync(snap)
 	var over := GameAPI.overlay() if not GameAPI.menu_open else &""
 	if over == Hourglass.PAUSE_PHASE_REWARD and reward.state == ChoiceFullscreen.St.HIDDEN:
 		_open_reward((snap["phase"] as Dictionary).get("reward", {}))

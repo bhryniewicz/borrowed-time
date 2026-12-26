@@ -1,0 +1,120 @@
+{
+  "_note": "Efekt umiejętności PIECZĘĆ PROGU (Archiwum grzechów) · ROBOCZE. cast przy pułapce, card = lot do rzędu, on → seal (pętla) → off = jedna pieczęć w rzędzie, stamp = uderzenie na piersi stwora (zostaje znak). seat_up = środek laku nad stopami stworów, land_s = lądowanie stwora (ui.victim_fall_s).",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_cast.png",
+      "frame_w": 224,
+      "frame_h": 256,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        112,
+        186
+      ],
+      "hit_frame": 4,
+      "still": 3,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "card": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_card.png",
+      "frame_w": 48,
+      "frame_h": 48,
+      "frames": 8,
+      "fps": 16,
+      "anchor": [
+        24,
+        24
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "over",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "on": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_on.png",
+      "frame_w": 80,
+      "frame_h": 96,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        40,
+        46
+      ],
+      "hit_frame": 3,
+      "still": 7,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "seal": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_seal.png",
+      "frame_w": 80,
+      "frame_h": 96,
+      "frames": 6,
+      "fps": 7,
+      "anchor": [
+        40,
+        46
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "over",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "off": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_off.png",
+      "frame_w": 80,
+      "frame_h": 96,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        40,
+        46
+      ],
+      "hit_frame": 1,
+      "still": 1,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "stamp": {
+      "texture": "res://assets/sprites/v3/roj/ability_sin_archive_stamp.png",
+      "frame_w": 144,
+      "frame_h": 188,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        72,
+        124
+      ],
+      "hit_frame": 3,
+      "still": 9,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "fly_s": 0.35,
+    "seat_step_s": 0.07,
+    "seat_arc": 60,
+    "seat_step": 140,
+    "seat_up": 212,
+    "land_s": 0.35,
+    "chest_up": 56,
+    "boss_scale": 2,
+    "end_step_s": 0.06,
+    "rail_side": 56,
+    "rail_up": 36
+  }
+}

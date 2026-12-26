@@ -48,6 +48,8 @@ const FLY_STEP_S := 0.05
 const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
 const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
 const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejścia sal i pięter, tło piętra (25.12)
+const BOSS_CARD := preload("res://scripts/ui/boss_card.gd")
+const SUSPICION := preload("res://scripts/ui/side_deal/side_deal_hud.gd")  # Podejrzenie (umowy na boku)
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
 const POP_Y := -64  # `+n` Blizny nad Maszyną
@@ -69,6 +71,7 @@ var _board: ReelWinBoard
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
+var _suspicion := SUSPICION.new()
 var _perk_sig := ""
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
@@ -115,6 +118,7 @@ func _ready() -> void:
 	_gear = GearFolder.new()
 	_gear.host = _top_layer
 	bottom.add_child(_gear)
+	bottom.add_child(_suspicion)
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
@@ -124,6 +128,7 @@ func _ready() -> void:
 	var moves := TRANSITIONS.new()
 	add_child(moves)
 	moves.setup($PlayField/FieldClip as Control, FIELD_IN, UNDER_PANEL, _top_layer, _phase_hud)
+	BOSS_CARD.attach(_top_layer, _phase_hud.hold)  # plansza przed salą bossa kończącego piętro (26.12)
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_floor.machine_pressed.connect(_on_machine_pressed)
 	_floor.machine_double_pressed.connect(_open_detail)
@@ -167,6 +172,7 @@ func _process(delta: float) -> void:
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))
+		_suspicion.sync(snap.get("side_deals", {}), delta)
 	_tick_toasts(delta)
 	_tick_flies(delta)
 

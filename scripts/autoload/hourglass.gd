@@ -10,7 +10,7 @@ extends Node
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
-	&"phase_reward", &"transition", &"side_deal", &"tutorial",
+	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -26,6 +26,8 @@ const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
 const PAUSE_SIDE_DEAL: StringName = &"side_deal"
 ## Przejscie na nizsze pietro (FloorMoves): zdejmuje ja sama logika po phase.transitions.floor.seconds.
 const PAUSE_TRANSITION: StringName = &"transition"
+## Karta bossa pietra (BossCard): zdejmuje ja sama logika po phase.boss_card.seconds albo boss_card_done.
+const PAUSE_BOSS_CARD: StringName = &"boss_card"
 ## Samouczek (TutorialSystem): HR tlumaczy krok; wklada i zdejmuje ja tylko logika samouczka.
 const PAUSE_TUTORIAL: StringName = &"tutorial"
 ## DECYZJA: druki losu Ocalonego z automatu sa na ekranie (scripts/ui/j4/reel_survivor_choice.gd). Wklada UI dopiero

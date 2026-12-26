@@ -18,6 +18,7 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 	var o := {"phase.depths": plans.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
 		"phase.traps.abilities": false,  # umiejetnosci pulapek: ability_flow.gd
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals
+		"phase.boss_card.enabled": false,  # karta bossa: test_boss_card
 		"phase.transitions.floor.pauses_sand": false}  # pauza zjazdu: test_transitions
 	o.merge(overrides, true)
 	GameAPI.start_life({"seed": life_seed, "overrides": o})

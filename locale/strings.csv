@@ -879,6 +879,7 @@ ACTION_START_HORDE,Call the horde,Wezwij hordę
 ACTION_STAY_FLOOR,Stay on this floor,Zostań na piętrze
 ACTION_DESCEND_FLOOR,Go down,Zejdź niżej
 ACTION_SKIP_TRANSITION,Skip,Pomiń
+ACTION_BOSS_CARD_DONE,Enter the room,Wejdź do sali
 ACTION_LEAVE_SHOP,Leave the shop,Wyjdź ze Sklepu
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
 UI_PHASE_WAVE_FMT,WAVE {n}/{of},FALA {n}/{of}
@@ -924,6 +925,7 @@ UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
 UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
 UI_BOSS_MAIN_NAME,Auditor General,Audytor generalny
+UI_BOSS_CARD_HINT,Click to go in,"Kliknij, żeby wejść"
 DECREE_BLOCK_PERK_NAME,SUSPENDED PRIVILEGE,ZAWIESZENIE UPRAWNIEŃ
 DECREE_BLOCK_PERK_DESC,Suspended until the end of the floor: {perk}.,Zawieszone do końca piętra: {perk}.
 DECREE_TAKE_MACHINE_NAME,TRAP SEIZURE,ZAJĘCIE PUŁAPKI
@@ -997,7 +999,7 @@ ABILITY_MIST_COMPRESSOR_DESC,"When {n} creatures stand at it, it lets out fog fo
 ABILITY_SOUL_SEPARATOR_NAME,TORN SOUL,ROZDARCIE
 ABILITY_SOUL_SEPARATOR_DESC,"Every {s} s tears the soul off the creature with the most life: it loses {p}% of its life (bosses {b}%), and the torn part hits another creature just as hard.","Co {s} s odrywa duszę od stwora, który ma najwięcej życia: traci on {p}% życia (boss {b}%), a oderwana część uderza w innego stwora z tą samą siłą."
 ABILITY_ECTO_STILL_NAME,DISTILLATE,DESTYLAT
-ABILITY_ECTO_STILL_DESC,"After {n} kills pours a distillate: gets one broken neighbour working again with {r}% life, or mends neighbours by {h}, or if all are whole makes them load {q}% faster for {t} s.","Po {n} zabójstwach rozlewa destylat: przywraca do pracy jedną zepsutą sąsiednią pułapkę z {r}% życia, a gdy takiej nie ma, naprawia sąsiadów o {h}; całe pułapki ładują się wtedy o {q}% szybciej przez {t} s."
+ABILITY_ECTO_STILL_DESC,"After {n} kills pours a distillate: gets one broken neighbour working again with {r}% life, or mends neighbours by {h}, or if all are whole makes them load {q}% faster for {t} s.","Po {n} zabójstwach rozlewa destylat: przywraca do pracy jedną zepsutą sąsiednią pułapkę z {r}% życia, a gdy takiej nie ma, naprawia uszkodzonych sąsiadów o {h}. Gdy wszyscy są cali, ładują się o {q}% szybciej przez {t} s."
 ABILITY_SEAL_GENERATOR_NAME,SEAL WALL,ŚCIANA PIECZĘCI
 ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and its neighbours: it stops creatures and takes every hit, up to {h}, for {t} s. When it falls, it stuns them for {u} s.","Co {s} s stawia ścianę przed sobą i sąsiednimi pułapkami: zatrzymuje stwory i bierze na siebie wszystkie ciosy, najwyżej {h}, przez {t} s. Gdy pada, ogłusza je na {u} s."
 ABILITY_CLEANSING_FURNACE_NAME,BURNING CIRCLE,WYPALONY KRĄG
@@ -1074,16 +1076,15 @@ TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin 
 TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Souls and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Dusze i trochę czasu."
 TUT_BUILD,"Open the MACHINES tab and stamp a trap permit. Basic traps cost time, better ones coins and Souls too.","Otwórz zakładkę MASZYNY i podbij pozwolenie na pułapkę. Proste kosztują czas, lepsze też monety i Dusze."
 TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. Seals need the kit from the Shop.","Mechaniczne biją, Tesla razi i osłania, Widmowe trzymają. Pieczęcie otwiera zestaw ze Sklepu."
-TUT_START_WAVE,Ready? Click the wave banner at the top and the demons will come in.,"Gotowe? Kliknij sztandar z falami u góry, a demony wejdą."
-TUT_FIGHT,"Traps work on their own. The demons occupy the hall, our job is to empty it.","Pułapki pracują same. Demony zajmują salę, a my mamy ją opróżnić."
-TUT_BARS,"The bar above a demon is its life. A trap gets one too, once something damages it.","Pasek nad demonem to jego życie. Pułapka też go dostaje, gdy coś ją uszkodzi."
-TUT_PAY,"The hall is clean, so here is your pay: {coins} coins, {valves} Valves. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
-TUT_BREAK,A break lasts {min} to {max} s and uses floor time. You can cut it short at the banner.,Przerwa trwa od {min} do {max} s i schodzi z czasu piętra. Skrócisz ją sztandarem.
+TUT_START_WAVE,Ready? Click the lit room on the route above and the demons will come in.,"Gotowe? Kliknij świecącą salę na trasie u góry, a demony wejdą."
+TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
+TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
+TUT_BREAK,A break lasts {min} to {max} s and uses floor time. Click the next room to cut it short.,"Przerwa trwa od {min} do {max} s i schodzi z czasu piętra. Kliknij następną salę, by ją skrócić."
 TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. Spins here cost coins: {cost}.,W walce automat staje się bitewny. Tu kręci się za monety: {cost}.
 TUT_SPELLS,"Symbols charge six chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują sześć komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
-TUT_HORDE,"Next is a horde with a mini-boss. You may prepare, but floor time keeps running.","Teraz horda z mini-bossem. Możesz się przygotować, ale czas piętra dalej płynie."
-TUT_TABS,"The Shop sells items, the Alembic turns Survivors into trap crystals. Tabs close during fights.","Sklep sprzedaje przedmioty, Alembik zmienia Ocalonych w kryształy do pułapek. W walce są zamknięte."
-TUT_START_HORDE,"Buy what you need, then call the horde with the banner.","Kup, co potrzeba, i wezwij hordę sztandarem."
+TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare, but floor time runs.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Przygotuj się, ale czas piętra płynie."
+TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
+TUT_START_HORDE,"When everything is set, click the skull on the route.","Gdy wszystko stoi, kliknij czaszkę na trasie."
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own clock.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegar.
@@ -1093,7 +1094,7 @@ TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Kom
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
 TUT_A_ALARM,{s} s left. The machine sometimes gives a little time back.,Zostało {s} s. Automat czasem oddaje trochę czasu.
 TUT_A_DECREE,"An inspection. Choose a decree, and please do not sign anything for me.",Kontrola. Proszę wybrać rozporządzenie i nic nie podpisywać za mnie.
-TUT_A_SHOP,"A stop at the Shop, nothing attacks here. Floor time still runs.","Przystanek przy Sklepie, nic tu nie atakuje. Czas piętra dalej płynie."
+TUT_A_SHOP,"A Shop stop, nothing attacks here. Time still runs, so please leave by this tab once done.","Przystanek Sklep, nic tu nie atakuje. Czas płynie, więc po zakupach proszę wyjść tą zakładką."
 TUT_END_TIME,"Time is up, job closed. Minutes worked become Shares, and Shares unlock new things.","Czas minął, zlecenie zamknięte. Minuty pracy zamieniamy na Udziały, a te otwierają nowe rzeczy."
 TUT_END_TRAPS,"Every trap is broken. You still get Shares for the time worked, and they unlock new things.",Wszystkie pułapki zepsute. Udziały za przepracowany czas i tak się należą i otwierają nowe rzeczy.
 TUT_END_WON,"The whole building is clean, and during training. Your Shares are on the way, they unlock new things.","Cały budynek czysty, i to na szkoleniu. Udziały są w drodze, otworzą nowe rzeczy."
@@ -1132,31 +1133,97 @@ SIDE_QUARTZ_NAME,Quartz Allotment,Przydział kwarcu
 SIDE_QUARTZ_GAIN,"+{n} quartz crystals, straight from the stationery cupboard.",+{n} kryształy Kwarcu prosto z szafki biurowej.
 SIDE_QUARTZ_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
 SIDE_STAFF_RATE_NAME,Staff Discount,Rabat pracowniczy
-SIDE_STAFF_RATE_GAIN,All prices {pct}% lower until the end of the job.,Wszystkie ceny niższe o {pct}% do końca zlecenia.
+SIDE_STAFF_RATE_GAIN,Shop and Machine build prices {pct}% lower until the end of the job. Valve costs stay the same.,Zakupy w Sklepie i budowa Maszyn tańsze o {pct}% do końca zlecenia. Koszty w Zaworach bez zmian.
 SIDE_STAFF_RATE_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
 SIDE_PROCEDURE_NAME,Radiant Procedure,Świetlista procedura
 SIDE_PROCEDURE_GAIN,+{pct}% damage to bosses until the end of the job.,+{pct}% obrażeń przeciw bossom do końca zlecenia.
 SIDE_PROCEDURE_PRICE,Up front: {n} Valves.,Z góry: {n} Zaworów.
 SIDE_OVERPRESSURE_NAME,Overpressure,Nadciśnienie
-SIDE_OVERPRESSURE_GAIN,+{pct}% trap damage.,+{pct}% obrażeń pułapek.
+SIDE_OVERPRESSURE_GAIN,+{pct}% trap damage until the end of the job.,+{pct}% obrażeń pułapek do końca zlecenia.
 SIDE_OVERPRESSURE_PRICE,Every {s} s you lose {n} s of time.,Co {s} s tracisz {n} s czasu.
 SIDE_ADVANCE_NAME,No-Questions Advance,Zaliczka bez pytań
 SIDE_ADVANCE_GAIN,+{n} Blood right now.,+{n} Krwi od ręki.
 SIDE_ADVANCE_PRICE,In {s} s you lose {n} s of time.,Za {s} s tracisz {n} s czasu.
 SIDE_VALVES_NAME,Crate of Valves,Skrzynka zaworów
 SIDE_VALVES_GAIN,+{n} Valves. The crate has someone else's name on it.,+{n} Zaworów. Na skrzynce jest cudze nazwisko.
-SIDE_VALVES_PRICE,All prices {pct}% higher until the end of the job.,Wszystkie ceny wyższe o {pct}% do końca zlecenia.
+SIDE_VALVES_PRICE,Shop and Machine build prices {pct}% higher until the end of the job.,Zakupy w Sklepie i budowa Maszyn droższe o {pct}% do końca zlecenia.
 SIDE_ONYX_NAME,Escrow Onyx,Onyks z depozytu
 SIDE_ONYX_GAIN,+{n} Onyx crystal.,+{n} kryształ Onyksu.
 SIDE_ONYX_PRICE,You lose {n} s of time immediately.,Od razu tracisz {n} s czasu.
 SIDE_SECOND_SHIFT_NAME,Second Shift,Druga zmiana
-SIDE_SECOND_SHIFT_GAIN,Machine cycles are {pct}% shorter.,Cykle Maszyn krótsze o {pct}%.
+SIDE_SECOND_SHIFT_GAIN,Machine cycles {pct}% shorter until the end of the job.,Cykle Maszyn krótsze o {pct}% do końca zlecenia.
 SIDE_SECOND_SHIFT_PRICE,{pct}% less damage to bosses.,O {pct}% mniej obrażeń przeciw bossom.
 SIDE_HEAD_CONTRACT_NAME,Head Contract,Zlecenie na szefa
-SIDE_HEAD_CONTRACT_GAIN,+{pct}% damage to bosses.,+{pct}% obrażeń przeciw bossom.
+SIDE_HEAD_CONTRACT_GAIN,+{pct}% damage to bosses until the end of the job.,+{pct}% obrażeń przeciw bossom do końca zlecenia.
 SIDE_HEAD_CONTRACT_PRICE,{pct}% less trap damage.,O {pct}% mniejsze obrażenia pułapek.
 ACTION_SIDE_DEAL_ACCEPT,Sign the side contract,Podpisz umowę na boku
 ACTION_SIDE_DEAL_DECLINE,Decline the offer,Odmów
+ACTION_CHOOSE_EVENT_DOOR,Open the door,Otwórz drzwi
+WHY_DOOR_CLOSED,CLOSED TODAY,DZIŚ ZAMKNIĘTE
+WHY_DOOR_EMPTY,NOTHING LEFT TO SIGN,BRAK UMÓW
+SIDE_DOOR_TITLE,Two doors,Dwoje drzwi
+SIDE_DOOR_SKIP,Walk past,Omiń
+SIDE_DOOR_DEALS_FMT,Contracts: {n},Umowy: {n}
+SIDE_DOOR_NIMBUS_HINT,You pay up front. The perks are mild and come without a catch.,Płacisz z góry. Korzyści są spokojne i bez haczyków.
+SIDE_DOOR_SULPHUR_HINT,"Nothing up front. You get more, but every contract has a catch.","Z góry nie płacisz nic. Dostajesz więcej, ale każda umowa ma haczyk."
+SIDE_DOOR_CHANCE_FMT,after one signature: {a}% -> {b}% per spin,po jednym podpisie: {a}% -> {b}% na zakręcenie
+SIDE_NIMBUS_GREET_1,We are delighted to inform you that we can promise nothing.,"Z przyjemnością informujemy, że niczego nie możemy obiecać."
+SIDE_NIMBUS_GREET_2,Good day. You look like someone who is not insured.,Dzień dobry. Wygląda pan na kogoś bez polisy.
+SIDE_NIMBUS_GREET_3,A moment of your time? We will not be giving it back.,"Chwileczkę? Uprzedzam, że jej nie oddamy."
+SIDE_NIMBUS_PITCH_1,"Pay today, worry in a calm and orderly fashion.","Płaci pan dziś, martwi się spokojnie i po kolei."
+SIDE_NIMBUS_PITCH_2,No hidden hooks. All our hooks are clearly laminated.,Żadnych ukrytych haczyków. Jawne mamy zalaminowane.
+SIDE_NIMBUS_PITCH_3,"Your employer need not know. He need not, but he may.","Pracodawca nie musi wiedzieć. Nie musi, ale może."
+SIDE_NIMBUS_SIGN_1,Splendid. You will receive a confirmation in three to eight eternities.,Znakomicie. Potwierdzenie przyjdzie w ciągu trzech do ośmiu wieczności.
+SIDE_NIMBUS_SIGN_2,Welcome to the family. The family has a reference number.,Witamy w rodzinie. Rodzina ma numer referencyjny.
+SIDE_NIMBUS_SIGN_3,Stamped! Please do not lick the wax.,Ostemplowane! Proszę nie lizać laku.
+SIDE_NIMBUS_DECLINE_1,Of course. We will remember this with the utmost kindness.,Rozumiem. Zapamiętamy to z najwyższą życzliwością.
+SIDE_NIMBUS_DECLINE_2,No trouble at all. I have only filled in eleven forms.,Żaden kłopot. Wypełniłem tylko jedenaście formularzy.
+SIDE_NIMBUS_DECLINE_3,Very well. Do take a leaflet. Take forty.,Trudno. Proszę wziąć ulotkę. Proszę wziąć czterdzieści.
+SIDE_SULPHUR_GREET_1,Colleague! I've been warming this chair for you.,Kolego! Grzałem dla ciebie to krzesło.
+SIDE_SULPHUR_GREET_2,Undevil still pays you in Undevil money? Sit down.,Undevil nadal ci płaci po undevilowemu? Siadaj.
+SIDE_SULPHUR_GREET_3,Dad founded the firm. I founded this offer.,Tata założył firmę. Ja założyłem tę ofertę.
+SIDE_SULPHUR_PITCH_1,"It's not a cost, it's an investment. Yours. In us.","To nie koszt, to inwestycja. Twoja. W nas."
+SIDE_SULPHUR_PITCH_2,Nothing up front. Up back we'll work something out.,Z góry nic. Z dołu jakoś się dogadamy.
+SIDE_SULPHUR_PITCH_3,I ran it on the steam calculator. It hissed approvingly.,Policzyłem na parowym. Syknął z uznaniem.
+SIDE_SULPHUR_SIGN_1,Lovely signature. I'm framing it. Then filing it. Then using it.,"Piękny podpis. Oprawię, potem zarchiwizuję, potem użyję."
+SIDE_SULPHUR_SIGN_2,"Done! No take-backs, that's the other department.",Klepnięte! Zwroty przyjmuje inny dział. Nie mamy go.
+SIDE_SULPHUR_SIGN_3,You won't regret this today.,Dziś tego nie pożałujesz.
+SIDE_SULPHUR_DECLINE_1,Cold. And I work next to the boiler room.,Chłodno. A ja siedzę przy kotłowni.
+SIDE_SULPHUR_DECLINE_2,Fine. The offer stands. I'll sit.,Dobra. Oferta stoi. Ja usiądę.
+SIDE_SULPHUR_DECLINE_3,"I'll tell Dad you said ""maybe"".","Powiem tacie, że powiedziałeś ""może""."
+SIDE_NIMBUS_FINE_1,Peace of mind is not covered by this policy.,Spokój ducha nie jest objęty niniejszą polisą.
+SIDE_NIMBUS_FINE_2,"Clause 7: clause 7 does not apply, except to you.","§7: §7 nie obowiązuje, z wyjątkiem ciebie."
+SIDE_NIMBUS_FINE_3,The halo is for illustrative purposes only.,Aureola ma charakter wyłącznie poglądowy.
+SIDE_SULPHUR_FINE_1,By reading this line you agree to having read it.,"Czytając ten wiersz, zgadzasz się, że go przeczytałeś."
+SIDE_SULPHUR_FINE_2,"""Sons"" means any sons, present, future or legally convenient.","""Synowie"" to synowie obecni, przyszli oraz wygodni prawnie."
+SIDE_SULPHUR_FINE_3,"Complaints are accepted in person, in the furnace, on Sundays never.","Reklamacje przyjmujemy osobiście, w piecu, w porze nigdy."
+SIDE_NODE_NAME,RIVAL OFFER,OBCA OFERTA
+SIDE_NODE_DESC,Another company wants you on the side. Sign one contract or walk past.,Obca firma chce cię na boku. Podpisz jedną umowę albo idź dalej.
+SIDE_UI_TITLE,SIDE CONTRACT,UMOWA NA BOKU
+SIDE_UI_RULE,Sign one at most. Declining is free.,Podpisz najwyżej jedną. Odmowa nic nie kosztuje.
+SIDE_UI_GET,YOU GET,DOSTAJESZ
+SIDE_UI_PAY,YOU PAY,PŁACISZ
+SIDE_UI_SIGN,SIGN,PODPISZ
+SIDE_UI_DECLINE,DECLINE,ODMÓW
+SIDE_UI_RISK_FMT,INSPECTION RISK: +{pct}%,RYZYKO KONTROLI: +{pct}%
+SIDE_UI_CHANCE_FMT,per spin: {a}% -> {b}%,na zakręcenie: {a}% -> {b}%
+SIDE_UI_CHANCE_NOW_FMT,inspection per spin: {a}%,szansa kontroli na zakręcenie: {a}%
+SIDE_UI_HAVE_FMT,you have: {n},masz: {n}
+SIDE_UI_CHANCE_NOTE,when an inspector can show up,gdy kontroler może wejść
+SIDE_UI_SUSPICION,SUSPICION,PODEJRZENIE
+SIDE_UI_SUSPICION_FMT,INSPECTION +{pct}%,KONTROLA +{pct}%
+SIDE_UI_SIGNED_LIST,SIDE CONTRACTS,UMOWY NA BOKU
+SIDE_UI_AT_RISK_FMT,An inspection would void: {name},Przy kontroli przepadnie: {name}
+SIDE_UI_AT_RISK_NONE,An inspection has nothing to void.,Przy kontroli nie ma co przepaść.
+SIDE_UI_VOIDABLE,INSPECTION CAN VOID,KONTROLA UNIEWAŻNIA
+SIDE_UI_NOT_VOIDABLE,INSPECTION CANNOT VOID,KONTROLA NIE UNIEWAŻNI
+SIDE_UI_SIGNED,SIGNED,PODPISANO
+SIDE_UI_VOIDED,CONTRACT VOIDED,UMOWA UNIEWAŻNIONA
+SIDE_VOID_1,"Moonlighting. ""{name}"" is hereby void. The fee stays where it is.","Fucha na boku. Umowa ""{name}"" jest nieważna. Opłata zostaje, gdzie jest."
+SIDE_VOID_2,"Undevil does not share staff. ""{name}"" goes in the shredder.","Undevil nie dzieli się personelem. ""{name}"" idzie do niszczarki."
+SIDE_VOID_3,"Is this your signature? Not any more. ""{name}"" is void.","To pański podpis? Już nie. Umowa ""{name}"" przestaje obowiązywać."
+UI_ROUTE_EVENT_NIMBUS,NIMBUS,NIMB
+UI_ROUTE_EVENT_SULPHUR,Sulphur & Sons,Siarka i Synowie
 UI_TUT_ASK_BODY,You can find it later in the menu.,Potem znajdziesz je w menu.
 UI_TUT_ASK_YES,"YES, TRAIN ME","TAK, PROSZĘ SZKOLIĆ"
 UI_TUT_ASK_NO,"NO, I'LL MANAGE","NIE, DAM RADĘ"
@@ -1168,7 +1235,9 @@ UI_TUT_CALL_DESC,"Induction, attendance mandatory in spirit.","Szkolenie wstępn
 UI_TUT_CLOSE_TIP,Skip the training,Pomiń szkolenie
 UI_TUT_SKIPPED,"Training waived, noted on file. The demons will take it from here.","Szkolenie pominięte, wpisane w akta. Resztę wytłumaczą demony."
 UI_TUT_BYE,"That ends the induction. Do write if anything haunts you, during office hours.","To koniec szkolenia. Gdyby coś straszyło, proszę pisać w godzinach pracy."
-UI_TUT_PROGRESS_FMT,STEP {i} OF {n},KROK {i} Z {n}
+UI_TUT_ASIDE,By the way,Przy okazji
+UI_TUT_CLOSE_TAB,Close the tab,Zamknij zakładkę
+UI_TUT_PROGRESS_FMT,Item {i} of {n},Punkt {i} z {n}
 TUT_HELLO_IDLE,"No rush, this call is being recorded. So is the silence.","Bez pośpiechu, rozmowa jest nagrywana. Cisza też."
 TUT_CLOCK_IDLE,"Please mind the watch. Overtime is not paid, nor refunded.","Proszę pamiętać o zegarku, nadgodziny nie są płatne ani zwrotne."
 TUT_LEVER_IDLE,"The lever on the right. Finance is waiting, and it charges for that too.","Wajcha po prawej. Finanse czekają, a za czekanie też liczą."
@@ -1178,9 +1247,8 @@ TUT_BUILD_IDLE,"No permit, no trap, no job. It is a short form.","Bez pozwolenia
 TUT_BUILD_WRONG,"Lovely, but that is not a permit. The MACHINES tab, please.","Ładnie, ale to nie pozwolenie. Proszę zakładkę MASZYNY."
 TUT_FAMILIES_IDLE,"Take notes if you like. There is no exam, only demons.","Można notować. Egzaminu nie ma, są tylko demony."
 TUT_START_WAVE_IDLE,The demons are queuing politely. Do not make it awkward.,Demony grzecznie stoją w kolejce. Nie róbmy im przykrości.
-TUT_START_WAVE_WRONG,"The banner at the top, please. Enter works too.",Proszę sztandar u góry. Enter też się liczy.
+TUT_START_WAVE_WRONG,"The lit room at the top, please. Enter works too.",Proszę świecącą salę u góry. Enter też się liczy.
 TUT_FIGHT_IDLE,You may watch. It is billed as supervision.,Można popatrzeć. Księgujemy to jako nadzór.
-TUT_BARS_IDLE,"Click NEXT when ready. I have a whole afternoon of this, sadly.","Proszę DALEJ, gdy już. Mam na to całe popołudnie, niestety."
 TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",Nie trzeba liczyć dwa razy. Księgowość policzyła trzy.
 TUT_BREAK_IDLE,Enjoying the break? So is your watch.,Miła przerwa? Zegarek też tak myśli.
 TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
@@ -1189,7 +1257,7 @@ TUT_SPELLS_IDLE,The stakes are under the clock. So is most of our risk policy.,S
 TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
 TUT_TABS_IDLE,Browsing is free. The time spent browsing is not.,Oglądanie jest darmowe. Czas oglądania już nie.
 TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.
-TUT_START_HORDE_WRONG,"Shopping is lovely, but the horde starts at the banner.","Zakupy są miłe, ale hordę zaczyna sztandar."
+TUT_START_HORDE_WRONG,"Preparing is lovely, but the horde starts at the skull on the route.","Przygotowania są miłe, ale hordę zaczyna czaszka na trasie."
 TUT_REWARD_IDLE,"One only. We checked with the board, twice.","Tylko jedna. Pytaliśmy zarząd, dwa razy."
 TUT_OFFER_IDLE,Both options are voluntary. That is what the form says.,Obie opcje są dobrowolne. Tak stoi na druku.
 TUT_RULES_IDLE,That was the important part. I put it last so you would still be here.,"To była ta ważna część. Dałam ją na koniec, żeby nikt nie uciekł."
@@ -1198,6 +1266,21 @@ TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocal
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_ON_LINE,On the line,Na linii
 UI_TUT_FORM_NO,FORM HR-1,DRUK K-1
+TUT_A_EVENT,"Rival firms are poaching our staff. Enter one or walk past, but every signature attracts an inspection.","Obce firmy podbierają nam ludzi. Można wejść do jednej albo ominąć, a każdy podpis przyciąga kontrolę."
+TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.
+TUT_LEVER_DO,Pull the lever,Pociągnij wajchę
+TUT_BUILD_DO,Stamp a permit,Podbij pozwolenie
+TUT_START_WAVE_DO,Click the room on the route,Kliknij salę na trasie
+TUT_FIGHT_DO,Defeat a demon,Pokonaj demona
+TUT_BREAK_DO,Start the next wave,Zacznij następną falę
+TUT_BATTLE_PULL_DO,Pull the lever in battle,Pociągnij wajchę w walce
+TUT_START_HORDE_DO,Call the horde,Wezwij hordę
+TUT_REWARD_DO,Pick a bonus,Wybierz premię
+TUT_OFFER_DO,Stay or go down,Zostań albo zejdź
+TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
+TUT_A_SURVIVOR_DO,Choose his fate,Wybierz jego los
+TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
+TUT_A_EVENT_DO,Pick a door or walk past,Wybierz drzwi albo omiń
 UI_ROUTE_FLOOR_FMT,F-%03d,P-%03d
 UI_ROUTE_FLOOR_TIP_FMT,Floor {n}: {name},Piętro {n}: {name}
 UI_ROUTE_BATTLE,Fight,Walka
@@ -1209,3 +1292,5 @@ UI_ROUTE_DONE,Cleared,Zaliczone
 UI_ROUTE_CURRENT,You are here,Jesteś tutaj
 UI_ROUTE_NEXT,Next stop,Następny przystanek
 UI_ROUTE_LOCKED,Further along the route,Dalej na trasie
+UI_STUDIO_NAME,Cambodgan Studios,Cambodgan Studios
+UI_STUDIO_PRESENTS,presents,przedstawia

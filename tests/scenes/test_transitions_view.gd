@@ -5,7 +5,9 @@ extends GutTest
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const HUB := preload("res://scripts/ui/transitions/_hub.gd")
-const HOLD := {"phase.transitions.floor.pauses_sand": true}
+# sztandar piętra widać tylko bez paska trasy (`FloorSign.used`), a tu sprawdzamy, że winda go zastępuje
+const HOLD := {"phase.transitions.floor_style": "lift",
+	"phase.transitions.floor.pauses_sand": true, "ui.route_bar": false}
 
 var _cellar: Control
 var _hud: PhaseHud
@@ -48,7 +50,7 @@ func _bg() -> Texture2D:
 
 
 func test_every_picture_is_in_the_manifest() -> void:
-	var ids: Array = Array(HUB.ROOM.IDS) + Array(HUB.LIFT.IDS)
+	var ids: Array = Array(HUB.ROOM.IDS) + Array(HUB.LIFT.IDS) + Array(HUB.CARD.ARTS)
 	for n in [2, 3]:
 		ids.append_array([&"cellar_floor_d%d" % n, &"cellar_wall_d%d" % n])
 	for id: StringName in ids:
@@ -135,6 +137,7 @@ func test_click_skips_the_ride() -> void:
 
 func test_reduced_motion_only_dims() -> void:
 	Settings.reduce_motion = true
+	DB.balance.override("ui.route_bar", false)  # pasek trasy sam pokazuje piętro
 	var before := _bg()
 	_descend()
 	assert_false(_hub.lift.riding())
@@ -151,6 +154,7 @@ func test_reduced_motion_only_dims() -> void:
 
 func test_new_life_restores_the_first_floor() -> void:
 	var before := _bg()
+	assert_eq(before, UiAssets.texture(&"cellar_floor_v4"), "życie zaczyna się na tle pierwszego piętra")
 	_descend()
 	_click(_hub.lift)
 	FLOW.stop()

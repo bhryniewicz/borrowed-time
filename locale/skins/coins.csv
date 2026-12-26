@@ -55,3 +55,7 @@ UI_STAY_BLOOD,COINS,MONET
 UI_SPELL_BLOOD_RAIN_NAME,Coin rain,Deszcz monet
 UI_PHASE_SURPLUS_FMT,+{n} Coins for time left over,+{n} monet za zapas czasu
 DECREE_TAKE_BLOOD_DESC,Payable to the company: {n} Coins.,Do kasy firmy: {n} monet.
+SIDE_WARRANTY_PRICE,Up front: {n} Coins.,Z góry: {n} monet.
+SIDE_EXTRA_DESK_PRICE,Up front: {n} Coins.,Z góry: {n} monet.
+SIDE_MERIT_BONUS_PRICE,Up front: {n} Coins.,Z góry: {n} monet.
+SIDE_ADVANCE_GAIN,+{n} Coins right now.,+{n} monet od ręki.

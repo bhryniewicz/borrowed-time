@@ -47,6 +47,7 @@ const SCREENS := {
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
 }
 const LAYER := 2
+const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na Sklepie-przystanku
 ## towar bez sztuk na sprzedaż – nie liczy się jako nowy
 const SOLD: Array[StringName] = [CounterSystem.WHY_SOLD_OUT, CounterSystem.WHY_LIMIT]
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
@@ -175,6 +176,8 @@ func open(id: StringName, args := {}) -> void:
 	if node.has_signal(&"close_requested"):  # ‹ BACK / Esc – ekran prosi, host zamyka
 		node.connect(&"close_requested", _leave)
 	_layer.add_child(node)
+	if id == &"shop" and _at_stop():
+		node.add_child(ROUTE_STOP.new())
 	_screen = node
 	open_tab = id
 	AudioHub.set_tab_bed(String(id))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)

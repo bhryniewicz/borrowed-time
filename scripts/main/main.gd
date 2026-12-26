@@ -89,8 +89,7 @@ func close_screen() -> void:
 
 ## Start gry: menu glowne; brak sceny menu – od razu zycie (jak M11).
 func _start_flow() -> void:
-	# MIEJSCE NA NOWE INTRO (autor 24.12.2026): zagra tutaj przy KAZDYM starcie gry (bez flagi „widziane”), dowolny
-	# przycisk je pomija, a jego koniec wola to, co ponizej.
+	# Intro (plansza studia, scripts/ui/studio_intro.gd) gra przed ta scena, przy kazdym starcie gry – wola je boot.gd.
 	if _has_scene(&"main_menu"):
 		GameAPI.enter_main_menu()
 		return

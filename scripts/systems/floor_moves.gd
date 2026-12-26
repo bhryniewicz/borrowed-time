@@ -10,6 +10,9 @@ const ACTION_SKIP: StringName = &"skip_transition"
 const ROOM: StringName = &"room"
 const FLOOR: StringName = &"floor"
 const DIRS: Array[String] = ["left", "right", "up", "down"]
+## Obraz zejscia (phase.transitions.floor_style): plansza tytulowa (floor_title_seconds) albo winda (floor.seconds).
+const STYLE_TITLE := "title"
+const STYLES: Array[String] = [STYLE_TITLE, "lift"]
 const NAME_KEY_FMT := "UI_CIRCLE_TITLE_%d"
 
 ## Rodzaj przejscia, ktore trzyma piasek (&"" = zadne) i jego reszta.
@@ -70,7 +73,13 @@ func to_json() -> Dictionary:
 	return {"kind": String(kind), "left_s": left_s()}
 
 
+static func floor_style() -> String:
+	return str(DB.balance.get_value("phase.transitions.floor_style", STYLE_TITLE))
+
+
 static func seconds(of: StringName) -> float:
+	if of == FLOOR and floor_style() == STYLE_TITLE:
+		return float(DB.balance.get_value("phase.transitions.floor_title_seconds", 0.0))
 	return float(DB.balance.get_value("phase.transitions.%s.seconds" % of, 0.0))
 
 
@@ -85,6 +94,8 @@ static func validate() -> Array[String]:
 	for k: StringName in [ROOM, FLOOR]:
 		if seconds(k) <= 0.0:
 			out.append("balance.json phase.transitions.%s.seconds musi byc > 0" % k)
+	if not STYLES.has(floor_style()):
+		out.append("balance.json phase.transitions.floor_style: '%s' – title | lift" % floor_style())
 	var dirs: Variant = DB.balance.get_value("phase.transitions.room_dirs", null)
 	if not dirs is Array or (dirs as Array).is_empty():
 		out.append("balance.json phase.transitions.room_dirs: pusta lista")

@@ -3,6 +3,7 @@
 extends Control
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
+const MASK := preload("res://shaders/tutorial_mask.gdshader")
 const FPS := 9.0
 const ORDER: Array[int] = [0, 1, 2, 1, 3, 1, 2, 3]
 const TALKERS: Array[String] = ["neutral", "smile"]
@@ -22,7 +23,8 @@ var head := false  # tylko twarz (kwadratowe pole)
 var _t := 0.0
 
 
-func _init(r := Rect2(0, 0, 640, 480), only_head := false) -> void:
+## `mask` – kształt okienka (alfa grafiki), "" = prostokąt pod ramą.
+func _init(r := Rect2(0, 0, 640, 480), only_head := false, mask := &"") -> void:
 	name = "Portrait"
 	position = r.position
 	size = r.size
@@ -30,6 +32,11 @@ func _init(r := Rect2(0, 0, 640, 480), only_head := false) -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if mask != &"":
+		var m := ShaderMaterial.new()
+		m.shader = MASK
+		m.set_shader_parameter(&"mask", UiAssets.texture(mask))
+		material = m
 
 
 func _process(delta: float) -> void:

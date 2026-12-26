@@ -42,19 +42,20 @@ static func common_actions(out: Array[Dictionary], between: bool) -> void:
 
 
 ## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Kajdan,
-## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu, przejscie i samouczek (D29: bez zapisu
-## w pauzach decyzji).
+## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu, przejscie,
+## karta bossa i samouczek (D29: bez zapisu w pauzach decyzji).
 static func save_block() -> StringName:
 	if not Run.is_alive or Run.machines == null:
 		return GameAPI.WHY_NO_LIFE
 	if Run.years_sys != null and Run.years_sys.overlay() != &"":
 		return GameAPI.WHY_DECISION_OPEN
-	if Run.phase != null and Run.phase.overlay() != &"":
+	if Run.phase != null and not [&"", Hourglass.PAUSE_BOSS_CARD].has(Run.phase.overlay()):
 		return GameAPI.WHY_DECISION_OPEN
 	if not Run.screens.is_empty():
 		return GameAPI.WHY_DECISION_OPEN
 	for r in Hourglass.pause_reasons():
-		if not [GameAPI.PAUSE_MENU, Hourglass.PAUSE_TRANSITION, Hourglass.PAUSE_TUTORIAL].has(r):
+		if not [GameAPI.PAUSE_MENU, Hourglass.PAUSE_TRANSITION, Hourglass.PAUSE_TUTORIAL,
+				Hourglass.PAUSE_BOSS_CARD].has(r):
 			return GameAPI.WHY_DECISION_OPEN
 	return &""
 

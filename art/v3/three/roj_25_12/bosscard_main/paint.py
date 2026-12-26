@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Warstwy światła z three.js -> malowane warstwy planszy (bg, boss, front, smoke) i całość.
+"""Warstwy światła z three.js -> malowane warstwy planszy (tlo, boss, dym, przod) i całość.
 python3 paint.py <raw> <wyniki> [skala rendera] [draft]   – kolory świateł, mgła i pędzel są tu, bez renderu."""
 import sys, os, numpy as np, cv2
 from numba import njit
@@ -21,15 +21,30 @@ def noise(sx, sy, seed=0, oct=4, wrap=False):
     return o / t
 AMB, KEY, RED, GRN, WRM = c(.40, .36, .66), c(.80, .74, .92), c(1, .085, .075), c(.22, .85, .36), c(1, .46, .17)
 MIX = dict(bg=dict(amb=(AMB, .085), key=(KEY, .03), red=(RED, .30), green=(GRN, .70), warm=(WRM, .50)),
-           boss=dict(amb=(AMB, .10), key=(KEY, .64), red=(RED, 1.15), green=(GRN, .52), warm=(WRM, .40)),
+           boss=dict(amb=(AMB, .07), key=(KEY, .46), red=(RED, 1.45), green=(GRN, .62), warm=(WRM, .40)),
            front=dict(amb=(AMB, .06), key=(KEY, .05), red=(RED, .24), green=(GRN, .24), warm=(WRM, .1)))
 HAZE = lambda: (c(.17, .012, .020) * (blob(960, 310, 400, 300))[..., None] + c(.055, .15, .085) * (blob(150, 560, 430, 420) * .9)[..., None]
                 + c(.16, .035, .045) * (blob(1800, 560, 330, 330) * .7)[..., None] + c(.020, .018, .038))
+def face(v, a):
+    """Domalowana twarz: oczodoły, bruzdy, grymas, zapadnięte policzki (render daje tylko bryłę)."""
+    def ln(pts, w, bl):
+        m = np.zeros((H, W), np.float32); q = (np.array(pts, np.float32) * S * 16).round().astype(np.int32)
+        cv2.polylines(m, [q], False, 1., max(1, round(w * S)), cv2.LINE_AA, 4); return gb(m, bl)
+    mir = lambda p: [(1920 - x, y) for x, y in p]
+    keep = 1 - ss(.45, .7, v[..., 0] - v[..., 2] * 1.1 + .25) * blob(960, 199, 34, 9)      # żar oczu zostaje
+    d = .55 * (blob(941, 198, 15, 9) + blob(979, 198, 15, 9)) + .50 * (blob(933, 224, 9, 15) + blob(987, 224, 9, 15)) + .42 * blob(960, 142, 46, 17) + .30 * blob(960, 243, 34, 9)
+    for p, w, k in (([(944, 231), (951, 227), (960, 225.5), (969, 227), (976, 231)], 3, .95), ([(950, 235), (960, 233), (970, 235)], 2, .4),
+                    ([(955, 212), (957, 215)], 3, .7), ([(941, 171), (950, 175), (957, 183)], 2, .55), ([(938, 160), (950, 164), (958, 171)], 2, .4),
+                    ([(949, 213), (943, 221), (940, 231)], 2, .6), ([(946, 238), (949, 245)], 2, .4)):
+        d = d + k * ln(p, w, .9) + (0 if p[0][0] == 944 or p[0][1] == 235 else k * ln(mir(p), w, .9))
+    d = (np.clip(d, 0, .88) * a * np.clip(keep, 0, 1))[..., None]
+    hi = (.10 * blob(960, 206, 4, 12) + .09 * (blob(928, 209, 7, 4) + blob(992, 209, 7, 4)) + .07 * blob(960, 239, 13, 4))[..., None] * a[..., None]
+    return np.clip(v * (1 - d) + c(.07, .035, .07) * d + hi * c(1, .86, .92), 0, 1)
 def layer(g):
     n = L(g, 'depth'); a = np.clip(n[..., 1], 0, 1); d = np.where(a > .02, n[..., 0] / np.maximum(a, .02), 60)
     em = L(g, 'emit')
     if g == 'bg':        # rozeta: nierówne szkło, żar w środku; smugi światła przez dym
-        w = blob(960, 313, 330, 330)[..., None]; em = em * (1 - w) + em * w * (.45 + 1.1 * noise(90, 90, 40))[..., None] * (1 + 1.1 * blob(960, 300, 150, 150))[..., None] * c(1.1, 1.0, .9)
+        w = blob(960, 313, 330, 330)[..., None]; em = em * (1 - w) + em * w * (.45 + 1.1 * noise(90, 90, 40))[..., None] * (1 + 2.2 * blob(960, 300, 190, 190))[..., None] * (c(1.1, 1.0, .9) + c(.45, 3.4, .5) * blob(960, 290, 210, 210)[..., None])
     cut = dict(red=(1 - .8 * blob(960, 660, 78, 230))[..., None]) if g == 'boss' else {}    # przepaska bez czerwonych łat
     img = sum(L(g, k) * col * p * cut.get(k, 1) for k, (col, p) in MIX[g].items()) ; img += em * dict(bg=1.0, boss=.55, front=1.1)[g]
     glow = sum(gb(em, s) * k for s, k in ((10, .22), (34, .20), (100, .16)))
@@ -41,7 +56,7 @@ def layer(g):
         img *= (1 - .55 * ss(800, 1040, yy))[..., None]
     elif g == 'boss':
         wg = ss(150, 235, np.abs(xx - 960)) * ss(700, 420, np.abs(xx - 960) * .25 + yy) ; img *= (1 - .30 * np.maximum(wg, 0))[..., None]
-        rim = np.clip(a - np.roll(gb(a, 2.2), round(3 * S), 0), 0, 1) * a * ss(640, 420, yy); img += rim[..., None] * c(1, .06, .05) * .55     # czerwony kontur jak w sprite
+        rim = np.clip(a - np.roll(gb(a, 2.2), round(3 * S), 0), 0, 1) * a * ss(640, 420, yy); img += rim[..., None] * c(1, .10, .05) * .95     # czerwony kontur jak w sprite
         img += glow * .8 * a[..., None]; low = ss(690, 880, yy) * a
         img = img * (1 - .45 * low)[..., None] + HAZE() * (.16 * low)[..., None]
     else: img += glow * a[..., None] * .8
@@ -56,8 +71,15 @@ def layer(g):
     ink = gb(np.clip(ink, 0, 1), .9)[..., None] * k; v = v * (1 - ink) + c(.045, .035, .062) * ink
     # kontrast S i lekko zgaszone cienie w fiolet
     lum = v.mean(2, keepdims=True); v = np.clip(v + (v - lum) * .10, 0, 1); v = v + (v - .22) * .16
-    if g == 'boss': f = blob(960, 200, 60, 70)[..., None]; q = v - gb(v, 7); v = np.clip(v + q * (.35 + 1.1 * f) + .05 * f * a[..., None], 0, 1)     # twarz: mocniejsze bryły
-    if g == 'bg': v *= (1 - .55 * ss(.50, 1.12, np.hypot((xx - 960) / 1180, (yy - 470) / 720)))[..., None]
+    if g == 'boss': f = blob(960, 200, 60, 70)[..., None]; q = v - gb(v, 7); v = np.clip(v + q * (.35 + .45 * f) + .05 * f * a[..., None], 0, 1)     # twarz: mocniejsze bryły
+    if g == 'boss':      # światłocień: skrzydła i dół szaty w cieniu, rogi czerwone jak w sprite, jasna tylko pierś i twarz
+        v = np.clip(v + (v - .30) * .42, .02, 1); ax = np.abs(xx - 960)
+        v *= (1 - .34 * ss(190, 330, ax) - .30 * ss(560, 860, yy) * ss(330, 200, ax))[..., None]
+        hm = np.clip(ss(205, 185, yy) * ss(38, 50, ax) * ss(150, 130, ax), 0, 1)[..., None]
+        hv = v.max(2, keepdims=True); v = v * (1 - hm) + np.clip(hv * 1.05 * c(1, .20, .17) + c(.10, 0, .01), 0, 1) * hm
+        v = face(v, a)
+    if g == 'bg': v = np.clip(v + (v - .27) * .32, .02, 1)
+    if g == 'bg': v *= (1 - .68 * ss(.50, 1.12, np.hypot((xx - 960) / 1180, (yy - 470) / 720)))[..., None]
     return np.clip(v, .02, 1).astype(np.float32), A.astype(np.float32), d
 @njit(cache=True)
 def strokes(cv, ref, ang, px, py, ln, wd, jit, tex, seed, op):
@@ -103,7 +125,7 @@ def finish(g):
     if DRAFT: p = src
     else:
         p = paint(src, BR[g], 11); k = dict(bg=.12, boss=.20 + .62 * blob(960, 195, 62, 70)[..., None], front=.12)[g]; p = p * (1 - k) + src * k
-        r = p[..., :3].mean(2); rel = r - gb(r, 1.6); p[..., :3] += (np.roll(rel, (1, 1), (0, 1)) * -.40 + rel * .40)[..., None]
+        r = p[..., :3].mean(2); rel = np.clip(r - gb(r, 1.6), -.12, .12); p[..., :3] += (np.roll(rel, (1, 1), (0, 1)) * -.40 + rel * .40)[..., None]
         q = p[..., :3].mean(2, keepdims=True); lv = 22.; st = (np.floor(q * lv) + ss(.3, .7, q * lv % 1)) / lv; p[..., :3] *= 1 + .5 * (st / np.maximum(q, .02) - 1)
     if g == 'boss': p[..., :] *= (1 - .85 * ss(838, 905, yy))[..., None]        # stopy giną w dymie
     p = np.clip(p, 0, 1).astype(np.float32); p[..., 3] = 1 if g == 'bg' else np.clip((p[..., 3] - .06) / .88, 0, 1); return p
@@ -118,12 +140,15 @@ def smoke():
 over = lambda b, t: t + b * (1 - t[..., 3:4])
 LY = {}
 for g in (['bg', 'boss', 'front'] if len(sys.argv) < 6 or DRAFT else sys.argv[5].split(',')): LY[g] = finish(g); print(g, flush=True)
-LY['smoke'] = smoke()
+LY['dym'] = smoke(); LY = {dict(bg='tlo', front='przod').get(k, k): p for k, p in LY.items()}
+# pierwszy plan niesie winietę i ciemny dół pod napis (nie jeździ z salą)
+vg = np.clip(.80 * ss(.62, 1.10, np.hypot((xx - 960) / 1010, (yy - 470) / 800)) + .66 * ss(840, 1010, yy), 0, .90)
+V = np.dstack([c(.055, .045, .075) * vg[..., None], vg]).astype(np.float32); LY['przod'] = np.clip(over(V, LY['przod'] * c(.82, .82, .86, 1)), 0, 1)
 def save(p, n, rgb=False):
     a = p[..., 3:4]; q = np.dstack([np.where(a > .004, p[..., :3] / np.maximum(a, .004), p[..., :3]), a]); q = (np.clip(q, 0, 1) * 255 + rs.uniform(-.5, .5, (H, W, 1))).round().clip(0, 255).astype(np.uint8)
     q[..., 3][a[..., 0] < .004] = 0; Image.fromarray(q[..., :3] if rgb else q).save(f'{OUT}/bosscard_main{n}.png', optimize=not DRAFT)
-full = LY['bg']
-for k in ('boss', 'smoke', 'front'): full = over(full, LY[k])
+full = LY['tlo']
+for k in ('boss', 'dym', 'przod'): full = over(full, LY[k])
 save(full, '', True)
 if not DRAFT:
-    for k, p in LY.items(): save(p, '_' + k, k == 'bg')
+    for k, p in LY.items(): save(p, '_' + k, k == 'tlo')

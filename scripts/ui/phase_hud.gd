@@ -30,6 +30,7 @@ const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wej
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const ROUTE_TOP := 6.0
+const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
 const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
@@ -150,8 +151,10 @@ func sync(snap: Dictionary, delta: float) -> void:
 	if route.visible:
 		route.ready_to_start = plaque.ready_to_start
 		route.hot = plaque.hovered
+		route.max_w = size.x - ROUTE_SIDE
 		route.sync(p, _t, delta)
-		plaque.over = route.current_rect()
+		var here := route.current_rect()
+		plaque.over = Rect2(here.position * route.scale, here.size * route.scale)
 	else:
 		plaque.over = Rect2()
 	plaque.sync(p, _t)
@@ -228,7 +231,7 @@ func _place() -> void:
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
 	var under := TOP + PhasePlaque.HEIGHT + 3.0
 	if route.visible:
-		route.position = Vector2(roundf((size.x - route.size.x) * 0.5), ROUTE_TOP + dy)
+		route.position = Vector2(roundf((size.x - route.size.x * route.scale.x) * 0.5), ROUTE_TOP + dy)
 		plaque.position = route.position + plaque.over.position
 		under = route_keep() + 3.0
 	timer.position = Vector2(roundf((size.x - timer.size.x) * 0.5), under + dy)

@@ -5,5 +5,5 @@
     "dial": {"texture": "res://assets/sprites/v3/roj/ability_penance_clock_dial.png", "frame_w": 160, "frame_h": 160, "frames": 12, "fps": 3, "anchor": [80, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"},
     "wave": {"texture": "res://assets/sprites/v3/roj/ability_penance_clock_wave.png", "frame_w": 512, "frame_h": 256, "frames": 8, "fps": 12, "anchor": [256, 128], "hit_frame": 1, "still": 3, "scale": 3, "layer": "under", "loop": false, "filter": "nearest"}
   },
-  "params": {"wave_delay_s": 0.2, "wave_dy": 20, "dial_dy": -10, "wave_px_s": 2200, "back_s": 0.5, "echo_px": 20, "echo_in_s": 0.25, "tick_fps": 8}
+  "params": {"wave_delay_s": 0.2, "wave_dy": 20, "dial_dy": -10, "wave_px_s": 2200, "back_s": 0.5, "echo_px": 20, "boss_echo_px": 30, "echo_in_s": 0.25, "tick_fps": 8}
 }

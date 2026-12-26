@@ -7,7 +7,7 @@ for s, y, q, col in ((24, 893, 'PIĘTRO 3 · SALA 7', '#b9a89c'), (64, 925, 'AUD
     for dx, dy, k in ((5, 5, '#1b1a1d'), (0, 0, col)): d.text((960 + dx, y + dy), q, k, f(s), anchor='mt')
 def put(b, n, z, dx, dy):
     l = o(n); w, h = round(1920 * z), round(1080 * z); b.alpha_composite(l.resize((w, h), 1).crop(((w - 1920) // 2 - dx, (h - 1080) // 2 - dy, (w - 1920) // 2 - dx + 1920, (h - 1080) // 2 - dy + 1080)))
-par = Image.new('RGBA', (1920, 1080)); put(par, '_bg', 1.05, -14, 0); put(par, '_boss', 1.05, 0, 0); put(par, '_smoke', 1.08, 30, 0); put(par, '_front', 1.12, 40, 0)
+par = Image.new('RGBA', (1920, 1080)); put(par, '_tlo', 1.05, -14, 0); put(par, '_boss', 1.05, 0, 0); put(par, '_dym', 1.08, 30, 0); put(par, '_przod', 1.12, 40, 0)
 sh = Image.new('RGBA', (1920, 1080), '#5a5a66')
-for i, n in enumerate(('_bg', '_boss', '_front', '_smoke')): l = o(n).resize((960, 540), 1); sh.alpha_composite(l, (960 * (i % 2), 540 * (i // 2)))
+for i, n in enumerate(('_tlo', '_boss', '_przod', '_dym')): l = o(n).resize((960, 540), 1); sh.alpha_composite(l, (960 * (i % 2), 540 * (i // 2)))
 out = Image.new('RGB', (3840, 2160)); [out.paste(a.convert('RGB'), p) for a, p in ((full, (0, 0)), (t, (1920, 0)), (par, (0, 1080)), (sh, (1920, 1080)))]; out.save(O)

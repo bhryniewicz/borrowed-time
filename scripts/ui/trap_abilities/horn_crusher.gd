@@ -1,6 +1,6 @@
 # PRASA PANCERNA (Kruszarka rogów): dwie stalowe szczęki zwierają się na stworze, który ma najwięcej życia. W chwili
-# zwarcia na jego ciele zostają czerwone pęknięcia – żyją dokładnie tyle, co stan `brittle` (przed końcem migają, na
-# koniec płyty odpadają). Każdy cios w pęknięty pancerz, czyjkolwiek, odłupuje odłamki.
+# zwarcia na jego ciele zostają czerwone pęknięcia – żyją dokładnie tyle, co stan `brittle` (przed końcem przygasają,
+# na koniec płyty odpadają). Każdy cios w pęknięty pancerz, czyjkolwiek, odłupuje odłamki.
 # Taśmy i czasy: data/trap_ability_fx/horn_crusher.json.
 extends "res://scripts/ui/trap_abilities/_base.gd"
 
@@ -69,7 +69,7 @@ func _tick_cracks(ctx: RefCounted, id: int, c: Dictionary) -> void:
 		return
 	var blink := maxf(ctx.param("blink_s", 0.1), 0.01)
 	var dim: bool = not ctx.still and left < ctx.param("fade_s") and int(left / blink) % 2 == 1
-	(c["node"] as Control).modulate.a = 0.0 if dim else 1.0
+	(c["node"] as Control).modulate = Pal.STEEL_DARK if dim else Color.WHITE  # gaśnie, ale nie znika
 	var hp := float(v.get("hp", 0.0))
 	var due: bool = absf(float(c["chip_left"]) - left) >= ctx.param("chip_s")
 	if float(c["hp"]) - hp > LOST and due and (c["node"] as Control).visible:

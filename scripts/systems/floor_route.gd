@@ -1,7 +1,9 @@
 # Trasa pietra (25.12.2026; pole PhaseSystem.route): wezly wyprowadzone z planu fal + przystanki Sklepu
 # (phase.route.shop_before). Sama trasa nic nie zmienia w walkach; do zapisu ida tylko klucz i numer wezla (zdarzenia).
 #   wezel: {index (od 0), kind: battle|mini_boss|shop|event|boss, state: done|current|next|locked, wave (od 1; shop
-#   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0)}.
+#   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0), door (event: firma wybranych drzwi,
+#   "" = jeszcze nie wiadomo albo omin; inne ""), template (battle: szablon sali z FloorGen; inne "")}.
+# Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
 # Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
 # Przystanek: faza PhaseSystem.SHOP przed wpisem planu, bez odliczania (zegar pietra leci, jak w przygotowaniach);
@@ -32,19 +34,26 @@ var at: int = -1
 
 ## Czy przed wpisem `idx` (od 0) stoi Sklep. Pierwszy wpis pietra nigdy – tam sa przygotowania.
 static func shop_before(plan: Array, idx: int, depth: int) -> bool:
-	var every := int(DB.balance.get_value("phase.route.shop_every_floors", 0))
-	if every <= 0 or depth % every != 0 or idx <= 0 or idx >= plan.size():
+	if not on_floor("phase.route.shop_every_floors", depth) or idx <= 0 or idx >= plan.size():
 		return false
 	return _stands_before(plan, idx, DB.balance.get_value("phase.route.shop_before", []))
 
 
 ## Czy przed wpisem `idx` stoi oferta obcej korporacji.
 static func event_before(plan: Array, idx: int, depth: int) -> bool:
-	var every := int(DB.balance.get_value("phase.route.event.every_floors", 0))
-	if not bool(DB.balance.get_value("phase.route.event.enabled", false)) or every <= 0 or depth % every != 0 \
-			or idx <= 0 or idx >= plan.size():
+	if not event_on() or not on_floor("phase.route.event.every_floors", depth) or idx <= 0 or idx >= plan.size():
 		return false
 	return _stands_before(plan, idx, DB.balance.get_value("phase.route.event.before", []))
+
+
+static func event_on() -> bool:
+	return bool(DB.balance.get_value("phase.route.event.enabled", false))
+
+
+## „Co ktore pietro” z balansu: 1 = kazde, 0 = nigdzie.
+static func on_floor(path: String, depth: int) -> bool:
+	var every := int(DB.balance.get_value(path, 0))
+	return every > 0 and depth % every == 0
 
 
 static func _stands_before(plan: Array, idx: int, places: Array) -> bool:
@@ -59,9 +68,12 @@ static func _stands_before(plan: Array, idx: int, places: Array) -> bool:
 	return false
 
 
-## Przystanki przed wpisem `idx`, po kolei.
+## Przystanki przed wpisem `idx`, po kolei. Wpis z FloorGen niesie je w polu stops.
 static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	var out: Array[String] = []
+	if idx < plan.size() and (plan[idx] as Dictionary).has("stops"):
+		out.assign((plan[idx]["stops"] as Array).filter(func(s: String) -> bool: return s != EVENT or event_on()))
+		return out
 	if event_before(plan, idx, depth):
 		out.append(EVENT)
 	if shop_before(plan, idx, depth):
@@ -83,11 +95,12 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 			if now:
 				reached = reached or kind == stop
 				stop_state = CURRENT if kind == stop else (LOCKED if reached else DONE)
-			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0})
+			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0,
+				"door": str(plan[i].get("door", "")) if kind == EVENT else "", "template": ""})
 		if now and stop != "":
 			state = LOCKED
 		out.append({"index": out.size(), "kind": KINDS[e["kind"]], "state": state, "wave": e["wave"],
-			"count": e["count"]})
+			"count": e["count"], "door": "", "template": str(plan[i].get("template", ""))})
 	for n in out:
 		if n["state"] == LOCKED:
 			n["state"] = NEXT
@@ -100,7 +113,7 @@ func sync(list: Array[Dictionary], depth: int) -> void:
 	var now := -1
 	var sig := str(depth)
 	for n in list:
-		sig += "|%s:%s" % [n["kind"], n["state"]]
+		sig += "|%s:%s%s" % [n["kind"], n["state"], n["door"]]
 		if n["state"] == CURRENT:
 			now = n["index"]
 	if sig == key:

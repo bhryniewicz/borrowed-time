@@ -1,5 +1,65 @@
 {
-  "_note": "Efekt umiejętności pułapki (scripts/ui/trap_abilities/seal_generator.gd) · ROBOCZE. Rysowany kodem, bez taśm; params = czasy animacji w sekundach.",
-  "tapes": {},
-  "params": {"line_s": 0.4, "fly_s": 0.25, "chips_s": 0.35}
+  "_note": "Efekt umiejętności ŚCIANA PIECZĘCI (Generator pieczęci) · ROBOCZE. wall = 3 stopnie zniszczenia po 4 klatki pętli (0-3 cała, 4-7 porysowana, 8-11 pęknięta); płyty co plate_step px, kotwica = podstawa płyty. rise_s_px, break_s_px = opóźnienie płyty (s na px odległości od generatora).",
+  "tapes": {
+    "rise": {
+      "texture": "res://assets/sprites/v3/roj/ability_seal_generator_rise.png",
+      "frame_w": 64,
+      "frame_h": 104,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        32,
+        94
+      ],
+      "hit_frame": 3,
+      "still": 7,
+      "scale": 1,
+      "layer": "under",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "wall": {
+      "texture": "res://assets/sprites/v3/roj/ability_seal_generator_wall.png",
+      "frame_w": 64,
+      "frame_h": 104,
+      "frames": 12,
+      "fps": 6,
+      "anchor": [
+        32,
+        94
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "under",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "shatter": {
+      "texture": "res://assets/sprites/v3/roj/ability_seal_generator_shatter.png",
+      "frame_w": 144,
+      "frame_h": 208,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        72,
+        198
+      ],
+      "hit_frame": 4,
+      "still": 3,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "line_s": 0.4,
+    "fly_s": 0.4,
+    "chips_s": 0.35,
+    "plate_step": 40,
+    "stage_frames": 4,
+    "rise_s_px": 0.0012,
+    "break_s_px": 0.0006
+  }
 }

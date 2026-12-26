@@ -14,6 +14,7 @@ const WALL_Y := 694.0  # góra grafiki muru (px panelu)
 const EXTRA_Y := 700.0  # wyższy panel (inne proporcje ekranu): stąd powtarzane są dwa rzędy cegieł …
 const EXTRA_H := 120.0
 const FOOT_Y := 941.0  # … a wszystko od tej spoiny w dół trzyma się posadzki
+const WALL := &"side_panel_bonus_wall"
 const CENTER := Vector2(261, 772)  # środek elementu na murze
 const SHOW_S := 0.30
 const HATCH_S := SHOW_S  # wyprzedzenie zejścia ikony MASZYN (ReelBonusDrum.tab_due)
@@ -33,6 +34,7 @@ var panel_h := DESIGN_H:
 			queue_redraw()
 
 var _wall: Texture2D
+var _rest := Pal.BONE_SHADE  # liczba w spoczynku
 var _box: Control  # licznik albo ikona MASZYN
 var _icon: TextureRect
 var _num: Label
@@ -51,8 +53,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_wall = UiAssets.texture(&"side_panel_bonus_wall", Vector2i(519, 356))
-	UiAssets.apply_filter(self, &"side_panel_bonus_wall")
+	if _wall == null:
+		set_skin(WALL, false)
 	_box = Control.new()
 	_box.name = "Counter"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -74,6 +76,14 @@ func _ready() -> void:
 
 
 # --- sterowanie (ReelBonus) ---
+
+## Mur skórki bonusu i barwa licznika (elektryczna – `volt`).
+func set_skin(wall: StringName, volt: bool) -> void:
+	_wall = UiAssets.texture(wall, Vector2i(519, 356))
+	UiAssets.apply_filter(self, wall)
+	_rest = Pal.VOLT if volt else Pal.BONE_SHADE
+	queue_redraw()
+
 
 ## Początek bonusu / powrót maszyny: pusty mur – bez ruchu.
 func reset() -> void:
@@ -153,7 +163,7 @@ func _apply() -> void:
 	_box.visible = _key != &"" and _k > 0.0
 	_box.modulate.a = u
 	_box.position = CENTER + Vector2(0, 0.0 if Settings.reduce_motion else roundf(RISE * (1.0 - u)))
-	_num.add_theme_color_override(&"font_color", Pal.BONE if _bump > 0.0 else Pal.BONE_SHADE)
+	_num.add_theme_color_override(&"font_color", Pal.BONE if _bump > 0.0 else _rest)
 
 
 func _draw() -> void:

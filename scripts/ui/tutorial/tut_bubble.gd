@@ -96,14 +96,19 @@ func _put(text: String, instant: bool) -> void:
 	_layout()
 
 
+## Wysokość całej kwestii przy szerokości `w`.
+func text_height(w: float) -> float:
+	var f := _label.get_theme_font(&"font")
+	var h := ceilf(f.get_multiline_string_size(_text, HORIZONTAL_ALIGNMENT_LEFT, w, _px,
+		-1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y)
+	return h + (roundf(h / f.get_height(_px)) - 1.0) * ART.LINE_GAP + 2.0
+
+
 func _layout() -> void:
 	var m: Dictionary = UiAssets.entry(_id)["content_margin"]
 	var at := Vector2(float(m["left"]), float(m["top"]))
 	var w := width - at.x - float(m["right"])
-	var f := _label.get_theme_font(&"font")
-	var h := ceilf(f.get_multiline_string_size(_text, HORIZONTAL_ALIGNMENT_LEFT, w, _px,
-		-1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y)
-	h += (roundf(h / f.get_height(_px)) - 1.0) * ART.LINE_GAP + 2.0
+	var h := text_height(w)
 	_label.position = at
 	_label.size = Vector2(w, h)
 	var foot := maxf(skip.size.y, next.size.y) if _foot else 0.0

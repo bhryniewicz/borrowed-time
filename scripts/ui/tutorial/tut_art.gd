@@ -5,7 +5,7 @@ extends RefCounted
 const FACE := "tut_hr_%s"
 const TALK := &"tut_hr_talk"
 const TALK_FRAMES := 4
-const HEAD := Rect2(80, 0, 480, 480)  # kwadrat z twarzą w pliku portretu
+const HEAD_X := 344  # środek głowy w pliku portretu
 
 const LINE_GAP := 3
 
@@ -14,11 +14,20 @@ static var _faces := {}
 
 ## Pole z wpisu manifestu (`rects`).
 static func field(id: StringName, key: String) -> Rect2:
-	return _rect(UiAssets.entry(id)["rects"][key])
+	return rect(UiAssets.entry(id)["rects"][key])
 
 
-static func _rect(a: Array) -> Rect2:
+static func rect(a: Array) -> Rect2:
 	return Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
+
+
+static func vec(a: Array) -> Vector2:
+	return Vector2(float(a[0]), float(a[1]))
+
+
+## Rozmiar jednej klatki z wpisu.
+static func frame_px(id: StringName) -> Vector2:
+	return vec(UiAssets.entry(id)["size"])
 
 
 static func pic(id: StringName, at: Vector2) -> TextureRect:
@@ -36,7 +45,8 @@ static func cell(id: StringName, i: int) -> AtlasTexture:
 	return a
 
 
-## Portret miny `name` (klatka `i` taśmy mówienia, gdy ≥ 0) pomniejszony do `px`; `head` – sam kwadrat z twarzą.
+## Portret miny `name` (klatka `i` taśmy mówienia, gdy ≥ 0) pomniejszony do `px`; `head` – sama postać, w proporcjach
+## `px`.
 static func face(name: String, px: Vector2i, i := -1, head := false) -> Texture2D:
 	var key := "%s|%d|%s|%s" % [name, i, px, head]
 	if _faces.has(key):
@@ -50,7 +60,8 @@ static func face(name: String, px: Vector2i, i := -1, head := false) -> Texture2
 		var w := img.get_width() / TALK_FRAMES
 		img = img.get_region(Rect2i(w * i, 0, w, img.get_height()))
 	if head:
-		img = img.get_region(Rect2i(HEAD))
+		var hw := mini(img.get_width(), roundi(float(img.get_height()) * px.x / px.y))
+		img = img.get_region(Rect2i(clampi(int(HEAD_X - hw * 0.5), 0, img.get_width() - hw), 0, hw, img.get_height()))
 	if img.get_size() != px:
 		img.resize(px.x, px.y, Image.INTERPOLATE_LANCZOS)
 	_faces[key] = ImageTexture.create_from_image(img)

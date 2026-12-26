@@ -22,11 +22,14 @@
 # Wczytanie zapisu / wejście w trybie bonus: od razu rama bonusowa + odcisk z nazwą.
 # „Ogranicz ruch”: przenikanie ram, odcisku i nazwy, wynik spinu od razu; „Wstrząs ekranu” wyłączony
 # – panel nie drży.
+# Wygląd (`reels.bonus_skin`, autor 26.12.2026): "volt" – obudowa elektryczna (bonus_volt.gd: łuk schodzi z góry,
+# powrót to ta sama przemiana od końca), "old" – opisana wyżej krwawa z kurtyną. Przebieg i logika te same.
 class_name ReelBonus
 extends Node
 
 enum St { IDLE, PENDING, MORPH, WAIT, SPIN, BACK }
 
+const VOLT_SKIN := preload("res://scripts/ui/j4/bonus_volt.gd")
 const LEVER_ROD := &"side_panel_bonus_lever"
 const LEVER_KNOB := &"side_panel_bonus_lever_knob"
 const FRAME_IDS := [&"side_panel_bonus_top", &"side_panel_bonus_fill", &"side_panel_bonus_bottom"]
@@ -70,6 +73,7 @@ var _knob_glow: Sprite2D
 var _rod_normal: Texture2D
 var _knob_normal: Texture2D
 var _bonus_skin := false
+var _wear := ""  # nałożona skórka: "volt" / "old"
 var _marked := false  # znacznik animacji zgłoszony
 var _from_shot := false  # wejście ze stemplem (bez „Ogranicz ruch”)
 var _fired: Dictionary = {}
@@ -217,11 +221,9 @@ func _build_layers() -> void:
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.stretch_mode = TextureRect.STRETCH_TILE if id == &"side_panel_bonus_fill" else TextureRect.STRETCH_KEEP
 		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		r.texture = UiAssets.texture(id, Vector2i(519, 24))
-		UiAssets.apply_filter(r, id)
 		_frame_inner.add_child(r)
 		_frame_pieces.append(r)
-	_patches = _ctl("Patches", _frame_inner)
+	_patches = _ctl("Patches", _frame_inner)  # grafiki ramy i muru: _wear_skin
 	_patches.draw.connect(func() -> void: morph.draw_patches(_patches))
 	# nad zwykłymi bębnami, pod ramą bonusową: łuk, oczy, szczeliny
 	var lb := _band("BonusLow", reels)
@@ -271,6 +273,50 @@ func _build_layers() -> void:
 		_knob_glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		_knob_glow.visible = false
 		knob.add_child(_knob_glow)
+	_wear_skin()
+
+
+# --- skórka ---
+
+func volt() -> bool:
+	return morph.volt != null
+
+
+## Nakłada skórkę z danych (na początku każdego bonusu – przełącznik działa bez przebudowy panelu).
+func _wear_skin() -> void:
+	var on := VOLT_SKIN.enabled()
+	var want := "volt" if on else "old"
+	if _wear == want:
+		return
+	_wear = want
+	morph.volt = VOLT_SKIN.new() if on else null
+	if on:
+		morph.volt.frames = frames
+	var ids: Array = VOLT_SKIN.FRAME_IDS if on else FRAME_IDS
+	for i in _frame_pieces.size():
+		_frame_pieces[i].texture = UiAssets.texture(ids[i], Vector2i(519, 24))
+		UiAssets.apply_filter(_frame_pieces[i], ids[i])
+	lower.set_skin(VOLT_SKIN.WALL if on else ReelBonusLower.WALL, on)
+	drum.volt = on
+	_edge_light.volt = on
+
+
+func _ids_in() -> Array:
+	return VOLT_SKIN.IDS_MORPH if volt() else IDS_IN
+
+
+func _ids_keep() -> Array:
+	return VOLT_SKIN.IDS_KEEP if volt() else IDS_KEEP
+
+
+func _ids_out() -> Array:
+	return VOLT_SKIN.IDS_MORPH if volt() else IDS_OUT
+
+
+## Dźwięk skórki elektrycznej: [id, od sekundy pliku, dB] z istniejących wpisów data/audio.json.
+func _volt_sound(s: Array) -> void:
+	if not Settings.reduce_motion:
+		sfx.play(str(s[0]), float(s[1]), 1.0, float(s[2]))
 
 
 # --- stan ---
@@ -287,8 +333,9 @@ func reset_from_snapshot(force := false) -> void:
 			_to_idle()
 		return
 	_mark()
-	frames.request(IDS_KEEP)
-	for id: StringName in IDS_KEEP:
+	_wear_skin()
+	frames.request(_ids_keep())
+	for id: StringName in _ids_keep():
 		frames.get_sf(id)
 	drum.reset(rs)
 	lower.reset()
@@ -304,7 +351,8 @@ func _on_spun(p: Dictionary) -> void:
 		return
 	state = St.PENDING
 	_mark()
-	frames.request(IDS_IN + IDS_KEEP)
+	_wear_skin()
+	frames.request(_ids_in() + _ids_keep())
 	banner.request()
 	# żary lecą z pól wszystkich trafionych linii (wielka wygrana); oczy zapalają się tylko na polach linii czaszek
 	var skull := str(DB.balance.get_value("reels.bonus.triggers.sym_line", ""))
@@ -335,17 +383,20 @@ func _on_normal_finished() -> void:
 func _start_morph() -> void:
 	state = St.MORPH
 	lever.busy = true
-	for id: StringName in IDS_IN + IDS_KEEP:
+	for id: StringName in _ids_in() + _ids_keep():
 		frames.get_sf(id)
 	drum.reset(_snap_reels())
 	lower.reset()
-	morph.t_in = ReelBonusTime.ENTRY_MORPH_FROM if _from_shot else 0.0
+	morph.t_in = ReelBonusTime.ENTRY_MORPH_FROM if _from_shot and not volt() else 0.0
 	morph.t_out = -1.0
 	_fired.clear()
 	_show_layers(true)
 	if _from_shot:
 		# uderzenie stempla; dźwięk przemiany od miejsca pliku zgodnego z jej osią
 		banner.start_blast()
+	if volt():
+		_volt_sound(VOLT_SKIN.SND_CHARGE)
+	elif _from_shot:
 		_fired[&"morph"] = true
 		sfx.play("reel_bonus_morph", maxf(0.0, morph.t_in - ReelBonusTime.SND_MORPH_AT), 1.0,
 			BonusStampEntry.MORPH_DB)
@@ -365,7 +416,7 @@ func _enter_wait() -> void:
 	_reel_band.clip_contents = false
 	_lower_band.clip_contents = false
 	_knob_t = 0.0 if _knob_t < 0.0 else _knob_t
-	frames.release(IDS_IN)
+	frames.release(_ids_in())
 
 
 func _on_pulled() -> void:
@@ -376,7 +427,7 @@ func _on_pulled() -> void:
 func _on_bonus_spun(p: Dictionary) -> void:
 	if state == St.IDLE or state == St.PENDING:
 		reset_from_snapshot(true)  # spin bez wejścia (np. wajcha w tej samej klatce co wczytanie) – rama od razu
-	frames.request(IDS_OUT)
+	frames.request(_ids_out())
 	state = St.SPIN
 	lever.busy = true
 	banner.leave()
@@ -390,7 +441,8 @@ func _on_bonus_finished() -> void:
 		_enter_wait()  # kolejny darmowy rzut (reels.bonus.spins > 1)
 		return
 	state = St.BACK
-	frames.get_sf(&"reel_morph_kurtyna_wy")
+	for id: StringName in _ids_out():
+		frames.get_sf(id)
 	morph.t_out = 0.0
 	_fired.clear()
 	_show_hidden()
@@ -454,8 +506,8 @@ func _set_skin(bonus: bool) -> void:
 	_bonus_skin = bonus
 	var knob := lever.find_child("Knob", true, false) as Sprite2D
 	var rod := lever.find_child("Rod", true, false) as Sprite2D
-	knob.texture = UiAssets.texture(LEVER_KNOB) if bonus else _knob_normal
-	rod.texture = UiAssets.texture(LEVER_ROD) if bonus else _rod_normal
+	knob.texture = UiAssets.texture(VOLT_SKIN.LEVER_KNOB if volt() else LEVER_KNOB) if bonus else _knob_normal
+	rod.texture = UiAssets.texture(VOLT_SKIN.LEVER_ROD if volt() else LEVER_ROD) if bonus else _rod_normal
 	lever.spin_sound = "reel_drum_spin" if bonus else ""
 
 
@@ -469,23 +521,34 @@ func _process(delta: float) -> void:
 	match state:
 		St.MORPH:
 			morph.t_in += delta
-			_cue(&"morph", ReelBonusTime.SND_MORPH_AT, morph.t_in, "reel_bonus_morph")
+			if volt():
+				if not _fired.has(&"blast") and morph.t_in >= morph.in_s() - VOLT_SKIN.SND_BLAST_PEAK_S:
+					_fired[&"blast"] = true
+					_volt_sound(VOLT_SKIN.SND_BLAST)
+			else:
+				_cue(&"morph", ReelBonusTime.SND_MORPH_AT, morph.t_in, "reel_bonus_morph")
 			var rm := Settings.reduce_motion  # „Ogranicz ruch”: przenikanie ram, odcisk od razu
 			if not banner.active():
 				banner.start()
 			var lever_y := SidePanelSlots.rect("lever").get_center().y
 			if morph.band().y >= lever_y:
 				_set_skin(true)
-			if morph.t_in >= (ReelBonusTime.RM_FADE_IN_S if rm else ReelBonusTime.MORPH_S):
+			if morph.t_in >= (ReelBonusTime.RM_FADE_IN_S if rm else morph.in_s()):
 				_enter_wait()
 		St.WAIT, St.SPIN:
 			morph.idle_t += delta
 		St.BACK:
 			morph.t_out += delta
-			_cue(&"back", ReelBonusTime.SND_BACK_AT, morph.t_out, "reel_bonus_morph_back")
-			if morph.band().x >= SidePanelSlots.rect("lever").get_center().y or Settings.reduce_motion:
+			if not volt():
+				_cue(&"back", ReelBonusTime.SND_BACK_AT, morph.t_out, "reel_bonus_morph_back")
+			elif not _fired.has(&"back"):
+				_fired[&"back"] = true
+				_volt_sound(VOLT_SKIN.SND_BACK)
+			var lc := SidePanelSlots.rect("lever").get_center().y
+			var b := morph.band()
+			if b.x >= lc or b.y < lc or Settings.reduce_motion:
 				_set_skin(false)
-			if morph.t_out >= (ReelBonusTime.RM_FADE_OUT_S if Settings.reduce_motion else ReelBonusTime.BACK_S):
+			if morph.t_out >= (ReelBonusTime.RM_FADE_OUT_S if Settings.reduce_motion else morph.out_s()):
 				_to_idle()
 				return
 	if banner.active():
@@ -510,6 +573,8 @@ func _process(delta: float) -> void:
 func _drum_power() -> float:
 	if state != St.MORPH or Settings.reduce_motion:
 		return 1.0
+	if volt():
+		return lerpf(0.4, 1.0, smoothstep(0.35, 1.0, morph.t_in / morph.in_s()))
 	return lerpf(0.4, 1.0, smoothstep(ReelBonusTime.GLOW_IN.x, ReelBonusTime.GLOW_IN.y, morph.t_in))
 
 
@@ -534,24 +599,27 @@ func _cue(key: StringName, at: float, t: float, snd: String) -> void:
 func _knob(delta: float) -> void:
 	if _knob_glow == null:
 		return
-	var on := state == St.WAIT or (state == St.MORPH and morph.t_in >= ReelBonusTime.KNOB_IN_T)
+	var id := VOLT_SKIN.KNOB_GLOW if volt() else KNOB_GLOW
+	var in_t := morph.in_s() - ReelBonusTime.KNOB_IN_S  # kończy się razem z przemianą
+	var on := state == St.WAIT or (state == St.MORPH and morph.t_in >= in_t)
 	if on and banner.active() and not banner.ready_for_pull() and state == St.WAIT:
 		on = true
 	_knob_glow.visible = on
 	if not on:
 		return
 	_knob_t = maxf(_knob_t, 0.0) + delta
-	var tex := frames.frame(KNOB_GLOW, 0.0 if Settings.reduce_motion else _knob_t, true)
+	var tex := frames.frame(id, 0.0 if Settings.reduce_motion else _knob_t, true)
 	if tex == null:
-		frames.get_sf(KNOB_GLOW)
-		tex = frames.frame(KNOB_GLOW, _knob_t, true)
+		frames.get_sf(id)
+		tex = frames.frame(id, _knob_t, true)
 	_knob_glow.texture = tex
-	var t_in := morph.t_in - ReelBonusTime.KNOB_IN_T if state == St.MORPH else ReelBonusTime.KNOB_IN_S
+	var t_in := morph.t_in - in_t if state == St.MORPH else ReelBonusTime.KNOB_IN_S
 	_knob_glow.modulate.a = clampf(t_in / ReelBonusTime.KNOB_IN_S, 0.0, 1.0)
 
 
 ## Pasma odsłonięcia, drżenie panelu, kotwice sceny (stempel na środku pola gry).
 func _layout() -> void:
+	morph.panel_h = panel.size.y
 	var b := morph.band()
 	_set_band(_frame_band, b)
 	_set_band(_reel_band, b)

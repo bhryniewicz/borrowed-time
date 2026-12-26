@@ -1,0 +1,25 @@
+{
+  "id": "tut_point_c",
+  "dir": "assets/sprites/v3/roj/",
+  "note": "Punkty w px klatki, lewy-gorny rog = 0,0. filter linear. scale = sugerowana skala reki na ekranie (petle/stempel wg celu).",
+  "scale": 0.78,
+  "assets": [
+    {"id": "tut_point_c_hand", "size": [1000, 400], "frames": 1, "tip": [60, 163], "wrist": [320, 215], "stamp_base": [184, 335],
+     "sleeve_axis_deg": 0, "sleeve_exit": "prawa krawedz obrazu musi byc poza kadrem; dlugosc od palca 940 px (x scale)",
+     "side": "wchodzi z prawej; z lewej flip_h; kat -60..+40 stopni wokol tip"},
+    {"id": "tut_point_c_tap", "size": [560, 400], "frames": 8, "fps": 14, "loop": true, "loop_gap_s": 0.9, "hit_frame": 4,
+     "tip": [60, 163], "tip_hit": [49, 169], "join_x": 560,
+     "note": "nakladana w (0,0) zamiast lewych 560 px tut_point_c_hand; dalszy rekaw rysuj z hand (region x 560..1000)"},
+    {"id": "tut_point_c_stamp", "size": [560, 400], "frames": 8, "fps": 14, "loop": false, "hit_frame": 4, "mark": [184, 357], "join_x": 560,
+     "note": "przybicie po zaliczeniu; srodek tut_point_c_check staje w punkcie mark od klatki 4 (widoczny po uniesieniu, od 6)"},
+    {"id": "tut_point_c_ring", "size": [300, 240], "frames": 10, "fps": 20, "loop": false, "inner_rect": [71, 64, 158, 112]},
+    {"id": "tut_point_c_ring_s", "size": [160, 150], "frames": 10, "fps": 20, "loop": false, "inner_rect": [45, 47, 70, 56]},
+    {"id": "tut_point_c_ring_w", "size": [560, 190], "frames": 10, "fps": 20, "loop": false, "inner_rect": [102, 56, 356, 78]},
+    {"id": "tut_point_c_arrow", "size": [220, 130], "frames": 1, "tip": [25, 98], "tail": [205, 30]},
+    {"id": "tut_point_c_check", "size": [132, 112], "frames": 8, "fps": 16, "loop": false, "center": [66, 56], "note": "na ciemna sale"},
+    {"id": "tut_point_c_check_paper", "size": [132, 112], "frames": 8, "fps": 16, "loop": false, "center": [66, 56], "scale": 0.9, "note": "na kartke, bez ciemnego podkladu"},
+    {"id": "tut_point_c_note", "size": [420, 220], "frames": 1, "nine_patch": {"left": 52, "top": 44, "right": 124, "bottom": 104},
+     "min_size": [300, 170], "text_rect_from_edges": {"left": 48, "top": 46, "right": 28, "bottom": 24},
+     "stamp_center_from_bottom_right": [72, 62], "pin": [35, 17]}
+  ]
+}

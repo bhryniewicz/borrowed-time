@@ -3,7 +3,8 @@
 # Poziom czyta z Meta.character_goals[DONE_BY] = {id postaci: 0–2}; brak wpisu = 0. Tylko odczyt – zapis należy do
 # rozliczenia życia (CharacterSystem).
 # Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 dogrywa taśmę `_2_gain` (para bez
-# taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH (sprawa samego widoku, poza zapisem gry). „Ogranicz ruch” – od razu stan końcowy.
+# taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH (sprawa samego widoku, poza zapisem gry).
+# „Ogranicz ruch” – od razu stan końcowy.
 # Grafiki `<PAIR>_empty|_1|_2` w data/assets.json: `_s` 48×52 na karcie, duże 96×104 w dymku.
 class_name CharDoneBadge
 extends Control

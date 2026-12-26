@@ -1,0 +1,10 @@
+{
+  "_note": "Efekt umiejętności WYPALONY KRĄG (scripts/ui/trap_abilities/cleansing_furnace.gd) · ROBOCZE. Kotwica cast/ring/end = środek kręgu = stopy palonego stwora. params: czasy w s, clock_* w px świata (znak-zegar pod objętą pułapką)",
+  "tapes": {
+    "cast": {"texture": "res://assets/sprites/v3/roj/ability_cleansing_furnace_cast.png", "frame_w": 264, "frame_h": 176, "frames": 10, "fps": 14, "anchor": [132, 124], "hit_frame": 4, "still": 9, "scale": 1, "layer": "under", "loop": false, "filter": "nearest"},
+    "ring": {"texture": "res://assets/sprites/v3/roj/ability_cleansing_furnace_ring.png", "frame_w": 264, "frame_h": 176, "frames": 12, "fps": 10, "anchor": [132, 124], "hit_frame": 0, "still": 0, "scale": 1, "layer": "under", "loop": true, "filter": "nearest"},
+    "end": {"texture": "res://assets/sprites/v3/roj/ability_cleansing_furnace_end.png", "frame_w": 264, "frame_h": 176, "frames": 10, "fps": 12, "anchor": [132, 124], "hit_frame": 4, "still": 9, "scale": 1, "layer": "under", "loop": false, "filter": "nearest"},
+    "burn": {"texture": "res://assets/sprites/v3/roj/ability_cleansing_furnace_burn.png", "frame_w": 96, "frame_h": 96, "frames": 8, "fps": 10, "anchor": [48, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"}
+  },
+  "params": {"burst_scale": 0.8, "shake_px": 2, "shake_frames": 4, "sear_s": 0.4, "forget_s": 1.6, "cut_speed": 2, "clock_rx": 82, "clock_ry": 24, "clock_down": -8, "boss_scale": 2, "boss_burn_up": 72}
+}

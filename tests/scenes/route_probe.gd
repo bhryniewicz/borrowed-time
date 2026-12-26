@@ -1,7 +1,7 @@
 # Sonda paska trasy piętra (scripts/ui/route/route_bar.gd) w prawdziwej grze: zrzuty kolejnych miejsc trasy.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     res://tests/scenes/route_probe.tscn -- --shots=<katalog> [--only=start,ride,mid,shop,mini,boss,tip] [--old] [--rm]
-#     [--lang=pl|en] [--machines=<n>]
+#     [--lang=pl|en] [--machines=<n>] [--seed=<n>] [--depth=<n>] (piętro zrzutu shop)
 # start – początek piętra; ride – wózek w drodze; mid – środek piętra 2; shop – otwarty Sklep; mini / boss – walka
 # z zaklęciami; tip – kursor nad węzłem. --old – dawny sztandar i pasek fal (`ui.route_bar` = false).
 # Bez --shots gra zostaje otwarta.
@@ -27,7 +27,8 @@ func _setup() -> void:
 func _life() -> void:
 	_target = REST
 	_flags.erase("--hover")
-	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "ui.route_bar": not "--old" in _flags}})
+	var over := {"phase.enabled": true, "ui.route_bar": not "--old" in _flags}
+	GameAPI.start_life({"seed": int(_arg.get("seed", "5")), "overrides": over})
 	_build_traps()
 	await _wait(0.2)
 
@@ -38,8 +39,10 @@ func _step_start() -> void:
 
 func _step_ride() -> void:
 	await _wait(1.0)
-	GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
-	await _shot("ride", 0.7)
+	_skip_to(PhaseSystem.BREAK, 2, 1)
+	while not _hud.route.riding():
+		await get_tree().process_frame
+	await _shot("ride", 0.65)
 
 
 func _step_mid() -> void:
@@ -48,7 +51,7 @@ func _step_mid() -> void:
 
 
 func _step_shop() -> void:
-	_skip_to(PhaseSystem.SHOP, 1, 1)
+	_skip_to(PhaseSystem.SHOP, 1, int(_arg["depth"]))
 	await _shot("shop", 4.0)
 
 

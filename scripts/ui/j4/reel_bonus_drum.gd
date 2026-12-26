@@ -66,6 +66,7 @@ var _p: Dictionary = {}
 var _slots: Array = []  # 8 ścianek → wpis `fields`
 var _slot := 0
 var _tokens: Array[Dictionary] = []
+var volt := false  # skórka elektryczna bonusu: iskry w barwie prądu
 var _fly_s := ReelBonusTime.FLY_S
 var _pz := -1.0  # s pokazu wygranej (< 0 – nie gra)
 var _sparks: Array[Dictionary] = []
@@ -341,7 +342,7 @@ func spin_s() -> float:
 func _lock() -> void:
 	_next(St.SHOW)
 	var rare := is_rare(_won())
-	_drum.strike(Pal.BONE, 0.6, 10.0 if rare else 6.0)
+	_drum.strike(Pal.VOLT if volt else Pal.BONE, 0.6, 10.0 if rare else 6.0)
 	if not Settings.reduce_motion:
 		_burst(CENTER, 34 if rare else 18)
 	sfx.play("reel_drum_stop")
@@ -429,7 +430,8 @@ func _burst(at: Vector2, n: int) -> void:
 
 func _draw_add() -> void:
 	if _drum.flash > 0.0:
-		SoftLight.disc(_add, CENTER, 357.0, Color(_color() if is_rare(_won()) else Pal.BONE, 0.5 * _drum.flash))
+		var col := _color() if is_rare(_won()) else (Pal.VOLT if volt else Pal.BONE)
+		SoftLight.disc(_add, CENTER, 357.0, Color(col, 0.5 * _drum.flash))
 
 
 ## Snopy rzadkiej nagrody – pod bębnem: światło wychodzi zza ramy, nie leży na polach.
@@ -449,7 +451,8 @@ func _draw_rays() -> void:
 func _draw_hud() -> void:
 	for s in _sparks:
 		var u: float = s["age"] / s["life"]
-		var col: Color = Pal.BONE if u < 0.35 else (Pal.FLESH if u < 0.7 else Pal.SCAB)
+		var mid := Pal.VOLT if volt else Pal.FLESH
+		var col: Color = Pal.BONE if u < 0.35 else (mid if u < 0.7 else (Pal.VOLT_DARK if volt else Pal.SCAB))
 		hud.draw_rect(Rect2((s["p"] as Vector2).snappedf(PX), Vector2.ONE * PX * (2.0 if u < 0.3 else 1.0)), col)
 	if _st != St.PAY:
 		return

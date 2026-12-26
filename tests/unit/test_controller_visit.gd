@@ -260,7 +260,7 @@ func test_bot_life_with_reels_finishes() -> void:
 	rec.clear()
 	var bot: BotBase = BotRandom.new(4)
 	bot.allow_reels = true
-	GameAPI.max_ticks = DB.balance.s_to_ticks(900.0)
+	GameAPI.max_ticks = DB.balance.s_to_ticks(1800.0)  # pelny bieg bota trwa ok. 850–1050 s
 	while Run.is_alive:
 		GameAPI.advance(DB.balance.s_to_ticks(1.0))
 		if Run.is_alive:

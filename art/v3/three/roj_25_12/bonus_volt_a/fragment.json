@@ -1,0 +1,289 @@
+[
+ {
+  "id": "bonus_volt_a_frame",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_frame.png",
+  "size": [
+   519,
+   956
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  "replaces": "side_panel_bonus_top"
+ },
+ {
+  "id": "bonus_volt_a_fill",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_fill.png",
+  "size": [
+   519,
+   24
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    956
+   ]
+  },
+  "replaces": "side_panel_bonus_fill"
+ },
+ {
+  "id": "bonus_volt_a_bottom",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_bottom.png",
+  "size": [
+   519,
+   124
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    956
+   ]
+  },
+  "replaces": "side_panel_bonus_bottom"
+ },
+ {
+  "id": "bonus_volt_a_wall",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_wall.png",
+  "size": [
+   519,
+   356
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    694
+   ]
+  },
+  "replaces": "side_panel_bonus_wall"
+ },
+ {
+  "id": "bonus_volt_a_lever",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_lever.png",
+  "size": [
+   44,
+   107
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    453,
+    421
+   ]
+  },
+  "replaces": "side_panel_bonus_lever",
+  "pivot": [
+   10.3,
+   95.7
+  ]
+ },
+ {
+  "id": "bonus_volt_a_lever_knob",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_lever_knob.png",
+  "size": [
+   45,
+   45
+  ],
+  "frames": 1,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    470,
+    387
+   ]
+  },
+  "replaces": "side_panel_bonus_lever_knob",
+  "center": [
+   21.7,
+   21.7
+  ]
+ },
+ {
+  "id": "bonus_volt_a_knob_glow",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_knob_glow.png",
+  "size": [
+   108,
+   108
+  ],
+  "frames": 8,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    491.7,
+    408.7
+   ]
+  },
+  "anchor": [
+   54,
+   54
+  ],
+  "replaces": "reel_morph_idle_galka",
+  "fps": 12,
+  "loop": true
+ },
+ {
+  "id": "bonus_volt_a_idle",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_idle.png",
+  "size": [
+   432,
+   176
+  ],
+  "frames": 8,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    44,
+    0
+   ]
+  },
+  "replaces": "reel_morph_idle_medalion",
+  "note": "luki cewka-elektroda-cewka i ich swiatlo na metalu; alfa, rysowac nad rama",
+  "fps": 12,
+  "loop": true
+ },
+ {
+  "id": "bonus_volt_a_glint",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_glint.png",
+  "size": [
+   23,
+   23
+  ],
+  "frames": 8,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  "anchor": [
+   11,
+   11
+  ],
+  "replaces": "reel_morph_idle_blysk",
+  "points": [
+   [
+    84,
+    27
+   ],
+   [
+    435,
+    27
+   ],
+   [
+    259,
+    103
+   ],
+   [
+    63,
+    174
+   ],
+   [
+    103,
+    174
+   ],
+   [
+    416,
+    174
+   ],
+   [
+    458,
+    174
+   ],
+   [
+    17,
+    310
+   ],
+   [
+    502,
+    310
+   ],
+   [
+    17,
+    444
+   ],
+   [
+    17,
+    738
+   ],
+   [
+    502,
+    738
+   ]
+  ],
+  "fps": 15,
+  "loop": false
+ },
+ {
+  "id": "bonus_volt_a_morph",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_morph.png",
+  "size": [
+   519,
+   956
+  ],
+  "frames": 14,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  "strike_frame": 10,
+  "note": "rysowac w warstwie ramy: pod bebnami, wajcha, cyframi zegara. Przezroczyste dziury: okno (97,228)-(421,582) i dol (104,694)-(418,956). Kl. 0 = zwykly panel, kl. 13 = frame. Powrot: ta sama tasma od konca. Kaptur schowac przed kl. 4 (elektroda w luku). Stopka panelu (bottom, y>=956) podmieniana osobno.",
+  "fps": 14,
+  "loop": false
+ },
+ {
+  "id": "bonus_volt_a_front",
+  "file": "assets/sprites/v3/roj/bonus_volt_a_front.png",
+  "size": [
+   519,
+   128
+  ],
+  "frames": 4,
+  "display_scale": 1,
+  "filter": "linear",
+  "place": {
+   "space": "panel",
+   "pos": [
+    0,
+    "reveal_y-64"
+   ]
+  },
+  "note": "poziome czolo luku na krawedzi odslaniania y 228->1080 (beben, mur, stopka) po klatce 10; nad wszystkim; zastepuje kurtyne krwi",
+  "fps": 20,
+  "loop": true
+ }
+]

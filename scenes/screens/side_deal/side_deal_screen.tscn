@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/side_deal/side_deal_screen.gd" id="1"]
+
+[node name="SideDealScreen" type="Control"]
+script = ExtResource("1")

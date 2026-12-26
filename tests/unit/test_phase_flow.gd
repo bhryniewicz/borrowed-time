@@ -176,7 +176,8 @@ func test_events_order() -> void:
 	assert_eq(rec.call(&"of", "break_started")[0], {"depth": 1, "wave": 2, "waves": 5, "left_s": total,
 		"total_s": total})
 	assert_eq(rec.call(&"of", "break_ended")[0], {"depth": 1, "wave": 2, "left_s": 0.0, "early": false})
-	assert_eq(rec.call(&"of", "wave_started")[2], {"depth": 1, "wave": 3, "kind": "horde", "boss": "mini", "count": 1})
+	assert_eq(rec.call(&"of", "wave_started")[2], {"depth": 1, "wave": 3, "kind": "horde", "boss": "mini",
+		"count": 1, "template": ""})
 
 
 ## Tryb automatu i dostepnosc dzwigni w kolejnych fazach planu.

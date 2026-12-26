@@ -1,6 +1,8 @@
 {
   "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main, time_drain_s?: ile sekund boss zabiera z zegara, gdy się pojawia (domyślnie 0), attack?: obrażenia na sekundę, które każdy stwór tego wpisu zadaje pułapce, przy której stoi (domyślnie 0), boss_attack?: to samo dla bossa}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra (phase.depths) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
   "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka. Atak (25.12.2026): piętro 1 bez ataku, niżej część wpisów i bossowie; liczby ataku zmniejszone o połowę, odkąd Maszyny to pułapki i stwory stoją na sali do śmierci.",
+  "_generator": "true = piętra losowe (phase.route.random w balance.json; scripts/systems/floor_gen.gd). Plany niżej dają wtedy budżet stworów, ataki i obie hordy; przy false są stałym układem.",
+  "generator": true,
   "plans": [
     [
       {"kind": "wave", "count": 8},

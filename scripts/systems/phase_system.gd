@@ -22,18 +22,23 @@
 # Zaplata (25.12.2026): nic przy starcie fali; placi dopiero oczyszczony wpis planu (_entry_done) –
 #   phase.wave_pay (wave albo horde + rodzaj bossa) -> wave_cleared,
 #   wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
+# Losowy uklad pieter: FloorGen (pole floor_plans, losowane na starcie zycia; puste = staly plan z data/floors.json).
 # Trasa i Sklep jako przystanek: FloorRoute (pole route). Faza SHOP stoi przed wpisem planu (wave_idx = ten wpis),
 #   bez limitu; leave_shop -> room_transition i zwykly dalszy ciag (BREAK albo HORDE_READY).
 # Oferta obcej korporacji (SideDealSystem, phase.route.event): faza EVENT tak samo przed wpisem, ale to decyzja –
-#   nakladka i pauza side_deal; side_deal_accept albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
+#   nakladka i pauza side_deal; najpierw drzwi (choose_event_door), potem side_deal_accept
+#   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
+# Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
 # Instancja: Run.phase.
 class_name PhaseSystem
 extends RefCounted
 
 const Moves := preload("res://scripts/systems/floor_moves.gd")
 const Route := preload("res://scripts/systems/floor_route.gd")
+const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
+const BossCard := preload("res://scripts/systems/boss_card.gd")
 const STREAM: StringName = &"phase"
 const PREP_START: StringName = &"prep_start"
 const WAVE: StringName = &"wave"
@@ -44,6 +49,7 @@ const OFFER: StringName = &"offer"
 const REWARD: StringName = &"reward"
 const SHOP: StringName = &"shop"
 const EVENT: StringName = &"event"
+const BOSS_CARD: StringName = &"boss_card"
 const MODE_BATTLE: StringName = &"battle"
 const MODE_PREP: StringName = &"prep"
 const KIND_WAVE := "wave"
@@ -84,8 +90,11 @@ var phase_left_ticks: int = 0
 var break_total_ticks: int = 0
 ## Indeks biezacego (albo nastepnego) wpisu planu.
 var wave_idx: int = 0
-## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main), attack?, boss_attack?}.
+## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main), attack?, boss_attack?} + pola FloorGen
+## (template, stops, spawn_batch?, spawn_every_s?, elite?) i door (firma wybrana na przystanku event).
 var plan: Array = []
+## Wylosowane plany wszystkich pieter tego zycia ([] = staly uklad).
+var floor_plans: Array = []
 ## Ofiary biezacej fali, ktore jeszcze nie wyszly.
 var to_spawn: int = 0
 var spawn_left_ticks: int = 0
@@ -116,6 +125,7 @@ var reward: PhaseReward = PhaseReward.new()
 var health: MachineHealth = MachineHealth.new()
 var moves: Moves = Moves.new()
 var route: Route = Route.new()
+var card: BossCard = BossCard.new()
 
 
 ## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
@@ -143,7 +153,7 @@ static func time_allowed(source: StringName) -> bool:
 
 ## Tylko na odliczenie przejscia, ktore trzyma piasek (tick nic wiecej wtedy nie robi).
 func runs_in_pause() -> bool:
-	return moves.holds()
+	return moves.holds() or card.active()
 
 
 func dispose() -> void:
@@ -153,6 +163,7 @@ func dispose() -> void:
 ## Run.start_floor (po Zsypie): pierwsze pietro.
 func start_life() -> void:
 	depths_total = maxi(1, int(_num("depths")))
+	floor_plans = FloorGen.make_run(depths_total)
 	_enter_floor(1)
 
 
@@ -161,6 +172,10 @@ func tick(_ticks: int = 1) -> void:
 		return
 	if moves.holds():
 		moves.tick()
+		return
+	if card.active():
+		if card.tick():
+			_leave_card(false)
 		return
 	match phase:
 		BREAK:
@@ -234,12 +249,14 @@ func overlay() -> StringName:
 		return Hourglass.PAUSE_PHASE_REWARD
 	if phase == EVENT:
 		return Hourglass.PAUSE_SIDE_DEAL
+	if phase == BOSS_CARD:
+		return Hourglass.PAUSE_BOSS_CARD
 	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER else &""
 
 
-## Decyzja (perk, zejscie) trzyma zegar: zero piasku czeka na jej koniec (LifeSystem).
+## Decyzja (perk, zejscie) trzyma zegar: zero piasku czeka na jej koniec (LifeSystem). Karta bossa nie ratuje.
 func holds_clock() -> bool:
-	return overlay() != &"" and Hourglass.is_paused_by(overlay())
+	return phase != BOSS_CARD and overlay() != &"" and Hourglass.is_paused_by(overlay())
 
 
 static func plan_of(floor_depth: int) -> Array:
@@ -247,11 +264,16 @@ static func plan_of(floor_depth: int) -> Array:
 	return plans[clampi(floor_depth, 1, plans.size()) - 1] if not plans.is_empty() else []
 
 
+## Plan pietra w tym zyciu: wylosowany albo staly.
+func floor_plan(floor_depth: int) -> Array:
+	return floor_plans[floor_depth - 1] if floor_depth <= floor_plans.size() else plan_of(floor_depth)
+
+
 ## Wszystkie fale biegu (gdy gracz wyczysci kazde pietro do konca).
 func waves_in_run() -> int:
 	var n := 0
 	for d in range(1, maxi(1, int(_num("depths"))) + 1):
-		n += plan_of(d).size()
+		n += floor_plan(d).size()
 	return n
 
 
@@ -287,6 +309,7 @@ func to_json() -> Dictionary:
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
 		"break_total_s": break_total_s(),
 		"room": wave_idx + 1, "rooms_on_floor": plan.size(), "transition": moves.to_json(),
+		"boss_card": card.to_json(),
 		"reel_mode": String(BattleReelSystem.reel_mode()),
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": floor_entries(),
 		"route": route_nodes(),
@@ -315,6 +338,9 @@ func actions() -> Array[Dictionary]:
 		return reward.actions()
 	if phase == EVENT:
 		return Run.side_deals.actions()
+	if phase == BOSS_CARD:
+		out.append(_action(BossCard.ACTION_DONE, true, &""))
+		return out
 	if phase == OFFER:
 		var stay := not is_last_entry()
 		out.append(_action(ACTION_STAY, stay, WHY_FLOOR_DONE))
@@ -375,8 +401,16 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 				else Run.side_deals.decline()
 			_after_event()
 			return deal
+		SideDeals.ACTION_DOOR:
+			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)
+			plan[wave_idx]["door"] = chosen["door"]
+			route.sync(route_nodes(), depth)
+			Run.side_deals.announce_offer()
+			return chosen
 		ACTION_LEAVE_SHOP:
 			_go_to_entry()
+		BossCard.ACTION_DONE:
+			_leave_card(true)
 		ACTION_STAY:
 			release()
 			_next_entry()
@@ -396,6 +430,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 ## Zdejmuje pauze decyzji i przejscia (wybor, koniec zycia przy otwartej ofercie – GameAPI.end_life).
 func release() -> void:
 	moves.cancel()
+	card.cancel()
 	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL]:
 		if Hourglass.is_paused_by(why):
 			Hourglass.pop_pause(why)
@@ -448,7 +483,7 @@ func refill() -> void:
 
 func _enter_floor(to: int) -> void:
 	depth = to
-	plan = plan_of(depth).duplicate(true)
+	plan = floor_plan(depth).duplicate(true)
 	wave_idx = 0
 	descend_offers_used = 0
 	_clear_boss()
@@ -499,9 +534,11 @@ func _start_entry() -> void:
 	wave_started_tick = Run.life_time_ticks
 	Run.chute.waves += 1
 	Run.chute.spawn_attack = float(e.get("attack", 0.0))
+	Run.chute.elite_left = int(e.get("elite", 0))
+	Run.chute.elite_weight = StringName(str(e.get("elite_weight", "")))
 	_set_phase(HORDE if horde else WAVE)
 	EventBus.emit(&"wave_started", {"depth": depth, "wave": wave_idx + 1, "kind": str(e.get("kind", "")),
-		"boss": String(_boss_of(e)), "count": to_spawn})
+		"boss": String(_boss_of(e)), "count": to_spawn, "template": str(e.get("template", ""))})
 	if horde:
 		_spawn_boss(_boss_of(e), float(e.get("boss_attack", 0.0)))
 		_start_boss_clock()
@@ -580,7 +617,7 @@ func _after_horde() -> void:
 ## Nastepny wpis planu; gdy stoi przed nim oferta obcej korporacji albo Sklep – najpierw przystanek.
 func _next_entry() -> void:
 	wave_idx += 1
-	if Route.event_before(plan, wave_idx, depth) and Run.side_deals.open(depth):
+	if Route.stops_before(plan, wave_idx, depth).has(Route.EVENT) and Run.side_deals.open(depth):
 		_open_decision(EVENT)
 		Run.side_deals.announce()
 	else:
@@ -588,14 +625,29 @@ func _next_entry() -> void:
 
 
 func _after_event() -> void:
-	if Route.shop_before(plan, wave_idx, depth):
+	if Route.stops_before(plan, wave_idx, depth).has(Route.SHOP):
 		_set_phase(SHOP)
 	else:
 		_go_to_entry()
 
 
-## Wejscie do sali biezacego wpisu: mala fala po przerwie, horda od razu w HORDE_READY.
+## Droga do sali biezacego wpisu; przed ostatnia sala pietra najpierw karta bossa.
 func _go_to_entry() -> void:
+	var boss := _boss_of(plan[wave_idx])
+	if is_last_entry() and BossCard.shows(boss):
+		_set_phase(BOSS_CARD)
+		card.open(boss, depth, wave_idx + 1, plan.size())
+	else:
+		_enter_entry_room()
+
+
+func _leave_card(skipped: bool) -> void:
+	card.finish(skipped, depth)
+	_enter_entry_room()
+
+
+## Wejscie do sali biezacego wpisu: mala fala po przerwie, horda od razu w HORDE_READY.
+func _enter_entry_room() -> void:
 	moves.enter_room(wave_idx, wave_idx + 1, depth, plan.size())
 	if str((plan[wave_idx] as Dictionary).get("kind", "")) == KIND_HORDE:
 		_start_entry()
@@ -643,10 +695,15 @@ func _release() -> void:
 	spawn_left_ticks -= 1
 	if spawn_left_ticks > 0:
 		return
-	var n := mini(to_spawn, maxi(1, int(_num("spawn_batch"))))
+	var n := mini(to_spawn, maxi(1, int(_spawn_num("spawn_batch"))))
 	to_spawn -= n
 	queue += n
-	spawn_left_ticks = DB.balance.s_to_ticks(_num("spawn_every_s"))
+	spawn_left_ticks = DB.balance.s_to_ticks(_spawn_num("spawn_every_s"))
+
+
+## Tempo naplywu: pole wpisu (szablon sali) albo phase.*.
+func _spawn_num(key: String) -> float:
+	return float((plan[wave_idx] as Dictionary).get(key, _num(key)))
 
 
 ## Wolne pierscienie: najpierw boss, potem kolejka.
@@ -759,7 +816,9 @@ static func validate() -> Array[String]:
 	out.append_array(PhaseReward.validate())
 	out.append_array(MachineHealth.validate())
 	out.append_array(Moves.validate())
+	out.append_array(BossCard.validate())
 	out.append_array(Route.validate())
+	out.append_array(FloorGen.validate())
 	out.append_array(TrapSystem.validate())
 	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
 	for key: String in [KIND_WAVE, KIND_HORDE, String(BOSS_MINI), String(BOSS_MAIN)]:

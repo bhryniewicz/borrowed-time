@@ -2285,29 +2285,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_glass_path_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-glass-path-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-glass-path.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_key_box",
       "file": "assets/sprites/v6_3/machines/idle/trap-key-box.png",
       "size": [
@@ -2338,29 +2315,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_key_box_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-key-box-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-key-box.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_sand_cage",
       "file": "assets/sprites/v6_3/machines/idle/trap-sand-cage.png",
       "size": [
@@ -2389,29 +2343,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-sand-cage (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
-    },
-    {
-      "id": "machine_sand_cage_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-sand-cage-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-sand-cage.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "theme_9p_meter_thin_dark",
@@ -5465,29 +5396,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_acid_vat_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-acid-vat-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-acid-vat.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_blood_jar",
       "file": "assets/sprites/v6_3/machines/idle/trap-blood-jar.png",
       "size": [
@@ -5516,29 +5424,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-blood-jar (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
-    },
-    {
-      "id": "machine_blood_jar_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-blood-jar-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-blood-jar.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_breath_chamber",
@@ -5571,29 +5456,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_breath_chamber_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-breath-chamber-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-breath-chamber.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_clock_collar",
       "file": "assets/sprites/v6_3/machines/idle/trap-clock-collar.png",
       "size": [
@@ -5622,29 +5484,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-clock-collar (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
-    },
-    {
-      "id": "machine_clock_collar_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-clock-collar-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-clock-collar.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_gibbet",
@@ -5677,29 +5516,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_gibbet_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-gibbet-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-gibbet.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_iron_maiden",
       "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
@@ -5728,29 +5544,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-iron-maiden (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
-    },
-    {
-      "id": "machine_iron_maiden_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-iron-maiden-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-iron-maiden.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "machine_needle_chair",
@@ -5783,29 +5576,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_needle_chair_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-needle-chair-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-needle-chair.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_rack",
       "file": "assets/sprites/v6_3/machines/idle/trap-rack.png",
       "size": [
@@ -5836,29 +5606,6 @@
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
     },
     {
-      "id": "machine_rack_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-rack-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-rack.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
-    },
-    {
       "id": "machine_tesla_coil",
       "file": "assets/sprites/v6_3/machines/idle/trap-tesla-coil.png",
       "size": [
@@ -5887,29 +5634,6 @@
       "status": "ok",
       "source": "nowy styl (22.11.2026): borrowed-time-nowy-styl/grafiki/pulapki/idle+work/trap-tesla-coil (19.11.2026)",
       "note": "v6 pixel art: płótno 128×128 ×1, w Piwnicy ×floor_scale (filtr floor_filter), praca = taśma work 16 kl. 13 fps z ofiarą (SpriteFrames); UI – idle w skali całkowitej; powrót do v3: tools/art/machines_v6.py revert"
-    },
-    {
-      "id": "machine_tesla_coil_outline",
-      "file": "assets/sprites/v6_3/machines/outline/trap-tesla-coil-outline.png",
-      "size": [
-        132,
-        132
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "style": "v6",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 2,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "v6: machines_v6.py build – alfa idle/trap-tesla-coil.png +2 px bone",
-      "note": "obrys celu – płótno + obrys, w (−pad,−pad) px pliku od płótna (×floor_scale w Piwnicy)"
     },
     {
       "id": "schem_ink_acid_vat",
@@ -6155,258 +5879,6 @@
       "status": "ok",
       "source": "v3: replace/schematics/schem_ink_sand_cage.png",
       "note": "rysunek tuszem sandCageHd na pergaminie (węzeł Stołu, karta oferty), 48×48 ×3 (węzeł) / ×2 (karta)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_acid_vat",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_acid_vat.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_acid_vat.png",
-      "note": "sylwetka acidVatHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_blood_jar",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_blood_jar.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_blood_jar.png",
-      "note": "sylwetka bloodJarHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_breath_chamber",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_breath_chamber.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_breath_chamber.png",
-      "note": "sylwetka breathChamberHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_cage_of_shame",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_cage_of_shame.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_cage_of_shame.png",
-      "note": "sylwetka gibbetHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_clock_collar",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_clock_collar.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_clock_collar.png",
-      "note": "sylwetka clockCollarHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_coil_of_fate",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_coil_of_fate.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_coil_of_fate.png",
-      "note": "sylwetka teslaCoilHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_glass_walk",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_glass_walk.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_glass_walk.png",
-      "note": "sylwetka glassPathHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_great_wheel",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_great_wheel.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_great_wheel.png",
-      "note": "sylwetka rackHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_iron_maiden",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_iron_maiden.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_iron_maiden.png",
-      "note": "sylwetka ironMaidenHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_key_chest",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_key_chest.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_key_chest.png",
-      "note": "sylwetka keyBoxHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_needle_chair",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_needle_chair.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_needle_chair.png",
-      "note": "sylwetka needleChairHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 3
-    },
-    {
-      "id": "silhouette_sand_cage",
-      "file": "assets/sprites/v3/workshop/schematics/silhouette_sand_cage.png",
-      "size": [
-        144,
-        144
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Drzewka",
-      "status": "ok",
-      "source": "v3: replace/schematics/silhouette_sand_cage.png",
-      "note": "sylwetka sandCageHd (Maszyna znana z poprzednich żyć, węzeł GOAL), 48×48 ×3",
       "display_scale": 1.0,
       "filter": "linear",
       "_old_size": [
@@ -29949,198 +29421,6 @@
       "filter": "linear"
     },
     {
-      "id": "machine_backdrop_acid_vat",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_acid_vat.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_3.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny acid_vat (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_blood_jar",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_blood_jar.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a1_4.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny blood_jar (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_breath_chamber",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_breath_chamber.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_9.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny breath_chamber (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_cage_of_shame",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_cage_of_shame.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a1_8.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny cage_of_shame (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_clock_collar",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_clock_collar.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_5.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny clock_collar (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_coil_of_fate",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_coil_of_fate.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a3_4.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny coil_of_fate (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_glass_walk",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_glass_walk.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a1_2.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny glass_walk (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_great_wheel",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_great_wheel.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a3_7.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny great_wheel (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_iron_maiden",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_iron_maiden.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_6.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny iron_maiden (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_key_chest",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_key_chest.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_8.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny key_chest (trial): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_needle_chair",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_needle_chair.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a2_2.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny needle_chair (penance): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
-      "id": "machine_backdrop_sand_cage",
-      "file": "assets/sprites/v3/machine_backdrops/machine_backdrop_sand_cage.png",
-      "size": [
-        1548,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "kadr autora art/v3/src/level_art/kadry/a1_3.png → art/v3/gen_machine_backdrops.py (23.12.2026 – ZASTĘPCZE; docelowo grafika autora)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Tło panelu Maszyny sand_cage (verdict): spokojne i ciemniejsze pod Maszyną (środek ok. 525,590), przyciemnione pod drukiem (x > 1000)."
-    },
-    {
       "id": "transition_stamp",
       "file": "assets/sprites/v3/transitions/transition_stamp.webp",
       "size": [
@@ -39294,6 +38574,490 @@
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
+      "id": "tut_point_a_hand_bare",
+      "file": "assets/sprites/v3/roj/tut_point_a_hand_bare.png",
+      "size": [
+        1240,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): bez identyfikatora",
+      "tip": [
+        64.3,
+        89.2
+      ],
+      "badge_pivot": [
+        257,
+        142
+      ]
+    },
+    {
+      "id": "tut_point_a_tap_bare",
+      "file": "assets/sprites/v3/roj/tut_point_a_tap_bare.png",
+      "size": [
+        440,
+        340
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): badge_angle: dodatni = przeciwnie do zegara",
+      "fps": 12,
+      "tips": [
+        [
+          64.3,
+          89.2
+        ],
+        [
+          76.0,
+          81.7
+        ],
+        [
+          87.5,
+          75.3
+        ],
+        [
+          61.6,
+          87.4
+        ],
+        [
+          53.5,
+          93.9
+        ],
+        [
+          58.4,
+          88.5
+        ],
+        [
+          68.7,
+          85.3
+        ],
+        [
+          65.6,
+          88.3
+        ]
+      ],
+      "badge_offset": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          -2
+        ],
+        [
+          14,
+          -4
+        ],
+        [
+          -4,
+          0
+        ],
+        [
+          -10,
+          1
+        ],
+        [
+          -6,
+          0
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "badge_angle_deg": [
+        0,
+        -5,
+        -11,
+        4,
+        15,
+        12,
+        -7,
+        -4
+      ]
+    },
+    {
+      "id": "tut_point_a_badge",
+      "file": "assets/sprites/v3/roj/tut_point_a_badge.png",
+      "size": [
+        90,
+        150
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): zaczep identyfikatora -> badge_pivot (+ badge_offset klatki)",
+      "pivot": [
+        45,
+        8
+      ]
+    },
+    {
+      "id": "tut_point_a_ring_s",
+      "file": "assets/sprites/v3/roj/tut_point_a_ring_s.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 10,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "fps": 20,
+      "clear_rect": [
+        34,
+        34,
+        92,
+        92
+      ],
+      "nib": [
+        [
+          121.5,
+          43.0
+        ],
+        [
+          127.4,
+          110.1
+        ],
+        [
+          70.7,
+          139.7
+        ],
+        [
+          24.7,
+          108.4
+        ],
+        [
+          18.0,
+          59.4
+        ],
+        [
+          46.7,
+          27.2
+        ],
+        [
+          77.7,
+          15.2
+        ],
+        [
+          101.2,
+          14.2
+        ],
+        [
+          111.0,
+          14.5
+        ],
+        [
+          111.0,
+          14.5
+        ]
+      ]
+    },
+    {
+      "id": "tut_point_a_ring",
+      "file": "assets/sprites/v3/roj/tut_point_a_ring.png",
+      "size": [
+        260,
+        220
+      ],
+      "scale": 1,
+      "frames": 10,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "fps": 20,
+      "clear_rect": [
+        38,
+        36,
+        184,
+        148
+      ],
+      "nib": [
+        [
+          200.2,
+          44.9
+        ],
+        [
+          224.0,
+          151.9
+        ],
+        [
+          128.0,
+          198.1
+        ],
+        [
+          37.7,
+          167.2
+        ],
+        [
+          22.8,
+          84.7
+        ],
+        [
+          67.3,
+          29.9
+        ],
+        [
+          122.1,
+          17.3
+        ],
+        [
+          161.5,
+          13.7
+        ],
+        [
+          179.4,
+          13.2
+        ],
+        [
+          179.4,
+          13.2
+        ]
+      ]
+    },
+    {
+      "id": "tut_point_a_ring_t",
+      "file": "assets/sprites/v3/roj/tut_point_a_ring_t.png",
+      "size": [
+        160,
+        280
+      ],
+      "scale": 1,
+      "frames": 10,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "fps": 20,
+      "clear_rect": [
+        34,
+        42,
+        92,
+        196
+      ],
+      "nib": [
+        [
+          125.3,
+          78.1
+        ],
+        [
+          135.5,
+          188.7
+        ],
+        [
+          72.9,
+          256.7
+        ],
+        [
+          23.8,
+          188.7
+        ],
+        [
+          19.6,
+          110.1
+        ],
+        [
+          36.4,
+          47.3
+        ],
+        [
+          76.6,
+          17.5
+        ],
+        [
+          111.9,
+          25.0
+        ],
+        [
+          126.2,
+          31.8
+        ],
+        [
+          126.2,
+          31.8
+        ]
+      ]
+    },
+    {
+      "id": "tut_point_a_ring_w",
+      "file": "assets/sprites/v3/roj/tut_point_a_ring_w.png",
+      "size": [
+        520,
+        180
+      ],
+      "scale": 1,
+      "frames": 10,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "fps": 20,
+      "clear_rect": [
+        44,
+        38,
+        432,
+        104
+      ],
+      "nib": [
+        [
+          378.9,
+          34.6
+        ],
+        [
+          446.0,
+          131.8
+        ],
+        [
+          264.1,
+          157.9
+        ],
+        [
+          100.8,
+          149.3
+        ],
+        [
+          38.2,
+          61.1
+        ],
+        [
+          148.8,
+          26.9
+        ],
+        [
+          242.3,
+          15.7
+        ],
+        [
+          308.5,
+          11.6
+        ],
+        [
+          336.2,
+          10.5
+        ],
+        [
+          336.2,
+          10.5
+        ]
+      ]
+    },
+    {
+      "id": "tut_point_a_check",
+      "file": "assets/sprites/v3/roj/tut_point_a_check.png",
+      "size": [
+        72,
+        64
+      ],
+      "scale": 1,
+      "frames": 7,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): na papier; klatka 0 = pusta kratka, 6 = odhaczone",
+      "fps": 20
+    },
+    {
+      "id": "tut_point_a_note",
+      "file": "assets/sprites/v3/roj/tut_point_a_note.png",
+      "size": [
+        428,
+        228
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "note": "samouczek (scripts/ui/tutorial): pinezka w rogu 9-patch; naglowek od x 62; twardy cien w grafice (prawo/dol 8 px); min. 200x130",
+      "patch_margin": {
+        "left": 56,
+        "top": 44,
+        "right": 48,
+        "bottom": 44
+      },
+      "content_margin": {
+        "left": 40,
+        "top": 20,
+        "right": 38,
+        "bottom": 30
+      }
+    },
+    {
+      "id": "tut_frame_small",
+      "file": "assets/sprites/v3/roj/tut_frame_small.png",
+      "size": [
+        232,
+        268
+      ],
+      "scale": 1,
+      "frames": 2,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "malowane proceduralnie (26.12.2026)",
+      "note": "samouczek: rama malego okienka rozmowy; klatka 0 lampka zgaszona, 1 zapalona",
+      "rects": {
+        "portrait": [
+          22,
+          18,
+          188,
+          232
+        ]
+      }
+    },
+    {
+      "id": "tut_frame_mask",
+      "file": "assets/sprites/v3/roj/tut_frame_mask.png",
+      "size": [
+        188,
+        232
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "malowane proceduralnie (26.12.2026)",
+      "note": "samouczek: maska portretu pod tut_frame_small (sama alfa)"
+    },
+    {
       "id": "spellfx_pull_mist",
       "file": "assets/sprites/v3/roj/spellfx__pull_mist.png",
       "size": [
@@ -40758,6 +40522,70 @@
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
+      "id": "route_event_nimbus_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_nimbus_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_sulphur_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_sulphur_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
+    },
+    {
       "id": "route_event_done",
       "file": "assets/sprites/v3/roj/route_nodes_c_event_done.png",
       "size": [
@@ -40996,6 +40824,1911 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "floorcard_a",
+      "file": "assets/sprites/v3/roj/floorcard_a.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js + obróbka malarska (26.12.2026)",
+      "note": "plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): zielona, piętra 1, 4…"
+    },
+    {
+      "id": "floorcard_a_czerwony",
+      "file": "assets/sprites/v3/roj/floorcard_a_czerwony.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js + obróbka malarska (26.12.2026)",
+      "note": "plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): czerwona, piętra 2, 5…"
+    },
+    {
+      "id": "floorcard_a_fioletowy",
+      "file": "assets/sprites/v3/roj/floorcard_a_fioletowy.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js + obróbka malarska (26.12.2026)",
+      "note": "plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): fioletowa, piętra 3, 6…"
+    },
+    {
+      "id": "studio_a_bg",
+      "file": "assets/sprites/v3/roj/studio_a_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js + obróbka malarska (26.12.2026)",
+      "note": "plansza studia (scripts/ui/studio_intro.gd): mur lochu z pustym drukiem; bez liter"
+    },
+    {
+      "id": "studio_a_anim",
+      "file": "assets/sprites/v3/roj/studio_a_anim.png",
+      "size": [
+        560,
+        560
+      ],
+      "scale": 1,
+      "frames": 12,
+      "category": "Animacje",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "status": "placeholder",
+      "source": "three.js + obróbka malarska (26.12.2026)",
+      "note": "plansza studia: stempel i pieczęć ze świecą; uderzenie w klatce 2, ostatnia klatka = Ogranicz ruch"
+    },
+    {
+      "id": "bonus_volt_top",
+      "file": "assets/anim/bonus_volt/bonus_volt_c_top.png",
+      "size": [
+        519,
+        956
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "note": "automat bonusu, skórka elektryczna (reels.bonus_skin = volt): góra obudowy; stara skórka: side_panel_bonus_top"
+    },
+    {
+      "id": "bonus_volt_fill",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_fill.png",
+      "size": [
+        519,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          956
+        ]
+      },
+      "note": "skórka elektryczna bonusu: pas powtarzany w pionie (ekran wyższy niż 1080)"
+    },
+    {
+      "id": "bonus_volt_bottom",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_bottom.png",
+      "size": [
+        519,
+        124
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          956
+        ]
+      },
+      "note": "skórka elektryczna bonusu: cokół"
+    },
+    {
+      "id": "bonus_volt_wall",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_wall.png",
+      "size": [
+        519,
+        356
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          694
+        ]
+      },
+      "note": "skórka elektryczna bonusu: mur zasłaniający liczniki i zakładki (ReelBonusLower)"
+    },
+    {
+      "id": "bonus_volt_lever",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_lever.png",
+      "size": [
+        44,
+        107
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          453,
+          421
+        ]
+      },
+      "note": "skórka elektryczna bonusu: drążek wajchy, oś [10.3, 95.7]"
+    },
+    {
+      "id": "bonus_volt_lever_knob",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_lever_knob.png",
+      "size": [
+        45,
+        45
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "place": {
+        "space": "panel",
+        "pos": [
+          470,
+          387
+        ]
+      },
+      "note": "skórka elektryczna bonusu: gałka wajchy, środek [21.7, 21.7]"
+    },
+    {
+      "id": "bonus_volt_morph",
+      "file": "assets/anim/bonus_volt/bonus_volt_c_morph_grid.png",
+      "size": [
+        519,
+        1080
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 1,
+      "frames": 16,
+      "fps": 14,
+      "loop": false,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "spriteframes": "assets/anim/bonus_volt/bonus_volt_morph.tres",
+      "animations": [
+        "morph"
+      ],
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "cols": 8,
+      "reveal_y": [
+        0,
+        0,
+        57,
+        125,
+        200,
+        278,
+        360,
+        444,
+        530,
+        618,
+        708,
+        799,
+        891,
+        985,
+        1080,
+        1080
+      ],
+      "note": "przemiana zwykły automat → bonus: montaż kondensatorów; nieprzezroczysta, w paśmie [0, reveal_y] pod bębnem; powrót od końca; czas z reels.bonus_volt"
+    },
+    {
+      "id": "bonus_volt_morph_fx",
+      "file": "assets/anim/bonus_volt/bonus_volt_c_morph_fx_grid.png",
+      "size": [
+        519,
+        1080
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 1,
+      "frames": 16,
+      "fps": 14,
+      "loop": false,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "spriteframes": "assets/anim/bonus_volt/bonus_volt_morph.tres",
+      "animations": [
+        "morph_fx"
+      ],
+      "place": {
+        "space": "panel",
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "cols": 8,
+      "reveal_y": [
+        0,
+        0,
+        57,
+        125,
+        200,
+        278,
+        360,
+        444,
+        530,
+        618,
+        708,
+        799,
+        891,
+        985,
+        1080,
+        1080
+      ],
+      "note": "czoło łuku tej samej przemiany – nad całym panelem, zakrywa krawędź reveal_y"
+    },
+    {
+      "id": "bonus_volt_idle",
+      "file": "assets/anim/bonus_volt/bonus_volt_c_idle_glass.png",
+      "size": [
+        134,
+        136
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "spriteframes": "assets/anim/bonus_volt/bonus_volt_idle.tres",
+      "animations": [
+        "idle"
+      ],
+      "place": {
+        "space": "panel",
+        "pos": [
+          192,
+          54
+        ]
+      },
+      "note": "spoczynek: łuk w szklanej bańce"
+    },
+    {
+      "id": "bonus_volt_jar",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_idle_jar.png",
+      "size": [
+        40,
+        60
+      ],
+      "anchor": [
+        20,
+        30
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "spriteframes": "assets/anim/bonus_volt/bonus_volt_idle.tres",
+      "animations": [
+        "jar"
+      ],
+      "place": {
+        "space": "panel",
+        "pos": "points"
+      },
+      "points": [
+        [
+          67,
+          261
+        ],
+        [
+          452,
+          261
+        ],
+        [
+          67,
+          351
+        ],
+        [
+          452,
+          351
+        ],
+        [
+          70,
+          694
+        ],
+        [
+          449,
+          694
+        ],
+        [
+          70,
+          784
+        ],
+        [
+          449,
+          784
+        ]
+      ],
+      "phases": [
+        0,
+        3,
+        5,
+        1,
+        6,
+        2,
+        4,
+        7
+      ],
+      "note": "spoczynek: łuk w banku-kondensatorze; points – środki banków, phases – przesunięcie klatek"
+    },
+    {
+      "id": "bonus_volt_knob_glow",
+      "file": "assets/sprites/v3/roj/bonus_volt_c_knob_glow.png",
+      "size": [
+        108,
+        108
+      ],
+      "anchor": [
+        54,
+        54
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/bonus_volt_c/ (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "spriteframes": "assets/anim/bonus_volt/bonus_volt_idle.tres",
+      "animations": [
+        "knob_glow"
+      ],
+      "place": {
+        "space": "panel",
+        "pos": "środek gałki wajchy"
+      },
+      "note": "czekanie na pociągnięcie: iskry na gałce wajchy"
+    },
+    {
+      "id": "deal_heaven_door_frame",
+      "file": "assets/sprites/v3/roj/deal_heaven_door_frame.png",
+      "size": [
+        924,
+        850
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "futryna drzwi NIMB, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
+    },
+    {
+      "id": "deal_heaven_door_leaf",
+      "file": "assets/sprites/v3/roj/deal_heaven_door_leaf.png",
+      "size": [
+        432,
+        600
+      ],
+      "scale": 1,
+      "frames": 5,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "skrzydło drzwi NIMB: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
+    },
+    {
+      "id": "deal_hell_door_frame",
+      "file": "assets/sprites/v3/roj/deal_hell_door_frame.png",
+      "size": [
+        924,
+        850
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "futryna drzwi Siarka i Synowie, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
+    },
+    {
+      "id": "deal_hell_door_leaf",
+      "file": "assets/sprites/v3/roj/deal_hell_door_leaf.png",
+      "size": [
+        432,
+        600
+      ],
+      "scale": 1,
+      "frames": 5,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "skrzydło drzwi Siarka i Synowie: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
+    },
+    {
+      "id": "deal_door_lock",
+      "file": "assets/sprites/v3/roj/deal_door_lock.png",
+      "size": [
+        560,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+      "note": "łańcuch z kłódką na zamkniętych drzwiach, w (182, 300)"
+    },
+    {
+      "id": "deal_heaven_booth",
+      "file": "assets/sprites/v3/roj/deal_heaven_booth.png",
+      "size": [
+        1400,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "note": "kantorek firmy NIMB (scripts/ui/side_deal/)"
+    },
+    {
+      "id": "deal_heaven_rep",
+      "file": "assets/sprites/v3/roj/deal_heaven_rep.png",
+      "size": [
+        520,
+        640
+      ],
+      "scale": 1,
+      "frames": 2,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "animations": [
+        "idle",
+        "upset"
+      ],
+      "place": [
+        50,
+        272
+      ],
+      "note": "przedstawiciel NIMB: klatka 0 uprzejmy, 1 urażony"
+    },
+    {
+      "id": "deal_heaven_paper",
+      "file": "assets/sprites/v3/roj/deal_heaven_paper.png",
+      "size": [
+        420,
+        560
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "note": "druk umowy NIMB bez tekstu; pola: side_deal_paper.gd"
+    },
+    {
+      "id": "deal_heaven_seal",
+      "file": "assets/sprites/v3/roj/deal_heaven_seal.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "hit_frame": 1,
+      "loop": false,
+      "note": "pieczęć NIMB: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
+    },
+    {
+      "id": "deal_hell_booth",
+      "file": "assets/sprites/v3/roj/deal_hell_booth.png",
+      "size": [
+        1400,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "note": "kantorek firmy Siarka i Synowie (scripts/ui/side_deal/)"
+    },
+    {
+      "id": "deal_hell_rep",
+      "file": "assets/sprites/v3/roj/deal_hell_rep.png",
+      "size": [
+        520,
+        640
+      ],
+      "scale": 1,
+      "frames": 2,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "animations": [
+        "idle",
+        "upset"
+      ],
+      "place": [
+        50,
+        210
+      ],
+      "note": "przedstawiciel Siarka i Synowie: klatka 0 uprzejmy, 1 urażony"
+    },
+    {
+      "id": "deal_hell_paper",
+      "file": "assets/sprites/v3/roj/deal_hell_paper.png",
+      "size": [
+        420,
+        560
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "note": "druk umowy Siarka i Synowie bez tekstu; pola: side_deal_paper.gd"
+    },
+    {
+      "id": "deal_hell_seal",
+      "file": "assets/sprites/v3/roj/deal_hell_seal.png",
+      "size": [
+        320,
+        320
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "hit_frame": 1,
+      "loop": false,
+      "note": "pieczęć Siarka i Synowie: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
+    },
+    {
+      "id": "bosscard_main",
+      "file": "assets/sprites/v3/roj/bosscard_main.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "note": "Plansza wejścia głównego bossa: całość",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "text_area": [
+        480,
+        885,
+        960,
+        130
+      ]
+    },
+    {
+      "id": "bosscard_main_tlo",
+      "file": "assets/sprites/v3/roj/bosscard_main_tlo.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "note": "Plansza wejścia głównego bossa: sala bez bossa",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_main_boss",
+      "file": "assets/sprites/v3/roj/bosscard_main_boss.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "note": "Plansza wejścia głównego bossa: postać",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_main_dym",
+      "file": "assets/sprites/v3/roj/bosscard_main_dym.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "note": "Plansza wejścia głównego bossa: dym",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_main_przod",
+      "file": "assets/sprites/v3/roj/bosscard_main_przod.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "note": "Plansza wejścia głównego bossa: brama, krata, latarnia, winieta",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_mini",
+      "file": "assets/sprites/v3/roj/bosscard_mini.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "note": "Plansza wejścia mini-bossa: całość",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "text_area": [
+        208,
+        860,
+        700,
+        130
+      ]
+    },
+    {
+      "id": "bosscard_mini_tlo",
+      "file": "assets/sprites/v3/roj/bosscard_mini_tlo.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "note": "Plansza wejścia mini-bossa: sala bez bossa",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_mini_boss",
+      "file": "assets/sprites/v3/roj/bosscard_mini_boss.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "note": "Plansza wejścia mini-bossa: postać",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_mini_dym",
+      "file": "assets/sprites/v3/roj/bosscard_mini_dym.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "note": "Plansza wejścia mini-bossa: dym, bezszwowy w poziomie",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "bosscard_mini_przod",
+      "file": "assets/sprites/v3/roj/bosscard_mini_przod.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "note": "Plansza wejścia mini-bossa: brama, krata, winieta",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "fx_ability_cleansing_furnace_cast",
+      "file": "assets/sprites/v3/roj/ability_cleansing_furnace_cast.png",
+      "size": [
+        264,
+        176
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
+      "note": "umiejętność WYPALONY KRĄG"
+    },
+    {
+      "id": "fx_ability_cleansing_furnace_ring",
+      "file": "assets/sprites/v3/roj/ability_cleansing_furnace_ring.png",
+      "size": [
+        264,
+        176
+      ],
+      "scale": 1,
+      "frames": 12,
+      "fps": 10,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
+      "note": "umiejętność WYPALONY KRĄG"
+    },
+    {
+      "id": "fx_ability_cleansing_furnace_end",
+      "file": "assets/sprites/v3/roj/ability_cleansing_furnace_end.png",
+      "size": [
+        264,
+        176
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 12,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
+      "note": "umiejętność WYPALONY KRĄG"
+    },
+    {
+      "id": "fx_ability_cleansing_furnace_burn",
+      "file": "assets/sprites/v3/roj/ability_cleansing_furnace_burn.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 10,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
+      "note": "umiejętność WYPALONY KRĄG"
+    },
+    {
+      "id": "fx_ability_curse_splitter_cast",
+      "file": "assets/sprites/v3/roj/ability_curse_splitter_cast.png",
+      "size": [
+        160,
+        144
+      ],
+      "scale": 1,
+      "frames": 9,
+      "fps": 14,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
+      "note": "umiejętność PIECZĘĆ ZWIERCIADLANA"
+    },
+    {
+      "id": "fx_ability_curse_splitter_mirror",
+      "file": "assets/sprites/v3/roj/ability_curse_splitter_mirror.png",
+      "size": [
+        96,
+        120
+      ],
+      "scale": 1,
+      "frames": 12,
+      "fps": 10,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
+      "note": "umiejętność PIECZĘĆ ZWIERCIADLANA"
+    },
+    {
+      "id": "fx_ability_curse_splitter_ray",
+      "file": "assets/sprites/v3/roj/ability_curse_splitter_ray.png",
+      "size": [
+        96,
+        32
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 18,
+      "hit_frame": 2,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
+      "note": "umiejętność PIECZĘĆ ZWIERCIADLANA"
+    },
+    {
+      "id": "fx_ability_curse_splitter_shatter",
+      "file": "assets/sprites/v3/roj/ability_curse_splitter_shatter.png",
+      "size": [
+        160,
+        184
+      ],
+      "scale": 1,
+      "frames": 11,
+      "fps": 14,
+      "hit_frame": 1,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
+      "note": "umiejętność PIECZĘĆ ZWIERCIADLANA"
+    },
+    {
+      "id": "ability_ecto_still_level",
+      "file": "assets/sprites/v3/roj/ability_ecto_still_level.png",
+      "size": [
+        24,
+        52
+      ],
+      "scale": 1,
+      "frames": 6,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+    },
+    {
+      "id": "ability_ecto_still_cast",
+      "file": "assets/sprites/v3/roj/ability_ecto_still_cast.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+    },
+    {
+      "id": "ability_ecto_still_pour",
+      "file": "assets/sprites/v3/roj/ability_ecto_still_pour.png",
+      "size": [
+        200,
+        96
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+    },
+    {
+      "id": "ability_ecto_still_patch",
+      "file": "assets/sprites/v3/roj/ability_ecto_still_patch.png",
+      "size": [
+        160,
+        176
+      ],
+      "scale": 1,
+      "frames": 12,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+    },
+    {
+      "id": "ability_ecto_still_steam",
+      "file": "assets/sprites/v3/roj/ability_ecto_still_steam.png",
+      "size": [
+        192,
+        176
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+    },
+    {
+      "id": "fx_ability_exorcism_bell_cast",
+      "file": "assets/sprites/v3/roj/ability_exorcism_bell_cast.png",
+      "size": [
+        192,
+        176
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 12,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
+      "note": "umiejętność GŁUCHY DZWON"
+    },
+    {
+      "id": "fx_ability_exorcism_bell_wave",
+      "file": "assets/sprites/v3/roj/ability_exorcism_bell_wave.png",
+      "size": [
+        480,
+        240
+      ],
+      "scale": 2,
+      "frames": 8,
+      "fps": 12,
+      "hit_frame": 1,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
+      "note": "umiejętność GŁUCHY DZWON"
+    },
+    {
+      "id": "fx_ability_exorcism_bell_hit",
+      "file": "assets/sprites/v3/roj/ability_exorcism_bell_hit.png",
+      "size": [
+        112,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 2,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
+      "note": "umiejętność GŁUCHY DZWON"
+    },
+    {
+      "id": "ability_fear_condenser_cast",
+      "file": "assets/sprites/v3/roj/ability_fear_condenser_cast.png",
+      "size": [
+        224,
+        200
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 12,
+      "hit_frame": 3,
+      "anchor": [
+        112,
+        144
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
+    },
+    {
+      "id": "ability_fear_condenser_arc",
+      "file": "assets/sprites/v3/roj/ability_fear_condenser_arc.png",
+      "size": [
+        140,
+        64
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 16,
+      "hit_frame": 0,
+      "anchor": [
+        0,
+        32
+      ],
+      "loop": true,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
+    },
+    {
+      "id": "ability_fear_condenser_hit",
+      "file": "assets/sprites/v3/roj/ability_fear_condenser_hit.png",
+      "size": [
+        128,
+        144
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 1,
+      "anchor": [
+        64,
+        72
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
+    },
+    {
+      "id": "fx_ability_horn_crusher_cast",
+      "file": "assets/sprites/v3/roj/ability_horn_crusher_cast.png",
+      "size": [
+        240,
+        144
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 2,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
+      "note": "umiejętność PRASA PANCERNA"
+    },
+    {
+      "id": "fx_ability_horn_crusher_press",
+      "file": "assets/sprites/v3/roj/ability_horn_crusher_press.png",
+      "size": [
+        288,
+        176
+      ],
+      "scale": 1,
+      "frames": 11,
+      "fps": 14,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
+      "note": "umiejętność PRASA PANCERNA"
+    },
+    {
+      "id": "fx_ability_horn_crusher_cracks",
+      "file": "assets/sprites/v3/roj/ability_horn_crusher_cracks.png",
+      "size": [
+        48,
+        68
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 8,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
+      "note": "umiejętność PRASA PANCERNA"
+    },
+    {
+      "id": "ability_mist_compressor_cast",
+      "file": "assets/sprites/v3/roj/ability_mist_compressor_cast.png",
+      "size": [
+        320,
+        208
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
+    },
+    {
+      "id": "ability_mist_compressor_fog",
+      "file": "assets/sprites/v3/roj/ability_mist_compressor_fog.png",
+      "size": [
+        288,
+        168
+      ],
+      "scale": 1,
+      "frames": 12,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
+    },
+    {
+      "id": "ability_mist_compressor_wisp",
+      "file": "assets/sprites/v3/roj/ability_mist_compressor_wisp.png",
+      "size": [
+        144,
+        104
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
+    },
+    {
+      "id": "ability_penance_clock_cast",
+      "file": "assets/sprites/v3/roj/ability_penance_clock_cast.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 4,
+      "anchor": [
+        80,
+        80
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_penance_clock/"
+    },
+    {
+      "id": "ability_penance_clock_dial",
+      "file": "assets/sprites/v3/roj/ability_penance_clock_dial.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 12,
+      "fps": 3,
+      "hit_frame": 0,
+      "anchor": [
+        80,
+        80
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_penance_clock/"
+    },
+    {
+      "id": "ability_penance_clock_wave",
+      "file": "assets/sprites/v3/roj/ability_penance_clock_wave.png",
+      "size": [
+        512,
+        256
+      ],
+      "scale": 3,
+      "frames": 8,
+      "fps": 12,
+      "hit_frame": 1,
+      "anchor": [
+        256,
+        128
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_penance_clock/"
+    },
+    {
+      "id": "ability_relic_mill_cast",
+      "file": "assets/sprites/v3/roj/ability_relic_mill_cast.png",
+      "size": [
+        192,
+        160
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 3,
+      "anchor": [
+        96,
+        144
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_relic_mill/"
+    },
+    {
+      "id": "ability_relic_mill_fly",
+      "file": "assets/sprites/v3/roj/ability_relic_mill_fly.png",
+      "size": [
+        64,
+        48
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 12,
+      "hit_frame": 0,
+      "anchor": [
+        32,
+        24
+      ],
+      "loop": true,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_relic_mill/"
+    },
+    {
+      "id": "ability_relic_mill_armor",
+      "file": "assets/sprites/v3/roj/ability_relic_mill_armor.png",
+      "size": [
+        160,
+        144
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 6,
+      "anchor": [
+        80,
+        130
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_relic_mill/"
+    },
+    {
+      "id": "ability_relic_mill_shed",
+      "file": "assets/sprites/v3/roj/ability_relic_mill_shed.png",
+      "size": [
+        160,
+        144
+      ],
+      "scale": 1,
+      "frames": 9,
+      "fps": 12,
+      "hit_frame": 1,
+      "anchor": [
+        80,
+        130
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_relic_mill/"
+    },
+    {
+      "id": "ability_resonance_cage_grab",
+      "file": "assets/sprites/v3/roj/ability_resonance_cage_grab.png",
+      "size": [
+        168,
+        176
+      ],
+      "scale": 1,
+      "frames": 9,
+      "fps": 16,
+      "hit_frame": 3,
+      "anchor": [
+        84,
+        150
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
+    },
+    {
+      "id": "ability_resonance_cage_wisp",
+      "file": "assets/sprites/v3/roj/ability_resonance_cage_wisp.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 16,
+      "hit_frame": 0,
+      "anchor": [
+        32,
+        32
+      ],
+      "loop": true,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
+    },
+    {
+      "id": "ability_resonance_cage_cell",
+      "file": "assets/sprites/v3/roj/ability_resonance_cage_cell.png",
+      "size": [
+        112,
+        144
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 10,
+      "hit_frame": 2,
+      "anchor": [
+        56,
+        80
+      ],
+      "loop": true,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
+    },
+    {
+      "id": "ability_resonance_cage_open",
+      "file": "assets/sprites/v3/roj/ability_resonance_cage_open.png",
+      "size": [
+        192,
+        176
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 2,
+      "anchor": [
+        96,
+        102
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
+    },
+    {
+      "id": "fx_ability_sacred_light_cast",
+      "file": "assets/sprites/v3/roj/ability_sacred_light_cast.png",
+      "size": [
+        192,
+        160
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 5,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
+      "note": "umiejętność OŚLEPIENIE"
+    },
+    {
+      "id": "fx_ability_sacred_light_rays",
+      "file": "assets/sprites/v3/roj/ability_sacred_light_rays.png",
+      "size": [
+        480,
+        256
+      ],
+      "scale": 3,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 1,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
+      "note": "umiejętność OŚLEPIENIE"
+    },
+    {
+      "id": "fx_ability_sacred_light_hit",
+      "file": "assets/sprites/v3/roj/ability_sacred_light_hit.png",
+      "size": [
+        64,
+        96
+      ],
+      "scale": 1,
+      "frames": 9,
+      "fps": 12,
+      "hit_frame": 1,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
+      "note": "umiejętność OŚLEPIENIE"
+    },
+    {
+      "id": "ability_salt_pump_cast",
+      "file": "assets/sprites/v3/roj/ability_salt_pump_cast.png",
+      "size": [
+        240,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_salt_pump/"
+    },
+    {
+      "id": "ability_salt_pump_wave",
+      "file": "assets/sprites/v3/roj/ability_salt_pump_wave.png",
+      "size": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "frames": 10,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_salt_pump/"
+    },
+    {
+      "id": "ability_salt_pump_crust",
+      "file": "assets/sprites/v3/roj/ability_salt_pump_crust.png",
+      "size": [
+        384,
+        64
+      ],
+      "scale": 1,
+      "frames": 8,
+      "filter": "nearest",
+      "category": "Animacje",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_salt_pump/"
+    },
+    {
+      "id": "fx_ability_seal_generator_rise",
+      "file": "assets/sprites/v3/roj/ability_seal_generator_rise.png",
+      "size": [
+        64,
+        104
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 3,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
+      "note": "umiejętność ŚCIANA PIECZĘCI"
+    },
+    {
+      "id": "fx_ability_seal_generator_wall",
+      "file": "assets/sprites/v3/roj/ability_seal_generator_wall.png",
+      "size": [
+        64,
+        104
+      ],
+      "scale": 1,
+      "frames": 12,
+      "fps": 6,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
+      "note": "umiejętność ŚCIANA PIECZĘCI"
+    },
+    {
+      "id": "fx_ability_seal_generator_shatter",
+      "file": "assets/sprites/v3/roj/ability_seal_generator_shatter.png",
+      "size": [
+        144,
+        208
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
+      "note": "umiejętność ŚCIANA PIECZĘCI"
+    },
+    {
+      "id": "fx_ability_sigil_projector_cast",
+      "file": "assets/sprites/v3/roj/ability_sigil_projector_cast.png",
+      "size": [
+        192,
+        160
+      ],
+      "scale": 1,
+      "frames": 9,
+      "fps": 14,
+      "anchor": [
+        96,
+        120
+      ],
+      "hit_frame": 3,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
+      "note": "umiejętność ŁADUNEK SĄSIADÓW"
+    },
+    {
+      "id": "fx_ability_sigil_projector_line",
+      "file": "assets/sprites/v3/roj/ability_sigil_projector_line.png",
+      "size": [
+        200,
+        32
+      ],
+      "scale": 1,
+      "frames": 12,
+      "fps": 18,
+      "anchor": [
+        0,
+        16
+      ],
+      "hit_frame": 3,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
+      "note": "umiejętność ŁADUNEK SĄSIADÓW"
+    },
+    {
+      "id": "fx_ability_sigil_projector_lamp",
+      "file": "assets/sprites/v3/roj/ability_sigil_projector_lamp.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        24,
+        24
+      ],
+      "hit_frame": 2,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
+      "note": "umiejętność ŁADUNEK SĄSIADÓW"
+    },
+    {
+      "id": "fx_ability_sin_archive_cast",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_cast.png",
+      "size": [
+        224,
+        256
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 4,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "fx_ability_sin_archive_card",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_card.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 16,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "fx_ability_sin_archive_on",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_on.png",
+      "size": [
+        80,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 3,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "fx_ability_sin_archive_seal",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_seal.png",
+      "size": [
+        80,
+        96
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 7,
+      "hit_frame": 0,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "fx_ability_sin_archive_off",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_off.png",
+      "size": [
+        80,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 1,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "fx_ability_sin_archive_stamp",
+      "file": "assets/sprites/v3/roj/ability_sin_archive_stamp.png",
+      "size": [
+        144,
+        188
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 3,
+      "category": "Efekty",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
+      "note": "umiejętność PIECZĘĆ PROGU"
+    },
+    {
+      "id": "ability_soul_separator_rip",
+      "file": "assets/sprites/v3/roj/ability_soul_separator_rip.png",
+      "size": [
+        160,
+        128
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "hit_frame": 3,
+      "anchor": [
+        52,
+        80
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_soul_separator/"
+    },
+    {
+      "id": "ability_soul_separator_soul",
+      "file": "assets/sprites/v3/roj/ability_soul_separator_soul.png",
+      "size": [
+        104,
+        64
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 12,
+      "hit_frame": 0,
+      "anchor": [
+        72,
+        32
+      ],
+      "loop": true,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_soul_separator/"
+    },
+    {
+      "id": "ability_soul_separator_splash",
+      "file": "assets/sprites/v3/roj/ability_soul_separator_splash.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 14,
+      "hit_frame": 1,
+      "anchor": [
+        64,
+        68
+      ],
+      "loop": false,
+      "category": "Animacje",
+      "filter": "nearest",
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/ability_soul_separator/"
     }
   ]
 }

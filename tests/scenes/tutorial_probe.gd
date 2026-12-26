@@ -1,53 +1,39 @@
-# Sonda samouczka (26.12.2026): prawdziwa gra (main.tscn), droga od pytania akcjami GameAPI do kroku `--step=N` (1–20;
-# 0 – pytanie, -1 – połączenie przychodzące), zrzut 1920×1080. Kilka kroków naraz: `--step=2,3,5`.
-# Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
-#   res://tests/scenes/tutorial_probe.tscn -- --step=3 --shots=<katalog> [--lang=pl] [--motion=reduced] [--open=1 –
-#   otwarta zakładka MASZYNY w kroku build] [--menu=main|pause] [--typing – zrzut w trakcie pisania]
+# Sonda samouczka (26.12.2026): prawdziwa gra (main.tscn), droga od pytania samymi akcjami GameAPI, zrzuty 1920×1080
+# kroków i wtrąceń po `id` z data/tutorial/steps.json (`ask` – pytanie, `ring` – połączenie przychodzące, `all`).
+# Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --fixed-fps 12 --path . \
+#   res://tests/scenes/tutorial_probe.tscn -- --step=lever,build --shots=<katalog> [--lang=en] [--motion=reduced]
+#   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu] [--tick – odhaczenie kroku]
+#   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SEED := 11
 ## Czynność gracza dla kroku albo wtrącenia bez DALEJ (jak w test_tutorial_system.gd).
 const DO := {
 	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "break": [&"start_wave"],
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
-	"a_decree": [&"pick_shackle"],
+	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
 }
-const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline"]
+const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline",
+	&"leave_shop"]
+const LIMIT := 60000
 
-var _shots := ""
-var _steps: Array[int] = [1]
-var _open := false
-var _menu := ""
-var _typing := false
+var _args := {"step": "lever", "shots": "", "lang": "pl", "seed": "11", "open": "0", "menu": ""}
+var _want: Array = []
+var _done: Array[String] = []
 
 
 func _ready() -> void:
-	var lang := "pl"
 	for a in OS.get_cmdline_user_args():
-		var v := a.get_slice("=", 1)
-		if a.begins_with("--step="):
-			_steps.clear()
-			for s in v.split(","):
-				_steps.append(int(s))
-		elif a.begins_with("--shots="):
-			_shots = v
-		elif a.begins_with("--lang="):
-			lang = v
-		elif a == "--motion=reduced":
-			Settings.reduce_motion = true
-		elif a.begins_with("--open="):
-			_open = v == "1"
-		elif a.begins_with("--menu="):
-			_menu = v
-		elif a == "--typing":
-			_typing = true
+		_args[a.trim_prefix("--").get_slice("=", 0)] = a.get_slice("=", 1)
+	_want = Array(str(_args["step"]).split(","))
 	Save.enabled = false
 	Settings.persist = false
+	Settings.reduce_motion = _args.get("motion", "") == "reduced"
 	Meta.reset()
 	MainMenuScreen.skip_intro = true
-	TranslationServer.set_locale(lang)
+	TranslationServer.set_locale(_args["lang"])
+	DB.balance.override("ui.tutorial_char_s", 0.002)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 
@@ -60,71 +46,133 @@ func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
 
 
+func _wants(id: String) -> bool:
+	return (_want.has("all") or _want.has(id)) and not _done.has(id)
+
+
 func _run() -> void:
 	await _wait(0.5)
-	if _menu == "main":
+	if _args["menu"] == "main":
 		await _shot("menu")
 	_act([&"next_life"])
 	await _wait(1.0)
-	if 0 in _steps:
-		await _shot("00_pytanie")
+	if _wants("ask"):
+		await _shot("ask")
 	_act([&"tutorial_start"])
 	await _wait(2.0)
-	if -1 in _steps:
-		await _shot("00_polaczenie")
+	if _wants("ring"):
+		await _shot("ring")
 	_act([&"tutorial_answer_call"])
-	Rng.set_seed(SEED)
-	for n in _steps:
-		if n < 1:
-			continue
-		if not await _reach(n):
-			push_error("sonda: brak kroku %d (jest %s)" % [n, Run.tutorial.to_json()])
-			break
-		await _show(n)
+	Rng.set_seed(int(_args["seed"]))
+	await _play()
+	print("ZROBIONE ", _done)
 	get_tree().quit()
 
 
-func _reach(n: int) -> bool:
-	for i in 6000:
+func _play() -> void:
+	for i in LIMIT:
 		var t := Run.tutorial.to_json()
-		if not t["active"] or int(t["index"]) > n:
-			return false
-		if int(t["index"]) == n and t["text_key"] != "" and t["aside"] == "":
-			return true
+		if not t["active"] or not _want.has("all") and _want.all(func(w: String) -> bool: return _done.has(w)):
+			return
+		var id := str(t["aside"]) if t["aside"] != "" else (str(t["step"]) if t["text_key"] != "" else "")
+		if id == "start_wave" and _args.has("force"):
+			await _force(str(_args["force"]))
+			_args.erase("force")
+			continue
+		if id != "" and _wants(id):
+			await _show(id, t)
+			continue
 		if bool(t["next_enabled"]):
 			_act([&"tutorial_next"])
-		else:
-			var id := str(t["aside"]) if t["aside"] != "" else (str(t["step"]) if t["text_key"] != "" else "")
+		elif bool(t["pauses"]) or not _args.has("spin") or i % 4 == 0 or not _act([&"pull_lever", &"battle_pull"]):
 			_act(DO.get(id, ANY))
 		if Run.is_alive:
 			GameAPI.advance(1 if bool(t["pauses"]) else 5)
 		if i % 40 == 39:
 			await get_tree().process_frame
-	return false
 
 
-func _show(n: int) -> void:
-	var t := Run.tutorial.to_json()
-	if _open and t["step"] == "build":
-		await _settle()
+## Rzadkie wtrącenia na żądanie: worek bębnów z jednym symbolem, druk kontrolera albo alarm zegara.
+func _force(what: String) -> void:
+	await _wait(3.0)
+	match what:
+		"a_bonus", "a_survivor":
+			var sym := "skull" if what == "a_bonus" else "survivor"
+			var bag: Array = DB.balance.get_value("reels.symbols", [])
+			DB.balance.override("reels.symbols", bag.filter(func(d: Dictionary) -> bool: return str(d["id"]) == sym))
+			_act([&"pull_lever"])
+		"a_decree":
+			Run.years_sys.open_visit_offer(1)
+		"a_alarm":
+			var alarm := float(DB.balance.get_value("hourglass.alarm_threshold_s", 60.0))
+			Run.sand_ticks = DB.balance.s_to_ticks(alarm + 1.0)
+			GameAPI.advance(40)
+
+
+func _show(id: String, t: Dictionary) -> void:
+	var tag := "%02d_%s" % [int(t["index"]), id]
+	if not await _settle(id):
+		_done.append(id)
+		print("BEZ OKNA ", id)
+		return
+	if _args["menu"] == "pause":
+		_act([&"open_menu"])
+		await _wait(0.8)
+	if hub_forms(t):
+		await _wait(2.5)
+	await _shot(tag)
+	if id == "build" and _args["open"] == "1":
 		var tabs := (get_tree().root.find_children("SidePanel", "SidePanelJ4", true, false)[0] as SidePanelJ4).tabs()
 		tabs.open(&"machines")
 		await _wait(1.2)
-	await _settle()
-	if _menu == "pause":
-		_act([&"open_menu"])
-		await _wait(0.8)
-	await _shot("%02d_%s%s" % [n, t["step"], "_otwarte" if _open else ""])
+		await _settle(id)
+		await _shot(tag + "_otwarte")
+	_done.append(id)
+	if id == "a_bonus":
+		await _pull()
+		return
+	if _args.has("tick") and DO.has(id):
+		_act(DO[id])
+		await _wait(0.4)
+		await _shot(tag + "_ptaszek")
 
 
-## Czeka, aż okno rozmowy stanie z całym tekstem (sztandar, bębny i przejścia skończone).
-func _settle() -> void:
-	for i in 300:
-		await _wait(0.1)
-		var b: Control = _hub().call_screen.bubble if _hub().call_screen.bubble != null else _hub().live.bubble
-		if b.is_visible_in_tree() and (_typing or not b.typing()):
-			break
-	await _wait(0.5)
+## Czeka, aż okno rozmowy stanie z całym tekstem, a obrys i ręka będą gotowe.
+func _settle(id: String) -> bool:
+	for i in 400:
+		await get_tree().process_frame
+		var t := Run.tutorial.to_json()
+		if str(t["aside"] if t["aside"] != "" else t["step"]) != id:
+			return false
+		var hub := _hub()
+		var b: Control = hub.call_screen.bubble if hub.call_screen.bubble != null else hub.live.bubble
+		if id != "hello" and hub.call_screen.bubble != null:
+			continue
+		if not b.is_visible_in_tree() or b.typing() or hub._cheer > 0.0 or hub.call_screen.leaving() \
+				or not hub._sig.begins_with("%s|%s|" % [t["step"], t["aside"]]) and hub.call_screen.bubble == null:
+			continue
+		if hub.mark.visible and not hub.mark.settled():
+			if not (_args.has("half") and hub.mark._t > 0.55):
+				continue
+		return true
+	var h := _hub()
+	print("NIE STANELO ", id, " bebny=", h.targets.panel.reels().busy(), " bonus=", h.targets.bonus_playing(),
+		" plansza=", h.targets.covered(), " hud=", h.targets.hud().late, h.targets.hud().hold.active(),
+		h.targets.hud().pay.pending() if h.targets.hud().pay != null else false)
+	return true
+
+
+## Bonus kręci się wajchą na ekranie – gra musi go dograć, zanim sonda pójdzie dalej.
+func _pull() -> void:
+	_act([&"pull_lever"])
+	for i in 600:
+		await get_tree().process_frame
+		if not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+			return
+
+
+func hub_forms(t: Dictionary) -> bool:
+	return _hub()._on_form(t["highlight"])
 
 
 func _act(ids: Array) -> bool:
@@ -136,7 +184,8 @@ func _act(ids: Array) -> bool:
 
 func _shot(n: String) -> void:
 	await RenderingServer.frame_post_draw
-	var live: Control = _hub().live
-	print("ZRZUT %s okno=%s wskazane=%s" % [n, live.rects() if live.visible else [], _hub().mark.rects])
-	if _shots != "":
-		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [_shots, n])
+	var hub := _hub()
+	print("ZRZUT %s okno=%s cele=%s palec=%s" % [n, hub.live.rects() if hub.live.visible else [], hub.mark.rects,
+		hub.mark.hand.tip])
+	if _args["shots"] != "":
+		get_viewport().get_texture().get_image().save_png("%s/krok_%s.png" % [_args["shots"], n])

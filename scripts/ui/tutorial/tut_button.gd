@@ -8,8 +8,10 @@ signal pressed
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const PAD := Vector2(18, 8)
 const LINE := 2.0
+const LOOP := &"tut_point_a_ring_w"  # słowo zakreślone czerwonym piórem
+const LOOP_PAD := Vector2(26, 13)
 
-enum Kind { ART_STRIP, PAPER, LINK }
+enum Kind { ART_STRIP, PAPER, LINK, LOOP }
 
 var picked := false:  # wskazany klawiaturą
 	set(v):
@@ -19,6 +21,7 @@ var text := ""
 var kind := Kind.PAPER
 var px := 20
 var sound := "ui_click"
+var light := false  # LINK na ciemnym tle
 var _id := &""
 var _hover := false
 var _down := false
@@ -46,7 +49,12 @@ static func printed(label: String, font_px: int, as_link := false) -> Control:
 
 func fit_size() -> void:
 	var w := _font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
-	size = (w + (Vector2(0, 8) if kind == Kind.LINK else PAD * 2.0)).ceil()
+	var pad := PAD * 2.0
+	if kind == Kind.LINK:
+		pad = Vector2(0, 8)
+	elif kind == Kind.LOOP:
+		pad = LOOP_PAD * 2.0
+	size = (w + pad).ceil()
 
 
 func _init() -> void:
@@ -96,13 +104,28 @@ func _draw() -> void:
 			_text(Rect2(r.position + Vector2(0, 3.0 if _down else 0.0), r.size), 24, Pal.BONE)
 		return
 	if kind == Kind.LINK:
-		_text(Rect2(Vector2.ZERO, size), px, Pal.BLOOD if lit else Pal.SCAB)
+		var ink := Pal.BLOOD if lit else Pal.SCAB
+		if light:
+			ink = Pal.BONE if lit else Pal.FLESH
+		_text(Rect2(Vector2.ZERO, size), px, ink)
 		var y := roundf(size.y * 0.5 + _font().get_ascent(px) * 0.5)
-		draw_rect(Rect2(0, y, size.x, 1.0), Pal.BLOOD if lit else Pal.SCAB)
+		draw_rect(Rect2(0, y, size.x, 1.0), ink)
+		return
+	if kind == Kind.LOOP:
+		_draw_loop(lit)
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Pal.SCAB if lit else Pal.VOID)
 	draw_rect(Rect2(Vector2.ONE * 3.0, size - Vector2.ONE * 6.0), Pal.FLESH if lit else Pal.FLESH_DARK, false, LINE)
 	_text(Rect2(Vector2(0, 1.0 if _down else 0.0), size), px, Pal.BONE)
+
+
+## Napis w odręcznej pętli; pod kursorem grubsza i ciemniejsza.
+func _draw_loop(lit: bool) -> void:
+	var n := int(UiAssets.entry(LOOP)["frames"])
+	var r := Rect2(Vector2(0, 1.0 if _down else 0.0), size)
+	for i in (2 if lit else 1):
+		draw_texture_rect(ART.cell(LOOP, n - 1), r.grow(float(i) * 2.0), false, Pal.BLOOD)
+	_text(r, px, Pal.VOID if not lit else Pal.BLOOD)
 
 
 func _text(r: Rect2, font_px: int, col: Color) -> void:

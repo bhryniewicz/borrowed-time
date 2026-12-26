@@ -1,0 +1,80 @@
+{
+  "tut_hr_neutral": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_neutral.png",
+    "size": [
+      640,
+      480
+    ],
+    "frames": 1,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "Kunegunda Stempel, mina neutral, pióro w dłoni (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  },
+  "tut_hr_smile": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_smile.png",
+    "size": [
+      640,
+      480
+    ],
+    "frames": 1,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "Kunegunda Stempel, mina smile: uśmiech, macha dłonią (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  },
+  "tut_hr_impatient": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_impatient.png",
+    "size": [
+      640,
+      480
+    ],
+    "frames": 1,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "Kunegunda Stempel, mina impatient: okulary zsunięte, podniesiony palec (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  },
+  "tut_hr_scared": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_scared.png",
+    "size": [
+      640,
+      480
+    ],
+    "frames": 1,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "Kunegunda Stempel, mina scared: okulary przekrzywione, pióro wypada z dłoni (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  },
+  "tut_hr_talk": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_talk.png",
+    "size": [
+      2560,
+      480
+    ],
+    "frame_size": [
+      640,
+      480
+    ],
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "mówienie (mina neutral): 0 usta zamknięte = tut_hr_neutral, 1 półotwarte, 2 otwarte, 3 zaokrąglone; pętla 0-1-2-3, Ogranicz ruch = klatka 0 (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  },
+  "tut_hr_thumb": {
+    "file": "res://assets/sprites/v3/roj/tut_hr_thumb.png",
+    "size": [
+      160,
+      120
+    ],
+    "frames": 1,
+    "scale": 1,
+    "filter": "linear",
+    "status": "robocza",
+    "desc": "miniatura do połączenia przychodzącego i stanu hold (nowa wersja zakapturzona, malowana 2D, 26.12.2026; źródła art/v3/three/roj_25_12/tut_hr2/)"
+  }
+}

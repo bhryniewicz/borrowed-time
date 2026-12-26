@@ -6,6 +6,7 @@
 # „Ogranicz ruch” – obraz statyczny (czas zamrożony). Tryb bonus: ReelBonus podaje `boost` (łuna przemiany 0..1).
 # To efekt świetlny na ilustracji świata (filtr liniowy) – gradient dozwolony; kolory tylko z `Pal`.
 # Rysuje w układzie panelu: x = 0 to lewa krawędź panelu, światło na x < 0 (rama panelu rysuje się nad nim).
+# Skórka elektryczna bonusu (`volt`): łuna przechodzi z czerwieni w `volt` razem z `boost`.
 class_name PanelEdgeLight
 extends Control
 
@@ -22,6 +23,7 @@ const FALLOFF := [[0.0, 1.0], [0.04, 0.8], [0.12, 0.55], [0.28, 0.3], [0.5, 0.12
 const ROW_H := 20.0
 const BREATH := [[4.7, 0.05], [1.9, 0.02]]  # [okres s, amplituda] – razem ±7 %
 const BONUS_GAIN := 0.9  # mnożnik jasności w bonusie: 1 + BONUS_GAIN × boost
+const VOLT_GAIN := -0.5  # błękit świeci dużo mocniej niż czerwień – w bonusie elektrycznym ciszej
 const BONUS_REACH := 0.25  # dodatkowy zasięg w bonusie: × (1 + BONUS_REACH × boost)
 
 ## łuna przemiany automatu bonusowego (0 = zwykły automat); ustawia ReelBonus
@@ -30,6 +32,9 @@ var boost := 0.0:
 		if not is_equal_approx(v, boost):
 			boost = v
 			_dirty = true
+
+## bonus w skórce elektrycznej – barwa prądu zamiast czerwieni
+var volt := false
 
 var _t := 0.0
 var _add: Control
@@ -71,7 +76,7 @@ func _level() -> float:
 	var k := 1.0
 	for b: Array in BREATH:
 		k += float(b[1]) * sin(TAU * _t / float(b[0]))
-	return k * (1.0 + BONUS_GAIN * clampf(boost, 0.0, 1.2))
+	return k * (1.0 + (VOLT_GAIN if volt else BONUS_GAIN) * clampf(boost, 0.0, 1.2))
 
 
 ## Nierówność wzdłuż krawędzi (jak od świec) – jasność i zasięg w wierszu `y`; wolne, płynne fale.
@@ -109,15 +114,22 @@ func _band(ci: CanvasItem, reach: float, col_in: Color, col_out: Color, alpha: f
 		prev = cur
 
 
+## Barwa łuny: czerwona, a w bonusie elektrycznym – `to` (w pełni przy połowie `boost`).
+func _hue(base: Color, to: Color) -> Color:
+	return base.lerp(to, clampf(boost * 2.0, 0.0, 1.0)) if volt else base
+
+
 func _reach() -> float:
 	return float(_params()[0]) * (1.0 + BONUS_REACH * clampf(boost, 0.0, 1.2))
 
 
 func _draw() -> void:
 	var p := _params()
-	_band(self, _reach(), Pal.BLOOD, Pal.SCAB, float(p[1]) * _level())
+	_band(self, _reach(), _hue(Pal.BLOOD, Pal.VOLT_DARK), _hue(Pal.SCAB, Pal.VOLT_DARK),
+		float(p[1]) * _level())
 
 
 func _draw_add() -> void:
 	var p := _params()
-	_band(_add, _reach() * float(p[3]), Pal.ALARM, Pal.BLOOD, float(p[2]) * _level())
+	_band(_add, _reach() * float(p[3]), _hue(Pal.ALARM, Pal.VOLT), _hue(Pal.BLOOD, Pal.VOLT_DARK),
+		float(p[2]) * _level())

@@ -1,0 +1,523 @@
+{
+ "variant": "tut_point_a",
+ "source": "art/v3/three/roj_25_12/tut_point_a/",
+ "sprites": [
+  {
+   "id": "tut_point_a_hand",
+   "file": "assets/sprites/v3/roj/tut_point_a_hand.png",
+   "size": [
+    1240,
+    340
+   ],
+   "frames": 1,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "tip": [
+    64.3,
+    89.2
+   ],
+   "points": "left",
+   "badge_pivot": [
+    257,
+    142
+   ],
+   "note": "Obrot wokol `tip`. Odbicie w poziomie dozwolone (swiatlo z gory). Przy obrocie > 25 st. uzyj wersji _bare i osobnego _badge, ktory zawsze wisi pionowo. Prawy koniec rekawa ma wyjsc za krawedz."
+  },
+  {
+   "id": "tut_point_a_hand_bare",
+   "file": "assets/sprites/v3/roj/tut_point_a_hand_bare.png",
+   "size": [
+    1240,
+    340
+   ],
+   "frames": 1,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "tip": [
+    64.3,
+    89.2
+   ],
+   "badge_pivot": [
+    257,
+    142
+   ],
+   "note": "bez identyfikatora"
+  },
+  {
+   "id": "tut_point_a_tap",
+   "file": "assets/sprites/v3/roj/tut_point_a_tap.png",
+   "size": [
+    440,
+    340
+   ],
+   "frames": 8,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 12,
+   "loop": false,
+   "hit_frame": 4,
+   "tips": [
+    [
+     64.3,
+     89.2
+    ],
+    [
+     76.0,
+     81.7
+    ],
+    [
+     87.5,
+     75.3
+    ],
+    [
+     61.6,
+     87.4
+    ],
+    [
+     53.5,
+     93.9
+    ],
+    [
+     58.4,
+     88.5
+    ],
+    [
+     68.7,
+     85.3
+    ],
+    [
+     65.6,
+     88.3
+    ]
+   ],
+   "note": "Klatka zastepuje obszar x 0..440 grafiki _hand (nie nakladac na siebie: rekaw jest identyczny, dlon sie rusza). Celowac `tips[4]` w punkt przy obrysie; klatki 4-5 maja kreski stukniecia. Odstep miedzy stuknieciami w kodzie."
+  },
+  {
+   "id": "tut_point_a_tap_bare",
+   "file": "assets/sprites/v3/roj/tut_point_a_tap_bare.png",
+   "size": [
+    440,
+    340
+   ],
+   "frames": 8,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 12,
+   "loop": false,
+   "hit_frame": 4,
+   "tips": [
+    [
+     64.3,
+     89.2
+    ],
+    [
+     76.0,
+     81.7
+    ],
+    [
+     87.5,
+     75.3
+    ],
+    [
+     61.6,
+     87.4
+    ],
+    [
+     53.5,
+     93.9
+    ],
+    [
+     58.4,
+     88.5
+    ],
+    [
+     68.7,
+     85.3
+    ],
+    [
+     65.6,
+     88.3
+    ]
+   ],
+   "badge_offset": [
+    [
+     0,
+     0
+    ],
+    [
+     8,
+     -2
+    ],
+    [
+     14,
+     -4
+    ],
+    [
+     -4,
+     0
+    ],
+    [
+     -10,
+     1
+    ],
+    [
+     -6,
+     0
+    ],
+    [
+     3,
+     -1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "badge_angle_deg": [
+    0,
+    -5,
+    -11,
+    4,
+    15,
+    12,
+    -7,
+    -4
+   ],
+   "note": "badge_angle: dodatni = przeciwnie do zegara"
+  },
+  {
+   "id": "tut_point_a_badge",
+   "file": "assets/sprites/v3/roj/tut_point_a_badge.png",
+   "size": [
+    90,
+    150
+   ],
+   "frames": 1,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "pivot": [
+    45,
+    8
+   ],
+   "note": "zaczep identyfikatora -> badge_pivot (+ badge_offset klatki)"
+  },
+  {
+   "id": "tut_point_a_ring_s",
+   "file": "assets/sprites/v3/roj/tut_point_a_ring_s.png",
+   "size": [
+    160,
+    160
+   ],
+   "frames": 10,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 20,
+   "loop": false,
+   "hold_frame": 9,
+   "clear_rect": [
+    34,
+    34,
+    92,
+    92
+   ],
+   "nib": [
+    [
+     121.5,
+     43.0
+    ],
+    [
+     127.4,
+     110.1
+    ],
+    [
+     70.7,
+     139.7
+    ],
+    [
+     24.7,
+     108.4
+    ],
+    [
+     18.0,
+     59.4
+    ],
+    [
+     46.7,
+     27.2
+    ],
+    [
+     77.7,
+     15.2
+    ],
+    [
+     101.2,
+     14.2
+    ],
+    [
+     111.0,
+     14.5
+    ],
+    [
+     111.0,
+     14.5
+    ]
+   ],
+   "note": "clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD."
+  },
+  {
+   "id": "tut_point_a_ring",
+   "file": "assets/sprites/v3/roj/tut_point_a_ring.png",
+   "size": [
+    260,
+    220
+   ],
+   "frames": 10,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 20,
+   "loop": false,
+   "hold_frame": 9,
+   "clear_rect": [
+    38,
+    36,
+    184,
+    148
+   ],
+   "nib": [
+    [
+     200.2,
+     44.9
+    ],
+    [
+     224.0,
+     151.9
+    ],
+    [
+     128.0,
+     198.1
+    ],
+    [
+     37.7,
+     167.2
+    ],
+    [
+     22.8,
+     84.7
+    ],
+    [
+     67.3,
+     29.9
+    ],
+    [
+     122.1,
+     17.3
+    ],
+    [
+     161.5,
+     13.7
+    ],
+    [
+     179.4,
+     13.2
+    ],
+    [
+     179.4,
+     13.2
+    ]
+   ],
+   "note": "clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD."
+  },
+  {
+   "id": "tut_point_a_ring_t",
+   "file": "assets/sprites/v3/roj/tut_point_a_ring_t.png",
+   "size": [
+    160,
+    280
+   ],
+   "frames": 10,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 20,
+   "loop": false,
+   "hold_frame": 9,
+   "clear_rect": [
+    34,
+    42,
+    92,
+    196
+   ],
+   "nib": [
+    [
+     125.3,
+     78.1
+    ],
+    [
+     135.5,
+     188.7
+    ],
+    [
+     72.9,
+     256.7
+    ],
+    [
+     23.8,
+     188.7
+    ],
+    [
+     19.6,
+     110.1
+    ],
+    [
+     36.4,
+     47.3
+    ],
+    [
+     76.6,
+     17.5
+    ],
+    [
+     111.9,
+     25.0
+    ],
+    [
+     126.2,
+     31.8
+    ],
+    [
+     126.2,
+     31.8
+    ]
+   ],
+   "note": "clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD."
+  },
+  {
+   "id": "tut_point_a_ring_w",
+   "file": "assets/sprites/v3/roj/tut_point_a_ring_w.png",
+   "size": [
+    520,
+    180
+   ],
+   "frames": 10,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 20,
+   "loop": false,
+   "hold_frame": 9,
+   "clear_rect": [
+    44,
+    38,
+    432,
+    104
+   ],
+   "nib": [
+    [
+     378.9,
+     34.6
+    ],
+    [
+     446.0,
+     131.8
+    ],
+    [
+     264.1,
+     157.9
+    ],
+    [
+     100.8,
+     149.3
+    ],
+    [
+     38.2,
+     61.1
+    ],
+    [
+     148.8,
+     26.9
+    ],
+    [
+     242.3,
+     15.7
+    ],
+    [
+     308.5,
+     11.6
+    ],
+    [
+     336.2,
+     10.5
+    ],
+    [
+     336.2,
+     10.5
+    ]
+   ],
+   "note": "clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD."
+  },
+  {
+   "id": "tut_point_a_arrow",
+   "file": "assets/sprites/v3/roj/tut_point_a_arrow.png",
+   "size": [
+    220,
+    150
+   ],
+   "frames": 1,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "tip": [
+    26,
+    27
+   ],
+   "note": "zapas; wskazuje w lewo-gore, obracac wokol tip"
+  },
+  {
+   "id": "tut_point_a_check",
+   "file": "assets/sprites/v3/roj/tut_point_a_check.png",
+   "size": [
+    72,
+    64
+   ],
+   "frames": 7,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "fps": 20,
+   "loop": false,
+   "note": "na papier; klatka 0 = pusta kratka, 6 = odhaczone"
+  },
+  {
+   "id": "tut_point_a_note",
+   "file": "assets/sprites/v3/roj/tut_point_a_note.png",
+   "size": [
+    428,
+    228
+   ],
+   "frames": 1,
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "nine_patch": {
+    "left": 56,
+    "top": 44,
+    "right": 48,
+    "bottom": 44
+   },
+   "content_margins": {
+    "left": 40,
+    "top": 22,
+    "right": 28,
+    "bottom": 28
+   },
+   "note": "pinezka w rogu 9-patch; naglowek od x 62; twardy cien w grafice (prawo/dol 8 px); min. 200x130"
+  }
+ ]
+}

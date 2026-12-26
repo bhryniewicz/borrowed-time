@@ -5,5 +5,5 @@
     "rays": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_rays.png", "frame_w": 480, "frames": 8, "fps": 14, "anchor": [240, 128], "hit_frame": 1, "still": 2, "scale": 3, "layer": "under", "loop": false, "filter": "nearest"},
     "hit": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_hit.png", "frame_w": 64, "frames": 9, "fps": 12, "anchor": [32, 60], "hit_frame": 1, "still": 6, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"}
   },
-  "params": {"dark_from_s": 0.0, "dark_extra_s": 0.0, "dark_alpha": 0.6, "flash_s": 0.2, "flash_alpha": 0.4, "hit_delay_s": 0.07, "hit_down": 8, "stun_side": 14, "eyes_side": 0.1, "eyes_down": 0.17, "boss_eyes_side": 0.22, "boss_eyes_down": 0.22, "cover_in_s": 0.2, "fade_s": 0.8, "blink_s": 0.1, "beam_s": 0.4, "beam_w": 26, "beam_alpha": 0.6, "boss_scale": 2}
+  "params": {"dark_from_s": 0.0, "dark_extra_s": 0.0, "dark_alpha": 0.6, "flash_s": 0.2, "flash_alpha": 0.4, "hit_delay_s": 0.07, "hit_down": 8, "stun_side": 14, "eyes_side": 0.08, "eyes_down": 0.17, "boss_eyes_side": 0.22, "boss_eyes_down": 0.22, "cover_in_s": 0.2, "fade_s": 0.8, "blink_s": 0.1, "beam_s": 0.4, "beam_w": 26, "beam_alpha": 0.6, "boss_scale": 2}
 }

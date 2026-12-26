@@ -1,0 +1,179 @@
+# Plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): zamiast windy przy zejściu i na starcie życia.
+extends GutTest
+
+const FLOW := preload("res://tests/fixtures/phase_flow.gd")
+const CELLAR := preload("res://scenes/cellar/cellar.tscn")
+const HUB := preload("res://scripts/ui/transitions/_hub.gd")
+const HOLD := {"phase.transitions.floor.pauses_sand": true}
+const STEP := 0.05
+
+var _hud: PhaseHud
+var _hub: HUB
+
+
+func before_each() -> void:
+	Settings.persist = false
+	Settings.reduce_motion = false
+	TranslationServer.set_locale("pl")
+	var cellar := CELLAR.instantiate()
+	add_child_autofree(cellar)
+	_hud = cellar.find_child("PhaseHud", true, false) as PhaseHud
+	_hub = cellar.find_child("Transitions", true, false) as HUB
+
+
+func after_each() -> void:
+	FLOW.stop()
+	Settings.reduce_motion = false
+	TranslationServer.set_locale("en")
+
+
+func _seconds() -> float:
+	return float(DB.balance.get_value("phase.transitions.floor_title_seconds"))
+
+
+func _descend(over: Dictionary = {}) -> void:
+	FLOW.start(HOLD.merged(over))
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	assert_true(FLOW.act(PhaseSystem.ACTION_DESCEND))
+
+
+func _start_life() -> void:
+	_hub.start_cards = true
+	FLOW.start({})
+
+
+func _click() -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	_hub.title._gui_input(e)
+
+
+func _paused() -> bool:
+	return Hourglass.is_paused_by(Hourglass.PAUSE_TRANSITION)
+
+
+func _run(s: float) -> void:
+	for i in ceili(s / STEP):
+		_hub.title._process(STEP)
+
+
+func test_descend_shows_the_title_at_once() -> void:
+	_descend()
+	var t := _hub.title
+	assert_true(t.active() and t.visible)
+	assert_false(_hub.lift.active())
+	assert_eq(t.modulate.a, 1.0, "zasłania od pierwszej klatki")
+	assert_eq(t._title.text, "Otchłań")
+	assert_eq(t._number.text, "Piętro 2")
+	assert_eq(t._art, HUB.CARD.ARTS[1])
+	assert_false(_hud.sign_view.busy())
+	assert_true(_paused())
+
+
+func test_ends_with_the_logic() -> void:
+	_descend()
+	var sand := Run.sand_ticks
+	GameAPI.advance(DB.balance.s_to_ticks(_seconds()))
+	assert_false(_paused())
+	assert_eq(Run.sand_ticks, sand, "piasek stał całą planszę")
+	_run(0.2)
+	assert_false(_hub.title.active())
+	assert_false(_hub.title.visible)
+	assert_eq(_hub.title.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+func test_click_skips() -> void:
+	_descend()
+	_run(0.3)
+	_click()
+	assert_false(_paused())
+	_run(0.2)
+	assert_false(_hub.title.active())
+
+
+func test_lift_switch() -> void:
+	_descend({"phase.transitions.floor_style": "lift"})
+	assert_true(_hub.lift.active())
+	assert_false(_hub.title.active())
+	assert_eq(_hub.lift._s, float(DB.balance.get_value("phase.transitions.floor.seconds")))
+
+
+func test_life_start_holds_the_sand() -> void:
+	_start_life()
+	var t := _hub.title
+	assert_true(t.active())
+	assert_eq(t._number.text, "Piętro 1")
+	assert_true(_paused())
+	var sand := Run.sand_ticks
+	GameAPI.advance(20)
+	assert_eq(Run.sand_ticks, sand)
+	_run(_seconds() * 0.5)
+	assert_true(t.active())
+	_run(_seconds() * 0.5 + STEP)
+	assert_false(t.active())
+	assert_false(Hourglass.is_paused())
+	GameAPI.advance(20)
+	assert_lt(Run.sand_ticks, sand)
+
+
+func test_life_start_click_and_menu() -> void:
+	_start_life()
+	assert_true(FLOW.act(&"open_menu"))
+	_run(_seconds() * 2.0)
+	assert_true(_hub.title.active(), "menu pauzy zatrzymuje planszę")
+	assert_true(FLOW.act(&"resume"))
+	_click()
+	assert_false(Hourglass.is_paused())
+	_run(0.2)
+	assert_false(_hub.title.active())
+
+
+func test_wave_or_new_life_drops_the_start_title() -> void:
+	_start_life()
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
+	assert_false(_hub.title.active())
+	assert_false(Hourglass.is_paused())
+	FLOW.stop()
+	_start_life()
+	FLOW.stop()
+	assert_false(_hub.title.active())
+	assert_false(Hourglass.is_paused())
+
+
+func test_save_under_the_start_title() -> void:
+	_start_life()
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_false(_hub.title.active())
+	assert_false(_paused(), "wczytany bieg nie może zostać z pauzą planszy")
+
+
+func test_no_title_without_a_screen() -> void:
+	FLOW.start({})
+	assert_false(_hub.title.active(), "headless: start jak dotąd")
+	assert_false(Hourglass.is_paused())
+
+
+func test_reduced_motion_stands_still() -> void:
+	Settings.reduce_motion = true
+	_descend()
+	var t := _hub.title
+	for i in 5:
+		assert_eq([t._title.scale, t._title.modulate.a, t.modulate.a], [Vector2.ONE, 1.0, 1.0])
+		_run(0.2)
+	_click()
+	assert_false(t.active())
+
+
+func test_every_circle_fits() -> void:
+	FLOW.start({})
+	for lang: String in ["pl", "en"]:
+		TranslationServer.set_locale(lang)
+		for n in range(1, 10):
+			_hub.title.play({"to_depth": n, "name": "UI_CIRCLE_TITLE_%d" % n, "seconds": 1.0})
+			var l: Label = _hub.title._title
+			var w := l.get_theme_font(&"font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+				l.get_theme_font_size(&"font_size")).x
+			assert_lte(w, HUB.CARD.TITLE.size.x, l.text)
+	_hub.title.drop()

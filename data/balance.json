@@ -312,6 +312,11 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "studio_intro": {
+      "_note": "Plansza studia przy starcie gry (26.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu, seconds – cały przebieg; nazwa studia: UI_STUDIO_NAME w locale/strings.csv",
+      "enabled": true,
+      "seconds": 3.0
+    },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
     "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z numerem i nazwą piętra zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś” · ROBOCZE",
@@ -373,6 +378,11 @@
   },
   "side_deals": {
     "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE, niesymulowane. both_chance: szansa, że przychodzą obie firmy naraz; shown_single: ile druków kładzie jedna firma, shown_both_each: ile każda z dwóch. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
+    "doors": {
+      "_note": "Drzwi na przystanku eventowym (26.12.2026) · ROBOCZE. enabled: najpierw wybór firmy (choose_event_door), potem jej druki; false = dawne losowanie firm (both_chance). single_chance: szansa, że otwarte są tylko jedne drzwi",
+      "enabled": true,
+      "single_chance": 0.25
+    },
     "both_chance": 0.25,
     "shown_single": 3,
     "shown_both_each": 1,
@@ -407,6 +417,32 @@
     "decision_pauses": true,
   "route": {
    "_note": "Trasa piętra (FloorRoute; autor 25.12.2026: Sklep jako przystanek na trasie) · ROBOCZE. shop_every_floors: co które piętro ma Sklep (1 = każde, 0 = nigdzie). shop_before: przed czym stoi – last (ostatnia horda piętra), every_horde (każda horda) albo numer fali od 2; kilka pozycji = kilka przystanków. shop_only_on_route: true = zakupy i reset Sklepu tylko na przystanku, false = także tam, gdzie dotąd",
+   "random": true,
+   "gen": {
+    "_note": "Losowa trasa (FloorGen, autor 26.12.2026) · ROBOCZE, walka niezmierzona. random: false = stały układ z data/floors.json i reguł shop_before / event.before. Tablice są per piętro (głębiej = ostatni wiersz). battles: ile małych sal [min, max]; budget_roll: mnożnik sumy stworów piętra; mini_pos_min: mini-boss za tą częścią trasy, mini_gap_end: ile sal najmniej między nim a finałem. shop.count i event.count: wagi dla 0, 1, 2 przystanków; first_wave: najwcześniej przed tą falą; gap: odstęp w falach. templates: weight, count_mult, spawn_batch i spawn_every_s zamiast phase.spawn_*, elite_share: jaka część sali to elite_weight",
+    "battles": [[4, 6], [5, 6], [5, 7]],
+    "budget_roll": [0.95, 1.1],
+    "min_count": 4,
+    "mini_pos_min": 0.5,
+    "mini_gap_end": 1,
+    "shop": {
+     "count": [[0, 1, 0], [0, 0.8, 0.2], [0, 0.7, 0.3]],
+     "first_wave": 3,
+     "gap": 3,
+     "weights": {"last": 4, "mini": 2, "other": 1}
+    },
+    "event": {
+     "count": [[0.2, 0.6, 0.2], [0.15, 0.55, 0.3], [0.1, 0.5, 0.4]],
+     "first_wave": 2,
+     "gap": 2
+    },
+    "templates": {
+     "standard": {"weight": 5, "count_mult": 1.0},
+     "swarm": {"weight": 2, "count_mult": 0.8, "spawn_batch": 3, "spawn_every_s": 3},
+     "trickle": {"weight": 2, "count_mult": 1.3, "spawn_batch": 1, "spawn_every_s": 3},
+     "elite": {"weight": 1.5, "count_mult": 0.8, "elite_share": 0.4, "elite_weight": "hardened"}
+    }
+   },
    "shop_every_floors": 1,
    "shop_before": ["last"],
    "shop_only_on_route": false,
@@ -417,8 +453,14 @@
     "before": [3]
    }
   },
+  "boss_card": {
+   "_note": "Karta bossa (BossCard, autor 26.12.2026: najpierw malowana grafika, potem wejście do sali i przygotowanie) · ROBOCZE. enabled: przełącznik; bosses: który boss kończący piętro ma kartę (mini = piętra przed ostatnim, main = ostatnie); seconds: po tylu sekundach znika sama, zegar stoi",
+   "enabled": true,
+   "bosses": ["mini", "main"],
+   "seconds": 6
+  },
   "transitions": {
-   "_note": "Przejścia (FloorMoves) · ROBOCZE. room: następna sala tego samego piętra (sala = wpis planu), floor: zjazd na niższe piętro. seconds: długość animacji, pauses_sand: czy zegar stoi przez ten czas. room_dirs: drzwi do kolejnych sal, po kolei (left | right | up | down)",
+   "_note": "Przejścia (FloorMoves) · ROBOCZE. room: następna sala tego samego piętra (sala = wpis planu), floor: niższe piętro. floor_style: title = plansza tytułowa przez floor_title_seconds, lift = zjazd windą przez floor.seconds. start_title: ta sama plansza na starcie życia, po pieczątce (tylko UI). seconds: długość animacji, pauses_sand: czy zegar stoi przez ten czas. room_dirs: drzwi do kolejnych sal, po kolei (left | right | up | down)",
    "room": {
     "seconds": 0.5,
     "pauses_sand": false
@@ -427,6 +469,9 @@
     "seconds": 2.5,
     "pauses_sand": true
    },
+   "floor_style": "title",
+   "floor_title_seconds": 1.8,
+   "start_title": true,
    "room_dirs": [
     "right",
     "up",
@@ -653,6 +698,12 @@
       [1, 4, 7],
       [2, 5, 8]
     ],
+    "_note_bonus_skin": "Wygląd automatu w bonusie (autor 26.12.2026): volt = elektryczny (wpisy bonus_volt_*), old = dawny krwawy (side_panel_bonus_*, reel_morph_*). Tylko widok. bonus_volt: czas przemiany w bonus i powrotu (s; piasek leci) · ROBOCZE",
+    "bonus_skin": "volt",
+    "bonus_volt": {
+      "morph_in_s": 1.2,
+      "morph_out_s": 1.0
+    },
     "bonus": {
       "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
       "triggers": {

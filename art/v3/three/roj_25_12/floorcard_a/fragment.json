@@ -1,0 +1,15 @@
+{
+ "note": "Plansza tytulowa pietra (wariant A). Wspolrzedne w px planszy 1920x1080, rect = [x, y, w, h]. Napisy wpisuje gra (tr()), wysrodkowane w rect. Kreska i pieczec firmy sa namalowane w tle.",
+ "assets": [
+  {"id": "floorcard_a", "file": "assets/sprites/v3/roj/floorcard_a.png", "size": [1920, 1080], "display_scale": 1, "filter": "linear", "frames": 1, "mood": "zielony (domyslny)"},
+  {"id": "floorcard_a_czerwony", "file": "assets/sprites/v3/roj/floorcard_a_czerwony.png", "size": [1920, 1080], "display_scale": 1, "filter": "linear", "frames": 1, "mood": "czerwony"},
+  {"id": "floorcard_a_fioletowy", "file": "assets/sprites/v3/roj/floorcard_a_fioletowy.png", "size": [1920, 1080], "display_scale": 1, "filter": "linear", "frames": 1, "mood": "fioletowy"}
+ ],
+ "text": {
+  "title": {"rect": [360, 206, 1200, 172], "size": 168, "font": "GrenzeGotisch-Variable.ttf wght 800", "color": "bone", "outline": "void-deep", "case": "ScreenBanner.title_case()", "fit": "zmniejszac, az zmiesci sie w szerokosci"},
+  "number": {"rect": [560, 392, 800, 70], "size": 64, "case": "ScreenBanner.title_case()", "font": "GrenzeGotisch-Variable.ttf wght 800", "color": "flesh", "outline": "void-deep"},
+  "subtitle": {"rect": [560, 170, 800, 40], "size": 24, "font": "BTSilkscreenPL.ttf", "color": "flesh-dark", "optional": true}
+ },
+ "painted": {"line": [530, 516, 860, 16], "seal": [916, 480, 88, 88], "light_center": [960, 830]},
+ "wide": {"fill": "void-deep", "rule": "skala = wysokosc/1080, obraz wysrodkowany; lewy i prawy brzeg sa dokladnie w kolorze void-deep, wiec poza kadrem wystarczy plaskie tlo (Pal.VOID_DEEP)"}
+}

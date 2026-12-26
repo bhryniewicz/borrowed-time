@@ -142,25 +142,35 @@ func _vial(ctx: RefCounted, id: int) -> void:
 	ctx.follow_trap(v, id, {"at": "feet", "buff": HASTE})
 
 
-## Klatka `i` taśmy `name` kotwicą w punkcie (0, 0) węzła.
-static func _frame(ci: Control, ctx: RefCounted, name: String, i: int) -> void:
-	var c: Dictionary = ctx.cfg["tapes"][name]
-	var size := Vector2(float(c["frame_w"]), float(c["frame_h"]))
-	var a: Array = c["anchor"]
-	ci.draw_texture_rect_region(load(str(c["texture"])), Rect2(-Vector2(float(a[0]), float(a[1])), size),
-		Rect2(Vector2(i * size.x, 0), size))
+## Węzeł rysujący pojedyncze klatki taśm z json.
+class Part:
+	extends Control
+
+	var ctx: RefCounted
+	var _tex := {}  # rysunek nie trzyma tekstury – bez tego byłaby biała
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func texture(tape: String) -> Texture2D:
+		return _tex.get_or_add(tape, load(str(tape_cfg(tape)["texture"])))
+
+	func tape_cfg(tape: String) -> Dictionary:
+		return ctx.cfg["tapes"][tape]
+
+	## Klatka `i` taśmy z lewym górnym rogiem w `at`.
+	func frame(tape: String, i: int, at: Vector2) -> void:
+		var c := tape_cfg(tape)
+		var px := Vector2(float(c["frame_w"]), float(c["frame_h"]))
+		draw_texture_rect_region(texture(tape), Rect2(at, px), Rect2(Vector2(i * px.x, 0), px))
 
 
 ## Słupek cieczy w kolbie destylatora.
 class Flask:
-	extends Control
+	extends Part
 
-	var ctx: RefCounted
 	var _level := 0
 	var _drain_t := INF
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func drain() -> void:
 		if not ctx.still:
@@ -178,42 +188,39 @@ class Flask:
 			rotation = v.art_node().rotation
 
 	func _last() -> int:
-		return int(ctx.cfg["tapes"]["level"]["frames"]) - 1
+		return int(tape_cfg("level")["frames"]) - 1
 
 	func _process(delta: float) -> void:
 		_drain_t += delta
 		queue_redraw()
 
 	func _draw() -> void:
-		var left := _last() - int(_drain_t * float(ctx.cfg["tapes"]["level"]["fps"])) if _drain_t < 1.0 else 0
-		_frame(self, ctx, "level", maxi(_level, left))
+		var left := _last() - int(_drain_t * float(tape_cfg("level")["fps"])) if _drain_t < 1.0 else 0
+		var a: Array = tape_cfg("level")["anchor"]
+		frame("level", maxi(_level, left), -Vector2(float(a[0]), float(a[1])))
 
 
 ## Łuk cieczy z taśmy `pour` dopasowany do miejsca sąsiada kolumnami po 2 px (bez obracania pikseli); w tej samej
 ## kolumnie posadzki łuk idzie pionowo i wygina się w bok.
 class Stream:
-	extends Control
+	extends Part
 
 	const PX := 2.0
 
-	var ctx: RefCounted
 	var from := Vector2.ZERO
 	var to := Vector2.ZERO
 	var _t := 0.0
 
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
 	func _process(delta: float) -> void:
 		_t += delta
-		var c: Dictionary = ctx.cfg["tapes"]["pour"]
+		var c := tape_cfg("pour")
 		var life: float = 0.5 if ctx.still else ctx.param("pour_delay_s") + float(c["frames"]) / float(c["fps"])
 		if _t >= life:
 			queue_free()
 		queue_redraw()
 
 	func _draw() -> void:
-		var c: Dictionary = ctx.cfg["tapes"]["pour"]
+		var c := tape_cfg("pour")
 		var late := _t - float(ctx.param("pour_delay_s"))
 		if late < 0.0 and not ctx.still:
 			return
@@ -224,7 +231,7 @@ class Stream:
 		var flat := absf(d.x) >= size.x * 0.5
 		var x_axis := Vector2(signf(d.x), 0) if flat else Vector2(0, signf(d.y))
 		draw_set_transform_matrix(Transform2D(x_axis, Vector2.DOWN if flat else Vector2.LEFT, from))
-		var tex := load(str(c["texture"])) as Texture2D
+		var tex := texture("pour")
 		var n := maxi(1, int((absf(d.x) if flat else absf(d.y)) / PX))
 		var rise := d.y if flat else -d.x
 		for i in n:
@@ -235,15 +242,11 @@ class Stream:
 
 ## Kopia zepsutej pułapki: ta sama szarość i przechył co MachineHealthView.
 class Wreck:
-	extends Control
+	extends Part
 
-	var ctx: RefCounted
 	var art: TextureRect
 	var _copy := TextureRect.new()
 	var _t := 0.0
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _ready() -> void:
 		var mat := ShaderMaterial.new()
@@ -280,21 +283,17 @@ class Wreck:
 
 ## Fiolka destylatu przypięta do przyspieszonej pułapki: słupek = ile zostało, dwie strzałki = szybciej.
 class Vial:
-	extends Control
+	extends Part
 
 	const GLASS := Vector2(24, 52)
 	const CAP := Vector2(28, 6)
 	const PX := 2.0
 	const ARROW := 5  # połowa wysokości strzałki w klockach
 
-	var ctx: RefCounted
 	var machine := -1
 	var _t := 0.0
 	var _left := 0.0
 	var _total := 0.01
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _process(delta: float) -> void:
 		_t += delta
@@ -308,14 +307,14 @@ class Vial:
 
 	func _draw() -> void:
 		var at := Vector2(ctx.param("vial_x"), ctx.param("vial_y"))  # lewy górny róg szkła
-		var c: Dictionary = ctx.cfg["tapes"]["level"]
+		var c := tape_cfg("level")
 		var glass := Rect2(at, GLASS)
 		# rurka do pułapki
 		draw_rect(Rect2(at + Vector2(-14, 36), Vector2(16, 8)), Pal.VOID)
 		draw_rect(Rect2(at + Vector2(-14, 38), Vector2(16, 4)), Pal.STEEL_DARK)
 		draw_rect(glass.grow(PX), Pal.VOID)
 		var i := clampi(ceili((int(c["frames"]) - 1) * _left / _total), 0, int(c["frames"]) - 1)
-		draw_texture_rect_region(load(str(c["texture"])), glass, Rect2(Vector2(i * GLASS.x, 0), GLASS))
+		frame("level", i, at)
 		for y: float in [at.y - CAP.y, at.y + GLASS.y]:
 			var r := Rect2(Vector2(at.x + (GLASS.x - CAP.x) * 0.5, y), CAP)
 			draw_rect(r.grow(PX), Pal.VOID)

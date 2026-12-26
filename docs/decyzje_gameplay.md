@@ -362,3 +362,12 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Kupowanie maszyn zostaje dokładnie tak, jak jest teraz.**
 - **Pomysł:** zakładka pracowników.
 - **Ikony poziomów ukończenia na wyborze klasy:** dokładne, z three.js; podstawowa (przejście) czarna, „kompletne sprzątanie" ładniejsza, z elementami koloru.
+- **Przejście między piętrami (zmiana, 26.12):** zamiast ekranu zjazdu windą – prosty **ekran tytułowy lochu** (tytuł piętra i tyle). Ten sam ekran także na początku gry: **animacja pieczątki → tytuł piętra → start**. Winda zostaje w kodzie za przełącznikiem.
+- **Prowadząca samouczek:** dotychczasowy portret (gładki render 3D) odrzucony – ma być **postać w kapturze, malowana, w stylu gry**.
+- **Ikony ukończenia klasy:** wersja „bardzo dokładna" odrzucona – poziom 1 jak tusz, poziom 2 ten sam rysunek pomalowany, prosto.
+- Na razie nic więcej nowego – tylko dokończyć przerwane zadania.
+- **Intro studia (26.12):** plansza studia przed menu, malowana w stylu gry; nazwa w jednym kluczu `UI_STUDIO_NAME` (podyktowana głosowo jako „Cambodgan Studios” – pisownia do potwierdzenia).
+- **Losowa ścieżka piętra:** piętro nie ma wyglądać zawsze tak samo – różne rozłożenie fal, eventów, sklepu (generator z ziarna, przełącznik `phase.route.random`). Bez rozgałęzień mapy.
+- **Wybór pokoju eventowego:** na przystanku eventu gracz wybiera drzwi niebiańskie albo piekielne (albo omija).
+- **Automat w bonusie:** dotychczasowy wygląd odstaje (stary, krwawy) – wersja elektryczna (volt + stal) z animacją przemiany; stary wygląd za przełącznikiem.
+- **Porządek:** nieużywane rzeczy usuwać na bieżąco (26.12 skasowano 309 starych plików graficznych, 18 MB).

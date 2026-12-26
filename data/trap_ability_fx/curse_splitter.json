@@ -1,0 +1,79 @@
+{
+  "_note": "Efekt umiejętności PIECZĘĆ ZWIERCIADLANA (Rozdzielacz klatw) · ROBOCZE. mirror_dy = środek lustra pod górą prostokąta pułapki (px); ray_gap_s = najczęstsza iskra od ciosu; ray_land_s = kiedy smuga dolatuje do bijącego; send_s = lot pieczęci do sąsiada (kończy się na hit_frame taśmy cast).",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_cast.png",
+      "frame_w": 160,
+      "frame_h": 144,
+      "frames": 9,
+      "fps": 14,
+      "anchor": [
+        80,
+        72
+      ],
+      "hit_frame": 4,
+      "still": 8,
+      "scale": 1,
+      "layer": "mid",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "mirror": {
+      "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_mirror.png",
+      "frame_w": 96,
+      "frame_h": 120,
+      "frames": 12,
+      "fps": 10,
+      "anchor": [
+        48,
+        60
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "mid",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "ray": {
+      "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_ray.png",
+      "frame_w": 96,
+      "frame_h": 32,
+      "frames": 6,
+      "fps": 18,
+      "anchor": [
+        0,
+        16
+      ],
+      "hit_frame": 2,
+      "still": 2,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "shatter": {
+      "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_shatter.png",
+      "frame_w": 160,
+      "frame_h": 184,
+      "frames": 11,
+      "fps": 14,
+      "anchor": [
+        80,
+        68
+      ],
+      "hit_frame": 1,
+      "still": 2,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "mirror_dy": 58,
+    "ray_gap_s": 0.35,
+    "send_s": 0.3,
+    "ray_land_s": 0.17
+  }
+}

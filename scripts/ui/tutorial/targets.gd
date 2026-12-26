@@ -1,12 +1,14 @@
-# Gdzie na ekranie leży to, co wskazuje samouczek: nazwy z data/tutorial/steps.json (`highlight`) → prostokąty prawdziwych
-# węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
+# Gdzie na ekranie leży to, co wskazuje samouczek: nazwy z data/tutorial/steps.json (`highlight`) → prostokąty
+# prawdziwych węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
 extends RefCounted
 
-## Ekrany wyboru i raport: bez przyciemnienia i ramki, okno rozmowy tylko je omija.
+## Ekrany wyboru i raport: bez przygaszenia i ręki, okno rozmowy tylko je omija.
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
-const PAD := 6.0
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
-const EDGE := 4.0  # ramka nie wychodzi za ekran
+const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
+const MAX_EACH := 2  # tyle obrysów, gdy krok ma jedną nazwę; przy kilku – po jednym
+const DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
+const ROUTE_DONE := ":done"
 const CLICKABLE_MAX := 0.3  # większe od takiej części ekranu to tło, nie przycisk
 
 var panel: SidePanelJ4
@@ -29,12 +31,29 @@ func hud() -> PhaseHud:
 	return cellar.get(&"_phase_hud") as PhaseHud if cellar != null else null
 
 
+## Plansza piętra (albo winda) zasłania cały ekran – okno rozmowy nie ma na czym stać.
+func covered() -> bool:
+	var h := hud()
+	return h != null and h.sign_view != null and h.sign_view.replaced.call()
+
+
+## Pokaz bonusu trwa, ale maszyna bonusowa stoi i czeka na wajchę – wtedy HR już mówi.
+func bonus_playing() -> bool:
+	if not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+		return false
+	for n in panel.get_children() if panel != null else []:
+		var b := n as ReelBonus
+		if b != null:
+			return b.state != ReelBonus.St.WAIT
+	return true
+
+
 ## Bębny, zaklęcie, roleta, sztandar, zapłata albo przejście jeszcze trwa – HR czeka z następną kwestią.
 func game_busy() -> bool:
 	var skin := panel.get_node_or_null(^"BattleSkin") as BattleSkin
 	var h := hud()
-	return panel.reels() != null and panel.reels().busy() \
-		or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM) \
+	return covered() or panel.reels() != null and panel.reels().busy() \
+		or bonus_playing() \
 		or skin != null and (skin.morphing() or skin.gathering()) \
 		or h != null and (h.hold.active() or h.late or h.sign_view != null and h.sign_view.busy()
 			or h.pay != null and h.pay.pending()) \
@@ -43,8 +62,15 @@ func game_busy() -> bool:
 			and TransitionLayer.instance.active()
 
 
-func rects(names: Array) -> Array[Rect2]:
-	var out: Array[Rect2] = []
+## Druki wyboru już leżą na ekranie – kwestia nie czeka na dogranie obrazu pod spodem.
+func form_open() -> bool:
+	return clickable(cellar, null, true, true).size() > 0
+
+
+## Cele do pokazania: [{name, rect}] w kolejności z danych. Otwarte druki pozwoleń zastępują zakładkę; gdy zakładka
+## zasłania pole, zamiast trasy ręka pokazuje jej przycisk (klik zamyka).
+func spots(names: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	var view := panel.get_viewport_rect()
 	var permits: Array[Rect2] = []
 	if names.has("permits"):
@@ -53,42 +79,64 @@ func rects(names: Array) -> Array[Rect2]:
 		if n in SCREENS or n == "tab_machines" and not permits.is_empty():
 			continue
 		var found := permits if n == "permits" else _of(n)
-		for r: Rect2 in found:
+		if n in FIELD and PanelTabs.is_open():
+			found = _tab(panel.tabs().open_tab) if n == "plaque" and panel.tabs() != null else _one(Rect2())
+		for r: Rect2 in found.slice(0, MAX_EACH if names.size() == 1 else 1):
 			if r.has_area():
-				out.append(r.grow(PAD).intersection(view.grow(-EDGE)))
+				out.append({"name": n, "rect": r.intersection(view)})
 	return out
 
 
+func rects(names: Array) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for s in spots(names):
+		out.append(s["rect"])
+	return out
+
+
+## Nazwa z danych → gdzie to teraz jest.
+func _map() -> Dictionary:
+	return {
+		"clock": _clock, "reels": _reels, "currencies": _currencies, "chambers": _chambers, "stakes": _stakes,
+		"plaque": _plaque, "route": _route, "floor": _floor, "wall": _wall, "shop_exit": _shop_exit,
+		"lever": func() -> Array[Rect2]: return _node(panel.lever()),
+		"tab_machines": _tab.bind(&"machines"), "tab_alembic": _tab.bind(&"alembic"),
+	}
+
+
 func _of(n: String) -> Array[Rect2]:
-	var none: Array[Rect2] = []
-	match n:
-		"clock":
-			var niche := panel.get_node_or_null(^"HourglassNiche") as HourglassNiche
-			return _one(_at(niche, niche.timer_rect)) if niche != null else none
-		"lever":
-			return _node(panel.lever())
-		"reels":
-			var g := panel.reels()
-			return _one(_at(g, g.grid_rect())) if g != null else none
-		"currencies":
-			var res := _node(panel.get_node_or_null(^"Resources") as Control)
-			return _one(res[0].grow_side(SIDE_TOP, ICONS_UP)) if not res.is_empty() else none
-		"tab_machines", "tab_shop", "tab_alembic":
-			return _tab(StringName(n.trim_prefix("tab_")))
-		"chambers":
-			return _chambers()
-		"stakes":
-			for s: Node in panel.find_children("Stakes", "", true, false):
-				return _node(s as Control)
-		"plaque":
-			return _node(hud().plaque) if hud() != null else none
-		"route":
-			return _route()
-		"floor":
-			return _floor()
-		"wall":
-			return _wall()
-	return none
+	var find: Callable = _map().get(n, Callable())
+	return find.call() if find.is_valid() else _one(Rect2())
+
+
+func _clock() -> Array[Rect2]:
+	var niche := panel.get_node_or_null(^"HourglassNiche") as HourglassNiche
+	return _one(_at(niche, niche.timer_rect) if niche != null else Rect2())
+
+
+func _reels() -> Array[Rect2]:
+	var g := panel.reels()
+	return _one(_at(g, g.grid_rect()) if g != null else Rect2())
+
+
+func _currencies() -> Array[Rect2]:
+	var res := _node(panel.get_node_or_null(^"Resources") as Control)
+	return _one(res[0].grow_side(SIDE_TOP, ICONS_UP) if not res.is_empty() else Rect2())
+
+
+func _stakes() -> Array[Rect2]:
+	var all := panel.find_children("Stakes", "", true, false)
+	return _node(all[0] as Control if not all.is_empty() else null)
+
+
+func _plaque() -> Array[Rect2]:
+	return _node(hud().plaque if hud() != null else null)
+
+
+## Sklep na przystanku zamyka się klikiem w jego zakładkę.
+func _shop_exit() -> Array[Rect2]:
+	var open := panel.tabs() != null and panel.tabs().open_tab == &"shop"
+	return _tab(&"shop") if open else _one(Rect2())
 
 
 static func _one(r: Rect2) -> Array[Rect2]:
@@ -104,6 +152,11 @@ static func _node(c: Control) -> Array[Rect2]:
 
 static func _at(c: CanvasItem, r: Rect2) -> Rect2:
 	return c.get_global_transform() * r if c.is_visible_in_tree() else Rect2()
+
+
+## Teczka przedmiotów w rogu pola (nie jest celem, tylko nie wolno jej zasłonić).
+func bag() -> Array[Rect2]:
+	return _node(cellar.get(&"_gear") as Control if cellar != null else null)
 
 
 ## Tabliczka zakładki: miejsce z ramy (węzeł przycisku bywa szerszy).
@@ -129,14 +182,16 @@ func _chambers() -> Array[Rect2]:
 	return _one(_at(skin, box.grow_individual(38, 60, 38, 62)))
 
 
-## Ścieżka piętra (scripts/ui/route) – węzeł HUD-u o nazwie „Route…”; brak – pomijana.
+## Najbliższa horda na trasie piętra; bez paska trasy – sztandar.
 func _route() -> Array[Rect2]:
-	if hud() == null:
-		return []
-	for c: Node in hud().get_children():
-		if String(c.name).to_lower().contains("route"):
-			return _node(c as Control)
-	return []
+	var bar := hud().route if hud() != null else null
+	if bar == null or not bar.is_visible_in_tree():
+		return _plaque()
+	var all := bar.states()
+	for i in all.size():
+		if all[i].begins_with("horde") and not all[i].ends_with(ROUTE_DONE):
+			return _one(_at(bar, bar.node_rect(i)))
+	return _plaque()
 
 
 func _floor() -> Array[Rect2]:
@@ -149,41 +204,55 @@ func _floor() -> Array[Rect2]:
 	return out
 
 
-## Demony w sali: jeden prostokąt wokół wszystkich.
+## Pierwszy demon w sali.
 func _wall() -> Array[Rect2]:
 	var w := cellar.get_node(^"%Wall") as WallView
-	var box := Rect2()
 	for id in w.victim_ids():
 		var r := w.victim_box(id)
 		if r.has_area():
-			box = r if not box.has_area() else box.merge(r)
-	return _one(_at(w, box))
+			return _one(_at(w, r))
+	return _one(Rect2())
 
 
-## Druki pozwoleń w otwartej zakładce MASZYNY.
+## Pole stempla pierwszego druku, na który gracza stać (zakładka MASZYNY).
 func _permits() -> Array[Rect2]:
-	var box := Rect2()
+	var spare := Rect2()
 	if panel.tabs() == null:
-		return []
+		return _one(spare)
 	for n: Node in panel.tabs().find_children("*", "MachinePermit", true, false):
-		var c := n as Control
-		if c.is_visible_in_tree():
-			box = c.get_global_rect() if not box.has_area() else box.merge(c.get_global_rect())
-	return _one(box)
+		var c := n as MachinePermit
+		var r := _at(c, MachinePermit.FIELD)
+		if not r.has_area() or not panel.get_viewport_rect().encloses(r):
+			continue
+		if c.state == &"ready":
+			return _one(r)
+		if not spare.has_area():
+			spare = r
+	return _one(spare)
 
 
 ## Klikalne rzeczy na ekranie (pod `root`) – małe okno ma ich nie zasłaniać. `skip` – sam samouczek.
-static func clickable(root: Node, skip: Node) -> Array[Rect2]:
+## `forms` – ekran druków: także same druki (choćby zablokowane) i napisy.
+static func clickable(root: Node, skip: Node, forms := false, only_forms := false) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var view := root.get_viewport().get_visible_rect().size
 	var todo: Array[Node] = [root]
 	while not todo.is_empty():
 		var n: Node = todo.pop_back()
-		if n == skip or n is CanvasItem and not (n as CanvasItem).visible \
-				or n is CanvasLayer and not (n as CanvasLayer).visible:
+		if n == skip or n is CanvasLayer and not (n as CanvasLayer).visible:
+			continue
+		if n is CanvasItem and not (n as CanvasItem).visible:
+			todo.append_array(n.get_children().filter(func(k: Node) -> bool: return k is CanvasLayer))
 			continue
 		var c := n as Control
-		if c != null and c.mouse_filter == Control.MOUSE_FILTER_STOP and (c.focus_mode != Control.FOCUS_NONE \
+		var l := n as Label
+		if c is DOORS and only_forms:
+			out.append(c.get_global_rect())
+		elif only_forms and not c is ChoiceSheet:
+			pass
+		elif forms and (c is ChoiceSheet or c is SummarySheet or l != null and l.text != ""):
+			out.append(c.get_global_rect())
+		elif c != null and c.mouse_filter == Control.MOUSE_FILTER_STOP and (c.focus_mode != Control.FOCUS_NONE \
 				or c is BaseButton or c.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND):
 			var r := c.get_global_rect()
 			if r.get_area() < view.x * view.y * CLICKABLE_MAX:

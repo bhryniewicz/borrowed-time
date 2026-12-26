@@ -45,8 +45,9 @@ func test_hidden_without_a_life() -> void:
 	assert_false(_hud.offer.reward.visible)
 
 
+## Dawny sztandar piętra (bez paska trasy).
 func test_waits_for_the_floor_sign() -> void:
-	FLOW.start()
+	FLOW.start({"ui.route_bar": false})
 	_sync()
 	assert_true(_hud.sign_view.busy())
 	assert_false(_hud.visible)
@@ -201,7 +202,8 @@ func test_offer_opens_and_closes_after_the_choice() -> void:
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	await _pick(_hud.offer.screen, 0)  # po ostatniej hordzie jest już tylko karta zejścia
 	assert_eq(Run.phase.depth, 2)
-	assert_true(_hud.sign_view.busy(), "sztandar nowego piętra")
+	_sync()
+	assert_string_contains(_hud.route.floor_text(), "002")
 
 
 func test_last_wave_leaves_only_the_way_down() -> void:
@@ -213,7 +215,9 @@ func test_last_wave_leaves_only_the_way_down() -> void:
 	assert_eq(s.forms().size(), 1)
 	await _pick(s, 0)
 	assert_eq(Run.phase.depth, 2)
-	assert_true(_hud.sign_view.busy(), "od razu sztandar piętra")
+	_sync()
+	assert_string_contains(_hud.route.floor_text(), "002")
+	assert_false(_hud.sign_view.busy(), "nazwa piętra na pasku trasy, bez sztandaru")
 	assert_eq(GameAPI.overlay(), &"", "bez wyboru Paktu ani miejsca")
 
 

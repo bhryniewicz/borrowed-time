@@ -10,9 +10,11 @@
 # Bez wybuchu na końcu przemiany (autor 24.12.2026): taśma `reel_morph_final`, błysk panelu i drżenie – nieużywane.
 # Czas: `t_in` (s od startu przemiany; −1 – brak), `t_out` (s od startu powrotu; −1 – brak), `idle_t` (spoczynek).
 # Losowość błysków i kropli tylko wizualna – z hasha indeksu (nie z Rng gry).
+# Skórka elektryczna (`volt` != null, `reels.bonus_skin`): obraz przemiany i spoczynku daje bonus_volt.gd.
 class_name ReelBonusMorph
 extends RefCounted
 
+const VOLT_SKIN := preload("res://scripts/ui/j4/bonus_volt.gd")
 const HOOD_IN_S := 0.35  # rozpalanie kaptura w łuku przed kurtyną
 const EMBER_CTRL_DX := [-90.0, -40.0, 90.0]
 const EMBER_CTRL_DY := -140.0
@@ -40,6 +42,8 @@ const PATCHES := [[&"reel_morph_korona", 38, 3, 0], [&"reel_morph_krata", 16, 2,
 
 var frames: ReelBonusFrames
 var hood: PanelHood  # kaptur w łuku (null – panel bez mocy klasy)
+var volt: VOLT_SKIN  # null – dawna krwawa skórka
+var panel_h := PANEL_H
 var t_in := -1.0
 var t_out := -1.0
 var idle_t := 0.0
@@ -65,15 +69,27 @@ static func _h(a: int, b: int) -> float:
 
 
 func entering() -> bool:
-	return t_in >= 0.0 and t_in < ReelBonusTime.MORPH_S
+	return t_in >= 0.0 and t_in < in_s()
+
+
+## Długość przemiany i powrotu (s) w bieżącej skórce.
+func in_s() -> float:
+	return VOLT_SKIN.in_s() if volt != null else ReelBonusTime.MORPH_S
+
+
+func out_s() -> float:
+	return VOLT_SKIN.out_s() if volt != null else ReelBonusTime.BACK_S
 
 
 # --- pasmo odsłonięcia ramy bonusowej ---
 
-## [y0, y1] pasma ramy bonusowej (px panelu); wejście – od góry do reveal_y, powrót – od reveal_y do dołu.
+## [y0, y1] pasma ramy bonusowej (px panelu); wejście – od góry do reveal_y, powrót – od reveal_y do dołu
+## (skórka elektryczna: powrót to odwrócone wejście, pasmo zwija się ku górze).
 func band() -> Vector2:
 	if Settings.reduce_motion:
 		return Vector2(0, PANEL_H)
+	if volt != null:
+		return volt.band(t_in, t_out)
 	if t_out >= 0.0:
 		return Vector2(_reveal(&"reel_morph_kurtyna_wy", t_out, 0.0), PANEL_H)
 	if t_in >= 0.0:
@@ -109,6 +125,8 @@ func fade() -> float:
 func shake() -> Vector2:
 	if Settings.reduce_motion or not Settings.screen_shake:
 		return Vector2.ZERO
+	if volt != null:
+		return volt.shake(t_in, t_out)
 	if t_out >= 0.0:
 		var t := t_out
 		if t < 0.25:
@@ -131,6 +149,8 @@ func shake() -> Vector2:
 func glow() -> float:
 	if Settings.reduce_motion:
 		return GLOW_IDLE.x * fade()
+	if volt != null:
+		return volt.glow(t_in, t_out, idle_t)
 	if t_out >= 0.0:
 		return GLOW_IDLE.x * (1.0 - clampf(t_out / 0.45, 0.0, 1.0))
 	if t_in >= 0.0 and t_in < ReelBonusTime.MORPH_S:
@@ -143,7 +163,7 @@ func glow() -> float:
 
 ## Pod ramą bonusową, nad zwykłymi bębnami (filtr liniowy).
 func draw_low(ci: CanvasItem) -> void:
-	if not entering() or Settings.reduce_motion:
+	if volt != null or not entering() or Settings.reduce_motion:
 		return
 	var ts := t_in - ReelBonusTime.ARCH_T
 	if hood != null and ts >= 0.0:  # 24.12.2026: zamiast taśmy płonącej czaszki – światło w kapturze
@@ -160,7 +180,7 @@ func draw_low(ci: CanvasItem) -> void:
 
 ## Pod ramą bonusową (×3 NEAREST): szczeliny żaru.
 func draw_low_near(ci: CanvasItem) -> void:
-	if not entering() or Settings.reduce_motion:
+	if volt != null or not entering() or Settings.reduce_motion:
 		return
 	var cr := &"reel_morph_pekniecia"
 	var ts := t_in - ReelBonusTime.CRACK_T
@@ -174,6 +194,9 @@ func draw_low_near(ci: CanvasItem) -> void:
 ## Łatki na ramie bonusowej (w paśmie BonusClip) + spoczynek: medalion, błyski.
 func draw_patches(ci: CanvasItem) -> void:
 	if Settings.reduce_motion:
+		return
+	if volt != null:
+		volt.draw_frame(ci, t_in, t_out, idle_t, panel_h)
 		return
 	if t_in >= 0.0 and t_in < ReelBonusTime.MORPH_S + 0.5 and t_out < 0.0:
 		for p: Array in PATCHES:
@@ -204,6 +227,9 @@ func draw_patches(ci: CanvasItem) -> void:
 ## Nad panelem (filtr liniowy): żary do łuku, kapanie krwi w spoczynku.
 func draw_top(ci: CanvasItem, resting: bool) -> void:
 	if Settings.reduce_motion:
+		return
+	if volt != null:
+		volt.draw_top(ci, t_in, t_out)
 		return
 	if entering():
 		var ember := &"reel_morph_zar_lot"
@@ -240,7 +266,7 @@ func draw_top(ci: CanvasItem, resting: bool) -> void:
 
 ## Nad panelem (×3 NEAREST): kurtyna krwi.
 func draw_top_near(ci: CanvasItem) -> void:
-	if Settings.reduce_motion:
+	if volt != null or Settings.reduce_motion:
 		return
 	if t_out >= 0.0:
 		var cw := &"reel_morph_kurtyna_wy"

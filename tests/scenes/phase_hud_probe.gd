@@ -62,7 +62,7 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	var over := {"phase.enabled": true}
+	var over := {"phase.enabled": true, "phase.transitions.start_title": false}
 	var film := "--film" in _flags
 	if not "--real" in _flags:
 		DB.floors = {"plans": [FILM_PLAN if film else PLAN]}

@@ -122,6 +122,17 @@ function briefcase() {
   disc(6.4, 2, 'bone', -7.4, 4, 9.4); disc(3.4, 1, 'blue', -7.4, 4, 10.6);
   disc(6.4, 2, 'red', 7.4, 4, 9.6); tor(4, .6, 'red', 7.4, 4, 10.8);
 }
+/** Węzeł oferty po wyborze: drzwi NIMB (aureola, okrągłe okno) albo Siarki (rogi, okute wrota z żarem). */
+function firmDoor(hell) {
+  const arch = (w, top, bot) => { const p = [[-w, bot]]; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, bot]); return p; };
+  if (hell) for (const s of [-1, 1]) horn([[s * 8, -13], [s * 14, -15], [s * 18, -19.5], [s * 16, -25]], 3.4, 'horn', 1);
+  else tor(10.5, 1.7, 'bone', 0, -18.6, 6, { s: [1, .36, 1] });
+  ext(arch(16.5, -15.5, 20), 3, 1.4, hell ? 'iron' : 'bone', 0, 0, 0);
+  ext(arch(12, -11, 20), 3, 1.2, hell ? 'red' : 'blue', 0, 0, 3.4);
+  tor(6, 1.4, hell ? 'iron' : 'bone', 0, -1.6, 7); disc(5, 1, hell ? 'eye' : 'paper', 0, -1.6, 7.2);
+  if (hell) { for (const x of [-2.2, 2.2]) box(x - .8, -7, x + .8, 3.8, 1, 'iron', 8.4); for (const y of [9, 16.4]) box(-12, y - 1.5, 12, y + 1.5, 1.6, 'iron', 7.4); }
+  else { for (const s of [-1, 1]) ext([[s * 6.2 - 3.4, 8], [s * 6.2 + 3.4, 8], [s * 6.2 + 3.4, 17.6], [s * 6.2 - 3.4, 17.6]], .6, .3, 'bone', 0, 0, 6.8); }
+}
 // ---------------------------------------------------------------- złożenie
 function windowed(w, boss) {
   rail(0, w);
@@ -160,6 +171,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'boss') at(W / 2, mid + 1, 1.02, () => face({ king: true }));
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
+  if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
 }
 const cam = new T.OrthographicCamera(-W / 2, W / 2, HH / 2, -HH / 2, 1, 600);
 cam.position.set(W / 2, -HH / 2, 300); cam.lookAt(W / 2, -HH / 2, 0);

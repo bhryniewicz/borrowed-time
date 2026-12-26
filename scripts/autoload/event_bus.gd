@@ -100,6 +100,13 @@ signal floor_descended(payload: Dictionary)
 ## – drzwi, ktorymi wychodzimy), depth, room (= to), rooms, seconds, pauses}.
 @warning_ignore("unused_signal")
 signal room_transition(payload: Dictionary)
+## Karta bossa pietra, przed wejsciem do ostatniej sali (po phase_changed boss_card, przed room_transition); piasek
+## stoi: {boss (mini|main), depth, name (klucz tekstu), wave, waves, seconds}.
+@warning_ignore("unused_signal")
+signal boss_card(payload: Dictionary)
+## Koniec karty bossa, zaraz potem room_transition i horde_ready: {boss, depth, skipped (true = gracz), left_s}.
+@warning_ignore("unused_signal")
+signal boss_card_ended(payload: Dictionary)
 ## Trasa pietra sie zmienila (nowe pietro albo stan wezla; po phase_changed): {depth, current (indeks, -1 = zaden),
 ## nodes (ile), route (wezly jak snapshot run.phase.route)}.
 @warning_ignore("unused_signal")
@@ -125,19 +132,30 @@ signal break_started(payload: Dictionary)
 ## {depth, wave (ktora rusza), left_s (niewykorzystane), early (true = gracz ruszyl sam)} – przed wave_started.
 @warning_ignore("unused_signal")
 signal break_ended(payload: Dictionary)
-## {depth, wave, kind (wave|horde), boss (""|mini|main), count (bez bossa)}.
+## {depth, wave, kind (wave|horde), boss (""|mini|main), count (bez bossa), template ("" | szablon FloorGen)}.
 @warning_ignore("unused_signal")
 signal wave_started(payload: Dictionary)
 ## {depth, wave, kind, time_s}.
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
-## Oferta obcej korporacji (SideDealSystem, przystanek event): {depth, firms [id], offers [id], suspicion (%)}.
+## Wylosowany uklad pietra (FloorGen; na starcie zycia, raz na pietro): {depth, waves, battles, mini (numer fali), shops
+## [numer fali, przed ktora stoja], events [tak samo], templates [na wpis, "" = horda], counts [stwory na wpis]}.
+@warning_ignore("unused_signal")
+signal floor_generated(payload: Dictionary)
+## Przystanek event, najpierw drzwi: {depth, doors [{firm, open, why ("" | door_closed | door_empty)}], suspicion (%)}.
+@warning_ignore("unused_signal")
+signal event_doors_offered(payload: Dictionary)
+## Gracz wszedl w drzwi (potem route_changed i side_deal_offered): {depth, door (firma), wave}.
+@warning_ignore("unused_signal")
+signal event_door_chosen(payload: Dictionary)
+## Druki obcej korporacji (SideDealSystem, przystanek event, po wyborze drzwi): {depth, firms [id],
+## offers [id], suspicion (%)}.
 @warning_ignore("unused_signal")
 signal side_deal_offered(payload: Dictionary)
 ## {id, firm, depth, cost {waluta: ile}, risk_pct, annullable}.
 @warning_ignore("unused_signal")
 signal side_deal_accepted(payload: Dictionary)
-## {depth, firms, offers}.
+## {depth, firms, offers, stage (door = ominiete juz przy drzwiach | offer)}.
 @warning_ignore("unused_signal")
 signal side_deal_declined(payload: Dictionary)
 ## Kontroler uniewaznil umowe (po controller_visit, przed shackle_offer): {id, firm, risk_pct, depth}.

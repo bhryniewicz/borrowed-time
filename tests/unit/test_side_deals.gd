@@ -27,7 +27,8 @@ func after_each() -> void:
 
 func _start(overrides: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
 	# Oferta przed 2. wpisem = zaraz po pierwszej fali.
-	Flow.start({"phase.route.event.enabled": true, "phase.route.event.before": [2]}.merged(overrides, true),
+	Flow.start({"phase.route.event.enabled": true, "phase.route.event.before": [2],
+		"side_deals.doors.enabled": false}.merged(overrides, true),
 		Flow.PLANS, life_seed)
 
 
@@ -241,7 +242,8 @@ func test_controller_voids_shown_contract() -> void:
 	_go()
 	_put(["overpressure"])
 	assert_true(bool(_sign("overpressure")["ok"]))
-	Run.side_deals.signed.push_front({"id": "procedure", "firm": "nimbus", "risk_pct": 15.0, "annullable": true, "depth": 1})
+	Run.side_deals.signed.push_front({"id": "procedure", "firm": "nimbus", "risk_pct": 15.0, "annullable": true,
+		"depth": 1})
 	Run.side_deals.signed.append({"id": "advance", "firm": "sulphur", "risk_pct": 30.0, "annullable": false, "depth": 1})
 	assert_eq(_deals()["at_risk"], "overpressure", "najwieksze ryzyko z uniewaznialnych")
 	DB.balance.override("reels.visit.first_floor_min_spins", 0)
@@ -262,6 +264,16 @@ func test_controller_voids_shown_contract() -> void:
 func test_controller_without_contracts() -> void:
 	assert_eq(Run.side_deals.on_controller(), "")
 	assert_eq(_of("side_deal_voided").size(), 0)
+
+
+## Druk pokazuje przed podpisem, co przepadnie przy kontroli po podpisie.
+func test_paper_shows_what_inspection_takes() -> void:
+	assert_eq(Run.side_deals.offer_json("onyx")["at_risk_after"], "", "nieuniewaznialna")
+	assert_eq(Run.side_deals.offer_json("procedure")["at_risk_after"], "SIDE_PROCEDURE_NAME")
+	Run.side_deals.signed.append({"id": "overpressure", "firm": "sulphur", "risk_pct": 30.0, "annullable": true,
+		"depth": 1})
+	assert_eq(Run.side_deals.offer_json("procedure")["at_risk_after"], "SIDE_OVERPRESSURE_NAME", "wieksze ryzyko")
+	assert_eq(Run.side_deals.offer_json("head_contract")["at_risk_after"], "SIDE_HEAD_CONTRACT_NAME", "remis: nowsza")
 
 
 func test_newest_goes_first_on_tie() -> void:

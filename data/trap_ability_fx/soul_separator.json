@@ -1,0 +1,74 @@
+{
+  "_note": "Efekt umiejętności ROZDARCIE (soul_separator) · ROBOCZE",
+  "tapes": {
+    "rip": {
+      "texture": "res://assets/sprites/v3/roj/ability_soul_separator_rip.png",
+      "frame_w": 160,
+      "frame_h": 128,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        52,
+        80
+      ],
+      "hit_frame": 3,
+      "still": 5,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "soul": {
+      "texture": "res://assets/sprites/v3/roj/ability_soul_separator_soul.png",
+      "frame_w": 104,
+      "frame_h": 64,
+      "frames": 6,
+      "fps": 12,
+      "anchor": [
+        72,
+        32
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "over",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "splash": {
+      "texture": "res://assets/sprites/v3/roj/ability_soul_separator_splash.png",
+      "frame_w": 128,
+      "frame_h": 128,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        64,
+        68
+      ],
+      "hit_frame": 1,
+      "still": 2,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "handoff": [
+      70,
+      -36
+    ],
+    "rip_delay_s": 0.06,
+    "rip_speed": 1.2,
+    "next_px": 170,
+    "over_heads_px": 130,
+    "fly_px_s": 1500,
+    "fly_min_s": 0.12,
+    "fly_max_s": 0.3,
+    "thread_s": 0.3,
+    "thread_sag": 8,
+    "fade_scale": 0.6,
+    "shake_px": 2,
+    "shake_frames": 4
+  }
+}

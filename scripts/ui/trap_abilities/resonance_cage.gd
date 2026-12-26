@@ -90,6 +90,7 @@ func _release(ctx: RefCounted, id: int, ring: int) -> void:
 		return
 	var feet: Vector2 = ctx.ring_feet(ring)
 	var grab_at: float = ctx.param("early_grab_delay_s")
+	var veil := Figure.new()
 	if is_instance_valid(_cell):
 		grab_at = ctx.param("back_grab_delay_s")
 		if _held.is_empty():
@@ -100,13 +101,13 @@ func _release(ctx: RefCounted, id: int, ring: int) -> void:
 	else:
 		_turn += 1
 		_closing = false
+		veil.wait = 0.0 if ctx.still else _cover_s(ctx)
 		for n in _intro:
 			if is_instance_valid(n):
 				n.queue_free()
 	_intro = []
 	ctx.tape("grab", feet, {"backward": true, "delay": grab_at})
 	_seen_after = 0.0 if ctx.still else grab_at + ctx.param("back_show_s")
-	var veil := Figure.new()
 	veil.wall = ctx.hub.wall
 	veil.victim = id
 	veil.hide_it = true
@@ -143,7 +144,8 @@ static func _streak(ctx: RefCounted, from: Vector2, to: Vector2, delay: float) -
 
 
 ## Figura stwora schowana albo zatrzymana na `left` sekund. Zatrzymana: logika już go zabrała, a stoi, aż zakryje go
-## dym. Schowana (hide_it): wrócił, ale widać go dopiero z dymu – bez spadku ze Zsypu.
+## dym. Schowana (hide_it): wrócił, ale widać go dopiero z dymu – bez spadku ze Zsypu; `wait` = tyle jeszcze stoi, bo
+## dym go dopiero zakrywa.
 class Figure:
 	extends Control
 
@@ -151,6 +153,7 @@ class Figure:
 	var victim := -1
 	var left := 0.0
 	var hide_it := false
+	var wait := 0.0
 
 	func _ready() -> void:
 		if not hide_it and left > 0.0:
@@ -158,9 +161,10 @@ class Figure:
 
 	func _process(delta: float) -> void:
 		left -= delta
+		wait -= delta
 		if left <= 0.0:
 			queue_free()
-		elif hide_it and _damned() != null:
+		elif hide_it and wait <= 0.0 and _damned() != null:
 			_damned().visible = false
 
 	func _exit_tree() -> void:
@@ -180,20 +184,24 @@ class Figure:
 
 
 ## Kratki sekund pod celą: pełne = tyle jeszcze siedzi (przy dwóch – ten, który wyjdzie pierwszy).
+## Czas minął, a wszystkie pierścienie są zajęte: kratki migają – czeka na wolne miejsce.
 class Count:
 	extends Control
 
 	const PIP := Vector2(10, 8)
 	const GAP := 2.0
 	const EDGE := 2.0
+	const BLINK := 3.0
 
 	var ctx: RefCounted
+	var _t := 0.0
 	var held := {}
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func _process(_delta: float) -> void:
+	func _process(delta: float) -> void:
+		_t += delta
 		queue_redraw()
 
 	func _draw() -> void:
@@ -214,6 +222,9 @@ class Count:
 		for i in n:
 			var r := Rect2(from + Vector2(i * (PIP.x + GAP), 0), PIP)
 			draw_rect(r, Pal.VOID)
+			if left <= 0.0:
+				draw_rect(r, Pal.GRACE if not ctx.still and int(_t * BLINK) % 2 == 0 else Pal.GRACE_DARK)
+				continue
 			var part := snappedf(PIP.x * clampf(left - i, 0.0, 1.0), 2.0)
 			draw_rect(Rect2(r.position, Vector2(part, PIP.y)), Pal.GRACE)
 
