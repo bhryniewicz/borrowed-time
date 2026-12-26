@@ -1,7 +1,7 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
 # ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu duży sztandar z imieniem postaci (ScreenBannerBig,
-# długość wg imienia), pod nim karta pracownika na druku UNDEVIL INC. (CharInfoBody: moc
-# klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
+# długość wg imienia), pod nim stanowisko w firmie (CharRoleLine) i karta pracownika na druku UNDEVIL INC.
+# (CharInfoBody: moc klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
@@ -23,12 +23,14 @@ extends Control
 signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwięk postaci
 signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
+const CharRoleLine := preload("res://scripts/ui/char_role_line.gd")
 const MARGIN := 32
 const INFO_POS := Vector2(32, 250)
 const BEGIN_RIGHT := 52  # przycisk startu od prawej krawędzi
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
+const ROLE_AT := 0.2  # pierwsze wejście: stanowisko tuż po sztandarze
 const BEGIN_AT := 0.7  # pierwsze wejście: przycisk startu pojawia się po obrazie
 const BEGIN_S := 0.2
 const TIP_GAP := 12.0  # od górnej krawędzi kamienia
@@ -39,6 +41,7 @@ var _sel := 0
 var _snap: Dictionary = {}
 var _art: CharArtStage
 var _banner: ScreenBannerBig
+var _role: CharRoleLine
 var _info: Control  # papier karty + treść
 var _body: Control
 var _stones: CharStoneRow
@@ -72,6 +75,8 @@ func _ready() -> void:
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
 	_banner = ScreenBannerBig.attach_big(self, "")
+	_role = CharRoleLine.new()
+	add_child(_role)
 	_build_info()
 	_build_stones()
 	_build_begin()
@@ -106,6 +111,7 @@ func _enter() -> void:
 	_art.show_character(str(_cur().get("id", "")), not Settings.reduce_motion)
 	_art.swapped.connect(_on_swapped)
 	_banner.play_in()
+	_role.enter(ROLE_AT)
 	_panel_fx.enter()
 	_stones.enter()
 	if not Settings.reduce_motion:
@@ -148,6 +154,7 @@ func pick(i: int, dir := 0) -> void:
 	var c := _cur()
 	if CharEnterFx.cuts():
 		_banner.swap_title(str(c.get("name_key", "")), dir)
+		_role.swap(str(c.get("id", "")))
 	else:
 		_banner.play_out()
 	_panel_fx.swap(dir, c)
@@ -162,6 +169,7 @@ func pick(i: int, dir := 0) -> void:
 func _on_swapped() -> void:
 	if not CharEnterFx.cuts():
 		_banner.set_title(str(_cur().get("name_key", "")))
+		_role.show_role(str(_cur().get("id", "")))
 		_banner.play_in()
 
 
@@ -338,6 +346,7 @@ func _build_info() -> void:
 func _fill() -> void:
 	var c := _cur()
 	_banner.set_title(str(c.get("name_key", "")))
+	_role.show_role(str(c.get("id", "")))
 	UiBits.clear(_body)
 	CharInfoBody.fill(_body, c)
 	_fill_begin(c)

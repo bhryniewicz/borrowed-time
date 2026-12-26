@@ -117,6 +117,24 @@ func test_life_start_holds_the_sand() -> void:
 	assert_lt(Run.sand_ticks, sand)
 
 
+## Szkolenie dzwoni od razu po starcie, ale plansza i tak dogrywa do końca, a piasek stoi dalej dla rozmowy.
+func test_life_start_with_the_tutorial() -> void:
+	_hub.start_cards = true
+	FLOW.stop()
+	GameAPI.tutorial_ui = true
+	GameAPI.enter_main_menu()
+	assert_true(FLOW.act(&"tutorial_start"))
+	assert_true(_hub.title.active())
+	assert_eq(_hub.title._number.text, "Piętro 1")
+	_run(_seconds() + STEP)
+	assert_false(_hub.title.active())
+	assert_false(_paused())
+	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
+	assert_true(FLOW.act(&"tutorial_skip"))
+	assert_false(Hourglass.is_paused())
+	GameAPI.tutorial_ui = false
+
+
 func test_life_start_click_and_menu() -> void:
 	_start_life()
 	assert_true(FLOW.act(&"open_menu"))

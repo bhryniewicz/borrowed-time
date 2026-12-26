@@ -4,8 +4,10 @@ three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje W
 Po jednym przejściu na wchodzącą postać, 49 klatek przy 60 kl./s (0,82 s):
 
 - `condemned` – łańcuch napina się, ogniwo pęka, stara ilustracja rozpada się na odłamki.
-- `butcher` – tasak tnie po skosie, płaty rozchodzą się na ścięgnach. Krew zawsze pełna (D270 – gra nie ma trybu ograniczonego).
-- `penitent` – witraż składa się i pęka od uderzenia krucyfiksu.
+- `butcher` – postać rozpyla gaz: kłęby z lufy zalewają kadr i rzedną (26.12.2026, zamiast tasaka). Bez three.js:
+  `python3 butcher_gaz.py DIR && python3 butcher_gaz.py DIR --pack` (obie wersje, A i B; bez `_id`).
+- `penitent` – z detektora w dłoni lecą w górę migające odczyty (12, 47, 83, 100 %), impulsy światła odsłaniają nową
+  ilustrację (maska liczona w penitent.js; położenie detektora pod kadr `char_screen_penitent`).
 - `gambler` – talia zasłania kadr i odlatuje, dwie kości.
 - `clockmaker` – zegarek i przysłona zamykają się i otwierają.
 

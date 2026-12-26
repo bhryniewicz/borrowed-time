@@ -1,6 +1,8 @@
 # reel_left_pipes_b – żeliwna skrzynia rozdzielcza po lewej stronie zwykłego automatu
 
-Nakładka 1:1 na panel boczny 519×1080 (ekran x = panel x + 1401). Warstwa: nad ramą, pod bębnami, licznikiem, walutami i wajchą.
+**W grze** (wybór autora 26.12.2026, wariant B): `scripts/ui/j4/reel_left_pipes.gd`, wpisy `reel_left_pipes_b*` w `data/assets.json`.
+
+Komórka 384×230 w skali 1:1 od punktu (6, 460) panelu 519×1080 (ekran x = panel x + 1401). Warstwa: nad ramą, pod bębnami, licznikiem, walutami i wajchą.
 
 - `scene.js` – bryły three.js (numer części, głębokość, normalna); `render.mjs`, `index.html` – Chromium/Playwright.
 - `pack.py` – tony, faktura i osadzenie w murze wg `automat_lewa/ANALIZA.md` (komórka 2,4 px, rampa 9 tonów panelu).

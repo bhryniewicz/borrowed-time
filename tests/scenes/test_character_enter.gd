@@ -164,6 +164,20 @@ func test_reduced_motion_uses_plain_fade() -> void:
 	assert_eq(CharArtStage.duration(), CharArtStage.FADE_S)
 
 
+func test_reduced_motion_shows_one_still_readout_for_penitent() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	var s := _screen()
+	s.pick(1)
+	assert_null(s._art._still, "inne postacie bez odczytu")
+	s.pick(2)
+	assert_true(s._art._still.visible)
+	var at := s._art._still.position
+	await wait_seconds(0.3)
+	assert_eq(s._art._still.position, at, "stoi w miejscu")
+	await wait_seconds(CharEnterFx.DURATION)
+	assert_false(s._art._still.visible, "znika po czasie przejścia")
+
+
 ## Bez ekranu (headless) przejście od razu woła podmianę – decyzja pada raz, pod przejściem.
 func test_confirm_starts_life_once() -> void:
 	var s := _screen()

@@ -20,8 +20,8 @@ const COL := {
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.
 const FIGURE := {
 	&"condemned": Vector4(0.62, 0.62, 0.19, 0.48),
-	&"butcher": Vector4(0.62, 0.52, 0.27, 0.55),
-	&"penitent": Vector4(0.62, 0.6, 0.2, 0.5),
+	&"butcher": Vector4(0.74, 0.55, 0.22, 0.52),
+	&"penitent": Vector4(0.6, 0.56, 0.19, 0.5),
 	&"gambler": Vector4(0.62, 0.6, 0.19, 0.5),
 	&"clockmaker": Vector4(0.6, 0.62, 0.27, 0.55),
 }

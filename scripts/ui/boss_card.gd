@@ -138,9 +138,10 @@ func open(p: Dictionary) -> void:
 	if title == key:
 		title = BossIntro.name_of({"kind": kind})
 	_set_text(_boss, ScreenBanner.title_case(title), float(_text_area().size.x))
-	var circle := LevelPaper.circle_name(PhaseSystem.Moves.NAME_KEY_FMT % Run.circle)
+	var depth := int(p.get("depth", 1))
+	var place := LevelPaper.circle_name(PhaseSystem.Moves.name_key(depth))
 	_floor.text = ScreenBanner.title_case("%s · %s" % [
-		tr("UI_FLOOR_NO_FMT").format({"n": int(p.get("depth", 1))}), circle])
+		tr("UI_FLOOR_NO_FMT").format({"n": depth}), place])
 	_hint.text = tr("UI_BOSS_CARD_HINT")
 	_place_text()
 	_s = maxf(0.1, float(p.get("seconds", 0.0)))

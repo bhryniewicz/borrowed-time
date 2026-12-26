@@ -172,8 +172,8 @@ static func play(id: String, opts: Dictionary = {}) -> bool:
 	return instance.play_sound(id, opts) if instance != null else false
 
 
-## Gra dzwiek id z audio.json. opts: volume_db (dodatek), pitch (staly). false = brak wpisu/pliku, throttling albo
-## komplet glosow.
+## Gra dzwiek id z audio.json. opts: volume_db (dodatek), pitch (staly), from (od ktorej sekundy pliku).
+## false = brak wpisu/pliku, throttling albo komplet glosow.
 func play_sound(id: String, opts: Dictionary = {}) -> bool:
 	var snd: Variant = (DB.audio.get("sounds", {}) as Dictionary).get(id, null)
 	if not snd is Dictionary:
@@ -201,10 +201,11 @@ func play_sound(id: String, opts: Dictionary = {}) -> bool:
 	p.volume_db = float((snd as Dictionary).get("volume_db", 0.0)) + float(opts.get("volume_db", 0.0))
 	var var_p := float((snd as Dictionary).get("pitch_var", DB.balance.get_value("audio.pitch_var", 0.0)))
 	p.pitch_scale = float(opts["pitch"]) if opts.has("pitch") else 1.0 + _rng.randf_range(-var_p, var_p)
+	var from := float(opts.get("from", 0.0))
 	_voices[slot] = {"id": id, "group": group,
-		"until": now + ceili(stream.get_length() / maxf(p.pitch_scale, 0.01) * 1000.0)}
+		"until": now + ceili((stream.get_length() - from) / maxf(p.pitch_scale, 0.01) * 1000.0)}
 	if _audible:
-		p.play()
+		p.play(from)
 	played += 1
 	last_ids.append(id)
 	if last_ids.size() > _pool.size():

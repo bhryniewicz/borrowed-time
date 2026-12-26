@@ -1,6 +1,7 @@
 # Samouczek „Szkolenie wstępne” – ekran (26.12.2026). main.gd dokłada ten węzeł i włącza logikę (GameAPI.tutorial_ui).
 # Czyta run.tutorial (Run.tutorial.to_json) i GameAPI.between_screen, a decyzje woła tylko przez GameAPI.decide:
-#   tutorial_ask  → druk pytania (TAK / NIE), `ringing` → połączenie przychodzące, `call` → duże okno,
+#   tutorial_ask  → druk pytania (TAK / NIE); TAK (i SZKOLENIE z menu) = pieczątka jak przy wyborze postaci, pod nią
+#   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące, `call` → duże okno,
 #   `live` → małe okienko z notatką w rogu + ręka i obrys tuszem (pointer.gd), `hold` → samo małe okienko.
 # Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
 # i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Zrobione zadanie najpierw dostaje ptaszek
@@ -47,6 +48,7 @@ var _cheer := 0.0
 var _forms := ""  # gdzie leżą druki na ekranie
 var _dodged := ""
 var _ended := false
+var _passage: SceneTransition3D  # pieczątka na start zlecenia; wczytuje się, gdy leży pytanie
 
 
 func _init() -> void:
@@ -62,7 +64,11 @@ func _ready() -> void:
 	add_child(live)
 	call_screen = CALL.instantiate() as Control
 	add_child(call_screen)
-	call_screen.answered.connect(func(yes: bool) -> void: _decide(&"tutorial_start" if yes else &"tutorial_skip"))
+	call_screen.answered.connect(func(yes: bool) -> void:
+		if yes:
+			start_training()
+		else:
+			_decide(&"tutorial_skip"))
 	call_screen.taken.connect(_decide.bind(&"tutorial_answer_call"))
 	for s: Signal in [call_screen.declined, call_screen.skip_pressed, live.skip_pressed]:
 		s.connect(_decide.bind(&"tutorial_skip"))
@@ -95,11 +101,37 @@ func _decide(id: StringName) -> void:
 	_poll = 0.0
 
 
-## Po zerwaniu zapisanego zlecenia main.gd w tej samej klatce otwiera wybór postaci albo pytanie; stamtąd dzwonek.
+## Po zerwaniu zapisanego zlecenia main.gd w tej samej klatce otwiera wybór postaci albo pytanie; stamtąd szkolenie.
 func start_after_abandon() -> void:
 	if GameAPI.between_screen != Run.TutorialSystem.SCREEN_ASK and not GameAPI.main_menu_open:
 		GameAPI.decide({"id": "main_menu"})
-	_decide(&"tutorial_start")
+	start_training()
+
+
+## Ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie, potem plansza piętra.
+func start_training() -> void:
+	if _passage != null and is_instance_valid(_passage) and _passage.active():
+		return
+	_arm()
+	_passage.play(SceneTransition3D.STAMP, _decide.bind(&"tutorial_start"))
+
+
+func _arm() -> void:
+	if _passage == null or not is_instance_valid(_passage):
+		_passage = SceneTransition3D.arm(self, SceneTransition3D.STAMP)
+
+
+## Pytanie zamknięte bez szkolenia – taśmy pieczątki niepotrzebne.
+func _disarm() -> void:
+	if _passage != null and is_instance_valid(_passage) and not _passage.active():
+		_passage.queue_free()
+		_passage = null
+
+
+## Dzwonek czeka, aż zejdzie pieczątka i plansza piętra.
+func _start_covered() -> bool:
+	return GameAPI.menu_open or SceneTransition3D.covering(get_tree()) \
+		or targets.bind(get_parent()) and targets.covered()
 
 
 # --- obraz ---------------------------------------------------------------------------------------------------------
@@ -124,10 +156,15 @@ func _sync() -> void:
 		_leave_live()
 		_take_keys()
 		call_screen.open(VIEWS.ASK)
+		_arm()
 		return
+	_disarm()
 	match state:
 		"ringing":
 			_leave_live()
+			if _start_covered():
+				call_screen.open(VIEWS.NONE)
+				return
 			_take_keys()
 			call_screen.open(VIEWS.RING)
 			return

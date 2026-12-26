@@ -112,6 +112,27 @@ func test_menu_holds_countdown_and_life_end_clears() -> void:
 	assert_false(Hourglass.is_paused())
 
 
+## Nazwy z data/floors.json: kazde pietro inna, ostatnie pietro zycia zawsze ta sama, glebiej = ostatnia z listy.
+func test_floor_names() -> void:
+	var keys: Array = DB.floors["name_keys"]
+	var bottom := str(DB.floors["bottom_name_key"])
+	DB.balance.override("phase.depths", keys.size() + 3)
+	for i in keys.size():
+		assert_eq(Moves.name_key(i + 1), str(keys[i]))
+	assert_eq(Moves.name_key(keys.size() + 1), str(keys.back()))
+	assert_eq(Moves.name_key(keys.size() + 3), bottom)
+	var locale := TranslationServer.get_locale()
+	for lang: String in ["en", "pl"]:
+		TranslationServer.set_locale(lang)
+		var seen: Dictionary = {}
+		for k: String in keys + [bottom]:
+			var text := String(TranslationServer.translate(k))
+			assert_ne(text, k, "%s: brak %s" % [lang, k])
+			seen[text] = true
+		assert_eq(seen.size(), keys.size() + 1, "nazwy sie nie powtarzaja")
+	TranslationServer.set_locale(locale)
+
+
 func test_save_mid_transition() -> void:
 	_descend()
 	GameAPI.advance(5)

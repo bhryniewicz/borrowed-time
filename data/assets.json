@@ -8241,7 +8241,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/rzeznik_po2.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "source": "ilustracja autora 26.12.2026 (art/v3/src/char_screen_butcher_autor2.png), kadr 1500×844 od (0, 90) → 1920×1080, bez przemalowania",
       "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
       "filter": "linear",
       "display_scale": 1.0
@@ -8257,7 +8257,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "poprawki autora 21.12.2026 (scratchpad poprawki/…/mnich_bez_oczu.png) – ilustracja ComfyUI przerobiona wg uwag autora",
+      "source": "ilustracja autora 26.12.2026: art/v3/src/char_screen_penitent_oryginal.png → art/v3/char_screen_penitent.py (kadr i skala)",
       "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
       "filter": "linear",
       "display_scale": 1.0
@@ -30895,13 +30895,13 @@
       "frames": 49,
       "columns": 7,
       "fps": 60,
-      "hit_frame": 16,
+      "hit_frame": 18,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/char_enter/butcher_gaz.py (numpy, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, klasa butcher – gaz z działa: kłęby gazu w barwach ilustracji, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_butcher_mask",
@@ -30915,10 +30915,10 @@
       "columns": 7,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/char_enter/butcher_gaz.py (numpy, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+      "note": "Zmiana bohatera, klasa butcher – gaz z działa: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_butcher_b",
@@ -30931,13 +30931,13 @@
       "frames": 49,
       "columns": 7,
       "fps": 60,
-      "hit_frame": 16,
+      "hit_frame": 18,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/char_enter/butcher_gaz.py (numpy, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Rzeźnik – cięcie tasaka: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, klasa butcher – gaz z działa: kłęby gazu w barwach ilustracji, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_butcher_b_mask",
@@ -30951,43 +30951,26 @@
       "columns": 7,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/char_enter/butcher_gaz.py (numpy, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Rzeźnik – cięcie tasaka: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
-    },
-    {
-      "id": "char_enter_3d_butcher_id",
-      "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_id.png",
-      "size": [
-        480,
-        270
-      ],
-      "scale": 1,
-      "frames": 49,
-      "columns": 7,
-      "category": "Postacie",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
-      "display_scale": 4.0,
-      "filter": "nearest",
-      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: numer kawałka starej ilustracji w pikselu – dane, import bezstratny."
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, klasa butcher – gaz z działa: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_butcher_path",
       "file": "assets/anim/char_enter_3d/char_enter_3d_butcher_path.png",
       "size": [
-        24,
+        12,
         98
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/char_enter/butcher_gaz.py (numpy, 26.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Rzeźnik – cięcie tasaka: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, klasa butcher – gaz z działa: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_penitent",
@@ -31000,13 +30983,13 @@
       "frames": 49,
       "columns": 7,
       "fps": 60,
-      "hit_frame": 22,
+      "hit_frame": 24,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+      "note": "Zmiana bohatera, Pokutnik – odczyty procentowe z detektora: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_penitent_mask",
@@ -31020,10 +31003,10 @@
       "columns": 7,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+      "note": "Zmiana bohatera, Pokutnik – odczyty procentowe z detektora: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_penitent_b",
@@ -31036,13 +31019,13 @@
       "frames": 49,
       "columns": 7,
       "fps": 60,
-      "hit_frame": 22,
+      "hit_frame": 24,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – witraż i krucyfiks: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – odczyty procentowe z detektora: przedmioty 3D w palecie, bez ilustracji (pierwiastek jasności). Tylko przez CharEnter3D."
     },
     {
       "id": "char_enter_3d_penitent_b_mask",
@@ -31056,10 +31039,10 @@
       "columns": 7,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 24.12.2026 – ROBOCZE)",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py --style=b, 26.12.2026 – ROBOCZE)",
       "display_scale": 2.0,
       "filter": "linear",
-      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – witraż i krucyfiks: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
+      "note": "WERSJA B (malowana, do wyboru autora). Zmiana bohatera, Pokutnik – odczyty procentowe z detektora: maska (R stara ilustracja × światło, G nowa × cień) – dane, import VRAM."
     },
     {
       "id": "char_enter_3d_penitent_path",
@@ -31072,10 +31055,10 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 24.12.2026 – ROBOCZE)",
+      "source": "three.js (art/v3/three/char_enter/ → render.mjs + pack.py, 26.12.2026 – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Zmiana bohatera, Pokutnik – witraż i krucyfiks: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
+      "note": "Zmiana bohatera, Pokutnik – odczyty procentowe z detektora: ruch kawałków starej ilustracji (float32 w bajtach) – dane, import bezstratny."
     },
     {
       "id": "char_enter_3d_gambler",
@@ -36364,6 +36347,81 @@
       "filter": "nearest"
     },
     {
+      "id": "reel_left_pipes_b",
+      "file": "assets/sprites/v3/roj/reel_left_pipes_b.png",
+      "size": [
+        384,
+        230
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_left_pipes_b",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell_size": [
+        384,
+        230
+      ],
+      "at": [
+        6,
+        460
+      ],
+      "note": "skrzynia rozdzielcza po lewej stronie automatu, spoczynek (reel_left_pipes.gd; autor 26.12.2026: wariant B); `at` – px panelu"
+    },
+    {
+      "id": "reel_left_pipes_b_spin",
+      "file": "assets/sprites/v3/roj/reel_left_pipes_b_spin.png",
+      "size": [
+        2304,
+        230
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_left_pipes_b",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell_size": [
+        384,
+        230
+      ],
+      "at": [
+        6,
+        460
+      ],
+      "fps": 8,
+      "note": "skrzynia przy automacie: pętla, gdy jadą bębny; klatka 0 = spoczynek"
+    },
+    {
+      "id": "reel_left_pipes_b_win",
+      "file": "assets/sprites/v3/roj/reel_left_pipes_b_win.png",
+      "size": [
+        2304,
+        230
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/reel_left_pipes_b",
+      "display_scale": 1,
+      "filter": "linear",
+      "cell_size": [
+        384,
+        230
+      ],
+      "at": [
+        6,
+        460
+      ],
+      "fps": 8,
+      "hit_frame": 2,
+      "note": "skrzynia przy automacie: raz na każdy pokaz wygranej; klatka 0 = spoczynek"
+    },
+    {
       "id": "reel_mode_swap_shutter",
       "file": "assets/sprites/v3/roj/reel_mode_swap_shutter.png",
       "size": [
@@ -37501,198 +37559,6 @@
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/done_ink_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_empty",
-      "file": "assets/sprites/v3/roj/done_ink_c_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_empty_s",
-      "file": "assets/sprites/v3/roj/done_ink_c_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_1",
-      "file": "assets/sprites/v3/roj/done_ink_c_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_1_s",
-      "file": "assets/sprites/v3/roj/done_ink_c_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_2",
-      "file": "assets/sprites/v3/roj/done_ink_c_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_c_2_s",
-      "file": "assets/sprites/v3/roj/done_ink_c_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_empty",
-      "file": "assets/sprites/v3/roj/done_ink_d_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_empty_s",
-      "file": "assets/sprites/v3/roj/done_ink_d_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_1",
-      "file": "assets/sprites/v3/roj/done_ink_d_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_1_s",
-      "file": "assets/sprites/v3/roj/done_ink_d_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_2",
-      "file": "assets/sprites/v3/roj/done_ink_d_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_d_2_s",
-      "file": "assets/sprites/v3/roj/done_ink_d_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_d/",
       "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
     },
     {

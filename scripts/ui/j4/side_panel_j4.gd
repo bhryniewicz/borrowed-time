@@ -54,6 +54,7 @@ var panel_w := frame_width()
 const FRAME_TOP := &"side_panel_v6_top"
 const FRAME_FILL := &"side_panel_v6_fill"
 const FRAME_BOTTOM := &"side_panel_v6_bottom"
+const LEFT_PIPES := preload("res://scripts/ui/j4/reel_left_pipes.gd")
 const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
 var _frame: TextureRect  # góra ramy
@@ -120,6 +121,9 @@ func _make_reels() -> void:
 	add_child(sfx)
 	_reels = ReelGrid.new()
 	add_child(_reels)
+	var pipes := LEFT_PIPES.new()  # skrzynia z rurami po lewej (26.12.2026) – na murze, więc w górnej ramie
+	pipes.grid = _reels
+	_frame.add_child(pipes)
 	_lever = ReelLever.new()
 	_lever.sfx = sfx
 	add_child(_lever)

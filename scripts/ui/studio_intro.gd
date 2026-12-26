@@ -2,11 +2,16 @@
 # przybija pieczęć, pod nią nazwa studia (`UI_STUDIO_NAME` – jedyne miejsce z nazwą) i podpis `UI_STUDIO_PRESENTS`.
 # Klawisz, klik albo przycisk pada pomija. „Ogranicz ruch”: gotowa plansza, bez ruchu i przenikania. Kiedy się
 # pokazuje, decyduje `wanted()` (woła boot.gd); czas i wyłącznik: data/balance.json → ui.studio_intro.
+# Gra wczytuje się w tle już od pierwszej klatki (LOADS). Komputer wolniejszy od planszy: gotowa plansza stoi, aż gra
+# będzie wczytana, i dopiero wtedy gaśnie (pominięcie też) – zamiast czerni.
 extends Control
 
 signal finished
 
 const NEXT := "res://scenes/main/main.tscn"
+## Wczytywane w tle po kolei (nie naraz: mają wspólne skrypty): scena gry i to, co main.gd otwiera na starcie.
+const LOADS: Array[String] = [NEXT, "res://scenes/cellar/cellar.tscn", "res://scenes/screens/menu/main_menu.tscn",
+	"res://scripts/ui/tutorial/_hub.gd"]
 const STAGE := Vector2(1920, 1080)
 const BASE_S := 3.0  # momenty niżej są dla tylu sekund; inny czas z danych rozciąga je po równo
 const IN_S := 0.35  # tło wychodzi z czerni
@@ -28,6 +33,9 @@ const SUB_PX := 36
 const MAX_STEP := 1.0 / 15.0
 const SOUND := "stamp_hit"
 
+## Wczytane w tle; statyczne, bo plansza znika, zanim main.gd po nie sięgnie.
+static var _kept: Array[Resource] = []
+
 ## Cały przebieg [s].
 var seconds := BASE_S
 
@@ -35,6 +43,7 @@ var _t := 0.0
 var _fold := -1.0
 var _done := false
 var _said := false
+var _loads: Array[String] = []  # jeszcze niewczytane
 
 @onready var _stage: Control = $Stage
 @onready var _bg: TextureRect = $Stage/Bg
@@ -72,12 +81,14 @@ func _ready() -> void:
 	resized.connect(_fit)
 	_fit()
 	_apply()
+	if get_tree().current_scene == self:
+		_start_loading()
 
 
 func skip() -> void:
 	if _done or _fold >= 0.0:
 		return
-	if Settings.reduce_motion:
+	if Settings.reduce_motion and _loads.is_empty():
 		_finish()
 	else:
 		_fold = FOLD_S
@@ -94,14 +105,18 @@ func _input(e: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _done:
-		# Dopiero klatkę po czerni: wczytanie main.tscn blokuje obraz i zatrzymałoby przyciemnioną planszę.
+		# Dopiero klatkę po czerni: budowa main.tscn blokuje obraz i zatrzymałaby przyciemnioną planszę.
 		if get_tree().current_scene == self:
 			set_process(false)
 			get_tree().change_scene_to_file.call_deferred(NEXT)
 		return
+	_load_next()
 	var d := minf(delta, MAX_STEP)
 	var folding := _fold >= 0.0
-	if folding:
+	if not _loads.is_empty():  # przebieg najdalej do chwili przed gaśnięciem
+		_t = minf(_t + d, seconds * (BASE_S - OUT_S) / BASE_S)
+		folding = false
+	elif folding:
 		_fold -= d
 	else:
 		_t += d
@@ -109,6 +124,26 @@ func _process(delta: float) -> void:
 		_finish()
 		return
 	_apply()
+
+
+func _start_loading() -> void:
+	_loads.assign(LOADS)
+	if ResourceLoader.load_threaded_request(_loads[0]) != OK:
+		_loads.clear()
+
+
+## Pilnuje wczytywania w tle: odbiera gotowe, zamawia następne.
+func _load_next() -> void:
+	while not _loads.is_empty():
+		match ResourceLoader.load_threaded_get_status(_loads[0]):
+			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				return
+			ResourceLoader.THREAD_LOAD_LOADED:
+				_kept.append(ResourceLoader.load_threaded_get(_loads.pop_front()))
+				if not _loads.is_empty():
+					ResourceLoader.load_threaded_request(_loads[0])
+			_:
+				_loads.clear()  # błąd: wczyta (i zgłosi) zmiana sceny
 
 
 ## Chwila przebiegu przeliczona na `BASE_S`.
@@ -123,7 +158,7 @@ func _apply() -> void:
 		_say()
 		return
 	var t := _at()
-	if _fold >= 0.0:
+	if _fold >= 0.0 and _loads.is_empty():
 		_shade.color.a = maxf(_shade.color.a, 1.0 - _fold / FOLD_S)
 		return
 	var stamp := t - STAMP_AT

@@ -9,8 +9,7 @@
 class_name CharDoneBadge
 extends Control
 
-## Para ikon: 1 – sam tusz, 2 – ten sam rysunek pomalowany. Podmiana: done_ink_a (czaszka), done_ink_c (duszek
-## w słoiku), done_ink_d (miotła i chwytak).
+## Para ikon: 1 – sam tusz, 2 – ten sam rysunek pomalowany. Czaszka (wybór autora, 26.12.2026).
 const PAIR := "done_ink_a"
 
 const DONE_BY := "done_by_character"

@@ -366,8 +366,25 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Prowadząca samouczek:** dotychczasowy portret (gładki render 3D) odrzucony – ma być **postać w kapturze, malowana, w stylu gry**.
 - **Ikony ukończenia klasy:** wersja „bardzo dokładna" odrzucona – poziom 1 jak tusz, poziom 2 ten sam rysunek pomalowany, prosto.
 - Na razie nic więcej nowego – tylko dokończyć przerwane zadania.
-- **Intro studia (26.12):** plansza studia przed menu, malowana w stylu gry; nazwa w jednym kluczu `UI_STUDIO_NAME` (podyktowana głosowo jako „Cambodgan Studios” – pisownia do potwierdzenia).
+- **Intro studia (26.12):** plansza studia przed menu, malowana w stylu gry; nazwa w jednym kluczu `UI_STUDIO_NAME` (podyktowana głosowo jako „Cambodgan Studios” – pisownia potwierdzona 26.12).
 - **Losowa ścieżka piętra:** piętro nie ma wyglądać zawsze tak samo – różne rozłożenie fal, eventów, sklepu (generator z ziarna, przełącznik `phase.route.random`). Bez rozgałęzień mapy.
 - **Wybór pokoju eventowego:** na przystanku eventu gracz wybiera drzwi niebiańskie albo piekielne (albo omija).
 - **Automat w bonusie:** dotychczasowy wygląd odstaje (stary, krwawy) – wersja elektryczna (volt + stal) z animacją przemiany; stary wygląd za przełącznikiem.
 - **Porządek:** nieużywane rzeczy usuwać na bieżąco (26.12 skasowano 309 starych plików graficznych, 18 MB).
+
+## Decyzje 26.12
+- **Ikony ukończenia klasy:** para A (czaszka) – poziom 1 sam tusz, poziom 2 ta sama pomalowana.
+- **Portret prowadzącej samouczek:** A (twarz w cieniu).
+- **Nazwa studia:** „Cambodgan Studios” – pisownia potwierdzona.
+- **Piętra mają różne nazwy (robocze):** 1 Piwnica zakładowa, 2 Archiwum spraw, 3 Kotłownia, 4 Krypta założycieli, 5 Kaplica zakładowa; ostatnie piętro życia zawsze „Otchłań” (przy obecnych 3 piętrach: Piwnica zakładowa → Archiwum spraw → Otchłań). Nazwy w `data/floors.json` i `locale/strings.csv`.
+- **Start z samouczkiem** też ma pieczątkę i planszę piętra; prowadząca dzwoni dopiero po niej.
+- **Plansza bossa** tylko przed bossem kończącym piętro; mini-bossy wchodzą bez planszy.
+- **Pieczątka SCATTER BONUS** zostaje czerwona.
+- **Logo silnika Godot** wyłączone, czerń między intro a menu skrócona (zmiana `project.godot` za zgodą autora).
+- **Druki Kata i Spowiednika** przy wyborze losu Ocalonego zostają przekreślone.
+- **Pieczęć Zwierciadlana** (Rozdzielacz klątw) ładuje się uderzeniami i idzie na najsłabszą pułapkę.
+- **Rury po lewej stronie automatu:** wariant B.
+- **Balans** ofert obcych firm i losowych tras oddany do symulacji (Analityk).
+- **Nowe ilustracje Rzeźnika i Pokutnika** od autora (Rzeźnik – postać z działem i zbiornikiem gazu; Pokutnik – postać z detektorem i latarnią), tylko wykadrowane i przeskalowane, bez przemalowania.
+- **Animacje przejścia tych klas:** Rzeźnik rozpyla gaz, u Pokutnika szybko lecą w górę migające odczyty procentowe (12% → 100%); długość i mechanizm jak u pozostałych klas.
+- **Korporacyjne nazwy klas ze stanowiskami:** Pracownik – nowo zatrudniony operator; Rzeźnik – specjalista od utylizacji; Pokutnik – specjalista od oczyszczania; Hazardzista – dział ryzyka; Zegarmistrz – dział kontroli czasu. Stanowisko widać pod sztandarem z nazwą (`CHAR_<ID>_ROLE`); id w kodzie bez zmian.

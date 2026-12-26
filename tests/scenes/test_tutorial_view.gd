@@ -90,6 +90,40 @@ func test_answering_the_call() -> void:
 	assert_true(Run.is_alive)
 
 
+## Ta sama kolejność co bez szkolenia: pieczątka, plansza piętra, dopiero potem dzwonek.
+func test_call_waits_for_the_floor_title() -> void:
+	var moves := _main.find_child("Transitions", true, false)
+	moves.start_cards = true
+	_act(&"next_life")
+	await wait_process_frames(2)
+	_hub.call_screen.answered.emit(true)
+	var title: Control = moves.title
+	assert_true(Run.is_alive)
+	assert_true(title.active(), "plansza piętra 1")
+	assert_eq(str(Run.tutorial.to_json()["call_state"]), "ringing")
+	for i in 5:
+		_hub._sync()
+		assert_eq(_hub.call_screen.view, VIEWS.NONE, "pod planszą nic nie dzwoni")
+		await wait_process_frames(1)
+	assert_true(title.active())
+	title.drop()
+	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
+	assert_true(Hourglass.is_paused(), "piasek stoi do końca rozmowy")
+	_hub.call_screen.declined.emit()
+	await wait_process_frames(2)
+	assert_true(Run.is_alive)
+	assert_false(Hourglass.is_paused())
+
+
+func test_menu_training_starts_the_job() -> void:
+	var menu := _main.find_child("Training", true, false) as MenuItemButton
+	assert_not_null(menu)
+	menu.pressed.emit()
+	await wait_process_frames(2)
+	assert_true(Run.is_alive)
+	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
+
+
 func test_hand_points_at_lever_and_action_ticks() -> void:
 	await _to_job()
 	assert_true(_hub.live.bubble.next.visible, "krok do przeczytania ma DALEJ")
@@ -145,3 +179,24 @@ func test_stuck_survivors_leave_tabs_open() -> void:
 	assert_true(bool(Run.reels.pick_survivor("alembic")["ok"]))
 	assert_false(Run.reels.survivor_waiting())
 	assert_eq(PanelTabs.blocked(), "")
+
+
+## Dwoje drzwi obcych firm: okno staje między skrzydłami, nie zasłania skrzydeł, tabliczek ani OMIŃ.
+func test_window_leaves_both_doors_visible() -> void:
+	var doors: Control = (load("res://scripts/ui/side_deal/side_deal_doors.gd") as GDScript).new()
+	var open := {"open": true, "risk_pct": 15.0, "deals": 3, "chance_before": 1.2, "chance_after": 1.4,
+		"name_key": "TUT_A_EVENT_DO"}
+	doors.setup([open.merged({"firm": "nimbus"}), open.merged({"firm": "sulphur"})])
+	add_child_autofree(doors)
+	var soft: Array[Rect2] = _hub.TARGETS.clickable(doors, null, true)
+	var clear: Array[Rect2] = doors.keep_clear()
+	assert_eq(clear.size(), 4)
+	for loc: String in ["en", "pl"]:
+		TranslationServer.set_locale(loc)
+		_hub.live.on_screen(true)
+		_hub.live.say(tr("TUT_A_EVENT"), {"next_enabled": false, "next_key": "", "face": "scared", "index": 1,
+			"total": 9, "aside": "a_event"}, tr("TUT_A_EVENT_DO"), Rect2(0, 0, 1920, 1080), [], soft)
+		for r: Rect2 in _hub.live.rects():
+			for d in clear:
+				assert_false(r.intersects(d), "%s: okno %s na drzwiach %s" % [loc, r, d])
+	TranslationServer.set_locale("en")

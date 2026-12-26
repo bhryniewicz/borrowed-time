@@ -552,8 +552,8 @@ signal tutorial_asked(payload: Dictionary)
 ## {source: ask|menu}.
 @warning_ignore("unused_signal")
 signal tutorial_started(payload: Dictionary)
-## Okno rozmowy: {state, prev}; ringing (dzwonek) | call (duze okno, przed zleceniem) | live (male okno z trescia) |
-## hold (schowane, czeka na nastepny krok) | none (koniec).
+## Okno rozmowy: {state, prev}; ringing (dzwonek, zlecenie juz ruszylo, piasek stoi) | call (duze okno) |
+## live (male okno z trescia) | hold (schowane, czeka na nastepny krok) | none (koniec).
 @warning_ignore("unused_signal")
 signal tutorial_call(payload: Dictionary)
 ## Tresc pokazana, takze po powrocie z wtracenia do przykrytego kroku: {step, index (od 1), total, aside ("" = krok),

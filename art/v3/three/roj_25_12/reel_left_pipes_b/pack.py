@@ -99,5 +99,7 @@ def lock(a,z): r=base.copy(); r[z]=a[z]; return r
 spin=[lock(frame(i,0,i,0,20)[0],KN|GL|ST) for i in range(6)]
 wv=[0,1,2,2,1,0]; win=[lock(frame(i,wv[i],i,[0,.6,1,1,.6,0][i],[0,30,34,34,30,0][i])[0],KN|GL|ST|LV) for i in range(6)]
 save=lambda a,p:Image.fromarray(a).save(p,optimize=True)
-save(base,OUT+'.png'); save(np.hstack(spin),OUT+'_spin.png'); save(np.hstack(win),OUT+'_win.png')
+# do gry – sama komórka 384×230 od (6, 460) panelu (`at` w data/assets.json); pełne 519×1080 zostają w WORK
+cell=lambda a:a[460:690,6:390]
+for s,fr in(('',[base]),('_spin',spin),('_win',win)): save(np.hstack(fr),WORK+'pelne'+s+'.png'); save(np.hstack([cell(a) for a in fr]),OUT+s+'.png')
 _,M0,D0=SEAT[0]; metal=M0; stone=near(D0,6)|near(D0,10); mt=base.copy(); mt[stone|~M0]=0; save(mt,WORK+'metal.png')

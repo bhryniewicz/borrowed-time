@@ -40,6 +40,15 @@ func leaf_frame(i: int) -> int:
 	return int(_doors[i]["at"])
 
 
+## Skrzydła i tabliczki na ekranie – tego nie zasłania okno samouczka (tutorial/targets.gd).
+func keep_clear() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for d in _doors:
+		var t := (d["room"] as Control).get_global_transform()
+		out.append_array([t * LEAF, t * PLATE])
+	return out
+
+
 func _process(delta: float) -> void:
 	for d in _doors:
 		var b: PlaqueButton = d["button"]

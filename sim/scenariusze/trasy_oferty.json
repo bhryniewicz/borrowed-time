@@ -1,0 +1,391 @@
+{
+ "_note": "Losowe trasy i oferty obcych firm (Analityk 26.12.2026). Seedy wspolne dla wszystkich wariantow.",
+ "seedy": "1000-1029",
+ "etapy": {
+  "A": [
+   {
+    "nazwa": "nigdy",
+    "boty": [
+     "zrownowazony",
+     "budowniczy",
+     "hazardzista",
+     "nowicjusz"
+    ],
+    "param": {
+     "deals": "never"
+    }
+   },
+   {
+    "nazwa": "nimb",
+    "boty": [
+     "zrownowazony",
+     "budowniczy"
+    ],
+    "param": {
+     "deals": "nimbus"
+    }
+   },
+   {
+    "nazwa": "siarka",
+    "boty": [
+     "zrownowazony",
+     "budowniczy"
+    ],
+    "param": {
+     "deals": "sulphur"
+    }
+   },
+   {
+    "nazwa": "wszystko",
+    "boty": [
+     "zrownowazony",
+     "budowniczy"
+    ],
+    "param": {
+     "deals": "all"
+    }
+   }
+  ],
+  "B": [
+   {
+    "nazwa": "sam_warranty",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "warranty"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_merit_bonus",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "merit_bonus"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_quartz",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "quartz"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_staff_rate",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "staff_rate"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_procedure",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "procedure"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_overpressure",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "overpressure"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_advance",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "advance"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_valves",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "valves"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_onyx",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "onyx"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_second_shift",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "second_shift"
+     ]
+    }
+   },
+   {
+    "nazwa": "sam_head_contract",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "head_contract"
+     ]
+    }
+   }
+  ],
+  "C": [
+   {
+    "nazwa": "staly_plan",
+    "boty": [
+     "zrownowazony",
+     "budowniczy"
+    ],
+    "param": {
+     "deals": "never"
+    },
+    "nadpisania": {
+     "phase.route.random": false
+    }
+   },
+   {
+    "nazwa": "ryzyko100",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "nadpisania": {
+     "side_deals.risk_pct.nimbus": 100,
+     "side_deals.risk_pct.sulphur": 100
+    }
+   }
+  ],
+  "D": [
+   {
+    "nazwa": "ciasno_nigdy",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "never"
+    },
+    "nadpisania": {
+     "phase.floor_time_s.min": 450,
+     "phase.floor_time_s.max": 600
+    }
+   },
+   {
+    "nazwa": "ciasno_nimb",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "nimbus"
+    },
+    "nadpisania": {
+     "phase.floor_time_s.min": 450,
+     "phase.floor_time_s.max": 600
+    }
+   },
+   {
+    "nazwa": "ciasno_siarka",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "sulphur"
+    },
+    "nadpisania": {
+     "phase.floor_time_s.min": 450,
+     "phase.floor_time_s.max": 600
+    }
+   }
+  ],
+  "E": [
+   {
+    "nazwa": "ver_nimbus",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "nimbus"
+    },
+    "patch": {
+     "keep_offers": [
+      "warranty",
+      "merit_bonus",
+      "quartz",
+      "staff_rate",
+      "procedure",
+      "overpressure",
+      "advance",
+      "valves",
+      "onyx",
+      "second_shift",
+      "head_contract"
+     ],
+     "set_offers": {
+      "merit_bonus": {
+       "effects": [
+        {
+         "type": "event_hook",
+         "event": "wave_cleared",
+         "effect": {
+          "type": "add_blood",
+          "value": 15
+         }
+        }
+       ]
+      },
+      "warranty": {
+       "cost": 40
+      },
+      "procedure": {
+       "cost": 4,
+       "effects": [
+        {
+         "type": "stat_mod",
+         "stat": "boss_damage_mult",
+         "op": "mult",
+         "value": 1.3
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "nazwa": "ver_sam_merit",
+    "boty": [
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "all"
+    },
+    "patch": {
+     "keep_offers": [
+      "merit_bonus"
+     ],
+     "set_offers": {
+      "merit_bonus": {
+       "effects": [
+        {
+         "type": "event_hook",
+         "event": "wave_cleared",
+         "effect": {
+          "type": "add_blood",
+          "value": 15
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "nazwa": "ver_zegar",
+    "boty": [
+     "nowicjusz",
+     "zrownowazony"
+    ],
+    "param": {
+     "deals": "never"
+    },
+    "nadpisania": {
+     "phase.floor_time_s.min": 660,
+     "phase.floor_time_s.max": 840
+    }
+   }
+  ],
+  "F": [
+   {
+    "nazwa": "nimb",
+    "boty": [
+     "nowicjusz"
+    ],
+    "param": {
+     "deals": "nimbus"
+    }
+   },
+   {
+    "nazwa": "siarka",
+    "boty": [
+     "nowicjusz"
+    ],
+    "param": {
+     "deals": "sulphur"
+    }
+   }
+  ]
+ }
+}

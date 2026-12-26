@@ -1,7 +1,8 @@
 {
-  "_note": "Szkolenie wstępne (26.12.2026, scripts/systems/tutorial_system.gd) · ROBOCZE. Pola: phases (pokaż dopiero w tych fazach), wave_min, reels_free (bez bonusu, Ocalonego i wizyty w toku), done_on (dowolne zdarzenie z listy kończy), next (kończy DALEJ), need_action (gdy niedostępna, pojawia się DALEJ), retro (zdarzenie już było = krok przechodzi), pass_phases (faza już minęła = krok przechodzi), then (begin_run | mark_seen), args (nazwa: ścieżka balance.json), variants (raport: powód końca zlecenia). Wtrącenia: on (zdarzenie, które je wywołuje), seconds, late (działa też po kroku rules).",
+  "_note": "Szkolenie wstępne (26.12.2026, scripts/systems/tutorial_system.gd) · ROBOCZE. Pola: phases (pokaż dopiero w tych fazach), wave_min, reels_free (bez bonusu, Ocalonego i wizyty w toku), done_on (dowolne zdarzenie z listy kończy), next (kończy DALEJ), need_action (gdy niedostępna, pojawia się DALEJ), retro (zdarzenie już było = krok przechodzi), pass_phases (faza już minęła = krok przechodzi), then (go_live – koniec dużej rozmowy, dalej małe okno | mark_seen), args (nazwa: ścieżka balance.json), variants (raport: powód końca zlecenia). Wtrącenia: on (zdarzenie, które je wywołuje), seconds, late (działa też po kroku rules).",
   "steps": [
-    {"id": "hello", "text_key": "TUT_HELLO", "face": "smile", "next": true, "next_key": "UI_TUT_BEGIN", "then": "begin_run"},
+    {"id": "hello", "text_key": "TUT_HELLO", "face": "smile", "pause": true, "next": true, "next_key": "UI_TUT_BEGIN",
+      "then": "go_live"},
     {"id": "clock", "text_key": "TUT_CLOCK", "highlight": ["clock"], "pause": true, "next": true},
     {"id": "lever", "text_key": "TUT_LEVER", "args": {"cost": "reels.cost_sand"}, "highlight": ["lever"], "pause": true,
       "done_on": [{"event": "reels_spun", "where": {"mode": "normal"}}], "need_action": "pull_lever", "retro": true},

@@ -334,24 +334,28 @@ ACTION_PLAY_AS,PLAY AS,ZAGRAJ JAKO
 WHY_UNKNOWN_CHARACTER,UNKNOWN CHARACTER,NIEZNANA POSTAĆ
 WHY_WRONG_SCREEN,NOT HERE,NIE TUTAJ
 CHAR_UNLOCK_SHARES,Shares in total: {n}.,Łącznie Udziałów: {n}.
-CHAR_CONDEMNED_NAME,THE CONDEMNED,SKAZANIEC
+CHAR_CONDEMNED_NAME,THE EMPLOYEE,PRACOWNIK
+CHAR_CONDEMNED_ROLE,Newly hired operator,Nowo zatrudniony operator
 CHAR_CONDEMNED_MOTTO,Nothing to lose. Nothing to give.,Nic do stracenia. Nic do oddania.
 CHAR_CONDEMNED_DESC,"Hired straight off the gallows. No trade, no tricks – a hood, a key and whatever the chute drops on him.","Przyjęty prosto spod szubienicy. Bez fachu i sztuczek – kaptur, klucz i to, co spadnie Zsypem."
 CHAR_CONDEMNED_STYLE,PURE LUCK,CZYSTY LOS
 CHAR_BUTCHER_NAME,THE BUTCHER,RZEŹNIK
+CHAR_BUTCHER_ROLE,Disposal specialist,Specjalista od utylizacji
 CHAR_BUTCHER_MOTTO,Every cut pays in blood.,Każde cięcie płaci krwią.
 CHAR_BUTCHER_DESC,Came from the slaughterhouse and kept the apron. Knows where to cut. Mercy is not in his job description.,"Przyszedł z rzeźni i został w fartuchu. Wie, gdzie ciąć. Miłosierdzia nie ma w zakresie obowiązków."
 CHAR_BUTCHER_STYLE,VERDICTS,WYROKI
 CHAR_BUTCHER_BOON,Verdict Machines cost {pct}% less to build.,Maszyny Wyroku kosztują {pct}% mniej przy budowie.
 CHAR_BUTCHER_BANE,Penance Machines cost {pct}% more to build.,Maszyny Pokuty kosztują {pct}% więcej przy budowie.
-CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Condemned.,Dołącza po dość wielu zleceniach Skazańca.
+CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Employee.,Dołącza po dość wielu zleceniach Pracownika.
 CHAR_PENITENT_NAME,THE PENITENT,POKUTNIK
+CHAR_PENITENT_ROLE,Purification specialist,Specjalista od oczyszczania
 CHAR_PENITENT_MOTTO,Pain is a prayer. Pray loud.,Ból to modlitwa. Módl się głośno.
 CHAR_PENITENT_STYLE,PENANCE,POKUTA
 CHAR_PENITENT_BOON,Penance Machines cost {pct}% less to build.,Maszyny Pokuty kosztują {pct}% mniej przy budowie.
 CHAR_PENITENT_BANE,Verdict Machines cost {pct}% more to build.,Maszyny Wyroku kosztują {pct}% więcej przy budowie.
 CHAR_PENITENT_LOCKED_HINT,Joins the staff after enough jobs as the Butcher.,Dołącza po dość wielu zleceniach Rzeźnika.
 CHAR_GAMBLER_NAME,THE GAMBLER,HAZARDZISTA
+CHAR_GAMBLER_ROLE,Risk department,Dział ryzyka
 CHAR_GAMBLER_MOTTO,The house always pays. Eventually.,Dom zawsze płaci. W końcu.
 CHAR_GAMBLER_DESC,Signed his contract on a coin toss. He bets on every Trial and is sure the next pull will pay.,"Umowę podpisał po rzucie monetą. Obstawia każdą Próbę i wierzy, że następne pociągnięcie zapłaci."
 CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
@@ -360,7 +364,8 @@ CHAR_GAMBLER_BANE,Your watch runs {pct}% faster.,Twój zegarek chodzi {pct}% szy
 CHAR_GAMBLER_TRAIT_NAME,HOT STREAK,GORĄCA SERIA
 CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
 CHAR_GAMBLER_LOCKED_HINT,Joins the staff after enough jobs as the Penitent.,Dołącza po dość wielu zleceniach Pokutnika.
-CHAR_CLOCKMAKER_NAME,THE CLOCKMASTER,ZEGARMISTRZ
+CHAR_CLOCKMAKER_NAME,THE WATCHMAKER,ZEGARMISTRZ
+CHAR_CLOCKMAKER_ROLE,Time control department,Dział kontroli czasu
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
 CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate sends him the bill in blood.,"Zbudował sobie kolegę z pracy, który się nie męczy. Kolega wystawia mu rachunek we krwi."
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
@@ -838,6 +843,12 @@ UI_FLOOR_ARCHIVE_HOST,Senior Archivist,starsza archiwistka
 UI_FLOOR_ABYSS_NAME,UNDERGROUND,PODZIEMIA
 UI_FLOOR_ABYSS_RULE,Dark. You cannot see who falls.,"Ciemno. Nie widać, kto spada."
 UI_FLOOR_ABYSS_HOST,the Board,zarząd
+UI_FLOOR_NAME_1,COMPANY CELLAR,PIWNICA ZAKŁADOWA
+UI_FLOOR_NAME_2,CASE ARCHIVE,ARCHIWUM SPRAW
+UI_FLOOR_NAME_3,BOILER ROOM,KOTŁOWNIA
+UI_FLOOR_NAME_4,FOUNDERS' CRYPT,KRYPTA ZAŁOŻYCIELI
+UI_FLOOR_NAME_5,COMPANY CHAPEL,KAPLICA ZAKŁADOWA
+UI_FLOOR_NAME_BOTTOM,THE ABYSS,OTCHŁAŃ
 UI_STAY_TITLE,WHAT NEXT?,CO DALEJ?
 UI_STAY_LINE_OPEN,There is a way down. Stamp one form.,Trafiło się zejście. Podbij jedno.
 UI_STAY_LINE_LAST,The next way down opens only once the floor is clean.,Następne zejście dopiero po wyczyszczeniu piętra.
@@ -1005,7 +1016,7 @@ ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and its nei
 ABILITY_CLEANSING_FURNACE_NAME,BURNING CIRCLE,WYPALONY KRĄG
 ABILITY_CLEANSING_FURNACE_DESC,Every {s} s draws a burning circle at the trap most creatures stand at: {d} damage a second for {t} s. Creatures left when it dies out burn for {b} a second for {u} s more.,"Co {s} s rysuje płonący krąg przy pułapce, przy której stoi najwięcej stworów: {d} obrażeń na sekundę przez {t} s. Kto dotrwa do końca, płonie jeszcze {u} s po {b} na sekundę."
 ABILITY_CURSE_SPLITTER_NAME,MIRROR SEAL,PIECZĘĆ ZWIERCIADLANA
-ABILITY_CURSE_SPLITTER_DESC,"When it or a neighbour drops below {p}% life, the weakest of them gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back.","Gdy on albo sąsiednia pułapka spadnie poniżej {p}% życia, najsłabsza z nich dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły."
+ABILITY_CURSE_SPLITTER_DESC,"Every {n} strikes of neighbouring traps, the weakest of them or the Splitter itself gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back.","Co {n} uderzeń sąsiednich pułapek najsłabsza z nich albo sam Rozdzielacz dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły."
 ABILITY_SIN_ARCHIVE_NAME,THRESHOLD SEAL,PIECZĘĆ PROGU
 ABILITY_SIN_ARCHIVE_DESC,"After {n} arrivals seals the way in for {t} s: each new creature, up to {m}, is stamped on entry for {d} damage and moves and strikes {p}% slower for {u} s.","Po {n} przybyłych stworach pieczętuje wejście na {t} s: każdy nowy stwór, najwyżej {m}, dostaje na progu stempel: {d} obrażeń i o {p}% wolniejszy ruch i ciosy przez {u} s."
 FAMILY_MECH_NAME,MECHANICAL,MECHANICZNE

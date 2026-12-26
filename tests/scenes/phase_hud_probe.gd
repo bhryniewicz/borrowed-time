@@ -65,7 +65,7 @@ func _setup() -> void:
 	var over := {"phase.enabled": true, "phase.transitions.start_title": false}
 	var film := "--film" in _flags
 	if not "--real" in _flags:
-		DB.floors = {"plans": [FILM_PLAN if film else PLAN]}
+		DB.floors = DB.floors.merged({"plans": [FILM_PLAN if film else PLAN], "generator": false}, true)
 		over["phase.boss.mini_hp"] = 7 if film else 5
 		over["battle_reels.symbols"] = SYMBOLS
 	if float(_arg["limit"]) > 0.0:
@@ -140,7 +140,7 @@ func _show_victims() -> void:
 
 func _boss_setup(over: Dictionary) -> void:
 	var main := str(_arg["boss"]) == "main"
-	DB.floors = {"plans": [BOSS_PLAN]}
+	DB.floors = DB.floors.merged({"plans": [BOSS_PLAN], "generator": false}, true)
 	over["phase.depths"] = 1 if main else 2
 	var lose := "--lose" in _flags
 	for k: String in ["phase.boss.mini_hp", "phase.boss.main_hp"]:

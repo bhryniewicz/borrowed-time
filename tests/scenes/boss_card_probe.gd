@@ -19,7 +19,7 @@ func _setup() -> void:
 	var kind := str(_arg["boss"]) if _arg["boss"] != "" else "main"
 	_arg["boss"] = ""
 	_flags.append("--real")
-	DB.floors = {"plans": [CARD_PLAN]}
+	DB.floors = DB.floors.merged({"plans": [CARD_PLAN], "generator": false}, true)
 	DB.balance.override("phase.route.random", false)
 	await super._setup()
 	DB.balance.override("phase.route.event.enabled", false)

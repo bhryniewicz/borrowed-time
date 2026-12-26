@@ -1,0 +1,49 @@
+{
+  "_note": "Nowicjusz: podzial jak zrownowazony, ale kazda czynnosc trwa dwa razy dluzej i nie naprawia Maszyn (26.12.2026)",
+  "descend": "first",
+  "order": [
+    "collect",
+    "survivor",
+    "insert",
+    "build",
+    "buy",
+    "lever"
+  ],
+  "build": [
+    "verdict",
+    "penance"
+  ],
+  "max_machines": 5,
+  "build_high_tier": true,
+  "clock_share": {
+    "build": 0.25,
+    "lever": 0.25
+  },
+  "buy": [
+    "quartz"
+  ],
+  "blood_for_battle": 150,
+  "pull_when": "horde",
+  "pull_reserve": 20,
+  "survivor": [
+    "alembic",
+    "executioner",
+    "confessor"
+  ],
+  "crystal_family": "verdict",
+  "perks": [
+    "ripe_sinners",
+    "quartz_seed",
+    "richer_damned",
+    "chalk_outline"
+  ],
+  "attention_s": {
+    "hands": 6,
+    "lever": 8,
+    "battle_pull": 4
+  },
+  "reserve_per_wave_s": 45,
+  "wait_breaks": false,
+  "wave_margin": 1.3,
+  "repair_below": 0
+}

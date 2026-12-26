@@ -6,7 +6,8 @@
 # Stan wlasny trzymaj w `memory` (typy proste) – trafia do zapisu zycia. Prowadzi ja field.gd.
 extends RefCounted
 
-## timer {every_s, first_s?} | hits {n} – uderzenia tej pulapki | kills {n} – zabici na sali | arrivals {n} – stwory,
+## timer {every_s, first_s?} | hits {n, scope: self|near} – uderzenia tej pulapki (domyslnie) albo jej i sasiadow (dla
+## pulapek, ktore same nie bija) | kills {n} – zabici na sali | arrivals {n} – stwory,
 ## ktore stanely na pierscieniu | crowd {n, scope: self|hall} – tylu naraz | hp_below {pct, scope: self|near} – zycie
 ## tej pulapki albo jej i sasiadow. Kazdy moze miec cooldown_s (od konca dzialania).
 const TRIGGERS: Array[String] = ["timer", "hits", "kills", "arrivals", "crowd", "hp_below"]

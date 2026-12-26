@@ -1,6 +1,6 @@
 # CharEnter3D – zmiana bohatera na ekranie wyboru (24.12.2026, węzeł w CharArtStage): trójwymiarowy przedmiot wchodzącej
-# postaci zabiera starą ilustrację i odsłania nową. Skazaniec – pękający łańcuch, Rzeźnik – cięcie tasaka,
-# Pokutnik – witraż i krucyfiks, Hazardzista – talia i kości, Zegarmistrz – zegarek z przysłoną.
+# postaci zabiera starą ilustrację i odsłania nową. Skazaniec – pękający łańcuch, klasa `butcher` – gaz z działa,
+# Pokutnik – odczyty procentowe z detektora, Hazardzista – talia i kości, Zegarmistrz – zegarek z przysłoną.
 # Klatki wyrenderowane poza grą w three.js (art/v3/three/char_enter/ – README tam); w grze to tekstury z manifestu
 # `char_enter_3d_<id>` (+ `_mask`, `_path`, czasem `_id`) i shaders/char_enter_3d.gdshader. Ilustracje są żywe, nie
 # wypalone w taśmie. Taśmy czytają się w wątku i tylko te z `want()` (sąsiedzi wybranej postaci) zostają w pamięci.
@@ -27,8 +27,8 @@ const GHOST_S := 0.1
 ## Najdłuższy krok (s) – po przycięciu na wczytywaniu ruch nie przeskakuje.
 const MAX_STEP := 1.0 / 30.0
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, wygaszanie (s).
-const SHAKE_PX := {"condemned": 13.0, "butcher": 9.0, "penitent": 12.0, "gambler": 5.0, "clockmaker": 6.0}
-const SHAKE_DIR := {"condemned": Vector2(1.0, 0.35), "butcher": Vector2(0.86, 0.51), "penitent": Vector2(0.25, 1.0),
+const SHAKE_PX := {"condemned": 13.0, "butcher": 4.0, "penitent": 4.0, "gambler": 5.0, "clockmaker": 6.0}
+const SHAKE_DIR := {"condemned": Vector2(1.0, 0.35), "butcher": Vector2(1.0, -0.15), "penitent": Vector2(0.15, 1.0),
 	"gambler": Vector2(0.4, 1.0), "clockmaker": Vector2(0.3, 1.0)}
 const SHAKE_S := 0.26
 ## Nowa ilustracja dojeżdża od tylu ponad 1 do 1:1.

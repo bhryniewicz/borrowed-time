@@ -122,7 +122,7 @@ func _on_entered(p: Dictionary) -> void:
 		return
 	_sign.clear()
 	_depth = 1
-	title.start({"to_depth": 1, "name": MOVES.NAME_KEY_FMT % Run.circle,
+	title.start({"to_depth": 1, "name": MOVES.name_key(1),
 		"seconds": float(DB.balance.get_value("phase.transitions.floor_title_seconds", 0.0))})
 
 

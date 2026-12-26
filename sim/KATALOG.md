@@ -31,3 +31,16 @@ Progi są robocze. „699ebe4” = pomiar 25.12.2026, 20 seedów na bota (1000�
 | Przerwa 15 s | ile czynności się mieści | `breaks[].used`, `options` | < 2 czynności | aktywne |
 | Podział Krwi | kręcenie vs Sklep, co zostaje | `blood_out`, `blood_left` | zostaje > 30% zarobku | nieaktualne po decyzji „Maszyny nic nie produkują” – zmierzyć od nowa |
 | Trzy stawki kręcenia, życie Maszyn, zapłata za falę | – | – | – | czeka na Mechanika; boty trzeba rozszerzyć |
+
+## Losowe trasy i oferty obcych firm (26.12.2026)
+
+Pomiar: `python3 tools/sim/trasy.py --plan sim/scenariusze/trasy_oferty.json --gra <kopia gry> --out <katalog> --etap A,B,C,D,E,F`, tabele: `python3 tools/sim/trasy_raport.py <katalog>`, sam generator: `tools/sim/trasy_gen.gd`. Bot: `tools/sim/trasy_bot.gd` (`deals`: never | nimbus | sulphur | all, naprawia pułapki, wybiera najłagodniejsze rozporządzenie); profil `nowicjusz` = `zrownowazony` z dwa razy wolniejszymi rękami, bez napraw. Punkt odniesienia: 30 seedów 1000–1029, kopia drzewa roboczego z 26.12 (HEAD 4c179f1 + zmiany niezacommitowane).
+
+| Element | Co sprawdzać | Alarm, gdy | Status |
+| --- | --- | --- | --- |
+| Martwy druk `extra_desk` (+1 Gniazdo przy `floor.slots_block` false) | czy efekt cokolwiek robi | brak skutku | **alarm** (z kodu) |
+| Nimbus jako całość | wygrane „zawsze NIMB” vs „nigdy” | gorzej niż bez ofert | **alarm** (27/30 i 28/30 vs 30/30) |
+| Druk oczywisty | zysk druku vs najlepszy pozostały | > 10% dochodu Krwi za darmo | **alarm**: `advance` (+300 Krwi = 17%) |
+| Podejrzenie | dodatkowe wizyty kontrolera na życie | < 0,3 | **alarm** (+0,1–0,2) |
+| Losowa trasa | rozrzut stworów p5–p95, wygrane per seed | > ±15% | w normie (±5%) |
+| Czas piętra (losowy) | przegrane z zegara wolnego gracza | > 0 | **alarm** (nowicjusz 2/30, oba przy 605–649 s) |

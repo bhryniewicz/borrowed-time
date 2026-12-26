@@ -43,7 +43,7 @@ func _setup() -> void:
 		for w: Dictionary in plan:
 			w["attack"] = 1
 			w["boss_attack"] = 1
-	DB.floors = {"plans": [LOOP_PLAN if loop else plan]}
+	DB.floors = DB.floors.merged({"plans": [LOOP_PLAN if loop else plan], "generator": false}, true)
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "phase.descend_offers_max": 0,
 		"phase.boss.mini_hp": 40, "phase.boss.main_hp": 12, "phase.depths": 2 if main else 3,
 		"phase.machine_hp.base": HP, "phase.spawn_every_s": 1}})

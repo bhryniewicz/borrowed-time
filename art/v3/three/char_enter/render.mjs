@@ -1,4 +1,4 @@
-// Klatki zmiany bohatera: node render.mjs <condemned|butcher|penitent|gambler|clockmaker> --out=DIR
+// Klatki zmiany bohatera: node render.mjs <condemned|penitent|gambler|clockmaker> --out=DIR
 //   [--frames=0,5,12] [--samples=N]. THREE_DIR – katalog pakietu three (domyślnie ./node_modules/three).
 // `--frames` nie zapisuje pełnych danych ruchu (data.json) – do pack.py potrzebny render całości.
 import http from 'node:http';

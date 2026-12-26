@@ -252,6 +252,8 @@ static func clickable(root: Node, skip: Node, forms := false, only_forms := fals
 		var l := n as Label
 		if c is DOORS and only_forms:
 			out.append(c.get_global_rect())
+		elif c is DOORS and forms:
+			out.append_array((c as DOORS).keep_clear())
 		elif only_forms and not c is ChoiceSheet:
 			pass
 		elif forms and (c is ChoiceSheet or c is SummarySheet or l != null and l.text != ""):

@@ -21,4 +21,4 @@ unlock = {}
 thumb_id = &"thumb_char_condemned"
 boon_icon = &""
 bane_icon = &""
-note = "H1, H2 · Skazaniec – brak/brak, Skrzynia Kluczy (machines.start_machine), od startu · teksty: Projektant (M11, docs/perki/postacie.md) · ROBOCZE"
+note = "H1, H2 · Pracownik (dawniej Skazaniec; id condemned bez zmian) – brak/brak, Skrzynia Kluczy (machines.start_machine), od startu · teksty: Projektant (M11, docs/perki/postacie.md) · ROBOCZE"

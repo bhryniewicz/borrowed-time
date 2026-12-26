@@ -14,7 +14,8 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
-	DB.floors = {"plans": plans.duplicate(true)}
+	DB.floors = {"plans": plans.duplicate(true), "name_keys": DB.floors.get("name_keys", []),
+		"bottom_name_key": DB.floors.get("bottom_name_key", "")}
 	var o := {"phase.depths": plans.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
 		"phase.traps.abilities": false,  # umiejetnosci pulapek: ability_flow.gd
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals

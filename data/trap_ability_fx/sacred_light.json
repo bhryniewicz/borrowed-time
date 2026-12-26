@@ -1,9 +1,7 @@
 {
-  "_note": "Efekt umiejętności OŚLEPIENIE (scripts/ui/trap_abilities/sacred_light.gd) · ROBOCZE. params: czasy w s; hit_down, stun_side, beam_w w px świata; eyes_*, boss_eyes_* – ułamek wysokości stwora",
+  "_note": "Efekt umiejętności OŚLEPIENIE (scripts/ui/trap_abilities/sacred_light.gd) · ROBOCZE. params: czasy w s; *_r, ray_from, ray_len w px świata; ray_part – długość kreski jako część drogi; still_alpha – siła przy „Ogranicz ruch”; eyes_*, boss_eyes_* – ułamek wysokości stwora",
   "tapes": {
-    "cast": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_cast.png", "frame_w": 192, "frames": 10, "fps": 14, "anchor": [96, 80], "hit_frame": 5, "still": 5, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"},
-    "rays": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_rays.png", "frame_w": 480, "frames": 8, "fps": 14, "anchor": [240, 128], "hit_frame": 1, "still": 2, "scale": 3, "layer": "under", "loop": false, "filter": "nearest"},
-    "hit": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_hit.png", "frame_w": 64, "frames": 9, "fps": 12, "anchor": [32, 60], "hit_frame": 1, "still": 6, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"}
+    "cast": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_cast.png", "frame_w": 192, "frames": 10, "fps": 20, "anchor": [96, 80], "hit_frame": 5, "still": 5, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"}
   },
-  "params": {"dark_from_s": 0.0, "dark_extra_s": 0.0, "dark_alpha": 0.6, "flash_s": 0.2, "flash_alpha": 0.4, "hit_delay_s": 0.07, "hit_down": 8, "stun_side": 14, "eyes_side": 0.08, "eyes_down": 0.17, "boss_eyes_side": 0.22, "boss_eyes_down": 0.22, "cover_in_s": 0.2, "fade_s": 0.8, "blink_s": 0.1, "beam_s": 0.4, "beam_w": 26, "beam_alpha": 0.6, "boss_scale": 2}
+  "params": {"glow_r": 84, "glow_alpha": 0.3, "glow_s": 0.25, "rays": 16, "ray_from": 44, "ray_len": 190, "ray_part": 0.4, "ray_s": 0.3, "ray_alpha": 0.75, "beam_s": 0.25, "beam_alpha": 0.8, "glint_r": 14, "glint_s": 0.3, "glint_delay_s": 0.05, "still_alpha": 0.5, "eyes_side": 0.08, "eyes_down": 0.17, "boss_eyes_side": 0.22, "boss_eyes_down": 0.22, "boss_scale": 2}
 }

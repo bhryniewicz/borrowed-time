@@ -317,6 +317,10 @@
       "enabled": true,
       "seconds": 3.0
     },
+    "menu_intro": {
+      "_note": "Wejście menu po planszy studia (26.12.2026, scripts/ui/main_menu_screen.gd) · ROBOCZE: lead_s – ile ciemnego biura z końcówką sygnału startu przed lotem znaku (było 1 s czerni + 1,9 s)",
+      "lead_s": 0.3
+    },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
     "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z numerem i nazwą piętra zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś” · ROBOCZE",

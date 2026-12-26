@@ -25,6 +25,9 @@ const WIND := 0.55  # podmuch przy zmianie postaci (wysokości ekranu / s)
 const WIND_DROP := 3.2  # jak szybko słabnie (1/s)
 const EMBER_S := 0.45  # czas przejścia koloru żaru
 const ART_PREFIX := "char_screen_"
+## „Ogranicz ruch”: zamiast lotu jeden nieruchomy odczyt nad detektorem (Pokutnik) – środek napisu, px 1920×1080.
+const STILL_READOUT := {"penitent": Vector2(867, 300)}
+const STILL_TEXT := "100%"
 
 var _mat: ShaderMaterial
 var _fx: CharEnter3D
@@ -43,6 +46,8 @@ var _wind_x := 0.0
 var _ember := Color.BLACK
 var _ember_to := Color.BLACK
 var _ember_step := 0.0
+var _still: Label
+var _still_left := 0.0
 
 
 func _init() -> void:
@@ -91,6 +96,7 @@ func show_character(char_id: String, animate: bool, dir := 1) -> void:
 	_mat.set_shader_parameter(&"has_old", _old != null)
 	_mat.set_shader_parameter(&"old_tex", _old)
 	_update_alive_art(char_id)
+	_show_still(char_id if animate and not CharEnterFx.cuts() else "")
 	if not animate:
 		_fx.stop()
 		_set_progress(1.0)
@@ -117,6 +123,21 @@ func _on_fx_started() -> void:
 	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_char_id))
 
 
+## Nieruchomy odczyt przez czas zwykłego przejścia, potem znika bez ruchu; pusta / inna postać – od razu chowa.
+func _show_still(char_id: String) -> void:
+	_still_left = CharEnterFx.DURATION if STILL_READOUT.has(char_id) else 0.0
+	if _still != null:
+		_still.visible = _still_left > 0.0
+	elif _still_left > 0.0:
+		_still = UiBits.label(STILL_TEXT, &"LabelTimer", Pal.GRACE)
+		_still.name = "StillReadout"
+		_still.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_still)
+	if _still_left > 0.0:
+		_still.reset_size()
+		_still.position = ((STILL_READOUT[char_id] as Vector2) / Vector2(1920, 1080) * size - _still.size * 0.5).round()
+
+
 func _fade(s: float) -> void:
 	_set_progress(0.0)
 	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_char_id))
@@ -141,6 +162,9 @@ func reset_push() -> void:
 
 
 func _process(delta: float) -> void:
+	if _still_left > 0.0:
+		_still_left -= delta
+		_still.visible = _still_left > 0.0
 	var on := CharEnterFx.is_alive()
 	if on:
 		_clock += delta

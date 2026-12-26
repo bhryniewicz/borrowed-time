@@ -3,7 +3,7 @@
 # aż przejście się skończy. Zegar stoi, dopóki sztandar wisi – powód `floor_sign` (PAUSE; decyzja autora 24.12.2026);
 # nie ma go jeszcze w Hourglass.PAUSE_REASONS, więc silnik wypisuje ostrzeżenie.
 # Wygląd: niski malowany sztandar „P-001 - Otchłań” (FloorSignBanner).
-# Start życia sam zgłasza pierwszą lokację (piętro −1 + nazwa Kręgu); `announce(n, nazwa)` – inne piętro (wygrywa
+# Start życia sam zgłasza pierwszą lokację (piętro −1 i jego nazwa); `announce(n, nazwa)` – inne piętro (wygrywa
 # ostatnie zgłoszenie). „Ogranicz ruch”: samo przenikanie.
 class_name FloorSign
 extends Control
@@ -40,11 +40,11 @@ static func attach(field: Control) -> FloorSign:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	EventBus.life_started.connect(func(p: Dictionary) -> void:
-		announce(FIRST_FLOOR, LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % int(p.get("circle", 1)))))
-	EventBus.floor_entered.connect(func(p: Dictionary) -> void:  # pętla piętra: zejście niżej w tym samym Kręgu
+	EventBus.life_started.connect(func(_p: Dictionary) -> void:
+		announce(FIRST_FLOOR, LevelPaper.circle_name(PhaseSystem.Moves.name_key(FIRST_FLOOR))))
+	EventBus.floor_entered.connect(func(p: Dictionary) -> void:  # pętla piętra: zejście niżej
 		if int(p.get("depth", FIRST_FLOOR)) > FIRST_FLOOR and not replaced.call():
-			announce(int(p["depth"]), LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % Run.circle)))
+			announce(int(p["depth"]), LevelPaper.circle_name(PhaseSystem.Moves.name_key(int(p["depth"])))))
 	for sig: Signal in [EventBus.run_loaded, EventBus.life_ended]:
 		sig.connect(func(_p: Dictionary) -> void: clear())
 

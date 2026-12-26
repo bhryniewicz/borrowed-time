@@ -85,8 +85,17 @@ func on_strike(m: MachineSystem.MachineInst) -> void:
 		c["charges"] = int(c["charges"]) - 1
 		if int(c["charges"]) <= 0:
 			m.buffs.erase(&"charged")
-	if abilities.has(m.id):
-		(abilities[m.id] as Ability).count("hits")
+	for a: Ability in abilities.values():
+		if a.machine_id == m.id or _hears(a, m):
+			a.count("hits")
+
+
+## Wyzwalacz hits ze scope near liczy tez uderzenia sasiadow (dla pulapek, ktore same nie bija); zepsuta nie liczy.
+static func _hears(a: Ability, m: MachineSystem.MachineInst) -> bool:
+	if a.trigger() != "hits" or str(a.cfg("trigger.scope", Ability.SCOPE_SELF)) == Ability.SCOPE_SELF:
+		return false
+	var own := a.machine()
+	return own != null and not MachineHealth.is_broken(own) and TrapSystem.neighbors(own).has(m)
 
 
 func on_landed(v: VictimSystem.VictimInst) -> void:

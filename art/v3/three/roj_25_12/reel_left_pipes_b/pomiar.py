@@ -1,6 +1,6 @@
 import numpy as np
 from PIL import Image
-P='/home/user/borrowed-time/assets/sprites/v3/roj/reel_left_pipes_b'; a=np.array(Image.open(P+'.png')).astype(int)
+P='/tmp/claude-0/s/944135267093/scratchpad/automat_lewa/reel_left_pipes_b/pelne'; a=np.array(Image.open(P+'.png')).astype(int)
 Z=dict(kaptur=(130,0,390,196),okno=(108,240,412,576),licznik=(156,610,362,674),waluty=(106,690,416,826),zakladki=(104,802,418,1002),wajcha=(418,376,519,602),menu=(464,10,510,58),tabliczki=(108,196,412,240),krzyz1=(58,273,88,315),krzyz2=(55,710,84,750),proporzec1=(46,196,103,427),proporzec2=(42,637,96,848))
 T={'':a}; 
 for s in('_spin','_win'):

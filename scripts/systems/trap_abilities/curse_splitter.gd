@@ -1,5 +1,6 @@
-# Pieczec zwierciadlana (Rozdzielacz klatw): najslabsza z pulapek (ta albo sasiad, najnizszy ulamek zycia) dostaje
-# lustro. Czesc ciosow idzie w lustro (absorb), a sila calego ciosu × thorns wraca do bijacego przy najblizszym pulsie.
+# Pieczec zwierciadlana (Rozdzielacz klatw): co kilka uderzen sasiadow (Rozdzielacz sam nie bije, wiec trigger.scope
+# near) najslabsza z pulapek (ta albo sasiad, najnizszy ulamek zycia, takze zdrowa) dostaje lustro. Czesc ciosow idzie
+# w lustro (absorb), a sila calego ciosu × thorns wraca do bijacego przy najblizszym pulsie.
 # Liczby: data/trap_abilities/curse_splitter.json.
 extends "res://scripts/systems/trap_abilities/base.gd"
 
@@ -7,16 +8,16 @@ extends "res://scripts/systems/trap_abilities/base.gd"
 const END_TARGET_LOST: StringName = &"target_lost"
 
 
-## Naladowana czeka, az ktos stanie przy najslabszej; naprawiona w tym czasie powyzej progu lustra nie dostaje.
+## Remis: najpierw Rozdzielacz, potem sasiedzi w kolejnosci budowy. Przy najslabszej nikt nie musi stac – Rozdzielacz
+## i tak dzieli na nia ciosy sasiadow. Pusta sala: czeka.
 func aim() -> Dictionary:
 	var weakest := machine()
 	for m: MachineSystem.MachineInst in near():
 		if _life(m) < _life(weakest):
 			weakest = m
-	if _life(weakest) >= float(cfg("trigger.pct", 0.0)):
+	if creatures().is_empty():
 		return {}
-	var facing := creatures_near([weakest])
-	return {"victims": facing, "machines": [weakest], "cell": weakest.cells[0]} if not facing.is_empty() else {}
+	return {"victims": creatures_near([weakest]), "machines": [weakest], "cell": weakest.cells[0]}
 
 
 func apply(target: Dictionary) -> void:

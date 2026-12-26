@@ -3,6 +3,9 @@
   "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka. Atak (25.12.2026): piętro 1 bez ataku, niżej część wpisów i bossowie; liczby ataku zmniejszone o połowę, odkąd Maszyny to pułapki i stwory stoją na sali do śmierci.",
   "_generator": "true = piętra losowe (phase.route.random w balance.json; scripts/systems/floor_gen.gd). Plany niżej dają wtedy budżet stworów, ataki i obie hordy; przy false są stałym układem.",
   "generator": true,
+  "_names": "ROBOCZE nazwy pięter (klucze locale/strings.csv): name_keys[i] = piętro i + 1; ostatnie piętro życia (depth >= phase.depths) ma zawsze bottom_name_key; piętro głębiej niż lista (a nie ostatnie) powtarza ostatnią nazwę z listy. Kod: FloorMoves.name_key().",
+  "name_keys": ["UI_FLOOR_NAME_1", "UI_FLOOR_NAME_2", "UI_FLOOR_NAME_3", "UI_FLOOR_NAME_4", "UI_FLOOR_NAME_5"],
+  "bottom_name_key": "UI_FLOOR_NAME_BOTTOM",
   "plans": [
     [
       {"kind": "wave", "count": 8},

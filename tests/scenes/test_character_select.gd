@@ -75,6 +75,21 @@ func test_click_stone_selects_character() -> void:
 	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 2, "zaznaczony kamień")
 	await wait_seconds(CharArtStage.FADE_S + 0.1)  # treść podmienia się w połowie przejścia
 	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "sztandar z nazwą postaci")
+	assert_eq(s._role.text, tr("CHAR_PENITENT_ROLE"), "stanowisko pod sztandarem")
+
+
+func test_role_fits_between_banner_and_card() -> void:
+	var s := _screen("condemned")
+	var before := TranslationServer.get_locale()
+	for locale: String in ["en", "pl"]:
+		TranslationServer.set_locale(locale)
+		for c: Dictionary in GameAPI.snapshot()["characters"]:
+			s._role.show_role(str(c["id"]))
+			assert_ne(s._role.text, "", "%s: brak stanowiska (%s)" % [c["id"], locale])
+			var need := s._role.get_minimum_size()
+			assert_lte(need.x, s._role.BOX.x, "%s: szerokość (%s)" % [c["id"], locale])
+			assert_lte(s._role.AT.y + s._role.BOX.y, CharacterSelectScreen.INFO_POS.y, "nad kartą")
+	TranslationServer.set_locale(before)
 
 
 func test_keys_change_selection_with_wrap() -> void:
@@ -117,7 +132,7 @@ func test_character_names_start_with_the() -> void:
 	TranslationServer.set_locale("en")
 	for c: Dictionary in GameAPI.snapshot()["characters"]:
 		assert_true(tr(str(c["name_key"])).begins_with("THE "), "nazwa EN od THE: %s" % c["id"])
-	assert_eq(tr("CHAR_CLOCKMAKER_NAME"), "THE CLOCKMASTER")
+	assert_eq(tr("CHAR_CLOCKMAKER_NAME"), "THE WATCHMAKER")
 
 
 func test_locked_start_selection_falls_back() -> void:

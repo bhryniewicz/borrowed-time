@@ -104,6 +104,35 @@ func test_boot_goes_straight_to_main_without_screen_or_when_off() -> void:
 	assert_false(INTRO.allowed(true, false, "headless"))
 
 
+## Wczytywanie w tle dłuższe niż plansza: gotowa plansza stoi, bez czerni; pominięcie też czeka.
+func test_board_waits_for_the_game_to_load() -> void:
+	var s := _open()
+	watch_signals(s)
+	s._start_loading()
+	assert_eq(s._loads, INTRO.LOADS)
+	var shade := s.get_node("Shade") as ColorRect
+	s._t = s.seconds * 0.5
+	s.skip()  # w pełnym przebiegu testów sceny są już w pamięci i pętla kończy się od razu
+	for i in 2000:
+		s._process(STEP)
+		if s._loads.is_empty():
+			break
+		assert_eq(shade.color.a, 0.0)
+		assert_eq((s.get_node("Stage/Name") as Label).modulate.a, 1.0)
+		await wait_process_frames(1)
+	assert_eq(s._loads, [] as Array[String], "wczytane")
+	assert_signal_not_emitted(s, "finished")
+	for path: String in INTRO.LOADS:
+		assert_true(ResourceLoader.has_cached(path), path)
+	_run_to(s, STEP * 4.0)
+	assert_signal_emit_count(s, "finished", 1)
+
+
+func test_engine_logo_is_off() -> void:
+	assert_false(bool(ProjectSettings.get_setting("application/boot_splash/show_image", true)))
+	assert_true((ProjectSettings.get_setting("application/boot_splash/bg_color") as Color).is_equal_approx(Pal.VOID))
+
+
 func test_leads_to_main_menu() -> void:
 	var s: INTRO = SCENE.instantiate()
 	get_tree().root.add_child(s)

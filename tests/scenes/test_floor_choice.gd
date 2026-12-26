@@ -54,7 +54,7 @@ func test_sign_announces_first_place_and_leaves() -> void:
 	var s := FloorSign.attach(add_child_autofree(Control.new()) as Control)
 	watch_signals(s)
 	EventBus.life_started.emit({"circle": 1})
-	assert_eq(s._next, [1, LevelPaper.circle_name("UI_CIRCLE_TITLE_1")], "piętro −1 i nazwa Kręgu")
+	assert_eq(s._next, [1, LevelPaper.circle_name("UI_FLOOR_NAME_1")], "piętro −1 i jego nazwa")
 	await wait_process_frames(2)
 	assert_eq(s.get_child_count(), 1, "podpis")
 	s._process(FloorSign.HOLD_S + 2.0)

@@ -1,8 +1,8 @@
 # Samouczek „Szkolenie wstepne” (26.12.2026): rozmowa z Kadrami, ktora prowadzi pierwsze prawdziwe zlecenie.
 # Kroki i wtracenia: data/tutorial/steps.json (DB.tutorial), liczby: balance.json → tutorial. Teksty rysuje UI.
-# Przebieg: pytanie (ekran tutorial_ask, tylko pierwsza nowa gra) -(tutorial_start)-> dzwonek (ekran tutorial_call)
-#   -(tutorial_answer_call)-> krok hello -(tutorial_next)-> StartFlow.begin i dalej w zleceniu; ostatni krok na
-#   raporcie. Z menu glownego tutorial_start od razu dzwoni.
+# Przebieg: pytanie (ekran tutorial_ask, tylko pierwsza nowa gra) albo menu glowne -(tutorial_start)-> StartFlow.begin,
+#   juz w zleceniu dzwonek (UI pokazuje go po pieczatce i planszy pietra) -(tutorial_answer_call)-> krok hello w duzym
+#   oknie -(tutorial_next)-> male okno i dalej; ostatni krok na raporcie. Piasek stoi od dzwonka do konca hello.
 # Jedna trwala instancja Run.tutorial – poza Run.systems (zyje takze miedzy zleceniami). Bez Rng.
 # Nieaktywny: zadnych polaczen z EventBus i zadnych zdarzen (dziennik symulacji bez zmian).
 # Aktywny: zdarzenia z danych trafiaja do kolejki; przetwarza ja process() – koniec GameAPI.decide() i Run.tick().
@@ -19,7 +19,6 @@ const ACTION_NEXT: StringName = &"tutorial_next"
 const ACTION_SKIP: StringName = &"tutorial_skip"
 const WHY_DO_STEP: StringName = &"do_the_step"
 const SCREEN_ASK: StringName = &"tutorial_ask"
-const SCREEN_CALL: StringName = &"tutorial_call"
 const CALL_NONE := "none"
 const CALL_RINGING := "ringing"
 const CALL_FULL := "call"
@@ -36,7 +35,7 @@ const DONE_LIFE_ENDED := "life_ended"
 const DONE_ABANDONED := "abandoned"
 const SOURCE_ASK := "ask"
 const SOURCE_MENU := "menu"
-const THEN_BEGIN := "begin_run"
+const THEN_LIVE := "go_live"
 const THEN_SEEN := "mark_seen"
 const FACE_DEFAULT := "neutral"
 const NEXT_KEY := "UI_TUT_NEXT"
@@ -91,9 +90,9 @@ static func should_ask() -> bool:
 		and not Save.has_run()
 
 
-## Ekran pytania albo rozmowy: akcje startu zlecenia sa wtedy schowane (GameAPI._between_actions).
+## Ekran pytania: akcje startu zlecenia sa wtedy schowane (GameAPI._between_actions).
 static func on_screen() -> bool:
-	return GameAPI.between_screen == SCREEN_ASK or GameAPI.between_screen == SCREEN_CALL
+	return GameAPI.between_screen == SCREEN_ASK
 
 
 static func _cfg(key: String, fallback: Variant) -> Variant:
@@ -144,7 +143,8 @@ func actions(out: Array[Dictionary]) -> void:
 	if not active:
 		return
 	if call_state == CALL_RINGING:
-		out.append(_action(ACTION_ANSWER, true, &""))
+		if not GameAPI.menu_open:
+			out.append(_action(ACTION_ANSWER, true, &""))
 	elif not GameAPI.menu_open and not _current().is_empty():
 		out.append(_action(ACTION_NEXT, _next_ok(out), WHY_DO_STEP))
 	out.append(_action(ACTION_SKIP, true, &""))
@@ -189,7 +189,7 @@ func ask() -> Dictionary:
 	return res
 
 
-## Szkolenie rusza: dzwoni telefon.
+## Szkolenie rusza: zaczyna sie zlecenie, a w nim dzwoni telefon.
 func _ring() -> void:
 	var from_menu := GameAPI.main_menu_open
 	if from_menu:
@@ -199,12 +199,12 @@ func _ring() -> void:
 	reset()
 	active = true
 	_connect_events()
-	StartFlow._open(SCREEN_CALL)
 	EventBus.emit(&"tutorial_started", {"source": SOURCE_MENU if from_menu else SOURCE_ASK})
+	_begin_run()
 	_set_call(CALL_RINGING)
 
 
-## Pytanie, dzwonek i rozmowa -> wybor postaci; w zleceniu gra trwa dalej bez okna; na raporcie = pozegnanie.
+## Pytanie -> wybor postaci; w zleceniu (takze odrzucony dzwonek) gra trwa dalej bez okna; na raporcie = pozegnanie.
 func _skip() -> Dictionary:
 	var before := on_screen()
 	_mark_asked()
@@ -251,9 +251,10 @@ func process() -> void:
 		var q: Dictionary = _queue.pop_front()
 		_handle(StringName(q["e"]), q["p"])
 	if active and _left_screen():
-		_finish(DONE_SKIPPED if settled == "" else _end_reason())
+		_finish(_end_reason())
 	if active and call_state != CALL_RINGING:
-		_next_aside()
+		if call_state != CALL_FULL:
+			_next_aside()
 		if aside == "":
 			_walk()
 	if active and call_state != CALL_RINGING and call_state != CALL_FULL:
@@ -262,12 +263,10 @@ func process() -> void:
 	_busy = false
 
 
-## Gracz wyszedl z rozmowy albo z raportu inna droga (menu glowne, wybor postaci, kurs).
+## Gracz wyszedl z raportu inna droga (menu glowne, wybor postaci, kurs).
 func _left_screen() -> bool:
 	if Run.is_alive:
 		return false
-	if settled == "":
-		return GameAPI.between_screen != SCREEN_CALL
 	return GameAPI.main_menu_open or not [GameAPI.SCREEN_LIFE_SUMMARY, GameAPI.SCREEN_CHARACTER_UNLOCK].has(
 		GameAPI.between_screen)
 
@@ -387,8 +386,8 @@ func _complete(by: String) -> void:
 		return
 	pos += 1
 	match str(s.get("then", "")):
-		THEN_BEGIN:
-			_begin_run()
+		THEN_LIVE:
+			_set_call(CALL_HOLD)
 		THEN_SEEN:
 			taught = true
 			_mark_seen()
@@ -396,12 +395,10 @@ func _complete(by: String) -> void:
 
 ## Prawdziwe zlecenie: te same zasady, szanse i Udzialy co zawsze.
 func _begin_run() -> void:
-	_close_screen()
 	_starting = true
 	StartFlow.begin({"character": str(_cfg("character", String(Meta.DEFAULT_CHARACTER)))}, "tutorial")
 	_starting = false
 	step_tick = Run.tick_count
-	_set_call(CALL_HOLD)
 
 
 func _mark_seen() -> void:
@@ -413,7 +410,7 @@ func _end_reason() -> String:
 	return DONE_COMPLETED if taught else DONE_LIFE_ENDED
 
 
-## GameAPI.start_life: zlecenie ruszylo poza szkoleniem (begin_life przy dzwonku albo na raporcie).
+## GameAPI.start_life: zlecenie ruszylo poza szkoleniem (begin_life na raporcie).
 func on_life_start() -> void:
 	if active and not _starting:
 		_finish(DONE_SKIPPED if settled == "" else _end_reason())
@@ -432,6 +429,7 @@ func on_settled(reason: StringName) -> void:
 		_finish(DONE_ABANDONED)
 		return
 	settled = String(reason)
+	_set_call(CALL_HOLD)  # raport zawsze w malym oknie
 	_mark_seen()
 	pos = steps().size() - 1
 	if not (_step()["variants"] as Dictionary).has(settled):
@@ -480,7 +478,7 @@ func after_load() -> void:
 
 
 func _sync_pause() -> void:
-	var want := active and Run.is_alive and bool(_current().get("pause", false))
+	var want := active and Run.is_alive and (call_state == CALL_RINGING or bool(_current().get("pause", false)))
 	var has := Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL)
 	if want and not has:
 		Hourglass.push_pause(Hourglass.PAUSE_TUTORIAL)

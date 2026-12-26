@@ -1,6 +1,6 @@
 import sys; import numpy as np
 from PIL import Image,ImageDraw
-SC='/tmp/claude-0/s/944135267093/scratchpad/automat_lewa/'; O='/home/user/borrowed-time/assets/sprites/v3/roj/reel_left_pipes_b'; K=SC+'reel_left_pipes_b/'
+SC='/tmp/claude-0/s/944135267093/scratchpad/automat_lewa/'; K=SC+'reel_left_pipes_b/'; O=K+'pelne'
 pan=Image.open(SC+'panel_bazowy.png').convert('RGB'); a=Image.open(O+'.png'); b=pan.copy(); b.paste(a,(0,0),a)
 im=Image.new('RGB',(1940,1080),(27,26,29)); im.paste(pan,(0,0)); im.paste(b,(530,0))
 for (x,y,w,h),p in(((8,455,130,165),(1070,0)),((95,572,150,120),(1470,0)),((225,565,170,50),(1470,380)),((400,480,119,110),(1070,520))): im.paste(b.crop((x,y,x+w,y+h)).resize((w*3,h*3),0),p)

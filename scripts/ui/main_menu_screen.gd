@@ -12,9 +12,10 @@
 # kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
 # (MenuSlipButton). Żelazne tabliczki PlaqueButton zostają na innych ekranach.
 # Odłożone, nieużywane: siedziba firmy (MenuBackdropHq).
-# Start gry: BLACK_S czerni i ciszy, LEAD_S ciemnego biura z sygnałem startu (`sfx_start`, 23.12.2026), potem znak
-# spada i uderza (wstrząs kadru, dźwięk `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku
-# INTRO_S ≤ 1,5 s; ewentualna muzyka menu dopiero po wejściu (AudioHub.hold_music; dziś menu jest ciche). Klik,
+# Start gry (26.12.2026: bez sekundy czerni, wczytywanie kryje plansza studia): krótko ciemne biuro z końcówką
+# sygnału startu (`sfx_start`; balance.json → ui.menu_intro.lead_s), potem znak spada i uderza (wstrząs kadru, dźwięk
+# `MenuTitle.sfx_hit`) i kolejno wsuwają się przyciski – od lotu znaku INTRO_S ≤ 1,5 s; ewentualna muzyka menu
+# dopiero po wejściu (AudioHub.hold_music; dziś menu jest ciche). Klik,
 # klawisz lub pad pomija (to wejście nie naciska przycisku). Tylko raz na uruchomienie gry: powrót do menu
 # z życia / Drzewa / Ustawień – wszystko od razu na miejscu. „Ogranicz ruch” – jak powrót, a przy starcie gry
 # od razu sam dźwięk stempla (bez ciszy).
@@ -36,10 +37,8 @@ const BTN_IN := 0.22
 const BTN_DROP := 26.0
 const INTRO_S := 1.4
 const LOGO_FADE_S := 0.2  # znak pod drukiem porzucenia
-## Czerń i cisza po włączeniu gry, zanim ruszy sygnał startu (s); nie ma jej przy „Ogranicz ruch”.
-const BLACK_S := 1.0
-## Ciemny kadr przed lotem znaku (s) – tyle gra sygnał startu, zanim spadnie stempel (plik: stempel w LEAD_S + 0,30).
-const LEAD_S := 1.9
+## Tyle sygnału startu jest w pliku przed lotem znaku (s; stempel w LEAD_FILE_S + 0,30) – krótszy wstęp gra końcówkę.
+const LEAD_FILE_S := 1.9
 
 ## Wariant przycisków: 1 kamień, 2 kamień + gotyk, 3 sam napis, 4 kwitek.
 static var btn_style := 3  # wybór autora 22.12.2026: sam napis + bordowa linia pod najechaną pozycją
@@ -50,7 +49,6 @@ static var skip_intro := false  # logo nabite już w tym uruchomieniu gry
 var _backdrop: MenuBackdrop
 var _logo: MenuTitle
 var _intro := false
-var _black: ColorRect  # czerń przed sygnałem startu; null – sygnał już ruszył
 var _title: Control
 var _buttons: VBoxContainer
 var _glow: Control  # poświaty pod całą kolumną
@@ -115,22 +113,10 @@ func _build_title() -> void:
 		AudioHub.play(MenuTitle.sfx_hit)
 		return
 	_intro = true
-	_logo.stamp(BLACK_S + LEAD_S)
+	var lead := clampf(float(DB.balance.get_value("ui.menu_intro.lead_s", 0.0)), 0.0, LEAD_FILE_S)
+	_logo.stamp(lead)
 	AudioHub.hold_music(true)
-	_black = ColorRect.new()
-	_black.name = "Black"
-	_black.color = Pal.VOID_DEEP
-	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_black.top_level = true  # nad wszystkim, też poza kadrem 1920×1080 (aspect expand)
-	_black.z_index = 1
-	_black.size = get_viewport_rect().size
-	add_child(_black)
-
-
-func _end_black() -> void:
-	if _black != null:
-		_black.queue_free()
-		_black = null
+	AudioHub.play(sfx_start, {"from": LEAD_FILE_S - lead})
 
 
 ## Start gry: wstrząs kadru z MenuTitle i kolejne wejścia przycisków (przezroczystość + zjazd BTN_DROP).
@@ -142,9 +128,6 @@ func _process(_delta: float) -> void:
 	if t >= INTRO_S or Settings.reduce_motion:
 		_end_intro()
 		return
-	if _black != null and t >= MenuTitle.START_AT - LEAD_S:
-		_end_black()
-		AudioHub.play(sfx_start)
 	var hit := t - MenuTitle.HIT_AT
 	_backdrop.kick(_logo.shake, 1.0 + ReelWinFxKit.punch(hit, 0.0, 0.03, 0.09))
 	_logo.position = TITLE_AT + _logo.shake * 0.35
@@ -168,7 +151,6 @@ func _place_buttons(t: float) -> void:
 ## Koniec albo pominięcie startu: wszystko na miejscu.
 func _end_intro() -> void:
 	_intro = false
-	_end_black()
 	AudioHub.hold_music(false)
 	if _logo.time() < MenuTitle.HIT_AT:
 		AudioHub.stop(sfx_start)  # pominięte przed uderzeniem: sygnał milknie, stempel gra od razu
@@ -287,7 +269,7 @@ static func save_line(info: Dictionary) -> String:
 	return " · ".join(parts)
 
 
-## Szkolenie wstępne: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `tutorial_start`.
+## Szkolenie wstępne: przy zapisanym życiu najpierw druk porzucenia, inaczej pieczątka i `tutorial_start` (_hub.gd).
 func _on_training() -> void:
 	if bool(GameAPI.menu_json().get("has_run", false)):
 		_to_training = true
@@ -295,7 +277,7 @@ func _on_training() -> void:
 		return
 	var a := MenuBits.find(&"tutorial_start")
 	if not a.is_empty() and bool(a.get("enabled", false)):
-		GameAPI.decide({"id": "tutorial_start", "params": a.get("params", {})})
+		get_tree().call_group(&"tutorial_hub", &"start_training")
 
 
 ## Start: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `next_life`.

@@ -9,6 +9,8 @@ config_version=5
 config/name="Borrowed Time"
 config/version="0.13.0"
 run/main_scene="res://scenes/main/boot.tscn"
+boot_splash/bg_color=Color(0.105882, 0.101961, 0.113725, 1)
+boot_splash/show_image=false
 config/features=PackedStringArray("4.7")
 
 [autoload]

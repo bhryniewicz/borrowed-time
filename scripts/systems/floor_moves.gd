@@ -13,7 +13,7 @@ const DIRS: Array[String] = ["left", "right", "up", "down"]
 ## Obraz zejscia (phase.transitions.floor_style): plansza tytulowa (floor_title_seconds) albo winda (floor.seconds).
 const STYLE_TITLE := "title"
 const STYLES: Array[String] = [STYLE_TITLE, "lift"]
-const NAME_KEY_FMT := "UI_CIRCLE_TITLE_%d"
+const NAME_KEY_FMT := "UI_CIRCLE_TITLE_%d"  # bez nazw pieter w danych: nazwa Kregu
 
 ## Rodzaj przejscia, ktore trzyma piasek (&"" = zadne) i jego reszta.
 var kind: StringName = &""
@@ -44,7 +44,7 @@ func enter_room(from: int, to: int, depth: int, rooms: int) -> void:
 func enter_floor(from_depth: int, to_depth: int) -> void:
 	_begin(FLOOR)
 	EventBus.emit(&"floor_transition", {"from_depth": from_depth, "to_depth": to_depth,
-		"name": NAME_KEY_FMT % Run.circle, "seconds": seconds(FLOOR), "pauses": holds()})
+		"name": name_key(to_depth), "seconds": seconds(FLOOR), "pauses": holds()})
 
 
 ## Koniec przejscia, ktore trzyma piasek (czas minal, gracz pominal albo ruszyl fale).
@@ -73,6 +73,16 @@ func to_json() -> Dictionary:
 	return {"kind": String(kind), "left_s": left_s()}
 
 
+## Klucz nazwy pietra (data/floors.json): ostatnie pietro zycia ma zawsze bottom_name_key, glebiej niz lista = ostatnia
+## nazwa z listy.
+static func name_key(depth: int) -> String:
+	var bottom := str(DB.floors.get("bottom_name_key", ""))
+	if bottom != "" and depth >= int(DB.balance.get_value("phase.depths", 1)):
+		return bottom
+	var keys: Array = DB.floors.get("name_keys", [])
+	return NAME_KEY_FMT % Run.circle if keys.is_empty() else str(keys[clampi(depth - 1, 0, keys.size() - 1)])
+
+
 static func floor_style() -> String:
 	return str(DB.balance.get_value("phase.transitions.floor_style", STYLE_TITLE))
 
@@ -94,6 +104,9 @@ static func validate() -> Array[String]:
 	for k: StringName in [ROOM, FLOOR]:
 		if seconds(k) <= 0.0:
 			out.append("balance.json phase.transitions.%s.seconds musi byc > 0" % k)
+	for key: Variant in (DB.floors.get("name_keys", []) as Array) + [DB.floors.get("bottom_name_key", "")]:
+		if not key is String or str(key) == "":
+			out.append("floors.json name_keys / bottom_name_key: pusty klucz nazwy pietra")
 	if not STYLES.has(floor_style()):
 		out.append("balance.json phase.transitions.floor_style: '%s' – title | lift" % floor_style())
 	var dirs: Variant = DB.balance.get_value("phase.transitions.room_dirs", null)

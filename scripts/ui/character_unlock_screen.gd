@@ -49,6 +49,9 @@ func _ready() -> void:
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
 	_banner = ScreenBannerBig.attach_big(self, str(_c.get("name_key", "")))
+	var role := CharacterSelectScreen.CharRoleLine.new()
+	add_child(role)
+	role.show_role(str(_c.get("id", "")))
 	_info = CharInfoBody.card()
 	_info.position = CharacterSelectScreen.INFO_POS
 	_info.visible = false
@@ -67,7 +70,7 @@ func _ready() -> void:
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
 	b.position = Vector2(1920 - CharacterSelectScreen.BEGIN_RIGHT, 1080 - MARGIN) - b.size
-	_ui = [_banner, caption, b]
+	_ui = [_banner, role, caption, b]
 	for c in _ui:
 		c.visible = false
 	_art.ui_cue.connect(_show_ui)

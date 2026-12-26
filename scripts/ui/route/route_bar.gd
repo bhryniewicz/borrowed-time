@@ -90,7 +90,7 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 	_route = phase.get("route", [])
 	var depth := int(phase.get("depth", 1))
 	var here := spot(_route)
-	_floor_name = ScreenBanner.title_case(LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % Run.circle))
+	_floor_name = ScreenBanner.title_case(LevelPaper.circle_name(PhaseSystem.Moves.name_key(depth)))
 	_folded = false
 	_folded = may_fold and _width() > max_w
 	size = Vector2(_width(), HEIGHT)
