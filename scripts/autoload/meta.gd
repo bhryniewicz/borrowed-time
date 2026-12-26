@@ -10,11 +10,12 @@
 # circles_seen, last_circle, last_level, circle_unlocked) – usuniety 25.12.2026, w starych zapisach ignorowany.
 # Schemat 10 (24.12.2026, Kurs udzialow zamiast Akt): scars = LACZNE zarobione Udzialy (nic ich nie wydaje; stary
 # zapis: stan konta + perks_paid), shares_seen; pola perks_owned, perks_paid, perk_choices znikaja.
+# Schemat 11 (26.12.2026): character_goals.done_by_character {id: 1 | 2} – poziom 2 = wygrana bez umow obcych firm.
 # shares_pending (24.12.2026, bez zmiany schematu – brak = 0): premia czekajaca na decyzje ShareGambleSystem.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 10
+const SCHEMA_VERSION := 11
 const DEFAULT_CHARACTER: StringName = &"condemned"
 ## head_only: licznik po Lombardzie Ciala (usuniety 22.12.2026) – zostaje tylko dla zgodnosci starych zapisow.
 const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won", "head_only"]
@@ -27,7 +28,8 @@ var shares_seen: int = 0
 var shares_pending: int = 0
 var lives_played: int = 0
 var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
-## M11: postep celow odblokowania (CharacterSystem): {recruited_total: int, lives_by_character: {id: n}}.
+## M11: postep celow odblokowania (CharacterSystem): {recruited_total: int, lives_by_character: {id: n},
+## done_by_character: {id: poziom ukonczenia 1–2}}.
 var character_goals: Dictionary = {}
 ## M11: ostatnio wybrana postac (begin_life / play_as) – zaznaczona na ekranie wyboru, domyslna dla begin_life {}.
 var last_character: StringName = DEFAULT_CHARACTER
@@ -129,6 +131,8 @@ func load_from_dict(src: Dictionary) -> void:
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 10 -> 11 (26.12.2026): poziomy ukonczenia postaci najwyzej 1 (wczesniej nic nie przyznawalo 2, a zapis nie pamieta,
+## czy byly umowy obcych firm); zepsute pole znika.
 ## 9 -> 10 (24.12.2026): scars += Σ perks_paid (takze perkow usunietych z gry), shares_seen 0, postacie z minietych
 ## progow kursu od razu odblokowane (juz odblokowane zostaja), pola perkow usuniete.
 ## 6 -> 9: tylko dawny wybor Kregu i poziomu (usuniety 25.12.2026) – nic do przeliczenia.
@@ -165,7 +169,23 @@ static func migrate(src: Dictionary) -> Dictionary:
 	if int(d.get("schema", 1)) < 10:
 		_to_share_track(d)
 		d["schema"] = 10
+	if int(d.get("schema", 1)) < 11:
+		_to_done_levels(d)
+		d["schema"] = 11
 	return d
+
+
+## 10 -> 11: poziom ukonczenia ze starego zapisu to najwyzej wygrany bieg.
+static func _to_done_levels(d: Dictionary) -> void:
+	if not d.get("character_goals") is Dictionary:
+		return
+	var goals: Dictionary = d["character_goals"]
+	var done: Variant = goals.get(CharacterSystem.KEY_DONE_BY)
+	if not done is Dictionary:
+		goals.erase(CharacterSystem.KEY_DONE_BY)
+		return
+	for id: Variant in done:
+		done[id] = clampi(int(done[id]), 0, CharacterSystem.DONE_WON)
 
 
 ## 9 -> 10: wydane Udzialy wracaja do kursu lacznego, postacie z minietych progow sa odblokowane.

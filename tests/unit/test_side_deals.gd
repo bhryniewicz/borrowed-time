@@ -124,21 +124,21 @@ func test_accept_pays_and_raises_suspicion() -> void:
 	_put(["procedure", "head_contract"])
 	Run.scrap = 0
 	var a := Flow.action(ACCEPT)
-	assert_eq(a["cost"], {"scrap": 8})
+	assert_eq(a["cost"], {"scrap": 4})
 	assert_eq(a["why_disabled"], &"no_currency")
 	assert_false(bool(_sign("procedure")["ok"]))
 	assert_false(bool(_sign("onyx")["ok"]), "druku spoza oferty nie da sie podpisac")
-	Run.scrap = 10
+	Run.scrap = 6
 	var base := Run.effects.stat(&"boss_damage_mult")
 	assert_true(bool(_sign("procedure")["ok"]))
 	assert_eq(Run.scrap, 2)
-	assert_almost_eq(Run.effects.stat(&"boss_damage_mult"), base * 1.15, 0.001)
+	assert_almost_eq(Run.effects.stat(&"boss_damage_mult"), base * 1.3, 0.001)
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
 	var d := _deals()
-	assert_eq(float(d["suspicion"]), 15.0)
+	assert_eq(float(d["suspicion"]), 50.0)
 	assert_eq(d["at_risk"], "procedure")
 	assert_eq(d["signed"][0]["id"], "procedure")
-	assert_eq(_of("side_deal_accepted")[0]["cost"], {"scrap": 8})
+	assert_eq(_of("side_deal_accepted")[0]["cost"], {"scrap": 4})
 	assert_eq(_of("suspicion_changed")[0]["reason"], "accepted")
 	assert_almost_eq(float(d["controller_chance"]), float(a["preview"]["chance_after"]), 0.000001)
 	assert_false(Run.side_deals._pool("nimbus").has("procedure"), "podpisana nie wraca")
@@ -155,7 +155,7 @@ func test_every_offer_works() -> void:
 			Run.machines.instances[0].hp = 1.0
 		_put([id])
 		var was := {"blood": Run.blood, "souls": Run.souls, "scrap": Run.scrap, "sand": Run.sand_ticks,
-			"slots": Run.slots_total, "quartz": Run.crystal_count(&"quartz"), "onyx": Run.crystal_count(&"onyx"),
+			"quartz": Run.crystal_count(&"quartz"), "onyx": Run.crystal_count(&"onyx"),
 			"mods": Run.effects.layer.mods.size()}
 		assert_true(bool(_sign(id)["ok"]), id)
 		assert_eq(Run.currency_value(&"souls"), was["souls"] - (int(o["cost"]) if o.get("currency") == "souls" else 0), id)
@@ -164,8 +164,6 @@ func test_every_offer_works() -> void:
 		match id:
 			"warranty":
 				assert_eq(MachineHealth.points(Run.machines.instances[0]), Run.machines.instances[0].hp_max)
-			"extra_desk":
-				assert_eq(Run.slots_total, int(was["slots"]) + 1)
 			"quartz":
 				assert_eq(Run.crystal_count(&"quartz"), int(was["quartz"]) + 2)
 			"onyx":
@@ -174,15 +172,15 @@ func test_every_offer_works() -> void:
 			"valves":
 				assert_eq(Run.scrap, int(was["scrap"]) + 8)
 			"advance":
-				assert_eq(Run.blood, int(was["blood"]) + 300)
+				assert_eq(Run.blood, int(was["blood"]) + 150)
 				_loses_after(180.0, 45.0)
 			"overpressure":
 				_loses_after(90.0, 10.0)
 				_loses_after(90.0, 10.0)
 			"merit_bonus":
-				var souls := Run.souls
+				var blood := Run.blood
 				EventBus.emit(&"wave_cleared", {"depth": 1, "wave": 2, "kind": "horde", "time_s": 1.0})
-				assert_eq(Run.souls, souls + 5)
+				assert_eq(Run.blood, blood + 25)
 
 
 ## Po `s` sekundach gry (czekanie w HORDE_READY) z zegara znika dodatkowe `lost`.
@@ -239,22 +237,23 @@ func test_shown_chance_matches_rolls() -> void:
 
 
 func test_controller_voids_shown_contract() -> void:
+	DB.balance.override("side_deals.risk_cap_pct", 1000)  # suma bez sufitu, zeby bylo widac spadek
 	_go()
 	_put(["overpressure"])
 	assert_true(bool(_sign("overpressure")["ok"]))
-	Run.side_deals.signed.push_front({"id": "procedure", "firm": "nimbus", "risk_pct": 15.0, "annullable": true,
+	Run.side_deals.signed.push_front({"id": "procedure", "firm": "nimbus", "risk_pct": 50.0, "annullable": true,
 		"depth": 1})
-	Run.side_deals.signed.append({"id": "advance", "firm": "sulphur", "risk_pct": 30.0, "annullable": false, "depth": 1})
+	Run.side_deals.signed.append({"id": "advance", "firm": "sulphur", "risk_pct": 100.0, "annullable": false, "depth": 1})
 	assert_eq(_deals()["at_risk"], "overpressure", "najwieksze ryzyko z uniewaznialnych")
 	DB.balance.override("reels.visit.first_floor_min_spins", 0)
 	Run.years_sys.visit.request([4] as Array[int], 1)
 	assert_eq(_of("side_deal_voided").size(), 0, "najpierw wejscie kontrolera")
 	GameAPI.advance(DB.balance.s_to_ticks(float(DB.balance.get_value("reels.visit.delay_s", 0.0))) + 2)
-	assert_eq(_of("side_deal_voided"), [{"id": "overpressure", "firm": "sulphur", "risk_pct": 30.0, "depth": 1}])
+	assert_eq(_of("side_deal_voided"), [{"id": "overpressure", "firm": "sulphur", "risk_pct": 100.0, "depth": 1}])
 	assert_eq(_of("shackle_offer").size(), 1, "potem zwykla oferta")
 	assert_eq(Run.effects.stat(&"trap_damage_mult"), 1.0, "zysk zniknal")
 	assert_eq(Run.effects.periodics.size(), 0, "haczyk zniknal")
-	assert_eq(Run.side_deals.suspicion(), 45.0)
+	assert_eq(Run.side_deals.suspicion(), 150.0)
 	assert_eq(_of("suspicion_changed").back()["reason"], "voided")
 	assert_eq(_deals()["voided"], ["overpressure"])
 	assert_eq(_deals()["at_risk"], "procedure")
@@ -270,7 +269,7 @@ func test_controller_without_contracts() -> void:
 func test_paper_shows_what_inspection_takes() -> void:
 	assert_eq(Run.side_deals.offer_json("onyx")["at_risk_after"], "", "nieuniewaznialna")
 	assert_eq(Run.side_deals.offer_json("procedure")["at_risk_after"], "SIDE_PROCEDURE_NAME")
-	Run.side_deals.signed.append({"id": "overpressure", "firm": "sulphur", "risk_pct": 30.0, "annullable": true,
+	Run.side_deals.signed.append({"id": "overpressure", "firm": "sulphur", "risk_pct": 100.0, "annullable": true,
 		"depth": 1})
 	assert_eq(Run.side_deals.offer_json("procedure")["at_risk_after"], "SIDE_OVERPRESSURE_NAME", "wieksze ryzyko")
 	assert_eq(Run.side_deals.offer_json("head_contract")["at_risk_after"], "SIDE_HEAD_CONTRACT_NAME", "remis: nowsza")
@@ -278,7 +277,7 @@ func test_paper_shows_what_inspection_takes() -> void:
 
 func test_newest_goes_first_on_tie() -> void:
 	for id: String in ["second_shift", "head_contract"]:
-		Run.side_deals.signed.append({"id": id, "firm": "sulphur", "risk_pct": 30.0, "annullable": true, "depth": 1})
+		Run.side_deals.signed.append({"id": id, "firm": "sulphur", "risk_pct": 100.0, "annullable": true, "depth": 1})
 	assert_eq(Run.side_deals.at_risk(), "head_contract")
 
 
@@ -296,7 +295,7 @@ func test_save_after_signing_keeps_contract() -> void:
 	var before := JSON.stringify(Run.snapshot())
 	_reload()
 	assert_eq(JSON.stringify(Run.snapshot()), before)
-	assert_eq(Run.side_deals.suspicion(), 30.0)
+	assert_eq(Run.side_deals.suspicion(), 100.0)
 	_loses_after(90.0, 10.0)
 	assert_eq(Run.side_deals.on_controller(), "overpressure")
 	assert_eq(Run.effects.stat(&"trap_damage_mult"), 1.0)

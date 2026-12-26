@@ -8416,8 +8416,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): tasak; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "source": "art/v3/gen_char_stone_glyphs_klasy.py (26.12.2026 – ROBOCZE; styl wg art/v3/src/char_glyphs_dokladne_wzorzec.png)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): krótkie działo z obłokiem gazu; drobna siatka pikseli 168 → 84 px, kreska wewnątrz, światło z lewej-góry.",
       "filter": "linear"
     },
     {
@@ -8431,8 +8431,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): krzyż; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "source": "art/v3/gen_char_stone_glyphs_klasy.py (26.12.2026 – ROBOCZE; styl wg art/v3/src/char_glyphs_dokladne_wzorzec.png)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): ręczny detektor (skrzynka ze wskaźnikiem i anteną); drobna siatka pikseli 168 → 84 px, kreska wewnątrz, światło z lewej-góry.",
       "filter": "linear"
     },
     {

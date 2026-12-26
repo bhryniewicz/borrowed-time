@@ -120,4 +120,4 @@ Klucz = `PACT_SAY_` + id Paktu wielkimi literami (`pact_of_hours` → `PACT_SAY_
 
 ## Opisy „kim jest” (21.12)
 
-`CHAR_<ID>_DESC` (EN+PL, `locale/strings.csv`) dla wszystkich 5 postaci; czytają je ekran wyboru i ekran odblokowania (bez klucza: motto). Jedno zdanie bez liczb; Pokutnik ma wcześniejszy, dłuższy tekst.
+`CHAR_<ID>_DESC` (EN+PL, `locale/strings.csv`) dla wszystkich 5 postaci; czytają je ekran wyboru i ekran odblokowania (bez klucza: motto). Bez liczb, ton: firma od oddemoniania, sucho i korporacyjnie, bez gore. 26.12 – pod nowe ilustracje: Rzeźnik = utylizacja gazem (moc `UI_CREST_BUTCHER_NAME` FUMIGATION / FUMIGACJA, mechanika bez zmian, nowe też motto i `UI_SHARES_D_BUTCHER`), Pokutnik = detektor (nowe motto i opis), Pracownik = świeżo przyjęty.

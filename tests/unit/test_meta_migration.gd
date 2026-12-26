@@ -187,3 +187,17 @@ func test_v9_broken_perk_fields() -> void:
 	Meta.load_from_dict({"schema": 9, "scars": 5, "perks_owned": "x", "perks_paid": [1], "characters_unlocked": null})
 	assert_eq(Meta.scars, 5)
 	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])
+
+
+## 10 -> 11: ukonczenia postaci zostaja, ale najwyzej na poziomie 1; w schemacie 11 poziom 2 przechodzi bez zmian.
+func test_v10_done_levels() -> void:
+	var d := {"schema": 10, "scars": 5, "character_goals": {"recruited_total": 3,
+		"done_by_character": {"butcher": 1, "penitent": 2}}}
+	Meta.load_from_dict(d)
+	assert_eq(Meta.character_goals, {"recruited_total": 3, "done_by_character": {"butcher": 1, "penitent": 1}})
+	assert_eq(int(d["character_goals"]["done_by_character"]["penitent"]), 2, "zrodlo bez zmian")
+	d["schema"] = 11
+	Meta.load_from_dict(d)
+	assert_eq(int(Meta.character_goals["done_by_character"]["penitent"]), 2)
+	Meta.load_from_dict({"schema": 10, "character_goals": {"done_by_character": [1]}})
+	assert_eq(Meta.character_goals, {}, "zepsute pole znika")

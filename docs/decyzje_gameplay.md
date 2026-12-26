@@ -71,7 +71,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 
 ## Zegar i bossowie
 
-- **ustalone:** Czas liczy zegarek. Na piętro losowo około 10–15 minut, zależnie od postaci i drogi. Zegar stoi, gdy wisi sztandar piętra.
+- **ustalone:** Czas liczy zegarek. Na piętro losowo około 11–14 minut (od 26.12; wcześniej 10–15), zależnie od postaci i drogi. Zegar stoi, gdy wisi sztandar piętra.
 - **ustalone:** Na ostatnim piętrze trzeba pokonać głównego bossa w wyznaczonym czasie.
 - **ustalone:** Na niższych piętrach trzeba zabić co najmniej mini-bossa, żeby zejść.
 - **otwarte:** Zegar bossa: jeden zegar piętra, osobny krótki zegar po wejściu na bossa (na przykład minuta, porażka kończy bieg), czy baza plus część zaoszczędzonego czasu. Trzeba zamknąć drogę do nadużywania czasu.
@@ -384,7 +384,97 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Druki Kata i Spowiednika** przy wyborze losu Ocalonego zostają przekreślone.
 - **Pieczęć Zwierciadlana** (Rozdzielacz klątw) ładuje się uderzeniami i idzie na najsłabszą pułapkę.
 - **Rury po lewej stronie automatu:** wariant B.
-- **Balans** ofert obcych firm i losowych tras oddany do symulacji (Analityk).
+- **Balans** ofert obcych firm i losowych tras zmierzony symulacją (Analityk) – raport: `docs/balans/2026-12-26_trasy_i_oferty.md`; wdrożone zmiany: sekcja „Runda 26.12 (2): otwarte pytania” niżej.
 - **Nowe ilustracje Rzeźnika i Pokutnika** od autora (Rzeźnik – postać z działem i zbiornikiem gazu; Pokutnik – postać z detektorem i latarnią), tylko wykadrowane i przeskalowane, bez przemalowania.
 - **Animacje przejścia tych klas:** Rzeźnik rozpyla gaz, u Pokutnika szybko lecą w górę migające odczyty procentowe (12% → 100%); długość i mechanizm jak u pozostałych klas.
 - **Korporacyjne nazwy klas ze stanowiskami:** Pracownik – nowo zatrudniony operator; Rzeźnik – specjalista od utylizacji; Pokutnik – specjalista od oczyszczania; Hazardzista – dział ryzyka; Zegarmistrz – dział kontroli czasu. Stanowisko widać pod sztandarem z nazwą (`CHAR_<ID>_ROLE`); id w kodzie bez zmian.
+
+## Wdrożone roboczo 26.12 (do potwierdzenia przez autora)
+- **Pieczęć Zwierciadlana – przerwa 10 s** po zgaśnięciu lustra (uderzenia się wtedy nie liczą): przy najszybszym sąsiedzie lustro stoi ok. 32% walki zamiast 2/3, przy wolnych sąsiadach dalej 1–2 razy na falę. Liczba: `trigger.cooldown_s` w `data/trap_abilities/curse_splitter.json`.
+- **Ukończenie klasy, poziom 2 (kolorowa czaszka):** wygrane zlecenie bez podpisania ani jednej umowy obcej firmy (NIMB, Siarka); umowa unieważniona przez kontrolera też się liczy jako podpisana. Stare zapisy zostają na poziomie 1. Próg: `characters.done_clean_max_side_deals` w `data/balance.json` (0; −1 wyłącza poziom 2).
+
+## Runda 26.12 (2): otwarte pytania
+
+Wszystkie liczby ROBOCZE. Po tych zmianach **nie było nowej symulacji balansu**. Zrzuty z kontroli (wybór klasy, oferty) były tylko w katalogu roboczym sesji – nie ma ich w repo.
+
+### Oferty obcych firm (NIMB, Siarka) – stare → nowe
+Druki: `data/side_deals/deals.json`, lista `offers[]`, wpis o danym `id`. Teksty druków biorą liczby z danych (`gain_args` / `price_args`), więc zmiana liczby nie wymaga zmiany tekstu.
+
+| Druk (`id`) | Było | Jest | Klucz we wpisie druku |
+| --- | --- | --- | --- |
+| Dodatkowe biurko (`extra_desk`) | 250 Krwi, +1 Gniazdo (nic nie dawało) | **usunięty** razem z tekstami `SIDE_EXTRA_DESK_*` | – |
+| Premia uznaniowa (`merit_bonus`) | +5 Dusz po fali | **+25 Krwi** po fali (koszt 120 Krwi bez zmian) | `effects[0].effect.type` = `add_blood`, `effects[0].effect.value` |
+| Gwarancja serwisowa (`warranty`) | 100 Krwi | **40 Krwi** | `cost` |
+| Świetlista procedura (`procedure`) | 8 Zaworów, +15% na bossa | **4 Zawory, +30%** | `cost`, `effects[0].value` (1.3 = +30%) |
+| Zaliczka bez pytań (`advance`) | +300 Krwi | **+150 Krwi** (haczyk bez zmian: po 180 s −45 s) | `effects[0].value` |
+| Rabat pracowniczy (`staff_rate`) | −15% cen | **−30% cen** (koszt 50 Dusz bez zmian) | `effects[0].value` (0.7 = −30%) |
+
+Liczby w `data/balance.json`:
+
+| Co | Było | Jest | Klucz |
+| --- | --- | --- | --- |
+| Podejrzenie za podpis: NIMB / Siarka | +15% / +30% | **+50% / +100%** | `side_deals.risk_pct.nimbus`, `side_deals.risk_pct.sulphur` |
+| Sufit Podejrzenia | 150% | 150% (bez zmian) | `side_deals.risk_cap_pct` |
+| Czas piętra | 600–900 s | **660–840 s** (11–14 min) | `phase.floor_time_s.min`, `phase.floor_time_s.max` |
+
+- Tekst Premii zmienił walutę: `SIDE_MERIT_BONUS_GAIN` w `locale/strings.csv` (Krew) i w domyślnej skórce `locale/skins/coins.csv` (monety).
+- W kodzie usunięty martwy warunek `requires: floor_slot` (`scripts/systems/side_deal_system.gd`).
+
+### Ukończenie klasy – poziom 2 (kolorowa czaszka)
+- **Kryterium:** wygrane zlecenie bez ani jednej podpisanej umowy obcej firmy. Umowa unieważniona przez kontrolera też liczy się jako podpisana.
+- **Gdzie zmienić:** `data/balance.json` → `characters.done_clean_max_side_deals` (0 = żadnej umowy; większa liczba = tyle umów wolno; −1 = poziomu 2 nie ma). Przy zmianie progu popraw oba teksty dymka: `UI_CHAR_DONE_1_DESC` i `UI_CHAR_DONE_2_DESC` w `locale/strings.csv`.
+- Logika: `scripts/systems/character_system.gd`; zapis `Meta` ma schemat 11 (`scripts/autoload/meta.gd`), stare zapisy zostają najwyżej na poziomie 1. Podsumowanie życia ma pole `side_deals_signed`.
+
+### Pieczęć Zwierciadlana – przerwa
+- Po zgaśnięciu lustra **10 s przerwy**; uderzenia w tym czasie się nie liczą. Przy najszybszym sąsiedzie lustro stoi ok. 32% walki (bez przerwy ok. 2/3), przy wolnych sąsiadach 1–2 razy na falę.
+- **Gdzie zmienić:** `data/trap_abilities/curse_splitter.json` → `trigger.cooldown_s` (obok `trigger.n` = ile uderzeń ładuje lustro). Opis umiejętności bierze przerwę z danych (argument `{c}`).
+
+### Nazwy i opisy klas
+Teksty w `locale/strings.csv` (kolumny `en`, `pl`). Id klas, mechanika i dane bez zmian. Nazwy klas zostały: Pracownik, Rzeźnik, Pokutnik, Hazardzista, Zegarmistrz.
+
+| Klucz | Nowe (PL) |
+| --- | --- |
+| `CHAR_CONDEMNED_DESC` | Świeżo przyjęty. Bez szkolenia i sztuczek – kaptur, identyfikator i to, co zrzuci Zsyp. |
+| `CHAR_BUTCHER_MOTTO` | Zero resztek. Zero uwag w protokole. |
+| `CHAR_BUTCHER_DESC` | Najpierw rozpyla, potem wypełnia druk. Czego dotknie gaz, to sprawa zamknięta. Litości nie ma w zakresie obowiązków. |
+| `UI_CREST_BUTCHER_NAME` (nazwa mocy) | FUMIGACJA (było: RZEŹ) |
+| `UI_SHARES_D_BUTCHER` | Przychodzi z własną butlą. Firma nie pyta, co w środku. |
+| `CHAR_PENITENT_MOTTO` | Wykryć. Oczyścić. Odpokutować. |
+| `CHAR_PENITENT_DESC` | Wziął tę robotę za własne winy. Każdy pokój bada detektorem i ufa widmowym pułapkom bardziej niż ostrzom. |
+
+Zegarmistrz, Hazardzista i reszta tekstów Pracownika bez zmian. Motta nie widać na karcie wyboru klasy (karta pokazuje opis).
+
+### Kamienie klas (znaki na ekranie wyboru)
+- **Rzeźnik:** krótkie działo z obłokiem gazu (było: tasak). **Pokutnik:** ręczny detektor z anteną i falami sygnału (było: krzyż).
+- Pliki: `assets/ui/char_select/glyph_butcher.png`, `glyph_penitent.png` (84×84; id w `data/assets.json`: `char_glyph_butcher`, `char_glyph_penitent`, status `placeholder`). Te same znaki pokazuje tor udziałów.
+- Generator: `art/v3/gen_char_stone_glyphs_klasy.py`. Zieleń gazu i fal to lista `GAZ` w tym pliku. Uwaga: stary `art/v3/gen_char_stone_glyphs.py` po uruchomieniu nadpisuje klucz, karty i zegarek starszymi wersjami.
+
+### Wnioski z symulacji 26.12
+Pełny raport: `docs/balans/2026-12-26_trasy_i_oferty.md`.
+
+- **Co zmierzono:** 990 żyć na prawdziwej logice gry bez ekranu, 30 tych samych ziaren w każdym wariancie, cztery boty (zrównoważony, budowniczy, nowicjusz, hazardzista), do 3 pięter. Pomiar na liczbach sprzed zmian.
+- **Trasy są równe:** liczba stworów między ziarnami różni się o ok. ±5%, nie znaleziono trasy niegrywalnej. O wyniku decyduje styl gry i wylosowany czas piętra, nie układ sal.
+- **NIMB był pułapką:** „zawsze NIMB” 27/30 wygranych wobec 30/30 bez ofert. Siarka była lepsza; Zaliczka (+300 Krwi) była oczywistym wyborem; „Dodatkowe biurko” nic nie robiło.
+- **Kontrola prawie nic nie kosztowała:** ok. 1 wizyta na życie bez umów, +0,1–0,2 z ofertami.
+- **Wdrożono (propozycje 1–7):** wszystko z tabel wyżej. Symulacją sprawdzone były tylko: pakiet NIMB (usunięcie biurka, Gwarancja 40, Procedura 4 / +30%, Premia przy **15** Krwi) – „zawsze NIMB” 30/30; oraz czas piętra 660–840 s – nowicjusz 24/30 → 26/30. Premia 25, Zaliczka 150, Rabat −30% i Podejrzenie 50/100 opierają się na rachunku.
+- **NIE wdrożone, czeka na decyzję:**
+  1. **Kapanie:** `phase.route.gen.templates.trickle.spawn_every_s` 3 → 2 w `data/balance.json` (sale kapania trwają 48–65 s, ok. 70% dłużej niż inne). Opcjonalnie obok `phase.route.gen.battles` [[4,6],[5,6],[5,7]] → [[5,5],[5,6],[6,6]].
+  2. **Częstsza kontrola:** `reels.visit.max_per_floor` 1 → 2 w `data/balance.json` – jedyna dźwignia, która sprawi, że kontrola zaboli; niezmierzone, rusza też grę bez umów.
+  3. **Koszt czasu z druków przepada razem z zegarem piętra:** przy zejściu niewykorzystany czas i tak znika, więc „−45 s” zwykle nic nie kosztuje. To zmiana zasad (kod Mechanika), nie liczby.
+  4. **Towar „+1 Gniazdo” w Sklepie** nic nie daje, bo limit Gniazd jest wyłączony (`floor.slots_block` false) – usunąć towar albo włączyć limit.
+- **Nie dało się zbadać:** położenie Sklepu i oferty na trasie, mądry wybór druków (boty biorą losowy), wartość Onyksu; tylko pierwsza klasa i Krąg 1.
+
+### Otwarte sprawy
+- **Stal zostaje bez zmian** – tokeny `steel` / `steel-dark` nadal w palecie na próbę.
+- **„ObjectDB instances leaked” przy zamykaniu gry** – ostrzeżenie Godota przy wyjściu (na zrzutach ofert: 4 obiekty, 2 zasoby w użyciu). Nie psuje gry, przyczyna nieustalona.
+- **Nieodsłuchane dźwięki** – dźwięki pułapek i zaklęć automatu bitewnego powstały z syntezy, nikt ich nie odsłuchał.
+- **Sufit Podejrzenia 150%** jest teraz osiągany po dwóch umowach Siarki (2 × 100%). Trzecia umowa nie podnosi już ryzyka, a unieważnienie jednej może go nie obniżyć. Zostawić czy podnieść (np. do 300): `side_deals.risk_cap_pct`.
+- **Procedura (NIMB) jest blisko Zlecenia na szefa (Siarka):** +30% na bossa za 4 Zawory wobec +35% z haczykiem −10% obrażeń pułapek. Do porównania symulacją.
+- **Poziom 2 klasy:** odmowa umowy jest darmowa, więc kto nic nie podpisuje, dostaje kolorową czaszkę już za pierwszą wygraną, z pominięciem poziomu 1. Czy kryterium zostaje?
+- **Nazwa „Rzeźnik”** przy postaci z gazem – propozycja Projektanta: „Dezynsektor” (EN „The Exterminator”). Niezmienione.
+- **Kolor gazu na kamieniach:** przygaszona zieleń, jedyny kolor spoza beżów i czerwieni zestawu. Zostaje czy sama kość?
+- **Odmiana „4 Zaworów”** na druku Procedury (powinno być „4 Zawory”) – tekst `SIDE_PROCEDURE_PRICE` nie odmienia liczebnika.
+- **`sim/KATALOG.md`** ma stare wartości (alarm o `extra_desk`, Zaliczka +300) – plik Analityka.
+- **`docs/perki/postacie.md`** nadal opisuje klasy starymi pojęciami (Wyrok/Pokuta, Maszyny, Koperty).
+- Klucze `CHAR_PENITENT_BOON_*` i `CHAR_PENITENT_BANE_*` wyglądają na nieużywane.
+- Zapis w schemacie 11 jest dla starszych wersji gry (inne worktree z tym samym `user://`) tylko do odczytu.

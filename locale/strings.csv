@@ -337,19 +337,19 @@ CHAR_UNLOCK_SHARES,Shares in total: {n}.,Łącznie Udziałów: {n}.
 CHAR_CONDEMNED_NAME,THE EMPLOYEE,PRACOWNIK
 CHAR_CONDEMNED_ROLE,Newly hired operator,Nowo zatrudniony operator
 CHAR_CONDEMNED_MOTTO,Nothing to lose. Nothing to give.,Nic do stracenia. Nic do oddania.
-CHAR_CONDEMNED_DESC,"Hired straight off the gallows. No trade, no tricks – a hood, a key and whatever the chute drops on him.","Przyjęty prosto spod szubienicy. Bez fachu i sztuczek – kaptur, klucz i to, co spadnie Zsypem."
+CHAR_CONDEMNED_DESC,"Fresh hire. No training, no tricks – a hood, a badge and whatever the chute sends down.","Świeżo przyjęty. Bez szkolenia i sztuczek – kaptur, identyfikator i to, co zrzuci Zsyp."
 CHAR_CONDEMNED_STYLE,PURE LUCK,CZYSTY LOS
 CHAR_BUTCHER_NAME,THE BUTCHER,RZEŹNIK
 CHAR_BUTCHER_ROLE,Disposal specialist,Specjalista od utylizacji
-CHAR_BUTCHER_MOTTO,Every cut pays in blood.,Każde cięcie płaci krwią.
-CHAR_BUTCHER_DESC,Came from the slaughterhouse and kept the apron. Knows where to cut. Mercy is not in his job description.,"Przyszedł z rzeźni i został w fartuchu. Wie, gdzie ciąć. Miłosierdzia nie ma w zakresie obowiązków."
+CHAR_BUTCHER_MOTTO,Nothing left over. Nothing to report.,Zero resztek. Zero uwag w protokole.
+CHAR_BUTCHER_DESC,"Sprays first, files the form later. Whatever the gas touches is a closed case. Mercy is not in his job description.","Najpierw rozpyla, potem wypełnia druk. Czego dotknie gaz, to sprawa zamknięta. Litości nie ma w zakresie obowiązków."
 CHAR_BUTCHER_STYLE,VERDICTS,WYROKI
 CHAR_BUTCHER_BOON,Verdict Machines cost {pct}% less to build.,Maszyny Wyroku kosztują {pct}% mniej przy budowie.
 CHAR_BUTCHER_BANE,Penance Machines cost {pct}% more to build.,Maszyny Pokuty kosztują {pct}% więcej przy budowie.
 CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Employee.,Dołącza po dość wielu zleceniach Pracownika.
 CHAR_PENITENT_NAME,THE PENITENT,POKUTNIK
 CHAR_PENITENT_ROLE,Purification specialist,Specjalista od oczyszczania
-CHAR_PENITENT_MOTTO,Pain is a prayer. Pray loud.,Ból to modlitwa. Módl się głośno.
+CHAR_PENITENT_MOTTO,Detect. Cleanse. Repent.,Wykryć. Oczyścić. Odpokutować.
 CHAR_PENITENT_STYLE,PENANCE,POKUTA
 CHAR_PENITENT_BOON,Penance Machines cost {pct}% less to build.,Maszyny Pokuty kosztują {pct}% mniej przy budowie.
 CHAR_PENITENT_BANE,Verdict Machines cost {pct}% more to build.,Maszyny Wyroku kosztują {pct}% więcej przy budowie.
@@ -441,7 +441,7 @@ UI_BUILD_FAM_SUB_TRIAL,GAMBLE,ZAKŁAD
 UI_BUILD_FAM_SUB_PENANCE,SPARE -> SOULS,OSZCZĘDZA -> DUSZE
 UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
 HUD_SLOTS_NAME,SLOTS,GNIAZDA
-CHAR_PENITENT_DESC,Took the job to pay for his own sins. Builds for Penance without a word and haggles over every Verdict.,"Wziął tę robotę za własne winy. Pod Pokutę buduje bez słowa, o każdy Wyrok się targuje."
+CHAR_PENITENT_DESC,"Took the job to pay off his own sins. Sweeps every room with a detector and trusts spectral traps over blades.","Wziął tę robotę za własne winy. Każdy pokój bada detektorem i ufa widmowym pułapkom bardziej niż ostrzom."
 CHAR_PENITENT_BOON_TITLE,Penance -{pct}% cost,Pokuta -{pct}% kosztu
 CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
 CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
@@ -595,7 +595,7 @@ UI_PERK_STRIP_KIND_SHACKLE,SHACKLES · CURSE,KAJDANY · KLĄTWA
 UI_PERK_STRIP_LEVEL_FMT,LEVEL {n}/{max},POZIOM {n}/{max}
 UI_CREST_CONDEMNED_NAME,NOTHING TO LOSE,NIC DO STRACENIA
 UI_CREST_CONDEMNED_DESC,"Charges with empty spins. Breaks the chains: the next spin costs no time.","Ładuje się pustymi spinami. Zrywa łańcuchy: następny spin nie kosztuje czasu."
-UI_CREST_BUTCHER_NAME,SLAUGHTER,RZEŹ
+UI_CREST_BUTCHER_NAME,FUMIGATION,FUMIGACJA
 UI_CREST_BUTCHER_DESC,"Charges with Blood lines. Blood from the next spin ×{mult}.","Ładuje się liniami Krwi. Krew z następnego spinu ×{mult}."
 UI_CREST_CLOCKMAKER_NAME,REWIND,COFNIJ BĘBEN
 UI_CREST_CLOCKMAKER_DESC,"Charges with every spin. Pick a reel and turn it back – it spins again, the others hold. Only gains are paid.","Ładuje się każdym spinem. Wybierz bęben i cofnij go – kręci się jeszcze raz, reszta stoi. Płaci tylko zysk."
@@ -655,9 +655,9 @@ UI_CS_MARK_STATE_BLOOD,Earned in blood,Zdobyty krwią
 UI_CHAR_DONE_0,NOT CLEARED YET,JESZCZE NIEUKOŃCZONE
 UI_CHAR_DONE_0_DESC,Bring down the final boss with this character.,Pokonaj ostatniego bossa tą postacią.
 UI_CHAR_DONE_1,CLEARED,PRZEJŚCIE
-UI_CHAR_DONE_1_DESC,The final boss fell to this character.,Ostatni boss pokonany tą postacią.
+UI_CHAR_DONE_1_DESC,"The final boss fell to this character. For the painted badge, do it without signing a single side contract.","Ostatni boss pokonany tą postacią. Kolorowa odznaka: zrób to bez podpisania ani jednej umowy na boku."
 UI_CHAR_DONE_2,FULL CLEANUP,KOMPLETNE SPRZĄTANIE
-UI_CHAR_DONE_2_DESC,This character left nothing uncleaned.,Ta postać nie zostawiła nic do sprzątnięcia.
+UI_CHAR_DONE_2_DESC,The final boss fell to this character without a single side contract signed.,Ostatni boss pokonany tą postacią bez ani jednej podpisanej umowy na boku.
 UI_CHAR_WORKER_FMT,PERSONNEL FILE P-0{n},AKTA OSOBOWE P-0{n}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
@@ -787,7 +787,7 @@ UI_SHARES_SYM_SEAL,SEAL,PIECZĘĆ
 UI_SHARES_SYM_CROWN,CROWN,KORONA
 UI_SHARES_SYM_SURVIVOR,THE SPARED,OCALONY
 UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Souls go up.,Każda spowiedź trochę boli. Dusze rosną.
-UI_SHARES_D_BUTCHER,Knows where to cut. The company asks no questions.,"Wie, gdzie ciąć. Firma nie zadaje pytań."
+UI_SHARES_D_BUTCHER,Brings his own tank. The company does not ask what is in it.,"Przychodzi z własną butlą. Firma nie pyta, co w środku."
 UI_SHARES_D_GARNET,"Set in a Machine, it squeezes more out of every cycle.",Osadzony w Maszynie wyciska więcej z każdego cyklu.
 UI_SHARES_D_IRON_MAIDEN,Closes from both sides. Complaints not accepted.,Zamyka się z obu stron. Reklamacji nie przyjmujemy.
 UI_SHARES_D_SCRAP_STASH,Approval for a few Valves. Do not ask whose.,Zgoda na kilka Zaworów. Nie pytaj czyich.
@@ -1016,7 +1016,7 @@ ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and its nei
 ABILITY_CLEANSING_FURNACE_NAME,BURNING CIRCLE,WYPALONY KRĄG
 ABILITY_CLEANSING_FURNACE_DESC,Every {s} s draws a burning circle at the trap most creatures stand at: {d} damage a second for {t} s. Creatures left when it dies out burn for {b} a second for {u} s more.,"Co {s} s rysuje płonący krąg przy pułapce, przy której stoi najwięcej stworów: {d} obrażeń na sekundę przez {t} s. Kto dotrwa do końca, płonie jeszcze {u} s po {b} na sekundę."
 ABILITY_CURSE_SPLITTER_NAME,MIRROR SEAL,PIECZĘĆ ZWIERCIADLANA
-ABILITY_CURSE_SPLITTER_DESC,"Every {n} strikes of neighbouring traps, the weakest of them or the Splitter itself gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back.","Co {n} uderzeń sąsiednich pułapek najsłabsza z nich albo sam Rozdzielacz dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły."
+ABILITY_CURSE_SPLITTER_DESC,"Every {n} strikes of neighbouring traps, the weakest of them or the Splitter itself gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back. Then strikes do not count for {c} s.","Co {n} uderzeń sąsiednich pułapek najsłabsza z nich albo sam Rozdzielacz dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły. Potem przez {c} s uderzenia się nie liczą."
 ABILITY_SIN_ARCHIVE_NAME,THRESHOLD SEAL,PIECZĘĆ PROGU
 ABILITY_SIN_ARCHIVE_DESC,"After {n} arrivals seals the way in for {t} s: each new creature, up to {m}, is stamped on entry for {d} damage and moves and strikes {p}% slower for {u} s.","Po {n} przybyłych stworach pieczętuje wejście na {t} s: każdy nowy stwór, najwyżej {m}, dostaje na progu stempel: {d} obrażeń i o {p}% wolniejszy ruch i ciosy przez {u} s."
 FAMILY_MECH_NAME,MECHANICAL,MECHANICZNE
@@ -1134,11 +1134,8 @@ SIDE_SULPHUR_REP,The Youngest Son (aged 600),Młodszy Syn (lat 600)
 SIDE_WARRANTY_NAME,Service Warranty,Gwarancja serwisowa
 SIDE_WARRANTY_GAIN,All your Machines are repaired at once.,Wszystkie twoje Maszyny zostają od razu naprawione.
 SIDE_WARRANTY_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
-SIDE_EXTRA_DESK_NAME,Extra Desk,Dodatkowe stanowisko
-SIDE_EXTRA_DESK_GAIN,+{n} Machine slot in the cellar until the end of the job.,+{n} Gniazdo na Maszynę do końca zlecenia.
-SIDE_EXTRA_DESK_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
 SIDE_MERIT_BONUS_NAME,Merit Bonus,Premia uznaniowa
-SIDE_MERIT_BONUS_GAIN,+{n} Souls after every cleared wave.,+{n} Dusz po każdej odpartej fali.
+SIDE_MERIT_BONUS_GAIN,+{n} Blood after every cleared wave.,+{n} Krwi po każdej odpartej fali.
 SIDE_MERIT_BONUS_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
 SIDE_QUARTZ_NAME,Quartz Allotment,Przydział kwarcu
 SIDE_QUARTZ_GAIN,"+{n} quartz crystals, straight from the stationery cupboard.",+{n} kryształy Kwarcu prosto z szafki biurowej.
@@ -1148,7 +1145,7 @@ SIDE_STAFF_RATE_GAIN,Shop and Machine build prices {pct}% lower until the end of
 SIDE_STAFF_RATE_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
 SIDE_PROCEDURE_NAME,Radiant Procedure,Świetlista procedura
 SIDE_PROCEDURE_GAIN,+{pct}% damage to bosses until the end of the job.,+{pct}% obrażeń przeciw bossom do końca zlecenia.
-SIDE_PROCEDURE_PRICE,Up front: {n} Valves.,Z góry: {n} Zaworów.
+SIDE_PROCEDURE_PRICE,Up front: {n} Valves.,Z góry: Zawory ×{n}.
 SIDE_OVERPRESSURE_NAME,Overpressure,Nadciśnienie
 SIDE_OVERPRESSURE_GAIN,+{pct}% trap damage until the end of the job.,+{pct}% obrażeń pułapek do końca zlecenia.
 SIDE_OVERPRESSURE_PRICE,Every {s} s you lose {n} s of time.,Co {s} s tracisz {n} s czasu.

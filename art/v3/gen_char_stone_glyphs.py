@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Glify postaci na kamieniach ekranu wyboru postaci (21.12.2026, ROBOCZE – placeholder do ComfyUI / ręki autora).
 
-Pięć symboli (pracownik – klucz, rzeźnik – tasak, mnich – krzyż, hazardzista – trzy karty, zegarmistrz – zegar)
-i znak zapytania zablokowanej postaci. Styl jak symbole bębnów automatu (assets/ui/reels/sym_*.png): gruby pixel
+Symbole (pracownik – klucz, hazardzista – trzy karty, zegarmistrz – zegar; Rzeźnik i Pokutnik:
+gen_char_stone_glyphs_klasy.py) i znak zapytania zablokowanej postaci. Styl jak symbole bębnów automatu (assets/ui/reels/sym_*.png): gruby pixel
 art, obrys `ink`, światło z lewej-góry (blik na krawędzi od światła, cień po przeciwnej), ziarno kamienia, tylko
 tokeny palety (rampy materiałów). Kształty rysowane wielokątami w siatce 240 → próbkowane do GRID px → ×SCALE.
 
@@ -87,30 +87,6 @@ def key() -> list:
     return [(m, "steel")]
 
 
-def cleaver() -> list:
-    blade, d = canvas()
-    d.polygon([(52, 30), (200, 30), (206, 40), (206, 150), (44, 150), (44, 40)], fill=255)
-    hole, dh = canvas()
-    dh.ellipse((170, 46, 192, 68), fill=255)
-    handle, dh2 = canvas()
-    dh2.polygon([(96, 150), (128, 150), (132, 228), (92, 228)], fill=255)
-    splash, ds = canvas()
-    for (x, y, r) in ((70, 120, 20), (100, 134, 14), (58, 96, 10), (128, 128, 9)):
-        ds.ellipse((x - r, y - r, x + r, y + r), fill=255)
-    ds.polygon([(60, 140), (78, 140), (70, 176)], fill=255)  # kropla spod ostrza
-    b = sample(blade) & ~sample(hole)
-    return [(b, "steel"), (sample(handle), "wood"), (sample(splash) & (b | sample(splash)), "blood")]
-
-
-def cross() -> list:
-    im, d = canvas()
-    d.polygon(rect(102, 12, 138, 228), fill=255)
-    d.polygon(rect(48, 62, 192, 96), fill=255)
-    for (x, y) in ((120, 12), (48, 79), (192, 79)):  # zgrubienia końców ramion
-        d.ellipse((x - 22, y - 22, x + 22, y + 22), fill=255)
-    return [(sample(im), "relic")]
-
-
 def cards() -> list:
     out = []
     base = rect(84, 40, 156, 150)
@@ -154,7 +130,7 @@ def unknown() -> list:
     return [(sample(im), "unknown")]
 
 
-GLYPHS = {"condemned": key, "butcher": cleaver, "penitent": cross, "gambler": cards, "clockmaker": clock,
+GLYPHS = {"condemned": key, "gambler": cards, "clockmaker": clock,
           "unknown": unknown}
 
 

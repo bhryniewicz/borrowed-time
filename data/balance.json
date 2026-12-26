@@ -284,6 +284,8 @@
     "gambler_survivor_pts": 5,
     "gambler_sand_rate": 1.05,
     "clockmaker_upkeep_mult": 3.0,
+    "_note_done": "Odznaka ukończenia klasą, poziom 2 (26.12.2026) · ROBOCZE, kryterium do potwierdzenia przez autora: wygrane zlecenie, w którym podpisano najwyżej tyle umów obcych firm (liczą się też unieważnione przez kontrolera); -1 = poziomu 2 nie ma. Przy zmianie popraw UI_CHAR_DONE_1_DESC i UI_CHAR_DONE_2_DESC w locale/strings.csv",
+    "done_clean_max_side_deals": 0,
     "_note_unlock": "24.12.2026: postacie odblokowuje kurs udziałów – progi w data/share_track.json (warunek kind shares)",
     "balance_target_pct": 0.1
   },
@@ -381,7 +383,7 @@
     "scars_step": 50
   },
   "side_deals": {
-    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE, niesymulowane. both_chance: szansa, że przychodzą obie firmy naraz; shown_single: ile druków kładzie jedna firma, shown_both_each: ile każda z dwóch. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
+    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). both_chance: szansa, że przychodzą obie firmy naraz; shown_single: ile druków kładzie jedna firma, shown_both_each: ile każda z dwóch. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
     "doors": {
       "_note": "Drzwi na przystanku eventowym (26.12.2026) · ROBOCZE. enabled: najpierw wybór firmy (choose_event_door), potem jej druki; false = dawne losowanie firm (both_chance). single_chance: szansa, że otwarte są tylko jedne drzwi",
       "enabled": true,
@@ -391,17 +393,17 @@
     "shown_single": 3,
     "shown_both_each": 1,
     "risk_pct": {
-      "nimbus": 15,
-      "sulphur": 30
+      "nimbus": 50,
+      "sulphur": 100
     },
     "risk_cap_pct": 150
   },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 10–15 min (autor 24.12), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "depths": 3,
     "floor_time_s": {
-      "min": 600,
-      "max": 900
+      "min": 660,
+      "max": 840
     },
     "break_seconds_min": 15,
     "break_seconds_max": 30,

@@ -1,5 +1,5 @@
 # CharDoneBadge – odznaka ukończenia gry daną postacią, na dole karty pracownika (CharInfoBody). Trzy stany:
-# 0 – puste miejsce (blady odcisk), 1 – przejście (tusz), 2 – kompletne sprzątanie (pomalowana).
+# 0 – puste miejsce (blady odcisk), 1 – przejście (tusz), 2 – przejście bez umów obcych firm (pomalowana).
 # Poziom czyta z Meta.character_goals[DONE_BY] = {id postaci: 0–2}; brak wpisu = 0. Tylko odczyt – zapis należy do
 # rozliczenia życia (CharacterSystem).
 # Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 dogrywa taśmę `_2_gain` (para bez

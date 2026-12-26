@@ -1,6 +1,7 @@
 # Pieczec zwierciadlana (Rozdzielacz klatw): co kilka uderzen sasiadow (Rozdzielacz sam nie bije, wiec trigger.scope
 # near) najslabsza z pulapek (ta albo sasiad, najnizszy ulamek zycia, takze zdrowa) dostaje lustro. Czesc ciosow idzie
 # w lustro (absorb), a sila calego ciosu × thorns wraca do bijacego przy najblizszym pulsie.
+# Po zgasnieciu lustra przerwa trigger.cooldown_s – uderzenia sie wtedy nie licza (szybki sasiad nie trzyma go stale).
 # Liczby: data/trap_abilities/curse_splitter.json.
 extends "res://scripts/systems/trap_abilities/base.gd"
 

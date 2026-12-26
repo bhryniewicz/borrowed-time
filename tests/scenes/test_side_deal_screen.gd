@@ -153,7 +153,7 @@ func test_hud_only_with_contracts() -> void:
 	Run.side_deals.accept("overpressure")
 	h.sync(Run.side_deals.to_json(), 0.0)
 	assert_true(h.shown())
-	assert_string_contains(h._label.text, "30")
+	assert_string_contains(h._label.text, "100")
 	Run.side_deals.on_controller()
 	h.sync(Run.side_deals.to_json(), 0.0)
 	assert_false(h.shown())

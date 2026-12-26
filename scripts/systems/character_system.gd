@@ -16,8 +16,10 @@ const KEY_RECRUITED := "recruited_total"
 const KEY_LIVES_BY := "lives_by_character"
 ## Ukonczenie gry postacia: {id: poziom}; czyta odznaka na karcie postaci (CharDoneBadge).
 const KEY_DONE_BY := "done_by_character"
-## Poziom 1 = wygrany bieg. Poziomu 2 („kompletne sprzatanie”) nic nie przyznaje – kryterium czeka na decyzje autora.
+## Poziom 1 = wygrany bieg; 2 („kompletne sprzatanie”) = wygrany bieg z najwyzej characters.done_clean_max_side_deals
+## podpisanymi umowami obcych firm (ROBOCZE 0).
 const DONE_WON := 1
+const DONE_CLEAN := 2
 const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
@@ -187,7 +189,7 @@ static func check_unlocks() -> Array[StringName]:
 
 ## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s juz nowe):
 ## licznik rekrutacji (summary.recruits – HelperSystem; najem nie liczy sie), zycia postaci, potem odblokowania.
-## Uzupelnia summary o unlocks i character_goals.
+## Uzupelnia summary o unlocks, character_goals i side_deals_signed.
 static func settle(summary: Dictionary) -> Array[StringName]:
 	var goals := Meta.character_goals
 	goals[KEY_RECRUITED] = int(goals.get(KEY_RECRUITED, 0)) + int(summary.get("recruits", 0))
@@ -195,14 +197,25 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	var ch := str(summary.get("character", String(Meta.DEFAULT_CHARACTER)))
 	by[ch] = int(by.get(ch, 0)) + 1
 	goals[KEY_LIVES_BY] = by
+	summary["side_deals_signed"] = side_deals_signed()
 	if bool(summary.get("won", false)):
 		var done: Dictionary = goals.get(KEY_DONE_BY, {}) if goals.get(KEY_DONE_BY, {}) is Dictionary else {}
-		done[ch] = maxi(int(done.get(ch, 0)), DONE_WON)
+		done[ch] = maxi(int(done.get(ch, 0)), done_level(int(summary["side_deals_signed"])))
 		goals[KEY_DONE_BY] = done
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)
 	return unlocks
+
+
+## Poziom ukonczenia za wygrany bieg z tyloma podpisanymi umowami obcych firm.
+static func done_level(deals: int) -> int:
+	return DONE_CLEAN if deals <= int(DB.balance.get_value("characters.done_clean_max_side_deals", -1)) else DONE_WON
+
+
+## Umowy obcych firm podpisane w tym zyciu, takze uniewaznione przez kontrolera.
+static func side_deals_signed() -> int:
+	return Run.side_deals.signed.size() + Run.side_deals.voided.size() if Run.side_deals != null else 0
 
 
 ## Zycia rozegrane postacia (Meta.character_goals.lives_by_character).

@@ -227,7 +227,7 @@ func test_doors_then_deals_of_that_firm() -> void:
 	assert_eq(_deals()["offer"], {})
 	var doors: Array = _deals()["doors"]
 	assert_eq(doors.map(func(d: Dictionary) -> Array: return [d["firm"], d["open"], d["deals"], int(d["risk_pct"])]),
-		[["nimbus", true, 3, 15], ["sulphur", true, 3, 30]])
+		[["nimbus", true, 3, 50], ["sulphur", true, 3, 100]])
 	assert_eq(_of("event_doors_offered").size(), 1)
 	assert_eq(_of("side_deal_offered").size(), 0)
 	assert_eq(_of("screen_opened").back()["id"], "side_deal")

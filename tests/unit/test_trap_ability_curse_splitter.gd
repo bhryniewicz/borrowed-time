@@ -120,8 +120,45 @@ func test_strikes_do_not_count_while_broken_or_active() -> void:
 
 
 ## Najkrotsza zwykla fala (pierwsza na 1. pietrze) bez pomocy testu: prawdziwe zrzuty, zycie, dojscie
-## i uderzenia; pulapka startowa, Rozdzielacz i Pompa.
-func test_typical_wave_fires_at_least_twice() -> void:
+## i uderzenia; najwolniejsza pulapka startowa, sama i z Pompa. Przerwa nie moze zjesc jedynego odpalenia.
+func test_typical_wave_with_slow_neighbours_still_fires() -> void:
+	_waves(["horn_crusher", TRAP])
+	_waves(["horn_crusher", TRAP, "salt_pump"])
+
+
+## Najszybszy sasiad bijacy bez przerwy: lustro stoi najwyzej okolo 1/3 walki.
+func test_fast_neighbour_keeps_the_mirror_a_third_of_the_fight() -> void:
+	var t := Flow.build([TRAP, "sacred_light"])
+	Flow.creature(0.0, 1000000.0)
+	Flow.creature(0.0, 1000000.0)
+	var up := 0
+	var ticks := DB.balance.s_to_ticks(190.0)
+	for i in ticks:
+		GameAPI.advance(1)
+		up += int(Flow.ability(t[0]).is_active())
+	var share := float(up) / ticks
+	gut.p("lustro stoi %.0f%% walki" % (share * 100.0))
+	assert_between(share, 0.2, 0.34)
+
+
+func test_strikes_do_not_count_during_the_break() -> void:
+	var t := Flow.build([TRAP, OTHER])
+	Flow.creature()
+	assert_true(Flow.fire(t[0]))
+	Flow.seconds(float(DB.trap_ability(TRAP)["duration_s"]) + 0.1)
+	_strikes(t[1], _need())
+	assert_eq(Flow.ability(t[0]).progress, 0.0)
+	assert_between(float(Flow.json(t[0])["ability"]["ready_in_s"]), _break_s() - 1.0, _break_s(), "pasek pokazuje przerwe")
+	Flow.seconds(_break_s())
+	_strikes(t[1], _need())
+	assert_eq(_rec.call("count", "trap_ability_cast"), 2)
+
+
+func _break_s() -> float:
+	return float(DB.trap_ability(TRAP)["trigger"]["cooldown_s"])
+
+
+func _waves(traps: Array) -> void:
 	Flow.stop()
 	var floors: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/floors.json"))
 	var plan: Dictionary = floors["plans"][0][0]
@@ -129,7 +166,7 @@ func test_typical_wave_fires_at_least_twice() -> void:
 	for life_seed: int in [1, 2, 3, 4, 5]:
 		Phase.start({"phase.traps.abilities": true, "phase.traps.abilities_only": [TRAP]},
 			[[plan.duplicate(), {"kind": "horde", "count": 1}]], life_seed)
-		Flow.build(["horn_crusher", TRAP, "salt_pump"])
+		Flow.build(traps)
 		Phase.act(&"start_wave")
 		var from := Run.life_time_ticks
 		var before: int = _rec.call("count", "trap_ability_cast")
@@ -139,7 +176,7 @@ func test_typical_wave_fires_at_least_twice() -> void:
 		var took := DB.balance.ticks_to_s(Run.life_time_ticks - from)
 		gut.p("seed %d: %d odpalen w %.0f s, faza %s" % [life_seed, casts, took, Run.phase.phase])
 		assert_ne(Run.phase.phase, PhaseSystem.WAVE, "fala skonczona")
-		assert_gte(casts, 2, "seed %d" % life_seed)
+		assert_gte(casts, 1, "%s seed %d" % [traps, life_seed])
 		Phase.stop()
 
 
@@ -199,6 +236,7 @@ func test_expires_and_returns_after_next_strikes() -> void:
 	var hp := v.hp
 	Flow.seconds(3.0)
 	assert_eq(v.hp, hp, "bez lustra nic nie wraca")
+	Flow.seconds(_break_s())
 	_strikes(t[1], _need())
 	assert_eq(_rec.call("count", "trap_ability_cast"), 2)
 

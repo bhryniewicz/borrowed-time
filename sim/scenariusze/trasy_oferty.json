@@ -386,6 +386,17 @@
      "deals": "sulphur"
     }
    }
+  ],
+  "G": [
+   {"nazwa": "nigdy", "boty": ["zrownowazony", "nowicjusz"], "param": {"deals": "never"}},
+   {"nazwa": "nimb", "boty": ["zrownowazony", "nowicjusz"], "param": {"deals": "nimbus"}},
+   {"nazwa": "siarka", "boty": ["zrownowazony", "nowicjusz"], "param": {"deals": "sulphur"}},
+   {"nazwa": "wszystko", "boty": ["zrownowazony"], "param": {"deals": "all"}},
+   {"nazwa": "sam_advance", "boty": ["zrownowazony", "nowicjusz"], "param": {"deals": "all"}, "patch": {"keep_offers": ["advance"]}},
+   {"nazwa": "stary_zegar", "boty": ["zrownowazony", "nowicjusz"], "param": {"deals": "never"}, "nadpisania": {"phase.floor_time_s.min": 600, "phase.floor_time_s.max": 900}},
+   {"nazwa": "ryzyko_stare_nimb", "boty": ["zrownowazony"], "param": {"deals": "nimbus"}, "nadpisania": {"side_deals.risk_pct.nimbus": 15, "side_deals.risk_pct.sulphur": 30}},
+   {"nazwa": "ryzyko_stare_siarka", "boty": ["zrownowazony"], "param": {"deals": "sulphur"}, "nadpisania": {"side_deals.risk_pct.nimbus": 15, "side_deals.risk_pct.sulphur": 30}},
+   {"nazwa": "ryzyko_stare_wszystko", "boty": ["zrownowazony"], "param": {"deals": "all"}, "nadpisania": {"side_deals.risk_pct.nimbus": 15, "side_deals.risk_pct.sulphur": 30}}
   ]
  }
 }

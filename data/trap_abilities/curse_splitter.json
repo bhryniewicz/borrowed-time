@@ -2,9 +2,9 @@
   "key": "mirror_seal",
   "name_key": "ABILITY_CURSE_SPLITTER_NAME",
   "desc_key": "ABILITY_CURSE_SPLITTER_DESC",
-  "desc_args": {"n": ["@trigger.n", "int"], "t": ["@duration_s", "num"], "a": ["@params.absorb", "pct"], "r": ["@params.thorns", "pct"], "h": ["@params.hp", "int"]},
-  "trigger": {"type": "hits", "n": 6, "scope": "near"},
+  "desc_args": {"n": ["@trigger.n", "int"], "t": ["@duration_s", "num"], "a": ["@params.absorb", "pct"], "r": ["@params.thorns", "pct"], "h": ["@params.hp", "int"], "c": ["@trigger.cooldown_s", "num"]},
+  "trigger": {"type": "hits", "n": 6, "scope": "near", "cooldown_s": 10},
   "duration_s": 6,
   "params": {"hp": 25, "absorb": 0.6, "thorns": 1.5},
-  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby; trigger: decyzja autora 26.12.2026 (co kilka uderzeń zamiast progu życia), n = 6 ROBOCZE"
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby; trigger: decyzja autora 26.12.2026 (co kilka uderzeń zamiast progu życia), n = 6 ROBOCZE; cooldown_s 10 ROBOCZE (26.12.2026): przerwa od zgaśnięcia lustra, uderzenia się wtedy nie liczą – przy najszybszym sąsiedzie (Święte światło, 2 uderzenia/s) lustro stoi ok. 32% walki zamiast 2/3, przy wolnych nadal 1–2 razy na falę"
 }

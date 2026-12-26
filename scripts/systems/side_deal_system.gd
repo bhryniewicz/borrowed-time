@@ -24,8 +24,7 @@ const STAGE_DOOR := "door"
 const STAGE_OFFER := "offer"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
 const REQ_DAMAGED := "damaged_machine"
-const REQ_SLOT := "floor_slot"
-const REQUIRES: Array[String] = [REQ_DAMAGED, REQ_SLOT]
+const REQUIRES: Array[String] = [REQ_DAMAGED]
 const PCT := 100.0
 
 ## Biezaca oferta (puste = nie ma): id drukow, firmy i pietro.
@@ -147,12 +146,9 @@ func _pool(firm: String) -> Array:
 
 
 static func _feasible(what: String) -> bool:
-	match what:
-		REQ_DAMAGED:
-			return Run.machines.instances.any(func(m: MachineSystem.MachineInst) -> bool:
-				return MachineHealth.points(m) < m.hp_max)
-		REQ_SLOT:
-			return Run.slots_total < Run.floor_sys.max_slots()
+	if what == REQ_DAMAGED:
+		return Run.machines.instances.any(func(m: MachineSystem.MachineInst) -> bool:
+			return MachineHealth.points(m) < m.hp_max)
 	return true
 
 
