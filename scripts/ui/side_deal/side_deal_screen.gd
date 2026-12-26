@@ -34,6 +34,7 @@ const BOOTH_X := {"nimbus": 0.0, "sulphur": -390.0}  # Siarka: ciemny środek bo
 const FADE_S := 0.2
 const REST_S := 1.7  # po pieczęci: czas na przeczytanie kwestii
 const REST_NO_S := 1.4
+const SOUND_DOOR := "trans_room_gate_open"
 
 var doors: Doors
 var papers: Array[Paper] = []
@@ -245,6 +246,8 @@ func _enter(firm: String) -> void:
 		return
 	if not bool(GameAPI.decide({"id": "choose_event_door", "params": {"door": firm}}).get("ok", false)):
 		AudioHub.play("ui_error")
+		return
+	AudioHub.play(SOUND_DOOR)
 
 
 func sign_deal(id: String) -> void:

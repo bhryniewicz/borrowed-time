@@ -161,3 +161,35 @@ func test_new_life_restores_the_first_floor() -> void:
 	assert_false(_hub.lift.active())
 	FLOW.start(HOLD)
 	assert_eq(_bg(), before)
+
+
+func test_room_and_lift_have_their_own_sounds() -> void:
+	var audio := AudioHub.new()
+	add_child_autofree(audio)
+	_hub.room.play({"dir": "right", "seconds": 0.5})
+	assert_has(audio.last_ids, HUB.ROOM.SOUND_OPEN)
+	_hub.room._process(0.45)
+	assert_has(audio.last_ids, HUB.ROOM.SOUND_SLAM)
+	_hub.room.finish()
+	audio.last_ids.clear()
+	_hub.lift.play({"seconds": 2.5})
+	for i in 45:
+		_hub.lift._process(0.05)
+	assert_eq(audio.last_ids, HUB.LIFT.SOUNDS.map(func(x: Array) -> String: return str(x[1])), "każdy raz, po kolei")
+	_hub.lift.drop()
+	Settings.reduce_motion = true
+	audio.last_ids.clear()
+	_hub.room.play({"dir": "right", "seconds": 0.5})
+	_hub.room._process(0.2)
+	assert_eq(audio.last_ids.size(), 0, "samo ściemnienie bez kraty")
+
+
+func test_skip_silences_the_ride() -> void:
+	var audio := AudioHub.new()
+	add_child_autofree(audio)
+	_hub.lift.play({"seconds": 2.5})
+	for i in 10:
+		_hub.lift._process(0.05)
+	assert_eq(audio.voices("id", HUB.LIFT.SOUND_RIDE), 1)
+	_click(_hub.lift)
+	assert_eq(audio.voices("id", HUB.LIFT.SOUND_RIDE), 0)

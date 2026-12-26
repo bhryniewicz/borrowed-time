@@ -7,7 +7,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | cast | 128×128 | 14 (7) | 18 | 64, 64 = środek wnęki | 6 (start lotu) | zębatka cofa się, zrywa, iskry i para, wraca do pozy ikony |
 | fly | 144×96 | 8 (8), pętla | 16 | 40, 32 = koło | – | koło w łuku prądu; ogon zawsze w prawo-dół |
-| hit | 192×192 | 13 (7) | 16 | 96, 156 = stopy pułapki | 1 | obręcz iskier i żaru, prąd po bokach, 2 strzałki w górę, para |
+| hit | 192×192 | 13 (7) | 16 | 96, 156 = stopy pułapki | 1 | warstwa `ground` (pod pułapką): obręcz iskier i żaru, prąd i strzałki po bokach, para za bryłą |
 | spark | 176×96 | 10 (10), pętla | 14 | 88, 68 = stopy pułapki | – | dogasanie ok. 1 s: 4 zwarcia, żar, strużki pary |
 
 `frenzy.js` – cztery sceny (materiał w kanale G, jasność w R, stałe ziarno); `pack.py` – rampy tokenów, siatka ×2 (Nearest).

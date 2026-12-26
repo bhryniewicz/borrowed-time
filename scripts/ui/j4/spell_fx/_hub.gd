@@ -6,6 +6,8 @@
 # * Zabici zaklęciem stoją na pierścieniach (WallView.keep) do chwili ctx.impact(), a następni czekają z wejściem.
 # * _pull.gd – przy każdym pociągnięciu w trybie bitewnym; _screen.gd – ekran bębnów przy każdym rzuconym zaklęciu.
 #   Ten sam kontrakt; nowe pociągnięcie kończy poprzednie _pull.
+# * Czytelność (26.12.2026): poświaty pól i lecące kopie idą POD symbolami bębnów (_syms), tarcza i fale POD pułapkami
+#   (_low), a gdy kilka pułapek odpala umiejętności naraz, plansza zaklęcia przygasa do CROWD_ALPHA.
 # Nic nie liczy i niczego nie wstrzymuje w logice. Koniec życia i początek nowego czyszczą wszystko.
 extends Control
 
@@ -19,6 +21,10 @@ const SCREEN := "_screen"
 const STAGGER_S := 0.35  # kolejne zaklęcia tego samego kręcenia
 const LATE_S := 1.5  # zapas, po którym zaklęcie rusza mimo zajętych bębnów
 const MAX_S := 8.0  # efekt, który się nie skończył, znika
+const CROWD_S := 1.6  # tyle po odpaleniu umiejętności pułapki sala jest „zajęta”
+const CROWD_N := 2  # od tylu pułapek naraz
+const CROWD_ALPHA := 0.75
+const CROWD_FADE := 5.0  # zmiana krycia na sekundę
 const FEET_BAND := 60.0  # px poniżej linii stóp w pasie `ground`
 
 var panel_node: SidePanelJ4
@@ -29,18 +35,21 @@ var skin: BattleSkin
 var script_dir := "res://scripts/ui/j4/spell_fx/"
 var data_dir := "res://data/spell_fx/"
 
+var _low := _make_layer("SpellGround")
 var _board := _make_layer("SpellBoard")
 var _panel := _make_layer("SpellPanel")
+var _syms := _make_layer("SpellSymbols")
 var _sky := _make_layer("SpellSky")
 var _wait: Array[Dictionary] = []  # zaklęcia czekające na bębny: {payload, shot, at}
 var _shot := {}  # cele i siatka z chwili pociągnięcia
 var _to_cast := 0
 var _wait_t := 0.0
+var _crowd := {}  # id pułapki → s od odpalenia umiejętności
 var _runs: Array[Dictionary] = []  # {name, ctx, fx, t, done}
 var _dying: Array[int] = []  # zabici przez zaklęcia bieżącego kręcenia
 
 
-## Warstwa planszy idzie do PlayField pod `under`, automat i przelot nad panelem.
+## Posadzka idzie do FloorView (nad znaki, pod bossa i pułapki), plansza do PlayField pod `under`, reszta nad panel.
 static func attach(cellar: Control, under: Node, above: Node, to: SidePanelJ4, f: FloorView, w: WallView) -> Control:
 	var h: Control = (load("res://scripts/ui/j4/spell_fx/_hub.gd") as GDScript).new()
 	h.panel_node = to
@@ -48,6 +57,8 @@ static func attach(cellar: Control, under: Node, above: Node, to: SidePanelJ4, f
 	h.wall = w
 	under.get_parent().add_child(h._board)
 	under.get_parent().move_child(h._board, under.get_index())
+	f.add_child(h._low)
+	f.move_child(h._low, f.decal_layer().get_index() + 1)
 	cellar.add_child(h)
 	cellar.move_child(h, above.get_index() + 1)
 	return h
@@ -58,7 +69,9 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_panel)
+	add_child(_syms)
 	add_child(_sky)
+	_syms.draw.connect(_draw_symbols)
 
 
 func _ready() -> void:
@@ -66,6 +79,7 @@ func _ready() -> void:
 	EventBus.battle_reels_spun.connect(_on_spun)
 	EventBus.enemy_killed.connect(_on_killed)
 	EventBus.spell_cast.connect(_on_cast)
+	EventBus.trap_ability_cast.connect(func(p: Dictionary) -> void: _crowd[int(p["machine"])] = 0.0)
 	for s: Signal in [EventBus.life_started, EventBus.life_ended, EventBus.run_loaded]:
 		s.connect(func(_p: Dictionary) -> void: clear())
 
@@ -97,6 +111,7 @@ func has_fx(id: String) -> bool:
 
 
 func clear() -> void:
+	_crowd.clear()
 	_wait.clear()
 	_dying.clear()
 	_to_cast = 0
@@ -150,6 +165,9 @@ func _gives_sand(id: String) -> bool:
 
 
 func _process(delta: float) -> void:
+	_step_crowd(delta)
+	_place_low()
+	_syms.queue_redraw()
 	_wait_t += delta
 	var grid := panel_node.reels()
 	var busy := grid != null and grid.busy() or skin != null and skin.gathering()
@@ -160,6 +178,32 @@ func _process(delta: float) -> void:
 		var ctx: CTX = r["ctx"]
 		if bool(r["done"]) and ctx.live <= 0 or float(r["t"]) > MAX_S:
 			_finish(r)
+
+
+## Kilka umiejętności pułapek naraz – efekty zaklęć na planszy przygasają, żeby stwory i paski życia było widać.
+func _step_crowd(delta: float) -> void:
+	for id: int in _crowd.keys():
+		_crowd[id] = float(_crowd[id]) + delta
+		if float(_crowd[id]) > CROWD_S:
+			_crowd.erase(id)
+	_board.modulate.a = move_toward(_board.modulate.a, CROWD_ALPHA if _crowd.size() >= CROWD_N else 1.0,
+		CROWD_FADE * delta)
+
+
+## Warstwa posadzki siedzi w świecie, a efekty liczą w px ekranu – dosuwa ją do układu huba (wstrząs, inne proporcje).
+func _place_low() -> void:
+	var t := floor_view.get_global_transform().affine_inverse() * get_global_transform()
+	_low.position = t.origin
+	_low.scale = t.get_scale()
+
+
+## Symbole stojących bębnów jeszcze raz, nad poświatą zaklęcia i kopiami w locie.
+func _draw_symbols() -> void:
+	var grid := panel_node.reels()
+	if _runs.is_empty() or grid == null or grid.busy() or skin == null or not skin.shown() or skin.morphing():
+		return
+	for i in ReelGrid.COLS * ReelGrid.ROWS:
+		grid.draw_symbol(_syms, i, _point(grid, grid.cell_center(i)))
 
 
 func _flush() -> void:
@@ -203,6 +247,7 @@ func _start(script: String, ctx: CTX) -> bool:
 		push_warning("spell_fx: %s.gd się nie wczytuje" % script)
 		return false
 	ctx.cfg = _config(script)
+	_place_low()
 	var run := {"name": script, "ctx": ctx, "fx": src.new(), "t": 0.0, "done": false}
 	_runs.append(run)
 	_play(run)
@@ -249,6 +294,7 @@ func _context(id: String, p: Dictionary, shot: Dictionary) -> CTX:
 	c.applied = bool(p.get("applied", true))
 	c.duration_s = float(p.get("duration_s", 0.0))
 	c.still = Settings.reduce_motion
+	c.low = _low
 	c.board = _board
 	c.panel = _panel
 	c.sky = _sky

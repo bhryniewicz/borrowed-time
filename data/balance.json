@@ -454,10 +454,11 @@
    }
   },
   "boss_card": {
-   "_note": "Karta bossa (BossCard, autor 26.12.2026: najpierw malowana grafika, potem wejście do sali i przygotowanie) · ROBOCZE. enabled: przełącznik; bosses: który boss kończący piętro ma kartę (mini = piętra przed ostatnim, main = ostatnie); seconds: po tylu sekundach znika sama, zegar stoi",
+   "_note": "Karta bossa (BossCard, autor 26.12.2026: najpierw malowana grafika, potem wejście do sali i przygotowanie) · ROBOCZE. enabled: przełącznik; bosses: który boss kończący piętro ma kartę (mini = piętra przed ostatnim, main = ostatnie); seconds: po tylu sekundach znika sama, zegar stoi; hides_intro: po karcie sztandar z imieniem bossa w sali już się nie pokazuje",
    "enabled": true,
    "bosses": ["mini", "main"],
-   "seconds": 6
+   "seconds": 6,
+   "hides_intro": true
   },
   "transitions": {
    "_note": "Przejścia (FloorMoves) · ROBOCZE. room: następna sala tego samego piętra (sala = wpis planu), floor: niższe piętro. floor_style: title = plansza tytułowa przez floor_title_seconds, lift = zjazd windą przez floor.seconds. start_title: ta sama plansza na starcie życia, po pieczątce (tylko UI). seconds: długość animacji, pauses_sand: czy zegar stoi przez ten czas. room_dirs: drzwi do kolejnych sal, po kolei (left | right | up | down)",

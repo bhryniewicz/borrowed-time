@@ -9,7 +9,7 @@ var rec: RefCounted = null
 
 func before_each() -> void:
 	rec = Recorder.new(["phase_changed", "wave_started", "wave_cleared", "boss_spawned", "boss_hit", "boss_killed",
-		"descend_offered", "floor_entered", "wave_fell", "wave_lost", "life_ended"])
+		"descend_offered", "floor_entered", "wave_fell", "life_ended"])
 
 
 func after_each() -> void:

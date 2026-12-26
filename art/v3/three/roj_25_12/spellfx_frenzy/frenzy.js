@@ -166,10 +166,10 @@ function hit(sc, i) {
     for (let j = 0; j <= 5; j++) pts.push(V(x0 - s * j * .7 + (j % 2 ? 1 : -1) * (1.6 + ((j * 5 + i * 7 + b * 3) % 4)) * Math.min(1, (top - bot) / 30), bot + (top - bot) * j / 5, 26));
     bolt(sc, pts, 1.15, VOLT, (b + i) % 4 ? .75 : 1);
   }
-  if (i >= 3 && i <= 10) for (let n = 0; n < 2; n++) { // dwie strzałki z ikony zaklęcia: „podkręcone”
+  if (i >= 3 && i <= 10) for (let n = 0; n < 2; n++) { // strzałki z ikony zaklęcia po bokach (taśma leży pod pułapką)
     const u = i - 3 - n * .8; if (u < 0) continue; const y = 40 + 30 * (1 - Math.exp(-u * .6)) - n * 8;
     const c = new THREE.Mesh(bigChev, mat(RED, { flat: true, gain: clamp((i < 6 ? 1 : 1.25 - (i - 3) * .125) - n * .28) }));
-    const thin = i > 8 ? .55 : 1; c.scale.set(.72, .74 * thin, 1); c.position.set(0, y, 30); sc.add(c); }
+    const thin = i > 8 ? .55 : 1; c.scale.set(.72, .74 * thin, 1); for (const s of [-1, 1]) { const d = c.clone(); d.position.set(s * 36, y - 22, 30); sc.add(d); } }
   for (const s of hSpark) { const u = i - s.born; if (u <= 0 || u > s.life) continue; const G = .85;
     const rx = Math.cos(s.a), rz = Math.sin(s.a), e = (1 - Math.exp(-.3 * u)) / .3, d = Math.exp(-.3 * u);
     const vx = rx * s.out - rz * s.tan, vz = rz * s.out + rx * s.tan, y = s.up * e - G * u * u * .5; if (y < 0) continue;

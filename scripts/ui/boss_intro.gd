@@ -3,7 +3,7 @@
 # sztandar gry (BannerCloth) z nazwą gotykiem i dwiema czaszkami z bębna; po HOLD_S chowa się za górną krawędź
 # i zostaje sam pasek życia bossa. Dopóki wisi, zastępuje pasek fal i pasek bossa (PhaseHud). Zegar nie staje.
 # Nazwa: `UI_BOSS_<ID>_NAME` (gdy logika poda własne id bossa), zapasowo `UI_BOSS_MINI_NAME` / `UI_BOSS_MAIN_NAME`
-# – ROBOCZE. „Ogranicz ruch”: pojawia się i znika bez ruchu.
+# – ROBOCZE. Dźwięk: data/audio.json → triggers.boss_spawned. „Ogranicz ruch”: pojawia się i znika bez ruchu.
 class_name BossIntro
 extends Control
 
@@ -40,6 +40,19 @@ static func attach(phase_hud: PhaseHud) -> BossIntro:
 	return i
 
 
+## Imię bossa padło już na planszy przed salą (BossCard; przełącznik phase.boss_card.hides_intro) – bez sztandaru.
+static func skipped(boss: Dictionary) -> bool:
+	var p := Run.phase
+	return p != null and p.plan.size() > 1 and p.is_last_entry() \
+		and bool(DB.balance.get_value("phase.boss_card.hides_intro", false)) \
+		and PhaseSystem.BossCard.shows(StringName(str(boss.get("kind", ""))))
+
+
+## Po ilu sekundach od `boss_spawned` wchodzi figura bossa.
+static func wait_s(boss: Dictionary) -> float:
+	return 0.0 if skipped(boss) else total_s()
+
+
 static func total_s() -> float:
 	return HOLD_S + (0.0 if Settings.reduce_motion else STEP_S * OUT_Y.size())
 
@@ -72,6 +85,12 @@ func busy() -> bool:
 
 
 func show_for(boss: Dictionary) -> void:
+	var fig := get_tree().get_first_node_in_group(BossFigure.GROUP) as BossFigure
+	if fig != null:
+		fig.hold = hud.hold
+	if skipped(boss):
+		clear()
+		return
 	title = name_of(boss)
 	_px = PX
 	var room := (BannerCloth.MID_MAX - PAD * 2.0) * SC - (SKULL_PX + SKULL_GAP) * 2.0
@@ -80,10 +99,6 @@ func show_for(boss: Dictionary) -> void:
 	var mid := _text_w() + (SKULL_PX + SKULL_GAP + PAD) * 2.0
 	size = Vector2(ceilf(mid / SC) + BannerCloth.TAIL * 2.0, BannerCloth.HEIGHT) * SC
 	_t = 0.0
-	AudioHub.play(FloorSignBanner.SOUND)
-	var fig := get_tree().get_first_node_in_group(BossFigure.GROUP) as BossFigure
-	if fig != null:
-		fig.hold = hud.hold
 	queue_redraw()
 	_place()
 

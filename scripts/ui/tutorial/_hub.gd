@@ -261,7 +261,8 @@ func _area(names: Array) -> Rect2:
 
 
 func _soft(names: Array) -> Array[Rect2]:
-	var out := TARGETS.clickable(get_parent(), self, _on_form(names))
+	# Między zleceniami (wybór postaci, raport) omija też napisy na kartach.
+	var out := TARGETS.clickable(get_parent(), self, _on_form(names) or not Run.is_alive)
 	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
 		out.append_array(targets.rects(["floor", "wall", "plaque"].filter(
 			func(n: String) -> bool: return not names.has(n))))
@@ -377,6 +378,8 @@ func _sync_bye() -> void:
 		_renew_live()
 	elif not _ended:
 		live.hide_all()
+	else:
+		_dodge([])  # ekran pod spodem dopiero się zbudował
 	_spot = ""
 
 

@@ -14,7 +14,9 @@ HERE = Path(__file__).resolve().parent
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
-KINDS = ("battle", "mini_boss", "boss", "shop", "event")
+KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "event_nimbus", "event_sulphur")
+WIDE = ("boss", "floor_boss")
+DOORS = ("event_nimbus", "event_sulphur")  # drzwi firmy znane dopiero na węźle: bez next i locked
 STATES = ("done", "current", "next", "locked")
 TUBE_Y = 79
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
@@ -29,12 +31,20 @@ RAMP = {1: IRON, 2: RAIL, 3: [C["void-deep"], C["iron-shadow"], C["void"]], 6: S
         11: [C["gold-dark"], mid("gold-dark", "gold"), C["gold"], C["gold"], mid("gold", "bone", .45)],
         14: RED, 15: [C["scab-deep"], C["scab-dark"], C["scab"], mid("scab", "flesh-dark", .4), mid("scab", "flesh", .5)], 16: IRON[1:], 17: HORN,
         18: [C["void"], C["void-2"], C["panel"], C["ash-light"]], 19: [C["flesh"], C["bone-shade"], C["bone"]],
-        20: [C["volt-dark"], C["volt-dark"], mid("volt-dark", "volt")], 21: [C["void-2"], C["panel"], C["ash-light"], C["steel-dark"], C["steel"]]}
+        20: [C["volt-dark"], C["volt-dark"], mid("volt-dark", "volt")], 21: [C["void-2"], C["panel"], C["ash-light"], C["steel-dark"], C["steel"]],
+        22: [C["scab-deep"], C["scab-dark"], C["scab"], mid("scab", "blood", .75), mid("blood", "flesh-dark", .45), mid("blood", "flesh", .6)],
+        23: [mid("gold", "bone", .7)] * 2}
+SEEN = [mid("void", "grace-dark", .35), mid("panel", "grace-dark", .6), mid("grace-dark", "steel-dark", .3), mid("grace", "steel-dark", .35), mid("grace", "bone-shade", .5)]
+SEEN_PLATE = [mid("void", "grace-dark", .14), mid("void", "grace-dark", .28), mid("void", "grace-dark", .4), mid("void", "grace-dark", .52)]
+FAR_SYM = [C["ash-light"], mid("ash-light", "steel-dark", .3), mid("ash-light", "steel-dark", .6)]  # dalszy węzeł: sama sylwetka
 ENAMEL = {"battle": [C["void-2"], C["panel"], mid("panel", "ash-light", .5), C["ash-light"]],
-          "mini_boss": [C["scab-deep"], C["scab-dark"], mid("scab-dark", "scab", .3), mid("scab-dark", "scab", .6)],
+          "mini_boss": [C["void"], C["void-2"], mid("panel", "ash-light", .2), mid("ash-light", "flesh-dark", .25)],
           "boss": [C["scab-dark"], mid("scab-dark", "scab", .6), C["scab"], mid("scab", "blood", .35)],
           "shop": [C["void-2"], mid("void-2", "flesh-dark", .15), mid("panel", "flesh-dark", .24), mid("panel", "flesh-dark", .42)],
           "event": [mid("void", "volt-dark", .2), mid("void-2", "volt-dark", .28), mid("panel", "volt-dark", .34), mid("panel", "volt-dark", .5)]}
+ENAMEL["floor_boss"] = ENAMEL["mini_boss"]
+ENAMEL["event_nimbus"] = ENAMEL["event"]
+ENAMEL["event_sulphur"] = ENAMEL["boss"]
 LUM = np.array([.3, .59, .11])
 
 
@@ -82,7 +92,7 @@ def lines(d):
     e = np.zeros_like(on)
     e[:, 1:] |= p[:, 1:] != p[:, :-1]
     e[1:] |= p[1:] != p[:-1]
-    soft = nd.binary_dilation(np.isin(m, (5, 9)), iterations=2)
+    soft = nd.binary_dilation(np.isin(m, (5, 9, 23)), iterations=2)
     thin = nd.binary_dilation(e & ~soft, structure=disk(.42)) & on
     s = nd.binary_dilation(d["sym"], structure=disk(1.15)) & ~d["sym"]
     ring = nd.binary_dilation(np.pad(on, ((0, 0), (16, 16)), "edge"), structure=disk(1.25))[:, 16:-16] & ~on
@@ -97,7 +107,7 @@ def paint(d, state):
     cx = d["w"] / S / 2
     ramp = dict(RAMP)
     ramp[4] = ENAMEL.get(name, IRON)
-    ramp[5] = [mid("ash-light", "flesh-dark", .5)] * 2 if name != "boss" else [C["flesh"]] * 2
+    ramp[5] = [mid("ash-light", "flesh-dark", .5)] * 2 if name not in WIDE else [C["flesh"]] * 2
     ramp[12] = {"done": [C["grace-dark"], C["grace"], mid("grace", "bone", .6)], "current": [mid("flesh", "bone"), C["bone"], C["bone"]],
                 "next": [C["void-2"], C["flesh-dark"], C["flesh"]], "locked": [C["void-deep"], C["void-2"], C["ash-light"]]}[state]
     full = [mid("grace-dark", "void", .35), C["grace-dark"], C["grace"], mid("grace", "bone", .5)]
@@ -132,33 +142,47 @@ def paint(d, state):
         glass = (.5 if state != "locked" else .12) if k == 12 else np.where((state == "done") | ((state == "current") & (x < cx)), .5, .12)
         rgb = blend(rgb, C["bone"], nd.gaussian_filter(q.astype(float), 2) * (m == k) * glass)
     thin, ring_s, ring = lines(d)
-    plate = np.isin(m, (4, 5)) & ~d["sym"]
+    plate = (np.isin(m, (4, 5)) | (m == 14)) & ~d["sym"]
     inner = plate | d["sym"]
     if name in KINDS:
         if state == "current":                                            # podświetlone okienko
             halo = nd.gaussian_filter(d["sym"].astype(float), 4.2 * S)
             rgb = np.where(inner[..., None], np.minimum(rgb * 1.22 + 6, 255), rgb)
             rgb = blend(rgb, C["bone-shade"], np.clip(halo * 1.15, 0, .62) * plate)
-        elif state == "done":
-            g = (rgb @ LUM)[..., None]
-            rgb = np.where(inner[..., None], (rgb * .2 + g * .8) * .52 + C["void"] * .3, rgb)
-        elif state == "locked":
-            g = (rgb @ LUM)[..., None]
-            rgb = np.where(inner[..., None], (rgb * .6 + g * .4) * .55 + C["void"] * .22, rgb)
+        elif state == "next":
+            rgb = np.where(inner[..., None], rgb * .94, rgb)
+        elif state == "done":                                             # zielone pole i ten sam znak w zieleni
+            t = np.clip(lit * .85 + small * .1, 0, 1)
+            dark = np.isin(m, (8, 18)) & d["sym"]
+            rgb[plate] = tone(SEEN_PLATE, np.clip(lit * .8 + big * .4, 0, 1)[plate])
+            rgb[d["sym"]] = tone(SEEN, np.clip(t * .55 + (rgb @ LUM) / 255 * .55, 0, 1)[d["sym"]])
+            rgb[dark] = C["void"]
+        elif state == "locked":                                           # sama sylwetka z jaśniejszą krawędzią
+            rgb[plate] = tone([C["void-deep"], C["iron-shadow"], C["void"]], np.clip(lit * .8 + big * .3, 0, 1)[plate])
+            rgb[d["sym"]] = tone(FAR_SYM, np.clip(lit * .8, 0, 1)[d["sym"]])
+            rgb[np.isin(m, (8, 9, 23)) & d["sym"]] = C["void-deep"]
+            deep = nd.distance_transform_edt(d["sym"]) / S
+            shift = np.roll(d["sym"], (int(1.5 * S), int(1.1 * S)), (0, 1))
+            lip = np.clip((1.7 - deep) / .6, 0, 1) * d["sym"] * np.where(shift, .3, 1)
+            rgb = blend(rgb, mid("steel", "bone", .2), lip)
         top = np.clip(1 - np.hypot((x - cx) / 1.5, y - 20) / 24, 0, 1) ** 1.6    # poświata lampki na płycie
         if state == "current":
             rgb = blend(rgb, C["bone"], top * .4 * on * (m != 12))
         elif state == "done":
-            rgb = blend(rgb, C["grace"], top * .6 * on * (m != 12))
+            rgb = blend(rgb, C["grace"], top * .35 * on * (m != 12))
     rgb = blend(rgb, C["void-deep"], nd.gaussian_filter(thin.astype(float), 1.5) * .92)
     rgb[ring_s] = C["void-deep"]
     if name in KINDS and state == "current":                              # jasna otoczka okienka
-        fr = (m == 1) & (y > 17.5) & (y < 74.5)
-        ins = nd.binary_dilation(inner, structure=disk(1.4)) & fr
+        fr = (m == 1) & ~nd.binary_dilation(d["sym"], structure=disk(1.4)) & (y > 17.5) & (y < 74.5)
+        ins = nd.binary_dilation(plate, structure=disk(1.4)) & fr & ~d["sym"]
         rgb = blend(rgb, C["bone"], nd.gaussian_filter(ins.astype(float), 2.5) * .8)
     a = np.where(on, 1.0, 0.0)
     rgb[ring] = C["void-deep"]
     a[ring] = 1
+    if name == "here":                                                    # jasny obrys, a wokół niego ciemny
+        for px, col in ((2.9, C["void-deep"]), (2.0, C["bone"]), (.45, C["void-deep"])):
+            q = nd.binary_dilation(on, structure=disk(px)) & ~on
+            rgb[q], a[q] = col, 1
     if name in KINDS and state in ("current", "done"):                    # aureola lampki
         r = np.hypot(x - cx, y - 9)
         g = np.clip(1 - r / 9, 0, 1) ** 1.1 * (1 if state == "current" else .8)
@@ -199,7 +223,7 @@ def seam(out):
     g = lambda n: np.asarray(Image.open(out / f"route_nodes_c_{n}.png").convert("RGBA")).astype(int)
     li, ld, worst = g("link"), g("link_done"), {}
     for k in KINDS:
-        for s in STATES:
+        for s in STATES[:2] if k in DOORS else STATES:
             n = g(f"{k}_{s}")
             worst[f"{k}_{s}"] = max(abs(n[:, 0] - (ld if s in ("done", "current") else li)[:, -1]).max(), abs(n[:, -1] - (ld if s == "done" else li)[:, 0]).max())
     print("styk, maks. różnica 0-255:", {k: int(v) for k, v in worst.items() if v > 3} or "≤ 3 wszędzie")
@@ -215,7 +239,7 @@ def main():
                    "filter": "linear", "pivot": [w // 2, 8] if n == "here" else [w // 2, h // 2]}
     for k in KINDS:
         d = build(raw, k)
-        for s in STATES:
+        for s in STATES[:2] if k in DOORS else STATES:
             save(paint(d, s), f"{k}_{s}")
     d = build(raw, "link")
     save(paint(d, "locked"), "link")
@@ -224,9 +248,9 @@ def main():
         save(paint(build(raw, k), "done" if k == "cap_l" else "locked"), k)
     seam(OUT)
     doc = {"id": "route_nodes_c", "units": "px pliku (×2); w grze skala 0,5", "sprites": made, "layout": {
-        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 176, "node_width": {"boss": 176, "inne": 144},
+        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 176, "node_width": {"boss": 176, "floor_boss": 176, "inne": 144},
         "link_width": 24, "cap_width": 72, "link": "link_done po węźle done, za current, next i locked – link",
-        "here": "czubek (28, 4) na środku węzła current: lewy-górny róg znacznika = (środek węzła - 28, 136); wystaje do y = 184",
+        "here": "czubek na środku węzła current; w grze większy o HERE_K (route_bar.gd) i zachodzi na dolną ramę okienka",
         "lamp_center": "środek węzła, y = 18", "tube": {"y": [153, 163], "note": "rurka z ektoplazmą = przebyta trasa"}, "symbol_center_y": 92}}
     (HERE / "fragment.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
 

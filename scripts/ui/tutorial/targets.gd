@@ -31,9 +31,13 @@ func hud() -> PhaseHud:
 	return cellar.get(&"_phase_hud") as PhaseHud if cellar != null else null
 
 
-## Plansza piętra (albo winda) zasłania cały ekran – okno rozmowy nie ma na czym stać.
+## Plansza piętra, winda albo karta bossa zasłania cały ekran – okno rozmowy nie ma na czym stać.
 func covered() -> bool:
 	var h := hud()
+	var top := cellar.get(&"_top_layer") as Node if cellar != null else null
+	var card := top.get_node_or_null(^"BossCard") if top != null else null
+	if card != null and bool(card.call(&"active")):
+		return true
 	return h != null and h.sign_view != null and h.sign_view.replaced.call()
 
 

@@ -154,3 +154,26 @@ func test_last_character_must_be_unlocked() -> void:
 	assert_eq(Meta.last_character, &"condemned")
 	Meta.load_from_dict({"schema": 6, "characters_unlocked": ["butcher"]})
 	assert_eq(Meta.characters_unlocked, [&"condemned", &"butcher"] as Array[StringName], "Skazaniec zawsze")
+
+
+## Wygrany bieg zapisuje ukonczenie gry postacia (poziom 1); przegrany nic nie zmienia, wyzszy poziom zostaje.
+func test_win_marks_character_done() -> void:
+	Meta.characters_unlocked.append(&"butcher")
+	_life(Callable(), "butcher")
+	assert_eq(CharDoneBadge.level_of(&"butcher"), 0, "bez wygranej")
+	GameAPI.start_life({"seed": 3, "character": "butcher"})
+	var s := GameAPI.end_life(LevelSystem.REASON_CLOSED)
+	assert_true(bool(s["won"]))
+	assert_eq(CharDoneBadge.level_of(&"butcher"), CharacterSystem.DONE_WON)
+	assert_eq(CharDoneBadge.level_of(&"condemned"), 0, "tylko grana postac")
+	assert_eq(int(s["character_goals"][CharacterSystem.KEY_DONE_BY]["butcher"]), 1, "podsumowanie")
+	_life(Callable(), "butcher")
+	assert_eq(CharDoneBadge.level_of(&"butcher"), 1, "przegrana nie kasuje")
+	Meta.character_goals[CharacterSystem.KEY_DONE_BY]["butcher"] = 2
+	GameAPI.start_life({"seed": 3, "character": "butcher"})
+	GameAPI.end_life(LevelSystem.REASON_CLOSED)
+	assert_eq(CharDoneBadge.level_of(&"butcher"), 2, "nie cofa poziomu")
+
+
+func test_done_key_matches_badge() -> void:
+	assert_eq(CharacterSystem.KEY_DONE_BY, CharDoneBadge.DONE_BY)

@@ -1,6 +1,11 @@
 # Wybór zejścia na niższe piętro (makieta, FloorChoiceScreen): 1–3 druki na środku; po stemplu niewybrane spadają,
 # a ekran czeka na bramę – zamyka go dopiero `drop()`.
+# Sztandar piętra (FloorSign) wisi tylko bez paska trasy (`ui.route_bar`); z paskiem piętro zapowiada plansza tytułowa.
 extends GutTest
+
+
+func after_each() -> void:
+	DB.reset_overrides()
 
 
 func _offers(n: int) -> Array:
@@ -34,7 +39,18 @@ func test_centred_and_waits_for_gate() -> void:
 		assert_false(s.visible)
 
 
+func test_route_bar_replaces_the_sign() -> void:
+	assert_true(bool(DB.balance.get_value("ui.route_bar", false)), "pasek trasy włączony w danych")
+	var s := FloorSign.attach(add_child_autofree(Control.new()) as Control)
+	GameAPI.start_life({"seed": 3})
+	await wait_process_frames(2)
+	assert_false(s.busy())
+	assert_false(Hourglass.is_paused_by(FloorSign.PAUSE))
+	GameAPI.end_life(&"test")
+
+
 func test_sign_announces_first_place_and_leaves() -> void:
+	DB.balance.override("ui.route_bar", false)
 	var s := FloorSign.attach(add_child_autofree(Control.new()) as Control)
 	watch_signals(s)
 	EventBus.life_started.emit({"circle": 1})
@@ -67,6 +83,7 @@ func test_sign_one_line_clear_of_credit_offer() -> void:
 
 
 func test_clock_stands_while_sign_hangs() -> void:
+	DB.balance.override("ui.route_bar", false)
 	for way: String in ["koniec", "ogranicz ruch", "queue_free", "inne piętro", "koniec życia"]:
 		Settings.reduce_motion = way == "ogranicz ruch"
 		var field: Control = add_child_autofree(Control.new())

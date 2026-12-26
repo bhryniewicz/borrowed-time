@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const SS = 6, STEEL = 0, BONE = 1, RED = 2, SAND = 3, FACE = 4, DARK = 5;
 const TAPES = {
   cast: { w: 72, h: 88, ax: 36, ay: 46, pitch: 14, frames: 12, layers: ['all'] },
-  stream: { w: 116, h: 224, ax: 88, ay: 210, pitch: 0, frames: 12, layers: ['all'] },
+  stream: { w: 116, h: 160, ax: 46, ay: 146, pitch: 0, frames: 12, layers: ['all'] },
   hit: { w: 240, h: 168, ax: 120, ay: 104, pitch: 31, frames: 14, layers: ['ring', 'disc', 'wedge', 'hands', 'grain'] },
 };
 let s = 20251226;
@@ -63,17 +63,17 @@ function poseCast(i) {
     g.m.position.set(Math.cos(th) * r, g.y0 + u * g.up, Math.sin(th) * r * .9);
     g.m.scale.setScalar(g.size * (k > .65 ? .75 : 1)); spin(g, i * .2); }
 }
-// --- stream: ścieżka od wnęki, przez dolny rząd bębnów, z góry na licznik (-56, 126)
+// --- stream: ścieżka od wnęki prawym skrajem panelu (obok zasobów, pod bębnami) do prawej ściany licznika (-6, 124)
 const stream = new THREE.Scene();
-const path = new THREE.CatmullRomCurve3([[0, 0], [11, 40], [15, 90], [8, 146], [-14, 186], [-39, 194], [-53, 176], [-56, 149]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+const path = new THREE.CatmullRomCurve3([[0, 0], [34, 22], [49, 46], [50, 84], [42, 112], [22, 127], [4, 127], [-6, 124]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
 const ARR = 6;
 const flow = grains(760, stream, () => ({ a: rr(0, 6), b: rr(0, 6), born: 6.2 * rnd() - .6, sp: rr(.94, 1.08), off: (rnd() + rnd() + rnd() - 1.5) * 6.5, ph: rr(0, 6), size: rr(1.2, 2.9), vx: rr(-7.5, 7.5), vy: rr(1.5, 6.5) }));
 function poseStream(i) {
   for (const g of flow) { const u = i + .55 - g.born, k = u / ARR * g.sp; g.m.visible = u > 0 && k < 1.55; if (!g.m.visible) continue;
-    if (k < 1) { const p = path.getPointAt(k), t = path.getTangentAt(k), w = g.off * (.55 + .8 * Math.sin(Math.PI * k)) + 2.6 * Math.sin(k * 11 + g.ph * .25);
+    if (k < 1) { const p = path.getPointAt(k), t = path.getTangentAt(k), w = g.off * (.5 + .4 * Math.sin(Math.PI * k)) + 1.6 * Math.sin(k * 11 + g.ph * .25);
       g.m.position.set(p.x - t.y * w, p.y + t.x * w, g.off); g.m.scale.setScalar(g.size); }
     else { const v = (k - 1) * ARR; g.m.visible = v < 2.6 && g.ph < 2.6; // rozprysk na liczniku
-      g.m.position.set(-56 + g.vx * 1.9 * v, 149 + (g.vy + 1.5) * v - 2.3 * v * v, 2); g.m.scale.setScalar(g.size * .8); }
+      g.m.position.set(-5 + Math.abs(g.vx) * 1.3 * v, 124 + (g.vy + 1.5) * v - 2.3 * v * v, 2); g.m.scale.setScalar(g.size * .8); }
     spin(g, i * .2); }
 }
 // --- hit

@@ -643,10 +643,10 @@ func _settle() -> Dictionary:
 		summary = Run.life.settle(summary)
 	else:
 		Meta.lives_played += 1
+	# Wygrany bieg (summary.won) i fale – przed CharacterSystem, ktory z `won` zapisuje ukonczenie gry postacia.
+	LevelSystem.settle(summary)
 	# M11: cele postaci i odblokowania – wylacznie tutaj (H3: na life_settled); plansze przed podsumowaniem.
 	pending_unlocks = CharacterSystem.settle(summary)
-	# Wygrany bieg (summary.won) i fale.
-	LevelSystem.settle(summary)
 	Save.save_meta()
 	last_summary = summary
 	between_screen = StartFlow.screen_after_settle()

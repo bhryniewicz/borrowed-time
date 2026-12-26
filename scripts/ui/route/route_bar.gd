@@ -10,12 +10,14 @@ extends Control
 signal pressed
 
 const SC := 0.5  # px ekranu na px pliku
-const HEIGHT := 92.0  # razem z wózkiem wystającym pod ramę
+const HEIGHT := 94.0  # razem z wózkiem wystającym pod ramę
 const BOARD_H := 88.0
-const HERE_TOP := Vector2(14, 68)  # wózek od środka węzła
+const HERE_TOP := 63.0  # czubek wózka zachodzi na dolną ramę okienka
+const HERE_K := 1.3  # wózek większy od reszty paska
 const TUBE := Rect2(0, 148, 24, 20)  # rurka w pliku łącznika
 const TUBE_X := 29.0  # początek rurki na lewym końcu paska
-const CHECK_AT := Vector2(12, 34)  # pieczątka od środka węzła
+const CHECK_AT := Vector2(23, 57)  # środek pieczątki od środka węzła i góry paska
+const CHECK_K := 1.15
 const GLASS := Rect2(20, 24, 176, 42)  # szyba tabliczki piętra (px ekranu)
 const NO_PX := 16
 const NAME_PX := 28
@@ -29,6 +31,8 @@ const WAIT_S := 0.35  # najpierw wjeżdża pasek, potem rusza wózek
 const BLINK_S := 0.6
 const DIM := 0.86  # gdy czeka na start, bieżący węzeł lekko mruga
 const FMT := "route_%s_%s"
+const MINI := "mini_boss"
+const FLOOR_BOSS := "floor_boss"  # mini-boss na końcu trasy: okienko szerokie jak u bossa
 const DONE := "done"
 const CURRENT := "current"
 const NEXT := "next"
@@ -61,6 +65,7 @@ var _riding := false
 var _dim := false
 var _sig := ""
 var _floor_name := ""
+var _tip_at := Vector2.ZERO  # miejsce, o które silnik pytał dymkiem
 
 
 func _init() -> void:
@@ -192,12 +197,21 @@ func here_text() -> String:
 
 
 func _get_tooltip(at: Vector2) -> String:
+	_tip_at = at
 	for i in _route.size():
 		if node_rect(i).has_point(at):
 			return node_text(i)
 	if at.x < _w(&"route_cap_l") + _plate_w():
 		return tr("UI_ROUTE_FLOOR_TIP_FMT").format({"n": _depth, "name": _floor_name})
 	return ""
+
+
+## Element pod kursorem (px paska) – UiTip kładzie dymek pod nim, czyli pod całym paskiem.
+func tip_rect() -> Rect2:
+	for i in _route.size():
+		if node_rect(i).has_point(_tip_at):
+			return Rect2(node_rect(i).position, Vector2(node_rect(i).size.x, HEIGHT))
+	return Rect2(0, 0, _w(&"route_cap_l") + _plate_w(), HEIGHT)
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -220,11 +234,14 @@ func _node_w(i: int) -> float:
 
 
 func _node_id(i: int) -> StringName:
-	return node_id(_route[i])
+	return node_id(_route[i], i == _route.size() - 1)
 
 
 ## Grafika węzła; oferta po wyborze drzwi ma znak firmy, przed wyborem i po ominięciu – teczkę z dwiema rozetami.
-static func node_id(n: Dictionary) -> StringName:
+## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa.
+static func node_id(n: Dictionary, last := false) -> StringName:
+	if last and str(n["kind"]) == MINI:
+		return StringName(FMT % [FLOOR_BOSS, n["state"]])
 	var door := str(n.get("door", ""))
 	var own := StringName(FMT % ["event_" + door, n["state"]])
 	return own if door != "" and UiAssets.has(own) else StringName(FMT % [n["kind"], n["state"]])
@@ -241,8 +258,8 @@ func _draw() -> void:
 	if not _folded:
 		x = _put(&"route_plate", x)
 		_draw_floor(_w(&"route_cap_l"))
-	_tube(&"route_link_done", TUBE_X, x)  # droga od początku trasy, pod tabliczką
-	x = _put(&"route_link_done", x)
+	_tube(&"route_link", TUBE_X, x)  # droga zaczyna się dopiero od pierwszego węzła
+	x = _put(&"route_link", x)
 	for i in _route.size():
 		var st := str(_route[i]["state"])
 		x = _put(_node_id(i), x, _light(st))
@@ -254,9 +271,11 @@ func _draw() -> void:
 		_tube(&"route_link", _x, node_rect(_at).get_center().x)
 	for i in _route.size():
 		if str(_route[i]["state"]) == DONE:
-			_sprite(&"route_check", node_rect(i).get_center() + CHECK_AT - Vector2(0, BOARD_H * 0.5 - 14.0))
+			var mark := UiAssets.texture(&"route_check").get_size() * SC * CHECK_K
+			var at := Vector2(node_rect(i).get_center().x, 0) + CHECK_AT - mark * 0.5
+			_sprite(&"route_check", at, Color.WHITE, CHECK_K)
 	if _at >= 0:
-		_sprite(&"route_here", Vector2(_x - HERE_TOP.x, HERE_TOP.y))
+		_sprite(&"route_here", Vector2(_x - _w(&"route_here") * HERE_K * 0.5, HERE_TOP), Color.WHITE, HERE_K)
 
 
 func _light(state: String) -> Color:
@@ -276,9 +295,9 @@ func _put(id: StringName, x: float, col := Color.WHITE) -> float:
 	return x + _w(id)
 
 
-func _sprite(id: StringName, at: Vector2, col := Color.WHITE) -> void:
+func _sprite(id: StringName, at: Vector2, col := Color.WHITE, k := 1.0) -> void:
 	var tex := UiAssets.texture(id)
-	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC), false, col)
+	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC * k), false, col)
 
 
 ## Odcinek rurki pod węzłami: `route_link_done` – przebyty, `route_link` – pusty (przed jadącym wózkiem).

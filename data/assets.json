@@ -37408,514 +37408,6 @@
       ]
     },
     {
-      "id": "done_badge_a_empty",
-      "file": "assets/sprites/v3/roj/done_badge_a_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_empty_s",
-      "file": "assets/sprites/v3/roj/done_badge_a_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_1",
-      "file": "assets/sprites/v3/roj/done_badge_a_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_1_s",
-      "file": "assets/sprites/v3/roj/done_badge_a_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_2",
-      "file": "assets/sprites/v3/roj/done_badge_a_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_2_s",
-      "file": "assets/sprites/v3/roj/done_badge_a_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_2_gain",
-      "file": "assets/sprites/v3/roj/done_badge_a_2_gain.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "hit_frame": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_a_2_gain_s",
-      "file": "assets/sprites/v3/roj/done_badge_a_2_gain_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "hit_frame": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_badge_b_empty",
-      "file": "assets/sprites/v3/roj/done_badge_b_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_empty_s",
-      "file": "assets/sprites/v3/roj/done_badge_b_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_1",
-      "file": "assets/sprites/v3/roj/done_badge_b_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_1_s",
-      "file": "assets/sprites/v3/roj/done_badge_b_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_2",
-      "file": "assets/sprites/v3/roj/done_badge_b_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_2_s",
-      "file": "assets/sprites/v3/roj/done_badge_b_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_2_gain",
-      "file": "assets/sprites/v3/roj/done_badge_b_2_gain.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "hit_frame": 2,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_b_2_gain_s",
-      "file": "assets/sprites/v3/roj/done_badge_b_2_gain_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "hit_frame": 2,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_empty",
-      "file": "assets/sprites/v3/roj/done_badge_c_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_empty_s",
-      "file": "assets/sprites/v3/roj/done_badge_c_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_1",
-      "file": "assets/sprites/v3/roj/done_badge_c_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_1_s",
-      "file": "assets/sprites/v3/roj/done_badge_c_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_2",
-      "file": "assets/sprites/v3/roj/done_badge_c_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_2_s",
-      "file": "assets/sprites/v3/roj/done_badge_c_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_c_2_gain",
-      "file": "assets/sprites/v3/roj/done_badge_c_2_gain.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "hit_frame": 2,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_empty",
-      "file": "assets/sprites/v3/roj/done_badge_d_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_empty_s",
-      "file": "assets/sprites/v3/roj/done_badge_d_empty_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_1",
-      "file": "assets/sprites/v3/roj/done_badge_d_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_1_s",
-      "file": "assets/sprites/v3/roj/done_badge_d_1_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_2",
-      "file": "assets/sprites/v3/roj/done_badge_d_2.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_2_s",
-      "file": "assets/sprites/v3/roj/done_badge_d_2_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_2_gain",
-      "file": "assets/sprites/v3/roj/done_badge_d_2_gain.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
-      "id": "done_badge_d_2_gain_s",
-      "file": "assets/sprites/v3/roj/done_badge_d_2_gain_s.png",
-      "size": [
-        48,
-        52
-      ],
-      "scale": 1,
-      "frames": 6,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "fps": 12.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
-    },
-    {
       "id": "done_ink_a_empty",
       "file": "assets/sprites/v3/roj/done_ink_a_empty.png",
       "size": [
@@ -38489,7 +37981,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -38505,7 +37997,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -38521,7 +38013,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -38537,7 +38029,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -38554,7 +38046,7 @@
       "display_scale": 1.0,
       "fps": 8.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -38570,7 +38062,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
@@ -40394,6 +39886,70 @@
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
+      "id": "route_floor_boss_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_done.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_floor_boss_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_current.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_floor_boss_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_next.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_floor_boss_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_locked.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
       "id": "route_mini_boss_done",
       "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_done.png",
       "size": [
@@ -41394,7 +40950,7 @@
       "filter": "linear",
       "display_scale": 1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
       "animations": [
         "idle",
         "upset"
@@ -41452,7 +41008,7 @@
       "filter": "linear",
       "display_scale": 1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
       "note": "kantorek firmy Siarka i Synowie (scripts/ui/side_deal/)"
     },
     {
@@ -41468,7 +41024,7 @@
       "filter": "linear",
       "display_scale": 1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
       "animations": [
         "idle",
         "upset"
@@ -41524,7 +41080,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "source": "art/v3/three/roj_25_12/bosscard_postacie/main.py",
       "note": "Plansza wejścia głównego bossa: całość",
       "filter": "linear",
       "display_scale": 1.0,
@@ -41562,7 +41118,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/bosscard_main/",
+      "source": "art/v3/three/roj_25_12/bosscard_postacie/main.py",
       "note": "Plansza wejścia głównego bossa: postać",
       "filter": "linear",
       "display_scale": 1.0
@@ -41610,7 +41166,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "source": "art/v3/three/roj_25_12/bosscard_postacie/mini.py",
       "note": "Plansza wejścia mini-bossa: całość",
       "filter": "linear",
       "display_scale": 1.0,
@@ -41648,7 +41204,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/bosscard_mini/",
+      "source": "art/v3/three/roj_25_12/bosscard_postacie/mini.py",
       "note": "Plansza wejścia mini-bossa: postać",
       "filter": "linear",
       "display_scale": 1.0

@@ -138,6 +138,74 @@
     88
    ]
   },
+  "floor_boss_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_done.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "floor_boss_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_current.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "floor_boss_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_next.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "floor_boss_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_locked.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
   "boss_done": {
    "file": "assets/sprites/v3/roj/route_nodes_c_boss_done.png",
    "size": [
@@ -342,6 +410,74 @@
     88
    ]
   },
+  "event_nimbus_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_nimbus_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_sulphur_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_sulphur_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
   "link": {
    "file": "assets/sprites/v3/roj/route_nodes_c_link.png",
    "size": [
@@ -433,12 +569,13 @@
   "bar_height": 176,
   "node_width": {
    "boss": 176,
+   "floor_boss": 176,
    "inne": 144
   },
   "link_width": 24,
   "cap_width": 72,
   "link": "link_done po węźle done, za current, next i locked – link",
-  "here": "czubek (28, 4) na środku węzła current: lewy-górny róg znacznika = (środek węzła - 28, 136); wystaje do y = 184",
+  "here": "czubek na środku węzła current; w grze większy o HERE_K (route_bar.gd) i zachodzi na dolną ramę okienka",
   "lamp_center": "środek węzła, y = 18",
   "tube": {
    "y": [

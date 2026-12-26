@@ -7,6 +7,7 @@ extends VBoxContainer
 
 const SPELL_S := 1.6
 const SLIP_S := 3.0
+const PLATE_PAD := Vector4(10, 6, 10, 2)  # górny margines mieści kreski nad Ś i Ó
 const GAP := 6
 const ICON: StringName = &"icon_blood"
 
@@ -44,12 +45,13 @@ func _on_spell(p: Dictionary) -> void:
 	var text := tr("UI_SPELL_%s_NAME" % str(p["id"]).to_upper())
 	if int(p.get("count", 1)) > 1:
 		text += " ×%d" % int(p["count"])
-	var l := UiBits.label(text, &"LabelPlaque", Pal.BONE if bool(p.get("applied", true)) else Pal.ASH_LIGHT)
+	var l := UiBits.label(text, &"LabelLabel", Pal.BONE if bool(p.get("applied", true)) else Pal.ASH_LIGHT)
 	l.uppercase = true
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override(&"font_outline_color", Pal.VOID)
-	l.add_theme_constant_override(&"outline_size", 8)
-	_push(l, l, PhaseSpellHold.reel_s(), SPELL_S)
+	var box := SchemBits.box(Pal.VOID, 3, PLATE_PAD, Pal.PANEL)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(l)
+	_push(box, l, PhaseSpellHold.reel_s(), SPELL_S)
 
 
 func _on_clock(p: Dictionary) -> void:

@@ -25,6 +25,7 @@ var loop_s := 0.0  # > 0 – pętla przez tyle sekund
 var fly_from := Vector2.ZERO
 var fly_to := Vector2.ZERO
 var fly_mid := Vector2.ZERO
+var fly_path: Curve2D  # tor z kilku łuków zamiast fly_mid (_lane.gd)
 var fly_s := 0.0  # > 0 – lot od–do, taśma w pętli
 var still := false
 
@@ -68,7 +69,10 @@ func _process(delta: float) -> void:
 	visible = texture != null
 	if fly_s > 0.0:
 		var u := 1.0 if still else clampf(_t / fly_s, 0.0, 1.0)
-		position = fly_from.lerp(fly_mid, u).lerp(fly_mid.lerp(fly_to, u), u).snapped(Vector2.ONE * SNAP)
+		var at := fly_from.lerp(fly_mid, u).lerp(fly_mid.lerp(fly_to, u), u)
+		if fly_path != null:
+			at = fly_path.sample_baked(u * fly_path.get_baked_length())
+		position = at.snapped(Vector2.ONE * SNAP)
 	queue_redraw()
 	if not _hit_done and (still or _t * fps >= hit_frame):
 		_hit_done = true

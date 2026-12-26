@@ -135,3 +135,13 @@ func test_mini_window_keeps_skip() -> void:
 	assert_true(link.is_visible_in_tree())
 	link.press()
 	assert_false(Run.tutorial.active)
+
+
+## Ocaleni bez wolnego naczynia (kilka linii naraz) nie zamykają zakładek – krok build musi dać się zrobić.
+func test_stuck_survivors_leave_tabs_open() -> void:
+	await _to_job()
+	Run.reels.survivor_pending = 2
+	assert_eq(PanelTabs.blocked(), "reels", "jest wolne naczynie – najpierw wybor")
+	assert_true(bool(Run.reels.pick_survivor("alembic")["ok"]))
+	assert_false(Run.reels.survivor_waiting())
+	assert_eq(PanelTabs.blocked(), "")

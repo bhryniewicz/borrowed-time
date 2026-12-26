@@ -34,12 +34,13 @@ def check():
     k = 8
     im = Image.new("RGBA", (48 * k, 48 * k))
     d = ImageDraw.Draw(im)
-    d.ellipse([3 * k, 3 * k, 45 * k, 45 * k], fill=TOK["void-deep"])
-    d.ellipse([7 * k, 7 * k, 41 * k, 41 * k], fill=TOK["grace-dark"])
-    d.ellipse([10 * k, 8 * k, 38 * k, 34 * k], fill=TOK["grace"])
-    pts = [(15, 24), (22, 31), (34, 16)]
-    for w, c in ((11, TOK["void-deep"]), (6, TOK["bone"])):
-        d.line([(x * k, y * k) for x, y in pts], fill=c, width=w * k, joint="curve")
+    d.ellipse([1 * k, 1 * k, 47 * k, 47 * k], fill=TOK["void-deep"])
+    d.ellipse([4 * k, 4 * k, 44 * k, 44 * k], fill=TOK["grace"])
+    d.ellipse([7 * k, 7 * k, 41 * k, 41 * k], fill=TOK["void"])
+    d.ellipse([8 * k, 8 * k, 40 * k, 40 * k], fill=TOK["grace-dark"])
+    pts = [(13, 24), (21, 33), (37, 13)]                                  # ptaszek szerszy niż środek pieczątki
+    for w, c in ((13, TOK["void-deep"]), (7.4, TOK["bone"])):
+        d.line([(x * k, y * k) for x, y in pts], fill=c, width=int(w * k), joint="curve")
         for x, y in pts:
             d.ellipse([(x - w / 2) * k, (y - w / 2) * k, (x + w / 2) * k, (y + w / 2) * k], fill=c)
     im.resize((48, 48), Image.LANCZOS).save(OUT / "route_nodes_c_check.png")

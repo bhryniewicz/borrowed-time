@@ -6,6 +6,8 @@
 # Opcje: --spell=<id>; --count=<n> – siła ×n; --overload – przeładowanie; --rm – „Ogranicz ruch”;
 #   --machines=<n>; --lang=pl|en; --shots=<katalog> – PNG co --every klatek (2) od rzucenia (--from=cast)
 #   albo od pociągnięcia (--from=pull); --len=<s> – ile trwa nagranie (2.5);
+#   --abilities[=<id>,…] – umiejętności wszystkich pułapek (albo wskazanych) odpalają razem z pociągnięciem;
+#   --traps=<id>,… – jakie pułapki stoją;
 #   --demo – zamiast skryptu zaklęcia wzór z spell_fx_demo/. Działa też z --write-movie <plik>.avi (bez --shots).
 extends "res://tests/scenes/phase_hud_probe.gd"
 
@@ -24,6 +26,8 @@ var _keep_alive := false  # pułapki nie zabijają stworów przed pociągnięcie
 
 
 func _ready() -> void:
+	if "--abilities" in OS.get_cmdline_user_args():
+		_arg["abilities"] = ""
 	_arg.merge({"spell": "bolt", "count": "1", "shots": "", "every": "2", "len": "2.5", "from": "cast"}, true)
 	_symbols = DB.balance.get_value("battle_reels.symbols", []).duplicate(true)
 	_flags.append("--horda")
@@ -46,7 +50,8 @@ func _horda() -> void:
 	DB.balance.override("battle_reels.symbols", _with_all(spells, id))
 	DB.balance.override("battle_reels.spells.%s.charge_need" % id, maxi(1, 9 / maxi(1, int(_arg["count"]))))
 	DB.balance.override("phase.boss.mini_hp", 60)
-	DB.balance.override("phase.traps.abilities", false)  # na zrzutach same zaklęcia
+	DB.balance.override("phase.traps.abilities", _arg.has("abilities"))  # zwykle na zrzutach same zaklęcia
+	DB.balance.override("phase.traps.abilities_only", Array(str(_arg.get("abilities", "")).split(",", false)))
 	if "--overload" in _flags:
 		DB.balance.override("battle_reels.stakes", [{"cost_mult": 1, "gain_mult": 1, "overload": true}])
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
@@ -65,6 +70,9 @@ func _horda() -> void:
 	for m in Run.machines.instances:
 		m.hp = m.hp_max * WEAR
 	EventBus.spell_cast.connect(func(p: Dictionary) -> void: print("spell_cast ", p))
+	if _arg.has("abilities"):
+		for a: RefCounted in Run.traps.field.abilities.values():
+			a.ready = true
 	_shooting = _arg["from"] == "pull"
 	_film_off(not _shooting)
 	var ok := GameAPI.decide({"id": BattleReelSystem.ACTION_PULL})
@@ -78,6 +86,16 @@ func _horda() -> void:
 	await _wait(float(_arg["len"]))
 	print("klatki: ", _n)
 	get_tree().quit()
+
+
+func _build_traps() -> void:
+	super._build_traps()
+	if not _arg.has("traps"):
+		return
+	for m in Run.machines.instances.duplicate():
+		Run.machines.dismantle(m.id, &"debug")
+	for id: String in str(_arg["traps"]).split(",", false):
+		Run.machines.build(StringName(id), true)
 
 
 ## Bez rysowania aż do nagrania (programowy OpenGL jest wolny); z --write-movie wszystko widać.

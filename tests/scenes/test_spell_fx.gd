@@ -55,6 +55,35 @@ func test_no_script_keeps_the_old_show() -> void:
 	assert_true(_hub._wait.is_empty())
 
 
+## Lecące kopie symboli (64 px) mijają licznik czasu, stawki i zasoby na każdym torze pole → komora.
+func test_symbols_fly_beside_the_clock_and_coins() -> void:
+	await wait_process_frames(3)
+	const LANE := preload("res://scripts/ui/j4/spell_fx/_lane.gd")
+	const HALF := 32.0
+	var ctx: RefCounted = _hub._context("bolt", {}, {})
+	var left: float = ctx.panel_rect.position.x
+	var clock := Rect2(left + 157.0, 612.0, 204.0, 52.0)  # okno licznika
+	var stock := Rect2(left + 96.0, 680.0, 328.0, 120.0)  # stawki i zasoby
+	for id in BattleReelSystem.meter_ids().slice(0, 6):
+		var to: Vector2 = _hub._context(id, {}, {}).chamber
+		for cell: Rect2 in ctx.cells:
+			var path := LANE.path(cell.get_center(), to, ctx.reels.get_center())
+			for i in 41:
+				var box := Rect2(LANE.at(path, i / 40.0), Vector2.ZERO).grow(HALF)
+				assert_false(box.intersects(clock) or box.intersects(stock), "%s z %s" % [id, cell.position])
+
+
+func test_dial_lies_under_the_traps() -> void:
+	await wait_process_frames(3)
+	var ctx: RefCounted = _hub._context("overtime", {}, {})
+	ctx.cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/spell_fx/overtime.json"))
+	var dial: Control = ctx.tape("hit", ctx.ground.get_center())
+	var floor_view: FloorView = _hub.floor_view
+	assert_eq(dial.get_parent(), ctx.low)
+	assert_lt(ctx.low.get_index(), (floor_view.get_node("Machines") as Node).get_index(), "pod pułapkami")
+	assert_almost_eq(dial.global_position, ctx.ground.get_center(), Vector2.ONE * 2.0, "to samo miejsce na ekranie")
+
+
 func test_reduced_motion_finishes() -> void:
 	Settings.reduce_motion = true
 	_cast("demo")

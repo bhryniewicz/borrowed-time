@@ -45,6 +45,9 @@ func _main() -> void:
 	var runner: Node = (load("res://addons/gut/gui/GutRunner.tscn") as PackedScene).instantiate()
 	runner.call(&"set_gut_config", config)
 	root.add_child(runner)
+	# Wiele plikow wlacza GameAPI.sim_mode w before_each i nie zdejmuje – nastepny plik zaczyna od wartosci domyslnej.
+	var api := root.get_node(^"/root/GameAPI")
+	(runner.call(&"get_gut") as Object).connect(&"start_script", func(_s: Object) -> void: api.set(&"sim_mode", false))
 	runner.call(&"run_tests")
 
 

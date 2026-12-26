@@ -79,7 +79,7 @@ func _ready() -> void:
 	_stage.draw.connect(_draw_art)
 	_dress(_floor, Pal.BONE, FLOOR_PX, 10)
 	_dress(_boss, Pal.BONE, NAME_PX, 14)
-	_dress(_hint, Pal.FLESH, HINT_PX, 8)
+	_dress(_hint, Pal.BONE, HINT_PX, 8)
 	resized.connect(_fit)
 	_fit()
 	EventBus.boss_card.connect(_on_card)

@@ -1,8 +1,8 @@
 {
   "tapes": {
     "cast": {"file": "res://assets/sprites/v3/roj/spellfx_overtime_cast.png", "frame_w": 144, "frame_h": 176, "frames": 12, "cols": 12, "fps": 18, "anchor": [72, 92], "hit_frame": 3, "still": 6, "scale": 1, "layer": "panel", "blend": "mix"},
-    "stream": {"file": "res://assets/sprites/v3/roj/spellfx_overtime_stream.png", "frame_w": 232, "frame_h": 448, "frames": 12, "cols": 12, "fps": 18, "anchor": [176, 420], "hit_frame": 6, "still": 6, "scale": 1, "layer": "panel", "blend": "mix"},
-    "hit": {"file": "res://assets/sprites/v3/roj/spellfx_overtime_hit.png", "frame_w": 480, "frame_h": 336, "frames": 14, "cols": 8, "fps": 16, "anchor": [240, 208], "hit_frame": 4, "still": 7, "scale": 1, "layer": "board", "blend": "mix"}
+    "stream": {"file": "res://assets/sprites/v3/roj/spellfx_overtime_stream.png", "frame_w": 232, "frame_h": 320, "frames": 12, "cols": 12, "fps": 18, "anchor": [92, 292], "hit_frame": 6, "still": 6, "scale": 1, "layer": "panel", "blend": "mix"},
+    "hit": {"file": "res://assets/sprites/v3/roj/spellfx_overtime_hit.png", "frame_w": 480, "frame_h": 336, "frames": 14, "cols": 8, "fps": 16, "anchor": [240, 208], "hit_frame": 4, "still": 7, "scale": 1, "layer": "ground", "blend": "mix"}
   },
-  "params": {"stream_delay_s": 0.15, "hit_delay_s": 0.4, "dial_alpha": 0.75, "shake_px": 1, "shake_frames": 4}
+  "params": {"stream_delay_s": 0.15, "hit_delay_s": 0.4, "dial_alpha": 0.9, "shake_px": 1, "shake_frames": 4}
 }

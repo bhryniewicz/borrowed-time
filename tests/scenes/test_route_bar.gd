@@ -92,6 +92,23 @@ func test_tooltip_names_the_node() -> void:
 	assert_string_contains(bar._get_tooltip(Vector2(ROUTE.GLASS.get_center())), "Piętro 1")
 
 
+func test_tooltip_hangs_below_the_bar() -> void:
+	await _start()
+	var bar := _hud.route
+	bar._get_tooltip(bar.node_rect(1).get_center())
+	assert_eq(bar.tip_rect().get_center().x, bar.node_rect(1).get_center().x)
+	assert_eq(bar.tip_rect().end.y, ROUTE.HEIGHT)
+
+
+func test_mini_boss_at_the_end_has_the_wide_window() -> void:
+	for s in STATES:
+		var n := {"kind": ROUTE.MINI, "state": s}
+		var last := ROUTE.node_id(n, true)
+		assert_true(UiAssets.has(last), last)
+		assert_ne(last, ROUTE.node_id(n), s)
+		assert_eq(UiAssets.texture(last).get_size(), UiAssets.texture(StringName(ROUTE.FMT % ["boss", s])).get_size())
+
+
 func test_tooltip_names_the_chosen_door() -> void:
 	await _start()
 	var bar := _hud.route

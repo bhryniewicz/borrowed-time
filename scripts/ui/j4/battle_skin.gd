@@ -60,9 +60,9 @@ const PURGE_STEP_S := 0.05  # kolejne runy przechodzą w zieleń po jednej
 const FLASH_S := 0.42
 const FLASH_BLINK_S := 0.07
 const LIT_S := 1.4  # wnęka zaklęcia natychmiastowego
+const LANE := preload("res://scripts/ui/j4/spell_fx/_lane.gd")  # tor obok zegara i zasobów
 const FLY_S := 0.32  # lot jednego symbolu
 const FLY_STEP_S := 0.015
-const FLY_ARC := 230.0  # punkt kontrolny toru od osi panelu (px) – symbole omijają zegar
 const FLY_GRID := 3.0  # kratka symbolu
 const COUNT_S := 0.26  # „+N” zwija się, pasek rośnie
 ## Tabliczka „PRZERWA” / „BOJOWY” nad bębnami: usunięta z ekranu (autor 25.12.2026 – znak trybu do wymyślenia).
@@ -110,7 +110,7 @@ var _need := {}
 var _spun := false  # bębny jadą – komory czekają
 var _gain_t := -1.0  # zbieranie: s od zatrzymania bębnów (−1 – nie trwa)
 var _gain := {}  # id → ile zebrało kręcenie
-var _flights: Array[Dictionary] = []  # [{from, to, id, sym, at}]
+var _flights: Array[Dictionary] = []  # [{path, id, sym, at}]
 var _spells: Array[Dictionary] = []  # [{id, sym, on}]
 var _mat := ShaderMaterial.new()
 
@@ -476,7 +476,8 @@ func _begin_gain() -> void:
 	for i in ReelGrid.COLS * ReelGrid.ROWS:
 		var n := _spells.find_custom(func(s: Dictionary) -> bool: return s["sym"] == grid.symbol_at(i))
 		if n >= 0 and _gain.has(_spells[n]["id"]):
-			_flights.append({"from": grid.cell_center(i), "to": _v2(pts[n]) + _altar.position, "id": _spells[n]["id"],
+			var to := _v2(pts[n]) + _altar.position
+			_flights.append({"path": LANE.path(grid.cell_center(i), to, CENTER), "id": _spells[n]["id"],
 				"sym": _spells[n]["sym"], "at": FLY_STEP_S * _flights.size()})
 
 
@@ -788,7 +789,8 @@ func _say(ci: Control, text: String, at: Vector2) -> void:
 	ci.draw_string(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BONE)
 
 
-## Symbole w locie: łukiem na zewnątrz i w dół, z rozpędem, w kratce symbolu; maleją do rozmiaru ikony komory.
+## Symbole w locie: spod symboli bębnów w bok i korytarzem przy krawędzi panelu, z rozpędem, w kratce symbolu;
+## maleją do rozmiaru ikony komory.
 func _draw_fly() -> void:
 	if _gain_t < 0.0:
 		return
@@ -797,14 +799,14 @@ func _draw_fly() -> void:
 		if u < 0.0 or u >= 1.0:
 			continue
 		u = u * u
-		var from: Vector2 = f["from"]
-		var to: Vector2 = f["to"]
-		var mid := Vector2(CENTER.x + signf(to.x - CENTER.x) * FLY_ARC, (from.y + to.y) * 0.5)
-		var at := from.lerp(mid, u).lerp(mid.lerp(to, u), u)
+		var at := LANE.at(f["path"], u)
 		var tex := UiAssets.texture(StringName(SYM % f["sym"]))
 		var side := ICON if u > 0.35 else tex.get_width() * 1.0  # dwa rozmiary w kratce, bez płynnego skalowania
 		var box := Vector2.ONE * side
 		_fly.draw_texture_rect(tex, Rect2((at - box * 0.5).snapped(Vector2.ONE * FLY_GRID), box), false)
+	if not grid.busy():
+		for i in ReelGrid.COLS * ReelGrid.ROWS:
+			grid.draw_symbol(_fly, i, grid.cell_center(i))
 
 
 # --- budowa ----------------------------------------------------------------------------------------------------

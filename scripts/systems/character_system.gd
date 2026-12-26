@@ -14,6 +14,10 @@ const MODE_ANY := "any"
 ## Klucze Meta.character_goals: zrekrutowani Ocaleni lacznie (Pokutnik) i zycia per postac (plakietka NEW, metryki).
 const KEY_RECRUITED := "recruited_total"
 const KEY_LIVES_BY := "lives_by_character"
+## Ukonczenie gry postacia: {id: poziom}; czyta odznaka na karcie postaci (CharDoneBadge).
+const KEY_DONE_BY := "done_by_character"
+## Poziom 1 = wygrany bieg. Poziomu 2 („kompletne sprzatanie”) nic nie przyznaje – kryterium czeka na decyzje autora.
+const DONE_WON := 1
 const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
@@ -191,6 +195,10 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	var ch := str(summary.get("character", String(Meta.DEFAULT_CHARACTER)))
 	by[ch] = int(by.get(ch, 0)) + 1
 	goals[KEY_LIVES_BY] = by
+	if bool(summary.get("won", false)):
+		var done: Dictionary = goals.get(KEY_DONE_BY, {}) if goals.get(KEY_DONE_BY, {}) is Dictionary else {}
+		done[ch] = maxi(int(done.get(ch, 0)), DONE_WON)
+		goals[KEY_DONE_BY] = done
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)

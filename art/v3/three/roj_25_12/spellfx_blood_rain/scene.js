@@ -173,7 +173,7 @@ const HOOP = new THREE.TorusGeometry(1, .125, 10, 72), HALO = (r, w) => new THRE
 function badge(i, lying) {
   const s = [1.55, 1.3, .94, 1.08, 1, 1, 1, 1, 1, 1.02, 1.06][i], tilt = [.9, .5, 0, 0, 0, 0, 0, 0, 0, 0, 0][i];
   const vis = [.55, 1, 1, 1, 1, 1, 1, 1, .72, .42, .14][i], G = new THREE.Group();
-  const R = 18 * s, hot = i === 2;
+  const R = 14.5 * s, hot = i === 2;
   scene.add(G); G.rotation.set(-tilt * (lying ? 0 : 1), tilt * .7, [.8, .35, 0, 0, 0, 0, 0, 0, 0, 0, 0][i]);
   G.position.set(0, lying ? 0 : [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0][i], lying ? [14, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0][i] : 0);
   const k = lying ? .12 : 1, o = { to: G, vis };
@@ -184,11 +184,11 @@ function badge(i, lying) {
     const claw = put(CHIP, [c * (R * .84 + g), d * (R * .84 + g), 3 * k], { ...o, kind: 1, tones: STEEL, r: [R * .2, 4.2, 3], hot }); claw.rotation.z = a;
     const rv = put(CHIP, [c * (R + 1), d * (R + 1), 6 * k], { ...o, kind: 1, tones: STEEL, r: 5.4, hot }); rv.rotation.z = a;
   }
-  if (i > 0) put(COIN, [0, 0, 12 * k], { kind: 0, r: 8.35 * [0, 1.3, 1, 1.12, 1, 1, 1, 1, 1, 1, 1][i] * (lying ? 1.1 : 1), mark: !hot, hot, vis, to: G,
+  if (i > 0) put(COIN, [0, 0, 12 * k], { kind: 0, r: 10.4 * [0, 1.3, 1, 1.12, 1, 1, 1, 1, 1, 1, 1][i] * (lying ? 1.1 : 1), mark: true, vis, to: G,
     rot: [0, i === 1 ? 1.1 : 0, 0], sweep: i >= 4 && i <= 8 ? lerp(-1.6, 1.6, (i - 4) / 4) : 9 });
   if (i >= 2 && i <= 6) {                                 // odbicie: czerwony pierścień i krótkie promienie
-    const u = seg(i, 1, 7), r = lerp(17, 31, out3(u));
-    put(HALO(r, 4.6 * (1 - u) + .5), [0, 0, -30 * k], { soft: true, t: i < 4 ? 12 : i < 6 ? 11 : 10, vis: i < 5 ? 1 : .55 });
+    const u = seg(i, 1, 7), r = lerp(14, 23, out3(u));
+    put(HALO(r, 3 * (1 - u) + .5), [0, 0, -30 * k], { soft: true, t: i < 4 ? 12 : i < 6 ? 11 : 10, vis: i < 5 ? 1 : .55 });
     if (i < 5) for (let j = 0; j < 12; j++) {
       const a = (j + .5) * Math.PI / 6;
       dash(Math.cos(a) * (r - 2), Math.sin(a) * (r - 2), a, [8, 5.5, 2.5][i - 2] * (j % 2 ? .6 : 1), 1.3, { t: j % 2 ? 9 : 8, z: -20 * k });

@@ -3,9 +3,9 @@
 import * as T from 'three';
 T.ColorManagement.enabled = false;
 const S = 8, H = 88, kind = new URLSearchParams(location.search).get('kind');
-const W = { boss: 88, link: 12, cap_l: 36, cap_r: 36, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
+const W = { boss: 88, floor_boss: 88, link: 12, cap_l: 36, cap_r: 36, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
 const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, lamp: 12, tube: 13,
-  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21 };
+  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
 function add(geo, mat, x = 0, y = 0, z = 0, o = {}) {
@@ -84,24 +84,35 @@ function sword(a, z) {
   ball(2.7, 'horn', 0, 21.8, 1.4);
   const gr = new T.Group(); for (const m of meshes.slice(n)) gr.add(m); gr.rotation.z = a; gr.position.z = z; scene.add(gr); return gr;
 }
-function face(p) {
-  // maska demona; p.king – pan piętra
-  const jaw = mirror([[0, -11.5], [7, -11.2], [12.2, -8], [13.4, -2], [11.4, 3], [10.2, 8.4], [6.4, 11.4], [4.6, 17.4], [0, 19.2]]);
-  if (p.king) for (const s of [-1, 1]) horn([[s * 11, 1], [s * 17.5, 3.6], [s * 21.5, 9.5], [s * 20, 16]], 3.2, 'horn', -2);
-  for (const s of [-1, 1]) horn(p.king ? [[s * 8, -7], [s * 17, -8], [s * 23.5, -14], [s * 23.5, -23.5]] : [[s * 8, -7], [s * 15.4, -7.5], [s * 20.4, -12.5], [s * 19.4, -21.5]], p.king ? 4.9 : 4.5, 'horn', 0);
-  ext(null, 2, 5, 'bone', 0, 0, 0, { shape: curve(jaw), t: 5 });
-  same(() => { for (const s of [-1, 1]) ext([[s * 2.6, 1.4], [s * 4.4, -1.4], [s * 10.4, -4.4], [s * 10, .8], [s * 6.4, 3.6], [s * 3.4, 3.2]], .5, .2, 'ink', 0, 0, 7); });
-  for (const s of [-1, 1]) ext([[s * 4.6, 1.5], [s * 9.2, -1.6], [s * 7.8, 1.2], [s * 5.6, 2.2]], .3, .1, 'eye', 0, 0, 8.2);
-  same(() => { for (const s of [-1, 1]) ext([[0, -2.4], [s * 1, -5.6], [s * 11.6, -9], [s * 12.4, -5.6], [s * 3.6, -1.2], [0, .4]], 1, .9, 'bone', 0, 0, 7.4); });
-  ext([[0, 3.6], [2.2, 7.6], [0, 6.8], [-2.2, 7.6]], .4, .1, 'ink', 0, 0, 7.4);
-  if (p.king) {
-    ext([[-7.6, 9.4], [0, 10.4], [7.6, 9.4], [5.2, 14.4], [0, 16], [-5.2, 14.4]], .4, .1, 'ink', 0, 0, 7.2);
-    same(() => { for (const [x, l, y] of [[-5.6, 3.6, 9.4], [-2.2, 2.6, 9.9], [2.2, 2.6, 9.9], [5.6, 3.6, 9.4]]) ext([[x - 1.4, y], [x + 1.4, y], [x * .96, y + l]], .4, .2, 'steel', 0, 0, 7.9); });
-    ext([[-10, -9.4], [-11.4, -18.6], [-6.4, -14.6], [-4.4, -21], [0, -15.4], [4.4, -21], [6.4, -14.6], [11.4, -18.6], [10, -9.4], [0, -7.6]], 1.4, .9, 'crown', 0, 0, 6.4);
-    ball(1.9, 'red', 0, -11.6, 9);
-  } else {
-    same(() => { for (let i = -2; i <= 2; i++) box(i * 2.7 - .45, 9.8, i * 2.7 + .45, 14.6 - Math.abs(i) * .7, .5, 'ink', 7.4); box(-7, 11.4, 7, 12.3, .5, 'ink', 7.4); });
+/** Boss główny: czaszka w koronie; rogi jedną bryłą wychodzą ponad ramę okienka. */
+function king() {
+  const Z = 7, B = [1.12, 1.06, 1], jaw = mirror([[0, -11.5], [7, -11.2], [12.2, -8], [13.4, -2], [11.4, 3], [10.2, 8.4], [6.4, 11.4], [4.6, 17.4], [0, 19.2]]);
+  for (const s of [-1, 1]) horn([[s * 7, -5], [s * 17, -5], [s * 25.5, -9.5], [s * 29.5, -20], [s * 28.4, -31], [s * 25, -38.5]], 5.4, 'horn', 6);
+  ext(null, 2, 5, 'bone', 0, 0, Z + 2, { shape: curve(jaw), t: 5, s: B });
+  same(() => { for (const s of [-1, 1]) ext([[s * 2.4, 1.6], [s * 4.2, -1.8], [s * 10.8, -4.8], [s * 10.6, 1.4], [s * 6.6, 4.4], [s * 3.2, 3.8]], .5, .2, 'ink', 0, 0, Z + 9, { s: B }); });
+  for (const s of [-1, 1]) ext([[s * 4.4, 1.7], [s * 9.6, -1.8], [s * 8.4, 1.6], [s * 5.8, 2.8]], .3, .1, 'eye', 0, 0, Z + 10.2, { s: B });
+  same(() => { for (const s of [-1, 1]) ext([[0, -2.4], [s * 1, -5.6], [s * 11.6, -9], [s * 12.4, -5.6], [s * 3.6, -1.2], [0, .4]], 1, .9, 'bone', 0, 0, Z + 9.4, { s: B }); });
+  ext([[0, 3.6], [2.2, 7.6], [0, 6.8], [-2.2, 7.6]], .4, .1, 'ink', 0, 0, Z + 9.4, { s: B });
+  ext([[-7.6, 9.4], [0, 10.4], [7.6, 9.4], [5.2, 14.4], [0, 16], [-5.2, 14.4]], .4, .1, 'ink', 0, 0, Z + 9.2, { s: B });
+  same(() => { for (const [x, l, y] of [[-5.6, 3.6, 9.4], [-2.2, 2.6, 9.9], [2.2, 2.6, 9.9], [5.6, 3.6, 9.4]]) ext([[x - 1.4, y], [x + 1.4, y], [x * .96, y + l]], .4, .2, 'steel', 0, 0, Z + 9.9, { s: B }); });
+  ext([[-11, -9], [-13, -20], [-6.8, -15.4], [-4.8, -23.5], [0, -16.4], [4.8, -23.5], [6.8, -15.4], [13, -20], [11, -9], [0, -7.2]], 1.4, .9, 'crown', 0, 0, Z + 12, { s: B });
+  ball(2.1, 'red', 0, -12.7, Z + 14.6);
+}
+/** Mini-boss: żywy pysk demona – baranie rogi zawinięte po bokach, kanciasta czerwona gęba, szczęka z kłami w górę. */
+function beast() {
+  for (const s of [-1, 1]) {
+    const p = [[s * 6, -8.5]];
+    for (let i = 0; i <= 11; i++) { const a = -2.3 + i * .5, r = 9.6 - i * .5; p.push([s * (17.6 + Math.cos(a) * r), -1.6 + Math.sin(a) * r * 1.12]); }
+    horn(p, 5, 'horn', 1, .16);
   }
+  ext(null, 2, 4, 'skin', 0, 0, 3, { t: 4, shape: shape(mirror([[0, -14.6], [4.4, -12.6], [9.6, -13.4], [13, -7], [12, 1], [14, 8], [10.6, 15.6], [4.6, 18.4], [2.6, 21], [0, 21.6]])) });
+  ext(null, .4, .1, 'ink', 0, 0, 9.2, { shape: shape(mirror([[0, 6.4], [5, 6], [11, 4.6], [10.4, 11], [6.4, 14.6], [0, 15.4]])) });
+  same(() => { for (const x of [-5, -1.7, 1.7, 5]) ext([[x - 1.6, 5.4], [x + 1.6, 5.4], [x, 9.8]], .5, .2, 'bone', 0, 0, 10); });
+  same(() => { for (const s of [-1, 1]) ext([[s * 5.4, 14.8], [s * 10.4, 12.6], [s * 11, -.6], [s * 7.6, 6.6]], 1.4, .7, 'bone', 0, 0, 10.4); });
+  same(() => { for (const s of [-1, 1]) ext([[s * .7, 3.6], [s * 1.5, .2], [s * 3.8, 3.4]], .3, .1, 'ink', 0, 0, 9.4); });
+  same(() => { for (const s of [-1, 1]) ext([[s * 1.8, -1.6], [s * 2.6, -5], [s * 11.8, -8.8], [s * 11.6, -2.4], [s * 6.6, .6]], .5, .1, 'ink', 0, 0, 9); });
+  same(() => { for (const s of [-1, 1]) ext([[s * 3.4, -2.2], [s * 10.6, -6.2], [s * 9.8, -2.2], [s * 6.4, -.6]], .4, .1, 'glow', 0, 0, 9.8); });
+  same(() => { for (const s of [-1, 1]) ext([[0, -4], [s * 1.2, -7.6], [s * 12, -12], [s * 13, -8.4], [s * 3.4, -2.8], [0, -.6]], 1, .9, 'skin', 0, 0, 10); });
 }
 function sack() {
   ext(null, 4, 8, 'cloth', 0, 0, 0, { shape: curve([[-3.6, -9], [3.6, -9], [9, -3], [13.4, 5], [15, 13], [13, 18.6], [4, 19.6], [-6, 19.6], [-14, 18.4], [-15.2, 12], [-13, 4], [-8.4, -3.6]]), t: 7 });
@@ -137,7 +148,6 @@ function firmDoor(hell) {
 function windowed(w, boss) {
   rail(0, w);
   const x0 = 4, x1 = w - 4, y0 = 18, y1 = 73.5, cx = w / 2;
-  if (boss) for (const s of [-1, 1]) horn([[cx + s * 24, 18.4], [cx + s * 31.5, 16.8], [cx + s * 36.5, 11], [cx + s * 33, 4.5]], 4.2, 'horn', 3);
   frame(x0, y0, x1, y1, 8, 5, 6, 'iron', 0, 1.2);
   if (boss) frame(x0 + 3.2, y0 + 3.2, x1 - 3.2, y1 - 3.2, 7, 1.7, 1.4, 'red', 6.4, .4);
   box(x0 + 3, y0 + 3, x1 - 3, y1 - 3, .4, 'recess', 0);
@@ -159,16 +169,17 @@ else if (kind.startsWith('cap')) {
   gear(12.6, 10, 6, 'crown', f(18.7), 40, 7.4, kind === 'cap_l' ? .1 : .42);
   for (const [x, y] of [[18.7, 20.4], [18.7, 62], [21, 77]]) rivet(f(x), y, 7);
 } else if (kind === 'here') {
-  ext([[14, 1.6], [24, 13], [19, 13], [19, 22], [9, 22], [9, 13], [4, 13]], 3, 1.6, 'red', 0, 0, 0, { seg: 3 });
-  ext([[14, 4.4], [20.4, 11.6], [17.8, 11.6], [14, 7.2], [10.2, 11.6], [7.6, 11.6]], .4, .2, 'bone', 0, 0, 5);
-  ext(oct(6, 14.6, 22, 21.6, 2), 3, 1, 'iron', 0, 0, 3);
-  for (const x of [9.4, 18.6]) rivet(x, 18.1, 7.4);
-  ball(1.7, 'bone', 14, 18.1, 7.4);
+  ext([[14, 3.4], [24.2, 13.2], [19.6, 13.2], [19.6, 20], [8.4, 20], [8.4, 13.2], [3.8, 13.2]], 3, 1.6, 'red', 0, 0, 0, { seg: 3 });
+  ext([[14, 5.8], [20.4, 12], [17.2, 12], [14, 8.8], [10.8, 12], [7.6, 12]], .4, .2, 'bone', 0, 0, 5);
+  ext(oct(5, 14.8, 23, 20.8, 2), 3, 1, 'iron', 0, 0, 3);
+  for (const x of [8.6, 19.4]) rivet(x, 17.8, 7.4);
+  ball(1.9, 'bone', 14, 17.8, 7.4);
 } else {
-  windowed(W, kind === 'boss');
+  windowed(W, W === 88);
   if (kind === 'battle') at(W / 2, mid + 1.4, .95, () => { sword(.82, 0); sword(-.82, 5); });
-  if (kind === 'mini_boss') at(W / 2, mid + .6, .92, () => face({}));
-  if (kind === 'boss') at(W / 2, mid + 1, 1.02, () => face({ king: true }));
+  if (kind === 'mini_boss') at(W / 2, mid + .6, .94, beast);
+  if (kind === 'floor_boss') at(W / 2, mid + .6, 1.08, beast);
+  if (kind === 'boss') at(W / 2, mid + 1, 1.06, king);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));

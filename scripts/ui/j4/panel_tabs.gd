@@ -140,6 +140,7 @@ func button(id: StringName) -> PanelTabButton:
 
 ## Czemu zakładki nie da się teraz otworzyć: inny ekran gry na stosie, wybór Kajdan, wybór w automacie (bonus,
 ## papirusy Ocalonego – dopiero po pokazie pociągnięcia, wcześniej zdradzałoby to wynik) albo brak życia.
+## Ocalony bez wolnego miejsca nie blokuje: następne kręcenie zamieni go na Dusze.
 ## "" – można. Tylko odczyt stanu.
 static func blocked() -> String:
 	if not Run.is_alive:
@@ -150,7 +151,7 @@ static func blocked() -> String:
 		return "overlay"
 	if ReelNearMiss.secret or Run.reels == null:
 		return ""
-	if Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_pending > 0:
+	if Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_waiting():
 		return "reels"
 	return ""
 

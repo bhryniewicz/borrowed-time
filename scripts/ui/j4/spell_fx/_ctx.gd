@@ -18,8 +18,9 @@ var duration_s := 0.0  # 0 = natychmiastowe
 var payload := {}  # spell_cast albo battle_reels_spun (w _pull)
 
 # --- warstwy (Control; rysuj przez tape/fly/span albo dodaj własny węzeł przez add()) ---
+var low: Control  # posadzka: pod pułapkami, stworami i bossem (w json: "ground")
 var board: Control  # plansza: nad światem i stworami, pod HUD-em faz i pod panelem
-var panel: Control  # automat: nad bębnami i ołtarzem
+var panel: Control  # automat: nad bębnami i ołtarzem, ale symbole na polach hub rysuje ponad tą warstwą
 var sky: Control  # przelot: nad planszą i automatem
 
 # --- geometria ---
@@ -85,12 +86,14 @@ func tape(phase: String, at: Vector2, opts := {}) -> TAPE:
 	return t
 
 
-## Lot taśmy `phase` (w pętli) z `from` do `to` w `s` sekund; `arc` – o ile px tor wygina się w górę. Sygnał: arrived.
+## Lot taśmy `phase` (w pętli) z `from` do `to` w `s` sekund; `arc` – o ile px tor wygina się w górę, a opts.path
+## (Curve2D, zob. _lane.gd) – cały tor zamiast łuku. Sygnał: arrived.
 func fly(phase: String, from: Vector2, to: Vector2, s: float, arc := 0.0, opts := {}) -> TAPE:
 	var t := tape(phase, from, {"layer": sky}.merged(opts, true))
 	t.fly_from = from
 	t.fly_to = to
 	t.fly_mid = (from + to) * 0.5 - Vector2(0, arc)
+	t.fly_path = opts.get("path", null)
 	t.fly_s = maxf(s, 0.01)
 	return t
 
@@ -110,11 +113,13 @@ func add(n: Node, to: Control = null) -> void:
 		n.queue_free()
 		return
 	owned.append(n)
+	if to == low and n is Control and (n as Control).size == Vector2.ZERO:
+		(n as Control).size = TrapFx.AREA  # węzeł bez rozmiaru wypada z rysowania pod FieldClip
 	(to if to != null else board).add_child(n)
 
 
 func layer(name: String) -> Control:
-	return {"board": board, "panel": panel, "sky": sky}.get(name, board)
+	return {"ground": low, "board": board, "panel": panel, "sky": sky}.get(name, board)
 
 
 ## Liczba z `params` json (czasy, odstępy, ile sztuk) – bez liczb w skrypcie.

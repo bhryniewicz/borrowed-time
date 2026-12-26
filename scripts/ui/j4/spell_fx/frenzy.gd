@@ -34,7 +34,7 @@ func _nearest_first(ctx: RefCounted) -> Array[Dictionary]:
 
 ## Koło doleciało: kopnięcie rozruchowe u podstawy, po nim zwarcia. Pierwsza pułapka = moment skutku.
 func _kick(ctx: RefCounted, trap: Dictionary, first: bool) -> void:
-	var ring: Control = ctx.tape("hit", trap["feet"], {"z": 1})
+	var ring: Control = ctx.tape("hit", trap["feet"])
 	if not ctx.still:  # „Ogranicz ruch”: jedna klatka kopnięcia wystarczy
 		ctx.tape("spark", trap["feet"], {"delay": ctx.param("spark_delay"), "loop_s": ctx.param("spark_s")})
 	if first:

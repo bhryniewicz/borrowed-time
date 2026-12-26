@@ -5,7 +5,7 @@
     "fly": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_fly.png", "frame_w": 144, "frame_h": 96,
       "frames": 8, "cols": 8, "fps": 16, "anchor": [40, 32], "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
     "hit": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_hit.png", "frame_w": 192, "frame_h": 192,
-      "frames": 13, "cols": 7, "fps": 16, "anchor": [96, 156], "hit_frame": 1, "still": 4, "scale": 1, "layer": "board", "blend": "mix"},
+      "frames": 13, "cols": 7, "fps": 16, "anchor": [96, 156], "hit_frame": 1, "still": 4, "scale": 1, "layer": "ground", "blend": "mix"},
     "spark": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_spark.png", "frame_w": 176, "frame_h": 96,
       "frames": 10, "cols": 10, "fps": 14, "anchor": [88, 68], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"}
   },

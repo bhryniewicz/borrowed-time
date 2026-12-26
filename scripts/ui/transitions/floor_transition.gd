@@ -58,9 +58,10 @@ const IDS: Array[StringName] = [&"trans_floor_shaft_wall", &"trans_floor_shaft_w
 	&"trans_floor_cabin_dial", &"trans_floor_cabin_needle", &"trans_floor_cabin_plate", &"trans_floor_cabin_rail",
 	&"trans_floor_extras_mist", &"trans_floor_extras_ghost_a", &"trans_floor_extras_ghost_b",
 	&"trans_floor_extras_sparks", &"trans_floor_extras_steam", &"trans_floor_extras_order"]
-## [chwila (część czasu), dźwięk]
-const SOUNDS: Array[Array] = [[0.0, "transition_portcullis_drop"], [SHUT, "shackle_pick"],
-	[STOP, "transition_portcullis_slam"], [UNLOCK, "ui_lock"]]
+const SOUND_RIDE := "trans_lift_ride"
+## [chwila (część czasu), dźwięk]; hamulec i krata trochę przed obrazem – ich uderzenia są w środku nagrania.
+const SOUNDS: Array[Array] = [[0.0, "trans_lift_gate_close"], [SHUT, SOUND_RIDE], [STOP - 0.04, "trans_lift_brake"],
+	[STOP, "trans_lift_bell"], [UNLOCK - 0.04, "trans_lift_gate_open"]]
 
 var tapes := TAPES.new(IDS)
 
@@ -129,6 +130,7 @@ func ended(skipped: bool) -> void:
 		return
 	if skipped:
 		_cover()
+		AudioHub.stop(SOUND_RIDE)
 		_fold = FOLD_S
 	else:
 		_t = maxf(_t, _s * 0.94)
@@ -136,6 +138,8 @@ func ended(skipped: bool) -> void:
 
 ## Znika od razu (koniec życia, wczytanie).
 func drop() -> void:
+	if riding():
+		AudioHub.stop(SOUND_RIDE)
 	_t = -1.0
 	_fold = -1.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

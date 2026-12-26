@@ -1089,10 +1089,10 @@ TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Prem
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own clock.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegar.
 TUT_A_BONUS,"Three skulls, a bonus. This spin is free.","Trzy czaszki, czyli bonus. To kręcenie jest darmowe."
-TUT_A_SURVIVOR,A Survivor. They can help at a trap or go to the Alembic for a crystal.,Ocalony. Zostaje pomocnikiem przy pułapce albo idzie do Alembiku na kryształ.
+TUT_A_SURVIVOR,"A Survivor. No helpers are being hired, so he goes to the Alembic, where crystals for traps are made.","Ocalony. Pomocników teraz nie przyjmujemy, więc idzie do Alembiku, a tam powstają kryształy do pułapek."
 TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza monet."
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
-TUT_A_ALARM,{s} s left. The machine sometimes gives a little time back.,Zostało {s} s. Automat czasem oddaje trochę czasu.
+TUT_A_ALARM,"{s} s of floor time left, and breaks use it up too. The machine sometimes gives a little back.","Z czasu piętra zostało {s} s, a przerwa też go zużywa. Automat czasem oddaje trochę czasu."
 TUT_A_DECREE,"An inspection. Choose a decree, and please do not sign anything for me.",Kontrola. Proszę wybrać rozporządzenie i nic nie podpisywać za mnie.
 TUT_A_SHOP,"A Shop stop, nothing attacks here. Time still runs, so please leave by this tab once done.","Przystanek Sklep, nic tu nie atakuje. Czas płynie, więc po zakupach proszę wyjść tą zakładką."
 TUT_END_TIME,"Time is up, job closed. Minutes worked become Shares, and Shares unlock new things.","Czas minął, zlecenie zamknięte. Minuty pracy zamieniamy na Udziały, a te otwierają nowe rzeczy."
@@ -1278,7 +1278,7 @@ TUT_START_HORDE_DO,Call the horde,Wezwij hordę
 TUT_REWARD_DO,Pick a bonus,Wybierz premię
 TUT_OFFER_DO,Stay or go down,Zostań albo zejdź
 TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
-TUT_A_SURVIVOR_DO,Choose his fate,Wybierz jego los
+TUT_A_SURVIVOR_DO,Send him to the Alembic,Wyślij go do Alembiku
 TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
 TUT_A_EVENT_DO,Pick a door or walk past,Wybierz drzwi albo omiń
 UI_ROUTE_FLOOR_FMT,F-%03d,P-%03d

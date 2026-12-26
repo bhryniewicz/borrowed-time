@@ -59,7 +59,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	EventBus.boss_spawned.connect(func(p: Dictionary) -> void: enter(p, BossIntro.total_s()))
+	EventBus.boss_spawned.connect(func(p: Dictionary) -> void: enter(p, BossIntro.wait_s(p)))
 	EventBus.boss_hit.connect(func(p: Dictionary) -> void: _when_seen(strike.bind(int(p.get("damage", 0)))))
 	EventBus.boss_killed.connect(func(_p: Dictionary) -> void: _when_seen(die))
 	EventBus.wave_cleared.connect(func(_p: Dictionary) -> void: _gone_if_alive())

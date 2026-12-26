@@ -27,7 +27,7 @@ BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 FR = {"cast": 12, "stream": 12, "hit": 14}
 FPS = {"cast": 18, "stream": 18, "hit": 16}
 HITF = {"cast": 3, "stream": 6, "hit": 4}
-ANCH = {"cast": (72, 92), "stream": (176, 420), "hit": (240, 208)}
+ANCH = {"cast": (72, 92), "stream": (92, 292), "hit": (240, 208)}
 FACE_A = [.30, .52, .74, .74, .78, .76, .74, .70, .64, .56, .46, .34, .20, .08]
 HAND_A = [.45, .75, 1, 1, 1, 1, 1, 1, 1, .95, .8, .6, .36, .14]
 RING_A = [0, 0, 0, 0, .9, .85, .75, .64, .52, .42, .32, .22, .13, .06]
@@ -83,7 +83,7 @@ def frame(k, i):
         h, w = kd.shape
         d[np.tile(BAYER, (h // 4, w // 4)) < (i - 9) * .17] = 0
     # pole tarczy najbardziej przezroczyste, obręcz i kreski mocniejsze
-    d[..., 3] *= np.where(kd == 4, FACE_A[i] * .72, FACE_A[i] * np.where(kd == 1, 1.2, .84))
+    d[..., 3] *= np.where(kd == 4, FACE_A[i] * .3, FACE_A[i] * np.where(kd == 1, 1.2, .84))
     acc = over(acc, d)
     wd, _ = cells(f"hit_{i}_wedge")
     acc = over(acc, wd, max(0, .62 - .09 * max(0, i - 4)))
@@ -107,7 +107,7 @@ for k, n in FR.items():
     meta[k] = {"file": f"res://assets/sprites/v3/roj/spellfx_overtime_{k}.png", "frame_w": fr[0].width,
                "frame_h": fr[0].height, "frames": n, "cols": cols, "fps": FPS[k], "anchor": list(ANCH[k]),
                "hit_frame": HITF[k], "still": {"cast": 6, "stream": 6, "hit": 7}[k], "scale": 1,
-               "layer": {"cast": "panel", "stream": "panel", "hit": "board"}[k], "blend": "mix"}
+               "layer": {"cast": "panel", "stream": "panel", "hit": "ground"}[k], "blend": "mix"}
 (PRE / "fx_fragment.json").write_text(json.dumps(
     {"tapes": meta, "params": {"stream_delay_s": .15, "hit_delay_s": .4}}, indent=2, ensure_ascii=False) + "\n")
 
@@ -138,7 +138,7 @@ for i, j in enumerate((0, 1, 2, 3, 4, 5, 6, 8, 9, 10)):
     c.alpha_composite(tapes["cast"][j], (0, 0))
     sheet.paste(c.convert("RGB"), (150 * i, 690))
 for i, j in enumerate((1, 3, 5, 6, 7, 8, 9, 11)):
-    c = game.crop((1597, 475, 1829, 923))
+    c = game.crop((1681, 603, 1913, 923))
     c.alpha_composite(tapes["stream"][j], (0, 0))
     sheet.paste(c.convert("RGB"), (238 * i, 880))
 sheet.paste(shot(.68).crop((0, 200, 1920, 980)).convert("RGB"), (0, 1340))

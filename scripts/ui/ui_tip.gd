@@ -11,7 +11,8 @@ const MAX_W := 420.0
 const GAP := 8.0
 const EDGE := 8.0  # od krawędzi ekranu
 const TALL := 90.0  # wyższy dymek elementu panelu staje obok, żeby nie zasłaniał bębnów
-const BIG_OWNER := 260.0  # duży element (np. cały ekran) – dymek zostaje przy kursorze
+const BIG_OWNER := 260.0  # duży element (np. cały ekran) – dymek zostaje przy kursorze; `tip_rect()` elementu
+# podaje mniejszą część pod kursorem (węzeł paska trasy)
 
 
 static func panel() -> PanelContainer:
@@ -76,7 +77,8 @@ func _arrange(p_popup: Variant) -> void:
 
 
 func _place_popup(popup: PopupPanel, c: Control) -> void:
-	var owner_r := c.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, c.size)
+	var part: Rect2 = c.call(&"tip_rect") if c.has_method(&"tip_rect") else Rect2(Vector2.ZERO, c.size)
+	var owner_r := c.get_global_transform_with_canvas() * part
 	if maxf(owner_r.size.x, owner_r.size.y) > BIG_OWNER:
 		return
 	var tip := Vector2(popup.size)

@@ -1,5 +1,5 @@
 # Plansza bossa (scripts/ui/boss_card.gd): stoi od zdarzenia do końca karty, klik wpuszcza do sali, w sali zostaje
-# zapowiedź na sztandarze i figura (test_boss_intro).
+# sama figura, bez drugiej zapowiedzi (przełącznik phase.boss_card.hides_intro; sztandar: test_boss_intro).
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -125,15 +125,30 @@ func test_reduced_motion_stands_still() -> void:
 	assert_false(_card.visible, "bez przenikania")
 
 
-func test_no_banner_before_the_fight() -> void:
-	_to_card()
+func test_no_banner_after_the_card() -> void:
+	var intro := _fight_after_card()
+	assert_false(intro.busy(), "imię padło już na planszy")
+	assert_false(intro.visible)
+	var fig := _cellar.find_child("BossFigure", true, false) as BossFigure
+	assert_true(fig.active())
+	fig._process(STEP)
+	assert_true(fig.visible, "boss wchodzi od razu, nie czeka na sztandar")
+
+
+func test_banner_after_the_card_can_be_switched_on() -> void:
+	assert_true(_fight_after_card({"phase.boss_card.hides_intro": false}).busy())
+
+
+func _fight_after_card(o: Dictionary = {}) -> BossIntro:
+	FLOW.start(ON.merged(o), [PLAN, PLAN])
+	assert_true(FLOW.until(PhaseSystem.BOSS_CARD))
 	_run(CARD.GUARD_S + STEP)
 	_click()
 	var intro := _cellar.find_child("BossIntro", true, false) as BossIntro
 	assert_false(intro.busy(), "przygotowanie bez sztandaru")
 	assert_true(FLOW.act(PhaseSystem.ACTION_START_HORDE))
-	assert_true(intro.busy(), "sztandar dopiero z bossem w sali")
 	assert_false(_card.active())
+	return intro
 
 
 func test_every_name_fits() -> void:

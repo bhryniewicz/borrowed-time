@@ -43,7 +43,7 @@ def frame(k, f, w, h, hue):
     g, rim, line, pale, core = RAMP[hue]
     out = np.zeros((h, w, 4), np.uint8)
     for t, al in ((.05, 60), (.11, 110), (.18, 165)):
-        out[q > t] = (*C[g], al)
+        out[q > t] = (*C[g], al // 3 if k == "cell" else al)  # pole: wypełnienie najwyżej ok. 20%
     for t, c in ((.27, rim), (.42, line), (.68, pale), (.86, core)):
         out[v * fade > t] = (*c, 255)
     if (RAW / f"{k}_{f}_s.png").exists():

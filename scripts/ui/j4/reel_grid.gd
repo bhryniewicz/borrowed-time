@@ -501,6 +501,19 @@ func symbol_at(i: int) -> String:
 	return _cell_sym(i)
 
 
+## Symbol stojącego pola `i` na cudzej warstwie, środkiem w `at` (nad poświatą zaklęcia i kopiami w locie).
+func draw_symbol(ci: CanvasItem, i: int, at: Vector2) -> void:
+	var id := _cell_sym(i)
+	if not _tex.has(id):
+		return
+	var idle := _idle_frame(id, i)
+	if idle != null:
+		ci.draw_texture(idle, (at - _anchor_of(StringName("reel_idle_%s" % id))).round())
+		return
+	var tex := _tex[id] as Texture2D
+	ci.draw_texture(tex, (at - tex.get_size() * 0.5).round())
+
+
 func sym_texture(sym: String) -> Texture2D:
 	_load_sym(sym)
 	return _tex[sym]

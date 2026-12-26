@@ -1,9 +1,13 @@
 # Ekran bębnów przy rzuconym zaklęciu (25.12.2026): prąd obiega ramę i szczeliny okna 3×3, iskry – pola z symbolem
-# zaklęcia, potem symbole skręcają się w warkocz i wpadają do komory. Taśmy i czasy: data/spell_fx/_screen.json.
+# zaklęcia, potem symbole skręcają się w warkocz i korytarzem przy krawędzi panelu (_lane.gd: obok licznika i zasobów)
+# wpadają do komory. Wszystko pod symbolami bębnów (rysuje je hub), więc wynik kręcenia widać cały czas.
+# Taśmy i czasy: data/spell_fx/_screen.json.
 # Gra razem ze skryptem zaklęcia, a ten wypuszcza pocisk z komory po ok. 0,2–0,33 s – dlatego całość jest
 # przyspieszona (`*_speed`, `travel_*`), a klatka uderzenia taśmy `impact` wypada w chwili dolotu symboli.
 # „Ogranicz ruch”: nieruchomy błysk ramy, pól i komory, bez lotu.
 extends RefCounted
+
+const LANE := preload("res://scripts/ui/j4/spell_fx/_lane.gd")
 
 
 func play(ctx: RefCounted) -> void:
@@ -18,11 +22,15 @@ func play(ctx: RefCounted) -> void:
 		if not bare:
 			ctx.tape("cell_" + hue, at, {"speed": ctx.param("cell_speed")})
 		if not ctx.still:
-			ctx.fly(travel, at, ctx.chamber, ctx.param("travel_s"), 0.0,
-				{"delay": _travel_at(ctx, i, from.size()), "speed": _once(ctx, travel, ctx.param("travel_s"))})
+			ctx.fly(travel, at, ctx.chamber, ctx.param("travel_s"), 0.0, {
+				"path": LANE.path(at, ctx.chamber, ctx.reels.get_center()),
+				"delay": _travel_at(ctx, i, from.size()),
+				"speed": _once(ctx, travel, ctx.param("travel_s")),
+			})
 	var gulp: Control = ctx.tape("impact_" + hue, ctx.chamber, {"delay": _gulp_delay(ctx, "impact_" + hue)})
 	ctx.panel.move_child(gulp, 0)  # pod taśmą zaklęcia we wnęce
 	await gulp.hit
+	ctx.sfx("reel_battle_overload" if ctx.overload else "reel_battle_assemble")
 	ctx.impact()
 
 

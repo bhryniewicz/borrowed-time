@@ -23,6 +23,8 @@ const WAY := {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "d
 const DOOR := {"left": "side", "right": "side", "up": "top", "down": "bottom"}
 const BACK := {"left": "right", "right": "left", "up": "down", "down": "up"}
 const P := "trans_room_doors_"
+const SOUND_OPEN := "trans_room_gate_open"
+const SOUND_SLAM := "trans_room_gate_slam"
 const IDS: Array[StringName] = [&"trans_room_doors_side_open", &"trans_room_doors_side_close",
 	&"trans_room_doors_top_open", &"trans_room_doors_top_close", &"trans_room_doors_bottom_open",
 	&"trans_room_doors_bottom_close", &"trans_room_doors_wall_v", &"trans_room_doors_wall_v_tile",
@@ -68,6 +70,7 @@ func play(p: Dictionary) -> void:
 	if not _dim:
 		tapes.prepare()
 		tapes.take()
+		AudioHub.play(SOUND_OPEN)
 	_t = 0.0
 	_landed = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if _dim else Control.MOUSE_FILTER_STOP
@@ -142,7 +145,7 @@ func _apply() -> void:
 		_mat.set_shader_parameter(&"inner", Vector4(inset, inset, size.x - 1.0, size.y - inset - 1.0))
 	if _t >= _s * SLIDE and not _landed:
 		_landed = true
-		AudioHub.play("ui_lock")
+		AudioHub.play(SOUND_SLAM)
 	if _t >= _s:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
