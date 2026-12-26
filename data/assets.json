@@ -7227,6 +7227,95 @@
       "note": "pętla stania 12 kl. · 6 fps · 4.00 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Sukkub – 4 s: 2 oddechy (4 px, piksel logiczny grubszy) + 1 wolny ruch skrzydeł, ogon"
     },
     {
+      "id": "victim_timebomb",
+      "file": "assets/sprites/v3/cellar/victim_timebomb.png",
+      "size": [
+        200,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
+      "note": "Tykacz: przygarbiony demon z ładunkiem i tarczą zegara na plecach (data/victims/timebomb.tres); pętla victim_timebomb_idle, śmierć victim_timebomb_death",
+      "display_scale": 0.42,
+      "filter": "linear"
+    },
+    {
+      "id": "victim_timebomb_idle",
+      "file": "assets/anim/victim/victim_timebomb_idle.png",
+      "category": "Animacje",
+      "size": [
+        200,
+        216
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/timebomb.tres",
+      "animations": [
+        "timebomb_idle"
+      ],
+      "status": "placeholder",
+      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
+      "note": "pętla stania 12 kl. · 6 fps · 4 s: oddech jak u innych stworów, wskazówka drga, lampka miga; klatka 0 = sprite statyczny („Ogranicz ruch”)"
+    },
+    {
+      "id": "victim_timebomb_death",
+      "file": "assets/anim/victim/victim_timebomb_death.png",
+      "category": "Animacje",
+      "size": [
+        320,
+        300
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 9,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/timebomb.tres",
+      "animations": [
+        "timebomb_death"
+      ],
+      "status": "placeholder",
+      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
+      "note": "śmierć 9 kl. · 12 fps, jednorazowa: tarcza błyska, wybuch, kreski godzin ulatują (zabrany czas). Kadr szerszy od sprite'a: lewy górny róg sprite'a = (60, 78). Gra ją scripts/ui/time_bomb_blast.gd"
+    },
+    {
       "id": "victim_succubus_glow_1",
       "file": "assets/sprites/v3/cellar/victim_succubus_glow_1.png",
       "size": [
@@ -28195,6 +28284,70 @@
       "note": "Aktówka przedmiotów obok paska perków (GearFolder); klatki: spoczynek, najechana, pusta. Pixel art, tokeny."
     },
     {
+      "id": "form_level_1",
+      "file": "assets/ui/form/form_level_1.png",
+      "size": [
+        440,
+        560
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "note": "Druk 1. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_level_2",
+      "file": "assets/ui/form/form_level_2.png",
+      "size": [
+        440,
+        560
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "note": "Druk 2. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_level_3",
+      "file": "assets/ui/form/form_level_3.png",
+      "size": [
+        440,
+        560
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "note": "Druk 3. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_level_tag",
+      "file": "assets/ui/form/form_level_tag.png",
+      "size": [
+        360,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "note": "Pasek z wybranym poziomem trudności na wyborze postaci (LevelTag).",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
       "id": "form_abandon",
       "file": "assets/ui/form/form_abandon.png",
       "size": [
@@ -28211,46 +28364,20 @@
       "display_scale": 1.0
     },
     {
-      "id": "gamble_sign_waived",
-      "file": "assets/ui/gamble_signs/waived.png",
+      "id": "coin_toss",
+      "file": "assets/ui/coin_toss/coin_toss.png",
       "size": [
-        48,
-        48
+        340,
+        340
       ],
-      "scale": 3,
-      "frames": 1,
+      "scale": 1,
+      "frames": 17,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_gamble_signs.py (24.12.2026 – ROBOCZE)",
-      "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): kajdany z zerwanym łańcuchem – kara umorzona (Dział Umów). Tylko tokeny palety."
-    },
-    {
-      "id": "gamble_sign_double",
-      "file": "assets/ui/gamble_signs/double.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_gamble_signs.py (24.12.2026 – ROBOCZE)",
-      "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): mała rogata czaszka i obok duże czerwone ×2, jak na pieczątce – podwójna kara (Dział Umów); symbol czaszki do wymiany. Tylko tokeny palety."
-    },
-    {
-      "id": "gamble_sign_times2",
-      "file": "assets/ui/gamble_signs/times2.png",
-      "size": [
-        48,
-        48
-      ],
-      "scale": 3,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_gamble_signs.py (24.12.2026 – ROBOCZE)",
-      "note": "Znak na wspólny bęben (StoneDrum) w losowaniu „wszystko albo nic” (GambleDraw): ×2 – premia razy dwa (raport zlecenia). Tylko tokeny palety."
+      "source": "art/v3/three/runda27_moneta/moneta.py (26.12.2026 – ROBOCZE)",
+      "note": "Rzut monetą firmy (CoinTossView: premia na raporcie, Dział Umów): klatki 0–15 = pełny obrót (0 awers – rogaty demon i ×2, 8 rewers – melonik kontrolera), 16 = cień na druku. Jedyne miejsce na złoto: moneta.",
+      "filter": "linear",
+      "display_scale": 1.0
     },
     {
       "id": "form_credit_warning",
@@ -31984,6 +32111,23 @@
       "note": "mały klucz: przycisk naprawy i znak zepsutej Maszyny (MachineHealthView)"
     },
     {
+      "id": "reel_sym_cleanup",
+      "file": "assets/ui/reels/sym_cleanup.png",
+      "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_cleanup_fx.py (26.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "grace",
+      "note": "Automat bitewny: Czyszczenie ogólne – zielony dym na sali. Żelazny rozpylacz i kłąb dymu."
+    },
+    {
       "id": "reel_sym_blast",
       "file": "assets/ui/reels/sym_blast.png",
       "size": [
@@ -32067,8 +32211,24 @@
       "note": "góra ołtarza: krąg run (wykute, zgaszone), świece zgaszone, kamienie pól 1:1 z ramy v6; `bridge` – środek mostka pod zegarem (lampki albo koszt)"
     },
     {
-      "id": "panel_battle_altar",
+      "id": "panel_battle_altar_6",
       "file": "assets/ui/side_panel/battle/altar.png",
+      "size": [
+        519,
+        268
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "wersja z 6 wnękami – źródło dla art/v3/gen_battle_altar_7.py (gra używa panel_battle_altar)"
+    },
+    {
+      "id": "panel_battle_altar",
+      "file": "assets/ui/side_panel/battle/altar_7.png",
       "size": [
         519,
         268
@@ -32082,34 +32242,38 @@
       "filter": "linear",
       "niches": [
         [
-          69,
+          64,
           88
         ],
         [
-          145,
+          129,
           88
         ],
         [
-          221,
+          194,
           88
         ],
         [
-          297,
+          259,
           88
         ],
         [
-          373,
+          324,
           88
         ],
         [
-          449,
+          389,
+          88
+        ],
+        [
+          454,
           88
         ]
       ],
       "bar": [
-        -26,
+        -20,
         134,
-        52,
+        40,
         8
       ],
       "plaque": [
@@ -32119,7 +32283,7 @@
         62
       ],
       "cut": 812,
-      "note": "ołtarz z 6 wnękami zaklęć – zasłania zakładki; `niches` – środki wnęk, `bar` – pasek ładowania [dx, y, w, h] (px grafiki)"
+      "note": "ołtarz z 7 wnękami (art/v3/gen_battle_altar_7.py; 6 wnęk: altar.png) zaklęć – zasłania zakładki; `niches` – środki wnęk, `bar` – pasek ładowania [dx, y, w, h] (px grafiki)"
     },
     {
       "id": "panel_battle_fill",
@@ -32324,10 +32488,26 @@
       "note": "obręcz i gwiazda kręgu zapalone przy trafionej linii – nakładka na frame"
     },
     {
-      "id": "panel_battle_niche",
+      "id": "panel_battle_niche_6",
       "file": "assets/ui/side_panel/battle/niche.png",
       "size": [
         128,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/battle_machine_w2/warstwy.py (24.12.2026, przebiegi three.js makiety w2)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "wersja z 6 wnękami – źródło dla art/v3/gen_battle_altar_7.py (gra używa panel_battle_niche)"
+    },
+    {
+      "id": "panel_battle_niche",
+      "file": "assets/ui/side_panel/battle/niche_7.png",
+      "size": [
+        116,
         188
       ],
       "scale": 1,
@@ -37390,8 +37570,8 @@
       "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): zlecenie wsuwa sie z prawej na nowym pietrze, stempel przybija pieczec"
     },
     {
-      "id": "cellar_floor_d2",
-      "file": "assets/sprites/v3/roj/bg3d_b_pix.png",
+      "id": "room_floor_cellar",
+      "file": "assets/sprites/v3/cellar/room_cellar.png",
       "size": [
         1548,
         1080
@@ -37399,15 +37579,15 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.00636,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "ROBOCZE tło piętra 2 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4"
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Piwnica Zakładowa” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
     },
     {
-      "id": "cellar_wall_d2",
-      "file": "assets/sprites/v3/roj/bg3d_b_pix.png",
+      "id": "room_wall_cellar",
+      "file": "assets/sprites/v3/cellar/room_cellar.png",
       "size": [
         1548,
         184
@@ -37415,11 +37595,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.00636,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "ROBOCZE tło piętra 2 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Piwnica Zakładowa” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
       "region": [
         0,
         0,
@@ -37428,8 +37608,8 @@
       ]
     },
     {
-      "id": "cellar_floor_d3",
-      "file": "assets/sprites/v3/roj/bg3d_a_pix.png",
+      "id": "room_floor_archive",
+      "file": "assets/sprites/v3/cellar/room_archive.png",
       "size": [
         1548,
         1080
@@ -37437,15 +37617,15 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.00636,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "ROBOCZE tło piętra 3 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4"
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Archiwum Spraw” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
     },
     {
-      "id": "cellar_wall_d3",
-      "file": "assets/sprites/v3/roj/bg3d_a_pix.png",
+      "id": "room_wall_archive",
+      "file": "assets/sprites/v3/cellar/room_archive.png",
       "size": [
         1548,
         184
@@ -37453,11 +37633,163 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.00636,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "ROBOCZE tło piętra 3 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Archiwum Spraw” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "room_floor_boiler",
+      "file": "assets/sprites/v3/cellar/room_boiler.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Kotłownia” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+    },
+    {
+      "id": "room_wall_boiler",
+      "file": "assets/sprites/v3/cellar/room_boiler.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Kotłownia” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "room_floor_crypt",
+      "file": "assets/sprites/v3/cellar/room_crypt.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Krypta Założycieli” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+    },
+    {
+      "id": "room_wall_crypt",
+      "file": "assets/sprites/v3/cellar/room_crypt.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Krypta Założycieli” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "room_floor_chapel",
+      "file": "assets/sprites/v3/cellar/room_chapel.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Kaplica Zakładowa” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+    },
+    {
+      "id": "room_wall_chapel",
+      "file": "assets/sprites/v3/cellar/room_chapel.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Kaplica Zakładowa” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "room_floor_abyss",
+      "file": "assets/sprites/v3/cellar/room_abyss.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Otchłań” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+    },
+    {
+      "id": "room_wall_abyss",
+      "file": "assets/sprites/v3/cellar/room_abyss.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards.py",
+      "note": "pas ściany (górne 184 wiersze) planszy piętra „Otchłań” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
       "region": [
         0,
         0,
@@ -37944,7 +38276,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "source": "python: art/v3/three/runda27_reka_hr/reka.py",
       "note": "samouczek (scripts/ui/tutorial): bez identyfikatora",
       "tip": [
         64.3,
@@ -37968,7 +38300,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/tut_point_a/",
+      "source": "python: art/v3/three/runda27_reka_hr/reka.py",
       "note": "samouczek (scripts/ui/tutorial): badge_angle: dodatni = przeciwnie do zegara",
       "fps": 12,
       "tips": [
@@ -38942,6 +39274,54 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
       "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_cleanup",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_cleanup.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/gen_cleanup_fx.py (warkocz z travel_overtime)",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_cleanup_cast",
+      "file": "assets/sprites/v3/roj/spellfx_cleanup_cast.png",
+      "size": [
+        144,
+        144
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        72,
+        104
+      ],
+      "hit_frame": 4,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/gen_cleanup_fx.py (26.12.2026)",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/cleanup.json"
     },
     {
       "id": "spellfx_blast_cast",

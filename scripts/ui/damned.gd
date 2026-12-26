@@ -35,6 +35,13 @@ var attack_to := 0.0:
 			attack_to = v
 			_pose_attack()
 
+## Siła zielonego odcienia, gdy na sali stoi dym (WallView).
+var smoke := 0.0:
+	set(v):
+		if v != smoke:
+			smoke = v
+			_paint()
+
 var _body: Control  # przesunięcie (spadek) i obrót (kołysanie); stopy w (0,0)
 var _figure: Control  # skala (squash, oddech) wokół stóp
 var _sprite: TextureRect
@@ -48,6 +55,7 @@ var _idle_t := 0.0
 var _attack_t := 0.0
 var _claw: Control
 var _mat := ShaderMaterial.new()
+var _hit := false  # klatka uderzenia zamachu
 
 
 func _ready() -> void:
@@ -60,8 +68,7 @@ func _ready() -> void:
 	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_figure.add_child(_sprite)
 	_mat.shader = FLASH
-	_mat.set_shader_parameter(&"flash_color", Pal.BONE)
-	_mat.set_shader_parameter(&"amount", ATTACK_FLASH)
+	_paint()
 	_claw = Control.new()
 	_claw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_claw.visible = false
@@ -148,9 +155,19 @@ func _pose_attack() -> void:
 		_claw.visible = false
 	_figure.rotation_degrees = f.y * side
 	_figure.position.x = f.z * side
-	_sprite.material = _mat if hit else null
+	_hit = hit
+	_paint()
 	_claw.position = Vector2(side * 46.0, -fig_h() * 0.5)
 	_claw.scale.x = side if side != 0.0 else 1.0
+
+
+## Barwa sprite'a: błysk zamachu, a poza nim odcień dymu.
+func _paint() -> void:
+	if _sprite == null:
+		return
+	_mat.set_shader_parameter(&"flash_color", Pal.BONE if _hit else Pal.GRACE)
+	_mat.set_shader_parameter(&"amount", ATTACK_FLASH if _hit else smoke)
+	_sprite.material = _mat if _hit or smoke > 0.0 else null
 
 
 ## Trzy rysy pazurów po skosie.

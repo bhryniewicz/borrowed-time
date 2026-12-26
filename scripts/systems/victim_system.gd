@@ -6,6 +6,8 @@
 class_name VictimSystem
 extends RefCounted
 
+const Pool := preload("res://scripts/systems/creature_pool.gd")
+const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const STREAM: StringName = &"victims"
 const SOURCE_CHUTE: StringName = &"chute"
 const PCT := 100.0
@@ -35,6 +37,9 @@ class VictimInst:
 	var hp: float = 0.0
 	var hp_max: int = 0
 	var walk_left: float = 0.0
+	## Stwor z bomba (time_bomb.gd): ticki do odejscia i czy gracz kazal go przepuscic.
+	var leave_left: int = 0
+	var spared: bool = false
 	## Stany do ticku Run.life_time_ticks: oslabienie (o weak_pct wiecej obrazen), przytrzymanie, Pietno (× mark_mult).
 	var weak_until: int = 0
 	var weak_pct: float = 0.0
@@ -79,6 +84,9 @@ class VictimInst:
 			j.merge({"hp": TrapSystem.points(self), "hp_max": hp_max, "walking": walk_left > 0.0,
 				"slowed": Run.traps.slow() > 0.0 or has_status(&"slow"), "weakened": is_weak(),
 				"held": is_held(), "marked": is_marked(), "statuses": statuses_json()})
+			var bomb := TimeBomb.json(self)
+			if not bomb.is_empty():
+				j["bomb"] = bomb
 		return j
 
 
@@ -121,13 +129,14 @@ func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
 	return v
 
 
-## Nowa ofiara z fali: Ciezar wg weight_share, wyglad wg victims.look_weights (oba "victims").
-func roll_victim(source: StringName = SOURCE_CHUTE) -> VictimInst:
+## Nowa ofiara z fali: Ciezar z puli pietra (share_table), wyglad wg victims.look_weights (oba "victims").
+## with_bombs = false (boss) – bez stworow z bomba.
+func roll_victim(source: StringName = SOURCE_CHUTE, with_bombs: bool = true) -> VictimInst:
 	var defs := DB.all(&"victims")
 	var table := share_table()
 	var weights: Array = []
-	for d: Resource in defs:
-		weights.append(float(table.get(StringName(str(d.get(&"id"))), 0.0)))
+	for d: VictimDef in defs:
+		weights.append(float(table[d.id]) if with_bombs or d.kill_time_s <= 0.0 else 0.0)
 	var def: Resource = Rng.pick_weighted(STREAM, defs, weights)
 	var looks: Array = DB.balance.get_value("victims.looks", [])
 	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
@@ -152,18 +161,17 @@ func chute_value_mult() -> float:
 	return float(DB.chute_level(&"crowd", crowd_level).get("value_mult", 1.0))
 
 
-## Prawdopodobienstwo kazdego Ciezaru (id -> 0–1, suma 1) = weight_share / Σ, potem staty victim_weight_mult_*.
+## Prawdopodobienstwo kazdego Ciezaru na biezacym pietrze (id -> 0–1, suma 1) = waga z puli (creature_pool.gd) / Σ,
+## potem staty victim_weight_mult_*.
 func share_table() -> Dictionary:
-	var out := {}
+	var out := Pool.weights(Run.phase.depth if Run.phase != null else 1)
 	var sum := 0.0
-	for d: Resource in DB.all(&"victims"):
-		var share := float(d.get(&"weight_share"))
-		out[StringName(str(d.get(&"id")))] = share
-		sum += share
+	for id: StringName in out:
+		sum += float(out[id])
 	if sum <= 0.0:
 		return out
-	for id: StringName in out:
-		out[id] = float(out[id]) / sum
+	for id2: StringName in out:
+		out[id2] = float(out[id2]) / sum
 	_weight_mults(out)
 	return out
 

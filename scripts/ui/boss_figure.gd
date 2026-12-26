@@ -28,6 +28,7 @@ const BODY_W := 0.45  # tułów – środkowa część szerokości, bez skrzyde�
 var hold: PhaseSpellHold  # ciosy zaklęcia czekają na bębny (ustawia BossIntro)
 var victim_id := -1  # ofiara-boss stojąca przy pierścieniu; -1 – jest w Maszynie
 var last_id := -1  # ofiara-boss tej walki, także gdy jest w Maszynie
+var smoke := 0.0  # siła zielonego odcienia (dym na sali, WallView)
 var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 
 var _art := &""
@@ -174,7 +175,9 @@ func _apply() -> void:
 	if _die_t >= 0.0:
 		a = 1.0 - floorf(_die_t / DIE_S * RISE_A.size()) / RISE_A.size()
 	modulate.a = a
-	_mat.set_shader_parameter(&"amount", 1.0 if not calm and _hit_t < FLASH_S else 0.0)
+	var hit := not calm and _hit_t < FLASH_S
+	_mat.set_shader_parameter(&"flash_color", Pal.BONE if hit else Pal.GRACE)
+	_mat.set_shader_parameter(&"amount", 1.0 if hit else smoke)
 	var i := int(_hit_t / SHAKE_STEP_S) if _hit_t < 1.0 else SHAKE.size()
 	_body.position.x = SHAKE[i] if not calm and i < SHAKE.size() else 0.0
 	var tilt := 0.0

@@ -13,7 +13,7 @@ const EXIT_FILE := 3
 
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
-	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0,
+	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "difficulty": "", "circle": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
 	"allow_locked": false, "gamble": false,
 }
@@ -109,7 +109,8 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
-		var params := {"seed": base_seed + i, "character": _opts["character"]}
+		var params := {"seed": base_seed + i, "character": _opts["character"],
+			"difficulty": String(Run.Difficulty.default_id()) if _opts["difficulty"] == "" else _opts["difficulty"]}
 		bot.between_step()
 		var started := GameAPI.decide({"id": "begin_life", "params": params})
 		if not bool(started.get("ok", false)):
@@ -156,7 +157,7 @@ func _parse_args(args: PackedStringArray) -> String:
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]
 				_opts[key.trim_prefix("--").replace("-", "_")] = value.to_int()
-			"--bot", "--character", "--meta", "--log-events":
+			"--bot", "--character", "--difficulty", "--meta", "--log-events":
 				if value == "":
 					return "%s wymaga wartosci" % key
 				_opts[key.trim_prefix("--").replace("-", "_")] = value

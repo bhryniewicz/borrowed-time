@@ -64,7 +64,7 @@ func test_symbols_fly_beside_the_clock_and_coins() -> void:
 	var left: float = ctx.panel_rect.position.x
 	var clock := Rect2(left + 157.0, 612.0, 204.0, 52.0)  # okno licznika
 	var stock := Rect2(left + 96.0, 680.0, 328.0, 120.0)  # stawki i zasoby
-	for id in BattleReelSystem.meter_ids().slice(0, 6):
+	for id in BattleReelSystem.meter_ids():
 		var to: Vector2 = _hub._context(id, {}, {}).chamber
 		for cell: Rect2 in ctx.cells:
 			var path := LANE.path(cell.get_center(), to, ctx.reels.get_center())
@@ -122,3 +122,44 @@ func test_sand_spell_pays_the_clock_at_the_impact() -> void:
 	assert_eq(view._late, 0)
 	assert_false(view.late_sand)
 	assert_eq(view.niche._held_ticks, 0)
+
+
+# --- Czyszczenie ogólne: zielony dym na sali (_hall_smoke.gd) ---------------------------------------------------
+
+func _smoke_on() -> void:
+	assert_true(Run.battle.smoke.start(DB.balance.get_value("battle_reels.spells.cleanup.effect"), &"spell:cleanup"))
+
+
+func test_hall_smoke_waits_for_the_reels_then_lies_under_the_traps() -> void:
+	await wait_process_frames(3)
+	_smoke_on()
+	await wait_process_frames(3)
+	assert_false(_hub.smoke.shown(), "bębny jeszcze jadą")
+	_hub.smoke.release()
+	await wait_process_frames(10)
+	assert_true(_hub.smoke.shown())
+	var low: Control = _hub.smoke._low
+	assert_eq(low.get_parent(), _hub._low, "posadzka: pod stworami i pułapkami")
+	var ctx: RefCounted = _hub._context("cleanup", {}, {})
+	assert_true(ctx.field.grow(1.0).encloses(Rect2(low.position, low.size)), "nie wchodzi na automat")
+	for t: Dictionary in ctx.traps:
+		assert_lt(_hub.smoke._veil.get_rect().end.y, (t["rect"] as Rect2).position.y, "mgła kończy się nad pułapką")
+	assert_gt(_wall.smoke, 0.0, "stwory zielenieją")
+	Run.battle.smoke.stop()
+	await wait_until(func() -> bool: return not _hub.smoke.shown(), 6.0)
+	assert_false(_hub.smoke.shown())
+	assert_eq(_wall.smoke, 0.0)
+
+
+func test_hall_smoke_reduced_motion_is_still() -> void:
+	Settings.reduce_motion = true
+	await wait_process_frames(3)
+	_smoke_on()
+	await wait_process_frames(2)
+	assert_eq(_hub.smoke.strength(), 1.0, "od razu cały")
+	var t: float = _hub.smoke._t
+	await wait_process_frames(3)
+	assert_eq(_hub.smoke._t, t)
+	Run.battle.smoke.stop()
+	await wait_process_frames(2)
+	assert_false(_hub.smoke.shown())

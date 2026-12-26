@@ -102,6 +102,7 @@ func test_wave_lead_hardened() -> void:
 
 
 func test_weight_mult_shifts_share() -> void:
+	Run.phase.depth = 3  # Zatwardziali sa w puli od tego pietra
 	var base := float(Run.victims.share_table()[&"hardened"])
 	Run.effects.add_mod(&"victim_weight_mult_hardened", &"mult", 2.0, &"node:test")
 	var t := Run.victims.share_table()

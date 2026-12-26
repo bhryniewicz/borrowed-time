@@ -15,6 +15,7 @@
     "travel_blood_rain": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_blood_rain.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
     "travel_overtime": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_overtime.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
     "travel_repair": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_repair.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
+    "travel_cleanup": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_cleanup.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
     "travel_blast": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_blast.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"}
   },
   "params": {
@@ -25,6 +26,6 @@
     "travel_s": 0.22,
     "own_cells": ["bolt"],
     "hue_default": "volt",
-    "hue": {"bolt": "volt", "mark": "red", "frenzy": "red", "blood_rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red"}
+    "hue": {"bolt": "volt", "mark": "red", "frenzy": "red", "blood_rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red", "cleanup": "ghost"}
   }
 }

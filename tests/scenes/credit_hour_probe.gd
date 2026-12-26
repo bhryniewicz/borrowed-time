@@ -6,7 +6,7 @@
 #   [--locale=pl] [--motion=reduced]
 #   offer – oferta w Piwnicy (--hover – dymek); screen – od razu gotowy ekran; film – oferta → klik → zjazd druku →
 #   kara → pieczątka → powrót; expire – czas oferty mija; leave – wyjście strzałką
-#   --sign=1 – klik w strzałkę „Płacę”; --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (bęben)
+#   --sign=1 – klik w strzałkę „Płacę”; --play=1 – zamiast tego klik w WSZYSTKO ALBO NIC (rzut monetą)
 #   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
 #   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
 #   --warn=go – przy zapasie jak wyżej: w ostrzeżeniu klik w GRAM (bez tego ostrzeżenie czeka)

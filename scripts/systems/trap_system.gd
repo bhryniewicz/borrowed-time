@@ -10,11 +10,13 @@
 #   trap_reach_add – cele albo zasieg sasiedztwa (efekt na cala sale: sila, phase.traps.reach_power_pct).
 # Umiejetnosci specjalne pulapek, bariery i strefy, stany stworow i wzmocnienia pulapek: pole field
 #   (scripts/systems/trap_abilities/field.gd).
+# Stwor z bomba zegarowa (time_bomb.gd): smierc zabiera czas, przepuszczany (spared) nie jest celem i nie obrywa.
 # Zdarzenia: trap_hit, trap_effect, enemy_killed (boss dodatkowo boss_hit, boss_killed – PhaseSystem).
 class_name TrapSystem
 extends RefCounted
 
 const Field := preload("res://scripts/systems/trap_abilities/field.gd")
+const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const STREAM: StringName = &"traps"
 const SOURCE_PREFIX := "trap:"
 const CAUSE_TRAP: StringName = &"trap"
@@ -54,6 +56,7 @@ func tick(_ticks: int = 1) -> void:
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
 		if not v.is_held():
 			v.walk_left = maxf(0.0, v.walk_left - field.walk_pace(v, pace))
+	TimeBomb.tick()
 	field.tick()
 	for m in active():
 		_charge(m)
@@ -118,9 +121,9 @@ static func effect_ticks(m: MachineSystem.MachineInst) -> int:
 	return DB.balance.s_to_ticks(def.effect_s * (crystal_power(m) if def.power <= 0.0 else 1.0))
 
 
-## Spowolnienie na sali (najsilniejszy Zegar Pokuty; 0 = brak).
+## Spowolnienie na sali (najsilniejszy Zegar Pokuty albo dym Czyszczenia ogolnego; 0 = brak).
 static func slow() -> float:
-	return _strongest(active_with(&"slow"))
+	return maxf(_strongest(active_with(&"slow")), Run.battle.smoke.slow())
 
 
 ## Czesc ciosu, ktora zdejmuje oslona Maszyny (najsilniejszy Projektor w zasiegu).
@@ -210,13 +213,19 @@ static func def_json(def: MachineDef) -> Dictionary:
 ## Stwor staje na pierscieniu: zycie wg rangi i pietra (boss ma juz swoje) i czas dojscia do pulapki.
 static func arm(v: VictimSystem.VictimInst) -> void:
 	if v.hp_max <= 0:
-		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult())
+		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult() * hp_mult())
 	v.walk_left = DB.balance.s_to_ticks(_num("creature.walk_s"))
+	TimeBomb.arm(v)
 
 
 static func set_hp(v: VictimSystem.VictimInst, hp: float) -> void:
 	v.hp_max = maxi(1, roundi(hp))
 	v.hp = v.hp_max
+
+
+## Mnoznik zycia stworow i bossow z poziomu trudnosci (zaklec nie zmienia).
+static func hp_mult() -> float:
+	return Run.effects.stat(&"creature_hp_mult")
 
 
 ## Mnoznik zycia stworow (i obrazen zaklec) na biezacym pietrze; nizej niz lista – ostatni wpis.
@@ -227,7 +236,7 @@ static func depth_mult() -> float:
 
 ## Obrazenia dla stwora (razy taken_mult). m = null – zaklecie: boss zostaje z 1 punktem, dobija go pulapka.
 func hurt(v: VictimSystem.VictimInst, amount: float, m: MachineSystem.MachineInst, effect: StringName) -> void:
-	if v.hp <= 0.0:
+	if v.hp <= 0.0 or v.spared:
 		return
 	var before := points(v)
 	v.hp = maxf(1.0 if m == null and v.boss != &"" else 0.0, v.hp - amount * taken_mult(v))
@@ -268,6 +277,7 @@ func _die(v: VictimSystem.VictimInst, who: Dictionary, cause: StringName) -> voi
 		"bounty": bounty}))
 	if v.boss != &"":
 		Run.phase.on_boss_killed(v, int(who["machine"]))
+	TimeBomb.on_killed(v, ring, cause)
 	field.on_killed(v, Run.machines.get_inst(int(who["machine"])))
 
 
@@ -338,7 +348,7 @@ func _strike(m: MachineSystem.MachineInst) -> bool:
 ## Cele uderzenia: najpierw stwory przy tej pulapce, potem reszta sali; promien – najwiecej zycia.
 func _strike_targets(m: MachineSystem.MachineInst) -> Array:
 	var effect := def_of(m).effect
-	var field := Run.chute.waiting()
+	var field := _targetable()
 	if effect == &"burn_all":
 		return field
 	if effect == &"beam":
@@ -350,13 +360,14 @@ func _strike_targets(m: MachineSystem.MachineInst) -> Array:
 				var g := group_of(o)
 				if g.size() > group.size():
 					group = g
+		group = group.filter(func(v: VictimSystem.VictimInst) -> bool: return not v.spared)
 		return group + _without(field, group).slice(0, _extra_targets(m))
-	var mine := group_of(m)
+	var mine := group_of(m).filter(func(v: VictimSystem.VictimInst) -> bool: return not v.spared)
 	return (mine + _without(field, mine)).slice(0, _targets(m))
 
 
 func _weaken(m: MachineSystem.MachineInst) -> bool:
-	var field := Run.chute.waiting()
+	var field := _targetable()
 	if field.is_empty():
 		return false
 	var until := Run.life_time_ticks + effect_ticks(m)
@@ -369,7 +380,7 @@ func _weaken(m: MachineSystem.MachineInst) -> bool:
 
 ## Trzyma najgrozniejszych (atak, potem zycie), ktorych nikt jeszcze nie trzyma; bossa krocej.
 func _hold(m: MachineSystem.MachineInst) -> bool:
-	var free := Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool: return not v.is_held())
+	var free := _targetable().filter(func(v: VictimSystem.VictimInst) -> bool: return not v.is_held())
 	free = by_key(by_key(free, func(v: VictimSystem.VictimInst) -> float: return v.hp),
 		func(v: VictimSystem.VictimInst) -> float: return v.attack).slice(0, _targets(m))
 	if free.is_empty():
@@ -384,7 +395,7 @@ func _hold(m: MachineSystem.MachineInst) -> bool:
 
 ## Dobija stwory (nie bossow) z zyciem <= power × pelne zycie i daje za nie Dusze.
 func _execute(m: MachineSystem.MachineInst) -> bool:
-	var weak := Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool:
+	var weak := _targetable().filter(func(v: VictimSystem.VictimInst) -> bool:
 		return v.boss == &"" and v.hp <= v.hp_max * power(m))
 	weak = weak.slice(0, _targets(m))
 	if weak.is_empty():
@@ -431,6 +442,11 @@ static func _extra_targets(m: MachineSystem.MachineInst) -> int:
 
 static func _targets(m: MachineSystem.MachineInst) -> int:
 	return def_of(m).targets + _extra_targets(m)
+
+
+## Stwory na sali, w ktore pulapki celuja (bez przepuszczanych).
+static func _targetable() -> Array:
+	return Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool: return not v.spared)
 
 
 ## Stwory stojace przy Maszynie, w kolejnosci pierscieni.

@@ -3,8 +3,9 @@
 # credit_open otwiera ekran credit_hour (pauza piasku &"credit" – timer oferty tez stoi), credit_take {term} spelnia od
 # razu JEDEN z warunkow credit.terms i dodaje credit.sand_s, credit_close = rezygnacja. Kazde zamkniecie jest
 # ostateczne.
-# Aneks „Umorzenie kary” (26.12.2026): na otwartym ekranie, raz na oferte, credit_waiver_bet {term} – rzut (strumien
-# credit, szansa credit.waiver.win_chance): wygrana = kara umorzona, przegrana = kara pobrana loss_mult razy. Zaklad
+# Aneks „Umorzenie kary” (26.12.2026): na otwartym ekranie, raz na oferte, credit_waiver_bet {term} – rzut moneta
+# (coin_toss.gd, strumien credit, szansa credit.waiver.win_chance): demon = kara umorzona, kontroler = kara pobrana
+# loss_mult razy. Zaklad
 # tylko rozstrzyga; kare pobiera i ekran zamyka credit_take tego samego warunku (jedyna wtedy dostepna akcja kredytu).
 # Zaklad jest dostepny zawsze. Gdy gracza nie stac na przegrana (zapas na loss_mult kar), lose_ends_run = true: po
 # przegranej credit_take konczy zycie (end_life(credit_gamble), bez piasku i kary).
@@ -15,6 +16,7 @@
 class_name CreditSystem
 extends RefCounted
 
+const Coin := preload("res://scripts/systems/coin_toss.gd")
 const ST_NONE: StringName = &"none"
 const ST_OFFERED: StringName = &"offered"
 const ST_OPEN: StringName = &"open"
@@ -269,13 +271,16 @@ func decide(id: StringName, params: Dictionary) -> Dictionary:
 
 ## Rzut o umorzenie kary `t` -> credit_waiver_resolved. Kara i piasek dopiero w credit_take.
 func _bet_waiver(t: Dictionary) -> Dictionary:
-	var won := Rng.roll(STREAM, waiver_chance())
+	var coin := Coin.toss(STREAM, waiver_chance())
+	var won: bool = coin["won"]
 	waiver_state = WV_WON if won else WV_LOST
 	waiver_term = str(t.get("id", ""))
 	var out := {"term": waiver_term, "kind": str(t.get("kind", "")), "accepted": true, "won": won,
+		"side": coin["side"],
 		"state": String(waiver_state), "chance": waiver_chance(), "amount": int(t.get("amount", 0)),
 		"penalty": int(t.get("amount", 0)) * _penalty_times(), "ends_run": run_lost(),
 		"life_time_s": _life_s()}
+	Coin.announce(Coin.PLACE_TERM, coin)
 	EventBus.emit(&"credit_waiver_resolved", out.duplicate(true))
 	return out
 
@@ -352,7 +357,8 @@ func to_json() -> Dictionary:
 		list.append(row)
 	return {"state": String(state), "timer_s": DB.balance.ticks_to_s(timer_ticks), "timer_total_s": timer_total_s(),
 		"sand_s": sand_s(), "terms": list, "taken_term": taken_term, "waiver": {"state": String(waiver_state),
-			"term": waiver_term, "chance": waiver_chance(), "loss_mult": waiver_loss_mult(), "ends_run": run_lost()}}
+			"term": waiver_term, "chance": waiver_chance(), "loss_mult": waiver_loss_mult(), "ends_run": run_lost(),
+			"side": Coin.side_of(waiver_state == WV_WON) if waiver_settled() else Coin.SIDE_NONE}}
 
 
 static func _why_json(why: StringName) -> Dictionary:

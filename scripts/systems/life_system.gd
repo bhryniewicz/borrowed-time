@@ -4,7 +4,8 @@
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
 # Wygrana biegu: PhaseSystem.won (boss ostatniego pietra) → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
-# + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione; naliczanie i progi kursu – ShareTrackSystem.
+# + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione, razem × stat shares_mult (poziom trudnosci);
+# naliczanie i progi kursu – ShareTrackSystem.
 # Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
 class_name LifeSystem
 extends RefCounted
@@ -146,7 +147,12 @@ func settle(summary: Dictionary) -> Dictionary:
 				rows.append(row)
 	if found > 0:
 		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": found})
-	var total := maxi(0, scars_time + bonus_total + found)
+	var base := maxi(0, scars_time + bonus_total + found)
+	# Poziom trudnosci (stat shares_mult): osobny wiersz z roznica.
+	var mult := effects.stat(&"shares_mult")
+	var total := roundi(base * mult)
+	if total != base:
+		rows.append({"id": "difficulty", "label_key": "SCARS_DIFFICULTY_FMT", "args": {"k": mult}, "scars": total - base})
 	ShareGambleSystem.settle(s, total, s["finished"] == 1)  # Udzialy do kursu albo oferta „postaw premie”
 	Meta.lives_played += 1
 	for key: String in ["kills", "survivors"]:
@@ -166,6 +172,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["scars_bonus"] = bonus_total
 	s["scars_found"] = found
 	s["scars_found_log"] = found_log.duplicate(true)
+	s["scars_difficulty"] = total - base
 	s["scars_total"] = total
 	s["best_life_s"] = Meta.best_life_s
 	s["new_best"] = new_best

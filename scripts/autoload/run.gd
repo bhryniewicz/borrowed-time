@@ -11,6 +11,7 @@
 extends Node
 
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
+const Difficulty := preload("res://scripts/systems/difficulty_system.gd")
 
 ## Z10: zrodlo piasku za Krew (sand_added.source).
 const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
@@ -32,6 +33,8 @@ var perks: Array[StringName] = []
 ## Zamkniete rodziny pulapek (machines.locked_families) otwarte w tym zyciu – SchematicSystem.unlock_family.
 var families_unlocked: Array[StringName] = []
 var circle: int = 1
+## Poziom trudnosci zlecenia (balance.json → difficulty.levels).
+var difficulty: StringName = &""
 ## Powod konca zycia (pusty, gdy trwa).
 var end_reason: StringName = &""
 ## Zasoby zycia (M1: zera; rosna od M2+).
@@ -86,7 +89,7 @@ var reels: ReelSystem = null
 var tutorial: TutorialSystem = TutorialSystem.new()
 
 
-## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle.
+## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, difficulty.
 func start(opts: Dictionary = {}) -> void:
 	dispose_systems()
 	tick_count = 0
@@ -112,6 +115,7 @@ func start(opts: Dictionary = {}) -> void:
 		perks.append(StringName(str(p)))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
+	difficulty = Difficulty.resolve(StringName(str(opts.get("difficulty", ""))))
 	end_reason = &""
 	effects = EffectSystem.new()
 	phase = PhaseSystem.new()
@@ -334,6 +338,7 @@ func snapshot() -> Dictionary:
 		"character": String(character),
 		"perks": perks.map(func(p: StringName) -> String: return String(p)),
 		"circle": circle,
+		"difficulty": String(difficulty),
 		"end_reason": String(end_reason),
 		"life_time_s": DB.balance.ticks_to_s(life_time_ticks),
 		"blood": blood,

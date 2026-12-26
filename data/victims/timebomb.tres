@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VictimDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/victim_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"timebomb"
+name_key = "WEIGHT_TIMEBOMB"
+weight_share = 0.0
+blood = 10
+souls = 10
+hp = 90.0
+only = &""
+art_id = &"victim_timebomb"
+kill_time_s = 10.0
+leave_s = 15.0

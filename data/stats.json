@@ -535,6 +535,24 @@
       "kind": "mult",
       "owner": "phase",
       "note": "25.12.2026 · obrażenia wszystkich pułapek (TrapSystem.hit_damage) · dźwignia dla perków. Test: test_trap_system.gd · ROBOCZE zakres"
+    },
+    {
+      "id": "creature_hp_mult",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 5.0,
+      "kind": "mult",
+      "owner": "phase",
+      "note": "26.12.2026 · życie stworów i bossów (TrapSystem.hp_mult) · poziom trudności. Test: test_difficulty.gd · ROBOCZE zakres"
+    },
+    {
+      "id": "shares_mult",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 5.0,
+      "kind": "mult",
+      "owner": "life",
+      "note": "26.12.2026 · Udziały za wynik zlecenia (LifeSystem.settle) · poziom trudności. Test: test_difficulty.gd · ROBOCZE zakres"
     }
   ]
 }

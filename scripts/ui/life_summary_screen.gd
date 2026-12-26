@@ -69,7 +69,7 @@ const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
 ## Oferta „wszystko albo nic” za premię – gdy trwa (`summary.gamble.state` = open, ShareGambleSystem); wybór i wynik
-## przez akcję `gamble_shares`. JEDYNE miejsce wyboru wyglądu: `drum` – przyciski na raporcie i bęben, `annex` – osobny
+## przez akcję `gamble_shares`. JEDYNE miejsce wyboru wyglądu: `drum` – pola na raporcie i rzut monetą, `annex` – osobny
 ## dokument z notowaniem (autor 24.12.2026 jeszcze się zastanawia).
 const GAMBLE_LOOKS: Array[StringName] = [&"drum", &"annex"]
 const GAMBLE_LOOK := &"drum"

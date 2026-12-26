@@ -100,7 +100,8 @@ var state: StringName:
 		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
 
 
-## Start zycia. opts: seed (brak = z zegara), character, circle (brak – LevelSystem.circle; blokade postaci
+## Start zycia. opts: seed (brak = z zegara), difficulty (brak = pierwszy poziom),
+## character, circle (brak – LevelSystem.circle; blokade postaci
 ## sprawdza begin_life), overrides {sciezka: wartosc} (DB.balance),
 ## perks [id] – perki tego zycia (testy, symulacja).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
@@ -131,6 +132,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		character = Meta.DEFAULT_CHARACTER
 	Run.start({
 		"seed": life_seed,
+		"difficulty": opts.get("difficulty", ""),
 		"life_index": Meta.lives_played + 1,
 		"character": character,
 		"circle": circle,
@@ -139,6 +141,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	last_summary = {}
 	between_screen = &""
 	pending_unlocks = []
+	Run.Difficulty.apply(Run.effects, Run.difficulty)
 	# M11: kolejnosc efektow startu – postac (character:<id>) → perki (12 §2.6).
 	var char_effects := CharacterSystem.apply(Run.effects, Run.character)
 	var perks: Array = []
@@ -150,6 +153,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"seed": life_seed,
 		"character": String(Run.character),
 		"circle": Run.circle,
+		"difficulty": String(Run.difficulty),
 		"waves": Run.chute.waves_total(),
 		"tick_seconds": DB.balance.tick_seconds,
 		"start_sand_s": Hourglass.sand_s(),
@@ -417,7 +421,8 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = {"scars": Meta.scars, "unlocks": fresh}
 		&"begin_life":
 			result = StartFlow.begin(params)
-		&"next_life", &"choose_character", &"back_from_characters", &"continue_unlock", &"play_as":
+		&"next_life", &"choose_character", &"back_from_characters", &"continue_unlock", &"play_as", \
+				&"set_difficulty":
 			result = StartFlow.decide(id, listed["params"])
 		&"tutorial_start", &"tutorial_answer_call", &"tutorial_next", &"tutorial_skip":
 			result = Run.tutorial.decide(id)
@@ -487,7 +492,7 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"leave_shop", &"boss_card_done", \
-				&"side_deal_accept", &"side_deal_decline", &"choose_event_door":
+				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"spare_enemy":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -615,6 +620,7 @@ func _settle() -> Dictionary:
 		"seed": Run.run_seed,
 		"character": String(Run.character),
 		"circle": Run.circle,
+		"difficulty": String(Run.difficulty),
 		"ticks": Run.tick_count,
 		"seconds": seconds,
 		"reason": String(Run.end_reason),

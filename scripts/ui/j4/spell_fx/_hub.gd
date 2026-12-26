@@ -16,6 +16,7 @@ extends Control
 signal never
 
 const CTX := preload("res://scripts/ui/j4/spell_fx/_ctx.gd")
+const HALL_SMOKE := preload("res://scripts/ui/j4/spell_fx/_hall_smoke.gd")
 const PULL := "_pull"
 const SCREEN := "_screen"
 const STAGGER_S := 0.35  # kolejne zaklęcia tego samego kręcenia
@@ -31,6 +32,7 @@ var panel_node: SidePanelJ4
 var floor_view: FloorView
 var wall: WallView
 var skin: BattleSkin
+var smoke := HALL_SMOKE.new()  # zielony dym na sali (trwa dłużej niż pokaz)
 ## Katalogi (sonda i testy podstawiają własne).
 var script_dir := "res://scripts/ui/j4/spell_fx/"
 var data_dir := "res://data/spell_fx/"
@@ -72,6 +74,8 @@ func _init() -> void:
 	add_child(_syms)
 	add_child(_sky)
 	_syms.draw.connect(_draw_symbols)
+	smoke.hub = self
+	add_child(smoke)
 
 
 func _ready() -> void:
@@ -284,8 +288,19 @@ func _config(script: String) -> Dictionary:
 
 # --- kontekst --------------------------------------------------------------------------------------------------
 
-func _context(id: String, p: Dictionary, shot: Dictionary) -> CTX:
+## Samo pole gry i pas stworów (bez celów i bębnów).
+func field_box() -> CTX:
 	var c := CTX.new()
+	c.panel_rect = _box(panel_node, Rect2(Vector2.ZERO, panel_node.size))
+	c.field = Rect2(0, 0, c.panel_rect.position.x, size.y)
+	var feet := _point(wall, Vector2(WallView.RING_X[0], WallView.VICTIM_FEET_Y))
+	var last := _point(wall, Vector2(WallView.RING_X[WallView.RING_X.size() - 1], WallView.VICTIM_FEET_Y))
+	c.ground = Rect2(feet.x, feet.y, last.x - feet.x, FEET_BAND).intersection(c.field)
+	return c
+
+
+func _context(id: String, p: Dictionary, shot: Dictionary) -> CTX:
+	var c := field_box()
 	c.hub = self
 	c.id = id
 	c.payload = p
@@ -298,11 +313,6 @@ func _context(id: String, p: Dictionary, shot: Dictionary) -> CTX:
 	c.board = _board
 	c.panel = _panel
 	c.sky = _sky
-	c.panel_rect = _box(panel_node, Rect2(Vector2.ZERO, panel_node.size))
-	c.field = Rect2(0, 0, c.panel_rect.position.x, size.y)
-	var feet := _point(wall, Vector2(WallView.RING_X[0], WallView.VICTIM_FEET_Y))
-	var last := _point(wall, Vector2(WallView.RING_X[WallView.RING_X.size() - 1], WallView.VICTIM_FEET_Y))
-	c.ground = Rect2(feet.x, feet.y, last.x - feet.x, FEET_BAND).intersection(c.field)
 	var grid := panel_node.reels()
 	if grid != null:
 		c.reels = _box(grid, grid.grid_rect())

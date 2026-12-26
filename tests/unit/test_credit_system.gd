@@ -20,7 +20,7 @@ func before_each() -> void:
 	Meta.reset()
 	_start(2212)
 	rec = Recorder.new(["credit_offered", "credit_taken", "credit_expired", "credit_declined", "credit_waiver_offered",
-		"credit_waiver_resolved", "shackle_picked",
+		"credit_waiver_resolved", "coin_tossed", "shackle_picked",
 		"screen_opened", "screen_closed"])
 
 
@@ -242,7 +242,7 @@ func test_waiver_offer_is_visible_in_numbers() -> void:
 	_do("credit_open")
 	assert_eq(rec.call(&"of", "credit_waiver_offered")[0]["loss_mult"], mult)
 	assert_eq(_credit()["waiver"], {"state": "available", "term": "", "chance": 0.5, "loss_mult": mult,
-		"ends_run": false})
+		"ends_run": false, "side": ""})
 	var row: Dictionary = _credit()["terms"][0]["waiver"]
 	assert_true(row["ok"])
 	assert_eq([row["loss_amount"], row["label_args"]], [_amount("blood") * mult, {"n": _amount("blood") * mult}])
@@ -251,6 +251,17 @@ func test_waiver_offer_is_visible_in_numbers() -> void:
 	assert_true(a["enabled"])
 	assert_eq(a["preview"], {"kind": "blood", "chance": 0.5, "win_amount": 0, "loss_amount": _amount("blood") * mult,
 		"lose_ends_run": false})
+
+
+func test_coin_side_matches_waiver() -> void:
+	for win: float in [1.0, 0.0]:
+		_uncovered("blood")
+		var r: Dictionary = _bet("blood", win)["result"]
+		var side := "demon" if win > 0.0 else "controller"
+		assert_eq([r["side"], r["won"], _credit()["waiver"]["side"]], [side, win > 0.0, side])
+		assert_eq(rec.call(&"of", "coin_tossed")[-1],
+			{"place": "term", "side": side, "won": win > 0.0, "chance": win})
+		assert_eq(rec.call(&"of", "credit_waiver_resolved")[-1]["side"], side)
 
 
 ## Zapas o wlos za maly na przegrana zakladu o `id`.

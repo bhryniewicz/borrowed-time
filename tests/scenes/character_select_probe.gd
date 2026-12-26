@@ -7,6 +7,7 @@
 #   [--alive=0|1] [--confirm-fx=0|1] [--begin=1] [--press=<s>]
 #   [--hover-begin=1]
 #   [--no-begin=1]
+#   --levels=1 – otwiera okno poziomów; --level=<id> – klik w druk tego poziomu; --hover-tag=1 – kursor na pasku
 #   --hover-begin=1 – kursor na przycisku startu
 #   --no-begin – bez przycisku startu (czyste tło do projektu przycisku)
 #   --alive   – żywa ilustracja, --confirm-fx=1 zasłona
@@ -39,6 +40,9 @@ var _begin := false
 var _hover_begin := false
 var _no_begin := false
 var _press := -1.0
+var _levels := false
+var _level := ""
+var _hover_tag := false
 var _mem := false
 var _screen: Control
 
@@ -79,6 +83,12 @@ func _ready() -> void:
 			CharEnterFx.confirm_fx = v != "0"
 		elif a.begins_with("--begin="):
 			_begin = v != "0"
+		elif a == "--levels=1":
+			_levels = true
+		elif a.begins_with("--level="):
+			_level = v
+		elif a == "--hover-tag=1":
+			_hover_tag = true
 		elif a == "--hover-begin=1":
 			_hover_begin = true
 		elif a.begins_with("--no-begin="):
@@ -124,6 +134,16 @@ func _run() -> void:
 		_move((_screen._info.get_node("Page/Body/Done") as Control).get_global_rect().get_center())
 	if _hover_begin:
 		_move((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
+	if _hover_tag:
+		await _wait(0.6)
+		_move((_screen.get_node("LevelTag") as Control).get_global_rect().get_center())
+	if _levels:
+		_click((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
+		await _wait(0.6)
+		if _level != "":
+			var sheet := _screen.get_node("LevelModal/Plate/Level_%s" % _level) as Control
+			_move(sheet.get_global_rect().get_center())
+			_click(sheet.get_global_rect().get_center())
 	if _tour.is_empty() and not _begin:
 		return
 	await _wait(_hold)
@@ -145,7 +165,9 @@ func _run() -> void:
 		EventBus.life_started.connect(func(_p: Dictionary) -> void:
 			print("probe character_select: life_started +%d kl." % (Engine.get_process_frames() - t0)))
 		_click(b.get_global_rect().get_center())
-		await _wait(1.3)
+		await _wait(0.5)
+		_click(b.get_global_rect().get_center())  # strzałka okna poziomów stoi w tym samym miejscu
+		await _wait(3.0)
 	print("probe character_select: tour done, selected=%s" % str((_screen as CharacterSelectScreen)._cur().get("id")))
 	get_tree().quit()
 

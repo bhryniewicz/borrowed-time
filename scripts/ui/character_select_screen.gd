@@ -13,6 +13,8 @@
 # wyłania się z czerni, kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
+# Poziom trudności (26.12.2026): między kamieniami a strzałką pasek z wybranym poziomem (LevelTag); strzałka, Enter
+# albo klik w pasek otwiera okno z drukami poziomów (LevelModal), a dopiero jego strzałka zaczyna zlecenie (`_begin`).
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → od razu życie (enabled / why_disabled z available_actions). Zatwierdzenie zakrywa
 # przejście SceneTransition3D – zawsze stempel (brama – między piętrami): decyzja pada pod zakrytym ekranem, a
@@ -24,9 +26,12 @@ signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwię
 signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
 const CharRoleLine := preload("res://scripts/ui/char_role_line.gd")
+const LevelTag := preload("res://scripts/ui/level_tag.gd")
+const LevelModal := preload("res://scripts/ui/level_modal.gd")
 const MARGIN := 32
 const INFO_POS := Vector2(32, 250)
 const BEGIN_RIGHT := 52  # przycisk startu od prawej krawędzi
+const TAG_GAP := 40.0  # pasek poziomu od przycisku startu
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
@@ -47,6 +52,8 @@ var _body: Control
 var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
+var _tag: LevelTag  # pasek z wybranym poziomem
+var _levels: LevelModal  # otwarte okno poziomów
 var _panel_fx: CharEnterPanel
 var _passage: SceneTransition3D
 var _keep: Array[Resource] = []
@@ -80,6 +87,7 @@ func _ready() -> void:
 	_build_info()
 	_build_stones()
 	_build_begin()
+	_build_tag()
 	_panel_fx = CharEnterPanel.new(_info)
 	_fill()
 	_enter()
@@ -115,8 +123,9 @@ func _enter() -> void:
 	_panel_fx.enter()
 	_stones.enter()
 	if not Settings.reduce_motion:
-		_begin_btn.modulate.a = 0.0
-		_begin_btn.create_tween().tween_property(_begin_btn, "modulate:a", 1.0, BEGIN_S).set_delay(BEGIN_AT)
+		for n: Control in [_begin_btn, _tag]:
+			n.modulate.a = 0.0
+			n.create_tween().tween_property(n, "modulate:a", 1.0, BEGIN_S).set_delay(BEGIN_AT)
 
 
 ## Wczytuje w tle ilustracje pozostałych postaci.
@@ -256,11 +265,34 @@ func _build_begin() -> void:
 	_begin_btn = ArrowButton.forward("UI_BEGIN")
 	_begin_btn.name = "BeginLife"
 	_begin_btn.focus_mode = Control.FOCUS_NONE
-	_begin_btn.pressed.connect(_begin)
+	_begin_btn.pressed.connect(open_levels)
 	var axis := _stones.position.y + CharStoneRow.OUTLINE + CharStoneRow.STONE.y * 0.5  # środek kamieni bez cienia
 	_begin_btn.position = Vector2(1920 - BEGIN_RIGHT - _begin_btn.size.x, roundf(axis - _begin_btn.size.y * 0.5))
 	ScreenFit.mark(_begin_btn, &"end", &"end")
 	add_child(_begin_btn)
+
+
+## Pasek poziomu na lewo od przycisku startu, w tej samej osi.
+func _build_tag() -> void:
+	_tag = LevelTag.new()
+	var mid := _begin_btn.position.y + _begin_btn.size.y * 0.5
+	_tag.position = Vector2(_begin_btn.position.x - TAG_GAP - _tag.size.x, mid - _tag.size.y * 0.5).round()
+	_tag.pressed.connect(open_levels)
+	ScreenFit.mark(_tag, &"end", &"end")
+	add_child(_tag)
+
+
+## Okno poziomów; strzałka startu stoi w nim tam, gdzie na tym ekranie.
+func open_levels() -> void:
+	if is_instance_valid(_levels) or _passage.active() or not _can_begin(str(_cur().get("id", ""))):
+		return
+	_show_tip(-1)
+	_begin_btn.close_tip()
+	var corner := Vector2(1920, 1080)
+	_levels = LevelModal.open(self, _begin_btn.position - corner - ScreenFit.extra(self))
+	_levels.changed.connect(func(_id: String) -> void: _tag.refresh())
+	_levels.confirmed.connect(_begin)
+	_levels.closed.connect(func() -> void: _levels = null)
 
 
 func _fill_begin(c: Dictionary) -> void:
@@ -285,6 +317,7 @@ func _begin() -> void:
 		_decide_begin(id)
 		return
 	_begin_btn.close_tip()
+	_lock_levels(true)
 	confirm_fx_started.emit(id)
 	_passage.play(SceneTransition3D.STAMP, _on_covered.bind(id))
 
@@ -292,7 +325,13 @@ func _begin() -> void:
 ## Akcja niedostępna / odrzucona – przejście odsłania z powrotem ten ekran i można wybierać dalej.
 func _on_covered(id: String) -> void:
 	if not (_can_begin(id) and _decide_begin(id)):
+		_lock_levels(false)
 		_arm_passage()
+
+
+func _lock_levels(on: bool) -> void:
+	if is_instance_valid(_levels):
+		_levels.busy = on
 
 
 func _arm_passage() -> void:
@@ -304,7 +343,7 @@ func _decide_begin(id: String) -> bool:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
+	if is_instance_valid(_levels) or not is_visible_in_tree() or event.is_echo() or not event.is_pressed():
 		return
 	var k := event as InputEventKey
 	if k != null:
@@ -314,7 +353,7 @@ func _input(event: InputEvent) -> void:
 			KEY_RIGHT, KEY_D, KEY_E:
 				pick(_step(1), 1)
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-				_begin()
+				open_levels()
 			_:
 				return
 		get_viewport().set_input_as_handled()
@@ -325,7 +364,7 @@ func _input(event: InputEvent) -> void:
 		elif event.is_action_pressed(&"ui_right"):
 			pick(_step(1), 1)
 		elif event.is_action_pressed(&"ui_accept"):
-			_begin()
+			open_levels()
 		else:
 			return
 		get_viewport().set_input_as_handled()

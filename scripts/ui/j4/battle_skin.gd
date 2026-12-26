@@ -9,7 +9,7 @@
 #   i „Co dalej?” zasłaniają cały ekran od razu po walce, więc powrót rusza dopiero po decyzji (do tego czasu
 #   zostaje ołtarz z ostatnią siatką zaklęć).
 # * KRĄG = życie bossa, a bez bossa pozostała część fali: czerwone runy zostały, zielone odczynione.
-# * WNĘKI = 6 komór zaklęć (kolejność `battle_reels.meters`) z paskiem ładowania have/need. Zbieranie (24.12.2026,
+# * WNĘKI = 7 komór zaklęć (kolejność `battle_reels.meters`) z paskiem ładowania have/need. Zbieranie (24.12.2026,
 #   autor; `mode` = collect): gdy bębny staną, symbole zlatują z siatki do swoich komór, przy komorze rośnie „+N”,
 #   potem liczba zwija się do zera, a pasek rośnie; pełna komora (`last.fired`) rozbłyska i pasek spada do reszty.
 #   Lot nie blokuje wajchy – następne pociągnięcie od razu go kończy. Trwające zaklęcie świeci do końca czasu.
@@ -475,7 +475,7 @@ func _begin_gain() -> void:
 	var pts: Array = UiAssets.entry(_id("altar"))["niches"]
 	for i in ReelGrid.COLS * ReelGrid.ROWS:
 		var n := _spells.find_custom(func(s: Dictionary) -> bool: return s["sym"] == grid.symbol_at(i))
-		if n >= 0 and _gain.has(_spells[n]["id"]):
+		if n >= 0 and n < pts.size() and _gain.has(_spells[n]["id"]):
 			var to := _v2(pts[n]) + _altar.position
 			_flights.append({"path": LANE.path(grid.cell_center(i), to, CENTER), "id": _spells[n]["id"],
 				"sym": _spells[n]["sym"], "at": FLY_STEP_S * _flights.size()})

@@ -394,6 +394,15 @@
       "note": "Automat bitewny (Piorun, Wybuch): value punktów życia każdemu stworowi na sali, razy phase.creature.depth_hp_mult i stan stwora; bossa zostawia z 1 punktem. Nic przy pustej sali. Zastępuje machines_finish_cycle. Test: test_battle_reel_system.gd"
     },
     {
+      "id": "enemies_smoke_timed",
+      "kind": "stat_mod",
+      "params": ["value", "slow", "every_s", "duration_s"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "26.12.2026",
+      "note": "Automat bitewny (Czyszczenie ogólne): dym na sali przez duration_s. Każdy stwór na sali, także ten, który wejdzie w trakcie, idzie i bije wolniej o slow i traci value punktów życia na sekundę (porcjami co every_s), razy phase.creature.depth_hp_mult i stan stwora; bossa zostawia z 1 punktem. Spowolnienie nie sumuje się z Zegarem Pokuty (działa najsilniejsze). Test: test_hall_smoke.gd"
+    },
+    {
       "id": "family_unlock",
       "kind": "instant",
       "params": ["family"],

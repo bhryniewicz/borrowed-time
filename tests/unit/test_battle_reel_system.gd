@@ -237,9 +237,9 @@ func test_leaving_battle_ends_spells() -> void:
 	assert_eq(Run.battle.charges, 0)
 
 
-func test_six_meters_in_symbol_order() -> void:
+func test_seven_meters_in_symbol_order() -> void:
 	Flow.start()
-	var ids: Array[String] = ["bolt", "mark", "frenzy", "blood_rain", "overtime", "repair"]
+	var ids: Array[String] = ["bolt", "mark", "frenzy", "blood_rain", "overtime", "repair", "cleanup"]
 	assert_eq(BattleReelSystem.symbol_ids().size(), ids.size())
 	assert_eq(BattleReelSystem.meter_ids(), ids)
 	assert_eq(BattleReelSystem.validate(), [] as Array[String])

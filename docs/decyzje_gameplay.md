@@ -161,7 +161,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Koncept na potem:** Maszyny dokładają swoje symbole do automatu bitewnego.
 - **Nazwa: Udziały zamiast Blizn** – warstwa między biegami to Udziały i znaki postaci (znaki jak znaki ukończeń w The Binding of Isaac).
 - **Wybór drogi** („zostaję czy schodzę", wybór piętra na drukach) to odpowiednik mapy ze Slay the Spire, pokazany dokumentami.
-- **Bębny w Alembiku, Dziale Umów i na raporcie końcowym** to dodatkowy hazard poboczny, nie osobne mechaniki.
+- **Hazard poboczny w Alembiku, Dziale Umów i na raporcie końcowym** to dodatek, nie osobne mechaniki. Od rundy 26.12 (3) „wszystko albo nic” w Dziale Umów i na raporcie rozstrzyga **rzut monetą** (nie bęben); bęben został w Alembiku i w bonusie.
 
 ## Dopisane 25.12.2026 – filary, perki, Kajdany, Trofea (rozmowa z autorem)
 - **Maszyny i automat na razie rozdzielone** – dwa osobne tory, jak armia i czary w Heroes of Might and Magic. Maszyny pracują zawsze, także gdy automat nic nie trafi (trochę autobattler z dynamiką).
@@ -287,7 +287,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Przycisk startu fali:** warianty-rekwizyty z roju odrzucone (kołowrót na pewno); kierunek: sztandar-zwój na dzisiejszym papierze, który zwija się w taśmę fal.
 - **Automat bitewny** (pierścień komór, znaczniki) w każdej fali, zwykły w przygotowaniach i przerwie; przełącznik `phase.battle_reel_every_wave`.
 - **Para:** ma być na jednym przełączniku z Duszami (jak monety/Krew); możliwe połączenie obu w zieloną „duchową" parę (ektoplazma) – do zastanowienia.
-- **Przeciwnicy:** mogą być i dzisiejsze demony, i nowe z roju; na razie przeciwnikami się nie zajmujemy.
+- **Przeciwnicy:** mogą być i dzisiejsze demony, i nowe z roju. (Od rundy 26.12 (3): skład stworów zależy od piętra i doszedł Tykacz – sekcja na końcu pliku.)
 - **Pakty:** mogą być też niebiańskie – zależy, jaka „forma" się do nas zgłosi (diabeł / bóg). Temat na później.
 
 ## Dopisane 25.12.2026 (wieczór) – pewniki i myśli na potem
@@ -318,7 +318,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 
 ## Dopisane 25.12.2026 (noc) – mapy i zamysł pola gry
 
-- **Mapy: kierunek ponownie OTWARTY** (cofa „pewnik" o mapach płaskich bez ściany). Autor rozważa zostanie przy widoku ze ścianą, jak dziś i jak w The Binding of Isaac. Pewne: tła mają być **malowane**, bez sztywnych, widocznych ram. Pięć makiet płaskich układów (siatka, ścieżka, wyspy, pierścień, tory) jest w artefakcie „fale, walka i armia" jako materiał do namysłu. Próba: dwa tła ze ścianą w three.js (loch i biuro/archiwum).
+- **Mapy: kierunek ponownie OTWARTY** (cofa „pewnik" o mapach płaskich bez ściany; rozstrzygnięte roboczo w rundzie 26.12 (3): płaskie plansze, same tła, bez narysowanych gniazd – sekcja na końcu pliku). Autor rozważa zostanie przy widoku ze ścianą, jak dziś i jak w The Binding of Isaac. Pewne: tła mają być **malowane**, bez sztywnych, widocznych ram. Pięć makiet płaskich układów (siatka, ścieżka, wyspy, pierścień, tory) jest w artefakcie „fale, walka i armia" jako materiał do namysłu. Próba: dwa tła ze ścianą w three.js (loch i biuro/archiwum).
 - **Zamysł pola gry:** rozstawianie pułapek przypomina tower defense, ale sens jest inny – **czyścimy pomieszczenia**; demony nie mają celu, do którego idą, i nie bronimy przejścia. Miejsca na pułapki (sloty) istnieją w zasadach, ale **nie są dosłownie narysowane** jako kratki.
 - **Pułapki:** cała szesnastka przemalowana – bez złota, prąd w błękicie `#559fe8` / `#275290` (tokeny `volt`, `volt-dark`).
 - **Niebieski:** wariant „C elektryczny" – `volt` `#559fe8`, `volt-dark` `#275290` (na razie; może wrócić do zmiany). Cyfry odliczania przerwy w liczniku w `volt` zamiast złota.
@@ -329,7 +329,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 ### Pytania odłożone na później (25.12.2026)
 - **Automat bitewny – wygląd i przemiana:** który układ rur (pięć nakładek `assets/sprites/v3/roj/reel_pipes_{feed,ring,sides,alembic,lever}_*.png`; plansza porównawcza była w scratchpadzie; rada Reżysera: „zasilanie komór" po odchudzeniu), jak ma wyglądać przemiana zwykły → bitewny, co z zielonym kręgiem pod roletą, jak pokazać graczowi tryb po usunięciu tabliczki.
 - **Deszcz monet rzucony w walce:** czeka do przerwy („czeka N kręceń") czy działa od razu na bębnach bitewnych.
-- **Mapy:** ze ścianą czy płaskie; sloty jako „meble" niewidoczne do chwili stawiania.
+- **Mapy:** ~~ze ścianą czy płaskie~~ – od rundy 26.12 (3) płaskie, same tła; otwarte zostaje: sloty jako „meble" niewidoczne do chwili stawiania.
 - **Sztandar-zwój** (w zapasie), **karteczka „+N za zapas czasu"** na starcie hordy (przenieść po walce?), **zwykła tarcza sigili zielona** (zostawić?).
 
 ### Zamysł pola gry – doprecyzowanie (25.12.2026, noc)
@@ -348,7 +348,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Przejścia między salami i piętrami** w strukturze znanej z roguelike'ów z salami, z animacjami; własny wygląd (winda, szyb).
 - **Rury na zwykłym automacie:** dotychczasowe układy odrzucone („rura nie pasuje do panelu"); mechanizm ma być po drugiej (lewej) stronie i narysowany w stylu panelu.
 - Wszystko, co uruchamiam, ma iść jako workflow z wieloma agentami.
-- **Usunąć zakładkę Akta** (wybór piętra, 3 poziomy) – nie ma sensu w nowej grze.
+- **Usunąć zakładkę Akta** (wybór piętra, 3 poziomy) – nie ma sensu w nowej grze. Uwaga: to nie znaczy, że wyboru poziomu przed grą nie ma – od rundy 26.12 (3) **poziom trudności zlecenia** wybiera się na ekranie wyboru bohatera (sekcja na końcu pliku).
 - **Usunąć stare ilustracje i koncepty**, które nie są i nie będą używane.
 - **Samouczek** całej gry po kolei: przy pierwszej nowej grze pytanie, czy go uruchomić; start – rozmyte biuro, odbieramy połączenie wideo od pani z HR, która wszystko tłumaczy.
 - **Ścieżka piętra u góry ekranu:** sale bitewne, mini-bossy, bossy, sklep; grafiki mniej pikselowe, w stylu zakładek. **Bez rozgałęzień – idziemy prosto do przodu.**
@@ -478,3 +478,107 @@ Pełny raport: `docs/balans/2026-12-26_trasy_i_oferty.md`.
 - **`docs/perki/postacie.md`** nadal opisuje klasy starymi pojęciami (Wyrok/Pokuta, Maszyny, Koperty).
 - Klucze `CHAR_PENITENT_BOON_*` i `CHAR_PENITENT_BANE_*` wyglądają na nieużywane.
 - Zapis w schemacie 11 jest dla starszych wersji gry (inne worktree z tym samym `user://`) tylko do odczytu.
+
+## Runda 26.12 (3): nowe pomysły
+
+Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne**. Wszystkie liczby ROBOCZE i **niezmierzone symulacją**. Wszystkie nowe grafiki mają w `data/assets.json` status `placeholder` (malowane kodem w Pythonie, bez ComfyUI). Zrzuty z kontroli były tylko w katalogu roboczym sesji – nie ma ich w repo.
+
+### 1. Wybór poziomu trudności na ekranie wyboru bohatera
+- **Co robi:** na ekranie bohatera, między kamieniami klas a strzałką, leży świstek „POZIOM TRUDNOŚCI / <nazwa>”. Strzałka „dalej” (albo Enter, albo klik w świstek) otwiera okno z trzema drukami; klik w druk podbija go stemplem i zapamiętuje wybór. Dopiero strzałka w oknie zaczyna zlecenie. Wstecz: strzałka, Esc albo klik w tło. Wszystkie poziomy są dostępne od początku.
+- **Robocze liczby** – `data/balance.json` → `difficulty.levels` (pierwszy wpis = domyślny; używają go boty i samouczek):
+
+| `id` | Nazwa PL / EN | Życie stworów i bossów (`creature_hp_mult`) | Czas piętra (`floor_time_mult`) | Udziały za wynik (`shares_mult`) |
+| --- | --- | --- | --- | --- |
+| `full_time` | Etat / Full Time | 100% | 100% | 100% |
+| `overtime` | Nadgodziny / Overtime | 125% | 90% | 150% |
+| `special_order` | Zlecenie specjalne / Special Order | 150% | 80% | 200% |
+
+- **Gdzie zmienić:** liczby – tabela wyżej; nazwy i opisy – `DIFFICULTY_<ID>_NAME`, `DIFFICULTY_<ID>_DESC` w `locale/strings.csv`; napisy okna – `UI_LEVEL_*` tamże; wiersz w raporcie – `SCARS_DIFFICULTY_FMT`. Nowy poziom = nowy wpis w `difficulty.levels` + dwa teksty (okno ma dziś grafiki trzech druków: `assets/ui/form/form_level_1..3.png`, generator `art/v3/gen_level_forms.py`).
+- **Zasady:** zegar bossa głównego i siła zaklęć się nie zmieniają. Wybór pamięta `Meta.last_difficulty`; w trakcie zlecenia poziomu nie da się zmienić. Akcja dla UI i botów: `set_difficulty {difficulty}`; boty: `--difficulty=<id>` w runnerze headless.
+- **Kod:** `scripts/systems/difficulty_system.gd`, `scripts/ui/level_tag.gd`, `level_modal.gd`, `level_sheet.gd`, `scripts/ui/character_select_screen.gd`.
+- **Tymczasowe:** nazwy poziomów, wszystkie trzy mnożniki, wygląd druków i świstka, wspólny stempel firmy na każdym poziomie, tytuł okna „Trudność”.
+- **Otwarte:**
+  1. Mnożnik Udziałów działa także po **przegranym** zleceniu (w jednej próbie przegrana na poziomie 3 dała więcej Udziałów niż wygrana na poziomie 1). Rekomendacja: mnożyć tylko ukończone zlecenia albo obniżyć ×2.
+  2. Balans poziomów niezmierzony (Analityk: `--difficulty`).
+  3. Znak ukończenia klasy nie rozróżnia poziomu trudności.
+  4. Dymek świstka ma bardzo drobny tekst; układ poza 16:9 nieoglądany.
+
+### 2. Stwory zależne od piętra
+- **Co robi:** każde piętro ma własną pulę stworów z wagami; z niej losowane są zwykłe fale i sale „elite”. Wyjątek: perki `wave_lead_*` mogą dołożyć stwora spoza puli.
+- **Robocze liczby** – `data/floors.json` → `creatures` (piętra po kolei), `bottom_creatures` (ostatnie piętro życia = Otchłań), `bomb_from_floor` (od którego piętra wolno wpisać Tykacza; dziś 2):
+
+| Piętro | Skład (wagi) |
+| --- | --- |
+| Piwnica Zakładowa | Lekki 45, Średni 40, Ciężki 15 |
+| Archiwum Spraw | Skruszony 35, Średni 30, Ciężki 27, Tykacz 8 |
+| Kotłownia | Ciężki 50, Lekki 25, Zatwardziały 19, Tykacz 6 |
+| Krypta Założycieli | Skruszony 45, Zatwardziały 35, Średni 12, Tykacz 8 |
+| Kaplica Zakładowa | Lekki 45, Zatwardziały 27, Skruszony 20, Tykacz 8 |
+| Otchłań | Lekki 40, Zatwardziały 25, Ciężki 25, Tykacz 10 |
+
+- **Kod:** `scripts/systems/creature_pool.gd` (walidacja: nieznany rodzaj, waga 0, bomba za wcześnie, pula bez zwykłych stworów).
+- **Tymczasowe:** wszystkie wagi i sam dobór rodzajów do pięter.
+- **Otwarte:**
+  1. Przy `phase.depths` = 3 (`data/balance.json`) gracz widzi tylko Piwnicę, Archiwum i Otchłań; Kotłownia, Krypta i Kaplica czekają na więcej pięter.
+  2. Z wag wychodzi, że Piwnica jest trochę łatwiejsza niż dotąd, a Otchłań trochę trudniejsza – do pomiaru.
+  3. Perk `open_door` (więcej Skruszonych) działa tylko tam, gdzie Skruszeni są w puli – przy 3 piętrach tylko w Archiwum.
+
+### 3. Tykacz – demon z bombą zegarową na plecach
+- **Co robi:** stwór `timebomb` (PL „Tykacz”, EN „Ticker”). **Zabity zabiera czas** z zegara piętra (także z zegara bossa głównego). Nad głową ma plakietkę „−10 s”. Klik w stwora = **przepuść** (drugi klik cofa): pułapki i zaklęcia go omijają, a on po czasie sam odchodzi, nie zabiera czasu i nie liczy się jako zabity; do tej chwili zajmuje miejsce i bije pułapkę. Boss nigdy nie niesie bomby.
+- **Robocze liczby** – `data/victims/timebomb.tres`: `kill_time_s` = 10 (ile sekund zabiera), `leave_s` = 15 (po ilu sekundach odchodzi), `hp` = 90, `blood` = 10, `souls` = 10. Jak często się pojawia: wagi w `data/floors.json` (punkt 2).
+- **Kod i grafika:** `scripts/systems/time_bomb.gd`, akcja `spare_enemy {victim}`, zdarzenia `time_bomb_exploded`, `enemy_left`, `enemy_spared`; plakietka `scripts/ui/time_bomb_tag.gd`, wybuch `scripts/ui/time_bomb_blast.gd`; grafika `assets/sprites/v3/cellar/victim_timebomb.png`, pętle `assets/anim/victim/victim_timebomb_idle.png` i `victim_timebomb_death.png` (id `victim_timebomb`, `_idle`, `_death`), generator `art/v3/gen_creature_timebomb.py`. Nazwa: `WEIGHT_TIMEBOMB` w `locale/strings.csv`.
+- **Tymczasowe:** cała grafika (tarcza budzika jest czysta i jasna, bardziej kreskówkowa niż reszta stworów), plakietka i napisy nad stworem, liczby.
+- **Otwarte:**
+  1. **Zasada „odchodzi po czasie” jest nowa** – dotąd stwory stały do śmierci, a falę kończyła pusta sala. Dodana tylko dla Tykacza, żeby wybór „zabić czy przepuścić” w ogóle istniał. Do potwierdzenia przez autora.
+  2. Czy przepuszczanie nie opłaca się zawsze (15 s czekania kontra −10 s) – do pomiaru.
+  3. Brak dźwięku tykania i wybuchu; odejście nie ma animacji (stwór znika); następny stwór staje na miejscu, zanim opadnie dym wybuchu.
+  4. Napisy plakietki: `UI_BOMB_LOSS` („−{n} s”) i `UI_BOMB_SPARED` („Przepuszczasz: {n} s”) w `locale/strings.csv`; w sali z kilkoma Tykaczami plakietki i odliczanie są drobne.
+
+### 4. Płaskie plansze sal (same tła, bez gniazd)
+- **Co robi:** każde piętro ma własne malowane tło sali widziane z góry, z niskim pasem ściany u góry i detalami tylko przy brzegach. **Żadnych narysowanych gniazd** – pułapki stoją wprost na posadzce, w tych samych miejscach co dotąd. Sala bierze tło po nazwie piętra; ostatnie piętro życia to zawsze Otchłań.
+- **Plansze:** Piwnica (kamienne płyty, zielone światło zsypu), Archiwum (klepka, regały, akta), Kotłownia (blachy, piece, rury), Krypta (zimny błękit, sarkofagi), Kaplica (fiolet, witraże, ołtarz), Otchłań (wyspa nad przepaścią, żar).
+- **Gdzie zmienić:** pliki `assets/sprites/v3/cellar/room_{cellar,archive,boiler,crypt,chapel,abyss}.png` (1548×1080); wpisy `room_floor_*` i `room_wall_*` w `data/assets.json`; przypisanie nazwa piętra → plansza: słownik `ROOMS` w `scripts/ui/transitions/_hub.gd`; generator `art/v3/gen_room_boards.py`.
+- **Tymczasowe:** wszystkie sześć plansz (do przemalowania w ComfyUI); „płaskie” odczytane jako widok z góry jak w makietach płaskich map.
+- **Otwarte:**
+  1. Trzy z sześciu plansz (Kotłownia, Krypta, Kaplica) nie pojawiają się w grze przy 3 piętrach.
+  2. Stwory są ciemne i słabo odcinają się od posadzki, najgorzej w Kaplicy i Archiwum.
+  3. Czy autor chce dyskretne znaczniki wolnych miejsc na pułapki (dziś nie ma żadnych).
+  4. Pasek trasy u góry zasłania pas ściany (regały, witraże).
+
+### 5. Ręka HR w samouczku – sam rękaw i czarna dłoń
+- **Co robi:** wskazująca ręka prowadzącej to teraz sam ciemnofioletowy rękaw szaty z postrzępionym brzegiem i cienką czerwoną lamówką oraz **czarna dłoń malowana luźnym pędzlem**, bez paznokci i detali. Identyfikator na łańcuszku zniknął. Rozmiary, 8 klatek stuknięcia i punkt czubka palca bez zmian.
+- **Gdzie zmienić:** `assets/sprites/v3/roj/tut_point_a_hand.png`, `tut_point_a_hand_bare.png`, `tut_point_a_tap.png`, `tut_point_a_tap_bare.png`; generator `art/v3/three/runda27_reka_hr/reka.py`; rysowanie w `scripts/ui/tutorial/hr_hand.gd`.
+- **Tymczasowe:** cała grafika; jaśniejszy brzeg dłoni (dodany, żeby nie ginęła na ciemnym panelu – wygląda trochę jak poświata).
+- **Otwarte:**
+  1. `tut_point_a_badge` (plik i wpis w manifeście) nie jest już używany – usunąć?
+  2. Prowadząca na portretach `tut_hr_*` ma jasne dłonie, a wskazuje czarną.
+
+### 6. Rzut monetą zamiast bębna („wszystko albo nic”)
+- **Co robi:** oba poboczne zakłady rozstrzyga jeden rzut monetą 50/50 – premia Udziałów na raporcie końcowym i „Umorzenie kary” w Dziale Umów (przy dodawaniu czasu). Awers: **rogaty demon z „×2”** (wygrana). Rewers: **kontroler w meloniku i okularach** (przegrana; druga strona wymyślona roboczo). Animacja ok. 1,5 s: ekran przygasa, moneta leci nad druk, odbija się, przewraca na właściwą stronę; pod nią tabliczka ze skutkiem, potem spada pieczątka. Klik lub Enter pokazuje wynik od razu.
+
+| Miejsce | Demon (wygrana) | Kontroler (przegrana) |
+| --- | --- | --- |
+| Premia na raporcie | Udziały ×2 | 0 |
+| Dział Umów | kara umorzona | kara ×2; bez pokrycia – koniec zlecenia |
+
+- **Robocze liczby** – `data/balance.json`: `share_gamble.win_chance` (0,5), `share_gamble.win_mult` (2), `share_gamble.offer_chance_finished` / `offer_chance_lost` (jak często oferta się pojawia); `credit.waiver.win_chance` (0,5), `credit.waiver.loss_mult` (2).
+- **Kod i grafika:** `scripts/systems/coin_toss.gd` (zdarzenie `coin_tossed {place, side, won, chance}`), `scripts/ui/coin_toss_view.gd`; taśma `assets/ui/coin_toss/coin_toss.png` (id `coin_toss`), generator `art/v3/three/runda27_moneta/moneta.py`. Teksty stron: `UI_COIN_SIDE_DEMON`, `UI_COIN_SIDE_CONTROLLER`, `UI_COIN_CHANCE_FMT` (dziś nieużywane na ekranie).
+- **Usunięte:** stary bęben zakładu `scripts/ui/gamble_draw.gd` i znaki `assets/ui/gamble_signs/`. Wspólny bęben Alembiku i bonusu (`scripts/ui/stone_drum.gd`) zostaje.
+- **Tymczasowe:** grafika monety, dobór dźwięków (istniejące, nieodsłuchane), nazwa „kontroler” dla drugiej strony.
+- **Otwarte:**
+  1. **Szansa na ekranie:** 24.12 autor kazał ukryć szansę przy „wszystko albo nic”, a zasada projektu każe pokazywać szanse liczbami. Dziś szansy nie widać. Rekomendacja: dopisać „50%” przy monecie.
+  2. **„×2” w Dziale Umów myli:** wygrywa tam strona z „×2”, a podwaja się kara po przegranej. Do tego pieczątka przegranej w Dziale Umów to rogata czaszka z „×2” – ten sam motyw co strona wygrywająca. Rekomendacja: „×2” tylko na raporcie, w Dziale Umów demon bez napisu i nowa pieczątka przegranej (melonik).
+  3. **Nazwa „kontroler”** – w grze jest już wizyta kontrolera; do potwierdzenia.
+  4. Martwe pliki do decyzji: `scripts/ui/credit_gamble_dater.gd`, `credit_gamble_clause.gd`, wyłączony wygląd `annex` (`summary_gamble_annex.gd`, `summary_gamble_chart.gd`).
+
+### 7. Zaklęcie „Czyszczenie ogólne” – zielony dym na maszynie bojowej
+- **Co robi:** siódme zaklęcie automatu bitewnego (symbol `cleanup`: rozpylacz z kłębem zielonego dymu). Po naładowaniu komory salę zalewa zielony dym: rani **wszystkie** stwory (także te, które wejdą w trakcie) i je spowalnia. Boss zostaje z 1 punktem życia, jak przy Piorunie. Silniejsze rzucenie (×n) wydłuża dym n razy. Dym stoi w pauzie i kończy się z walką. Tylko ogólny pomysł „łapaczy duchów” – wygląd i sprzęt własne.
+- **Robocze liczby** – `data/balance.json` → `battle_reels.spells.cleanup`: `charge_need` = 8 (symboli do rzucenia), `effect.value` = 25 (obrażeń na sekundę, razy mnożnik piętra), `effect.every_s` = 0,5 (porcja co pół sekundy), `effect.duration_s` = 4, `effect.slow` = 0,4 (chód i ciosy wolniejsze o 40%; nie sumuje się z Zegarem Pokuty). Waga symbolu na bębnach: 1, jak pozostałe.
+- **Wygląd dymu** – `data/spell_fx/cleanup.json` → `params`: `spread_s` (rozlewanie), `fade_s` (rzednięcie), `alpha` (gęstość), `tint` (zielony odcień stworów), `veil_alpha` i `top_dy` (mgła przy stopach). Kod: `scripts/systems/hall_smoke.gd`, `scripts/ui/j4/spell_fx/cleanup.gd`, `_hall_smoke.gd`, `shaders/hall_smoke.gdshader`. Symbol: `assets/ui/reels/sym_cleanup.png` (id `reel_sym_cleanup`), generator `art/v3/gen_cleanup_fx.py`. Nazwa: `UI_SPELL_CLEANUP_NAME`.
+- **Zmiana przy okazji:** ołtarz zaklęć ma **7 wnęk** zamiast 6 (`assets/ui/side_panel/battle/altar_7.png`, `niche_7.png`; oryginały zostały pod id z końcówką `_6`). Samouczek mówi o siedmiu komorach.
+- **Tymczasowe:** symbol, dym (kanciaste, pikselowe kłęby na malowanej posadzce – odstaje stylem), liczby.
+- **Otwarte:**
+  1. Brak dźwięku (skrypt woła `skill_cleanup_cast`, wpisu w `data/audio.json` nie ma).
+  2. Siódmy symbol sprawia, że każde z pozostałych zaklęć ładuje się o ok. 14% wolniej – obniżyć progi `charge_need` albo wagę `cleanup`?
+  3. Logika liczy 4 s od pociągnięcia, więc gęsty dym widać krócej; pełne 4 s na ekranie = `duration_s` ok. 5,5 (to też wzmacnia zaklęcie).
+  4. Stwory w dymie słabo widać; wydajność shadera na prawdziwej karcie graficznej niesprawdzona; dym ×3 (12 s) i dym po wczytaniu zapisu nieoglądane.

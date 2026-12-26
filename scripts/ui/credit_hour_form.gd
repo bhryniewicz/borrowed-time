@@ -5,7 +5,7 @@
 # mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje zawsze
 # najwyżej jeden odcisk: teczka działu (zapłacono) albo wynik losowania (`stamp_verdict`).
 # Przebieg: zaznaczona kara → strzałka „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
-# sygnał `stamped`; klik w grę → sygnał `gambled`, losowanie prowadzi ekran (GambleDraw). „Ogranicz ruch”:
+# sygnał `stamped`; klik w grę → sygnał `gambled`, rzut monetą prowadzi ekran (CoinTossView). „Ogranicz ruch”:
 # druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
 class_name CreditHourForm
 extends Control
@@ -247,12 +247,16 @@ func gamble_here() -> void:
 ## Po losowaniu spada jeden odcisk wyniku, a w chwili uderzenia zmienia się wiersz kary: UMORZONO, kara ×2 albo
 ## (`ends_run`) KONIEC ZLECENIA.
 func stamp_verdict(won: bool, ends_run := false) -> void:
-	if ends_run:
-		_verdict = tr("UI_CREDIT_WAIVER_END")
-	else:
-		_verdict = tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
+	_verdict = verdict_text(won, ends_run)
 	_seal.use(VERDICT_END if ends_run else (VERDICT_WON if won else VERDICT_LOST))
 	_drop()
+
+
+## Skutek zakładu słownie – pod monetą i w wierszu kary.
+func verdict_text(won: bool, ends_run := false) -> String:
+	if ends_run:
+		return tr("UI_CREDIT_WAIVER_END")
+	return tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
 
 
 func _drop() -> void:

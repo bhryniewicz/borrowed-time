@@ -6,6 +6,16 @@
   "_names": "ROBOCZE nazwy pięter (klucze locale/strings.csv): name_keys[i] = piętro i + 1; ostatnie piętro życia (depth >= phase.depths) ma zawsze bottom_name_key; piętro głębiej niż lista (a nie ostatnie) powtarza ostatnią nazwę z listy. Kod: FloorMoves.name_key().",
   "name_keys": ["UI_FLOOR_NAME_1", "UI_FLOOR_NAME_2", "UI_FLOOR_NAME_3", "UI_FLOOR_NAME_4", "UI_FLOOR_NAME_5"],
   "bottom_name_key": "UI_FLOOR_NAME_BOTTOM",
+  "_creatures": "ROBOCZE pule stworów (scripts/systems/creature_pool.gd): creatures[i] = piętro i + 1 w kolejności name_keys, bottom_creatures = ostatnie piętro życia. weights: rodzaj z data/victims → waga względna (spoza puli nie wychodzi; wyjątek: perki wave_lead_*), elite: rodzaj w salach szablonu elite. timebomb (Tykacz) dopiero od piętra bomb_from_floor.",
+  "bomb_from_floor": 2,
+  "creatures": [
+    {"weights": {"light": 45, "medium": 40, "heavy": 15}, "elite": "heavy"},
+    {"weights": {"contrite": 35, "medium": 30, "heavy": 27, "timebomb": 8}, "elite": "heavy"},
+    {"weights": {"heavy": 50, "light": 25, "hardened": 19, "timebomb": 6}, "elite": "hardened"},
+    {"weights": {"contrite": 45, "hardened": 35, "medium": 12, "timebomb": 8}, "elite": "hardened"},
+    {"weights": {"light": 45, "hardened": 27, "contrite": 20, "timebomb": 8}, "elite": "hardened"}
+  ],
+  "bottom_creatures": {"weights": {"light": 40, "hardened": 25, "heavy": 25, "timebomb": 10}, "elite": "hardened"},
   "plans": [
     [
       {"kind": "wave", "count": 8},

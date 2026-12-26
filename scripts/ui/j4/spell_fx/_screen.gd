@@ -16,12 +16,13 @@ func play(ctx: RefCounted) -> void:
 	ctx.tape("cast_" + hue, ctx.reels.get_center(), {"speed": ctx.param("cast_speed")})
 	var bare: bool = ctx.id in (params["own_cells"] as Array)  # zaklęcie ma własne iskry na polach
 	var travel := "travel_" + str(ctx.id)
+	var flies: bool = not ctx.still and (ctx.cfg["tapes"] as Dictionary).has(travel)  # bez taśmy – sam błysk pól i komory
 	var from := _nearest_first(ctx)
 	for i in from.size():
 		var at := from[i]
 		if not bare:
 			ctx.tape("cell_" + hue, at, {"speed": ctx.param("cell_speed")})
-		if not ctx.still:
+		if flies:
 			ctx.fly(travel, at, ctx.chamber, ctx.param("travel_s"), 0.0, {
 				"path": LANE.path(at, ctx.chamber, ctx.reels.get_center()),
 				"delay": _travel_at(ctx, i, from.size()),

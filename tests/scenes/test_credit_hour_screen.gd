@@ -1,5 +1,5 @@
 # Ekran działu kadr (Grafik, 22.12.2026): bez kary nie ma stempla, zablokowany warunek się nie zaznacza, PŁACĘ
-# i WSZYSTKO ALBO NIC na prawdziwej logice (wygrana, przegrana, bez pokrycia), taśma bębna wg szansy, jeden odcisk
+# i WSZYSTKO ALBO NIC na prawdziwej logice (wygrana, przegrana, bez pokrycia), rzut monetą, jeden odcisk
 # na druku, przycisk wyjścia w trakcie wjazdu druku nie przepuszcza oferty; weksel w Piwnicy.
 extends GutTest
 
@@ -134,9 +134,9 @@ func _picked(win := 0.5) -> CreditHourScreen:
 	return s
 
 
-## Czeka, aż bęben pokaże wynik i zniknie.
+## Czeka, aż moneta pokaże wynik i zniknie.
 func _drawn(s: CreditHourScreen) -> void:
-	await wait_until(func() -> bool: return s.drum == null, 8.0)
+	await wait_until(func() -> bool: return s.coin == null, 8.0)
 	await wait_seconds(0.1)
 
 
@@ -184,7 +184,7 @@ func test_pay_takes_plain_penalty() -> void:
 	await wait_seconds(0.2)
 	assert_eq(_states(), ["taken", "declined"])
 	assert_eq(before - Run.blood, _amount())
-	assert_null(s.drum)
+	assert_null(s.coin)
 
 
 func test_won_waives_penalty() -> void:
@@ -193,8 +193,8 @@ func test_won_waives_penalty() -> void:
 	var sand := Run.sand_ticks
 	var s := _picked(1.0)
 	s.form.gamble_here()
-	assert_eq(_states(), ["open", "won"], "wynik zna logika, zanim bęben ruszy")
-	assert_true(s.drum.front_won(), "bęben stoi na umorzeniu")
+	assert_eq(_states(), ["open", "won"], "wynik zna logika, zanim moneta poleci")
+	assert_true(s.coin.front_won(), "moneta staje na demonie")
 	assert_eq(Run.sand_ticks, sand)
 	await _drawn(s)
 	assert_eq(_states(), ["taken", "won"])
@@ -209,7 +209,7 @@ func test_lost_takes_double_penalty() -> void:
 	var s := _picked(0.0)
 	var loss := int(_credit()["terms"][0]["waiver"]["loss_amount"])
 	s.form.gamble_here()
-	assert_false(s.drum.front_won(), "bęben stoi na podwójnej karze")
+	assert_false(s.coin.front_won(), "moneta staje na kontrolerze")
 	await _drawn(s)
 	assert_eq(_states(), ["taken", "lost"])
 	assert_eq(before - Run.blood, loss)
@@ -252,14 +252,14 @@ func test_no_warning_with_cover() -> void:
 	var s := _picked(1.0)
 	s.form.gamble_here()
 	assert_null(s.warning)
-	assert_not_null(s.drum)
+	assert_not_null(s.coin)
 
 
 func test_lost_without_cover_ends_the_job() -> void:
 	var s := _uncovered(0.0)
 	s.form.gamble_here()
 	s.warning.go.press()
-	assert_not_null(s.drum)
+	assert_not_null(s.coin)
 	assert_eq(_states(), ["open", "lost"])
 	await _drawn(s)
 	await wait_seconds(0.2)
@@ -282,45 +282,41 @@ func test_seal_keeps_one_imprint_on_the_right() -> void:
 	assert_gt(CreditHourForm.SEAL.get_center().x, CreditHourForm.SIZE.x * 0.5, "stempel z prawej")
 
 
-# --- bęben ---
+# --- moneta ---
 
-func test_strip_follows_chance() -> void:
-	for chance: float in [0.25, 0.5, 0.8]:
-		assert_eq(GambleDraw.strip(chance).count(GambleDraw.WIN), roundi(chance * GambleDraw.RING))
-
-
-func test_drum_spins_by_itself_and_stops_on_the_given_result() -> void:
+func test_coin_flies_bounces_and_lands_on_the_given_side() -> void:
 	Settings.set_value(&"reduce_motion", false)
 	for won: bool in [true, false]:
-		var d := GambleDraw.new(0.4, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN)
-		add_child_autofree(d)
-		watch_signals(d)
-		d.run(won)
-		assert_false(d.landed(), "najpierw obrót")
-		await wait_until(func() -> bool: return d.landed(), 9.0)
-		assert_eq(d.front_won(), won)
-		await wait_for_signal(d.finished, 3.0)
-		assert_signal_emitted(d, "finished")
+		var c := CreditHourScreen.CoinTossView.new(Vector2(900, 540))
+		add_child_autofree(c)
+		watch_signals(c)
+		c.run(won, "X")
+		assert_false(c.landed(), "najpierw lot")
+		assert_false(c._caption.visible, "skutek dopiero po upadku")
+		await wait_until(func() -> bool: return c.landed(), 4.0)
+		assert_eq(c.front_won(), won)
+		assert_eq(c.face(), 0 if won else 8, "demon albo kontroler na wierzchu")
+		assert_eq(c._coin.position, Vector2(900, 540))
+		assert_true(c._caption.visible)
+		await wait_for_signal(c.finished, 3.0)
+		assert_signal_emitted(c, "finished")
 
 
-func test_drum_skip_gives_result_at_once() -> void:
-	Settings.set_value(&"reduce_motion", false)
-	var d := GambleDraw.new(0.5, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN)
-	add_child_autofree(d)
-	d.run(false)
-	assert_true(d.skip())
-	assert_true(d.landed())
-	assert_false(d.front_won())
+func test_coin_flight_is_short() -> void:
+	var v := CreditHourScreen.CoinTossView
+	assert_almost_eq(v.FLY_S + v.HOP_S + v.ROCK_S, 1.5, 0.01)
 
 
-func test_drum_stands_in_the_very_middle_on_whole_pixels() -> void:
-	var s := _screen()
-	var d := GambleDraw.new(0.5, CreditHourScreen.WON_SIGN, CreditHourScreen.LOST_SIGN)
-	s.add_child(d)
-	d.run(true)
-	var px := d._drum.scale.x * StoneDrum.CELL
-	assert_almost_eq(px, roundf(px), 0.001, "kratka bębna = całe piksele")
-	assert_eq(d._drum.position, (d.size * 0.5).round(), "dokładnie środek ekranu")
+func test_coin_skip_and_reduced_motion_give_result_at_once() -> void:
+	for reduced: bool in [false, true]:
+		Settings.set_value(&"reduce_motion", reduced)
+		var c := CreditHourScreen.CoinTossView.new(Vector2(900, 540))
+		add_child_autofree(c)
+		c.run(false)
+		assert_eq(c.landed(), reduced)
+		assert_true(c.skip())
+		assert_true(c.landed())
+		assert_eq(c.face(), 8)
 
 
 # --- układ (autor 24.12.2026) ---

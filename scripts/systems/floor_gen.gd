@@ -9,6 +9,7 @@
 extends RefCounted
 
 const Route := preload("res://scripts/systems/floor_route.gd")
+const Pool := preload("res://scripts/systems/creature_pool.gd")
 const STREAM: StringName = &"route"
 const STANDARD := "standard"
 ## Hordy na pietrze: mini-boss w srodku i final.
@@ -77,11 +78,11 @@ static func _rooms(small: Array, n: int, depth: int) -> Array:
 	for k in n:
 		var id := STANDARD if depth == 1 and k == 0 else _pick_template(before)
 		before = id
-		out.append(_room(picked[k], id, float(picked[k]["count"]) * fit))
+		out.append(_room(picked[k], id, float(picked[k]["count"]) * fit, depth))
 	return out
 
 
-static func _room(base: Dictionary, id: String, count: float) -> Dictionary:
+static func _room(base: Dictionary, id: String, count: float, depth: int) -> Dictionary:
 	var t: Dictionary = templates()[id]
 	var e := base.duplicate(true)
 	e["count"] = maxi(int(_num("min_count")), roundi(count * float(t["count_mult"])))
@@ -92,7 +93,7 @@ static func _room(base: Dictionary, id: String, count: float) -> Dictionary:
 			e[field] = t[field]
 	if t.has("elite_share"):
 		e["elite"] = roundi(int(e["count"]) * float(t["elite_share"]))
-		e["elite_weight"] = str(t["elite_weight"])
+		e["elite_weight"] = Pool.elite(depth, str(t["elite_weight"]))
 	return e
 
 

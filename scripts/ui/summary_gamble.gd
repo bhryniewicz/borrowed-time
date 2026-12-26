@@ -1,5 +1,5 @@
 # SummaryGamble – wspólny kontrakt oferty „wszystko albo nic” za premię na raporcie (LifeSummaryScreen). Dwa wyglądy
-# (LifeSummaryScreen.GAMBLE_LOOK): SummaryGambleDrum – przyciski na raporcie i bęben, SummaryGambleAnnex – osobny
+# (LifeSummaryScreen.GAMBLE_LOOK): SummaryGambleDrum – przyciski na raporcie i rzut monetą, SummaryGambleAnnex – osobny
 # dokument z notowaniem. Oferta: {stake, win, chance [0…1]}. Wynik daje `decide(stake: bool) -> {accepted, won}` (ekran:
 # GameAPI gamble_shares) w chwili wyboru – tu nic się nie losuje.
 class_name SummaryGamble

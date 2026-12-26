@@ -39,6 +39,8 @@ const Route := preload("res://scripts/systems/floor_route.gd")
 const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
+const Pool := preload("res://scripts/systems/creature_pool.gd")
+const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const STREAM: StringName = &"phase"
 const PREP_START: StringName = &"prep_start"
 const WAVE: StringName = &"wave"
@@ -353,6 +355,7 @@ func actions() -> Array[Dictionary]:
 	if phase == SHOP:
 		out.append(_action(ACTION_LEAVE_SHOP, true, &""))
 	out.append_array(health.actions())
+	out.append_array(TimeBomb.actions())
 	return out
 
 
@@ -421,6 +424,8 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			_enter_floor(depth + 1)
 		MachineHealth.ACTION_REPAIR:
 			return health.repair_slot(int(params["slot"]))
+		TimeBomb.ACTION_SPARE:
+			return TimeBomb.toggle(int(params["victim"]))
 		ACTION_DEBUG_SKIP:
 			moves.finish(true)
 			_skip()
@@ -465,7 +470,7 @@ func mark_target(mult: float, ticks: int, source: StringName) -> bool:
 		return Run.effects.add_mod(&"boss_damage_mult", &"mult", mult, source, ticks)
 	var best: VictimSystem.VictimInst = null
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
-		if best == null or v.hp > best.hp:
+		if not v.spared and (best == null or v.hp > best.hp):
 			best = v
 	if best == null or mult <= 0.0:
 		return false
@@ -741,13 +746,13 @@ func _boss_at(e: Dictionary, idx: int) -> StringName:
 
 
 func _spawn_boss(kind: StringName, attack: float) -> void:
-	var v := Run.victims.roll_victim()
+	var v := Run.victims.roll_victim(VictimSystem.SOURCE_CHUTE, false)
 	v.boss = kind
 	v.attack = attack
 	boss_out = v
 	boss_id = v.id
 	boss_kind = kind
-	TrapSystem.set_hp(v, _num("boss.%s_hp" % kind))
+	TrapSystem.set_hp(v, _num("boss.%s_hp" % kind) * TrapSystem.hp_mult())
 	boss_hp_max = v.hp_max
 	boss_hp = boss_hp_max
 	EventBus.emit(&"boss_spawned", {"victim": v.id, "kind": String(kind), "depth": depth, "hp": boss_hp,
@@ -820,6 +825,7 @@ static func validate() -> Array[String]:
 	out.append_array(Route.validate())
 	out.append_array(FloorGen.validate())
 	out.append_array(TrapSystem.validate())
+	out.append_array(Pool.validate())
 	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
 	for key: String in [KIND_WAVE, KIND_HORDE, String(BOSS_MINI), String(BOSS_MAIN)]:
 		if not pays.get(key, null) is Dictionary:

@@ -40,6 +40,29 @@
     "scrap_start": 0,
     "circle": 1
   },
+  "difficulty": {
+    "_note": "Poziom trudności zlecenia (autor 26.12.2026: wybór na ekranie postaci) · ROBOCZE nazwy i liczby, niezmierzone. Pierwszy wpis = domyślny (boty, samouczek). creature_hp_mult: życie stworów i bossów, floor_time_mult: czas piętra (nie zegar bossa głównego), shares_mult: Udziały za wynik. Teksty: DIFFICULTY_<ID>_NAME i _DESC",
+    "levels": [
+      {
+        "id": "full_time",
+        "creature_hp_mult": 1.0,
+        "floor_time_mult": 1.0,
+        "shares_mult": 1.0
+      },
+      {
+        "id": "overtime",
+        "creature_hp_mult": 1.25,
+        "floor_time_mult": 0.9,
+        "shares_mult": 1.5
+      },
+      {
+        "id": "special_order",
+        "creature_hp_mult": 1.5,
+        "floor_time_mult": 0.8,
+        "shares_mult": 2.0
+      }
+    ]
+  },
   "machines": {
     "_note": "M2 · mechaniki/03 §2.3, §2.8 · M5 (rozbiórka 50%). Autor 19.12.2026: bez przerwy po cyklu (cooldown_s 1 s usunięte – active → idle od razu) i bez pulsu bezczynności (idle_pulse_after_s usunięte). ROBOCZE: place_walk_s 1 (tylko UI – logicznie od razu), start_machine (H2 Skazaniec; M11 z postaci) · M5: series_wait_s 12 – Seria startuje z niepełną grupą po tylu sekundach od pierwszej ofiary (P-035, D83 2026-11-04: 8 → 12, Klatka pełna 43% → 68–75% cykli · ROBOCZE)",
     "place_walk_s": 1.0,
@@ -535,7 +558,7 @@
     }
   },
   "battle_reels": {
-    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i traci próg; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n progów albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). enemies_damage_all: value punktów życia każdemu stworowi na sali (razy phase.creature.depth_hp_mult); boss zostaje z 1 punktem – dobija go pułapka",
+    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i traci próg; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n progów albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). enemies_damage_all: value punktów życia każdemu stworowi na sali (razy phase.creature.depth_hp_mult); boss zostaje z 1 punktem – dobija go pułapka. enemies_smoke_timed (cleanup, Czyszczenie ogólne, autor 26.12.2026): value = obrażenia na sekundę każdemu stworowi na sali, slow = o ile wolniej idą i biją, every_s = co ile schodzi porcja życia",
     "enabled": true,
     "mode": "collect",
     "meters_persist": "floor",
@@ -557,6 +580,7 @@
       {"id": "blood_rain", "weight": 1, "spell": "blood_rain"},
       {"id": "overtime", "weight": 1, "spell": "overtime"},
       {"id": "repair", "weight": 1, "spell": "repair"},
+      {"id": "cleanup", "weight": 1, "spell": "cleanup"},
       {"id": "blast", "weight": 0, "spell": "blast"}
     ],
     "spells": {
@@ -568,7 +592,8 @@
         "effect_convert": {"type": "reel_convert", "symbol": "blood", "spins": 3, "cells": 3, "keep": ["survivor"]}},
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
       "blast": {"charge_need": 8, "effect": {"type": "enemies_damage_all", "value": 160}},
-      "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}}
+      "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}},
+      "cleanup": {"charge_need": 8, "effect": {"type": "enemies_smoke_timed", "value": 25, "slow": 0.4, "every_s": 0.5, "duration_s": 4}}
     }
   },
   "tutorial": {

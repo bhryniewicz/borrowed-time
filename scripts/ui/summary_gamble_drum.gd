@@ -1,9 +1,9 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
 # pasie raportu, obok RAZEM, dwa równe pola: BIORĘ (premia bez zmian) i WSZYSTKO ALBO NIC – same napisy, bez szans
 # i kwot (decyzja autora, jak w Alembiku). Na czas wyboru druk nie ma pola pieczątki (`SummarySheet.show_field`);
-# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC gasi ekran i kręci samym bębnem (GambleDraw: ×2 albo
-# wykuty X), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia przepadła) albo –
-# po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – bez obrotu i spadania.
+# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC rzuca na raport monetą firmy (CoinTossView:
+# demon ×2 albo kontroler), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia
+# przepadła) albo – po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – moneta od razu leży, pieczątka bez spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble
 
@@ -16,9 +16,9 @@ const STAMP_PAD := 10.0
 const TILT := -4.0
 const IN_S := 0.2
 const REST_S := 0.15  # od powrotu raportu do pieczątki
-const WIN_SIGN := &"gamble_sign_times2"
+const CoinTossView := preload("res://scripts/ui/coin_toss_view.gd")
 
-var drum: GambleDraw  # bęben – tylko na czas losowania
+var coin: CoinTossView  # moneta – tylko na czas rzutu
 var _host: Control
 var _sheet: SummarySheet
 var _plain := &""
@@ -26,7 +26,7 @@ var _take: PaperChoice
 var _stake: PaperChoice
 
 
-## `host` – cały ekran (na nim staje bęben), `plain` – pieczątka raportu bez losowania.
+## `host` – cały ekran (nad nim leci moneta), `plain` – pieczątka raportu bez losowania.
 func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummarySheet, plain: StringName) -> void:
 	_offer = offer
 	_decide = decide
@@ -75,14 +75,14 @@ func choose(stake: bool) -> void:
 	if not accepted:
 		_drop(_plain, closed.emit)
 		return
-	drum = GambleDraw.new(float(_offer["chance"]), WIN_SIGN)
-	drum.finished.connect(_verdict)
-	_host.add_child(drum)
-	drum.run(_won)
+	coin = CoinTossView.new(land_at())
+	coin.finished.connect(_verdict)
+	_host.add_child(coin)
+	coin.run(_won, "+%d" % int(_offer["win"]) if _won else "0")
 
 
 func skip() -> bool:
-	return drum != null and drum.skip()
+	return coin != null and coin.skip()
 
 
 func focus_first() -> void:
@@ -90,13 +90,19 @@ func focus_first() -> void:
 		_take.grab_focus()
 
 
+## Środek druku na ekranie – tu spada moneta.
+func land_at() -> Vector2:
+	var to_host := _host.get_global_transform().affine_inverse() * _sheet.get_global_transform()
+	return to_host * (SummarySheet.SIZE * 0.5)
+
+
 func verdict_mid() -> Vector2:
 	return SummarySheet.FIELD.get_center()
 
 
 func _verdict() -> void:
-	drum.queue_free()
-	drum = null
+	coin.queue_free()
+	coin = null
 	_drop(VERDICT_WON if _won else VERDICT_LOST, func() -> void:
 		settled.emit(int(_offer["win"]) if _won else 0, _won))
 

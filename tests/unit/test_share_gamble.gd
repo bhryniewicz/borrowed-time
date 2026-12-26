@@ -65,7 +65,8 @@ func test_offer_holds_shares() -> void:
 	var rec := EventRecorder.new(["share_gamble_offered", "scars_changed", "life_settled"])
 	var s := _settle(1.0)
 	rec.stop()
-	assert_eq(s["gamble"], {"state": "open", "stake": FOUND, "win": FOUND * 2, "chance": 0.0, "gained": 0})
+	assert_eq(s["gamble"], {"state": "open", "stake": FOUND, "win": FOUND * 2, "chance": 0.0, "gained": 0,
+		"side": ""})
 	assert_eq([Meta.scars, Meta.shares_pending], [0, FOUND], "premia jeszcze poza kursem")
 	assert_eq(rec.events.map(func(e: Dictionary) -> StringName: return e["e"]), [&"share_gamble_offered", &"life_settled"])
 	assert_eq(_listed().size(), 2)
@@ -75,12 +76,13 @@ func test_offer_holds_shares() -> void:
 
 func test_decline() -> void:
 	_settle(1.0, 1.0)
-	var rec := EventRecorder.new(["share_gamble_resolved"])
+	var rec := EventRecorder.new(["share_gamble_resolved", "coin_tossed"])
 	assert_true(bool(_gamble(false)["ok"]))
 	rec.stop()
 	assert_eq(Meta.scars, FOUND)
-	assert_eq(rec.of("share_gamble_resolved"), [{"accepted": false, "state": "declined", "stake": FOUND,
+	assert_eq(rec.of("share_gamble_resolved"), [{"accepted": false, "state": "declined", "side": "", "stake": FOUND,
 		"gained": FOUND, "source": "decision"}] as Array[Dictionary])
+	assert_eq(rec.of("coin_tossed").size(), 0, "odmowa = bez rzutu")
 	assert_false(bool(_gamble(true)["ok"]), "druga decyzja odrzucona")
 	assert_eq(Meta.scars, FOUND)
 
@@ -105,6 +107,22 @@ func test_loss_gives_nothing() -> void:
 	assert_eq([r["state"], r["gained"], Meta.scars, Meta.shares_pending], ["lost", 0, 0, 0])
 	GameAPI.decide({"id": "open_share_track"})
 	assert_eq(Meta.scars, 0, "przegrana premia nie wraca")
+
+
+func test_coin_side_matches_result() -> void:
+	for win: float in [1.0, 0.0]:
+		Meta.reset()
+		_settle(1.0, win)
+		var rec := EventRecorder.new(["coin_tossed", "share_gamble_resolved"])
+		var r: Dictionary = _gamble(true)["result"]
+		rec.stop()
+		var side := "demon" if win > 0.0 else "controller"
+		assert_eq([r["side"], GameAPI.snapshot()["summary"]["gamble"]["side"]], [side, side])
+		assert_eq(rec.events.map(func(e: Dictionary) -> StringName: return e["e"]),
+			[&"coin_tossed", &"share_gamble_resolved"])
+		assert_eq(rec.of("coin_tossed"),
+			[{"place": "bonus", "side": side, "won": win > 0.0, "chance": win}] as Array[Dictionary])
+		assert_eq(rec.of("share_gamble_resolved")[0]["side"], side)
 
 
 func test_leaving_report_is_decline_once() -> void:

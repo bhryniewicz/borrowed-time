@@ -2,8 +2,8 @@
 # urzędnika (`credit_hour_bg`, TYMCZASOWA) jest od razu cała (krótkie przenikanie, bez malowania pędzlem), a druk
 # wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Jeden dokument (autor 24.12.2026):
 #   PŁACĘ (strzałka w stopce) – pieczątka działu i `credit_take`;
-#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), ekran gaśnie i na środku kręci się sam bęben
-#                          (GambleDraw), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
+#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), na druk leci i odbija się moneta firmy
+#                          (CoinTossView), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
 #                          pobiera logika. Gdy gracza nie stać na przegraną (`lose_ends_run`), najpierw pyta
 #                          CreditHourWarning, a przegrana kończy zlecenie (osobny odcisk, potem raport).
 # W lewym dolnym rogu wspólny przycisk „wróć” (`credit_close`) – oferta przepada na dobre.
@@ -24,11 +24,10 @@ const FADE_S := 0.15  # całe wejście: tło z Piwnicy, potem zjeżdża druk
 const REST_S := 0.7  # odcisk na druku przed powrotem do Piwnicy
 const GAMBLE_REST_S := 1.3  # po losowaniu jest więcej do przeczytania
 const OUT_S := 0.35
-const WON_SIGN := &"gamble_sign_waived"
-const LOST_SIGN := &"gamble_sign_double"
+const CoinTossView := preload("res://scripts/ui/coin_toss_view.gd")
 
 var form: CreditHourForm
-var drum: GambleDraw  # bęben – tylko na czas losowania
+var coin: CoinTossView  # moneta – tylko na czas rzutu
 var warning: CreditHourWarning  # pytanie przed zakładem, którego przegrana kończy zlecenie
 var _gambled := false
 var _ends_run := false  # przegrana bez pokrycia: `credit_take` kończy życie
@@ -153,7 +152,7 @@ func _ask(term: String) -> void:
 	add_child(warning)
 
 
-## Gra: wynik zna już logika, bęben tylko do niego prowadzi; potem stempel na druku.
+## Gra: wynik zna już logika, moneta tylko na nim staje; potem stempel na druku.
 func _gamble(term: String) -> void:
 	_commit()
 	var r := GameAPI.decide({"id": "credit_waiver_bet", "params": {"term": term}})
@@ -166,13 +165,13 @@ func _gamble(term: String) -> void:
 	_gambled = true
 	var won := bool(res.get("won", false))
 	_ends_run = bool(res.get("ends_run", false))
-	drum = GambleDraw.new(float(res.get("chance", 0.0)), WON_SIGN, LOST_SIGN)
-	drum.finished.connect(func() -> void:
-		drum.queue_free()
-		drum = null
+	coin = CoinTossView.new(FORM_POS + CreditHourForm.SIZE * 0.5)
+	coin.finished.connect(func() -> void:
+		coin.queue_free()
+		coin = null
 		form.stamp_verdict(won, _ends_run))
-	add_child(drum)
-	drum.run(won)
+	add_child(coin)
+	coin.run(won, form.verdict_text(won, _ends_run))
 
 
 ## Klik, zanim druk zjedzie na miejsce, tylko pomija wejście – nie może przepuścić oferty.
@@ -230,9 +229,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif _is_nav(e) or e.is_action_pressed(&"ui_accept"):
 			warning.focus_first()
 		return
-	if drum != null:
+	if coin != null:
 		if e.is_action_pressed(&"ui_accept"):
-			drum.skip()
+			coin.skip()
 		return
 	if _closing or form.locked():
 		return

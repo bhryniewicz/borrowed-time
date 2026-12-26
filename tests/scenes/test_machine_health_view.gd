@@ -146,12 +146,14 @@ func test_three_stakes_switch_by_click_and_key() -> void:
 	assert_false(st.can_pay(0))
 
 
-func test_repair_chamber_is_the_last_one() -> void:
+## Od 26.12.2026 siódma komora to „Czyszczenie ogólne”; Naprawa stoi tuż przed nią.
+func test_repair_chamber_is_before_cleanup() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(POLL)
 	var skin := _cellar.find_child("BattleSkin", true, false) as BattleSkin
-	assert_eq(skin._spells.back()["id"], "repair")
+	assert_eq(skin._spells[-2]["id"], "repair")
+	assert_eq(skin._spells.back()["id"], "cleanup")
 	assert_true(UiAssets.has_file(&"reel_sym_repair"))
 
 

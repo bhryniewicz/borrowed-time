@@ -1,8 +1,7 @@
 # Przejścia sal i pięter w Piwnicy (25.12.2026): słucha zdarzeń FloorMoves i puszcza widoki room_transition /
 # floor_title (albo floor_transition – winda, `phase.transitions.floor_style`); na starcie życia, po pieczątce, ta
 # sama plansza zapowiada piętro 1 (`start_title`, jedyna pauza trzymana tutaj, nie w logice). Trzyma też tło piętra
-# (ROBOCZE: `cellar_floor_d<n>` / `cellar_wall_d<n>` z data/assets.json, na zmianę; piętro 1 – `cellar_*_v4`). Czasy
-# z pól zdarzeń.
+# (płaska plansza `room_floor_<x>` / `room_wall_<x>` z data/assets.json, wg nazwy piętra – ROOMS). Czasy z pól zdarzeń.
 extends Node
 
 const ROOM := preload("res://scripts/ui/transitions/room_transition.gd")
@@ -11,7 +10,9 @@ const LIFT := preload("res://scripts/ui/transitions/floor_transition.gd")
 const TITLE := preload("res://scenes/ui/transitions/floor_title.tscn")
 const CARD := preload("res://scripts/ui/transitions/floor_title.gd")
 const MOVES := preload("res://scripts/systems/floor_moves.gd")
-const FLOORS := 3  # tyle różnych teł; głębiej od nowa
+## Plansza sali wg nazwy piętra (data/floors.json → FloorMoves.name_key); nieznana nazwa = kolejne z listy.
+const ROOMS := {"UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_FLOOR_NAME_3": "boiler",
+	"UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_BOTTOM": "abyss"}
 const EARLY: Array[String] = ["horde", "reward", "offer"]  # po tych fazach może być zjazd – obraz wczytuje się w tle
 
 var room := ROOM.new()
@@ -65,9 +66,13 @@ func setup(field: Control, inset: float, under: float, top: Control, hud: PhaseH
 ## Tło pola na piętrze `depth`; na `life_started` logika nie weszła jeszcze na pierwsze (depth 0).
 func show_floor(depth: int) -> void:
 	_depth = maxi(1, depth)
-	var n := (_depth - 1) % FLOORS + 1
-	_floor.set_art(StringName("cellar_floor_v4" if n == 1 else "cellar_floor_d%d" % n))
-	_wall.set_art(StringName("cellar_wall_v4" if n == 1 else "cellar_wall_d%d" % n))
+	var n := room_of(_depth)
+	_floor.set_art(StringName("room_floor_" + n))
+	_wall.set_art(StringName("room_wall_" + n))
+
+
+static func room_of(depth: int) -> String:
+	return ROOMS.get(MOVES.name_key(depth), ROOMS.values()[(maxi(1, depth) - 1) % ROOMS.size()])
 
 
 func _reset() -> void:

@@ -148,6 +148,9 @@ func test_begin_starts_life_with_character() -> void:
 	assert_false(b.disabled)
 	var rec := EventRecorder.new(["character_selected"])
 	b.pressed.emit()
+	assert_false(Run.is_alive, "najpierw okno poziomów")
+	await _levels_in(s)
+	s._levels.confirm.pressed.emit()
 	rec.stop()
 	assert_true(Run.is_alive, "od razu życie, bez teczek po drodze")
 	assert_eq(Run.character, &"butcher")
@@ -439,3 +442,70 @@ func test_card_shows_character_trait() -> void:
 		var texts := row.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		assert_has(texts, tr(str(c["trait_name_key"])))
 		assert_has(texts, tr(str(c["trait_key"])).format(c["trait_args"]))
+
+
+# --- poziom trudności (LevelTag, LevelModal) ---
+
+## Czeka na koniec wejścia okna poziomów (wcześniej start nie działa).
+func _levels_in(s: CharacterSelectScreen) -> void:
+	assert_not_null(s.get_node_or_null("LevelModal"), "okno poziomów")
+	await wait_seconds(SettingsScreen.IN_S + 0.1)
+
+
+func test_level_tag_shows_current_and_stays_clear() -> void:
+	var s := _screen("condemned")
+	assert_eq(s._tag.text(), tr("DIFFICULTY_FULL_TIME_NAME"))
+	var r := s._tag.get_rect()
+	var stones := s._stones.get_rect()
+	assert_gt(r.position.x, stones.end.x, "nie zasłania kamieni")
+	assert_lt(r.end.x, s._begin_btn.position.x, "obok strzałki")
+	assert_true(Rect2(0, 0, 1920, 1080).encloses(r), "w kadrze")
+
+
+func test_level_pick_stamps_and_starts_on_it() -> void:
+	var s := _screen("condemned")
+	s._tag.pressed.emit()
+	await _levels_in(s)
+	var m := s._levels
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [true, false, false], "domyślny podbity")
+	m.sheets[1].picked.emit()
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [false, true, false])
+	assert_eq(Meta.last_difficulty, &"overtime")
+	assert_eq(s._tag.text(), tr("DIFFICULTY_OVERTIME_NAME"), "pasek idzie za wyborem")
+	m.confirm.pressed.emit()
+	assert_true(Run.is_alive)
+	assert_eq(Run.difficulty, &"overtime")
+
+
+func test_level_modal_closes_back_to_characters() -> void:
+	var s := _screen("condemned")
+	_key(s, KEY_ENTER)
+	assert_false(Run.is_alive, "Enter otwiera okno")
+	_key(s, KEY_RIGHT)
+	assert_eq(_id(s), "condemned", "pod oknem postać się nie zmienia")
+	s._levels.confirm.pressed.emit()
+	assert_false(Run.is_alive, "podwójny klik nie zaczyna zlecenia")
+	await _levels_in(s)
+	s._levels.sheets[2].picked.emit()
+	s._levels.close()
+	await wait_physics_frames(2)
+	assert_null(s.get_node_or_null("LevelModal"))
+	assert_false(Run.is_alive)
+	assert_eq(s._tag.text(), tr("DIFFICULTY_SPECIAL_ORDER_NAME"), "wybór zostaje")
+	_key(s, KEY_RIGHT)
+	assert_eq(_id(s), "butcher", "ekran znowu działa")
+
+
+func test_level_texts_fit() -> void:
+	var before := TranslationServer.get_locale()
+	for locale: String in ["en", "pl"]:
+		TranslationServer.set_locale(locale)
+		var s := _screen("condemned")
+		s.open_levels()
+		for sheet: Control in s._levels.sheets:
+			for l: Label in sheet.find_children("*", "Label", true, false):
+				var f := l.get_theme_font(&"font")
+				var w := f.get_string_size(l.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
+					l.get_theme_font_size(&"font_size")).x
+				assert_lte(w, l.get_parent_area_size().x - 68.0, "%s (%s)" % [l.text, locale])
+	TranslationServer.set_locale(before)

@@ -1,11 +1,10 @@
-# Dłoń pani z Kadr (grafiki `tut_point_a_*`): wsuwa się zza krawędzi pola, prowadzi palec za kreską, staje przy celu
-# i stuka. Tylko rysuje: miejsce palca i kierunek ręki podaje pointer.gd. Nie łapie myszy.
+# Ręka pani z Kadr (`tut_point_a_*_bare`: sam rękaw i czarna dłoń): wsuwa się zza krawędzi pola, prowadzi palec za
+# kreską, staje przy celu i stuka. Tylko rysuje: miejsce i kierunek podaje pointer.gd. Nie łapie myszy.
 extends Control
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const ARM := &"tut_point_a_hand_bare"
 const TAP := &"tut_point_a_tap_bare"
-const BADGE := &"tut_point_a_badge"
 const SC := 0.8
 const SEAM := 2  # px zakładki dłoni i rękawa
 const HIT := 4  # klatka stuknięcia
@@ -71,9 +70,4 @@ func _draw() -> void:
 	var w := cell.get_width() - SEAM
 	draw_texture_rect_region(arm, Rect2(w, 0, arm.get_width() - w, arm.get_height()),
 		Rect2(w, 0, arm.get_width() - w, arm.get_height()))
-	var e := UiAssets.entry(TAP)
-	var hang := m * (_v(UiAssets.entry(ARM)["badge_pivot"]) + _v(e["badge_offset"][_frame]))
-	var swing := -deg_to_rad(float(e["badge_angle_deg"][_frame]))
-	draw_set_transform_matrix(Transform2D(swing, Vector2(SC, SC), 0.0, hang))
-	draw_texture(UiAssets.texture(BADGE), -_v(UiAssets.entry(BADGE)["pivot"]))
 	draw_set_transform_matrix(Transform2D.IDENTITY)

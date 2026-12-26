@@ -1,0 +1,6 @@
+{
+  "tapes": {
+    "cast": {"file": "res://assets/sprites/v3/roj/spellfx_cleanup_cast.png", "frame_w": 144, "frame_h": 144, "frames": 12, "fps": 18, "anchor": [72, 104], "hit_frame": 4, "still": 5, "scale": 1, "layer": "panel", "blend": "mix"}
+  },
+  "params": {"hold_max_s": 4, "spread_s": 1.1, "fade_s": 1.6, "alpha": 0.74, "depth": 0.45, "veil_alpha": 0.26, "tint": 0.2, "cell": 3, "puff": 210, "horizon": 100, "top_dy": 62, "veil_puff": 120, "veil_horizon": 36, "veil_up": 64, "veil_down": 6, "shake_px": 1, "shake_frames": 4}
+}

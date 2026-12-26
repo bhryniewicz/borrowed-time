@@ -14,11 +14,13 @@
 # przekroczy prog, rzuca o battle_reels.overload_count razy mocniej.
 # Deszcz monet (blood_rain) wg reels.rain_mode: bounty = premia za zabite stwory do konca fali (KillBounty; n razy
 # mocniej = wyzszy mnoznik), convert = zamiana pol zwyklego automatu po walce (ReelCoinRain; n razy wiecej krecen).
+# Czyszczenie ogolne (cleanup): zielony dym na sali (hall_smoke.gd) rani w czasie i spowalnia.
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
 extends RefCounted
 
+const HallSmoke := preload("res://scripts/systems/hall_smoke.gd")
 const STREAM: StringName = &"battle_reels"
 const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
@@ -62,6 +64,8 @@ var spins: int = 0
 var in_battle: bool = false
 ## Premia za zabite stwory (efekt kill_bounty; snapshot battle_reels.bounty).
 var bounty: KillBounty = KillBounty.new()
+## Dym na sali (efekt enemies_smoke_timed; snapshot battle_reels.smoke).
+var smoke: HallSmoke = HallSmoke.new()
 
 
 func runs_in_pause() -> bool:
@@ -74,6 +78,7 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	sync()
+	smoke.tick()
 	if not in_battle or charges >= charges_max():
 		return
 	charge_left_ticks -= 1
@@ -188,14 +193,15 @@ static func spell_effect(id: String) -> Dictionary:
 	return spec.get("effect_" + ReelCoinRain.mode(), spec.get("effect", {}))
 
 
-## Pozostaly czas dzialania zaklecia (0 = nie trwa) – z modow i boostow EffectSystem o jego zrodle.
+## Pozostaly czas dzialania zaklecia (0 = nie trwa) – z modow i boostow EffectSystem o jego zrodle
+## albo z dymu.
 static func spell_left_s(id: String) -> float:
 	var until := 0
 	for list: Array in [Run.effects.layer.mods, Run.effects.machine_boosts]:
 		for m: Dictionary in list:
 			if m["source"] == _source(id):
 				until = maxi(until, int(m["until_tick"]))
-	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
+	return DB.balance.ticks_to_s(maxi(Run.battle.smoke.left_of(_source(id)), until - Run.life_time_ticks))
 
 
 func actions() -> Array[Dictionary]:
@@ -231,7 +237,7 @@ func to_json() -> Dictionary:
 		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
-		"bounty": bounty.to_json(),
+		"bounty": bounty.to_json(), "smoke": smoke.to_json(),
 	}
 
 
@@ -248,6 +254,7 @@ func sync() -> void:
 	if not in_battle:
 		Run.effects.remove_all(SOURCE_PREFIX)
 		bounty.stop()
+		smoke.stop()
 		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE:
 			meters = {}
 	EventBus.emit(&"reel_mode_changed", {"mode": String(reel_mode()),
@@ -453,6 +460,9 @@ static func validate() -> Array[String]:
 					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
 			elif type == KillBounty.EFFECT:
 				for msg in KillBounty.validate(effect):
+					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+			elif type == HallSmoke.EFFECT:
+				for msg in HallSmoke.validate(effect):
 					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
 	if not ReelCoinRain.MODES.has(ReelCoinRain.mode()):
 		out.append("balance.json reels.rain_mode: dozwolone %s" % ", ".join(ReelCoinRain.MODES))

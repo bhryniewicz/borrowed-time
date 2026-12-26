@@ -179,6 +179,16 @@ signal trap_effect(payload: Dictionary)
 ## bounty (monety z premii Deszczu monet, 0 = nie dziala)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
+## Stwor z bomba zegarowa (time_bomb.gd). Zabity, po enemy_killed: {victim, ring, weight, cause, lost_s (ile naprawde
+## ubylo), sand_s, depth}.
+@warning_ignore("unused_signal")
+signal time_bomb_exploded(payload: Dictionary)
+## Odszedl nie zabity, bez straty czasu: {victim, ring, weight, spared, hp, hp_max}.
+@warning_ignore("unused_signal")
+signal enemy_left(payload: Dictionary)
+## Akcja spare_enemy (przelacznik): {victim, spared, leave_s}.
+@warning_ignore("unused_signal")
+signal enemy_spared(payload: Dictionary)
 ## Umiejetnosci pulapek (trap_abilities/field.gd). Naladowana, szuka celu: {machine, trap (id definicji), ability}.
 @warning_ignore("unused_signal")
 signal trap_ability_ready(payload: Dictionary)
@@ -277,6 +287,13 @@ signal battle_stake_changed(payload: Dictionary)
 ## mult (mnoznik premii za stwory w trybie bounty, inaczej 0), depth, wave}.
 @warning_ignore("unused_signal")
 signal spell_cast(payload: Dictionary)
+## Dym na sali (hall_smoke.gd; Czyszczenie ogolne). Start albo ponowne rzucenie: {duration_s (ile jeszcze potrwa), dps,
+## slow_pct (0–1), extended, source}; przed spell_cast.
+@warning_ignore("unused_signal")
+signal hall_smoke_started(payload: Dictionary)
+## Dym opadl: {reason (expired|wave_end), source}.
+@warning_ignore("unused_signal")
+signal hall_smoke_ended(payload: Dictionary)
 ## Premia za zabite stwory (KillBounty; Deszcz monet w trybie bounty). Start albo ponowne rzucenie: {mult, per_kill
 ## (monety za stwora), currency, extended, source}. Trwa do konca fali.
 @warning_ignore("unused_signal")
@@ -375,9 +392,14 @@ signal share_unlocks(payload: Dictionary)
 ## Oferta „postaw premie” po rozliczeniu (przed life_settled): {stake, win, chance, finished}.
 @warning_ignore("unused_signal")
 signal share_gamble_offered(payload: Dictionary)
-## Rozstrzygnieta: {accepted, state: declined|won|lost, stake, gained, source: decision|left|reload}.
+## Rozstrzygnieta: {accepted, state: declined|won|lost, side: demon|controller|"", stake, gained,
+## source: decision|left|reload}.
 @warning_ignore("unused_signal")
 signal share_gamble_resolved(payload: Dictionary)
+## Rzut moneta (coin_toss.gd), tuz przed *_resolved: {place: bonus (premia na raporcie) | term (Dzial Umow),
+## side: demon (wygrana) | controller, won, chance}.
+@warning_ignore("unused_signal")
+signal coin_tossed(payload: Dictionary)
 ## Ekran kursu dorysowal linie do biezacego stanu: {shares}.
 @warning_ignore("unused_signal")
 signal share_track_seen(payload: Dictionary)
@@ -420,7 +442,7 @@ signal credit_declined(payload: Dictionary)
 ## Aneks „Umorzenie kary” dostepny (z otwarciem ekranu) {chance, loss_mult, life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_waiver_offered(payload: Dictionary)
-## Zaklad rozstrzygniety {term, kind, accepted, won, state: won|lost, chance, amount, penalty,
+## Zaklad rozstrzygniety {term, kind, accepted, won, side: demon|controller, state: won|lost, chance, amount, penalty,
 ## ends_run (przegrana bez pokrycia: credit_take konczy zycie, life_ended.reason credit_gamble), life_time_s}.
 @warning_ignore("unused_signal")
 signal credit_waiver_resolved(payload: Dictionary)
@@ -526,6 +548,9 @@ signal floor_slot_added(payload: Dictionary)
 signal character_unlocked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal character_selected(payload: Dictionary)
+## Wybor poziomu trudnosci (set_difficulty): {difficulty, previous}.
+@warning_ignore("unused_signal")
+signal difficulty_selected(payload: Dictionary)
 
 # M12 – menu, zapis zycia w toku (API.md §3.m12)
 @warning_ignore("unused_signal")

@@ -5,7 +5,7 @@ extends RefCounted
 
 const SIDE := 212.0  # oś korytarza od osi panelu
 const TOP := 224.0  # początek i koniec prostej, od środka okna w dół
-const BOTTOM := 385.0
+const BOTTOM := 395.0
 const IN := 0.55  # długość uchwytów łuków (część drogi)
 
 

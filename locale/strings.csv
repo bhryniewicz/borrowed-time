@@ -21,6 +21,7 @@ WEIGHT_LIGHT,LIGHT,LEKKI
 WEIGHT_MEDIUM,MEDIUM,ŚREDNI
 WEIGHT_HEAVY,HEAVY,CIĘŻKI
 WEIGHT_HARDENED,HARDENED,ZATWARDZIAŁY
+WEIGHT_TIMEBOMB,TICKER,TYKACZ
 ACTION_OPEN_BUILD,BUILD,BUDUJ
 ACTION_CLOSE_SCREEN,CLOSE,ZAMKNIJ
 ACTION_BUILD_MACHINE,BUILD,ZBUDUJ
@@ -61,6 +62,21 @@ SCARS_FOUND,Found in the cellar,Znalezione w piwnicy
 SCARS_BONUS_NO_WRONG_CURRENCY,Nothing wasted,Nic na marne
 SCARS_BONUS_THREE_MACHINES,Three machines built,Trzy Maszyny zbudowane
 SCARS_BONUS_FINISHED,Job finished,Zlecenie wykonane
+SCARS_DIFFICULTY_FMT,Contract terms × {k},Warunki zlecenia × {k}
+ACTION_SET_DIFFICULTY,TERMS,WARUNKI
+DIFFICULTY_FULL_TIME_NAME,Full Time,Etat
+DIFFICULTY_FULL_TIME_DESC,"Creature life {hp}%, floor time {time}%, Shares {shares}%.","Życie stworów {hp}%, czas piętra {time}%, Udziały {shares}%."
+DIFFICULTY_OVERTIME_NAME,Overtime,Nadgodziny
+DIFFICULTY_OVERTIME_DESC,"Creature life {hp}%, floor time {time}%, Shares {shares}%.","Życie stworów {hp}%, czas piętra {time}%, Udziały {shares}%."
+DIFFICULTY_SPECIAL_ORDER_NAME,Special Order,Zlecenie specjalne
+DIFFICULTY_SPECIAL_ORDER_DESC,"Creature life {hp}%, floor time {time}%, Shares {shares}%.","Życie stworów {hp}%, czas piętra {time}%, Udziały {shares}%."
+UI_LEVEL_TITLE,Difficulty,Trudność
+UI_LEVEL_TAG,DIFFICULTY,POZIOM TRUDNOŚCI
+UI_LEVEL_NO_FMT,TERMS W-{n},WARUNKI W-{n}
+UI_LEVEL_HP,Creature life,Życie stworów
+UI_LEVEL_TIME,Floor time,Czas piętra
+UI_LEVEL_SHARES,Shares,Udziały
+UI_LEVEL_PICK,SELECT,WYBIERZ
 DEMON_DEATH_1,That's it? My cat lasted longer.,To wszystko? Mój kot wytrzymał dłużej.
 DEMON_DEATH_2,Down you go. Up you come. Again.,W dół. W górę. Jeszcze raz.
 DEMON_DEATH_3,"Time is patient. You, less so.",Czas jest cierpliwy. Ty mniej.
@@ -478,6 +494,9 @@ UI_CREDIT_PICK,LATE PENALTY · TICK ONE,KARA UMOWNA · ZAZNACZ JEDNO
 UI_CREDIT_PICK_FIRST,Tick a penalty first,Najpierw zaznacz karę
 UI_CREDIT_WAIVER_PAY,I pay,Płacę
 UI_ALL_OR_NOTHING,ALL OR NOTHING,WSZYSTKO ALBO NIC
+UI_COIN_SIDE_DEMON,THE DEMON,DEMON
+UI_COIN_SIDE_CONTROLLER,THE CONTROLLER,KONTROLER
+UI_COIN_CHANCE_FMT,{side} {p}%,{side} {p}%
 UI_CREDIT_WAIVER_WON,WAIVED,UMORZONO
 UI_CREDIT_WAIVER_END,JOB TERMINATED,KONIEC ZLECENIA
 UI_CREDIT_WARN_NO,NOTICE N-2,OSTRZEŻENIE N-2
@@ -906,6 +925,9 @@ UI_PHASE_NEXT_HORDE_FMT,Next: a horde of {n} Damned,Następna horda: {n} Potępi
 ACTION_BATTLE_PULL,Spin the battle reels,Zakręć automatem bitewnym
 ACTION_BATTLE_SET_STAKE,Set the stake,Ustaw stawkę
 ACTION_REPAIR_MACHINE,Repair the machine,Napraw maszynę
+ACTION_SPARE_ENEMY,Let it pass,Przepuść
+UI_BOMB_LOSS,−{n} s,−{n} s
+UI_BOMB_SPARED,Let pass: {n} s,Przepuszczasz: {n} s
 ACTION_PICK_REWARD,Take this perk,Weź ten perk
 WHY_BATTLE_MODE,BATTLE IS ON,TRWA WALKA
 WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
@@ -923,6 +945,7 @@ UI_SPELL_BLOOD_RAIN_NAME,Blood rain,Krwawy deszcz
 UI_SPELL_OVERTIME_NAME,Overtime,Nadgodziny
 UI_SPELL_BLAST_NAME,Blast,Wybuch
 UI_SPELL_REPAIR_NAME,Repair,Naprawa
+UI_SPELL_CLEANUP_NAME,General cleanup,Czyszczenie ogólne
 UI_PHASE_LIMIT_FMT,LIMIT {t},LIMIT {t}
 UI_STAKE_GAIN_FMT,×{n},×{n}
 UI_STAKE_OVERLOAD_FMT,×{n} + OVERLOAD,×{n} + PRZEŁADOWANIE
@@ -1092,7 +1115,7 @@ TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above 
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
 TUT_BREAK,A break lasts {min} to {max} s and uses floor time. Click the next room to cut it short.,"Przerwa trwa od {min} do {max} s i schodzi z czasu piętra. Kliknij następną salę, by ją skrócić."
 TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. Spins here cost coins: {cost}.,W walce automat staje się bitewny. Tu kręci się za monety: {cost}.
-TUT_SPELLS,"Symbols charge six chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują sześć komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
+TUT_SPELLS,"Symbols charge seven chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują siedem komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
 TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare, but floor time runs.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Przygotuj się, ale czas piętra płynie."
 TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
 TUT_START_HORDE,"When everything is set, click the skull on the route.","Gdy wszystko stoi, kliknij czaszkę na trasie."

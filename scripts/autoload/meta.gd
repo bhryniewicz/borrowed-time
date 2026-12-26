@@ -33,6 +33,8 @@ var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
 var character_goals: Dictionary = {}
 ## M11: ostatnio wybrana postac (begin_life / play_as) – zaznaczona na ekranie wyboru, domyslna dla begin_life {}.
 var last_character: StringName = DEFAULT_CHARACTER
+## Ostatnio wybrany poziom trudnosci (26.12.2026, bez zmiany schematu – brak = "" = pierwszy poziom z danych).
+var last_difficulty: StringName = &""
 var machines_known: Array[StringName] = []
 var totals: Dictionary = {}
 ## Najdluzsze zycie (czas bez pauz, s) – podsumowanie (M3).
@@ -62,6 +64,7 @@ func reset() -> void:
 	characters_unlocked = [DEFAULT_CHARACTER]
 	character_goals = {}
 	last_character = DEFAULT_CHARACTER
+	last_difficulty = &""
 	machines_known = []
 	best_life_s = 0.0
 	last_life_top_family = &""
@@ -85,6 +88,7 @@ func to_dict() -> Dictionary:
 		"characters_unlocked": _names_to_strings(characters_unlocked),
 		"character_goals": character_goals.duplicate(true),
 		"last_character": String(last_character),
+		"last_difficulty": String(last_difficulty),
 		"machines_known": _names_to_strings(machines_known),
 		"totals": totals.duplicate(true),
 		"best_life_s": best_life_s,
@@ -117,6 +121,7 @@ func load_from_dict(src: Dictionary) -> void:
 	last_character = StringName(str(d.get("last_character", String(DEFAULT_CHARACTER))))
 	if not characters_unlocked.has(last_character):
 		last_character = DEFAULT_CHARACTER
+	last_difficulty = StringName(str(d.get("last_difficulty", "")))
 	machines_known = _strings_to_names(d.get("machines_known", []))
 	var t: Variant = d.get("totals", {})
 	if t is Dictionary:

@@ -30,10 +30,10 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
 const BATTLE_TYPES: Array[StringName] = [&"enemies_damage_all", &"machines_boost_timed", &"mark_timed",
-	&"machines_repair_all", ReelCoinRain.EFFECT, KillBounty.EFFECT]
+	&"machines_repair_all", &"enemies_smoke_timed", ReelCoinRain.EFFECT, KillBounty.EFFECT]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
-	"count", "every_s", "uses", "mult", "spins", "cells"]
+	"count", "every_s", "uses", "mult", "spins", "cells", "slow"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): MachineSystem (crystal_insert).
 const ON_CRYSTAL_INSERT: StringName = &"crystal_insert"
 const CHARGE_EVENTS: Array[StringName] = [ON_CRYSTAL_INSERT]
@@ -491,6 +491,8 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 			return Run.phase.mark_target(value, dur, source)
 		&"machines_repair_all":
 			return Run.phase.health.repair_all()
+		&"enemies_smoke_timed":
+			return Run.battle.smoke.start(effect, source)
 		ReelCoinRain.EFFECT:
 			return Run.reels.rain.start(effect, source)
 		KillBounty.EFFECT:

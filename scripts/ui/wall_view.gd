@@ -12,6 +12,8 @@ class_name WallView
 extends Control
 
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
+const TIME_BOMB_TAG := preload("res://scripts/ui/time_bomb_tag.gd")
+const TIME_BOMB_BLAST := preload("res://scripts/ui/time_bomb_blast.gd")
 const SCALE := 3
 const WALL_POS := Vector2(60, 60)
 const CHUTE_POS := Vector2(92, 96)  # ZX makiety D
@@ -42,6 +44,13 @@ var _summon: PanelContainer  # M8
 var _summon_l: Label
 ## Zabici zaklęciem automatu: figura stoi, aż efekt w nich uderzy (spell_fx/_hub.gd), a następca czeka z wejściem.
 var keep: Dictionary = {}
+## Zielony dym na sali: siła odcienia stworów 0…1 (spell_fx/_hall_smoke.gd).
+var smoke := 0.0:
+	set(v):
+		smoke = v
+		_boss.smoke = v
+		for vid: int in _victims:
+			(_victims[vid] as Damned).smoke = v
 var _late: Dictionary = {}  # victim id → pierścień zajęty jeszcze przez figurę z `keep`
 var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
@@ -83,6 +92,7 @@ func _ready() -> void:
 		ground.move_child(_boss, ground.decal_layer().get_index() + 1)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
+	EventBus.time_bomb_exploded.connect(_on_bomb)
 	_apply_art()
 
 
@@ -142,10 +152,13 @@ func sync(chute: Dictionary, delta: float) -> void:
 				_late[vid] = i
 			else:
 				d.play_fall(_chute_mouth())  # ofiary v4: spadek tweenem z otworu Zsypu
+			d.smoke = smoke
 			_victims[vid] = d
 		else:
 			d.set_victim(v)
 		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
+		if (v as Dictionary).has("bomb"):
+			_sync_bomb(d, v)
 		if _late.has(vid) and not _ring_kept(i):
 			_late.erase(vid)
 			d.visible = true
@@ -163,6 +176,25 @@ func sync(chute: Dictionary, delta: float) -> void:
 		_crowd_t = 0.25
 		if _tip != null and _tip.visible:
 			_tip.refresh()
+
+
+## Tykacz: plakietka z ceną zabicia i klikiem „przepuść”.
+func _sync_bomb(d: Damned, v: Dictionary) -> void:
+	var tag := d.get_node_or_null(^"BombTag") as TIME_BOMB_TAG
+	if tag == null:
+		tag = TIME_BOMB_TAG.new()
+		tag.name = "BombTag"
+		d.add_child(tag)
+	tag.sync(v, d.fig_h())
+
+
+func _on_bomb(p: Dictionary) -> void:
+	var box := victim_box(int(p["victim"]))
+	var d: Damned = _victims.get(int(p["victim"]), null)
+	if d != null and d.visible:
+		TIME_BOMB_BLAST.play(self, d)
+	if box.has_area() and float(p["lost_s"]) > 0.0:
+		TIME_BOMB_TAG.pop(self, Vector2(box.get_center().x, box.position.y), float(p["lost_s"]))
 
 
 ## M8: następne ofiary z kart (Wezwij Ciężkiego…) – ciężar pierwszej w kolejce i liczba (`chute.summons`).

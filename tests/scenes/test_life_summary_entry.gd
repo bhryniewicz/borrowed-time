@@ -212,7 +212,7 @@ func test_no_offer_no_gamble() -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-## Rozstrzygnięta oferta: bęben potrzebuje chwili także przy „Ogranicz ruch”, aneks – nie.
+## Rozstrzygnięta oferta: moneta potrzebuje chwili także przy „Ogranicz ruch”, aneks – nie.
 func _choose(s: LifeSummaryScreen, stake: bool) -> void:
 	s._gamble.choose(stake)
 	await wait_until(func() -> bool: return not s._gamble.pending(), 4.0)
@@ -261,13 +261,16 @@ func test_drum_look_is_default_and_lives_on_the_report() -> void:
 	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
 
 
-func test_drum_stands_in_the_very_middle_of_the_screen() -> void:
+func test_coin_lands_in_the_middle_of_the_report() -> void:
 	Settings.set_value(&"reduce_motion", true)
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": true}
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
 	s._gamble.choose(true)
-	var drum := (s._gamble as SummaryGambleDrum).drum
-	assert_eq(drum._drum.global_position, (s.size * 0.5).round())
+	var g := s._gamble as SummaryGambleDrum
+	assert_eq(g.coin._coin.global_position, g.land_at().round())
+	assert_eq(g.land_at(), LifeSummaryScreen.SHEET_POS + SummarySheet.SIZE * 0.5)
+	assert_eq(g.coin.face(), 0, "leży demon")
+	assert_eq(g.coin._caption.text, "+%d" % int(OFFER["win"]))
 
 
 func test_one_stamp_after_every_decision() -> void:

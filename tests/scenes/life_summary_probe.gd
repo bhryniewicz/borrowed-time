@@ -10,7 +10,7 @@
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
 #   [--gamble=1 --pick=take|stake --result=win|lose --look=drum|annex] – „wszystko albo nic” za premię
-#   (oferta z danych gry, wynik z `--result`; wygląd: przyciski na raporcie i bęben albo osobny dokument).
+#   (oferta z danych gry, wynik z `--result`; wygląd: przyciski na raporcie i moneta albo osobny dokument).
 #   Bez `--pick` oferta czeka na klik.
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
