@@ -1,0 +1,8 @@
+{
+  "tut_hr_neutral": {"file": "res://assets/sprites/v3/roj/tut_hr_neutral.png", "size": [640, 480], "frames": 1, "scale": 1, "filter": "linear", "status": "robocza", "desc": "Kunegunda Stempel, mina neutral; kadr z gabinetem, bez przezroczystości"},
+  "tut_hr_smile": {"file": "res://assets/sprites/v3/roj/tut_hr_smile.png", "size": [640, 480], "frames": 1, "scale": 1, "filter": "linear", "status": "robocza", "desc": "mina smile"},
+  "tut_hr_impatient": {"file": "res://assets/sprites/v3/roj/tut_hr_impatient.png", "size": [640, 480], "frames": 1, "scale": 1, "filter": "linear", "status": "robocza", "desc": "mina impatient: patrzy znad okularów"},
+  "tut_hr_scared": {"file": "res://assets/sprites/v3/roj/tut_hr_scared.png", "size": [640, 480], "frames": 1, "scale": 1, "filter": "linear", "status": "robocza", "desc": "mina scared: okulary zjeżdżają, pióro wypada z koka"},
+  "tut_hr_talk": {"file": "res://assets/sprites/v3/roj/tut_hr_talk.png", "size": [2560, 480], "frame_size": [640, 480], "frames": 4, "fps": 8, "loop": true, "scale": 1, "filter": "linear", "status": "robocza", "desc": "mówienie (mina neutral): 0 usta zamknięte = tut_hr_neutral, 1 półotwarte, 2 otwarte, 3 zaokrąglone; pętla 0-1-2-3, Ogranicz ruch = klatka 0"},
+  "tut_hr_thumb": {"file": "res://assets/sprites/v3/roj/tut_hr_thumb.png", "size": [160, 120], "frames": 1, "scale": 1, "filter": "linear", "status": "robocza", "desc": "miniatura do połączenia przychodzącego i stanu hold"}
+}

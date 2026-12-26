@@ -1,0 +1,10 @@
+{
+  "tapes": {
+    "cast": {"file": "res://assets/sprites/v3/roj/spellfx_blood_rain_cast.png", "frame_w": 128, "frame_h": 192, "frames": 9, "fps": 20, "anchor": [64, 124], "hit_frame": 6, "still": 3, "scale": 1, "layer": "panel", "blend": "mix"},
+    "fly": {"file": "res://assets/sprites/v3/roj/spellfx_blood_rain_fly.png", "frame_w": 256, "frame_h": 320, "frames": 10, "fps": 25, "anchor": [40, 120], "hit_frame": 0, "still": 4, "scale": 1, "layer": "sky", "blend": "mix"},
+    "hit": {"file": "res://assets/sprites/v3/roj/spellfx_blood_rain_hit.png", "frame_w": 960, "frame_h": 200, "frames": 10, "fps": 22, "anchor": [480, 140], "hit_frame": 0, "still": 5, "scale": 1, "layer": "board", "blend": "mix", "cols": 4},
+    "mark": {"file": "res://assets/sprites/v3/roj/spellfx_blood_rain_mark.png", "frame_w": 128, "frame_h": 128, "frames": 11, "fps": 20, "anchor": [64, 64], "hit_frame": 2, "still": 5, "scale": 1, "layer": "board", "blend": "mix"},
+    "floor": {"file": "res://assets/sprites/v3/roj/spellfx_blood_rain_floor.png", "frame_w": 192, "frame_h": 128, "frames": 11, "fps": 20, "anchor": [96, 76], "hit_frame": 2, "still": 5, "scale": 1, "layer": "board", "blend": "mix"}
+  },
+  "params": {"cast_s": 0.3, "from_dy": -80, "fly_s": 0.4, "arc": 640, "to_dx": 56, "to_dy": 20, "sweep_s": 0.27, "shake_px": 1, "shake_frames": 4}
+}

@@ -1,0 +1,14 @@
+{
+  "tapes": {
+    "cast": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_cast.png", "frame_w": 128, "frame_h": 128,
+      "frames": 14, "cols": 7, "fps": 18, "anchor": [64, 64], "hit_frame": 6, "still": 6, "scale": 1, "layer": "panel", "blend": "mix"},
+    "fly": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_fly.png", "frame_w": 144, "frame_h": 96,
+      "frames": 8, "cols": 8, "fps": 16, "anchor": [40, 32], "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
+    "hit": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_hit.png", "frame_w": 192, "frame_h": 192,
+      "frames": 13, "cols": 7, "fps": 16, "anchor": [96, 156], "hit_frame": 1, "still": 4, "scale": 1, "layer": "board", "blend": "mix"},
+    "spark": {"file": "res://assets/sprites/v3/roj/spellfx_frenzy_spark.png", "frame_w": 176, "frame_h": 96,
+      "frames": 10, "cols": 10, "fps": 14, "anchor": [88, 68], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"}
+  },
+  "params": {"cast_s": 0.3, "fly_s": 0.32, "arc": 260, "arc_fan": -260, "split_s": 0.04, "split_max_s": 0.2, "spark_delay": 0.6, "spark_s": 1.0,
+    "shake_px": 2, "shake_frames": 6}
+}

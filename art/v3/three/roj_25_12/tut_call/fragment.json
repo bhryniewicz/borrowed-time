@@ -1,0 +1,253 @@
+{
+ "note": "Piksele 1:1 (Full HD). Prostokaty [x,y,w,h] wzgledem lewego-gornego rogu pliku. Bez napisow w plikach.",
+ "tut_bg_office": {
+  "file": "assets/sprites/v3/roj/tut_bg_office.png",
+  "frame_w": 1920,
+  "frame_h": 1080,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "stanowisko pracownika; w grze rozmyc shaderem i przyciemnic ok. 30% (podglad: gauss 9 px)"
+ },
+ "tut_call_window": {
+  "file": "assets/sprites/v3/roj/tut_call_window.png",
+  "frame_w": 760,
+  "frame_h": 600,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "rama duzego okna; portret 640x480 rysuj POD rama (cien brzegu jest w pliku)",
+  "rects": {
+   "portrait": [
+    60,
+    72,
+    640,
+    480
+   ],
+   "title": [
+    112,
+    20,
+    536,
+    34
+   ],
+   "close": [
+    664,
+    17,
+    40,
+    40
+   ]
+  }
+ },
+ "tut_call_small": {
+  "file": "assets/sprites/v3/roj/tut_call_small.png",
+  "frame_w": 300,
+  "frame_h": 240,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "mala rama do rogu; portret 240x180 POD rama",
+  "rects": {
+   "portrait": [
+    30,
+    36,
+    240,
+    180
+   ],
+   "title": [
+    48,
+    9,
+    202,
+    19
+   ],
+   "close": [
+    258,
+    0,
+    40,
+    40
+   ]
+  }
+ },
+ "tut_call_incoming": {
+  "file": "assets/sprites/v3/roj/tut_call_incoming.png",
+  "frame_w": 640,
+  "frame_h": 376,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "polaczenie przychodzace; miniatura 192x192 POD rama",
+  "rects": {
+   "thumb": [
+    36,
+    40,
+    192,
+    192
+   ],
+   "text": [
+    256,
+    46,
+    346,
+    182
+   ],
+   "answer": [
+    48,
+    260,
+    240,
+    88
+   ],
+   "decline": [
+    352,
+    260,
+    240,
+    88
+   ],
+   "ring": [
+    240,
+    -146,
+    160,
+    160
+   ]
+  }
+ },
+ "tut_btn_answer": {
+  "file": "assets/sprites/v3/roj/tut_btn_answer.png",
+  "frame_w": 240,
+  "frame_h": 88,
+  "frames": 3,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "klatki: 0 zwykly, 1 najechany, 2 wcisniety",
+  "rects": {
+   "label": [
+    78,
+    18,
+    146,
+    48
+   ]
+  },
+  "pressed_offset": [
+   0,
+   3
+  ]
+ },
+ "tut_btn_decline": {
+  "file": "assets/sprites/v3/roj/tut_btn_decline.png",
+  "frame_w": 240,
+  "frame_h": 88,
+  "frames": 3,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "jak answer",
+  "rects": {
+   "label": [
+    78,
+    18,
+    146,
+    48
+   ]
+  },
+  "pressed_offset": [
+   0,
+   3
+  ]
+ },
+ "tut_btn_close": {
+  "file": "assets/sprites/v3/roj/tut_btn_close.png",
+  "frame_w": 40,
+  "frame_h": 40,
+  "frames": 3,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "X do pol close; klatki jak answer"
+ },
+ "tut_call_ring": {
+  "file": "assets/sprites/v3/roj/tut_call_ring.png",
+  "frame_w": 160,
+  "frame_h": 160,
+  "frames": 8,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Animacje",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "dzwonek parowy nad karta; petla, klatka 0 = pion (Ogranicz ruch)",
+  "fps": 16,
+  "loop": true,
+  "hit_frames": [
+   2,
+   6
+  ],
+  "anchor": [
+   80,
+   160
+  ]
+ },
+ "tut_bubble": {
+  "file": "assets/sprites/v3/roj/tut_bubble.png",
+  "frame_w": 232,
+  "frame_h": 160,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "9-patch, ogonek w lewo (przy dole); tekst w kolorze void",
+  "patch_margin": {
+   "left": 60,
+   "top": 32,
+   "right": 32,
+   "bottom": 94
+  },
+  "content_margin": {
+   "left": 52,
+   "top": 26,
+   "right": 28,
+   "bottom": 54
+  }
+ },
+ "tut_bubble_down": {
+  "file": "assets/sprites/v3/roj/tut_bubble_down.png",
+  "frame_w": 232,
+  "frame_h": 160,
+  "frames": 1,
+  "scale": 1,
+  "filter": "linear",
+  "category": "Ekrany",
+  "status": "placeholder",
+  "source": "art/v3/three/roj_25_12/tut_call/",
+  "use": "9-patch, ogonek w dol z lewej; tekst w kolorze void",
+  "patch_margin": {
+   "left": 90,
+   "top": 32,
+   "right": 32,
+   "bottom": 62
+  },
+  "content_margin": {
+   "left": 54,
+   "top": 26,
+   "right": 28,
+   "bottom": 54
+  }
+ }
+}

@@ -2,7 +2,7 @@
 # Run.tick()), Blizny znalezione w zyciu (scar_found) i rozliczenie (settle) – M3.
 # Kolejnosc przy zerze (mechaniki/01 §2.7, D25): before_death() – Borrowed Minute (extra_life_minute_once, M3),
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
-# Wygrana poziomu: PhaseSystem.won (boss ostatniego pietra) → end_life(level_closed) przed sprawdzeniem piasku.
+# Wygrana biegu: PhaseSystem.won (boss ostatniego pietra) → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
 # + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione; naliczanie i progi kursu – ShareTrackSystem.
 # Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.

@@ -1,0 +1,88 @@
+// KIT – wspólny dla każdego pomieszczenia: kamera, materiały z proceduralną fakturą, klocki instancyjne.
+import * as THREE from 'three';
+export { THREE };
+export const W = 1920, H = 1080;
+export const EYE = 3.0, D = 17, FPX = 1564, HY = 624, CX = 960;   // oko, odległość do bossa, ogniskowa w px, horyzont
+let s0 = 7;
+export const rnd = (a = 0, b = 1) => { s0 = (s0 * 16807) % 2147483647; return a + (b - a) * (s0 / 2147483647); };
+export const pick = (a) => a[Math.floor(rnd(0, a.length))];
+// Niski kadr z progu: patrzymy poziomo z wysokości pracownika, obraz przesunięty (lens shift) – piony są pionowe.
+export const camera = new THREE.PerspectiveCamera();
+camera.position.set(0, EYE, D);
+export function aim(jx = 0, jy = 0) {
+  const n = .5, f = 60, k = n / FPX;
+  camera.near = n; camera.far = f;
+  camera.projectionMatrix.makePerspective((-CX + jx) * k, (W - CX + jx) * k, (HY + jy) * k, (HY - H + jy) * k, n, f);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld();
+}
+
+const NOISE = `
+varying vec3 vWP; varying vec3 vSeed;
+float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return vn(p)*.5+vn(p*2.1+7.)*.27+vn(p*4.3+3.)*.15+vn(p*9.1)*.08;}
+`;
+// surf: skala szumu per oś (słoje drewna = mała wartość wzdłuż osi), siła, wypukłość faktury
+export function mat({ scale = [3, 3, 3], amp = 0.6, bump = 0.25, rough = 0.9, metal = 0, tint = null, ...o } = {}) {
+  const m = new THREE.MeshStandardMaterial({ roughness: rough, metalness: metal, ...o });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uS = { value: new THREE.Vector3(...scale) };
+    s.uniforms.uA = { value: new THREE.Vector2(amp, bump) };
+    s.uniforms.uT = { value: new THREE.Color(tint || '#ffffff') };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vSeed;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+       vWP=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz; vSeed=instanceMatrix[3].xyz;
+      #else
+       vWP=(modelMatrix*vec4(position,1.)).xyz; vSeed=modelMatrix[3].xyz;
+      #endif`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}
+      uniform vec3 uS; uniform vec2 uA; uniform vec3 uT;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 q=vWP*uS+floor(vSeed*37.)*1.7; float n0=fb(q); float big=fb(vWP*.9+11.);
+      diffuseColor.rgb*=mix(1.,.35+1.3*n0,uA.x)*(.72+.56*big);
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*uT,smoothstep(.45,.65,fb(vWP*2.3+5.)));`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      {float e=.12; normal=normalize(normal+uA.y*vec3(n0-fb(q+vec3(e,0,0)),n0-fb(q+vec3(0,e,0)),n0-fb(q+vec3(0,0,e)))/e);}`);
+  };
+  return m;
+}
+export const glow = (c, k = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) });
+
+export const scene = new THREE.Scene();
+export const G = {}; let cur; export const group = (n) => { cur = G[n] = new THREE.Group(); scene.add(cur); };
+const bins = new Map();
+const geoBox = new THREE.BoxGeometry(1, 1, 1), geoCyl = new THREE.CylinderGeometry(1, 1, 1, 18);
+const put = (geo, m, mtx, color) => {
+  const key = geo.uuid + m.uuid; if (!bins.has(key)) bins.set(key, { geo, m, l: [] });
+  bins.get(key).l.push([mtx, new THREE.Color(color)]);
+};
+const Q = new THREE.Quaternion(), V = (a) => new THREE.Vector3(...a);
+/** klocek: środek, rozmiar, kolor, obrót */
+export function box(m, c, s, color, r = [0, 0, 0]) {
+  put(geoBox, m, new THREE.Matrix4().compose(V(c), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), V(s)), color);
+}
+export function cyl(m, a, b, r, color) {
+  const p = V(a), q = V(b), d = q.clone().sub(p), L = d.length();
+  Q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  put(geoCyl, m, new THREE.Matrix4().compose(p.add(q).multiplyScalar(0.5), Q.clone(), new THREE.Vector3(r, L, r)), color);
+}
+export function mesh(geo, m, p = [0, 0, 0], r = [0, 0, 0], color) {
+  if (color) { m = m.clone(); m.color.set(color); }
+  const o = new THREE.Mesh(geo, m); o.position.set(...p); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; cur.add(o); return o;
+}
+export function flush() {
+  for (const { geo, m, l } of bins.values()) {
+    const o = new THREE.InstancedMesh(geo, m, l.length);
+    l.forEach(([x, c], i) => { o.setMatrixAt(i, x); o.setColorAt(i, c); });
+    o.castShadow = o.receiveShadow = true; o.frustumCulled = false; cur.add(o);
+  }
+  bins.clear();
+}
+export function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+export const vary = (c, a = 0.12) => { const k = new THREE.Color(c); const f = 1 + rnd(-a, a); k.r *= f * (1 + rnd(-.04, .04)); k.g *= f; k.b *= f * (1 + rnd(-.04, .04)); return k; };

@@ -1,0 +1,144 @@
+# Trasa pietra (25.12.2026; pole PhaseSystem.route): wezly wyprowadzone z planu fal + przystanki Sklepu
+# (phase.route.shop_before). Sama trasa nic nie zmienia w walkach; do zapisu ida tylko klucz i numer wezla (zdarzenia).
+#   wezel: {index (od 0), kind: battle|mini_boss|shop|event|boss, state: done|current|next|locked, wave (od 1; shop
+#   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0)}.
+# current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
+# Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
+# Przystanek: faza PhaseSystem.SHOP przed wpisem planu, bez odliczania (zegar pietra leci, jak w przygotowaniach);
+# konczy ja akcja leave_shop. Przystanek EVENT (oferta obcej korporacji, SideDealSystem; phase.route.event): zegar
+# stoi, koncza go side_deal_accept i side_deal_decline. Oba przed tym samym wpisem: najpierw event, potem shop.
+extends RefCounted
+
+const BATTLE := "battle"
+const MINI_BOSS := "mini_boss"
+const SHOP := "shop"
+const EVENT := "event"
+const BOSS := "boss"
+const DONE := "done"
+const CURRENT := "current"
+const NEXT := "next"
+const LOCKED := "locked"
+## Miejsca przystanku w phase.route.shop_before (albo numer fali: 2 = przed druga).
+const BEFORE_LAST := "last"
+const BEFORE_HORDE := "every_horde"
+const WHY_ON_ROUTE: StringName = &"shop_on_route"
+## Rodzaj wpisu planu (PhaseSystem.floor_entries) -> rodzaj wezla.
+const KINDS := {"wave": BATTLE, "mini": MINI_BOSS, "main": BOSS}
+
+## Ostatnio ogloszona trasa i wezel (-1 = zaden).
+var key: String = ""
+var at: int = -1
+
+
+## Czy przed wpisem `idx` (od 0) stoi Sklep. Pierwszy wpis pietra nigdy – tam sa przygotowania.
+static func shop_before(plan: Array, idx: int, depth: int) -> bool:
+	var every := int(DB.balance.get_value("phase.route.shop_every_floors", 0))
+	if every <= 0 or depth % every != 0 or idx <= 0 or idx >= plan.size():
+		return false
+	return _stands_before(plan, idx, DB.balance.get_value("phase.route.shop_before", []))
+
+
+## Czy przed wpisem `idx` stoi oferta obcej korporacji.
+static func event_before(plan: Array, idx: int, depth: int) -> bool:
+	var every := int(DB.balance.get_value("phase.route.event.every_floors", 0))
+	if not bool(DB.balance.get_value("phase.route.event.enabled", false)) or every <= 0 or depth % every != 0 \
+			or idx <= 0 or idx >= plan.size():
+		return false
+	return _stands_before(plan, idx, DB.balance.get_value("phase.route.event.before", []))
+
+
+static func _stands_before(plan: Array, idx: int, places: Array) -> bool:
+	for where: Variant in places:
+		if where is String:
+			if where == BEFORE_LAST and idx == plan.size() - 1:
+				return true
+			if where == BEFORE_HORDE and str((plan[idx] as Dictionary).get("kind", "")) == PhaseSystem.KIND_HORDE:
+				return true
+		elif int(where) == idx + 1:
+			return true
+	return false
+
+
+## Przystanki przed wpisem `idx`, po kolei.
+static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
+	var out: Array[String] = []
+	if event_before(plan, idx, depth):
+		out.append(EVENT)
+	if shop_before(plan, idx, depth):
+		out.append(SHOP)
+	return out
+
+
+## `entries` = PhaseSystem.floor_entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
+## teraz stoi (SHOP, EVENT albo "").
+static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for i in entries.size():
+		var e := entries[i]
+		var now: bool = e["state"] == PhaseSystem.ENTRY_CURRENT
+		var state: String = {PhaseSystem.ENTRY_DONE: DONE, PhaseSystem.ENTRY_CURRENT: CURRENT}.get(e["state"], LOCKED)
+		var reached := false
+		for kind: String in stops_before(plan, i, depth):
+			var stop_state := state
+			if now:
+				reached = reached or kind == stop
+				stop_state = CURRENT if kind == stop else (LOCKED if reached else DONE)
+			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0})
+		if now and stop != "":
+			state = LOCKED
+		out.append({"index": out.size(), "kind": KINDS[e["kind"]], "state": state, "wave": e["wave"],
+			"count": e["count"]})
+	for n in out:
+		if n["state"] == LOCKED:
+			n["state"] = NEXT
+			break
+	return out
+
+
+## Oglasza zmiane trasy: route_changed, a gdy zmienil sie biezacy wezel – potem route_node_entered.
+func sync(list: Array[Dictionary], depth: int) -> void:
+	var now := -1
+	var sig := str(depth)
+	for n in list:
+		sig += "|%s:%s" % [n["kind"], n["state"]]
+		if n["state"] == CURRENT:
+			now = n["index"]
+	if sig == key:
+		return
+	var new_floor := key.get_slice("|", 0) != str(depth)
+	key = sig
+	var entered := now >= 0 and (now != at or new_floor)
+	at = now
+	EventBus.emit(&"route_changed", {"depth": depth, "current": now, "nodes": list.size(), "route": list})
+	if entered:
+		var node := list[now]
+		EventBus.emit(&"route_node_entered", {"depth": depth, "index": now, "nodes": list.size(), "kind": node["kind"],
+			"wave": node["wave"], "count": node["count"]})
+
+
+static func only_on_route() -> bool:
+	return bool(DB.balance.get_value("phase.route.shop_only_on_route", false))
+
+
+static func validate() -> Array[String]:
+	var out: Array[String] = []
+	if int(DB.balance.get_value("phase.route.shop_every_floors", -1)) < 0:
+		out.append("balance.json phase.route.shop_every_floors musi byc >= 0 (0 = bez Sklepu na trasie)")
+	if int(DB.balance.get_value("phase.route.event.every_floors", -1)) < 0:
+		out.append("balance.json phase.route.event.every_floors musi byc >= 0 (0 = bez oferty na trasie)")
+	for path: String in ["shop_before", "event.before"]:
+		out.append_array(_validate_places("phase.route." + path))
+	return out
+
+
+static func _validate_places(path: String) -> Array[String]:
+	var out: Array[String] = []
+	var list: Variant = DB.balance.get_value(path, null)
+	if not list is Array:
+		return ["balance.json %s: brak listy" % path]
+	for where: Variant in list:
+		var ok: bool = [BEFORE_LAST, BEFORE_HORDE].has(where) if where is String \
+			else (where is float or where is int) and int(where) > 1
+		if not ok:
+			out.append("balance.json %s: '%s' – last | every_horde | numer fali od 2" % [path, str(where)])
+	return out

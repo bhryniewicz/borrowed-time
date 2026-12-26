@@ -10,7 +10,7 @@ extends Node
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
-	&"phase_reward",
+	&"phase_reward", &"transition", &"side_deal", &"tutorial",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -22,6 +22,12 @@ const PAUSE_CREDIT: StringName = &"credit"
 const PAUSE_PHASE_OFFER: StringName = &"phase_offer"
 ## Petla pietra: wybor perka po hordzie (PhaseReward).
 const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
+## Petla pietra: oferta obcej korporacji (SideDealSystem).
+const PAUSE_SIDE_DEAL: StringName = &"side_deal"
+## Przejscie na nizsze pietro (FloorMoves): zdejmuje ja sama logika po phase.transitions.floor.seconds.
+const PAUSE_TRANSITION: StringName = &"transition"
+## Samouczek (TutorialSystem): HR tlumaczy krok; wklada i zdejmuje ja tylko logika samouczka.
+const PAUSE_TUTORIAL: StringName = &"tutorial"
 ## DECYZJA: druki losu Ocalonego z automatu sa na ekranie (scripts/ui/j4/reel_survivor_choice.gd). Wklada UI dopiero
 ## przy otwarciu drukow – po calym pokazie spinu – i zdejmuje po wyborze; nie trafia do zapisu zycia.
 const PAUSE_REELS_SURVIVOR_ANIM: StringName = &"reels_survivor_anim"
@@ -148,11 +154,10 @@ func pause_reasons() -> Array[StringName]:
 
 # --- tempo ---------------------------------------------------------------------------------------------------
 
-## Tempo w s/s = stat sand_rate_mult × (1 − quiet_sand_pct) × tempo poziomu (Run.level_sand_mult) × Π mnozniki
-## z push_rate_mult.
+## Tempo w s/s = stat sand_rate_mult × (1 − quiet_sand_pct) × Π mnozniki z push_rate_mult.
 ## Cichy Piasek (quiet_sand_pct, D8c) ma wlasny limit w rejestrze.
 func rate() -> float:
-	var r := _stat(&"sand_rate_mult") * (1.0 - _stat(&"quiet_sand_pct")) * Run.level_sand_mult
+	var r := _stat(&"sand_rate_mult") * (1.0 - _stat(&"quiet_sand_pct"))
 	for id: StringName in _rate_mults:
 		r *= float(_rate_mults[id])
 	return maxf(r, 0.0)

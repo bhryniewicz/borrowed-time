@@ -40,6 +40,9 @@ var _chute: TextureRect
 var _light: TextureRect
 var _summon: PanelContainer  # M8
 var _summon_l: Label
+## Zabici zaklęciem automatu: figura stoi, aż efekt w nich uderzy (spell_fx/_hub.gd), a następca czeka z wejściem.
+var keep: Dictionary = {}
+var _late: Dictionary = {}  # victim id → pierścień zajęty jeszcze przez figurę z `keep`
 var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
@@ -98,6 +101,8 @@ func _reset() -> void:
 	for id: int in _victims:
 		(_victims[id] as Node).queue_free()
 	_victims.clear()
+	_late.clear()
+	keep = {}
 
 
 ## Kto z pierścieni bije Maszynę: id ofiary → x środka Maszyny (globalnie); reszta stoi spokojnie (pętla piętra).
@@ -132,15 +137,24 @@ func sync(chute: Dictionary, delta: float) -> void:
 			d.set_victim(v)
 			add_child(d)
 			d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
-			d.play_fall(_chute_mouth())  # ofiary v4: spadek tweenem z otworu Zsypu
+			if _ring_kept(i):
+				d.visible = false
+				_late[vid] = i
+			else:
+				d.play_fall(_chute_mouth())  # ofiary v4: spadek tweenem z otworu Zsypu
 			_victims[vid] = d
 		else:
 			d.set_victim(v)
 		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
+		if _late.has(vid) and not _ring_kept(i):
+			_late.erase(vid)
+			d.visible = true
+			d.play_fall(_chute_mouth())
 	if _boss.victim_id >= 0 and not seen.has(_boss.victim_id):
 		_boss.release_ring()  # wszedł do Maszyny – figura stoi dalej
 	for vid: int in _victims.keys():
-		if not seen.has(vid):
+		if not seen.has(vid) and not keep.has(vid):
+			_late.erase(vid)
 			(_victims[vid] as Node).queue_free()
 			_victims.erase(vid)
 	_sync_summons(chute.get("summons", []))
@@ -208,6 +222,11 @@ func _apply_art() -> void:
 	UiAssets.set_sprite(_chute, &"cellar_chute")
 
 
+## Pas ściany piętra (przejścia między piętrami); ten sam kadr co `cellar_wall_v4`.
+func set_art(id: StringName) -> void:
+	UiAssets.set_sprite(_wall, id)
+
+
 ## Otwór Zsypu (stopy ofiary na starcie spadku) w układzie ściany.
 func _chute_mouth() -> Vector2:
 	return (_chute.position + _chute.size * Vector2(0.5, 0.75)).round()
@@ -215,6 +234,29 @@ func _chute_mouth() -> Vector2:
 
 func _chute_pos() -> Vector2:
 	return V3_CHUTE_POS if UiAssets.is_art(&"cellar_chute") else CHUTE_POS
+
+
+## Stoi tu jeszcze figura zabitego zaklęciem.
+func _ring_kept(i: int) -> bool:
+	for vid: int in keep:
+		if _victims.has(vid) and is_equal_approx((_victims[vid] as Damned).position.x, RING_X[i]):
+			return true
+	return false
+
+
+## Stwory widoczne przy pierścieniach razem z bossem (cele efektów zaklęć).
+func victim_ids() -> Array[int]:
+	var out: Array[int] = []
+	for vid: int in _victims:
+		if (_victims[vid] as Damned).visible:
+			out.append(vid)
+	if _boss.victim_id >= 0:
+		out.append(_boss.victim_id)
+	return out
+
+
+func is_boss(victim_id: int) -> bool:
+	return victim_id >= 0 and victim_id == _boss.victim_id
 
 
 ## Obrys stwora przy pierścieniu (stopy = środek dolnej krawędzi) – kotwica efektów pułapek; pusty, gdy go nie ma.

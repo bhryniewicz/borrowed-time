@@ -184,7 +184,7 @@ func run_to_dict() -> Dictionary:
 		push_warning("Save.run_to_dict: " + e)
 	return {
 		"version": RUN_FORMAT_VERSION, "life": Run.life_index, "tick": Run.tick_count, "seed": Run.run_seed,
-		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "sand_s": Hourglass.sand_s(),
+		"character": String(Run.character), "circle": Run.circle, "sand_s": Hourglass.sand_s(),
 		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks), "meta_schema": Meta.SCHEMA_VERSION,
 		"rng": Rng.state(), "state": JSON.from_native(state),
 	}
@@ -207,8 +207,8 @@ func apply_run_dict(d: Dictionary) -> String:
 	Rng.set_seed(int(d.get("seed", 0)))
 	Hourglass.reset()
 	Run.start({"seed": int(d.get("seed", 0)), "life_index": int(d.get("life", 1)),
-		"character": str(d.get("character", Meta.DEFAULT_CHARACTER)), "circle": int(d.get("circle", 1)),
-		"level": int(d.get("level", 1))})
+		"character": str(d.get("character", Meta.DEFAULT_CHARACTER)), "circle": int(d.get("circle", 1))})
+	Run.tutorial.reset()  # trwala instancja: zapis bez samouczka = nieaktywny
 	var roots := run_roots()
 	var codec := SaveCodec.new(roots)
 	codec.decode_fields(Run, st.get("run", {}))
@@ -291,13 +291,12 @@ func has_run() -> bool:
 	return not read_run().is_empty()
 
 
-## Naglowek zapisu dla menu (CONTINUE): {life, character, circle, level, sand_s, life_time_s} albo {}.
+## Naglowek zapisu dla menu (CONTINUE): {life, character, circle, sand_s, life_time_s} albo {}.
 func run_info() -> Dictionary:
 	var d := read_run()
 	if d.is_empty():
 		return {}
 	var out := {"life": int(d["life"]), "character": str(d.get("character", "")), "circle": int(d.get("circle", 1)),
-		"level": int(d.get("level", 1)),
 		"sand_s": float(d.get("sand_s", 0.0)), "life_time_s": float(d.get("life_time_s", 0.0))}
 	return out
 

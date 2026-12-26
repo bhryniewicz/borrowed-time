@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b18b3sa8t41bp"
-path="res://.godot/imported/case_cover.png-7854089465e55b2f91a17fba12da176a.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://cd1o63v3h3qgu"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/case/case_cover.png"
-dest_files=["res://.godot/imported/case_cover.png-7854089465e55b2f91a17fba12da176a.ctex"]
 
 [params]
 

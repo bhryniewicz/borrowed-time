@@ -1,0 +1,37 @@
+{
+  "_note": "Efekt umiejętności pułapki DESTYLAT (scripts/ui/trap_abilities/ecto_still.gd) · ROBOCZE. level: klatka = zabójstwa 0-5, stopy pułapki; ta sama taśma w fiolce przyspieszenia. pour: od stóp + pour_x/pour_y, dopasowany kolumnami do sąsiada. patch, steam w stopach sąsiada (steam tylko revive). params: czasy w s; drop_* = kropla z zabitego, gain_* = dymek +życie, wreck_s = dokąd widać szary wrak, vial_* = lewy górny róg szkła od stóp sąsiada",
+  "tapes": {
+    "level": {
+      "texture": "res://assets/sprites/v3/roj/ability_ecto_still_level.png",
+      "frame_w": 24, "frame_h": 52, "frames": 6, "fps": 14, "anchor": [-22, 72], "hit_frame": 5,
+      "still": 5, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+    },
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_ecto_still_cast.png",
+      "frame_w": 192, "frame_h": 192, "frames": 10, "fps": 14, "anchor": [96, 180], "hit_frame": 3,
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "pour": {
+      "texture": "res://assets/sprites/v3/roj/ability_ecto_still_pour.png",
+      "frame_w": 200, "frame_h": 96, "frames": 10, "fps": 14, "anchor": [0, 66], "hit_frame": 3,
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "patch": {
+      "texture": "res://assets/sprites/v3/roj/ability_ecto_still_patch.png",
+      "frame_w": 160, "frame_h": 176, "frames": 12, "fps": 14, "anchor": [80, 152], "hit_frame": 2,
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "steam": {
+      "texture": "res://assets/sprites/v3/roj/ability_ecto_still_steam.png",
+      "frame_w": 192, "frame_h": 176, "frames": 10, "fps": 12, "anchor": [96, 156], "hit_frame": 2,
+      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    }
+  },
+  "params": {
+    "pour_x": 20, "pour_y": -106, "pour_delay_s": 0.21, "patch_delay_s": 0.43, "steam_delay_s": 0.5,
+    "drop_x": 34, "drop_y": -72, "drop_s": 0.4, "drop_arc": 30,
+    "gain_delay_s": 0.6, "gain_s": 1.3, "gain_up": 6,
+    "wreck_s": 0.78, "shiver_step_s": 0.05, "shiver_deg": 3,
+    "vial_x": 62, "vial_y": -60, "arrow_s": 0.25
+  }
+}

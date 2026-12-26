@@ -1,5 +1,5 @@
-# CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku poziomu
-# (LevelOrderForm): papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
+# CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku firmy:
+# papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
 # Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej z lewej
 # opcja WSZYSTKO ALBO NIC (CreditHourGamble), z prawej pole stempla (CreditHourSeal), a w stopce – jak na raporcie –
 # mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje zawsze

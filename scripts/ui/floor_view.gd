@@ -203,6 +203,11 @@ func bg_texture() -> Texture2D:
 	return _tiles.texture if _tiles != null else null
 
 
+## Tło piętra (przejścia między piętrami); ten sam kadr co `cellar_floor_v4`.
+func set_art(id: StringName) -> void:
+	UiAssets.set_sprite(_tiles, id)
+
+
 func bg_rect() -> Rect2:
 	return Rect2(_tiles.position, _tiles.size) if _tiles != null else Rect2()
 

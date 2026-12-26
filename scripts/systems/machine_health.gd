@@ -3,7 +3,8 @@
 # Kto przy kim stoi (assignments): stwor na pierscieniu k przy k-tej dzialajacej Maszynie (modulo ich liczba), chyba
 # ze sciaga go Kompresor Mgly (efekt taunt) w jej sasiedztwie. Bije (attacks) po dojsciu, nietrzymany, a spowolniony
 # slabiej. Kolejka bez pierscienia nie bije. Ciosy po drodze: podzial Rozdzielacza (share_damage) -> niewrazliwosc
-# (immune_until) -> oslona Projektora -> krysztaly Kompresora i Rozdzielacza (dostaja tyle razy mniej).
+# (immune_until) -> bariera (trap_abilities) -> oslona Projektora i pancerz -> krysztaly Kompresora
+# i Rozdzielacza (dostaja tyle razy mniej).
 # hp 0 = stan MachineSystem.BROKEN: Maszyna nie dziala, a stwory ida do nastepnej.
 # Naprawa do pelna: akcja repair_machine (Zlom, tylko fazy phase.repair.phases) albo zaklecie repair (wszystkie).
 # Wszystkie zepsute w fali lub hordzie = koniec zycia machines_destroyed (LifeSystem).
@@ -70,7 +71,9 @@ static func attacks() -> Array[Dictionary]:
 	for a in assignments():
 		var v: VictimSystem.VictimInst = a["victim"]
 		if v.attack > 0.0 and v.walk_left <= 0.0 and not v.is_held():
-			out.append({"victim": v.id, "machine": a["machine"].id, "attack": v.attack * pace})
+			var rate := v.attack * Run.traps.field.pace(v, pace) * Run.traps.field.attack_mult(v)
+			if rate > 0.0:
+				out.append({"victim": v.id, "machine": a["machine"].id, "attack": rate})
 	return out
 
 
@@ -84,13 +87,17 @@ static func json(m: MachineSystem.MachineInst) -> Dictionary:
 ## Jeden tick walki (PhaseSystem.tick w fali i hordzie).
 func tick() -> void:
 	var harm := {}
+	var field := Run.traps.field
 	for a in attacks():
 		harm[a["machine"]] = float(harm.get(a["machine"], 0.0)) + float(a["attack"])
+		field.reflect(Run.machines.get_inst(a["machine"]), int(a["victim"]),
+			float(a["attack"]) * DB.balance.tick_seconds)
 	_share(harm)
 	for id: int in harm:
 		var m := Run.machines.get_inst(id)
 		if m.immune_until <= Run.life_time_ticks:
-			_hurt(m, float(harm[id]) * DB.balance.tick_seconds * (1.0 - TrapSystem.shield(m)) / _toughness(m))
+			var left := field.absorb(m, float(harm[id]) * DB.balance.tick_seconds)
+			_hurt(m, left * (1.0 - TrapSystem.shield(m)) * (1.0 - field.armor(m)) / _toughness(m))
 
 
 ## Rozdzielacz Klatw: ciosy w jego sasiadow dziela sie po rowno miedzy nich i niego; ciosy w niego zostaja jego.

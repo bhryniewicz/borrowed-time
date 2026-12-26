@@ -195,6 +195,20 @@ func niche_lit(id: String) -> bool:
 	return _lit.has(id) or _mult.has(id) or float(_left.get(id, 0.0)) > 0.0
 
 
+## Bębny jadą albo symbole lecą do komór – zaklęcia jeszcze nie odpaliły.
+func gathering() -> bool:
+	return _spun or _gain_t >= 0.0
+
+
+## Środek wnęki zaklęcia (układ skóry = panelu); nieznane – środek rzędu wnęk.
+func niche_center(id: String) -> Vector2:
+	var e := UiAssets.entry(_id("altar"))
+	var pts: Array = e["niches"]
+	var n := BattleReelSystem.meter_ids().find(id)
+	var at := (_v2(pts[0]) + _v2(pts[pts.size() - 1])) * 0.5 if n < 0 or n >= pts.size() else _v2(pts[n])
+	return at + Vector2(0, float(e["cut"]))
+
+
 # --- stan ------------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:

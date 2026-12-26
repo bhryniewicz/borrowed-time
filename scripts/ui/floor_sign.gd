@@ -15,10 +15,18 @@ const FIRST_FLOOR := 1
 const HOLD_S := 2.0
 const FADE_S := 0.25  # „Ogranicz ruch”
 
+## Czy nową lokację zapowiada już coś innego (winda z tabliczką) – wtedy zejście jest bez sztandaru.
+var replaced := func() -> bool: return false
+
 var _t := -1.0
 var _next: Array = []  # [numer piętra, nazwa] czekające na koniec przejścia
 var _view: FloorSignBanner
 var _held := false
+
+
+## Pasek trasy (RouteBar) sam pokazuje numer i nazwę piętra – wtedy sztandaru nie ma (`ui.route_bar`).
+static func used() -> bool:
+	return not bool(DB.balance.get_value("ui.route_bar", false))
 
 
 ## Podpis nad zawartością pola gry.
@@ -35,7 +43,7 @@ func _ready() -> void:
 	EventBus.life_started.connect(func(p: Dictionary) -> void:
 		announce(FIRST_FLOOR, LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % int(p.get("circle", 1)))))
 	EventBus.floor_entered.connect(func(p: Dictionary) -> void:  # pętla piętra: zejście niżej w tym samym Kręgu
-		if int(p.get("depth", FIRST_FLOOR)) > FIRST_FLOOR:
+		if int(p.get("depth", FIRST_FLOOR)) > FIRST_FLOOR and not replaced.call():
 			announce(int(p["depth"]), LevelPaper.circle_name("UI_CIRCLE_TITLE_%d" % Run.circle)))
 	for sig: Signal in [EventBus.run_loaded, EventBus.life_ended]:
 		sig.connect(func(_p: Dictionary) -> void: clear())
@@ -47,7 +55,8 @@ func _exit_tree() -> void:
 
 func announce(floor_no: int, title: String) -> void:
 	clear()
-	_next = [floor_no, title]
+	if used():
+		_next = [floor_no, title]
 
 
 ## Sztandar wisi albo czeka na koniec przejścia.

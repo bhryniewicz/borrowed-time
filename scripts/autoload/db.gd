@@ -20,11 +20,14 @@ const CHUTE_UPGRADES_PATH := "res://data/chute_upgrades.json"
 const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 ## M9: Kregi (L5) – data/circles.json -> "circles"; DB.circle(n) scala dziedziczone pola + balance.json → circles.<n>.
 const CIRCLES_PATH := "res://data/circles.json"
-## 21.12.2026: poziomy trudnosci Kregow (LevelSystem) – fale, tempo piasku, progi Kajdan.
-const LEVELS_PATH := "res://data/levels.json"
+## Umiejetnosci pulapek: po pliku na pulapke, w pamieci DB.balance pod trap_abilities.<id> (--override dziala).
+const TRAP_ABILITIES_DIR := "res://data/trap_abilities"
 const FLOORS_PATH := "res://data/floors.json"
+const SIDE_DEALS_PATH := "res://data/side_deals/deals.json"
+const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 ## Kurs udzialow (24.12.2026): progi -> odblokowania; czyta ShareTrackSystem.
 const SHARE_TRACK_PATH := "res://data/share_track.json"
+const TUTORIAL_PATH := "res://data/tutorial/steps.json"
 ## Dawny wynik Alembiku (Dusze) – od 24.12.2026 zakazany w tabelach (_validate_m6), tylko gotowe kotly starych zapisow.
 const ALEMBIC_SOULS: StringName = &"souls_x3"
 const ALEMBIC_KINDS: Array[StringName] = [&"common"]
@@ -56,12 +59,14 @@ var alembic_tables: Dictionary = {}
 var chute_upgrades: Dictionary = {}
 ## M9: data/circles.json -> "circles" (posortowane po id).
 var circles: Array = []
-## data/levels.json (caly slownik: levels, circles) – czyta LevelSystem.
-var levels: Dictionary = {}
 ## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
 var floors: Dictionary = {}
+## data/side_deals/deals.json (firms, offers) – czyta SideDealSystem.
+var side_deals: Dictionary = {}
 ## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
 var share_track: Dictionary = {}
+## data/tutorial/steps.json (caly slownik: steps, asides) – czyta TutorialSystem.
+var tutorial: Dictionary = {}
 ## "kategoria/id" -> {pole -> wartosc}; stosowane po scan().
 var _def_overrides: Dictionary = {}
 
@@ -83,9 +88,10 @@ func reload() -> void:
 	audio = _load_whole(AUDIO_PATH)
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
-	levels = _load_whole(LEVELS_PATH)
 	floors = _load_whole(FLOORS_PATH)
+	side_deals = _load_whole(SIDE_DEALS_PATH)
 	share_track = _load_whole(SHARE_TRACK_PATH)
+	tutorial = _load_whole(TUTORIAL_PATH)
 	circles = _load_list(CIRCLES_PATH, "circles")
 	circles.sort_custom(func(a: Variant, b: Variant) -> bool: return int(a.get("id", 0)) < int(b.get("id", 0)))
 	chute_upgrades = {}
@@ -99,6 +105,17 @@ func reload() -> void:
 
 func load_balance() -> void:
 	balance = Balance.from_json(Balance.PATH)
+	var abilities := {}
+	if DirAccess.dir_exists_absolute(TRAP_ABILITIES_DIR):
+		for f in DirAccess.get_files_at(TRAP_ABILITIES_DIR):  # posortowane przez Godota
+			if f.ends_with(".json"):
+				abilities[f.get_basename()] = _load_whole("%s/%s" % [TRAP_ABILITIES_DIR, f])
+	balance.data["trap_abilities"] = abilities
+
+
+## Dane umiejetnosci pulapki ({} = pulapka bez umiejetnosci).
+func trap_ability(id: StringName) -> Dictionary:
+	return balance.get_value("trap_abilities.%s" % id, {})
 
 
 ## Czysci nadpisania definicji i wczytuje dane od nowa (testy, kolejne przebiegi).
@@ -374,12 +391,15 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m7())
 	out.append_array(_validate_m9())
 	out.append_array(_validate_m11())
-	out.append_array(LevelSystem.validate(_string_keys()))
+	out.append_array(LevelSystem.validate())
 	out.append_array(PhaseSystem.validate())
 	out.append_array(BattleReelSystem.validate())
+	out.append_array(TrapSystem.Field.validate(_string_keys()))
 	out.append_array(DecreeOffer.validate(_string_keys()))
 	out.append_array(ShareTrackSystem.validate(_string_keys()))
+	out.append_array(_validate_side_deals())
 	out.append_array(CreditSystem.validate(_string_keys()))
+	out.append_array(Run.TutorialSystem.validate(_string_keys()))
 	for category: StringName in defs:
 		var bucket: Dictionary = defs[category]
 		for id: StringName in bucket:
@@ -691,6 +711,20 @@ func _validate_paths(where: String, v: Variant) -> Array[String]:
 		var head := (v as String).get_slice(".", 0)
 		if (v as String).contains(".") and head in ["counter", "floor", "crystals"] and not balance.has_value(v):
 			out.append("%s: brak sciezki '%s' w balance.json" % [where, v])
+	return out
+
+
+func _validate_side_deals() -> Array[String]:
+	var catalog := {}
+	for e: Dictionary in effects:
+		catalog[str(e.get("id", ""))] = true
+	var kinds := {}
+	for s: Dictionary in stats:
+		kinds[str(s.get("id", ""))] = str(s.get("kind", ""))
+	var out := SideDeals.validate(_string_keys(), _validate_effect.bind(catalog, kinds))
+	for o: Dictionary in side_deals.get("offers", []):
+		for part: String in ["gain", "price"]:
+			out.append_array(_validate_desc("side_deals '%s'" % o.get("id", ""), o, part + "_key", part + "_args"))
 	return out
 
 

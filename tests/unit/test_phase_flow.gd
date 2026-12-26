@@ -90,6 +90,9 @@ func _break_lengths(life_seed: int) -> Array:
 		if Run.phase.phase == PhaseSystem.WAVE:
 			GameAPI.advance(1)
 			continue
+		if Run.phase.phase == PhaseSystem.SHOP:
+			Flow.act(&"leave_shop")
+			continue
 		if Run.phase.phase == PhaseSystem.BREAK:
 			var started: Dictionary = rec.call(&"of", "break_started").back()
 			assert_eq(Run.phase.break_total_s(), float(started["total_s"]))

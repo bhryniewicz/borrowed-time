@@ -1,0 +1,10 @@
+{
+  "key": "filings_armor",
+  "name_key": "ABILITY_RELIC_MILL_NAME",
+  "desc_key": "ABILITY_RELIC_MILL_DESC",
+  "desc_args": {"n": ["@trigger.n", "int"], "p": ["@params.armor", "pct"], "r": ["@params.thorns", "pct"], "t": ["@params.buff_s", "num"]},
+  "trigger": {"type": "kills", "n": 6},
+  "duration_s": 0,
+  "params": {"armor": 0.4, "thorns": 0.5, "buff_s": 10},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

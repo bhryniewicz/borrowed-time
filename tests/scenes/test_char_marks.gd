@@ -1,5 +1,5 @@
-# Znaki ukończeń na karcie postaci (CharMarksRow): komplet tekstur, dwa stany z `set_marks`, brak dymków, rząd na środku
-# druku i w papierze.
+# Rząd sześciu znaków postaci (CharMarksRow; od 25.12.2026 karta pokazuje zamiast niego CharDoneBadge): komplet
+# tekstur, dwa stany z `set_marks`, brak dymków.
 extends GutTest
 
 
@@ -40,13 +40,3 @@ func test_demo_layouts() -> void:
 		var row := _row(CharMarksRow.demo(id))
 		var won := CharMarksRow.IDS.filter(func(m: StringName) -> bool: return row.state_of(m) == CharMarksRow.MASTER)
 		assert_eq(won.size(), counts[id], String(id))
-
-
-func test_row_centered_on_print() -> void:
-	var body := Control.new()
-	add_child_autofree(body)
-	CharInfoBody.fill(body, {"id": "butcher", "marks": CharMarksRow.demo(&"butcher")})
-	var row := body.get_node("Marks") as CharMarksRow
-	assert_almost_eq(row.position.x + row.size.x * 0.5, CharInfoBody.HEAD.get_center().x, 0.5)
-	assert_gte(row.position.x, CharInfoBody.X)
-	assert_lte(row.position.y + row.size.y, CharInfoBody.H - 28.0, "nad oderwanym brzegiem")

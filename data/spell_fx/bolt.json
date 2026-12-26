@@ -1,0 +1,13 @@
+{
+  "tapes": {
+    "cell": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_cell.png", "frame_w": 128, "frame_h": 144, "frames": 8, "cols": 8, "fps": 18, "anchor": [64, 72], "hit_frame": 2, "still": 3, "scale": 1, "layer": "panel", "blend": "mix"},
+    "cast": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_cast.png", "frame_w": 192, "frame_h": 208, "frames": 10, "cols": 5, "fps": 18, "anchor": [96, 112], "hit_frame": 4, "still": 3, "scale": 1, "layer": "panel", "blend": "mix"},
+    "fly": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_fly.png", "frame_w": 128, "frame_h": 128, "frames": 8, "cols": 8, "fps": 18, "anchor": [52, 52], "hit_frame": 0, "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
+    "burst": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_burst.png", "frame_w": 480, "frame_h": 160, "frames": 8, "cols": 4, "fps": 16, "anchor": [240, 56], "hit_frame": 1, "still": 2, "scale": 1, "layer": "board", "blend": "mix"},
+    "strike": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_strike.png", "frame_w": 192, "frame_h": 480, "frames": 12, "cols": 6, "fps": 18, "anchor": [96, 416], "hit_frame": 2, "still": 3, "scale": 1, "layer": "board", "blend": "mix"},
+    "strike2": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_strike2.png", "frame_w": 192, "frame_h": 480, "frames": 12, "cols": 6, "fps": 18, "anchor": [96, 416], "hit_frame": 2, "still": 3, "scale": 1, "layer": "board", "blend": "mix"},
+    "scorch": {"file": "res://assets/sprites/v3/roj/spellfx_bolt_scorch.png", "frame_w": 192, "frame_h": 80, "frames": 10, "cols": 5, "fps": 14, "anchor": [96, 40], "hit_frame": 0, "still": 2, "scale": 1, "layer": "board", "blend": "mix"}
+  },
+  "params": {"cast_s": 0.2, "from_dy": -16, "fly_s": 0.28, "arc": 160, "sky_y": 156, "spread_s": 0.09, "floor_dy": 42,
+    "rounds_max": 4, "again_s": 0.1, "flash_a": 0.35, "again_flash_a": 0.15, "flash_s": 0.18, "shake_px": 2, "shake_frames": 8}
+}

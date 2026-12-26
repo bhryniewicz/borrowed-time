@@ -1,0 +1,64 @@
+{
+  "_note": "Efekt umiejętności pułapki GŁUCHY DZWON (scripts/ui/trap_abilities/exorcism_bell.gd) · ROBOCZE. params: *_speed = mnożnik fps taśmy, wave_down/cast_up = px od środka pułapki, front_px_s = prędkość czoła fali (px świata w poziomie), far_* = promień (px) dalekich kręgów rysowanych kodem, daze_* = klatki taśmy hit",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_exorcism_bell_cast.png",
+      "frame_w": 192,
+      "frame_h": 176,
+      "frames": 10,
+      "fps": 12,
+      "anchor": [96, 88],
+      "hit_frame": 4,
+      "still": 5,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "wave": {
+      "texture": "res://assets/sprites/v3/roj/ability_exorcism_bell_wave.png",
+      "frame_w": 480,
+      "frame_h": 240,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [240, 120],
+      "hit_frame": 1,
+      "still": 3,
+      "scale": 2,
+      "layer": "under",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "hit": {
+      "texture": "res://assets/sprites/v3/roj/ability_exorcism_bell_hit.png",
+      "frame_w": 112,
+      "frame_h": 96,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [56, 48],
+      "hit_frame": 2,
+      "still": 3,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "cast_speed": 1.3,
+    "cast_up": 6,
+    "wave_speed": 1.8,
+    "wave_down": 20,
+    "front_px_s": 1400,
+    "far_from": 400,
+    "far_to": 1300,
+    "shake_px": 3,
+    "shake_frames": 8,
+    "daze_from": 1,
+    "daze_to": 4,
+    "daze_fps": 9,
+    "daze_down": 14,
+    "boss_down": 56,
+    "boss_zoom": 2
+  }
+}

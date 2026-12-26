@@ -47,7 +47,3 @@ func test_years_state_and_snapshot() -> void:
 	var ys_json: Dictionary = GameAPI.snapshot()["run"]["years_state"]
 	assert_eq(ys_json["rule_key"], "CIRCLE_2_RULE")
 	assert_eq(ys_json["rule_args"], DB.circle_rule_args(2))
-	var rules: Array = GameAPI.snapshot()["circle_rules"]
-	assert_eq(rules.size(), DB.circle_count())
-	assert_eq(rules[6]["rule_args"], DB.circle_rule_args(7))
-	assert_eq(rules[6]["rule_key"], "CIRCLE_7_RULE")

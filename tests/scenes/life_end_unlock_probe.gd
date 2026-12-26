@@ -51,8 +51,8 @@ func _run() -> void:
 	await _wait(2.5)  # animacja nabicia logo połyka pierwszy klik
 	await _press(menu._buttons.get_node_or_null("NewLife") as Control)
 	await _wait(1.0)
-	# wybór postaci i teczki pokazuje new_game_path_probe
-	GameAPI.decide({"id": "begin_life", "params": {"circle": 1, "level": 1}})
+	# wybór postaci pokazuje new_game_path_probe
+	GameAPI.decide({"id": "begin_life", "params": {}})
 	var guard := 0.0
 	while not Run.is_alive and guard < 10.0:
 		await _wait(0.1)

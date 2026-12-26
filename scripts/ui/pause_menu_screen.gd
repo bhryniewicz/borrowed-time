@@ -29,6 +29,7 @@ const Z_TOP := 2
 const ITEMS := [
 	[&"resume", "UI_PAUSE_RESUME"],
 	[&"settings", "UI_MENU_SETTINGS"],
+	[&"tutorial_skip", "UI_TUT_END"],  # tylko w trakcie szkolenia
 	[&"abandon_run", "UI_PAUSE_ABANDON"],
 	[&"main_menu", "UI_PAUSE_MAIN_MENU"],
 	[&"quit", "UI_MENU_QUIT"],
@@ -63,6 +64,7 @@ func _ready() -> void:
 	resized.connect(_layout)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 	EventBus.menu_closed.connect(_on_menu_closed)
+	EventBus.tutorial_done.connect(func(_p: Dictionary) -> void: _rebuild.call_deferred())
 
 
 func _notification(what: int) -> void:
@@ -82,6 +84,8 @@ func _rebuild() -> void:
 	var menu: Dictionary = GameAPI.menu_json()
 	for it: Array in ITEMS:
 		var id: StringName = it[0]
+		if id == &"tutorial_skip" and MenuBits.find(id).is_empty():
+			continue
 		var row := MenuTextButton.new()
 		row.name = String(id).to_pascal_case()
 		row.text = tr(str(it[1]))

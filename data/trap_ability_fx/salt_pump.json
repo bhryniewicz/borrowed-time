@@ -1,0 +1,25 @@
+{
+  "_note": "Efekt umiejętności pułapki SOLNY ODRZUT (scripts/ui/trap_abilities/salt_pump.gd) · ROBOCZE. cast w `muzzle`; wave i crust kafelkowane co tile_w przez całą salę na linii stóp stworów, wszystkie kafelki w tej samej klatce. params: czasy w s, back_px = o ile stwór odjeżdża w tył, step_s/hop_px = krok w drodze powrotnej, spray_* = bryzg na stworze",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_salt_pump_cast.png",
+      "frame_w": 240, "frame_h": 160, "frames": 8, "fps": 14, "anchor": [120, 68], "hit_frame": 2,
+      "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "wave": {
+      "texture": "res://assets/sprites/v3/roj/ability_salt_pump_wave.png",
+      "frame_w": 384, "frame_h": 128, "frames": 10, "fps": 14, "anchor": [0, 80], "hit_frame": 3,
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "crust": {
+      "texture": "res://assets/sprites/v3/roj/ability_salt_pump_crust.png",
+      "frame_w": 384, "frame_h": 64, "frames": 8, "fps": 3, "anchor": [0, 32], "hit_frame": 2,
+      "still": 2, "scale": 1, "layer": "under", "loop": false, "filter": "nearest"
+    }
+  },
+  "params": {
+    "wave_delay_s": 0.14, "crust_delay_s": 0.36, "tile_w": 384,
+    "back_px": 44, "slide_s": 0.26, "step_s": 0.36, "hop_px": 4,
+    "spray_s": 0.4, "spray_px": 46, "shake_px": 2, "shake_frames": 6
+  }
+}

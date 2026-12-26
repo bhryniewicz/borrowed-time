@@ -1,0 +1,10 @@
+{
+  "key": "cold_fog",
+  "name_key": "ABILITY_MIST_COMPRESSOR_NAME",
+  "desc_key": "ABILITY_MIST_COMPRESSOR_DESC",
+  "desc_args": {"n": ["@trigger.n", "int"], "t": ["@duration_s", "num"], "p": ["@params.blind", "pct"], "w": ["@params.slow", "pct"]},
+  "trigger": {"type": "crowd", "n": 2, "scope": "self", "cooldown_s": 12},
+  "duration_s": 7,
+  "params": {"blind": 0.5, "slow": 0.4},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

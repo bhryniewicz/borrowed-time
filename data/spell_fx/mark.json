@@ -1,0 +1,83 @@
+{
+  "tapes": {
+    "cast": {
+      "file": "res://assets/sprites/v3/roj/spellfx_mark_cast.png",
+      "frame_w": 128,
+      "frame_h": 160,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        64,
+        96
+      ],
+      "hit_frame": 6,
+      "still": 4,
+      "scale": 1,
+      "layer": "panel",
+      "blend": "mix"
+    },
+    "fly": {
+      "file": "res://assets/sprites/v3/roj/spellfx_mark_fly.png",
+      "frame_w": 112,
+      "frame_h": 112,
+      "frames": 8,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        38,
+        46
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "sky",
+      "blend": "mix"
+    },
+    "hit": {
+      "file": "res://assets/sprites/v3/roj/spellfx_mark_hit.png",
+      "frame_w": 192,
+      "frame_h": 192,
+      "frames": 12,
+      "cols": 12,
+      "fps": 14,
+      "anchor": [
+        96,
+        96
+      ],
+      "hit_frame": 1,
+      "still": 5,
+      "scale": 1,
+      "layer": "board",
+      "blend": "mix"
+    },
+    "over": {
+      "file": "res://assets/sprites/v3/roj/spellfx_mark_over.png",
+      "frame_w": 96,
+      "frame_h": 112,
+      "frames": 14,
+      "cols": 14,
+      "fps": 14,
+      "anchor": [
+        48,
+        104
+      ],
+      "hit_frame": 0,
+      "still": 3,
+      "scale": 1,
+      "layer": "board",
+      "blend": "mix"
+    }
+  },
+  "params": {
+    "cast_s": 0.333,
+    "fly_from_y": -24,
+    "fly_s": 0.3,
+    "arc": 60,
+    "over_delay_s": 0.35,
+    "over_gap": 4,
+    "over_gap_boss": -52,
+    "shake_px": 2,
+    "shake_frames": 6
+  }
+}

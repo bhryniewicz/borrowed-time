@@ -1,0 +1,367 @@
+# Samouczek „Szkolenie wstępne” – ekran (26.12.2026). main.gd dokłada ten węzeł i włącza logikę (GameAPI.tutorial_ui).
+# Czyta run.tutorial (Run.tutorial.to_json) i GameAPI.between_screen, a decyzje woła tylko przez GameAPI.decide:
+#   tutorial_ask  → druk pytania (TAK / NIE), `ringing` → połączenie przychodzące, `call` → duże okno,
+#   `live` → małe okno w rogu + wskazanie elementu, `hold` → sama miniatura z X.
+# Teksty pisze logika (`text_key`), tu dochodzą tylko linie na bezczynność (`<klucz>_IDLE`) i na inną czynność niż
+# trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Nowa kwestia czeka, aż skończą się bębny, sztandar i przejścia
+# (targets.game_busy, najwyżej WAIT_MAX). W menu pauzy i na raporcie z kolejką plansz okno znika.
+# Enter: gdy DALEJ jest czynne, bierze go rozmowa (PhaseHud startuje nim falę); spacja zostaje dla wajchy.
+# `start_after_abandon` – SZKOLENIE z menu przy zapisanym zleceniu, po druku zerwania (MainMenuScreen).
+extends CanvasLayer
+
+const GROUP := &"tutorial_hub"
+const CALL := preload("res://scenes/ui/tutorial/call_screen.tscn")
+const LIVE := preload("res://scenes/ui/tutorial/live_window.tscn")
+const MARK := preload("res://scripts/ui/tutorial/highlight.gd")
+const TARGETS := preload("res://scripts/ui/tutorial/targets.gd")
+const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
+const LIVE_MODE := preload("res://scripts/ui/tutorial/live_window.gd").Mode
+const LAYER := 49  # nad drukami wyboru (48), pod przejściami (50)
+const LAYER_VISIT := ControllerVisitFx.TOP_LAYER + 1  # kartki kontrolera leżą wyżej
+const POLL_S := 0.1
+const WAIT_MAX := 9.0
+const BYE_S := 5.0
+## Czynności, które nie są pomyłką w kroku.
+const NEUTRAL: Array[String] = ["open_menu", "resume", "main_menu", "quit", "schematics_mark_seen", "noop",
+	"reels_survivor_pick", "crest_power"]
+
+var call_screen: Control
+var live: Control
+var mark: Control
+var targets := TARGETS.new()
+var _poll := 0.0
+var _sig := ""  # pokazana kwestia
+var _spot := ""  # co decydowało o miejscu okna
+var _wait := 0.0
+var _idle_t := 0.0
+var _idle_said := false
+var _wrong_said := false
+var _bye := ""  # pożegnanie czekające na wolny ekran
+var _bye_t := 0.0
+var _was := ""  # call_state sprzed końca
+var _ended := false
+
+
+func _init() -> void:
+	name = "TutorialHub"
+	layer = LAYER
+	add_to_group(GROUP)
+
+
+func _ready() -> void:
+	mark = MARK.new()
+	add_child(mark)
+	live = LIVE.instantiate() as Control
+	add_child(live)
+	call_screen = CALL.instantiate() as Control
+	add_child(call_screen)
+	call_screen.answered.connect(func(yes: bool) -> void: _decide(&"tutorial_start" if yes else &"tutorial_skip"))
+	call_screen.taken.connect(_decide.bind(&"tutorial_answer_call"))
+	for s: Signal in [call_screen.declined, call_screen.skip_pressed, live.skip_pressed]:
+		s.connect(_decide.bind(&"tutorial_skip"))
+	for s: Signal in [call_screen.next_pressed, live.next_pressed]:
+		s.connect(_decide.bind(&"tutorial_next"))
+	for s: Signal in [EventBus.tutorial_step, EventBus.menu_opened, EventBus.menu_closed, EventBus.screen_opened,
+			EventBus.screen_closed]:
+		s.connect(func(_p: Dictionary) -> void: _poll = 0.0)
+	EventBus.tutorial_call.connect(_on_call)
+	EventBus.tutorial_done.connect(_on_done)
+	EventBus.action.connect(_on_action)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_sig = ""
+		_poll = 0.0
+
+
+static func data() -> Dictionary:
+	return Run.tutorial.to_json()
+
+
+func _decide(id: StringName) -> void:
+	for a: Dictionary in GameAPI.available_actions():
+		if a["id"] == id and bool(a["enabled"]):
+			GameAPI.decide({"id": id, "params": a.get("params", {})})
+			break
+	_poll = 0.0
+
+
+## Po zerwaniu zapisanego zlecenia main.gd w tej samej klatce otwiera wybór postaci albo pytanie; stamtąd dzwonek.
+func start_after_abandon() -> void:
+	if GameAPI.between_screen != Run.TutorialSystem.SCREEN_ASK and not GameAPI.main_menu_open:
+		GameAPI.decide({"id": "main_menu"})
+	_decide(&"tutorial_start")
+
+
+# --- obraz ---------------------------------------------------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	_poll -= delta
+	_bye_t -= delta
+	_idle_t += delta
+	var fresh := _poll <= 0.0
+	if fresh:
+		_poll = POLL_S
+		_sync()
+	if _wait > 0.0:
+		_wait -= delta
+
+
+func _sync() -> void:
+	var d := data()
+	var state := str(d["call_state"])
+	if GameAPI.between_screen == Run.TutorialSystem.SCREEN_ASK:
+		_leave_live()
+		_take_keys()
+		call_screen.open(VIEWS.ASK)
+		return
+	match state:
+		"ringing":
+			_leave_live()
+			_take_keys()
+			call_screen.open(VIEWS.RING)
+			return
+		"call":
+			_leave_live()
+			_take_keys()
+			call_screen.open(VIEWS.CALL)
+			_say_call(d)
+			return
+	if call_screen.view != VIEWS.NONE:
+		call_screen.leave(live.window_rect(_area([])) if Run.is_alive else Rect2())
+	if state == "none":
+		_sync_bye()
+	else:
+		_sync_live(d)
+
+
+## Menu główne zostaje pod spodem – klawisze nie mogą go naciskać.
+func _take_keys() -> void:
+	var f := get_viewport().gui_get_focus_owner()
+	if f != null and not is_ancestor_of(f):
+		f.release_focus()
+
+
+func _say_call(d: Dictionary) -> void:
+	var text := _text(d, "")
+	call_screen.portrait.mood = str(d["face"])
+	call_screen.bubble.set_next(bool(d["next_enabled"]), str(d["next_key"]))
+	if text != _sig:
+		_sig = text
+		call_screen.bubble.say(text)
+		_restart_idle()
+	_idle(d, call_screen.bubble)
+
+
+func _leave_live() -> void:
+	live.hide_all()
+	mark.clear()
+	_spot = ""
+
+
+func _sync_live(d: Dictionary) -> void:
+	if GameAPI.menu_open or call_screen.view != VIEWS.NONE or not targets.bind(get_parent()):
+		live.hide_all()
+		mark.clear()
+		_spot = ""
+		if GameAPI.menu_open:
+			_sig = ""
+		return
+	var text := _text(d, "")
+	layer = LAYER_VISIT if str(d["aside"]) == "a_decree" else LAYER
+	var names: Array = d["highlight"]
+	if text == "":
+		_sig = ""
+		mark.clear()
+		_place("mini", names, [])
+		return
+	var id := "%s|%s|%s" % [d["step"], d["aside"], text]
+	if id != _sig:
+		if live.mode == LIVE_MODE.FULL and _wait <= 0.0:
+			_wait = WAIT_MAX
+		if Run.is_alive and targets.game_busy() and (_wait > 0.0 or live.mode != LIVE_MODE.FULL):
+			mark.clear()
+			_place("mini", names, [])
+			return
+		_wait = 0.0
+	var spots: Array[Rect2] = []
+	if Run.is_alive:
+		spots = targets.rects(names)
+	if id != _sig:
+		_sig = id
+		_spot = _spot_key(names, spots)
+		live.say(text, d, _area(names), spots, _soft(names))
+		_restart_idle()
+	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot:
+		_spot = _spot_key(names, spots)
+		live.place(_area(names), spots, _soft(names))
+	live.set_next(bool(d["next_enabled"]), str(d["next_key"]))
+	mark.show_on(spots, bool(d["pauses"]), live.rects())
+	_idle(d, live.bubble)
+
+
+## Miniatura albo okno zmienia miejsce tylko, gdy zmieni się to, co jest na ekranie, nie z każdym ruchem demona.
+func _spot_key(names: Array, spots: Array[Rect2]) -> String:
+	var tabs := targets.panel.tabs()
+	return "%s|%d|%s|%s|%s" % [names, spots.size(), tabs.open_tab if tabs != null else &"", GameAPI.overlay(),
+		get_viewport().get_visible_rect().size]
+
+
+func _place(kind: String, names: Array, spots: Array[Rect2]) -> void:
+	var key := kind + _spot_key(names, spots)
+	if key == _spot and live.mode == LIVE_MODE.MINI:
+		return
+	_spot = key
+	live.mini(_area(names), _soft(names))
+
+
+## Pole gry; przy ekranach wyboru i na raporcie – cały ekran.
+func _area(names: Array) -> Rect2:
+	var view := get_viewport().get_visible_rect()
+	if not Run.is_alive or names.any(func(n: String) -> bool: return n in TARGETS.SCREENS) or targets.panel == null:
+		return view
+	view.size.x -= SidePanelJ4.frame_width()
+	return view
+
+
+func _soft(names: Array) -> Array[Rect2]:
+	var out := TARGETS.clickable(get_parent(), self)
+	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
+		out.append_array(targets.rects(["floor", "wall", "plaque"].filter(
+			func(n: String) -> bool: return not names.has(n))))
+	return out
+
+
+# --- teksty --------------------------------------------------------------------------------------------------------
+
+func _text(d: Dictionary, suffix: String) -> String:
+	var key := str(d["text_key"])
+	if key == "":
+		return ""
+	var t := tr(key + suffix)
+	return "" if t == key + suffix else t.format(d["text_args"])
+
+
+func _restart_idle() -> void:
+	_idle_t = 0.0
+	_idle_said = false
+	_wrong_said = false
+
+
+## Długo nic – jedna linia na zachętę, potem wraca właściwa kwestia.
+func _idle(d: Dictionary, bubble: Control) -> void:
+	if _idle_said or bubble.typing() or _idle_t < _cfg("tutorial_idle_s"):
+		return
+	_idle_said = true
+	var line := _text(d, "_IDLE")
+	if line != "":
+		bubble.aside(line, _cfg("tutorial_line_s"))
+
+
+static func _cfg(key: String) -> float:
+	return float(DB.balance.get_value("ui.%s" % key, 0.0))
+
+
+## Udana czynność, która nie skończyła kroku.
+func _on_action(p: Dictionary) -> void:
+	if not bool(p.get("ok", false)) or str(p["id"]) in NEUTRAL or str(p["id"]).begins_with("tutorial_"):
+		return
+	_check_wrong.call_deferred(_sig)
+
+
+func _check_wrong(sig: String) -> void:
+	if sig == "" or _wrong_said or live.mode != LIVE_MODE.FULL:
+		return
+	var d := data()
+	if "%s|%s|%s" % [d["step"], d["aside"], _text(d, "")] != sig:
+		return
+	var line := _text(d, "_WRONG")
+	if line != "":
+		_wrong_said = true
+		live.bubble.aside(line, _cfg("tutorial_line_s"))
+
+
+# --- koniec --------------------------------------------------------------------------------------------------------
+
+func _on_call(p: Dictionary) -> void:
+	_was = str(p["prev"])
+	_poll = 0.0
+
+
+func _on_done(p: Dictionary) -> void:
+	_poll = 0.0
+	var by_player := int(p["index"]) > 0
+	match str(p["reason"]):
+		"completed", "life_ended":
+			_bye = "UI_TUT_BYE"
+		"skipped":
+			_bye = ("UI_TUT_DECLINED" if _was == "ringing" else "UI_TUT_SKIPPED") if by_player else ""
+		_:
+			_bye = ""
+	_sig = ""
+
+
+## Jedno zdanie na koniec, bez przycisków; samo znika.
+func _sync_bye() -> void:
+	mark.clear()
+	layer = LAYER
+	if _bye != "":
+		if GameAPI.menu_open or GameAPI.main_menu_open:
+			_bye = ""
+			return
+		targets.bind(get_parent())
+		live.farewell(tr(_bye), "smile" if _bye == "UI_TUT_BYE" else "impatient", _area([]), _soft([]))
+		_bye = ""
+		_bye_t = BYE_S
+		_ended = true
+	elif _ended and (_bye_t <= 0.0 or GameAPI.menu_open or GameAPI.main_menu_open):
+		_ended = false
+		live.queue_free()  # świeże okno na następne szkolenie
+		_renew_live()
+	elif not _ended:
+		live.hide_all()
+	_spot = ""
+
+
+func _renew_live() -> void:
+	live = LIVE.instantiate() as Control
+	add_child(live)
+	move_child(live, mark.get_index() + 1)
+	live.skip_pressed.connect(_decide.bind(&"tutorial_skip"))
+	live.next_pressed.connect(_decide.bind(&"tutorial_next"))
+
+
+# --- klawisze ------------------------------------------------------------------------------------------------------
+
+func _input(e: InputEvent) -> void:
+	if call_screen.view != VIEWS.NONE and not call_screen.leaving():
+		_full_input(e)
+		return
+	var k := e as InputEventKey
+	if k == null or not k.pressed or k.echo or not k.keycode in [KEY_ENTER, KEY_KP_ENTER] \
+			or live.mode != LIVE_MODE.FULL or not live.bubble.next.visible:
+		return
+	get_viewport().set_input_as_handled()
+	if live.bubble.typing():
+		live.bubble.finish()
+	else:
+		live.bubble.next.press()
+
+
+## Na całym ekranie klawisze i pad należą do rozmowy; przechodzą tylko F-klawisze i Esc na pytaniu (main.gd).
+func _full_input(e: InputEvent) -> void:
+	if not (e is InputEventKey or e is InputEventJoypadButton or e is InputEventJoypadMotion):
+		return
+	var k := e as InputEventKey
+	if k != null and k.keycode >= KEY_F1 and k.keycode <= KEY_F12:
+		return
+	if e.is_action_pressed(&"ui_cancel") and call_screen.view == VIEWS.ASK:
+		return
+	get_viewport().set_input_as_handled()
+	if e.is_action_pressed(&"ui_accept"):
+		call_screen.accept()
+	elif e.is_action_pressed(&"ui_left") or e.is_action_pressed(&"ui_up"):
+		call_screen.pick(-1)
+	elif e.is_action_pressed(&"ui_right") or e.is_action_pressed(&"ui_down") or e.is_action_pressed(&"ui_focus_next"):
+		call_screen.pick(1)

@@ -27689,22 +27689,6 @@
       "filter": "linear"
     },
     {
-      "id": "level_select_bg",
-      "file": "assets/sprites/v3/level_select/level-bg.png",
-      "size": [
-        960,
-        540
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_select.py (proceduralnie, 21.12.2026 – ROBOCZE, szkic kompozycji; docelowo grafika autora)",
-      "note": "Tło ekranu wyboru poziomu (makieta 21.12.2026): lej Kręgu I z trzema bramami na półkach, niższe Kręgi zasugerowane w mgle – pod tablicą teczek. Na cały ekran ×2 liniowo.",
-      "display_scale": 2.0,
-      "filter": "linear"
-    },
-    {
       "id": "level_glyph_locked",
       "file": "assets/ui/level_select/glyph_level_locked.png",
       "size": [
@@ -27719,102 +27703,6 @@
       "note": "Kłódka zablokowanej wnęki w Alembiku; pixel art 28 px ×3, tokeny palety, obrys ink."
     },
     {
-      "id": "level_order_sheet",
-      "file": "assets/ui/level_select/level_order_sheet.png",
-      "size": [
-        540,
-        812
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu (wybór poziomu, krok 2): papier, bordowy pasek i przerywane pole pieczątki jak form_choice / form_report, bez tekstów i bez cienia.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_order_sheet_2",
-      "file": "assets/ui/level_select/level_order_sheet_2.png",
-      "size": [
-        540,
-        812
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu 2 – jak level_order_sheet (poziom 1), inaczej wyrwana góra i dół.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_order_sheet_3",
-      "file": "assets/ui/level_select/level_order_sheet_3.png",
-      "size": [
-        540,
-        812
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk zlecenia poziomu 3 – jak level_order_sheet (poziom 1), inaczej wyrwana góra i dół.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_back",
-      "file": "assets/ui/level_select/case/case_back.png",
-      "size": [
-        364,
-        412
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Tył teczki Kręgu z zakładką, pod dokumentem; margines 12 px.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_cover",
-      "file": "assets/ui/level_select/case/case_cover.png",
-      "size": [
-        364,
-        412
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Okładka otwartej teczki Kręgu bez tekstów i zdjęcia; margines 12 px.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_seal_1",
-      "file": "assets/ui/level_select/case/case_seal_1.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Otchłań: brama z duszą.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "level_case_seal_2",
       "file": "assets/ui/level_select/case/case_seal_2.png",
       "size": [
@@ -27827,38 +27715,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
       "note": "Lakowa pieczęć zamkniętej teczki – Żądza: pęknięte serce.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_seal_3",
-      "file": "assets/ui/level_select/case/case_seal_3.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Obżarstwo: paszcza.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_seal_4",
-      "file": "assets/ui/level_select/case/case_seal_4.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Chciwość: zegarek między stosami monet.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -27879,54 +27735,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "level_case_seal_6",
-      "file": "assets/ui/level_select/case/case_seal_6.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Herezja: płonąca księga.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_seal_7",
-      "file": "assets/ui/level_select/case/case_seal_7.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Przemoc: buzdygan z kolcami.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_seal_8",
-      "file": "assets/ui/level_select/case/case_seal_8.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Lakowa pieczęć zamkniętej teczki – Oszustwo: maska.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "level_case_seal_9",
       "file": "assets/ui/level_select/case/case_seal_9.png",
       "size": [
@@ -27939,246 +27747,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
       "note": "Lakowa pieczęć zamkniętej teczki – Zdrada: sztylet opleciony wężem.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_mark_1",
-      "file": "assets/ui/level_select/case/case_mark_1.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Otchłań: brama z duszą.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_2",
-      "file": "assets/ui/level_select/case/case_mark_2.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Żądza: pęknięte serce.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_3",
-      "file": "assets/ui/level_select/case/case_mark_3.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Obżarstwo: paszcza.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_4",
-      "file": "assets/ui/level_select/case/case_mark_4.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Chciwość: zegarek między stosami monet.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_5",
-      "file": "assets/ui/level_select/case/case_mark_5.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Gniew: pięść w rękawicy.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_6",
-      "file": "assets/ui/level_select/case/case_mark_6.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Herezja: płonąca księga.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_7",
-      "file": "assets/ui/level_select/case/case_mark_7.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Przemoc: buzdygan z kolcami.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_8",
-      "file": "assets/ui/level_select/case/case_mark_8.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Oszustwo: maska.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_mark_9",
-      "file": "assets/ui/level_select/case/case_mark_9.png",
-      "size": [
-        100,
-        100
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Odcisk tuszu na otwartej teczce (biały, kolor nadaje gra) – Zdrada: sztylet opleciony wężem.",
-      "filter": "linear",
-      "display_scale": 0.5
-    },
-    {
-      "id": "level_case_doc",
-      "file": "assets/ui/level_select/case/case_doc.png",
-      "size": [
-        184,
-        354
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Druk w otwartej teczce Kręgu – wysuwa się po wskazaniu; margines 12 px.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_case_shadow",
-      "file": "assets/ui/level_select/case/case_shadow.png",
-      "size": [
-        404,
-        452
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_cases.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Miękki cień teczki Kręgu (margines 32 px).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_order_foot",
-      "file": "assets/ui/level_select/level_order_foot.png",
-      "size": [
-        540,
-        206
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Stopka druku zlecenia: przerywane pole pieczątki – kładziona tylko na otwarte druki.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_photo_edge_1",
-      "file": "assets/ui/level_select/level_photo_edge_1.png",
-      "size": [
-        506,
-        432
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 1: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_photo_edge_2",
-      "file": "assets/ui/level_select/level_photo_edge_2.png",
-      "size": [
-        506,
-        432
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 2: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "level_photo_edge_3",
-      "file": "assets/ui/level_select/level_photo_edge_3.png",
-      "size": [
-        506,
-        432
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_level_orders.py (proceduralnie, 23.12.2026 – ROBOCZE; docelowo grafika autora)",
-      "note": "Obszarpany brzeg zdjęcia na druku zlecenia poziomu 3: papier druku poza linią rozdarcia, jasne włókna na brzegu, środek pusty; margines 8 px wokół zdjęcia.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -28546,7 +28114,7 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_undevil_stamp.py (proceduralnie, 21.12.2026 – ROBOCZE do czasu logo autora)",
-      "note": "Stempel (trzonek + stopa), widok od przodu; spada i uderza w druk poziomu – LevelEnterStamp.",
+      "note": "Stempel (trzonek + stopa), widok od przodu; spada i uderza w druk.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -37896,6 +37464,3538 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
       "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+    },
+    {
+      "id": "trans_room_doors_side_open",
+      "file": "assets/sprites/v3/roj/trans_room_doors_side_open.png",
+      "size": [
+        240,
+        420
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wyjscie ze starej sali: krata sie otwiera; kl. 0 zamknieta, 5 otwarta"
+    },
+    {
+      "id": "trans_room_doors_side_close",
+      "file": "assets/sprites/v3/roj/trans_room_doors_side_close.png",
+      "size": [
+        240,
+        420
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "hit_frame": 2,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wejscie do nowej sali: krata opada za plecami; kl. 0 otwarta, 5 zamknieta"
+    },
+    {
+      "id": "trans_room_doors_top_open",
+      "file": "assets/sprites/v3/roj/trans_room_doors_top_open.png",
+      "size": [
+        420,
+        240
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wyjscie ze starej sali: krata sie otwiera; kl. 0 zamknieta, 5 otwarta"
+    },
+    {
+      "id": "trans_room_doors_top_close",
+      "file": "assets/sprites/v3/roj/trans_room_doors_top_close.png",
+      "size": [
+        420,
+        240
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "hit_frame": 2,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wejscie do nowej sali: krata opada za plecami; kl. 0 otwarta, 5 zamknieta"
+    },
+    {
+      "id": "trans_room_doors_bottom_open",
+      "file": "assets/sprites/v3/roj/trans_room_doors_bottom_open.png",
+      "size": [
+        420,
+        162
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wyjscie ze starej sali: krata sie otwiera; kl. 0 zamknieta, 5 otwarta"
+    },
+    {
+      "id": "trans_room_doors_bottom_close",
+      "file": "assets/sprites/v3/roj/trans_room_doors_bottom_close.png",
+      "size": [
+        420,
+        162
+      ],
+      "scale": 1,
+      "frames": 6,
+      "fps": 50,
+      "hit_frame": 2,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): wejscie do nowej sali: krata opada za plecami; kl. 0 otwarta, 5 zamknieta"
+    },
+    {
+      "id": "trans_room_doors_wall_v",
+      "file": "assets/sprites/v3/roj/trans_room_doors_wall_v.png",
+      "size": [
+        144,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): pas muru z portalem"
+    },
+    {
+      "id": "trans_room_doors_wall_v_tile",
+      "file": "assets/sprites/v3/roj/trans_room_doors_wall_v_tile.png",
+      "size": [
+        144,
+        180
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): przedluzenie pasa, gdy pole wyzsze niz 1080"
+    },
+    {
+      "id": "trans_room_doors_wall_h",
+      "file": "assets/sprites/v3/roj/trans_room_doors_wall_h.png",
+      "size": [
+        1401,
+        144
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): pas muru z portalem"
+    },
+    {
+      "id": "trans_room_doors_dust_v",
+      "file": "assets/sprites/v3/roj/trans_room_doors_dust_v.png",
+      "size": [
+        240,
+        750
+      ],
+      "scale": 1,
+      "frames": 7,
+      "fps": 18,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): kurz przy zatrzymaniu, wejscie z boku"
+    },
+    {
+      "id": "trans_room_doors_dust_h",
+      "file": "assets/sprites/v3/roj/trans_room_doors_dust_h.png",
+      "size": [
+        1401,
+        240
+      ],
+      "scale": 1,
+      "frames": 7,
+      "fps": 18,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście sal (scripts/ui/transitions/room_transition.gd): kurz przy zatrzymaniu, wejscie z dolu/gory"
+    },
+    {
+      "id": "trans_floor_shaft_wall",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_wall.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): kafel ściany szybu, powtarzalny w pionie co 1080 px"
+    },
+    {
+      "id": "trans_floor_shaft_wall_fast",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_wall_fast.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): ta sama ściana rozmyta w pionie: nakładaj na wall z alfą (v-1400)/1000 dla v w px/s"
+    },
+    {
+      "id": "trans_floor_shaft_window_a",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_window_a.png",
+      "size": [
+        640,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): okno piętra: skład ektoplazmy, zielona poświata"
+    },
+    {
+      "id": "trans_floor_shaft_window_b",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_window_b.png",
+      "size": [
+        640,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): okno piętra: kotłownia, czerwona poświata"
+    },
+    {
+      "id": "trans_floor_shaft_window_c",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_window_c.png",
+      "size": [
+        640,
+        800
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): okno piętra: biuro, ciepła biel"
+    },
+    {
+      "id": "trans_floor_shaft_ropes",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_ropes.png",
+      "size": [
+        160,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): cztery liny nośne, powtarzalne w pionie co 1080 px"
+    },
+    {
+      "id": "trans_floor_shaft_ropes_cw",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_ropes_cw.png",
+      "size": [
+        96,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): dwie liny przeciwwagi, kafel 1080 px; rysuj tylko do y = góra przeciwwagi + 5"
+    },
+    {
+      "id": "trans_floor_shaft_counterweight",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_counterweight.png",
+      "size": [
+        200,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): przeciwwaga"
+    },
+    {
+      "id": "trans_floor_shaft_beam",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_beam.png",
+      "size": [
+        1920,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): dźwigar bliżej widza, powtarzalny też w poziomie co 1920 px"
+    },
+    {
+      "id": "trans_floor_shaft_sweep",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_sweep.png",
+      "size": [
+        1920,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): smuga światła z okna; biała, barwa przez modulate, alfa razy min(1, v/1200), środek na wysokości środka okna"
+    },
+    {
+      "id": "trans_floor_shaft_vignette",
+      "file": "assets/sprites/v3/roj/trans_floor_shaft_vignette.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): czarna winieta, nieruchoma, 1920x1080"
+    },
+    {
+      "id": "trans_floor_cabin",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin.png",
+      "size": [
+        256,
+        360
+      ],
+      "scale": 1,
+      "frames": 24,
+      "fps": 15,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): kabina z krata, srodek otworu przezroczysty"
+    },
+    {
+      "id": "trans_floor_cabin_back",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin_back.png",
+      "size": [
+        176,
+        192
+      ],
+      "scale": 1,
+      "frames": 2,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): wnetrze za krata: 0 = swiatlo, 1 = przygasa (klatki tasmy 7, 11, 15); schowac, by w otworze pokazac nowa sale"
+    },
+    {
+      "id": "trans_floor_cabin_dial",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin_dial.png",
+      "size": [
+        132,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): tarcza wskaznika; grube znaki = pietra 1, 2, 3"
+    },
+    {
+      "id": "trans_floor_cabin_needle",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin_needle.png",
+      "size": [
+        132,
+        80
+      ],
+      "scale": 1,
+      "frames": 13,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): strzalka, ten sam kadr co tarcza; +1 klatka = 12 stopni w prawo"
+    },
+    {
+      "id": "trans_floor_cabin_plate",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin_plate.png",
+      "size": [
+        204,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): tabliczka pietra bez tekstu"
+    },
+    {
+      "id": "trans_floor_cabin_rail",
+      "file": "assets/sprites/v3/roj/trans_floor_cabin_rail.png",
+      "size": [
+        14,
+        60
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 3.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): szyna pod rolkami, przewijana z predkoscia szybu"
+    },
+    {
+      "id": "trans_floor_extras_mist",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_mist.png",
+      "size": [
+        1404,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): smugi mgly w szybie; kafelek gora-dol, przewijac w gore ~1.35x predkosci sciany"
+    },
+    {
+      "id": "trans_floor_extras_ghost_a",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_ghost_a.png",
+      "size": [
+        192,
+        360
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [
+        96,
+        180
+      ],
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): duzy duch mija kabine w gore"
+    },
+    {
+      "id": "trans_floor_extras_ghost_b",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_ghost_b.png",
+      "size": [
+        120,
+        240
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 12,
+      "anchor": [
+        60,
+        120
+      ],
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): maly duch mija kabine w gore"
+    },
+    {
+      "id": "trans_floor_extras_sparks",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_sparks.png",
+      "size": [
+        180,
+        360
+      ],
+      "scale": 1,
+      "frames": 8,
+      "fps": 16,
+      "anchor": [
+        36,
+        312
+      ],
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): iskry na styku rolki z prowadnica; lewa strona flip_h"
+    },
+    {
+      "id": "trans_floor_extras_steam",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_steam.png",
+      "size": [
+        480,
+        324
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        44,
+        254
+      ],
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): para przy hamowaniu, start ok. 0,4 s przed stopem; lewa strona flip_h"
+    },
+    {
+      "id": "trans_floor_extras_order",
+      "file": "assets/sprites/v3/roj/trans_floor_extras_order.png",
+      "size": [
+        320,
+        420
+      ],
+      "scale": 1,
+      "frames": 10,
+      "fps": 12,
+      "anchor": [
+        160,
+        26
+      ],
+      "hit_frame": 6,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "ok",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): zlecenie wsuwa sie z prawej na nowym pietrze, stempel przybija pieczec"
+    },
+    {
+      "id": "cellar_floor_d2",
+      "file": "assets/sprites/v3/roj/bg3d_b_pix.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "ROBOCZE tło piętra 2 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4"
+    },
+    {
+      "id": "cellar_wall_d2",
+      "file": "assets/sprites/v3/roj/bg3d_b_pix.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "ROBOCZE tło piętra 2 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "cellar_floor_d3",
+      "file": "assets/sprites/v3/roj/bg3d_a_pix.png",
+      "size": [
+        1548,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "ROBOCZE tło piętra 3 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4"
+    },
+    {
+      "id": "cellar_wall_d3",
+      "file": "assets/sprites/v3/roj/bg3d_a_pix.png",
+      "size": [
+        1548,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "nearest",
+      "display_scale": 1.00636,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/",
+      "note": "ROBOCZE tło piętra 3 (transitions/_hub.gd); ten sam kadr i skala co cellar_*_v4",
+      "region": [
+        0,
+        0,
+        1548,
+        184
+      ]
+    },
+    {
+      "id": "done_badge_a_empty",
+      "file": "assets/sprites/v3/roj/done_badge_a_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_empty_s",
+      "file": "assets/sprites/v3/roj/done_badge_a_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_1",
+      "file": "assets/sprites/v3/roj/done_badge_a_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_1_s",
+      "file": "assets/sprites/v3/roj/done_badge_a_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_2",
+      "file": "assets/sprites/v3/roj/done_badge_a_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_2_s",
+      "file": "assets/sprites/v3/roj/done_badge_a_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_2_gain",
+      "file": "assets/sprites/v3/roj/done_badge_a_2_gain.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "hit_frame": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_a_2_gain_s",
+      "file": "assets/sprites/v3/roj/done_badge_a_2_gain_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "hit_frame": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_badge_b_empty",
+      "file": "assets/sprites/v3/roj/done_badge_b_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_empty_s",
+      "file": "assets/sprites/v3/roj/done_badge_b_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_1",
+      "file": "assets/sprites/v3/roj/done_badge_b_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_1_s",
+      "file": "assets/sprites/v3/roj/done_badge_b_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_2",
+      "file": "assets/sprites/v3/roj/done_badge_b_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_2_s",
+      "file": "assets/sprites/v3/roj/done_badge_b_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_2_gain",
+      "file": "assets/sprites/v3/roj/done_badge_b_2_gain.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "hit_frame": 2,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_b_2_gain_s",
+      "file": "assets/sprites/v3/roj/done_badge_b_2_gain_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "hit_frame": 2,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_b/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_empty",
+      "file": "assets/sprites/v3/roj/done_badge_c_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_empty_s",
+      "file": "assets/sprites/v3/roj/done_badge_c_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_1",
+      "file": "assets/sprites/v3/roj/done_badge_c_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_1_s",
+      "file": "assets/sprites/v3/roj/done_badge_c_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_2",
+      "file": "assets/sprites/v3/roj/done_badge_c_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_2_s",
+      "file": "assets/sprites/v3/roj/done_badge_c_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_c_2_gain",
+      "file": "assets/sprites/v3/roj/done_badge_c_2_gain.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "hit_frame": 2,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_empty",
+      "file": "assets/sprites/v3/roj/done_badge_d_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_empty_s",
+      "file": "assets/sprites/v3/roj/done_badge_d_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_1",
+      "file": "assets/sprites/v3/roj/done_badge_d_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_1_s",
+      "file": "assets/sprites/v3/roj/done_badge_d_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_2",
+      "file": "assets/sprites/v3/roj/done_badge_d_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_2_s",
+      "file": "assets/sprites/v3/roj/done_badge_d_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_2_gain",
+      "file": "assets/sprites/v3/roj/done_badge_d_2_gain.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_badge_d_2_gain_s",
+      "file": "assets/sprites/v3/roj/done_badge_d_2_gain_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "fps": 12.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/done_badge_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR); para zapasowa"
+    },
+    {
+      "id": "done_ink_a_empty",
+      "file": "assets/sprites/v3/roj/done_ink_a_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_a_empty_s",
+      "file": "assets/sprites/v3/roj/done_ink_a_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_a_1",
+      "file": "assets/sprites/v3/roj/done_ink_a_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_a_1_s",
+      "file": "assets/sprites/v3/roj/done_ink_a_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_a_2",
+      "file": "assets/sprites/v3/roj/done_ink_a_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_a_2_s",
+      "file": "assets/sprites/v3/roj/done_ink_a_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_a/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_empty",
+      "file": "assets/sprites/v3/roj/done_ink_c_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_empty_s",
+      "file": "assets/sprites/v3/roj/done_ink_c_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_1",
+      "file": "assets/sprites/v3/roj/done_ink_c_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_1_s",
+      "file": "assets/sprites/v3/roj/done_ink_c_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_2",
+      "file": "assets/sprites/v3/roj/done_ink_c_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_c_2_s",
+      "file": "assets/sprites/v3/roj/done_ink_c_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_c/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_empty",
+      "file": "assets/sprites/v3/roj/done_ink_d_empty.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_empty_s",
+      "file": "assets/sprites/v3/roj/done_ink_d_empty_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_1",
+      "file": "assets/sprites/v3/roj/done_ink_d_1.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_1_s",
+      "file": "assets/sprites/v3/roj/done_ink_d_1_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_2",
+      "file": "assets/sprites/v3/roj/done_ink_d_2.png",
+      "size": [
+        96,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "done_ink_d_2_s",
+      "file": "assets/sprites/v3/roj/done_ink_d_2_s.png",
+      "size": [
+        48,
+        52
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/three/roj_25_12/done_ink_d/",
+      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
+    },
+    {
+      "id": "tut_bg_office",
+      "file": "assets/sprites/v3/roj/tut_bg_office.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): stanowisko pracownika; w grze rozmyc shaderem i przyciemnic ok. 30% (podglad: gauss 9 px)"
+    },
+    {
+      "id": "tut_call_window",
+      "file": "assets/sprites/v3/roj/tut_call_window.png",
+      "size": [
+        760,
+        600
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): rama duzego okna; portret 640x480 rysuj POD rama (cien brzegu jest w pliku)",
+      "rects": {
+        "portrait": [
+          60,
+          72,
+          640,
+          480
+        ],
+        "title": [
+          112,
+          20,
+          536,
+          34
+        ],
+        "close": [
+          664,
+          17,
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "id": "tut_call_small",
+      "file": "assets/sprites/v3/roj/tut_call_small.png",
+      "size": [
+        300,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): mala rama do rogu; portret 240x180 POD rama",
+      "rects": {
+        "portrait": [
+          30,
+          36,
+          240,
+          180
+        ],
+        "title": [
+          48,
+          9,
+          202,
+          19
+        ],
+        "close": [
+          258,
+          0,
+          40,
+          40
+        ]
+      }
+    },
+    {
+      "id": "tut_call_incoming",
+      "file": "assets/sprites/v3/roj/tut_call_incoming.png",
+      "size": [
+        640,
+        376
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): polaczenie przychodzace; miniatura 192x192 POD rama",
+      "rects": {
+        "thumb": [
+          36,
+          40,
+          192,
+          192
+        ],
+        "text": [
+          256,
+          46,
+          346,
+          182
+        ],
+        "answer": [
+          48,
+          260,
+          240,
+          88
+        ],
+        "decline": [
+          352,
+          260,
+          240,
+          88
+        ],
+        "ring": [
+          240,
+          -146,
+          160,
+          160
+        ]
+      }
+    },
+    {
+      "id": "tut_btn_answer",
+      "file": "assets/sprites/v3/roj/tut_btn_answer.png",
+      "size": [
+        240,
+        88
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): klatki: 0 zwykly, 1 najechany, 2 wcisniety",
+      "rects": {
+        "label": [
+          78,
+          18,
+          146,
+          48
+        ]
+      }
+    },
+    {
+      "id": "tut_btn_decline",
+      "file": "assets/sprites/v3/roj/tut_btn_decline.png",
+      "size": [
+        240,
+        88
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): jak answer",
+      "rects": {
+        "label": [
+          78,
+          18,
+          146,
+          48
+        ]
+      }
+    },
+    {
+      "id": "tut_btn_close",
+      "file": "assets/sprites/v3/roj/tut_btn_close.png",
+      "size": [
+        40,
+        40
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): X do pol close; klatki jak answer"
+    },
+    {
+      "id": "tut_call_ring",
+      "file": "assets/sprites/v3/roj/tut_call_ring.png",
+      "size": [
+        160,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Animacje",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "fps": 16.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): dzwonek parowy nad karta; petla, klatka 0 = pion (Ogranicz ruch)"
+    },
+    {
+      "id": "tut_bubble",
+      "file": "assets/sprites/v3/roj/tut_bubble.png",
+      "size": [
+        232,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): 9-patch, ogonek w lewo (przy dole); tekst w kolorze void",
+      "patch_margin": {
+        "left": 60,
+        "top": 32,
+        "right": 32,
+        "bottom": 94
+      },
+      "content_margin": {
+        "left": 52,
+        "top": 26,
+        "right": 28,
+        "bottom": 54
+      }
+    },
+    {
+      "id": "tut_bubble_down",
+      "file": "assets/sprites/v3/roj/tut_bubble_down.png",
+      "size": [
+        232,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
+      "note": "samouczek (scripts/ui/tutorial): 9-patch, ogonek w dol z lewej; tekst w kolorze void",
+      "patch_margin": {
+        "left": 90,
+        "top": 32,
+        "right": 32,
+        "bottom": 62
+      },
+      "content_margin": {
+        "left": 54,
+        "top": 26,
+        "right": 28,
+        "bottom": 54
+      }
+    },
+    {
+      "id": "tut_hr_neutral",
+      "file": "assets/sprites/v3/roj/tut_hr_neutral.png",
+      "size": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "tut_hr_smile",
+      "file": "assets/sprites/v3/roj/tut_hr_smile.png",
+      "size": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "tut_hr_impatient",
+      "file": "assets/sprites/v3/roj/tut_hr_impatient.png",
+      "size": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "tut_hr_scared",
+      "file": "assets/sprites/v3/roj/tut_hr_scared.png",
+      "size": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "tut_hr_talk",
+      "file": "assets/sprites/v3/roj/tut_hr_talk.png",
+      "size": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "frames": 4,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "fps": 8.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "tut_hr_thumb",
+      "file": "assets/sprites/v3/roj/tut_hr_thumb.png",
+      "size": [
+        160,
+        120
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/tut_hr/",
+      "note": "samouczek: Kunegunda Stempel, kadry"
+    },
+    {
+      "id": "spellfx_pull_mist",
+      "file": "assets/sprites/v3/roj/spellfx__pull_mist.png",
+      "size": [
+        480,
+        88
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        240,
+        16
+      ],
+      "hit_frame": 2,
+      "still": 9,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_pull_rim",
+      "file": "assets/sprites/v3/roj/spellfx__pull_rim.png",
+      "size": [
+        240,
+        112
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        120,
+        56
+      ],
+      "hit_frame": 1,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_pull_spark_a",
+      "file": "assets/sprites/v3/roj/spellfx__pull_spark_a.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        48,
+        52
+      ],
+      "hit_frame": 1,
+      "still": 7,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_pull_spark_b",
+      "file": "assets/sprites/v3/roj/spellfx__pull_spark_b.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        48,
+        52
+      ],
+      "hit_frame": 1,
+      "still": 7,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_pull_steam_a",
+      "file": "assets/sprites/v3/roj/spellfx__pull_steam_a.png",
+      "size": [
+        160,
+        148
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 10,
+      "fps": 18,
+      "anchor": [
+        148,
+        104
+      ],
+      "hit_frame": 2,
+      "still": 9,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_pull_steam_b",
+      "file": "assets/sprites/v3/roj/spellfx__pull_steam_b.png",
+      "size": [
+        160,
+        148
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 10,
+      "fps": 18,
+      "anchor": [
+        148,
+        104
+      ],
+      "hit_frame": 2,
+      "still": 9,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__pull/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_pull.json"
+    },
+    {
+      "id": "spellfx_screen_cell_volt",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cell_volt.png",
+      "size": [
+        128,
+        144
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 24,
+      "anchor": [
+        64,
+        72
+      ],
+      "hit_frame": 4,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_cell_red",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cell_red.png",
+      "size": [
+        128,
+        144
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 24,
+      "anchor": [
+        64,
+        72
+      ],
+      "hit_frame": 4,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_cell_ghost",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cell_ghost.png",
+      "size": [
+        128,
+        144
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 24,
+      "anchor": [
+        64,
+        72
+      ],
+      "hit_frame": 4,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_cast_volt",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cast_volt.png",
+      "size": [
+        352,
+        392
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 6,
+      "fps": 20,
+      "anchor": [
+        176,
+        196
+      ],
+      "hit_frame": 5,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_cast_red",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cast_red.png",
+      "size": [
+        352,
+        392
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 6,
+      "fps": 20,
+      "anchor": [
+        176,
+        196
+      ],
+      "hit_frame": 5,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_cast_ghost",
+      "file": "assets/sprites/v3/roj/spellfx__screen_cast_ghost.png",
+      "size": [
+        352,
+        392
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 6,
+      "fps": 20,
+      "anchor": [
+        176,
+        196
+      ],
+      "hit_frame": 5,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_impact_volt",
+      "file": "assets/sprites/v3/roj/spellfx__screen_impact_volt.png",
+      "size": [
+        176,
+        192
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 20,
+      "anchor": [
+        88,
+        96
+      ],
+      "hit_frame": 4,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_impact_red",
+      "file": "assets/sprites/v3/roj/spellfx__screen_impact_red.png",
+      "size": [
+        176,
+        192
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 20,
+      "anchor": [
+        88,
+        96
+      ],
+      "hit_frame": 4,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_impact_ghost",
+      "file": "assets/sprites/v3/roj/spellfx__screen_impact_ghost.png",
+      "size": [
+        176,
+        192
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 20,
+      "anchor": [
+        88,
+        96
+      ],
+      "hit_frame": 4,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_bolt",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_bolt.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_mark",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_mark.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_frenzy",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_frenzy.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_blood_rain",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_blood_rain.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_overtime",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_overtime.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_repair",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_repair.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_screen_travel_blast",
+      "file": "assets/sprites/v3/roj/spellfx__screen_travel_blast.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 20,
+      "anchor": [
+        72,
+        88
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx__screen/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/_screen.json"
+    },
+    {
+      "id": "spellfx_blast_cast",
+      "file": "assets/sprites/v3/roj/spellfx_blast_cast.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        96,
+        140
+      ],
+      "hit_frame": 5,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blast.json"
+    },
+    {
+      "id": "spellfx_blast_fly",
+      "file": "assets/sprites/v3/roj/spellfx_blast_fly.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        54,
+        64
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blast.json"
+    },
+    {
+      "id": "spellfx_blast_trail",
+      "file": "assets/sprites/v3/roj/spellfx_blast_trail.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 14,
+      "anchor": [
+        48,
+        52
+      ],
+      "hit_frame": 0,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blast.json"
+    },
+    {
+      "id": "spellfx_blast_hit",
+      "file": "assets/sprites/v3/roj/spellfx_blast_hit.png",
+      "size": [
+        960,
+        360
+      ],
+      "scale": 1,
+      "frames": 14,
+      "cols": 4,
+      "fps": 16,
+      "anchor": [
+        480,
+        216
+      ],
+      "hit_frame": 1,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blast.json"
+    },
+    {
+      "id": "spellfx_blood_rain_cast",
+      "file": "assets/sprites/v3/roj/spellfx_blood_rain_cast.png",
+      "size": [
+        128,
+        192
+      ],
+      "scale": 1,
+      "frames": 9,
+      "cols": 9,
+      "fps": 20,
+      "anchor": [
+        64,
+        124
+      ],
+      "hit_frame": 6,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blood_rain.json"
+    },
+    {
+      "id": "spellfx_blood_rain_fly",
+      "file": "assets/sprites/v3/roj/spellfx_blood_rain_fly.png",
+      "size": [
+        256,
+        320
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 10,
+      "fps": 25,
+      "anchor": [
+        40,
+        120
+      ],
+      "hit_frame": 0,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blood_rain.json"
+    },
+    {
+      "id": "spellfx_blood_rain_hit",
+      "file": "assets/sprites/v3/roj/spellfx_blood_rain_hit.png",
+      "size": [
+        960,
+        200
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 4,
+      "fps": 22,
+      "anchor": [
+        480,
+        140
+      ],
+      "hit_frame": 0,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blood_rain.json"
+    },
+    {
+      "id": "spellfx_blood_rain_mark",
+      "file": "assets/sprites/v3/roj/spellfx_blood_rain_mark.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 11,
+      "cols": 11,
+      "fps": 20,
+      "anchor": [
+        64,
+        64
+      ],
+      "hit_frame": 2,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blood_rain.json"
+    },
+    {
+      "id": "spellfx_blood_rain_floor",
+      "file": "assets/sprites/v3/roj/spellfx_blood_rain_floor.png",
+      "size": [
+        192,
+        128
+      ],
+      "scale": 1,
+      "frames": 11,
+      "cols": 11,
+      "fps": 20,
+      "anchor": [
+        96,
+        76
+      ],
+      "hit_frame": 2,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/blood_rain.json"
+    },
+    {
+      "id": "spellfx_bolt_cell",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_cell.png",
+      "size": [
+        128,
+        144
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        64,
+        72
+      ],
+      "hit_frame": 2,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_cast",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_cast.png",
+      "size": [
+        192,
+        208
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 5,
+      "fps": 18,
+      "anchor": [
+        96,
+        112
+      ],
+      "hit_frame": 4,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_fly",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_fly.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        52,
+        52
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_burst",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_burst.png",
+      "size": [
+        480,
+        160
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 4,
+      "fps": 16,
+      "anchor": [
+        240,
+        56
+      ],
+      "hit_frame": 1,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_strike",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_strike.png",
+      "size": [
+        192,
+        480
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 6,
+      "fps": 18,
+      "anchor": [
+        96,
+        416
+      ],
+      "hit_frame": 2,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_strike2",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_strike2.png",
+      "size": [
+        192,
+        480
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 6,
+      "fps": 18,
+      "anchor": [
+        96,
+        416
+      ],
+      "hit_frame": 2,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_bolt_scorch",
+      "file": "assets/sprites/v3/roj/spellfx_bolt_scorch.png",
+      "size": [
+        192,
+        80
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 5,
+      "fps": 14,
+      "anchor": [
+        96,
+        40
+      ],
+      "hit_frame": 0,
+      "still": 2,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/bolt.json"
+    },
+    {
+      "id": "spellfx_frenzy_cast",
+      "file": "assets/sprites/v3/roj/spellfx_frenzy_cast.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 14,
+      "cols": 7,
+      "fps": 18,
+      "anchor": [
+        64,
+        64
+      ],
+      "hit_frame": 6,
+      "still": 6,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/frenzy.json"
+    },
+    {
+      "id": "spellfx_frenzy_fly",
+      "file": "assets/sprites/v3/roj/spellfx_frenzy_fly.png",
+      "size": [
+        144,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        40,
+        32
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/frenzy.json"
+    },
+    {
+      "id": "spellfx_frenzy_hit",
+      "file": "assets/sprites/v3/roj/spellfx_frenzy_hit.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 13,
+      "cols": 7,
+      "fps": 16,
+      "anchor": [
+        96,
+        156
+      ],
+      "hit_frame": 1,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/frenzy.json"
+    },
+    {
+      "id": "spellfx_frenzy_spark",
+      "file": "assets/sprites/v3/roj/spellfx_frenzy_spark.png",
+      "size": [
+        176,
+        96
+      ],
+      "scale": 1,
+      "frames": 10,
+      "cols": 10,
+      "fps": 14,
+      "anchor": [
+        88,
+        68
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/frenzy.json"
+    },
+    {
+      "id": "spellfx_mark_cast",
+      "file": "assets/sprites/v3/roj/spellfx_mark_cast.png",
+      "size": [
+        128,
+        160
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        64,
+        96
+      ],
+      "hit_frame": 6,
+      "still": 4,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/mark.json"
+    },
+    {
+      "id": "spellfx_mark_fly",
+      "file": "assets/sprites/v3/roj/spellfx_mark_fly.png",
+      "size": [
+        112,
+        112
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        38,
+        46
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/mark.json"
+    },
+    {
+      "id": "spellfx_mark_hit",
+      "file": "assets/sprites/v3/roj/spellfx_mark_hit.png",
+      "size": [
+        192,
+        192
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 14,
+      "anchor": [
+        96,
+        96
+      ],
+      "hit_frame": 1,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/mark.json"
+    },
+    {
+      "id": "spellfx_mark_over",
+      "file": "assets/sprites/v3/roj/spellfx_mark_over.png",
+      "size": [
+        96,
+        112
+      ],
+      "scale": 1,
+      "frames": 14,
+      "cols": 14,
+      "fps": 14,
+      "anchor": [
+        48,
+        104
+      ],
+      "hit_frame": 0,
+      "still": 3,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/mark.json"
+    },
+    {
+      "id": "spellfx_overtime_cast",
+      "file": "assets/sprites/v3/roj/spellfx_overtime_cast.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        72,
+        92
+      ],
+      "hit_frame": 3,
+      "still": 6,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_overtime/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/overtime.json"
+    },
+    {
+      "id": "spellfx_overtime_stream",
+      "file": "assets/sprites/v3/roj/spellfx_overtime_stream.png",
+      "size": [
+        232,
+        448
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        176,
+        420
+      ],
+      "hit_frame": 6,
+      "still": 6,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_overtime/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/overtime.json"
+    },
+    {
+      "id": "spellfx_overtime_hit",
+      "file": "assets/sprites/v3/roj/spellfx_overtime_hit.png",
+      "size": [
+        480,
+        336
+      ],
+      "scale": 1,
+      "frames": 14,
+      "cols": 8,
+      "fps": 16,
+      "anchor": [
+        240,
+        208
+      ],
+      "hit_frame": 4,
+      "still": 7,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_overtime/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/overtime.json"
+    },
+    {
+      "id": "spellfx_repair_cast",
+      "file": "assets/sprites/v3/roj/spellfx_repair_cast.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 12,
+      "cols": 12,
+      "fps": 18,
+      "anchor": [
+        88,
+        88
+      ],
+      "hit_frame": 5,
+      "still": 5,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/repair.json"
+    },
+    {
+      "id": "spellfx_repair_fly",
+      "file": "assets/sprites/v3/roj/spellfx_repair_fly.png",
+      "size": [
+        128,
+        96
+      ],
+      "scale": 1,
+      "frames": 8,
+      "cols": 8,
+      "fps": 18,
+      "anchor": [
+        40,
+        48
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/repair.json"
+    },
+    {
+      "id": "spellfx_repair_shard",
+      "file": "assets/sprites/v3/roj/spellfx_repair_shard.png",
+      "size": [
+        64,
+        64
+      ],
+      "scale": 1,
+      "frames": 6,
+      "cols": 6,
+      "fps": 18,
+      "anchor": [
+        24,
+        32
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/repair.json"
+    },
+    {
+      "id": "spellfx_repair_hit",
+      "file": "assets/sprites/v3/roj/spellfx_repair_hit.png",
+      "size": [
+        160,
+        192
+      ],
+      "scale": 1,
+      "frames": 14,
+      "cols": 14,
+      "fps": 18,
+      "anchor": [
+        80,
+        176
+      ],
+      "hit_frame": 2,
+      "still": 6,
+      "category": "Maszyny",
+      "filter": "nearest",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
+      "note": "efekt automatu bitewnego; taśmy czyta data/spell_fx/repair.json"
+    },
+    {
+      "id": "route_battle_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_battle_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_battle_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_battle_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_battle_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_battle_next.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_battle_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_battle_locked.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mini_boss_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mini_boss_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mini_boss_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_next.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mini_boss_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_locked.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_shop_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_shop_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_shop_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_shop_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_shop_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_shop_next.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_shop_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_shop_locked.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_done.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_current.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_next.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_event_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_event_locked.png",
+      "size": [
+        144,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_boss_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_done.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_boss_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_current.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_boss_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_next.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_boss_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_locked.png",
+      "size": [
+        176,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_link",
+      "file": "assets/sprites/v3/roj/route_nodes_c_link.png",
+      "size": [
+        24,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_link_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_link_done.png",
+      "size": [
+        24,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_cap_l",
+      "file": "assets/sprites/v3/roj/route_nodes_c_cap_l.png",
+      "size": [
+        72,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_cap_r",
+      "file": "assets/sprites/v3/roj/route_nodes_c_cap_r.png",
+      "size": [
+        72,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_here",
+      "file": "assets/sprites/v3/roj/route_nodes_c_here.png",
+      "size": [
+        56,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_plate",
+      "file": "assets/sprites/v3/roj/route_nodes_c_plate.png",
+      "size": [
+        432,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_check",
+      "file": "assets/sprites/v3/roj/route_nodes_c_check.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.5,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     }
   ]
 }

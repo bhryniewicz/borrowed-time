@@ -55,6 +55,8 @@ class MachineInst:
 	## Pulapka (TrapSystem): niewrazliwosc do ticku czasu zycia; id stworow ostatniego celu (promien, przytrzymanie).
 	var immune_until: int = 0
 	var fx_victims: Array[int] = []
+	## Wzmocnienia od umiejetnosci (trap_abilities/field.gd BUFFS): id -> {until, power, source, charges}.
+	var buffs: Dictionary = {}
 
 	## Wszystkie wlozone krysztaly w kolejnosci gniazd.
 	func crystals() -> Array[StringName]:
@@ -343,7 +345,7 @@ func set_working(m: MachineInst, on: bool) -> void:
 ## Tempo pracy w ticku: boosty Maszyny (Szal, karty – EffectSystem.machine_speed) × stat helper_machine_speed_mult,
 ## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID).
 func speed(m: MachineInst) -> float:
-	var v := effects.machine_speed(m.id)
+	var v := effects.machine_speed(m.id) * (1.0 + Run.traps.field.machine_mod(m, &"haste"))
 	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
 		v *= effects.stat(&"helper_machine_speed_mult")
 	return v
@@ -425,6 +427,7 @@ func break_down(m: MachineInst) -> void:
 	m.work_total_ticks = 0
 	m.work_left_ticks = 0
 	m.immune_until = 0
+	m.buffs = {}
 	_set_state(m, BROKEN)
 
 

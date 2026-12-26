@@ -1,0 +1,10 @@
+{
+  "key": "neighbor_charge",
+  "name_key": "ABILITY_SIGIL_PROJECTOR_NAME",
+  "desc_key": "ABILITY_SIGIL_PROJECTOR_DESC",
+  "desc_args": {"s": ["@trigger.every_s", "num"], "n": ["@params.charges", "int"], "p": ["@params.power", "pct"]},
+  "trigger": {"type": "timer", "every_s": 14, "first_s": 6},
+  "duration_s": 0,
+  "params": {"power": 0.8, "charges": 2, "buff_s": 12},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

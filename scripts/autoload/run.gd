@@ -10,8 +10,11 @@
 #   Save.on_tick() na koncu ticku liczy autosave.
 extends Node
 
+const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
+
 ## Z10: zrodlo piasku za Krew (sand_added.source).
 const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
+const TutorialSystem := preload("res://scripts/systems/tutorial_system.gd")
 
 var tick_count: int = 0
 ## Piasek w tickach – zmienia tylko Hourglass (add_sand/remove_sand/tick).
@@ -29,9 +32,6 @@ var perks: Array[StringName] = []
 ## Zamkniete rodziny pulapek (machines.locked_families) otwarte w tym zyciu – SchematicSystem.unlock_family.
 var families_unlocked: Array[StringName] = []
 var circle: int = 1
-## Poziom trudnosci Kregu (1–3, LevelSystem) i jego mnoznik tempa piasku (Hourglass.rate).
-var level: int = 1
-var level_sand_mult: float = 1.0
 ## Powod konca zycia (pusty, gdy trwa).
 var end_reason: StringName = &""
 ## Zasoby zycia (M1: zera; rosna od M2+).
@@ -74,15 +74,19 @@ var schematics: SchematicSystem = null
 var years_sys: YearsSystem = null
 ## Petla pietra (fale, hordy, zejscie).
 var phase: PhaseSystem = null
+## Umowy na boku: oferta obcej korporacji na trasie, podejrzenie (nie tickuje).
+var side_deals: SideDeals = null
 ## Walka pulapek ze stworami.
 var traps: TrapSystem = null
 ## Automat bitewny (fale i hordy).
 var battle: BattleReelSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
 var reels: ReelSystem = null
+## Samouczek: jedna instancja na caly czas gry (start() jej nie rusza, poza systems; tick na koncu, takze w pauzie).
+var tutorial: TutorialSystem = TutorialSystem.new()
 
 
-## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle, level.
+## Zeruje stan zycia i buduje systemy. opts: seed, life_index, character, circle.
 func start(opts: Dictionary = {}) -> void:
 	dispose_systems()
 	tick_count = 0
@@ -108,11 +112,10 @@ func start(opts: Dictionary = {}) -> void:
 		perks.append(StringName(str(p)))
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
-	level = clampi(int(opts.get("level", 1)), 1, maxi(1, LevelSystem.level_count()))
-	level_sand_mult = LevelSystem.sand_mult(level)
 	end_reason = &""
 	effects = EffectSystem.new()
 	phase = PhaseSystem.new()
+	side_deals = SideDeals.new()
 	traps = TrapSystem.new()
 	battle = BattleReelSystem.new()
 	demon = DemonSystem.new()
@@ -129,7 +132,7 @@ func start(opts: Dictionary = {}) -> void:
 	counter = CounterSystem.new(effects)
 	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
-	systems = [effects, years_sys, phase, battle, chute, machines, traps, survivors, helpers, counter, credit,
+	systems = [effects, years_sys, phase, side_deals, battle, chute, machines, traps, survivors, helpers, counter, credit,
 		schematics, life]
 	is_alive = true
 
@@ -306,6 +309,8 @@ func tick() -> void:
 		if paused and not bool(sys.call(&"runs_in_pause")):
 			continue
 		sys.call(&"tick", 1)
+	if is_alive and tutorial.active:
+		tutorial.tick()
 	if EventBus.verbose and tick_count % DB.balance.ticks_per_second() == 0:
 		EventBus.emit(&"tick_1s", {"t": tick_count})
 	# M12: autosave zycia w toku (D29) – Save liczy czas gry poza pauza, zapis poza tickiem; w symulacji wylaczony.
@@ -329,8 +334,6 @@ func snapshot() -> Dictionary:
 		"character": String(character),
 		"perks": perks.map(func(p: StringName) -> String: return String(p)),
 		"circle": circle,
-		"level": level,
-		"level_sand_mult": level_sand_mult,
 		"end_reason": String(end_reason),
 		"life_time_s": DB.balance.ticks_to_s(life_time_ticks),
 		"blood": blood,
@@ -346,6 +349,8 @@ func snapshot() -> Dictionary:
 		"screen": String(screen()),
 		"floor": floor_sys.to_json() if floor_sys != null else {},
 		"machines": machines.to_json() if machines != null else [],
+		"zones": traps.field.zones_json() if traps != null else [],
+		"jailed": traps.field.jailed_json() if traps != null else [],
 		"families": SchematicSystem.families_json(),
 		"chute": chute.to_json() if chute != null else {},
 		"phase": phase.to_json() if phase != null else {"enabled": false},
@@ -360,11 +365,13 @@ func snapshot() -> Dictionary:
 		"rescues_left": effects.rescues_left() if effects != null else 0,
 		"chips": effects.active_chips() if effects != null else [],
 		"counter": counter.to_json() if counter != null else {},
+		"side_deals": side_deals.to_json() if side_deals != null and is_alive else {},
 		"credit": credit.to_json() if credit != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
 		"years_state": years_sys.to_json() if years_sys != null else {},
 		"demon": demon.state_json() if demon != null else {},
 		"demon_phase": demon.phase() if demon != null else 1,
+		"tutorial": tutorial.to_json(),
 		"cellar_panel": CellarPanel.to_json() if is_alive and machines != null else {},
 	}
 	d.merge(Hourglass.snapshot())

@@ -1,0 +1,85 @@
+# Sonda paska trasy piętra (scripts/ui/route/route_bar.gd) w prawdziwej grze: zrzuty kolejnych miejsc trasy.
+#   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
+#     res://tests/scenes/route_probe.tscn -- --shots=<katalog> [--only=start,ride,mid,shop,mini,boss,tip] [--old] [--rm]
+#     [--lang=pl|en] [--machines=<n>]
+# start – początek piętra; ride – wózek w drodze; mid – środek piętra 2; shop – otwarty Sklep; mini / boss – walka
+# z zaklęciami; tip – kursor nad węzłem. --old – dawny sztandar i pasek fal (`ui.route_bar` = false).
+# Bez --shots gra zostaje otwarta.
+extends "res://tests/scenes/phase_hud_probe.gd"
+
+const ALL := "start,ride,mid,shop,mini,boss,tip"
+const SPELLS: Array[String] = ["mark", "frenzy"]
+
+
+func _setup() -> void:
+	_arg.merge({"shots": "", "only": ALL}, false)
+	_flags.append("--real")
+	await super._setup()
+	if _arg["shots"] == "":
+		return
+	DirAccess.make_dir_recursive_absolute(str(_arg["shots"]))
+	for step: String in str(_arg["only"]).split(","):
+		await _life()
+		await call("_step_" + step)
+	get_tree().quit()
+
+
+func _life() -> void:
+	_target = REST
+	_flags.erase("--hover")
+	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "ui.route_bar": not "--old" in _flags}})
+	_build_traps()
+	await _wait(0.2)
+
+
+func _step_start() -> void:
+	await _shot("start", 1.6)
+
+
+func _step_ride() -> void:
+	await _wait(1.0)
+	GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+	await _shot("ride", 0.7)
+
+
+func _step_mid() -> void:
+	_skip_to(PhaseSystem.BREAK, 6, 2)
+	await _shot("mid", 3.0)
+
+
+func _step_shop() -> void:
+	_skip_to(PhaseSystem.SHOP, 1, 1)
+	await _shot("shop", 4.0)
+
+
+func _step_mini() -> void:
+	await _fight(4, 1, "mini")
+
+
+func _step_boss() -> void:
+	await _fight(7, 3, "boss")
+
+
+func _fight(wave: int, depth: int, file: String) -> void:
+	_skip_to(PhaseSystem.HORDE_READY, wave, depth)
+	await _wait(2.5)
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_HORDE})
+	await _shot(file + "_intro", 1.0)
+	await _wait(2.5)
+	for id in SPELLS:
+		Run.battle._cast(id, 1)
+	await _shot(file, 2.0)
+
+
+func _step_tip() -> void:
+	await _wait(1.0)
+	var bar := _hud.route
+	_target = bar.global_position + bar.node_rect(mini(4, bar.states().size() - 1)).get_center()
+	_flags.append("--hover")
+	await _shot("tip", 1.5)
+
+
+func _shot(file: String, after: float) -> void:
+	await _wait(after)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(str(_arg["shots"]).path_join(file + ".png"))

@@ -8,10 +8,13 @@
 # Krysztaly (CrystalDef, rodziny MachineDef.FAMILIES): trap_rate_mult – czas miedzy uderzeniami (aura: sila / wartosc);
 #   trap_power_pct – obrazenia, a bez nich sila efektu; trap_double_chance – drugie uderzenie od razu (aura: sila);
 #   trap_reach_add – cele albo zasieg sasiedztwa (efekt na cala sale: sila, phase.traps.reach_power_pct).
+# Umiejetnosci specjalne pulapek, bariery i strefy, stany stworow i wzmocnienia pulapek: pole field
+#   (scripts/systems/trap_abilities/field.gd).
 # Zdarzenia: trap_hit, trap_effect, enemy_killed (boss dodatkowo boss_hit, boss_killed – PhaseSystem).
 class_name TrapSystem
 extends RefCounted
 
+const Field := preload("res://scripts/systems/trap_abilities/field.gd")
 const STREAM: StringName = &"traps"
 const SOURCE_PREFIX := "trap:"
 const CAUSE_TRAP: StringName = &"trap"
@@ -25,6 +28,7 @@ const TARGET_EFFECTS: Array[StringName] = [&"single", &"splash", &"chain", &"bea
 
 ## Premia Archiwum Grzechow zebrana na tym pietrze (0.1 = +10% obrazen wszystkich pulapek).
 var stack_bonus: float = 0.0
+var field: Field = Field.new()
 
 
 func runs_in_pause() -> bool:
@@ -49,7 +53,8 @@ func tick(_ticks: int = 1) -> void:
 	var pace := 1.0 - slow()
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
 		if not v.is_held():
-			v.walk_left = maxf(0.0, v.walk_left - pace)
+			v.walk_left = maxf(0.0, v.walk_left - field.walk_pace(v, pace))
+	field.tick()
 	for m in active():
 		_charge(m)
 
@@ -57,6 +62,7 @@ func tick(_ticks: int = 1) -> void:
 ## PhaseSystem: nowe pietro.
 func enter_floor() -> void:
 	stack_bonus = 0.0
+	field.leave_battle()
 
 
 # --- odczyt ----------------------------------------------------------------------------------------------------
@@ -123,9 +129,9 @@ static func shield(m: MachineSystem.MachineInst) -> float:
 		func(t: MachineSystem.MachineInst) -> bool: return neighbors(t).has(m)))
 
 
-## Premia do obrazen: sasiednie Mlyny + Archiwum.
+## Premia do obrazen: sasiednie Mlyny + Archiwum + wzmocnienie might.
 func bonus(m: MachineSystem.MachineInst) -> float:
-	var out := stack_bonus
+	var out := stack_bonus + field.machine_mod(m, &"might")
 	for t in active_with(&"buff_neighbors"):
 		if neighbors(t).has(m):
 			out += power(t)
@@ -135,6 +141,11 @@ func bonus(m: MachineSystem.MachineInst) -> float:
 ## Obrazenia jednego uderzenia (bez stanu stwora).
 func hit_damage(m: MachineSystem.MachineInst) -> float:
 	return def_of(m).damage * crystal_power(m) * (1.0 + bonus(m)) * Run.effects.stat(&"trap_damage_mult")
+
+
+## Mnoznik obrazen umiejetnosci pulapki (premie bez krysztalow – te dzialaja na zwykle uderzenia).
+func ability_power(m: MachineSystem.MachineInst) -> float:
+	return (1.0 + bonus(m)) * Run.effects.stat(&"trap_damage_mult")
 
 
 ## Czas miedzy uderzeniami w tickach (0 = aura); boosty i pomocnik przyspieszaja uplyw (MachineSystem.speed).
@@ -158,6 +169,7 @@ static func taken_mult(v: VictimSystem.VictimInst) -> float:
 		out *= _num("traps.held_damage_mult")
 	if v.is_marked():
 		out *= v.mark_mult
+	out *= 1.0 + Run.traps.field.creature_mod(v, &"brittle")
 	if v.boss != &"":
 		out *= Run.effects.stat(&"boss_damage_mult")
 	return out
@@ -182,6 +194,7 @@ func json(m: MachineSystem.MachineInst) -> Dictionary:
 		"immune_left_s": DB.balance.ticks_to_s(maxi(0, m.immune_until - Run.life_time_ticks)),
 		"fx_victims": fx, "beam_target": fx[0] if def.effect == &"beam" and not fx.is_empty() else NO_MACHINE,
 		"held_victim": fx[0] if def.effect == &"hold" and not fx.is_empty() else NO_MACHINE,
+		"ability": field.ability_json(m), "buffs": field.buffs_json(m),
 	}
 
 
@@ -255,6 +268,7 @@ func _die(v: VictimSystem.VictimInst, who: Dictionary, cause: StringName) -> voi
 		"bounty": bounty}))
 	if v.boss != &"":
 		Run.phase.on_boss_killed(v, int(who["machine"]))
+	field.on_killed(v, Run.machines.get_inst(int(who["machine"])))
 
 
 # --- dzialanie pulapek -----------------------------------------------------------------------------------------
@@ -282,6 +296,13 @@ func _charge(m: MachineSystem.MachineInst) -> void:
 
 ## Jedno dzialanie pulapki. false = nie ma celu (zostaje naladowana).
 func act(m: MachineSystem.MachineInst) -> bool:
+	var done := _do(m)
+	if done:
+		field.on_strike(m)
+	return done
+
+
+func _do(m: MachineSystem.MachineInst) -> bool:
 	match def_of(m).effect:
 		&"single", &"splash", &"chain", &"beam", &"burn_all":
 			return _strike(m)
@@ -303,10 +324,10 @@ func _strike(m: MachineSystem.MachineInst) -> bool:
 	var list := _strike_targets(m)
 	if list.is_empty():
 		return false
-	var ids := _ids(list)
-	m.fx_victims.assign(ids)
-	var amount := hit_damage(m)
-	_announce(m, amount, 0, ids, [])
+	var hit := ids(list)
+	m.fx_victims.assign(hit)
+	var amount := hit_damage(m) * (1.0 + field.machine_mod(m, &"charged"))
+	_announce(m, amount, 0, hit, [])
 	for v: VictimSystem.VictimInst in list:
 		hurt(v, amount, m, effect)
 		if effect == &"chain":
@@ -321,16 +342,16 @@ func _strike_targets(m: MachineSystem.MachineInst) -> Array:
 	if effect == &"burn_all":
 		return field
 	if effect == &"beam":
-		return _by(field, func(v: VictimSystem.VictimInst) -> float: return v.hp).slice(0, _targets(m))
+		return by_key(field, func(v: VictimSystem.VictimInst) -> float: return v.hp).slice(0, _targets(m))
 	if effect == &"splash":
-		var group := _group_of(m)
+		var group := group_of(m)
 		if group.is_empty():
 			for o in MachineHealth.working():  # przy tej pulapce nikogo – idzie tam, gdzie stoi najwiecej
-				var g := _group_of(o)
+				var g := group_of(o)
 				if g.size() > group.size():
 					group = g
 		return group + _without(field, group).slice(0, _extra_targets(m))
-	var mine := _group_of(m)
+	var mine := group_of(m)
 	return (mine + _without(field, mine)).slice(0, _targets(m))
 
 
@@ -342,22 +363,22 @@ func _weaken(m: MachineSystem.MachineInst) -> bool:
 	for v: VictimSystem.VictimInst in field:
 		v.weak_pct = maxf(power(m), v.weak_pct if v.is_weak() else 0.0)
 		v.weak_until = maxi(v.weak_until, until)
-	_announce(m, power(m), effect_ticks(m), _ids(field), [])
+	_announce(m, power(m), effect_ticks(m), ids(field), [])
 	return true
 
 
 ## Trzyma najgrozniejszych (atak, potem zycie), ktorych nikt jeszcze nie trzyma; bossa krocej.
 func _hold(m: MachineSystem.MachineInst) -> bool:
 	var free := Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool: return not v.is_held())
-	free = _by(_by(free, func(v: VictimSystem.VictimInst) -> float: return v.hp),
+	free = by_key(by_key(free, func(v: VictimSystem.VictimInst) -> float: return v.hp),
 		func(v: VictimSystem.VictimInst) -> float: return v.attack).slice(0, _targets(m))
 	if free.is_empty():
 		return false
 	for v: VictimSystem.VictimInst in free:
 		var part := _num("traps.boss_hold_mult") if v.boss != &"" else 1.0
 		v.held_until = Run.life_time_ticks + roundi(effect_ticks(m) * part)
-	m.fx_victims.assign(_ids(free))
-	_announce(m, 0.0, effect_ticks(m), _ids(free), [])
+	m.fx_victims.assign(ids(free))
+	_announce(m, 0.0, effect_ticks(m), ids(free), [])
 	return true
 
 
@@ -368,7 +389,7 @@ func _execute(m: MachineSystem.MachineInst) -> bool:
 	weak = weak.slice(0, _targets(m))
 	if weak.is_empty():
 		return false
-	_announce(m, power(m), 0, _ids(weak), [])
+	_announce(m, power(m), 0, ids(weak), [])
 	for v: VictimSystem.VictimInst in weak:
 		var before := points(v)
 		v.hp = 0.0
@@ -383,7 +404,7 @@ func _repair(m: MachineSystem.MachineInst) -> bool:
 		o.hp = minf(o.hp_max, o.hp + power(m))
 	if hurt_ones.is_empty():
 		return false
-	_announce(m, power(m), 0, [], _ids(hurt_ones))
+	_announce(m, power(m), 0, [], ids(hurt_ones))
 	return true
 
 
@@ -393,7 +414,7 @@ func _immune(m: MachineSystem.MachineInst) -> bool:
 		return false
 	for o in near:
 		o.immune_until = maxi(o.immune_until, Run.life_time_ticks + effect_ticks(m))
-	_announce(m, 0.0, effect_ticks(m), [], _ids(near))
+	_announce(m, 0.0, effect_ticks(m), [], ids(near))
 	return true
 
 
@@ -413,7 +434,7 @@ static func _targets(m: MachineSystem.MachineInst) -> int:
 
 
 ## Stwory stojace przy Maszynie, w kolejnosci pierscieni.
-static func _group_of(m: MachineSystem.MachineInst) -> Array:
+static func group_of(m: MachineSystem.MachineInst) -> Array:
 	var out: Array = []
 	for a in MachineHealth.assignments():
 		if a["machine"] == m:
@@ -436,7 +457,7 @@ static func _strongest(list: Array) -> float:
 	return out
 
 
-static func _ids(list: Array) -> Array:
+static func ids(list: Array) -> Array:
 	return list.map(func(x: Variant) -> int: return int(x.id))
 
 
@@ -445,7 +466,7 @@ static func _without(list: Array, gone: Array) -> Array:
 
 
 ## Malejaco wg klucza; remis zostaje w kolejnosci wejsciowej.
-static func _by(list: Array, key: Callable) -> Array:
+static func by_key(list: Array, key: Callable) -> Array:
 	var rows: Array = []
 	for i in list.size():
 		rows.append([float(key.call(list[i])), i])

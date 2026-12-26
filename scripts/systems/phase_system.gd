@@ -22,10 +22,18 @@
 # Zaplata (25.12.2026): nic przy starcie fali; placi dopiero oczyszczony wpis planu (_entry_done) –
 #   phase.wave_pay (wave albo horde + rodzaj bossa) -> wave_cleared,
 #   wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
+# Trasa i Sklep jako przystanek: FloorRoute (pole route). Faza SHOP stoi przed wpisem planu (wave_idx = ten wpis),
+#   bez limitu; leave_shop -> room_transition i zwykly dalszy ciag (BREAK albo HORDE_READY).
+# Oferta obcej korporacji (SideDealSystem, phase.route.event): faza EVENT tak samo przed wpisem, ale to decyzja –
+#   nakladka i pauza side_deal; side_deal_accept albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
+# Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Instancja: Run.phase.
 class_name PhaseSystem
 extends RefCounted
 
+const Moves := preload("res://scripts/systems/floor_moves.gd")
+const Route := preload("res://scripts/systems/floor_route.gd")
+const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const STREAM: StringName = &"phase"
 const PREP_START: StringName = &"prep_start"
 const WAVE: StringName = &"wave"
@@ -34,12 +42,14 @@ const HORDE_READY: StringName = &"horde_ready"
 const HORDE: StringName = &"horde"
 const OFFER: StringName = &"offer"
 const REWARD: StringName = &"reward"
+const SHOP: StringName = &"shop"
+const EVENT: StringName = &"event"
 const MODE_BATTLE: StringName = &"battle"
 const MODE_PREP: StringName = &"prep"
 const KIND_WAVE := "wave"
 const KIND_HORDE := "horde"
 ## Fazy bez odliczania – czekaja na akcje gracza (autor 25.12.2026).
-const UNTIMED: Array[StringName] = [PREP_START, HORDE_READY]
+const UNTIMED: Array[StringName] = [PREP_START, HORDE_READY, SHOP, EVENT]
 ## Stan wpisu planu dla UI (floor_entries).
 const ENTRY_DONE := "done"
 const ENTRY_CURRENT := "current"
@@ -52,6 +62,7 @@ const ACTION_START_WAVE: StringName = &"start_wave"
 const ACTION_START_HORDE: StringName = &"start_horde"
 const ACTION_STAY: StringName = &"stay_floor"
 const ACTION_DESCEND: StringName = &"descend_floor"
+const ACTION_LEAVE_SHOP: StringName = &"leave_shop"
 const ACTION_DEBUG_SKIP: StringName = &"debug_skip_phase"
 const WHY_WRONG_PHASE: StringName = &"wrong_phase"
 const WHY_FLOOR_DONE: StringName = &"floor_done"
@@ -103,6 +114,8 @@ var lead_pending: bool = false
 var won: bool = false
 var reward: PhaseReward = PhaseReward.new()
 var health: MachineHealth = MachineHealth.new()
+var moves: Moves = Moves.new()
+var route: Route = Route.new()
 
 
 ## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
@@ -128,8 +141,9 @@ static func time_allowed(source: StringName) -> bool:
 	return (DB.balance.get_value("phase.time_sources", []) as Array).has(name)
 
 
+## Tylko na odliczenie przejscia, ktore trzyma piasek (tick nic wiecej wtedy nie robi).
 func runs_in_pause() -> bool:
-	return false
+	return moves.holds()
 
 
 func dispose() -> void:
@@ -144,6 +158,9 @@ func start_life() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	if won:
+		return
+	if moves.holds():
+		moves.tick()
 		return
 	match phase:
 		BREAK:
@@ -206,10 +223,17 @@ func floor_entries() -> Array[Dictionary]:
 	return out
 
 
+## Trasa pietra dla UI i botow (opis wezla: floor_route.gd).
+func route_nodes() -> Array[Dictionary]:
+	return Route.nodes(plan, floor_entries(), depth, String(phase) if phase == SHOP or phase == EVENT else "")
+
+
 ## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
 func overlay() -> StringName:
 	if phase == REWARD:
 		return Hourglass.PAUSE_PHASE_REWARD
+	if phase == EVENT:
+		return Hourglass.PAUSE_SIDE_DEAL
 	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER else &""
 
 
@@ -233,7 +257,12 @@ func waves_in_run() -> int:
 
 ## Stwory do konca fali: na sali, w kolejce i jeszcze nie wypuszczone (z bossem).
 func enemies_left() -> int:
-	return to_spawn + queue + Run.chute.waiting().size() + int(boss_out != null)
+	return to_spawn + queue + Run.chute.waiting().size() + int(boss_out != null) + Run.traps.field.jailed.size()
+
+
+## Zostaly juz tylko stwory w areszcie umiejetnosci – wracaja od razu.
+func is_only_jailed_left() -> bool:
+	return to_spawn <= 0 and queue <= 0 and boss_out == null and Run.chute.waiting().is_empty()
 
 
 func is_last_entry() -> bool:
@@ -257,8 +286,10 @@ func to_json() -> Dictionary:
 		"enabled": true, "phase": String(phase), "mode": String(mode()), "depth": depth, "depths": depths_total,
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
 		"break_total_s": break_total_s(),
+		"room": wave_idx + 1, "rooms_on_floor": plan.size(), "transition": moves.to_json(),
 		"reel_mode": String(BattleReelSystem.reel_mode()),
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": floor_entries(),
+		"route": route_nodes(),
 		"to_spawn": to_spawn, "queue": queue,
 		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
 			"limit_s": boss_limit_s},
@@ -282,13 +313,19 @@ func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if phase == REWARD:
 		return reward.actions()
+	if phase == EVENT:
+		return Run.side_deals.actions()
 	if phase == OFFER:
 		var stay := not is_last_entry()
 		out.append(_action(ACTION_STAY, stay, WHY_FLOOR_DONE))
 		out.append(_action(ACTION_DESCEND, true, &""))
 		return out
+	if moves.holds():
+		out.append(_action(Moves.ACTION_SKIP, true, &""))
 	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
+	if phase == SHOP:
+		out.append(_action(ACTION_LEAVE_SHOP, true, &""))
 	out.append_array(health.actions())
 	return out
 
@@ -308,6 +345,9 @@ func lock_actions(list: Array[Dictionary]) -> void:
 		if locks.has(String(a["kind"])) or locks.has(String(a["id"])):
 			a["enabled"] = false
 			a["why_disabled"] = why
+		elif a["kind"] == GameAPI.KIND_COUNTER and phase != SHOP and Route.only_on_route():
+			a["enabled"] = false
+			a["why_disabled"] = Route.WHY_ON_ROUTE
 
 
 ## Debug (kind debug): przeskok fazy – lista debug w GameAPI.
@@ -324,25 +364,39 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			release()
 			reward.pick(StringName(str(params["id"])))
 			_after_horde()
+		Moves.ACTION_SKIP:
+			moves.finish(true)
 		ACTION_START_WAVE, ACTION_START_HORDE:
+			moves.finish(true)
 			_start_entry()
+		SideDeals.ACTION_ACCEPT, SideDeals.ACTION_DECLINE:
+			release()
+			var deal := Run.side_deals.accept(str(params["id"])) if id == SideDeals.ACTION_ACCEPT \
+				else Run.side_deals.decline()
+			_after_event()
+			return deal
+		ACTION_LEAVE_SHOP:
+			_go_to_entry()
 		ACTION_STAY:
 			release()
 			_next_entry()
 		ACTION_DESCEND:
 			release()
 			EventBus.emit(&"floor_descended", {"from": depth, "to": depth + 1, "left_s": Hourglass.sand_s()})
+			moves.enter_floor(depth, depth + 1)
 			_enter_floor(depth + 1)
 		MachineHealth.ACTION_REPAIR:
 			return health.repair_slot(int(params["slot"]))
 		ACTION_DEBUG_SKIP:
+			moves.finish(true)
 			_skip()
 	return {"phase": String(phase), "depth": depth, "wave": wave_idx + 1}
 
 
-## Zdejmuje pauze decyzji (wybor, koniec zycia przy otwartej ofercie – GameAPI.end_life).
+## Zdejmuje pauze decyzji i przejscia (wybor, koniec zycia przy otwartej ofercie – GameAPI.end_life).
 func release() -> void:
-	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER]:
+	moves.cancel()
+	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL]:
 		if Hourglass.is_paused_by(why):
 			Hourglass.pop_pause(why)
 
@@ -416,6 +470,7 @@ func _set_phase(to: StringName, left_s: float = 0.0) -> void:
 	Run.battle.sync()
 	EventBus.emit(&"phase_changed", {"phase": String(phase), "mode": String(mode()), "depth": depth,
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": left_s})
+	route.sync(route_nodes(), depth)
 
 
 ## Start przygotowan bez limitu (PREP_START, HORDE_READY).
@@ -480,12 +535,14 @@ func _start_boss_clock() -> void:
 
 func _entry_done() -> void:
 	var horde := phase == HORDE
+	Run.traps.field.leave_battle()
 	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
 	_pay_entry(KIND_HORDE if horde else KIND_WAVE)
 	_clear_boss()
 	if is_last_entry() and depth >= depths_total:
 		won = true
+		route.sync(route_nodes(), depth)
 	elif not horde:
 		_next_entry()
 	elif reward.open():
@@ -520,9 +577,26 @@ func _after_horde() -> void:
 		_next_entry()
 
 
-## Nastepny wpis planu: mala fala po przerwie, horda od razu w HORDE_READY.
+## Nastepny wpis planu; gdy stoi przed nim oferta obcej korporacji albo Sklep – najpierw przystanek.
 func _next_entry() -> void:
 	wave_idx += 1
+	if Route.event_before(plan, wave_idx, depth) and Run.side_deals.open(depth):
+		_open_decision(EVENT)
+		Run.side_deals.announce()
+	else:
+		_after_event()
+
+
+func _after_event() -> void:
+	if Route.shop_before(plan, wave_idx, depth):
+		_set_phase(SHOP)
+	else:
+		_go_to_entry()
+
+
+## Wejscie do sali biezacego wpisu: mala fala po przerwie, horda od razu w HORDE_READY.
+func _go_to_entry() -> void:
+	moves.enter_room(wave_idx, wave_idx + 1, depth, plan.size())
 	if str((plan[wave_idx] as Dictionary).get("kind", "")) == KIND_HORDE:
 		_start_entry()
 	else:
@@ -546,6 +620,9 @@ func _open_offer() -> void:
 
 ## Debug: przygotowania i przerwa – start; fala i horda – stwory znikaja, wpis sie konczy.
 func _skip() -> void:
+	if phase == SHOP:
+		_go_to_entry()
+		return
 	if phase == PREP_START or phase == BREAK or phase == HORDE_READY:
 		_start_entry()
 		return
@@ -553,6 +630,7 @@ func _skip() -> void:
 	queue = 0
 	boss_out = null
 	boss_hp = 0
+	Run.traps.field.jailed.clear()
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
 		Run.chute.take(v.id)
 
@@ -583,7 +661,7 @@ func _land() -> void:
 
 
 func _is_clear() -> bool:
-	return to_spawn <= 0 and queue <= 0 and boss_out == null and boss_hp <= 0 and Run.chute.waiting().is_empty()
+	return is_only_jailed_left() and boss_hp <= 0 and not Run.traps.field.has_jailed()
 
 
 ## Rodzaj wpisu dla UI: wave | mini | main.
@@ -680,6 +758,8 @@ static func validate() -> Array[String]:
 		out.append("balance.json phase.break_seconds_min/max: 1 <= min <= max")
 	out.append_array(PhaseReward.validate())
 	out.append_array(MachineHealth.validate())
+	out.append_array(Moves.validate())
+	out.append_array(Route.validate())
 	out.append_array(TrapSystem.validate())
 	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
 	for key: String in [KIND_WAVE, KIND_HORDE, String(BOSS_MINI), String(BOSS_MAIN)]:

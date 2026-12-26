@@ -2,6 +2,8 @@
 # wpływu na układ): pasek fal na małym sztandarze (PhasePlaque), pod nim „BEZ LIMITU” (PhaseTimer) albo życie
 # bossa (PhaseBossBar) i trwające zaklęcia (PhaseSpellRow), bardzo delikatna poświata brzegów pola (zielona
 # w przygotowaniu, czerwona w walce) i „Co dalej?” (PhaseOfferFlow, także wybór perka po hordzie).
+# 25.12.2026: `ui.route_bar` – zamiast sztandaru piętra i paska fal pasek trasy (RouteBar), także w walce z bossem;
+# reszta HUD-u wisi pod nim.
 # TYMCZASOWO (autor 24.12.2026: przycisk startu „nie ma istnieć”; miejsce startu do decyzji): `start_wave` /
 # `start_horde` woła Enter albo klik w pasek fal.
 # Czyta `snapshot.run.phase`, nic nie liczy. Skutki zaklęcia automatu bitewnego (życie bossa, łup, trwające zaklęcia,
@@ -25,6 +27,9 @@ const GLOW_IN_S := 0.4
 const GLOW_STEP_S := 0.12  # skoki siły poświaty
 const PULSE_S := 2.4
 const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wejdzie wybór nagrody
+const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
+const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const ROUTE_TOP := 6.0
 const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
@@ -33,6 +38,7 @@ var pay: PhasePaySlip  # zapłata po hordzie wisi przed nagrodą i „Co dalej?�
 var late := false  # obraz czeka na bębny – logika jest już po hordzie
 var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
+var route: ROUTE = ROUTE_BAR.instantiate()
 var boss := PhaseBossBar.new()
 var timer := PhaseTimer.new()
 var offer := PhaseOfferFlow.new()
@@ -66,6 +72,8 @@ func _ready() -> void:
 	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glow.visible = false
 	add_child(_glow)
+	add_child(route)
+	route.pressed.connect(start)
 	add_child(plaque)
 	boss.hold = hold
 	spells.hold = hold
@@ -86,7 +94,14 @@ func top_keep() -> float:
 		return 0.0
 	if boss.visible:
 		return boss.position.y + boss.size.y
-	return timer.position.y + timer.size.y if timer.visible else TOP + PhasePlaque.HEIGHT
+	if timer.visible:
+		return timer.position.y + timer.size.y
+	return route_keep() if route.visible else TOP + PhasePlaque.HEIGHT
+
+
+## Dolny brzeg paska trasy (0 – paska nie ma).
+func route_keep() -> float:
+	return ROUTE_TOP + ROUTE.HEIGHT if ROUTE.enabled() else 0.0
 
 
 ## Akcja startu w bieżącej fazie.
@@ -131,6 +146,14 @@ func sync(snap: Dictionary, delta: float) -> void:
 		_t = 0.0
 		_glow_t = 0.0
 	_t += delta
+	route.visible = ROUTE.enabled()
+	if route.visible:
+		route.ready_to_start = plaque.ready_to_start
+		route.hot = plaque.hovered
+		route.sync(p, _t, delta)
+		plaque.over = route.current_rect()
+	else:
+		plaque.over = Rect2()
 	plaque.sync(p, _t)
 	timer.sync(p)
 	boss.sync(p.get("boss", {}))
@@ -174,6 +197,8 @@ func _sync_start(phase: StringName, delta: float) -> void:
 	plaque.ready_to_start = ok
 	plaque.tooltip_text = tr("UI_PHASE_START_HORDE" if phase == PhaseSystem.HORDE_READY else "UI_PHASE_START_WAVE") \
 		if ok else ""
+	if ok and route.visible:
+		plaque.tooltip_text = "%s\n%s" % [route.here_text(), plaque.tooltip_text]
 
 
 func _sync_glow(battle: bool, delta: float) -> void:
@@ -202,8 +227,12 @@ func _place() -> void:
 		dy = ENTER_STEPS[mini(int(_t / STEP_S), ENTER_STEPS.size() - 1)]
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
 	var under := TOP + PhasePlaque.HEIGHT + 3.0
+	if route.visible:
+		route.position = Vector2(roundf((size.x - route.size.x) * 0.5), ROUTE_TOP + dy)
+		plaque.position = route.position + plaque.over.position
+		under = route_keep() + 3.0
 	timer.position = Vector2(roundf((size.x - timer.size.x) * 0.5), under + dy)
-	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), BOSS_TOP + PhaseBossBar.SKULL_UP)
+	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), BOSS_TOP + route_keep() + PhaseBossBar.SKULL_UP)
 	calls.size = Vector2(size.x, 0.0)
 	var y := boss.position.y + PhaseBossBar.FULL.y + BAR_GAP
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)

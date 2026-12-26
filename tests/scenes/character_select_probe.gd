@@ -19,7 +19,8 @@
 #   --tour    – po kolei klik w kamienie tych postaci co --hold s (film przejść), na końcu wyjście
 #   --style=a|b – wersja przejść między postaciami (a – ostra, b – malowana)
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
-#   --hover-mark=<id> – kursor nad znakiem ukończenia (nic nie ma się pokazać)
+#   --done=<0|1|2> – poziom ukończenia postaci --char (odznaka)
+#   --hover-done=1 – kursor nad odznaką ukończenia (dymek)
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -33,7 +34,7 @@ var _hold := 1.0
 var _burst: PackedStringArray = []
 var _tour: PackedStringArray = []
 var _hover := ""
-var _hover_mark := ""
+var _hover_done := false
 var _begin := false
 var _hover_begin := false
 var _no_begin := false
@@ -46,6 +47,7 @@ func _ready() -> void:
 	var sel := "condemned"
 	var locked: PackedStringArray = []
 	var unlock := ""
+	var done := 0
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--locale="):
@@ -67,8 +69,10 @@ func _ready() -> void:
 			_burst = v.split(",", false)
 		elif a.begins_with("--hover="):
 			_hover = v
-		elif a.begins_with("--hover-mark="):
-			_hover_mark = v
+		elif a.begins_with("--done="):
+			done = int(v)
+		elif a == "--hover-done=1":
+			_hover_done = true
 		elif a.begins_with("--alive="):
 			CharEnterFx.alive = v != "0"
 		elif a.begins_with("--confirm-fx="):
@@ -91,6 +95,7 @@ func _ready() -> void:
 	Meta.lives_played = 2
 	Meta.best_life_s = 312
 	Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 1, "penitent": 1}}
+	Meta.character_goals[CharDoneBadge.DONE_BY] = {sel: done}
 	var open: Array[StringName] = []
 	for id in ALL:
 		if not locked.has(String(id)):
@@ -114,9 +119,9 @@ func _run() -> void:
 		var t := _stone(_hover)
 		if t != null:
 			_move(t.get_global_rect().get_center())
-	if _hover_mark != "":
+	if _hover_done:
 		await _wait(0.8)  # kartka już leży
-		_move((_screen._info.get_node("Page/Body/Marks/Mark_%s" % _hover_mark) as Control).get_global_rect().get_center())
+		_move((_screen._info.get_node("Page/Body/Done") as Control).get_global_rect().get_center())
 	if _hover_begin:
 		_move((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
 	if _tour.is_empty() and not _begin:

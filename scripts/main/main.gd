@@ -14,7 +14,6 @@ extends Node
 const FLOW_SCREENS := {
 	&"character_unlock": "res://scenes/screens/character_unlock/character_unlock.tscn",
 	&"character_select": "res://scenes/screens/character_select/character_select.tscn",
-	&"level_select": "res://scenes/screens/level_select/level_select.tscn",
 }
 ## M12: ekrany menu (Grafik, kamien §5) – id -> scena.
 const MENU_SCREENS := {
@@ -25,12 +24,15 @@ const MENU_SCREENS := {
 }
 ## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
 const ESC_LOCKED: Array[StringName] = [&"main_menu", &"pause_menu",
-	&"character_select", &"level_select", CreditHourScreen.ID]
+	&"character_select", CreditHourScreen.ID]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
 	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F9: &"debug_add_crystals",
 }
 const GROUP_MAIN := &"main"
+## Okno samouczka (Grafik): wezel bez argumentow, slucha tutorial_* i czyta snapshot run.tutorial. Brak pliku =
+## samouczek wylaczony (GameAPI.tutorial_ui).
+const TUTORIAL_HUB := "res://scripts/ui/tutorial/_hub.gd"
 ## Kurs udzialow nad sztandarem raportu, ktory zostaje pod spodem (z_index ScreenBanner).
 const SHARE_TRACK_Z := 20
 
@@ -56,8 +58,10 @@ func _ready() -> void:
 		router.register(id2, MENU_SCREENS[id2])
 	router.register(CreditHourScreen.ID, "res://scenes/screens/credit_hour/credit_hour.tscn")
 	router.esc_locked = ESC_LOCKED
-	LevelEnterFlow.attach(self)
 	router.show(&"cellar")
+	if ResourceLoader.exists(TUTORIAL_HUB):
+		add_child((load(TUTORIAL_HUB) as GDScript).new())
+		GameAPI.tutorial_ui = true
 	EventBus.life_settled.connect(_on_life_settled)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
@@ -70,6 +74,10 @@ func _ready() -> void:
 		_start_flow()
 
 
+func _exit_tree() -> void:
+	GameAPI.tutorial_ui = false
+
+
 ## Ekran pomocniczy z UI (settings, credits…): get_tree().call_group(&"main", &"show_screen", id).
 func show_screen(id: StringName, args: Dictionary = {}) -> void:
 	router.show(id, args)
@@ -77,15 +85,6 @@ func show_screen(id: StringName, args: Dictionary = {}) -> void:
 
 func close_screen() -> void:
 	router.back()
-
-
-## Wstecz z teczek: ekran spod spodu (podsumowanie) albo menu glowne (logika musi wrocic do stanu menu).
-func leave_start_flow() -> void:
-	router.back()
-	if router.current() == &"main_menu":
-		GameAPI.enter_main_menu()
-	else:
-		StartFlow.back_to_summary()
 
 
 ## Start gry: menu glowne; brak sceny menu – od razu zycie (jak M11).
@@ -197,8 +196,6 @@ func _show_flow(id: StringName, args: Dictionary) -> void:
 			GameAPI.decide.call_deferred({"id": "continue_unlock"})
 		GameAPI.SCREEN_CHARACTER_SELECT:
 			GameAPI.decide.call_deferred({"id": "choose_character", "params": {"character": args2["selected"]}})
-		GameAPI.SCREEN_LEVEL_SELECT:
-			GameAPI.decide.call_deferred({"id": "choose_level", "params": LevelSystem.target()})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -213,6 +210,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel") and router.current() == GameAPI.SCREEN_CHARACTER_SELECT:
 		GameAPI.decide({"id": "back_from_characters"})
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"ui_cancel") and GameAPI.between_screen == Run.TutorialSystem.SCREEN_ASK:
+		GameAPI.decide({"id": "main_menu"})  # pytanie wroci przy nastepnej nowej grze
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
 		# Esc na ekranie bazowym w zyciu = menu pauzy; w menu pauzy = RESUME (router tego ekranu nie zdejmuje).

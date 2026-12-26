@@ -11,7 +11,6 @@ var rec: RefCounted = null
 func before_each() -> void:
 	Calm.apply()
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
-	DB.balance.override("levels.waves.1.1", 0)  # poziom bez konca: bez Kajdan od fal i bez wygranej
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

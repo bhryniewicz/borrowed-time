@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq66f4dkeni8c"
-path="res://.godot/imported/level_photo_edge_2.png-36da90a98a058b3b44e8773c12362447.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://bjdueiv1bxltd"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/level_photo_edge_2.png"
-dest_files=["res://.godot/imported/level_photo_edge_2.png-36da90a98a058b3b44e8773c12362447.ctex"]
 
 [params]
 

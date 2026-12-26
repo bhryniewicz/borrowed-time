@@ -1,6 +1,5 @@
 extends GutTest
-# M12 §12: Settings – nowe klucze, zastosowanie na zywo (settings_changed), zapis settings.cfg, jezyk, okno,
-# wybor Kregu (D133) w granicach Meta.circle_unlocked.
+# M12 §12: Settings – nowe klucze, zastosowanie na zywo (settings_changed), zapis settings.cfg, jezyk, okno.
 
 const TMP := preload("res://tests/tmp_paths.gd")
 

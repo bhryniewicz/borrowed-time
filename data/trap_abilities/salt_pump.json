@@ -1,0 +1,10 @@
+{
+  "key": "brine_blast",
+  "name_key": "ABILITY_SALT_PUMP_NAME",
+  "desc_key": "ABILITY_SALT_PUMP_DESC",
+  "desc_args": {"n": ["@trigger.n", "int"], "t": ["@params.push_s", "num"], "d": ["@params.damage", "int"]},
+  "trigger": {"type": "crowd", "n": 3, "scope": "hall", "cooldown_s": 14},
+  "duration_s": 0,
+  "params": {"push_s": 3.0, "damage": 10},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

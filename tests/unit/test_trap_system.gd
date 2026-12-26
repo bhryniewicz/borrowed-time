@@ -384,7 +384,7 @@ func test_trap_works_only_in_battle() -> void:
 	assert_eq(m.state, MachineSystem.ACTIVE)
 	Run.phase.to_spawn = 0
 	GameAPI.advance(2)
-	assert_eq(String(Run.phase.phase), "horde_ready")
+	assert_eq(Run.phase.phase, PhaseSystem.SHOP, "po fali przystanek Sklepu")
 	assert_eq(m.state, MachineSystem.IDLE)
 
 

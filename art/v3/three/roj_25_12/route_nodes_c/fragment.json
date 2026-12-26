@@ -1,0 +1,452 @@
+{
+ "id": "route_nodes_c",
+ "units": "px pliku (×2); w grze skala 0,5",
+ "sprites": {
+  "battle_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_battle_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "battle_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_battle_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "battle_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_battle_next.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "battle_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_battle_locked.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "mini_boss_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "mini_boss_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "mini_boss_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_next.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "mini_boss_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_locked.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "boss_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_done.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "boss_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_current.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "boss_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_next.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "boss_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_locked.png",
+   "size": [
+    176,
+    176
+   ],
+   "game_size": [
+    88,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    88,
+    88
+   ]
+  },
+  "shop_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_shop_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "shop_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_shop_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "shop_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_shop_next.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "shop_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_shop_locked.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_done.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_current.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_next.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "event_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_event_locked.png",
+   "size": [
+    144,
+    176
+   ],
+   "game_size": [
+    72,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    72,
+    88
+   ]
+  },
+  "link": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_link.png",
+   "size": [
+    24,
+    176
+   ],
+   "game_size": [
+    12,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    12,
+    88
+   ]
+  },
+  "link_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_link_done.png",
+   "size": [
+    24,
+    176
+   ],
+   "game_size": [
+    12,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    12,
+    88
+   ]
+  },
+  "cap_l": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_cap_l.png",
+   "size": [
+    72,
+    176
+   ],
+   "game_size": [
+    36,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    36,
+    88
+   ]
+  },
+  "cap_r": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_cap_r.png",
+   "size": [
+    72,
+    176
+   ],
+   "game_size": [
+    36,
+    88
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    36,
+    88
+   ]
+  },
+  "here": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_here.png",
+   "size": [
+    56,
+    48
+   ],
+   "game_size": [
+    28,
+    24
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    28,
+    8
+   ]
+  }
+ },
+ "layout": {
+  "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0",
+  "bar_height": 176,
+  "node_width": {
+   "boss": 176,
+   "inne": 144
+  },
+  "link_width": 24,
+  "cap_width": 72,
+  "link": "link_done po węźle done, za current, next i locked – link",
+  "here": "czubek (28, 4) na środku węzła current: lewy-górny róg znacznika = (środek węzła - 28, 136); wystaje do y = 184",
+  "lamp_center": "środek węzła, y = 18",
+  "tube": {
+   "y": [
+    153,
+    163
+   ],
+   "note": "rurka z ektoplazmą = przebyta trasa"
+  },
+  "symbol_center_y": 92
+ }
+}

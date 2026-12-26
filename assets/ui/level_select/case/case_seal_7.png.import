@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xw2vrkbxpasm"
-path="res://.godot/imported/case_seal_7.png-d2a427540c5eda2686bc29b6e29bfdde.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://bf01vs1wf5eyl"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/case/case_seal_7.png"
-dest_files=["res://.godot/imported/case_seal_7.png-d2a427540c5eda2686bc29b6e29bfdde.ctex"]
 
 [params]
 

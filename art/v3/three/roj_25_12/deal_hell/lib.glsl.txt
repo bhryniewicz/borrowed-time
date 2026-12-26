@@ -1,0 +1,32 @@
+precision highp float;
+varying vec2 vUv;
+uniform vec2 uView;     // polowa kadru: szer., wys.
+uniform vec2 uCen;
+uniform float uPose;
+float gM; vec3 gQ;      // material i wspolrzedne lokalne
+mat2 R(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float smax(float a,float b,float k){ return -smin(-a,-b,k); }
+float ell(vec3 p,vec3 r){ float k0=length(p/r), k1=length(p/(r*r)); return k0*(k0-1.)/max(k1,1e-4); }
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){ vec3 q=p-a,d=b-a; float h=clamp(dot(q,d)/dot(d,d),0.,1.); return length(q-d*h)-mix(r1,r2,h); }
+float box(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+float tor(vec3 p,float r1,float r2){ return length(vec2(length(p.xy)-r1,p.z))-r2; }
+float cyl(vec3 p,float r,float h){ return max(length(p.xy)-r,abs(p.z)-h); }
+float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5); }
+float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y); }
+float fbm(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*noise(p); p=p*2.03+7.1; a*=.5; } return s/.97; }
+vec2 bez(vec3 p,vec3 a,vec3 b,vec3 c){ float best=1e3,bt=0.; vec3 pr=a;
+  for(int i=1;i<=9;i++){ float t=float(i)/9.; vec3 q=mix(mix(a,b,t),mix(b,c,t),t); vec3 d=q-pr;
+    float h=clamp(dot(p-pr,d)/dot(d,d),0.,1.); float l=length(p-pr-d*h); if(l<best){best=l;bt=(float(i)-1.+h)/9.;} pr=q; }
+  return vec2(best,bt); }
+float seg(vec2 p,vec2 a,vec2 b){ vec2 q=p-a,d=b-a; return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.)); }
+float ln(float d,float w){ return smoothstep(w,0.,d); }
+// widelki: godlo Siarki (dwa zeby wygiete jak rogi, trzonek z oczkiem), promien ok. 1
+float fork(vec2 p){ vec2 q=vec2(abs(p.x),p.y);
+  float d=seg(q,vec2(0.,-.62),vec2(0.,-.02))-.085;
+  float a=abs(length(q-vec2(0.,.40))-.42)-.085; a=max(a,q.y-.40); d=min(d,a);
+  d=min(d,seg(q,vec2(.42,.40),vec2(.33,.88))-mix(.085,.012,clamp((q.y-.40)/.48,0.,1.)));
+  return min(d,abs(length(q-vec2(0.,-.78))-.17)-.065); }
+void put(inout float d,float n,float m,vec3 q){ if(n<d){ d=n; gM=m; gQ=q; } }
+struct Mt { vec3 al; float sp; float gl; float sss; vec3 emi; };

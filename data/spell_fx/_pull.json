@@ -1,0 +1,120 @@
+{
+ "tapes": {
+  "mist": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_mist.png",
+   "frame_w": 480,
+   "frame_h": 88,
+   "frames": 10,
+   "cols": 8,
+   "fps": 16,
+   "anchor": [
+    240,
+    16
+   ],
+   "hit_frame": 2,
+   "still": 9,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  },
+  "rim": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_rim.png",
+   "frame_w": 240,
+   "frame_h": 112,
+   "frames": 8,
+   "cols": 8,
+   "fps": 18,
+   "anchor": [
+    120,
+    56
+   ],
+   "hit_frame": 1,
+   "still": 3,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  },
+  "spark_a": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_spark_a.png",
+   "frame_w": 128,
+   "frame_h": 128,
+   "frames": 8,
+   "cols": 8,
+   "fps": 18,
+   "anchor": [
+    48,
+    52
+   ],
+   "hit_frame": 1,
+   "still": 7,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  },
+  "spark_b": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_spark_b.png",
+   "frame_w": 128,
+   "frame_h": 128,
+   "frames": 8,
+   "cols": 8,
+   "fps": 18,
+   "anchor": [
+    48,
+    52
+   ],
+   "hit_frame": 1,
+   "still": 7,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  },
+  "steam_a": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_steam_a.png",
+   "frame_w": 160,
+   "frame_h": 148,
+   "frames": 10,
+   "cols": 10,
+   "fps": 18,
+   "anchor": [
+    148,
+    104
+   ],
+   "hit_frame": 2,
+   "still": 9,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  },
+  "steam_b": {
+   "file": "res://assets/sprites/v3/roj/spellfx__pull_steam_b.png",
+   "frame_w": 160,
+   "frame_h": 148,
+   "frames": 10,
+   "cols": 10,
+   "fps": 18,
+   "anchor": [
+    148,
+    104
+   ],
+   "hit_frame": 2,
+   "still": 9,
+   "scale": 1,
+   "layer": "panel",
+   "blend": "mix"
+  }
+ },
+ "params": {
+  "steam_l_dx": -102,
+  "steam_r_dx": 104,
+  "steam_dy": -260,
+  "rim_dy": -263,
+  "rim_dx": 1,
+  "mist_dy": 72,
+  "spark_dx": 202,
+  "spark_dy": -360,
+  "steam_delay": 0.04,
+  "mist_delay": 0.05,
+  "steam_alpha": 0.72,
+  "mist_dx": 0
+ }
+}

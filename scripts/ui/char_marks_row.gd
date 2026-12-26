@@ -2,8 +2,8 @@
 # pikselowy stempel (`char_mark_<id>_<stan>`, art/v3/gen_char_marks.py) w jednym z dwóch stanów: `off` – czarny odcisk,
 # niezdobyty; `blood` – mistrzowski, w swojej barwie i oprawiony krwią.
 # Bez dymków i reakcji na kursor – gracz sam odkrywa, co znaczą (decyzja autora 24.12.2026).
-# Sama grafika: logiki zdobywania jeszcze nie ma. Stan wchodzi tylko przez `set_marks([{id, state}])` – brak znaku na
-# liście = `off`. Karta bierze listę z pola `marks` postaci; do czasu logiki ekran wyboru wstawia tam dane z DEMO.
+# Od 25.12.2026 NIEUŻYWANY w grze: kartę zajmuje jedna odznaka ukończenia (CharDoneBadge); rząd czeka na decyzję autora.
+# Sama grafika: logiki zdobywania nie ma. Stan wchodzi tylko przez `set_marks([{id, state}])` – brak znaku = `off`.
 class_name CharMarksRow
 extends Control
 

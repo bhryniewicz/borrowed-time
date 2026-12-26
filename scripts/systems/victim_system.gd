@@ -41,6 +41,8 @@ class VictimInst:
 	var held_until: int = 0
 	var mark_until: int = 0
 	var mark_mult: float = 1.0
+	## Stany od umiejetnosci pulapek (trap_abilities/field.gd STATUSES): id -> {until, power, machine}.
+	var statuses: Dictionary = {}
 
 	func is_weak() -> bool:
 		return weak_until > Run.life_time_ticks
@@ -50,6 +52,18 @@ class VictimInst:
 
 	func is_marked() -> bool:
 		return mark_until > Run.life_time_ticks
+
+	func has_status(status: StringName) -> bool:
+		return int(statuses.get(status, {}).get("until", 0)) > Run.life_time_ticks
+
+	## Sila stanu (0 = nie trwa).
+	func status_power(status: StringName) -> float:
+		return float(statuses[status]["power"]) if has_status(status) else 0.0
+
+	func statuses_json() -> Array:
+		return statuses.keys().filter(has_status).map(func(s: StringName) -> Dictionary:
+			return {"id": String(s), "power": statuses[s]["power"],
+				"left_s": DB.balance.ticks_to_s(int(statuses[s]["until"]) - Run.life_time_ticks)})
 
 	func to_json() -> Dictionary:
 		var j := {
@@ -63,7 +77,8 @@ class VictimInst:
 			j["attack"] = attack
 		if hp_max > 0:
 			j.merge({"hp": TrapSystem.points(self), "hp_max": hp_max, "walking": walk_left > 0.0,
-				"slowed": Run.traps.slow() > 0.0, "weakened": is_weak(), "held": is_held(), "marked": is_marked()})
+				"slowed": Run.traps.slow() > 0.0 or has_status(&"slow"), "weakened": is_weak(),
+				"held": is_held(), "marked": is_marked(), "statuses": statuses_json()})
 		return j
 
 

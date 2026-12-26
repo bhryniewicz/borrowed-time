@@ -160,13 +160,16 @@ static func _tape_ids() -> Array[String]:
 	return symbol_ids().filter(func(id: String) -> bool: return not ControllerVisit.is_visit_sym(id))
 
 
-## Wagi symboli (kolejnosc jak symbol_ids).
+## Wagi symboli (kolejnosc jak symbol_ids). Kontroler: waga razy podejrzenie z umow na boku (SideDealSystem).
 static func symbol_weights() -> Array:
 	var out: Array = []
 	for s: Variant in _arr("reels.symbols"):
 		if s is Dictionary and _in_bag(s):
 			var d: Dictionary = s
-			out.append(float(d.get("weight", 0.0)))
+			var w := float(d.get("weight", 0.0))
+			if bool(d.get("visit", false)) and Run.side_deals != null:
+				w *= Run.side_deals.visit_mult()
+			out.append(w)
 	return out
 
 

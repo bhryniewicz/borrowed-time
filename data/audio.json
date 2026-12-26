@@ -4,8 +4,30 @@
     "Master",
     "Music",
     "SFX",
-    "Clock"
+    "Clock",
+    "Machines"
   ],
+  "bus_setup": {
+    "Machines": {
+      "send": "SFX",
+      "volume_db": -2.0
+    }
+  },
+  "_groups_note": "25.12.2026 · ROBOCZE. Limity głosów, żeby pełna sala pułapek nie robiła hałasu: sounds.<id>.group → groups.<grupa>.max_voices (ile dźwięków grupy naraz), sounds.<id>.max_voices (ile kopii jednego dźwięku), sounds.<id>.gap_ms (najkrótszy odstęp tego dźwięku zamiast balance audio.throttle_ms). Komplet = nowy dźwięk nie gra. bus_setup: send i volume_db szyny; Machines (pułapki) idzie przez SFX, więc suwak efektów działa. Trigger z with_trap: id – tylko gdy taka pułapka stoi i działa. Głośności dźwięków v5 (25.12.2026) wyrównane pomiarem, nie słuchem: praca < trafienie < stan < umiejętność < zaklęcie (cast < uderzenie).",
+  "groups": {
+    "trap_work": {
+      "max_voices": 3
+    },
+    "trap_hit": {
+      "max_voices": 4
+    },
+    "trap_ability": {
+      "max_voices": 3
+    },
+    "trap_state": {
+      "max_voices": 2
+    }
+  },
   "reel_set": "v3",
   "_reel_set_note": "Zestaw dźwięków automatu (23.12.2026, do porównania przez autora): \"v3\" – ReelSfx gra wpis <id>_v3, gdy jest (starodawny zestaw tools/audio/gen_reel_sfx.py: osobny dźwięk każdego symbolu, warstwy reel_win_tier_2/3, zapowiedź bonusu reel_bonus_tease_1..3, reel_stop_tense, reel_near_miss); \"\" – stare dźwięki v2 (id tylko z v3 wtedy milczą, „prawie trafione” wraca do zastępczych). Dotyczy tylko odtwarzaczy automatu (ReelSfx), nie AudioHub.",
   "sounds": {
@@ -130,260 +152,356 @@
       "note": "24.12.2026 (tools/audio/gen_machine_sfx.py, brzmienie automatu v3) – start cyklu – cztery szybkie igły"
     },
     "machine_horn_crusher_work": {
-      "file": "res://assets/sfx/v3/machine_iron_maiden_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/horn_crusher_work.wav",
+      "bus": "Machines",
+      "volume_db": -10,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny iron_maiden"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – walce ruszają: zwalniające zapadki, niski zgrzyt zębów, ogniwa łańcucha"
     },
     "machine_horn_crusher_hit": {
-      "file": "res://assets/sfx/v3/machine_iron_maiden_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/horn_crusher_hit.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny iron_maiden"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – zmiażdżenie: żeliwny cios, płyta, chrzęst pęknięć"
     },
     "machine_salt_pump_work": {
-      "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
-      "bus": "SFX",
+      "file": "res://assets/sfx/v5/salt_pump_work.wav",
+      "bus": "Machines",
       "volume_db": -14,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – suw tłoka, stuk rury, bulgot wtłaczanej solanki, upust zaworu; synteza, nieodsłuchane"
     },
     "machine_salt_pump_hit": {
-      "file": "res://assets/sfx/v3/machine_acid_vat_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/salt_pump_hit.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – ziarnisty prysk soli: chlaśnięcie i gasnący deszcz kryształków; +3 dB, bo loud −15 dBFS; synteza, nieodsłuchane"
     },
     "machine_exorcism_bell_work": {
-      "file": "res://assets/sfx/v3/machine_glass_walk_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/exorcism_bell_work.wav",
+      "bus": "Machines",
+      "volume_db": -12,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – zapadki łańcucha, młot i jasny dzwon (ton 523 Hz), krótka sala"
     },
     "machine_exorcism_bell_hit": {
-      "file": "res://assets/sfx/v3/machine_glass_walk_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/exorcism_bell_hit.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – fala dzwonu dochodzi do stworów: 0,05 s ciszy, drżący alikwot 1568 Hz i podmuch; gra razem z work na trap_effect"
     },
     "machine_relic_mill_work": {
-      "file": "res://assets/sfx/v3/machine_great_wheel_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/relic_mill_work.wav",
+      "bus": "Machines",
+      "volume_db": -17,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny great_wheel"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – żarna ruszają: szarpnięcie napędu, narastający zgrzyt kamienia, przyspieszająca zapadka, syk"
     },
     "machine_relic_mill_hit": {
-      "file": "res://assets/sfx/v3/machine_great_wheel_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/relic_mill_hit.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny great_wheel"
+      "group": "trap_hit",
+      "max_voices": 1,
+      "gap_ms": 1500,
+      "note": "25.12.2026 (v5) – krótkie zmielenie po zabójstwie: trzask ziaren, pół obrotu kamienia, stuk zapadki; wariant zapasowy: relic_mill_hit_2.wav (niżej, podwójny stuk)"
     },
     "machine_fear_condenser_work": {
-      "file": "res://assets/sfx/v3/machine_coil_of_fate_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/fear_condenser_work.wav",
+      "bus": "Machines",
+      "volume_db": -13,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny coil_of_fate"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – stycznik żeliwny, buczenie transformatora 100 Hz, dzwonienie dwóch szklanych baniek, krótki skowyt"
     },
     "machine_fear_condenser_hit": {
-      "file": "res://assets/sfx/v3/machine_coil_of_fate_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/fear_condenser_hit.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny coil_of_fate"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – suchy trzask pioruna, ton FM opadający 2600→180 Hz, ogon blachy"
     },
     "machine_sacred_light_work": {
-      "file": "res://assets/sfx/v3/machine_glass_walk_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/sacred_light_work.wav",
+      "bus": "Machines",
+      "volume_db": -19,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – dwa ząbki pierścienia soczewki, wzbierający żarnik, szklany ton i oddech światła"
     },
     "machine_sacred_light_hit": {
-      "file": "res://assets/sfx/v3/machine_glass_walk_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/sacred_light_hit.wav",
+      "bus": "Machines",
+      "volume_db": -14,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny glass_walk"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – szklane dotknięcie promienia i krótki opadający skwierk; zapasowy wariant: sacred_light_hit_2.wav (niepodpięty)"
     },
     "machine_sigil_projector_work": {
-      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/sigil_projector_work.wav",
+      "bus": "Machines",
+      "volume_db": -15,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – rozruch projektora: stycznik, buczenie transformatora, rozpędzana tarcza, szklany ton soczewki"
     },
     "machine_sigil_projector_hit": {
-      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/sigil_projector_hit.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 700,
+      "note": "25.12.2026 (v5) – tępe odbicie ciosu od pola siłowego: stuk, ugięcie tafli, iskry"
     },
     "machine_penance_clock_work": {
-      "file": "res://assets/sfx/v3/machine_clock_collar_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/penance_clock_work.wav",
+      "bus": "Machines",
+      "volume_db": -11,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – zegar pokuty: tik-tak wychwytu, terkot zębatek, transformator i iskra"
     },
     "machine_penance_clock_hit": {
-      "file": "res://assets/sfx/v3/machine_clock_collar_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/penance_clock_hit.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – jedno zwolnione tyknięcie: klik rozciąga się i opada w dół"
     },
     "machine_resonance_cage_work": {
-      "file": "res://assets/sfx/v3/machine_cage_of_shame_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/resonance_cage_work.wav",
+      "bus": "Machines",
+      "volume_db": -15,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny cage_of_shame"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – rezonans prętów: trzy miękko wzbudzane pręty (392/523/622 Hz) z dudnieniem, szklisty połysk, oddech"
     },
     "machine_resonance_cage_hit": {
-      "file": "res://assets/sfx/v3/machine_cage_of_shame_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/resonance_cage_hit.wav",
+      "bus": "Machines",
+      "volume_db": -6,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny cage_of_shame"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – zatrzask klatki: 0,04 s ciszy, szczęk rygla, brzęk pręta, klik zapadki; gra razem z work na trap_effect"
     },
     "machine_mist_compressor_work": {
-      "file": "res://assets/sfx/v3/machine_breath_chamber_work.wav",
-      "bus": "SFX",
+      "file": "res://assets/sfx/v5/mist_compressor_work.wav",
+      "bus": "Machines",
       "volume_db": -14,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny breath_chamber"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – jeden oddech sprężarki: wdech, stuk zaworu zwrotnego, wydech z głosem „uuu”; +2 dB, bo loud −14,5 dBFS; synteza, nieodsłuchane"
     },
     "machine_mist_compressor_hit": {
-      "file": "res://assets/sfx/v3/machine_breath_chamber_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/mist_compressor_hit.wav",
+      "bus": "Machines",
+      "volume_db": -13,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny breath_chamber"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 500,
+      "note": "25.12.2026 (v5) – cios w gruby zbiornik: głuche łupnięcie, cztery gasnące echa wnętrza co 85 ms, chlupnięcie w słoju; synteza, nieodsłuchane"
     },
     "machine_soul_separator_work": {
-      "file": "res://assets/sfx/v3/machine_needle_chair_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/soul_separator_work.wav",
+      "bus": "Machines",
+      "volume_db": -17,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny needle_chair"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – wirówka: rozpęd i wybieg wirnika (7→30→9 obr./s, 150–420 Hz), zapadka, szklana fiolka 932 Hz"
     },
     "machine_soul_separator_hit": {
-      "file": "res://assets/sfx/v3/machine_needle_chair_hit.wav",
-      "bus": "SFX",
+      "file": "res://assets/sfx/v5/soul_separator_hit.wav",
+      "bus": "Machines",
       "volume_db": -12,
-      "pitch_var": 0.05,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny needle_chair"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – dobicie: 0,03 s ciszy, cięcie, głos u→i 330→760 Hz, szklany ślizg w górę 620→1865 Hz, oddech"
     },
     "machine_ecto_still_work": {
-      "file": "res://assets/sfx/v3/machine_blood_jar_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/ecto_still_work.wav",
+      "bus": "Machines",
+      "volume_db": -16,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny blood_jar"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 1800,
+      "note": "25.12.2026 (v5) – bulgot w kolbie: bąble 260–720 Hz, pomruk kotła, słabe dzwonienie szkła"
     },
     "machine_ecto_still_hit": {
-      "file": "res://assets/sfx/v3/machine_blood_jar_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/ecto_still_hit.wav",
+      "bus": "Machines",
+      "volume_db": -13,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny blood_jar"
+      "group": "trap_hit",
+      "max_voices": 1,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – jedna szklista kropla 1250 Hz z dwoma odbiciami echa; gra na trap_effect (trap_hit od destylatora nie leci)"
     },
     "machine_seal_generator_work": {
-      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/seal_generator_work.wav",
+      "bus": "Machines",
+      "volume_db": -15,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – rozgrzanie laku: palnik narasta, trzask żaru, bąble laku coraz gęściej, buczenie obudowy; miękki atak"
     },
     "machine_seal_generator_hit": {
-      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/seal_generator_hit.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – przybicie pieczęci: 0,05 s ciszy, stempel w kamień, mlask laku, niski dzwon 233 Hz, krótki syk; gra razem z work na trap_effect"
     },
     "machine_cleansing_furnace_work": {
-      "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/cleansing_furnace_work.wav",
+      "bus": "Machines",
+      "volume_db": -18,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 1800,
+      "note": "25.12.2026 (v5) – ciąg pieca: stuk zasuwy, narastający i opadający szum ciągu 300–900 Hz, rezonans komina, trzaski żaru"
     },
     "machine_cleansing_furnace_hit": {
-      "file": "res://assets/sfx/v3/machine_acid_vat_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/cleansing_furnace_hit.wav",
+      "bus": "Machines",
+      "volume_db": -14,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny acid_vat"
+      "group": "trap_hit",
+      "max_voices": 1,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – krótki płomień: 0,04 s ciszy, jęzor szumu 500→2600→700 Hz, tępy puf, trzaski"
     },
     "machine_curse_splitter_work": {
-      "file": "res://assets/sfx/v3/machine_clock_collar_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/curse_splitter_work.wav",
+      "bus": "Machines",
+      "volume_db": -17,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – rozdzielacz klątw: jeden szept, klik zaworu, dwa szepty (wyższy i niższy), dwie krople w słoje"
     },
     "machine_curse_splitter_hit": {
-      "file": "res://assets/sfx/v3/machine_clock_collar_hit.wav",
-      "bus": "SFX",
+      "file": "res://assets/sfx/v5/curse_splitter_hit.wav",
+      "bus": "Machines",
       "volume_db": -12,
-      "pitch_var": 0.05,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny clock_collar"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 500,
+      "note": "25.12.2026 (v5) – cios w stempel, potem dwie słabsze kopie w rurach bocznych: wyżej (0,085 s) i niżej (0,15 s)"
     },
     "machine_sin_archive_work": {
-      "file": "res://assets/sfx/v3/machine_key_chest_work.wav",
-      "bus": "SFX",
-      "volume_db": -14,
+      "file": "res://assets/sfx/v5/sin_archive_work.wav",
+      "bus": "Machines",
+      "volume_db": -16,
       "pitch_var": 0.05,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_work",
+      "max_voices": 1,
+      "gap_ms": 250,
+      "note": "25.12.2026 (v5) – szuflada wyjeżdża na prowadnicach, 5 przerzuconych kart, szuflada wraca i zatrzaskuje się (0,95 s)"
     },
     "machine_sin_archive_hit": {
-      "file": "res://assets/sfx/v3/machine_key_chest_hit.wav",
-      "bus": "SFX",
-      "volume_db": -12,
-      "pitch_var": 0.05,
+      "file": "res://assets/sfx/v5/sin_archive_hit.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.07,
       "status": "placeholder",
-      "note": "25.12.2026 pułapka – zastępczo dźwięk dawnej Maszyny key_chest"
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – po zabójstwie: dwie karty i krótki stempel w akta (0,10 s) z cichym dzwonkiem; wariant zapasowy: sin_archive_hit_2.wav (niżej, podwójny stempel)"
     },
     "machine_sand_cage_work": {
       "file": "res://assets/sfx/v3/machine_sand_cage_work.wav",
@@ -959,20 +1077,24 @@
       "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – ładowanie: trzy iskrzenia coraz wyżej, wdech 1,10; ReelSkillFx – start (symbole 0,00/0,36/0,72 s, wdech 1,10 s)"
     },
     "skill_bolt_cast": {
-      "file": "res://assets/sfx/v3/skill_bolt_cast.wav",
+      "file": "res://assets/sfx/v5/bolt_cast.wav",
       "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.0,
+      "volume_db": -5,
+      "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – błysk: trzask, buchnięcie, grzmot po hali; ReelSkillFx – błysk umiejętności"
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Piorun, rzucenie: trzask stycznika i iskrzenie na polach, skowyt ładowania 0–0,2 s, świst lotu ładunku 0,2–0,48 s, pęknięcie pod sklepieniem w 0,48 s; woła scripts/ui/j4/spell_fx/bolt.gd"
     },
     "skill_bolt_strike": {
-      "file": "res://assets/sfx/v3/skill_bolt_strike.wav",
+      "file": "res://assets/sfx/v5/bolt_impact.wav",
       "bus": "SFX",
       "volume_db": -6,
-      "pitch_var": 0.1,
+      "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "23.12.2026 starodawne (tools/audio/gen_reel_sfx.py) – pioruny – uderzenie w posadzkę (krótkie); ReelSkillFx – uderzenia seriami (kod: najwyżej co 0,08 s; AudioHub: ten sam dźwięk najwyżej co audio.throttle_ms); wysokość losowo ±10% zamiast osobnych plików"
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Piorun, uderzenie gromu: suchy trzask, rozdarcie szumu 5 kHz→300 Hz, zygzak FM, huk 150→48 Hz, trzy fale pomruku po hali, blacha, dogasające iskry; woła bolt.gd raz na salwę (kolejne salwy nakładają się, max 2 głosy)"
     },
     "skill_bolt_strike_2": {
       "file": "res://assets/sfx/v3/skill_bolt_strike_2.wav",
@@ -1031,12 +1153,14 @@
       "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – trzy przeskoki zegara, naciąg sprężyny; ReelSkillFx"
     },
     "skill_overtime_cast": {
-      "file": "res://assets/sfx/v3/skill_overtime_cast.wav",
+      "file": "res://assets/sfx/v5/overtime_cast.wav",
       "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.0,
+      "volume_db": -9,
+      "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – odbicie karty, jarzeniówki; ReelSkillFx"
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – nadgodziny, cast 0,85 s: cofane tyknięcia coraz gęstsze i wyższe, naciąg sprężyny, struga piasku; szczyt ok. 0,5–0,58 s"
     },
     "skill_overtime_siren": {
       "file": "res://assets/sfx/v3/skill_overtime_siren.wav",
@@ -1047,12 +1171,14 @@
       "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – syrena zmiany 3,1 s, tłoki przyspieszają; ReelSkillFx"
     },
     "skill_overtime_stamp": {
-      "file": "res://assets/sfx/v3/skill_overtime_stamp.wav",
+      "file": "res://assets/sfx/v5/overtime_impact.wav",
       "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.0,
+      "volume_db": -4,
+      "pitch_var": 0.02,
       "status": "placeholder",
-      "note": "24.12.2026 (tools/audio/gen_reel_sfx.py) – nadgodziny – stempel godziny; ReelSkillFx"
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – nadgodziny, impact 1,15 s: zapadka mechanizmu (0,00), stempel (0,09), dzwonek licznika, trzy tyknięcia w przód, osiadający piasek"
     },
     "reel_spin_v3": {
       "file": "res://assets/sfx/v3/reel_spin.wav",
@@ -1565,6 +1691,774 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "24.12.2026 (tools/audio/gen_bed_sfx.py) – tło zakładki SKLEP: pętla 50 s bez szwu (import: loop) – autor: „nie non-stop, leciutko, za wysokie”: cztery krótkie (2–3 s), niskie frazy szeptu BEZ SŁÓW (szum przez formanty, dolnoprzepustowy 2,4 kHz, bez „s”), między nimi 7–14 s samego cichego szmeru; −9 dB względem poprzedniej wersji. Włącza AudioHub.set_tab_bed (tab_beds)"
+    },
+    "skill_blast_cast": {
+      "file": "res://assets/sfx/v5/blast_cast.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Wybuch, rzucenie: stuk kapsuły, bulgot i gwizd rosnącego ciśnienia, wystrzał w 0,34 s, gwizd lotu do 0,7 s"
+    },
+    "skill_blast_hit": {
+      "file": "res://assets/sfx/v5/blast_impact.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Wybuch, pęknięcie kotła: trzask, huk, żeliwny korpus, wyrzut pary, odłamki, pomruk (ogon 1,6 s); przy count > 1 gra co ok. 0,22 s"
+    },
+    "skill_blood_rain_cast": {
+      "file": "res://assets/sfx/v5/blood_rain_cast.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Deszcz monet: oddech chmurki narasta 0,3 s, wybicie sprężyny i brzęk, wirująca moneta w locie do 0,7 s"
+    },
+    "skill_blood_rain_hit": {
+      "file": "res://assets/sfx/v5/blood_rain_impact.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Deszcz monet: moneta siada na posadzce, fala i kaskada 7 brzęków (znaki nagrody) w 0,3 s, rozsypany pobrzęk w echu"
+    },
+    "trap_cleansing_furnace_ability": {
+      "file": "res://assets/sfx/v5/cleansing_furnace_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – WYPALONY KRĄG: ogień obiega obwód (3 przyspieszające okrążenia), w 0,33 s stempel w kamień i niski dzwon, potem niskie płomienie i szept o→a"
+    },
+    "trap_cleansing_furnace_ability_end": {
+      "file": "res://assets/sfx/v5/cleansing_furnace_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – krąg gaśnie: płomień opada 1300→200 Hz, syk, ostatnie trzaski, stuk stygnącego żeliwa (nieobowiązkowy)"
+    },
+    "machine_curse_splitter_hit_2": {
+      "file": "res://assets/sfx/v5/curse_splitter_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -12,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 500,
+      "note": "25.12.2026 (v5) – wariant 2 (cięższy, kopie najpierw w dół, potem dwie w górę); bez triggera – audio.gd nie losuje wariantów, zapas do ręcznego wyboru"
+    },
+    "trap_curse_splitter_ability": {
+      "file": "res://assets/sfx/v5/curse_splitter_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – PIECZĘĆ ZWIERCIADLANA: lustro rozkręca się, zatrzask ze stemplem i dzwonem w 0,3 s, trzask pęknięcia, wirowanie zwalnia"
+    },
+    "trap_curse_splitter_ability_end": {
+      "file": "res://assets/sfx/v5/curse_splitter_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – lustro gaśnie: ostatni obrót, pęknięcie w 0,27 s, odłamki szkła opadają tonami w dół, wydech szeptu"
+    },
+    "machine_ecto_still_hit_2": {
+      "file": "res://assets/sfx/v5/ecto_still_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -13,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 1,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – wariant kropli: niższe plip 760 Hz, bąbel, krótkie dzwonienie 1900 Hz. Bez triggera (gra nie losuje wariantów) – do decyzji scalającego"
+    },
+    "trap_ecto_still_ability": {
+      "file": "res://assets/sfx/v5/ecto_still_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – Destylat: zawór, przelanie rurką 0,1–0,95 s, trzy krople coraz wyżej (0,72/0,90/1,06 s), stuk żeliwa 1,22 s, kłąb pary i głos uuu. Jeden plik dla mode revive|heal|haste"
+    },
+    "trap_exorcism_bell_ability": {
+      "file": "res://assets/sfx/v5/exorcism_bell_ability.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – GŁUCHY DZWON: wessanie, niskie stłumione uderzenie (147 Hz) z drganiem 6,5 Hz, trzy kręgi fali, domykający się filtr"
+    },
+    "machine_fear_condenser_hit_2": {
+      "file": "res://assets/sfx/v5/fear_condenser_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -12,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – wariant trafienia: rozwidlony skok, dwa trzaski co 55 ms, drugi ton w górę. Bez triggera (gra nie losuje wariantów) – do decyzji scalającego"
+    },
+    "trap_fear_condenser_ability": {
+      "file": "res://assets/sfx/v5/fear_condenser_ability.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – Wyładowanie tłumu: skowyt ładowania 0,3 s, huk rozładowania w 0,30 s, siatka 22 łuków na gęstych trzaskach, jęk baniek"
+    },
+    "skill_frenzy_cast": {
+      "file": "res://assets/sfx/v5/frenzy_cast.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Rozruch, cast: zapadka i zęby zębatki coraz gęściej, warkot w górę, odlot kół w prądzie i parze; ustępuje przed 0,7 s"
+    },
+    "skill_frenzy_stamp": {
+      "file": "res://assets/sfx/v5/frenzy_impact.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Rozruch, impact: kopnięcie w żeliwo, tłok na podwójnych obrotach, cztery zwarcia 0,54–1,37 s"
+    },
+    "machine_horn_crusher_hit_2": {
+      "file": "res://assets/sfx/v5/horn_crusher_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -12,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – wariant trafienia: niższy, walce chwytają dwa razy; BEZ triggera (audio.gd nie losuje wariantów)"
+    },
+    "trap_horn_crusher_ability": {
+      "file": "res://assets/sfx/v5/horn_crusher_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – PRASA PANCERNA: zgrzyt zjazdu szczęk, podwójne zwarcie w 0,30 s, rzednące trzaski pancerza, upust pary"
+    },
+    "skill_mark_cast": {
+      "file": "res://assets/sfx/v5/mark_cast.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Piętno, rzucenie: stempel wybija pieczęć, żar narasta, lot do 0,7 s"
+    },
+    "skill_mark_stamp": {
+      "file": "res://assets/sfx/v5/mark_impact.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Piętno, wbicie: uderzenie, niski dzwon, skwierczenie wypalania, szept"
+    },
+    "machine_mist_compressor_hit_2": {
+      "file": "res://assets/sfx/v5/mist_compressor_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 500,
+      "note": "25.12.2026 (v5) – wariant 2 (kopuła: wyżej, krótsze echo, drgnięcie manometru); NIEPODPIĘTY – audio.gd nie losuje wariantów, zapas do ręcznej podmiany"
+    },
+    "trap_mist_compressor_ability": {
+      "file": "res://assets/sfx/v5/mist_compressor_ability.wav",
+      "bus": "Machines",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – ZIMNA MGŁA: dwa zawory (0,10 i 0,22 s), długi wydech z pasmem zjeżdżającym do podłogi, opadający głos „uuu”, szkliste iskierki szronu; synteza, nieodsłuchane"
+    },
+    "trap_mist_compressor_ability_end": {
+      "file": "res://assets/sfx/v5/mist_compressor_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – koniec mgły: sprężarka wciąga (pasmo i głos w górę 0,78 s), zatrzask zaworu i stuk zbiornika; synteza, nieodsłuchane"
+    },
+    "machine_penance_clock_hit_2": {
+      "file": "res://assets/sfx/v5/penance_clock_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 900,
+      "note": "25.12.2026 (v5) – wariant 2 (niższe „tak” z rurą); bez triggera – audio.gd nie losuje wariantów, zapas do ręcznego wyboru"
+    },
+    "trap_penance_clock_ability": {
+      "file": "res://assets/sfx/v5/penance_clock_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – ZATRZYMANA GODZINA: gong w 0,15 s, tykanie hamuje i opada, staje w 1,25 s, buczenie stojącego czasu"
+    },
+    "trap_penance_clock_ability_end": {
+      "file": "res://assets/sfx/v5/penance_clock_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – koniec zatrzymania: mechanizm rusza, tykanie rozpędza się w górę, czysty tik z iskrą w 0,62 s"
+    },
+    "reel_battle_pull": {
+      "file": "res://assets/sfx/v5/reel_battle_pull.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – dodatek do wajchy w trybie bitewnym: stycznik, zryw prądu z iskrą, upust pary; gra razem z reel_spin_v3"
+    },
+    "reel_battle_assemble": {
+      "file": "res://assets/sfx/v5/reel_battle_assemble.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – złożenie zaklęcia: trzy żetony wpadają do komory, wessanie, domknięcie ze szkłem"
+    },
+    "reel_battle_overload": {
+      "file": "res://assets/sfx/v5/reel_battle_overload.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – złożenie z przeładowaniem: żetony, skowyt ładowania, wyładunek w 0,48 s, dzwon"
+    },
+    "reel_mode_battle": {
+      "file": "res://assets/sfx/v5/reel_mode_battle.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – przejście w tryb bitewny: dźwignia, zapadki, rozruch i skowyt w górę, zatrzask z iskrą w 0,95 s"
+    },
+    "reel_mode_calm": {
+      "file": "res://assets/sfx/v5/reel_mode_calm.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – powrót do trybu spokojnego: wyłącznik, skowyt w dół, upust pary, oddech i osiadanie"
+    },
+    "trap_relic_mill_ability": {
+      "file": "res://assets/sfx/v5/relic_mill_ability.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – PANCERZ Z OPIŁKÓW: rozpęd żaren, szczęk rusztu w 0,29 s, deszcz opiłków, 6 zatrzasków łusek coraz wyżej, kolce"
+    },
+    "skill_repair_cast": {
+      "file": "res://assets/sfx/v5/repair_cast.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Naprawa, rzucenie: dwa skoki klucza na zębatce (zapadka + szczęk żeliwa, 0,06 i 0,26 s), świst wylatującego klucza 0,29–0,59 s"
+    },
+    "skill_repair_hit": {
+      "file": "res://assets/sfx/v5/repair_impact.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "max_voices": 2,
+      "gap_ms": 80,
+      "note": "25.12.2026 (v5) – Naprawa, uderzenie: wbicie śrub, przyspieszająca grzechotka i zgrzyt gwintu, iskry spawania, dociągnięcie 0,47 s, oddech zielonej mgły"
+    },
+    "trap_resonance_cage_ability": {
+      "file": "res://assets/sfx/v5/resonance_cage_ability.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – CELA DUCHÓW: wessanie (odwrócony pogłos), zatrzaśnięcie kraty w 0,34 s, cztery głuche uderzenia o pręty z opadającym jękiem, wydech"
+    },
+    "trap_sacred_light_ability": {
+      "file": "res://assets/sfx/v5/sacred_light_ability.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – OŚLEPIENIE: migawka się zamyka, ciemność, błysk w 0,30 s, dzwoniąca cisza"
+    },
+    "machine_salt_pump_hit_2": {
+      "file": "res://assets/sfx/v5/salt_pump_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 90,
+      "note": "25.12.2026 (v5) – wariant 2 prysku (podwójny bryzg, niżej, grubsze ziarna); NIEPODPIĘTY – audio.gd nie losuje wariantów, zapas do ręcznej podmiany"
+    },
+    "trap_salt_pump_ability": {
+      "file": "res://assets/sfx/v5/salt_pump_ability.wav",
+      "bus": "Machines",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – SOLNY ODRZUT: 0,30 s narastania ciśnienia, wystrzał zaworu w 0,30 s, fala solanki tocząca się 1,5 s; synteza, nieodsłuchane"
+    },
+    "trap_seal_generator_ability": {
+      "file": "res://assets/sfx/v5/seal_generator_ability.wav",
+      "bus": "Machines",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – ŚCIANA PIECZĘCI: cztery płyty po kolei (zgrzyt + szczęk w 0,18/0,34/0,50/0,66 s, coraz wyżej), zwarcie ściany w 0,80 s (dzwon 98 Hz, żar), szept o→a"
+    },
+    "trap_seal_generator_wall_hit": {
+      "file": "res://assets/sfx/v5/seal_generator_wall_hit.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.08,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 120,
+      "note": "25.12.2026 (v5) – cios w ścianę pieczęci: tępy stuk w stalową płytę 262 Hz i krótki błysk pieczęci (opcjonalny)"
+    },
+    "trap_seal_generator_ability_end": {
+      "file": "res://assets/sfx/v5/seal_generator_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – rozpad ściany: trzask pęknięcia, 14 odłamków stali sypie się coraz rzadziej, gasnący żar (opcjonalny)"
+    },
+    "machine_sigil_projector_hit_2": {
+      "file": "res://assets/sfx/v5/sigil_projector_hit_2.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 700,
+      "note": "25.12.2026 (v5) – wariant 2 odbicia (niższy, podwójny); zapasowy, bez triggera – gra nie losuje wariantów"
+    },
+    "trap_sigil_projector_ability": {
+      "file": "res://assets/sfx/v5/sigil_projector_ability.wav",
+      "bus": "Machines",
+      "volume_db": -4,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – ŁADUNEK SĄSIADÓW: doładowanie, wyzwolenie w 0,22 s, prąd biegnący kablem, dwa przekaźniki z kontrolkami (0,92 i 1,14 s)"
+    },
+    "trap_sin_archive_ability": {
+      "file": "res://assets/sfx/v5/sin_archive_ability.wav",
+      "bus": "Machines",
+      "volume_db": -6,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – PIECZĘĆ PROGU: 3 szuflady, wachlarz kart w górę, ciężka pieczęć z niskim dzwonem w 0,30 s, rząd 6 stempli coraz wyżej (0,62–1,48 s), żar i szept"
+    },
+    "trap_sin_archive_ability_end": {
+      "file": "res://assets/sfx/v5/sin_archive_ability_end.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – koniec pieczęci: 6 stempli gaśnie w dół, syk stygnącego laku, zatrzask szuflady (0,62 s)"
+    },
+    "trap_sin_archive_stamp": {
+      "file": "res://assets/sfx/v5/sin_archive_stamp.wav",
+      "bus": "Machines",
+      "volume_db": -14,
+      "pitch_var": 0.07,
+      "status": "placeholder",
+      "group": "trap_hit",
+      "max_voices": 2,
+      "gap_ms": 120,
+      "note": "25.12.2026 (v5) – stempel progu na stworze: ciężki stuk, skwierczenie przypalenia, niski dzwon; bez papieru"
+    },
+    "trap_soul_separator_ability": {
+      "file": "res://assets/sfx/v5/soul_separator_ability.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.02,
+      "status": "placeholder",
+      "group": "trap_ability",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5) – ROZDARCIE: wessanie, rozdarcie w 0,22 s (szum w górę, włókna, krzyk a→i), nić 1480→1760 Hz z drżeniem do 1,42 s, pęknięcie i uderzenie w drugiego (szkło 415/622 Hz, głos o→u w dół, echo)"
+    },
+    "trans_room_gate_open": {
+      "file": "res://assets/sfx/v5/trans_room_gate_open.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – krata sali w górę: zapadki przyspieszające 0–0,12 s, zgrzyt, potem szum przejazdu sali do 0,42 s"
+    },
+    "trans_room_gate_slam": {
+      "file": "res://assets/sfx/v5/trans_room_gate_slam.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – krata sali opada: żeliwne uderzenie, dwie blachy, odbicie i grzechot łańcucha"
+    },
+    "trans_lift_gate_close": {
+      "file": "res://assets/sfx/v5/trans_lift_gate_close.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – krata nożycowa windy: stuki zwalniające i opadające, zatrzask w 0,37 s"
+    },
+    "trans_lift_ride": {
+      "file": "res://assets/sfx/v5/trans_lift_ride.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – jazda windy 1,35 s: silnik z rozpędem i hamowaniem po 28%, stuki pięter w rytmie prędkości, skrzyp liny; koniec wyciszony pod hamulec"
+    },
+    "trans_lift_brake": {
+      "file": "res://assets/sfx/v5/trans_lift_brake.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – hamulec: pisk szczęk 2,6→0,9 kHz, para, szarpnięcie kabiny"
+    },
+    "trans_lift_bell": {
+      "file": "res://assets/sfx/v5/trans_lift_bell.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – dzwonek piętra: jedno uderzenie, ręczny dzwonek 1175 Hz ze szklistą kwintą i echem"
+    },
+    "trans_lift_gate_open": {
+      "file": "res://assets/sfx/v5/trans_lift_gate_open.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – rygiel i syk, krata rozsuwa się: stuki przyspieszające i rosnące, odbój w 0,40 s"
+    },
+    "boss_plate_mini": {
+      "file": "res://assets/sfx/v5/boss_plate_mini.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – plansza mini-bossa: wessanie 0,3 s, uderzenie, dzwon 294 Hz z rozstrojonym drugim, szkło, głos o→u"
+    },
+    "boss_plate_main": {
+      "file": "res://assets/sfx/v5/boss_plate_main.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0,
+      "status": "placeholder",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5) – plansza bossa głównego: skowyt ładowania i wessanie do 0,5 s, uderzenia w 0,5 i 0,74 s, dzwon 98 Hz + tryton, chór u→a, łuk, długi ogon"
+    },
+    "trap_mech_place": {
+      "file": "res://assets/sfx/v5/trap_mech_place.wav",
+      "bus": "Machines",
+      "volume_db": -4,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – osadzenie żeliwa: uderzenie, blacha, dwie zapadki, syk zaworu"
+    },
+    "trap_mech_repair": {
+      "file": "res://assets/sfx/v5/trap_mech_repair.wav",
+      "bus": "Machines",
+      "volume_db": -4,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – pięć przyspieszających zapadek, dobicie sztaby, psyknięcie"
+    },
+    "trap_mech_break": {
+      "file": "res://assets/sfx/v5/trap_mech_break.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 2,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – trzask sztaby, opadający zgrzyt, sypiąca się blacha, wyrzut pary"
+    },
+    "trap_mech_ready": {
+      "file": "res://assets/sfx/v5/trap_mech_ready.wav",
+      "bus": "Machines",
+      "volume_db": -13,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5, trap_common) – zapadka i krótki ton rurki"
+    },
+    "trap_tesla_place": {
+      "file": "res://assets/sfx/v5/trap_tesla_place.wav",
+      "bus": "Machines",
+      "volume_db": -10,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – stycznik, buczenie, skowyt w górę zakończony iskrą"
+    },
+    "trap_tesla_repair": {
+      "file": "res://assets/sfx/v5/trap_tesla_repair.wav",
+      "bus": "Machines",
+      "volume_db": -13,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – trzy iskry, narastający skowyt, przekaźnik i buczenie"
+    },
+    "trap_tesla_break": {
+      "file": "res://assets/sfx/v5/trap_tesla_break.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 2,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – łuk, przesterowany zjazd w dół, dogasające iskry"
+    },
+    "trap_tesla_ready": {
+      "file": "res://assets/sfx/v5/trap_tesla_ready.wav",
+      "bus": "Machines",
+      "volume_db": -18,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5, trap_common) – ćwierknięcie FM w górę i tik iskry"
+    },
+    "trap_ecto_place": {
+      "file": "res://assets/sfx/v5/trap_ecto_place.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – odwrócony pogłos, szkło FM, krótkie „uuu” z echem"
+    },
+    "trap_ecto_repair": {
+      "file": "res://assets/sfx/v5/trap_ecto_repair.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – odwrócone szkło, dwa tony w górę, wdech"
+    },
+    "trap_ecto_break": {
+      "file": "res://assets/sfx/v5/trap_ecto_break.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 2,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – rozprysk szkła, głos spadający „a→u”, wydech, echo"
+    },
+    "trap_ecto_ready": {
+      "file": "res://assets/sfx/v5/trap_ecto_ready.wav",
+      "bus": "Machines",
+      "volume_db": -14,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5, trap_common) – miękki szklany ping z echem"
+    },
+    "trap_seal_place": {
+      "file": "res://assets/sfx/v5/trap_seal_place.wav",
+      "bus": "Machines",
+      "volume_db": -8,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – stempel w kamień, lak, niski dzwon"
+    },
+    "trap_seal_repair": {
+      "file": "res://assets/sfx/v5/trap_seal_repair.wav",
+      "bus": "Machines",
+      "volume_db": -7,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – narastający syk laku i żar, szept, stempel, dzwon"
+    },
+    "trap_seal_break": {
+      "file": "res://assets/sfx/v5/trap_seal_break.wav",
+      "bus": "Machines",
+      "volume_db": -9,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 2,
+      "gap_ms": 100,
+      "note": "25.12.2026 (v5, trap_common) – pęknięcie kamienia, okruchy, dzwon zjeżdżający z tonu, szept"
+    },
+    "trap_seal_ready": {
+      "file": "res://assets/sfx/v5/trap_seal_ready.wav",
+      "bus": "Machines",
+      "volume_db": -12,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "group": "trap_state",
+      "max_voices": 1,
+      "gap_ms": 400,
+      "note": "25.12.2026 (v5, trap_common) – stłumiony mały dzwon i cień szeptu"
     }
   },
   "music": {
@@ -1622,7 +2516,13 @@
       }
     ],
     "machine_backfired": "backfire",
-    "victim_arrived": "victim_fall",
+    "victim_arrived": [
+      "victim_fall",
+      {
+        "with_trap": "penance_clock",
+        "sound": "machine_penance_clock_hit"
+      }
+    ],
     "currency_changed": [
       {
         "sound": "loot_blood",
@@ -1645,12 +2545,26 @@
         "reason": "kill"
       }
     },
-    "machine_built": {
-      "sound": "build",
-      "where": {
-        "free": false
+    "machine_built": [
+      {
+        "sound": "build",
+        "where": {
+          "free": false
+        }
+      },
+      {
+        "by": "family",
+        "map": {
+          "mech": "trap_mech_place",
+          "tesla": "trap_tesla_place",
+          "ecto": "trap_ecto_place",
+          "seal": "trap_seal_place"
+        },
+        "where": {
+          "free": false
+        }
       }
-    },
+    ],
     "machine_dismantled": "dismantle",
     "schematic_bought": {
       "sound": "schematic_buy",
@@ -1664,7 +2578,235 @@
     "helper_recruited": "helper_recruit",
     "unrest_stage": "unrest",
     "shackle_picked": "shackle_pick",
-    "cauldron_bought": "alembic_unlock"
+    "cauldron_bought": "alembic_unlock",
+    "trap_effect": [
+      {
+        "by": "def",
+        "map": {
+          "cleansing_furnace": "machine_cleansing_furnace_work",
+          "ecto_still": "machine_ecto_still_work",
+          "exorcism_bell": "machine_exorcism_bell_work",
+          "fear_condenser": "machine_fear_condenser_work",
+          "horn_crusher": "machine_horn_crusher_work",
+          "resonance_cage": "machine_resonance_cage_work",
+          "sacred_light": "machine_sacred_light_work",
+          "salt_pump": "machine_salt_pump_work",
+          "seal_generator": "machine_seal_generator_work",
+          "soul_separator": "machine_soul_separator_work"
+        }
+      },
+      {
+        "by": "def",
+        "map": {
+          "ecto_still": "machine_ecto_still_hit",
+          "exorcism_bell": "machine_exorcism_bell_hit",
+          "resonance_cage": "machine_resonance_cage_hit",
+          "seal_generator": "machine_seal_generator_hit"
+        }
+      }
+    ],
+    "trap_hit": [
+      {
+        "by": "effect",
+        "map": {
+          "burn_all": "machine_cleansing_furnace_hit",
+          "chain": "machine_fear_condenser_hit",
+          "single": "machine_horn_crusher_hit",
+          "beam": "machine_sacred_light_hit",
+          "splash": "machine_salt_pump_hit",
+          "execute": "machine_soul_separator_hit"
+        }
+      },
+      {
+        "where": {
+          "effect": "ability:threshold_seal"
+        },
+        "sound": "trap_sin_archive_stamp"
+      }
+    ],
+    "trap_ability_cast": [
+      {
+        "by": "trap",
+        "map": {
+          "cleansing_furnace": "trap_cleansing_furnace_ability",
+          "curse_splitter": "trap_curse_splitter_ability",
+          "ecto_still": "trap_ecto_still_ability",
+          "exorcism_bell": "trap_exorcism_bell_ability",
+          "fear_condenser": "trap_fear_condenser_ability",
+          "horn_crusher": "trap_horn_crusher_ability",
+          "mist_compressor": "trap_mist_compressor_ability",
+          "penance_clock": "trap_penance_clock_ability",
+          "relic_mill": "trap_relic_mill_ability",
+          "resonance_cage": "trap_resonance_cage_ability",
+          "sacred_light": "trap_sacred_light_ability",
+          "salt_pump": "trap_salt_pump_ability",
+          "seal_generator": "trap_seal_generator_ability",
+          "sigil_projector": "trap_sigil_projector_ability",
+          "sin_archive": "trap_sin_archive_ability",
+          "soul_separator": "trap_soul_separator_ability"
+        }
+      }
+    ],
+    "trap_ability_ended": [
+      {
+        "by": "trap",
+        "map": {
+          "cleansing_furnace": "trap_cleansing_furnace_ability_end",
+          "curse_splitter": "trap_curse_splitter_ability_end",
+          "mist_compressor": "trap_mist_compressor_ability_end",
+          "penance_clock": "trap_penance_clock_ability_end",
+          "seal_generator": "trap_seal_generator_ability_end",
+          "sin_archive": "trap_sin_archive_ability_end"
+        }
+      }
+    ],
+    "wave_started": [
+      {
+        "with_trap": "curse_splitter",
+        "sound": "machine_curse_splitter_work"
+      },
+      {
+        "with_trap": "mist_compressor",
+        "sound": "machine_mist_compressor_work"
+      },
+      {
+        "with_trap": "penance_clock",
+        "sound": "machine_penance_clock_work"
+      },
+      {
+        "with_trap": "relic_mill",
+        "sound": "machine_relic_mill_work"
+      },
+      {
+        "with_trap": "sigil_projector",
+        "sound": "machine_sigil_projector_work"
+      },
+      {
+        "with_trap": "sin_archive",
+        "sound": "machine_sin_archive_work"
+      }
+    ],
+    "machine_hit": [
+      {
+        "where": {
+          "def": "curse_splitter"
+        },
+        "sound": "machine_curse_splitter_hit"
+      },
+      {
+        "where": {
+          "def": "mist_compressor"
+        },
+        "sound": "machine_mist_compressor_hit"
+      },
+      {
+        "with_trap": "sigil_projector",
+        "sound": "machine_sigil_projector_hit"
+      }
+    ],
+    "battle_reels_spun": [
+      {
+        "sound": "reel_battle_pull"
+      }
+    ],
+    "reel_mode_changed": [
+      {
+        "where": {
+          "mode": "battle"
+        },
+        "sound": "reel_mode_battle"
+      },
+      {
+        "where": {
+          "mode": "calm"
+        },
+        "sound": "reel_mode_calm"
+      }
+    ],
+    "enemy_killed": [
+      {
+        "with_trap": "relic_mill",
+        "sound": "machine_relic_mill_hit"
+      },
+      {
+        "with_trap": "sin_archive",
+        "sound": "machine_sin_archive_hit"
+      }
+    ],
+    "zone_hit": [
+      {
+        "by": "kind",
+        "map": {
+          "wall": "trap_seal_generator_wall_hit"
+        }
+      }
+    ],
+    "boss_spawned": [
+      {
+        "by": "kind",
+        "map": {
+          "mini": "boss_plate_mini",
+          "main": "boss_plate_main"
+        }
+      }
+    ],
+    "machine_broken": [
+      {
+        "by": "family",
+        "map": {
+          "mech": "trap_mech_break",
+          "tesla": "trap_tesla_break",
+          "ecto": "trap_ecto_break",
+          "seal": "trap_seal_break"
+        }
+      }
+    ],
+    "machine_repaired": [
+      {
+        "by": "def",
+        "map": {
+          "horn_crusher": "trap_mech_repair",
+          "salt_pump": "trap_mech_repair",
+          "exorcism_bell": "trap_mech_repair",
+          "relic_mill": "trap_mech_repair",
+          "fear_condenser": "trap_tesla_repair",
+          "sacred_light": "trap_tesla_repair",
+          "sigil_projector": "trap_tesla_repair",
+          "penance_clock": "trap_tesla_repair",
+          "resonance_cage": "trap_ecto_repair",
+          "mist_compressor": "trap_ecto_repair",
+          "soul_separator": "trap_ecto_repair",
+          "ecto_still": "trap_ecto_repair",
+          "seal_generator": "trap_seal_repair",
+          "cleansing_furnace": "trap_seal_repair",
+          "curse_splitter": "trap_seal_repair",
+          "sin_archive": "trap_seal_repair"
+        }
+      }
+    ],
+    "trap_ability_ready": [
+      {
+        "by": "trap",
+        "map": {
+          "horn_crusher": "trap_mech_ready",
+          "salt_pump": "trap_mech_ready",
+          "exorcism_bell": "trap_mech_ready",
+          "relic_mill": "trap_mech_ready",
+          "fear_condenser": "trap_tesla_ready",
+          "sacred_light": "trap_tesla_ready",
+          "sigil_projector": "trap_tesla_ready",
+          "penance_clock": "trap_tesla_ready",
+          "resonance_cage": "trap_ecto_ready",
+          "mist_compressor": "trap_ecto_ready",
+          "soul_separator": "trap_ecto_ready",
+          "ecto_still": "trap_ecto_ready",
+          "seal_generator": "trap_seal_ready",
+          "cleansing_furnace": "trap_seal_ready",
+          "curse_splitter": "trap_seal_ready",
+          "sin_archive": "trap_seal_ready"
+        }
+      }
+    ]
   },
   "ui_sounds": [
     "ui_click",

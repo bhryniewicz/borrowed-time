@@ -287,6 +287,7 @@ func _emit_arrived(ring_ids: Array) -> void:
 		d["victim"] = v.id
 		d["ring"] = k
 		EventBus.emit(&"victim_arrived", d)
+		Run.traps.field.on_landed(v)
 
 
 func _revalue_all() -> void:

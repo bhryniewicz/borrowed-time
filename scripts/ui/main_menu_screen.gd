@@ -5,7 +5,8 @@
 #   NEW LIFE (`next_life`; bez zapisu pierwszy i wyróżniony; przy zapisie – druk AbandonForm
 #            i `abandon_run`: raport „Zlecenie zerwane”; dalej zawsze wybór postaci),
 #   STAFF FILE (`open_share_track`; runda 2 – decyzja autora 14.11, menu ma 5 tabliczek), SETTINGS
-#   (`show_screen settings`), QUIT (`quit`).
+#   (`show_screen settings`), QUIT (`quit`). 26.12.2026: SZKOLENIE (`tutorial_start`; tylko gdy samouczek jest
+#   włączony; przy zapisanym zleceniu najpierw druk AbandonForm, potem dzwonek).
 # Wygląd: tło MenuBackdrop (biuro firmy), tytuł = ZNAK FIRMOWY „UNDEVIL INC.” (MenuTitle), czerwony tusz bez tła,
 # NABITY na ekran. Przyciski (22.12.2026) – cztery warianty do wyboru autora (`btn_style`): 1 kamienna tabliczka jak
 # kamienie klas (domyślny), 2 ta sama z gotykiem (MenuStoneButton), 3 sam napis (MenuTextButton), 4 kwitek UNDEVIL
@@ -54,6 +55,7 @@ var _title: Control
 var _buttons: VBoxContainer
 var _glow: Control  # poświaty pod całą kolumną
 var _confirm: AbandonForm = null
+var _to_training := false  # druk porzucenia otwarty z pozycji SZKOLENIE
 
 
 func _ready() -> void:
@@ -249,6 +251,11 @@ func _rebuild() -> void:
 		if not a.is_empty() and bool(a.get("enabled", false)):
 			GameAPI.decide({"id": "open_share_track", "params": a.get("params", {})}))
 	_buttons.add_child(track_b)
+	if not MenuBits.find(&"tutorial_start").is_empty():
+		var tut := _button(tr("UI_TUT_MENU"))
+		tut.name = "Training"
+		tut.pressed.connect(_on_training)
+		_buttons.add_child(tut)
 	var st := _button(tr("UI_MENU_SETTINGS"))
 	st.name = "Settings"
 	st.pressed.connect(func() -> void: get_tree().call_group(&"main", &"show_screen", &"settings"))
@@ -278,6 +285,17 @@ static func save_line(info: Dictionary) -> String:
 		parts.append(TranslationServer.translate(cd.name_key))
 	parts.append(MenuBits.mmss(float(info.get("sand_s", 0.0))))
 	return " · ".join(parts)
+
+
+## Szkolenie wstępne: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `tutorial_start`.
+func _on_training() -> void:
+	if bool(GameAPI.menu_json().get("has_run", false)):
+		_to_training = true
+		_show_confirm()
+		return
+	var a := MenuBits.find(&"tutorial_start")
+	if not a.is_empty() and bool(a.get("enabled", false)):
+		GameAPI.decide({"id": "tutorial_start", "params": a.get("params", {})})
 
 
 ## Start: przy zapisanym życiu najpierw druk porzucenia, inaczej od razu `next_life`.
@@ -323,7 +341,11 @@ func _show_items(on: bool) -> void:
 ## Po podbiciu ekran zdejmuje router (wybór postaci); powrót albo nieudane porzucenie – pozycje menu wracają,
 ## fokus na KONTYNUUJ.
 func _on_confirm(yes: bool) -> void:
+	var training := _to_training
+	_to_training = false
 	if yes and _abandon():
+		if training:  # main.gd otwiera teraz wybór postaci – samouczek przejmuje zaraz po nim
+			get_tree().call_group.call_deferred(&"tutorial_hub", &"start_after_abandon")
 		return
 	if yes:
 		_confirm.queue_free()

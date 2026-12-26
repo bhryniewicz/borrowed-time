@@ -5,8 +5,8 @@
 # ekrany life_summary → (share_track) i akcje open/close_share_track, share_track_seen, begin_life.
 # 21.12.2026 (StartFlow – scripts/systems/start_flow.gd): po rozliczeniu [character_unlock × n]
 # (continue_unlock) → life_summary → (share_track) → next_life → character_select (back_from_characters)
-# → choose_character → zycie na LevelSystem.target(); level_select (back_to_levels, choose_level) – poza droga do gry,
-# przyszly podglad akt. begin_life {character?, circle?, level?} – start od razu (boty).
+# → choose_character → zycie. Jedna trasa, bez wyboru Kregu i poziomu (25.12.2026). begin_life {character?} – start
+# od razu (boty).
 # 24.12.2026: gamble_shares {accept} na raporcie, gdy trwa oferta „postaw premie” (ShareGambleSystem).
 # 26.12.2026: abandon_run (menu glowne z zapisem, menu pauzy) – zlecenie zerwane: raport bez Udzialow (GameMenu).
 # M12: stan menu (STATE_MENU): menu glowne (main_menu_open – start gry, po MAIN MENU) i menu pauzy (menu_open,
@@ -54,8 +54,6 @@ const KIND_SHACKLE: StringName = &"shackle"
 ## M11: ekrany miedzy zyciami (between_screen) i powody why_disabled postaci.
 const SCREEN_CHARACTER_UNLOCK: StringName = &"character_unlock"
 const SCREEN_CHARACTER_SELECT: StringName = &"character_select"
-## 21.12.2026: wybor Kregu i poziomu (teczki).
-const SCREEN_LEVEL_SELECT: StringName = &"level_select"
 const WHY_SCREEN: StringName = &"wrong_screen"
 ## M12 – menu, zapis zycia (ustawienia_i_zapis.md §4).
 const KIND_MENU: StringName = &"menu"
@@ -74,17 +72,16 @@ var sim_mode: bool = false
 ## Podsumowanie ostatniego rozliczonego zycia (life_settled).
 var last_summary: Dictionary = {}
 ## Ekran miedzy zyciami: life_summary / share_track / "" (przed pierwszym zyciem albo w zyciu);
-## M11: character_unlock (kolejka pending_unlocks), character_select; 21.12.2026: level_select.
+## M11: character_unlock (kolejka pending_unlocks), character_select.
 var between_screen: StringName = &""
 ## M11: postacie odblokowane w ostatnim rozliczeniu, ktorych plansze jeszcze czekaja (pierwsza = biezaca).
 var pending_unlocks: Array[StringName] = []
-## Poziom wybrany jawnie w teczkach (choose_level): {circle, level} do startu zycia albo wyjscia z wyboru; {} = brak.
-var chosen_level: Dictionary = {}
 ## M11: true = begin_life {character} przyjmuje tez zablokowane postacie (symulacja --allow-locked).
 var allow_locked: bool = false
-## M11: > 0 = Krag (i poziom) kolejnych zyc ustalony z gory (runner --circle / --level).
+## > 0 = Krag kolejnych zyc ustalony z gory (runner --circle); 0 = Krag trasy z danych (LevelSystem.circle).
 var forced_circle: int = 0
-var forced_level: int = 0
+## true = jest okno samouczka (ustawia main.gd): pytanie przy pierwszej grze i pozycja w menu. Bez ekranu – wylaczony.
+var tutorial_ui: bool = false
 ## M12: menu pauzy otwarte (Esc w zyciu; pauza &"menu").
 var menu_open: bool = false
 ## M12: menu glowne (start gry, po MAIN MENU). Ustawia scripts/main/main.gd (enter_main_menu) i akcja main_menu.
@@ -93,6 +90,8 @@ var main_menu_open: bool = false
 var _track_from_menu: bool = false
 ## Wybor postaci otwarty z menu glownego (back_from_characters wraca do menu, inaczej do raportu).
 var _start_from_menu: bool = false
+## Zagniezdzone decide (UI wola je w reakcji na zdarzenie): samouczek przetwarza kolejke dopiero po zewnetrznym.
+var _decide_depth: int = 0
 ## in_life / between_lives / menu (M12) – tylko odczyt.
 var state: StringName:
 	get:
@@ -101,13 +100,14 @@ var state: StringName:
 		return STATE_IN_LIFE if Run.is_alive else STATE_BETWEEN_LIVES
 
 
-## Start zycia. opts: seed (brak = z zegara), character, circle, level (bez obu – LevelSystem.target;
-## sam circle – poziom 1; blokade postaci sprawdza begin_life), overrides {sciezka: wartosc} (DB.balance),
+## Start zycia. opts: seed (brak = z zegara), character, circle (brak – LevelSystem.circle; blokade postaci
+## sprawdza begin_life), overrides {sciezka: wartosc} (DB.balance),
 ## perks [id] – perki tego zycia (testy, symulacja).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
 func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
 		end_life(&"restarted")
+	Run.tutorial.on_life_start()
 	ShareGambleSystem.leave()
 	# M12: nowe zycie przy zapisanym zyciu w toku = porzucenie zapisu (bez rozliczenia – ROBOCZE, KOLEJKA).
 	if Save.has_run():
@@ -122,12 +122,9 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 	var life_seed: int = int(opts["seed"]) if opts.has("seed") else Rng.random_seed()
 	Rng.set_seed(life_seed)
 	Hourglass.reset()
-	var tgt := LevelSystem.target()
 	var circle := int(opts.get("circle", 0))
-	var level := int(opts.get("level", 0))
 	if circle <= 0:
-		circle = int(tgt["circle"])
-		level = level if level > 0 else int(tgt["level"])
+		circle = LevelSystem.circle()
 	var character := StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	if CharacterSystem.def_of(character) == null and not DB.all(&"characters").is_empty():
 		push_error("GameAPI.start_life: nieznana postac '%s' – Skazaniec" % character)
@@ -137,13 +134,11 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"life_index": Meta.lives_played + 1,
 		"character": character,
 		"circle": circle,
-		"level": maxi(1, level),
 		"perks": opts.get("perks", []),
 	})
 	last_summary = {}
 	between_screen = &""
 	pending_unlocks = []
-	chosen_level = {}
 	# M11: kolejnosc efektow startu – postac (character:<id>) → perki (12 §2.6).
 	var char_effects := CharacterSystem.apply(Run.effects, Run.character)
 	var perks: Array = []
@@ -155,9 +150,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"seed": life_seed,
 		"character": String(Run.character),
 		"circle": Run.circle,
-		"level": Run.level,
 		"waves": Run.chute.waves_total(),
-		"sand_mult": Run.level_sand_mult,
 		"tick_seconds": DB.balance.tick_seconds,
 		"start_sand_s": Hourglass.sand_s(),
 		"perks": perks,
@@ -207,6 +200,12 @@ func advance(ticks: int) -> void:
 ## Wszystkie akcje w pelnym ksztalcie: {id, kind, params, cost, enabled, why_disabled, label_key}.
 ## Akcje kind "debug" tylko w buildzie debug albo w symulacji; boty je pomijaja (BotBase.legal, Q-019b).
 func available_actions() -> Array[Dictionary]:
+	var out := _actions_base()
+	Run.tutorial.actions(out)  # takze przy nakladkach, ktore zostawiaja tylko swoje akcje
+	return out
+
+
+func _actions_base() -> Array[Dictionary]:
 	var alive := Run.is_alive
 	var why: StringName = &"" if alive else WHY_NO_LIFE
 	var out: Array[Dictionary] = []
@@ -234,10 +233,6 @@ func available_actions() -> Array[Dictionary]:
 		out.append(_action(&"debug_buy_schematics", KIND_DEBUG, {}, {}, dbg_ok, dbg_why, "ACTION_DEBUG_BUY_SCHEMATICS"))
 		if Run.phase != null:
 			out.append(Run.phase.debug_action(dbg_ok, dbg_why))
-		for c in range(1, DB.circle_count() + 1):
-			var cur := Meta.circle_unlocked == c
-			out.append(_action(&"debug_set_circle", KIND_DEBUG, {"circle": c}, {}, debug and not cur,
-				(WHY_CHOSEN if cur else &"") if debug else WHY_DEBUG_ONLY, "ACTION_DEBUG_SET_CIRCLE"))
 	if alive:
 		out.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 	# M9: nakladka Kajdan – blokuje wszystkie inne akcje (kamien §7 p. 10).
@@ -273,6 +268,8 @@ func available_actions() -> Array[Dictionary]:
 
 ## M3, miedzy zyciami: begin_life i spolka (StartFlow), Kurs udzialow (ShareTrackSystem.actions).
 func _between_actions(out: Array[Dictionary]) -> void:
+	if Run.tutorial.on_screen():
+		return
 	# M11: plansza odblokowania – tylko continue_unlock / play_as (kamien §7 p. 9).
 	if StartFlow.unlock_pending():
 		StartFlow.unlock_actions(out)
@@ -376,6 +373,15 @@ func _unlisted_why(id: StringName, params: Dictionary) -> String:
 
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
 func decide(action: Dictionary) -> Dictionary:
+	_decide_depth += 1
+	var out := _decide(action)
+	_decide_depth -= 1
+	if _decide_depth == 0 and Run.tutorial.active:
+		Run.tutorial.process()
+	return out
+
+
+func _decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
 	var listed := StartFlow.begin_listed(params) if id == &"begin_life" else _find_listed(id, params)
@@ -411,9 +417,10 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"scars": Meta.scars, "unlocks": fresh}
 		&"begin_life":
 			result = StartFlow.begin(params)
-		&"next_life", &"choose_level", &"choose_character", &"back_from_characters", &"back_to_levels", \
-				&"circle_seen", &"level_seen", &"continue_unlock", &"play_as":
+		&"next_life", &"choose_character", &"back_from_characters", &"continue_unlock", &"play_as":
 			result = StartFlow.decide(id, listed["params"])
+		&"tutorial_start", &"tutorial_answer_call", &"tutorial_next", &"tutorial_skip":
+			result = Run.tutorial.decide(id)
 		&"gamble_shares":
 			result = ShareGambleSystem.resolve(bool(listed["params"]["accept"]))
 		&"open_share_track":
@@ -477,13 +484,10 @@ func decide(action: Dictionary) -> Dictionary:
 			result = {"helper": int(listed["params"]["helper"])}
 		&"pick_shackle":
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
-		&"debug_set_circle":
-			Meta.circle_unlocked = int(listed["params"]["circle"])
-			EventBus.emit(&"circle_changed", {"circle": Meta.circle_unlocked, "source": "debug"})
-			result = {"circle_unlocked": Meta.circle_unlocked}
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
-				&"debug_skip_phase":
+				&"debug_skip_phase", &"skip_transition", &"leave_shop", \
+				&"side_deal_accept", &"side_deal_decline":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -584,7 +588,7 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer) albo "" – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal) albo "" – UI i boty.
 func overlay() -> StringName:
 	if not Run.is_alive or Run.years_sys == null:
 		return &""
@@ -597,21 +601,10 @@ func snapshot() -> Dictionary:
 		"state": String(state), "screen": String(between_screen), "run": Run.snapshot(), "meta": Meta.to_dict(),
 		"overlay": String(overlay()),
 		"summary": last_summary.duplicate(true), "share_track": ShareTrackSystem.to_json(),
-		"circle_rules": _circle_rules_json(),
 		"characters": CharacterSystem.to_json(), "start_flow": StartFlow.to_json(),
-		"levels": LevelSystem.to_json(),
 		"menu": menu_json(),
 		"actions": _actions_json(),
 	}
-
-
-## Q-176: zasady wszystkich Kregow dla ekranow miedzy zyciami (wybor Kregu):
-## [{circle, rule_key, rule_args (DB.circle_rule_args)}], kolejno 1..circle_count.
-func _circle_rules_json() -> Array:
-	var out: Array = []
-	for n in range(1, DB.circle_count() + 1):
-		out.append({"circle": n, "rule_key": str(DB.circle(n).get("rule_key", "")), "rule_args": DB.circle_rule_args(n)})
-	return out
 
 
 func _settle() -> Dictionary:
@@ -621,7 +614,6 @@ func _settle() -> Dictionary:
 		"seed": Run.run_seed,
 		"character": String(Run.character),
 		"circle": Run.circle,
-		"level": Run.level,
 		"ticks": Run.tick_count,
 		"seconds": seconds,
 		"reason": String(Run.end_reason),
@@ -652,12 +644,13 @@ func _settle() -> Dictionary:
 		Meta.lives_played += 1
 	# M11: cele postaci i odblokowania – wylacznie tutaj (H3: na life_settled); plansze przed podsumowaniem.
 	pending_unlocks = CharacterSystem.settle(summary)
-	# 21.12.2026: wygrana poziomu (summary.won), rekord, zamkniete poziomy.
+	# Wygrany bieg (summary.won) i fale.
 	LevelSystem.settle(summary)
 	Save.save_meta()
 	last_summary = summary
 	between_screen = StartFlow.screen_after_settle()
 	EventBus.emit(&"life_settled", summary.duplicate(true))
+	Run.tutorial.on_settled(Run.end_reason)
 	EventBus.flush()
 	return summary
 

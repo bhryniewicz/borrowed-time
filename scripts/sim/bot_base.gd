@@ -22,6 +22,8 @@ var allow_menu: bool = false
 var allow_reels: bool = false
 ## true = legal() zwraca tez akcje kind "distill" (alembic_distill). Domyslnie bot gotowe naczynie tylko zbiera.
 var allow_distill: bool = false
+## true = legal() zwraca tez akcje kind "tutorial" (w symulacji samouczek jest wylaczony).
+var allow_tutorial: bool = false
 ## true = available_actions() i Run.snapshot() liczone raz na stan (klucz: tick, zycie, is_alive, EventBus.emitted)
 ## – te same wyniki co bez pamieci, ok. 10x szybsze kroki bota. Ustaw false, gdy kod zmienia Run/Meta wprost
 ## (bez zdarzenia) miedzy krokami bota w tym samym ticku.
@@ -32,6 +34,8 @@ var gamble: bool = false
 ## (przygotowania bez limitu bot konczy zawsze, inaczej bieg stanalby do konca zegara).
 var descend_chance: float = 0.5  # ROBOCZE
 var wait_phases: bool = false
+## Oferta obcej korporacji na trasie: szansa, ze bot podpisze losowy druk, na ktory go stac (inaczej odmawia).
+var side_deal_chance: float = 0.0
 ## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
 ## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
 var phase_guard: bool = true
@@ -65,6 +69,7 @@ func legal() -> Array[Dictionary]:
 		return bool(a["enabled"]) and (allow_debug or a["kind"] != GameAPI.KIND_DEBUG) \
 			and (allow_screens or a["kind"] != GameAPI.KIND_SCREEN) and (allow_menu or a["kind"] != GameAPI.KIND_MENU) \
 			and (allow_reels or a["kind"] != ReelSystem.KIND) \
+			and (allow_tutorial or a["kind"] != Run.TutorialSystem.KIND) \
 			and (allow_distill or a["kind"] != AlembicDistill.KIND) and _phase_allows(a))
 
 
@@ -153,11 +158,26 @@ func phase_step() -> void:
 	if not legal_of(PhaseSystem.ACTION_DESCEND).is_empty():
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])
+	side_deal_step()
+	for a in legal_of(PhaseSystem.ACTION_LEAVE_SHOP):
+		decide(a)
 	var start := legal_of(PhaseSystem.ACTION_START_HORDE)
 	if start.is_empty() and (not wait_phases or bool(state()["phase"]["untimed"])):
 		start = legal_of(PhaseSystem.ACTION_START_WAVE)
 	if not start.is_empty():
 		decide(start[0])
+
+
+## Oferta obcej korporacji: podpis z szansa side_deal_chance, inaczej odmowa.
+func side_deal_step() -> void:
+	var no := legal_of(PhaseSystem.SideDeals.ACTION_DECLINE)
+	if no.is_empty():
+		return
+	var deals := legal_of(PhaseSystem.SideDeals.ACTION_ACCEPT)
+	if side_deal_chance > 0.0 and not deals.is_empty() and rng.randf() < side_deal_chance:
+		decide(deals[rng.randi_range(0, deals.size() - 1)])
+	else:
+		decide(no[0])
 
 
 func _repair_step() -> void:

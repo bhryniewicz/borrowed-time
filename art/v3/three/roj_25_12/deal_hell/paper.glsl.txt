@@ -1,0 +1,26 @@
+// druk SIARKI: uklad i kolory form_credit (pas naglowka, linie, pole podpisu), osmalone krawedzie; 420x560
+void main(){ vec2 p=vec2(vUv.x*420.,(1.-vUv.y)*560.); float top=5.+2.5*(noise(vec2(p.x*.06,1.))*2.-1.)+1.4*noise(vec2(p.x*.4,3.)), bot=553.+3.*(noise(vec2(p.x*.05,9.))*2.-1.)-1.6*noise(vec2(p.x*.4,5.));
+  float lx=4.+1.2*noise(vec2(2.,p.y*.15)), rx=416.-1.2*noise(vec2(7.,p.y*.15));
+  float cor=length((p-vec2(418.,556.))*vec2(1.,1.1))-(30.+9.*fbm(p*.10)); // osmalony rog
+  float in1=min(min(p.y-top,bot-p.y),min(min(p.x-lx,rx-p.x),cor)); float A=smoothstep(-.6,.6,in1);
+  float f=fbm(p*vec2(.012,.020)+3.), g=fbm(p*.045+11.); vec3 c=mix(vec3(.945,.905,.880),vec3(.800,.710,.680),smoothstep(.45,.80,f)); c*=.96+.07*g; c*=.985+.03*hash(floor(p));
+  c*=.985+.015*sin(p.x*3.14)*sin(p.y*3.14);
+  float sp=step(.996,hash(floor(p/2.)+5.)); c=mix(c,vec3(.62,.50,.47),sp*.6);
+  vec3 ink=vec3(.500,.120,.130);
+  float x0=16.,x1=404.; float inx=step(x0,p.x)*step(p.x,x1);
+  #define HL(Y0,W0,A0) c=mix(c,ink,smoothstep(W0*.5+.5,W0*.5-.5,abs(p.y-(Y0)))*inx*(A0)*(.8+.2*noise(p*.5)));
+  float bar=step(16.,p.y)*step(p.y,40.)*inx; c=mix(c,ink*(.88+.24*noise(p*vec2(.15,1.3))),bar*(.93+.07*hash(floor(p)))); HL(43.5,1.6,1.)
+  // godlo w pasie naglowka i znak wodny
+  float em=fork((p-vec2(30.,27.5))*vec2(1.,-1.)/8.4)*8.4; c=mix(c,vec3(.95,.86,.84),smoothstep(.6,-.4,em));
+  float wm=fork((p-vec2(210.,262.))*vec2(1.,-1.)/88.)*88.; float rg=abs(length(p-vec2(210.,262.))-106.)-2.2; c=mix(c,ink,.075*smoothstep(.8,-.8,min(wm,min(rg,abs(length(p-vec2(210.,262.))-113.)-.7))));
+  HL(104.,1.6,1.) HL(396.,1.6,1.) HL(500.,1.6,1.)
+  HL(176.,1.,.40) HL(248.,1.,.40) HL(320.,1.,.40)
+  c=mix(c,ink,smoothstep(1.,.2,abs(p.x-10.5))*.55); c=mix(c,ink,smoothstep(1.,.2,abs(p.x-13.))*.35);
+  // pole pieczeci (przerywane) i linia podpisu
+  vec2 bc=vec2(334.,448.), bb=abs(p-bc)-vec2(62.,42.); float bx=abs(max(bb.x,bb.y)); float ds=step(.38,fract((bb.x>bb.y?p.y:p.x)/11.)); c=mix(c,ink,smoothstep(1.3,.4,bx)*ds*.85);
+  c=mix(c,ink,smoothstep(1.1,.3,abs(p.y-476.))*step(24.,p.x)*step(p.x,254.)*.6);
+  float crn=1e3; for(int i=0;i<2;i++){ vec2 k=vec2(i==0?24.:396.,112.); crn=min(crn,1e3);} 
+  float e=min(min(p.y-top,bot-p.y),min(p.x-lx,rx-p.x)); c=mix(c,vec3(.52,.40,.37),smoothstep(5.,0.,e)*.55);
+  float burn=smoothstep(26.,0.,cor+6.*(fbm(p*.12)-.5)); c=mix(c,vec3(.42,.25,.20),burn*.75); c=mix(c,vec3(.10,.06,.065),smoothstep(7.,1.,cor+3.*(noise(p*.3)-.5))); 
+  c+=vec3(.75,.16,.03)*smoothstep(2.4,.4,cor)*smoothstep(.45,.7,noise(p*.16));
+  gl_FragColor=vec4(c*A,A); }

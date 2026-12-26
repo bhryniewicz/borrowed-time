@@ -1,0 +1,6 @@
+{"tapes": {
+  "cast": {"file": "res://assets/sprites/v3/roj/spellfx_repair_cast.png", "frame_w": 176, "frame_h": 176, "frames": 12, "cols": 12, "fps": 18, "anchor": [88, 88], "hit_frame": 5, "still": 5, "scale": 1, "layer": "panel", "blend": "mix"},
+  "fly": {"file": "res://assets/sprites/v3/roj/spellfx_repair_fly.png", "frame_w": 128, "frame_h": 96, "frames": 8, "cols": 8, "fps": 18, "anchor": [40, 48], "hit_frame": 0, "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
+  "shard": {"file": "res://assets/sprites/v3/roj/spellfx_repair_shard.png", "frame_w": 64, "frame_h": 64, "frames": 6, "cols": 6, "fps": 18, "anchor": [24, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
+  "hit": {"file": "res://assets/sprites/v3/roj/spellfx_repair_hit.png", "frame_w": 160, "frame_h": 192, "frames": 14, "cols": 14, "fps": 18, "anchor": [80, 176], "hit_frame": 2, "still": 6, "scale": 1, "layer": "board", "blend": "mix"}},
+ "params": {"cast_s": 0.3, "fly_s": 0.24, "arc": 120, "shard_s": 0.11, "shard_arc": 24, "trap_step_s": 0.08, "split_up": 170, "sweep_max_s": 0.4, "bolt_dx": 4, "bolt_dy": -84, "shake_px": 1, "shake_frames": 4}}

@@ -1,0 +1,9 @@
+{
+  "_note": "Efekt umiejętności WYŁADOWANIE TŁUMU (scripts/ui/trap_abilities/fear_condenser.gd) · ROBOCZE. params: czasy w s, *_up i top_margin w px świata",
+  "tapes": {
+    "cast": {"texture": "res://assets/sprites/v3/roj/ability_fear_condenser_cast.png", "frame_w": 224, "frame_h": 200, "frames": 10, "fps": 12, "anchor": [112, 144], "hit_frame": 3, "still": 3, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"},
+    "arc": {"texture": "res://assets/sprites/v3/roj/ability_fear_condenser_arc.png", "frame_w": 140, "frame_h": 64, "frames": 8, "fps": 16, "anchor": [0, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"},
+    "hit": {"texture": "res://assets/sprites/v3/roj/ability_fear_condenser_hit.png", "frame_w": 128, "frame_h": 144, "frames": 8, "fps": 14, "anchor": [64, 72], "hit_frame": 1, "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"}
+  },
+  "params": {"net_s": 0.45, "coil_up": 86, "peak_up": 34, "top_margin": 12, "step_s": 0.03, "tempo_step": 0.12, "impact_s": 0.1, "boss_scale": 2, "shake_px": 2, "shake_frames": 5}
+}

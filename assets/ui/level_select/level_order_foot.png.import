@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr1cmujantdg6"
-path="res://.godot/imported/level_order_foot.png-dc5e3401f6030785cce619d5696f35c7.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://ddvcj5re33bbo"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/level_order_foot.png"
-dest_files=["res://.godot/imported/level_order_foot.png-dc5e3401f6030785cce619d5696f35c7.ctex"]
 
 [params]
 

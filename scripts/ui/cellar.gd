@@ -45,6 +45,9 @@ const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (
 const FLY_HOLD_S := 0.45
 const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
+const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
+const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
+const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejścia sal i pięter, tło piętra (25.12)
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
 const POP_Y := -64  # `+n` Blizny nad Maszyną
@@ -56,6 +59,7 @@ const POP_Y := -64  # `+n` Blizny nad Maszyną
 @onready var _overlay: Control = %Overlay
 
 var _trap_fx: TrapFx
+var _ability_fx: Control  # ABILITY_FX
 var _sel_machine := -1  # zaznaczona Maszyna (obrys)
 var _toasts: Array[Dictionary] = []  # {node, t}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
@@ -89,7 +93,6 @@ func _ready() -> void:
 	move_child(board, _top_layer.get_index())
 	_board = board
 	add_child(UiTip.new())  # dymki silnika: wygląd druków, nie zasłaniają wskazanego elementu
-	add_child(DebugKeys.new())  # F10 – kolejny Krąg (tylko build debug)
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
 	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
@@ -116,6 +119,11 @@ func _ready() -> void:
 	bottom.resized.connect(_place_perk_strip)
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
+	_ability_fx = ABILITY_FX.attach(_world, _floor, _wall)
+	SPELL_FX.attach(self, _phase_hud, %SidePanel, %SidePanel, _floor, _wall)
+	var moves := TRANSITIONS.new()
+	add_child(moves)
+	moves.setup($PlayField/FieldClip as Control, FIELD_IN, UNDER_PANEL, _top_layer, _phase_hud)
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_floor.machine_pressed.connect(_on_machine_pressed)
 	_floor.machine_double_pressed.connect(_open_detail)
@@ -155,6 +163,7 @@ func _process(delta: float) -> void:
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_wall.sync(snap.get("chute", {}), delta)
 		_trap_fx.sync(snap)
+		_ability_fx.sync(snap)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))

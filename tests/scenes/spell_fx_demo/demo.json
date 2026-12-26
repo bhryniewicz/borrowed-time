@@ -1,0 +1,13 @@
+{
+  "tapes": {
+    "cast": {"file": "res://assets/sprites/v3/roj/fx_chain_lightning_hit_volt.png", "frame_w": 64, "frame_h": 64,
+      "frames": 6, "fps": 18, "anchor": [32, 32], "hit_frame": 1, "scale": 2, "layer": "panel"},
+    "fly": {"file": "res://assets/sprites/v3/roj/fx_light_beam_hit_volt.png", "frame_w": 64, "frame_h": 64,
+      "frames": 6, "fps": 18, "anchor": [32, 32], "scale": 2, "layer": "sky"},
+    "bolt": {"file": "res://assets/sprites/v3/roj/fx_chain_lightning_volt.png", "frame_w": 256, "frame_h": 96,
+      "frames": 6, "fps": 14, "anchor": [0, 48], "hit_frame": 1},
+    "hit": {"file": "res://assets/sprites/v3/roj/fx_bell_wave.png", "frame_w": 256, "frame_h": 128, "frames": 8,
+      "fps": 12, "anchor": [128, 64], "hit_frame": 2, "still": 3, "scale": 3}
+  },
+  "params": {"cast_s": 0.2, "fly_s": 0.35, "arc": 160, "above": 220}
+}

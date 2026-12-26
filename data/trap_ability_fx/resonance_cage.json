@@ -1,0 +1,90 @@
+{
+  "_note": "Efekt umiejętności pułapki (scripts/ui/trap_abilities/resonance_cage.gd) · ROBOCZE. grab: w stopach stwora (wstecz = powrót); wisp: klatki smugi od głowy do ogona; open: w środku pułapki (wstecz = zamykanie celi); cell: pętla przez cały areszt.",
+  "tapes": {
+    "grab": {
+      "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_grab.png",
+      "frame_w": 168,
+      "frame_h": 176,
+      "frames": 9,
+      "fps": 16,
+      "anchor": [
+        84,
+        150
+      ],
+      "hit_frame": 3,
+      "still": 3,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "wisp": {
+      "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_wisp.png",
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 8,
+      "fps": 16,
+      "anchor": [
+        32,
+        32
+      ],
+      "hit_frame": 0,
+      "still": 0,
+      "scale": 1,
+      "layer": "over",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "cell": {
+      "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_cell.png",
+      "frame_w": 112,
+      "frame_h": 144,
+      "frames": 10,
+      "fps": 10,
+      "anchor": [
+        56,
+        80
+      ],
+      "hit_frame": 2,
+      "still": 0,
+      "scale": 1,
+      "layer": "over",
+      "loop": true,
+      "filter": "nearest"
+    },
+    "open": {
+      "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_open.png",
+      "frame_w": 192,
+      "frame_h": 176,
+      "frames": 10,
+      "fps": 14,
+      "anchor": [
+        96,
+        102
+      ],
+      "hit_frame": 2,
+      "still": 3,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "wisp_from_feet_y": 66,
+    "wisp_delay_s": 0.42,
+    "wisp_s": 0.62,
+    "wisp_arc": 40,
+    "wisp_wave": 4,
+    "tail_px": 260,
+    "tail_step_px": 14,
+    "close_delay_s": 0.4,
+    "cell_delay_s": 1.11,
+    "count_down": 54,
+    "back_wisp_delay_s": 0.2,
+    "back_grab_delay_s": 0.5,
+    "back_show_s": 0.31,
+    "early_grab_delay_s": 0.3,
+    "loss_s": 1.4
+  }
+}

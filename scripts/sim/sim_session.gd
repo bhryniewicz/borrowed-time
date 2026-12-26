@@ -13,7 +13,7 @@ const EXIT_FILE := 3
 
 var _opts: Dictionary = {
 	"sim": false, "seed": 1, "lives": 1, "bot": "random", "bot_seed": null, "log_events": "",
-	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0, "level": 0,
+	"overrides": [], "overrides_file": "", "meta": "", "character": "condemned", "circle": 0,
 	"max_ticks": DEFAULT_MAX_TICKS, "verbose": false, "allow_debug": false, "override_defs": [],
 	"allow_locked": false, "gamble": false,
 }
@@ -31,7 +31,6 @@ func run(args: PackedStringArray) -> int:
 	# M11: --allow-locked – begin_life przyjmuje tez zablokowane postacie (macierz postac × bot).
 	GameAPI.allow_locked = bool(_opts["allow_locked"])
 	GameAPI.forced_circle = maxi(0, int(_opts["circle"]))
-	GameAPI.forced_level = maxi(0, int(_opts["level"]))
 	# Nadpisania tylko w pamieci (wym. 7): najpierw plik, potem --override, potem --override-def.
 	# Klucz z "/" ("machines/sand_cage.work_time_s") = definicja .tres (DB.override_def), inaczej balance (Q-019a).
 	if _opts["overrides_file"] != "":
@@ -110,9 +109,7 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	var lives: Array = []
 	var ticks_total := 0
 	for i in int(_opts["lives"]):
-		# Bez --circle / --level: najwyzszy otwarty poziom (LevelSystem; po wygranej – nastepny).
 		var params := {"seed": base_seed + i, "character": _opts["character"]}
-		params.merge(_level_params())
 		bot.between_step()
 		var started := GameAPI.decide({"id": "begin_life", "params": params})
 		if not bool(started.get("ok", false)):
@@ -136,13 +133,6 @@ func _play_lives(bot: BotBase, base_seed: int) -> Dictionary:
 	return {"ok": true, "lives": lives, "ticks_total": ticks_total}
 
 
-## Krag i poziom zycia: --circle / --level (bez blokady przy podanym Kregu), brakujace = najwyzszy otwarty.
-func _level_params() -> Dictionary:
-	var top := LevelSystem.highest_open()
-	var c := int(_opts["circle"]) if int(_opts["circle"]) > 0 else int(top["circle"])
-	return {"circle": c, "level": int(_opts["level"]) if int(_opts["level"]) > 0 else LevelSystem.highest_in(c)}
-
-
 func _parse_args(args: PackedStringArray) -> String:
 	for arg in args:
 		var key := arg
@@ -162,7 +152,7 @@ func _parse_args(args: PackedStringArray) -> String:
 				_opts["allow_locked"] = true
 			"--gamble":
 				_opts["gamble"] = true
-			"--seed", "--lives", "--bot-seed", "--circle", "--level", "--max-ticks":
+			"--seed", "--lives", "--bot-seed", "--circle", "--max-ticks":
 				if not value.is_valid_int():
 					return "%s wymaga liczby calkowitej (jest '%s')" % [key, value]
 				_opts[key.trim_prefix("--").replace("-", "_")] = value.to_int()

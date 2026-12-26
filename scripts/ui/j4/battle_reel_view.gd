@@ -22,6 +22,8 @@ const POLL_S := 0.1
 const SAND: StringName = &"sand"
 const CURRENCIES: Array[StringName] = [&"blood", &"souls"]
 
+## Piasek z zaklęcia dolicza jego efekt (spell_fx/_hub.gd woła pay_sand w chwili uderzenia), nie koniec bębnów.
+var late_sand := false
 var grid: ReelGrid
 var res_row: ResourceRowJ4
 var niche: HourglassNiche
@@ -37,6 +39,7 @@ var _wait := false
 var _to_cast := 0  # zaklęcia, których `spell_cast` jeszcze nie przyszło
 var _before := {}  # stan liczników w chwili kręcenia
 var _held := {}  # wstrzymane: klucz → ile
+var _late := 0  # tiki czekające na pay_sand
 var _lamps: Control
 var _left: Label
 
@@ -81,6 +84,8 @@ func _reset() -> void:
 	_pending = []
 	_to_cast = 0
 	_held = {}
+	late_sand = false
+	_late = 0
 	_wins = []
 	_data = {}
 	_lamps.visible = false
@@ -182,11 +187,22 @@ func _release() -> void:
 	for k: StringName in _held:
 		if int(_held[k]) <= 0:
 			continue
-		if k == SAND:
+		if k == SAND and late_sand:
+			_late += int(_held[k])
+			niche.hold_ticks(_held[k])  # ReelHud przed chwilą zdjął wstrzymanie
+		elif k == SAND:
 			niche.release_ticks(_held[k])
 		else:
 			res_row.release(k, _held[k])
 	_held = {}
+
+
+## Efekt zaklęcia doleciał do zegara – licznik dolicza piasek.
+func pay_sand() -> void:
+	late_sand = false
+	if _late > 0:
+		niche.release_ticks(_late)
+	_late = 0
 
 
 static func _amount(k: StringName) -> int:

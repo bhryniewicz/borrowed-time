@@ -35,7 +35,6 @@ func _ready() -> void:
 		var card := CharInfoBody.card()
 		card.position = Vector2(GAP + step * i, GAP)
 		vp.add_child(card)
-		(chars[i] as Dictionary)["marks"] = CharMarksRow.demo(StringName(str(chars[i]["id"])))
 		if charges > 0:
 			chars[i] = (chars[i] as Dictionary).duplicate(true)
 			chars[i]["class_power"]["max"] = charges

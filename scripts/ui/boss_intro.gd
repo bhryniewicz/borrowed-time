@@ -114,7 +114,7 @@ func _place() -> void:
 		dy = IN_Y[mini(int(_t / STEP_S), IN_Y.size() - 1)]
 		if _t >= HOLD_S:
 			dy = OUT_Y[mini(int((_t - HOLD_S) / STEP_S), OUT_Y.size() - 1)]
-	position = Vector2(roundf((hud.size.x - size.x) * 0.5), TOP + dy)
+	position = Vector2(roundf((hud.size.x - size.x) * 0.5), TOP + hud.route_keep() + dy)
 
 
 func _text_w() -> float:

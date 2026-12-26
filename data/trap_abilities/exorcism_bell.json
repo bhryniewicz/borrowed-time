@@ -1,0 +1,10 @@
+{
+  "key": "deaf_toll",
+  "name_key": "ABILITY_EXORCISM_BELL_NAME",
+  "desc_key": "ABILITY_EXORCISM_BELL_DESC",
+  "desc_args": {"s": ["@trigger.every_s", "num"], "t": ["@params.stun_s", "num"]},
+  "trigger": {"type": "timer", "every_s": 18, "first_s": 9},
+  "duration_s": 0,
+  "params": {"stun_s": 1.8},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

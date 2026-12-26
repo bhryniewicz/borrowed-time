@@ -1,0 +1,303 @@
+{
+ "route_nodes_a": {
+  "note": "kotwica = punkt na osi liny, w px pliku; w grze skala 0.5, filtr liniowy",
+  "files": [
+   {
+    "id": "route_nodes_a_battle_done",
+    "file": "assets/sprites/v3/roj/route_nodes_a_battle_done.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_battle_current",
+    "file": "assets/sprites/v3/roj/route_nodes_a_battle_current.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_battle_next",
+    "file": "assets/sprites/v3/roj/route_nodes_a_battle_next.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_battle_locked",
+    "file": "assets/sprites/v3/roj/route_nodes_a_battle_locked.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_mini_boss_done",
+    "file": "assets/sprites/v3/roj/route_nodes_a_mini_boss_done.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_mini_boss_current",
+    "file": "assets/sprites/v3/roj/route_nodes_a_mini_boss_current.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_mini_boss_next",
+    "file": "assets/sprites/v3/roj/route_nodes_a_mini_boss_next.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_mini_boss_locked",
+    "file": "assets/sprites/v3/roj/route_nodes_a_mini_boss_locked.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_shop_done",
+    "file": "assets/sprites/v3/roj/route_nodes_a_shop_done.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_shop_current",
+    "file": "assets/sprites/v3/roj/route_nodes_a_shop_current.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_shop_next",
+    "file": "assets/sprites/v3/roj/route_nodes_a_shop_next.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_shop_locked",
+    "file": "assets/sprites/v3/roj/route_nodes_a_shop_locked.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_boss_done",
+    "file": "assets/sprites/v3/roj/route_nodes_a_boss_done.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_boss_current",
+    "file": "assets/sprites/v3/roj/route_nodes_a_boss_current.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_boss_next",
+    "file": "assets/sprites/v3/roj/route_nodes_a_boss_next.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_boss_locked",
+    "file": "assets/sprites/v3/roj/route_nodes_a_boss_locked.png",
+    "size": [
+     160,
+     176
+    ],
+    "anchor": [
+     80,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_link",
+    "file": "assets/sprites/v3/roj/route_nodes_a_link.png",
+    "size": [
+     64,
+     24
+    ],
+    "anchor": [
+     0,
+     12
+    ],
+    "display_scale": 0.5,
+    "filter": "linear",
+    "tile": "x"
+   },
+   {
+    "id": "route_nodes_a_link_done",
+    "file": "assets/sprites/v3/roj/route_nodes_a_link_done.png",
+    "size": [
+     64,
+     24
+    ],
+    "anchor": [
+     0,
+     12
+    ],
+    "display_scale": 0.5,
+    "filter": "linear",
+    "tile": "x"
+   },
+   {
+    "id": "route_nodes_a_cap_l",
+    "file": "assets/sprites/v3/roj/route_nodes_a_cap_l.png",
+    "size": [
+     96,
+     176
+    ],
+    "anchor": [
+     96,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_cap_r",
+    "file": "assets/sprites/v3/roj/route_nodes_a_cap_r.png",
+    "size": [
+     96,
+     176
+    ],
+    "anchor": [
+     0,
+     20
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   },
+   {
+    "id": "route_nodes_a_here",
+    "file": "assets/sprites/v3/roj/route_nodes_a_here.png",
+    "size": [
+     96,
+     72
+    ],
+    "anchor": [
+     48,
+     24
+    ],
+    "display_scale": 0.5,
+    "filter": "linear"
+   }
+  ]
+ }
+}

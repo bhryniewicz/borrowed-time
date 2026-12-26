@@ -1,5 +1,5 @@
 {
-  "_howto": "9 Kręgów (Dante; decyzja autora 21.12.2026). Poziomy, fale i progi Kajdan: data/levels.json. Krąg n dziedziczy pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: stage_counts (wybory Kajdan na każdym progu Niepokoju; długość = liczba progów), shackle_choices (karty w ofercie), rule_key. Lata, Próg i Scena usunięte 22.12.2026.",
+  "_howto": "9 Kręgów (Dante; decyzja autora 21.12.2026). Gra idzie jedną trasą na Kręgu z balance.json → run.circle (wybór Kręgu i poziomu usunięty 25.12.2026). Krąg n dziedziczy pola Kręgu n−1 i nadpisuje podane (DB.circle(n) scala). Pola: stage_counts (wybory Kajdan na każdym progu Niepokoju; długość = liczba progów), shackle_choices (karty w ofercie), rule_key. Lata, Próg i Scena usunięte 22.12.2026.",
   "circles": [
     {"id": 1, "stage_counts": [1, 1, 1, 1, 1, 1], "shackle_choices": 2, "rule_key": "CIRCLE_1_RULE", "note": "L4 · 6 progów po 1 Kajdanach (decyzja autora 14.11.2026) · 2 rozporządzenia w ofercie (było 3; decyzja autora „na razie 2”, 24.12.2026 · ROBOCZE)"},
     {"id": 2, "rule_key": "CIRCLE_2_RULE",

@@ -148,18 +148,6 @@ func test_v5_save_without_characters_loads_as_condemned() -> void:
 		assert_false((d["meta"] as Dictionary).has(k), "22.12.2026: dawne pole %s ignorowane" % k)
 
 
-## 7 -> 8: czas zamkniecia z level_best tylko dla zamknietego poziomu z rekordem na ostatniej fali.
-func test_v7_best_times() -> void:
-	var last := LevelSystem.waves(1, 1)
-	var m := Meta.migrate({"schema": 7, "levels_closed": ["1:1", "1:2"], "level_best": {
-		"1:1": {"wave": last, "time_s": 420.5}, "1:2": {"wave": 3, "time_s": 50.0}, "1:3": {"wave": 5, "time_s": 9.0}}})
-	assert_eq(int(m["schema"]), Meta.SCHEMA_VERSION)
-	assert_eq(m["level_times"], {"1:1": 420.5})
-	Meta.load_from_dict(m)
-	assert_almost_eq(LevelSystem.best_time(1, 1), 420.5, 0.001)
-	Meta.reset()
-
-
 ## Skazaniec i postacie, ktorych prog kursu <= shares.
 func _passed(shares: int) -> Array[StringName]:
 	var out: Array[StringName] = [&"condemned"]

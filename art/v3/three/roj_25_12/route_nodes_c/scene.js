@@ -1,0 +1,184 @@
+// Tablica kursu windy. Jednostka = 1 px w grze; (x od lewej, y od góry), z ku widzowi. Rzut równoległy z przodu.
+// Przebieg id: R = materiał, G = część, B = symbol na tabliczce. Przebieg lit: samo światło (biały Lambert + cień).
+import * as T from 'three';
+T.ColorManagement.enabled = false;
+const S = 8, H = 88, kind = new URLSearchParams(location.search).get('kind');
+const W = { boss: 88, link: 12, cap_l: 36, cap_r: 36, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
+const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, lamp: 12, tube: 13,
+  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21 };
+const scene = new T.Scene(), meshes = [];
+let part = 0, sym = 0, keep = false;
+function add(geo, mat, x = 0, y = 0, z = 0, o = {}) {
+  const m = new T.Mesh(geo);
+  m.position.set(x, -y, z);
+  if (o.r) m.rotation.set(...o.r);
+  if (o.s) m.scale.set(...o.s);
+  if (!keep) part += 1;
+  m.userData = { mat: M[mat], part: part % 250 + 1, sym };
+  m.castShadow = o.cast ?? true; m.receiveShadow = o.shade ?? true;
+  scene.add(m); meshes.push(m);
+  return m;
+}
+const same = (f) => { part += 1; keep = true; f(); keep = false; };          // kilka brył = jedna część bez kreski w środku
+const box = (x0, y0, x1, y1, d, mat, z, o) => add(new T.BoxGeometry(x1 - x0, y1 - y0, d), mat, (x0 + x1) / 2, (y0 + y1) / 2, z, o);
+const disc = (r, d, mat, x, y, z, o = {}) => add(new T.CylinderGeometry(o.top ?? r, r, d, o.seg || 48), mat, x, y, z, { ...o, r: [Math.PI / 2, 0, 0] });
+const ball = (r, mat, x, y, z, o) => add(new T.SphereGeometry(r, 40, 28), mat, x, y, z, o);
+const tor = (R, r, mat, x, y, z, o) => add(new T.TorusGeometry(R, r, 14, 72), mat, x, y, z, o);
+const shape = (p) => { const s = new T.Shape(); p.forEach(([x, y], i) => (i ? s.lineTo(x, -y) : s.moveTo(x, -y))); return s; };
+/** Wytłoczka z poduszką: `b` – szerokość zaokrąglenia do środka, `t` – wysokość. Punkty w (x, y w dół). */
+const ext = (p, d, b, mat, x, y, z, o = {}) => add(new T.ExtrudeGeometry(o.shape || shape(p), { depth: d, bevelEnabled: b > 0, bevelSize: b, bevelOffset: -b,
+  bevelThickness: o.t ?? b, bevelSegments: o.seg ?? 6, curveSegments: 24 }), mat, x, y, z, o);
+const curve = (p) => { const s = new T.Shape(), c = new T.CatmullRomCurve3(p.map(([x, y]) => new T.Vector3(x, -y, 0)), true, 'centripetal'); s.setFromPoints(c.getPoints(120).map((q) => new T.Vector2(q.x, q.y))); return s; };
+const mirror = (p) => [...p, ...p.slice().reverse().filter(([x]) => x !== 0).map(([x, y]) => [-x, y])];
+const oct = (x0, y0, x1, y1, c) => [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
+function frame(x0, y0, x1, y1, c, w, d, mat, z, b = 1) {                      // ościeżnica: ośmiokąt z otworem
+  const s = shape(oct(x0, y0, x1, y1, c)), h = new T.Path();
+  oct(x0 + w, y0 + w, x1 - w, y1 - w, c * .72).reverse().forEach(([x, y], i) => (i ? h.lineTo(x, -y) : h.moveTo(x, -y)));
+  s.holes.push(h);
+  return ext(null, d, b, mat, 0, 0, z, { shape: s, seg: 3 });
+}
+function horn(pts, r, mat, z, e = .06) {                                      // róg: kule malejące po krzywej
+  const c = new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, 0)));
+  same(() => { for (let i = 0; i <= 70; i++) { const t = i / 70, p = c.getPoint(t); ball(r * (1 - t * (1 - e)) , mat, p.x, p.y, z, {}); } });
+}
+function gear(R, teeth, spokes, mat, x, y, z, rot) {
+  const s = new T.Shape(), th = R * .2;
+  for (let i = 0; i < teeth; i++) for (const [q, r] of [[-.95, R - th], [-.55, R], [.55, R], [.95, R - th]]) {
+    const a = i / teeth * Math.PI * 2 + q * Math.PI / teeth, p = [Math.cos(a) * r, Math.sin(a) * r];
+    if (i === 0 && q === -.95) s.moveTo(...p); else s.lineTo(...p);
+  }
+  for (let i = 0; i < spokes; i++) {                                         // okna między szprychami, jak w zakładce MASZYNY
+    const a0 = (i + .17) / spokes * Math.PI * 2, a1 = (i + .83) / spokes * Math.PI * 2, h = new T.Path();
+    h.absarc(0, 0, R * .62, a0, a1, false); h.absarc(0, 0, R * .34, a1 - .12, a0 + .12, true); s.holes.push(h);
+  }
+  ext(null, 2, .7, mat, x, y, z, { shape: s, seg: 2, r: [0, 0, rot] });
+  tor(R * .7, .55, mat, x, y, z + 2.8);
+  disc(R * .27, 3, mat, x, y, z + 3); disc(R * .12, 2, 'ink', x, y, z + 4.6);
+}
+// ---------------------------------------------------------------- listwa
+const TUBE = 79;
+function rail(x0, x1) {
+  box(x0, 14, x1, 86, 4, 'rail', -2);
+  add(new T.CylinderGeometry(2.6, 2.6, x1 - x0, 24), 'iron', (x0 + x1) / 2, 17, 1, { r: [0, 0, Math.PI / 2] });
+  box(x0, 72.6, x1, 74.6, 5, 'iron', 0, { shade: false }); box(x0, 83.6, x1, 86, 5, 'iron', 0, { shade: false });
+  box(x0, 74.6, x1, 83.6, .4, 'recess', .3, { shade: false });
+  add(new T.CylinderGeometry(2.5, 2.5, x1 - x0, 24), 'tube', (x0 + x1) / 2, TUBE, 1.2, { shade: false, r: [0, 0, Math.PI / 2] });
+}
+const rivet = (x, y, z = 1) => ball(1.5, 'rivet', x, y, z, { s: [1, 1, .7] });
+function lamp(x, y, z) {
+  box(x - 5.5, y + 4, x + 5.5, y + 7.5, 7, 'iron', z);
+  ball(5.3, 'lamp', x, y, z + 1);
+  same(() => { tor(5.4, .5, 'iron', x, y, z + 1.6, { r: [Math.PI / 2 - .2, 0, 0] }); });
+}
+// ---------------------------------------------------------------- symbole (środek 0,0; ok. 44 wys.)
+function at(cx, cy, k, f) { const old = new Set(scene.children); sym = 1; f(); sym = 0; const g = new T.Group(); for (const m of scene.children.filter((q) => !old.has(q))) g.add(m); g.position.set(cx, -cy, 6); g.scale.setScalar(k); scene.add(g); return g; }
+function sword(a, z) {
+  const n = meshes.length;
+  const v = [], tri = (...p) => p.forEach(([x, y, q]) => v.push(x, -y, q)), w = 3.7, h = 3.6, top = -25.5, tip = -19.5, bot = 9;
+  for (const s of [-1, 1]) { tri([0, bot, h], [s * w, bot, 0], [0, tip, h]); tri([s * w, bot, 0], [s * w, tip, 0], [0, tip, h]); tri([s * w, tip, 0], [0, top, 0], [0, tip, h]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+  add(g, 'steel', 0, 0, 0);
+  ext(null, 1.6, .9, 'horn', 0, 0, .6,
+    { shape: curve([[-8.6, 7], [-5, 8.8], [0, 8.6], [5, 8.8], [8.6, 7], [9.2, 9.4], [5, 12.2], [0, 12.6], [-5, 12.2], [-9.2, 9.4]]) });
+  add(new T.CylinderGeometry(1.7, 1.5, 8.5, 20), 'grip', 0, 16.4, 1.4);
+  ball(2.7, 'horn', 0, 21.8, 1.4);
+  const gr = new T.Group(); for (const m of meshes.slice(n)) gr.add(m); gr.rotation.z = a; gr.position.z = z; scene.add(gr); return gr;
+}
+function face(p) {
+  // maska demona; p.king – pan piętra
+  const jaw = mirror([[0, -11.5], [7, -11.2], [12.2, -8], [13.4, -2], [11.4, 3], [10.2, 8.4], [6.4, 11.4], [4.6, 17.4], [0, 19.2]]);
+  if (p.king) for (const s of [-1, 1]) horn([[s * 11, 1], [s * 17.5, 3.6], [s * 21.5, 9.5], [s * 20, 16]], 3.2, 'horn', -2);
+  for (const s of [-1, 1]) horn(p.king ? [[s * 8, -7], [s * 17, -8], [s * 23.5, -14], [s * 23.5, -23.5]] : [[s * 8, -7], [s * 15.4, -7.5], [s * 20.4, -12.5], [s * 19.4, -21.5]], p.king ? 4.9 : 4.5, 'horn', 0);
+  ext(null, 2, 5, 'bone', 0, 0, 0, { shape: curve(jaw), t: 5 });
+  same(() => { for (const s of [-1, 1]) ext([[s * 2.6, 1.4], [s * 4.4, -1.4], [s * 10.4, -4.4], [s * 10, .8], [s * 6.4, 3.6], [s * 3.4, 3.2]], .5, .2, 'ink', 0, 0, 7); });
+  for (const s of [-1, 1]) ext([[s * 4.6, 1.5], [s * 9.2, -1.6], [s * 7.8, 1.2], [s * 5.6, 2.2]], .3, .1, 'eye', 0, 0, 8.2);
+  same(() => { for (const s of [-1, 1]) ext([[0, -2.4], [s * 1, -5.6], [s * 11.6, -9], [s * 12.4, -5.6], [s * 3.6, -1.2], [0, .4]], 1, .9, 'bone', 0, 0, 7.4); });
+  ext([[0, 3.6], [2.2, 7.6], [0, 6.8], [-2.2, 7.6]], .4, .1, 'ink', 0, 0, 7.4);
+  if (p.king) {
+    ext([[-7.6, 9.4], [0, 10.4], [7.6, 9.4], [5.2, 14.4], [0, 16], [-5.2, 14.4]], .4, .1, 'ink', 0, 0, 7.2);
+    same(() => { for (const [x, l, y] of [[-5.6, 3.6, 9.4], [-2.2, 2.6, 9.9], [2.2, 2.6, 9.9], [5.6, 3.6, 9.4]]) ext([[x - 1.4, y], [x + 1.4, y], [x * .96, y + l]], .4, .2, 'steel', 0, 0, 7.9); });
+    ext([[-10, -9.4], [-11.4, -18.6], [-6.4, -14.6], [-4.4, -21], [0, -15.4], [4.4, -21], [6.4, -14.6], [11.4, -18.6], [10, -9.4], [0, -7.6]], 1.4, .9, 'crown', 0, 0, 6.4);
+    ball(1.9, 'red', 0, -11.6, 9);
+  } else {
+    same(() => { for (let i = -2; i <= 2; i++) box(i * 2.7 - .45, 9.8, i * 2.7 + .45, 14.6 - Math.abs(i) * .7, .5, 'ink', 7.4); box(-7, 11.4, 7, 12.3, .5, 'ink', 7.4); });
+  }
+}
+function sack() {
+  ext(null, 4, 8, 'cloth', 0, 0, 0, { shape: curve([[-3.6, -9], [3.6, -9], [9, -3], [13.4, 5], [15, 13], [13, 18.6], [4, 19.6], [-6, 19.6], [-14, 18.4], [-15.2, 12], [-13, 4], [-8.4, -3.6]]), t: 7 });
+  ext(null, 2, 2, 'cloth', 0, 0, 2, { shape: curve([[-4.6, -10], [-7, -14.4], [-11, -18.4], [-5.4, -20.4], [-1, -19], [4, -21.4], [10, -19], [7.4, -14.4], [4.6, -10], [0, -9]]) });
+  same(() => { for (const [x, y] of [[-2.4, -17], [2, -16.4]]) ext([[x - .5, y], [x + .5, y + .2], [x * .5 + .2, y + 5]], .3, 0, 'ink', 0, 0, 6.2); });
+  same(() => { for (const [a, b, c, d] of [[-5, -6, -8.6, 1], [3.4, -6, 5, .4]]) ext([[a - .5, b], [a + .5, b], [c, d]], .3, 0, 'ink', 0, 0, 10.4); });
+  add(new T.TorusGeometry(4.6, 1.7, 14, 40), 'grip', 0, -10, 3, { r: [Math.PI / 2, 0, 0], s: [1, 1, 1] });
+  same(() => { horn([[4, -9], [9, -11], [11.4, -7], [7, -6.4]], 1.3, 'grip', 7, .7); horn([[4, -9], [7, -4], [6.4, 1]], 1.2, 'grip', 7, .5); });
+  same(() => { disc(8, 2.4, 'gold', 10.4, 13.6, 14); tor(6.9, .7, 'gold', 10.4, 13.6, 15.2); });
+  ext([[8.2, 10], [9.4, 11.6], [11.4, 11.6], [12.6, 10], [13.2, 13.4], [11.8, 16.2], [10.4, 17.2], [9, 16.2], [7.6, 13.4]], .5, .2, 'grip', 0, 0, 15);
+}
+function briefcase() {
+  add(new T.TorusGeometry(6, 1.6, 14, 40, Math.PI), 'leather', 0, -13, 1);
+  ext([[-15, -15], [13, -17], [16, -6], [-15, -6]], .6, .1, 'paper', 0, 0, 1);
+  ext([[-19.5, -11.4], [19.5, -11.4], [21, 17], [-21, 17]], 5, 1.6, 'leather', 0, 0, 0);
+  ext([[-19.6, -12], [19.6, -12], [20, 1], [6, 5.4], [-6, 5.4], [-20, 1]], 1, .9, 'leather', 0, 0, 6);
+  for (const s of [-1, 1]) ext([[s * 6 - 3, 7], [s * 6 + 3, 7], [s * 6 + 3.4, 15.5], [s * 6, 13.4], [s * 6 - 3.4, 15.5]], .4, .1, s < 0 ? 'blue' : 'red', 0, 0, 8);
+  disc(6.4, 2, 'bone', -7.4, 4, 9.4); disc(3.4, 1, 'blue', -7.4, 4, 10.6);
+  disc(6.4, 2, 'red', 7.4, 4, 9.6); tor(4, .6, 'red', 7.4, 4, 10.8);
+}
+// ---------------------------------------------------------------- złożenie
+function windowed(w, boss) {
+  rail(0, w);
+  const x0 = 4, x1 = w - 4, y0 = 18, y1 = 73.5, cx = w / 2;
+  if (boss) for (const s of [-1, 1]) horn([[cx + s * 24, 18.4], [cx + s * 31.5, 16.8], [cx + s * 36.5, 11], [cx + s * 33, 4.5]], 4.2, 'horn', 3);
+  frame(x0, y0, x1, y1, 8, 5, 6, 'iron', 0, 1.2);
+  if (boss) frame(x0 + 3.2, y0 + 3.2, x1 - 3.2, y1 - 3.2, 7, 1.7, 1.4, 'red', 6.4, .4);
+  box(x0 + 3, y0 + 3, x1 - 3, y1 - 3, .4, 'recess', 0);
+  ext(oct(x0 + 6, y0 + 6, x1 - 6, y1 - 6, 6), 1, 1, 'enamel', 0, 0, .6);
+  part += 1; keep = true; frame(x0 + 8.2, y0 + 8.2, x1 - 8.2, y1 - 8.2, 5, .8, .1, 'line', 2.5, 0); keep = false;
+  for (const [x, y] of [[x0 + 4.4, y0 + 4.4], [x1 - 4.4, y0 + 4.4], [x0 + 4.4, y1 - 4.4], [x1 - 4.4, y1 - 4.4]]) rivet(x, y, boss ? 9 : 7.4);
+  lamp(cx, 9, 3);
+}
+const mid = 45.8;
+if (kind === 'link') { rail(0, W); rivet(6, 28); rivet(6, 64); box(4.8, 34, 7.2, 58, 1.4, 'rail', .6); }
+else if (kind.startsWith('cap')) {
+  const f = kind === 'cap_l' ? (x) => x : (x) => W - x, q = (a, b) => [Math.min(f(a), f(b)), Math.max(f(a), f(b))];
+  rail(...q(18, 36));
+  const p = [[36, 11], [12, 11], [4, 19], [4, 62], [10, 71], [10, 80], [16, 86.6], [36, 86.6]].map(([x, y]) => [f(x), y]);
+  p[0][0] = p[7][0] = f(33);
+  ext(p, 5, 1.4, 'iron', 0, 0, 0, { seg: 3 });
+  ext(p.map(([x, y], i) => [f([30, 13.4, 7.4, 7.4, 13, 13, 17.4, 30][i]), [14.4, 14.4, 20.4, 61, 70, 79, 83.4, 83.4][i]]), .4, .3, 'rail', 0, 0, 6.2);
+  disc(13.4, 1, 'recess', f(18.7), 40, 6.8);
+  gear(12.6, 10, 6, 'crown', f(18.7), 40, 7.4, kind === 'cap_l' ? .1 : .42);
+  for (const [x, y] of [[18.7, 20.4], [18.7, 62], [21, 77]]) rivet(f(x), y, 7);
+} else if (kind === 'here') {
+  ext([[14, 1.6], [24, 13], [19, 13], [19, 22], [9, 22], [9, 13], [4, 13]], 3, 1.6, 'red', 0, 0, 0, { seg: 3 });
+  ext([[14, 4.4], [20.4, 11.6], [17.8, 11.6], [14, 7.2], [10.2, 11.6], [7.6, 11.6]], .4, .2, 'bone', 0, 0, 5);
+  ext(oct(6, 14.6, 22, 21.6, 2), 3, 1, 'iron', 0, 0, 3);
+  for (const x of [9.4, 18.6]) rivet(x, 18.1, 7.4);
+  ball(1.7, 'bone', 14, 18.1, 7.4);
+} else {
+  windowed(W, kind === 'boss');
+  if (kind === 'battle') at(W / 2, mid + 1.4, .95, () => { sword(.82, 0); sword(-.82, 5); });
+  if (kind === 'mini_boss') at(W / 2, mid + .6, .92, () => face({}));
+  if (kind === 'boss') at(W / 2, mid + 1, 1.02, () => face({ king: true }));
+  if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
+  if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
+}
+const cam = new T.OrthographicCamera(-W / 2, W / 2, HH / 2, -HH / 2, 1, 600);
+cam.position.set(W / 2, -HH / 2, 300); cam.lookAt(W / 2, -HH / 2, 0);
+const rd = new T.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+rd.setSize(W * S, HH * S); rd.outputColorSpace = T.LinearSRGBColorSpace; rd.setClearColor(0, 0);
+rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFShadowMap;
+const shot = () => { rd.render(scene, cam); return rd.domElement.toDataURL('image/png'); };
+const out = {};
+for (const m of meshes) m.material = new T.ShaderMaterial({ side: T.DoubleSide,
+  uniforms: { a: { value: new T.Vector3(m.userData.mat / 255, m.userData.part / 255, m.userData.sym) } },
+  vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: 'uniform vec3 a; void main(){ gl_FragColor=vec4(a,1.); }' });
+out.id = shot();
+const white = new T.MeshLambertMaterial({ color: 0xffffff, side: T.DoubleSide });
+for (const m of meshes) m.material = white;
+const key = new T.DirectionalLight(0xffffff, 2.4);
+key.position.set(W / 2 - 95, 85, 190); key.target.position.set(W / 2, -HH / 2, 0); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = .25; key.shadow.radius = 2;
+Object.assign(key.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 500 });
+scene.add(new T.HemisphereLight(0xffffff, 0x333333, .8), key, key.target);
+out.lit = shot();
+window.out = out; window.ready = true;

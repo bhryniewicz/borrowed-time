@@ -1,0 +1,9 @@
+{
+  "tapes": {
+    "cast": {"file": "res://assets/sprites/v3/roj/spellfx_blast_cast.png", "frame_w": 192, "frame_h": 192, "frames": 12, "cols": 12, "fps": 18, "anchor": [96, 140], "hit_frame": 5, "still": 4, "scale": 1, "layer": "panel", "blend": "mix"},
+    "fly": {"file": "res://assets/sprites/v3/roj/spellfx_blast_fly.png", "frame_w": 128, "frame_h": 128, "frames": 8, "cols": 8, "fps": 16, "anchor": [54, 64], "hit_frame": 0, "still": 0, "scale": 1, "layer": "sky", "blend": "mix"},
+    "trail": {"file": "res://assets/sprites/v3/roj/spellfx_blast_trail.png", "frame_w": 96, "frame_h": 96, "frames": 8, "cols": 8, "fps": 14, "anchor": [48, 52], "hit_frame": 0, "still": 2, "scale": 1, "layer": "sky", "blend": "mix"},
+    "hit": {"file": "res://assets/sprites/v3/roj/spellfx_blast_hit.png", "frame_w": 960, "frame_h": 360, "frames": 14, "cols": 4, "fps": 16, "anchor": [480, 216], "hit_frame": 1, "still": 3, "scale": 1, "layer": "board", "blend": "mix"}
+  },
+  "params": {"fly_s": 0.36, "arc": 600, "launch_dy": -46, "trail_every_s": 0.05, "trail_stop_s": 0.09, "side_max": 120, "rounds_max": 3, "again_s": 0.22, "again_dx": 210, "again_dy": 14, "again_speed": 1.25, "flash_a": 0.26, "again_flash_a": 0.12, "flash_s": 0.16, "shake_px": 2, "shake_frames": 10}
+}

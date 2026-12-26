@@ -1,0 +1,10 @@
+{
+  "key": "blinding_flash",
+  "name_key": "ABILITY_SACRED_LIGHT_NAME",
+  "desc_key": "ABILITY_SACRED_LIGHT_DESC",
+  "desc_args": {"s": ["@trigger.every_s", "num"], "p": ["@params.blind", "pct"], "t": ["@params.blind_s", "num"], "u": ["@params.stun_s", "num"]},
+  "trigger": {"type": "timer", "every_s": 16, "first_s": 8},
+  "duration_s": 0,
+  "params": {"blind": 0.7, "blind_s": 5, "stun_s": 1.2},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

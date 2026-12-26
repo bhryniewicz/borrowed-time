@@ -132,7 +132,7 @@ def play(job: tuple) -> dict:
     if params:
         env["BT_BOT_PARAMS"] = params
     cmd = ["godot", "--headless", "--path", str(game), "-s", "tools/sim/bots_runner.gd", "--", "--sim",
-           "--seed=%d" % seed, "--lives=1", "--circle=1", "--level=1", "--bot=" + bot, "--max-ticks=120000",
+           "--seed=%d" % seed, "--lives=1", "--circle=1", "--bot=" + bot, "--max-ticks=120000",
            "--log-events=%s" % log, "--override=phase.enabled=true"] + ["--override=" + o for o in overrides]
     run = subprocess.run(cmd, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     subprocess.run(["rm", "-rf", str(home)], check=False)

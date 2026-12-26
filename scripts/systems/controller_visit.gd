@@ -10,6 +10,8 @@
 #  - pusta pula: controller_visit {offer: false} i shackle_skipped, bez wyboru;
 #  - spin bonusowy ma wlasny worek – kontrolera tam nie ma.
 # Piasek leci od spinu do otwarcia oferty (decyzja autora 23.12.2026: animacje kosztuja czas), potem pauza shackles.
+# Umowy na boku (SideDealSystem): kazda wizyta uniewaznia jedna (on_controller) – tuz przed oferta, a przy pustej
+# puli od razu; ich podejrzenie podnosi wage symbolu.
 # UI: w handlerze controller_visit zglasza PAUSE_CONTROLLER_ANIM (push_pause; tylko znacznik – Hourglass.anim_running)
 # i zdejmuje ja na forms_due – oferta czeka na to zamiast na delay_s. Bez UI (headless, boty) wystarcza delay_s
 # w tickach, wiec gra nigdy nie staje.
@@ -131,11 +133,13 @@ func _try_begin() -> void:
 	EventBus.emit(&"controller_visit", {"cells": cells.duplicate(), "spin_n": spin_n, "offer": offer,
 		"delay_s": delay if offer else 0.0})
 	if not offer:
+		Run.side_deals.on_controller()
 		EventBus.emit(&"shackle_skipped", {"stage": 0, "n": 1, "reason": "pool_empty", "source": SOURCE})
 
 
 func _finish() -> void:
 	phase = IDLE
+	Run.side_deals.on_controller()
 	Run.years_sys.open_visit_offer(cells.size())  # od tej chwili pauza shackles
 
 

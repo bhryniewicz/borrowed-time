@@ -32,8 +32,6 @@ func _ready() -> void:
 	Save.clear_run(&"test")
 	Meta.reset()
 	Meta.scars = 34
-	if _state in ["menu_save", "confirm"]:
-		Meta.circle_unlocked = 3
 	add_child(MAIN.instantiate())
 	_after.call_deferred()
 

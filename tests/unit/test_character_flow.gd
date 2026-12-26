@@ -46,31 +46,14 @@ func test_first_start_opens_select() -> void:
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 
 
-## Nowe zycie → character_select → choose_character → zycie na poziomie docelowym (LevelSystem.target).
-func test_new_life_starts_on_target_level() -> void:
-	Meta.levels_closed = ["1:1"] as Array[String]
-	Meta.last_circle = 1
-	Meta.last_level = 1  # ostatnio grany juz zaliczony – start na nastepnym
+## Nowe zycie → character_select → choose_character → zycie.
+func test_new_life_from_menu() -> void:
 	GameAPI.enter_main_menu()
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_eq(r["result"]["screen"], "character_select")
-	var target := LevelSystem.target()
-	assert_eq(target, {"circle": 1, "level": 2})
 	assert_true(bool(GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})["ok"]))
 	assert_true(Run.is_alive)
-	assert_eq({"circle": Run.circle, "level": Run.level}, target)
 	assert_eq(GameAPI.state, GameAPI.STATE_IN_LIFE)
-
-
-func test_new_life_respects_forced_level() -> void:
-	GameAPI.forced_circle = 2
-	GameAPI.forced_level = 3
-	GameAPI.decide({"id": "next_life"})
-	var r := GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
-	GameAPI.forced_circle = 0
-	GameAPI.forced_level = 0
-	assert_true(bool(r["ok"]))
-	assert_eq([Run.circle, Run.level], [2, 3])
 
 
 ## Wstecz z wyboru postaci wraca tam, skad gracz przyszedl: menu glowne albo raport zycia.
@@ -89,16 +72,14 @@ func test_back_from_characters() -> void:
 	GameAPI.start_life({"seed": 6})
 	GameAPI.end_life(&"test")
 	GameAPI.decide({"id": "next_life"})
-	GameAPI.decide({"id": "back_to_levels"})
-	GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 1}})
 	var s := GameAPI.decide({"id": "back_from_characters"})
-	assert_eq(s["result"], {"screen": "life_summary", "menu": ""}, "z raportu – takze przez teczki")
+	assert_eq(s["result"], {"screen": "life_summary", "menu": ""}, "z raportu")
 	assert_eq(GameAPI.snapshot()["screen"], "life_summary")
 	assert_false(GameAPI.main_menu_open)
 
 
-## Teczki poza droga do gry: back_to_levels z wyboru postaci, choose_level z powrotem do postaci.
-func test_optional_levels_flow_to_life() -> void:
+## Odblokowanie → raport → wybor postaci → zycie nowa postacia.
+func test_unlocked_character_flow_to_life() -> void:
 	_unlock_butcher()
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_UNLOCK)
 	GameAPI.decide({"id": "continue_unlock"})
@@ -106,31 +87,15 @@ func test_optional_levels_flow_to_life() -> void:
 	var r := GameAPI.decide({"id": "next_life"})
 	assert_eq(r["result"]["screen"], "character_select")
 	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
-	assert_true(bool(GameAPI.decide({"id": "back_to_levels"})["ok"]))
-	assert_eq(GameAPI.snapshot()["screen"], "level_select")
-	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "level")
-	assert_false(bool(_listed(&"back_to_levels")["enabled"]), "poza wyborem postaci – niedostepne")
-	Meta.levels_closed = ["1:1"] as Array[String]
-	var c := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
-	assert_eq(c["result"]["screen"], "character_select")
-	assert_false(Run.is_alive, "zycie dopiero po wyborze postaci")
-	assert_eq(GameAPI.snapshot()["screen"], "character_select")
-	assert_eq(GameAPI.snapshot()["start_flow"]["step"], "character")
-	assert_eq(GameAPI.snapshot()["start_flow"]["selected"], {"character": "condemned", "circle": 1, "level": 2})
-	assert_true(bool(GameAPI.decide({"id": "back_to_levels"})["ok"]))
-	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_LEVEL_SELECT)
-	GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 2}})
-	var saved: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
-	Meta.load_from_dict(saved)
-	assert_eq([Meta.last_circle, Meta.last_level], [1, 2], "wybrany poziom zapisany w Meta")
-	var rec := EventRecorder.new(["character_selected", "level_selected"])
+	assert_eq(GameAPI.snapshot()["start_flow"]["selected"], {"character": "condemned"})
+	var rec := EventRecorder.new(["character_selected"])
 	var b := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
 	rec.stop()
 	assert_true(b["ok"])
 	assert_eq(rec.events.map(func(e: Dictionary) -> Dictionary: return e["p"]), [
-		{"character": "butcher", "source": "choose_character", "locked": false}, {"circle": 1, "level": 2}])
+		{"character": "butcher", "source": "choose_character", "locked": false}])
 	assert_true(Run.is_alive)
-	assert_eq([Run.character, Run.circle, Run.level], [&"butcher", 1, 2])
+	assert_eq(Run.character, &"butcher")
 	assert_eq(GameAPI.between_screen, &"")
 	assert_eq(Run.machines.instances[0].def_id, &"horn_crusher")
 	assert_eq(Meta.last_character, &"butcher", "ostatnia postac zapamietana")
@@ -143,31 +108,6 @@ func test_choose_locked_rejected() -> void:
 	var r := GameAPI.decide({"id": "choose_character", "params": {"character": "butcher"}})
 	assert_false(r["ok"])
 	assert_eq(r["result"]["why_disabled"], CharacterSystem.WHY_LOCKED)
-
-
-func test_choose_unknown_level_rejected() -> void:
-	var r := GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 9}})
-	assert_false(r["ok"])
-	assert_eq(GameAPI.chosen_level, {})
-
-
-## Jawny wybor z akt powtarza zaliczony poziom; dotyczy jednego zycia, potem znowu nastepny niezaliczony.
-func test_choose_level_repeats_closed_once() -> void:
-	Meta.levels_closed = ["1:1", "1:2"] as Array[String]
-	assert_true(GameAPI.decide({"id": "choose_level", "params": {"circle": 1, "level": 1}})["ok"])
-	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
-	assert_eq([Run.circle, Run.level], [1, 1])
-	GameAPI.end_life(LevelSystem.REASON_CLOSED)
-	GameAPI.decide({"id": "next_life"})
-	GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})
-	assert_eq([Run.circle, Run.level], [1, 3])
-
-
-func test_leaving_selection_drops_chosen_level() -> void:
-	GameAPI.decide({"id": "choose_level", "params": {"circle": 4, "level": 2}})
-	assert_eq(LevelSystem.target(), {"circle": 4, "level": 2})
-	GameAPI.decide({"id": "back_from_characters"})
-	assert_eq(LevelSystem.target(), {"circle": 1, "level": 1})
 
 
 func test_new_badge_until_played() -> void:

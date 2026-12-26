@@ -9,6 +9,7 @@ var act_chance: float = 0.3  # ROBOCZE
 func _init(bot_seed: int = 0) -> void:
 	super(bot_seed)
 	bot_name = &"random"
+	side_deal_chance = 0.5  # ROBOCZE
 
 
 func step() -> void:

@@ -1,0 +1,68 @@
+{
+  "_note": "Efekt umiejętności pułapki ŁADUNEK SĄSIADÓW (scripts/ui/trap_abilities/sigil_projector.gd) · ROBOCZE. params: *_s = sekundy, *_px, lamp_gap, lamp_y = px świata, lamp_* = lampki ładunku nad stopami sąsiada, fade_s = tyle przed przepadnięciem lampki migają, jolt_* = iskry mocniejszego uderzenia",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_sigil_projector_cast.png",
+      "frame_w": 192,
+      "frame_h": 160,
+      "frames": 9,
+      "fps": 14,
+      "anchor": [
+        96,
+        120
+      ],
+      "hit_frame": 3,
+      "still": 4,
+      "scale": 1,
+      "layer": "over",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "line": {
+      "texture": "res://assets/sprites/v3/roj/ability_sigil_projector_line.png",
+      "frame_w": 200,
+      "frame_h": 32,
+      "frames": 12,
+      "fps": 18,
+      "anchor": [
+        0,
+        16
+      ],
+      "hit_frame": 3,
+      "still": 6,
+      "scale": 1,
+      "layer": "under",
+      "loop": false,
+      "filter": "nearest"
+    },
+    "lamp": {
+      "texture": "res://assets/sprites/v3/roj/ability_sigil_projector_lamp.png",
+      "frame_w": 48,
+      "frame_h": 48,
+      "frames": 8,
+      "fps": 14,
+      "anchor": [
+        24,
+        24
+      ],
+      "hit_frame": 2,
+      "still": 7,
+      "scale": 1,
+      "layer": "mid",
+      "loop": false,
+      "filter": "nearest"
+    }
+  },
+  "params": {
+    "line_delay_s": 0.2,
+    "lamp_delay_s": 0.25,
+    "lamp_step_s": 0.1,
+    "lamp_gap": 26,
+    "lamp_y": -26,
+    "fade_s": 2.5,
+    "blink_s": 0.2,
+    "jolt_s": 0.35,
+    "jolt_px": 64,
+    "jolt_arms": 7
+  }
+}

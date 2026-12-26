@@ -341,3 +341,24 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Złom → „Zawory" (nazwa dla gracza; 25.12 noc).** Wewnętrzne id waluty zostaje `scrap`. Ikona: w pasku walut czerwone koło z ukosa (minimalnie pomniejszone), na bębnach koło na wprost (do sprawdzenia w kontekście).
 - **Klimat:** steampunk rośnie, średniowiecze trochę ustępuje – na razie dopuszczalne. Średniowieczne MUSI zostać: religijne pomieszczenia, sztandary, druki na „papirusie".
 - **Stal** (`steel` `#a9adb8`, `steel-dark` `#74778a`) dodana do palety na próbę jako kolor metalu maszyn (paleta: 27 tokenów).
+
+## Dopisane 26.12.2026 – polecenia robocze (w toku)
+- **Umiejętności pułapek:** każda z 16 pułapek dostaje własną umiejętność, która realnie coś robi, z animacją (three.js). Pieczęcie = klasa od barier/tarcz. Tesla nie musi w całości razić prądem. Wersja wstępna.
+- **Automat bitewny:** animacje ekranu bębnów, zaklęć uderzających w planszę i pociągnięcia („kocioł").
+- **Przejścia między salami i piętrami** w strukturze znanej z roguelike'ów z salami, z animacjami; własny wygląd (winda, szyb).
+- **Rury na zwykłym automacie:** dotychczasowe układy odrzucone („rura nie pasuje do panelu"); mechanizm ma być po drugiej (lewej) stronie i narysowany w stylu panelu.
+- Wszystko, co uruchamiam, ma iść jako workflow z wieloma agentami.
+- **Usunąć zakładkę Akta** (wybór piętra, 3 poziomy) – nie ma sensu w nowej grze.
+- **Usunąć stare ilustracje i koncepty**, które nie są i nie będą używane.
+- **Samouczek** całej gry po kolei: przy pierwszej nowej grze pytanie, czy go uruchomić; start – rozmyte biuro, odbieramy połączenie wideo od pani z HR, która wszystko tłumaczy.
+- **Ścieżka piętra u góry ekranu:** sale bitewne, mini-bossy, bossy, sklep; grafiki mniej pikselowe, w stylu zakładek. **Bez rozgałęzień – idziemy prosto do przodu.**
+- **Pokoje eventowe (pomysł + wstępna implementacja):** przystanek na ścieżce, w którym gracz coś wybiera (jak pokoje z wyborem w roguelike'ach z salami). Szczegóły później; jeśli się nie sprawdzi – do usunięcia.
+- **Wejście do pokoju głównego bossa:** najpierw malowana ilustracja (plansza), potem wejście do sali, przygotowanie i dopiero walka. Na razie tak; dalej zobaczymy.
+- **Dźwięki:** każda pułapka (praca, trafienie, umiejetność) i zaklęcia automatu bitewnego dostają własne dźwięki; klimat retro-futurystyczny + łapanie duchów (własna synteza, bez kopiowania z filmów).
+- **Obce korporacje (niebiańska i piekielna):** dają rzeczy „na boku". Pokój eventowy na ścieżce, w którym można przyjąć ich umowę – ekran w rodzaju Działu Umów, własne ikony. Przyjmowanie umów zwiększa szansę pojawienia się kontrolera. Dalsza myśl: całe piętra niebiańskie/piekielne (koncepcja, bez wdrożenia).
+- Autor rzuca pomysły hurtem; wszystko wstępne, będzie korygowane.
+- **Sklep = przystanek na ścieżce, nie klikana ikona/zakładka** (z przełącznikiem w danych, by dało się wrócić).
+- **Alembik:** jako event na ścieżce raczej nie zadziała (liczy się czas, losowanie jako event bez sensu) – do przemyślenia osobno.
+- **Kupowanie maszyn zostaje dokładnie tak, jak jest teraz.**
+- **Pomysł:** zakładka pracowników.
+- **Ikony poziomów ukończenia na wyborze klasy:** dokładne, z three.js; podstawowa (przejście) czarna, „kompletne sprzątanie" ładniejsza, z elementami koloru.

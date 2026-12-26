@@ -42,7 +42,8 @@ static func common_actions(out: Array[Dictionary], between: bool) -> void:
 
 
 ## Powod, dla ktorego nie wolno teraz zapisac zycia ("" = wolno): brak zycia, wygrana, nakladka Kajdan,
-## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu (D29: bez zapisu w pauzach decyzji).
+## otwarty ekran (takze Stol bez pauzy – Krag III), pauza inna niz menu, przejscie i samouczek (D29: bez zapisu
+## w pauzach decyzji).
 static func save_block() -> StringName:
 	if not Run.is_alive or Run.machines == null:
 		return GameAPI.WHY_NO_LIFE
@@ -53,7 +54,7 @@ static func save_block() -> StringName:
 	if not Run.screens.is_empty():
 		return GameAPI.WHY_DECISION_OPEN
 	for r in Hourglass.pause_reasons():
-		if r != GameAPI.PAUSE_MENU:
+		if not [GameAPI.PAUSE_MENU, Hourglass.PAUSE_TRANSITION, Hourglass.PAUSE_TUTORIAL].has(r):
 			return GameAPI.WHY_DECISION_OPEN
 	return &""
 
@@ -159,6 +160,7 @@ static func suspend() -> Dictionary:
 		return {}
 	var info := {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s()}
 	GameAPI.menu_open = false
+	Run.tutorial.reset()
 	Hourglass.reset()
 	Run.dispose_systems()
 	Run.is_alive = false
@@ -171,7 +173,7 @@ static func suspend() -> Dictionary:
 
 
 ## CONTINUE: odtwarza zycie z zapisu (Save.run_to_dict) i je wznawia: run_loaded {life, tick, sand_s, character,
-## circle, level, codec_ok}. Bez powitania demona (21.12.2026) – dziennik jak ciagly przebieg.
+## circle, codec_ok}. Bez powitania demona (21.12.2026) – dziennik jak ciagly przebieg.
 static func resume_from_save(d: Dictionary) -> Dictionary:
 	if Run.is_alive:
 		suspend()
@@ -186,12 +188,11 @@ static func resume_from_save(d: Dictionary) -> Dictionary:
 	GameAPI.pending_unlocks = []
 	Save.reset_autosave()
 	EventBus.emit(&"run_loaded", {"life": Run.life_index, "tick": Run.tick_count, "sand_s": Hourglass.sand_s(),
-		"character": String(Run.character), "circle": Run.circle, "level": Run.level, "codec_ok": why == ""})
+		"character": String(Run.character), "circle": Run.circle, "codec_ok": why == ""})
 	return {"ok": true, "life": Run.life_index, "tick": Run.tick_count}
 
 
-## Stan menu dla UI i botow (snapshot.menu): {open: "" | pause | main, can_save, why_no_save, has_run, run,
-## circles_unlocked (wszystkie)}. Kregi i poziomy – snapshot.levels.
+## Stan menu dla UI i botow (snapshot.menu): {open: "" | pause | main, can_save, why_no_save, has_run, run}.
 static func to_json() -> Dictionary:
 	var block := save_block()
 	var open := ""
@@ -201,5 +202,5 @@ static func to_json() -> Dictionary:
 		open = String(GameAPI.MENU_PAUSE)
 	return {
 		"open": open, "can_save": block == &"", "why_no_save": String(block), "has_run": Save.has_run(),
-		"run": Save.run_info(), "circles_unlocked": DB.circle_count(),
+		"run": Save.run_info(),
 	}

@@ -1,0 +1,5 @@
+{
+  "_note": "Efekt umiejętności pułapki (scripts/ui/trap_abilities/seal_generator.gd) · ROBOCZE. Rysowany kodem, bez taśm; params = czasy animacji w sekundach.",
+  "tapes": {},
+  "params": {"line_s": 0.4, "fly_s": 0.25, "chips_s": 0.35}
+}

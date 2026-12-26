@@ -1,0 +1,10 @@
+{
+  "key": "burning_circle",
+  "name_key": "ABILITY_CLEANSING_FURNACE_NAME",
+  "desc_key": "ABILITY_CLEANSING_FURNACE_DESC",
+  "desc_args": {"s": ["@trigger.every_s", "num"], "t": ["@duration_s", "num"], "d": ["@params.dps", "int"], "b": ["@params.burn", "int"], "u": ["@params.burn_s", "num"]},
+  "trigger": {"type": "timer", "every_s": 15, "first_s": 7},
+  "duration_s": 6,
+  "params": {"dps": 10, "burn": 5, "burn_s": 3},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

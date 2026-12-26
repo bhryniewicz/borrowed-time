@@ -1,11 +1,11 @@
-# CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku poziomu (LevelOrderForm):
+# CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku firmy:
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
 # `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
 # nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
 # (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
-# Na samym dole, pod drugą linią, rząd znaków ukończeń postaci (CharMarksRow, stany z pola `marks` postaci).
+# Na samym dole, pod drugą linią, odznaka ukończenia gry tą postacią (CharDoneBadge, poziom z Meta).
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
 # dobija się po położeniu kartki. Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
@@ -24,7 +24,7 @@ const DESC := Rect2(X, 140, X_END - X, 138)
 const NOTE := Rect2(X, 282, X_END - X, 208)  # pod linią druku (y 276); notka na środku pola
 const TRAIT_HEAD := Rect2(X, 286, X_END - X, 36)
 const TRAIT := Rect2(X, 326, X_END - X, 164)
-const MARKS_Y := 502.0  # pod drugą linią (y 494); rząd na środku druku (X – X_END)
+const MARKS_Y := 502.0  # pod drugą linią (y 494); odznaka na środku druku (X – X_END)
 const NAME_PX := 48
 const DESC_PX := 27
 const NOTE_PX := 30
@@ -105,10 +105,10 @@ static func fill(body: Control, c: Dictionary) -> void:
 	_power(power, c)
 	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)
 	_tail(_row(body), c)
-	var marks := CharMarksRow.new()
-	marks.set_marks(c.get("marks", []))
-	marks.position = Vector2(roundf((X + X_END - marks.size.x) * 0.5), MARKS_Y)
-	body.add_child(marks)
+	var done := CharDoneBadge.new()
+	done.position = Vector2(roundf((X + X_END - done.size.x) * 0.5), MARKS_Y)
+	body.add_child(done)
+	done.show_for(StringName(str(c.get("id", ""))))
 
 
 static func silk(t: String, size: int, col: Color) -> Label:

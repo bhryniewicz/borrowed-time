@@ -1,0 +1,38 @@
+{
+  "_note": "Efekt umiejętności pułapki PANCERZ Z OPIŁKÓW (scripts/ui/trap_abilities/relic_mill.gd) · ROBOCZE. params: czasy w s, *_px w px świata. armor stoi na pułapce tyle, ile wzmocnienie ze snapshotu, potem shed; warn_s = ile przed końcem łuski zaczynają drżeć; pips = znaczniki czasu pod pułapką",
+  "tapes": {
+    "cast": {
+      "texture": "res://assets/sprites/v3/roj/ability_relic_mill_cast.png",
+      "frame_w": 192, "frame_h": 160, "frames": 10, "fps": 14, "anchor": [96, 144], "hit_frame": 3,
+      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+    },
+    "fly": {
+      "texture": "res://assets/sprites/v3/roj/ability_relic_mill_fly.png",
+      "frame_w": 64, "frame_h": 48, "frames": 6, "fps": 12, "anchor": [32, 24], "hit_frame": 0,
+      "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"
+    },
+    "armor": {
+      "texture": "res://assets/sprites/v3/roj/ability_relic_mill_armor.png",
+      "frame_w": 160, "frame_h": 144, "frames": 10, "fps": 14, "anchor": [80, 130], "hit_frame": 6,
+      "still": 9, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+    },
+    "shed": {
+      "texture": "res://assets/sprites/v3/roj/ability_relic_mill_shed.png",
+      "frame_w": 160, "frame_h": 144, "frames": 9, "fps": 12, "anchor": [80, 130], "hit_frame": 1,
+      "still": 8, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+    }
+  },
+  "params": {
+    "spin_step_s": 0.16,
+    "fly_s": 0.35,
+    "fly_arc": 120,
+    "fly_gap_s": 0.09,
+    "glint_from": 6,
+    "warn_s": 2.0,
+    "warn_step_s": 0.12,
+    "pips": 5,
+    "pips_down": 18,
+    "thorn_s": 0.28,
+    "thorn_up": 40
+  }
+}

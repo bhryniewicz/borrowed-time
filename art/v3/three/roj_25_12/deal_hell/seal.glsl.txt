@@ -1,0 +1,32 @@
+#define ORTHO
+// uPose 0: matryca nad goracym lakiem, 1: dociśnięta, 2: gotowa pieczec
+float wax(vec3 p){ float a=atan(p.y,p.x),r=length(p.xy); float sq=step(.5,uPose);
+  float R0=mix(.50,.80,sq)+mix(.35,1.,sq)*(.045*sin(a*3.+.6)+.035*sin(a*5.+2.)+.020*sin(a*9.+1.));
+  float h=mix(.20,.115,sq);
+  float d=ell(p-vec3(0,0,-.02),vec3(R0,R0,h));
+  if(uPose>.5){ d=smin(d,tor(p-vec3(0,0,.045),.70+.03*sin(a*3.+.6)+.02*sin(a*7.),.105),.10);
+    d=smin(d,ell(p-vec3(.66,-.56,.0),vec3(.17,.13,.10)),.12); d=smin(d,ell(p-vec3(-.80,.30,.0),vec3(.13,.15,.09)),.10); }
+  if(uPose>.5) d=smax(d,-cyl(p-vec3(0,0,.35),.605,.285),.03);
+  if(uPose>.5){ float f=fork(p.xy/.40-vec2(0.,.03))*.40; f=smax(f,abs(p.z-.055)-.060,.02); d=smin(d,f,.03);
+    float rg=abs(r-.535)-.014; d=smin(d,max(rg,abs(p.z-.055)-.035),.02);
+    float bd=length(vec2(r-.47,mod(a+.13,.2618)-.1309)*vec2(1.,.47))-.017; d=smin(d,max(bd,abs(p.z-.055)-.032),.015); }
+  return d; }
+float map(vec3 p){ float d=1e3; put(d,wax(p)*.75,1.95,p);
+  if(uPose<1.5){ float z0=mix(1.6,.085,uPose); vec3 s=p; s.xy-=p.z*vec2(.26,.50); s.z-=z0; // rzut ukosny
+    float r=length(s.xy); float k=.80;
+    put(d,(cyl(s-vec3(0,0,.07),.60,.07)-.012)*k,6.,s); put(d,tor(s-vec3(0,0,.155),.50,.035)*k,6.,s);
+    float pr=.20+.20*exp(-(s.z-.16)*7.)+.13*smoothstep(.55,.95,s.z)*sqrt(max(1.-pow(max(s.z-1.0,0.)/.28,2.),0.)); 
+    put(d,max(r-pr,max(.16-s.z,s.z-1.27))*.55,7.,s); put(d,tor(s-vec3(0,0,.55),.225,.032)*k,6.,s); }
+  return d; }
+Mt mat(float m,vec3 q,vec3 p,vec3 n,float br){ Mt M; M.emi=vec3(0.); M.sss=0.;
+  if(m<2.){ M.al=vec3(.62,.060,.058)*(.88+.24*br); M.sp=.62; M.gl=20.; M.sss=.8; float hot=uPose<.5?1.:uPose<1.5?.45:0.; M.emi=vec3(.55,.09,.02)*hot*(.35+.4*fbm(q.xy*5.)); if(uPose>.5){ float r=length(q.xy); M.al*=1.-.30*smoothstep(.60,.54,r)*smoothstep(.055,.03,q.z); } }
+  else if(m<6.5){ M.al=vec3(.36,.35,.41)*(.75+.45*br); M.sp=.9; M.gl=16.; }
+  else { M.al=mix(vec3(.17,.030,.035),vec3(.30,.055,.055),noise(vec2(atan(q.y,q.x)*5.,q.z*3.))); M.sp=1.1; M.gl=26.; }
+  return M; }
+vec4 over(vec4 o,vec2 p){ // cien na papierze + smuzka pary
+  float sh=0.; if(uPose<1.5){ float z=mix(1.6,.085,uPose); sh=smoothstep(.85,.15,length((p-vec2(.22,-.10)*z*1.)/vec2(1.,1.))); }
+  float r=length(p-vec2(.05,-.07)); sh=max(sh*.55,smoothstep(mix(.66,.98,step(.5,uPose)),mix(.42,.72,step(.5,uPose)),r)*.65);
+  o=vec4(o.rgb+vec3(.07,.03,.035)*sh*(1.-o.a),o.a+sh*(1.-o.a));
+  if(uPose>.5){ float s=0.; for(int i=0;i<3;i++){ float x0=-.45+float(i)*.45; float y=(p.y-.45)/.85; float x=p.x-x0-.10*sin(y*6.+float(i)*2.)*y; s+=smoothstep(.09,.0,abs(x))*smoothstep(0.,.2,y)*smoothstep(1.,.3,y)*(.3+.7*fbm(p*5.+float(i)*3.)); }
+    s=clamp(s*.42*(uPose>1.5?.55:1.),0.,.6); o=vec4(vec3(.90,.78,.76)*s+o.rgb*(1.-s),s+o.a*(1.-s)); }
+  return o; }

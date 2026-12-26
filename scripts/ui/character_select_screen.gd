@@ -59,9 +59,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_snap = GameAPI.snapshot()
 	_chars = CharBits.characters(_snap)
-	for c: Dictionary in _chars:
-		if not c.has("marks"):
-			c["marks"] = CharMarksRow.demo(StringName(str(c.get("id", ""))))  # pokazowe – logiki znaków jeszcze nie ma
 	var flow: Dictionary = _snap.get("start_flow", {})
 	_sel = CharBits.find(_chars, str(args.get("selected", (flow.get("selected", {}) as Dictionary).get("character", ""))))
 	if not _unlocked(_sel):

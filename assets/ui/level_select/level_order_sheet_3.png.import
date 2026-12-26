@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnehvbgd0em2n"
-path="res://.godot/imported/level_order_sheet_3.png-959238d9d17fc1b7d9edba9484e2e20f.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://cvp2ylx3oj7o6"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/level_order_sheet_3.png"
-dest_files=["res://.godot/imported/level_order_sheet_3.png-959238d9d17fc1b7d9edba9484e2e20f.ctex"]
 
 [params]
 

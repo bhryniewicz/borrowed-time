@@ -1,0 +1,10 @@
+{
+  "key": "distillate",
+  "name_key": "ABILITY_ECTO_STILL_NAME",
+  "desc_key": "ABILITY_ECTO_STILL_DESC",
+  "desc_args": {"n": ["@trigger.n", "int"], "h": ["@params.heal", "int"], "r": ["@params.revive", "pct"], "q": ["@params.haste", "pct"], "t": ["@params.buff_s", "num"]},
+  "trigger": {"type": "kills", "n": 5},
+  "duration_s": 0,
+  "params": {"heal": 25, "revive": 0.25, "haste": 0.3, "buff_s": 6},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

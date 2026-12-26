@@ -34,7 +34,6 @@ WHY_NO_SLOTS,NO SLOTS,BRAK GNIAZD
 WHY_NO_PLACE,FLOOR FULL,POSADZKA PEŁNA
 WHY_LOCKED,LOCKED,ZABLOKOWANE
 WHY_CIRCLE_LOCKED,CIRCLE LOCKED,KRĄG ZAMKNIĘTY
-WHY_LEVEL_LOCKED,LEVEL LOCKED,POZIOM ZAMKNIĘTY
 WHY_BUSY,WORKING,PRACUJE
 UI_BUILD,BUILD,ZBUDUJ
 UI_NO_SLOTS,NO SLOTS,BRAK GNIAZD
@@ -287,13 +286,11 @@ UI_UNREST_TENSE,TENSE,NAPIĘCIE
 UI_UNREST_ANGRY,ANGRY,ZŁOŚĆ
 UI_UNREST_WRATHFUL,WRATHFUL,GNIEW
 UI_UNREST_FURIOUS,FURIOUS,FURIA
-UI_CIRCLE_FMT,CIRCLE {n},KRĄG {n}
 UI_CONTINUE_CAPS,CONTINUE,DALEJ
 WHY_IS_FINAL,CANNOT BE BROKEN,NIE DO ZERWANIA
 WHY_NO_SHACKLE,NO SHACKLES,BRAK KAJDAN
 WHY_ARMED,ARMED,UZBROJONA
 ACTION_PICK_SHACKLE,TAKE THIS ONE,BIORĘ TE
-ACTION_DEBUG_SET_CIRCLE,SET CIRCLE (DEBUG),USTAW KRĄG (DEBUG)
 CIRCLE_1_RULE,Survive every wave. The demon locks chains on you along the way.,Przetrwaj wszystkie fale. Demon po drodze zakłada ci Kajdany.
 CIRCLE_2_RULE,Longer jobs: more waves to survive than in the Circle before.,Dłuższe zlecenia: więcej fal do przetrwania niż w poprzednim Kręgu.
 CIRCLE_3_RULE,Longer jobs: more waves to survive than in the Circle before.,Dłuższe zlecenia: więcej fal do przetrwania niż w poprzednim Kręgu.
@@ -331,8 +328,7 @@ SHACKLE_SAY_5,Heavier sanctions. You asked for them.,Surowsze sankcje. Sami się
 SHACKLE_SAY_6,No more warnings. Choose.,Ostrzeżenia się skończyły. Proszę wybrać.
 ACTION_NEXT_LIFE,BEGIN,ROZPOCZNIJ
 ACTION_CHOOSE_CHARACTER,CHOOSE,WYBIERZ
-ACTION_BACK_TO_LEVELS,BACK,WSTECZ
-ACTION_CHOOSE_LEVEL,CHOOSE,WYBIERZ
+ACTION_BACK_FROM_CHARACTERS,BACK,WSTECZ
 ACTION_CONTINUE_UNLOCK,CONTINUE,DALEJ
 ACTION_PLAY_AS,PLAY AS,ZAGRAJ JAKO
 WHY_UNKNOWN_CHARACTER,UNKNOWN CHARACTER,NIEZNANA POSTAĆ
@@ -651,6 +647,12 @@ UI_CS_MARK_HIDDEN_DESC,The file is silent on this one.,Akta o tym milczą.
 UI_CS_MARK_STATE_OFF,Not earned,Niezdobyty
 UI_CS_MARK_STATE_ON,Earned,Zdobyty
 UI_CS_MARK_STATE_BLOOD,Earned in blood,Zdobyty krwią
+UI_CHAR_DONE_0,NOT CLEARED YET,JESZCZE NIEUKOŃCZONE
+UI_CHAR_DONE_0_DESC,Bring down the final boss with this character.,Pokonaj ostatniego bossa tą postacią.
+UI_CHAR_DONE_1,CLEARED,PRZEJŚCIE
+UI_CHAR_DONE_1_DESC,The final boss fell to this character.,Ostatni boss pokonany tą postacią.
+UI_CHAR_DONE_2,FULL CLEANUP,KOMPLETNE SPRZĄTANIE
+UI_CHAR_DONE_2_DESC,This character left nothing uncleaned.,Ta postać nie zostawiła nic do sprzątnięcia.
 UI_CHAR_WORKER_FMT,PERSONNEL FILE P-0{n},AKTA OSOBOWE P-0{n}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
@@ -678,64 +680,6 @@ UI_CS_CLOCKMAKER_BANE_SUB,{blood} Blood every {every},{blood} Krwi co {every}
 SCREEN_TITLE_SHOP,SHOP,SKLEP
 SCREEN_TITLE_ALEMBIC,ALEMBIC,ALEMBIK
 SCREEN_TITLE_MACHINES,MACHINES,MASZYNY
-UI_LEVEL_1_1_NAME,INSPECTION,INSPEKCJA
-UI_LEVEL_1_1_DESC,A routine visit. The demon is still polite.,Rutynowa wizyta. Demon jest jeszcze uprzejmy.
-UI_LEVEL_1_2_NAME,EVICTION,EKSMISJA
-UI_LEVEL_1_2_DESC,He knows why we came. He will not leave quietly.,"Wie, po co przyszliśmy. Nie wyjdzie po cichu."
-UI_LEVEL_1_3_NAME,LIQUIDATION,LIKWIDACJA
-UI_LEVEL_1_3_DESC,Nothing of him stays in this Circle. Not even the walls.,Nic z niego nie zostanie w tym Kręgu. Nawet ściany.
-UI_LEVEL_2_1_NAME,VETTING,LUSTRACJA
-UI_LEVEL_2_1_DESC,We check his files and his bedrooms. The demon asks us to knock.,"Sprawdzamy akta i sypialnie. Demon prosi, żeby pukać."
-UI_LEVEL_2_2_NAME,ISOLATION,IZOLACJA
-UI_LEVEL_2_2_DESC,We shut every window. The wind and its demon stay inside.,Zamykamy wszystkie okna. Wiatr i jego demon zostają w środku.
-UI_LEVEL_2_3_NAME,DIVORCE,ROZWÓD
-UI_LEVEL_2_3_DESC,The demon and his Circle split up. He keeps none of the Damned.,Demon i jego Krąg rozstają się. Potępionych nie dostaje.
-UI_LEVEL_3_1_NAME,TASTING,DEGUSTACJA
-UI_LEVEL_3_1_DESC,We note what gets eaten here. And who. Do not sit at the table.,"Spisujemy, co tu się je. I kogo. Do stołu nie siadać."
-UI_LEVEL_3_2_NAME,FUMIGATION,DERATYZACJA
-UI_LEVEL_3_2_DESC,Something big has nested in the pantry. It is the landlord.,Coś dużego zalęgło się w spiżarni. To gospodarz.
-UI_LEVEL_3_3_NAME,STARVATION,GŁODÓWKA
-UI_LEVEL_3_3_DESC,The kitchen closes for good. The demon will finally lose weight.,Kuchnia zamknięta na zawsze. Demon wreszcie schudnie.
-UI_LEVEL_4_1_NAME,AUDIT,AUDYT
-UI_LEVEL_4_1_DESC,The books do not add up. Some of the entries are still screaming.,Księgi się nie zgadzają. Niektóre pozycje jeszcze krzyczą.
-UI_LEVEL_4_2_NAME,COLLECTION,WINDYKACJA
-UI_LEVEL_4_2_DESC,The demon owes us a Circle. We have come to collect it.,Demon zalega z całym Kręgiem. Przyszliśmy go odebrać.
-UI_LEVEL_4_3_NAME,BANKRUPTCY,BANKRUCTWO
-UI_LEVEL_4_3_DESC,Every coin is seized. The demon leaves with his empty sack.,Konfiskujemy każdą monetę. Demon wychodzi z pustym workiem.
-UI_LEVEL_5_1_NAME,MEDIATION,MEDIACJA
-UI_LEVEL_5_1_DESC,We try talking first. Company rules. Wear a helmet.,Najpierw próbujemy rozmawiać. Tak każe regulamin. Załóż kask.
-UI_LEVEL_5_2_NAME,INTERVENTION,INTERWENCJA
-UI_LEVEL_5_2_DESC,Talks have failed. The mediator is somewhere in the red water.,Rozmowy zerwane. Mediator jest gdzieś w czerwonej wodzie.
-UI_LEVEL_5_3_NAME,DRAINAGE,DRENAŻ
-UI_LEVEL_5_3_DESC,"We pull the plug. No water, no brawl, no demon.","Wyciągamy korek. Nie ma wody, nie ma bójki, nie ma demona."
-UI_LEVEL_6_1_NAME,STOCKTAKE,INWENTARZ
-UI_LEVEL_6_1_DESC,We count the tombs and their tenants. Some will object.,Liczymy groby i lokatorów. Część zgłosi sprzeciw.
-UI_LEVEL_6_2_NAME,EXHUMATION,EKSHUMACJA
-UI_LEVEL_6_2_DESC,The demon hides among the dead. We open every tomb twice.,Demon ukrył się wśród zmarłych. Każdy grób otwieramy dwa razy.
-UI_LEVEL_6_3_NAME,BLACKOUT,WYGASZENIE
-UI_LEVEL_6_3_DESC,"Last fire out, last lid shut. The heresy is closed.","Gasimy ostatni ogień, zamykamy ostatnie wieko. Koniec herezji."
-UI_LEVEL_7_1_NAME,EXAMINATION,OBDUKCJA
-UI_LEVEL_7_1_DESC,We record every wound. Bring a spare pen and a spare hand.,Spisujemy wszystkie rany. Weź zapasowy długopis i rękę.
-UI_LEVEL_7_2_NAME,SEIZURE,KONFISKATA
-UI_LEVEL_7_2_DESC,"We take every blade, hook and branch. Branches may scream.","Zabieramy ostrza, haki i gałęzie. Gałęzie mogą krzyczeć."
-UI_LEVEL_7_3_NAME,CLEARCUT,WYRĄB
-UI_LEVEL_7_3_DESC,"The whole wood comes down, names and all. Then the demon.",Las idzie pod topór razem z imionami. Potem demon.
-UI_LEVEL_8_1_NAME,VERIFICATION,WERYFIKACJA
-UI_LEVEL_8_1_DESC,His papers look perfect. That is the first problem.,Ma idealne papiery. To pierwszy problem.
-UI_LEVEL_8_2_NAME,UNMASKING,DEMASKACJA
-UI_LEVEL_8_2_DESC,We remove the masks one by one. Under some there is no face.,Zdejmujemy maski po kolei. Pod niektórymi nie ma twarzy.
-UI_LEVEL_8_3_NAME,ANNULMENT,ANULOWANIE
-UI_LEVEL_8_3_DESC,Every deal he signed is void. So is he.,Każda jego umowa jest nieważna. On też.
-UI_LEVEL_9_1_NAME,SUMMONS,WEZWANIE
-UI_LEVEL_9_1_DESC,"The landlord is served on the ice. Do not slip, do not shake hands.",Doręczamy wezwanie na lodzie. Nie poślizgnij się i nie podawaj ręki.
-UI_LEVEL_9_2_NAME,THAW,ODWILŻ
-UI_LEVEL_9_2_DESC,We turn the heating on. Old traitors start to surface.,Włączamy ogrzewanie. Na wierzch wychodzą starzy zdrajcy.
-UI_LEVEL_9_3_NAME,TERMINATION,KASACJA
-UI_LEVEL_9_3_DESC,"The landlord is struck off the register. Last one out, lights off.",Gospodarz wykreślony z rejestru. Ostatni gasi światło.
-UI_LEVEL_BOARD_TITLE,CIRCLES OF HELL,KRĘGI PIEKŁA
-UI_LEVEL_ORDER_FMT,ORDER {circle}-{level},ZLECENIE {circle}-{level}
-UI_LEVEL_SAVE_FMT,SAVE · {circle} · {level},ZAPIS · {circle} · {level}
-UI_LEVEL_RESUME,RESUME,WZNÓW
 UI_CIRCLE_TITLE_1,CIRCLE I · LIMBO,KRĄG I · OTCHŁAŃ
 UI_CIRCLE_TITLE_2,CIRCLE II · LUST,KRĄG II · ŻĄDZA
 UI_CIRCLE_TITLE_3,CIRCLE III · GLUTTONY,KRĄG III · OBŻARSTWO
@@ -745,15 +689,6 @@ UI_CIRCLE_TITLE_6,CIRCLE VI · HERESY,KRĄG VI · HEREZJA
 UI_CIRCLE_TITLE_7,CIRCLE VII · VIOLENCE,KRĄG VII · PRZEMOC
 UI_CIRCLE_TITLE_8,CIRCLE VIII · FRAUD,KRĄG VIII · OSZUSTWO
 UI_CIRCLE_TITLE_9,CIRCLE IX · TREACHERY,KRĄG IX · ZDRADA
-UI_CIRCLE_DESC_1,Nobody here did anything. That is the charge.,Nikt tu nic nie zrobił. O to właśnie jest oskarżenie.
-UI_CIRCLE_DESC_2,"The wind never stops, and neither did they.",Wiatr nie ustaje nigdy. Oni też nie umieli przestać.
-UI_CIRCLE_DESC_3,The floor is hungry. Mind the teeth.,Podłoga jest głodna. Uwaga na zęby.
-UI_CIRCLE_DESC_4,"They push the same coin at each other forever, and neither lets go.",Od wieków pchają na siebie tę samą monetę i żaden nie puści.
-UI_CIRCLE_DESC_5,Something under the red water still wants to fight.,Coś pod czerwoną wodą wciąż szuka bójki.
-UI_CIRCLE_DESC_6,"Every tomb is open, lit and occupied.","Każdy grób jest otwarty, oświetlony i zajęty."
-UI_CIRCLE_DESC_7,The river boils and the trees remember their names.,"Rzeka wrze, a drzewa pamiętają swoje imiona."
-UI_CIRCLE_DESC_8,He is delighted to meet you. Do not look behind the mask.,Bardzo mu miło cię poznać. Nie zaglądaj za maskę.
-UI_CIRCLE_DESC_9,"The last floor is ice, and its landlord is home.","Ostatnie piętro to lód, a gospodarz jest w domu."
 UI_FORM_COMPANY,UNDEVIL INC.,UNDEVIL INC.
 UI_ALEMBIC_STORE_QUARTZ_DESC,"Set in a Machine, it makes the work go faster.",Osadzony w Maszynie przyspiesza jej pracę.
 UI_ALEMBIC_STORE_AMETHYST_DESC,"Set in a Machine, it yields more, but the work takes longer.","Osadzony w Maszynie daje większy łup, ale praca trwa dłużej."
@@ -943,6 +878,8 @@ ACTION_START_WAVE,Start the wave,Zacznij falę
 ACTION_START_HORDE,Call the horde,Wezwij hordę
 ACTION_STAY_FLOOR,Stay on this floor,Zostań na piętrze
 ACTION_DESCEND_FLOOR,Go down,Zejdź niżej
+ACTION_SKIP_TRANSITION,Skip,Pomiń
+ACTION_LEAVE_SHOP,Leave the shop,Wyjdź ze Sklepu
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
 UI_PHASE_WAVE_FMT,WAVE {n}/{of},FALA {n}/{of}
 UI_PHASE_HORDE,HORDE,HORDA
@@ -963,6 +900,7 @@ WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
 WHY_LAST_MACHINE,YOUR LAST MACHINE,TO OSTATNIA MASZYNA
 WHY_WRONG_PHASE,NOT NOW,NIE TERAZ
 WHY_BETWEEN_WAVES,NOT BETWEEN WAVES,NIE MIĘDZY FALAMI
+WHY_SHOP_ON_ROUTE,ONLY AT THE SHOP STOP,TYLKO NA PRZYSTANKU SKLEPU
 WHY_FLOOR_DONE,FLOOR CLEARED,PIĘTRO WYCZYSZCZONE
 WHY_FULL_HP,NOT DAMAGED,NIEUSZKODZONA
 WHY_MACHINES_DESTROYED,Machines destroyed,Maszyny zniszczone
@@ -1036,6 +974,38 @@ MACHINE_CURSE_SPLITTER_NAME,CURSE SPLITTER,ROZDZIELACZ KLĄTW
 MACHINE_CURSE_SPLITTER_DESC,Damage dealt to neighbouring traps is split equally between them and the Splitter.,Obrażenia zadane sąsiednim pułapkom dzielą się po równo między nie i Rozdzielacz.
 MACHINE_SIN_ARCHIVE_NAME,ARCHIVE OF SINS,ARCHIWUM GRZECHÓW
 MACHINE_SIN_ARCHIVE_DESC,"Files away every kill: all traps deal {p}% more damage until the end of the floor, up to {c}%.","Kataloguje każde zabójstwo: wszystkie pułapki zadają o {p}% więcej obrażeń do końca piętra, najwyżej o {c}%."
+ABILITY_HORN_CRUSHER_NAME,ARMOR PRESS,PRASA PANCERNA
+ABILITY_HORN_CRUSHER_DESC,"Every {n} strikes the press clamps shut on the creature with the most life: {d} damage and cracked armor, so it takes {p}% more damage for {t} s.","Co {n} uderzenia prasa zaciska się na stworze, który ma najwięcej życia: {d} obrażeń i pęknięty pancerz, przez {t} s dostaje o {p}% więcej obrażeń."
+ABILITY_SALT_PUMP_NAME,BRINE BLAST,SOLNY ODRZUT
+ABILITY_SALT_PUMP_DESC,"With {n} or more creatures in the hall, a pressure wave of brine throws them all back: {d} damage and {t} s of walking before they strike again.","Gdy na sali stoją co najmniej {n} stwory, fala solanki pod ciśnieniem odrzuca wszystkie: {d} obrażeń i {t} s marszu, zanim znów zaczną bić."
+ABILITY_EXORCISM_BELL_NAME,DEAF TOLL,GŁUCHY DZWON
+ABILITY_EXORCISM_BELL_DESC,Every {s} s a single deep toll stuns every creature in the hall for {t} s.,Co {s} s jedno głębokie uderzenie dzwonu ogłusza wszystkie stwory na sali na {t} s.
+ABILITY_RELIC_MILL_NAME,FILINGS ARMOR,PANCERZ Z OPIŁKÓW
+ABILITY_RELIC_MILL_DESC,After {n} kills the mill grinds the remains into plating: for {t} s it and its neighbours take {p}% less damage and return {r}% of every hit.,Po {n} zabójstwach młyn miele resztki na pancerz: przez {t} s on i sąsiednie pułapki dostają o {p}% mniej obrażeń i oddają {r}% każdego ciosu.
+ABILITY_FEAR_CONDENSER_NAME,CROWD DISCHARGE,WYŁADOWANIE TŁUMU
+ABILITY_FEAR_CONDENSER_DESC,Every {n} strikes the stored fear goes off: each creature takes {d} damage for every creature in the hall.,Co {n} uderzeń zebrany strach się wyładowuje: każdy stwór dostaje {d} obrażeń za każdego stwora na sali.
+ABILITY_SACRED_LIGHT_NAME,BLINDING FLASH,OŚLEPIENIE
+ABILITY_SACRED_LIGHT_DESC,"Every {s} s a flash of light: creatures strike {p}% weaker for {t} s, and those standing at this trap are stunned for {u} s.","Co {s} s błysk światła: stwory biją o {p}% słabiej przez {t} s, a te, które stoją przy tej pułapce, są ogłuszone na {u} s."
+ABILITY_SIGIL_PROJECTOR_NAME,NEIGHBOUR CHARGE,ŁADUNEK SĄSIADÓW
+ABILITY_SIGIL_PROJECTOR_DESC,Every {s} s charges neighbouring traps: their next {n} strikes deal {p}% more damage.,Co {s} s ładuje sąsiednie pułapki: ich {n} najbliższe uderzenia zadają o {p}% więcej obrażeń.
+ABILITY_PENANCE_CLOCK_NAME,STOPPED HOUR,ZATRZYMANA GODZINA
+ABILITY_PENANCE_CLOCK_DESC,"Every {s} s the clock holds its breath for {t} s: creatures move and strike {p}% slower, traps load {h}% faster.","Co {s} s zegar wstrzymuje czas na {t} s: stwory chodzą i biją o {p}% wolniej, a pułapki ładują się o {h}% szybciej."
+ABILITY_RESONANCE_CAGE_NAME,SPIRIT CELL,CELA DUCHÓW
+ABILITY_RESONANCE_CAGE_DESC,Every {s} s takes the creature with the most life out of the hall for {t} s. It returns having lost {p}% of its life. Bosses resist.,"Co {s} s zabiera z sali stwora, który ma najwięcej życia, na {t} s. Wraca słabszy o {p}% życia. Bossowie się opierają."
+ABILITY_MIST_COMPRESSOR_NAME,COLD FOG,ZIMNA MGŁA
+ABILITY_MIST_COMPRESSOR_DESC,"When {n} creatures stand at it, it lets out fog for {t} s: creatures at this trap and its neighbours strike {p}% weaker and move {w}% slower.","Gdy stoją przy nim {n} stwory, wypuszcza mgłę na {t} s: stwory przy nim i przy sąsiednich pułapkach biją o {p}% słabiej i ruszają się o {w}% wolniej."
+ABILITY_SOUL_SEPARATOR_NAME,TORN SOUL,ROZDARCIE
+ABILITY_SOUL_SEPARATOR_DESC,"Every {s} s tears the soul off the creature with the most life: it loses {p}% of its life (bosses {b}%), and the torn part hits another creature just as hard.","Co {s} s odrywa duszę od stwora, który ma najwięcej życia: traci on {p}% życia (boss {b}%), a oderwana część uderza w innego stwora z tą samą siłą."
+ABILITY_ECTO_STILL_NAME,DISTILLATE,DESTYLAT
+ABILITY_ECTO_STILL_DESC,"After {n} kills pours a distillate: gets one broken neighbour working again with {r}% life, or mends neighbours by {h}, or if all are whole makes them load {q}% faster for {t} s.","Po {n} zabójstwach rozlewa destylat: przywraca do pracy jedną zepsutą sąsiednią pułapkę z {r}% życia, a gdy takiej nie ma, naprawia sąsiadów o {h}; całe pułapki ładują się wtedy o {q}% szybciej przez {t} s."
+ABILITY_SEAL_GENERATOR_NAME,SEAL WALL,ŚCIANA PIECZĘCI
+ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and its neighbours: it stops creatures and takes every hit, up to {h}, for {t} s. When it falls, it stuns them for {u} s.","Co {s} s stawia ścianę przed sobą i sąsiednimi pułapkami: zatrzymuje stwory i bierze na siebie wszystkie ciosy, najwyżej {h}, przez {t} s. Gdy pada, ogłusza je na {u} s."
+ABILITY_CLEANSING_FURNACE_NAME,BURNING CIRCLE,WYPALONY KRĄG
+ABILITY_CLEANSING_FURNACE_DESC,Every {s} s draws a burning circle at the trap most creatures stand at: {d} damage a second for {t} s. Creatures left when it dies out burn for {b} a second for {u} s more.,"Co {s} s rysuje płonący krąg przy pułapce, przy której stoi najwięcej stworów: {d} obrażeń na sekundę przez {t} s. Kto dotrwa do końca, płonie jeszcze {u} s po {b} na sekundę."
+ABILITY_CURSE_SPLITTER_NAME,MIRROR SEAL,PIECZĘĆ ZWIERCIADLANA
+ABILITY_CURSE_SPLITTER_DESC,"When it or a neighbour drops below {p}% life, the weakest of them gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back.","Gdy on albo sąsiednia pułapka spadnie poniżej {p}% życia, najsłabsza z nich dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły."
+ABILITY_SIN_ARCHIVE_NAME,THRESHOLD SEAL,PIECZĘĆ PROGU
+ABILITY_SIN_ARCHIVE_DESC,"After {n} arrivals seals the way in for {t} s: each new creature, up to {m}, is stamped on entry for {d} damage and moves and strikes {p}% slower for {u} s.","Po {n} przybyłych stworach pieczętuje wejście na {t} s: każdy nowy stwór, najwyżej {m}, dostaje na progu stempel: {d} obrażeń i o {p}% wolniejszy ruch i ciosy przez {u} s."
 FAMILY_MECH_NAME,MECHANICAL,MECHANICZNE
 FAMILY_TESLA_NAME,TESLA,TESLA
 FAMILY_ECTO_NAME,SPECTRAL,WIDMOWE
@@ -1098,3 +1068,144 @@ UI_TRAP_DOES_TAUNT,draws creatures in,ściąga stwory
 UI_TRAP_DOES_SHARE_DAMAGE,splits their hits,dzieli ich ciosy
 UI_TRAP_DOES_HOLD,holds it still,unieruchamia
 UI_TRAP_DOES_IMMUNE_NEIGHBORS,cannot be hurt,nietykalne
+TUT_HELLO,"Good morning, Kunegunda Stempel, HR. We clear demons out of other people's rooms, and this is your first job.","Dzień dobry, Kunegunda Stempel, kadry. Odczyniamy demony z cudzych pomieszczeń, a to pierwsze zlecenie."
+TUT_CLOCK,"This is your watch for the whole floor. It runs while you think, and at zero the job is over.","To zegarek na całe piętro. Idzie, nawet gdy się namyślasz, a przy zerze zlecenie się kończy."
+TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin costs {cost} s.","Automat to nasz dział finansów. Pociągnij wajchę, jedno kręcenie kosztuje {cost} s."
+TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Souls and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Dusze i trochę czasu."
+TUT_BUILD,"Open the MACHINES tab and stamp a trap permit. Basic traps cost time, better ones coins and Souls too.","Otwórz zakładkę MASZYNY i podbij pozwolenie na pułapkę. Proste kosztują czas, lepsze też monety i Dusze."
+TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. Seals need the kit from the Shop.","Mechaniczne biją, Tesla razi i osłania, Widmowe trzymają. Pieczęcie otwiera zestaw ze Sklepu."
+TUT_START_WAVE,Ready? Click the wave banner at the top and the demons will come in.,"Gotowe? Kliknij sztandar z falami u góry, a demony wejdą."
+TUT_FIGHT,"Traps work on their own. The demons occupy the hall, our job is to empty it.","Pułapki pracują same. Demony zajmują salę, a my mamy ją opróżnić."
+TUT_BARS,"The bar above a demon is its life. A trap gets one too, once something damages it.","Pasek nad demonem to jego życie. Pułapka też go dostaje, gdy coś ją uszkodzi."
+TUT_PAY,"The hall is clean, so here is your pay: {coins} coins, {valves} Valves. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
+TUT_BREAK,A break lasts {min} to {max} s and uses floor time. You can cut it short at the banner.,Przerwa trwa od {min} do {max} s i schodzi z czasu piętra. Skrócisz ją sztandarem.
+TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. Spins here cost coins: {cost}.,W walce automat staje się bitewny. Tu kręci się za monety: {cost}.
+TUT_SPELLS,"Symbols charge six chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują sześć komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
+TUT_HORDE,"Next is a horde with a mini-boss. You may prepare, but floor time keeps running.","Teraz horda z mini-bossem. Możesz się przygotować, ale czas piętra dalej płynie."
+TUT_TABS,"The Shop sells items, the Alembic turns Survivors into trap crystals. Tabs close during fights.","Sklep sprzedaje przedmioty, Alembik zmienia Ocalonych w kryształy do pułapek. W walce są zamknięte."
+TUT_START_HORDE,"Buy what you need, then call the horde with the banner.","Kup, co potrzeba, i wezwij hordę sztandarem."
+TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
+TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
+TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own clock.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegar.
+TUT_A_BONUS,"Three skulls, a bonus. This spin is free.","Trzy czaszki, czyli bonus. To kręcenie jest darmowe."
+TUT_A_SURVIVOR,A Survivor. They can help at a trap or go to the Alembic for a crystal.,Ocalony. Zostaje pomocnikiem przy pułapce albo idzie do Alembiku na kryształ.
+TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza monet."
+TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
+TUT_A_ALARM,{s} s left. The machine sometimes gives a little time back.,Zostało {s} s. Automat czasem oddaje trochę czasu.
+TUT_A_DECREE,"An inspection. Choose a decree, and please do not sign anything for me.",Kontrola. Proszę wybrać rozporządzenie i nic nie podpisywać za mnie.
+TUT_A_SHOP,"A stop at the Shop, nothing attacks here. Floor time still runs.","Przystanek przy Sklepie, nic tu nie atakuje. Czas piętra dalej płynie."
+TUT_END_TIME,"Time is up, job closed. Minutes worked become Shares, and Shares unlock new things.","Czas minął, zlecenie zamknięte. Minuty pracy zamieniamy na Udziały, a te otwierają nowe rzeczy."
+TUT_END_TRAPS,"Every trap is broken. You still get Shares for the time worked, and they unlock new things.",Wszystkie pułapki zepsute. Udziały za przepracowany czas i tak się należą i otwierają nowe rzeczy.
+TUT_END_WON,"The whole building is clean, and during training. Your Shares are on the way, they unlock new things.","Cały budynek czysty, i to na szkoleniu. Udziały są w drodze, otworzą nowe rzeczy."
+UI_TUT_ASK_TITLE,Run the induction training?,Uruchomić szkolenie wstępne?
+UI_TUT_ANSWER,ANSWER,ODBIERZ
+UI_TUT_DECLINE,DECLINE,ODRZUĆ
+UI_TUT_DECLINED,Noted in your file.,Odnotowano w aktach.
+UI_TUT_BEGIN,LET'S BEGIN,ZACZYNAJMY
+UI_TUT_NEXT,NEXT,DALEJ
+UI_TUT_HANG_UP,HANG UP,ROZŁĄCZ
+UI_TUT_MENU,TRAINING,SZKOLENIE
+UI_TUT_END,END TRAINING,ZAKOŃCZ SZKOLENIE
+ACTION_TUTORIAL_START,TRAINING,SZKOLENIE
+ACTION_TUTORIAL_ANSWER_CALL,ANSWER,ODBIERZ
+ACTION_TUTORIAL_NEXT,NEXT,DALEJ
+ACTION_TUTORIAL_SKIP,SKIP THE TRAINING,POMIŃ SZKOLENIE
+WHY_DO_THE_STEP,DO THE STEP FIRST,NAJPIERW WYKONAJ KROK
+SIDE_NIMBUS_NAME,NIMBUS Mutual,"NIMB, Towarzystwo Wzajemnej Łaski"
+SIDE_NIMBUS_SHORT,NIMBUS,NIMB
+SIDE_NIMBUS_SLOGAN,"Peace of mind, in easy instalments.",Spokój ducha w przystępnych ratach.
+SIDE_NIMBUS_REP,"Mr. Clement, District Client Guardian","pan Klemens, Rejonowy Opiekun Klienta"
+SIDE_SULPHUR_NAME,Sulphur & Sons,Siarka i Synowie
+SIDE_SULPHUR_SHORT,SULPHUR,SIARKA
+SIDE_SULPHUR_SLOGAN,Take now. We'll talk.,"Dziś bierzesz, jutro pogadamy."
+SIDE_SULPHUR_REP,The Youngest Son (aged 600),Młodszy Syn (lat 600)
+SIDE_WARRANTY_NAME,Service Warranty,Gwarancja serwisowa
+SIDE_WARRANTY_GAIN,All your Machines are repaired at once.,Wszystkie twoje Maszyny zostają od razu naprawione.
+SIDE_WARRANTY_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
+SIDE_EXTRA_DESK_NAME,Extra Desk,Dodatkowe stanowisko
+SIDE_EXTRA_DESK_GAIN,+{n} Machine slot in the cellar until the end of the job.,+{n} Gniazdo na Maszynę do końca zlecenia.
+SIDE_EXTRA_DESK_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
+SIDE_MERIT_BONUS_NAME,Merit Bonus,Premia uznaniowa
+SIDE_MERIT_BONUS_GAIN,+{n} Souls after every cleared wave.,+{n} Dusz po każdej odpartej fali.
+SIDE_MERIT_BONUS_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
+SIDE_QUARTZ_NAME,Quartz Allotment,Przydział kwarcu
+SIDE_QUARTZ_GAIN,"+{n} quartz crystals, straight from the stationery cupboard.",+{n} kryształy Kwarcu prosto z szafki biurowej.
+SIDE_QUARTZ_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
+SIDE_STAFF_RATE_NAME,Staff Discount,Rabat pracowniczy
+SIDE_STAFF_RATE_GAIN,All prices {pct}% lower until the end of the job.,Wszystkie ceny niższe o {pct}% do końca zlecenia.
+SIDE_STAFF_RATE_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
+SIDE_PROCEDURE_NAME,Radiant Procedure,Świetlista procedura
+SIDE_PROCEDURE_GAIN,+{pct}% damage to bosses until the end of the job.,+{pct}% obrażeń przeciw bossom do końca zlecenia.
+SIDE_PROCEDURE_PRICE,Up front: {n} Valves.,Z góry: {n} Zaworów.
+SIDE_OVERPRESSURE_NAME,Overpressure,Nadciśnienie
+SIDE_OVERPRESSURE_GAIN,+{pct}% trap damage.,+{pct}% obrażeń pułapek.
+SIDE_OVERPRESSURE_PRICE,Every {s} s you lose {n} s of time.,Co {s} s tracisz {n} s czasu.
+SIDE_ADVANCE_NAME,No-Questions Advance,Zaliczka bez pytań
+SIDE_ADVANCE_GAIN,+{n} Blood right now.,+{n} Krwi od ręki.
+SIDE_ADVANCE_PRICE,In {s} s you lose {n} s of time.,Za {s} s tracisz {n} s czasu.
+SIDE_VALVES_NAME,Crate of Valves,Skrzynka zaworów
+SIDE_VALVES_GAIN,+{n} Valves. The crate has someone else's name on it.,+{n} Zaworów. Na skrzynce jest cudze nazwisko.
+SIDE_VALVES_PRICE,All prices {pct}% higher until the end of the job.,Wszystkie ceny wyższe o {pct}% do końca zlecenia.
+SIDE_ONYX_NAME,Escrow Onyx,Onyks z depozytu
+SIDE_ONYX_GAIN,+{n} Onyx crystal.,+{n} kryształ Onyksu.
+SIDE_ONYX_PRICE,You lose {n} s of time immediately.,Od razu tracisz {n} s czasu.
+SIDE_SECOND_SHIFT_NAME,Second Shift,Druga zmiana
+SIDE_SECOND_SHIFT_GAIN,Machine cycles are {pct}% shorter.,Cykle Maszyn krótsze o {pct}%.
+SIDE_SECOND_SHIFT_PRICE,{pct}% less damage to bosses.,O {pct}% mniej obrażeń przeciw bossom.
+SIDE_HEAD_CONTRACT_NAME,Head Contract,Zlecenie na szefa
+SIDE_HEAD_CONTRACT_GAIN,+{pct}% damage to bosses.,+{pct}% obrażeń przeciw bossom.
+SIDE_HEAD_CONTRACT_PRICE,{pct}% less trap damage.,O {pct}% mniejsze obrażenia pułapek.
+ACTION_SIDE_DEAL_ACCEPT,Sign the side contract,Podpisz umowę na boku
+ACTION_SIDE_DEAL_DECLINE,Decline the offer,Odmów
+UI_TUT_ASK_BODY,You can find it later in the menu.,Potem znajdziesz je w menu.
+UI_TUT_ASK_YES,"YES, TRAIN ME","TAK, PROSZĘ SZKOLIĆ"
+UI_TUT_ASK_NO,"NO, I'LL MANAGE","NIE, DAM RADĘ"
+UI_TUT_APP_TITLE,SPEAKING TUBE,ROZMÓWNICA
+UI_TUT_CALL_INCOMING,INCOMING CALL,POŁĄCZENIE PRZYCHODZĄCE
+UI_TUT_CALLER_NAME,Kunegunda Stempel,Kunegunda Stempel
+UI_TUT_CALLER_ROLE,"HR, the Living and Formerly Living","Kadry, Ludzie i Byli Ludzie"
+UI_TUT_CALL_DESC,"Induction, attendance mandatory in spirit.","Szkolenie wstępne, obecność duchowo obowiązkowa."
+UI_TUT_CLOSE_TIP,Skip the training,Pomiń szkolenie
+UI_TUT_SKIPPED,"Training waived, noted on file. The demons will take it from here.","Szkolenie pominięte, wpisane w akta. Resztę wytłumaczą demony."
+UI_TUT_BYE,"That ends the induction. Do write if anything haunts you, during office hours.","To koniec szkolenia. Gdyby coś straszyło, proszę pisać w godzinach pracy."
+UI_TUT_PROGRESS_FMT,STEP {i} OF {n},KROK {i} Z {n}
+TUT_HELLO_IDLE,"No rush, this call is being recorded. So is the silence.","Bez pośpiechu, rozmowa jest nagrywana. Cisza też."
+TUT_CLOCK_IDLE,"Please mind the watch. Overtime is not paid, nor refunded.","Proszę pamiętać o zegarku, nadgodziny nie są płatne ani zwrotne."
+TUT_LEVER_IDLE,"The lever on the right. Finance is waiting, and it charges for that too.","Wajcha po prawej. Finanse czekają, a za czekanie też liczą."
+TUT_LEVER_WRONG,"Not that one, I'm afraid. We need the lever.","To nie to, przykro mi. Poprosimy o wajchę."
+TUT_SYMBOLS_IDLE,An empty spin is normal. Finance calls it a learning outcome.,Pusty wynik to norma. Finanse nazywają to efektem szkoleniowym.
+TUT_BUILD_IDLE,"No permit, no trap, no job. It is a short form.","Bez pozwolenia nie ma pułapki, bez pułapki zlecenia. To krótki druk."
+TUT_BUILD_WRONG,"Lovely, but that is not a permit. The MACHINES tab, please.","Ładnie, ale to nie pozwolenie. Proszę zakładkę MASZYNY."
+TUT_FAMILIES_IDLE,"Take notes if you like. There is no exam, only demons.","Można notować. Egzaminu nie ma, są tylko demony."
+TUT_START_WAVE_IDLE,The demons are queuing politely. Do not make it awkward.,Demony grzecznie stoją w kolejce. Nie róbmy im przykrości.
+TUT_START_WAVE_WRONG,"The banner at the top, please. Enter works too.",Proszę sztandar u góry. Enter też się liczy.
+TUT_FIGHT_IDLE,You may watch. It is billed as supervision.,Można popatrzeć. Księgujemy to jako nadzór.
+TUT_BARS_IDLE,"Click NEXT when ready. I have a whole afternoon of this, sadly.","Proszę DALEJ, gdy już. Mam na to całe popołudnie, niestety."
+TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",Nie trzeba liczyć dwa razy. Księgowość policzyła trzy.
+TUT_BREAK_IDLE,Enjoying the break? So is your watch.,Miła przerwa? Zegarek też tak myśli.
+TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
+TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
+TUT_SPELLS_IDLE,The stakes are under the clock. So is most of our risk policy.,Stawki są pod zegarem. Nasza polityka ryzyka też.
+TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
+TUT_TABS_IDLE,Browsing is free. The time spent browsing is not.,Oglądanie jest darmowe. Czas oglądania już nie.
+TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.
+TUT_START_HORDE_WRONG,"Shopping is lovely, but the horde starts at the banner.","Zakupy są miłe, ale hordę zaczyna sztandar."
+TUT_REWARD_IDLE,"One only. We checked with the board, twice.","Tylko jedna. Pytaliśmy zarząd, dwa razy."
+TUT_OFFER_IDLE,Both options are voluntary. That is what the form says.,Obie opcje są dobrowolne. Tak stoi na druku.
+TUT_RULES_IDLE,That was the important part. I put it last so you would still be here.,"To była ta ważna część. Dałam ją na koniec, żeby nikt nie uciekł."
+TUT_A_BONUS_IDLE,"Free, as in no charge. Rare here, do use it.","Darmowe, czyli bez opłat. U nas rzadkość, proszę korzystać."
+TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocalony czeka. Urlop po przejściach nie przysługuje.
+TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
+UI_TUT_ON_LINE,On the line,Na linii
+UI_TUT_FORM_NO,FORM HR-1,DRUK K-1
+UI_ROUTE_FLOOR_FMT,F-%03d,P-%03d
+UI_ROUTE_FLOOR_TIP_FMT,Floor {n}: {name},Piętro {n}: {name}
+UI_ROUTE_BATTLE,Fight,Walka
+UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
+UI_ROUTE_SHOP,Shop,Sklep
+UI_ROUTE_EVENT,Side offer,Oferta na boku
+UI_ROUTE_BOSS,Boss,Boss
+UI_ROUTE_DONE,Cleared,Zaliczone
+UI_ROUTE_CURRENT,You are here,Jesteś tutaj
+UI_ROUTE_NEXT,Next stop,Następny przystanek
+UI_ROUTE_LOCKED,Further along the route,Dalej na trasie

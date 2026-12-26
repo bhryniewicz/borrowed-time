@@ -113,7 +113,7 @@ def preview(done, path):
             d.text((x, 12), pl[f"UI_CIRCLE_TITLE_{c}"], font=big, fill=(226, 211, 190))
         img.paste(p.resize((w, h), Image.LANCZOS), (x, y))
         s, n = PRZYDZIAL[c, lv][:2]
-        d.text((x, y + h + 4), f"{c}-{lv}  {pl[f'UI_LEVEL_{c}_{lv}_NAME']}", font=big, fill=(226, 211, 190))
+        d.text((x, y + h + 4), f"{c}-{lv}  {pl.get(f'UI_LEVEL_{c}_{lv}_NAME', '')}", font=big, fill=(226, 211, 190))
         d.text((x, y + h + 32), f"arkusz {s}, kadr {n}", font=small, fill=(150, 130, 130))
     img.save(path)
 

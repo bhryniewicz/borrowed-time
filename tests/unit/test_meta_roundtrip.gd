@@ -16,7 +16,6 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.shares_seen = 30
 	Meta.characters_unlocked = [&"condemned", &"gambler"]
 	Meta.machines_known = [&"salt_pump"]
-	Meta.circle_unlocked = 2
 	Meta.totals["kills"] = 10
 	Meta.best_life_s = 245.5
 	Meta.last_life_top_family = &"penance"
@@ -36,7 +35,6 @@ func test_fresh_meta_defaults() -> void:
 	var d := Meta.to_dict()
 	assert_eq(d["schema"], Meta.SCHEMA_VERSION)
 	assert_eq(d["characters_unlocked"], ["condemned"])
-	assert_eq(d["circle_unlocked"], 1)
 
 
 func test_load_from_file_arg() -> void:

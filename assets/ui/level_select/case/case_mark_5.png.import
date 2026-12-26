@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnbdj4p4cn7my"
-path="res://.godot/imported/case_mark_5.png-603d5268a68d8a32a5f7bb1ec60ac9ef.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://bsspyefvlugrj"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/level_select/case/case_mark_5.png"
-dest_files=["res://.godot/imported/case_mark_5.png-603d5268a68d8a32a5f7bb1ec60ac9ef.ctex"]
 
 [params]
 

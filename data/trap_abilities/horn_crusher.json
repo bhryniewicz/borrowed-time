@@ -1,0 +1,10 @@
+{
+  "key": "armor_press",
+  "name_key": "ABILITY_HORN_CRUSHER_NAME",
+  "desc_key": "ABILITY_HORN_CRUSHER_DESC",
+  "desc_args": {"n": ["@trigger.n", "int"], "d": ["@params.damage", "int"], "p": ["@params.brittle", "pct"], "t": ["@params.brittle_s", "num"]},
+  "trigger": {"type": "hits", "n": 4},
+  "duration_s": 0,
+  "params": {"damage": 50, "brittle": 0.4, "brittle_s": 6},
+  "note": "Umiejętność specjalna pułapki (25.12.2026) · ROBOCZE wszystkie liczby"
+}

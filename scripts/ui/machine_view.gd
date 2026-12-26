@@ -37,6 +37,7 @@ const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − p�
 const SHOW_STATUS := false
 const SHOW_CYCLE_BAR := false
 const STRIKE_HOLD_S := 0.4  # tyle pułapka czeka przed ciosem, gdy nie ma celu
+const ABILITY_METER := preload("res://scripts/ui/trap_abilities/_meter.gd")
 const ON_KILL: StringName = &"stacking_buff"  # Archiwum: działa przy zabójstwie, nie co czas
 
 var machine_id := -1
@@ -65,6 +66,7 @@ var _zoom := 1.0  # v6: `floor_scale` wpisu `art` (tylko Piwnica)
 var _lift := 0.0  # v6: o ile paski idą wyżej, żeby nie chowały się za powiększoną bryłą (autor 20.11)
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var health: MachineHealthView
+var _ability := ABILITY_METER.new()  # gotowość umiejętności specjalnej, pod paskiem życia
 var _strike_t := -1.0  # czas taśmy uderzenia; < 0 – nie bije
 var _struck := false  # cios tej taśmy już padł
 var _held := 0.0
@@ -103,6 +105,7 @@ func _ready() -> void:
 	add_child(_bar)
 	health = MachineHealthView.new()
 	add_child(health)
+	add_child(_ability)
 	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
 	_curse.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_curse_l = UiBits.label("", &"LabelLabel", Pal.BONE)
@@ -156,6 +159,7 @@ func sync(m: Dictionary) -> void:
 	_sync_curse(m)
 	var fell := state == String(MachineSystem.BROKEN) and not health.broken
 	health.sync(m, _sprite, BAR_Y - _lift + BAR.y + BAR_GAP)
+	_ability.sync(m, health.bar_rect())
 	if fell and _finishing >= 0:
 		_finishing = -1  # zepsuta staje od razu, bez dogrywania taśmy
 	if _strike_t >= 0.0 and not bool(m.get("working", false)):

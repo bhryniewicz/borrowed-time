@@ -12,7 +12,7 @@ const PULL_NEVER := "never"
 const PULL_BOSS := "boss"
 const DESCEND_FIRST := "first"
 const KIND_HORDE := "horde"
-const SHOP_PHASES: Array[String] = ["prep_start", "horde_ready"]
+const SHOP_PHASES: Array[String] = ["prep_start", "horde_ready", "shop"]
 const BATTLE_PHASE := "horde"
 const BREAK_PHASE := "break"
 ## Czynnosci liczone w pomiarze przerw (stats.breaks[].options).
@@ -58,6 +58,7 @@ func phase_step() -> void:
 	_track()
 	if _phase_name() == String(PhaseSystem.REWARD):
 		decide(_best_perk(legal_of(PhaseReward.ACTION_PICK)))
+	side_deal_step()  # domyslnie odmowa (side_deal_chance 0)
 	if _phase_name() == String(PhaseSystem.OFFER):
 		var down := legal_of(PhaseSystem.ACTION_DESCEND)
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
@@ -77,7 +78,7 @@ func step() -> void:
 			return
 	if bool(params.get("wait_breaks", false)) and _phase_name() == BREAK_PHASE:
 		return
-	for id: StringName in [PhaseSystem.ACTION_START_HORDE, PhaseSystem.ACTION_START_WAVE]:
+	for id: StringName in [PhaseSystem.ACTION_LEAVE_SHOP, PhaseSystem.ACTION_START_HORDE, PhaseSystem.ACTION_START_WAVE]:
 		var start := legal_of(id)
 		if not start.is_empty():
 			decide(start[0])

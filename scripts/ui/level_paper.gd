@@ -1,9 +1,7 @@
-# LevelPaper – wspólne klocki druków i teczek ekranu wyboru poziomu: napis tuszem na papierze, ilustracja
+# LevelPaper – wspólne klocki druków firmy: napis tuszem na papierze, ilustracja
 # po `id`, pomniejszenie bez migotania (Lanczos, pamięć podręczna), prostokąty stanu. Tylko wygląd.
 class_name LevelPaper
 extends RefCounted
-
-const TEX_M := 12.0  # margines grafik teczki i druku na cień (gen_level_orders.py)
 
 static var _scaled: Dictionary = {}
 static var _stamps: Dictionary = {}  # id → odcisk (Image) przycięty do ramki
@@ -68,12 +66,6 @@ static func art(tex: Texture2D, r: Rect2) -> TextureRect:
 	return t
 
 
-## Podkład (teczka / druk) z marginesem na cień: pole papieru zaczyna się w (0, 0) rodzica.
-static func backing(id: StringName, px: Vector2) -> TextureRect:
-	var m := Vector2(TEX_M, TEX_M)
-	return art(UiAssets.texture(id, Vector2i(px + m * 2.0)), Rect2(-m, px + m * 2.0))
-
-
 ## Napis Silkscreen w polu `r` – bez cienia (tusz na papierze).
 static func ink(text: String, px: int, col: Color, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := UiBits.label(text, &"LabelPlaque", col)
@@ -108,12 +100,6 @@ static func rect(r: Rect2, col: Color) -> ColorRect:
 	c.size = r.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
-
-
-## Obrys zaznaczenia z twardym cieniem `ink` (rysowany w sygnale `draw` węzła `ci`).
-static func outline(ci: CanvasItem, r: Rect2, col: Color, w: float) -> void:
-	ci.draw_rect(Rect2(r.position + Vector2(4, 4), r.size), Pal.INK, false, w)
-	ci.draw_rect(r, col, false, w)
 
 
 ## Sama nazwa Kręgu z napisu `CIRCLE I · LIMBO` (bez numeru; nazwa bez kropki – cała).

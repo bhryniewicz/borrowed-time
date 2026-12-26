@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial/ask_form.gd" id="1_tut"]
+
+[node name="AskForm" type="Control"]
+script = ExtResource("1_tut")

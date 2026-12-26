@@ -24,6 +24,8 @@ const NEXT := 2
 const HORDE_CELL := 3  # pierwsza klatka hordy
 const HEIGHT := BannerCloth.HEIGHT * SC
 
+## Pasek trasy (RouteBar) zastępuje sztandar: zostaje samo niewidoczne pole klikania na bieżącym węźle (px HUD-u).
+var over := Rect2()
 ## Można zacząć falę / hordę.
 var ready_to_start := false:
 	set(v):
@@ -36,6 +38,9 @@ var ready_to_start := false:
 var _d: Dictionary = {}
 var _sig := ""
 var _axis := Control.new()
+var hovered: bool:
+	get: return _hover
+
 var _hover := false
 var _dim_now := false
 
@@ -61,12 +66,13 @@ static func width_of(n: int) -> float:
 ## `t` – czas HUD-u (mruganie bieżącego znacznika, gdy horda czeka).
 func sync(phase: Dictionary, t: float) -> void:
 	_d = phase
+	_axis.visible = not over.has_area()
 	var waits := StringName(str(_d.get("phase", ""))) == PhaseSystem.HORDE_READY
 	_dim_now = waits and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
-	var sig := "%s|%s" % [cells(), _dim_now]
+	var sig := "%s|%s|%s" % [cells(), _dim_now, over.size]
 	if sig != _sig:
 		_sig = sig
-		size = Vector2(width_of(cells().size()), HEIGHT)
+		size = over.size if over.has_area() else Vector2(width_of(cells().size()), HEIGHT)
 		queue_redraw()
 		_axis.queue_redraw()
 
@@ -101,6 +107,8 @@ func _light() -> void:
 
 
 func _draw() -> void:
+	if over.has_area():
+		return
 	var len_px := size.x / SC
 	for shade: bool in [true, false]:
 		var off := SHADOW if shade else Vector2.ZERO

@@ -25,6 +25,8 @@
 # nieobejrzany schemat (`Run.schematics.new_ids`), SKLEP – towar, którego nie było przy ostatniej wizycie (nowe
 # piętro, odnowiony kryształ). Otwarcie zakładki gasi: „widziane” naczynia i towary pamięta UI (`_seen_*`, do końca
 # życia albo programu – w zapisie ich nie ma).
+# 25.12.2026 (autor: Sklep jako przystanek na trasie): w fazie `shop` pętli piętra Sklep otwiera się sam; wyjście
+# z niego (Esc albo klik w zakładkę) woła `leave_shop`. MASZYNY i ALEMBIK można wtedy otworzyć – po nich wraca Sklep.
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
@@ -68,6 +70,7 @@ var _t := 0.0
 var _dirty := true
 var _was_secret := false
 var _was_card := false
+var _was_stop := false  # gracz stał na przystanku Sklepu
 
 
 func _ready() -> void:
@@ -170,7 +173,7 @@ func open(id: StringName, args := {}) -> void:
 	if node.has_signal(&"tab_requested"):  # ekran prosi o inną zakładkę (MASZYNY → sklep)
 		node.connect(&"tab_requested", func(to: StringName, to_args: Dictionary) -> void: open(to, to_args))
 	if node.has_signal(&"close_requested"):  # ‹ BACK / Esc – ekran prosi, host zamyka
-		node.connect(&"close_requested", close)
+		node.connect(&"close_requested", _leave)
 	_layer.add_child(node)
 	_screen = node
 	open_tab = id
@@ -182,7 +185,7 @@ func open(id: StringName, args := {}) -> void:
 ## Klik w przycisk: otwarta zakładka – zamknij, inna – otwórz (przełącz).
 func _on_pressed(id: StringName) -> void:
 	if open_tab == id and _screen != null and not _card():
-		close()
+		_leave()
 	else:
 		if _card():  # karta Maszyny to osobny ekran – zębatka otwiera z niej spis
 			_free_screen()
@@ -192,6 +195,27 @@ func _on_pressed(id: StringName) -> void:
 ## Na warstwie zakładki stoi karta zbudowanej Maszyny (osobny ekran), nie spis.
 func _card() -> bool:
 	return _screen is MachinesScreen and (_screen as MachinesScreen).is_card()
+
+
+## Gracz sam zamyka zakładkę: Sklep na przystanku trasy = idzie do następnego węzła.
+func _leave() -> void:
+	if open_tab == &"shop" and _at_stop():
+		GameAPI.decide({"id": PhaseSystem.ACTION_LEAVE_SHOP})
+	close()
+
+
+static func _at_stop() -> bool:
+	return Run.is_alive and Run.phase != null and Run.phase.phase == PhaseSystem.SHOP
+
+
+## Przystanek Sklepu: otwiera go od razu (po pokazie pociągnięcia i po innym ekranie), zamyka, gdy przystanek minął.
+func _sync_stop() -> void:
+	var stop := _at_stop()
+	if stop and _screen == null and not ReelNearMiss.secret and blocked() == "":
+		open(&"shop")
+	elif _was_stop and not stop and open_tab == &"shop":
+		close()
+	_was_stop = stop
 
 
 func close() -> void:
@@ -220,6 +244,7 @@ func _transition(id: StringName) -> void:
 
 
 func _process(delta: float) -> void:
+	_sync_stop()
 	_t -= delta
 	if _t <= 0.0:
 		_t = RARE_S

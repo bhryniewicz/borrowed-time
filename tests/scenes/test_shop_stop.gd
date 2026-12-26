@@ -1,0 +1,50 @@
+extends GutTest
+# Przystanek Sklepu na trasie (PanelTabs): Sklep otwiera sie sam, wyjscie prowadzi do nastepnego wezla.
+
+const Flow := preload("res://tests/fixtures/phase_flow.gd")
+
+var tabs: PanelTabs
+
+
+func before_each() -> void:
+	Flow.start({}, [[{"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]])
+	tabs = PanelTabs.new()
+	add_child_autofree(tabs)
+	await wait_process_frames(2)
+
+
+func after_each() -> void:
+	tabs.close()
+	Flow.stop()
+
+
+func test_opens_alone_and_leaving_goes_on() -> void:
+	assert_eq(tabs.open_tab, &"")
+	assert_true(Flow.until(PhaseSystem.SHOP))
+	await wait_process_frames(2)
+	assert_eq(tabs.open_tab, &"shop")
+	tabs.open(&"machines")
+	assert_eq(Run.phase.phase, PhaseSystem.SHOP, "inna zakladka nie konczy przystanku")
+	tabs._leave()
+	await wait_process_frames(2)
+	assert_eq(tabs.open_tab, &"shop", "po Maszynach wraca Sklep")
+	tabs._screen.emit_signal(&"close_requested")
+	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
+	await wait_process_frames(2)
+	assert_eq(tabs.open_tab, &"")
+
+
+func test_closes_when_stop_ends_elsewhere() -> void:
+	assert_true(Flow.until(PhaseSystem.SHOP))
+	await wait_process_frames(2)
+	assert_true(Flow.act(&"leave_shop"))
+	await wait_process_frames(2)
+	assert_eq(tabs.open_tab, &"")
+
+
+func test_shop_outside_stop_closes_plainly() -> void:
+	tabs.open(&"shop")
+	assert_eq(tabs.open_tab, &"shop")
+	tabs._leave()
+	assert_eq(tabs.open_tab, &"")
+	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)

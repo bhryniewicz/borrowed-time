@@ -87,7 +87,7 @@ signal wave_fell(payload: Dictionary)
 signal survivor_appeared(payload: Dictionary)
 # Petla pietra (PhaseSystem).
 ## {phase, mode (prep|battle), depth, wave, waves, left_s}; phase:
-## prep_start|wave|break|horde_ready|horde|reward|offer.
+## prep_start|wave|break|horde_ready|horde|reward|offer|shop.
 @warning_ignore("unused_signal")
 signal phase_changed(payload: Dictionary)
 ## {depth, depths, waves, time_s (wylosowany czas pietra)}.
@@ -96,6 +96,24 @@ signal floor_entered(payload: Dictionary)
 ## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
 @warning_ignore("unused_signal")
 signal floor_descended(payload: Dictionary)
+## Nastepna sala tego samego pietra (po wave_paid albo decyzji, przed phase_changed): {from, to, dir (left|right|up|down
+## – drzwi, ktorymi wychodzimy), depth, room (= to), rooms, seconds, pauses}.
+@warning_ignore("unused_signal")
+signal room_transition(payload: Dictionary)
+## Trasa pietra sie zmienila (nowe pietro albo stan wezla; po phase_changed): {depth, current (indeks, -1 = zaden),
+## nodes (ile), route (wezly jak snapshot run.phase.route)}.
+@warning_ignore("unused_signal")
+signal route_changed(payload: Dictionary)
+## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|boss), wave,
+## count}.
+@warning_ignore("unused_signal")
+signal route_node_entered(payload: Dictionary)
+## Zjazd nizej, miedzy floor_descended a floor_entered: {from_depth, to_depth, name (klucz tekstu), seconds, pauses}.
+@warning_ignore("unused_signal")
+signal floor_transition(payload: Dictionary)
+## Koniec przejscia, ktore trzymalo piasek: {kind (room|floor), skipped, left_s}.
+@warning_ignore("unused_signal")
+signal transition_ended(payload: Dictionary)
 ## Przygotowania bez limitu, koniec tylko akcja start_wave / start_horde: {depth, wave, waves, kind (wave|mini|main –
 ## co czeka), untimed (true)}. Zegar pietra leci.
 @warning_ignore("unused_signal")
@@ -113,6 +131,21 @@ signal wave_started(payload: Dictionary)
 ## {depth, wave, kind, time_s}.
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
+## Oferta obcej korporacji (SideDealSystem, przystanek event): {depth, firms [id], offers [id], suspicion (%)}.
+@warning_ignore("unused_signal")
+signal side_deal_offered(payload: Dictionary)
+## {id, firm, depth, cost {waluta: ile}, risk_pct, annullable}.
+@warning_ignore("unused_signal")
+signal side_deal_accepted(payload: Dictionary)
+## {depth, firms, offers}.
+@warning_ignore("unused_signal")
+signal side_deal_declined(payload: Dictionary)
+## Kontroler uniewaznil umowe (po controller_visit, przed shackle_offer): {id, firm, risk_pct, depth}.
+@warning_ignore("unused_signal")
+signal side_deal_voided(payload: Dictionary)
+## {suspicion (%), before, reason (accepted|voided), id, controller_chance (0–1 na zakrecenie)}.
+@warning_ignore("unused_signal")
+signal suspicion_changed(payload: Dictionary)
 ## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile}, depth, wave}.
 @warning_ignore("unused_signal")
 signal wave_paid(payload: Dictionary)
@@ -128,6 +161,45 @@ signal trap_effect(payload: Dictionary)
 ## bounty (monety z premii Deszczu monet, 0 = nie dziala)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
+## Umiejetnosci pulapek (trap_abilities/field.gd). Naladowana, szuka celu: {machine, trap (id definicji), ability}.
+@warning_ignore("unused_signal")
+signal trap_ability_ready(payload: Dictionary)
+## Odpalona, tuz przed skutkami (trap_hit, zone_spawned, creature_status…): {machine, trap, ability, pos {cell (miejsce
+## posadzki), ring (-1 = nie dotyczy)}, targets [id stworow], machines [id pulapek], duration (s, 0 = jednorazowa),
+## extra {dodatki umiejetnosci}}.
+@warning_ignore("unused_signal")
+signal trap_ability_cast(payload: Dictionary)
+## Koniec dzialania (tylko duration > 0): {machine, trap, ability, reason (expired|zone_gone|broken|gone|
+## wave_end|wlasny)}.
+@warning_ignore("unused_signal")
+signal trap_ability_ended(payload: Dictionary)
+## Bariera albo strefa na posadzce: {zone, kind, machine, ability, cell, cells [objete miejsca], everywhere, hp,
+## hp_max (0 = niezniszczalna), duration_s, props {co robi – field.gd ZONE_PROPS}}.
+@warning_ignore("unused_signal")
+signal zone_spawned(payload: Dictionary)
+## Bariera wziela cios (pelne punkty): {zone, kind, machine, damage, hp, hp_max}.
+@warning_ignore("unused_signal")
+signal zone_hit(payload: Dictionary)
+## {zone, kind, machine, ability, cell, cells, everywhere, hp, hp_max, reason (broken = rozbita|
+## expired|wave_end|zone_gone|gone|wlasny)}.
+@warning_ignore("unused_signal")
+signal zone_ended(payload: Dictionary)
+## Stan stwora: {victim, ring, status (slow|stun|blind|burn|brittle|hold|weak), power, duration_s, machine}.
+@warning_ignore("unused_signal")
+signal creature_status(payload: Dictionary)
+## Odrzut: {victim, ring, machine, walk_s (tyle znow idzie)}.
+@warning_ignore("unused_signal")
+signal creature_pushed(payload: Dictionary)
+## Stwor znika z pierscienia do aresztu pulapki: {victim, ring, machine, duration_s}.
+@warning_ignore("unused_signal")
+signal creature_jailed(payload: Dictionary)
+## Wraca z aresztu, po victim_arrived: {victim, ring (nowy), machine}.
+@warning_ignore("unused_signal")
+signal creature_released(payload: Dictionary)
+## Wzmocnienie pulapki: {machine (kto dostal), buff (haste|might|armor|thorns|regen|charged), power, duration_s,
+## charges, source (kto dal)}.
+@warning_ignore("unused_signal")
+signal trap_buffed(payload: Dictionary)
 ## Otwarta rodzina pulapek: {family, source, machines [id definicji]}.
 @warning_ignore("unused_signal")
 signal family_unlocked(payload: Dictionary)
@@ -137,7 +209,7 @@ signal machine_hit(payload: Dictionary)
 ## {machine, def, family, working (ile Maszyn jeszcze dziala), depth, wave} – po machine_state_changed (broken).
 @warning_ignore("unused_signal")
 signal machine_broken(payload: Dictionary)
-## {machine, def, by (player|spell), restored, hp_max, was_broken, scrap}.
+## {machine, def, by (player|spell|ability), restored, hp_max, was_broken, scrap}.
 @warning_ignore("unused_signal")
 signal machine_repaired(payload: Dictionary)
 ## {depth, wave, count, boss (mini|main)} – czeka na start_horde bez limitu czasu fazy.
@@ -426,8 +498,6 @@ signal shackle_offer(payload: Dictionary)
 signal shackle_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_skipped(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal circle_changed(payload: Dictionary)
 ## Feedback 14.11.2026: +1 miejsce posadzki ze Sklepu (FloorSystem.add_slot)
 ## {slots_total, source, bought, max, life_time_s}.
 @warning_ignore("unused_signal")
@@ -438,23 +508,6 @@ signal floor_slot_added(payload: Dictionary)
 signal character_unlocked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal character_selected(payload: Dictionary)
-
-# 21.12.2026 – poziomy trudnosci Kregow (LevelSystem, StartFlow).
-## Wybor zatwierdzony przy starcie zycia (choose_character / begin_life): {circle, level}.
-@warning_ignore("unused_signal")
-signal level_selected(payload: Dictionary)
-## Wszystkie fale przeszly (rozliczenie): {circle, level, first, waves, time_s}.
-@warning_ignore("unused_signal")
-signal level_closed(payload: Dictionary)
-## Wszystkie poziomy Kregu zamkniete (cala teczka): {circle}.
-@warning_ignore("unused_signal")
-signal circle_done(payload: Dictionary)
-## Obrazek teczki Kregu namalowany pierwszy raz: {circle}.
-@warning_ignore("unused_signal")
-signal circle_seen(payload: Dictionary)
-## Druk poziomu namalowany pierwszy raz: {circle, level}.
-@warning_ignore("unused_signal")
-signal level_seen(payload: Dictionary)
 
 # M12 – menu, zapis zycia w toku (API.md §3.m12)
 @warning_ignore("unused_signal")
@@ -473,6 +526,28 @@ signal run_cleared(payload: Dictionary)
 signal run_suspended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal quit_requested(payload: Dictionary)
+
+# Samouczek (TutorialSystem, 26.12.2026); nieaktywny nie wysyla nic.
+## Pytanie „uruchomic szkolenie?” na ekranie tutorial_ask: {}.
+@warning_ignore("unused_signal")
+signal tutorial_asked(payload: Dictionary)
+## {source: ask|menu}.
+@warning_ignore("unused_signal")
+signal tutorial_started(payload: Dictionary)
+## Okno rozmowy: {state, prev}; ringing (dzwonek) | call (duze okno, przed zleceniem) | live (male okno z trescia) |
+## hold (schowane, czeka na nastepny krok) | none (koniec).
+@warning_ignore("unused_signal")
+signal tutorial_call(payload: Dictionary)
+## Tresc pokazana, takze po powrocie z wtracenia do przykrytego kroku: {step, index (od 1), total, aside ("" = krok),
+## face (neutral|smile|impatient|scared), pauses}.
+@warning_ignore("unused_signal")
+signal tutorial_step(payload: Dictionary)
+## Krok albo wtracenie (step = jego id) zaliczone: {step, index, by: event|next|retro|passed|timeout, time_s}.
+@warning_ignore("unused_signal")
+signal tutorial_step_done(payload: Dictionary)
+## {reason: completed|skipped|life_ended|abandoned, step, index}.
+@warning_ignore("unused_signal")
+signal tutorial_done(payload: Dictionary)
 
 ## Linie trzymane w pamieci przed zapisem na dysk (stala techniczna).
 const BUFFER_LINES := 256
