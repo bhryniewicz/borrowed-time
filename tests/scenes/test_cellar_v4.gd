@@ -434,13 +434,20 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	assert_eq(tabs.open_tab, &"machines")
 	var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
 	ms.refresh()
-	# 27.12.2026: buduje się wprost ze spisu – klik w druk, stempel, budowa
+	# 27.12.2026: klik w druk, stempel, potem gniazdo wskazane w sali
 	assert_true(ms.can_build(&"exorcism_bell"), "Maszyna do kupienia")
 	var n := Run.machines.instances.size()
 	ms.slot(&"exorcism_bell").build_pressed.emit(&"exorcism_bell")
 	ms.finish_stamp()
+	assert_eq(Run.machines.instances.size(), n, "sam druk nie buduje")
+	assert_eq(tabs.open_tab, &"", "po pieczątce zakładka się zamyka – ekran główny")
+	var place: Control = cellar.get_node(^"Nests").mode
+	assert_true(place.active(), "wskazywanie gniazda")
+	place._point(3)
+	place.confirm()
+	assert_false(place.active())
 	assert_eq(Run.machines.instances.size(), n + 1, "Maszyna zbudowana (GameAPI.decide)")
-	assert_eq(tabs.open_tab, &"", "po zakupie zakładka się zamyka – ekran główny")
+	assert_eq(Run.machines.instances[-1].cells, [3] as Array[int], "we wskazanym gnieździe")
 	var mid: int = Run.machines.instances[-1].id
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -475,7 +482,7 @@ func test_summon_colors_per_trap_family() -> void:
 
 
 ## 18.12.2026 (autor: „usuńmy animację wielkiego strzału”): wielka wygrana (tier 3) bez pełnego ekranu i bez mocnego
-## wariantu pola – linie po kolei, każda z okrzykiem poziomu 3; blokada wajchy krótsza niż z pokazem.
+## wariantu pola – linie po kolei, każda z mocnym pokazem; blokada wajchy krótsza niż z pokazem.
 func test_huge_win_plays_lines_without_big_shot() -> void:
 	var w := {"sym": "blood", "res": "blood", "amount": 10.0, "grade": 1, "cells": [0, 1, 2]}
 	var w2 := w.duplicate()
@@ -490,16 +497,15 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	assert_false(r.board_big, "bez mocnego wariantu w polu wygranych")
 	assert_eq(r.shows.size(), 2, "dwie linie – dwa pokazy po kolei")
 	assert_lt(r.end_s, 4.8, "blokada wajchy krótsza niż z mocnym wariantem 2 linii (4,8 s)")
-	var plan := ReelShout.plan_for(p)
-	assert_eq(plan.size(), 2, "okrzyk na każdą linię")
-	assert_eq(int(plan[0]["lvl"]), 3, "wielka wygrana – okrzyk poziomu 3")
+	for k in 2:
+		assert_true(ReelWinFx.strong_show(p, k), "wielka wygrana – mocny pokaz linii %d" % k)
 	p["bonus_triggered"] = true
-	assert_eq(ReelShout.plan_for(p).size(), 0, "wejście w bonus – bez zmian (bez okrzyków poziomu spinu)")
+	assert_false(ReelWinFx.strong_show(p, 0), "wejście w bonus – bez mocnego pokazu linii")
 	# autor 18.12.2026: „jest wygrany bonus” – spin wyzwalający bonus dostaje pełny dawny pokaz (także przy 2 liniach)
 	assert_true(ReelBigShot._wants(p), "pokaz Wielkiego Strzału startuje tylko przy bonus_triggered")
 	var rb := ReelPlay.from_payload(p)
 	assert_true(rb.big_shot, "wejście w bonus – pokaz Wielkiego Strzału")
-	assert_false(ReelWinFx.owns(rb), "bez pokazów linii v2 (okrzyk na nadprożu, kwota w polu) – kwota na tabliczce")
+	assert_false(ReelWinFx.owns(rb), "bez pokazów linii v2 (kwota w polu) – kwota na tabliczce")
 	# autor 19.12.2026 („nie animuje każdej wygranej linii”): pola linii grają pokaz symbolu także przy wejściu w bonus
 	assert_true(ReelWinFx.animates(rb), "wejście w bonus – trafione pola grają pokaz symbolu")
 	for li: Variant in DB.balance.get_value("reels.lines", []):
@@ -516,6 +522,30 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	assert_false(ReelBigShot._wants(one), "zwykła wygrana – bez pokazu")
 
 
+## 27.12.2026 (autor: „usuńmy na razie to ciach i tak dalej”): żadnych okrzyków przy wygranej – ani węzłów, ani
+## tekstów; siła pokazu linii (cięcie, pęknięcia) zostaje z payloadu.
+func test_no_win_shouts() -> void:
+	Save.enabled = false
+	GameAPI.start_life({"seed": 42})
+	Run.blood = 100000  # kręcenie kosztuje monety
+	var p := SidePanelJ4.new()
+	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
+	add_child_autofree(p)
+	assert_not_null(p.find_child("WinFx", true, false), "animacje kafelków zostają")
+	assert_null(p.find_child("WinShout", true, false), "bez okrzyku na nadprożu")
+	for res: String in ["BLOOD", "SOULS", "SAND", "SURVIVOR"]:
+		for lvl in range(1, 5):
+			var key := "HUD_REEL_FX_SHOUT_%d_%s" % [lvl, res]
+			assert_eq(tr(key), key, "%s – tekst usunięty" % key)
+	var w := {"sym": "blood", "res": "blood", "grade": 1}
+	var pl := {"wins": [w], "tier": 1, "mode": "normal", "shout_tier": 1}
+	assert_false(ReelWinFx.strong_show(pl, 0), "mała wygrana – zwykły pokaz")
+	pl["shout_tier"] = 4
+	assert_true(ReelWinFx.strong_show(pl, 0), "stopień spinu 4 – mocny pokaz")
+	pl["mode"] = "bonus"
+	assert_false(ReelWinFx.strong_show(pl, 0), "tryb bonusowy – bez mocnego pokazu")
+
+
 ## 18.12.2026 (autor: „można dalej kręcić wajchą, bo to gra o czasie”): w trakcie pokazu zwykłej wygranej wajcha jest
 ## czynna – pociągnięcie kończy pokaz (liczniki od razu zgodne ze stanem gry, bez wstrzymanych nagród) i startuje spin.
 func test_lever_pull_skips_win_show() -> void:
@@ -523,6 +553,7 @@ func test_lever_pull_skips_win_show() -> void:
 	var rm := Settings.reduce_motion
 	Settings.reduce_motion = false
 	GameAPI.start_life({"seed": 42})
+	Run.blood = 100000  # kręcenie kosztuje monety
 	var p := SidePanelJ4.new()
 	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(p)
@@ -629,6 +660,7 @@ func test_panel_tabs_active_state() -> void:
 func test_bonus_trigger_starts_banner() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
+	Run.blood = 100000
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	var p := SidePanelJ4.new()
 	p.size = Vector2(SidePanelJ4.frame_width(), 1080)

@@ -8,12 +8,14 @@ var _events: Array = []
 
 
 func before_each() -> void:
+	DB.balance.override("reels.fuel", "time")  # monety: test_reel_fuel
 	DB.balance.override("helpers.enabled", true)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
 	_events = []
+	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	DB.balance.override("reels.bonus.spins", 0)

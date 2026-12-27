@@ -4,20 +4,22 @@
 # Układ (27.12.2026, wytyczne autora): najwyżej MAX_SLOTS małych druków Maszyn wybranej kategorii w jednym rzędzie
 # (MachinePermit – pozwolenie na budowę), a na samym dole kamienie kategorii – te same co na wyborze postaci
 # (MachineFamilyStones: mechaniczne, Tesla, widmowe, pieczęcie – zgaszone do zakupu; bez nazw i bez dymków).
-# Klik w druk = stempel i dopiero po nim `build_machine` (jedyna droga budowy); zakładka się
-# zamyka i w Piwnicy rusza przywołanie (MachineSummonFx). Nie stać – czerwona liczba w cenie, po kliku czerwona obwódka.
+# Klik w druk = stempel i dopiero po nim `place_requested`: zakładka się zamyka, a gracz wskazuje gniazdo w sali
+# (nests/place_mode.gd – tam pada `build_machine` i płaci się koszt; potem przywołanie MachineSummonFx).
+# Nie stać – czerwona liczba w cenie, po kliku czerwona obwódka.
 # Karteczka „stoi: n” na zdjęciu otwiera kartę stojącej sztuki (MachinePanel) – osobny
 # ekran: strzałki po stojących, a powrót, Esc i rozbiórka zamykają wszystko do Piwnicy, nie do spisu.
 # Najechanie: dymek z opisem i liczbami w wolnym pasie nad rzędem (nie zasłania sąsiednich druków).
 #
 # Dane (tylko odczyt): `GameAPI.available_actions()` – `build_machine`, `insert_crystal`, `dismantle`;
-# `Run.snapshot()` – `machines`, `crystals`, `schematics.nodes[]`; definicje z DB. Akcje: `build_machine`,
-# `schematics_mark_seen` (kryształy i rozbiórka – MachinePanel). Piasek nie staje.
+# `Run.snapshot()` – `machines`, `crystals`, `schematics.nodes[]`; definicje z DB. Akcje: `schematics_mark_seen`
+# (kryształy i rozbiórka – MachinePanel), a bez gniazd (dawna siatka) od razu `build_machine`. Piasek nie staje.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`) + rzadki zegar RARE_S, gdy któryś koszt jest w piasku.
 # Nowy schemat (`nodes[].new`): światło z oddechem i romb na zdjęciu, romb na kamieniu jego kategorii; obejrzany po
 # najechaniu albo kliknięciu, reszta przy wyjściu; „Ogranicz ruch” – bez oddechu i bez wjazdu druków.
 # API (kontrakt PanelTabs): `setup({"machine": id, "inst": n, "from": Rect2})` – karta stojącej sztuki (bez sztuki:
-# spis na kategorii tej Maszyny); sygnały `close_requested`, `tab_requested`; dla sond i testów: `pick(family)`,
+# spis na kategorii tej Maszyny); sygnały `close_requested`, `tab_requested`, `place_requested`, `move_requested`;
+# dla sond i testów: `pick(family)`,
 # `hover(id)`, `press(id, inst)` (karta), `build(id)` (stempel), `finish_stamp()`, `can_build(id)`, `machine_rect(id)`,
 # `build_rect(id)`, `slot(id)`, `family_tab(family)`, `panel()`, `sheet()`, `step(dir)`, `close_panel()`.
 class_name MachinesScreen
@@ -26,6 +28,8 @@ extends Control
 signal close_requested
 @warning_ignore("unused_signal")
 signal tab_requested(id: StringName, args: Dictionary)
+signal place_requested(machine: StringName)  # podbity druk: wskaż gniazdo
+signal move_requested(inst: int)  # PRZENIEŚ na druku stojącej
 
 const FAMS: Array[StringName] = MachineDef.FAMILIES  # rodziny pułapek (25.12.2026)
 const BG_ID := &"machines_room_bg"
@@ -70,12 +74,13 @@ var _insts: Dictionary = {}  # id sztuki → wpis snapshotu
 var _acts: Dictionary = {}  # machine id → akcja build_machine
 var _inserts: Dictionary = {}  # id sztuki → {crystal → akcja insert_crystal}
 var _dismantles: Dictionary = {}  # id sztuki → akcja dismantle
+var _moves: Dictionary = {}  # id sztuki → akcja move_machine
 var _stock: Dictionary = {}
 var _schem: Dictionary = {}  # machine id → węzeł `run.schematics.nodes[]`
 var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
 var _new_fade: Dictionary = {}  # machine id → s do zgaszenia światła
 var _hover := &""
-var _stamping := &""  # druk podbity, budowa za chwilę
+var _stamping := &""  # druk podbity, za chwilę wskazywanie gniazda
 var _dwell: SceneTreeTimer
 var _sig := ""
 var _rare := 0.0
@@ -154,7 +159,7 @@ func close() -> void:
 func _input(e: InputEvent) -> void:
 	if e.is_action_pressed(&"ui_cancel") and not e.is_echo() and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
-		if _stamping != &"":  # stempel już spada – za chwilę budowa i tak zamknie zakładkę
+		if _stamping != &"":  # stempel już spada – za chwilę i tak zamknie zakładkę
 			return
 		if panel() == null:
 			close()
@@ -218,12 +223,15 @@ func _read() -> void:
 	_acts.clear()
 	_inserts.clear()
 	_dismantles.clear()
+	_moves.clear()
 	for a: Dictionary in GameAPI.available_actions():
 		match a["id"]:
 			&"build_machine":
 				_acts[StringName(str(a["params"]["machine"]))] = a
 			&"dismantle":
 				_dismantles[int(a["params"]["machine"])] = a
+			&"move_machine":
+				_moves[int(a["params"]["machine"])] = a
 			&"insert_crystal":
 				var by: Dictionary = _inserts.get_or_add(int(a["params"]["machine"]), {})
 				by[StringName(str(a["params"]["crystal"]))] = a
@@ -277,7 +285,7 @@ func refresh() -> void:
 	if not Run.is_alive or _field == null or _field.size.x <= 0.0:
 		return
 	_read()
-	var sig := "%s|%s|%s|%s|%s|%s|%s" % [str(_field.size), str(_wallet()), str(_stock),
+	var sig := "%s|%s|%s|%s|%s|%s|%s" % [str(_field.size), str(wallet()), str(_stock),
 		str(_insts.values().map(func(m: Dictionary) -> String:
 			return "%s:%s:%s:%s" % [str(m["id"]), str(m.get("crystal", "")), str(m.get("cycles", 0)),
 				str(m.get("last_loot", {}))])),
@@ -330,8 +338,6 @@ func _apply_fresh() -> void:
 
 
 func _exit_tree() -> void:
-	if _stamping != &"" and Run.is_alive:  # zakładkę zamknięto w trakcie stempla – pozwolenie jest ważne
-		SchemBits.build_machine(_acts.get(_stamping, {}))
 	if not _new.is_empty() and not _card_only:
 		mark_seen(_new.keys())
 
@@ -382,7 +388,7 @@ func press(id: StringName, inst := -1) -> void:
 		slot(id).deny()
 
 
-## Klik w druk: stempel, a po nim budowa (`finish_stamp`); odmowa – `MachinePermit.deny`.
+## Klik w druk: stempel, a po nim wskazywanie gniazda (`finish_stamp`); odmowa – `MachinePermit.deny`.
 func build(id: StringName) -> void:
 	if panel() != null or _stamping != &"" or slot(id) == null:
 		return
@@ -395,14 +401,21 @@ func build(id: StringName) -> void:
 	slot(id).stamp()
 
 
-## Odcisk na papierze: `build_machine`. Gdy logika w tej chwili już odmawia – odcisk znika, zakładka zostaje.
+## Odcisk na papierze: sala i wybór gniazda (nic jeszcze nie zapłacone). Gdy logika w tej chwili już odmawia – odcisk
+## znika, zakładka zostaje.
 func finish_stamp() -> void:
 	var id := _stamping
 	if id == &"":
 		return
 	_stamping = &""
-	if SchemBits.build_machine(_acts.get(id, {})):
-		close()  # 18.12 (autor): po zakupie od razu ekran główny – tam promień przywołania (MachineSummonFx)
+	_read()
+	var go := can_build(id)
+	if go and Run.floor_sys.nested:
+		place_requested.emit(id)
+	elif go:
+		go = SchemBits.build_machine(_acts[id])
+	if go:
+		close()  # 18.12 (autor): po zakupie od razu ekran główny
 		return
 	slot(id).unstamp()
 	slot(id).deny()
@@ -424,7 +437,8 @@ func panel_data(id: StringName, inst: int) -> Dictionary:
 	var ring := _ring(id, inst)
 	return {"def": DB.machine(id), "sheet_no": number_of(id), "no": ring.find([id, inst]) + 1, "total": ring.size(),
 		"act": _acts.get(id, {}), "inst": _insts.get(inst, {}), "known": _known(id), "stock": _stock,
-		"inserts": _inserts.get(inst, {}), "dismantle": _dismantles.get(inst, {})}
+		"inserts": _inserts.get(inst, {}), "dismantle": _dismantles.get(inst, {}),
+		"move": _moves.get(inst, {})}
 
 
 func _open_panel(id: StringName, inst: int, from: Rect2) -> void:
@@ -438,6 +452,7 @@ func _open_panel(id: StringName, inst: int, from: Rect2) -> void:
 	_field.add_child(_panel)
 	_panel.back_requested.connect(close_panel)
 	_panel.step_requested.connect(step)
+	_panel.move_requested.connect(_on_move)
 	_title.visible = false  # prześwitywałby przez poszarpany koniec sztandaru panelu
 	_panel.open(_field.size, panel_data(focus, focus_inst), from)
 
@@ -467,6 +482,12 @@ func close_panel() -> void:
 	AudioHub.play("ui_back")
 	_panel.leave()
 	close()
+
+
+## PRZENIEŚ na druku: karta znika, gniazdo wskazuje się w sali.
+func _on_move(inst: int) -> void:
+	move_requested.emit(inst)
+	close_panel()
 
 
 func _local_rect(id: StringName) -> Rect2:
@@ -541,14 +562,14 @@ func _slot_at(k: int, n: int) -> Vector2:
 
 
 ## Zasoby gracza w jednostkach kosztu (sekundy piasku, sztuki).
-static func _wallet() -> Dictionary:
+static func wallet() -> Dictionary:
 	return {"sand_s": floorf(Hourglass.sand_s()), "blood": Run.blood, "souls": Run.souls, "scrap": Run.scrap}
 
 
 func _slot_state(id: StringName) -> Dictionary:
 	var a: Dictionary = _acts.get(id, {})
 	var why := str(a.get("why_disabled", ""))
-	var have := _wallet()
+	var have := wallet()
 	var costs: Array = []
 	for k in COSTS:
 		var v := float((a.get("cost", {}) as Dictionary).get(k, 0.0))

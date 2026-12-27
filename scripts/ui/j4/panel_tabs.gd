@@ -27,12 +27,15 @@
 # życia albo programu – w zapisie ich nie ma).
 # 25.12.2026 (autor: Sklep jako przystanek na trasie): w fazie `shop` pętli piętra Sklep otwiera się sam; wyjście
 # z niego (Esc albo klik w zakładkę) woła `leave_shop`. MASZYNY i ALEMBIK można wtedy otworzyć – po nich wraca Sklep.
+# Gdy gracz wskazuje gniazdo (nests/place_mode.gd), Sklep czeka z powrotem.
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
 
 signal tab_opened(id: StringName)
 signal tab_closed(id: StringName)
+signal place_requested(machine: StringName)  # MASZYNY: podbity druk – wskaż gniazdo (nests/_hub.gd)
+signal move_requested(inst: int)  # MASZYNY: PRZENIEŚ stojącą
 
 ## [id, klucz napisu, klucz podpowiedzi, slot ramy]
 const TABS := [
@@ -47,6 +50,7 @@ const SCREENS := {
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
 }
 const LAYER := 2
+const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
 const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na Sklepie-przystanku
 ## towar bez sztuk na sprzedaż – nie liczy się jako nowy
 const SOLD: Array[StringName] = [CounterSystem.WHY_SOLD_OUT, CounterSystem.WHY_LIMIT]
@@ -176,6 +180,9 @@ func open(id: StringName, args := {}) -> void:
 		node.connect(&"tab_requested", func(to: StringName, to_args: Dictionary) -> void: open(to, to_args))
 	if node.has_signal(&"close_requested"):  # ‹ BACK / Esc – ekran prosi, host zamyka
 		node.connect(&"close_requested", _leave)
+	for sig: StringName in [&"place_requested", &"move_requested"]:
+		if node.has_signal(sig):
+			node.connect(sig, func(what: Variant) -> void: emit_signal(sig, what))
 	_layer.add_child(node)
 	if id == &"shop" and _at_stop():
 		node.add_child(ROUTE_STOP.new())
@@ -215,7 +222,7 @@ static func _at_stop() -> bool:
 ## Przystanek Sklepu: otwiera go od razu (po pokazie pociągnięcia i po innym ekranie), zamyka, gdy przystanek minął.
 func _sync_stop() -> void:
 	var stop := _at_stop()
-	if stop and _screen == null and not ReelNearMiss.secret and blocked() == "":
+	if stop and _screen == null and not PLACE.placing() and not ReelNearMiss.secret and blocked() == "":
 		open(&"shop")
 	elif _was_stop and not stop and open_tab == &"shop":
 		close()

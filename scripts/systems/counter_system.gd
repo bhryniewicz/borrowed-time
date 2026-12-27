@@ -2,6 +2,8 @@
 # counter), zakupy na zycie, oferta krysztalow odnawiana co counter.restock_s czasu zycia (stoi w pauzie) albo platnym
 # resetem (reset_offer, akcja counter_reset). Polka (22.12.2026, decyzja autora): counter.shelf_size towarow z puli
 # counter_items.json, losowanych strumieniem Rng "shop" na starcie zycia i przy resecie – kupic mozna tylko z polki.
+# Kazdy przystanek Sklepu na trasie ma nowa polke (new_stop, counter.new_shelf_at_stop). Czesci recznego spustu
+# (battle_trigger.gd) wchodza na polke osobnym rzutem: part_chance_first, a gdy gracz ma juz jakas – part_chance_next.
 # Efekt pozycji wykonuje EffectSystem.apply_effect (zrodlo counter:<id>); pozycja z typem planned = NOT YET.
 # Bez UI – ekran Lady czyta to_json() i woła
 # GameAPI.decide(buy_counter).
@@ -89,18 +91,55 @@ func pool() -> Array[StringName]:
 	return out
 
 
-## Losuje polke: najpierw towary spoza obecnej, potem – gdy brakuje do shelf_size – obecne.
+## Czesc recznego spustu – na polke wchodzi osobnym rzutem (part_chance), nie w kolejnosci losowania.
+static func is_part(id: StringName) -> bool:
+	var effect: Dictionary = DB.counter_item(id).get("effect", {})
+	return str(effect.get("type", "")) == String(BattleReelSystem.BattleTrigger.EFFECT)
+
+
+## Szansa brakujacej czesci na nowej polce: rosnie, gdy gracz ma juz jakas czesc.
+static func part_chance() -> float:
+	var key := "part_chance_first" if BattleReelSystem.BattleTrigger.owned().is_empty() else "part_chance_next"
+	return clampf(float(DB.balance.get_value("counter." + key, 1.0)), 0.0, 1.0)
+
+
+## Losuje polke: czesci spustu wg part_chance, potem towary spoza obecnej, potem – gdy brakuje do shelf_size – obecne.
 func _draw_shelf() -> void:
 	var fresh: Array[StringName] = []
 	var rest: Array[StringName] = []
+	var parts: Array[StringName] = []
 	for id in pool():
+		if is_part(id):
+			if Rng.roll(STREAM, part_chance()):
+				parts.append(id)
+			continue
 		(rest if shelf.has(id) else fresh).append(id)
 	Rng.shuffle(STREAM, fresh)
 	Rng.shuffle(STREAM, rest)
-	var picked := (fresh + rest).slice(0, maxi(0, int(DB.balance.get_value("counter.shelf_size", 0))))
+	var picked := (parts + fresh + rest).slice(0, maxi(0, int(DB.balance.get_value("counter.shelf_size", 0))))
 	shelf.clear()
 	for it: Variant in shelf_order(picked):
 		shelf.append(StringName(str((it as Dictionary)["id"])))
+
+
+## Przystanek Sklepu na trasie = inny sklep: nowa polka (zapas krysztalow i cena resetu bez zmian) ->
+## counter_restocked z polem items.
+func new_stop() -> void:
+	if not bool(DB.balance.get_value("counter.new_shelf_at_stop", false)):
+		return
+	_draw_shelf()
+	EventBus.emit(&"counter_restocked", {"offer": offer.duplicate(), "restocks": restocks,
+		"items": shelf.map(func(id: StringName) -> String: return String(id))})
+
+
+## Brakujace czesci spustu i ich szansa na nastepnej polce: [{id, name_key, chance}].
+func part_chances() -> Array:
+	var out: Array = []
+	for id in pool():
+		if is_part(id):
+			out.append({"id": String(id), "name_key": str(DB.counter_item(id).get("name_key", "")),
+				"chance": part_chance()})
+	return out
 
 
 ## Definicje towarow o podanych id w kolejnosci counter_items.json.
@@ -188,6 +227,9 @@ func _item_block(id: StringName) -> StringName:
 		return WHY_LIMIT
 	var family := StringName(str((it.get("effect", {}) as Dictionary).get("family", "")))
 	if type == &"family_unlock" and not Run.is_family_locked(family):
+		return WHY_LIMIT
+	if type == BattleReelSystem.BattleTrigger.EFFECT \
+			and BattleReelSystem.BattleTrigger.has_part(str((it["effect"] as Dictionary).get("part", ""))):
 		return WHY_LIMIT
 	if type == &"add_floor_slot" and (Run.floor_sys == null or Run.slots_total >= Run.floor_sys.max_slots()):
 		return WHY_FLOOR_FULL
@@ -318,6 +360,7 @@ func to_json() -> Dictionary:
 			"price": price(id), "uses": int(uses.get(id, 0)), "limit": limit_of(id), "enabled": bool(can["ok"]),
 			"why": String(can["why"]), "milestone": str(d.get("milestone", "")), "target": str(d.get("target", "")),
 			"offer": str(d.get("offer", "")), "effect": str((d.get("effect", {}) as Dictionary).get("type", "")),
+			"part": str((d.get("effect", {}) as Dictionary).get("part", "")),
 			"name_key": str(d.get("name_key", "")), "desc_key": str(d.get("desc_key", "")),
 			"desc_args": TextFmt.args(d.get("desc_args", {}), d) if d.get("desc_args", null) is Dictionary else {},
 			"say_key": str(d.get("say_key", "")), "icon_id": str(d.get("icon_id", "")),
@@ -328,6 +371,7 @@ func to_json() -> Dictionary:
 		"restock_left_s": DB.balance.ticks_to_s(maxi(0, restock_left_ticks)),
 		"restock_s": float(DB.balance.get_value("counter.restock_s", 0.0)), "restocks": restocks,
 		"resets": resets, "reset_price": reset_price(), "reset_currency": String(reset_currency()),
+		"part_chances": part_chances(),
 		"spent": spent.duplicate(), "sand_bought_s": DB.balance.ticks_to_s(sand_bought_ticks),
 	}
 

@@ -10,7 +10,7 @@ const FOLD: Array[String] = ["expired", "wave_end", "zone_gone"]
 const WAIT_FRAMES := 3  # tyle klatek stwór może się pokazywać na sali, zanim uznamy, że go nie ma
 
 var _seats: Array[Dictionary] = []  # {at, nodes (taśmy tego miejsca), used}
-var _new: Array[Dictionary] = []  # ostemplowani, których jeszcze nie widać: {victim, ring, seat, age}
+var _new: Array[Dictionary] = []  # ostemplowani, których jeszcze nie widać: {victim, feet, seat, age}
 
 
 func play_cast(ctx: RefCounted) -> void:
@@ -33,7 +33,7 @@ func on_event(ctx: RefCounted, name: StringName, p: Dictionary) -> void:
 		var seat := _seat_for((ctx.ring_feet(int(p["ring"])) as Vector2).x)
 		if not seat.is_empty():  # od razu: po ostatnim stemplu play_end przychodzi w tej samej chwili
 			seat["used"] = true
-		_new.append({"victim": int(p["victim"]), "ring": int(p["ring"]), "seat": seat, "age": 0})
+		_new.append({"victim": int(p["victim"]), "feet": ctx.ring_feet(int(p["ring"])), "seat": seat, "age": 0})
 
 
 func sync(ctx: RefCounted, _m: Dictionary) -> void:
@@ -60,7 +60,7 @@ func _hang(ctx: RefCounted, wait_s: float) -> void:
 	var info: Dictionary = DB.trap_ability(StringName(ctx.trap)).get("params", {})
 	var n := maxi(1, int((ctx.payload.get("extra", {}) as Dictionary).get("marks", info.get("max_marks", 1))))
 	var me: Dictionary = ctx.trap_at()
-	var first: Vector2 = ctx.ring_feet(0) - Vector2(0, ctx.param("seat_up"))
+	var first: Vector2 = ctx.hub.back_line() - Vector2(0, ctx.param("seat_up"))
 	for i in n:
 		var s := {"at": first + Vector2(i * ctx.param("seat_step"), 0), "nodes": [], "used": false}
 		_seats.append(s)
@@ -123,7 +123,7 @@ func _stamp(ctx: RefCounted, row: Dictionary, g: Dictionary) -> void:
 	var land: float = ctx.param("land_s")  # stwór dopiero spada: stempel trafia, gdy dotknie podłogi
 	var opts := {"delay": maxf(0.0, land - _time_to(ctx, "stamp")), "hold": not g.is_empty()}
 	if g.is_empty():
-		ctx.tape("stamp", ctx.ring_feet(int(row["ring"])) - Vector2(0, ctx.param("chest_up")), opts)
+		ctx.tape("stamp", row["feet"] - Vector2(0, ctx.param("chest_up")), opts)
 	else:
 		if bool(g["boss"]):
 			opts["scale"] = int(ctx.param("boss_scale", 1.0))

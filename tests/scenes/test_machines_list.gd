@@ -1,5 +1,6 @@
-# Spis MASZYN (27.12.2026): kategorie = kamienie wyboru postaci na dole, najwyżej cztery druki, kłódka, budowa
-# stemplem (dopiero po odcisku), odmowa, karteczka „stoi: n” do karty stojącej sztuki, dymek nad drukiem.
+# Spis MASZYN (27.12.2026): kategorie = kamienie wyboru postaci na dole, najwyżej cztery druki, kłódka, wybór
+# stemplem (po odcisku prośba o gniazdo, bez budowy), odmowa, karteczka „stoi: n” do karty stojącej sztuki, dymek
+# nad drukiem.
 extends GutTest
 
 
@@ -82,11 +83,12 @@ func test_locked_has_no_price_and_no_entry() -> void:
 	assert_false(s.is_stamping(), "bez schematu nie ma stempla")
 
 
-func test_stamp_then_build() -> void:
+func test_stamp_then_asks_for_a_nest() -> void:
 	_rich()
 	var ms := await _open()
 	var closed := [false]
 	ms.close_requested.connect(func() -> void: closed[0] = true)
+	watch_signals(ms)
 	var s := ms.slot(&"exorcism_bell")
 	assert_eq(s.state, &"ready")
 	var paid := (ms._acts[&"exorcism_bell"]["cost"] as Dictionary).values().filter(
@@ -96,23 +98,26 @@ func test_stamp_then_build() -> void:
 	var n := Run.machines.instances.size()
 	s.build_pressed.emit(&"exorcism_bell")
 	assert_true(s.is_stamping(), "klik – stempel spada")
-	assert_eq(Run.machines.instances.size(), n, "budowa dopiero po odcisku")
+	assert_eq(Run.machines.instances.size(), n, "stempel nic nie buduje")
+	var blood := Run.blood
 	ms.build(&"horn_crusher")
 	assert_false(ms.slot(&"horn_crusher").is_stamping(), "drugi druk czeka")
 	s._process(MachinePermit.FALL_S)
 	assert_true(s._stamp.visible, "odcisk w polu")
 	s._process(MachinePermit.READ_S)
-	assert_eq(Run.machines.instances.size(), n + 1, "build_machine")
-	assert_true(closed[0], "po zakupie – powrót do Piwnicy")
+	assert_signal_emitted_with_parameters(ms, "place_requested", [&"exorcism_bell"])
+	assert_eq(Run.machines.instances.size(), n, "buduje dopiero wskazane gniazdo")
+	assert_eq(Run.blood, blood, "nic nie zapłacone")
+	assert_true(closed[0], "powrót do sali")
 
 
-func test_closing_during_stamp_still_builds() -> void:
+func test_closing_during_stamp_builds_nothing() -> void:
 	_rich()
 	var ms := await _open()
 	var n := Run.machines.instances.size()
 	ms.build(&"exorcism_bell")
 	ms.get_parent().remove_child(ms)
-	assert_eq(Run.machines.instances.size(), n + 1, "podbite pozwolenie jest ważne")
+	assert_eq(Run.machines.instances.size(), n, "bez wskazanego gniazda nic nie stoi")
 	ms.free()
 
 

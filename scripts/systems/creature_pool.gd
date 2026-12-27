@@ -1,5 +1,5 @@
-# Rodzaje stworow per pietro (26.12.2026): data/floors.json creatures[i] = pietro i + 1 (kolejnosc jak name_keys),
-# bottom_creatures = ostatnie pietro zycia (Otchlan). Wpis: {weights {id stwora: waga}, elite: rodzaj sal „elite”}.
+# Rodzaje stworow per pietro (26.12.2026): data/floors.json creatures[i] = pietro i + 1 (kolejnosc jak name_keys).
+# Wpis: {weights {id stwora: waga}, elite: rodzaj sal „elite”}.
 # Losuje VictimSystem (strumien victims) z share_table; brak pul w danych = udzialy weight_share z data/victims.
 extends RefCounted
 
@@ -11,9 +11,6 @@ static func bomb_from() -> int:
 
 ## Pula pietra ({} = brak pul w danych); glebiej niz lista – ostatnia.
 static func row(depth: int) -> Dictionary:
-	var bottom: Dictionary = DB.floors.get("bottom_creatures", {})
-	if not bottom.is_empty() and depth >= int(DB.balance.get_value("phase.depths", 1)):
-		return bottom
 	var rows: Array = DB.floors.get("creatures", [])
 	return rows[clampi(depth, 1, rows.size()) - 1] if not rows.is_empty() else {}
 
@@ -41,10 +38,6 @@ static func validate() -> Array[String]:
 		out.append("floors.json creatures: %d pul, a pieter z nazwa %d" % [rows.size(), names.size()])
 	for i in rows.size():
 		out.append_array(_row_errors(rows[i], "floors.json creatures[%d]" % i, i + 1))
-	if rows.is_empty() != (DB.floors.get("bottom_creatures", {}) as Dictionary).is_empty():
-		out.append("floors.json: creatures i bottom_creatures tylko razem")
-	elif not rows.is_empty():
-		out.append_array(_row_errors(DB.floors["bottom_creatures"], "floors.json bottom_creatures", bomb_from()))
 	var seen := {}
 	for i in rows.size():
 		var key := JSON.stringify((rows[i] as Dictionary).get("weights", {}), "", true)

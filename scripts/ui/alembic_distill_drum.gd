@@ -1,5 +1,5 @@
-# AlembicDistillDrum – bęben losujący maszyny Alembiku (AlembicDistillPanel): ten sam StoneDrum co w bonusie (autor
-# 24.12.2026) – bryła, rama, zapadka i animacja wspólne, tu tylko taśma pól: kryształy albo tabliczka z wykutym X.
+# AlembicDistillDrum – bęben losujący maszyny Alembiku (AlembicDistillPanel): napęd i animacja jak w bonusie
+# (StoneDrum), wygląd własny, malowany – AlembicDrumBody (27.12.2026). Tu taśma pól: kryształy albo pole z krwawym X.
 # Bez napisów i szans; przy kilku sztukach `×N` w rogu tabliczki.
 # Taśma (`fill`): w pierwszym losowaniu same kryształy, w kolejnych wszystkie kryształy i X-y – z każdą próbą gęściej
 # (sam wygląd, wynik daje logika przed startem). Przebieg: fill(próba) → spin(kryształ albo "") → `landed`.
@@ -9,11 +9,12 @@ extends Control
 
 signal landed
 
+const BODY := preload("res://scripts/ui/alembic_drum_body.gd")
 const X := 0  # rodzaj pola: X; kryształ `crystals[i]` = i + 1
 const NEAR := 8  # najwyżej tyle pól dłużej szuka właściwego pola
 const KEEP := 2  # tyle pól wokół przedniego nie zmienia się przy nowej taśmie (widać je)
 const X_RUN_MAX := 3  # najwięcej X-ów między kryształami
-const ICON := 96.0  # kryształ na tabliczce (px ekranu): 32 kratki
+const ICON := 108.0  # komórka kryształu na polu (px ekranu; sam kamień ok. 90)
 const CENTER := Vector2(259, 401)  # środek okna bębna (współrzędne panelu)
 const COUNT := Rect2(6, 30, 86, 32)  # `×N` od środka bębna, do prawej
 
@@ -31,7 +32,7 @@ var _count: Label
 func _init() -> void:
 	name = "DistillDrum"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_drum = StoneDrum.new()
+	_drum = BODY.new()
 	_drum.position = CENTER
 	_drum.field_of = _field
 	_drum.landed.connect(_land)
@@ -41,7 +42,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	var pics: Array[Texture2D] = [null]  # X jest wykuty w tabliczce
+	var pics: Array[Texture2D] = [null]  # X jest namalowany na polu
 	for key in crystals:
 		pics.append(UiAssets.texture(icon_id(key)))
 	_drum.set_symbols(pics)
@@ -52,9 +53,9 @@ func _ready() -> void:
 	add_child(_count)
 
 
-## Kryształ w kratce bębna (32×32, 1 px = 3 px ekranu).
+## Malowany kryształ bębna (komórka ICON × ICON).
 static func icon_id(key: String) -> StringName:
-	return StringName("%s_s" % AlembicStore.icon_id(key))
+	return StringName("alembic_drum_sym_%s" % key)
 
 
 ## Rama i zapadka leżą nad skórką panelu.

@@ -11,6 +11,7 @@ var rec: RefCounted = null
 func before_each() -> void:
 	Calm.apply()
 	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
+	_parts_always()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -23,6 +24,12 @@ func after_each() -> void:
 		rec = null
 	GameAPI.end_life(&"test")
 	DB.reset_overrides()
+
+
+## Czesci spustu zawsze na polce; ich szanse: test_counter_parts.
+func _parts_always() -> void:
+	DB.balance.override("counter.part_chance_first", 1.0)
+	DB.balance.override("counter.part_chance_next", 1.0)
 
 
 func _b(path: String) -> float:
@@ -178,6 +185,7 @@ func _real_shelf(seed_value: int = 31) -> Array[StringName]:
 	GameAPI.end_life(&"test")
 	DB.reset_overrides()
 	Calm.apply()
+	DB.balance.override("counter.part_chance_first", 0.0)
 	GameAPI.start_life({"seed": seed_value})
 	return Run.counter.shelf.duplicate()
 
@@ -213,7 +221,8 @@ func test_shelf_drawn_from_bigger_pool() -> void:
 func test_reset_changes_shelf() -> void:
 	var before := _real_shelf(9)
 	Run.blood = 100000
-	var pool_size := Run.counter.pool().size()  # bez towarow zablokowanych (requires_unlock)
+	# bez towarow zablokowanych (requires_unlock) i czesci spustu
+	var pool_size := Run.counter.pool().filter(func(id: StringName) -> bool: return not CounterSystem.is_part(id)).size()
 	rec = Recorder.new(["counter_reset"])
 	assert_true(bool(_reset_action()["enabled"]), "pelne krysztaly – reset i tak wymienia towary")
 	assert_true(bool(_reset()["ok"]))

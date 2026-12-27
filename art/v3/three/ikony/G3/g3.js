@@ -1,0 +1,260 @@
+// Podmalówki symboli wielkiego bębna bonusu (G3, 27.12.2026). Układ jak w art/v3/gen_drum_symbols.py: komórki starego
+// rysunku (1 komórka = 3 px), x w prawo, y w dół – kształt i położenie części te same, przybywa szczegółu.
+// Materiały spoza rampy kitu (skóra teczki, żar oczu) podstawia g3.json przez `ramps` (rampy dopisuje buduj.py).
+import * as THREE from 'three';
+import { smooth } from '/kit.js';
+import { ICONS as COIN } from '/coin.js';
+import { sculpt, sm, ell, rbox, tube as taper } from '/prizekit.js';
+
+const TAU = Math.PI * 2;
+
+/** Scena w komórkach: środek rysunku (cx, cy), `half` – pół szerokości kadru w komórkach. */
+class Cells {
+  constructor(k, cx, cy, half) {
+    this.k = k; this.cx = cx; this.cy = cy;
+    this.g = new THREE.Group();
+    this.g.scale.setScalar(1.08 / half);
+    k.root.add(this.g);
+  }
+  at(x, y, z = 0) { return [x - this.cx, this.cy - y, z]; }
+  o(x, y, z, o) { return { to: this.g, ...o, pos: this.at(x, y, z) }; }
+  poly(pts, z, o = {}) {
+    const f = (l) => l.map(([x, y]) => [x - this.cx, this.cy - y]);
+    return this.k.plate(f(pts), { bevel: 0.3, h: 0.8, ...o, to: this.g, holes: (o.holes ?? []).map(f), pos: [0, 0, z] });
+  }
+  box(x0, y0, x1, y1, z, o = {}) { return this.poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z, o); }
+  /** Kreska rysunku: cienki pasek o grubości w. */
+  line(x0, y0, x1, y1, w, z, o = {}) {
+    const l = Math.hypot(x1 - x0, y1 - y0), a = -(y1 - y0) / l * w / 2, b = (x1 - x0) / l * w / 2;
+    return this.poly([[x0 + a, y0 + b], [x1 + a, y1 + b], [x1 - a, y1 - b], [x0 - a, y0 - b]], z, { bevel: 0, h: 0.1, ...o });
+  }
+  tube(pts, r, z, o = {}) { return this.k.tube(pts.map(([x, y, q]) => this.at(x, y, z + (q ?? 0))), r, { ...o, to: this.g }); }
+  ball(x, y, z, r, o = {}) { return this.k.ball(r, this.o(x, y, z, o)); }
+  ring(x, y, z, R, r, o = {}) { return this.k.ring(R, r, this.o(x, y, z, o)); }
+  turn(x, y, z, prof, o = {}) { return this.k.turn(prof, this.o(x, y, z, o)); }
+  geo(g, x, y, z, o = {}) { return this.k.add(g, this.o(x, y, z, o)); }
+}
+const ellipse = (x, y, a, b = a, n = 60) => Array.from({ length: n }, (_, i) => [x + a * Math.cos(i / n * TAU), y + b * Math.sin(i / n * TAU)]);
+const round = (x0, y0, x1, y1, r) => [[x0 + r, y0], [x1 - r, y0], [x1 - r * 0.3, y0 + r * 0.3], [x1, y0 + r], [x1, y1 - r],
+  [x1 - r * 0.3, y1 - r * 0.3], [x1 - r, y1], [x0 + r, y1], [x0 + r * 0.3, y1 - r * 0.3], [x0, y1 - r], [x0, y0 + r], [x0 + r * 0.3, y0 + r * 0.3]];
+
+/** Czaszka firmy: środek (x, y), szerokość w komórkach; `brow` – ściągnięte brwi Szefa. */
+function skull(c, x, y, z, w, brow = false) {
+  const s = w / 40, bone = { ramp: 'bone', part: 20, scale: s };
+  const f = (X, Y, Z) => {
+    X = Math.abs(X);
+    let d = sm(ell(X, Y, Z, [0, 6, -2], [20, 15.5, 18]), ell(X, Y, Z, [13, -4, 6], [6.5, 4.6, 8]), 4);
+    d = sm(d, rbox(X, Y, Z, [0, -10, 5], [10.5, 5.5, 8], 3), 4);
+    d = Math.max(d, -ell(X, Y, Z, [8.8, -1.4, 18], [5.8, 5.4, 10]));
+    return Math.max(d, -ell(X, Y, Z, [0, -8, 18], [2.3, 3.6, 7]));
+  };
+  c.geo(sculpt(f, [-23, -18, -23], [23, 24, 20], 0.7), x, y, z, bone);
+  const p = (X, Y) => [x + X * s, y - Y * s];
+  for (const q of [-1, 1]) {
+    c.geo(new THREE.SphereGeometry(1, 32, 24), ...p(q * 8.8, -1.4), z + 9.4 * s, { ramp: 'ink', part: 21, scale: [6 * s, 5.7 * s, 5.6 * s] });
+    c.ball(...p(q * 8.8, -1.4), z + 15.4 * s, 2.5 * s, { ramp: 'green', part: 21, tone: 1.6 });
+  }
+  c.poly([p(0, -4), p(2.9, -9.6), p(1.2, -10.4), p(0, -9), p(-1.2, -10.4), p(-2.9, -9.6)], z + 13 * s, { ramp: 'ink', part: 21, h: s, bevel: 0 });
+  c.poly([p(-9.6, -13), p(9.6, -13), p(8.6, -18.6), p(-8.6, -18.6)], z + 12 * s, { ramp: 'ink', part: 21, h: 1.4 * s, bevel: 0 });
+  for (let i = 0; i < 5; i++) {  // zęby: górne i dolne, przerwy tuszem
+    const X = (i - 2) * 3.9;
+    c.poly([p(X - 1.4, -12), p(X + 1.4, -12), p(X + 1.2, -17.4), p(X - 1.2, -17.4)], z + 13 * s, { ramp: 'bone', part: 20, h: 1.6 * s, bevel: 0.4 * s });
+  }
+  c.poly([p(-10.4, -15), p(-8.6, -17.6), p(8.6, -17.6), p(10.4, -15), p(9, -21.2), p(6, -23), p(-6, -23), p(-9, -21.2)], z + 11 * s,
+    { ramp: 'bone', part: 22, h: 4 * s, bevel: 1 * s, tone: 0.86 });
+  if (brow) for (const q of [-1, 1])
+    c.poly([p(q * 17.5, 6.6), p(q * 17, 3), p(q * 2.8, -2.4), p(q * 4.2, 1.4)], z + 17 * s, { ramp: 'ink', part: 21, h: 2 * s, bevel: 0 });
+}
+
+const HEART = (x, y, z) => {
+  let d = sm(ell(x, y, z, [-10.5, 7, 0], [12.5, 12, 11]), ell(x, y, z, [10.5, 7, 0], [12.5, 12, 11]), 3);
+  d = sm(d, ell(x, y, z, [0, -5, 0], [18, 12, 11]), 6);
+  d = sm(d, ell(x, y, z, [0, -16, 0], [12, 9, 7.5]), 7);
+  return sm(d, ell(x, y, z, [0, -24, 0], [6, 4.5, 4]), 6);
+};
+
+export const ICONS = {
+  big_coin(k) {
+    const c = new Cells(k, 20.5, 15.5, 22);
+    let part = 2;
+    const lying = (x, y, z) => {  // moneta na płask: wierzch, rant z ząbkami
+      const g = new THREE.Group(), id = part++, o = { to: g, ramp: 'gold', part: id };
+      g.position.set(...c.at(x, y, z));
+      g.rotation.x = -1.16;
+      c.g.add(g);
+      const teeth = Array.from({ length: 208 }, (_, i) => { const a = i / 208 * TAU, r = i % 8 < 4 ? 5.15 : 4.7; return [r * Math.cos(a), r * Math.sin(a)]; });
+      k.plate(teeth, { ...o, h: 2, bevel: 0, pos: [0, 0, -2.3], tone: 0.5 });
+      k.turn([[0, 0], [3.4, 0]], { ...o, tone: 1.05 });
+      k.turn([[3.4, 0], [3.9, 0]], { ...o, tone: 0.5 });
+      k.turn([[3.9, 0], [4.1, 0.3], [4.8, 0.3], [5.15, -0.25]], { ...o, tone: 1.4 });
+    };
+    [12, 29.2].forEach((x) => lying(x, 19.2, -3));
+    [10, 20.6, 31.2].forEach((x) => lying(x, 23.2, 2));
+    [5.6, 15.6, 25.6, 35.6].forEach((x) => lying(x, 27.2, 7));
+    const g = new THREE.Group(), had = new Set(k.root.children);
+    COIN.coin(k, THREE);
+    for (const m of [...k.root.children]) if (!had.has(m)) { if (m.userData.part !== 1) m.userData.part = 30; g.add(m); }
+    g.scale.setScalar(9.9);
+    g.position.set(...c.at(20.5, 9.9, 9));
+    c.g.add(g);
+  },
+
+  big_blood(k) {
+    const c = new Cells(k, 24.5, 15, 22);
+    const st = (o) => ({ ramp: 'steel', bevel: 0.7, h: 3, ...o });
+    c.box(2.6, 25.4, 37.4, 29.4, -5, st({ part: 1, tone: 0.8, h: 4 }));  // szyna z rowkiem
+    c.box(4, 27.3, 36, 27.8, -0.2, { ramp: 'ink', part: 1, bevel: 0 });
+    c.geo(new THREE.CylinderGeometry(1.7, 1.7, 9, 40).rotateZ(Math.PI / 2), 39, 15, 0, { ramp: 'steel', part: 2 });
+    for (let x = 36.8; x < 41.6; x += 1.2) c.geo(new THREE.CylinderGeometry(2.1, 2.1, 0.55, 40).rotateZ(Math.PI / 2 + 0.12), x, 15, 0, { ramp: 'steel', part: 2 });
+    c.geo(new THREE.CapsuleGeometry(1.15, 14.5, 12, 32), 43.4, 15, 2, { ramp: 'steel', part: 3 });
+    for (const y of [7.6, 22.4]) c.ball(43.4, y, 2, 1.6, { ramp: 'steel', part: 4 });
+    c.geo(new THREE.SphereGeometry(1.7, 32, 24), 43.4, 15, 3, { ramp: 'steel', part: 5 });
+    const hs = 8.6 / 22.5;
+    c.geo(sculpt(HEART, [-25, -31, -15], [25, 23, 15], 0.7), 20.5, 13, 0, { ramp: 'red', part: 10, scale: [hs * 1.12, hs, hs] });
+    c.tube([[18.2, 9, 0], [17.7, 4, 0.4], [18.6, 0.4, 0.4]], 1.9, -1, { ramp: 'red', part: 11 });
+    c.tube([[22.4, 8, 0], [23.6, 4, 0], [26.6, 1.6, 0]], 1.6, -1.6, { ramp: 'red', part: 12 });
+    c.geo(new THREE.CylinderGeometry(1.3, 1.3, 0.4, 32), 18.6, 0.3, -0.4, { ramp: 'ink', part: 11, rot: [0.7, 0, 0] });
+    const vein = (pts, r, tone) => c.tube(pts, r, 3.6, { ramp: 'red', part: 10, tone });
+    vein([[20.6, 8], [19.6, 12, 0.6], [21.2, 15.5, 0.4], [20.2, 20, -0.8]], 0.42, 0.35);
+    vein([[20, 13, 0.4], [17.4, 14.6, 0.2], [16.4, 16.8, -0.6]], 0.32, 0.35);
+    vein([[21, 15, 0.4], [23.6, 16.6, 0], [24.4, 18.6, -0.9]], 0.32, 0.3);
+    vein([[21, 10.4, 0.4], [23.6, 9.4, 0.2], [25.6, 10.6, -0.3]], 0.28, 0.35);
+    c.geo(new THREE.SphereGeometry(1, 24, 16), 15.3, 8.2, 3.6, { ramp: 'bone', part: 10, scale: [1.6, 0.75, 0.6], rot: [0, 0, 0.7], tone: 1.5 });
+    for (const [x0, x1, q] of [[3.4, 10.6, 1], [29.6, 36.4, -1]]) {
+      const id = q > 0 ? 6 : 7, tip = q > 0 ? x1 : x0;
+      for (let y = 7; y < 23; y += 2) c.poly([[tip - q * 1.5, y - 0.95], [tip + q * 0.4, y - 0.95], [tip + q * 1.7, y], [tip + q * 0.4, y + 0.95], [tip - q * 1.5, y + 0.95]], 3, { ramp: 'steel', part: id, h: 1.6, bevel: 0.2, tone: 1.2 });
+      c.box(x0, 5.6, x1, 26, 0, st({ part: id, h: 4, bevel: 0.9 }));
+      c.box(x0 + 1.5, 7.6, x1 - 1.5, 12.4, 4.6, { ramp: 'steel', part: id, h: 0.2, bevel: 0.2, tone: 0.8 });
+      c.turn((x0 + x1) / 2, 16.4, 5, [[0, 0.3], [0.9, 0.3], [1.5, 0]], { ramp: 'ink', part: id });
+      c.ring((x0 + x1) / 2, 16.4, 5, 1.5, 0.28, { ramp: 'steel', part: id });
+      for (const y of [22.8]) c.ball((x0 + x1) / 2, y, 5, 0.65, { ramp: 'steel', part: id + 20 });
+    }
+    for (const [x, y0, y1] of [[14.2, 20.6, 25.6], [25.4, 21, 25.2]]) c.tube([[x, y0], [x, (y0 + y1) / 2], [x, y1]], 0.7, 0, { ramp: 'red', part: 13, tone: 0.8 });
+    c.poly(smooth([[14.4, 25.2], [20, 24.6], [25.6, 25.2], [24.4, 26.8], [21.6, 26.8], [20.8, 29], [19.8, 29], [19.4, 26.8], [15.8, 26.6]]), 0.2, { ramp: 'red', part: 14, h: 0.5, bevel: 0.25 });
+  },
+
+  big_souls(k) {
+    const c = new Cells(k, 21, 15.3, 21);
+    c.tube([[15, 7.4], [15, 4.2], [16.4, 3], [21, 2.8], [25.6, 3], [27, 4.2], [27, 7.4]], 1.15, -1, { ramp: 'steel', part: 1 });
+    for (const x of [18.4, 21, 23.6]) c.tube([[x, 1.8, 0], [x, 2.8, 1.25], [x, 4, 0]], 0.22, -1, { ramp: 'steel', part: 1, tone: 0.5 });
+    for (const x of [15, 27]) c.box(x - 1.7, 6, x + 1.7, 7.6, 0, { ramp: 'steel', part: 2 });
+    const hide = (p) => ({ ramp: 'red', part: p, h: 3, bevel: 0.9, tone: 0.8 });
+    c.poly([[2, 7], [40, 7], [41, 8], [41, 17.6], [1, 17.6], [1, 8]], 0, hide(3));
+    c.poly([[1, 17.8], [41, 17.8], [41, 28], [40, 29], [2, 29], [1, 28]], 0, hide(4));
+    c.box(1.8, 7.5, 40.2, 8.6, 3.4, { ramp: 'cloth', part: 3, h: 0.3, bevel: 0.2, tone: 0.75 });  // lamówka u góry
+    for (let x = 4; x < 38.6; x += 1.5) for (const [y, p] of [[10, 3], [26.8, 4]])
+      c.box(x, y, x + 0.85, y + 0.36, 4, { ramp: 'cloth', part: p, h: 0.1, bevel: 0 });
+    for (const [x0, y0, x1, y1, p] of [[12.6, 21.4, 14, 24.2, 4], [28.4, 12, 29.4, 14.4, 3], [35.6, 20, 37.6, 22.6, 4], [4.2, 13, 5.4, 15.2, 3]])  // zadrapania
+      c.line(x0, y0, x1, y1, 0.36, 3.92, { ramp: 'red', part: p, tone: 1.5 });
+    for (const x of [9.5, 32.5]) {
+      const id = x < 20 ? 5 : 6;
+      c.box(x - 1.6, 6.8, x + 1.6, 29.2, 3.6, { ramp: 'cloth', part: id, h: 0.8, bevel: 0.45 });
+      for (const y of [22, 24, 26]) c.turn(x, y, 5, [[0, 0], [0.4, 0]], { ramp: 'ink', part: id });
+      c.poly(round(x - 2.6, 13.8, x + 2.6, 19.2, 0.8), 5, { ramp: 'bone', part: id + 2, h: 0.8, bevel: 0.35,
+        holes: [[[x - 1.4, 15.1], [x + 1.4, 15.1], [x + 1.4, 17.9], [x - 1.4, 17.9]]] });
+      c.box(x - 1.4, 15.1, x + 1.4, 17.9, 5, { ramp: 'ink', part: id + 2, bevel: 0, h: 0.1 });
+      c.box(x - 0.4, 14.6, x + 0.4, 16.6, 5.3, { ramp: 'bone', part: id + 2, bevel: 0.2, h: 0.5 });
+    }
+    [[1, 7, 1, 1], [41, 7, -1, 1], [1, 29, 1, -1], [41, 29, -1, -1]].forEach(([x, y, q, r], i) => {  // okute narożniki z nitem
+      c.poly([[x - q * 0.2, y + r * 0.6], [x + q * 0.6, y - r * 0.2], [x + q * 4.2, y - r * 0.2], [x + q * 3.6, y + r * 1.5], [x + q * 1.6, y + r * 3.4], [x - q * 0.2, y + r * 4.2]],
+        3.7, { ramp: 'bone', part: 9 + i, h: 0.8, bevel: 0.4 });
+      c.ball(x + q * 1.5, y + r * 1.5, 5, 0.45, { ramp: 'cloth', part: 9 + i, tone: 0.6 });
+    });
+    c.poly(ellipse(21, 17.8, 7, 7.3), 4, { ramp: 'ink', part: 14, h: 0.6, bevel: 0 });
+    skull(c, 21, 16.9, 7, 12.8);
+  },
+
+  big_sand(k) {
+    const c = new Cells(k, 20.8, 15, 21);
+    const path = new THREE.CatmullRomCurve3([[18.6, 3], [24, 2], [30, 3], [34, 7], [35.8, 12], [34.4, 17], [36.8, 22], [40, 26.4]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+    const n = 17;
+    for (let i = 0; i < n; i++) {
+      const p = path.getPointAt(i / (n - 1)), t = path.getTangentAt(i / (n - 1)), a = Math.atan2(-t.y, t.x);
+      const m = c.geo(new THREE.TorusGeometry(1.15, 0.42, 20, 48), p.x, p.y, 0, { ramp: 'steel', part: 10 + (i % 4), scale: [1.35, 1, 1] });
+      m.rotation.set(0, 0, a);
+      if (i % 2) m.rotateX(1.25);
+    }
+    c.ring(15.5, 3.6, 0, 2.5, 0.75, { ramp: 'steel', part: 1 });
+    c.box(13.3, 5.6, 17.7, 8.2, 0.4, { ramp: 'steel', part: 2, h: 1.4, bevel: 0.6 });
+    for (const x of [14.3, 15.5, 16.7]) c.box(x - 0.14, 5.9, x + 0.14, 7.8, 2.2, { ramp: 'ink', part: 2, h: 0.1, bevel: 0 });
+    c.turn(15.5, 18, 0, [[8.6, 1.6], [8.9, 2.6], [9.4, 3.2], [9.9, 3.2], [10.5, 2.6], [11, 1.6], [11.4, 0]], { ramp: 'steel', part: 3, tone: 2.5 });
+    c.ring(15.5, 18, 2.9, 10.3, 0.16, { ramp: 'steel', part: 3, tone: 0.6 });
+    c.turn(15.5, 18, 0, [[0, 1.9], [8.4, 1.4], [8.7, 1.6]], { ramp: 'paper', part: 4 });
+    const q = { part: 4, h: 0.05, bevel: 0 };
+    for (let i = 0; i < 60; i++) {
+      const a = i / 60 * TAU, h = i % 5 === 0, b = i % 15 === 0, r = b ? 5.9 : h ? 6.7 : 7.5;
+      if (!h && i % 5 !== 0) continue;
+      c.line(15.5 + Math.sin(a) * r, 18 - Math.cos(a) * r, 15.5 + Math.sin(a) * 7.9, 18 - Math.cos(a) * 7.9, b ? 0.62 : 0.36, 2.1, { ...q, ramp: b ? 'red' : 'ink', tone: 0.4 });
+    }
+    const hand = (x, y, w, z, ramp) => {
+      const l = Math.hypot(x, y), u = [x / l, y / l], v = [-u[1] * w / 2, u[0] * w / 2], P = (d, s) => [15.5 + u[0] * d + v[0] * s, 18 + u[1] * d + v[1] * s];
+      c.poly([P(-1.4, 0.7), P(l * 0.62, 1.15), P(l, 0.25), P(l, -0.25), P(l * 0.62, -1.15), P(-1.4, -0.7)], z, { ramp, part: 4, h: 0.1, bevel: 0, tone: 0.9 });
+    };
+    hand(-5.4, -4.4, 0.36, 2.5, 'red');
+    hand(0, -6.4, 0.95, 2.6, 'ink');
+    hand(4.7, 3.6, 1.15, 2.6, 'ink');
+    c.turn(15.5, 18, 2.8, [[0, 0], [0.95, 0]], { ramp: 'ink', part: 4 });
+    c.turn(15.5, 18, 2.9, [[0, 0], [0.34, 0]], { ramp: 'steel', part: 4 });
+    for (const l of [[21.8, 12.6, 20.4, 14, 19.9, 15.6], [20.4, 14, 21.6, 15.2, 21.3, 16.6]])  // pęknięte szkło
+      for (let i = 0; i < 4; i += 2) c.line(l[i], l[i + 1], l[i + 2], l[i + 3], 0.36, 2.4, { ...q, ramp: 'cloth' });
+  },
+
+  schematic(k) {
+    const c = new Cells(k, 22, 15, 22);
+    const edge = [[3, 6.2], [9, 5.6], [9.6, 6], [16, 4.9], [22, 4.4], [22.7, 5], [30, 3.7], [36.5, 3.2], [37, 8], [38, 8.6], [38.4, 14], [39.2, 14.6], [40, 23.4],
+      [36, 23.2], [33, 24], [32.4, 28.6], [24, 28.8], [23.4, 28.2], [16, 28.6], [6.4, 28], [6, 21], [5, 20.4], [4.6, 13], [3.8, 12.4]];
+    c.poly(edge, 0, { ramp: 'paper', part: 1, h: 0.5, bevel: 0.3 });
+    c.poly([[33.2, 24], [36, 23.2], [40.2, 23.6], [36.4, 27.2], [32.4, 28.8]], 0.6, { ramp: 'cloth', part: 2, h: 0.6, bevel: 0.5, tone: 0.55 });  // zawinięty róg
+    c.line(35, 24.6, 33.8, 27.4, 0.36, 2, { ramp: 'cloth', part: 2, tone: 0.5 });
+    const d = (x0, y0, x1, y1, w = 0.4, ramp = 'cloth', tone = 0.8) => c.line(x0, y0, x1, y1, w, 0.85, { ramp, part: 1, tone });
+    for (const l of [[6, 9.6, 13, 8.8], [6, 11, 11.4, 10.4], [6.4, 12.6, 9.6, 12.2], [7.4, 22.4, 13.4, 22.6], [7.4, 24, 15, 24.2], [7.6, 25.6, 12.4, 25.8],
+      [28.6, 6.6, 33.6, 5.8], [28.8, 8, 35, 7.2], [34.4, 16, 37.4, 15.6], [34.6, 17.6, 37.4, 17.2], [34.8, 19.2, 36.8, 18.9]]) d(...l);
+    d(22, 5.8, 22, 28, 0.34); d(9.4, 17, 34, 17, 0.34);  // osie i wymiar
+    d(31.2, 9.4, 31.2, 12.4, 0.34); d(30.4, 9.4, 32, 9.4, 0.34);
+    const teeth = [];
+    for (let i = 0; i < 10; i++) for (const [o, r] of [[-0.27, 7.5], [-0.19, 9.3], [0.19, 9.3], [0.27, 7.5]]) teeth.push([22 + r * Math.cos((i / 10) * TAU + o + 0.3), 17 + r * Math.sin((i / 10) * TAU + o + 0.3)]);
+    c.poly(teeth, 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 5.5)], tone: 1 });
+    c.poly(ellipse(22, 17, 3), 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 1.3)] });
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.6; c.line(22 + 2.8 * Math.cos(a), 17 + 2.8 * Math.sin(a), 22 + 5.8 * Math.cos(a), 17 + 5.8 * Math.sin(a), 0.9, 0.9, { ramp: 'grey', part: 1 }); }
+    c.ring(22, 17, 0.95, 6.5, 0.16, { ramp: 'cloth', part: 1 });
+    // krew spod ostrza
+    c.poly(smooth([[19.4, 18.4], [21, 16.6], [24, 16.6], [26.6, 18.4], [26.4, 20], [25.8, 23.8], [25, 23.8], [24.7, 20.8], [23.4, 21], [22.7, 27.2], [21.2, 27.2], [21, 21], [19.8, 20.2]], 200),
+      1.05, { ramp: 'red', part: 3, h: 0.3, bevel: 0.35, lift: 0.5 });
+    // nóż wbity z prawej-góry: ostrze z granią, jelec, rękojeść z owijką, głowica
+    const B = [23, 20.4], E = [32.6, 8.6], l = Math.hypot(E[0] - B[0], E[1] - B[1]), u = [(E[0] - B[0]) / l, (E[1] - B[1]) / l], v = [u[1], -u[0]];
+    const P = (a, b) => [B[0] + u[0] * a + v[0] * b, B[1] + u[1] * a + v[1] * b];
+    const facet = (pts, tone) => c.poly(pts, 4, { ramp: 'steel', part: 4, h: 0.4, bevel: 0.05, tone });
+    facet([P(0, 0), P(5, -2.1), P(l, -2.1), P(l, 0)], 1.5);
+    facet([P(0, 0), P(l, 0), P(l, 2.1), P(5, 2.1)], 0.6);
+    c.line(...P(6.4, -0.5), ...P(l, -0.5), 0.4, 4.6, { ramp: 'steel', part: 4, tone: 0.75 });
+    c.tube([[...P(l, -4.6), 0], [...P(l + 0.4, 0), 0.4], [...P(l, 4.6), 0]], 1.15, 5, { ramp: 'steel', part: 5 });
+    for (const q of [-4.6, 4.6]) c.ball(...P(l, q), 5, 1.35, { ramp: 'steel', part: 6 });
+    const a0 = l + 1.2, a1 = l + 7.2;
+    c.tube([P(a0, 0), P((a0 + a1) / 2, 0), P(a1, 0)], 1.9, 5, { ramp: 'red', part: 7 });
+    for (let i = 0; i < 4; i++) { const a = a0 + 0.9 + i * 1.35; c.tube([[...P(a, -1.95), 0], [...P(a + 0.35, 0), 1.9], [...P(a + 0.7, 1.95), 0]], 0.2, 5, { ramp: 'red', part: 7, tone: 0.2 }); }
+    c.geo(new THREE.SphereGeometry(2.3, 40, 30), ...P(a1 + 1.4, 0), 5, { ramp: 'bone', part: 8 });
+  },
+
+  jackpot(k) {
+    const c = new Cells(k, 22.5, 15, 22);
+    const suit = (pts, z, p, o = {}) => c.poly(pts, z, { ramp: 'grey', part: p, h: 1, bevel: 0.6, ...o });
+    suit([[13, 20], [32, 20], [35.4, 23], [37.4, 29.6], [7.6, 29.6], [9.6, 23]], -6, 1);
+    for (const q of [-1, 1]) {
+      const x = (v) => 22.5 + q * v;
+      const horn = [[6, 11.4], [10.6, 10.9], [15, 9.6], [18.2, 6.6], [19.4, 0.6]].map(([a, y]) => new THREE.Vector3(...c.at(x(a), y, a > 14 ? (a - 14) * 0.3 : 0)).toArray());
+      c.k.add(taper(horn, (u) => (1 - u) ** 0.72 * 3.5 * (1 + 0.055 * Math.sin(u * 62)) + 0.12, 160, 32), { to: c.g, ramp: 'steel', part: 2, tone: q < 0 ? 1.05 : 0.85 });
+      for (let i = 0; i < 5; i++) {  // karby rogu
+        const cv = new THREE.CatmullRomCurve3(horn.map((p) => new THREE.Vector3(...p))), u = 0.27 + i * 0.125, p = cv.getPoint(u), t = cv.getTangent(u);
+        const m = c.k.add(new THREE.TorusGeometry((1 - u) ** 0.72 * 3.5 + 0.04, 0.3, 12, 48), { to: c.g, ramp: 'steel', part: 23 + i, tone: 0.8, pos: p.toArray() });
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
+      }
+      suit([[x(5.4), 21], [x(9.4), 21.6], [x(12.6), 25.4], [x(10.4), 26], [x(10.8), 27.4], [x(6), 29.6], [x(3), 29.6]], -3.4, q < 0 ? 3 : 4, { tone: 1.35 });  // klapy
+      c.poly([[x(0.6), 23.2], [x(6.6), 19.6], [x(9.6), 23], [x(4.8), 28.4]], -1.6, { ramp: 'bone', part: q < 0 ? 5 : 6, h: 0.8, bevel: 0.5, tone: q < 0 ? 1 : 0.72 });
+    }
+    c.box(9.6, 27.4, 12.8, 27.9, -3, { ramp: 'red', part: 1, bevel: 0.1 });  // poszetka
+    c.poly([[20.9, 24.6], [24.1, 24.6], [25.6, 29], [24.8, 29.8], [20.2, 29.8], [19.4, 29]], 0, { ramp: 'red', part: 7, h: 0.6, bevel: 0.5 });
+    c.line(21.2, 28, 25, 26.6, 0.4, 1.3, { ramp: 'red', part: 7, tone: 0.3 });
+    c.poly([[20.2, 21.8], [24.8, 21.8], [24.2, 25], [20.8, 25]], 1, { ramp: 'red', part: 8, h: 0.8, bevel: 0.6 });
+    skull(c, 22.5, 14, 8, 18.8, true);
+  },
+};

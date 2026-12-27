@@ -18,6 +18,7 @@ var hold: PhaseSpellHold
 var _shown: Dictionary = {}  # id → pokazywane sekundy, w kolejności z danych
 var _bounty: Dictionary = {}  # {id, mult} – pokazywana premia za zabicia; {} – nie działa
 var _sig := ""
+var _icons := Control.new()  # symbole nad płytkami, z filtrem liniowym (rysunek 1 px zmniejszony)
 
 
 func _init() -> void:
@@ -26,6 +27,11 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
+	_icons.name = "Icons"
+	_icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiAssets.linear(_icons)
+	_icons.draw.connect(_draw_icons)
+	add_child(_icons)
 
 
 func sync(active: Array, bounty: Dictionary, delta: float) -> void:
@@ -50,6 +56,7 @@ func sync(active: Array, bounty: Dictionary, delta: float) -> void:
 		_sig = sig
 		size.x = CHIP.x * n + GAP * maxi(0, n - 1)
 		queue_redraw()
+		_icons.queue_redraw()
 
 
 ## Zaklęcie, które dało trwającą premię za zabicia (`source` = `spell:<id>`); "" – premia nie działa.
@@ -79,9 +86,14 @@ func _draw() -> void:
 	var list := labels()
 	for id: String in list:
 		PhaseBossBar.plate(self, Rect2(Vector2(x, 0), CHIP))
-		var sid := StringName(SYM_FMT % id)
-		var tex := UiAssets.texture(sid)
-		draw_texture_rect_region(tex, Rect2(ICON_AT + Vector2(x, 0), Vector2.ONE * ICON),
-			Rect2(Vector2.ZERO, tex.get_size()).grow(-ICON_CROP))
 		PhaseBossBar.say(self, f, px, str(list[id]), Vector2(x + TEXT_X, CHIP.y * 0.5), Pal.BONE)
 		x += CHIP.x + GAP
+
+
+func _draw_icons() -> void:
+	var at := ICON_AT
+	for id: String in labels():
+		var tex := UiAssets.texture(StringName(SYM_FMT % id))
+		_icons.draw_texture_rect_region(tex, Rect2(at, Vector2.ONE * ICON),
+			Rect2(Vector2.ZERO, tex.get_size()).grow(-ICON_CROP))
+		at.x += CHIP.x + GAP

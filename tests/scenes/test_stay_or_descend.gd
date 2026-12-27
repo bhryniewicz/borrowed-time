@@ -31,6 +31,17 @@ func test_cards_stand_from_the_first_frame() -> void:
 	assert_almost_eq((s.forms()[0].position.x + s.forms()[1].position.x + ChoiceSheet.SIZE.x) * 0.5, 960.0, 1.0)
 
 
+func test_firm_seal_only_on_the_way_down() -> void:
+	assert_null(_open(_data(true)).find_child("FirmSeal", true, false))
+	for firm: String in ["nimbus", "sulphur"]:
+		var data := _data(true)
+		data["next"]["firm"] = firm
+		var s := _open(data)
+		assert_null(s.forms()[0].find_child("FirmSeal", true, false))
+		var seal := s.forms()[1].find_child("FirmSeal", true, false) as Control
+		assert_eq([seal.tooltip_text, seal.mouse_filter], ["", Control.MOUSE_FILTER_IGNORE], "bez dymka, klik w karte")
+
+
 func test_title_is_plain_document_type() -> void:
 	var s := _open(_data(true))
 	assert_true(s._title.visible)
@@ -76,3 +87,16 @@ func test_cleared_floor_leaves_only_the_way_down() -> void:
 	s.pick(0)
 	await wait_for_signal(s.decided, 2.0)
 	assert_signal_emitted_with_parameters(s, "decided", [StayScreen.DESCEND])
+
+
+## Boss konczacy przebieg padl, a glebia jest otwarta: zamknac zlecenie albo zejsc do bossa na dnie.
+func test_base_boss_offers_close_or_deeper() -> void:
+	var d := _data(false)
+	d["can_close"] = true
+	d["next"]["name"] = "Archiwum Umarłych"
+	d["next"]["goal"] = {"floor_no": 8, "boss": "Kontroler"}
+	var s := _open(d)
+	assert_eq(s.forms().size(), 2)
+	s.pick(0)
+	await wait_for_signal(s.decided, 2.0)
+	assert_signal_emitted_with_parameters(s, "decided", [StayScreen.CLOSE])

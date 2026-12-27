@@ -11,6 +11,8 @@ const VISIT := [{"id": "controller", "weight": 1, "visit": true}]
 
 
 func before_each() -> void:
+	DB.balance.override("reels.fuel", "time")  # monety: test_reel_fuel
+	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()

@@ -3,9 +3,11 @@
 # (art/v3/gen_machine_sheet.py – te same współrzędne), pismo DocFont. Od góry: pasek z numerem; małe zdjęcie (Maszyna
 # z manifestu w taśmie `work`), obok nazwa, rodzaj i poziom; opis; do sześciu parametrów
 # w dwóch kolumnach (TrapInfo – tylko te, które ma);
-# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), na samym dole ROZBIÓRKA (`dismantle`).
+# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), pod nimi MIEJSCE (`move`: przeniesienie
+# do innego gniazda), na samym dole ROZBIÓRKA (`dismantle`).
 # Liczby tylko z definicji Maszyny, `DB.balance` (TextFmt) i wpisu snapshotu – nic nie liczy. `update()` podmienia same
-# parametry, gniazda i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika zamiast jechać, bez taśmy.
+# parametry, gniazda, miejsce i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika
+# zamiast jechać, bez taśmy.
 class_name MachineSheet
 extends Control
 
@@ -36,6 +38,8 @@ const VAL_PX := 24
 const VAL_MIN_PX := 16
 const SOCKETS_Y := 560.0
 const DISMANTLE_Y := 922.0
+const MOVE_ROW := preload("res://scripts/ui/nests/move_row.gd")
+const MOVE_Y := 870.0
 const ICON_CELL := Vector2(24, 28)
 const ART_LIT := 1.4  # ciemne żelazo na ciemnym zdjęciu – odbitka jaśniejsza niż bryła w Piwnicy
 const ART_K := 4.0 / 3.0  # siatka Maszyny ×3 → ×4
@@ -51,6 +55,7 @@ const SIDE_DX := 600.0  # poza prawą krawędź pola gry
 var def: MachineDef
 var sockets: MachinePanelSockets
 var dismantle: MachineSheetDismantle
+var move: MOVE_ROW
 var _inst: Dictionary = {}  # wpis `machines` snapshotu
 var _body: Control
 var _sheet: Control
@@ -59,8 +64,9 @@ var _table_sig := ""
 var _tw: Tween
 
 
-## `no` – numer karty, `inst` – stojąca sztuka (wpis snapshotu), `act` – jej akcja `dismantle`.
-func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}) -> void:
+## `no` – numer karty, `inst` – stojąca sztuka (wpis snapshotu), `act`, `move_act` – jej akcje
+## `dismantle` i `move_machine`.
+func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}, move_act: Dictionary = {}) -> void:
 	def = p_def
 	name = "MachineSheet"
 	size = SIZE
@@ -82,11 +88,14 @@ func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}) -
 	dismantle = MachineSheetDismantle.new()
 	dismantle.position = Vector2(X, DISMANTLE_Y)
 	_sheet.add_child(dismantle)
-	update(inst, act)
+	move = MOVE_ROW.new()
+	move.position = Vector2(X, MOVE_Y)
+	_sheet.add_child(move)
+	update(inst, act, move_act)
 
 
 ## Nowy wpis tej samej sztuki: parametry, gniazda i rozbiórka, gdy coś się zmieniło.
-func update(inst: Dictionary, act: Dictionary) -> void:
+func update(inst: Dictionary, act: Dictionary, move_act: Dictionary = {}) -> void:
 	_inst = inst
 	var sig := str(_cells())
 	if sig != _table_sig:
@@ -94,6 +103,7 @@ func update(inst: Dictionary, act: Dictionary) -> void:
 		_fill_table()
 	sockets.setup(int(inst.get("crystal_slots", def.crystal_slots)), inst.get("crystals", []), def.family)
 	dismantle.setup(act, (inst.get("crystals", []) as Array).size())
+	move.setup(move_act, 0)
 
 
 ## Karta zeszła pod następną: zostaje sam obraz.
@@ -101,6 +111,7 @@ func retire() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sockets.retire()
 	dismantle.retire()
+	move.retire()
 
 
 # --- treść ---------------------------------------------------------------------------------------------------------

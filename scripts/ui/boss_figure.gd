@@ -1,20 +1,29 @@
-# BossFigure – boss stojący na posadzce przez całą walkę (uwagi autora 24.12.2026: „chcę zobaczyć walkę”). Logika
-# trzyma bossa jako ofiarę: stoi przy pierścieniu, wchodzi do Maszyny, wraca. Na ekranie zamiast tego jedna duża figura
-# za plecami hordy, która nie znika na czas cyklu; cios (`boss_hit`) = błysk, drgnięcie i „−N”, śmierć
-# (`boss_killed`) = rozpad w kilku krokach.
+# BossFigure – boss widoczny przez całą walkę (uwagi autora 24.12.2026: „chcę zobaczyć walkę”). Od 27.12.2026 idzie
+# drogą jak stwory (pozycję ustawia WallView z `x, y`), w jednej warstwie z Maszynami, wchodzi od razu, bez czekania na
+# zapowiedź. Taśmy `<art>_walk|hit|die` z manifestu (figure_tape.gd), bez nich ciężkie kołysanie krokiem. Bez drogi
+# (dawne pierścienie) stoi w FEET i wchodzi po zapowiedzi. Cios (`boss_hit`) = błysk, drgnięcie i „−N”, śmierć
+# (`boss_killed`) = taśma `die` albo rozpad w kilku krokach.
 # Wygląd z manifestu: `boss_<id>` (gdy logika poda własne id bossa), zapasowo `boss_mini` / `boss_main` – ZASTĘPCZE
-# wycięte stwory (art/v3/gen_boss_figures.py). Figura wchodzi po zapowiedzi (BossIntro), najpóźniej z pierwszym
-# ciosem. „Ogranicz ruch”: bez drgania, błysku i rozpadu.
+# wycięte stwory (art/v3/gen_boss_figures.py). „Ogranicz ruch”: bez drgania, błysku i rozpadu.
 class_name BossFigure
 extends Control
 
 const GROUP := &"boss_figure"
 const ART_FMT := "boss_%s"
-const FEET := Vector2(700, 560)  # układ świata Piwnicy
+const FEET := Vector2(700, 560)  # układ świata Piwnicy; tylko bez drogi
+const TAPE := preload("res://scripts/ui/figure_tape.gd")
+const ZOOM := 2.5  # px ekranu na px sprite'a
+const STRIDE := 52.0  # px na krok
+const SWAY_DEG := 1.8
+const BOB := 6.0
+const REST_S := 0.15
+const HIT_GAP_S := 0.5  # taśma `hit` nie częściej
+const LUNGE_ROAD_S := 2.2  # w marszu: zamach, potem kilka kroków
 const FLASH := preload("res://shaders/sprite_flash.gdshader")
 const FLASH_S := 0.1
 const SHAKE: Array[float] = [6.0, -5.0, 4.0, -2.0, 1.0]
 const SHAKE_STEP_S := 0.035
+const EDGE_X := 1100.0
 const POP_S := 0.8
 const POP_RISE := 36.0
 const RISE_A: Array[float] = [0.25, 0.5, 0.75, 1.0]  # wejście: krycie kolejnych kroków
@@ -31,6 +40,13 @@ var last_id := -1  # ofiara-boss tej walki, także gdy jest w Maszynie
 var smoke := 0.0  # siła zielonego odcienia (dym na sali, WallView)
 var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 
+var on_road := false
+var face := 1.0
+
+var _tape := TAPE.new()
+var _way := 0.0
+var _rest_t := 0.0
+var _px_now := 0.0
 var _art := &""
 var _px := Vector2.ZERO
 var _body := Control.new()
@@ -84,11 +100,13 @@ func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	clear()
 	_art = art_of(boss)
 	var tex := UiAssets.texture(_art)
-	_px = tex.get_size() * UiAssets.scale_of(_art)
+	_px = tex.get_size() * ZOOM
 	_sprite.texture = tex
 	_sprite.texture_filter = UiAssets.texture_filter(_art)
 	_sprite.size = _px
 	_sprite.position = Vector2(-roundf(_px.x * 0.5), -_px.y)
+	_tape.setup(_sprite, _art)
+	_tape.play(&"idle")
 	_wait = wait_s
 	_in_t = 0.0
 	queue_redraw()
@@ -101,6 +119,9 @@ func clear() -> void:
 	_hit_t = INF
 	attack_to = 0.0
 	last_id = -1
+	on_road = false
+	_way = 0.0
+	position = FEET
 	release_ring()
 	visible = false
 
@@ -118,6 +139,21 @@ func on_ring(v: Dictionary) -> void:
 		enter({"kind": v["boss"]})
 
 
+## Co klatkę z WallView: stopy na drodze, `px` od poprzedniej klatki, strona marszu.
+func walk_to(at: Vector2, px: float, side: float) -> void:
+	if not active() or _die_t >= 0.0:
+		return
+	if not on_road:
+		on_road = true
+		_wait = 0.0
+	position = at
+	_way += px
+	face = side
+	if px > 0.0:
+		_rest_t = 0.0
+		_px_now = px
+
+
 func release_ring() -> void:
 	victim_id = -1
 
@@ -126,6 +162,8 @@ func strike(damage: int) -> void:
 	if not active() or _die_t >= 0.0:
 		return
 	_wait = 0.0  # pierwszy cios nie trafia w pustkę
+	if _hit_t > HIT_GAP_S and _tape.has(&"hit") and not Settings.reduce_motion:
+		_tape.play(&"hit", 0, true)
 	_hit_t = 0.0
 	_pop(damage)
 
@@ -139,6 +177,7 @@ func die() -> void:
 		clear()
 		return
 	_die_t = 0.0
+	_tape.play(&"die", 0, true)
 
 
 func _when_seen(f: Callable) -> void:
@@ -160,19 +199,41 @@ func _process(delta: float) -> void:
 	else:
 		_in_t += delta
 	_hit_t += delta
+	_rest_t += delta
+	_step_tape(delta)
 	if _die_t >= 0.0:
 		_die_t += delta
-		if _die_t >= DIE_S:
+		if _die_t >= (_tape.length_s(&"die") if _tape.state == &"die" else DIE_S):
 			clear()
 			return
 	_apply()
+
+
+## Śmierć i trafienie dogrywają do końca, potem zamach, chód albo stanie.
+func _step_tape(delta: float) -> void:
+	if _tape.state == &"die" or _tape.state == &"hit" and not _tape.done:
+		_tape.step(delta, false)
+	elif attack_to != 0.0 and _lunge_u() < 1.0 and _tape.has(&"attack"):
+		_tape.play(&"attack")
+		_tape.step(delta * _tape.length_s(&"attack") / LUNGE_S, false)
+	elif _rest_t <= REST_S and _tape.has(&"walk"):
+		_tape.walk(_px_now)
+	else:
+		_tape.play(&"idle")
+		_tape.step(delta)
+	_px_now = 0.0
+
+
+## Miejsce w zamachu 0–1; 1 = między zamachami.
+func _lunge_u() -> float:
+	return minf(fposmod(_in_t, LUNGE_ROAD_S if on_road else LUNGE_S) / LUNGE_S, 1.0)
 
 
 func _apply() -> void:
 	visible = _wait <= 0.0
 	var calm := Settings.reduce_motion
 	var a := 1.0 if calm else RISE_A[mini(int(_in_t / RISE_STEP_S), RISE_A.size() - 1)]
-	if _die_t >= 0.0:
+	if _die_t >= 0.0 and _tape.state != &"die":
 		a = 1.0 - floorf(_die_t / DIE_S * RISE_A.size()) / RISE_A.size()
 	modulate.a = a
 	var hit := not calm and _hit_t < FLASH_S
@@ -180,14 +241,23 @@ func _apply() -> void:
 	_mat.set_shader_parameter(&"amount", 1.0 if hit else smoke)
 	var i := int(_hit_t / SHAKE_STEP_S) if _hit_t < 1.0 else SHAKE.size()
 	_body.position.x = SHAKE[i] if not calm and i < SHAKE.size() else 0.0
+	var step := sin(_way / STRIDE * PI) if on_road and not calm and not _tape.has(&"walk") else 0.0
+	if on_road:
+		_body.position.y = -absf(step) * BOB
+	var to := face
 	var tilt := 0.0
 	if attack_to != 0.0 and not calm and _die_t < 0.0:
-		var u := fposmod(_in_t / LUNGE_S, 1.0)
+		var u := _lunge_u()
 		var k := 0
 		while u >= LUNGE[k].x and k < LUNGE.size() - 1:
 			k += 1
 		tilt = LUNGE[k].y * attack_to
-	_body.rotation_degrees = tilt
+		if u < 1.0:
+			to = attack_to  # na czas ciosu zwraca się do Maszyny
+		if _tape.state == &"attack":
+			tilt = 0.0
+	_body.rotation_degrees = tilt + step * SWAY_DEG
+	_body.scale.x = to if on_road else 1.0
 
 
 ## „−N” obok głowy, w górę całymi pikselami.
@@ -199,6 +269,8 @@ func _pop(damage: int) -> void:
 	l.add_theme_constant_override(&"outline_size", 10)
 	l.position = Vector2(roundf(_px.x * 0.16) + 40.0, -_px.y * 0.72)
 	add_child(l)
+	if position.x > EDGE_X:  # przy prawym wejściu liczba stoi po lewej, bo zasłoniłby ją panel
+		l.position.x = -l.position.x - l.get_minimum_size().x
 	var from := l.position.y
 	var tw := l.create_tween()
 	if Settings.reduce_motion:

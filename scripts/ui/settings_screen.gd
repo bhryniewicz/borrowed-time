@@ -7,8 +7,8 @@
 #   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK (SettingsSlider),
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
-#   CONTROLS – LANGUAGE, POWTÓRZ SZKOLENIE (27.12.2026; akcja `tutorial_replay` – następna nowa gra znowu pyta
-#              o samouczek; wiersza nie ma, gdy samouczek jest wyłączony) i klawisze (tylko odczyt),
+#   CONTROLS – LANGUAGE, POWTÓRZ SZKOLENIE (27.12.2026; akcja `tutorial_replay` – następna nowa gra od razu
+#              zaczyna szkolenie; wiersza nie ma, gdy samouczek jest wyłączony) i klawisze (tylko odczyt),
 #   CREDITS  – lista twórców (CreditsScreen.entries).
 # Na dole numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu).
 # Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (ruch reaguje na żywo).

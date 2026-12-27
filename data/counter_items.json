@@ -439,6 +439,66 @@
         ]
       },
       "note": "Decyzja autora 25.12.2026: rodzina pułapek Pieczęcie zamknięta, dopóki gracz nie kupi przedmiotu w Sklepie · cena ROBOCZA"
+    },
+    {
+      "id": "trigger_coil",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.trigger_coil_cost"
+      },
+      "limit": 1,
+      "effect": {
+        "type": "battle_manual_part",
+        "part": "trigger_coil"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_TRIGGER_COIL_NAME",
+      "desc_key": "COUNTER_TRIGGER_COIL_DESC",
+      "say_key": "COUNTER_TRIGGER_COIL_SAY",
+      "icon_id": "reel_sym_bolt",
+      "desc_args": {
+        "part": [
+          1,
+          "int"
+        ],
+        "parts": [
+          2,
+          "int"
+        ]
+      },
+      "note": "Autor 27.12.2026: komplet trigger_coil + release_key = reczne odpalanie automatu bojowego (battle_trigger.gd) · cena ROBOCZA"
+    },
+    {
+      "id": "release_key",
+      "section": "souls",
+      "currency": "souls",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.release_key_cost"
+      },
+      "limit": 1,
+      "effect": {
+        "type": "battle_manual_part",
+        "part": "release_key"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_RELEASE_KEY_NAME",
+      "desc_key": "COUNTER_RELEASE_KEY_DESC",
+      "say_key": "COUNTER_RELEASE_KEY_SAY",
+      "icon_id": "reel_sym_key",
+      "desc_args": {
+        "part": [
+          2,
+          "int"
+        ],
+        "parts": [
+          2,
+          "int"
+        ]
+      },
+      "note": "Autor 27.12.2026: komplet trigger_coil + release_key = reczne odpalanie automatu bojowego (battle_trigger.gd) · cena ROBOCZA"
     }
   ]
 }

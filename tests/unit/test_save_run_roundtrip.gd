@@ -199,7 +199,7 @@ func test_no_save_in_decision_pause() -> void:
 	var hg: Dictionary = (JSON.to_native(d["state"]) as Dictionary)["hourglass"]
 	assert_false((hg["_pauses"] as Dictionary).has(&"menu"), "pauza menu nie trafia do zapisu")
 	GameAPI.decide({"id": "resume"})
-	assert_false(Hourglass.is_paused())
+	assert_false(Hourglass.is_blocked())
 
 
 func test_migration_stub() -> void:
@@ -242,7 +242,7 @@ func test_main_menu_saves_and_continue_restores() -> void:
 	assert_eq(Run.tick_count, tick)
 	assert_eq(Run.sand_ticks, sand)
 	assert_eq(Run.machines.instances.size(), machines)
-	assert_false(Hourglass.is_paused(), "po CONTINUE gra idzie")
+	assert_false(Hourglass.is_blocked(), "po CONTINUE gra idzie")
 	GameAPI.advance(20)
 	assert_eq(Run.tick_count, tick + 20)
 

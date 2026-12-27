@@ -26,6 +26,7 @@
     "frenzy"
   ],
   "blood_for_battle": 0,
+  "lever_reserve": 100,
   "pull_when": "boss",
   "pull_reserve": 100,
   "survivor": [

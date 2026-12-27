@@ -1,5 +1,6 @@
 # Posadzka Piwnicy (makieta ScreenCellar `drawFloor`, `.cl-obj`): tło `cellar_floor_v4` (ściana rysuje się nad nim –
-# WallView jest dalej w drzewie) i `Machines` (MachineView na siatce 15 miejsc).
+# WallView jest dalej w drzewie) i `Machines` (MachineView w gniazdach). 27.12.2026: w tej samej warstwie idą stwory
+# i boss (WallView) – kolejność rysowania wg stóp (`sort_by_feet`), więc bliższy zasłania dalszego.
 # Pozycje miejsc: snapshot `floor.cells[i].x/y` (lewy górny róg komórki, balance `floor.*`), Maszyna stoi środkiem
 # dolnej krawędzi w środku dolnej krawędzi swoich komórek. D270: zabójstwo bez plam i rozbryzgu. Dane wyłącznie
 # ze snapshotu i zdarzeń.
@@ -61,8 +62,11 @@ func _layer(n: StringName) -> Control:
 
 
 func _reset() -> void:
-	for layer in [_decals, _plinth_layer, _machines, _helpers]:
+	for layer in [_decals, _plinth_layer, _helpers]:
 		UiBits.clear(layer)
+	for id: int in _views:  # stwory i boss w tej warstwie należą do WallView
+		_machines.remove_child(_views[id])
+		(_views[id] as Node).queue_free()
 	_helper_views.clear()
 	_views.clear()
 	_plinths.clear()
@@ -181,6 +185,27 @@ func _plinth(idx: Array, cells: Array) -> Control:
 	spr.position = UiBits.snap(Vector2((lo.x + hi.x - spr.size.x) * 0.5, hi.y - spr.size.y), SCALE)
 	_plinth_layer.add_child(spr)
 	return spr
+
+
+## Warstwa Maszyn, stworów i bossa.
+func figure_layer() -> Control:
+	return _machines
+
+
+## Bliżej (niższe stopy) = później rysowany. Dzieci przestawiane tylko, gdy kolejność się zmieniła.
+func sort_by_feet() -> void:
+	var kids := _machines.get_children()
+	var keys: Array[Vector2] = []  # x = stopy, y = dotychczasowe miejsce (remis nie przeskakuje)
+	var sorted := true
+	for i in kids.size():
+		var c := kids[i] as Control
+		keys.append(Vector2(c.position.y + (MachineView.SIZE.y if c is MachineView else 0.0), i))
+		sorted = sorted and (i == 0 or keys[i].x >= keys[i - 1].x)
+	if sorted:
+		return
+	keys.sort()
+	for i in keys.size():
+		_machines.move_child(kids[int(keys[i].y)], i)
 
 
 func view(machine_id: int) -> MachineView:

@@ -54,6 +54,7 @@ func _ready() -> void:
 		elif a == "--rm":
 			_rm = true
 	Save.enabled = false
+	DB.balance.override("reels.start_coins", 100000)  # monet nie może zabraknąć na przewijane kręcenia
 	Settings.persist = false
 	if _near != "":
 		_find_near()

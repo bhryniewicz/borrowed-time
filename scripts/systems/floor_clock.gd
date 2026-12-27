@@ -12,7 +12,8 @@ const BY_UI := "ui"
 const BY_TIMEOUT := "timeout"
 const BY_WAVE := "wave"
 ## Pauzy, przy ktorych sala jest odslonieta.
-const WITH: Array[StringName] = [Hourglass.PAUSE_CLOCK_START, Hourglass.PAUSE_TUTORIAL]
+const WITH: Array[StringName] = [Hourglass.PAUSE_CLOCK_START, Hourglass.PAUSE_TUTORIAL,
+	Hourglass.PAUSE_WAVE_READY]
 
 ## Pauza trwa; ready = floor_clock_ready juz poszlo, left_ticks = reszta bezpiecznika.
 var held: bool = false

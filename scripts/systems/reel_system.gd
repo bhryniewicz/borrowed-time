@@ -1,6 +1,7 @@
 # Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026; tlo: docs/automat/AUTOMAT.md §3).
-# Akcja pull_lever -> spin(): koszt reels.cost_sand s piasku, cols × rows pol losowanych niezaleznie wagami
-# (strumien Rng &"reels"), linia trafiona = wszystkie pola linii z tym samym symbolem placacym (res + amount z danych).
+# Akcja pull_lever -> spin(): koszt wg reels.fuel (monety albo czas – ReelFuel),
+# cols × rows pol losowanych niezaleznie wagami (strumien Rng &"reels"), linia trafiona = wszystkie pola linii
+# z tym samym symbolem placacym (res + amount z danych).
 # Linie (reels.lines, listy indeksow pol): 3 wiersze, 2 przekatne, 3 kolumny (kolumna = jeden beben; zyczenie autora
 # 19.12.2026) – wszystkie liczone tak samo (wyplata, tier_huge_lines, moc klasy, okrzyki, Ocalony, respin).
 # Pieczec (seal) = wild (decyzja autora 22.12.2026): zastepuje kazdy symbol oprocz bonusowego (ReelWild).
@@ -40,6 +41,7 @@
 class_name ReelSystem
 extends RefCounted
 
+const ReelFuel := preload("res://scripts/systems/reel_fuel.gd")
 const STREAM: StringName = &"reels"
 const STREAM_BONUS: StringName = &"reels_bonus"
 ## Tryb automatu (snapshot reels.mode, decide().result.mode).
@@ -135,9 +137,14 @@ static func skip_anim() -> bool:
 	return Run.effects != null and Run.effects.has_flag(FLAG_SKIP_ANIM)
 
 
-## Koszt spinu w sekundach piasku.
+## Koszt spinu w sekundach piasku (0, gdy krecimy za monety).
 static func cost_sand_s() -> float:
-	return maxf(0.0, float(DB.balance.get_value("reels.cost_sand", 0.0)))
+	return float(ReelFuel.cost().get(RES_SAND, 0.0))
+
+
+## Czy nastepny spin jest darmowy (bonus albo uzbrojona moc free_spin).
+func _free_now() -> bool:
+	return mode == MODE_BONUS or class_power.armed == ReelClassPower.FX_FREE_SPIN
 
 
 ## Id symboli z reels.symbols (kolejnosc z danych).
@@ -268,7 +275,7 @@ static func tier_of(wins: Array) -> int:
 	return TIER_BIG if big else TIER_SMALL
 
 
-## {ok, why}: wlaczony automat i piasek ponad koszt (spin nie moze wyzerowac Klepsydry; spin bonusowy darmowy);
+## {ok, why}: wlaczony automat i stac na koszt (ReelFuel.block; spin bonusowy darmowy);
 ## w trybie normal czekajacy Ocalony (z dostepna opcja) blokuje wajche.
 func can_spin() -> Dictionary:
 	if not enabled():
@@ -281,10 +288,8 @@ func can_spin() -> Dictionary:
 		return {"ok": false, "why": WHY_SURVIVOR_PENDING}
 	if Run.years_sys.visit.active():
 		return {"ok": false, "why": ControllerVisit.WHY_VISIT}
-	var cost_s := 0.0 if class_power.armed == ReelClassPower.FX_FREE_SPIN else cost_sand_s()
-	if Run.sand_ticks <= DB.balance.s_to_ticks(cost_s):
-		return {"ok": false, "why": WHY_NO_SAND}
-	return {"ok": true, "why": &""}
+	var poor := ReelFuel.block(ReelFuel.cost(_free_now()))
+	return {"ok": poor == &"", "why": poor}
 
 
 ## Dispatch akcji automatu z GameAPI.decide (pull_lever -> spin, reels_survivor_pick -> pick_survivor,
@@ -305,16 +310,15 @@ func spin() -> Dictionary:
 	return spin_bonus() if mode == MODE_BONUS else spin_normal()
 
 
-## Zwykly spin: -piasek, nowa siatka, wygrane, reels_spun, potem wyplaty.
+## Zwykly spin: -koszt, nowa siatka, wygrane, reels_spun, potem wyplaty.
 ## reels.bonus.triggers wlacza tryb bonus.
 ## Zwraca payload reels_spun: {grid, lines, spin_n, wins, total, tier, cost, mode, bonus_triggered, bonus_spins}.
 func spin_normal() -> Dictionary:
 	var routed: Array = []
 	_route_stuck(routed)
 	var fx := class_power.take_armed()
-	var cost_s := 0.0 if fx == ReelClassPower.FX_FREE_SPIN else cost_sand_s()
-	if cost_s > 0.0:
-		Hourglass.remove_sand(DB.balance.s_to_ticks(cost_s), SOURCE_COST)
+	var price := ReelFuel.cost(fx == ReelClassPower.FX_FREE_SPIN)
+	ReelFuel.pay(price, SOURCE_COST)
 	var ids := symbol_ids()
 	var weights := symbol_weights()
 	var g: Array[String] = []
@@ -324,7 +328,7 @@ func spin_normal() -> Dictionary:
 	ControllerVisit.bring_more(g, cols())
 	var rained := rain.convert(g)
 	_set_result(g)
-	var cp := _armed_effect(fx, cost_s)
+	var cp := _armed_effect(fx, price)
 	spins += 1
 	streak = streak + 1 if not last_wins.is_empty() else 0
 	var hs := hot.on_spin(total_of(last_wins), not last_wins.is_empty(), streak)
@@ -338,7 +342,7 @@ func spin_normal() -> Dictionary:
 	_add_survivors(_survivors_in(last_wins), routed)
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
-		"total": last_total.duplicate(), "tier": last_tier, "cost": {RES_SAND: cost_s}, "mode": MODE_NORMAL,
+		"total": last_total.duplicate(), "tier": last_tier, "cost": price, "mode": MODE_NORMAL,
 		"bonus_triggered": triggered, "bonus_spins": bonus_spins_left, "survivor_pending": survivor_pending,
 		"survivor_routed": routed, "trigger_sym": _trigger_sym_of(last_wins) if triggered else "",
 		"streak": streak, "wild_cells": ReelWild.cells_of(last_wins),
@@ -355,9 +359,7 @@ func spin_normal() -> Dictionary:
 	_announce_bonus(payload)
 	_pay(last_total)
 	if not cp.is_empty():
-		var refund := float((cp.get("refunded", {}) as Dictionary).get(RES_SAND, 0.0))
-		if refund > 0.0:
-			Hourglass.add_sand(DB.balance.s_to_ticks(refund), ReelClassPower.SOURCE)
+		ReelFuel.refund(cp.get("refunded", {}), ReelClassPower.SOURCE)
 		class_power.resolved(fx, cp)
 	class_power.on_spin(last_wins, fx)
 	hot.announce(hs)
@@ -396,15 +398,15 @@ func _add_survivors(n: int, routed: Array) -> void:
 
 
 ## Uzbrojony efekt mocy klasy na tym spinie (last_total juz policzony): payload reels_spun.class_power
-## {id, effect, ...} albo {} – free_spin {saved: {sand}}, blood_x2 {mult, extra: {blood}} (dolicza do last_total),
-## refund {refunded: {sand}} (koszt wraca, gdy spin bez wygranej; 0 przy wygranej).
-func _armed_effect(fx: String, cost_s: float) -> Dictionary:
+## {id, effect, ...} albo {} – free_spin {saved: cena}, blood_x2 {mult, extra: {blood}} (dolicza do last_total),
+## refund {refunded: cena} (koszt wraca, gdy spin bez wygranej; 0 przy wygranej).
+func _armed_effect(fx: String, price: Dictionary) -> Dictionary:
 	if fx == "":
 		return {}
 	var cp := {"id": ReelClassPower.char_id(), "effect": fx}
 	match fx:
 		ReelClassPower.FX_FREE_SPIN:
-			cp["saved"] = {RES_SAND: cost_sand_s()}
+			cp["saved"] = ReelFuel.cost()
 		ReelClassPower.FX_BLOOD_X2:
 			var mult := ReelClassPower.blood_mult()
 			var extra := roundi(float(last_total[RES_BLOOD]) * (mult - 1.0))
@@ -412,14 +414,14 @@ func _armed_effect(fx: String, cost_s: float) -> Dictionary:
 			cp["mult"] = mult
 			cp["extra"] = {RES_BLOOD: extra}
 		ReelClassPower.FX_REFUND:
-			cp["refunded"] = {RES_SAND: cost_s if last_wins.is_empty() else 0.0}
+			cp["refunded"] = price.duplicate() if last_wins.is_empty() else ReelFuel.cost(true)
 	return cp
 
 
 ## Cofnij beben (moc Zegarmistrza): przelosowuje kolumne `reel` ostatniej siatki (strumien reels), przelicza linie
 ## i wyplaca roznice na plus (gorszy wynik nic nie zabiera). Nowe linie Ocalonych i wyzwolenie bonusu dzialaja jak
 ## przy spinie. Emituje reels_spun {..., respin: true, respin_reel, total: wyplacona roznica, full_total: wynik
-## siatki, cost {sand: 0}, class_power {id, effect respin, reel, paid}} i reels_class_power_resolved.
+## siatki, cost zerowy, class_power {id, effect respin, reel, paid}} i reels_class_power_resolved.
 func _respin(reel: int) -> Dictionary:
 	var old_total := last_total.duplicate()
 	var was_empty := last_wins.is_empty()
@@ -449,7 +451,7 @@ func _respin(reel: int) -> Dictionary:
 	var cp := {"id": ReelClassPower.char_id(), "effect": ReelClassPower.FX_RESPIN, "reel": col, "paid": paid}
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
-		"total": paid.duplicate(), "full_total": last_total.duplicate(), "tier": last_tier, "cost": {RES_SAND: 0.0},
+		"total": paid.duplicate(), "full_total": last_total.duplicate(), "tier": last_tier, "cost": ReelFuel.cost(true),
 		"mode": MODE_NORMAL, "bonus_triggered": triggered, "bonus_spins": bonus_spins_left,
 		"survivor_pending": survivor_pending, "survivor_routed": routed,
 		"trigger_sym": _trigger_sym_of(last_wins) if triggered else "", "streak": streak, "respin": true,
@@ -473,16 +475,16 @@ func _pay(t: Dictionary) -> void:
 		Hourglass.add_sand(DB.balance.s_to_ticks(float(t[RES_SAND])), SOURCE_WIN)
 
 
-## Akcje dla GameAPI.available_actions() (ksztalt GameAPI._action): pull_lever {}, cost {sand_s};
-## why reels_disabled | no_sand. Wolane tylko w trakcie zycia, poza nakladkami blokujacymi Piwnice.
+## Akcje dla GameAPI.available_actions() (ksztalt GameAPI._action): pull_lever {}, cost {blood}
+## albo {sand_s} (reels.fuel); why reels_disabled | no_blood | no_sand.
+## Wolane tylko w trakcie zycia, poza nakladkami blokujacymi Piwnice.
 ## Przy survivor_pending > 0 dochodza 3 akcje reels_survivor_pick {target} w kolejnosci SURVIVOR_TARGETS (koszt {};
 ## why jak w survivor_options, w trybie bonus reels_bonus_first; preview {target, pending, souls_value (Alembik)}) –
 ## jedyne zrodlo opcji dla UI wyboru (papirusy), pomocnikow i botow.
 func actions() -> Array[Dictionary]:
 	var c := can_spin()
-	var cost_s := 0.0 if mode == MODE_BONUS or class_power.armed == ReelClassPower.FX_FREE_SPIN else cost_sand_s()
 	var out: Array[Dictionary] = [{
-		"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": {"sand_s": cost_s} if cost_s > 0.0 else {},
+		"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": ReelFuel.action_cost(ReelFuel.cost(_free_now())),
 		"enabled": bool(c["ok"]), "why_disabled": c["why"], "label_key": "ACTION_PULL_LEVER",
 	}]
 	if enabled():
@@ -514,6 +516,7 @@ func to_json() -> Dictionary:
 	return {
 		"enabled": enabled(), "cols": cols(), "rows": rows(), "symbols": _tape_ids(), "lines": line_defs(),
 		"grid": grid.duplicate(), "hit_lines": hit_lines.duplicate(), "spins": spins, "cost_sand": cost_sand_s(),
+		"fuel": ReelFuel.to_json(),
 		"last_wins": last_wins.duplicate(true), "last_total": last_total.duplicate(), "last_tier": last_tier,
 		"mode": mode, "bonus_spins_left": bonus_spins_left, "bonus_symbols": bonus_symbol_ids(),
 		"bonus_spin_n": bonus_spin_n, "last_bonus": last_bonus.duplicate(true),
@@ -750,9 +753,9 @@ func bonus_drum_json() -> Dictionary:
 		"field": int(last_bonus.get("field", -1))}
 
 
-## Bledy danych bonusu (DB.validate): pola bebna i nagrody wskazuja na siebie nawzajem, znane res.
+## Bledy paliwa (ReelFuel) i danych bonusu (DB.validate): pola bebna i nagrody wskazuja na siebie nawzajem, znane res.
 static func validate_bonus() -> Array[String]:
-	var out: Array[String] = []
+	var out: Array[String] = ReelFuel.validate()
 	var drum := _arr("reels.bonus.drum").map(func(v: Variant) -> String: return str(v))
 	var ids := bonus_symbol_ids()
 	for v: String in drum:

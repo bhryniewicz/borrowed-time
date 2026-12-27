@@ -68,6 +68,7 @@ func _ready() -> void:
 			DB.balance.override(kv.get_slice("=", 0), parsed if parsed != null else kv.get_slice("=", 1))
 	TranslationServer.set_locale(lang)
 	Save.enabled = false
+	DB.balance.override("reels.start_coins", 100000)  # monet nie może zabraknąć na przewijane kręcenia
 	Settings.persist = false
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:
 		if not Settings.reduce_motion:

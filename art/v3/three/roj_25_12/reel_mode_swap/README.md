@@ -1,5 +1,8 @@
 # reel_mode_swap – przemiana automatu (walka <-> przerwa)
 
+> Od 27.12.2026 roletę zastąpiły wrota (`../../przejscie_panelu/`): `reel_mode_swap_shutter.png` usunięta z gry, z tego
+> zestawu gra używa pary. Ponowne `run.sh` odtworzy też roletę.
+
 Nakładka na prawy panel; automatu nie przerysowuje. `sh run.sh` = three.js → Playwright → `pack.py` → PNG (kratka ×2).
 Para i iskry są malowane w `pack.py`, nie w three.js. Pozycje w px panelu 519×1080 (układ `side-panel-slots.json`).
 

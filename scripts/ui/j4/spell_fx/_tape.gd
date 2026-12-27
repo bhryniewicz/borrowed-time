@@ -28,6 +28,7 @@ var fly_mid := Vector2.ZERO
 var fly_path: Curve2D  # tor z kilku łuków zamiast fly_mid (_lane.gd)
 var fly_s := 0.0  # > 0 – lot od–do, taśma w pętli
 var still := false
+var follow := Callable()  # -> Vector2 (INF = stoi): idzie za celem, który maszeruje drogą
 
 var _t := 0.0
 var _hit_done := false
@@ -73,6 +74,10 @@ func _process(delta: float) -> void:
 		if fly_path != null:
 			at = fly_path.sample_baked(u * fly_path.get_baked_length())
 		position = at.snapped(Vector2.ONE * SNAP)
+	elif follow.is_valid():
+		var to: Vector2 = follow.call()
+		if to.is_finite():
+			position = to.snapped(Vector2.ONE * SNAP)
 	queue_redraw()
 	if not _hit_done and (still or _t * fps >= hit_frame):
 		_hit_done = true

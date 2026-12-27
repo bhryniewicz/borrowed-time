@@ -519,7 +519,7 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
 - **Kod:** `scripts/systems/creature_pool.gd` (walidacja: nieznany rodzaj, waga 0, bomba za wcześnie, pula bez zwykłych stworów).
 - **Tymczasowe:** wszystkie wagi i sam dobór rodzajów do pięter.
 - **Otwarte:**
-  1. Przy `phase.depths` = 3 (`data/balance.json`) gracz widzi tylko Piwnicę, Archiwum i Otchłań; Kotłownia, Krypta i Kaplica czekają na więcej pięter.
+  1. Rozwiązane 27.12.2026: przebieg ma 5 pięter (`phase.floors`), więc Kotłownia, Krypta i Kaplica są w grze.
   2. Z wag wychodzi, że Piwnica jest trochę łatwiejsza niż dotąd, a Otchłań trochę trudniejsza – do pomiaru.
   3. Perk `open_door` (więcej Skruszonych) działa tylko tam, gdzie Skruszeni są w puli – przy 3 piętrach tylko w Archiwum.
 
@@ -535,7 +535,7 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
   4. Napisy plakietki: `UI_BOMB_LOSS` („−{n} s”) i `UI_BOMB_SPARED` („Przepuszczasz: {n} s”) w `locale/strings.csv`; w sali z kilkoma Tykaczami plakietki i odliczanie są drobne.
 
 ### 4. Płaskie plansze sal (same tła, bez gniazd)
-- **Co robi:** każde piętro ma własne malowane tło sali widziane z góry, z niskim pasem ściany u góry i detalami tylko przy brzegach. **Żadnych narysowanych gniazd** – pułapki stoją wprost na posadzce, w tych samych miejscach co dotąd. Sala bierze tło po nazwie piętra; ostatnie piętro życia to zawsze Otchłań.
+- **Co robi:** każde piętro ma własne malowane tło sali widziane z góry, z niskim pasem ściany u góry i detalami tylko przy brzegach. **Żadnych narysowanych gniazd** (ZASTĄPIONE 27.12.2026: gniazda i drogi są narysowane, zob. Runda 27.12 (5)) – pułapki stoją wprost na posadzce, w tych samych miejscach co dotąd. Sala bierze tło po nazwie piętra; ostatnie piętro życia to zawsze Otchłań.
 - **Plansze:** Piwnica (kamienne płyty, zielone światło zsypu), Archiwum (klepka, regały, akta), Kotłownia (blachy, piece, rury), Krypta (zimny błękit, sarkofagi), Kaplica (fiolet, witraże, ołtarz), Otchłań (wyspa nad przepaścią, żar).
 - **Gdzie zmienić:** pliki `assets/sprites/v3/cellar/room_{cellar,archive,boiler,crypt,chapel,abyss}.png` (1548×1080); wpisy `room_floor_*` i `room_wall_*` w `data/assets.json`; przypisanie nazwa piętra → plansza: słownik `ROOMS` w `scripts/ui/transitions/_hub.gd`; generator `art/v3/gen_room_boards.py`.
 - **Tymczasowe:** wszystkie sześć plansz (do przemalowania w ComfyUI); „płaskie” odczytane jako widok z góry jak w makietach płaskich map.
@@ -662,3 +662,179 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
   1. Szkolenie: czasu nie ubywa (0,00 s), ale animacji nie widać – ekran dzwoniącego komunikatora zakrywa pole gry zaraz po planszy. Poprawka to jeden warunek w `scripts/ui/tutorial/_hub.gd` (`_start_covered()`: czekać też na pauzę `clock_start`).
   2. Na środku pola stoi Maszyna – zegarek obok czasu przez chwilę częściowo ją zasłania; czas jest czytelny.
   3. Piętro 3 nie było oglądane (idzie tą samą drogą co piętro 2).
+
+### Umowa na boku to pakt (roboczo)
+- Umowa z NIMB albo Siarką i Synami daje to, co stoi na druku (przedmioty, perk, waluty). Nie zmienia sal, cen, napraw ani kontroli na następnym piętrze.
+- Na karcie „Schodzę” wisi pieczęć firmy z ostatniej ważnej umowy, bez dymka. Na następnym piętrze drzwi konkurencji są częściej zamknięte: 25% przy jednej umowie, 50% od dwóch.
+- Gra pamięta, z kim gracz trzyma, na potrzeby późniejszych ścieżek, przedmiotów i perków. Wyłącznik pieczęci i drzwi: `data/balance.json` → `phase.route.firms.enabled`. Szczegóły: `docs/trasa_i_odblokowania.md` (część 6).
+
+### Runda 27.12 (4): umiejętności na cały ekran, bęben Alembiku
+- **Umiejętności automatu bojowego:** każda z 8 (Piorun, Piętno, Rozruch, Deszcz monet, Nadgodziny, Wybuch, Naprawa, Czyszczenie ogólne) ma efekt na całe pole gry: krawędzie, posadzkę i powietrze. Prawy panel dostaje tylko odblask na krawędzi, żeby bębny i liczby były czytelne. Sama walka i działanie umiejętności bez zmian.
+- **Czytelność:** środek sali prawie nie ciemnieje, przy pułapkach i stworach efekt rzednie, błysk trafienia jest krótki; nowa umiejętność wygasza poprzednią. „Ogranicz ruch”: jeden łagodny błysk i ikona na dole sali.
+- **Bęben Alembiku:** nowy malowany bęben i obudowa w panelu destylacji (okucia, koła zębate, szyba, zacieki ektoplazmy). Zasady, szanse, rury, klawisze i licznik bez zmian; bęben bonusu to osobna sprawa.
+- **Gdzie zmienić:** siła i czasy efektów `data/balance.json` → `ui.skill_fx` (ROBOCZE), wygląd `scripts/ui/skill_screen_fx.gd` i `shaders/skill_screen.gdshader`; bęben `scripts/ui/alembic_drum_body.gd`, `scripts/ui/alembic_distill_drum.gd`, `shaders/alembic_drum.gdshader`, grafiki `alembic_drum_*` w `data/assets.json` (robocze).
+- **Otwarte:**
+  1. Czy efekt ma wchodzić mocniej także na prawy panel – teraz przy czerwonych umiejętnościach widać ostrą granicę między salą a panelem.
+  2. W chwili trafienia (ułamek sekundy) stwory zasłaniają pioruny, przy Wybuchu środek sali kula ognia, a przy Naprawie pułapki białe iskry – to efekty w samym celu, nie nowa warstwa na całą salę.
+  3. Biały obłok jednej z pułapek co chwilę zasłania ją i głowy stworów, niezależnie od umiejętności.
+  4. Bęben Alembiku jest gładko malowany, a rury i mur wokół zostały pikselowe – czy ten kontrast pasuje.
+
+### Runda 27.12 (3): automat bojowy odpala sam, reczny spust z dwoch czesci
+- **Nieaktualne od 27.12 (10):** kolejki, limitu 6 i zbiorczego „ODPAL” nie ma – klika się gotowe umiejętności (sekcja „Runda 27.12 (10)”). Części i ich ceny zostają.
+- **Zasada (autor 27.12):** symbole zbierają się w komorach, a pełna komora rzuca zaklęcie sama. Gracz nie ma na to wpływu.
+- **Wyjątek:** kto ma **obie** części – **Cewkę Spustową** i **Klucz Zwalniający** – odpala sam. Zebrane zaklęcia czekają w kolejce, aż kliknie przełącznik „ODPAL” na dole prawego panelu; klik rzuca wszystkie naraz, od najstarszego. Jedna część nic nie zmienia (panel pokazuje zaślepkę „1/2” i nazwę brakującej).
+- **Szczegóły (robocze):** w kolejce mieści się 6 zaklęć, ponad to najstarsze rzuca się samo. Kolejka przechodzi między falami, znika na nowym piętrze. Odpalić można tylko w walce. Utrata części przywraca odpalanie samo.
+- **Przedmioty w Sklepie (ceny robocze, każdy raz na życie):** `trigger_coil` – Cewka Spustowa / Trigger Coil, 150 Krwi; `release_key` – Klucz Zwalniający / Release Key, 60 Dusz. Opis każdego mówi, że to część 1 lub 2 z 2, i nazywa drugą.
+- **Gdzie zmienić:** `data/balance.json` → `battle_reels.manual.parts` (wymagane części; pusta lista = zawsze samo), `battle_reels.manual.queue_max`, `counter.trigger_coil_cost`, `counter.release_key_cost`; towary `data/counter_items.json`; logika `scripts/systems/battle_trigger.gd`; przełącznik `scripts/ui/battle_release.gd`.
+- **Sprawdzone 27.12 w grze kliknięciami:** bez części i z jedną – samo; po kupnie obu w Sklepie – zaklęcie czeka i leci po kliknięciu (panel `old` i `b`).
+- **Otwarte pytania:**
+  1. Półka Sklepu to 6 z 14 towarów, więc komplet trafia się rzadko. Czy po kupnie pierwszej części druga ma być na półce na pewno?
+  2. Czy pierwsza część ma dawać coś sama? Dziś bez drugiej jest bezużyteczna.
+  3. Ceny 150 Krwi i 60 Dusz oraz limit 6 – niezmierzone. Dusze są też paliwem automatu (5 za kręcenie).
+  4. Czy kolejka ma przechodzić na następne piętro?
+  5. Ikony obu części to na razie symbole pioruna i klucza z bębnów; dźwięk przełącznika jest pożyczony; skrótu klawiszowego brak.
+
+### Runda 27.12 (10): umiejetnosci klikalne
+- **Zasada (autor 27.12):** w automacie bojowym nie ma kolejki. Bez kompletu części pełna komora rzuca zaklęcie sama. Kto ma obie części, klika naładowane umiejętności; przyciskami są te same komory, na których widać ładowanie.
+- **Gotowa komora czeka na kliknięcie.** Dopóki czeka, kolejne symbole tego zaklęcia przepadają. Jeśli kręcenie, które ją zapełniło, dało więcej niż próg, nadwyżka liczy się jak przy rzucie automatycznym. Klikać można tylko w walce.
+- **Reset:** ładunki i gotowe zaklęcia znikają po bossie kończącym piętro i na nowym piętrze. Między falami tego samego piętra zostają, także po hordzie w środku piętra (ROBOCZE, do potwierdzenia).
+- **Utrata części:** gotowe zaklęcia rzucają się same – w walce od razu, poza nią przy najbliższym kręceniu.
+- **Ceny części bez zmian:** 150 monet i 60 Dusz.
+- **Wygląd (roboczo):** gotowa komora pulsuje w kolorze umiejętności i ma ramkę, przy mocniejszym rzucie widać „×2”. Pod kursorem nazwa i „Kliknij, aby odpalić”, a przy niepełnej „Naładowanie: 5/6”. Klik działa od razu, także gdy bębny jeszcze jadą. Po walce gotowa komora ma szarą ramkę i nie reaguje. „Ogranicz ruch”: sama jasna ramka, bez pulsu. Działa tak samo na panelach `old`, `a` i `b`.
+- **Usunięte:** przełącznik „ODPAL” z pulpitem i rzędem czekających zaklęć. Przy jednej części została mała blaszka „BRAK: … 1/2” pod tabliczką, a przy komorze, która odpaliła się sama, plakietka „AUTO”.
+- **Wygląd zmienić w:** `scripts/ui/battle_skill_slots.gd`, `shaders/skill_ready.gdshader`; kolory z `data/balance.json` → `ui.skill_fx`.
+- **Gdzie zmienić:** `data/balance.json` → `battle_reels.manual.parts`, progi `battle_reels.spells.<id>.charge_need`; logika `scripts/systems/battle_trigger.gd` i `scripts/systems/battle_reel_system.gd` (akcja `battle_cast`).
+
+### Runda 27.12 (5): gniazda, drogi fal, marsz stworów, pasek bossa
+
+Wdrożone roboczo. Pełny opis i kontrakt: `docs/drogi_i_gniazda.md`. **Zastępuje** wcześniejsze ustalenia „gniazda nie są narysowane” (runda 26.12 (3), punkt 4) i „kupowanie zostaje jak jest”.
+
+**Zasady dla gracza**
+- W sali jest 12 gniazd, w tych samych punktach na każdym piętrze. Pułapka stoi tylko w gnieździe, jedna na gniazdo. Gniazda widać stale, dyskretnie; mocno świecą przy stawianiu.
+- Zakup: klik w druk → pieczątka → powrót do sali → klik w wolne gniazdo. Płaci się dopiero przy kliknięciu gniazda. Esc, prawy przycisk albo klik obok = rezygnacja bez kosztu. Strzałki i Enter też działają.
+- Każda sala ma 3 wejścia. Od wejścia biegnie droga do obchodu, czyli zamkniętej pętli dookoła sali.
+- Przed falą przy każdym czynnym wejściu wisi tabliczka: rodzaje stworów i dokładne liczby. Zwykła fala używa 1–2 wejść (pierwsza w biegu jednego), mini-boss 2, boss główny 3.
+- Rodzaj stwora ma wejście domowe: 75% idzie nim, reszta losowym z czynnych.
+- Stwory idą cały czas i krążą po obchodzie, aż zginą. Nie uciekają; za okrążenie nie ma kary.
+- Pułapka z celami bije tylko w swoim zasięgu (koło przy stawianiu). Pułapki na całą salę i zaklęcia działają jak dotąd. Pułapki wspierające działają na sąsiednie gniazda; liczba sąsiadów jest pokazana przy stawianiu.
+- Stwór w marszu bije najbliższą sprawną pułapkę, obok której przechodzi.
+- Boss też idzie, wolniej, wejściem z zapowiedzi, i bije pułapki po drodze.
+- Między falami pułapkę można za darmo przenieść do wolnego gniazda (karta Maszyny → PRZENIEŚ).
+- W walce z bossem pasek trasy znika, a w jego miejscu jest pasek życia bossa: ikona, kreski, liczba, bez nazwy. Po walce trasa wraca.
+
+**Przełączniki w danych**
+- `data/balance.json` → `phase.paths`: `enabled` (`false` = dawna siatka 5×3 i stwory przy pierścieniach), `range_px` (zasięg według działania; 420–540 px po pomiarze), `speed_px_s`, `speed_mult`, `boss_speed_px_s`, `active` (ile wejść), `first_wave_paths`, `home_share`, `near_px`, `gap_px`, `splash_px`, `chain_px`.
+- `data/balance.json` → `floor.neighbor_px` (sąsiedztwo gniazd), `phase.boss.bar_ticks_hp` (podziałka paska bossa).
+- `data/rooms.json`: gniazda, obchód, wejścia, sala dla nazwy piętra.
+
+**Pytania do autora** (odpowiedzi z rundy 27.12 (9) wpisane; to, czego jeszcze nie ma w grze, zaznaczone)
+1. Co na końcu drogi? W grze: stwory krążą, aż zginą. Autor: stwór, który dojdzie do Maszyn, działa zależnie od rodzaju (niszczy, wyłącza, spowalnia, zabiera czas) – **DO ZROBIENIA**.
+2. Czy pułapki mają zasięg? Autor: tak, wzmocnienia innych pułapek też w zasięgu. W grze wzmocnienia działają na sąsiednie gniazda (`floor.neighbor_px`) – **DO ZROBIENIA**.
+3. Czy przenoszenie między falami jest darmowe? Autor: tak. Wdrożone.
+4. Czy gniazda są widoczne stale? Przyjęte: tak, dyskretnie. **Otwarte.**
+5. Układ gniazd: w grze jeden dla wszystkich sal. Autor: pula kilku układów, piętro losuje swój – **DO ZROBIENIA**.
+6. Pierwszy klik w PLAY podczas wskazywania gniazda tylko rezygnuje, drugi puszcza falę. Zostawić? **Otwarte.**
+
+### Runda 27.12 (6): ikony dokładne zamiast pikselowych, bez okrzyków przy wygranej
+- **Ikony:** symbole automatu zwykłego i bojowego, scatter bonusu, liczników, cen i druków mają dokładny rysunek w stylu kryształów i ikon perków. Kształt, sens i kolory zostały te same. Kryształy, perki i zakładki panelu bez zmian.
+- **Jeden rysunek jednej rzeczy:** duch, czaszka i zawór wyglądają tak samo na bębnach, w licznikach i na drukach. Bardzo małe kadry (do ok. 24 px) mają osobną, prostszą wersję.
+- **Okrzyki:** napisy przy wygranej („CIACH!”, „CHLUST!”…) i ich pieczęć „×N” usunięte. Zostają animacje kafelków, linia, kwota u góry i mnożnik Hazardzisty.
+- **Gdzie zmienić:** bryły i rozmiary `art/v3/three/ikony/G1`–`G4` (zawór i liczniki: `G4`), wspólne malowanie `art/v3/gen_icons_painted.py`, wpisy w `data/assets.json` (grafiki robocze). Starych generatorów (`gen_coin_icons.py`, `gen_watches.py`, `gen_valve_front.py`, `gen_symbols_pixel.py`, `gen_controller_symbols.py`) nie uruchamiać – przywrócą stare ikony.
+- **Otwarte:**
+  1. Pokaz nagrody w scatter bonusie nadal jest z grubego piksela (to animacje; autor uznał je za dobre) – dorobić do nowych ikon?
+  2. Zostały pikselowe: miniatury Maszyn (przybornik/sklep), „Imadło” w sklepie, znaczki postaci, czaszka paska bossa i znaczki faz.
+  3. „Deszcz monet” ma na ikonie krople krwi, tak jak dotąd – zmienić na monety?
+  4. Klucz i korona mają cieńsze linie niż wcześniej – pogrubić?
+  5. Moneta używa dwóch półtonów złota spoza palety.
+  6. Nieużywane grafiki okrzyków leżą jeszcze w `assets/anim/reels_shouts/` – skasować na stałe?
+
+### Runda 27.12 (8): poprawki po przegladzie
+- **Samouczek, powtórka i koniec rozmowy (autor 27.12):** „Powtórz szkolenie” z Ustawień uruchamia szkolenie od razu przy następnej nowej grze, bez pytania; pytanie zostaje tylko przy pierwszej nowej grze. Ostatni krok (raport) kończy sam okrągły czerwony przycisk ze słuchawką, bez napisu (nazwa tylko w dymku pod kursorem). Z pożegnania zniknęło „Przy okazji”.
+  - Gdzie zmienić: `scripts/systems/tutorial_system.gd`, `scripts/ui/tutorial/_hub.gd`; grafika `tut_btn_hang_up` (ROBOCZE; źródło `art/v3/three/roj_25_12/tut_rozlacz/`).
+- **Wajcha za monety, walka za Dusze (autor 27.12):** jedno kręcenie automatem przygotowawczym kosztuje 10 monet zamiast 5 s zegara. Brak monet = odmowa „BRAK MONET”. Automat bojowy bez zmian: Dusze.
+  - Na początku zlecenia gracz miał 0 monet, więc dostaje teraz **60 monet na start** (6 kręceń). Wypłata za falę (50) to następne 5.
+  - Koszt jest w dymku wajchy i w samouczku. Darmowy spin Pracownika i zwrot Pokutnika też liczą się w monetach.
+  - Gdzie zmienić: `data/balance.json` → `reels.fuel` (`coins` | `time`), `reels.cost_coins`, `reels.start_coins` (ROBOCZE); logika `scripts/systems/reel_fuel.gd`.
+- **Części ręcznego spustu w Sklepie (autor 27.12):** pierwsza trafia się rzadko: każda z dwóch ma 8% na nowej półce (któraś z nich: ok. 15%). Po kupnie jednej brakująca ma **75%**. Komplet daje przełącznik.
+  - Każdy Sklep na trasie ma teraz nową półkę za darmo; wcześniej półka zmieniała się tylko przy płatnym odnowieniu, więc „inny sklep” nie istniał.
+  - Półka ma 5 miejsc zamiast 6: zwykłych towarów jest 6, więc przy 6 miejscach płatne odnowienie nic by nie zmieniało.
+  - Szanse części widać liczbą w opisie „Odnów sklep”.
+  - Gdzie zmienić: `data/balance.json` → `counter.part_chance_first`, `counter.part_chance_next`, `counter.new_shelf_at_stop`, `counter.shelf_size` (ROBOCZE).
+- **Boty:** losowy kręci oboma automatami (wcześniej żadnym).
+- **Nieaktualne (przełącznika nie ma, sekcja „Runda 27.12 (10)”).** Przełącznik „ODPAL” gaśnie od razu (autor 27.12): świeci tylko wtedy, gdy kliknięcie coś odpali. Koniec fali lub hordy, pusta kolejka albo inna blokada gasi go w tej samej chwili, także w połowie ruchu noża. Błysk po kliknięciu skrócony z 0,5 do 0,2 s. Okienko i dymek podają powód. Plik: `scripts/ui/battle_release.gd`.
+- **Rury przy bębnie Alembiku (autor 27.12):** ektoplazma płynie miękko i zawsze do bębna, z bąbelkami i kłębami, bez powtarzającego się wzoru. Start losowania pcha falę do bębna, wygrana odsyła ją z powrotem, po wyniku płyn zwalnia, przy X gaśnie. Rury mają malowane kołnierze i miedziane opaski jak bęben; sam bęben bez zmian. „Ogranicz ruch”: nieruchomo.
+  - Gdzie zmienić: prędkości i czasy na górze `scripts/ui/alembic_distill_pipes.gd`, wygląd `shaders/alembic_pipes.gdshader`, kształtki `alembic_drum_pipes` w `data/assets.json` (ROBOCZE; źródło `art/v3/three/alembik_beben/`).
+- **Znak zapytania i pasek trasy (autor 27.12):** znak zapytania na kamieniu zablokowanej postaci jest namalowany od nowa: okucie z nitami, kropka to zamek z dziurką od klucza. Jest mniejszy i ciemniejszy od znaków odblokowanych postaci. Na pasku trasy węzeł „następny” i łącznik przed nim są przyciemnione, więc świeci tylko miejsce, w którym stoimy.
+  - Gdzie zmienić: jasność węzła `data/balance.json` → `ui.route_next_light` (0,72; 1 = jak bieżący), znak `art/v3/three/char_glyphs/` (ROBOCZE).
+
+### Runda 27.12: przebieg ma 5 pięter, po odblokowaniu do 8
+- **Zasada (autor 27.12):** każdy przebieg ma 5 pięter. Mini-boss kończy każde piętro, na 5. stoi pierwszy boss główny. Jego pokonanie wygrywa przebieg, daje pieczątkę i wpis lore oraz otwiera na stałe piętra 6–8.
+- **Wybór:** z otwartą głębią po bossie 5. piętra gracz wybiera na „Co dalej?”: „Zamykam zlecenie” (wygrana) albo „Schodzę głębiej”. Na 8. czeka ten sam boss z życiem ×1,5 (ROBOCZE).
+- **Karta „Schodzę”** pokazuje nazwę następnego piętra oraz numer piętra i nazwę najbliższego bossa głównego. Pieczęć firmy przesunięta wyżej, żeby nie zasłaniała nazwy.
+- **Śmierć na 6–8 (ROBOCZE, do potwierdzenia):** przebieg zostaje wygrany, bo boss 5. piętra już padł. Porzucenie zlecenia nie jest wygraną.
+- **Perki się kończą:** są 4, a hord w 5 piętrach około 10. Wolne miejsca w wyborze zajmują wypłaty: 100 Krwi, 50 Dusz, 4 Zawory (ROBOCZE).
+- **Stare zapisy** zaczynają bez odblokowanej głębi, także z dawnymi wygranymi (boss stał wtedy na 3. piętrze).
+- **Gdzie zmienić:** `data/balance.json` → `phase.floors`, `phase.boss.deep_hp_mult`, `phase.boss.depth_hp_mult`, `phase.reward.supplies`; plany, nazwy i pule `data/floors.json`; logika `scripts/systems/run_depth.gd`. Tabela pięter i wzory: `docs/trasa_i_odblokowania.md` (część 7).
+
+## Runda 27.12 (9): odpowiedzi autora na pytania (artefakt „pytania i stan prac")
+
+**Drogi i gniazda**
+- Stwór, który dojdzie do Maszyn, działa zależnie od rodzaju: niszczy Maszynę, wyłącza ją, spowalnia albo zabiera czas. Przypisanie w danych (roboczo: ciężkie niszczą, lekkie spowalniają, Tykacz zabiera czas, reszta wyłącza).
+- Pułapki mają zasięg; wzmocnienia innych pułapek też działają w zasięgu.
+- Przenoszenie pułapki między falami jest darmowe.
+- Układy gniazd: pula kilku układów, każde piętro losuje swój; to samo piętro nie ma zawsze tego samego układu. W obrębie piętra układ stały.
+
+**Trasa, piętra, firmy**
+- Na 1. piętrze nie ma firm. Od 2. piętra na każdym stoi dokładnie jedna firma (nigdy dwie); wybór losuje waga dobra–zła, przechylana wcześniejszymi wyborami.
+- Firmy to tylko pakt (coś za coś), bez questów; szczegóły umów później.
+- Pierwszy przebieg daną postacią: 5 pięter, boss, koniec zlecenia. Od drugiego przebiegu tą postacią po bossie 5. piętra wybór „zamykam zlecenie / schodzę głębiej" (piętra 6–8).
+- Trudny poziom: dostępny po pokonaniu wszystkich bossów daną postacią.
+- Znaki klasy: trzy osobne (bez umów, z NIMB, z Siarką); kryterium poziomu klasy to bossowie.
+- Koszt czasu z druków nie przechodzi na następne piętro (czas losowany od nowa).
+- Kontrola i sufit Podejrzenia 150% zostają.
+
+**Automaty**
+- Przygotowawczy kręci za monety (roboczo 5–8 pociągnięć na start piętra); czas nie jest kosztem kręcenia. Bojowy kręci za Dusze.
+- Tryb ręczny BEZ kolejki: z obiema częściami naładowana umiejętność czeka w swoim miejscu na panelu i gracz klika ją sam. Bez części odpala się sama. Przełącznik „Odpal" i kolejka do usunięcia.
+- Naładowanie nie przechodzi na następne piętro; po bossie automat bojowy się resetuje (wariant bez resetu – później).
+- Części: pierwsza losowo, po jej kupnie druga ma dużo większą szansę; 150 monet i 60 Dusz.
+- Efekt umiejętności nie wchodzi na prawy panel. Wygląd panelu bojowego – decyzja autora później.
+
+**Start gry i samouczek**
+- „Cambodgan" zostaje. Znak zapytania na kamieniach: mniejszy, ciemniejszy, w jakości pozostałych znaków.
+- „Powtórz szkolenie" startuje od razu. Węzeł „następny" na pasku ciemniejszy.
+- Koniec rozmowy w samouczku: sama ikona odkładanej słuchawki, bez napisu.
+
+**Starsze**
+- Moneta w Dziale Umów: dwie strony, 50%: jedna „×2", druga demon (koniec).
+- Mnożnik Udziałów za poziom trudności po przegranej – usunąć.
+- Budzik Tykacza (kreskówkowy) i czytelność stworów na tłach – do poprawy.
+- Bęben Alembiku i mur obok – zostają na razie.
+
+## Runda 27.12 (2): PLAY przed falą, panel bojowy, gra za Dusze
+
+Wdrożone roboczo; liczby i grafiki do zmiany w danych.
+
+- **PLAY przed każdą falą (autor 27.12):** przed falą, hordą, bossem i w Sklepie gra czeka bez limitu, a zegar piętra stoi. Można wtedy budować, kupować i kręcić. Rusza czerwony przycisk PLAY obok licznika; klik w salę na trasie i Enter też działają. W czasie fali przycisk się chowa. Samouczek wskazuje PLAY.
+  - Gdzie zmienić: `data/balance.json` → `phase.wait_for_play` (`false` = dawna przerwa z lecącym zegarem), `phase.wait_phases`, wygląd `ui.play_button`; logika `scripts/systems/play_wait.gd`, przycisk `scripts/ui/j4/play_button.gd`.
+- **Automat bojowy kręci za Dusze (ektoplazmę):** 5 / 10 / 20 Dusz na stawkach 1 / 2 / 3, pełny zbiornik na panelu = 8 kręceń.
+  - Gdzie zmienić: `data/balance.json` → `battle_reels.fuel` (`souls` | `currency` | `both`), `cost_souls`, `fuel_full_pulls`; logika `scripts/systems/battle_fuel.gd`.
+- **Dwa warianty panelu bojowego, bez świec i run:** `a` = zegar dookoła bębnów, cewki Tesli, dwa zbiorniki ektoplazmy; `b` = generator z kloszem nad bębnami, rury, manometry, bezpieczniki. W grze nadal domyślny jest `old` (dawny ołtarz), do wyboru autora.
+  - Gdzie zmienić: `data/balance.json` → `ui.battle_panel.variant` (`old` | `a` | `b`).
+- **Przejście między panelem przygotowań a bojowym:** stalowe wrota z kołem, ektoplazmą i łukami; wejście 1,1 s, powrót 0,75 s. „Ogranicz ruch”: przenikanie 0,3 s.
+  - Gdzie zmienić: `data/balance.json` → `ui.reel_mode_swap`; kod `scripts/ui/j4/reel_mode_swap.gd`.
+
+**Pytania do autora**
+1. Który panel bojowy zostaje: `a` czy `b`? Drugi i stary ołtarz wtedy usuwamy.
+2. Czy fala ma płacić Duszami? Dziś dają je prawie tylko zwykła wajcha i Alembik, więc do walki można wejść z pustym automatem. W samouczku gracz też może mieć 0 Dusz przy lekcji kręcenia w walce i wtedy tylko klika DALEJ.
+3. Czy Alembik ma stać, gdy gra czeka na PLAY? Teraz stoi.
+4. Zegar piętra (11–14 min) nie traci już czasu na przygotowania, więc jest hojniejszy. Skrócić go po pomiarze?
+
+## Runda 27.12 (7): 5 pięter, głębia do 8, firmy jako pakt
+
+- **5 pięter to minimum, na razie do 8 (autor 27.12).** Na 5. stoi pierwszy boss fabularny: lore i pieczątka. Pokonanie go otwiera na stałe piętra 6–8. Potem po bossie 5. piętra jest wybór „Zamykam zlecenie” albo „Schodzę głębiej”.
+- **Firmy (NIMB, Siarka i Synowie) to pakt, bez questów (autor 27.12).** Dają przedmioty, perki albo waluty i wpływ na późniejsze ścieżki. Nie zmieniają sal, cen ani zapłaty za fale. Umowa zwiększa szansę, że drzwi konkurencji będą zamknięte: 25% przy jednej, 50% od dwóch (ROBOCZE).
+- **Pieczęć na karcie „Schodzę” zostaje bez dymka (autor 27.12).** Grafika będzie inna; obecna jest tymczasowa.
+- **Problem:** najlepszy bot wygrał 0 z 20 żyć na 5 piętrach, 19 razy skończył na 4. z zepsutymi Maszynami. Na 3 piętrach przed zmianą wygrywał 4 z 8. Liczby orientacyjne.
+- **Czego jeszcze nie ma w grze:** lore i pieczątki na ekranie oraz decyzji z rundy 27.12 (9): głębia osobno dla każdej postaci, dokładnie jedna firma od 2. piętra, trudny poziom po bossach, trzy znaki klasy.
+- **Gdzie zmienić:** `data/balance.json` → `phase.floors`, `phase.boss`, `phase.route.firms`; plany i nazwy pięter `data/floors.json`. Pytania z rekomendacjami: `docs/trasa_i_odblokowania.md`, część 4.

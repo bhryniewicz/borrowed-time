@@ -11,7 +11,7 @@ const NAMES := ["floor_generated", "event_doors_offered", "event_door_chosen", "
 const DOOR: StringName = &"choose_event_door"
 const DECLINE: StringName = &"side_deal_decline"
 const SEEDS := 200
-const DEPTHS := 3
+const DEPTHS := 5
 
 var rec: RefCounted
 var _floors: Dictionary
@@ -57,13 +57,22 @@ static func _shape(plan: Array) -> String:
 	return JSON.stringify(plan.map(func(e: Dictionary) -> Array: return [e["kind"], e["stops"]]))
 
 
+## Plan bez skladu fali, ktory WavePaths dopisuje dopiero na pietrze.
+static func _bare(plan: Array) -> String:
+	return JSON.stringify(plan.map(func(e: Dictionary) -> Dictionary:
+		var out := e.duplicate()
+		for key: String in ["paths", "spawns", "boss_path"]:
+			out.erase(key)
+		return out))
+
+
 # --- generator -------------------------------------------------------------------------------------------------
 
 func test_same_seed_same_route() -> void:
 	_life(5)
 	assert_eq(Run.phase.floor_plans.size(), DEPTHS)
 	var first := JSON.stringify(Run.phase.floor_plans)
-	assert_eq(JSON.stringify(Run.phase.plan), JSON.stringify(Run.phase.floor_plans[0]))
+	assert_eq(_bare(Run.phase.plan), _bare(Run.phase.floor_plans[0]))
 	GameAPI.end_life(&"test")
 	# Inny balans walki i inne losowania w pozostalych strumieniach – trasa ta sama.
 	_life(5, {"phase.floor_time_s.min": 700, "reels.visit.delay_s": 1.0})
@@ -99,7 +108,8 @@ func _broken_rules(plan: Array, depth: int, g: Dictionary, seen: Dictionary) -> 
 	var hordes: Array = range(n).filter(func(i: int) -> bool: return plan[i]["kind"] == "horde")
 	var shops: Array = range(n).filter(func(i: int) -> bool: return plan[i]["stops"].has(Route.SHOP))
 	var events: Array = range(n).filter(func(i: int) -> bool: return plan[i]["stops"].has(Route.EVENT))
-	var span: Array = g["battles"][depth - 1]
+	var rows: Array = g["battles"]
+	var span: Array = rows[mini(depth, rows.size()) - 1]
 	if n - 2 < int(span[0]) or n - 2 > int(span[1]):
 		out.append("liczba sal %d" % (n - 2))
 	if hordes.size() != 2 or int(hordes[1]) != n - 1:
@@ -170,7 +180,7 @@ func test_event_and_shop_switches() -> void:
 func test_switch_off_keeps_static_layout() -> void:
 	_life(5, {"phase.route.random": false})
 	assert_eq(Run.phase.floor_plans, [])
-	assert_eq(Run.phase.plan, PhaseSystem.plan_of(1))
+	assert_eq(_bare(Run.phase.plan), _bare(PhaseSystem.plan_of(1)))
 	assert_eq(Run.phase.route_nodes().map(func(n: Dictionary) -> String: return n["kind"]), ["battle", "battle", "event",
 		"battle", "mini_boss", "battle", "battle", "shop", "mini_boss"])
 	assert_eq(_of("floor_generated").size(), 0)
@@ -179,7 +189,7 @@ func test_switch_off_keeps_static_layout() -> void:
 func test_route_and_events_match_plan() -> void:
 	_life(8)
 	var made := _of("floor_generated")
-	assert_eq(made.map(func(p: Dictionary) -> int: return p["depth"]), [1, 2, 3])
+	assert_eq(made.map(func(p: Dictionary) -> int: return p["depth"]), range(1, DEPTHS + 1))
 	var want: Array = []
 	for e: Dictionary in Run.phase.plan:
 		want.append_array(e["stops"])

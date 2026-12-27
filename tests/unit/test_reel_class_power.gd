@@ -10,6 +10,7 @@ var _events: Array = []
 
 
 func before_each() -> void:
+	DB.balance.override("reels.fuel", "time")  # monety: test_reel_fuel
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true

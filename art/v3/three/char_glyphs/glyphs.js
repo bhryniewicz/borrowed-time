@@ -52,39 +52,52 @@ function computer() {
   return g;
 }
 
-/** Rura o zmiennym promieniu wzdłuż krzywej. */
-function taper(id, pts, rad) {
-  const n = 160, k = 28, c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');
-  const g = new THREE.TubeGeometry(c, n, 1, k), p = g.attributes.position;
+/** Obrys litery: linia środkowa + połowa grubości w danym miejscu, zaokrąglone końce. */
+function stroke(c, half, grow = 0) {
+  const n = 120, L = [], R = [];
   for (let i = 0; i <= n; i++) {
-    const o = c.getPointAt(i / n), r = rad(i / n);
-    for (let j = 0; j <= k; j++) {
-      const q = i * (k + 1) + j;
-      p.setXYZ(q, o.x + (p.getX(q) - o.x) * r, o.y + (p.getY(q) - o.y) * r, p.getZ(q) * r);
-    }
+    const t = i / n, o = c.getPointAt(t), d = c.getTangentAt(t), h = half(t) + grow;
+    L.push(new THREE.Vector2(o.x - d.y * h, o.y + d.x * h));
+    R.push(new THREE.Vector2(o.x + d.y * h, o.y - d.x * h));
   }
-  g.computeVertexNormals();
-  return { m: mesh(g, id), c };
+  return new THREE.Shape([...L, ...R.reverse()]);
 }
 
+const plate = (id, shape, z, depth, bevel) => {
+  const m = mesh(new THREE.ExtrudeGeometry(shape, { depth, curveSegments: 40, bevelEnabled: bevel > 0, bevelThickness: bevel,
+    bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 4 }), id);
+  m.position.z = z;
+  return m;
+};
+
 function question() {
+  // okucie z grubej blachy jak koperta zegarka: korpus ze ściętą krawędzią, rowek, wypukła wkładka, nity, kuty węzeł
+  // na szyjce, zwinięty początek z guzem; kropka to okrągła tarcza zamka z dziurką od klucza
   const g = new THREE.Group();
-  // kuty hak ze zwiniętym początkiem, grubszy w łuku, z pierścieniami jak na trzonie dawnego klucza
-  const { m, c } = taper(1, [[-11.5, 15.5], [-13.5, 12.2], [-17.6, 13.4], [-18.4, 19], [-14, 27], [-5.5, 32], [4, 32], [12.5, 27], [15.6, 18.5],
-    [12.5, 10], [5.5, 4], [1.2, -2], [0, -14]], (t) => 2.5 + 4.1 * Math.sin(Math.PI * Math.min(1, .06 + t * 1.02)) ** 1.1);
-  g.add(m);
-  const ball = (id, x, y, r) => { const b = mesh(new THREE.SphereGeometry(r, 40, 28), id); b.position.set(x, y, 0); return b; };
-  g.add(ball(1, -11.2, 16, 3.1));
-  const collar = (t, r, w) => {
-    const o = c.getPointAt(t), d = c.getTangentAt(t), b = mesh(new THREE.TorusGeometry(r, w, 18, 40), 2);
-    b.position.copy(o); b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d);
-    b.rotateX(.16);
-    return b;
-  };
-  g.add(collar(.785, 4.6, 1.5), collar(.83, 4.4, 1.5), collar(.99, 3.4, 1.8));
-  g.add(ball(1, 0, -27.5, 6.6));                                          // kropka
-  g.rotation.z = -.1;
-  g.position.set(0, -.5, 0);
+  const c = new THREE.CatmullRomCurve3([[-13.6, 11.6], [-13.4, 18.4], [-8.6, 25], [0, 27.4], [8.8, 24.8], [12.6, 17.4], [10.4, 9.8], [4.6, 4],
+    [.8, -1.4], [0, -8.4]].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');
+  const half = (t) => 4.2 + 2.8 * Math.exp(-(((t - .5) / .2) ** 2));
+  g.add(plate(1, stroke(c, half), -5, 10, 1.3));
+  g.add(plate(3, stroke(c, half, -1.35), 6.2, .4, 0));                     // rowek
+  g.add(plate(2, stroke(c, half, -2.05), 7.4, .3, 1.5));                   // wkładka
+  const disc = (id, x, y, r, z, d, b) => { const s = new THREE.Shape(); s.absarc(x, y, r, 0, Math.PI * 2); g.add(plate(id, s, z, d, b)); };
+  const dome = (id, x, y, r, z, k = .6) => { const b = mesh(new THREE.SphereGeometry(r, 32, 24), id); b.position.set(x, y, z); b.scale.z = k; g.add(b); };
+  // guz na zwiniętym początku
+  disc(1, -12.6, 11, 6, -5, 11.6, 1.3); disc(3, -12.6, 11, 4.4, 7.7, .5, 0); dome(4, -12.6, 11, 3.5, 8.2);
+  // nity na łuku
+  for (const t of [.27, .44, .62]) { const o = c.getPointAt(t); disc(3, o.x, o.y, 2.5, 9, .5, 0); dome(4, o.x, o.y, 1.8, 9.5, .8); }
+  // węzeł na szyjce i stopka
+  const band = (y, w, h, d, id) => g.add(box(id, .4, y, 0, w, h, d, 1.1));
+  band(-2.8, 12.6, 4, 20.5, 4); band(-8.4, 10.4, 4, 14, 1);
+  // kropka – tarcza zamka
+  const y = -22.4;
+  disc(1, 0, y, 9, -5, 10, 1.5); disc(3, 0, y, 7.1, 6.4, .5, 0); dome(2, 0, y, 6.2, 6.9, .45);
+  disc(3, 0, y + 1.5, 2.1, 9.8, .3, 0);
+  const k = new THREE.Shape([[-.9, 1], [.9, 1], [1.8, -4], [-1.8, -4]].map(([a, b]) => new THREE.Vector2(a, y + b)));
+  g.add(plate(3, k, 9.8, .3, 0));
+  g.rotation.set(.16, -.3, -.05, 'XYZ');
+  g.scale.setScalar(.95);
+  g.position.set(.5, -2.4, 0);
   return g;
 }
 

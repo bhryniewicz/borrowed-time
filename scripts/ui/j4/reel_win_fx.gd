@@ -3,7 +3,7 @@
 # tylko efekty miejscowe – cięcie linii (ostrze + rana gasnąca alarm → krew → strup, shader reel_winfx_slash),
 # uderzenie i puls trafionych symboli bez odbić, własny pokaz każdego symbolu (ReelWinFxSym), poświata pól, krew,
 # żar i iskry (ReelWinFxParts); mocna wygrana – grubsze cięcie, pęknięcia z żarem, rozbłysk linii, dym, fontanna
-# krwi z pól i wstrząs panelu (sygnał `impact` → ReelHud). Okrzyk – ReelWinShout (nadproże maszyny), kwota –
+# krwi z pól i wstrząs panelu (sygnał `impact` → ReelHud). Bez okrzyków (autor 27.12.2026); kwota –
 # ReelWinBoard (pole u góry ekranu). WIELKI STRZAŁ wyłączony (ReelBigShot.BIG_SHOT_ON) – kilka linii = pokazy po kolei.
 # Przygaszenie pozostałych pól robi ReelGrid. Stare taśmy symboli, ramki, obwódki i plakietki – za WIN_FX_V2.
 # Czasy z osi ReelPlay (blokada wajchy bez zmian). UI tylko czyta payload `reels_spun` (przez ReelGrid.play()).
@@ -14,7 +14,7 @@ extends Control
 ## wstrząs panelu (ReelHud): czas osi pociągnięcia, amplituda px makiety, czas s
 signal impact(at_t: float, amp: float, dur: float)
 
-## przełącznik wyglądu wygranych v2 (false – stare pikselowe taśmy okrzyków, symboli i WIELKIEGO STRZAŁU)
+## przełącznik wyglądu wygranych v2 (false – stare pikselowe taśmy symboli i WIELKIEGO STRZAŁU)
 const WIN_FX_V2 := true
 ## pełnoekranowy WIELKI STRZAŁ (ReelBigShot, tylko przy BIG_SHOT_ON) dopiero od tylu linii naraz
 const FULLSCREEN_MIN_LINES := 3
@@ -69,6 +69,28 @@ static func line_count(p: Dictionary) -> int:
 	return n
 
 
+## Mocny pokaz (grubsze cięcie, pęknięcia, dłuższe nabijanie) wpisu `k` z `wins` payloadu `reels_spun`: stopień 3+
+## z `grade` / `tier` / Ocalonego; ostatni pokaz niesie stopień spinu z ReelSystem (`shout_tier`). Tryb bonusowy
+## i wejście w bonus – bez mocnego pokazu.
+static func strong_show(p: Dictionary, k: int) -> bool:
+	var wins: Array = p.get("wins", [])
+	if str(p.get("mode", "normal")) == "bonus" or k < 0 or k >= wins.size():
+		return false
+	var st := int(p.get("shout_tier", -1))  # -1 – payload bez tego pola (starszy zapis)
+	var tier := int(p.get("tier", 0))
+	# 0 = wielka wygrana / wejście w bonus; bez pełnoekranowego pokazu wielka wygrana to mocne linie po kolei
+	var huge := st == 0 and not ReelBigShot.BIG_SHOT_ON and tier >= ReelSystem.TIER_HUGE \
+		and not bool(p.get("bonus_triggered", false))
+	if (st == 0 and not huge) or (st < 0 and ReelBigShot._wants(p)):
+		return false
+	var w: Dictionary = wins[k]
+	if not ReelWinBoard.RES_KEY.has(str(w.get("res", ""))):
+		return false
+	if st > 0 and k == wins.size() - 1:
+		return st >= 3
+	return tier >= 2 or str(w["res"]) == "survivor" or int(w.get("grade", 1)) >= 3
+
+
 ## Pociągnięcie pokazywane przez wygrane v2 (zwykła maszyna, z wygraną, bez pełnoekranowego WIELKIEGO STRZAŁU).
 static func owns(p: ReelPlay) -> bool:
 	return WIN_FX_V2 and p != null and p.has_wins() and not p.big_shot \
@@ -77,8 +99,8 @@ static func owns(p: ReelPlay) -> bool:
 
 ## Pociągnięcie, którego trafione pola grają pokaz symboli: jak `owns` oraz wejście w bonus (ReelPlay.bonus_entry –
 ## każdy spin z 2+ liniami; autor 19.12.2026: „nie animuje każdej wygranej linii”). Przy wejściu w bonus pola grają
-## od zatrzymania bębnów (big_s) linia po linii co ENTRY_STEP_S, aż do wybuchu – resztę (okrzyk, kwota) robi
-## ReelBigShot, dlatego `owns` (okrzyk, pole kwoty, ReelGrid) zostaje bez zmian.
+## od zatrzymania bębnów (big_s) linia po linii co ENTRY_STEP_S, aż do wybuchu – resztę (kwotę) robi
+## ReelBigShot, dlatego `owns` (pole kwoty, ReelGrid) zostaje bez zmian.
 static func animates(p: ReelPlay) -> bool:
 	return owns(p) or (WIN_FX_V2 and p != null and p.has_wins() and p.bonus_entry
 		and str(p.payload.get("mode", "normal")) != "bonus")
@@ -187,10 +209,9 @@ func _build(p: ReelPlay) -> void:
 	_parts.salt = int(p.payload.get("spin_n", 0))
 	for i in _cell_fx.size():
 		(_cell_fx[i]["parts"] as ReelWinFxParts).salt = _parts.salt * 16 + i
-	var plan := ReelShout.plan_for(p.payload)
 	for sh in p.shows:
 		var k := int(sh["k"])
-		var strong := p.board_big or (k < plan.size() and int(plan[k]["lvl"]) >= 3)
+		var strong := p.board_big or strong_show(p.payload, k)
 		var lv := 1 if strong else 0
 		var cells: Array = sh["cells"]
 		var t0 := p.big_s + ENTRY_STEP_S * k if p.bonus_entry else float(sh["t0"])

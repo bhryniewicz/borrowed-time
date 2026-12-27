@@ -1,13 +1,12 @@
 # Damned: stwór z fali – od 25.12 demon z arkusza autora (art/v3/cut_fiend_ranks_20_12.py; id grafik `victim_<typ>`)
 # – stojący stopami w punkcie węzła (0,0). Wygląd = typ (cięższy typ = wyższa ranga demona); pole logiki `look` nie
 # zmienia sprite'a. Bez podpowiedzi i bez klikania (15.11, 25.12 – nie kładzie się go już na Maszynie).
-# Sprite (filtr liniowy) ruszany tweenami (czasy `ui.victim_*` w balance.json): spadek z otworu Zsypu na pierścień
-# (ease-in) + squash przy lądowaniu, oddech (skala Y, sinus). Ogranicz ruch → bez spadku i oddechu.
-# 20.12 (Animator): jeśli manifest ma pętlę stania `<art>_idle` (taśma generatora art/anim_v3/src/victim_idle.py,
-# kadr 1:1 ze sprite'em), sprite podmienia klatki z jej SpriteFrames (faza wg id ofiary) zamiast oddechu skalą;
-# brak → jak wyżej. Ogranicz ruch → klatka 0 (= sprite statyczny).
-# 25.12.2026 (pętla piętra): bijący Maszynę (`attack_to` – strona, w którą bije) zamachuje się, przechyla i błyska;
-# „Ogranicz ruch” – stoi przechylony.
+# Pętla piętra na drogach (27.12.2026): węzeł przesuwa WallView, a figura idzie – taśma `<art>_walk`, bez niej kołysanie
+# w tempie przebytych px. Stany `state` ze snapshotu (walk / attack / held), cios w nią (`hit`), śmierć (`die`, potem
+# węzeł sam znika). Taśmy: figure_tape.gd (brak w manifeście = ruch proceduralny). Odwrócenie = `face`; grafiki
+# patrzą w prawo. Pod stopami cień, nad głową pasek życia od pierwszego trafienia.
+# Bez drogi (dawne pierścienie): spadek z otworu Zsypu (`ui.victim_*` w balance.json), oddech skalą albo taśma `idle`.
+# Bijący Maszynę (`attack_to` – strona) zamachuje się, przechyla i błyska. „Ogranicz ruch” – bez klatek i kołysania.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
 class_name Damned
 extends Control
@@ -17,12 +16,30 @@ const SCALE := 3
 ## (Ciężki: obrys 180 px × 0,4 × 1,39 = 100); pomocnicy w HelperView.FIG_H. Inne ekrany rysują ofiary z manifestu.
 const FIG_ZOOM := 1.39
 const FLASH := preload("res://shaders/sprite_flash.gdshader")
+const TAPE := preload("res://scripts/ui/figure_tape.gd")
 const ATTACK_S := 0.9  # jeden zamach
 ## Klatki zamachu: do kiedy (część ATTACK_S), przechył (°), krok w stronę Maszyny (px).
 const ATTACK: Array[Vector3] = [Vector3(0.45, 0, 0), Vector3(0.62, -9, -6), Vector3(0.7, 20, 18),
 	Vector3(0.8, 16, 14), Vector3(0.9, 7, 5), Vector3(1.0, 0, 0)]
 const ATTACK_HIT := 2  # klatka uderzenia
 const ATTACK_FLASH := 0.2  # słabiej niż trafienie bossa – to on bije, nie obrywa
+const ROAD_ATTACK_S := 1.5  # w marszu: zamach, potem kilka kroków
+const HIT_S := 0.1  # błysk i szarpnięcie po trafieniu
+const HIT_GAP_S := 0.4  # nie częściej (wiązki biją co chwilę)
+const HIT_FLASH := 0.35
+const HIT_PX := 4.0
+const STRIDE := 34.0  # px na krok
+const SWAY_DEG := 3.0
+const BOB := 5.0
+const ROAD_LIGHT := Color(1.3, 1.3, 1.3)  # na drodze jaśniej: ciemne ciała ginęły na posadzce
+const REST_S := 0.15  # krótszy postój to przerwa między krokami logiki
+const APPEAR_S := 0.25
+const FADE_S := 0.35  # odejście
+const DIE_S := 0.55  # upadek bez taśmy
+const DIE_DEG := 78.0
+const BAR := Vector2(52, 4)  # pasek życia bez obrysu
+const BAR_UP := 9.0
+const SHADOW: Array[Vector3] = [Vector3(0.30, 0.075, 0.28), Vector3(0.21, 0.05, 0.36)]  # część wzrostu, krycie
 const CLAW := 27.0  # długość rysy
 const CLAW_U := 3.0
 
@@ -34,6 +51,10 @@ var attack_to := 0.0:
 		if v != attack_to:
 			attack_to = v
 			_pose_attack()
+var face := 1.0  # strona marszu
+var on_road := false  # idzie drogą (WallView), nie stoi przy pierścieniu
+var outside := true  # jeszcze za wejściem (WallView)
+var dying := false
 
 ## Siła zielonego odcienia, gdy na sali stoi dym (WallView).
 var smoke := 0.0:
@@ -48,10 +69,14 @@ var _sprite: TextureRect
 var _art := &""
 var _breath_t := 0.0
 var _move: Tween = null
-var _idle: SpriteFrames = null  # pętla stania `<art>_idle` (gdy jest w manifeście)
-var _idle_anim := &""
-var _idle_frame := 0
-var _idle_t := 0.0
+var _tape := TAPE.new()
+var _bar: Control
+var _way := 0.0  # px przebyte (faza kroku)
+var _px := 0.0  # px w tej klatce
+var _rest_t := 0.0  # od ostatniego ruchu
+var _hit_t := INF
+var _die_t := 0.0
+var _fade := 0.0  # > 0 pojawia się, < 0 odchodzi
 var _attack_t := 0.0
 var _claw: Control
 var _mat := ShaderMaterial.new()
@@ -74,6 +99,10 @@ func _ready() -> void:
 	_claw.visible = false
 	_claw.draw.connect(_draw_claw)
 	add_child(_claw)
+	_bar = _holder()
+	_bar.draw.connect(_draw_bar)
+	add_child(_bar)
+	draw.connect(_draw_shadow)
 	if not victim.is_empty():
 		_build()
 
@@ -90,6 +119,56 @@ func set_victim(v: Dictionary) -> void:
 	victim_id = int(v.get("id", -1))
 	if is_node_ready():
 		_build()
+		_bar.queue_redraw()
+
+
+## Co klatkę z WallView: `px` drogi od poprzedniej klatki, strona marszu.
+func walk(px: float, side: float) -> void:
+	if not on_road:
+		on_road = true
+		_sprite.self_modulate = ROAD_LIGHT
+	_px = px if str(victim.get("state", "")) != "held" else 0.0
+	_way += _px
+	face = side
+
+
+## Wejście na salę: krótkie pojawienie zamiast spadku ze Zsypu.
+func appear() -> void:
+	_fade = 0.0 if Settings.reduce_motion else APPEAR_S
+	modulate.a = 0.0 if _fade > 0.0 else 1.0
+
+
+## Trafiony pułapką albo zaklęciem.
+func hit() -> void:
+	if dying or _hit_t < HIT_GAP_S or Settings.reduce_motion:
+		return
+	_hit_t = 0.0
+	if _tape.has(&"hit") and _tape.state != &"attack":
+		_tape.play(&"hit", 0, true)
+
+
+## Ginie tam, gdzie stoi: taśma `die` albo upadek; potem węzeł znika sam.
+func die() -> void:
+	if Settings.reduce_motion or not visible:
+		queue_free()
+		return
+	dying = true
+	attack_to = 0.0
+	modulate.a = 1.0
+	_hit_t = 0.0
+	_die_t = 0.0
+	_bar.visible = false
+	_tape.play(&"die", 0, true)
+
+
+## Odchodzi żywy (Tykacz przepuszczony): blednie i znika.
+func leave() -> void:
+	if Settings.reduce_motion or not visible:
+		queue_free()
+		return
+	dying = true
+	attack_to = 0.0
+	_fade = -FADE_S
 
 
 ## Pojawienie się przy pierścieniu: sprite wypada z `from` (otwór Zsypu, współrzędne rodzica) i spada tweenem na
@@ -121,52 +200,115 @@ func _ui(key: StringName, fallback: float) -> float:
 func _process(delta: float) -> void:
 	if _figure == null:
 		return
-	if _idle != null:
-		_step_idle(delta)
+	_hit_t += delta
+	_rest_t = 0.0 if _px > 0.0 else _rest_t + delta
+	_step_fade(delta)
+	if dying and _fade == 0.0:
+		_step_die(delta)
+		return
 	if attack_to != 0.0:
 		_attack_t += delta
-		_pose_attack()
+	_step_tape(delta)
+	_pose_attack()
+	_px = 0.0
 	if Settings.reduce_motion:
 		return
-	if _idle == null and (_move == null or not _move.is_valid() or not _move.is_running()):
+	if not on_road and not _tape.has(&"idle") and (_move == null or not _move.is_valid() or not _move.is_running()):
 		_breath_t += delta
 		var period := maxf(0.1, _ui(&"victim_breath_s", 2.4))
 		_figure.scale.y = 1.0 + _ui(&"victim_breath_y", 0.015) * 0.5 * (1.0 - cos(TAU * _breath_t / period))
 
 
-## Zamach w kilku klatkach; faza wg id, żeby rząd nie bił równo.
+func _step_fade(delta: float) -> void:
+	if _fade > 0.0:
+		_fade = maxf(0.0, _fade - delta)
+		modulate.a = 1.0 - _fade / APPEAR_S
+	elif _fade < 0.0:
+		_fade += delta
+		modulate.a = maxf(0.0, -_fade / FADE_S)
+		if _fade >= 0.0:
+			_fade = -0.001
+			queue_free()
+
+
+## Trafienie i zamach dogrywają do końca, potem chód albo stanie.
+func _step_tape(delta: float) -> void:
+	var striking := _strike_u() < 1.0 and attack_to != 0.0
+	if _tape.state == &"hit" and not _tape.done:
+		_tape.step(delta, false)
+	elif striking and _tape.has(&"attack"):
+		if _tape.state != &"attack":
+			_tape.play(&"attack")
+		_tape.step(delta * _tape.length_s(&"attack") / ATTACK_S, false)
+	elif _rest_t < REST_S and _tape.has(&"walk"):
+		_tape.walk(_px)
+	else:
+		_tape.play(&"idle", victim_id * 3)
+		_tape.step(delta)
+
+
+func _step_die(delta: float) -> void:
+	_die_t += delta
+	var full := _tape.length_s(&"die") if _tape.state == &"die" else DIE_S
+	if _tape.state == &"die":
+		_tape.step(delta, false)
+	else:
+		var u := minf(_die_t / DIE_S, 1.0)
+		_figure.rotation_degrees = -face * DIE_DEG * u * u
+		_figure.position = Vector2(-face * 10.0 * u, 0)
+		modulate.a = 1.0 - smoothstep(0.6, 1.0, u)
+	_hit = _hit_t < HIT_S
+	_paint(HIT_FLASH)
+	if _die_t >= full:
+		queue_free()
+
+
+## Miejsce w zamachu 0…1; ≥ 1 – między zamachami. Faza wg id, żeby stwory nie biły równo.
+func _strike_u() -> float:
+	var every := ROAD_ATTACK_S if on_road else ATTACK_S
+	return fposmod(_attack_t + victim_id * 0.37 * every, every) / ATTACK_S
+
+
+## Zamach w kilku klatkach na ciele w marszu: kołysanie krokiem i szarpnięcie po trafieniu dodają się do niego.
 func _pose_attack() -> void:
-	if _figure == null:
+	if _figure == null or dying:
 		return
 	var f := ATTACK[0]
-	var hit := false
+	var blow := false
 	var side := attack_to if _body.position.is_zero_approx() else 0.0  # w locie ze Zsypu jeszcze nie bije
+	_claw.visible = false
+	var to := face
 	if side != 0.0 and Settings.reduce_motion:
 		f = ATTACK[4]
 	elif side != 0.0:
-		var u := fposmod(_attack_t / ATTACK_S + victim_id * 0.37, 1.0)
+		var u := _strike_u()
 		var i := 0
 		while u >= ATTACK[i].x and i < ATTACK.size() - 1:
 			i += 1
-		f = ATTACK[i]
-		hit = i == ATTACK_HIT
+		f = ATTACK[i] if u < 1.0 else ATTACK[0]
+		blow = i == ATTACK_HIT
 		_claw.visible = i == ATTACK_HIT or i == ATTACK_HIT + 1
-	if side == 0.0 or Settings.reduce_motion:
-		_claw.visible = false
-	_figure.rotation_degrees = f.y * side
-	_figure.position.x = f.z * side
-	_hit = hit
-	_paint()
+		if on_road and u < 1.0 and (i > 0 or _tape.state == &"attack"):
+			to = side  # na czas ciosu zwraca się do Maszyny
+		if _tape.state == &"attack":
+			f = ATTACK[0]
+	var pull := -to * HIT_PX if _hit_t < HIT_S and not Settings.reduce_motion else 0.0
+	var step := sin(_way / STRIDE * PI) if on_road and not _tape.has(&"walk") and not Settings.reduce_motion else 0.0
+	_figure.scale.x = to if on_road else 1.0
+	_figure.rotation_degrees = f.y * side + step * SWAY_DEG
+	_figure.position = Vector2(f.z * side + pull, -absf(step) * BOB)
+	_hit = blow or _hit_t < HIT_S and not Settings.reduce_motion
+	_paint(ATTACK_FLASH if blow else HIT_FLASH)
 	_claw.position = Vector2(side * 46.0, -fig_h() * 0.5)
 	_claw.scale.x = side if side != 0.0 else 1.0
 
 
-## Barwa sprite'a: błysk zamachu, a poza nim odcień dymu.
-func _paint() -> void:
+## Barwa sprite'a: błysk ciosu, a poza nim odcień dymu.
+func _paint(flash := ATTACK_FLASH) -> void:
 	if _sprite == null:
 		return
 	_mat.set_shader_parameter(&"flash_color", Pal.BONE if _hit else Pal.GRACE)
-	_mat.set_shader_parameter(&"amount", ATTACK_FLASH if _hit else smoke)
+	_mat.set_shader_parameter(&"amount", flash if _hit else smoke)
 	_sprite.material = _mat if _hit or smoke > 0.0 else null
 
 
@@ -179,44 +321,25 @@ func _draw_claw() -> void:
 				Pal.BONE if k == 1 else Pal.ALARM)
 
 
-## Pętla stania z manifestu (`<art>_idle`); klatka startowa wg id ofiary, żeby rząd nie oddychał równo.
-func _play_idle() -> void:
-	var id := StringName("%s_idle" % _art)
-	_idle = UiAssets.sprite_frames(id)
-	_idle_anim = UiAssets.anim_name(id)
-	if _idle == null or not _idle.has_animation(_idle_anim) or _idle.get_frame_count(_idle_anim) == 0:
-		_idle = null
+## Cienki pasek nad głową, dopiero gdy stwór oberwał.
+func _draw_bar() -> void:
+	var top := float(victim.get("hp_max", 0))
+	var hp := float(victim.get("hp", 0))
+	if not on_road or top <= 0.0 or hp >= top or hp <= 0.0:
 		return
-	_figure.scale = Vector2.ONE
-	_idle_t = 0.0
-	_show_idle(0 if Settings.reduce_motion else posmod(victim_id * 3, _idle.get_frame_count(_idle_anim)))
+	var r := Rect2(Vector2(-BAR.x * 0.5, -fig_h() - BAR_UP), BAR)
+	_bar.draw_rect(r.grow(1.0), Pal.VOID)
+	_bar.draw_rect(r, Pal.VOID_DEEP)
+	_bar.draw_rect(Rect2(r.position, Vector2(maxf(1.0, roundf(BAR.x * hp / top)), BAR.y)), Pal.ALARM)
 
 
-## Czas w tikach: klatka trwa duration / fps s; Ogranicz ruch → stoi na klatce 0.
-func _step_idle(delta: float) -> void:
-	if Settings.reduce_motion:
-		if _idle_frame != 0:
-			_show_idle(0)
-		return
-	var fps := _idle.get_animation_speed(_idle_anim)
-	var n := _idle.get_frame_count(_idle_anim)
-	if fps <= 0.0 or n <= 1:
-		return
-	_idle_t += delta
-	var step := _idle.get_frame_duration(_idle_anim, _idle_frame) / fps
-	if _idle_t < step:
-		return
-	var f := _idle_frame
-	while _idle_t >= step:
-		_idle_t -= step
-		f = (f + 1) % n
-		step = _idle.get_frame_duration(_idle_anim, f) / fps
-	_show_idle(f)
-
-
-func _show_idle(f: int) -> void:
-	_idle_frame = f
-	_sprite.texture = _idle.get_frame_texture(_idle_anim, f)
+func _draw_shadow() -> void:
+	var h := fig_h()
+	for s in SHADOW:
+		var pts := PackedVector2Array()
+		for i in 24:
+			pts.append(Vector2.from_angle(TAU * i / 24.0) * Vector2(s.x, s.y) * h)
+		draw_colored_polygon(pts, Color(Pal.INK, s.z))
 
 
 ## Stopy w (0,0), wysokość postaci = obrys sprite'a × skala ekranu.
@@ -234,7 +357,10 @@ func _build() -> void:
 	_art = art
 	_sprite.texture = UiAssets.texture(_art)
 	_fit()
-	_play_idle()
+	_tape.setup(_sprite, _art)
+	_tape.play(&"idle", victim_id * 3)
+	queue_redraw()
+
 
 ## Wysokość postaci na ekranie (px): obrys sprite'a × skala manifestu × FIG_ZOOM.
 func fig_h() -> float:

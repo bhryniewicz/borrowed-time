@@ -1,11 +1,17 @@
 extends GutTest
-# FloorSystem (M2 §12): siatka 5×3, ksztalty 1 / 2 / 4, zwalnianie, 15 miejsc.
+# FloorSystem bez drog (phase.paths.enabled false; gniazda: test_nests).
+# M2 §12: siatka 5×3, ksztalty 1 / 2 / 4, zwalnianie, 15 miejsc.
 
 var fl: FloorSystem
 
 
 func before_each() -> void:
+	DB.balance.override("phase.paths.enabled", false)
 	fl = FloorSystem.new()
+
+
+func after_each() -> void:
+	DB.reset_overrides()
 
 
 func test_grid_from_balance() -> void:

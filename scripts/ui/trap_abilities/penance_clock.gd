@@ -120,7 +120,7 @@ class Stopped:
 	var _body_grey := Control.new()
 	var _copies: Array[BackBufferCopy] = []
 	var _ghosts := Control.new()
-	var _boss: BossFigure  # stoi w podłodze pod pułapkami, więc szarość i powidoki wiszą na jego sprite
+	var _boss: BossFigure  # duża figura między pułapkami, więc szarość i powidoki wiszą na jego sprite
 	var _boss_grey := Control.new()
 	var _boss_ghosts := Control.new()
 	var _caught: Dictionary = {}  # id stwora → czas, kiedy minął go front
@@ -146,7 +146,7 @@ class Stopped:
 		_floor_grey.draw.connect(func() -> void: _floor_grey.draw_rect(f, Pal.BONE))
 		_attach(_body_grey, "over", BODY, true)
 		_body_grey.draw.connect(_draw_body_grey)
-		_attach(_ghosts, "mid", GHOST, false)
+		_attach(_ghosts, "under", GHOST, false)  # za stworami
 		_ghosts.draw.connect(_draw_ghosts)
 		(_body_grey.material as ShaderMaterial).set_shader_parameter(&"lift", LIFT)
 		_boss = ctx.hub.get_tree().get_first_node_in_group(BossFigure.GROUP) as BossFigure
@@ -258,9 +258,8 @@ class Stopped:
 	## Figury stworów przy pierścieniach za frontem: {id, figure}.
 	func _figures() -> Array[Dictionary]:
 		var out: Array[Dictionary] = []
-		for c: Node in ctx.hub.wall.get_children():
-			var d := c as Damned
-			if d != null and d.victim_id >= 0 and d.visible and _far(d.position) <= _front:
+		for d: Damned in ctx.hub.wall.figures():
+			if d.victim_id >= 0 and d.visible and _far(d.position) <= _front:
 				out.append({"id": d.victim_id, "figure": d})
 		return out
 
@@ -271,7 +270,7 @@ class Stopped:
 			_caught.get_or_add(f["id"], t)
 			var d := f["figure"] as Damned
 			d._attack_t -= back
-			d._idle_t -= back
+			d._tape.t -= back
 			d._breath_t -= back
 		if _boss_caught() and _boss._in_t > BossFigure.RISE_STEP_S * BossFigure.RISE_A.size():
 			_boss._in_t -= back

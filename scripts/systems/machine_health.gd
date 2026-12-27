@@ -1,7 +1,8 @@
 # Zycie Maszyn w petli pietra (25.12.2026, wersja probna; pole PhaseSystem.health). Liczby: phase.machine_hp,
 # phase.repair; atak stworow: data/floors.json (attack, boss_attack – punkty zycia na sekunde).
-# Kto przy kim stoi (assignments): stwor na pierscieniu k przy k-tej dzialajacej Maszynie (modulo ich liczba), chyba
-# ze sciaga go Kompresor Mgly (efekt taunt) w jej sasiedztwie. Bije (attacks) po dojsciu, nietrzymany, a spowolniony
+# Kto przy kim stoi (assignments): stwor na drodze przy najblizszej dzialajacej Maszynie do phase.paths.near_px (dalej
+# od wszystkich = przy zadnej); bez drog stwor na pierscieniu k przy k-tej (modulo ich liczba). Wyjatek: gdy
+# sciaga go Kompresor Mgly (efekt taunt) w jej sasiedztwie. Bije (attacks) po dojsciu, nietrzymany, a spowolniony
 # slabiej. Kolejka bez pierscienia nie bije. Ciosy po drodze: podzial Rozdzielacza (share_damage) -> niewrazliwosc
 # (immune_until) -> bariera (trap_abilities) -> oslona Projektora i pancerz -> krysztaly Kompresora
 # i Rozdzielacza (dostaja tyle razy mniej).
@@ -11,6 +12,7 @@
 class_name MachineHealth
 extends RefCounted
 
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const KIND: StringName = &"repair"
 const ACTION_REPAIR: StringName = &"repair_machine"
 const WHY_FULL_HP: StringName = &"full_hp"
@@ -42,7 +44,7 @@ static func working() -> Array[MachineSystem.MachineInst]:
 	return Run.machines.instances.filter(func(m: MachineSystem.MachineInst) -> bool: return not is_broken(m))
 
 
-## Stwory na pierscieniach i Maszyny, przy ktorych stoja: [{victim: VictimInst, machine: MachineInst}].
+## Stwory na sali i Maszyny, przy ktorych sa: [{victim: VictimInst, machine: MachineInst}].
 static func assignments() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var alive := working()
@@ -53,13 +55,30 @@ static func assignments() -> Array[Dictionary]:
 		var v: VictimSystem.VictimInst = Run.chute.rings[k]
 		if v == null:
 			continue
-		var m := alive[k % alive.size()]
+		var m := alive[k % alive.size()] if v.path_id == &"" else _nearest(v, alive)
+		if m == null:
+			continue
 		for t in lures:
 			if t == m or TrapSystem.neighbors(t).has(m):
 				m = t
 				break
 		out.append({"victim": v, "machine": m})
 	return out
+
+
+## Najblizsza z Maszyn w zasiegu near_px od stwora (remis: nizsze id); null = zadna albo stwor jeszcze nie wszedl.
+static func _nearest(v: VictimSystem.VictimInst, alive: Array[MachineSystem.MachineInst]) -> MachineSystem.MachineInst:
+	if v.dist < 0.0:
+		return null
+	var at := RoomLayout.pos(v)
+	var best: MachineSystem.MachineInst = null
+	var best_px := _num("paths.near_px")
+	for m in alive:
+		var px := at.distance_to(RoomLayout.nest_pos(m.cells[0]))
+		if px < best_px or (px == best_px and (best == null or m.id < best.id)):
+			best = m
+			best_px = px
+	return best
 
 
 ## Ataki w tej chwili: [{victim, machine, attack}].
@@ -163,8 +182,13 @@ func repair_all() -> bool:
 	return any
 
 
+## Fazy, w ktorych wolno naprawiac i przenosic Maszyny.
+static func in_repair_phase() -> bool:
+	return (DB.balance.get_value("phase.repair.phases", []) as Array).has(String(Run.phase.phase))
+
+
 func _repair_block(m: MachineSystem.MachineInst) -> StringName:
-	if not (DB.balance.get_value("phase.repair.phases", []) as Array).has(String(Run.phase.phase)):
+	if not in_repair_phase():
 		return PhaseSystem.WHY_WRONG_PHASE
 	if points(m) >= m.hp_max:
 		return WHY_FULL_HP

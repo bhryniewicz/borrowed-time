@@ -180,7 +180,42 @@ func test_boss_bar_shows_the_last_hit() -> void:
 	assert_true(_hud.boss.visible)
 	assert_eq(_hud.boss.streak(), 0.0)
 	EventBus.emit(&"boss_hit", {"victim": 1, "kind": "mini", "machine": 1, "damage": 1, "hp": 1, "hp_max": 2})
-	assert_almost_eq(_hud.boss.streak(), PhaseBossBar.IN.size.x * 0.5, PhaseBossBar.U)
+	assert_almost_eq(_hud.boss.streak(), PhaseBossBar.IN.size.x * 0.5, 1.0)
+
+
+## Podziałka i dolna rynienka z `phase.boss.bar_ticks_hp`; życie co 1 px, bez nazwy bossa.
+func test_boss_bar_scale_comes_from_the_data() -> void:
+	var bar := _hud.boss
+	bar.sync({"kind": "main", "hp": 4871, "hp_max": 5500, "bar_ticks_hp": [250, 1000]})
+	assert_eq(bar.hp_text(), "4871 / 5500")
+	assert_eq(bar.ticks(0).size(), 21)
+	assert_eq(bar.ticks(1).size(), 5)
+	assert_almost_eq(bar.ticks(1)[0], PhaseBossBar.IN.size.x * 1000.0 / 5500.0, 1.0)
+	assert_eq(bar.segment(4871.0), [871.0, 1000.0] as Array[float])
+	assert_eq(bar.segment(4000.0), [1000.0, 1000.0] as Array[float], "równy próg – pełny odcinek")
+	assert_eq(bar.segment(0.0), [0.0, 1000.0] as Array[float])
+	bar.sync({"kind": "mini", "hp": 3, "hp_max": 5, "bar_ticks_hp": [50, 250]})
+	assert_eq(bar.ticks(0), [] as Array[float])
+	assert_eq(bar.segment(3.0), [3.0, 5.0] as Array[float], "życie krótsze niż odcinek")
+	bar.sync({"kind": "main", "hp": 90000, "hp_max": 90000, "bar_ticks_hp": [250, 1000]})
+	assert_eq(bar.ticks(0), [] as Array[float], "za gęsta podziałka znika")
+
+
+func test_streak_waits_and_drains_smoothly() -> void:
+	Settings.reduce_motion = false
+	var bar := _hud.boss
+	bar.sync({"kind": "main", "hp": 1000, "hp_max": 1000, "bar_ticks_hp": [50, 250]})
+	EventBus.emit(&"boss_hit", {"victim": 1, "kind": "main", "machine": 1, "damage": 400, "hp": 600, "hp_max": 1000})
+	var full := bar.streak()
+	assert_gt(full, 0.0)
+	bar._process(PhaseBossBar.HOLD_S * 0.5)
+	assert_eq(bar.streak(), full, "smuga czeka")
+	bar._process(PhaseBossBar.HOLD_S * 0.5)
+	bar._process(0.1)
+	assert_between(bar.streak(), 1.0, full - 1.0)
+	for i in 60:
+		bar._process(0.1)
+	assert_eq(bar.streak(), 0.0)
 
 
 func _pick(s: ChoiceFullscreen, i: int) -> void:
@@ -295,15 +330,15 @@ func test_spell_damage_waits_for_the_reels() -> void:
 	while Run.chute.victim_at_ring(Run.phase.boss_id) == null:
 		GameAPI.advance(1)
 	_sync()
-	var before := _hud.boss.name_text()
+	var before := _hud.boss.hp_text()
 	var hp := Run.phase.boss_hp
 	_spin_hit()
 	assert_eq(Run.phase.boss_hp, hp - 1)
 	_sync()
-	assert_eq(_hud.boss.name_text(), before, "bębny jeszcze jadą")
+	assert_eq(_hud.boss.hp_text(), before, "bębny jeszcze jadą")
 	assert_eq(_hud.boss.streak(), 0.0)
 	_hud.sync(Run.snapshot(), PhaseSpellHold.reel_s())
-	assert_ne(_hud.boss.name_text(), before)
+	assert_ne(_hud.boss.hp_text(), before)
 	assert_gt(_hud.boss.streak(), 0.0)
 
 
@@ -315,7 +350,7 @@ func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
 	_sync()
 	_spin_hit()
 	assert_gt(_hud.boss.streak(), 0.0)
-	assert_string_contains(_hud.boss.name_text(), "%d / " % Run.phase.boss_hp)
+	assert_string_starts_with(_hud.boss.hp_text(), "%d / " % Run.phase.boss_hp)
 
 
 ## Deszcz monet (premia za zabicia): bez odliczania – mnożnik, dopóki premia działa.
@@ -340,5 +375,5 @@ func test_running_spells_and_the_bar_without_a_limit() -> void:
 	_sync()
 	assert_eq(_hud.spells.labels(), {"frenzy": str(ceili(BattleReelSystem.spell_left_s("frenzy")))})
 	_hud.boss.sync({"kind": "main", "hp": 3, "hp_max": 3, "limit_s": 120.0})
-	assert_eq(_hud.boss.name_text(), "BOSS  3 / 3", "czas bossa tylko na zegarze panelu")
+	assert_eq(_hud.boss.hp_text(), "3 / 3", "same liczby; czas bossa tylko na zegarze panelu")
 	assert_false(_hud.plaque.visible, "w walce z bossem bez paska fal")

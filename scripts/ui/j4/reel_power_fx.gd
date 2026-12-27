@@ -78,7 +78,7 @@ const SHOW_DIAL := false  # tarcza zegara (Zegarmistrz)
 const SHOW_PICK_FRAMES := false  # ramki kolumn przy wyborze (Zegarmistrz)
 const SHOW_PICK_SUB := false  # druga linia podpowiedzi (PPM / Esc)
 const SHOW_PIXEL_BLOOD := false  # pikselowe zacieki i strugi (Rzeźnik)
-## Nadproże należy do okrzyku wygranej (ReelShout): nazwa mocy nie jest pisana (światło mówi samo; nazwa w podpowiedzi
+## Nadproże zostaje czyste: nazwa mocy nie jest pisana (światło mówi samo; nazwa w podpowiedzi
 ## czaszki), a liczby i podpowiedź stoją przy bębnach – na dolnej krawędzi okna (readout_anchor).
 const SHOW_NAME := false
 const READOUT_ON_REELS := true

@@ -37,6 +37,13 @@ static func perk(it: Dictionary) -> Dictionary:
 	return out
 
 
+## Wypłata zamiast perka, gdy pula się kończy: `c` – karta z `run.phase.reward.choices` (kind = supply).
+static func supply(c: Dictionary) -> Dictionary:
+	return {"key": str(c["id"]), "doc": _t("UI_PERK_PICK_DOC_FMT"), "name": _t(str(c["name_key"])),
+		"desc": _t(str(c["desc_key"])).format(c["desc_args"]), "pixel_fit": true,
+		"photo": String(CurrencySkin.icon(StringName(str(c["icon_id"]))))}
+
+
 # --- Ocalony ---
 
 static func survivor_head(line: String) -> Dictionary:

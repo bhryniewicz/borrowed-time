@@ -9,6 +9,8 @@ const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania j
 const MAX_EACH := 2  # tyle obrysów, gdy krok ma jedną nazwę; przy kilku – po jednym
 const DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const ROUTE_DONE := ":done"
+const NESTS_MAX := 3  # tyle wolnych gniazd naraz przy stawianiu Maszyny
+const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
 const CLICKABLE_MAX := 0.3  # większe od takiej części ekranu to tło, nie przycisk
 
 var panel: SidePanelJ4
@@ -71,8 +73,8 @@ func form_open() -> bool:
 	return clickable(cellar, null, true, true).size() > 0
 
 
-## Cele do pokazania: [{name, rect}] w kolejności z danych. Otwarte druki pozwoleń zastępują zakładkę; gdy zakładka
-## zasłania pole, zamiast trasy flamaster pokazuje jej przycisk (klik zamyka).
+## Cele do pokazania: [{name, rect}] w kolejności z danych. Otwarte druki pozwoleń zastępują zakładkę; otwarta
+## zakładka zasłania pole, więc jego cele znikają. Przy wskazywaniu gniazda zostają same gniazda.
 func spots(names: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var view := panel.get_viewport_rect()
@@ -80,12 +82,13 @@ func spots(names: Array) -> Array[Dictionary]:
 	if names.has("permits"):
 		permits = _permits()
 	for n: String in names:
-		if n in SCREENS or n == "tab_machines" and not permits.is_empty():
+		if n in SCREENS or n == "tab_machines" and (PLACE.placing() or not permits.is_empty()):
 			continue
 		var found := permits if n == "permits" else _of(n)
 		if n in FIELD and PanelTabs.is_open():
-			found = _tab(panel.tabs().open_tab) if n == "plaque" and panel.tabs() != null else _one(Rect2())
-		for r: Rect2 in found.slice(0, MAX_EACH if names.size() == 1 else 1):
+			found = _one(Rect2())
+		var most := NESTS_MAX if n == "nests" else (MAX_EACH if names.size() == 1 else 1)
+		for r: Rect2 in found.slice(0, most):
 			if r.has_area():
 				out.append({"name": n, "rect": r.intersection(view)})
 	return out
@@ -102,7 +105,8 @@ func rects(names: Array) -> Array[Rect2]:
 func _map() -> Dictionary:
 	return {
 		"clock": _clock, "reels": _reels, "currencies": _currencies, "chambers": _chambers, "stakes": _stakes,
-		"plaque": _plaque, "route": _route, "floor": _floor, "wall": _wall, "shop_exit": _shop_exit,
+		"plaque": _plaque, "play": _play, "route": _route, "floor": _floor, "wall": _wall, "shop_exit": _shop_exit,
+		"nests": _nests,
 		"lever": func() -> Array[Rect2]: return _node(panel.lever()),
 		"tab_machines": _tab.bind(&"machines"), "tab_alembic": _tab.bind(&"alembic"),
 	}
@@ -135,6 +139,11 @@ func _stakes() -> Array[Rect2]:
 
 func _plaque() -> Array[Rect2]:
 	return _node(hud().plaque if hud() != null else null)
+
+
+func _play() -> Array[Rect2]:
+	var b := panel.play_button()
+	return _node(b.button() if b.shown() else null)
 
 
 ## Sklep na przystanku zamyka się klikiem w jego zakładkę.
@@ -205,6 +214,24 @@ func _floor() -> Array[Rect2]:
 		var v := f.view(int(m["id"]))
 		if v != null and v.is_visible_in_tree():
 			out.append(_at(v, Rect2(Vector2.ZERO, MachineView.SIZE)))
+	return out
+
+
+## Wolne gniazda, gdy gracz wskazuje miejsce pod kupioną Maszynę.
+func _nests() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var hub := cellar.get_node_or_null(^"Nests")
+	if hub != null and PLACE.placing():
+		for i in hub.view.cells.size():
+			if hub.view.is_free(i):
+				out.append(hub.mode.pad_rect(i))
+	return out
+
+
+## Czego okno rozmowy ma nie zasłaniać przy wskazywaniu: instrukcja i wszystkie wolne gniazda.
+func placing_keep() -> Array[Rect2]:
+	var out := _nests()
+	out.append((cellar.get_node(^"Nests").mode as PLACE).slip_rect())
 	return out
 
 

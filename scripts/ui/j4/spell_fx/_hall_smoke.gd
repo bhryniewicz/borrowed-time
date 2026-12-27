@@ -94,7 +94,7 @@ func _rect(alpha: float, veil: bool) -> ColorRect:
 	m.shader = SHADER
 	var set_to := {&"c_dark": Pal.GRACE_DARK.lerp(Pal.VOID, _num("depth")), &"c_mid": Pal.GRACE_DARK,
 		&"c_light": Pal.GRACE, &"alpha": alpha, &"veil": veil,
-		&"cell": _num("cell"), &"puff": _num("veil_puff") if veil else _num("puff"),
+		&"noise": hub.screen.noise(), &"middle": _num("middle"), &"puff": _num("veil_puff") if veil else _num("puff"),
 		&"horizon": _num("veil_horizon") if veil else _num("horizon")}
 	for k: StringName in set_to:
 		m.set_shader_parameter(k, set_to[k])

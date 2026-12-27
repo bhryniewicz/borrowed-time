@@ -15,6 +15,8 @@
 # 25.12.2026 (autor): w przerwie między falami (pętla piętra) tabliczka odlicza przerwę – cyfry `bone` i znak pauzy;
 # po przerwie wraca zegar piętra, który cały czas leciał w tle. Mało czasu (`ui.low_time_seconds`): cyfry `alarm`,
 # co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
+# 27.12.2026: gdy gra czeka na PLAY, cyfry są białe ze znakiem pauzy, a tabliczka zwęża się w lewo i robi miejsce
+# przyciskowi (PlayButton woła `fit`; `timer_rect` idzie razem z nią).
 # 27.12.2026: na starcie piętra tabliczka jest pusta, aż ClockStart przyniesie czas ze środka ekranu (`land` – błysk).
 class_name HourglassNiche
 extends Control
@@ -45,6 +47,9 @@ var _state := &""
 var _mono: ShaderMaterial
 ## Slot czasu w układzie węzła (dla Z24 `−0:20` nad tabliczką).
 var timer_rect := Rect2()
+## Inna skóra panelu (destylacja) – tabliczka stoi na środku, bez PLAY.
+var centered := false
+var _home := Rect2()  # miejsce na czas w zwykłej ramie
 ## Automat v3: wygrany piasek (tiki) już w Klepsydrze, ale jeszcze nie pokazany – timer dolicza go w chwili, gdy
 ## nagroda dolatuje (ReelHud). Tylko prezentacja – stan bez zmian.
 var _held_ticks := 0
@@ -73,7 +78,7 @@ var _drop_ticks := 0  # o tyle czasu zegar spadł
 
 
 func _init() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_IGNORE  # klik łapie panel pod spodem; sloty zachodzą na PLAY
 	var box := SidePanelSlots.union(["hourglass", "timer"])
 	position = box.position
 	size = box.size
@@ -91,6 +96,7 @@ func _init() -> void:
 	_anim = UiAnim.new(_glass)
 	_glass.add_child(_anim)
 	timer_rect = Rect2(SidePanelSlots.rect("timer").position - box.position, SidePanelSlots.rect("timer").size)
+	_home = timer_rect
 	_timer = UiBits.label("0:00", &"LabelTimer")
 	_timer.name = "Timer"
 	_timer.add_theme_font_size_override(&"font_size", TIMER_SIZE)
@@ -165,9 +171,25 @@ func awaits_time() -> bool:
 	return Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and not Settings.reduce_motion
 
 
-## Pauza startu zegara nie przygasza licznika.
+## Brzegi tabliczki przesunięte o `left` i `right` px (PlayButton).
+func fit(left: float, right: float) -> void:
+	var r := _home.grow_side(SIDE_LEFT, -left).grow_side(SIDE_RIGHT, right)
+	if timer_rect == r:
+		return
+	timer_rect = r
+	_timer.size = r.size
+	refresh()
+
+
+## Gra czeka na PLAY: czas stoi, więc przy cyfrach jest znak pauzy.
+func waits() -> bool:
+	return Run.is_alive and Run.phase.play.held
+
+
+## Pauza startu zegara i czekanie na PLAY nie przygaszaja licznika.
 func _dimmed() -> bool:
-	return Hourglass.pause_reasons().any(func(r: StringName) -> bool: return r != Hourglass.PAUSE_CLOCK_START)
+	return Hourglass.pause_reasons().any(func(r: StringName) -> bool:
+		return r != Hourglass.PAUSE_CLOCK_START and r != Hourglass.PAUSE_WAVE_READY)
 
 
 ## Ile czasu dolicza jeszcze pokaz przycięcia.
@@ -255,9 +277,9 @@ func _tick_low() -> void:
 		_tick_t = 0.0
 
 
-## Tabliczka odlicza przerwę między falami.
+## Tabliczka odlicza przerwę między falami (nie, gdy przerwa czeka na PLAY).
 func break_shown() -> bool:
-	return Run.is_alive and Run.phase.phase == PhaseSystem.BREAK
+	return Run.is_alive and Run.phase.phase == PhaseSystem.BREAK and not Run.phase.play.held
 
 
 func refresh() -> void:
@@ -273,7 +295,7 @@ func refresh() -> void:
 		else Hourglass.format_mmss(_shown_ticks() + _drop_left())
 	var bump := _bump_t >= 0.0
 	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
-	_timer.add_theme_color_override(&"font_color", Pal.BONE if _on_break else ink)
+	_timer.add_theme_color_override(&"font_color", Pal.BONE if _on_break or waits() and ink != Pal.ALARM else ink)
 	var up := TICK_UP if bump and _bump_t < 0.16 or _tick_t >= 0.0 else 0.0
 	_timer.position = _timer_pos() - Vector2(0, up)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" and _land_t < 0.0 else Color.WHITE
@@ -293,7 +315,7 @@ func _draw_type() -> void:
 		_type.draw_rect(Rect2(timer_rect.position - _timer_pos(), timer_rect.size), Pal.BONE_SHADE)
 		paint_time(_type, _timer.text, mid, 1.0, Pal.INK, Pal.BONE_SHADE)
 		return
-	if _on_break:
+	if _on_break or waits():
 		mid.x += roundf((BREAK_ICON_W + BREAK_ICON_GAP) * 0.5)
 		var left := roundf(mid.x - time_width(_timer.text) * 0.5)
 		var at := Vector2(left - BREAK_ICON_GAP - BREAK_ICON_W, roundf(mid.y - BREAK_BAR.y * 0.5))

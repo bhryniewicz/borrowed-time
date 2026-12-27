@@ -8,6 +8,7 @@ extends RefCounted
 
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const STREAM: StringName = &"victims"
 const SOURCE_CHUTE: StringName = &"chute"
 const PCT := 100.0
@@ -37,6 +38,10 @@ class VictimInst:
 	var hp: float = 0.0
 	var hp_max: int = 0
 	var walk_left: float = 0.0
+	## Droga (WavePaths.enter): wejscie, przebyte px (< 0 = jeszcze za wejsciem) i tempo px/s.
+	var path_id: StringName = &""
+	var dist: float = 0.0
+	var speed: float = 0.0
 	## Stwor z bomba (time_bomb.gd): ticki do odejscia i czy gracz kazal go przepuscic.
 	var leave_left: int = 0
 	var spared: bool = false
@@ -87,6 +92,7 @@ class VictimInst:
 			var bomb := TimeBomb.json(self)
 			if not bomb.is_empty():
 				j["bomb"] = bomb
+			j.merge(RoomLayout.victim_json(self))
 		return j
 
 
@@ -132,18 +138,23 @@ func summon_victim(weight_id: StringName, value_mult: float) -> VictimInst:
 ## Nowa ofiara z fali: Ciezar z puli pietra (share_table), wyglad wg victims.look_weights (oba "victims").
 ## with_bombs = false (boss) – bez stworow z bomba.
 func roll_victim(source: StringName = SOURCE_CHUTE, with_bombs: bool = true) -> VictimInst:
+	var weight_id := roll_weight(with_bombs)
+	var looks: Array = DB.balance.get_value("victims.looks", [])
+	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
+	var v := make_victim(weight_id, StringName(str(look)) if look != null else &"plain", source)
+	rolled_total += 1
+	return v
+
+
+## Sam Ciezar z puli pietra (strumien victims).
+func roll_weight(with_bombs: bool = true) -> StringName:
 	var defs := DB.all(&"victims")
 	var table := share_table()
 	var weights: Array = []
 	for d: VictimDef in defs:
 		weights.append(float(table[d.id]) if with_bombs or d.kill_time_s <= 0.0 else 0.0)
-	var def: Resource = Rng.pick_weighted(STREAM, defs, weights)
-	var looks: Array = DB.balance.get_value("victims.looks", [])
-	var look: Variant = Rng.pick_weighted(STREAM, looks, DB.balance.get_value("victims.look_weights", []))
-	var v := make_victim(StringName(str(def.get(&"id"))) if def != null else &"",
-		StringName(str(look)) if look != null else &"plain", source)
-	rolled_total += 1
-	return v
+	var def: VictimDef = Rng.pick_weighted(STREAM, defs, weights)
+	return def.id if def != null else &""
 
 
 ## Z3 (feedback 14.11.2026): skazaniec fali z wymuszonym Ciezarem (wave_lead_*) – wyglad jak zwykly

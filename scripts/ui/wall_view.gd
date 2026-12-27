@@ -7,10 +7,16 @@
 # (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`.
 # M7: klik Zsypu → ChuteTip (Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
+# 27.12.2026 (drogi): stwory z `path_id` w snapshocie idą po drodze – pozycja z `x, y` wygładzona między krokami logiki
+# (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
+# Zabity (`enemy_killed`) ginie tam, gdzie stał; `enemy_left` – odchodzi; reszta znika od razu.
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`).
 class_name WallView
 extends Control
 
+const TRACK := preload("res://scripts/ui/walk_track.gd")
+const LAYOUT := preload("res://scripts/systems/room_layout.gd")
+const SIDE := Vector2(14, 8)  # rozsunięcie stworów na drodze (px w obie strony)
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const TIME_BOMB_TAG := preload("res://scripts/ui/time_bomb_tag.gd")
 const TIME_BOMB_BLAST := preload("res://scripts/ui/time_bomb_blast.gd")
@@ -55,6 +61,14 @@ var _late: Dictionary = {}  # victim id → pierścień zajęty jeszcze przez fi
 var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
+var _tracks: Dictionary = {}  # victim id → TRACK (tylko na drodze)
+var _gone: Dictionary = {}  # victim id → "die" | "leave" (jak zniknie z sali)
+var _dying: Array[Node] = []
+var _layer: Control = self  # rodzic stworów
+var _ground: FloorView
+var _loop: GameLoop
+var _tick := -1
+var _tick_u := 1.0
 var _ring_count := -1
 var _tip: ChuteTip = null
 var _crowd_t := 0.0
@@ -85,14 +99,18 @@ func _ready() -> void:
 	var ground := get_node_or_null(^"../Floor") as FloorView
 	if ground == null:
 		add_child(_boss)
-	else:  # boss przed ścianą, a za Maszynami i hordą – pas ściany schodzi pod niego, na spód posadzki
+	else:  # stwory i boss między Maszynami – pas ściany schodzi pod nie, na spód posadzki
 		_wall.reparent(ground, false)
 		ground.move_child(_wall, ground.decal_layer().get_index())
-		ground.add_child(_boss)
-		ground.move_child(_boss, ground.decal_layer().get_index() + 1)
+		_ground = ground
+		_layer = ground.figure_layer()
+		_layer.add_child(_boss)
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 	EventBus.time_bomb_exploded.connect(_on_bomb)
+	EventBus.enemy_killed.connect(func(p: Dictionary) -> void: _gone[int(p.get("victim", -1))] = "die")
+	EventBus.enemy_left.connect(func(p: Dictionary) -> void: _gone[int(p.get("victim", -1))] = "leave")
+	EventBus.trap_hit.connect(_on_hit)
 	_apply_art()
 
 
@@ -110,6 +128,12 @@ func _build_summon() -> void:
 func _reset() -> void:
 	for id: int in _victims:
 		(_victims[id] as Node).queue_free()
+	for n: Variant in _dying:
+		if is_instance_valid(n):
+			(n as Node).queue_free()
+	_dying.clear()
+	_tracks.clear()
+	_gone.clear()
 	_victims.clear()
 	_late.clear()
 	keep = {}
@@ -130,6 +154,7 @@ func sync(chute: Dictionary, delta: float) -> void:
 	var rings: Array = chute.get("rings", [])
 	if rings.size() != _ring_count:
 		_build_rings(rings.size())
+	var ticked := _step_clock(delta)
 	var seen := {}
 	for i in rings.size():
 		var v: Variant = rings[i]
@@ -140,14 +165,19 @@ func sync(chute: Dictionary, delta: float) -> void:
 		seen[vid] = true
 		if (v as Dictionary).has("boss"):
 			_boss.on_ring(v)
+			if (v as Dictionary).has("path_id"):
+				var b := _walk(vid, v, Vector2.ZERO, ticked, delta)
+				_boss.walk_to(b.at, b.moved, b.face)
 			continue
 		var d: Damned = _victims.get(vid, null)
 		if d == null:
 			d = DAMNED.instantiate() as Damned
 			d.set_victim(v)
-			add_child(d)
+			_layer.add_child(d)
 			d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
-			if _ring_kept(i):
+			if (v as Dictionary).has("path_id"):
+				d.visible = false  # wejście: _place_on_road
+			elif _ring_kept(i):
 				d.visible = false
 				_late[vid] = i
 			else:
@@ -156,7 +186,10 @@ func sync(chute: Dictionary, delta: float) -> void:
 			_victims[vid] = d
 		else:
 			d.set_victim(v)
-		d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
+		if (v as Dictionary).has("path_id"):
+			_place_on_road(d, v, ticked, delta)
+		else:
+			d.position = Vector2(RING_X[i], VICTIM_FEET_Y)
 		if (v as Dictionary).has("bomb"):
 			_sync_bomb(d, v)
 		if _late.has(vid) and not _ring_kept(i):
@@ -168,14 +201,118 @@ func sync(chute: Dictionary, delta: float) -> void:
 	for vid: int in _victims.keys():
 		if not seen.has(vid) and not keep.has(vid):
 			_late.erase(vid)
-			(_victims[vid] as Node).queue_free()
-			_victims.erase(vid)
+			_remove(vid)
+	for vid: int in _tracks.keys():
+		if not seen.has(vid) and not _victims.has(vid):
+			_tracks.erase(vid)
+	if _ground != null:
+		_ground.sort_by_feet()
 	_sync_summons(chute.get("summons", []))
 	_crowd_t -= delta
 	if _crowd_t <= 0.0:  # dymek Zsypu – odświeżanie co 1/4 s
 		_crowd_t = 0.25
 		if _tip != null and _tip.visible:
 			_tip.refresh()
+
+
+## Miejsce w bieżącym kroku logiki (0–1), z zegara GameLoop; true – krok właśnie minął. Pauza = figury stoją.
+func _step_clock(delta: float) -> bool:
+	if _loop == null and is_inside_tree():
+		_loop = get_tree().root.find_child("GameLoop", true, false) as GameLoop
+	var ticked := Run.life_time_ticks != _tick
+	_tick = Run.life_time_ticks
+	var tick_s := maxf(DB.balance.tick_seconds, 0.001)
+	if ticked:
+		_tick_u = 0.0
+	_tick_u = minf(maxf(_tick_u, _loop.acc / tick_s) if _loop != null else _tick_u + delta / tick_s, 1.0)
+	return ticked
+
+
+func _walk(vid: int, v: Dictionary, side: Vector2, ticked: bool, delta: float) -> TRACK:
+	var t: TRACK = _tracks.get_or_add(vid, TRACK.new())
+	t.step(Vector2(float(v["x"]), float(v["y"])) + side, ticked, _tick_u, delta)
+	return t
+
+
+## Następny odrzut tego stwora ruszy dopiero po `s` (chwila, w której efekt go dosięga).
+func delay_slide(vid: int, s: float) -> void:
+	if _tracks.has(vid):
+		(_tracks[vid] as TRACK).wait = s
+
+
+## Stwór za wejściem (`enter`) jest niewidoczny; gdy wchodzi na salę – krótkie pojawienie.
+func _place_on_road(d: Damned, v: Dictionary, ticked: bool, delta: float) -> void:
+	var t := _walk(d.victim_id, v, side_of(d.victim_id), ticked, delta)
+	d.position = t.at
+	d.walk(t.moved, t.face)
+	if d.outside and str(v.get("state", "")) != LAYOUT.STATE_ENTER:
+		d.outside = false
+		d.visible = true
+		d.appear()
+
+
+## Stałe przesunięcie w bok wg id – stwory z jednego wejścia nie idą gęsiego co do piksela.
+static func side_of(vid: int) -> Vector2:
+	return Vector2((vid * 37 % 29) / 14.0 - 1.0, (vid * 23 % 17) / 8.0 - 1.0) * SIDE
+
+
+## Zabity ginie na miejscu, przepuszczony odchodzi, zabrany (cela, koniec fali) znika od razu.
+func _remove(vid: int) -> void:
+	var d: Damned = _victims[vid]
+	_victims.erase(vid)
+	var how := str(_gone.get(vid, ""))
+	_gone.erase(vid)
+	if not d.on_road or how == "" or not d.visible:
+		d.queue_free()
+		return
+	_dying = _dying.filter(func(n: Variant) -> bool: return is_instance_valid(n))
+	_dying.append(d)
+	if how == "die":
+		d.die()
+	else:
+		d.leave()
+
+
+func _on_hit(p: Dictionary) -> void:
+	var d: Damned = _victims.get(int(p.get("victim", -1)), null)
+	if d != null and not bool(p.get("killed", false)):
+		d.hit()
+
+
+## Figury stworów na sali (bez bossa i bez umierających).
+func figures() -> Array[Damned]:
+	var out: Array[Damned] = []
+	for vid: int in _victims:
+		out.append(_victims[vid])
+	return out
+
+
+## null = nie ma jej na sali.
+func figure(vid: int) -> Damned:
+	return _victims.get(vid, null)
+
+
+## Pas posadzki, po którym chodzą stwory: obrys obchodu; bez dróg – linia pierścieni.
+static func lane() -> Rect2:
+	var last := RING_X[RING_X.size() - 1]
+	if not LAYOUT.on():
+		return Rect2(RING_X[0], VICTIM_FEET_Y, last - RING_X[0], 0)
+	var out := Rect2()
+	for p: Array in DB.rooms["loop"]:
+		var at := Vector2(float(p[0]), float(p[1]))
+		out = Rect2(at, Vector2.ZERO) if out == Rect2() else out.expand(at)
+	return out
+
+
+## Stopy stwora stojącego teraz na miejscu `ring` listy; bez niego – środek pasa (drogi) albo dawny pierścień.
+static func ring_feet(ring: int) -> Vector2:
+	if not LAYOUT.on():
+		return Vector2(RING_X[clampi(ring, 0, RING_X.size() - 1)], VICTIM_FEET_Y)
+	var rings: Array = Run.chute.rings if Run.chute != null else []
+	var v: VictimSystem.VictimInst = rings[ring] if ring >= 0 and ring < rings.size() else null
+	if v == null or v.path_id == &"":
+		return lane().get_center()
+	return LAYOUT.pos(v) + (side_of(v.id) if v.boss == &"" else Vector2.ZERO)
 
 
 ## Tykacz: plakietka z ceną zabicia i klikiem „przepuść”.
@@ -271,7 +408,8 @@ func _chute_pos() -> Vector2:
 ## Stoi tu jeszcze figura zabitego zaklęciem.
 func _ring_kept(i: int) -> bool:
 	for vid: int in keep:
-		if _victims.has(vid) and is_equal_approx((_victims[vid] as Damned).position.x, RING_X[i]):
+		var d := figure(vid)
+		if d != null and not d.on_road and is_equal_approx(d.position.x, RING_X[i]):
 			return true
 	return false
 
@@ -296,7 +434,7 @@ func victim_box(victim_id: int) -> Rect2:
 	if victim_id >= 0 and victim_id == _boss.victim_id:
 		return _boss.box()
 	var d: Damned = _victims.get(victim_id, null)
-	if d == null:
+	if d == null or d.on_road and d.outside:
 		return Rect2()
 	var h := d.fig_h()
 	return Rect2(d.position - Vector2(h * 0.25, h), Vector2(h * 0.5, h))

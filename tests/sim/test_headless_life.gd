@@ -176,6 +176,7 @@ func test_determinism_with_machines() -> void:
 
 func test_override_floor_time_changes_length() -> void:
 	GameAPI.max_ticks = 0
-	GameAPI.start_life({"seed": 1, "overrides": {"phase.floor_time_s.min": 120, "phase.floor_time_s.max": 120}})
+	GameAPI.start_life({"seed": 1, "overrides": {"phase.floor_time_s.min": 120, "phase.floor_time_s.max": 120,
+		"phase.wait_for_play": false}})
 	GameAPI.advance(DB.balance.s_to_ticks(300.0))
 	assert_almost_eq(float(GameAPI.last_summary["seconds"]), 120.0, 0.05)

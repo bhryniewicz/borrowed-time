@@ -1,5 +1,5 @@
 # Pasek trasy piętra (RouteBar w PhaseHud i na Sklepie-przystanku): węzły i stany ze snapshotu, wózek „tu jesteś”
-# jedzie przy wejściu do następnego węzła, podpowiedzi, klik startuje falę, reszta HUD-u wisi pod paskiem,
+# jedzie przy wejściu do następnego węzła, podpowiedzi, klik startuje falę, pasek bossa zastępuje trasę w walce,
 # przełącznik `ui.route_bar` przywraca dawny sztandar.
 extends GutTest
 
@@ -134,15 +134,17 @@ func test_click_starts_the_wave() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 
 
-func test_boss_life_and_spells_hang_below() -> void:
+## Walka z bossem (27.12.2026): pasek życia bossa zastępuje trasę, zaklęcia wiszą pod nim.
+## Po walce trasa wraca: test_phase_hud, test_offer_opens_and_closes_after_the_choice.
+func test_boss_life_replaces_the_route() -> void:
 	await _start()
 	_tick_until(PhaseSystem.HORDE)
 	Run.battle._cast("frenzy", 1)
 	_sync()
-	var under := _hud.route.position.y + ROUTE.HEIGHT
-	assert_true(_hud.route.visible and _hud.boss.visible and _hud.spells.visible)
-	assert_gt(_hud.boss.position.y, under)
-	assert_gt(_hud.spells.position.y, _hud.boss.position.y)
+	assert_false(_hud.route.visible)
+	assert_true(_hud.boss.visible and _hud.spells.visible)
+	assert_lt(_hud.boss.position.y, ROUTE.HEIGHT)
+	assert_gt(_hud.spells.position.y, _hud.boss.position.y + PhaseBossBar.FULL.y)
 
 
 func test_open_shop_shows_the_stop() -> void:
@@ -168,6 +170,14 @@ func test_long_route_fits_its_place() -> void:
 	bar.sync({"depth": 1, "route": long}, 0.0, 0.0)
 	assert_lt(bar.scale.x, 1.0)
 	assert_almost_eq(bar.size.x * bar.scale.x, bar.max_w, 0.1)
+
+
+func test_next_node_is_darker_than_the_current() -> void:
+	await _start()
+	var bar := _hud.route
+	assert_eq(bar._light(ROUTE.CURRENT), Color.WHITE)
+	assert_almost_eq(bar._light(ROUTE.NEXT).v, float(DB.balance.get_value("ui.route_next_light", 1.0)), 0.001)
+	assert_lt(bar._light(ROUTE.NEXT).v, ROUTE.DIM, "ciemniejszy nawet od mrugnięcia bieżącego")
 
 
 func test_switch_brings_the_old_sign_back() -> void:

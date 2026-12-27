@@ -71,12 +71,13 @@ func step() -> void:
 	if not PhaseSystem.on():
 		return
 	_track()
-	if _now() < _busy_until:
+	if _hands_now() < _busy_until:
 		return
 	for what: String in params["order"]:
 		if _do(what):
 			return
-	if bool(params.get("wait_breaks", false)) and _phase_name() == BREAK_PHASE:
+	if bool(params.get("wait_breaks", false)) and _phase_name() == BREAK_PHASE \
+			and not bool(_phase()["untimed"]):
 		return
 	for id: StringName in [PhaseSystem.ACTION_LEAVE_SHOP, PhaseSystem.ACTION_START_HORDE, PhaseSystem.ACTION_START_WAVE]:
 		var start := legal_of(id)
@@ -92,8 +93,9 @@ func stats() -> Dictionary:
 # --- walka -----------------------------------------------------------------------------------------------------
 
 func _battle_pull() -> void:
+	cast_step()
 	var mode := str(params["pull_when"])
-	if mode == PULL_NEVER or _phase_name() != BATTLE_PHASE or _now() < _busy_until:
+	if mode == PULL_NEVER or _hands_now() < _busy_until:
 		return
 	if mode == PULL_BOSS and int(_phase()["boss"]["hp"]) <= 0:
 		return
@@ -101,6 +103,7 @@ func _battle_pull() -> void:
 		if _affordable(a, int(params["pull_reserve"])):
 			decide(a)
 			_spend_attention("battle_pull")
+	cast_step()
 
 
 # --- przygotowanie ---------------------------------------------------------------------------------------------
@@ -156,7 +159,50 @@ func _build() -> bool:
 				and _clock_ok(a, "build"):
 			best = a
 			best_score = score
-	return _act(best, "hands", "build")
+	return _act(_at_nest(best), "hands", "build")
+
+
+## Ta sama akcja z najlepszym wolnym gniazdem (slot); bez drog albo bez zapowiedzi fali gra wybiera pierwsze wolne.
+func _at_nest(a: Dictionary) -> Dictionary:
+	var slot := best_nest(state()["room"], state()["phase"].get("incoming", {}), state()["floor"]["cells"],
+		float(DB.balance.get_value("phase.paths.near_px", 0.0)))
+	if a.is_empty() or slot < 0:
+		return a
+	var out := a.duplicate(true)
+	out["params"]["slot"] = slot
+	return out
+
+
+## Wolne gniazdo, obok ktorego (do near_px od odcinka wejsciowego) przejdzie najwiecej zapowiedzianych stworow; boss
+## liczy sie jak jeden stwor, remis = nizszy indeks; -1 = brak zapowiedzi albo wolnych gniazd.
+static func best_nest(room: Dictionary, incoming: Dictionary, cells: Array, near_px: float) -> int:
+	if room.is_empty() or incoming.is_empty():
+		return -1
+	var points := {}
+	for p: Dictionary in room["paths"]:
+		points[p["path_id"]] = p["points"]
+	var best := -1
+	var most := -1
+	for c: Dictionary in cells:
+		if int(c["machine"]) >= 0:
+			continue
+		var passing := 0
+		for p: Dictionary in incoming["paths"]:
+			if _line_distance(Vector2(c["base_x"], c["base_y"]), points[p["path_id"]]) <= near_px:
+				passing += int(p["count"]) + int(incoming["boss"].get("path_id", "") == p["path_id"])
+		if passing > most:
+			best = int(c["index"])
+			most = passing
+	return best
+
+
+static func _line_distance(at: Vector2, line: Array) -> float:
+	var out := INF
+	for i in range(1, line.size()):
+		var a := Vector2(line[i - 1][0], line[i - 1][1])
+		var b := Vector2(line[i][0], line[i][1])
+		out = minf(out, at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)))
+	return out
 
 
 func _buy() -> bool:
@@ -189,8 +235,10 @@ func _wants(item: String) -> bool:
 
 
 func _lever() -> bool:
+	if float(params["clock_share"]["lever"]) <= 0.0:
+		return false
 	for a in legal_of(ReelSystem.ACTION_PULL):
-		if _clock_ok(a, "lever"):
+		if _clock_ok(a, "lever") and _affordable(a, int(params.get("lever_reserve", 0))):
 			return _act(a, "lever", "lever")
 	return false
 
@@ -255,7 +303,7 @@ func _act(a: Dictionary, attention: String, bucket: String = "") -> bool:
 
 
 func _spend_attention(what: String) -> void:
-	_busy_until = _now() + float(params["attention_s"][what])
+	_busy_until = _hands_now() + float(params["attention_s"][what])
 
 
 func _phase() -> Dictionary:
@@ -268,6 +316,11 @@ func _phase_name() -> String:
 
 func _now() -> float:
 	return float(state()["life_time_s"])
+
+
+## Uwaga gracza plynie takze, gdy zegar pietra czeka na PLAY (life_time_s wtedy stoi).
+func _hands_now() -> float:
+	return float(state()["seconds"])
 
 
 ## Nowe pietro zeruje budzety; nowa przerwa zapisuje, co dalo sie w niej zrobic, gdyby gracz mial na to ochote.

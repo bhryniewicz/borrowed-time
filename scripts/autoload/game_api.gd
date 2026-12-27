@@ -286,7 +286,7 @@ func _between_actions(out: Array[Dictionary]) -> void:
 	_carry_actions(out)
 
 
-## M2: open_build, close_screen, build_machine (kazda definicja), dismantle (kazda Maszyna).
+## M2: open_build, close_screen, build_machine (kazda definicja), dismantle i move_machine (kazda Maszyna).
 func _floor_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
 	out.append(_action(&"open_build", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
@@ -315,6 +315,11 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 			"ACTION_DISMANTLE")
 		a2["preview"] = {"refund_scrap": Run.machines.dismantle_refund(def) if def != null else 0}
 		out.append(a2)
+	if Run.floor_sys.nested:
+		for m2 in Run.machines.instances:
+			var cv := Run.machines.can_move(m2.id)
+			out.append(_action(&"move_machine", KIND_BUILD, {"machine": m2.id}, {}, bool(cv["ok"]), cv["why"],
+				"ACTION_MOVE_MACHINE"))
 
 
 ## M4: sklep (buy_counter per pozycja – bez ekranu Lady od 21.12.2026; Szal – per Maszyna),
@@ -377,6 +382,19 @@ func _unlisted_why(id: StringName, params: Dictionary) -> String:
 	return String(can["why"]) if not bool(can["ok"]) else "unlisted"
 
 
+## build_machine i move_machine przyjmuja `slot` spoza listy (indeks floor.cells): powod odmowy albo "".
+func _slot_why(id: StringName, params: Dictionary) -> StringName:
+	if not params.has("slot") or not (id == &"build_machine" or id == &"move_machine"):
+		return &""
+	var slot: Variant = params["slot"]
+	if not (slot is int or slot is float):
+		return MachineSystem.WHY_NO_NEST
+	var need := 1
+	if id == &"build_machine":
+		need = Run.machines.floor_cells(DB.machine(StringName(str(params["machine"]))) as MachineDef)
+	return Run.machines.slot_error(int(slot), need)
+
+
 ## Wykonuje akcje z listy available_actions() (id + params zgodne, enabled). Inaczej {ok: false, reason: not_available}.
 func decide(action: Dictionary) -> Dictionary:
 	_decide_depth += 1
@@ -391,9 +409,12 @@ func _decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
 	var listed := StartFlow.begin_listed(params) if id == &"begin_life" else _find_listed(id, params)
-	if listed.is_empty() or not bool(listed.get("enabled", false)):
-		var why: String = String(listed.get("why_disabled", &"")) if not listed.is_empty() \
-			else _unlisted_why(id, params)
+	var usable := not listed.is_empty() and bool(listed.get("enabled", false))
+	var slot_why := _slot_why(id, params) if usable else &""
+	if not usable or slot_why != &"":
+		var why := String(slot_why)
+		if not usable:
+			why = String(listed.get("why_disabled", &"")) if not listed.is_empty() else _unlisted_why(id, params)
 		EventBus.emit(&"action", {"id": String(id), "params": params, "ok": false, "reason": why})
 		return {"ok": false, "reason": String(REASON_NOT_AVAILABLE), "result": {"why_disabled": why}}
 	EventBus.emit(&"action", {"id": String(id), "params": params, "ok": true})
@@ -469,8 +490,10 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"schematics_mark_seen":
 			result = Run.schematics.mark_seen(params.get("ids", null))
 		&"build_machine":
-			var m := Run.machines.build(StringName(str(listed["params"]["machine"])))
-			result = {"machine": m.id if m != null else -1}
+			var m := Run.machines.build(StringName(str(listed["params"]["machine"])), false, int(params.get("slot", -1)))
+			result = {"machine": m.id if m != null else -1, "slot": m.cells[0] if m != null else -1}
+		&"move_machine":
+			result = Run.machines.move(int(listed["params"]["machine"]), int(params.get("slot", -1)))
 		&"dismantle":
 			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
 		&"alembic_buy_cauldron":
@@ -494,9 +517,9 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"boss_card_done", \
-				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"spare_enemy":
+				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"spare_enemy", &"close_order":
 			result = Run.phase.decide(id, listed["params"])
-		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
+		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
 			var m := GameMenu.decide(id)
 			if m.has("ok"):

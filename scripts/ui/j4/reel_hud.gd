@@ -1,8 +1,8 @@
 # ReelHud – reżyseria wygranej automatu nad bębnami (makieta v3, mock/fx/layer.py + ambient/layer.py; zatwierdzona
 # 16.12.2026). Czyta oś czasu z ReelGrid (`play()`, `play_time()`, sygnał `cue`) i rysuje w układzie panelu:
 # * plakietka wypłaty (jedna linia: wyskakuje z linii na nadproże nad bębnami; kilka linii: żetony „+N” na nadprożu,
-#   w fazie sumy scalone w jedną plakietkę); nad nią okrzyk (ReelShout – grafika, dziecko pod plakietkami); tier 2 –
-#   okrzyk poziomu 3 + migająca ramka okna i iskry; tier 3 – WIELKI STRZAŁ (ReelBigShot, tu tylko nagrody i oczy);
+#   w fazie sumy scalone w jedną plakietkę); bez okrzyków („CIACH!” itp. usunięte – autor 27.12.2026); tier 2 –
+#   migająca ramka okna i iskry; tier 3 – WIELKI STRZAŁ (ReelBigShot, tu tylko nagrody i oczy);
 # * nagrody lecą z pól do liczników (Krew, Dusze, timer) – licznik dolicza w chwili przylotu (hold/release w
 #   ResourceRowJ4 / HourglassNiche; stan gry jest już po decyzji – opóźniamy tylko wyświetlanie);
 # * dźwięki pokazu (reel_win_<sym> na starcie pokazu; tier 3 – ReelBigShot) – ReelSfx;
@@ -50,7 +50,6 @@ var shake_target: Control
 
 var _plaque: ReelPlaque
 var _chips: Array[ReelPlaque] = []
-var _shout: ReelShout
 var _fx: Control  # iskry, żetony, fale (normalne mieszanie)
 var hood: PanelHood  # światło z pustki kaptura w łuku (null – sonda bez panelu)
 var _glow: Control  # poświata bębnów (mieszanie addytywne)
@@ -83,19 +82,11 @@ func _ready() -> void:
 	_fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_fx.draw.connect(_draw_fx)
 	add_child(_fx)
-	_shout = ReelShout.new()  # pod plakietkami – okrzyk nigdy nie zasłania kwoty
-	_shout.grid = grid
-	_shout.impact.connect(func(at_t: float, amp: float, dur: float) -> void:
-		_imp.append(Vector4(at_t, amp, dur, 0.0)))
-	add_child(_shout)
-	if ReelWinFx.WIN_FX_V2:  # wygrane v2: efekty miejscowe na bębnach, okrzyk na nadprożu (kwota – ReelWinBoard u góry)
+	if ReelWinFx.WIN_FX_V2:  # wygrane v2: efekty miejscowe na bębnach (kwota – ReelWinBoard u góry)
 		var wfx := ReelWinFx.new()
 		wfx.grid = grid
 		wfx.impact.connect(func(at_t: float, amp: float, dur: float) -> void: _imp.append(Vector4(at_t, amp, dur, 0.0)))
 		add_child(wfx)
-		var ws := ReelWinShout.new()
-		ws.grid = grid
-		add_child(ws)
 	_plaque = _new_plaque()
 	grid.cue.connect(_on_cue)
 	EventBus.reels_spun.connect(_on_spun)
@@ -246,7 +237,7 @@ func _sum_lines(p: ReelPlay, col: Color) -> Array:
 func _texts(p: ReelPlay, t: float) -> void:
 	_hide_texts()
 	if ReelWinFx.owns(p):
-		return  # wygrane v2: okrzyk na nadprożu (ReelWinShout), kwota w polu wygranych (ReelWinBoard)
+		return  # wygrane v2: kwota w polu wygranych (ReelWinBoard)
 	if p.big_shot:
 		return  # kwota w tabliczce napisu WIELKIEGO STRZAŁU (ReelBigShot)
 	if not p.has_wins():
@@ -258,8 +249,7 @@ func _texts(p: ReelPlay, t: float) -> void:
 		var sh := p.shows[0]
 		var d := t - float(sh["t0"]) - PLAQUE_DELAY_S
 		var t_end := p.end_s
-		var hidden := _shout.hides_plaque(t)  # okrzyk poziomu 4 pokazuje kwotę pod sobą
-		if d >= 0.0 and t < t_end and not hidden and not (t > t_end - BLINK_END_S and not blink.call(1.0 / 30.0)):
+		if d >= 0.0 and t < t_end and not (t > t_end - BLINK_END_S and not blink.call(1.0 / 30.0)):
 			_plaque.set_lines([[_show_text(sh), TEXT_FONT, Pal.BONE if blink.call(0.4) else Pal.FLESH]])
 			_plaque.border = Pal.BLOOD if blink.call(0.14) else Pal.SCAB
 			_plaque.border2 = null
@@ -327,7 +317,7 @@ func _target(res: String) -> Vector2:
 			return SidePanelSlots.rect("cur_blood").get_center()
 		"souls":
 			return SidePanelSlots.rect("cur_souls").get_center()
-	return SidePanelSlots.rect("timer").get_center()
+	return niche.position + niche.timer_rect.get_center()
 
 
 func _build_tokens(p: ReelPlay) -> void:

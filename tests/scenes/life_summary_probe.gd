@@ -3,7 +3,7 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--abandoned=1]
-#   [--done=1] [--quit=<s>]
+#   [--done=1] [--quit=<s>] [--unlock=1] – wiersz odblokowanych pięter
 #   [--center=1]
 #   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --abandoned=1 –
 #   porzucone (bez wierszy i Udziałów)
@@ -27,6 +27,7 @@ const PICK_AFTER_S := 1.6  # tyle widać ofertę, zanim sonda wybierze
 
 func _ready() -> void:
 	var gamble := false
+	var unlock := {}
 	var pick := ""
 	var result := "win"
 	var n := ROWS.size()
@@ -45,6 +46,8 @@ func _ready() -> void:
 			n = clampi(int(v), 1, ROWS.size())
 		elif a == "--won=1":
 			won = true
+		elif a == "--unlock=1":
+			unlock = {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep()}
 		elif a == "--abandoned=1":
 			abandoned = true
 			n = 0
@@ -82,7 +85,7 @@ func _ready() -> void:
 	var reason := "level_closed" if won else ("abandoned" if abandoned else "sand_out")
 	s.setup({"reason": reason, "outcome": LevelSystem.OUTCOME_ABANDONED if abandoned else "", "won": won, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
-		"machines_built": 5, "gamble": offer})
+		"machines_built": 5, "gamble": offer, "unlocked_floors": unlock})
 	add_child(AudioHub.new())  # w grze stoi w main.tscn
 	add_child(s)
 	if center:

@@ -30,7 +30,7 @@ func test_offer_overlay_blocks_rest() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	var ids := GameAPI.available_actions().map(func(a: Dictionary) -> StringName: return a["id"])
-	assert_eq(ids, [&"stay_floor", &"descend_floor", &"open_menu"])
+	assert_eq(ids, [&"stay_floor", &"descend_floor", &"close_order", &"open_menu"])
 	assert_eq(GameAPI.overlay(), &"phase_offer")
 	assert_eq(GameAPI.run_save_block(), GameAPI.WHY_DECISION_OPEN)
 	assert_false(bool(GameAPI.decide({"id": "pull_lever"})["ok"]))

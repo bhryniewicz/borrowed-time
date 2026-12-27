@@ -3,7 +3,8 @@
 # brak skryptu = efekt ogólny z _base.gd. Wspólne dla wszystkich i rysowane tutaj: dymek z nazwą przy odpaleniu, pasek
 # życia barier, znaki stanów nad stworami (znaki spowolnienia i osłabienia ma TrapFx).
 # Zabici w chwili odpalenia stoją na pierścieniach (WallView.keep) do ctx.impact(). Warstwy: `under` pod pułapkami,
-# `mid` nad nimi za stworami, ten węzeł nad wszystkim. Tylko czyta snapshot i zdarzenia.
+# `mid` nad nimi i nad stworami (od 27.12 idą między pułapkami), pod znakami i pociskami, ten
+# węzeł nad wszystkim. Tylko czyta snapshot i zdarzenia.
 extends Control
 
 ## Nigdy nie pada: czeka na nią skrypt, którego kontekst już skończono (ctx.wait).
@@ -27,8 +28,8 @@ const METER := Vector2(120, 12)
 const U := 3.0
 const MARK_PX := 2.0
 const MARK_STEP := 30.0
-const MARK_UP := 6.0
-const MARK_UP_2 := 34.0  # rząd nad znakami TrapFx (osłabiony, spowolniony)
+const MARK_UP := 13.0
+const MARK_UP_2 := 41.0  # rząd nad znakami TrapFx (osłabiony, spowolniony)
 const FEET_BAND := 60.0
 ## Znaki stanów 11×11: # jasny, + ciemny.
 const MARKS := {
@@ -460,7 +461,12 @@ func cell_rect(cell: int) -> Rect2:
 
 
 func ring_feet(ring: int) -> Vector2:
-	return Vector2(WallView.RING_X[clampi(ring, 0, WallView.RING_X.size() - 1)], WallView.VICTIM_FEET_Y)
+	return WallView.ring_feet(ring)
+
+
+## Lewy koniec linii przy tylnej ścianie (szyna pieczęci Archiwum) – stały, niezależny od stworów.
+func back_line() -> Vector2:
+	return Vector2(WallView.RING_X[0], WallView.VICTIM_FEET_Y)
 
 
 func field_rect() -> Rect2:
@@ -468,9 +474,7 @@ func field_rect() -> Rect2:
 
 
 func ground_rect() -> Rect2:
-	var a := ring_feet(0)
-	var b := ring_feet(WallView.RING_X.size() - 1)
-	return Rect2(a.x, a.y - FEET_BAND * 0.5, b.x - a.x, FEET_BAND)
+	return WallView.lane().grow_individual(0, FEET_BAND * 0.5, 0, FEET_BAND * 0.5)
 
 
 func machine_json(id: int) -> Dictionary:

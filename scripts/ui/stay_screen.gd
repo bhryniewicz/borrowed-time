@@ -1,10 +1,14 @@
 # StayScreen – ekran „Co dalej?” po hordzie (w grze otwiera go PhaseOfferFlow): dwie karty (StayCard) „Zostaję”
 # i „Schodzę”. Wspólny ekran wyboru (ChoiceFullscreen: klik w kartę, ←/→ + Enter, 1–2, stempel) z tym samym tytułem
 # co inne wybory; pod nim jeden wiersz: piętro i ile fal za nami. Stoi od pierwszej klatki, bez wjazdu.
-# Piętro wyczyszczone (`can_stay` = false): sama karta zejścia.
-# `ask(dane)` → `decided(&"stay" | &"descend")` w chwili uderzenia stempla → `closed`.
-# Dane: {floor_no, photo, wave, waves, can_stay, chance, chances (0 = bez wiersza), next_wave: {kind, count},
-#   next: {no, photo, time_min, time_max (s)}} – ekran nic nie liczy i nie woła GameAPI.
+# Piętro wyczyszczone (`can_stay` = false): sama karta zejścia. Po bossie z otwartą głębią (`can_close`): „Zamykam
+# zlecenie” i „Schodzę głębiej”.
+# `ask(dane)` → `decided(&"stay" | &"descend" | &"close")` w chwili uderzenia stempla → `closed`.
+# Dane: {floor_no, photo, wave, waves, can_stay, can_close?, chance, chances (0 = bez wiersza),
+#   next_wave: {kind, count},
+#   next: {no, photo, time_min, time_max (s), firm (run.phase.offer.firm),
+#   name? (nazwa piętra), goal? {floor_no, boss}: na którym piętrze czeka boss i jak się nazywa}}
+# – ekran nic nie liczy i nie woła GameAPI.
 class_name StayScreen
 extends ChoiceFullscreen
 
@@ -12,6 +16,7 @@ signal decided(option: StringName)
 
 const STAY := &"stay"
 const DESCEND := &"descend"
+const CLOSE := &"close"
 const INFO_PX := 32
 const INFO_GAP := 8
 const CARD_GAP := 72.0
@@ -31,9 +36,12 @@ func _ready() -> void:
 func ask(data: Dictionary) -> void:
 	_data = data
 	var can_stay := bool(data["can_stay"])
-	_options.assign([STAY, DESCEND] if can_stay else [DESCEND])
+	var can_close := bool(data.get("can_close", false))
+	_options.assign([STAY, DESCEND] if can_stay else ([CLOSE, DESCEND] if can_close else [DESCEND]))
 	var info := tr("UI_STAY_INFO_FMT").format({"floor": data["floor_no"], "n": data["wave"], "of": data["waves"]})
-	open({"title": tr("UI_STAY_TITLE"), "line": info}, [_stay(), _descend()] if can_stay else [_descend()])
+	var cards := {STAY: _stay, DESCEND: _descend, CLOSE: _close}
+	open({"title": tr("UI_STAY_TITLE"), "line": info},
+		_options.map(func(o: StringName) -> Dictionary: return (cards[o] as Callable).call()))
 	AudioHub.play("card_flip")
 	_ready_to_pick()
 	_place()
@@ -56,15 +64,36 @@ func _stay() -> Dictionary:
 		_row("UI_STAY_DAMNED", str(w["count"]))])
 
 
+func _close() -> Dictionary:
+	return _card(_data["floor_no"], _data["photo"], "UI_STAY_CLOSE",
+		[_row("UI_STAY_RESULT", tr("UI_STAY_RESULT_WON"))])
+
+
 func _descend() -> Dictionary:
 	var n: Dictionary = _data["next"]
-	var rows := [_row("UI_STAY_FLOOR_TIME", "%s–%s" % [MenuBits.mmss(n["time_min"]), MenuBits.mmss(n["time_max"])])]
+	var rows: Array = []
+	var goal: Dictionary = n.get("goal", {})
+	if not goal.is_empty():
+		rows.append({"head": tr("UI_STAY_FLOOR_FMT").format({"n": goal["floor_no"]}), "value": goal["boss"]})
+	rows.append(_row("UI_STAY_FLOOR_TIME", "%s–%s" % [MenuBits.mmss(n["time_min"]), MenuBits.mmss(n["time_max"])]))
+	if bool(_data.get("can_close", false)):
+		return _down_card(n, rows, "UI_STAY_DEEPER")
 	if not bool(_data["can_stay"]):
-		return _card(n["no"], n["photo"], "UI_STAY_DESCEND", rows).merged({"note": tr("UI_STAY_CLEARED")})
+		return _down_card(n, rows).merged({"note": tr("UI_STAY_CLEARED")})
 	if int(_data["chances"]) > 0:
 		rows.append(_row("UI_STAY_CHANCES", tr("UI_STAY_CHANCES_FMT").format({"n": _data["chance"],
 			"of": _data["chances"]})))
-	return _card(n["no"], n["photo"], "UI_STAY_DESCEND", rows)
+	return _down_card(n, rows)
+
+
+## Karta zejścia; kto trzyma z firmą, ma na niej jej pieczęć.
+func _down_card(n: Dictionary, rows: Array, title := "UI_STAY_DESCEND") -> Dictionary:
+	var out := _card(n["no"], n["photo"], title, rows)
+	if str(n.get("name", "")) != "":
+		out["tag"] += " · " + str(n["name"])
+	if str(n.get("firm", "")) != "":
+		out["firm"] = n["firm"]
+	return out
 
 
 func _card(floor_no: int, photo: StringName, title: String, rows: Array) -> Dictionary:

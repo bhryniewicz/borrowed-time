@@ -1,4 +1,5 @@
 # Bot losowy: z prawdopodobienstwem act_chance bierze losowa legalna akcje z available_actions().
+# Krecenie jest stale (BotBase.phase_step): przygotowawczym, gdy ma monety, bojowym, gdy ma Dusze.
 class_name BotRandom
 extends BotBase
 
@@ -10,6 +11,7 @@ func _init(bot_seed: int = 0) -> void:
 	super(bot_seed)
 	bot_name = &"random"
 	side_deal_chance = 0.5  # ROBOCZE
+	allow_reels = true
 
 
 func step() -> void:

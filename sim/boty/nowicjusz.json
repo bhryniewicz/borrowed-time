@@ -23,6 +23,7 @@
     "quartz"
   ],
   "blood_for_battle": 150,
+  "lever_reserve": 50,
   "pull_when": "horde",
   "pull_reserve": 20,
   "survivor": [

@@ -64,7 +64,7 @@ func test_descend_shows_the_title_at_once() -> void:
 	assert_true(t.active() and t.visible)
 	assert_false(_hub.lift.active())
 	assert_eq(t.modulate.a, 1.0, "zasłania od pierwszej klatki")
-	assert_eq(t._title.text, "Otchłań")
+	assert_eq(t._title.text, "Archiwum Spraw")
 	assert_eq(t._number.text, "Piętro 2")
 	assert_eq(t._art, HUB.CARD.ARTS[1])
 	assert_false(_hud.sign_view.busy())
@@ -132,7 +132,7 @@ func test_life_start_with_the_tutorial() -> void:
 	assert_false(_paused())
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
 	Run.tutorial._finish(Run.TutorialSystem.DONE_ABANDONED)  # koniec rozmowy
-	assert_false(Hourglass.is_paused())
+	assert_false(Hourglass.is_blocked())
 	GameAPI.tutorial_ui = false
 
 

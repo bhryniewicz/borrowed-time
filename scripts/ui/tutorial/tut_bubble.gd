@@ -9,6 +9,7 @@ const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const FOOT_GAP := 12.0
 const MIN_H := 160.0
+const HANG_UP := "UI_TUT_HANG_UP"  # koniec rozmowy: czerwona słuchawka zamiast napisu
 
 var next: Control
 var width := 372.0
@@ -22,6 +23,7 @@ var _back_t := 0.0
 var _shown := 0.0
 var _foot := true
 var _next_on := false
+var _next_label := ""
 
 
 func _init(id: StringName, w := 372.0, font_px := 22) -> void:
@@ -61,13 +63,20 @@ func aside(text: String, seconds: float) -> void:
 
 func set_next(on: bool, key: String) -> void:
 	var t := tr(key) if key != "" else ""
-	if on == _next_on and t == next.text:
+	if on == _next_on and t == _next_label:
 		return
 	_next_on = on
+	_next_label = t
 	next.visible = on and _foot
-	next.text = t
-	next.fit_size()
+	if key == HANG_UP:
+		next.show_art(&"tut_btn_hang_up", t)
+	else:
+		next.show_text(t, _next_kind())
 	_layout()
+
+
+func _next_kind() -> int:
+	return BUTTON.Kind.PAPER
 
 
 func typing() -> bool:

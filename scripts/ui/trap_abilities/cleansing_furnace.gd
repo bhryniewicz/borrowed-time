@@ -1,6 +1,6 @@
 # WYPALONY KRĄG (Piec oczyszczenia): z pieca biegnie lont do objętej pułapki, a od niej do każdego stworu, który przy
-# niej stoi – pod nim wypala się płonący krąg pieczęci (stwory stoją na pierścieniach, nie dosłownie przy pułapce, więc
-# krąg leży tam, gdzie naprawdę pali). Obwód znaku pod pułapką to zegar: żarzy się tyle, ile zostało czasu.
+# niej idzie – pod nim wypala się płonący krąg pieczęci i sunie z nim po drodze.
+# Obwód znaku pod pułapką to zegar: żarzy się tyle, ile zostało czasu.
 # Stwór, który przyjdzie później, dostaje krąg przy pierwszym oparzeniu; krąg, w którym stwór przestał się palić (należy
 # już do innej pułapki), gaśnie. Koniec: kręgi gasną od środka, podpaleni niosą ogień u stóp dokładnie tyle, co `burn`.
 # Taśmy i czasy: data/trap_ability_fx/cleansing_furnace.json.
@@ -32,7 +32,7 @@ func on_event(ctx: RefCounted, name: StringName, p: Dictionary) -> void:
 	var g: Dictionary = ctx.victim_at(int(p.get("victim", -1)))
 	if name == &"trap_hit" and str(p["effect"]) == "ability:" + str(ctx.payload.get("ability", "burning_circle")):
 		if is_instance_valid(_zone):
-			_zone.burned(int(p["ring"]), g)
+			_zone.burned(int(p["victim"]), g)
 		if not g.is_empty():
 			_sear(ctx, g)
 	elif name == &"creature_status" and str(p["status"]) == "burn" and not g.is_empty():
@@ -83,7 +83,7 @@ class Circle:
 	const SKIP := 3  # ślad do kręgu wychodzi spod pułapki
 	const RING_EDGE := Vector2(104, 40)  # obwód kręgu na taśmie
 
-	var _spots := {}  # nr pierścienia → {at, node, hit_t, born, boss}
+	var _spots := {}  # id stwora → {at, node, hit_t, born}
 
 	func _init() -> void:
 		super()
@@ -93,43 +93,45 @@ class Circle:
 	func on_start() -> void:
 		in_s = _strike()
 		for g: Dictionary in ctx.targets if t <= 0.0 and float(z.get("left_s", duration_s)) >= duration_s else []:
-			_light(_ring_of(g), g)
+			_light(int(g["id"]), g)
 
-	## Stwór na tym pierścieniu właśnie oberwał od kręgu.
-	func burned(ring: int, g: Dictionary) -> void:
-		if ending != "" or ring < 0:
+	## Stwór właśnie oberwał od kręgu.
+	func burned(id: int, g: Dictionary) -> void:
+		if ending != "":
 			return
-		if _spots.has(ring) and not g.is_empty() and bool(g["boss"]) != bool(_spots[ring]["boss"]):
-			_put_out(ring, ctx.param("cut_speed", 1.0))  # boss stoi gdzie indziej niż zwykły stwór z tego pierścienia
-		if _spots.has(ring):
-			_spots[ring]["hit_t"] = t
+		if _spots.has(id):
+			_spots[id]["hit_t"] = t
 		elif not g.is_empty():
-			_light(ring, g)
+			_light(id, g)
 
 	func sync(j: Dictionary) -> void:
 		super(j)
 		if ending != "":
 			return
 		var dead: bool = not traps.is_empty() and _is_broken(int(traps[0]["id"]))
-		var rings: Array = (ctx.snap.get("chute", {}) as Dictionary).get("rings", [])
-		for ring: int in _spots.keys():
-			var here: bool = ring < rings.size() and rings[ring] != null
-			if not here:
-				_spots[ring]["hit_t"] = t  # puste miejsce: krąg czeka na następnego
-			if dead or t - float(_spots[ring]["hit_t"]) > ctx.param("forget_s", 1.6):
-				_put_out(ring, 1.0)
+		for id: int in _spots.keys():
+			var g: Dictionary = ctx.victim_at(id)
+			if not g.is_empty():
+				_move(_spots[id], g["feet"])
+			if dead or g.is_empty() or t - float(_spots[id]["hit_t"]) > ctx.param("forget_s", 1.6):
+				_put_out(id, 1.0)
+
+	func _move(s: Dictionary, at: Vector2) -> void:
+		s["at"] = at
+		if is_instance_valid(s["node"]):
+			(s["node"] as Control).position = ctx.snapped2(at)
 
 	func on_end(reason: String) -> void:
-		for ring: int in _spots.keys():
-			_put_out(ring, 1.0 if reason == "expired" else ctx.param("cut_speed", 1.0))
+		for id: int in _spots.keys():
+			_put_out(id, 1.0 if reason == "expired" else ctx.param("cut_speed", 1.0))
 
 	func paint() -> void:
 		if traps.is_empty():
 			return
 		var foot: Vector2 = traps[0]["feet"]
 		var beat := 0 if ctx.still else int(t * 8.0)
-		for ring: int in _spots:
-			var s: Dictionary = _spots[ring]
+		for id: int in _spots:
+			var s: Dictionary = _spots[id]
 			var u := 1.0 if ctx.still else (t - float(s["born"])) / maxf(in_s, 0.01)
 			trail(self, foot, s["at"], u, k_out(), beat, RING_EDGE)
 		_clock(foot + Vector2(0, ctx.param("clock_down")), beat)
@@ -153,36 +155,28 @@ class Circle:
 			if tall > 0.0:
 				draw_rect(Rect2(at - Vector2(2, 2 + tall), Vector2(4, tall)), Pal.BLOOD)
 
-	func _light(ring: int, g: Dictionary) -> void:
-		if ring < 0 or _spots.has(ring):
+	func _light(id: int, g: Dictionary) -> void:
+		if _spots.has(id):
 			return
-		var boss := bool(g.get("boss", false))
-		var at: Vector2 = g["feet"] if boss else ctx.ring_feet(ring)
-		var s := {"at": at, "hit_t": t, "born": t, "boss": boss, "node": null}
-		_spots[ring] = s
+		var at: Vector2 = g["feet"]
+		var s := {"at": at, "hit_t": t, "born": t, "node": null}
+		_spots[id] = s
 		if ctx.still:
 			s["node"] = ctx.tape("ring", at)
 			return
 		var cast: Control = ctx.tape("cast", at)
 		s["node"] = cast
 		cast.finished.connect(func() -> void:
-			if ending == "" and is_same(_spots.get(ring, null), s):
-				s["node"] = ctx.tape("ring", at))
+			if ending == "" and is_same(_spots.get(id, null), s):
+				s["node"] = ctx.tape("ring", s["at"]))
 
-	func _put_out(ring: int, speed: float) -> void:
-		var s: Dictionary = _spots[ring]
+	func _put_out(id: int, speed: float) -> void:
+		var s: Dictionary = _spots[id]
 		if ending == "":
-			_spots.erase(ring)
+			_spots.erase(id)
 		if is_instance_valid(s["node"]):
 			(s["node"] as Node).queue_free()
 		ctx.tape("end", s["at"], {"speed": speed})
-
-	func _ring_of(g: Dictionary) -> int:
-		var rings: Array = (ctx.snap.get("chute", {}) as Dictionary).get("rings", [])
-		for i in rings.size():
-			if rings[i] != null and int(rings[i]["id"]) == int(g["id"]):
-				return i
-		return -1
 
 	func _is_broken(id: int) -> bool:
 		var m: Dictionary = ctx.machine_json(id)

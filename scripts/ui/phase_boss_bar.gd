@@ -1,38 +1,47 @@
-# PhaseBossBar – pasek życia bossa u góry pola (PhaseHud; makieta boss_walka): żelazna belka na siatce 3 px,
-# segmenty (jeden punkt życia, przy długim życiu najwyżej MAX_SEG) i rogata czaszka; pod belką płytka: rodzaj i liczby
-# (żaden napis nie leży na życiu ani na smudze). Czas bossa pokazuje tylko zegar panelu (autor 25.12.2026).
-# Cios (`boss_hit`): utracona część zostaje na chwilę jasna, potem znika skokami; ciosy zaklęcia
-# czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: smuga znika od razu po chwili.
+# PhaseBossBar – pasek życia bossa u góry pola (PhaseHud, 27.12.2026): na czas walki z bossem zastępuje pasek trasy.
+# Kamienna belka w żelaznych okuciach (`boss_bar_*`, art/v3/three/boss_bar/), z lewej medalion z samą głową bossa – bez
+# nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z `phase.boss.bar_ticks_hp` ([drobna, gruba]
+# w punktach życia) i liczba „4871 / 5500”. Wąska rynienka pod spodem to bieżący gruby odcinek – widać na niej
+# każdy cios.
+# Cios (`boss_hit`): krew szybko spływa, utracona część zostaje na chwilę jasna i znika płynnie z opóźnieniem; ciosy
+# zaklęcia czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: krew od razu na miejscu, smuga znika naraz.
 class_name PhaseBossBar
 extends Control
 
-const U := 3.0  # piksel belki
-const SIZE := Vector2(432, 39)  # sama belka
-const TAB_H := 27.0
-const TAB_X := 27.0  # płytki od końców belki
-const TAB_PAD := 12.0
-const FULL := Vector2(432, 63)  # belka z płytkami (płytka zachodzi na belkę o U)
-const IN := Rect2(12, 9, 408, 21)  # wnętrze na życie
-const SKULL := &"phase_boss_skull"
-const SKULL_SCALE := 3.0
-const SKULL_AT := Vector2(-24, -3)
-const SKULL_UP := 5.0  # tyle miejsca nad belką na rogi czaszki
-const MAX_SEG := 12
+const FULL := Vector2(760, 84)
+const IN := Rect2(84, 26, 644, 29)  # rynna na życie (jak IN w pack.py)
+const BELT := Rect2(89, 63, 636, 7)  # rynienka bieżącego odcinka
+const SC := 0.5  # px ekranu na px pliku
+const FRAME := &"boss_bar_frame"
+const LIFE := &"boss_bar_life"
+const LAG := &"boss_bar_lag"
+const MEDAL_FMT := "boss_bar_medal_%s"
+const MEDAL_AT := Vector2(-4, -8)  # medalion ma margines na rogi
+const DEAD := Color(0.5, 0.5, 0.55)  # boss padł, horda jeszcze trwa
+const U := 3.0  # piksel płytek HUD-u bitwy (`plate`)
+const FINE_H := 8.0
+const FINE_W := 1.0
+const THICK_W := 2.0
+const EDGE_W := 2.0  # jasny brzeg krwi
+const MIN_STEP := 5.0  # gęstszej podziałki nie rysuje (px)
+const OUTLINE := 10
+const FALL_K := 16.0  # krew dogania stan (1/s)
 const HOLD_S := 0.45
-const DRAIN_S := 0.05
-const DRAIN_PX := 15.0
-const RIVETS: Array[Vector2] = [Vector2(6, 6), Vector2(6, 30), Vector2(423, 6), Vector2(423, 30)]
-const CHIPS: Array[int] = [33, 96, 141, 222, 303, 351]  # wyszczerbienia brzegu
-const NAMES := {&"mini": "UI_PHASE_BOSS_MINI", &"main": "UI_PHASE_BOSS_MAIN"}
+const LAG_K := 3.5  # smuga: im dłuższa, tym szybciej (1/s)
+const LAG_MIN := 46.0  # px/s
+const BIG_PX := 14.0  # duży cios wstrzymuje smugę od nowa, drobne jej nie zatrzymują
 
 var hold: PhaseSpellHold
 
 var _hp := 0
 var _max := 0
 var _kind := &""
+var _ticks: Array = []
+var _shown := 0.0  # punkty życia na ekranie (dogania _hp)
 var _lag_px := 0.0  # szerokość życia razem z jasną smugą
 var _t := 0.0
 var _debt := 0  # ciosy zaklęcia, których jeszcze nie widać
+var _over := Control.new()  # podziałka i liczby: ostre piksele nad malowaną krwią
 
 
 func _init() -> void:
@@ -40,7 +49,12 @@ func _init() -> void:
 	size = FULL
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	UiAssets.linear(self)
+	_over.name = "Scale"
+	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_over.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_over.draw.connect(_draw_scale)
+	add_child(_over)
 
 
 func _ready() -> void:
@@ -56,14 +70,17 @@ func sync(boss: Dictionary) -> void:
 	var top := int(boss.get("hp_max", 0))
 	var kind := StringName(str(boss.get("kind", "")))
 	visible = top > 0
+	_ticks = boss.get("bar_ticks_hp", [])
 	if hp == _hp and top == _max and kind == _kind:
 		return
-	if top != _max:
-		_lag_px = 0.0
+	var other := top != _max or kind != _kind
 	_hp = hp
 	_max = top
 	_kind = kind
-	queue_redraw()
+	if other:
+		_lag_px = 0.0
+		_shown = hp
+	_redraw()
 
 
 ## Część życia, którą zabrał ostatni cios (px smugi).
@@ -71,9 +88,33 @@ func streak() -> float:
 	return maxf(0.0, _lag_px - _px(_hp))
 
 
-## Napis płytki (testy).
-func name_text() -> String:
-	return ("%s  %d / %d" % [tr(NAMES.get(_kind, NAMES[&"mini"])), _hp, _max]).to_upper()
+## Liczby na pasku (testy).
+func hp_text() -> String:
+	return "%d / %d" % [_hp, _max]
+
+
+## Miejsca podziałki w rynnie (px od jej lewej): `i` 0 – drobna, 1 – gruba; za gęsta – pusto.
+func ticks(i: int) -> Array[float]:
+	var out: Array[float] = []
+	var every := _tick(i)
+	if every <= 0 or IN.size.x * every / maxf(1.0, _max) < MIN_STEP:
+		return out
+	for hp in range(every, _max, every):
+		out.append(_px(hp))
+	return out
+
+
+## Bieżący gruby odcinek: [punkty w odcinku, pełny odcinek]; po równym progu znów pełny.
+func segment(hp: float) -> Array[float]:
+	var every := float(_tick(1))
+	if every <= 0.0 or every >= _max:
+		return [hp, float(_max)]
+	var left := fmod(hp, every)
+	return [every if left <= 0.0 and hp > 0.0 else left, every]
+
+
+func _tick(i: int) -> int:
+	return int(_ticks[i]) if i < _ticks.size() else 0
 
 
 func _on_hit(p: Dictionary) -> void:
@@ -93,74 +134,89 @@ func _on_released() -> void:
 
 
 func _strike(hp: int, damage: int) -> void:
+	var fresh := streak() <= 0.0
 	_hp = maxi(0, hp)
 	_lag_px = maxf(_lag_px, _px(_hp + damage))
-	_t = 0.0
-	queue_redraw()
+	if fresh or _px(damage) >= BIG_PX:
+		_t = 0.0
+	_redraw()
 
 
 func _process(delta: float) -> void:
-	if streak() <= 0.0:
+	var falls := not is_equal_approx(_shown, _hp)
+	if falls:
+		var k := 1.0 if Settings.reduce_motion else 1.0 - exp(-FALL_K * delta)
+		_shown = lerpf(_shown, _hp, k)
+		if absf(_shown - _hp) < 0.5:
+			_shown = _hp
+	if streak() > 0.0:
+		_t += delta
+		if _t >= HOLD_S:
+			_lag_px -= INF if Settings.reduce_motion else maxf(LAG_MIN, streak() * LAG_K) * delta
+			_lag_px = maxf(_lag_px, _px(_hp))
+	elif not falls:
 		return
-	_t += delta
-	if _t < HOLD_S:
-		return
-	if Settings.reduce_motion:
-		_lag_px = 0.0
-	elif _t >= HOLD_S + DRAIN_S:
-		_t = HOLD_S
-		_lag_px -= DRAIN_PX
+	_redraw()
+
+
+func _redraw() -> void:
 	queue_redraw()
+	_over.queue_redraw()
 
 
-func _px(hp: int) -> float:
-	return snappedf(IN.size.x * clampf(float(hp) / maxf(1.0, _max), 0.0, 1.0), U)
+func _px(hp: float) -> float:
+	return roundf(IN.size.x * clampf(hp / maxf(1.0, _max), 0.0, 1.0))
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2(0, 6), SIZE), Color(Pal.INK, 0.55))
-	_draw_text()  # płytki wiszą spod belki
-	draw_rect(Rect2(0, U, SIZE.x, SIZE.y - U * 2.0), Pal.VOID)
-	draw_rect(Rect2(U, 0, SIZE.x - U * 2.0, SIZE.y), Pal.VOID)
-	draw_rect(Rect2(U, U, SIZE.x - U * 2.0, SIZE.y - U * 2.0), Pal.PANEL)
-	draw_rect(Rect2(U, U, SIZE.x - U * 2.0, U), Pal.ASH_LIGHT)
-	draw_rect(Rect2(U, SIZE.y - U * 2.0, SIZE.x - U * 2.0, U), Pal.WALL_SEAM)
-	for i in CHIPS.size():
-		draw_rect(Rect2(CHIPS[i], U if i % 2 == 0 else SIZE.y - U * 2.0, U * (1 + i % 3), U), Pal.IRON_SHADOW)
-	for r in RIVETS:
-		draw_rect(Rect2(r, Vector2(U, U)), Pal.FLESH)
-	draw_rect(IN.grow(U), Pal.VOID)
-	draw_rect(IN, Pal.VOID_2)
-	_draw_life()
-	var skull := UiAssets.texture(SKULL)
-	draw_texture_rect(skull, Rect2(SKULL_AT, skull.get_size() * SKULL_SCALE), false)
+	_sprite(FRAME, Vector2.ZERO)
+	var w := _px(_shown)
+	_fill(LAG, w, maxf(w, _lag_px))
+	_fill(LIFE, 0.0, w)
+	_draw_belt()
+	_sprite(StringName(MEDAL_FMT % _kind), MEDAL_AT, Color.WHITE if _hp > 0 else DEAD)
 
 
-func _draw_life() -> void:
-	var w := _px(_hp)
-	if streak() > 0.0:
-		draw_rect(Rect2(IN.position + Vector2(w, 0), Vector2(_lag_px - w, IN.size.y)), Pal.BONE)
-	if w > 0.0:
-		draw_rect(Rect2(IN.position, Vector2(w, IN.size.y)), Pal.BLOOD)
-		draw_rect(Rect2(IN.position, Vector2(w, U)), Pal.ALARM)
-		draw_rect(Rect2(IN.position + Vector2(0, IN.size.y - U * 2.0), Vector2(w, U * 2.0)), Pal.SCAB)
-	var n := clampi(_max, 1, MAX_SEG)
-	for i in range(1, n):
-		draw_rect(Rect2(IN.position + Vector2(snappedf(IN.size.x * i / n, U), 0), Vector2(U, IN.size.y)), Pal.VOID)
+## Wycinek wypełnienia rynny od `a` do `b` (px).
+func _fill(id: StringName, a: float, b: float) -> void:
+	if b > a:
+		var h := IN.size.y
+		draw_texture_rect_region(UiAssets.texture(id), Rect2(IN.position + Vector2(a, 0), Vector2(b - a, h)),
+			Rect2(a / SC, 0, (b - a) / SC, h / SC))
 
 
-func _draw_text() -> void:
-	var f := get_theme_font(&"font", &"LabelLabel")
-	var px := get_theme_font_size(&"font_size", &"LabelLabel")
-	var s := name_text()
-	var y := SIZE.y - U
-	var w := _tab_w(f, px, s)
-	plate(self, Rect2(TAB_X, y, w, TAB_H))
-	say(self, f, px, s, Vector2(TAB_X + w * 0.5, y + TAB_H * 0.5), Pal.BONE)
+func _sprite(id: StringName, at: Vector2, col := Color.WHITE) -> void:
+	var tex := UiAssets.texture(id)
+	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC), false, col)
 
 
-func _tab_w(f: Font, px: int, s: String) -> float:
-	return snappedf(f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + TAB_PAD * 2.0, U)
+func _draw_belt() -> void:
+	var s := segment(_shown)
+	var w := roundf(BELT.size.x * clampf(s[0] / maxf(1.0, s[1]), 0.0, 1.0))
+	if w <= 0.0:
+		return
+	draw_rect(Rect2(BELT.position, Vector2(w, BELT.size.y)), Pal.FLESH_DARK)
+	draw_rect(Rect2(BELT.position, Vector2(w, FINE_W)), Pal.FLESH)
+	draw_rect(Rect2(BELT.position + Vector2(0, BELT.size.y - THICK_W), Vector2(w, THICK_W)), Pal.SCAB)
+
+
+func _draw_scale() -> void:
+	var w := _px(_shown)
+	for x in ticks(0):
+		var col := Pal.SCAB_DEEP if x < w else Pal.ASH_LIGHT
+		_over.draw_rect(Rect2(IN.position + Vector2(x, IN.size.y - FINE_H), Vector2(FINE_W, FINE_H)), col)
+	for x in ticks(1):
+		var col := Pal.VOID if x < w else Pal.ASH_LIGHT
+		_over.draw_rect(Rect2(IN.position + Vector2(x - THICK_W * 0.5, 0), Vector2(THICK_W, IN.size.y)), col)
+	if w > EDGE_W and w < IN.size.x:
+		_over.draw_rect(Rect2(IN.position + Vector2(w - EDGE_W, 0), Vector2(EDGE_W, IN.size.y)), Pal.BONE)
+	var f := get_theme_font(&"font", &"LabelTitle")
+	var px := get_theme_font_size(&"font_size", &"LabelTitle")
+	var s := hp_text()
+	var half := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5
+	var at := (IN.get_center() + Vector2(-half, (f.get_ascent(px) - f.get_descent(px)) * 0.5)).round()
+	_over.draw_string_outline(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, OUTLINE, Pal.VOID)
+	_over.draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BONE)
 
 
 ## Żelazna płytka HUD-u bitwy (także PhaseSpellRow): twardy cień, obrys, lico `void-2`, jasna górna krawędź.

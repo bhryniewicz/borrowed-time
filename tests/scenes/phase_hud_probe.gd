@@ -12,6 +12,7 @@
 #     [--boss-hp=<n>] [--lose] – życie bossa; za mało czasu → raport; [--watch=1] – próba zegarka-tarczy (BossWatch);
 #     [--quit=<s>] – koniec po s od wejścia bossa
 #   [--victims=contrite,light,…] – po wejściu w fazę dostawia pod pierścienie te typy stworów
+#   [--variant=old|a|b] – prawy panel w walce (`ui.battle_panel.variant`)
 #   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
 extends Node
 
@@ -36,7 +37,8 @@ const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
 
 var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl", "cast": "",
-	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0", "victims": ""}
+	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0", "victims": "",
+	"variant": ""}
 var _flags: Array[String] = []
 var _hud: PhaseHud
 var _cursor: ProbeCursor
@@ -63,6 +65,8 @@ func _ready() -> void:
 
 func _setup() -> void:
 	var over := {"phase.enabled": true, "phase.transitions.start_title": false}
+	if _arg["variant"] != "":
+		over["ui.battle_panel.variant"] = _arg["variant"]
 	var film := "--film" in _flags
 	if not "--real" in _flags:
 		DB.floors = DB.floors.merged({"plans": [FILM_PLAN if film else PLAN], "generator": false}, true)
@@ -141,7 +145,7 @@ func _show_victims() -> void:
 func _boss_setup(over: Dictionary) -> void:
 	var main := str(_arg["boss"]) == "main"
 	DB.floors = DB.floors.merged({"plans": [BOSS_PLAN], "generator": false}, true)
-	over["phase.depths"] = 1 if main else 2
+	over["phase.floors.base"] = 1 if main else 2
 	var lose := "--lose" in _flags
 	for k: String in ["phase.boss.mini_hp", "phase.boss.main_hp"]:
 		over[k] = 99 if lose else int(_arg["boss-hp"])

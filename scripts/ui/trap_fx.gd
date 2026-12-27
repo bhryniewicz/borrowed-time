@@ -4,7 +4,7 @@
 # Uderzenia ze zdarzenia `trap_effect` (cele stoją jeszcze na pierścieniach, także ci, których ten cios zabije), stany
 # stworów (`weakened`, `slowed`, `held`) i Maszyn (`shielded`, `immune`) ze snapshotu. Pliki, klatki, tempo i kotwice:
 # wpisy `fx_trap_*` manifestu (art/v3/roj_traps_wire.py), wylot – `muzzle` Maszyny. Filtr Nearest.
-# Warstwy: ten węzeł nad ścianą i stworami, `_back` za stworami, `_ground` pod Maszynami.
+# Warstwy: ten węzeł nad ścianą i stworami, `_back` za stworami i Maszynami, `_ground` pod Maszynami.
 # „Ogranicz ruch” – każdy efekt stoi na klatce `still`. Nic nie liczy.
 class_name TrapFx
 extends Control
@@ -16,7 +16,7 @@ const BOLT_STEP_S := 0.07  # następny skok łańcucha
 const HIT_LAG_S := 0.05  # trafienie razem z pełnym błyskiem łuku
 const BEAM_EXTRA_S := 0.12  # wiązka trzyma się do następnego uderzenia
 const CHEST := 0.55  # wysokość trafienia (część wzrostu)
-const MARK_GAP := 6.0
+const MARK_GAP := 13.0  # nad paskiem życia stwora
 const SHIELD_UP := 10.0  # tarcza nad środkiem Maszyny – pasek życia zostaje odkryty
 const TILE := 256.0
 const AREA := Vector2(1700, 1200)  # świat Piwnicy z zapasem
@@ -49,6 +49,7 @@ static func attach(world: Control, p_floor: FloorView, p_wall: WallView) -> Trap
 	fx.wall = p_wall
 	world.add_child(fx)
 	p_floor.add_child(fx._back)
+	p_floor.move_child(fx._back, p_floor.figure_layer().get_index())
 	p_floor.add_child(fx._ground)
 	p_floor.move_child(fx._ground, p_floor.decal_layer().get_index() + 1)
 	return fx

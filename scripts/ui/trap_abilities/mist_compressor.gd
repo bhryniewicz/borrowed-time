@@ -22,12 +22,11 @@ class Fog:
 	const SLOW_MARK := &"fx_trap_slow"
 	const MARK_PX := 2.0
 	const ROW_PX := 28.0  # wysokość rzędu znaków
-	const MARK_UP := 6.0
+	const MARK_UP := 13.0
 	const MARK_SIDE := 15.0  # od osi stwora, gdy znaki są dwa
 	const FROM := 0.35  # skąd wypełza: część drogi od kompresora do sąsiada
 
 	var _banks: Array[Dictionary] = []  # {node, from, to, delay}
-	var _front: Control  # kłęby bossa
 	var _wisps := {}  # id stwora → {node, k, inside}
 
 	func _init() -> void:
@@ -64,7 +63,6 @@ class Fog:
 			_free(b["node"])
 		for id: int in _wisps:
 			_free(_wisps[id]["node"])
-		_free(_front)
 
 	func _process(delta: float) -> void:
 		super(delta)
@@ -118,24 +116,11 @@ class Fog:
 		return out
 
 	func _wade(id: int, boss: bool) -> void:
-		var opts := {"scale": ctx.param("boss_scale", 2.0), "layer": "under"} if boss else {}
+		var opts := {"scale": ctx.param("boss_scale", 2.0), "layer": "mid"} if boss else {}
 		var node: Control = _loop("wisp", ctx.victim_at(id)["feet"], id, opts)
 		node.modulate.a = 0.0
-		if boss:
-			node.reparent(_boss_layer(), false)
 		ctx.follow_victim(node, id, {"at": "feet", "offset": Vector2(0, -ctx.param("wisp_up"))})
 		_wisps[id] = {"node": node, "k": 0.0, "inside": true}
-
-	## Boss jest dzieckiem posadzki tuż pod pułapkami, a rama nie ma warstwy między nimi: jego kłęby wchodzą przed
-	## figurę, ale za pułapki, żeby nie zasłaniały kompresora i paska życia.
-	func _boss_layer() -> Control:
-		if not is_instance_valid(_front):
-			_front = Control.new()
-			_front.size = size  # węzeł bez rozmiaru wypada z rysowania pod FieldClip
-			_front.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var figure := get_tree().get_first_node_in_group(BossFigure.GROUP) as Node
-			figure.add_sibling(_front)
-		return _front
 
 	## Pętla z własną klatką startu (ujemne opóźnienie) i co druga odbita – sąsiednie kłęby nie kłębią się równo.
 	func _loop(tape: String, at: Vector2, nr: int, opts := {}) -> Control:

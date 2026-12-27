@@ -164,7 +164,7 @@ func cell_rect(cell: int) -> Rect2:
 	return hub.cell_rect(cell)
 
 
-## Stopy stwora na pierścieniu nr `ring`.
+## Stopy stwora z miejsca `ring` listy (na drodze: gdzie teraz idzie).
 func ring_feet(ring: int) -> Vector2:
 	return hub.ring_feet(ring)
 

@@ -45,7 +45,7 @@ func _setup() -> void:
 			w["boss_attack"] = 1
 	DB.floors = DB.floors.merged({"plans": [LOOP_PLAN if loop else plan], "generator": false}, true)
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "phase.descend_offers_max": 0,
-		"phase.boss.mini_hp": 40, "phase.boss.main_hp": 12, "phase.depths": 2 if main else 3,
+		"phase.boss.mini_hp": 40, "phase.boss.main_hp": 12, "phase.floors.base": 2 if main else 3,
 		"phase.machine_hp.base": HP, "phase.spawn_every_s": 1}})
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"scrap", int(_arg["scrap"]) - Run.scrap, &"probe")

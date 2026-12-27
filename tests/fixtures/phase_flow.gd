@@ -14,9 +14,13 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
-	DB.floors = {"plans": plans.duplicate(true), "name_keys": DB.floors.get("name_keys", []),
-		"bottom_name_key": DB.floors.get("bottom_name_key", "")}
-	var o := {"phase.depths": plans.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
+	DB.floors = {"plans": plans.duplicate(true), "name_keys": DB.floors.get("name_keys", [])}
+	var o := {"phase.floors.base": plans.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
+		"phase.reward.supplies": [],  # wyplaty zamiast perkow: test_deep_floors
+		"phase.wait_for_play": false,  # czekanie na PLAY ze stojacym zegarem: test_play_wait
+		"reels.fuel": "time",  # wajcha za czas, bez monet na start; monety: test_reel_fuel
+		"battle_reels.fuel": "currency",  # krecenie za Krew; Dusze: test_battle_fuel
+		"phase.paths.enabled": false,  # gniazda, drogi i zasieg: test_room_layout, test_wave_paths, test_paths_walk
 		"phase.traps.abilities": false,  # umiejetnosci pulapek: ability_flow.gd
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals
 		"phase.boss_card.enabled": false,  # karta bossa: test_boss_card

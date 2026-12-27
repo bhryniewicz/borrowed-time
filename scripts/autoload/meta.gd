@@ -11,11 +11,12 @@
 # Schemat 10 (24.12.2026, Kurs udzialow zamiast Akt): scars = LACZNE zarobione Udzialy (nic ich nie wydaje; stary
 # zapis: stan konta + perks_paid), shares_seen; pola perks_owned, perks_paid, perk_choices znikaja.
 # Schemat 11 (26.12.2026): character_goals.done_by_character {id: 1 | 2} – poziom 2 = wygrana bez umow obcych firm.
+# Schemat 12 (27.12.2026): deep_unlocked, boss_stamps; stary zapis zaczyna bez odblokowanej glebi, takze z wygranymi.
 # shares_pending (24.12.2026, bez zmiany schematu – brak = 0): premia czekajaca na decyzje ShareGambleSystem.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 11
+const SCHEMA_VERSION := 12
 const DEFAULT_CHARACTER: StringName = &"condemned"
 ## head_only: licznik po Lombardzie Ciala (usuniety 22.12.2026) – zostaje tylko dla zgodnosci starych zapisow.
 const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won", "head_only"]
@@ -47,6 +48,10 @@ var last_life_top_family: StringName = &""
 var carried_helper: StringName = &""
 ## M9: wygrane biegi.
 var wins: int = 0
+## Glebia (pietra phase.floors.base + 1 … deep) otwarta na stale po pierwszym bossie glownym (run_depth.gd).
+var deep_unlocked: bool = false
+## Pieczatki bossow glownych: {pietro (tekst): ile razy pokonany}.
+var boss_stamps: Dictionary = {}
 ## Samouczek: pytanie przy pierwszej nowej grze juz padlo / szkolenie przerobione (brak w zapisie = false).
 var tutorial_asked: bool = false
 var tutorial_seen: bool = false
@@ -72,6 +77,8 @@ func reset() -> void:
 	last_life_top_family = &""
 	carried_helper = &""
 	wins = 0
+	deep_unlocked = false
+	boss_stamps = {}
 	tutorial_asked = false
 	tutorial_seen = false
 	tutorial_replay = false
@@ -98,6 +105,8 @@ func to_dict() -> Dictionary:
 		"last_life_top_family": String(last_life_top_family),
 		"carried_helper": String(carried_helper),
 		"wins": wins,
+		"deep_unlocked": deep_unlocked,
+		"boss_stamps": boss_stamps.duplicate(),
 		"tutorial_asked": tutorial_asked,
 		"tutorial_seen": tutorial_seen,
 		"tutorial_replay": tutorial_replay,
@@ -135,12 +144,16 @@ func load_from_dict(src: Dictionary) -> void:
 	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 	carried_helper = StringName(str(d.get("carried_helper", "")))
 	wins = maxi(0, int(d.get("wins", 0)))
+	deep_unlocked = bool(d.get("deep_unlocked", false))
+	var stamps: Variant = d.get("boss_stamps", {})
+	boss_stamps = _json_ints((stamps as Dictionary).duplicate()) if stamps is Dictionary else {}
 	tutorial_asked = bool(d.get("tutorial_asked", false))
 	tutorial_seen = bool(d.get("tutorial_seen", false))
 	tutorial_replay = bool(d.get("tutorial_replay", false))
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 11 -> 12 (27.12.2026): deep_unlocked false, boss_stamps {} – dawna wygrana to boss 3. pietra, nie 5.
 ## 10 -> 11 (26.12.2026): poziomy ukonczenia postaci najwyzej 1 (wczesniej nic nie przyznawalo 2, a zapis nie pamieta,
 ## czy byly umowy obcych firm); zepsute pole znika.
 ## 9 -> 10 (24.12.2026): scars += Σ perks_paid (takze perkow usunietych z gry), shares_seen 0, postacie z minietych
@@ -182,6 +195,10 @@ static func migrate(src: Dictionary) -> Dictionary:
 	if int(d.get("schema", 1)) < 11:
 		_to_done_levels(d)
 		d["schema"] = 11
+	if int(d.get("schema", 1)) < 12:
+		d["deep_unlocked"] = false
+		d["boss_stamps"] = {}
+		d["schema"] = 12
 	return d
 
 

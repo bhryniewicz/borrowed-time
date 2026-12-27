@@ -30,7 +30,7 @@ func before_each() -> void:
 	GameAPI.tutorial_ui = true
 	Meta.reset()
 	DB.floors = {"plans": PLANS.duplicate(true)}
-	var over := {"phase.depths": PLANS.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
+	var over := {"phase.floors.base": PLANS.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
 		"phase.traps.abilities": false, "phase.route.shop_every_floors": 0,
 		"phase.route.event.enabled": false}
 	for k: String in over:
@@ -252,8 +252,8 @@ func test_second_new_game_does_not_ask() -> void:
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 
 
-## Powtorka z Ustawien: flaga w Meta, jedno pytanie przy nastepnej nowej grze (takze dla starego gracza), potem cisza.
-func test_replay_asks_once_more() -> void:
+## Powtorka z Ustawien: nastepna nowa gra (takze starego gracza) zaczyna szkolenie bez pytania, potem cisza.
+func test_replay_starts_without_question() -> void:
 	Meta.tutorial_asked = true
 	Meta.lives_played = 5
 	assert_eq(_listed(&"tutorial_replay")["params"], {"on": true})
@@ -267,10 +267,13 @@ func test_replay_asks_once_more() -> void:
 	_act(&"back_from_characters")
 	_act(&"tutorial_replay")
 	_act(&"next_life")
-	assert_eq(GameAPI.between_screen, &"tutorial_ask")
-	assert_true(_act(&"tutorial_refuse"))
-	assert_false(Meta.tutorial_replay, "odpowiedz gasi powtorke")
-	_act(&"back_from_characters")
+	assert_true(_listed(&"tutorial_refuse").is_empty(), "nie ma pytania, wiec nie ma NIE")
+	assert_true(_act(&"tutorial_start"))
+	assert_true(Run.is_alive)
+	assert_eq(_tut()["call_state"], "ringing")
+	assert_false(Meta.tutorial_replay, "start gasi powtorke")
+	before_each_again()
+	Meta.tutorial_asked = true
 	_act(&"next_life")
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 	_act(&"back_from_characters")
@@ -321,7 +324,10 @@ func test_next_unlocks_when_step_impossible() -> void:
 	assert_eq(_tut()["step"], "lever")
 	assert_false(_tut()["next_enabled"])
 	assert_eq(GameAPI.decide({"id": "tutorial_next"})["result"]["why_disabled"], "do_the_step")
-	Hourglass.set_sand(DB.balance.s_to_ticks(1.0), &"test")
+	var cost := int(DB.balance.get_value("reels.cost_coins"))
+	assert_eq(int(_tut()["text_args"]["cost"]), cost, "samouczek podaje cene z danych")
+	assert_eq(_listed(&"pull_lever")["cost"], {"blood": cost})
+	Run.spend(&"blood", Run.blood, &"test")
 	assert_true(_listed(&"pull_lever").is_empty(), "nie stac na krecenie")
 	assert_true(_tut()["next_enabled"])
 	assert_true(_act(&"tutorial_next"))
@@ -399,7 +405,7 @@ func test_save_and_continue_keep_step() -> void:
 	d["state"] = JSON.from_native(st)
 	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
 	assert_false(_tut()["active"])
-	assert_false(Hourglass.is_paused())
+	assert_false(Hourglass.is_blocked())
 
 
 func test_inactive_is_silent() -> void:

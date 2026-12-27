@@ -28,8 +28,6 @@ uniform float alpha = 1.0;
 uniform float keep = 0.0;            // 1 – tekstura kolorowa (Animator): barwy z tekstury, efekty tylko na licu
 uniform vec4 c_tint : source_color = vec4(1.0);
 uniform float tint = 0.0;            // zabarwienie lica (tylko `keep`): mnożenie zostawia fazy i cienie liter
-uniform float use_face = 0.0;        // 1 – lico liter z osobnej maski `face_tex` (alfa)
-uniform sampler2D face_tex : filter_linear;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -63,7 +61,7 @@ void fragment() {
 	vec4 t = texture(TEXTURE, UV);
 	vec2 q = (UV - box.xy) / max(box.zw - box.xy, vec2(0.0001));
 	float lum = dot(t.rgb, vec3(0.299, 0.587, 0.114));
-	float fill = use_face > 0.5 ? texture(face_tex, UV).a : smoothstep(0.25, 0.55, lum);
+	float fill = smoothstep(0.25, 0.55, lum);
 	// rampa wypełnienia: kość u góry, cień kości, akcent u dołu
 	vec3 f = mix(c_top.rgb, c_mid.rgb, smoothstep(0.0, 0.55, q.y));
 	f = mix(f, c_bot.rgb, smoothstep(0.5, 1.0, q.y));

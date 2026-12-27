@@ -12,7 +12,7 @@ const FEED_S := 0.55
 const POP_S := 0.26  # kryształ wyskakuje z tabliczki i osiada
 const POP := 0.42
 const HOLD_S := 0.35
-const LAND := 60.0  # wielkość na tabliczce magazynu (AlembicStore.ICON)
+const LAND := 68.0  # komórka przy wielkości z tabliczki magazynu (AlembicStore.ICON)
 const FLY_S := 0.40
 const PUFFS := 30
 const SMOKE_S := 2.6
@@ -121,8 +121,8 @@ func smoke(at: Vector2) -> void:
 
 
 func _set_icon(key: String, c: Vector2, px: float) -> void:
-	_icon.texture = UiAssets.texture(AlembicDistillDrum.icon_id(key))  # ta sama kratka co na bębnie
-	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_icon.texture = UiAssets.texture(AlembicDistillDrum.icon_id(key))  # ten sam rysunek co na bębnie
+	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_icon.size = Vector2.ONE * roundf(px)
 	_icon.position = (c - _icon.size * 0.5).round()
 	_icon.visible = true

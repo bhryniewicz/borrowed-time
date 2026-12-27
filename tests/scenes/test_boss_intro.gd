@@ -85,7 +85,7 @@ func test_figure_stays_through_the_cycles_and_dies() -> void:
 	_figure._process(0.1)
 	assert_true(_figure.visible)
 	_killed("mini")
-	_figure._process(BossFigure.DIE_S)
+	_figure._process(maxf(BossFigure.DIE_S, _figure._tape.length_s(&"die")))
 	assert_false(_figure.visible)
 
 

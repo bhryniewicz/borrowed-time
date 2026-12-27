@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+const q = new URLSearchParams(location.search);
+try {
+  const kit = await import('/kit.js'), g = await import(`/${q.get('group')}.js`);
+  window.kinds = Object.keys(g.ICONS);
+  window.shoot = (k) => kit.shoot(g.ICONS[k], Number(q.get('size') || 1024));
+  window.ready = true;
+} catch (e) { window.failed = String(e && e.stack || e); }
+</script>

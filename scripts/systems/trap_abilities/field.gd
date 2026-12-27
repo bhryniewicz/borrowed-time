@@ -243,6 +243,8 @@ func push(v: VictimSystem.VictimInst, seconds: float, machine: int) -> void:
 		return
 	var s := seconds * _boss_part(v)
 	v.walk_left = maxf(v.walk_left, DB.balance.s_to_ticks(s))
+	if v.dist > 0.0:  # cofa sie na drodze, najdalej do wejscia
+		v.dist = maxf(0.0, v.dist - v.speed * s)
 	EventBus.emit(&"creature_pushed", {"victim": v.id, "ring": Run.chute.ring_of(v.id), "machine": machine,
 		"walk_s": s})
 

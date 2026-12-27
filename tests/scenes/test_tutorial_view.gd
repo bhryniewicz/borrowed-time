@@ -135,10 +135,8 @@ func test_training_only_from_settings_replay() -> void:
 	await wait_process_frames(2)
 	_act(&"next_life")
 	await wait_process_frames(2)
-	assert_eq(_hub.call_screen.view, VIEWS.ASK, "następna nowa gra znowu pyta")
-	_hub.call_screen.answered.emit(true)
-	await wait_process_frames(2)
-	assert_true(Run.is_alive)
+	assert_ne(_hub.call_screen.view, VIEWS.ASK, "bez pytania")
+	assert_true(Run.is_alive, "szkolenie rusza od razu")
 	assert_false(Meta.tutorial_replay)
 	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
 
@@ -185,6 +183,22 @@ func test_no_skip_anywhere() -> void:
 	assert_eq(menu.size(), 1)
 	assert_not_null(menu[0].find_child("AbandonRun", true, false))
 	assert_null(menu[0].find_child("Tutorial*", true, false))
+
+
+## 27.12.2026: na raporcie rozmowę kończy sama czerwona słuchawka; pożegnanie nie ma napisu w rogu.
+func test_last_step_hangs_up_with_icon() -> void:
+	await _to_job()
+	GameAPI.end_life(&"level_closed")
+	assert_true(await _until(_shows.bind("life_end")))
+	for b: Control in [_hub.live._tall, _hub.live._wide, _hub.live._slim]:
+		assert_eq([b.next.kind, b.next.text], [BUTTON.Kind.ART_STRIP, ""])
+		assert_ne(b.next.tooltip_text, "")
+		assert_true(Rect2(Vector2.ZERO, b.size).encloses(b.next.get_rect()), "słuchawka w druku")
+	_hub.live.bubble.next.press()
+	assert_false(Run.tutorial.active)
+	await wait_process_frames(2)
+	assert_eq([_hub.live.bubble._text, _hub.live.bubble._head.text], [tr("UI_TUT_BYE"), ""])
+	assert_false(_hub.live.bubble.next.visible)
 
 
 func _buttons(root: Node) -> Array:

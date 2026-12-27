@@ -25,6 +25,8 @@
     "rows": 3,
     "cell_w_px": 204,
     "cell_h_px": 180,
+    "_note_neighbor": "neighbor_px: co tyle px między gniazdami (data/rooms.json) rośnie odległość o 1; sąsiad = do 1 × neighbor_px · ROBOCZE",
+    "neighbor_px": 300,
     "origin_px": [
       400,
       440
@@ -153,7 +155,11 @@
   "counter": {
     "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (Godzina na kredyt od 22.12.2026 osobno – sekcja credit) (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); +1 SLOT 120 × 1,5^n Krwi do floor.max_slots; Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
     "_note_reset": "Reset sklepu (akcja counter_reset, decyzje autora 21–22.12.2026): waluta reset_currency (blood|souls), cena do 5(reset_cost × reset_growth^n), n = resety w życiu; losuje nowe shelf_size towarów z puli data/counter_items.json (najpierw te, których nie było na półce), uzupełnia kryształy i zeruje licznik restock_s · ROBOCZE",
-    "shelf_size": 6,
+    "shelf_size": 5,
+    "_note_parts": "shelf_size 5 (było 6): odkąd części spustu są rzadkie, zwykłych towarów w puli jest 6 i przy półce 6 płatny reset nic by nie zmieniał. Części ręcznego spustu (autor 27.12.2026: pierwsza losowo i trudno, po jej kupnie druga dużo częściej) · ROBOCZE. part_chance_first: szansa każdej części na nowej półce, gdy gracz nie ma żadnej; part_chance_next: szansa brakującej, gdy ma już jakąś. Osobny rzut zamiast wagi, bo przy tak małej puli waga nie daje stałej szansy. new_shelf_at_stop: każdy przystanek Sklepu na trasie losuje nową półkę za darmo (false = półka zmienia się tylko przy płatnym resecie)",
+    "part_chance_first": 0.08,
+    "part_chance_next": 0.75,
+    "new_shelf_at_stop": true,
     "reset_currency": "blood",
     "reset_cost": 50,
     "reset_growth": 1.5,
@@ -189,6 +195,8 @@
     "soul_wick_limit": 6,
     "garnet_cost": 150,
     "seal_kit_cost": 250,
+    "trigger_coil_cost": 150,
+    "release_key_cost": 60,
     "offer_garnet": 2,
     "hour_vial_limit": 6
   },
@@ -345,6 +353,12 @@
       "stamp_delay_s": 0.3,
       "skip_s": 0.12
     },
+    "play_button": {
+      "_note": "Przycisk PLAY obok tabliczki czasu (27.12.2026, scripts/ui/j4/play_button.gd) · ROBOCZE, sam obraz: slide_seconds – tabliczka odjeżdża w lewo i przycisk wysuwa się zza filara; pulse_seconds – okres żarzenia, gdy gra czeka na start; pulse_alpha – jego siła",
+      "slide_seconds": 0.28,
+      "pulse_seconds": 2.2,
+      "pulse_alpha": 0.9
+    },
     "clock_start": {
       "_note": "Start zegara piętra (autor 27.12.2026, scripts/systems/floor_clock.gd) · ROBOCZE: zegar stoi od wejścia na piętro do końca animacji czasu (środek ekranu → licznik). enabled false = rusza zaraz po planszy; seconds – długość animacji; guard_seconds – tyle ponad nią czeka logika, gdyby UI nie zawołało start_floor_clock. Animacja (scripts/ui/clock_start.gd): pop_seconds – wbicie czasu na środek, hold_seconds – od pojawienia do startu lotu (reszta seconds to lot), flash_seconds – błysk licznika po lądowaniu",
       "enabled": true,
@@ -360,15 +374,38 @@
     },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
-    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś” · ROBOCZE",
+    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś”; route_next_light – jasność węzła „następny” (1 = jak bieżący) · ROBOCZE",
     "route_bar": true,
     "route_slide_s": 0.6,
+    "route_next_light": 0.72,
     "_note_tutorial": "Samouczek (26.12.2026, scripts/ui/tutorial) · ROBOCZE: tutorial_char_s – pisanie jednej litery, tutorial_idle_s – po tylu sekundach bezczynności HR dorzuca zdanie, tutorial_line_s – jak długo ono wisi",
     "tutorial_char_s": 0.022,
     "tutorial_idle_s": 25,
     "tutorial_line_s": 6,
-    "_note_reel_mode_swap": "Przemiana automatu zwykły/bitewny (25.12.2026): true = roleta i tabliczka, false = dawna",
-    "reel_mode_swap": true,
+    "reel_mode_swap": {
+      "_note": "Przejście panel przygotowań / panel bojowy (27.12.2026, scripts/ui/j4/reel_mode_swap.gd) · ROBOCZE: on – true = wrota, false = dawna przemiana; chwile w s od startu: shut – skrzydła się zatrzaskują, swap – podmiana panelu pod nimi, open – ruszają na boki, snap – łuki pękają, free – wajcha wolna, end – koniec; fade_s – przenikanie przy „Ogranicz ruch”",
+      "on": true,
+      "enter": {"shut": 0.24, "swap": 0.34, "open": 0.6, "snap": 0.95, "free": 0.77, "end": 1.1},
+      "leave": {"shut": 0.2, "swap": 0.3, "open": 0.42, "free": 0.75, "end": 0.75},
+      "fade_s": 0.3
+    },
+    "battle_panel": {
+      "_note": "Prawy panel w walce (27.12.2026, scripts/ui/j4/battle_skin.gd + scripts/ui/battle_panel_<wariant>.gd) · ROBOCZE: variant – old = ołtarz z runami i świecami, a = zegar i ektoplazma, b = drugi wariant; souls_full – tyle Dusz = pełny ładunek zbiorników (tylko obraz, dopóki ładunek nie przyjdzie z logiki)",
+      "variant": "old",
+      "souls_full": 100
+    },
+    "skill_fx": {
+      "_note": "Umiejętności automatu bojowego na całą salę (27.12.2026, scripts/ui/skill_screen_fx.gd + shaders/skill_screen.gdshader) · ROBOCZE, sam obraz. base = domyślne, reszta nadpisuje. Czas: rise_s (zbiera się przy krawędziach do siły lead), uderzenie najpóźniej po enter_s, flash_s/flash_a (błysk), main_s, out_s; cut_s – wygaszenie, gdy wchodzi następna. Czytelność: cap = najwyższe krycie nad środkiem sali, calm/calm_r = o ile rzednie przy pułapkach i stworach. Klocki 0…1: edge (chmura przy krawędziach, edge_side = zasięg [lewa, góra, prawa, dół]), sweep, ring, veins, rain, halo, focus, glint (odblask na panelu). Barwy = tokeny palety",
+      "base": {"rise_s": 0.25, "lead": 0.55, "enter_s": 1.2, "flash_s": 0.14, "flash_a": 0.6, "main_s": 1.7, "out_s": 0.7, "cut_s": 0.25, "tempo": 1.0, "still_s": 1.0, "still_a": 0.6, "still_icon_y": 960, "still_icon_scale": 1, "c_dark": "void_deep", "c_main": "bone_shade", "c_light": "bone", "cap": 0.3, "calm": 0.8, "calm_r": 0.75, "edge": 0.75, "edge_px": 230, "edge_side": [1.0, 0.9, 0.8, 0.8], "edge_lit": 0.4, "noise_px": 900, "flow": [0.02, -0.01], "floor_dy": -30, "sweep": 0, "sweep_s": 1.0, "sweep_w": 150, "sweep_dir": 1, "ring": 0, "ring_s": 0.8, "ring_r": 1500, "ring_w": 70, "veins": 0, "rain": 0, "rain_tilt": 0.1, "focus": 0, "focus_r": 250, "halo": 0, "halo_r": 1.0, "halo_hz": 0, "glint": 0.5, "arcs": 0, "arc_s": 0.3, "arc_every_s": 0.1, "arc_a": 1.0, "arc_fat": 1.0, "motes": []},
+      "bolt": {"c_dark": "void_deep", "c_main": "volt", "c_light": "bone", "flash_a": 0.8, "main_s": 1.5, "edge": 0.9, "edge_px": 270, "edge_side": [1.0, 1.3, 0.9, 0.7], "edge_lit": 0.35, "tempo": 1.6, "ring": 0.45, "ring_s": 0.6, "veins": 0.4, "glint": 0.6, "arcs": 15, "arc_s": 0.34, "arc_every_s": 0.095, "arc_a": 0.95, "arc_fat": 0.8, "motes": [{"layer": "ground", "kind": "rise", "n": 26, "life_s": 0.8, "size": [4, 9], "len": 2.0, "dist": 130, "color": "c_main", "a": 0.8}]},
+      "blast": {"c_dark": "scab_deep", "c_main": "alarm", "c_light": "gold", "flash_a": 0.9, "main_s": 1.6, "out_s": 0.9, "edge": 0.85, "edge_px": 250, "edge_lit": 0.45, "tempo": 1.3, "ring": 0.95, "ring_s": 0.85, "ring_w": 95, "veins": 0.5, "glint": 0.45, "motes": [{"layer": "board", "kind": "rise", "n": 46, "life_s": 1.3, "size": [4, 10], "len": 1.8, "dist": 340, "color": "c_light", "a": 0.8, "sway": 14}, {"layer": "ground", "kind": "rise", "n": 18, "life_s": 1.5, "size": [60, 130], "len": 1.0, "dist": 160, "color": "c_main", "a": 0.14}]},
+      "blood_rain": {"c_dark": "scab_dark", "c_main": "gold", "c_light": "gold", "flash_a": 0.4, "main_s": 2.1, "out_s": 0.9, "edge": 0.8, "edge_px": 220, "edge_side": [0.8, 1.4, 0.7, 0.6], "edge_lit": 0.3, "ring": 0.35, "ring_s": 1.0, "rain": 0.85, "glint": 0.45, "motes": [{"layer": "board", "kind": "fall", "n": 60, "life_s": 0.75, "size": [20, 32], "len": 1.0, "dist": 620, "color": "gold", "a": 0.95, "tumble": true}, {"layer": "ground", "kind": "fall", "n": 44, "life_s": 0.7, "size": [18, 27], "len": 1.0, "dist": 520, "color": "gold", "a": 0.8, "tumble": true}]},
+      "overtime": {"c_dark": "void_deep", "c_main": "gold_dark", "c_light": "gold", "flash_a": 0.35, "main_s": 1.8, "edge": 0.6, "edge_px": 190, "edge_lit": 0.45, "sweep": 0.8, "sweep_s": 1.35, "sweep_w": 170, "sweep_dir": -1, "halo": 0.8, "halo_r": 1.0, "glint": 0.7, "motes": [{"layer": "ground", "kind": "fall", "n": 60, "life_s": 1.1, "size": [3, 6], "len": 3.0, "dist": 420, "color": "gold", "a": 0.75}, {"layer": "board", "kind": "fall", "n": 26, "life_s": 1.2, "size": [3, 5], "len": 3.0, "dist": 420, "color": "bone", "a": 0.5}]},
+      "frenzy": {"c_dark": "scab_deep", "c_main": "alarm", "c_light": "bone", "flash_a": 0.45, "main_s": 1.9, "edge": 0.7, "edge_px": 180, "edge_side": [0.9, 0.7, 0.9, 1.0], "edge_lit": 0.5, "tempo": 2.2, "veins": 0.8, "halo": 0.85, "halo_r": 1.05, "halo_hz": 3.2, "glint": 0.45, "motes": [{"layer": "board", "kind": "spark", "n": 36, "life_s": 0.55, "size": [4, 7], "len": 3.2, "dist": 110, "color": "c_light", "a": 0.8}, {"layer": "ground", "kind": "rise", "n": 18, "life_s": 1.0, "size": [70, 140], "len": 1.0, "dist": 220, "color": "bone_shade", "a": 0.1}]},
+      "mark": {"c_dark": "void_deep", "c_main": "blood", "c_light": "alarm", "flash_a": 0.5, "main_s": 1.5, "edge": 0.8, "edge_px": 240, "edge_lit": 0.35, "cap": 0.35, "focus": 0.62, "focus_r": 240, "ring": 0.6, "ring_s": 0.9, "ring_r": 620, "glint": 0.4, "motes": [{"layer": "board", "kind": "converge", "n": 44, "life_s": 0.7, "size": [4, 8], "len": 5.0, "dist": 620, "color": "c_light", "a": 0.75}]},
+      "repair": {"c_dark": "void_deep", "c_main": "steel_dark", "c_light": "steel", "flash_a": 0.3, "main_s": 1.8, "edge": 0.55, "edge_px": 180, "edge_lit": 0.4, "sweep": 0.5, "sweep_s": 1.1, "sweep_w": 130, "sweep_dir": 1, "halo": 0.6, "halo_r": 0.95, "glint": 0.4, "motes": [{"layer": "board", "kind": "spark", "n": 64, "life_s": 0.7, "size": [3, 6], "len": 3.0, "dist": 130, "color": "gold", "a": 0.95}, {"layer": "ground", "kind": "rise", "n": 30, "life_s": 1.4, "size": [4, 8], "len": 1.0, "dist": 200, "color": "grace", "a": 0.7, "sway": 10}]},
+      "cleanup": {"c_dark": "void_deep", "c_main": "grace_dark", "c_light": "grace", "flash_a": 0.3, "main_s": 2.2, "out_s": 1.1, "edge": 0.7, "edge_px": 210, "edge_side": [1.0, 0.45, 0.9, 1.3], "edge_lit": 0.75, "ring": 0.35, "ring_s": 1.3, "ring_w": 140, "glint": 0.5, "motes": [{"layer": "board", "kind": "rise", "n": 34, "life_s": 1.7, "size": [5, 12], "len": 1.6, "dist": 240, "color": "c_light", "a": 0.6, "sway": 18}]}
+    },
     "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie)",
     "victim_fall_s": 0.35,
     "victim_squash_y": 0.92,
@@ -435,11 +472,15 @@
   },
   "phase": {
     "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
-    "depths": 3,
+    "_note_floors": "Długość przebiegu (autor 27.12.2026: minimum 5, na razie do 8). base: piętra każdego przebiegu, na ostatnim pierwszy boss główny; deep: dno po odblokowaniu (pierwsze pokonanie tego bossa). Jedyne miejsce z liczbą pięter; plany, nazwy i pule pięter: data/floors.json",
+    "floors": {"base": 5, "deep": 8},
     "floor_time_s": {
       "min": 660,
       "max": 840
     },
+    "_note_play": "Autor 27.12.2026: wait_for_play true = przed każdą falą gra czeka na PLAY bez limitu, a zegar piętra stoi w fazach wait_phases; break_locks wtedy nie obowiązują w przerwie. false = zegar leci w przygotowaniach, a przerwa trwa break_seconds_min–max i sama puszcza falę",
+    "wait_for_play": true,
+    "wait_phases": ["prep_start", "break", "horde_ready", "shop"],
     "break_seconds_min": 15,
     "break_seconds_max": 30,
     "_note_reel": "Autor 25.12.2026: battle_reel_every_wave true = automat bitewny w każdej fali (zwykła, mini-boss, boss), w przygotowaniach i przerwie zwykły; false = tylko w fazach battle_phases (horda). Nie zmienia blokad zakupów: battle_locks dalej idą za battle_phases",
@@ -484,6 +525,12 @@
      "elite": {"weight": 1.5, "count_mult": 0.8, "elite_share": 0.4, "elite_weight": "hardened"}
     }
    },
+   "firms": {
+    "_note": "Z którą obcą firmą gracz trzyma (FloorFirm; autor 27.12.2026: umowa to pakt, nie zmienia sal ani cen) · ROBOCZE. enabled false = bez pieczęci na karcie „Schodzę” i bez wpływu na drzwi; from_floor: od którego piętra. rival_closed_chance: szansa, że na następnym piętrze drzwi konkurencji są zamknięte, przy 1, 2… ważnych umowach (więcej = ostatnia)",
+    "enabled": true,
+    "from_floor": 2,
+    "rival_closed_chance": [0.25, 0.5]
+   },
    "shop_every_floors": 1,
    "shop_before": ["last"],
    "shop_only_on_route": false,
@@ -521,9 +568,28 @@
     "down"
    ]
   },
+    "paths": {
+      "_note": "Drogi i zasięg (układ sal: data/rooms.json; RoomLayout, WavePaths) · ROBOCZE. enabled false = dawna siatka 5×3 i pierścienie bez pozycji. speed_px_s × speed_mult[rodzaj]: tempo stwora, boss_speed_px_s: bossów. gap_px: odstęp stworów wchodzących jednym wejściem. near_px: od tej odległości stwór jest przy Maszynie (bicie, strefy, creatures_near). range_px: zasięg pułapki według MachineDef.effect (brak klucza = cała sala; pomiar L3 27.12: +80 px, bo przy 380/340/460 zegar bossa głównego zamykał walkę przed czasem), splash_px: promień wybuchu, chain_px: skok łańcucha. active: rodzaj fali → {liczba czynnych wejść: waga}, first_wave_paths: czynne wejścia pierwszej fali biegu, home_share: szansa, że stwór idzie wejściem swojego rodzaju, inaczej losowym z czynnych",
+      "enabled": true,
+      "speed_px_s": 70,
+      "speed_mult": {"light": 1.25, "contrite": 1.0, "medium": 1.0, "timebomb": 0.9, "hardened": 0.8, "heavy": 0.75},
+      "boss_speed_px_s": {"mini": 45, "main": 35},
+      "gap_px": 90,
+      "near_px": 200,
+      "splash_px": 120,
+      "chain_px": 260,
+      "range_px": {"single": 460, "chain": 460, "splash": 420, "hold": 460, "execute": 460, "beam": 540},
+      "active": {"wave": {"1": 0.5, "2": 0.5}, "mini": {"2": 1}, "main": {"3": 1}},
+      "first_wave_paths": 1,
+      "home_share": 0.75
+    },
     "boss": {
       "mini_hp": 900,
       "main_hp": 5500,
+      "_note_deep": "deep_hp_mult: życie bossa głównego na dnie (phase.floors.deep) razy tyle · ROBOCZE, niezmierzone",
+      "deep_hp_mult": 1.5,
+      "bar_ticks_hp": {"mini": [50, 250], "main": [250, 1000]},
+      "_note_bar": "bar_ticks_hp: co ile punktów życia podziałka na pasku bossa [drobna, gruba] · ROBOCZE",
       "_note": "FALA 2 · ROBOCZE. Mini-boss: walka na zegarze piętra, zabity dolewa mini_kill_time_s (źródło boss_kill w time_sources). Boss główny: zegar = min(limit_max_s, limit_s.main + 1 s za każde surplus_s_per_time_s s, które zostały na zegarze piętra) (autor: każde 10–15 s = 1 s, najwyżej 2:15–2:30); limit_s.main 0 = walka na zegarze piętra. surplus_blood_per_s: Krew za czas ponad limit, wyłączone (0), najwyżej surplus_blood_max. Boss zabierający czas: time_drain_s w data/floors.json",
       "mini_kill_time_s": 10,
       "limit_s": {
@@ -543,7 +609,7 @@
     },
     "creature": {
       "_note": "Stwory pętli piętra (25.12.2026, TrapSystem) · ROBOCZE. Życie bazowe: pole hp w data/victims/*.tres, razy depth_hp_mult[piętro − 1] (nie dotyczy bossów; tyle samo rosną obrażenia zaklęć). walk_s: ile stwór idzie od pierścienia do pułapki, zanim zacznie ją bić (trafić go można od razu)",
-      "depth_hp_mult": [1.0, 1.9, 3.0],
+      "depth_hp_mult": [1.0, 1.9, 3.0, 4.3, 5.8, 7.5, 9.4, 11.5],
       "walk_s": 1.5
     },
     "traps": {
@@ -566,7 +632,13 @@
       "choices": 3,
       "max_perks": 10,
       "_note_pool": "Wycięte 25.12.2026, bo pułapki nie wydają wyroków ani nie płacą za ofiary: mercy_ledger, prayer_bones, richer_damned",
-      "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed" ]
+      "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed" ],
+      "_note_supplies": "Wypłaty na wolne miejsca w wyborze, gdy w puli brakuje perków albo gracz ma ich max_perks (27.12.2026; po kolei z listy, pusta lista = bez wypłat) · ROBOCZE kwoty. Teksty: REWARD_<ID>_NAME i _DESC",
+      "supplies": [
+        {"id": "pay_blood", "currency": "blood", "amount": 100, "icon_id": "icon_blood"},
+        {"id": "pay_souls", "currency": "souls", "amount": 50, "icon_id": "icon_soul"},
+        {"id": "pay_scrap", "currency": "scrap", "amount": 4, "icon_id": "icon_scrap"}
+      ]
     }
   },
   "battle_reels": {
@@ -576,6 +648,10 @@
     "meters_persist": "floor",
     "pay": "currency",
     "cost": {"blood": 20},
+    "_note_fuel": "Paliwo (autor 27.12.2026: automat bojowy ładujemy Duszami = ektoplazmą; battle_fuel.gd) · ROBOCZE. fuel: souls = kręcenie za cost_souls Dusz, currency = dawne cost (Krew), both = jedno i drugie; stawka mnoży każdą kwotę. cost_souls 5: pomiar 27.12 (bot zrównoważony, 6 biegów) – ok. 10 Dusz na falę, czyli 2 kręcenia. fuel_full_pulls: zbiornik jest pełny (fuel.charge 1), gdy starcza na tyle kręceń na stawce 1",
+    "fuel": "souls",
+    "cost_souls": 5,
+    "fuel_full_pulls": 8,
     "_note_stakes": "Stawki kręcenia (autor 25.12.2026: większe ryzyko = większa nagroda) · ROBOCZE. Poziomy od 1: cost_mult × cost, gain_mult × symbole do komór, overload = komora, która w tym kręceniu przekroczy próg, rzuca o overload_count razy mocniej (na czas: tyle razy dłużej). Tylko tryb collect i płatność walutą. repair (Naprawa) zastępuje blast (waga 0)",
     "stakes": [
       {"cost_mult": 1, "gain_mult": 1, "overload": false},
@@ -583,6 +659,8 @@
       {"cost_mult": 4, "gain_mult": 6, "overload": true}
     ],
     "overload_count": 1,
+    "_note_manual": "Wyzwalanie zaklęć (autor 27.12.2026; battle_trigger.gd) · ROBOCZE. Domyślnie zebrana komora rzuca zaklęcie sama. Gdy gracz ma wszystkie parts (efekt battle_manual_part {part} w data/counter_items.json albo perku), pełna komora zostaje gotowa i czeka na kliknięcie (akcja battle_cast {spell}), a kolejne symbole tego zaklęcia przepadają",
+    "manual": {"parts": ["trigger_coil", "release_key"]},
     "charges_max": 3,
     "charge_every_s": 10,
     "symbols": [
@@ -639,10 +717,14 @@
     "deaf_sinners": {"value": 0.4}
   },
   "reels": {
-    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt cost_sand s piasku (akcja wyłączona no_sand, gdy piasku ≤ koszt), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus to jeden wielki bęben – linii tam nie ma. grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
+    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt wg fuel (_note_fuel; brak monet = no_blood, brak czasu = no_sand), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus to jeden wielki bęben – linii tam nie ma. grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
     "enabled": true,
     "cols": 3,
     "rows": 3,
+    "_note_fuel": "Paliwo automatu przygotowawczego (autor 27.12.2026: przygotowawczym kręcimy za monety, bojowym za Dusze; reel_fuel.gd) · ROBOCZE kwoty. fuel: coins = cost_coins monet za kręcenie, time = dawne cost_sand sekund zegara (wtedy popraw też krok lever w data/tutorial/steps.json i tekst TUT_LEVER). start_coins: monety na start zlecenia, tylko przy coins – bez nich gracz ma 0 do pierwszej wypłaty (50 za falę). 60 / 10 = 6 kręceń na start, wypłata za falę = 5",
+    "fuel": "coins",
+    "cost_coins": 10,
+    "start_coins": 60,
     "cost_sand": 5,
     "skip_anim": 0,
     "_note_rain": "Deszcz monet (autor 25.12.2026; ReelCoinRain) · ROBOCZE liczby. rain_mode: bounty (autor 25.12: na razie prosto) = effect_bounty: do końca fali każdy zabity stwór daje base × (value + per_count za każdy kolejny poziom siły) monet, bo zwykle za stwora nie płaci się nic; convert (nieużywany, zostaje) = battle_reels.spells.blood_rain.effect_convert – przez spins zwykłych kręceń najwyżej cells losowych pól zamienia się w symbol przed liczeniem linii (keep: symbole nietykane; Pieczęć i kontroler nigdy); legacy = dawne effect (Krew z Maszyn × value przez duration_s)",

@@ -66,6 +66,8 @@ var timers: Array[Dictionary] = []
 ## M9: efekty cykliczne (periodic): {source, every, left, effect}. Czas zycia
 ## (stoi w pauzie); remove_source je zdejmuje.
 var periodics: Array[Dictionary] = []
+## Czesci wyzwalacza automatu bitewnego (battle_manual_part): [{part, source}]; czyta battle_trigger.gd.
+var battle_parts: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -356,6 +358,17 @@ func remove_all(source_prefix: String) -> int:
 	return _remove_where(func(m: Dictionary) -> bool: return String(m["source"]).begins_with(source_prefix))
 
 
+## Zdejmuje czekajace efekty typu `type` (delayed) ze zrodel z prefiksem; reszta efektow zrodla zostaje.
+func drop_delayed(source_prefix: String, type: StringName) -> int:
+	var late := timers.filter(func(t: Dictionary) -> bool:
+		return String(t["source"]).begins_with(source_prefix)
+			and str((t["effect"] as Dictionary).get("type", "")) == String(type))
+	for t: Dictionary in late:
+		timers.erase(t)
+		_emit_boost_ended({"id": t["id"], "machine": -1, "source": t["source"]}, &"removed")
+	return late.size()
+
+
 ## Flaga z flag_set (bez wpisu – baza z rejestru statow).
 func has_flag(flag: StringName) -> bool:
 	if flags.has(flag):
@@ -590,6 +603,10 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 		&"counter_item_unlock":
 			unlocked_items[StringName(str(effect.get("item", "")))] = source
 			return true
+		BattleReelSystem.BattleTrigger.EFFECT:
+			battle_parts.append({"part": str(effect.get("part", "")), "source": source})
+			Run.battle.sync_trigger()
+			return true
 	return false
 
 
@@ -700,6 +717,11 @@ func _remove_where(pred: Callable) -> int:
 			timers.remove_at(i)
 			_emit_boost_ended({"id": t["id"], "machine": -1, "source": t["source"]}, &"removed")
 			n += 1
+	for i in range(battle_parts.size() - 1, -1, -1):
+		if pred.call(battle_parts[i]):
+			battle_parts.remove_at(i)
+			n += 1
+			Run.battle.sync_trigger()
 	return n
 
 

@@ -53,7 +53,7 @@ func test_covers_everything_at_once() -> void:
 	assert_eq(_card.mouse_filter, Control.MOUSE_FILTER_STOP)
 	assert_eq(_card._art, "bosscard_main")
 	assert_eq(_card._boss.text, "Audytor Generalny")
-	assert_eq(_card._floor.text, "Piętro 1 · Otchłań")
+	assert_eq(_card._floor.text, "Piętro 1 · Piwnica Zakładowa")  # nazwa idzie z numeru piętra (27.12.2026)
 	assert_ne(_card._hint.text, "UI_BOSS_CARD_HINT")
 
 

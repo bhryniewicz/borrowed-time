@@ -1,6 +1,6 @@
 # ReelWinBoard – pole wygranych u góry ekranu, na środku pola gry („wygrane v2”). Autor 18.12.2026: „wygrana tylko
 # w tym panelu na górze ekranu” – TYLKO nabijana kwota z podpisem / ikoną waluty (Krew – czerwienie, Dusze – zieleń
-# łaski, piasek), bez okrzyku (okrzyk – ReelWinShout na nadprożu maszyny) i bez mocnego wariantu „WIELKI STRZAŁ!”.
+# łaski, piasek), bez okrzyku i bez mocnego wariantu „WIELKI STRZAŁ!”.
 # Kilka linii / walut: każda waluta ma stałe miejsce w rzędzie (układ liczony raz z kwot końcowych – nic nie skacze);
 # każdy pokaz linii dolicza swoją kwotę do bieżącej sumy waluty, w fazie sumy liczba dochodzi do `total` z payloadu.
 # Tabliczka dopasowana do treści: `reel_winfx_board` cięta w poziomie na 3 części (końce bez zniekształceń, środek
@@ -97,7 +97,6 @@ func _begin(p: ReelPlay) -> void:
 	_parts.salt = int(p.payload.get("spin_n", 0)) + 77
 	var pr := panel.get_global_rect().position.x - get_global_rect().position.x
 	_cx = roundf(pr * 0.5)
-	var plan := ReelShout.plan_for(p.payload)
 	var hot_t := hot_at(p)
 	# kroki nabijania: każdy pokaz dolicza swoją kwotę do waluty; faza sumy – do `total` (Krew, Dusze, piasek)
 	var by_raw := {}
@@ -106,7 +105,7 @@ func _begin(p: ReelPlay) -> void:
 		if not RES_KEY.has(raw):
 			continue
 		var k := int(sh["k"])
-		var strong := k < plan.size() and int(plan[k]["lvl"]) >= 3
+		var strong := ReelWinFx.strong_show(p.payload, k)
 		var amt := maxf(1.0, float(sh["amount"])) if raw == "survivor" else float(sh["amount"])
 		if not by_raw.has(raw):
 			by_raw[raw] = {"raw": raw, "steps": [], "sum": 0.0}

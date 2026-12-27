@@ -1,5 +1,5 @@
 extends GutTest
-# Pule stworow per pietro (creature_pool.gd, data/floors.json creatures / bottom_creatures).
+# Pule stworow per pietro (creature_pool.gd, data/floors.json creatures).
 
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const Gen := preload("res://scripts/systems/floor_gen.gd")
@@ -26,10 +26,9 @@ func test_data_valid() -> void:
 	assert_eq(Pool.validate(), [] as Array[String])
 
 
-## Kazde z szesciu pieter wypuszcza dokladnie swoja pule, w proporcji wag.
+## Kazde pietro wypuszcza dokladnie swoja pule, w proporcji wag.
 func test_each_floor_rolls_only_its_pool() -> void:
-	var last := (DB.floors["creatures"] as Array).size() + 1
-	DB.balance.override("phase.depths", last)
+	var last := (DB.floors["creatures"] as Array).size()
 	var sets := {}
 	for depth in range(1, last + 1):
 		Run.phase.depth = depth
@@ -45,7 +44,7 @@ func test_each_floor_rolls_only_its_pool() -> void:
 			assert_almost_eq(float(got[id]) / N, float(table[id]), 0.05)
 		sets[JSON.stringify(want, "", true)] = true
 	assert_eq(sets.size(), last, "kazde pietro ma inny sklad")
-	assert_eq(Pool.row(last), DB.floors["bottom_creatures"])
+	assert_eq(Pool.row(last + 1), Pool.row(last), "glebiej = ostatnia pula")
 
 
 func test_no_bomb_on_first_floor_nor_as_boss() -> void:

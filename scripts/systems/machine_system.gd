@@ -21,6 +21,11 @@ const WHY_OCCUPIED: StringName = &"occupied"
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
 const WHY_LAST_MACHINE: StringName = &"last_machine"
 const WHY_FAMILY_LOCKED: StringName = &"family_locked"
+## Wskazane miejsce (slot = indeks w floor.cells): nie ma takiego gniazda, zajete.
+const WHY_NO_NEST: StringName = &"no_nest"
+const WHY_NEST_TAKEN: StringName = &"nest_taken"
+const WHY_NO_PLACE: StringName = &"no_place"
+const NO_SLOT := -1
 
 
 ## Maszyna postawiona w zyciu.
@@ -194,7 +199,7 @@ func can_build(def_id: StringName) -> Dictionary:
 	if not has_slots_for(def):
 		return {"ok": false, "why": &"no_slots"}
 	if floor_sys.find_place(floor_cells(def)).is_empty():
-		return {"ok": false, "why": &"no_place"}
+		return {"ok": false, "why": WHY_NO_PLACE}
 	var cost := build_cost(def)
 	if Run.scrap < int(cost.get("scrap", 0)):
 		return {"ok": false, "why": &"no_scrap"}
@@ -219,15 +224,23 @@ func is_unlocked(def: MachineDef) -> bool:
 ## Miejsca posadzki zajmowane przez Maszynę: 1 przy floor.one_cell_per_machine (autor 19.11 – siatka, Gniazda
 ## liczone osobno przez slot_size), inaczej slot_size (para / kwadrat 2×2).
 func floor_cells(def: MachineDef) -> int:
-	return 1 if bool(DB.balance.get_value("floor.one_cell_per_machine", false)) else def.slot_size
+	return 1 if floor_sys.nested or bool(DB.balance.get_value("floor.one_cell_per_machine", false)) else def.slot_size
 
 
-func build(def_id: StringName, free_build: bool = false) -> MachineInst:
+## Dlaczego Maszyna o `need` miejscach nie stanie na `slot`: no_nest, nest_taken albo "".
+func slot_error(slot: int, need: int = 1) -> StringName:
+	if slot < 0 or slot >= floor_sys.size():
+		return WHY_NO_NEST
+	return WHY_NEST_TAKEN if floor_sys.find_place(need, slot).is_empty() else &""
+
+
+## slot = wskazane miejsce (sprawdz slot_error), NO_SLOT = pierwsze wolne.
+func build(def_id: StringName, free_build: bool = false, slot: int = NO_SLOT) -> MachineInst:
 	var def := DB.machine(def_id) as MachineDef
 	if def == null:
 		push_error("MachineSystem.build: nieznana Maszyna '%s'" % def_id)
 		return null
-	var place := floor_sys.find_place(floor_cells(def))
+	var place := floor_sys.find_place(floor_cells(def), slot)
 	if place.is_empty():
 		return null
 	var cost := {} if free_build else build_cost(def)
@@ -261,6 +274,35 @@ func build(def_id: StringName, free_build: bool = false) -> MachineInst:
 		"slots_total": Run.slots_total, "slot_size": def.slot_size,
 	})
 	return m
+
+
+## {ok, why}: no_machine, wrong_phase (fazy jak naprawa: phase.repair.phases), no_place (brak wolnego gniazda).
+func can_move(inst_id: int) -> Dictionary:
+	var m := get_inst(inst_id)
+	if m == null:
+		return {"ok": false, "why": WHY_NO_MACHINE}
+	if not MachineHealth.in_repair_phase():
+		return {"ok": false, "why": PhaseSystem.WHY_WRONG_PHASE}
+	if floor_sys.find_place(m.cells.size()).is_empty():
+		return {"ok": false, "why": WHY_NO_PLACE}
+	return {"ok": true, "why": &""}
+
+
+## Przenosi Maszyne za darmo (sprawdz can_move i slot_error); ladowanie, zycie i krysztaly bez zmian.
+## -> machine_moved. Zwraca {machine, slot, from}; {} = nie ma Maszyny albo miejsca.
+func move(inst_id: int, slot: int = NO_SLOT) -> Dictionary:
+	var m := get_inst(inst_id)
+	if m == null:
+		return {}
+	var place := floor_sys.find_place(m.cells.size(), slot)
+	if place.is_empty():
+		return {}
+	var from := m.cells[0]
+	floor_sys.release(m.id)
+	floor_sys.occupy(place, m.id)
+	m.cells = place
+	EventBus.emit(&"machine_moved", {"machine": m.id, "def": String(m.def_id), "from": from, "to": place[0]})
+	return {"machine": m.id, "slot": place[0], "from": from}
 
 
 ## Ostatniej dzialajacej Maszyny nie da sie rozebrac (last_machine) – bez niej nastepna fala to przegrana.

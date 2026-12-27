@@ -48,6 +48,6 @@ func test_mood_mapping() -> void:
 
 func test_spend_does_not_change_scales() -> void:
 	Run.earn(&"blood", 100, &"test")
-	assert_true(Run.spend(&"blood", 100, &"test"))
+	assert_true(Run.spend(&"blood", Run.blood, &"test"))
 	assert_eq(Run.profile.scales_state(), &"bloody", "Waga z zarobku, nie ze stanu")
 	assert_false(Run.spend(&"blood", 1, &"test"), "za malo")

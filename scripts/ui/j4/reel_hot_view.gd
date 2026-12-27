@@ -24,8 +24,6 @@ const FONT_PX := 64  # zapas bez atlasu glifów
 const SIZE_OF: Array[float] = [0.70, 0.70, 0.78, 0.86, 0.95]  # skala napisu na stopniu
 const RED_OF: Array[float] = [0.0, 0.30, 0.52, 0.74, 0.95]  # czerwień lica
 const GLOW_OF: Array[float] = [0.0, 0.25, 0.40, 0.55, 0.70]
-## słowo okrzyku (ReelWinShout) w serii kończy się przed napisem
-const WORD_RIGHT := 368.0
 # --- czasy (s) ---
 const START_S := 0.7
 const STEP_S := 0.75

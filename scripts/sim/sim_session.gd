@@ -3,8 +3,8 @@
 # Argumenty i format wyniku: docs/mechaniki/symulacja.md.
 extends RefCounted
 
-## Domyslny limit zycia w tickach (20 min gry przy 0.05 s). ROBOCZE (M0 §5).
-const DEFAULT_MAX_TICKS := 24000  # ROBOCZE
+## Domyslny limit zycia w tickach (80 min gry przy 0.05 s – 8 pieter z przygotowaniami). ROBOCZE.
+const DEFAULT_MAX_TICKS := 96000  # ROBOCZE
 ## Co ile sekund gry bot podejmuje decyzje (przy 0.05 s = advance(20)).
 const STEP_S := 1.0
 const EXIT_OK := 0

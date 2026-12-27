@@ -165,7 +165,7 @@ func _draw_plate(i: int) -> void:
 	var on := int(s["level"]) == level
 	var cell := ON if on else (HOT if i == _hot else OFF)
 	var dy := 1.0 if on and _press_t < PRESS_S and not Settings.reduce_motion else 0.0
-	p.draw_texture_rect_region(UiAssets.texture(PLATE), Rect2(Vector2(0, dy), CELL),
+	p.draw_texture_rect_region(UiAssets.texture(_plate_id()), Rect2(Vector2(0, dy), CELL),
 		Rect2(Vector2(CELL.x * cell, 0), CELL))
 	var f := get_theme_font(&"font", &"LabelLabel")
 	var px := get_theme_font_size(&"font_size", &"LabelLabel")
@@ -186,6 +186,12 @@ func _draw_plate(i: int) -> void:
 		for c in BOLT:
 			p.draw_rect(Rect2(BOLT_AT + Vector2(c) * BOLT_PX + Vector2(0, dy), Vector2.ONE * BOLT_PX),
 				Pal.BONE if on else Pal.ALARM)
+
+
+## Płytka wariantu panelu (`battle_<wariant>_stake`), gdy go ma.
+static func _plate_id() -> StringName:
+	var own := StringName("battle_%s_stake" % BattleSkin.variant)
+	return own if UiAssets.has(own) else PLATE
 
 
 ## Rysunek ikony bez pustego marginesu pliku.

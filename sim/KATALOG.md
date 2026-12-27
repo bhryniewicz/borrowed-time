@@ -12,7 +12,7 @@ Pomiar: `python3 tools/sim/petla.py --out <katalog> --boty budowniczy,hazardzist
 | `zrownowazony` | stały podział | do 5 | 25% / 25% | Kwarc, gdy zostaje 150 Krwi | całą hordę, zostawia 20 Krwi | pierwsza okazja |
 | `zrownowazony-zostaje` | drugi próg zejścia | jak wyżej | jak wyżej | jak wyżej | jak wyżej | koniec piętra |
 
-Wspólne pola: `attention_s` (ile sekund gry zajmuje czynność: ręce 3, wajcha 4, kręcenie w walce 2 – założenie, nie pomiar gracza), `reserve_per_wave_s` i `wave_margin` (czas zostawiany na każdą falę: większe z 45 s i najdłuższej fali × 1,3), `wait_breaks` (czeka do końca przerwy), `order` (kolejność czynności), `perks`, `survivor`, `buy`, `build`.
+Wspólne pola: `attention_s` (ile sekund gry zajmuje czynność: ręce 3, wajcha 4, kręcenie w walce 2 – założenie, nie pomiar gracza), `reserve_per_wave_s` i `wave_margin` (czas zostawiany na każdą falę: większe z 45 s i najdłuższej fali × 1,3), `wait_breaks` (czeka do końca przerwy), `order` (kolejność czynności), `perks`, `survivor`, `buy`, `build`, `lever_reserve` (monety, których bot nie wydaje na wajchę; od 27.12 kręci za monety, a w walce za Dusze w każdej fali, nie tylko w hordzie).
 Kontrole przez `BT_BOT_PARAMS` albo `--param`: `{"pull_when":"never"}` = bez automatu bitewnego; dodatkowo `"clock_share":{"build":0.45,"lever":0}` = bez obu automatów.
 
 ## Kontrole

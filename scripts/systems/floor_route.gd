@@ -1,8 +1,9 @@
 # Trasa pietra (25.12.2026; pole PhaseSystem.route): wezly wyprowadzone z planu fal + przystanki Sklepu
 # (phase.route.shop_before). Sama trasa nic nie zmienia w walkach; do zapisu ida tylko klucz i numer wezla (zdarzenia).
 #   wezel: {index (od 0), kind: battle|mini_boss|shop|event|boss, state: done|current|next|locked, wave (od 1; shop
-#   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0), door (event: firma wybranych drzwi,
-#   "" = jeszcze nie wiadomo albo omin; inne ""), template (battle: szablon sali z FloorGen; inne "")}.
+#   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0), firm (event: firma tego pietra –
+#   FloorFirm, znana od wejscia; inne ""), door (event: ta sama firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo
+#   ominal; inne ""), template (battle: szablon sali z FloorGen; inne "")}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
 # Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
@@ -10,6 +11,8 @@
 # konczy ja akcja leave_shop. Przystanek EVENT (oferta obcej korporacji, SideDealSystem; phase.route.event): zegar
 # stoi, koncza go side_deal_accept i side_deal_decline. Oba przed tym samym wpisem: najpierw event, potem shop.
 extends RefCounted
+
+const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
 
 const BATTLE := "battle"
 const MINI_BOSS := "mini_boss"
@@ -41,13 +44,9 @@ static func shop_before(plan: Array, idx: int, depth: int) -> bool:
 
 ## Czy przed wpisem `idx` stoi oferta obcej korporacji.
 static func event_before(plan: Array, idx: int, depth: int) -> bool:
-	if not event_on() or not on_floor("phase.route.event.every_floors", depth) or idx <= 0 or idx >= plan.size():
+	if not FloorFirm.stands_on(depth) or idx <= 0 or idx >= plan.size():
 		return false
 	return _stands_before(plan, idx, DB.balance.get_value("phase.route.event.before", []))
-
-
-static func event_on() -> bool:
-	return bool(DB.balance.get_value("phase.route.event.enabled", false))
 
 
 ## „Co ktore pietro” z balansu: 1 = kazde, 0 = nigdzie.
@@ -72,7 +71,7 @@ static func _stands_before(plan: Array, idx: int, places: Array) -> bool:
 static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	var out: Array[String] = []
 	if idx < plan.size() and (plan[idx] as Dictionary).has("stops"):
-		out.assign((plan[idx]["stops"] as Array).filter(func(s: String) -> bool: return s != EVENT or event_on()))
+		out.assign((plan[idx]["stops"] as Array).filter(func(s: String) -> bool: return s != EVENT or FloorFirm.stands_on(depth)))
 		return out
 	if event_before(plan, idx, depth):
 		out.append(EVENT)
@@ -82,8 +81,8 @@ static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 
 
 ## `entries` = PhaseSystem.floor_entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
-## teraz stoi (SHOP, EVENT albo "").
-static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String) -> Array[Dictionary]:
+## teraz stoi (SHOP, EVENT albo ""); `firm` – firma pietra.
+static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String, firm: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in entries.size():
 		var e := entries[i]
@@ -96,11 +95,12 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 				reached = reached or kind == stop
 				stop_state = CURRENT if kind == stop else (LOCKED if reached else DONE)
 			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0,
-				"door": str(plan[i].get("door", "")) if kind == EVENT else "", "template": ""})
+				"firm": firm if kind == EVENT else "", "door": str(plan[i].get("door", "")) if kind == EVENT else "",
+				"template": ""})
 		if now and stop != "":
 			state = LOCKED
 		out.append({"index": out.size(), "kind": KINDS[e["kind"]], "state": state, "wave": e["wave"],
-			"count": e["count"], "door": "", "template": str(plan[i].get("template", ""))})
+			"count": e["count"], "firm": "", "door": "", "template": str(plan[i].get("template", ""))})
 	for n in out:
 		if n["state"] == LOCKED:
 			n["state"] = NEXT
@@ -137,8 +137,9 @@ static func validate() -> Array[String]:
 	var out: Array[String] = []
 	if int(DB.balance.get_value("phase.route.shop_every_floors", -1)) < 0:
 		out.append("balance.json phase.route.shop_every_floors musi byc >= 0 (0 = bez Sklepu na trasie)")
-	if int(DB.balance.get_value("phase.route.event.every_floors", -1)) < 0:
-		out.append("balance.json phase.route.event.every_floors musi byc >= 0 (0 = bez oferty na trasie)")
+	var firms: Variant = DB.balance.get_value("phase.route.event.before", [])
+	if firms is Array and ((firms as Array).size() != 1 or (firms as Array).has(BEFORE_HORDE)):
+		out.append("balance.json phase.route.event.before: dokladnie jedno miejsce (last albo numer fali)")
 	for path: String in ["shop_before", "event.before"]:
 		out.append_array(_validate_places("phase.route." + path))
 	return out

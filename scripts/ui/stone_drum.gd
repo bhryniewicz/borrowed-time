@@ -100,9 +100,11 @@ func _init() -> void:
 	front.add_child(_pawl_node)
 
 
-## Symbole w kolejności numerów; `px` – ile pikseli grafiki przypada na kratkę. null – puste miejsce.
+## Symbole w kolejności numerów; `px` – ile pikseli grafiki przypada na kratkę (grafika idzie w pełnej dokładności).
+## null – puste miejsce.
 func set_symbols(list: Array[Texture2D], px := 1) -> void:
-	var out := Image.create_empty(SYM * maxi(1, list.size()), SYM, false, Image.FORMAT_RGBA8)
+	var cell := SYM * px
+	var out := Image.create_empty(cell * maxi(1, list.size()), cell, false, Image.FORMAT_RGBA8)
 	for i in list.size():
 		if list[i] == null:
 			continue
@@ -111,11 +113,10 @@ func set_symbols(list: Array[Texture2D], px := 1) -> void:
 			img.decompress()
 		img.clear_mipmaps()
 		img.convert(Image.FORMAT_RGBA8)
-		if px > 1:
-			img.resize(img.get_width() / px, img.get_height() / px, Image.INTERPOLATE_NEAREST)
 		out.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()),
-			Vector2i(SYM * i, 0) + (Vector2i(SYM, SYM) - img.get_size()) / 2)
+			Vector2i(cell * i, 0) + (Vector2i(cell, cell) - img.get_size()) / 2)
 	_mat.set_shader_parameter(&"syms", ImageTexture.create_from_image(out))
+	_mat.set_shader_parameter(&"sym_px", px)
 
 
 ## Najbliższe pole, na którym bęben może stanąć z obecnego położenia.
@@ -178,8 +179,7 @@ func advance(delta: float) -> void:
 	elif _still >= 0.0:
 		_still += delta
 		turn = _to
-		if _still < SETTLE_S:  # bęben przeskakuje o włos i wraca
-			turn += 0.05 * exp(-_still * 9.0) * sin(_still * 34.0)
+		turn += _settle(_still)
 	_step_pawl(delta)
 	push()
 
@@ -202,6 +202,11 @@ func push() -> void:
 	_mat.set_shader_parameter(&"focus", smoothstep(0.0, FOCUS_S, _still) if _still >= 0.0 else 0.0)
 	_mat.set_shader_parameter(&"sweep",
 		remap(_still, SWEEP_AT.x, SWEEP_AT.y, -1.0, 1.2) if _glint and _still >= 0.0 else -2.0)
+
+
+## Dobicie: bęben przeskakuje o włos i wraca (pola; `t` – s od zatrzymania).
+func _settle(t: float) -> float:
+	return 0.05 * exp(-t * 9.0) * sin(t * 34.0) if t < SETTLE_S else 0.0
 
 
 # --- obrót ----------------------------------------------------------------------------------------------------------
@@ -262,5 +267,9 @@ func _step_pawl(delta: float) -> void:
 	if bend > _pawl:
 		_pawl_v = maxf(0.0, _pawl_v)
 		_pawl = bend
+	_pose_pawl()
+
+
+func _pose_pawl() -> void:
 	var u := inverse_lerp(PAWL_MIN, PAWL_MAX, clampf(_pawl, PAWL_MIN, PAWL_MAX))
 	_pawl_node.frame = roundi(u * (PAWL_FRAMES - 1))

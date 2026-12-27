@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""HUD faz piętra (PhasePlaque, PhaseBossBar) – ROBOCZE, 24.12.2026.
+"""HUD faz piętra (PhasePlaque) – ROBOCZE, 24.12.2026.
 
 phase_plaque.png    480×96 – NIEUŻYWANA (24.12.2026 zastąpił ją sztandar BannerCloth): tabliczka licznika fal: kamienna rama zegara z prawego panelu (side_panel_v6_top),
                     składana z niezmienionych pikseli (rogi + powtarzane brzegi), ścięte rogi, obrys i twardy cień.
 phase_marks.png     6 klatek 12×11 (w grze ×2, na bordowym sztandarze): fala miniona, bieżąca, przyszła, horda miniona, bieżąca, przyszła.
-phase_boss_skull.png 14×15 (w grze ×4) – rogata czaszka przy pasku życia bossa.
 
 Użycie: python3 art/v3/gen_phase_hud.py && godot --headless --import   (wpisy w data/assets.json dopisuje brakujące)
 """
@@ -24,7 +23,6 @@ CHAMFER = 8
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 SKULL = ["b..........b", "bb........bb", "bbb......bbb", ".bbbbbbbbbb.", "..bbbbbbbb..", ".bbbbbbbbbb.", ".b...bb...b.",
          ".b.r.bb.r.b.", ".bb..bb..bb.", "..bbb..bbb..", "...bbbbbb...", "...b.bb.b...", "...b.bb.b..."]
-CELL = (14, 15)
 MARK = (12, 11)
 SMALL_SKULL = ["b........b", "bb.bbbb.bb", ".bbbbbbbb.", "..brbbrb..", "..brbbrb..", "..bbbbbb..", "...bbbb...",
                "...bvvb..."]
@@ -77,7 +75,7 @@ def plaque():
     return out
 
 
-def grid(rows, colors, size=CELL):
+def grid(rows, colors, size):
     """Wzór z obrysem void 1 px w klatce `size`."""
     im = Image.new("RGBA", size)
     px = im.load()
@@ -89,19 +87,6 @@ def grid(rows, colors, size=CELL):
     for x, y, ch in pts:
         px[x, y] = col(colors[ch])
     return im
-
-
-def skull(light, dark, eye):
-    rows = [list(r) for r in SKULL]
-    for y in range(6, 9):
-        for x in range(2, 10):
-            if rows[y][x] == ".":
-                rows[y][x] = "v"
-    for y, r in enumerate(rows):
-        for x, ch in enumerate(r):
-            if ch == "b" and x + y >= 14:
-                r[x] = "s"
-    return grid(rows, {"b": light, "s": dark, "r": eye, "v": "void"})
 
 
 def small_skull(light, dark, eye):
@@ -133,15 +118,12 @@ def main():
     for i, c in enumerate(cells):
         marks.paste(c, (i * MARK[0], 0))
     marks.save(OUT / "phase_marks.png")
-    skull("bone", "bone-shade", "alarm").save(OUT / "phase_boss_skull.png")
     src = "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
     rows = [
         {"id": "phase_plaque", "file": "assets/ui/phase/phase_plaque.png", "size": list(SIZE), "scale": 1,
          "display_scale": 1.0, "filter": "nearest", "frames": 1, "note": "Tabliczka licznika fal (PhasePlaque)."},
         {"id": "phase_marks", "file": "assets/ui/phase/phase_marks.png", "size": list(MARK), "scale": 2, "frames": 6,
          "note": "Znaczniki planu fal: fala / horda × miniona, bieżąca, przyszła (PhasePlaque)."},
-        {"id": "phase_boss_skull", "file": "assets/ui/phase/phase_boss_skull.png", "size": list(CELL), "scale": 4,
-         "frames": 1, "note": "Czaszka przy pasku życia bossa (PhaseBossBar)."},
     ]
     man = ROOT / "data/assets.json"
     text = man.read_text()

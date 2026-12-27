@@ -115,10 +115,10 @@ func tick() -> void:
 				_finish()
 
 
-## Pauza (inna decyzja, menu), bonus (takze jego animacja) i Ocalony maja pierwszenstwo. Ocalony bez dostepnej
-## opcji nie blokuje (nie ma czego wybrac).
+## Pauza (inna decyzja, menu; nie czekanie na PLAY), bonus (takze jego animacja) i Ocalony maja pierwszenstwo.
+## Ocalony bez dostepnej opcji nie blokuje (nie ma czego wybrac).
 func _blocked() -> bool:
-	if Hourglass.is_paused() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+	if Hourglass.is_blocked() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
 		return true
 	return Run.reels != null and (Run.reels.mode == ReelSystem.MODE_BONUS or Run.reels.survivor_waiting())
 

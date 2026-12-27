@@ -18,7 +18,8 @@ static func source_of(perk: StringName) -> StringName:
 static func _lists() -> Dictionary:
 	var e := Run.effects
 	return {MODS: e.layer.mods, HOOKS: e.hooks, "rescues": e.rescues, "start_helpers": e.start_helpers,
-		"machine_boosts": e.machine_boosts, "periodics": e.periodics, "timers": e.timers}
+		"machine_boosts": e.machine_boosts, "periodics": e.periodics, "timers": e.timers,
+		"battle_parts": e.battle_parts}
 
 
 static func _collect(source: StringName) -> Dictionary:

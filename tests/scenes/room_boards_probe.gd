@@ -16,7 +16,6 @@ func _ready() -> void:
 func _show_victims() -> void:
 	await super._show_victims()
 	var hub := get_tree().root.find_child("Transitions", true, false) as ROOMS_HUB
-	DB.balance.override("phase.depths", ROOMS_HUB.ROOMS.size())
 	for i in ROOMS_HUB.ROOMS.size():
 		hub.show_floor(i + 1)
 		await get_tree().process_frame

@@ -13,7 +13,7 @@
 # na stałe (logika nie zna wyjęcia ani zamiany) – klik w zajętą oprawę tylko to mówi.
 # Klawisze (przed MachinesScreen): Esc przy otwartym zasobniku albo pytaniu o rozbiórkę, strzałki – sąsiednia stojąca.
 #
-# Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, stock; reszty nie czyta.
+# Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, move, stock.
 # `step_requested(n)` – o n miejsc w kolejce stojących (kolejność snapshotu).
 # Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – przejście zakładki do
 # Piwnicy. Zmiana Maszyny: tło od razu, stary druk zjeżdża w dół, nowy wsuwa się z prawej.
@@ -23,6 +23,7 @@ extends Control
 
 signal back_requested
 signal step_requested(dir: int)
+signal move_requested(inst: int)
 
 const DESIGN := Vector2(1548, 1080)  # ilustracja tła; pole gry jest węższe (1401 px przy 1920×1080)
 const FALLBACK_BG := &"cellar_floor_v4"
@@ -158,7 +159,7 @@ func sync(d: Dictionary) -> void:
 	if leaving or _sheet == null or (d["inst"] as Dictionary).is_empty():
 		return
 	data = d
-	_sheet.update(inst(), data["dismantle"])
+	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
 	if not _busy():
 		_tray.setup(def().family, data["stock"])
 	_fill_nav()
@@ -181,13 +182,14 @@ func _show_sheet(dir: int) -> void:
 			old.queue_free()
 	_sheet = MachineSheet.new()
 	_sheets.add_child(_sheet)
-	_sheet.setup(def(), int(data["sheet_no"]), inst(), data["dismantle"])
+	_sheet.setup(def(), int(data["sheet_no"]), inst(), data["dismantle"], data.get("move", {}))
 	_sheet.position = Vector2(size.x - SHEET_RIGHT - MachineSheet.SIZE.x,
 		roundf((size.y - MachineSheet.SIZE.y) * 0.5) - 4)
 	_sheet.sockets.pressed.connect(_on_socket)
 	_sheet.sockets.settled.connect(_on_settled)
 	_sheet.dismantle.asked.connect(_on_dismantle_asked)
 	_sheet.dismantle.confirmed.connect(_on_dismantle)
+	_sheet.move.asked.connect(_on_move)
 	if dir != 0:
 		_sheet.enter_side(MachineSheet.IN_AT_S)
 
@@ -307,7 +309,7 @@ func _finish_flight() -> void:
 
 
 func _on_settled() -> void:
-	_sheet.update(inst(), data["dismantle"])
+	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
 	_tray.setup(def().family, data["stock"])
 
 
@@ -320,7 +322,7 @@ func _on_dismantle_asked() -> void:
 	for a: Dictionary in GameAPI.available_actions():
 		if StringName(str(a["id"])) == &"dismantle" and int(a["params"]["machine"]) == id:
 			data["dismantle"] = a
-	_sheet.update(inst(), data["dismantle"])
+	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
 	_sheet.dismantle.ask(true)
 	if not _sheet.dismantle.asking:
 		LevelPaper.jolt(_sheet.dismantle)
@@ -332,6 +334,16 @@ func _on_dismantle() -> void:
 	var r := GameAPI.decide({"id": "dismantle", "params": (data["dismantle"] as Dictionary).get("params", {})})
 	if not bool(r.get("ok", false)):  # ruszyła między pytaniem a odpowiedzią
 		_on_dismantle_asked()
+
+
+## PRZENIEŚ: karta się zamyka, gniazdo wskazuje się w sali; szare pole tylko drga.
+func _on_move() -> void:
+	if leaving or _busy():
+		return
+	if _sheet.move.enabled():
+		move_requested.emit(int(inst()["id"]))
+	else:
+		LevelPaper.jolt(_sheet.move)
 
 
 func _on_step(delta: int) -> void:

@@ -299,8 +299,16 @@ func _time() -> void:
 	_reason()
 
 
-## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”).
+## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”); po wygranej
+## w tym miejscu jedna linia z odblokowaną głębią (`summary.unlocked_floors` {from, to}).
 func _reason() -> void:
+	var deep: Dictionary = summary.get("unlocked_floors", {})
+	if not deep.is_empty():
+		var line := _typed(tr("UI_SUMMARY_UNLOCKED_FMT").format({"from": int(deep["from"]), "to": int(deep["to"])}),
+			T_LABEL, SummarySheet.TEXT_X + SummarySheet.TEXT_W, TIME_Y - 6.0, Pal.SCAB_DEEP, true)
+		line.name = "Unlocked"
+		_sheet.type([line], SLOT_CAP_S)
+		return
 	var key := "WHY_%s" % str(summary.get("reason", "")).to_upper()
 	if _won() or _abandoned() or tr(key) == key:
 		return

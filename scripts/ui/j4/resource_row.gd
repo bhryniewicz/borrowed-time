@@ -89,7 +89,9 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 
 
 ## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości `h` (filtr z manifestu; także ReelBonusLower).
+## Z rysunków tej samej ikony (`sizes`, `small` w manifeście) bierze ten najbliższy wysokości `h` – 1:1 bez rozmycia.
 static func fit_icon(ic: TextureRect, id: StringName, h: float) -> void:
+	id = _drawing(id, h)
 	var tex := UiAssets.texture(id)
 	var used := Rect2(tex.get_image().get_used_rect()) if tex != null else Rect2()
 	if used.size.y <= 0.0:
@@ -101,8 +103,26 @@ static func fit_icon(ic: TextureRect, id: StringName, h: float) -> void:
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_SCALE
 	UiAssets.apply_filter(ic, id)
+	if fmod(h, used.size.y) > 0.0:  # skala niecałkowita: Nearest gubiłby rzędy dokładnego rysunku
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	ic.custom_minimum_size = Vector2(roundf(used.size.x * h / used.size.y), h)
 	ic.size = ic.custom_minimum_size
+
+
+static func _drawing(id: StringName, h: float) -> StringName:
+	var e := UiAssets.entry(id)
+	var ids: Array = [id] + (e.get("sizes", []) as Array)
+	if e.has("small"):
+		ids.append(e["small"])
+	var best := id
+	var off := INF
+	for i: Variant in ids:
+		var used := UiAssets.texture(StringName(str(i))).get_image().get_used_rect().size.y
+		var d := absf(log(h / maxf(1.0, used)))
+		if d < off:
+			off = d
+			best = StringName(str(i))
+	return best
 
 
 func _ready() -> void:

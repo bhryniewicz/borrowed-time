@@ -1,0 +1,5 @@
+[
+  {"icon": "coin", "file": "assets/ui/reels/sym_coin.png", "canvas": [84, 84], "box": [59, 59]},
+  {"icon": "coin", "file": "assets/sprites/v3/cellar/icon_coin.png", "canvas": [80, 80], "box": [78, 78]},
+  {"icon": "coin_s", "file": "assets/sprites/v3/cellar/icon_coin_s.png", "canvas": [24, 24], "box": [24, 24], "ink": 0.5}
+]

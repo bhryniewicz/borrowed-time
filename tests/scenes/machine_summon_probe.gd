@@ -85,11 +85,15 @@ func _buy_in_tab(m: StringName, seq: bool, slow := 1.0) -> void:
 		push_error("machine_summon_probe: BUILD niedostępny dla %s" % m)
 		return
 	var before := Run.machines.instances.size()
-	ms.build(m)  # 26.12.2026: pole ZBUDUJ w spisie
+	ms.build(m)
+	var place: Control = get_tree().root.find_child("PlaceMode", true, false)
 	var t := 0.0
 	while Run.machines.instances.size() == before and t < 3.0:
 		await get_tree().process_frame
 		t += get_process_delta_time()
+		if place.active():  # 27.12.2026: po pieczątce gniazdo w sali – pierwsze wolne
+			place._point(Run.floor_sys.find_place(1)[0])
+			place.confirm()
 	print("machine_summon_probe: zakładka po zakupie: '%s'" % _tabs.open_tab)
 	if Run.machines.instances.size() == before:
 		push_error("machine_summon_probe: zakup nie przeszedł")

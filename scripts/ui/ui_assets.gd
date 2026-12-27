@@ -164,7 +164,8 @@ static func sprite(id: StringName, scale_override := 0) -> TextureRect:
 static func set_sprite(r: TextureRect, id: StringName, scale_override := 0) -> void:
 	var px := screen_size(id, scale_override)
 	if has_small(id, px):
-		fit_small(r, id, Vector2.ONE * _small_px(id) * maxi(1, roundi(px.y / _small_px(id))))
+		var cell := frame_size(_small_id(id, px)).y
+		fit_small(r, id, Vector2.ONE * cell * maxi(1, roundi(px.y / cell)))
 		return
 	r.texture = texture(id)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -201,19 +202,24 @@ static func fit(r: TextureRect, id: StringName, box: Vector2, keep_aspect := tru
 ## Ikona z osobnym rysunkiem na małe kadry (pole `small` wpisu: Krew, Dusze, Złom): poniżej SMALL_BELOW px duży
 ## rysunek dawałby ułamek piksela.
 const SMALL_BELOW := 40.0
+const TINY_BELOW := 0.75
 
 
 static func has_small(id: StringName, px: Vector2) -> bool:
 	return entry(id).has("small") and minf(px.x, px.y) < SMALL_BELOW
 
 
-static func _small_px(id: StringName) -> int:
-	return frame_size(StringName(str(entry(id)["small"]))).y
+## Rysunek do kadru `px`: `small` (24 px), a gdy kadr jest wyraźnie mniejszy – jego odmiana `tiny` (12–16 px).
+static func _small_id(id: StringName, px: Vector2) -> StringName:
+	var sid := StringName(str(entry(id)["small"]))
+	if entry(sid).has("tiny") and minf(px.x, px.y) < frame_size(sid).y * TINY_BELOW:
+		return StringName(str(entry(sid)["tiny"]))
+	return sid
 
 
 ## Mały rysunek w największej skali całkowitej mieszczącej się w kadrze, wyśrodkowany na całych pikselach.
 static func fit_small(r: TextureRect, id: StringName, box: Vector2) -> void:
-	var sid := StringName(str(entry(id)["small"]))
+	var sid := _small_id(id, box)
 	var key := "%s@%dx%d" % [sid, int(box.x), int(box.y)]
 	if not _boxed.has(key):
 		var src := texture(sid, Vector2i(12, 12)).get_image()

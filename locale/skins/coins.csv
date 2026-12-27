@@ -42,10 +42,6 @@ COUNTER_PRESS_DESC,"Press coins into {souls} souls. {cost} coins, each next {mul
 UI_CREDIT_TERM_BLOOD,{n} COINS,{n} MONET
 HUD_REEL_WIN_BLOOD_FMT,+{n} COINS,+{n} MONET
 HUD_REEL_FX_UNIT_BLOOD,COINS,MONET
-HUD_REEL_FX_SHOUT_1_BLOOD,CLINK!,BRZĘK!
-HUD_REEL_FX_SHOUT_2_BLOOD,CASH!,KASA!
-HUD_REEL_FX_SHOUT_3_BLOOD,LOOT!,SKARB!
-HUD_REEL_FX_SHOUT_4_BLOOD,FORTUNE!,FORTUNA!
 UI_CREST_BUTCHER_DESC,Charges with Coin lines. Coins from the next spin ×{mult}.,Ładuje się liniami monet. Monety z następnego spinu ×{mult}.
 UI_CS_CLOCKMAKER_BANE_SUB,{blood} Coins every {every},{blood} monet co {every}
 UI_SKILL_RAIN,COIN RAIN,DESZCZ MONET

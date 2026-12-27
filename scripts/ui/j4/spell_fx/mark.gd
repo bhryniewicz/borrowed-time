@@ -30,7 +30,14 @@ func play(ctx: RefCounted) -> void:
 	if found and wall.victim_box(vid).has_area():  # cel mógł tymczasem paść
 		box = _target_box(ctx, vid)
 		var gap: float = ctx.param("over_gap_boss" if wall.is_boss(vid) else "over_gap")
-		ctx.tape("over", Vector2(box.get_center().x, box.position.y - gap), {"z": 1})
+		var over: Control = ctx.tape("over", Vector2(box.get_center().x, box.position.y - gap), {"z": 1})
+		var hub: Control = ctx.hub if ctx.hub is Control else wall
+		over.follow = func() -> Vector2:
+			var now := wall.victim_box(vid) if is_instance_valid(wall) else Rect2()
+			if not now.has_area():
+				return Vector2.INF
+			now = hub.get_global_transform().affine_inverse() * wall.get_global_transform() * now
+			return Vector2(now.get_center().x, now.position.y - gap)
 
 
 ## Prostokąt celu w chwili odlotu (stwór mógł zejść z miejsca od pociągnięcia); pusty = cel już padł.

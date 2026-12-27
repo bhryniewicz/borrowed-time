@@ -143,7 +143,7 @@ static func text_chip(text: String, edge: Color = Pal.INK, color: Variant = Pal.
 	return c
 
 
-## Budowa Maszyny z akcji `build_machine` z available_actions (MASZYNY): tylko `GameAPI.decide`.
+## Budowa Maszyny na pierwszym wolnym miejscu (dawna siatka; z gniazdami – nests/place_mode.gd): `GameAPI.decide`.
 ## Zwraca, czy się udało.
 static func build_machine(a: Dictionary) -> bool:
 	if a.is_empty():

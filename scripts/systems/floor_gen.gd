@@ -9,6 +9,7 @@
 extends RefCounted
 
 const Route := preload("res://scripts/systems/floor_route.gd")
+const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const STREAM: StringName = &"route"
 const STANDARD := "standard"
@@ -20,7 +21,7 @@ const RANGE_SIZE := 2
 ## Pola szablonu przepisywane do wpisu.
 const SPAWN_FIELDS: Array[String] = ["spawn_batch", "spawn_every_s"]
 ## Tablice per pietro w phase.route.gen.
-const FLOOR_TABLES: Array[String] = ["battles", "shop.count", "event.count"]
+const FLOOR_TABLES: Array[String] = ["battles", "shop.count"]
 
 
 static func enabled() -> bool:
@@ -51,8 +52,8 @@ static func make_floor(depth: int) -> Array:
 	plan.insert(mini_at, _horde(hordes[0]))
 	plan.append(_horde(hordes.back()))
 	var shops := _shops(plan.size(), mini_at, depth)
-	for i: int in _events(plan.size(), mini_at, shops, depth):
-		plan[i]["stops"].append(Route.EVENT)
+	if FloorFirm.stands_on(depth):
+		plan[_event(mini_at, shops)]["stops"].append(Route.EVENT)
 	for i in shops:
 		plan[i]["stops"].append(Route.SHOP)
 	return plan
@@ -128,18 +129,13 @@ static func _shops(size: int, mini_at: int, depth: int) -> Array[int]:
 	return out
 
 
-## Indeksy wpisow, przed ktorymi stoi oferta na boku: pierwsza do mini-bossa wlacznie, dalsze za nim; nigdy przed
-## finalem ani przed wpisem ze Sklepem.
-static func _events(size: int, mini_at: int, shops: Array[int], depth: int) -> Array[int]:
-	var out: Array[int] = []
-	if not Route.event_on() or not Route.on_floor("phase.route.event.every_floors", depth):
-		return out
-	for i in _roll_count("event.count", depth):
-		var span := range(int(_num("event.first_wave")) - 1, mini_at + 1) if i == 0 else range(mini_at + 1, size - 1)
-		var free := _free(span, out, int(_num("event.gap"))).filter(func(at: int) -> bool: return not shops.has(at))
-		if not free.is_empty():
-			out.append(int(free[Rng.randi_range(STREAM, 0, free.size() - 1)]))
-	return out
+## Indeks wpisu, przed ktorym stoi jedyna firma pietra: do mini-bossa wlacznie, w miare mozliwosci nie tam, gdzie Sklep.
+static func _event(mini_at: int, shops: Array[int]) -> int:
+	var span := range(mini(int(_num("event.first_wave")) - 1, mini_at), mini_at + 1)
+	var free := span.filter(func(at: int) -> bool: return not shops.has(at))
+	if free.is_empty():
+		free = span
+	return int(free[Rng.randi_range(STREAM, 0, free.size() - 1)])
 
 
 static func _free(span: Array, taken: Array[int], gap: int) -> Array:
@@ -196,7 +192,7 @@ static func validate() -> Array[String]:
 	var span: Array = DB.balance.get_value("phase.route.gen.budget_roll", [])
 	if span.size() != RANGE_SIZE or float(span[0]) <= 0.0 or float(span[1]) < float(span[0]):
 		out.append("%s.budget_roll: [min, max], 0 < min <= max" % where)
-	for key: String in ["min_count", "mini_gap_end", "shop.first_wave", "shop.gap", "event.first_wave", "event.gap"]:
+	for key: String in ["min_count", "mini_gap_end", "shop.first_wave", "shop.gap", "event.first_wave"]:
 		if _num(key) < 1.0:
 			out.append("%s.%s musi byc >= 1" % [where, key])
 	for key: String in ["last", "mini", "other"]:

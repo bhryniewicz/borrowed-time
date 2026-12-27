@@ -114,8 +114,10 @@ func hide_all() -> void:
 
 ## Nowa kwestia. `d` – run.tutorial, `task` – co ma zrobić gracz ("" = nic), `area` – gdzie wolno stanąć.
 func say(text: String, d: Dictionary, task: String, area: Rect2, avoid: Array, soft: Array) -> void:
-	var head := tr("UI_TUT_ASIDE")
-	if int(d["total"]) > 0 and str(d.get("aside", "")) == "":
+	var head := ""  # pożegnanie: bez napisu w rogu
+	if str(d.get("aside", "")) != "":
+		head = tr("UI_TUT_ASIDE")
+	elif int(d["total"]) > 0:
 		head = tr("UI_TUT_PROGRESS_FMT").format({"i": int(d["index"]), "n": int(d["total"])})
 	for b in _notes():
 		b.set_plan(head, task)

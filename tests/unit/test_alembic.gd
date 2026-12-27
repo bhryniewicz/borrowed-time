@@ -13,6 +13,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	DB.balance.override("hourglass.start_sand", 900)
+	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
 	GameAPI.start_life({"seed": 63})
 	rec = Recorder.new(["alembic_started", "alembic_ready", "alembic_collected", "cauldron_bought", "scar_found"])
 

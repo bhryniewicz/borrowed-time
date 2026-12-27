@@ -5,6 +5,7 @@
 # dalej bije pulapke i zajmuje pierscien. Przytrzymany nie odlicza odejscia. Boss nigdy nie niesie bomby.
 extends RefCounted
 
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const KIND: StringName = &"trap"
 const ACTION_SPARE: StringName = &"spare_enemy"
 ## sand_removed.source i sand_changed.reason.
@@ -36,7 +37,7 @@ static func tick() -> void:
 			var ring := Run.chute.ring_of(v.id)
 			Run.chute.take(v.id)
 			EventBus.emit(&"enemy_left", {"victim": v.id, "ring": ring, "weight": String(v.weight_id),
-				"spared": v.spared, "hp": TrapSystem.points(v), "hp_max": v.hp_max})
+				"spared": v.spared, "hp": TrapSystem.points(v), "hp_max": v.hp_max}.merged(RoomLayout.where(v)))
 
 
 ## Po enemy_killed.
@@ -46,7 +47,7 @@ static func on_killed(v: VictimSystem.VictimInst, ring: int, cause: StringName) 
 	var taken := Hourglass.remove_sand(DB.balance.s_to_ticks(def_of(v).kill_time_s), SOURCE)
 	EventBus.emit(&"time_bomb_exploded", {"victim": v.id, "ring": ring, "weight": String(v.weight_id),
 		"cause": String(cause), "lost_s": DB.balance.ticks_to_s(taken), "sand_s": Hourglass.sand_s(),
-		"depth": Run.phase.depth})
+		"depth": Run.phase.depth}.merged(RoomLayout.where(v)))
 
 
 ## spare_enemy na kazdego Tykacza na sali.

@@ -1,0 +1,38 @@
+{
+  "_note": "Układ sal: gniazda, obchód, wejścia · px świata Piwnicy (ekran = świat × 0,9937 + (6, −56)) · ROBOCZE. nests: punkt = środek podstawy Maszyny, kolejność = kolejność domyślnego stawiania (0 = środek). loop: obchód w kolejności marszu, zamyka się do punktu 0. entries: droga od wejścia do obchodu, join = indeks punktu loop, w którym się kończy. rooms.<sala>.paths: czynne w tej sali wejścia i ich wygląd (door = namalowane w tle, breach = nakładka, edge = stwór wychodzi zza brzegu obrazu). by_floor_name: nazwa piętra (data/floors.json) → sala, zgodnie z ROOMS w scripts/ui/transitions/_hub.gd. Kod: scripts/systems/room_layout.gd",
+  "nests": [
+    {"id": "n0", "x": 698, "y": 716}, {"id": "n1", "x": 477, "y": 716}, {"id": "n2", "x": 920, "y": 716},
+    {"id": "n3", "x": 558, "y": 424}, {"id": "n4", "x": 849, "y": 424}, {"id": "n5", "x": 336, "y": 424},
+    {"id": "n6", "x": 1071, "y": 424}, {"id": "n7", "x": 140, "y": 751}, {"id": "n8", "x": 1292, "y": 791},
+    {"id": "n9", "x": 698, "y": 947}, {"id": "n10", "x": 417, "y": 947}, {"id": "n11", "x": 980, "y": 947}
+  ],
+  "loop": [
+    [246, 539], [306, 479], [447, 479], [703, 479], [960, 479], [1091, 479], [1151, 539], [1151, 580], [1151, 731],
+    [1091, 791], [839, 791], [558, 791], [306, 791], [246, 731], [246, 560]
+  ],
+  "entries": {
+    "nw": {"join": 0, "points": [[147, 313], [175, 479], [246, 539]]},
+    "n": {"join": 3, "points": [[703, 343], [703, 479]]},
+    "n1": {"join": 2, "points": [[408, 308], [447, 400], [447, 479]]},
+    "n2": {"join": 4, "points": [[1000, 308], [960, 400], [960, 479]]},
+    "ne": {"join": 6, "points": [[1252, 313], [1222, 479], [1151, 539]]},
+    "e": {"join": 7, "points": [[1398, 580], [1151, 580]]},
+    "w": {"join": 14, "points": [[-1, 530], [110, 538], [246, 560]]},
+    "w_edge": {"join": 14, "points": [[84, 560], [246, 560]]},
+    "s1": {"join": 11, "points": [[558, 997], [558, 791]]},
+    "s2": {"join": 10, "points": [[839, 997], [839, 791]]}
+  },
+  "rooms": {
+    "cellar": {"paths": {"nw": "door", "n": "door", "e": "edge"}},
+    "archive": {"paths": {"w": "edge", "ne": "breach", "s1": "breach"}},
+    "boiler": {"paths": {"n1": "door", "n2": "door", "e": "edge"}},
+    "crypt": {"paths": {"n": "door", "w": "edge", "s2": "breach"}},
+    "chapel": {"paths": {"nw": "breach", "ne": "breach", "s2": "breach"}},
+    "abyss": {"paths": {"w_edge": "edge", "e": "edge", "s1": "breach"}}
+  },
+  "by_floor_name": {
+    "UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_FLOOR_NAME_3": "boiler",
+    "UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_6": "archive",
+    "UI_FLOOR_NAME_7": "crypt", "UI_FLOOR_NAME_BOTTOM": "abyss"
+  }
+}

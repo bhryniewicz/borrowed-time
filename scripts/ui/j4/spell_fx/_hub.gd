@@ -8,6 +8,7 @@
 #   Ten sam kontrakt; nowe pociągnięcie kończy poprzednie _pull.
 # * Czytelność (26.12.2026): poświaty pól i lecące kopie idą POD symbolami bębnów (_syms), tarcza i fale POD pułapkami
 #   (_low), a gdy kilka pułapek odpala umiejętności naraz, plansza zaklęcia przygasa do CROWD_ALPHA.
+# * Efekt na całą salę: scripts/ui/skill_screen_fx.gd (27.12.2026); „Ogranicz ruch” – tylko on i ekran bębnów.
 # Nic nie liczy i niczego nie wstrzymuje w logice. Koniec życia i początek nowego czyszczą wszystko.
 extends Control
 
@@ -17,6 +18,7 @@ signal never
 
 const CTX := preload("res://scripts/ui/j4/spell_fx/_ctx.gd")
 const HALL_SMOKE := preload("res://scripts/ui/j4/spell_fx/_hall_smoke.gd")
+const SKILL_SCREEN := preload("res://scripts/ui/skill_screen_fx.gd")
 const PULL := "_pull"
 const SCREEN := "_screen"
 const STAGGER_S := 0.35  # kolejne zaklęcia tego samego kręcenia
@@ -33,6 +35,7 @@ var floor_view: FloorView
 var wall: WallView
 var skin: BattleSkin
 var smoke := HALL_SMOKE.new()  # zielony dym na sali (trwa dłużej niż pokaz)
+var screen := SKILL_SCREEN.new()  # efekt umiejętności na całą salę
 ## Katalogi (sonda i testy podstawiają własne).
 var script_dir := "res://scripts/ui/j4/spell_fx/"
 var data_dir := "res://data/spell_fx/"
@@ -76,11 +79,14 @@ func _init() -> void:
 	_syms.draw.connect(_draw_symbols)
 	smoke.hub = self
 	add_child(smoke)
+	screen.hub = self
+	add_child(screen)
 
 
 func _ready() -> void:
 	skin = panel_node.get_node_or_null(^"BattleSkin") as BattleSkin
 	EventBus.battle_reels_spun.connect(_on_spun)
+	EventBus.action.connect(_on_action)
 	EventBus.enemy_killed.connect(_on_killed)
 	EventBus.spell_cast.connect(_on_cast)
 	EventBus.trap_ability_cast.connect(func(p: Dictionary) -> void: _crowd[int(p["machine"])] = 0.0)
@@ -119,6 +125,7 @@ func clear() -> void:
 	_wait.clear()
 	_dying.clear()
 	_to_cast = 0
+	screen.clear()
 	for r in _runs.duplicate():
 		_finish(r)
 	wall.keep = {}
@@ -141,6 +148,17 @@ func _on_spun(p: Dictionary) -> void:
 	_start(PULL, _context("", p, _shot))
 
 
+## Gracz rzuca gotowe zaklęcie (akcja battle_cast; zdarzenie przychodzi przed ciosem): bez bębnów, ale figury tak
+## samo czekają na uderzenie.
+func _on_action(p: Dictionary) -> void:
+	if str(p["id"]) != String(BattleReelSystem.BattleTrigger.ACTION) or not bool(p["ok"]):
+		return
+	_to_cast = 1
+	_dying = []
+	_wait_t = 0.0
+	_shot = {"targets": _targets(), "grid": []}
+
+
 ## Tylko ciosy zaklęć tego kręcenia (między battle_reels_spun a ostatnim spell_cast); figura czeka na uderzenie.
 func _on_killed(p: Dictionary) -> void:
 	if _to_cast <= 0 or Settings.reduce_motion:
@@ -159,6 +177,8 @@ func _on_cast(p: Dictionary) -> void:
 	_dying = []
 	if _gives_sand(str(p["id"])):
 		skin.battle.late_sand = true
+	if str(p.get("trigger", "")) == BattleReelSystem.BattleTrigger.BY_MANUAL:  # klik gracza nie czeka na bębny
+		_flush()
 
 
 ## Zaklęcie dolewa czas i ma własny pokaz – licznik zegara skacze dopiero w jego klatce uderzenia.
@@ -237,7 +257,8 @@ func _cast(ctx: CTX, delay: float) -> void:
 	scr.hit_cells = ctx.hit_cells  # siatka z chwili rzutu, nie z następnego pociągnięcia
 	scr.main = ctx
 	_start(SCREEN, scr)
-	if not _start(ctx.id, ctx):
+	screen.play(ctx)
+	if ctx.still and not SKILL_SCREEN.config(ctx.id).is_empty() or not _start(ctx.id, ctx):
 		ctx.impact()
 
 
@@ -293,9 +314,8 @@ func field_box() -> CTX:
 	var c := CTX.new()
 	c.panel_rect = _box(panel_node, Rect2(Vector2.ZERO, panel_node.size))
 	c.field = Rect2(0, 0, c.panel_rect.position.x, size.y)
-	var feet := _point(wall, Vector2(WallView.RING_X[0], WallView.VICTIM_FEET_Y))
-	var last := _point(wall, Vector2(WallView.RING_X[WallView.RING_X.size() - 1], WallView.VICTIM_FEET_Y))
-	c.ground = Rect2(feet.x, feet.y, last.x - feet.x, FEET_BAND).intersection(c.field)
+	var lane := _box(wall, WallView.lane())
+	c.ground = lane.grow_individual(0, 0, 0, maxf(0.0, FEET_BAND - lane.size.y)).intersection(c.field)
 	return c
 
 

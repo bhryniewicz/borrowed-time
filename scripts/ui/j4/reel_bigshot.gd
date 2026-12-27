@@ -27,7 +27,7 @@ extends Node
 # --- oś czasu (s od big_s; README strzal_v2 „Oś czasu”) ---
 ## przełącznik pokazu WIELKIEGO STRZAŁU (autor 18.12.2026: „usuńmy animację wielkiego strzału – jest niepotrzebna”):
 ## false – pokaz, jego dźwięk i przemiana „strugi krwi → czaszka” nie startują; wielka wygrana to linie po kolei
-## (ReelWinFx na bębnach, okrzyk ReelWinShout na nadprożu, suma w ReelWinBoard). Kod i taśmy zostają.
+## (ReelWinFx na bębnach, suma w ReelWinBoard). Kod i taśmy zostają.
 const BIG_SHOT_ON := false
 ## wyjątek (autor 18.12.2026: „powinniśmy ją mieć z powrotem, bo jest wygrany bonus”): spin, który wyzwala bonus
 ## (`bonus_triggered`), zawsze gra wejście ze stemplem

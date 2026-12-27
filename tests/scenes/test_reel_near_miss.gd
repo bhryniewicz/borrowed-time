@@ -36,6 +36,7 @@ func _pull_until(grid: ReelGrid, ok: Callable) -> Dictionary:
 		Run.reels.mode = ReelSystem.MODE_NORMAL
 		Run.years_sys.visit = ControllerVisit.new()  # bez wizyty kontrolera – blokowałaby wajchę
 		Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
+		Run.blood = 100000
 		if grid != null:
 			grid.skip_play()
 		var p: Dictionary = GameAPI.decide({"id": "pull_lever"})["result"]

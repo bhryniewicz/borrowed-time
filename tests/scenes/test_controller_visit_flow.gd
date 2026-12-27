@@ -15,6 +15,7 @@ func before_each() -> void:
 	DB.balance.override("reels.visit.min_spins_between", 0)
 	DB.balance.override("reels.visit.max_per_floor", 100)
 	DB.balance.override("years.shackles_offered", true)  # ekran na dawnych Kajdanach (dzis poza pula)
+	DB.balance.override("reels.fuel", "time")  # bez monet na start – inaczej w ofercie jest kara w monetach
 	GameAPI.start_life({"seed": 100})
 	DB.balance.override("reels.bonus.spins", 0)
 	Settings.reduce_motion = true
@@ -57,7 +58,7 @@ func test_cards_and_pick() -> void:
 		await wait_until(func() -> bool: return Run.years_sys.shackles.size() > before, 3.0)
 		assert_true(Run.years_sys.shackles.has(StringName(str(id))))
 		assert_null(flow.choice())
-		assert_false(Hourglass.is_paused())
+		assert_false(Hourglass.is_blocked())
 
 
 func test_empty_pool_has_no_cards() -> void:

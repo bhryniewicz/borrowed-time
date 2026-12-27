@@ -8,6 +8,8 @@
 class_name ChuteSystem
 extends RefCounted
 
+const WavePaths := preload("res://scripts/systems/wave_paths.gd")
+
 ## VictimSystem.VictimInst albo null (wolny pierscien).
 var rings: Array = []
 ## Fale od startu zycia (zwieksza PhaseSystem).
@@ -25,6 +27,8 @@ var spawn_attack: float = 0.0
 ## Ile stworow biezacej fali ma jeszcze wyjsc z Ciezarem elite_weight (szablon elite, FloorGen).
 var elite_left: int = 0
 var elite_weight: StringName = &""
+## Stwory biezacej fali, ktore jeszcze nie wyszly: [{weight, path_id}] (WavePaths); [] = losowanie przy wyjsciu.
+var spawns: Array = []
 
 
 func _init(victim_system: VictimSystem, effect_system: EffectSystem) -> void:
@@ -49,6 +53,7 @@ func start_life() -> void:
 	waves = 0
 	summons.clear()
 	elite_left = 0
+	spawns.clear()
 
 
 func tick(_ticks: int = 1) -> void:
@@ -133,12 +138,13 @@ func spawn_batch(n: int, lead: bool) -> int:
 	return maxi(0, fit)
 
 
-## Gotowa ofiara (boss) na pierwszy wolny pierscien. false = brak miejsca.
-func land_victim(v: VictimSystem.VictimInst) -> bool:
+## Gotowa ofiara (boss, powrot z aresztu) na pierwszy wolny pierscien; path_id: wejscie, gdy jeszcze go nie ma.
+## false = brak miejsca.
+func land_victim(v: VictimSystem.VictimInst, path_id: StringName = &"") -> bool:
 	var k := rings.find(null)
 	if k < 0:
 		return false
-	_land(v, k)
+	_land(v, k, path_id)
 	_emit_arrived([k])
 	return true
 
@@ -195,7 +201,7 @@ func summon(weight_id: StringName, value_mult: float, source: StringName) -> boo
 
 
 ## M8 Przetasuj Kolejke: stwory z pierscieni (poza bossem) znikaja w Zsypie, od razu spadaja nowe w liczbie wolnych
-## pierscieni -> rings_shuffled {returned, fell}.
+## pierscieni (rodzaj z losu, wejscie z czynnych w tej fali; spawns bez zmian) -> rings_shuffled {returned, fell}.
 func shuffle_rings(source: StringName) -> bool:
 	var back: Array = []
 	for k in rings.size():
@@ -268,8 +274,15 @@ func _fall(n: int, with_lead: bool) -> void:
 		var k := rings.find(null)
 		if k < 0:
 			break
-		var v := _next_victim(lead[i] if i < lead.size() else &"")
-		_land(v, k)
+		var path_id: StringName = &""
+		var v: VictimSystem.VictimInst
+		if spawns.is_empty():
+			v = _next_victim(lead[i] if i < lead.size() else &"")
+		else:
+			var planned: Dictionary = spawns.pop_front()
+			path_id = StringName(str(planned["path_id"]))
+			v = _next_victim(StringName(str(planned["weight"])))
+		_land(v, k, path_id)
 		landed.append(k)
 		ids.append(v.id)
 	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "rings_free": free_rings(), "wave": waves,
@@ -278,7 +291,8 @@ func _fall(n: int, with_lead: bool) -> void:
 
 
 ## Ofiara laduje na pierscieniu k (victim_arrived po wave_fell – _emit_arrived).
-func _land(v: VictimSystem.VictimInst, k: int) -> void:
+func _land(v: VictimSystem.VictimInst, k: int, path_id: StringName = &"") -> void:
+	WavePaths.enter(v, path_id)
 	TrapSystem.arm(v)
 	rings[k] = v
 	v.arrived_tick = Run.life_time_ticks

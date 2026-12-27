@@ -51,6 +51,8 @@ const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejśc
 const CLOCK_START := preload("res://scripts/ui/clock_start.gd")  # czas piętra: środek pola → licznik (27.12)
 const BOSS_CARD := preload("res://scripts/ui/boss_card.gd")
 const SUSPICION := preload("res://scripts/ui/side_deal/side_deal_hud.gd")  # Podejrzenie (umowy na boku)
+const NESTS := preload("res://scripts/ui/nests/_hub.gd")  # gniazda i wskazywanie miejsca pod Maszynę (27.12)
+const ROADS := preload("res://scripts/ui/roads/_hub.gd")  # drogi, wyrwy i zapowiedź fali przy wejściach (27.12)
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
 const POP_Y := -64  # `+n` Blizny nad Maszyną
@@ -63,6 +65,8 @@ const POP_Y := -64  # `+n` Blizny nad Maszyną
 
 var _trap_fx: TrapFx
 var _ability_fx: Control  # ABILITY_FX
+var _roads := ROADS.new()
+var _nests := NESTS.new()
 var _sel_machine := -1  # zaznaczona Maszyna (obrys)
 var _toasts: Array[Dictionary] = []  # {node, t}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
@@ -126,6 +130,10 @@ func _ready() -> void:
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
 	_ability_fx = ABILITY_FX.attach(_world, _floor, _wall)
 	SPELL_FX.attach(self, _phase_hud, %SidePanel, %SidePanel, _floor, _wall)
+	add_child(_roads)
+	_roads.setup(_play, _world, _floor, _phase_hud)
+	add_child(_nests)
+	_nests.setup(_world, _floor, _top_layer, _phase_hud, (%SidePanel as SidePanelJ4).tabs())
 	var clock := CLOCK_START.new()  # pod planszą piętra
 	_top_layer.add_child(clock)
 	clock.setup(_play, %SidePanel.get_node(^"HourglassNiche") as HourglassNiche)
@@ -167,11 +175,15 @@ func _fit_world() -> void:
 func _process(delta: float) -> void:
 	if not Run.is_alive:
 		_phase_hud.sync({}, delta)
+		_roads.sync({}, delta)
 	else:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_phase_hud.sync(snap, delta)
 		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
+		_nests.sync(snap, delta)
+		_roads.planning = _nests.mode.active()
+		_roads.sync(snap, delta)
 		_wall.sync(snap.get("chute", {}), delta)
 		_trap_fx.sync(snap)
 		_ability_fx.sync(snap)

@@ -19,7 +19,8 @@ const RUN_PATH := "user://run.json"
 ## 4 (22.12.2026): bez Kopert, kart, Reki, Paktow do wyboru i samouczka.
 ## 5 (25.12.2026): bez rzadkich ofiar i Naznaczonych; stawki automatu bitewnego, zycie Maszyn.
 ## 6 (25.12.2026): Maszyny = pulapki, stwory maja zycie – starsze zycie w toku odrzucane.
-const RUN_FORMAT_VERSION := 6
+## 7 (27.12.2026): gniazda zamiast siatki, stwory na drogach (data/rooms.json).
+const RUN_FORMAT_VERSION := 7
 
 ## false = save_meta() nic nie zapisuje (--sim, testy).
 var enabled: bool = true
@@ -314,10 +315,10 @@ func clear_run(reason: StringName = &"life_ended") -> void:
 	EventBus.emit(&"run_cleared", {"reason": String(reason)})
 
 
-## Autosave: wolane z Run.tick() (poza pauza). Gdy minie save.autosave_every_s, zapis call_deferred (poza tickiem);
-## zablokowany (ekran decyzji) – proba w kolejnych tickach.
+## Autosave: wolane z Run.tick() (poza pauza; czekanie na PLAY liczy sie jak gra). Gdy minie save.autosave_every_s,
+## zapis call_deferred (poza tickiem); zablokowany (ekran decyzji) – proba w kolejnych tickach.
 func on_tick() -> void:
-	if not enabled or Hourglass.is_paused():
+	if not enabled or Hourglass.is_blocked():
 		return
 	if _autosave_left < 0:
 		_autosave_left = _autosave_ticks()

@@ -19,6 +19,7 @@
   },
   "buy": [],
   "blood_for_battle": 0,
+  "lever_reserve": 0,
   "pull_when": "horde",
   "pull_reserve": 0,
   "survivor": [

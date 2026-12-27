@@ -1,7 +1,7 @@
 # Automat bitewny (24.12.2026; tylko petla pietra). Dziala w kazdej fali i hordzie (phase.battle_reel_every_wave,
 # PhaseSystem.reel_battle), poza walka automat jest zwykly; zmiana = reel_mode_changed. Akcja battle_pull placi
-# (battle_reels.pay: currency – slownik battle_reels.cost, charges – 1 ladunek, both), losuje siatke wagami
-# battle_reels.symbols (strumien Rng battle_reels) i odpala zaklecia wg battle_reels.mode:
+# (battle_reels.pay: currency – paliwo wg battle_reels.fuel: Dusze albo cost, battle_fuel.gd; charges – ladunek, both),
+# losuje siatke wagami battle_reels.symbols (strumien Rng battle_reels) i odpala zaklecia wg battle_reels.mode:
 #  - collect (domyslny): wszystkie symbole siatki wpadaja do komor (meters, jedna na zaklecie); komora, ktora zbierze
 #    spells.<id>.charge_need, rzuca zaklecie sama i traci prog (nadwyzka zostaje). Kolejnosc: lista symbols.
 #    meters_persist: floor = komory do konca pietra, battle = zeruja sie po kazdej walce;
@@ -16,11 +16,15 @@
 # mocniej = wyzszy mnoznik), convert = zamiana pol zwyklego automatu po walce (ReelCoinRain; n razy wiecej krecen).
 # Czyszczenie ogolne (cleanup): zielony dym na sali (hall_smoke.gd) rani w czasie i spowalnia.
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
+# Kto rzuca (autor 27.12.2026): pelna komora rzuca sama; z obiema czesciami wyzwalacza czeka gotowa, az gracz ja kliknie
+# (akcja battle_cast {spell}) – battle_trigger.gd. Po ostatniej walce pietra (boss) i na nowym pietrze komory sa puste.
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
 extends RefCounted
 
 const HallSmoke := preload("res://scripts/systems/hall_smoke.gd")
+const BattleTrigger := preload("res://scripts/systems/battle_trigger.gd")
+const BattleFuel := preload("res://scripts/systems/battle_fuel.gd")
 const STREAM: StringName = &"battle_reels"
 const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
@@ -66,6 +70,8 @@ var in_battle: bool = false
 var bounty: KillBounty = KillBounty.new()
 ## Dym na sali (efekt enemies_smoke_timed; snapshot battle_reels.smoke).
 var smoke: HallSmoke = HallSmoke.new()
+## Tryb wyzwalania (snapshot battle_reels.trigger) i gotowe komory (meters[].ready).
+var trigger: BattleTrigger = BattleTrigger.new()
 
 
 func runs_in_pause() -> bool:
@@ -78,6 +84,7 @@ func dispose() -> void:
 
 func tick(_ticks: int = 1) -> void:
 	sync()
+	sync_trigger()
 	smoke.tick()
 	if not in_battle or charges >= charges_max():
 		return
@@ -126,7 +133,7 @@ static func stake_def(level: int) -> Dictionary:
 static func cost(level: int) -> Dictionary:
 	var out := {}
 	if _pay() != PAY_CHARGES:
-		var c: Dictionary = _cfg("cost", {})
+		var c := BattleFuel.base_cost()
 		for k: String in c:
 			out[k] = roundi(int(c[k]) * float(stake_def(level)["cost_mult"]))
 	return out
@@ -155,11 +162,14 @@ static func meter_ids() -> Array[String]:
 	return out
 
 
+## [{id, have, need, ready}]; gotowa komora ma have = need, nadwyzka pokazuje sie po rzuceniu.
 func meters_json() -> Array:
 	if not collects():
 		return []
 	return meter_ids().map(func(id: String) -> Dictionary:
-		return {"id": id, "have": _whole(meters.get(id, 0)), "need": charge_need(id)})
+		var full := trigger.is_ready(id)
+		return {"id": id, "have": charge_need(id) if full else _whole(meters.get(id, 0)), "need": charge_need(id),
+			"ready": full})
 
 
 ## Symbole, ktore moga wypasc (waga > 0), w kolejnosci z danych.
@@ -215,12 +225,25 @@ func actions() -> Array[Dictionary]:
 		why = _pay_block()
 	out.append({"id": ACTION_PULL, "kind": KIND, "params": {}, "cost": cost(stake), "enabled": why == &"",
 		"why_disabled": why, "label_key": "ACTION_BATTLE_PULL"})
+	if BattleTrigger.manual():
+		for id in meter_ids():
+			out.append(_cast_action(id))
 	for s: Dictionary in stakes_json():
 		var chosen: StringName = GameAPI.WHY_CHOSEN if int(s["level"]) == stake else &""
 		var block := PhaseSystem.WHY_WRONG_PHASE if not active() else chosen
 		out.append({"id": ACTION_STAKE, "kind": KIND, "params": {"level": s["level"]}, "cost": {},
 			"enabled": block == &"", "why_disabled": block, "label_key": "ACTION_BATTLE_SET_STAKE", "preview": s})
 	return out
+
+
+## Akcja battle_cast jednej komory; preview = sila rzutu ({} przed zapelnieniem).
+func _cast_action(id: String) -> Dictionary:
+	var why: StringName = &"" if trigger.is_ready(id) else BattleTrigger.WHY_NOT_READY
+	if not active():
+		why = PhaseSystem.WHY_WRONG_PHASE
+	return {"id": BattleTrigger.ACTION, "kind": KIND, "params": {"spell": id}, "cost": {}, "enabled": why == &"",
+		"why_disabled": why, "label_key": "ACTION_BATTLE_CAST",
+		"preview": (trigger.ready.get(id, {}) as Dictionary).duplicate()}
 
 
 func to_json() -> Dictionary:
@@ -233,17 +256,19 @@ func to_json() -> Dictionary:
 			running.append({"id": id, "left_s": left})
 	return {
 		"enabled": true, "mode": str(_cfg("mode", MODE_COLLECT)), "pay": _pay(), "cost": cost(stake),
-		"stake": stake, "stakes": stakes_json(),
+		"fuel": BattleFuel.to_json(cost(stake), cost(1)), "stake": stake, "stakes": stakes_json(),
 		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
 		"bounty": bounty.to_json(), "smoke": smoke.to_json(),
+		"trigger": trigger.to_json(),
 	}
 
 
 # --- krecenie --------------------------------------------------------------------------------------------------
 
-## Wejscie w tryb battle: komplet ladunkow; wyjscie: koniec trwajacych zaklec (i komor przy meters_persist battle).
+## Wejscie w tryb battle: komplet ladunkow; wyjscie: koniec trwajacych zaklec (i komor po ostatniej walce pietra albo
+## przy meters_persist battle).
 ## Wola PhaseSystem przy zmianie fazy.
 func sync() -> void:
 	if in_battle == active():
@@ -255,8 +280,8 @@ func sync() -> void:
 		Run.effects.remove_all(SOURCE_PREFIX)
 		bounty.stop()
 		smoke.stop()
-		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE:
-			meters = {}
+		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE or Run.phase.is_last_entry():
+			reset_meters()
 	EventBus.emit(&"reel_mode_changed", {"mode": String(reel_mode()),
 		"prev": String(REEL_CALM if in_battle else REEL_BATTLE), "phase": String(Run.phase.phase),
 		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
@@ -264,13 +289,35 @@ func sync() -> void:
 
 ## PhaseSystem: nowe pietro zaczyna z pustymi komorami.
 func enter_floor() -> void:
+	reset_meters()
+
+
+## Ladunki i gotowe zaklecia znikaja.
+func reset_meters() -> void:
 	meters = {}
+	trigger.ready = {}
 
 
-## Akcje battle_pull i battle_set_stake (GameAPI.decide sprawdzil enabled).
+## Zmiana czesci wyzwalacza (EffectSystem, tick): zdarzenie, a po powrocie do auto w walce gotowe komory leca od razu.
+func sync_trigger() -> void:
+	if trigger.announce() and active():
+		_cast_all(trigger.take(meter_ids()), BattleTrigger.BY_AUTO)
+
+
+## Akcja battle_cast: jedna gotowa komora.
+func cast_ready(id: String) -> Dictionary:
+	var ids: Array[String] = [id]
+	var list := trigger.take(ids)
+	_cast_all(list, BattleTrigger.BY_MANUAL)
+	return {"spell": id, "count": int(list[0]["count"]), "overload": bool(list[0]["overload"])}
+
+
+## Akcje battle_pull, battle_cast i battle_set_stake (GameAPI.decide sprawdzil enabled).
 func decide(id: StringName, params: Dictionary) -> Dictionary:
 	if id == ACTION_PULL:
 		return pull()
+	if id == BattleTrigger.ACTION:
+		return cast_ready(str(params["spell"]))
 	var prev := stake
 	stake = int(params["level"])
 	EventBus.emit(&"battle_stake_changed", {"level": stake, "prev": prev, "cost": cost(stake)})
@@ -296,39 +343,51 @@ func pull() -> Dictionary:
 	for _i in ReelSystem.cols() * ReelSystem.rows():
 		grid.append(str(Rng.pick_weighted(STREAM, ids, weights)))
 	last_gained = {}
-	last_spells = _collect() if collects() else spells_for(grid)
+	last_spells = [] if BattleTrigger.manual() else trigger.take(meter_ids())
+	last_spells.append_array(_collect() if collects() else spells_for(grid))
 	last_lines = []
 	for s: Dictionary in last_spells:
 		last_lines.append_array(s["lines"])
 	last_lines.sort()
 	var payload := {"grid": grid.duplicate(), "charges": charges, "mode": str(_cfg("mode", MODE_COLLECT)),
-		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json()}.merged(_last_json())
+		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json(),
+		"fuel": BattleFuel.to_json(price, cost(1))}.merged(_last_json())
 	EventBus.emit(&"battle_reels_spun", payload)
-	for s: Dictionary in last_spells:
-		_cast(str(s["id"]), int(s["count"]), bool(s.get("overload", false)))
+	_cast_all(last_spells, BattleTrigger.BY_AUTO)
 	return payload
 
 
-## Tryb collect: siatka × gain_mult stawki do komor, pelne komory oddaja prog -> zaklecia
-## [{id, count (ile progow + przeladowanie), lines [], overload}].
+func _cast_all(list: Array, by: String) -> void:
+	for s: Dictionary in list:
+		_cast(str(s["id"]), int(s["count"]), bool(s.get("overload", false)), by)
+
+
+## Tryb collect: siatka × gain_mult stawki do komor, pelne komory oddaja prog -> zaklecia do rzucenia od razu
+## [{id, count (ile progow + przeladowanie), lines [], overload}]. Manual: zamiast tego komora staje sie gotowa,
+## a gotowa nic juz nie zbiera.
 func _collect() -> Array:
 	var out: Array = []
 	var bet := stake_def(stake)
 	var extra := int(_cfg("overload_count", 0)) if bool(bet["overload"]) else 0
 	for id in meter_ids():
+		if trigger.is_ready(id):
+			last_gained[id] = 0
+			continue
 		var hits := grid.filter(func(sym: String) -> bool: return _spell_of(sym) == id).size()
 		var have := float(meters.get(id, 0)) + hits * float(bet["gain_mult"])
 		last_gained[id] = _whole(have) - _whole(meters.get(id, 0))
 		var need := charge_need(id)
 		var fills := floori(have / need + ResolveSystem.EPS)
 		meters[id] = maxf(0.0, have - fills * need)
-		if fills > 0:
+		if fills > 0 and BattleTrigger.manual():
+			trigger.hold(id, fills + extra, extra > 0)
+		elif fills > 0:
 			out.append({"id": id, "count": fills + extra, "lines": [], "overload": extra > 0})
 	return out
 
 
 ## applied false = zaklecie nie mialo na czym dzialac (np. Piorun bez pracujacej Maszyny).
-func _cast(id: String, count: int, overload: bool = false) -> void:
+func _cast(id: String, count: int, overload: bool = false, by: String = BattleTrigger.BY_AUTO) -> void:
 	var effect := EffectSystem.resolve_numbers(spell_effect(id))
 	var applied := false
 	var type := StringName(str(effect["type"]))
@@ -350,7 +409,8 @@ func _cast(id: String, count: int, overload: bool = false) -> void:
 	EventBus.emit(&"spell_cast", {"id": id, "count": count, "overload": overload, "applied": applied,
 		"duration_s": spell_left_s(id), "spins": Run.reels.rain.spins_left if rains else 0,
 		"mult": bounty.mult if type == KillBounty.EFFECT else 0.0,
-		"source": FROM_METER if collects() else FROM_LINE, "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
+		"source": FROM_METER if collects() else FROM_LINE, "trigger": by,
+		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
 
 
 # --- pomocnicze ------------------------------------------------------------------------------------------------
@@ -368,15 +428,11 @@ static func _pay() -> String:
 	return str(_cfg("pay", PAY_CURRENCY))
 
 
-## "" = stac na krecenie; inaczej no_charge / no_currency.
+## "" = stac na krecenie; inaczej no_charge / no_souls / no_currency.
 func _pay_block() -> StringName:
 	if _pay() != PAY_CURRENCY and charges <= 0:
 		return WHY_NO_CHARGE
-	var price := cost(stake)
-	for k: String in price:
-		if Run.currency_value(StringName(k)) < int(price[k]):
-			return CounterSystem.WHY_NO_CURRENCY
-	return &""
+	return BattleFuel.block(cost(stake))
 
 
 ## {id zaklecia: s} – ile UI ma zatrzymac gre na animacje zaklecia (spells.<id>.pause_s; logika sama nie pauzuje).
@@ -413,6 +469,14 @@ static func _line_sym(g: Array, cells: Array) -> String:
 	return sym
 
 
+## Ikona zaklecia w data/assets.json: symbol bebna, ktory je laduje ("" = zaden).
+static func spell_icon(id: String) -> String:
+	for s: Dictionary in _cfg("symbols", []):
+		if str(s.get("spell", "")) == id:
+			return "reel_sym_%s" % s["id"]
+	return ""
+
+
 static func _spell_of(sym: String) -> String:
 	for s: Dictionary in _cfg("symbols", []):
 		if str(s["id"]) == sym:
@@ -422,7 +486,8 @@ static func _spell_of(sym: String) -> String:
 
 ## Bledy battle_reels.* (DB.validate).
 static func validate() -> Array[String]:
-	var out: Array[String] = []
+	var out: Array[String] = BattleTrigger.validate()
+	out.append_array(BattleFuel.validate())
 	var spells: Dictionary = _cfg("spells", {})
 	for rule: Array in [["mode", [MODE_COLLECT, MODE_LINES]], ["pay", [PAY_CURRENCY, PAY_CHARGES, PAY_BOTH]],
 			["meters_persist", [PERSIST_FLOOR, PERSIST_BATTLE]]]:

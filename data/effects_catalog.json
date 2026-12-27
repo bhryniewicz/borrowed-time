@@ -498,6 +498,15 @@
       "owner": "battle",
       "milestone": "25.12.2026",
       "note": "Deszcz monet w trybie bounty (KillBounty): do końca fali każdy zabity stwór płaci base × mnożnik (value + per_count za każdy kolejny poziom siły rzucenia). Ponowne rzucenie zostawia wyższy mnożnik. Test: test_kill_bounty.gd"
+    },
+    {
+      "id": "battle_manual_part",
+      "kind": "flag",
+      "params": ["part"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "27.12.2026",
+      "note": "Część wyzwalacza automatu bitewnego (battle_trigger.gd). part = id z balance.json battle_reels.manual.parts. Sama nie robi nic; komplet wszystkich części = pełna komora czeka gotowa na akcję battle_cast {spell} zamiast rzucać się sama. Działa do końca życia; ta sama część z dwóch źródeł liczy się raz, a Sklep nie wystawia części, którą gracz już ma. Test: test_battle_trigger.gd"
     }
   ]
 }

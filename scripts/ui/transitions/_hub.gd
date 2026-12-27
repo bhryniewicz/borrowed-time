@@ -12,7 +12,8 @@ const CARD := preload("res://scripts/ui/transitions/floor_title.gd")
 const MOVES := preload("res://scripts/systems/floor_moves.gd")
 ## Plansza sali wg nazwy piętra (data/floors.json → FloorMoves.name_key); nieznana nazwa = kolejne z listy.
 const ROOMS := {"UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_FLOOR_NAME_3": "boiler",
-	"UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_BOTTOM": "abyss"}
+	"UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_6": "archive",
+	"UI_FLOOR_NAME_7": "crypt", "UI_FLOOR_NAME_BOTTOM": "abyss"}
 const EARLY: Array[String] = ["horde", "reward", "offer"]  # po tych fazach może być zjazd – obraz wczytuje się w tle
 
 var room := ROOM.new()

@@ -72,6 +72,10 @@ func set_task(task: String) -> void:
 		_layout()
 
 
+func _next_kind() -> int:
+	return BUTTON.Kind.LOOP
+
+
 func has_task() -> bool:
 	return _task.text != ""
 
@@ -119,7 +123,10 @@ func _layout() -> void:
 		_task.size = Vector2(x + w - tx, TASK_H - 8.0)
 		y += TASK_H
 	if _foot and next.visible:
-		next.position = Vector2(x + w - next.size.x + 6.0, y).round()
+		var nx := x + w - next.size.x + 6.0
+		if next.kind == BUTTON.Kind.ART_STRIP:
+			nx = x + (w - next.size.x) * 0.5
+		next.position = Vector2(nx, y).round()
 		y += next.size.y
 	elif _head.text != "":
 		y += COUNT_PX

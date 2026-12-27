@@ -12,7 +12,8 @@
 # Gracz szybszy od rozmowy: retro (zdarzenie juz bylo) i pass_phases (faza minela) przepuszczaja krok. Krok z pauza
 #   zawsze da sie skonczyc: DALEJ dziala takze, gdy need_action jest niedostepna.
 # 27.12.2026 (autor): szkolenie nie jest pozycja menu glownego. Powtorka: tutorial_replay {on} w Ustawieniach
-#   (menu glowne albo pauza) ustawia Meta.tutorial_replay – nastepna nowa gra znowu pyta; odpowiedz gasi flage.
+#   (menu glowne albo pauza) ustawia Meta.tutorial_replay – nastepna nowa gra zaczyna szkolenie od razu, bez pytania:
+#   ekran tutorial_ask ma wtedy tylko tutorial_start, a okno (_hub.gd) wola go samo pod pieczatka. Start gasi flage.
 # Wlaczony tylko z ekranem: GameAPI.tutorial_ui ustawia main.gd (symulacja i boty – wylaczony).
 extends RefCounted
 
@@ -40,6 +41,7 @@ const DONE_REFUSED := "refused"
 const DONE_LIFE_ENDED := "life_ended"
 const DONE_ABANDONED := "abandoned"
 const SOURCE_ASK := "ask"
+const SOURCE_REPLAY := "replay"
 const THEN_LIVE := "go_live"
 const THEN_SEEN := "mark_seen"
 const FACE_DEFAULT := "neutral"
@@ -89,8 +91,8 @@ static func enabled() -> bool:
 	return GameAPI.tutorial_ui and not GameAPI.sim_mode and bool(_cfg("enabled", false)) and not steps().is_empty()
 
 
-## Pytanie przed wyborem postaci: tylko pierwsza nowa gra albo powtorka zamowiona w Ustawieniach; bez zapisanego
-## zlecenia.
+## Szkolenie przed wyborem postaci: pierwsza nowa gra (pytanie) albo powtorka zamowiona w Ustawieniach (od razu);
+## bez zapisanego zlecenia.
 static func should_ask() -> bool:
 	if not enabled() or Save.has_run():
 		return false
@@ -146,7 +148,8 @@ func actions(out: Array[Dictionary]) -> void:
 		return
 	if not Run.is_alive and GameAPI.between_screen == SCREEN_ASK:
 		out.append(_action(ACTION_START, true, &""))
-		out.append(_action(ACTION_REFUSE, true, &""))
+		if not Meta.tutorial_replay:
+			out.append(_action(ACTION_REFUSE, true, &""))
 		return
 	if not active:
 		return
@@ -191,14 +194,15 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 	return {"call_state": call_state, "step": _step_id()}
 
 
-## StartFlow.next_life przy pierwszej grze.
+## StartFlow.next_life przy pierwszej grze; przy powtorce bez pytania.
 func ask() -> Dictionary:
 	var res := StartFlow._open(SCREEN_ASK)
-	EventBus.emit(&"tutorial_asked", {})
+	if not Meta.tutorial_replay:
+		EventBus.emit(&"tutorial_asked", {})
 	return res
 
 
-## Powtorka szkolenia z Ustawien: sama flaga, pytanie padnie przy nastepnej nowej grze.
+## Powtorka szkolenia z Ustawien: sama flaga, szkolenie ruszy przy nastepnej nowej grze.
 func _set_replay(on: bool) -> Dictionary:
 	if Meta.tutorial_replay != on:
 		Meta.tutorial_replay = on
@@ -208,12 +212,13 @@ func _set_replay(on: bool) -> Dictionary:
 
 ## Szkolenie rusza: zaczyna sie zlecenie, a w nim dzwoni telefon.
 func _ring() -> void:
+	var source := SOURCE_REPLAY if Meta.tutorial_replay else SOURCE_ASK
 	_close_screen()
 	_mark_asked()
 	reset()
 	active = true
 	_connect_events()
-	EventBus.emit(&"tutorial_started", {"source": SOURCE_ASK})
+	EventBus.emit(&"tutorial_started", {"source": source})
 	_begin_run()
 	_set_call(CALL_RINGING)
 

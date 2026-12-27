@@ -217,9 +217,10 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_watches.py --male (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna; zegarek zamiast klepsydry)",
       "display_scale": 0.375,
       "filter": "linear",
+      "small": "ui_hourglass_small_s",
       "_old_size": [
         7,
         8
@@ -287,14 +288,15 @@
       "id": "icon_coin_s",
       "file": "assets/sprites/v3/cellar/icon_coin_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "icon_coin_t",
       "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood_s, który zostaje"
     },
     {
@@ -322,14 +324,15 @@
       "id": "icon_soul_s",
       "file": "assets/sprites/v3/cellar/icon_soul_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "icon_soul_t",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul"
     },
     {
@@ -343,10 +346,13 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, koło zaworu od frontu)",
       "display_scale": 0.25,
       "filter": "linear",
       "small": "icon_scrap_s",
+      "sizes": [
+        "side_cur_v6_scrap"
+      ],
       "_old_size": [
         18,
         14
@@ -371,15 +377,114 @@
       "id": "icon_scrap_none_s",
       "file": "assets/sprites/v3/cellar/icon_scrap_none_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
       "note": "Złom: stan „brak”, mały kadr; jeszcze niepodpięty"
+    },
+    {
+      "id": "icon_coin_t",
+      "file": "assets/sprites/v3/cellar/icon_coin_t.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "note": "kadr poniżej 18 px (12 px 1:1): płytki stawek, drobne ceny; pole tiny wpisu icon_coin_s"
+    },
+    {
+      "id": "icon_soul_t",
+      "file": "assets/sprites/v3/cellar/icon_soul_t.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026)",
+      "note": "kadr poniżej 18 px (12 px 1:1); pole tiny wpisu icon_soul_s"
+    },
+    {
+      "id": "icon_scrap_t",
+      "file": "assets/sprites/v3/cellar/icon_scrap_t.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_valve_front.py (27.12.2026)",
+      "note": "kadr poniżej 18 px (12 px 1:1); pole tiny wpisu icon_scrap_s"
+    },
+    {
+      "id": "icon_coin_none_t",
+      "file": "assets/sprites/v3/resources/coinNone_t.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "note": "kadr poniżej 18 px (12 px 1:1); pole tiny wpisu icon_coin_none_s"
+    },
+    {
+      "id": "icon_soul_none_t",
+      "file": "assets/sprites/v3/resources/soulNone_t.png",
+      "size": [
+        12,
+        12
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026)",
+      "note": "kadr poniżej 18 px (12 px 1:1); pole tiny wpisu icon_soul_none_s"
+    },
+    {
+      "id": "ui_hourglass_small_s",
+      "file": "assets/sprites/v3/resources/hourglassSmall_s.png",
+      "size": [
+        24,
+        24
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "ui_hourglass_small_t",
+      "note": "zegarek przy kosztach czasu, mały kadr; pole small wpisu ui_hourglass_small"
+    },
+    {
+      "id": "ui_hourglass_small_t",
+      "file": "assets/sprites/v3/resources/hourglassSmall_t.png",
+      "size": [
+        16,
+        16
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zasoby",
+      "status": "ok",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, 16 px 1:1)",
+      "note": "zegarek w kadrze poniżej 18 px (wajcha, drobne ceny); pole tiny wpisu ui_hourglass_small_s"
     },
     {
       "id": "reel_sym_scrap",
@@ -392,21 +497,24 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, ta sama bryła co icon_scrap)",
+      "display_scale": 1,
+      "filter": "linear",
       "note": "symbol Zaworów (dawniej Złom) na bębny automatu: ten sam rysunek co ikona waluty; logika bębnów jeszcze go nie losuje"
     },
     {
       "id": "icon_scrap_s",
       "file": "assets/sprites/v3/cellar/icon_scrap_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu, 12×12 komórek)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "icon_scrap_t",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_scrap"
     },
     {
@@ -779,7 +887,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -796,7 +904,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "source": "art/v3/three/ikony/G1/build.py (27.12.2026, dokładna ikona: three.js + malowanie)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "gold",
@@ -813,7 +921,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -830,7 +938,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -847,7 +955,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "ash-light",
@@ -864,7 +972,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
@@ -881,7 +989,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_watches.py --symbol (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
+      "source": "art/v3/three/ikony/G1/build.py (27.12.2026, dokładna ikona: three.js + malowanie)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "flesh",
@@ -898,7 +1006,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
@@ -915,7 +1023,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -932,7 +1040,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_controller_symbols.py (23.12.2026)",
+      "source": "art/v3/three/ikony/G1/build.py (27.12.2026, dokładna ikona: three.js + malowanie)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -949,7 +1057,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_skill_symbols.py (23.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -966,7 +1074,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_skill_symbols.py (24.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -983,7 +1091,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_skill_symbols.py (24.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -1670,8 +1778,60 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 1:1 w liczniku)",
       "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu side_cur_v6_blood, który zostaje",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "sizes": [
+        "side_cur_v6_coin_l",
+        "icon_coin_s"
+      ]
+    },
+    {
+      "id": "side_cur_v6_coin_l",
+      "file": "assets/ui/side_panel/v6/cur/cur-coin-l.png",
+      "size": [
+        76,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026)",
+      "note": "ta sama ikona o wysokości 64 px (duży licznik bonusu); wybiera ResourceRowJ4.fit_icon po polu sizes",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "side_cur_v6_soul_l",
+      "file": "assets/ui/side_panel/v6/cur/cur-soul-l.png",
+      "size": [
+        66,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026)",
+      "note": "ta sama ikona o wysokości 64 px (duży licznik bonusu); wybiera ResourceRowJ4.fit_icon po polu sizes",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "side_cur_v6_scrap",
+      "file": "assets/ui/side_panel/v6/cur/cur-scrap.png",
+      "size": [
+        66,
+        60
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026)",
+      "note": "koło zaworu 44 px do licznika prawego panelu; wybiera ResourceRowJ4.fit_icon po polu sizes wpisu icon_scrap",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -1686,10 +1846,14 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --licznik (22.12.2026, ten sam rysunek co symbol automatu)",
-      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (grace-dark/grace – Dusze = łaska), pixel art 21 tokenów, alfa 0/255, 22×20 komórek po 3 px, 1:1 jak symbole bębna",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 1:1 w liczniku)",
+      "note": "ikona waluty Dusze w ramce zasobów prawego panelu v6 (ResourceRowJ4); zielona (Dusze = łaska), alfa 0/255",
       "display_scale": 1.0,
-      "filter": "linear"
+      "filter": "linear",
+      "sizes": [
+        "side_cur_v6_soul_l",
+        "icon_soul_s"
+      ]
     },
     {
       "id": "side_cur_v6_slots",
@@ -1718,7 +1882,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "blood",
       "note": "pole wielkiego bębna bonusu: serce w imadle. accent = token barwy błysku"
     },
@@ -1733,7 +1898,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "gold",
       "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu reel_drum_big_blood, który zostaje"
     },
@@ -1748,7 +1914,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "bone",
       "note": "pole wielkiego bębna bonusu: teczka z klamrą-czaszką. accent = token barwy błysku"
     },
@@ -1763,7 +1930,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "flesh",
       "note": "pole wielkiego bębna bonusu: zegarek kieszonkowy na łańcuchu. accent = token barwy błysku"
     },
@@ -1778,7 +1946,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "bone-shade",
       "note": "pole wielkiego bębna bonusu: rysunek maszyny przybity nożem. accent = token barwy błysku"
     },
@@ -1793,7 +1962,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "generator art/v3/gen_drum_symbols.py",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "filter": "linear",
       "accent": "alarm",
       "note": "pole wielkiego bębna bonusu: rogaty Szef pod krawatem. accent = token barwy błysku"
     },
@@ -2154,14 +2324,15 @@
       "id": "icon_coin_none_s",
       "file": "assets/sprites/v3/resources/coinNone_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_coin_icons.py (25.12.2026)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "icon_coin_none_t",
       "note": "waluta `blood` w skórce monet (ui.blood_skin = coins, CurrencySkin); odpowiednik wpisu icon_blood_none_s, który zostaje"
     },
     {
@@ -2175,7 +2346,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (24.12.2026, czaszka z bębna automatu: reel_sym_skull)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna; bryła czaszki z bębna: reel_sym_skull)",
       "display_scale": 0.652,
       "filter": "linear",
       "small": "icon_kill_s",
@@ -2189,14 +2360,14 @@
       "id": "icon_kill_s",
       "file": "assets/sprites/v3/cellar/icon_kill_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --zabojstwo (24.12.2026, czaszka z bębna automatu na 12×12 komórek)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
       "note": "mały kadr (< 40 px): dymek łupu; wybiera UiAssets po polu small wpisu icon_kill"
     },
     {
@@ -2244,14 +2415,15 @@
       "id": "icon_soul_none_s",
       "file": "assets/sprites/v3/resources/soulNone_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/gen_symbols_pixel.py --male (23.12.2026, rysunek z automatu na 12×12 komórek)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
+      "tiny": "icon_soul_none_t",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_soul_none"
     },
     {
@@ -2387,6 +2559,157 @@
       "filter": "linear"
     },
     {
+      "id": "victim_heavy_die",
+      "file": "assets/anim/victim/victim_heavy_die.png",
+      "category": "Animacje",
+      "size": [
+        328,
+        237
+      ],
+      "scale": 1,
+      "display_scale": 0.3593,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "heavy_die"
+      ],
+      "anchor": [
+        164,
+        237
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_heavy_hit",
+      "file": "assets/anim/victim/victim_heavy_hit.png",
+      "category": "Animacje",
+      "size": [
+        264,
+        233
+      ],
+      "scale": 1,
+      "display_scale": 0.3593,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "heavy_hit"
+      ],
+      "anchor": [
+        132,
+        233
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_heavy_attack",
+      "file": "assets/anim/victim/victim_heavy_attack.png",
+      "category": "Animacje",
+      "size": [
+        288,
+        248
+      ],
+      "scale": 1,
+      "display_scale": 0.3593,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "heavy_attack"
+      ],
+      "anchor": [
+        144,
+        248
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_heavy_walk",
+      "file": "assets/anim/victim/victim_heavy_walk.png",
+      "category": "Animacje",
+      "size": [
+        280,
+        233
+      ],
+      "scale": 1,
+      "display_scale": 0.3593,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 8.7,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "heavy_walk"
+      ],
+      "anchor": [
+        140,
+        233
+      ],
+      "figure_h": 216,
+      "loop_px": 96.7,
+      "walk_px_s": 52.5,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+    },
+    {
       "id": "victim_light",
       "file": "assets/sprites/v3/cellar/fiends/fiend_demon_2.png",
       "size": [
@@ -2403,6 +2726,157 @@
       "filter": "linear"
     },
     {
+      "id": "victim_light_die",
+      "file": "assets/anim/victim/victim_light_die.png",
+      "category": "Animacje",
+      "size": [
+        376,
+        203
+      ],
+      "scale": 1,
+      "display_scale": 0.3784,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "light_die"
+      ],
+      "anchor": [
+        188,
+        203
+      ],
+      "figure_h": 185,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_light_hit",
+      "file": "assets/anim/victim/victim_light_hit.png",
+      "category": "Animacje",
+      "size": [
+        224,
+        199
+      ],
+      "scale": 1,
+      "display_scale": 0.3784,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "light_hit"
+      ],
+      "anchor": [
+        112,
+        199
+      ],
+      "figure_h": 185,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_light_attack",
+      "file": "assets/anim/victim/victim_light_attack.png",
+      "category": "Animacje",
+      "size": [
+        248,
+        212
+      ],
+      "scale": 1,
+      "display_scale": 0.3784,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "light_attack"
+      ],
+      "anchor": [
+        124,
+        212
+      ],
+      "figure_h": 185,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_light_walk",
+      "file": "assets/anim/victim/victim_light_walk.png",
+      "category": "Animacje",
+      "size": [
+        240,
+        199
+      ],
+      "scale": 1,
+      "display_scale": 0.3784,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 12.1,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "light_walk"
+      ],
+      "anchor": [
+        120,
+        199
+      ],
+      "figure_h": 185,
+      "loop_px": 110.0,
+      "walk_px_s": 87.5,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+    },
+    {
       "id": "victim_medium",
       "file": "assets/sprites/v3/cellar/fiends/fiend_devil_3.png",
       "size": [
@@ -2417,6 +2891,157 @@
       "note": "Stwór z fali, typ Średni: demon rangi Diabeł (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_medium_idle",
       "display_scale": 0.3278,
       "filter": "linear"
+    },
+    {
+      "id": "victim_medium_die",
+      "file": "assets/anim/victim/victim_medium_die.png",
+      "category": "Animacje",
+      "size": [
+        448,
+        237
+      ],
+      "scale": 1,
+      "display_scale": 0.3278,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "medium_die"
+      ],
+      "anchor": [
+        224,
+        237
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_medium_hit",
+      "file": "assets/anim/victim/victim_medium_hit.png",
+      "category": "Animacje",
+      "size": [
+        264,
+        233
+      ],
+      "scale": 1,
+      "display_scale": 0.3278,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "medium_hit"
+      ],
+      "anchor": [
+        132,
+        233
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_medium_attack",
+      "file": "assets/anim/victim/victim_medium_attack.png",
+      "category": "Animacje",
+      "size": [
+        344,
+        248
+      ],
+      "scale": 1,
+      "display_scale": 0.3278,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "medium_attack"
+      ],
+      "anchor": [
+        172,
+        248
+      ],
+      "figure_h": 216,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_medium_walk",
+      "file": "assets/anim/victim/victim_medium_walk.png",
+      "category": "Animacje",
+      "size": [
+        264,
+        233
+      ],
+      "scale": 1,
+      "display_scale": 0.3278,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 11.2,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "medium_walk"
+      ],
+      "anchor": [
+        132,
+        233
+      ],
+      "figure_h": 216,
+      "loop_px": 110.0,
+      "walk_px_s": 70,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
       "id": "hourglass_alarm_flow",
@@ -2776,6 +3401,157 @@
       "filter": "linear"
     },
     {
+      "id": "victim_contrite_die",
+      "file": "assets/anim/victim/victim_contrite_die.png",
+      "category": "Animacje",
+      "size": [
+        208,
+        133
+      ],
+      "scale": 1,
+      "display_scale": 0.5785,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "contrite_die"
+      ],
+      "anchor": [
+        104,
+        133
+      ],
+      "figure_h": 121,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_contrite_hit",
+      "file": "assets/anim/victim/victim_contrite_hit.png",
+      "category": "Animacje",
+      "size": [
+        168,
+        130
+      ],
+      "scale": 1,
+      "display_scale": 0.5785,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "contrite_hit"
+      ],
+      "anchor": [
+        84,
+        130
+      ],
+      "figure_h": 121,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_contrite_attack",
+      "file": "assets/anim/victim/victim_contrite_attack.png",
+      "category": "Animacje",
+      "size": [
+        184,
+        139
+      ],
+      "scale": 1,
+      "display_scale": 0.5785,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "contrite_attack"
+      ],
+      "anchor": [
+        92,
+        139
+      ],
+      "figure_h": 121,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_contrite_walk",
+      "file": "assets/anim/victim/victim_contrite_walk.png",
+      "category": "Animacje",
+      "size": [
+        176,
+        130
+      ],
+      "scale": 1,
+      "display_scale": 0.5785,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 9.1,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "contrite_walk"
+      ],
+      "anchor": [
+        88,
+        130
+      ],
+      "figure_h": 121,
+      "loop_px": 76.7,
+      "walk_px_s": 70,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+    },
+    {
       "id": "victim_contrite_idle",
       "file": "assets/anim/victim/victim_contrite_idle.png",
       "category": "Animacje",
@@ -3020,6 +3796,157 @@
       "note": "Stwór z fali, typ Zatwardziały: demon rangi Książę Otchłani (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_hardened_idle",
       "display_scale": 0.3359,
       "filter": "linear"
+    },
+    {
+      "id": "victim_hardened_die",
+      "file": "assets/anim/victim/victim_hardened_die.png",
+      "category": "Animacje",
+      "size": [
+        352,
+        254
+      ],
+      "scale": 1,
+      "display_scale": 0.3359,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "hardened_die"
+      ],
+      "anchor": [
+        176,
+        254
+      ],
+      "figure_h": 231,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_hardened_hit",
+      "file": "assets/anim/victim/victim_hardened_hit.png",
+      "category": "Animacje",
+      "size": [
+        280,
+        249
+      ],
+      "scale": 1,
+      "display_scale": 0.3359,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "hardened_hit"
+      ],
+      "anchor": [
+        140,
+        249
+      ],
+      "figure_h": 231,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_hardened_attack",
+      "file": "assets/anim/victim/victim_hardened_attack.png",
+      "category": "Animacje",
+      "size": [
+        304,
+        265
+      ],
+      "scale": 1,
+      "display_scale": 0.3359,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "hardened_attack"
+      ],
+      "anchor": [
+        152,
+        265
+      ],
+      "figure_h": 231,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_hardened_walk",
+      "file": "assets/anim/victim/victim_hardened_walk.png",
+      "category": "Animacje",
+      "size": [
+        296,
+        249
+      ],
+      "scale": 1,
+      "display_scale": 0.3359,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 12.5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "hardened_walk"
+      ],
+      "anchor": [
+        148,
+        249
+      ],
+      "figure_h": 231,
+      "loop_px": 76.7,
+      "walk_px_s": 56,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
       "id": "victim_hardened_idle",
@@ -5328,14 +6255,14 @@
       "id": "part_scrap_32",
       "file": "assets/sprites/v3/cellar/icon_scrap_s.png",
       "size": [
-        12,
-        12
+        24,
+        24
       ],
-      "scale": 2,
+      "scale": 1,
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu, 12×12 komórek)",
+      "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
       "alias_of": "icon_scrap",
       "note": "M4 faza B: id z data/parts (icon_id)"
     },
@@ -7243,6 +8170,158 @@
       "filter": "linear"
     },
     {
+      "id": "victim_timebomb_die",
+      "file": "assets/anim/victim/victim_timebomb_die.png",
+      "category": "Animacje",
+      "size": [
+        352,
+        292
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 9,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "timebomb_die"
+      ],
+      "anchor": [
+        176,
+        292
+      ],
+      "figure_h": 181,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_timebomb_hit",
+      "file": "assets/anim/victim/victim_timebomb_hit.png",
+      "category": "Animacje",
+      "size": [
+        272,
+        195
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "timebomb_hit"
+      ],
+      "anchor": [
+        136,
+        195
+      ],
+      "figure_h": 181,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_timebomb_attack",
+      "file": "assets/anim/victim/victim_timebomb_attack.png",
+      "category": "Animacje",
+      "size": [
+        296,
+        208
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "timebomb_attack"
+      ],
+      "anchor": [
+        148,
+        208
+      ],
+      "figure_h": 181,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "victim_timebomb_walk",
+      "file": "assets/anim/victim/victim_timebomb_walk.png",
+      "category": "Animacje",
+      "size": [
+        288,
+        195
+      ],
+      "scale": 1,
+      "display_scale": 0.42,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10.4,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/victim/creature.tres",
+      "animations": [
+        "timebomb_walk"
+      ],
+      "anchor": [
+        144,
+        195
+      ],
+      "figure_h": 181,
+      "loop_px": 83.3,
+      "walk_px_s": 63,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+    },
+    {
       "id": "victim_timebomb_idle",
       "file": "assets/anim/victim/victim_timebomb_idle.png",
       "category": "Animacje",
@@ -9024,7 +10103,7 @@
         "win_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -9193,7 +10272,7 @@
         "win_blood_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_blood na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = pęknięcie kropli i błysk (T_BURST). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -9320,7 +10399,7 @@
         "idle_blood"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -9409,7 +10488,7 @@
         "win_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -9579,7 +10658,7 @@
         "win_soul_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_soul na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = fala uderzenia, dusza się wyrywa (U_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -9714,7 +10793,7 @@
         "idle_soul"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -9803,7 +10882,7 @@
         "win_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -9973,7 +11052,7 @@
         "win_skull_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -10103,7 +11182,7 @@
         "idle_skull"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -10193,7 +11272,7 @@
         "win_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -10361,7 +11440,7 @@
         "win_key_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_key na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -10491,7 +11570,7 @@
         "idle_key"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -10580,7 +11659,7 @@
         "win_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -10754,7 +11833,7 @@
         "win_crown_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_crown na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk uderzenia, promienie (P_ANT). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -10905,7 +11984,7 @@
         "idle_crown"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -10995,7 +12074,7 @@
         "win_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -11167,7 +12246,7 @@
         "win_hourglass_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_hourglass na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk przy lądowaniu po podskoku (_hit_u). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -11300,7 +12379,7 @@
         "idle_hourglass"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -11388,7 +12467,7 @@
         "win_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -11559,7 +12638,7 @@
         "win_seal_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_seal na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = błysk laku i fala uderzeniowa (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -11725,7 +12804,7 @@
         "win_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -11893,7 +12972,7 @@
         "win_survivor_big"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_survivor na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
@@ -12016,7 +13095,7 @@
         "idle_seal"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -12060,7 +13139,7 @@
         "idle_survivor"
       ],
       "status": "placeholder",
-      "source": "v3: generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków art/v3/src/reel_symbols_proba_piksel3",
+      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -26181,8 +27260,8 @@
       "tint": null,
       "symbol": "hourglass",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
-      "note": "małe zegarki rozrzucone po polu wyskakują, chwilę leżą i wlatują w tarczę dużego; `arrive` = chwile wlotu (s taśmy – błysk tarczy), `rest_t` = chwila, gdy leżą („Ogranicz ruch”); zaczep = środek pola; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (małe zegarki 2 px), tylko tokeny palety.",
+      "source": "art/v3/three/ikony/G1/tasmy.py hourglass (27.12.2026, dokładny zegarek; ruch z art/anim_v3/reels_symbole.py)",
+      "note": "małe zegarki rozrzucone po polu wyskakują, chwilę leżą i wlatują w tarczę dużego; `arrive` = chwile wlotu (s taśmy – błysk tarczy), `rest_t` = chwila, gdy leżą („Ogranicz ruch”); zaczep = środek pola; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 1 px, tylko tokeny palety.",
       "fps": 30.0,
       "loop": false,
       "arrive": [
@@ -26219,8 +27298,8 @@
       "tint": null,
       "symbol": "hourglass",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
-      "note": "tarcza z rozkręconymi wskazówkami na statycznym zegarku; ostatnia klatka = wskazówki rysunku statycznego; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (małe zegarki 2 px), tylko tokeny palety.",
+      "source": "art/v3/three/ikony/G1/tasmy.py hourglass (27.12.2026, dokładny zegarek; ruch z art/anim_v3/reels_symbole.py)",
+      "note": "tarcza z rozkręconymi wskazówkami na statycznym zegarku; ostatnia klatka = wskazówki rysunku statycznego; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 1 px, tylko tokeny palety.",
       "fps": 24.0,
       "loop": false
     },
@@ -26249,8 +27328,8 @@
       "tint": null,
       "symbol": "hourglass",
       "status": "placeholder",
-      "source": "generator art/anim_v3/reels_symbole.py --only=hourglass (24.12.2026 – zegarek zamiast klepsydry)",
-      "note": "mocna wygrana (7 sztuk): małe zegarki rozrzucone po polu wyskakują, chwilę leżą i wlatują w tarczę dużego; `arrive` = chwile wlotu (s taśmy – błysk tarczy), `rest_t` = chwila, gdy leżą („Ogranicz ruch”); zaczep = środek pola; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 3 px (małe zegarki 2 px), tylko tokeny palety.",
+      "source": "art/v3/three/ikony/G1/tasmy.py hourglass (27.12.2026, dokładny zegarek; ruch z art/anim_v3/reels_symbole.py)",
+      "note": "mocna wygrana (7 sztuk): małe zegarki rozrzucone po polu wyskakują, chwilę leżą i wlatują w tarczę dużego; `arrive` = chwile wlotu (s taśmy – błysk tarczy), `rest_t` = chwila, gdy leżą („Ogranicz ruch”); zaczep = środek pola; pas klatek pionowo, klatka = okno src o wysokości `size[1]` (ReelWinFxSym._strip). Piksel 1 px, tylko tokeny palety.",
       "fps": 30.0,
       "loop": false,
       "arrive": [
@@ -30093,6 +31172,230 @@
       "note": "NIEUŻYWANE od 24.12.2026 – bęben destylacji rysuje distill_drum_field; do usunięcia razem z plikiem."
     },
     {
+      "id": "alembic_drum_frame",
+      "file": "assets/sprites/v3/roj/alembic_drum_frame.png",
+      "size": [
+        720,
+        760
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): rama okna: płaskowniki, okucia, śruby, miedziana listwa, uszczelka, rurki poziomu i zacieki ektoplazmy."
+    },
+    {
+      "id": "alembic_drum_field",
+      "file": "assets/sprites/v3/roj/alembic_drum_field.png",
+      "size": [
+        392,
+        324
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): pole kryształu: okucie, gniazdo z łapkami i podziałką."
+    },
+    {
+      "id": "alembic_drum_field_x",
+      "file": "assets/sprites/v3/roj/alembic_drum_field_x.png",
+      "size": [
+        392,
+        324
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): pole porażki: krwawy X."
+    },
+    {
+      "id": "alembic_drum_ring",
+      "file": "assets/sprites/v3/roj/alembic_drum_ring.png",
+      "size": [
+        52,
+        338
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): wieniec zębaty bębna, jedno pole obrotu."
+    },
+    {
+      "id": "alembic_drum_gear",
+      "file": "assets/sprites/v3/roj/alembic_drum_gear.png",
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): koło napędu, 14 zębów."
+    },
+    {
+      "id": "alembic_drum_pinion",
+      "file": "assets/sprites/v3/roj/alembic_drum_pinion.png",
+      "size": [
+        80,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): zębnik, 8 zębów."
+    },
+    {
+      "id": "alembic_drum_pawl",
+      "file": "assets/sprites/v3/roj/alembic_drum_pawl.png",
+      "size": [
+        144,
+        80
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): zapadka, sworzeń 36 px od środka."
+    },
+    {
+      "id": "alembic_drum_pipes",
+      "file": "assets/sprites/v3/roj/alembic_drum_pipes.png",
+      "size": [
+        1038,
+        1912
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py pipes (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Kształtki rur wokół bębna destylacji (alembic_distill_pipes.gd): kołnierze, trójniki, miedziane opaski; szkło i płyn rysuje shaders/alembic_pipes.gdshader."
+    },
+    {
+      "id": "alembic_drum_glass",
+      "file": "assets/sprites/v3/roj/alembic_drum_glass.png",
+      "size": [
+        508,
+        564
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): szyba okna: odblask, para, krople."
+    },
+    {
+      "id": "alembic_drum_sym_quartz",
+      "file": "assets/sprites/v3/roj/alembic_drum_sym_quartz.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): kryształ na polu bębna – zatwierdzony rysunek ikony wygładzony i domalowany."
+    },
+    {
+      "id": "alembic_drum_sym_garnet",
+      "file": "assets/sprites/v3/roj/alembic_drum_sym_garnet.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): kryształ na polu bębna – zatwierdzony rysunek ikony wygładzony i domalowany."
+    },
+    {
+      "id": "alembic_drum_sym_amethyst",
+      "file": "assets/sprites/v3/roj/alembic_drum_sym_amethyst.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): kryształ na polu bębna – zatwierdzony rysunek ikony wygładzony i domalowany."
+    },
+    {
+      "id": "alembic_drum_sym_onyx",
+      "file": "assets/sprites/v3/roj/alembic_drum_sym_onyx.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): kryształ na polu bębna – zatwierdzony rysunek ikony wygładzony i domalowany."
+    },
+    {
+      "id": "alembic_drum_sym_opal",
+      "file": "assets/sprites/v3/roj/alembic_drum_sym_opal.png",
+      "size": [
+        216,
+        216
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
+      "display_scale": 0.5,
+      "filter": "linear",
+      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): kryształ na polu bębna – zatwierdzony rysunek ikony wygładzony i domalowany."
+    },
+    {
       "id": "distill_pawl",
       "file": "assets/ui/alembic_distill/pawl.png",
       "size": [
@@ -32000,18 +33303,84 @@
       "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
     },
     {
-      "id": "phase_boss_skull",
-      "file": "assets/ui/phase/phase_boss_skull.png",
+      "id": "boss_bar_frame",
+      "file": "assets/ui/phase/boss_bar_frame.png",
       "size": [
-        14,
-        15
+        1520,
+        176
       ],
-      "scale": 4,
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
       "frames": 1,
-      "note": "Czaszka przy pasku życia bossa (PhaseBossBar).",
+      "note": "Pasek życia bossa (PhaseBossBar): belka z pustymi rynnami.",
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_phase_hud.py (24.12.2026 – ROBOCZE)"
+      "source": "three.js: art/v3/three/boss_bar/ (27.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_life",
+      "file": "assets/ui/phase/boss_bar_life.png",
+      "size": [
+        1288,
+        58
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "note": "Pasek życia bossa (PhaseBossBar): krew w rynnie, przycinana do szerokości życia.",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_bar/ (27.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_lag",
+      "file": "assets/ui/phase/boss_bar_lag.png",
+      "size": [
+        1288,
+        58
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "note": "Pasek życia bossa (PhaseBossBar): jasna smuga po ciosie.",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_bar/ (27.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_medal_mini",
+      "file": "assets/ui/phase/boss_bar_medal_mini.png",
+      "size": [
+        192,
+        208
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "note": "Pasek życia bossa (PhaseBossBar): medalion z głową mini-bossa.",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_bar/ (27.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_medal_main",
+      "file": "assets/ui/phase/boss_bar_medal_main.png",
+      "size": [
+        192,
+        208
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "note": "Pasek życia bossa (PhaseBossBar): medalion z głową bossa.",
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_bar/ (27.12.2026 – ROBOCZE)"
     },
     {
       "id": "reel_sym_mark",
@@ -32024,7 +33393,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "scab",
@@ -32041,7 +33410,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
@@ -32058,7 +33427,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "plik innego symbolu bębna (24.12.2026 – ZASTĘPCZE)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
@@ -32075,7 +33444,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_spell_symbols.py (25.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -32122,7 +33491,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_cleanup_fx.py (26.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "grace",
@@ -32139,7 +33508,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_spell_symbols.py (24.12.2026)",
+      "source": "art/v3/gen_icons_painted.py g2 (27.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
@@ -32153,12 +33522,207 @@
         93
       ],
       "scale": 3,
+      "display_scale": 3,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
       "source": "art/v3/gen_boss_figures.py (wycięte z arkuszy autora 20.12.2026 – ZASTĘPCZE)",
       "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
       "filter": "nearest"
+    },
+    {
+      "id": "boss_mini_idle",
+      "file": "assets/anim/boss/boss_mini_idle.png",
+      "category": "Animacje",
+      "size": [
+        312,
+        301
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_mini_idle"
+      ],
+      "anchor": [
+        156,
+        301
+      ],
+      "figure_h": 279,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_mini (opis art/anim_v3/creature_states.json)",
+      "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_mini_die",
+      "file": "assets/anim/boss/boss_mini_die.png",
+      "category": "Animacje",
+      "size": [
+        528,
+        306
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_mini_die"
+      ],
+      "anchor": [
+        264,
+        306
+      ],
+      "figure_h": 279,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_mini (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_mini_hit",
+      "file": "assets/anim/boss/boss_mini_hit.png",
+      "category": "Animacje",
+      "size": [
+        312,
+        301
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_mini_hit"
+      ],
+      "anchor": [
+        156,
+        301
+      ],
+      "figure_h": 279,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_mini (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_mini_attack",
+      "file": "assets/anim/boss/boss_mini_attack.png",
+      "category": "Animacje",
+      "size": [
+        400,
+        320
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_mini_attack"
+      ],
+      "anchor": [
+        200,
+        320
+      ],
+      "figure_h": 279,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_mini (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_mini_walk",
+      "file": "assets/anim/boss/boss_mini_walk.png",
+      "category": "Animacje",
+      "size": [
+        312,
+        301
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6.5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_mini_walk"
+      ],
+      "anchor": [
+        156,
+        301
+      ],
+      "figure_h": 279,
+      "loop_px": 100.0,
+      "walk_px_s": 45,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_mini (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
       "id": "boss_main",
@@ -32168,12 +33732,207 @@
         101
       ],
       "scale": 4,
+      "display_scale": 4,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
       "source": "art/v3/gen_boss_figures.py (wycięte z arkuszy autora 20.12.2026 – ZASTĘPCZE)",
       "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
       "filter": "nearest"
+    },
+    {
+      "id": "boss_main_idle",
+      "file": "assets/anim/boss/boss_main_idle.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        327
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_main_idle"
+      ],
+      "anchor": [
+        336,
+        327
+      ],
+      "figure_h": 303,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_main (opis art/anim_v3/creature_states.json)",
+      "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_main_die",
+      "file": "assets/anim/boss/boss_main_die.png",
+      "category": "Animacje",
+      "size": [
+        840,
+        333
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hit_frame": 4,
+      "gore": "blood",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_main_die"
+      ],
+      "anchor": [
+        420,
+        333
+      ],
+      "figure_h": 303,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_main (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_main_hit",
+      "file": "assets/anim/boss/boss_main_hit.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        327
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 3,
+      "fps": 12,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "blood",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_main_hit"
+      ],
+      "anchor": [
+        336,
+        327
+      ],
+      "figure_h": 303,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_main (opis art/anim_v3/creature_states.json)",
+      "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_main_attack",
+      "file": "assets/anim/boss/boss_main_attack.png",
+      "category": "Animacje",
+      "size": [
+        720,
+        348
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hit_frame": 3,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_main_attack"
+      ],
+      "anchor": [
+        360,
+        348
+      ],
+      "figure_h": 303,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_main (opis art/anim_v3/creature_states.json)",
+      "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+    },
+    {
+      "id": "boss_main_walk",
+      "file": "assets/anim/boss/boss_main_walk.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        327
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7.2,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/creature.tres",
+      "animations": [
+        "boss_main_walk"
+      ],
+      "anchor": [
+        336,
+        327
+      ],
+      "figure_h": 303,
+      "loop_px": 70.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki boss_main (opis art/anim_v3/creature_states.json)",
+      "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
       "id": "stamp_boss_down",
@@ -36602,30 +38361,9 @@
       "hit_frame": 2,
       "note": "skrzynia przy automacie: raz na każdy pokaz wygranej; klatka 0 = spoczynek"
     },
-    {
-      "id": "reel_mode_swap_shutter",
-      "file": "assets/sprites/v3/roj/reel_mode_swap_shutter.png",
-      "size": [
-        2432,
-        352
-      ],
-      "scale": 1,
-      "frames": 8,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
-      "display_scale": 1,
-      "filter": "nearest",
-      "cell_size": [
-        304,
-        352
-      ],
-      "at": [
-        107,
-        226
-      ],
-      "note": "roleta na oknie bębnów (ReelModeSwap); `at` – px panelu"
-    },
+    {"id": "battle_swap_door_l", "file": "assets/sprites/v3/roj/battle_swap_door_l.png", "size": [1160, 1080], "scale": 1, "frames": 4, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/przejscie_panelu/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [290, 1080], "note": "lewe skrzydło wrót przejścia panelu; klatki: metal, prąd, poświata ektoplazmy, ciecz"},
+    {"id": "battle_swap_door_r", "file": "assets/sprites/v3/roj/battle_swap_door_r.png", "size": [1160, 1080], "scale": 1, "frames": 4, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/przejscie_panelu/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [290, 1080], "note": "prawe skrzydło, klatki jak lewe"},
+    {"id": "battle_swap_gear", "file": "assets/sprites/v3/roj/battle_swap_gear.png", "size": [217, 217], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/przejscie_panelu/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "koło zamka wrót, środek = środek tekstury"},
     {
       "id": "reel_mode_swap_steam",
       "file": "assets/sprites/v3/roj/reel_mode_swap_steam.png",
@@ -38045,6 +39783,22 @@
           36
         ]
       }
+    },
+    {
+      "id": "tut_btn_hang_up",
+      "file": "assets/sprites/v3/roj/tut_btn_hang_up.png",
+      "size": [
+        120,
+        122
+      ],
+      "scale": 1,
+      "frames": 3,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_rozlacz/rozlacz.py",
+      "note": "samouczek, ostatni krok: czerwona sluchawka konca rozmowy; klatki: 0 zwykly, 1 najechany, 2 wcisniety"
     },
     {
       "id": "tut_call_avatar_mask",
@@ -42204,6 +43958,576 @@
       "filter": "nearest",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_soul_separator/"
+    },
+    {"id": "battle_b_frame", "file": "assets/sprites/v3/roj/battle_b_frame.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "bridge": [259, 685], "note": "góra generatora przy zgaszonym zbiorniku"},
+    {"id": "battle_b_light", "file": "assets/sprites/v3/roj/battle_b_light.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "zielone światło ektoplazmy na metalu – nakładka na frame, siła = ładunek"},
+    {"id": "battle_b_win", "file": "assets/sprites/v3/roj/battle_b_win.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "trafiona linia: szczeliny ramy i cewki w kolorze prądu"},
+    {"id": "battle_b_altar", "file": "assets/sprites/v3/roj/battle_b_altar.png", "size": [519, 268], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "niches": [[64, 88], [129, 88], [194, 88], [259, 88], [324, 88], [389, 88], [454, 88]], "bar": [-20, 134, 40, 8], "plaque": [108, 166, 302, 62], "cut": 812, "note": "rozdzielacz z 7 słojami zaklęć; pola jak w panel_battle_altar"},
+    {"id": "battle_b_niche", "file": "assets/sprites/v3/roj/battle_b_niche.png", "size": [116, 188], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "dy": 10, "note": "słój zapalony"},
+    {"id": "battle_b_fill", "file": "assets/sprites/v3/roj/battle_b_fill.png", "size": [519, 48], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "blacha pod panelem, gdy okno wyższe niż 1080"},
+    {"id": "battle_b_ecto", "file": "assets/sprites/v3/roj/battle_b_ecto.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "note": "maska płynu dla shaders/ecto_flow.gdshader (R grubość, G obszar, B wysokość)"},
+    {"id": "battle_b_ecto_low", "file": "assets/sprites/v3/roj/battle_b_ecto_low.png", "size": [519, 268], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "note": "maska płynu w słojach"},
+    {"id": "battle_b_glass", "file": "assets/sprites/v3/roj/battle_b_glass.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "note": "bliki szkła zbiornika, wzierników i manometrów"},
+    {"id": "battle_b_glass_low", "file": "assets/sprites/v3/roj/battle_b_glass_low.png", "size": [519, 268], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "note": "bliki szkła słojów"},
+    {"id": "battle_b_noise", "file": "assets/sprites/v3/roj/battle_b_noise.png", "size": [256, 256], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "note": "kafel ektoplazmy: R smugi, G włókna, B bąble"},
+    {"id": "battle_b_stake", "file": "assets/sprites/v3/roj/battle_b_stake.png", "size": [315, 39], "scale": 1, "frames": 3, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [105, 39], "note": "płytka stawki: zwykła, wskazana, wybrana"},
+    {"id": "battle_b_arc", "file": "assets/sprites/v3/roj/battle_b_arc.png", "size": [2634, 192], "scale": 1, "frames": 6, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [439, 192], "note": "łuk między cewkami nad bębnami; lewy górny róg (40, 44)"},
+    {"id": "battle_b_spark", "file": "assets/sprites/v3/roj/battle_b_spark.png", "size": [576, 160], "scale": 1, "frames": 6, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [96, 160], "note": "iskry lewej cewki; lewy górny róg (46, 40), prawa = odbicie"},
+    {"id": "battle_b_fuse", "file": "assets/sprites/v3/roj/battle_b_fuse.png", "size": [42, 26], "scale": 1, "frames": 3, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [14, 26], "note": "bezpiecznik: zgaszony, czerwony (zostało), zielony (odesłane)"},
+    {"id": "battle_b_wheel", "file": "assets/sprites/v3/roj/battle_b_wheel.png", "size": [360, 60], "scale": 1, "frames": 6, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [60, 60], "note": "koło zamachowe: 6 klatek na ćwierć obrotu"},
+    {"id": "battle_b_wisp", "file": "assets/sprites/v3/roj/battle_b_wisp.png", "size": [136, 46], "scale": 1, "frames": 4, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "nearest", "cell_size": [34, 46], "note": "dusza w zbiorniku, pętla"},
+    {"id": "battle_b_needle", "file": "assets/sprites/v3/roj/battle_b_needle.png", "size": [11, 40], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/three/panel_bojowy_b/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "wskazówka manometru, oś (5.5, 28)"},
+    {"id": "battle_a_frame", "file": "assets/sprites/v3/roj/battle_a_frame.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "bridge": [259, 687], "note": "panel bojowy a: góra panelu bez ładunku: tarcza zegara, zębatki, cewki Tesli, zbiorniki; kamienie pól i obudowa wajchy 1:1 z ramy v6"},
+    {"id": "battle_a_altar", "file": "assets/sprites/v3/roj/battle_a_altar.png", "size": [519, 268], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "niches": [[64, 88], [129, 88], [194, 88], [259, 88], [324, 88], [389, 88], [454, 88]], "bar": [-20, 134, 40, 8], "plaque": [108, 166, 302, 62], "cut": 812, "note": "panel bojowy a: dół panelu: kolektor ektoplazmy, 7 komór zaklęć, tabliczka, manometry; pola jak panel_battle_altar"},
+    {"id": "battle_a_fill", "file": "assets/sprites/v3/roj/battle_a_fill.png", "size": [519, 120], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: mur pod panelem, gdy okno wyższe niż 1080 (powtarzany w pionie)"},
+    {"id": "battle_a_cover", "file": "assets/sprites/v3/roj/battle_a_cover.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: tabliczka czasu, obudowa wajchy, obejmy zbiorników – nad wskazówkami i cieczą"},
+    {"id": "battle_a_light", "file": "assets/sprites/v3/roj/battle_a_light.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: światło prądu (szczelina okna, cewki) – alfa = siła"},
+    {"id": "battle_a_win", "file": "assets/sprites/v3/roj/battle_a_win.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: mocne światło prądu przy trafieniu"},
+    {"id": "battle_a_ecto_light", "file": "assets/sprites/v3/roj/battle_a_ecto_light.png", "size": [519, 812], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: poświata zbiorników – alfa = ładunek"},
+    {"id": "battle_a_altar_ecto", "file": "assets/sprites/v3/roj/battle_a_altar_ecto.png", "size": [519, 268], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "note": "panel bojowy a: poświata kolektora i zbiorników na dole panelu"},
+    {"id": "battle_a_niche", "file": "assets/sprites/v3/roj/battle_a_niche.png", "size": [116, 188], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "dy": 10, "note": "panel bojowy a: komora zaklęcia zapalona; środek grafiki = środek komory, `dy` – góra względem ołtarza"},
+    {"id": "battle_a_tank", "file": "assets/sprites/v3/roj/battle_a_tank.png", "size": [720, 140], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [60, 140], "fps": 8, "points": [[17, 633], [442, 633]], "level_y": [768, 644], "note": "panel bojowy a: ektoplazma w zbiorniku, pętla; kod odsłania od dołu, `level_y` – lustro przy 0 i 1"},
+    {"id": "battle_a_surface", "file": "assets/sprites/v3/roj/battle_a_surface.png", "size": [720, 18], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [60, 18], "fps": 8, "note": "panel bojowy a: lustro ektoplazmy; środek pionowy = poziom"},
+    {"id": "battle_a_pipe", "file": "assets/sprites/v3/roj/battle_a_pipe.png", "size": [519, 216], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [519, 18], "fps": 10, "at": [0, 8], "note": "panel bojowy a: przepływ w kolektorze (klatki jedna pod drugą), `at` – px ołtarza"},
+    {"id": "battle_a_lamp", "file": "assets/sprites/v3/roj/battle_a_lamp.png", "size": [28, 28], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "points": [[354.2, 191.2], [396.5, 215.7], [448.3, 267.5], [472.8, 309.8], [481.5, 332.7], [487.9, 356.3], [491.7, 380.5], [491.7, 429.5], [487.9, 453.7], [481.5, 477.3], [396.5, 594.3], [121.5, 594.3], [69.7, 542.5], [45.2, 500.2], [36.5, 477.3], [30.1, 453.7], [26.3, 429.5], [26.3, 380.5], [30.1, 356.3], [36.5, 332.7], [45.2, 309.8], [69.7, 267.5], [121.5, 215.7], [163.8, 191.2]], "note": "panel bojowy a: zapalona lampka tarczy (zostało życia bossa / fali), `points` – środki zgodnie z zegarem"},
+    {"id": "battle_a_gears_l", "file": "assets/sprites/v3/roj/battle_a_gears_l.png", "size": [768, 310], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [64, 310], "at": [34, 250], "note": "panel bojowy a: zębatki za szkłem, obrót o jeden ząb"},
+    {"id": "battle_a_gears_r", "file": "assets/sprites/v3/roj/battle_a_gears_r.png", "size": [768, 310], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [64, 310], "at": [421, 250], "note": "panel bojowy a: zębatki za szkłem, obrót o jeden ząb"},
+    {"id": "battle_a_arc", "file": "assets/sprites/v3/roj/battle_a_arc.png", "size": [3520, 100], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [440, 100], "fps": 14, "at": [40, 0], "note": "panel bojowy a: łuki między cewkami a iskiernikiem"},
+    {"id": "battle_a_corona", "file": "assets/sprites/v3/roj/battle_a_corona.png", "size": [960, 76], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [120, 76], "fps": 12, "points": [[4, 28], [395, 28]], "note": "panel bojowy a: drobne wyładowania na cewkach"},
+    {"id": "battle_a_slot", "file": "assets/sprites/v3/roj/battle_a_slot.png", "size": [2736, 368], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [342, 368], "fps": 14, "at": [88, 222], "note": "panel bojowy a: iskry w szczelinie okna bębnów (kręcenie, wygrana)"},
+    {"id": "battle_a_hand_floor", "file": "assets/sprites/v3/roj/battle_a_hand_floor.png", "size": [40, 56], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-20, -259], "note": "panel bojowy a: wskazówka zegara piętra, obrót wokół środka tarczy"},
+    {"id": "battle_a_hand_sec", "file": "assets/sprites/v3/roj/battle_a_hand_sec.png", "size": [40, 62], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-20, -261], "note": "panel bojowy a: wskazówka sekundowa"},
+    {"id": "battle_a_needle", "file": "assets/sprites/v3/roj/battle_a_needle.png", "size": [20, 32], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-10, -24], "points": [[50, 198], [469, 198]], "note": "panel bojowy a: wskazówka manometru ładunku, `points` – osie (px ołtarza)"},
+    {
+      "id": "side_panel_play_wall",
+      "file": "assets/ui/side_panel/v6/play/play_wall.png",
+      "size": [
+        288,
+        70
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/play_button/ (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "at": [
+        116,
+        604
+      ],
+      "note": "mur pod tabliczką czasu, odsłaniany, gdy tabliczka się przesuwa"
+    },
+    {
+      "id": "side_panel_play_plate",
+      "file": "assets/ui/side_panel/v6/play/play_plate.png",
+      "size": [
+        205,
+        65
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/play_button/ (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "at": [
+        157,
+        609
+      ],
+      "squeeze": [
+        -9,
+        -42
+      ],
+      "note": "tabliczka czasu wycięta z ramy v6; squeeze = o ile px jadą lewa i prawa połowa, gdy obok wysuwa się PLAY (po lewej stoi rura skrzyni)"
+    },
+    {
+      "id": "side_panel_play_button",
+      "file": "assets/ui/side_panel/v6/play/play_button.png",
+      "size": [
+        420,
+        70
+      ],
+      "scale": 1,
+      "frames": 5,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/play_button/ (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "at": [
+        321,
+        604
+      ],
+      "cell_size": [
+        84,
+        70
+      ],
+      "note": "PLAY: zwykły, najechany, wciśnięty, niedostępny, rozświetlony (szczyt pulsu)"
+    },
+    {
+      "id": "fx_wave_entry_warn",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_warn.png",
+      "size": [
+        200,
+        120
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 10,
+      "anchor": [
+        100,
+        60
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry/",
+      "note": "wyrwa przy wejściu stworów; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_open",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_open.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 12,
+      "anchor": [
+        100,
+        212
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry/",
+      "note": "wyrwa przy wejściu stworów; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_loop",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_loop.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 8,
+      "anchor": [
+        100,
+        212
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry/",
+      "note": "wyrwa przy wejściu stworów; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_close",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_close.png",
+      "size": [
+        200,
+        260
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 12,
+      "anchor": [
+        100,
+        212
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry/",
+      "note": "wyrwa przy wejściu stworów; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_boss",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_boss.png",
+      "size": [
+        320,
+        360
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 10,
+      "anchor": [
+        160,
+        296
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry_boss2/",
+      "note": "wyrwa bossa; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_boss2_loop",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_boss2_loop.png",
+      "size": [
+        320,
+        360
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 8,
+      "anchor": [
+        160,
+        296
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry_boss2/",
+      "note": "wyrwa bossa; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "fx_wave_entry_boss2_close",
+      "file": "assets/sprites/v3/roj/fx_wave_entry_boss2_close.png",
+      "size": [
+        320,
+        360
+      ],
+      "scale": 1,
+      "frames": 8,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "fps": 12,
+      "anchor": [
+        160,
+        296
+      ],
+      "display_scale": 0.8,
+      "source": "art/v3/three/roj_25_12/fx_wave_entry_boss2/",
+      "note": "wyrwa bossa; anchor = środek krateru",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_light_next",
+      "file": "assets/sprites/v3/roj/icons_waves_light_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_light_now",
+      "file": "assets/sprites/v3/roj/icons_waves_light_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_medium_next",
+      "file": "assets/sprites/v3/roj/icons_waves_medium_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_medium_now",
+      "file": "assets/sprites/v3/roj/icons_waves_medium_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_heavy_next",
+      "file": "assets/sprites/v3/roj/icons_waves_heavy_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_heavy_now",
+      "file": "assets/sprites/v3/roj/icons_waves_heavy_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_contrite_next",
+      "file": "assets/sprites/v3/roj/icons_waves_contrite_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_contrite_now",
+      "file": "assets/sprites/v3/roj/icons_waves_contrite_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_hardened_next",
+      "file": "assets/sprites/v3/roj/icons_waves_hardened_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_hardened_now",
+      "file": "assets/sprites/v3/roj/icons_waves_hardened_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_miniboss_next",
+      "file": "assets/sprites/v3/roj/icons_waves_miniboss_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_miniboss_now",
+      "file": "assets/sprites/v3/roj/icons_waves_miniboss_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_boss_next",
+      "file": "assets/sprites/v3/roj/icons_waves_boss_next.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_boss_now",
+      "file": "assets/sprites/v3/roj/icons_waves_boss_now.png",
+      "size": [
+        48,
+        48
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "display_scale": 1,
+      "source": "art/v3/three/roj_25_12/icons_waves/",
+      "note": "tabliczka zapowiedzi fali (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_timebomb_next",
+      "file": "assets/sprites/v3/cellar/victim_timebomb.png",
+      "size": [
+        84,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        30,
+        26,
+        84,
+        92
+      ],
+      "display_scale": 1,
+      "source": "wycinek victim_timebomb (zegar na plecach)",
+      "note": "tabliczka zapowiedzi fali; brak osobnej ikony",
+      "filter": "linear"
+    },
+    {
+      "id": "icons_waves_timebomb_now",
+      "file": "assets/sprites/v3/cellar/victim_timebomb.png",
+      "size": [
+        84,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        30,
+        26,
+        84,
+        92
+      ],
+      "display_scale": 1,
+      "source": "wycinek victim_timebomb (zegar na plecach)",
+      "note": "tabliczka zapowiedzi fali; brak osobnej ikony",
+      "filter": "linear"
+    },
+    {
+      "id": "nest_pad",
+      "file": "assets/sprites/v3/cellar/nest_pad.png",
+      "size": [
+        168,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_nest_pads.py (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "gniazdo pułapki na posadzce: żelazna obręcz, misa z odpływem; środek kadru = punkt gniazda (scripts/ui/nests/)"
+    },
+    {
+      "id": "nest_pad_lit",
+      "file": "assets/sprites/v3/cellar/nest_pad_lit.png",
+      "size": [
+        168,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_nest_pads.py (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "żar wolnego gniazda przy stawianiu; biel z alfą, barwa z Pal w kodzie, mieszanie addytywne"
+    },
+    {
+      "id": "nest_pad_ring",
+      "file": "assets/sprites/v3/cellar/nest_pad_ring.png",
+      "size": [
+        168,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/gen_nest_pads.py (27.12.2026)",
+      "display_scale": 1,
+      "filter": "linear",
+      "note": "obrys pędzlem wskazanego gniazda; biel z alfą, barwa z Pal w kodzie"
     }
   ]
 }

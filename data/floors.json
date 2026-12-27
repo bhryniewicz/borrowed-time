@@ -1,21 +1,23 @@
 {
-  "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main, time_drain_s?: ile sekund boss zabiera z zegara, gdy się pojawia (domyślnie 0), attack?: obrażenia na sekundę, które każdy stwór tego wpisu zadaje pułapce, przy której stoi (domyślnie 0), boss_attack?: to samo dla bossa}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra (phase.depths) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
-  "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka. Atak (25.12.2026): piętro 1 bez ataku, niżej część wpisów i bossowie; liczby ataku zmniejszone o połowę, odkąd Maszyny to pułapki i stwory stoją na sali do śmierci.",
+  "_howto": "Plany pięter nowej pętli (flaga phase.enabled w balance.json). plans[i] = piętro i + 1, kolejno wpisy {kind: wave | horde, count: liczba stworów bez bossa, boss?: mini | main, time_drain_s?: ile sekund boss zabiera z zegara, gdy się pojawia (domyślnie 0), attack?: obrażenia na sekundę, które każdy stwór tego wpisu zadaje pułapce, przy której stoi (domyślnie 0), boss_attack?: to samo dla bossa}. Horda bez pola boss = mini; ostatni wpis ostatniego piętra przebiegu (phase.floors) zawsze ma bossa głównego. Ostatni wpis piętra musi być hordą. Więcej pięter niż planów = powtarza się ostatni plan. Kod: scripts/systems/phase_system.gd.",
+  "_note": "ROBOCZE · układ 3 fale → horda → 2 fale → horda (plan architekta 24.12.2026); liczby do pomiaru Analityka. Atak (25.12.2026): piętro 1 bez ataku, niżej część wpisów i bossowie; liczby ataku zmniejszone o połowę, odkąd Maszyny to pułapki i stwory stoją na sali do śmierci. Piętra 4–8 (27.12.2026) przedłużają piętra 1–3, n = piętro: mała fala +4 × (n − 1), horda +6 × (n − 1) do liczb piętra 1, attack 1,6 + 0,6 × (n − 3), boss_attack 5 + 2 × (n − 3), w drugiej hordzie o 1 więcej.",
   "_generator": "true = piętra losowe (phase.route.random w balance.json; scripts/systems/floor_gen.gd). Plany niżej dają wtedy budżet stworów, ataki i obie hordy; przy false są stałym układem.",
   "generator": true,
-  "_names": "ROBOCZE nazwy pięter (klucze locale/strings.csv): name_keys[i] = piętro i + 1; ostatnie piętro życia (depth >= phase.depths) ma zawsze bottom_name_key; piętro głębiej niż lista (a nie ostatnie) powtarza ostatnią nazwę z listy. Kod: FloorMoves.name_key().",
-  "name_keys": ["UI_FLOOR_NAME_1", "UI_FLOOR_NAME_2", "UI_FLOOR_NAME_3", "UI_FLOOR_NAME_4", "UI_FLOOR_NAME_5"],
-  "bottom_name_key": "UI_FLOOR_NAME_BOTTOM",
-  "_creatures": "ROBOCZE pule stworów (scripts/systems/creature_pool.gd): creatures[i] = piętro i + 1 w kolejności name_keys, bottom_creatures = ostatnie piętro życia. weights: rodzaj z data/victims → waga względna (spoza puli nie wychodzi; wyjątek: perki wave_lead_*), elite: rodzaj w salach szablonu elite. timebomb (Tykacz) dopiero od piętra bomb_from_floor.",
+  "_names": "ROBOCZE nazwy pięter (klucze locale/strings.csv): name_keys[i] = piętro i + 1; piętro głębiej niż lista powtarza ostatnią nazwę z listy. Sala piętra: data/rooms.json by_floor_name. Kod: FloorMoves.name_key().",
+  "name_keys": ["UI_FLOOR_NAME_1", "UI_FLOOR_NAME_2", "UI_FLOOR_NAME_3", "UI_FLOOR_NAME_4", "UI_FLOOR_NAME_5",
+    "UI_FLOOR_NAME_6", "UI_FLOOR_NAME_7", "UI_FLOOR_NAME_BOTTOM"],
+  "_creatures": "ROBOCZE pule stworów (scripts/systems/creature_pool.gd): creatures[i] = piętro i + 1 w kolejności name_keys. weights: rodzaj z data/victims → waga względna (spoza puli nie wychodzi; wyjątek: perki wave_lead_*), elite: rodzaj w salach szablonu elite. timebomb (Tykacz) dopiero od piętra bomb_from_floor.",
   "bomb_from_floor": 2,
   "creatures": [
     {"weights": {"light": 45, "medium": 40, "heavy": 15}, "elite": "heavy"},
     {"weights": {"contrite": 35, "medium": 30, "heavy": 27, "timebomb": 8}, "elite": "heavy"},
     {"weights": {"heavy": 50, "light": 25, "hardened": 19, "timebomb": 6}, "elite": "hardened"},
     {"weights": {"contrite": 45, "hardened": 35, "medium": 12, "timebomb": 8}, "elite": "hardened"},
-    {"weights": {"light": 45, "hardened": 27, "contrite": 20, "timebomb": 8}, "elite": "hardened"}
+    {"weights": {"light": 45, "hardened": 27, "contrite": 20, "timebomb": 8}, "elite": "hardened"},
+    {"weights": {"heavy": 35, "contrite": 30, "hardened": 25, "timebomb": 10}, "elite": "hardened"},
+    {"weights": {"hardened": 45, "heavy": 30, "light": 15, "timebomb": 10}, "elite": "hardened"},
+    {"weights": {"light": 40, "hardened": 25, "heavy": 25, "timebomb": 10}, "elite": "hardened"}
   ],
-  "bottom_creatures": {"weights": {"light": 40, "hardened": 25, "heavy": 25, "timebomb": 10}, "elite": "hardened"},
   "plans": [
     [
       {"kind": "wave", "count": 8},
@@ -43,6 +45,51 @@
       {"kind": "wave", "count": 22},
       {"kind": "wave", "count": 24, "attack": 1.6},
       {"kind": "horde", "count": 34, "attack": 1.6, "boss_attack": 6}
+    ],
+    [
+      {"kind": "wave", "count": 20},
+      {"kind": "wave", "count": 22, "attack": 2.2},
+      {"kind": "wave", "count": 24, "attack": 2.2},
+      {"kind": "horde", "count": 34, "attack": 2.2, "boss_attack": 7},
+      {"kind": "wave", "count": 26},
+      {"kind": "wave", "count": 28, "attack": 2.2},
+      {"kind": "horde", "count": 40, "attack": 2.2, "boss_attack": 8}
+    ],
+    [
+      {"kind": "wave", "count": 24},
+      {"kind": "wave", "count": 26, "attack": 2.8},
+      {"kind": "wave", "count": 28, "attack": 2.8},
+      {"kind": "horde", "count": 40, "attack": 2.8, "boss_attack": 9},
+      {"kind": "wave", "count": 30},
+      {"kind": "wave", "count": 32, "attack": 2.8},
+      {"kind": "horde", "count": 46, "attack": 2.8, "boss_attack": 10}
+    ],
+    [
+      {"kind": "wave", "count": 28},
+      {"kind": "wave", "count": 30, "attack": 3.4},
+      {"kind": "wave", "count": 32, "attack": 3.4},
+      {"kind": "horde", "count": 46, "attack": 3.4, "boss_attack": 11},
+      {"kind": "wave", "count": 34},
+      {"kind": "wave", "count": 36, "attack": 3.4},
+      {"kind": "horde", "count": 52, "attack": 3.4, "boss_attack": 12}
+    ],
+    [
+      {"kind": "wave", "count": 32},
+      {"kind": "wave", "count": 34, "attack": 4},
+      {"kind": "wave", "count": 36, "attack": 4},
+      {"kind": "horde", "count": 52, "attack": 4, "boss_attack": 13},
+      {"kind": "wave", "count": 38},
+      {"kind": "wave", "count": 40, "attack": 4},
+      {"kind": "horde", "count": 58, "attack": 4, "boss_attack": 14}
+    ],
+    [
+      {"kind": "wave", "count": 36},
+      {"kind": "wave", "count": 38, "attack": 4.6},
+      {"kind": "wave", "count": 40, "attack": 4.6},
+      {"kind": "horde", "count": 58, "attack": 4.6, "boss_attack": 15},
+      {"kind": "wave", "count": 42},
+      {"kind": "wave", "count": 44, "attack": 4.6},
+      {"kind": "horde", "count": 64, "attack": 4.6, "boss_attack": 16}
     ]
   ]
 }

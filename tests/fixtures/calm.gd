@@ -1,5 +1,6 @@
-# Spokojne zycie dla testow jednego systemu: pietro o stalym czasie, wszystkie zrodla czasu dozwolone. Faza
-# przygotowan trwa, az test ja zakonczy, wiec nic nie spada i nikt nie bije Maszyn. Tylko nadpisania w pamieci –
+# Spokojne zycie dla testow jednego systemu: pietro o stalym czasie, wszystkie zrodla czasu dozwolone, zegar leci takze
+# przed fala (bez czekania na PLAY), wajcha za czas. Faza przygotowan trwa, az test ja zakonczy, wiec nic nie spada
+# i nikt nie bije Maszyn. Tylko nadpisania w pamieci –
 # w after_each wolaj DB.reset_overrides() albo DB.reload().
 extends RefCounted
 
@@ -12,6 +13,8 @@ static func apply(floor_s: float = FLOOR_S) -> void:
 	DB.balance.override("phase.floor_time_s.min", floor_s)
 	DB.balance.override("phase.floor_time_s.max", floor_s)
 	DB.balance.override("phase.time_sources", SOURCES)
+	DB.balance.override("phase.wait_for_play", false)
+	DB.balance.override("reels.fuel", "time")  # bez monet na start; monety: test_reel_fuel
 
 
 ## Stwory od razu na wolnych pierscieniach (bez fali).

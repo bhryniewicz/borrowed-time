@@ -60,6 +60,7 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 	TranslationServer.set_locale(_lang)
 	Save.enabled = false
+	DB.balance.override("reels.start_coins", 100000)  # monet nie może zabraknąć na przewijane kręcenia
 	Settings.persist = false
 	EventBus.reels_bonus_spun.connect(_on_bonus_spun)
 	EventBus.reels_spun.connect(func(p: Dictionary) -> void:

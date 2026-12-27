@@ -1,15 +1,16 @@
 # PhaseOfferFlow – decyzje pętli piętra na cały ekran. Nagroda po hordzie: nakładka `phase_reward` → wspólny ekran
 # wyboru perka (ChoiceFullscreen + ChoiceOffers.perk) z `phase.reward.choices`, decyzja `pick_reward`.
 # „Co dalej?”: nakładka `phase_offer` (GameAPI.overlay) → StayScreen z danymi z `snapshot.run.phase.offer`,
-# po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor`. Zegar stoi, dopóki nakładka jest otwarta
-# (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
+# po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor` / `close_order`. Zegar stoi, dopóki nakładka
+# jest otwarta (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
 # Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
 # Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
 extends CanvasLayer
 
 const LAYER := SurvivorForms.CHOICE_LAYER
-const ACTIONS := {&"stay": PhaseSystem.ACTION_STAY, &"descend": PhaseSystem.ACTION_DESCEND}
+const ACTIONS := {&"stay": PhaseSystem.ACTION_STAY, &"descend": PhaseSystem.ACTION_DESCEND,
+	&"close": PhaseSystem.ACTION_CLOSE}
 const PHOTO_FMT := "level_photo_%d_%d"
 const SIDE_DEAL := preload("res://scenes/screens/side_deal/side_deal_screen.tscn")
 const DEAL_SCREEN := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
@@ -70,6 +71,9 @@ func _open_reward(d: Dictionary) -> void:
 	var offers: Array = []
 	for c: Dictionary in d.get("choices", []):
 		_perks.append(c["id"])
+		if str(c.get("kind", "")) == PhaseReward.KIND_SUPPLY:
+			offers.append(ChoiceOffers.supply(c))
+			continue
 		var it := PerkStrip.perk_item(DB.perk(StringName(str(c["id"]))))
 		offers.append(ChoiceOffers.perk(it.merged({"level": 0}, true)))  # w puli są tylko nowe perki
 	if not offers.is_empty():
@@ -91,13 +95,26 @@ static func data(snap: Dictionary) -> Dictionary:
 	var next := int(o.get("next_depth", depth + 1))
 	return {"floor_no": depth, "photo": _photo(circle, depth), "wave": int(p.get("wave", 0)),
 		"waves": int(p.get("waves", 0)), "can_stay": bool(o.get("can_stay", true)) and not bool(o.get("final", false)),
+		"can_close": bool(o.get("can_close", false)),
 		"chance": int(o.get("chance", 0)), "chances": int(o.get("chances", 0)), "next_wave": o.get("next_wave", {}),
 		"next": {"no": next, "photo": _photo(circle, next), "time_min": float(o.get("next_time_min_s", 0.0)),
-			"time_max": float(o.get("next_time_max_s", 0.0))}}
+			"time_max": float(o.get("next_time_max_s", 0.0)), "firm": str(o.get("firm", "")),
+			"name": _name(o.get("next_name", "")), "goal": _goal(o.get("goal", {}))}}
 
 
+static func _goal(g: Dictionary) -> Dictionary:
+	return {} if g.is_empty() else {"floor_no": int(g["depth"]), "boss": _name(g["boss_name"])}
+
+
+static func _name(key: String) -> String:
+	return TranslationServer.translate(key) if key != "" else ""
+
+
+## Zdjęcie piętra; głębiej niż PHOTOS – zdjęcia kolejnych Kręgów.
 static func _photo(circle: int, depth: int) -> StringName:
-	return StringName(PHOTO_FMT % [circle, clampi(depth, 1, PHOTOS)])
+	var at := maxi(depth, 1) - 1
+	@warning_ignore("integer_division")
+	return StringName(PHOTO_FMT % [mini(circle + at / PHOTOS, DB.circle_count()), at % PHOTOS + 1])
 
 
 ## Decyzja dopiero, gdy ekran zgaśnie – sztandar i odliczanie nie ruszają pod drukami. Odrzucona: ekran wraca.

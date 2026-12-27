@@ -23,6 +23,9 @@ const CIRCLES_PATH := "res://data/circles.json"
 ## Umiejetnosci pulapek: po pliku na pulapke, w pamieci DB.balance pod trap_abilities.<id> (--override dziala).
 const TRAP_ABILITIES_DIR := "res://data/trap_abilities"
 const FLOORS_PATH := "res://data/floors.json"
+## Uklad sal: gniazda, obchod, wejscia (RoomLayout).
+const ROOMS_PATH := "res://data/rooms.json"
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const SIDE_DEALS_PATH := "res://data/side_deals/deals.json"
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 ## Kurs udzialow (24.12.2026): progi -> odblokowania; czyta ShareTrackSystem.
@@ -61,6 +64,8 @@ var chute_upgrades: Dictionary = {}
 var circles: Array = []
 ## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
 var floors: Dictionary = {}
+## data/rooms.json (nests, loop, entries, rooms, by_floor_name) – czyta RoomLayout.
+var rooms: Dictionary = {}
 ## data/side_deals/deals.json (firms, offers) – czyta SideDealSystem.
 var side_deals: Dictionary = {}
 ## data/share_track.json (caly slownik) – czyta ShareTrackSystem.
@@ -89,6 +94,7 @@ func reload() -> void:
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	floors = _load_whole(FLOORS_PATH)
+	rooms = _load_whole(ROOMS_PATH)
 	side_deals = _load_whole(SIDE_DEALS_PATH)
 	share_track = _load_whole(SHARE_TRACK_PATH)
 	tutorial = _load_whole(TUTORIAL_PATH)
@@ -394,6 +400,7 @@ func validate() -> Array[String]:
 	out.append_array(LevelSystem.validate())
 	out.append_array(Run.Difficulty.validate(_string_keys()))
 	out.append_array(PhaseSystem.validate())
+	out.append_array(RoomLayout.validate())
 	out.append_array(BattleReelSystem.validate())
 	out.append_array(TrapSystem.Field.validate(_string_keys()))
 	out.append_array(DecreeOffer.validate(_string_keys()))
@@ -535,6 +542,8 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append("delayed: brak effect")
 			else:
 				out.append_array(_validate_effect(inner2, catalog, stat_kinds))
+		"battle_manual_part":
+			out.append_array(BattleReelSystem.BattleTrigger.validate_effect(d))
 		"flag_set":
 			if stat_kinds.get(str(d.get("flag", "")), "") != "flag":
 				out.append("flag_set: '%s' nie jest flaga w stats.json" % d.get("flag"))
@@ -575,6 +584,8 @@ func _validate_m4() -> Array[String]:
 		var eff: Variant = it.get("effect", {})
 		if not eff is Dictionary or not catalog.has(str((eff as Dictionary).get("type", ""))):
 			out.append("%s: efekt spoza effects_catalog.json" % where)
+		elif str((eff as Dictionary)["type"]) == String(BattleReelSystem.BattleTrigger.EFFECT):
+			out.append_array(BattleReelSystem.BattleTrigger.validate_effect(eff))
 		out.append_array(_validate_paths(where, it))
 		for field: String in ["name_key", "desc_key", "say_key"]:
 			var key := str(it.get(field, ""))

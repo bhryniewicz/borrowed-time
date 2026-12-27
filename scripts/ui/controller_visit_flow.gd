@@ -69,7 +69,7 @@ func _on_visit(p: Dictionary) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _waiting and not Hourglass.is_paused() and (grid == null or not grid.busy()):
+	if _waiting and not Hourglass.is_blocked() and (grid == null or not grid.busy()):
 		_waiting = false
 		fx.play(grid, _cell)
 

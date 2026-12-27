@@ -13,6 +13,7 @@ var _panel: SidePanelJ4
 
 func before_each() -> void:
 	Save.enabled = false
+	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
 	GameAPI.start_life({"seed": 11})
 	Run.sand_ticks = DB.balance.s_to_ticks(1000.0)
 	_panel = SidePanelJ4.new()

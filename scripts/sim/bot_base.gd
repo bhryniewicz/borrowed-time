@@ -20,6 +20,9 @@ var allow_screens: bool = false
 var allow_menu: bool = false
 ## Automat 3×3: true = legal() zwraca tez akcje kind "reels" (pull_lever).
 var allow_reels: bool = false
+## Automat przygotowawczy przy allow_reels: pociagniecia na krok petli pietra i monety, ktorych bot nie wydaje.
+var lever_pulls_per_step: int = 3  # ROBOCZE
+var lever_reserve: int = 0  # ROBOCZE
 ## true = legal() zwraca tez akcje kind "distill" (alembic_distill). Domyslnie bot gotowe naczynie tylko zbiera.
 var allow_distill: bool = false
 ## true = legal() zwraca tez akcje kind "tutorial" (w symulacji samouczek jest wylaczony).
@@ -42,6 +45,8 @@ var phase_guard: bool = true
 var phase_sand_reserve_s: float = 300.0  # ROBOCZE
 ## Automat bitewny: bot kreci, gdy po zaplacie zostanie mu tyle kazdej waluty z kosztu; krecenia na krok (1 s gry).
 var battle_reserve: int = 40  # ROBOCZE
+## To samo dla Dusz: sa paliwem automatu, wiec bot niczego nie odklada.
+var battle_reserve_souls: int = 0  # ROBOCZE
 var battle_pulls_per_step: int = 1  # ROBOCZE
 ## Stawka automatu bitewnego: 0 = najwyzsza, po ktorej zaplaceniu zostaje battle_stake_spins takich kreceni;
 ## 1–3 = zawsze ta.
@@ -80,7 +85,8 @@ func _phase_allows(a: Dictionary) -> bool:
 		return false
 	if a["id"] == BattleReelSystem.ACTION_PULL:
 		for k: String in a["cost"]:
-			if Run.currency_value(StringName(k)) - int(a["cost"][k]) < battle_reserve:
+			var keep := battle_reserve_souls if k == "souls" else battle_reserve
+			if Run.currency_value(StringName(k)) - int(a["cost"][k]) < keep:
 				return false
 		return true
 	var cost := float((a["cost"] as Dictionary).get("sand_s", 0.0))
@@ -148,10 +154,13 @@ func phase_step() -> void:
 	if not Run.is_alive:
 		return
 	_repair_step()
+	lever_step()
 	_stake_step()
+	cast_step()  # gotowe z poprzedniej fali – przed kreceniem, inaczej symbole przepadaja
 	for i in battle_pulls_per_step:
 		for a in legal_of(BattleReelSystem.ACTION_PULL):
 			decide(a)
+		cast_step()
 	var perks := legal_of(PhaseReward.ACTION_PICK)
 	if not perks.is_empty():
 		decide(perks[rng.randi_range(0, perks.size() - 1)])
@@ -181,6 +190,25 @@ func side_deal_step() -> void:
 		decide(deals[rng.randi_range(0, deals.size() - 1)])
 	else:
 		decide(no[0])
+
+
+## Automat przygotowawczy: Ocalony z poprzedniego krecenia dostaje losowa role, potem krecenia, na ktore stac.
+func lever_step() -> void:
+	if not allow_reels:
+		return
+	for i in lever_pulls_per_step:
+		var picks := legal_of(ReelSystem.ACTION_SURVIVOR_PICK)
+		if not picks.is_empty():
+			decide(picks[rng.randi_range(0, picks.size() - 1)])
+		for a in legal_of(ReelSystem.ACTION_PULL):
+			if Run.blood - int((a["cost"] as Dictionary).get("blood", 0)) >= lever_reserve:
+				decide(a)
+
+
+## Reczne rzucanie zaklec: bot odpala kazda gotowa komore od razu.
+func cast_step() -> void:
+	for a in legal_of(BattleReelSystem.BattleTrigger.ACTION):
+		decide(a)
 
 
 func _repair_step() -> void:

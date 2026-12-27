@@ -264,7 +264,7 @@ func test_pull_collects_every_symbol() -> void:
 func test_meter_fires_at_need_and_keeps_surplus() -> void:
 	_horde(_all([_only("overtime"), _need("overtime", CELLS + 2)]))
 	assert_true(Flow.act(&"battle_pull"))
-	assert_eq(_meter("overtime"), {"id": "overtime", "have": CELLS, "need": CELLS + 2})
+	assert_eq(_meter("overtime"), {"id": "overtime", "have": CELLS, "need": CELLS + 2, "ready": false})
 	assert_eq(rec.call(&"count", "spell_cast"), 0)
 	assert_eq(Run.battle.to_json()["last"]["fired"], [])
 	var sand := Run.sand_ticks

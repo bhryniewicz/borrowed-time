@@ -429,7 +429,7 @@ func _fill_costs() -> void:
 	var x := roundf((W - _costs_w(px, gap)) * 0.5)
 	var dy := digits_dy(px)
 	for c: Array in costs:
-		var ic := UiAssets.boxed(_cost_icon(str(c[0])), COST_ICON)
+		var ic := UiAssets.boxed(cost_icon(str(c[0])), COST_ICON)
 		ic.position = COST.position + Vector2(x, (COST.size.y - COST_ICON.y) * 0.5)
 		var w := _text_w(str(c[1]), px)
 		var r := Rect2(COST.position + Vector2(x + COST_ICON.x + COST_PAD, dy), Vector2(w, COST.size.y))
@@ -451,7 +451,7 @@ func _costs_w(px: int, gap: float) -> float:
 	return total
 
 
-static func _cost_icon(key: String) -> StringName:
+static func cost_icon(key: String) -> StringName:
 	return {"sand_s": &"form_time_icon", "souls": &"icon_soul", "scrap": &"icon_scrap"}.get(key,
 		CurrencySkin.icon(&"icon_blood"))
 

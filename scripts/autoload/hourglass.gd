@@ -10,7 +10,7 @@ extends Node
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
-	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card", &"clock_start",
+	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card", &"clock_start", &"wave_ready",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -30,6 +30,9 @@ const PAUSE_TRANSITION: StringName = &"transition"
 const PAUSE_BOSS_CARD: StringName = &"boss_card"
 ## Start zegara pietra (FloorClock): od wejscia na pietro do konca animacji czasu; tylko z ekranem.
 const PAUSE_CLOCK_START: StringName = &"clock_start"
+## Przed kazda fala gra czeka na PLAY (PlayWait, phase.wait_for_play). Jedyna pauza, w ktorej gracz normalnie dziala
+## (zakupy, budowa, automat) – patrz is_blocked().
+const PAUSE_WAVE_READY: StringName = &"wave_ready"
 ## Samouczek (TutorialSystem): HR tlumaczy krok; wklada i zdejmuje ja tylko logika samouczka.
 const PAUSE_TUTORIAL: StringName = &"tutorial"
 ## DECYZJA: druki losu Ocalonego z automatu sa na ekranie (scripts/ui/j4/reel_survivor_choice.gd). Wklada UI dopiero
@@ -136,6 +139,11 @@ func drop_unknown_pauses() -> void:
 
 func is_paused() -> bool:
 	return not _pauses.is_empty()
+
+
+## Pauza inna niz czekanie na PLAY: menu, decyzja, przejscie, samouczek.
+func is_blocked() -> bool:
+	return _pauses.size() > int(_pauses.has(PAUSE_WAVE_READY))
 
 
 func is_paused_by(reason: StringName) -> bool:

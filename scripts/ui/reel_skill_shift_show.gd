@@ -87,6 +87,7 @@ func build() -> void:
 	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_spark = fx.add_layer(_draw_spark, glow, true)
 	_fly = fx.add_layer(_draw_fly, null, true)
+	UiAssets.apply_filter(_fly, TOKEN)
 	for c: Control in [_glow, _body, _hang]:
 		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 

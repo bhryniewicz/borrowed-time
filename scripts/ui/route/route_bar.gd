@@ -1,8 +1,8 @@
 # RouteBar – pasek trasy piętra u góry pola (PhaseHud, 25.12.2026; przełącznik `ui.route_bar`): tablica kursu windy.
 # Same węzły `run.phase.route` po kolei: walka, mini-boss, Sklep, oferta na boku, boss; bez numeru i nazwy piętra –
 # te pokazuje tylko plansza tytułowa na starcie piętra (autor 27.12.2026). Zaliczone są zielone i mają pieczątkę,
-# bieżący świeci (jasna obwódka), dalsze są wygaszone; wózek pod węzłem to znacznik „tu jesteś”.
-# Przy wejściu do następnego węzła wózek podjeżdża
+# bieżący świeci (jasna obwódka), następny jest przyciemniony (`ui.route_next_light`), dalsze są wygaszone;
+# wózek pod węzłem to znacznik „tu jesteś”. Przy wejściu do następnego węzła wózek podjeżdża
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
 # Najechanie na węzeł: nazwa i stan. Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
@@ -237,8 +237,8 @@ func _draw() -> void:
 		var st := str(_route[i]["state"])
 		x = _put(_node_id(i), x, _light(st))
 		if i < _route.size() - 1:
-			var far := str(_route[i + 1]["state"]) == LOCKED and st != CURRENT
-			x = _put(&"route_link", x, FAR if far else Color.WHITE)
+			var ahead := str(_route[i + 1]["state"]) in [NEXT, LOCKED]  # trasa za bieżącym węzłem jest wygaszona
+			x = _put(&"route_link", x, FAR if ahead else Color.WHITE)
 	_put(&"route_cap_r", x)
 	for i in _route.size():
 		if str(_route[i]["state"]) == DONE:
@@ -258,7 +258,14 @@ func _light(state: String) -> Color:
 		CURRENT:
 			var k := HOT if hot and ready_to_start else (DIM if _dim else 1.0)
 			return Color(k, k, k)
+		NEXT:
+			return next_light()
 	return Color.WHITE
+
+
+## Światło węzła „następny”: między bieżącym (pełne) a dalszymi (`FAR`).
+static func next_light() -> Color:
+	return Color.WHITE.lerp(Color.BLACK, 1.0 - float(DB.balance.get_value("ui.route_next_light", 1.0)))
 
 
 func _put(id: StringName, x: float, col := Color.WHITE) -> float:

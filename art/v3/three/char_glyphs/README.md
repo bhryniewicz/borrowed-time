@@ -7,3 +7,6 @@ three.js to tylko podmalówka (części + normalne); wygląd nakłada `pack.py` 
 THREE_DIR=<…>/node_modules/three node render.mjs /tmp/raw
 python3 pack.py /tmp/raw                 # assets/ui/char_select/glyph_{condemned,unknown}.png
 ```
+
+Znak zapytania (27.12, po przeglądzie): okucie z blachy z rowkiem i nitami, kropka = tarcza zamka z dziurką od klucza;
+mniejszy i w przygaszonej rampie (`RAMPA_CIEMNA`), żeby zablokowany kamień ustępował odblokowanym.

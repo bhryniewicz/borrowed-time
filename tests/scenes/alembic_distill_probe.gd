@@ -77,7 +77,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	GameAPI.start_life({"seed": 1})
+	GameAPI.start_life({"seed": 1, "overrides": {"phase.wait_for_play": false}})  # inaczej Alembik stoi do PLAY
 	Run.sand_ticks = DB.balance.s_to_ticks(900.0)
 	Run.souls = 480
 	var sv := Run.survivors

@@ -13,22 +13,29 @@
 #   autor; `mode` = collect): gdy bębny staną, symbole zlatują z siatki do swoich komór, przy komorze rośnie „+N”,
 #   potem liczba zwija się do zera, a pasek rośnie; pełna komora (`last.fired`) rozbłyska i pasek spada do reszty.
 #   Lot nie blokuje wajchy – następne pociągnięcie od razu go kończy. Trwające zaklęcie świeci do końca czasu.
-#   Bez pól `meters` / `last.gained` – puste paski. Bez klikania. Tryb `lines` – rozbłysk po trafionej linii.
+#   Bez pól `meters` / `last.gained` – puste paski. Tryb `lines` – rozbłysk po trafionej linii.
+# * KLIKANIE (27.12.2026, tryb ręczny z dwóch części): komory to przyciski – scripts/ui/battle_skill_slots.gd.
 # * STAWKI (25.12.2026): trzy płytki na mostku pod zegarem (BattleStakes); bez stawek w danych – sam koszt kręcenia
 #   (`pay` inne niż charges): ikona waluty i liczba. Tabliczka na dole po zmianie stawki mówi, co daje („×6 +
 #   PRZEŁADOWANIE”), a po zaklęciu jego nazwę; `spell_cast.overload` = czerwona wnęka z promieniami i „×n” przy nazwie.
 # * Klik w wajchę albo Spacja, gdy bębny jadą: bębny stają od razu (ReelGrid.skip_play), bez nowego pociągnięcia.
 # * Zakładki: ołtarz łapie kliknięcia od początku przemiany; otwarta zakładka zamyka się na wejściu w walkę.
-# * ROLETA (25.12.2026, `ui.reel_mode_swap`; false = przemiana jak wyżej): przejście zasłania roleta na oknie bębnów
-#   (ReelModeSwap). Krąg i ołtarz wchodzą pod nią (SWAP_*), symbole, stawki i tabliczkę trybu podmienia klatka 4;
-#   BattleReelView czeka na nią przez `shows()`. Do końca rolety wajcha stoi. Bez odwracania kamieni kolumn.
-# „Ogranicz ruch”: podmiana od razu, płomienie stoją, bez mrugania.
+# * WROTA (27.12.2026, `ui.reel_mode_swap.on`; false = przemiana jak wyżej): cały panel zasłaniają stalowe skrzydła
+#   (ReelModeSwap), a krąg, ołtarz, symbole, stawki i zakładki podmieniają się pod nimi naraz w chwili `swap`;
+#   BattleReelView czeka na nią przez `shows()`. Światła zapalają się przy rozejściu, na koniec strzelają cewki
+#   wariantu (`strike()`). Wajcha wolna od chwili `free`. Bez odwracania kamieni kolumn.
+# * WARIANTY (27.12.2026, `ui.battle_panel.variant`): "old" – ołtarz jak wyżej; inne z VARIANTS – własny skrypt rysuje
+#   tarczę, zbiorniki i światła zamiast run i świec, a warstwy bierze z wpisów `battle_<wariant>_*` (czego tam nie ma –
+#   z `panel_battle_*`). Skrypt: Control z `setup(skin)`, `ring_count()`, `pose()`. Wariant czyta się przy budowie.
+# „Ogranicz ruch”: zamiast wrót zwykłe przenikanie, płomienie stoją, bez mrugania.
 class_name BattleSkin
 extends Control
 
 enum State { OFF, ENTER, ON, LEAVE }
 
 const ID := "panel_battle_%s"
+const VARIANT_ID := "battle_%s_%s"
+const VARIANTS := {"a": "res://scripts/ui/battle_panel_a.gd", "b": "res://scripts/ui/battle_panel_b.gd"}
 const SHADER := preload("res://shaders/battle_skin_reveal.gdshader")
 const CENTER := Vector2(259, 405)  # środek kręgu i okna bębnów
 const ENTER_S := 0.9
@@ -41,11 +48,9 @@ const REVEAL := [Vector2(0.08, 0.5), Vector2(0.18, 0.52)]
 const RISE := [Vector2(0.14, 0.48), Vector2(0.06, 0.34)]
 const RUNES_T := [Vector2(0.45, 0.9), Vector2(0.0, 0.25)]
 const CANDLES_T := [Vector2(0.48, 0.8), Vector2(0.0, 0.08)]
-## Te same osie przemiany z roletą (zakryte okno: ReelModeSwap.SHUT_AT…OPEN_AT).
-const SWAP_REVEAL := [Vector2(0.14, 0.44), Vector2(0.26, 0.5)]
-const SWAP_RISE := [Vector2(0.14, 0.44), Vector2(0.14, 0.44)]
-const SWAP_RUNES_T := [Vector2(0.32, 0.5), Vector2(0.06, 0.2)]
-const SWAP_CANDLES_T := [Vector2(0.4, 0.74), Vector2(0.0, 0.08)]
+const SWAP_CUT := 0.001  # s – podmiana pod wrotami jest cięciem
+const SND_SLAM := "trans_room_gate_slam"
+const SND_ARC := "trap_tesla_repair"
 const FLIP_AT := [0.04, 0.24]  # pierwsza kolumna
 const FLIP_STEP := [0.11, 0.07]
 const FLIP_S := [0.24, 0.2]
@@ -60,6 +65,7 @@ const PURGE_STEP_S := 0.05  # kolejne runy przechodzą w zieleń po jednej
 const FLASH_S := 0.42
 const FLASH_BLINK_S := 0.07
 const LIT_S := 1.4  # wnęka zaklęcia natychmiastowego
+const SKILL_SLOTS := preload("res://scripts/ui/battle_skill_slots.gd")
 const LANE := preload("res://scripts/ui/j4/spell_fx/_lane.gd")  # tor obok zegara i zasobów
 const FLY_S := 0.32  # lot jednego symbolu
 const FLY_STEP_S := 0.015
@@ -84,11 +90,14 @@ const ICON := 56.0  # 28 kratek symbolu × 2 px
 const ICON_DIM := 0.35  # przygaszenie ikony w ciemnej wnęce
 const SYM := "reel_sym_%s"
 
+static var variant := ""  # czynny wariant ("" – dawny ołtarz)
+
 var panel: SidePanelJ4
 var grid: ReelGrid
 var battle: BattleReelView
 var tabs: PanelTabs
 
+var _variant_view: Control
 var _state := State.OFF
 var _t := 0.0
 var _clock := 0.0
@@ -107,6 +116,7 @@ var _mult := {}  # id → mnożnik trwającej premii za zabicia (Deszcz monet: d
 var _data := {}  # snapshot automatu bitewnego
 var _have := {}  # id → pokazywany stan komory
 var _need := {}
+var _charged := {}  # id → komora pełna i czeka na klik (tylko tryb ręczny)
 var _spun := false  # bębny jadą – komory czekają
 var _gain_t := -1.0  # zbieranie: s od zatrzymania bębnów (−1 – nie trwa)
 var _gain := {}  # id → ile zebrało kręcenie
@@ -122,6 +132,7 @@ var _tiles: Control  # odwracane kamienie
 var _altar: Control
 var _slab: Control
 var _niches: Control
+var _icons: Control  # ikony komór nad wnękami – osobna warstwa z filtrem liniowym (rysunek 1 px)
 var _plaque: Label
 var _fly: Control
 var _cost: HBoxContainer
@@ -131,7 +142,11 @@ var _stakes := BattleStakes.new()
 var _note_t := STAKE_NOTE_S  # od zmiany stawki
 var _count := {}  # id → ile razy rzucone ostatnim kręceniem
 var _over := {}  # id → komora przeładowana
-var _swap: ReelModeSwap  # roleta i tabliczka trybu (null – `ui.reel_mode_swap` wyłączone)
+var _swap: ReelModeSwap  # wrota (null – `ui.reel_mode_swap.on` wyłączone)
+var _held := false  # wrota trzymają wajchę
+var _sounds: Array[Array] = []  # [chwila przemiany, dźwięk]
+var _fade := 1.0  # przenikanie przy „Ogranicz ruch”
+var _fade_to := 1.0
 var _look := false  # wygląd bitewny już podmieniony
 var _reveal := REVEAL
 var _rise := RISE
@@ -156,6 +171,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = ReelGrid.LAYER_SIZE
 	visible = false
+	variant = ""
 	add_child(_stakes)  # przy budowie przechodzi do panelu, nad zegar i zasoby
 
 
@@ -170,7 +186,7 @@ func _ready() -> void:
 	battle.gate = shows
 
 
-## Czy panel wygląda już jak tryb `live` (BattleReelView podmienia symbole dopiero wtedy). Bez rolety zawsze.
+## Czy panel wygląda już jak tryb `live` (BattleReelView podmienia symbole dopiero wtedy). Bez wrót zawsze.
 func shows(live: bool) -> bool:
 	return _swap == null or _look == live
 
@@ -184,6 +200,11 @@ func morphing() -> bool:
 	return _state == State.ENTER or _state == State.LEAVE
 
 
+## Wejście za zamkniętymi wrotami – nowego panelu jeszcze nie widać.
+func covered() -> bool:
+	return _swap != null and _state == State.ENTER and _t < ReelModeSwap.at(true, "open")
+
+
 ## [czerwone, zielone] runy kręgu.
 func runes() -> Vector2i:
 	var n := _rune_count()
@@ -193,6 +214,20 @@ func runes() -> Vector2i:
 ## Wnęka świeci (rozbłysk albo trwające zaklęcie).
 func niche_lit(id: String) -> bool:
 	return _lit.has(id) or _mult.has(id) or float(_left.get(id, 0.0)) > 0.0
+
+
+## Komora pełna i czeka na kliknięcie (tak, jak ją widać: po zebraniu symboli).
+func is_charged(id: String) -> bool:
+	return _charged.has(id)
+
+
+func charged_ids() -> Array:
+	return _charged.keys()
+
+
+## Pokazywane [naładowanie, próg] komory.
+func charge_of(id: String) -> Vector2i:
+	return Vector2i(int(_have.get(id, 0.0)), int(_need.get(id, 0.0)))
 
 
 ## Bębny jadą albo symbole lecą do komór – zaklęcia jeszcze nie odpaliły.
@@ -213,6 +248,7 @@ func niche_center(id: String) -> Vector2:
 
 func _process(delta: float) -> void:
 	_step_swap()
+	_step_fade(delta)
 	if _state == State.OFF and not BattleReelSystem.active():
 		if panel.is_visible_in_tree():
 			_remember()
@@ -228,10 +264,12 @@ func _process(delta: float) -> void:
 		State.OFF:
 			return
 		State.ENTER:
-			if _t >= (ENTER_S if _swap == null else ReelModeSwap.LENGTH_S):
+			if _t >= (ENTER_S if _swap == null else ReelModeSwap.at(true, "end")):
 				_settle()
+				if _swap != null and _variant_view != null and _variant_view.has_method(&"strike"):
+					_variant_view.call(&"strike")
 		State.LEAVE:
-			if _t >= (LEAVE_S if _swap == null else ReelModeSwap.LENGTH_S):
+			if _t >= (LEAVE_S if _swap == null else ReelModeSwap.at(false, "end")):
 				_snap(false)
 				return
 		State.ON:
@@ -265,18 +303,16 @@ func _sync() -> void:
 			_hold = _swap == null and _rest.size() == ReelGrid.COLS * ReelGrid.ROWS
 
 
-## Roleta: buduje się przy pierwszym włączonym `ui.reel_mode_swap`; wygląd zmienia się pod nią.
+## Wrota: budują się przy pierwszym włączonym `ui.reel_mode_swap.on`; wygląd zmienia się pod nimi.
 func _step_swap() -> void:
-	var on := bool(DB.balance.get_value("ui.reel_mode_swap", false))
+	var on := ReelModeSwap.enabled()
 	if on and _swap == null and _state == State.OFF:
 		_swap = ReelModeSwap.new()
 		panel.add_child(_swap)
-		panel.move_child(_swap, battle.get_index() + 1)
+		var menu := panel.get_node_or_null(^"MenuCorner")
+		if menu != null:
+			panel.move_child(_swap, menu.get_index())  # nad całym panelem, pod przyciskiem menu
 		_look = false
-		_reveal = SWAP_REVEAL
-		_rise = SWAP_RISE
-		_runes_t = SWAP_RUNES_T
-		_candles_t = SWAP_CANDLES_T
 	elif not on and _swap != null and _state == State.OFF:
 		_swap.queue_free()
 		_swap = null
@@ -286,16 +322,58 @@ func _step_swap() -> void:
 		_candles_t = CANDLES_T
 	if _swap == null:
 		return
+	var enter := _state == State.ENTER
 	if morphing():
-		_set_look(_t >= ReelModeSwap.SWAP_AT if _state == State.ENTER else _t < ReelModeSwap.SWAP_AT)
+		_set_look(enter == (_t >= ReelModeSwap.at(enter, "swap")))
+		while not _sounds.is_empty() and _t >= float(_sounds[0][0]):
+			AudioHub.play(str(_sounds.pop_front()[1]))
+	if morphing() and _t < ReelModeSwap.at(enter, "free"):
+		_held = true
 		panel.lever().busy = true
-	_swap.pose(_t if morphing() else -1.0, _look, SHOW_MODE_BADGE and Run.is_alive and _free())
+	else:
+		_free_lever()
+	_swap.pose(_t if morphing() else -1.0, enter, _look, SHOW_MODE_BADGE and Run.is_alive and _free())
+
+
+## Osie skóry pod wrota: rama i ołtarz cięciem w chwili `swap`, światła przy rozejściu (powrót: gasną przy wjeździe).
+func _swap_axes() -> void:
+	var cut: Array[Vector2] = []
+	for enter: bool in [true, false]:
+		var s := ReelModeSwap.at(enter, "swap")
+		cut.append(Vector2(s, s + SWAP_CUT))
+	var open := ReelModeSwap.at(true, "open")
+	var out := Vector2(0.0, ReelModeSwap.at(false, "shut"))
+	_reveal = cut
+	_rise = cut
+	_runes_t = [Vector2(open, ReelModeSwap.at(true, "snap")), out]
+	_candles_t = [Vector2(open, ReelModeSwap.at(true, "end")), out]
+
+
+## „Ogranicz ruch”: skóra przenika się z panelem pod spodem.
+func _step_fade(delta: float) -> void:
+	if _fade == _fade_to:
+		return
+	_fade = move_toward(_fade, _fade_to, delta / maxf(ReelModeSwap.fade_s(), 0.001))
+	if _fade_to == 0.0 and _fade == 0.0:
+		_snap(false)
+		return
+	if _fade == 1.0:
+		_show_tabs(false)
+	_show_fade()
+
+
+func _show_fade() -> void:
+	for c: Control in [self, _altar, _stakes, _fly]:
+		if c != null:
+			c.modulate.a = _fade
 
 
 func _set_look(on: bool) -> void:
 	if _look != on:
 		_look = on
 		battle.resync()
+		if _swap != null and morphing():
+			_show_tabs(not on)
 
 
 ## Maszyna bonusowa zajmuje cały panel – przemiana po niej.
@@ -314,8 +392,13 @@ func _begin(enter: bool) -> void:
 		if tabs != null:
 			tabs.close()
 	if Settings.reduce_motion:
-		_snap(enter)
+		_begin_calm(enter)
 		return
+	if _swap != null:
+		_swap_axes()
+		_sounds = [[ReelModeSwap.at(enter, "shut"), SND_SLAM]]
+		if enter:
+			_sounds.append([ReelModeSwap.at(true, "open"), SND_ARC])
 	_state = State.ENTER if enter else State.LEAVE
 	_t = 0.0
 	_hold = false
@@ -324,8 +407,24 @@ func _begin(enter: bool) -> void:
 	_altar.visible = true
 	_fly.visible = true
 	_altar.mouse_filter = Control.MOUSE_FILTER_STOP if enter else Control.MOUSE_FILTER_IGNORE
-	_show_tabs(true)
+	_show_tabs(enter or _swap == null)
 	_pose()
+
+
+## „Ogranicz ruch”: bez wrót – przenikanie; stara przemiana podmienia od razu.
+func _begin_calm(enter: bool) -> void:
+	if _swap == null:
+		_snap(enter)
+	elif enter:
+		_snap(true)
+		_show_tabs(true)  # znikną, gdy ołtarz przestanie prześwitywać
+		_fade = 0.0
+		_show_fade()
+	elif _fade_to > 0.0:
+		_fade_to = 0.0
+		_set_look(false)
+		_show_tabs(true)
+		_altar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## Stan końcowy bez animacji.
@@ -342,6 +441,9 @@ func _snap(on: bool) -> void:
 		return
 	visible = on
 	_hold = false
+	_fade = 1.0
+	_fade_to = 1.0
+	_show_fade()
 	_altar.visible = on
 	_tiles.visible = false
 	_fly.visible = on
@@ -364,9 +466,10 @@ func _settle() -> void:
 	_show_tabs(false)
 
 
-## Roleta trzymała wajchę – oddaje ją, chyba że bębny jadą.
+## Wrota trzymały wajchę – oddają ją, chyba że bębny jadą.
 func _free_lever() -> void:
-	if _swap != null and morphing():
+	if _held:
+		_held = false
 		panel.lever().busy = grid.busy()
 
 
@@ -410,9 +513,14 @@ func _step_ring(delta: float) -> void:
 
 func _on_cast(p: Dictionary) -> void:
 	var id := str(p["id"])
-	_wait.append(id)
 	_count[id] = int(p.get("count", 1))
 	_over[id] = bool(p.get("overload", false))
+	if str(p.get("trigger", "")) != BattleReelSystem.BattleTrigger.BY_MANUAL:
+		_wait.append(id)
+		return
+	_lit[id] = 0.0  # klik gracza nie czeka na bębny
+	_read_spells()
+	_read_chambers(Run.battle.meters_json().filter(func(m: Dictionary) -> bool: return m["id"] == id))
 
 
 func _read_spells() -> void:
@@ -438,9 +546,7 @@ func _collects() -> bool:
 func _read_meters() -> void:
 	if _spun or _gain_t >= 0.0 or not _built:
 		return
-	for m: Dictionary in _data.get("meters", []):
-		_have[str(m["id"])] = float(m["have"])
-		_need[str(m["id"])] = float(m["need"])
+	_read_chambers(_data.get("meters", []))
 	var cost: Dictionary = _data.get("cost", {})
 	_cost_key = str(cost.keys()[0]) if str(_data.get("pay", PAY_CHARGES)) != PAY_CHARGES and not cost.is_empty() else ""
 	if _cost_key != "":
@@ -455,8 +561,20 @@ func _read_meters() -> void:
 		_cost.position = (bridge - _cost.size * 0.5).round()
 
 
+func _read_chambers(list: Array) -> void:
+	var manual := BattleReelSystem.BattleTrigger.manual()
+	for m: Dictionary in list:
+		var id := str(m["id"])
+		_have[id] = float(m["have"])
+		_need[id] = float(m["need"])
+		if manual and bool(m.get("ready", false)):
+			_charged[id] = true
+		else:
+			_charged.erase(id)
+
+
 func _on_spun(_p: Dictionary) -> void:
-	if _swap != null and _state == State.ENTER:  # bot nie czeka na roletę
+	if _held and _state == State.ENTER:  # bot nie czeka na wrota
 		_snap(true)
 	_end_gain()
 	_wait.clear()
@@ -585,7 +703,10 @@ func _pose() -> void:
 	_tiles.queue_redraw()
 	_marks.queue_redraw()
 	_niches.queue_redraw()
+	_icons.queue_redraw()
 	_fly.queue_redraw()
+	if _variant_view != null:
+		_variant_view.call(&"pose")
 	var bridge := _state == State.ON or _swap != null and _look
 	_stakes.visible = bridge and _stakes.any() and not _hold
 	_cost.visible = bridge and _cost_key != "" and not _stakes.any()
@@ -661,6 +782,8 @@ func _stake_note() -> bool:
 # --- rysowanie -------------------------------------------------------------------------------------------------
 
 func _draw_marks() -> void:
+	if _variant_view != null:
+		return
 	var e := UiAssets.entry(_id("runes"))
 	var tex := UiAssets.texture(_id("runes"))
 	var cell := _v2(e["cell_size"])
@@ -745,11 +868,6 @@ func _draw_niches() -> void:
 		if over:
 			_draw_overload(Rect2(at.x + float(bar[0]) - 8.0, dy + 34.0, float(bar[2]) + 16.0, 128.0), at,
 				float(_lit[id]) / OVER_S)
-		var tex := UiAssets.texture(StringName(SYM % s["sym"]))
-		var tint := Color.WHITE if lit else Pal.FLESH.lerp(Pal.PANEL, ICON_DIM)
-		if not s["on"]:
-			tint = Pal.PANEL
-		_niches.draw_texture_rect(tex, Rect2((at - Vector2.ONE * ICON * 0.5).round(), Vector2.ONE * ICON), false, tint)
 		var full := float(bar[2])
 		var w := snappedf(full * fill_of(id), 2.0)
 		var track := Rect2(at.x + float(bar[0]), float(bar[1]), full, float(bar[3]))
@@ -763,6 +881,17 @@ func _draw_niches() -> void:
 			_say(_niches, "+%d" % n, Vector2(at.x, dy + GAIN_DY))
 		elif _mult.has(id):
 			_say(_niches, PhaseSpellRow.mult_text(_mult[id]), Vector2(at.x, dy + GAIN_DY))
+
+
+func _draw_icons() -> void:
+	var pts: Array = UiAssets.entry(_id("altar"))["niches"]
+	for i in mini(pts.size(), _spells.size()):
+		var s := _spells[i]
+		var tint := Color.WHITE if niche_lit(s["id"]) or is_charged(s["id"]) else Pal.FLESH.lerp(Pal.PANEL, ICON_DIM)
+		if not s["on"]:
+			tint = Pal.PANEL
+		var box := Rect2((_v2(pts[i]) - Vector2.ONE * ICON * 0.5).round(), Vector2.ONE * ICON)
+		_icons.draw_texture_rect(UiAssets.texture(StringName(SYM % s["sym"])), box, false, tint)
 
 
 ## Przeładowana komora: czerwona ramka przez cały rozbłysk i promienie strzelające z ikony.
@@ -815,6 +944,7 @@ func _build() -> void:
 	if _built:
 		return
 	_built = true
+	_pick_variant()
 	for s: Dictionary in DB.balance.get_value("battle_reels.symbols", []):
 		_spells.append({"id": str(s["spell"]), "sym": str(s["id"]), "on": float(s["weight"]) > 0.0})
 	var room := (UiAssets.entry(_id("altar"))["niches"] as Array).size()
@@ -830,6 +960,9 @@ func _build() -> void:
 	_light = _piece("Light", "light", self)
 	_win = _piece("Win", "win", self)
 	_marks = _layer("Marks", _draw_marks, self)
+	if _variant_view != null:
+		add_child(_variant_view)
+		_variant_view.call(&"setup", self)
 	_tiles = _layer("Tiles", _draw_tiles, null)
 	panel.add_child(_tiles)
 	panel.move_child(_tiles, battle.get_index() + 1)
@@ -840,6 +973,7 @@ func _build() -> void:
 	if tabs != null:
 		panel.move_child(_altar, tabs.get_index() + 1)
 	_fly = _layer("Fly", _draw_fly, null)
+	UiAssets.linear(_fly)
 	panel.add_child(_fly)
 	panel.move_child(_fly, _altar.get_index() + 1)
 	_stakes.reparent(panel, false)
@@ -856,6 +990,9 @@ func _build() -> void:
 	wall.position.y = stone.size.y
 	wall.size.y = ReelGrid.LAYER_SIZE.y  # wyższe okno; resztę obcina clip
 	_niches = _layer("Niches", _draw_niches, _slab)
+	_icons = _layer("Icons", _draw_icons, _niches)
+	UiAssets.linear(_icons)
+	SKILL_SLOTS.attach(self)
 	_plaque = UiBits.label("", &"LabelTitle", Pal.ASH_LIGHT)
 	_plaque.name = "Plaque"
 	_plaque.uppercase = true
@@ -873,6 +1010,13 @@ func _build() -> void:
 	add_child(_cost)
 	_plaque.position = Vector2(float(at[0]), float(at[1]))
 	_plaque.size = Vector2(float(at[2]), float(at[3]))
+
+
+func _pick_variant() -> void:
+	var id := str(DB.balance.get_value("ui.battle_panel.variant", "old"))
+	if VARIANTS.has(id) and ResourceLoader.exists(VARIANTS[id]):
+		variant = id
+		_variant_view = (load(VARIANTS[id]) as GDScript).new() as Control
 
 
 func _piece(n: String, part: String, to: Node) -> TextureRect:
@@ -901,6 +1045,10 @@ func _layer(n: String, f: Callable, to: Node) -> Control:
 
 
 static func _id(part: String) -> StringName:
+	if variant != "":
+		var own := StringName(VARIANT_ID % [variant, part])
+		if UiAssets.has(own):
+			return own
 	return StringName(ID % part)
 
 
@@ -908,7 +1056,9 @@ static func _points() -> Array:
 	return UiAssets.entry(_id("flame"))["points"]
 
 
-static func _rune_count() -> int:
+func _rune_count() -> int:
+	if _variant_view != null:
+		return int(_variant_view.call(&"ring_count"))
 	return (UiAssets.entry(_id("runes"))["origins"] as Array).size()
 
 

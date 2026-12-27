@@ -32,6 +32,7 @@ func _life(life_seed: int = 7) -> void:
 	var syms: Array = (DB.balance.get_value("reels.symbols") as Array).filter(func(s: Dictionary) -> bool:
 		return not s["id"] in ["survivor", "controller"])
 	GameAPI.start_life({"seed": life_seed, "overrides": {"reels.bonus.spins": 0, "reels.symbols": syms,
+		"reels.fuel": "time",
 		_path("keep"): []}})
 	Run.sand_ticks = DB.balance.s_to_ticks(RICH_S)
 

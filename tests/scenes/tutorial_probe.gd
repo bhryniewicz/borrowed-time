@@ -8,6 +8,8 @@
 #   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
 #   [--clicks – TAK, ODBIERZ, DALEJ i wskazane elementy klika prawdziwa mysz; wypisuje KLIK OK / KLIK NIC]
 #   krok `bye` – pożegnanie po szkoleniu
+#   [--force=life_end – od razu koniec zlecenia i raport]
+#   [--replay – start z Ustawień („Powtórz szkolenie”), bez pytania]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -59,11 +61,14 @@ func _run() -> void:
 	await _wait(0.5)
 	if _args["menu"] == "main":
 		await _shot("menu")
+	Meta.tutorial_replay = _args.has("replay")
 	_act([&"next_life"])
 	await _wait(1.0)
 	if _wants("ask"):
 		await _shot("ask")
-	if _args.has("clicks"):
+	if _args.has("replay"):
+		print("POWTORKA pytanie=%s" % (_hub().call_screen.view == VIEWS.ASK))
+	elif _args.has("clicks"):
 		await _click(_hub().call_screen.ask.choices[0].get_global_rect().get_center())
 	else:
 		_act([&"tutorial_start"])
@@ -119,6 +124,8 @@ func _force(what: String) -> void:
 			var bag: Array = DB.balance.get_value("reels.symbols", [])
 			DB.balance.override("reels.symbols", bag.filter(func(d: Dictionary) -> bool: return str(d["id"]) == sym))
 			_act([&"pull_lever"])
+		"life_end":
+			GameAPI.end_life(&"level_closed")
 		"a_decree":
 			Run.years_sys.open_visit_offer(1)
 		"a_alarm":
@@ -145,9 +152,22 @@ func _show(id: String, t: Dictionary) -> void:
 		await _wait(1.2)
 		await _settle(id)
 		await _shot(tag + "_otwarte")
+		var ms := tabs.find_child("MachinesScreen", true, false) as MachinesScreen
+		ms.build(&"horn_crusher")  # 27.12.2026: po pieczątce gniazda w sali
+		ms.finish_stamp()
+		await _wait(1.0)
+		await _settle(id)
+		await _shot(tag + "_gniazda")
 	_done.append(id)
 	if _args.has("clicks"):
 		await _press(id, t)
+		for i in 4:  # budowa: zębatka → druk → pieczątka → gniazdo, za każdym razem nowy cel
+			if id != "build" or str(Run.tutorial.to_json()["step"]) != id:
+				return
+			await _wait(2.5)
+			await _settle(id)
+			await _shot("%s_klik%d" % [tag, i + 1])
+			await _press(id, Run.tutorial.to_json())
 		return
 	if id == "a_bonus":
 		await _pull()

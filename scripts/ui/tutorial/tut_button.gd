@@ -47,6 +47,24 @@ static func printed(label: String, font_px: int, as_link := false) -> Control:
 	return b
 
 
+## Zmiana wyglądu w miejscu: sama ikona (`tip` – dymek pod kursorem) albo napis.
+func show_art(id: StringName, tip: String) -> void:
+	kind = Kind.ART_STRIP
+	_id = id
+	text = ""
+	tooltip_text = tip
+	size = ART.frame_px(id)
+	queue_redraw()
+
+
+func show_text(label: String, as_kind: Kind) -> void:
+	kind = as_kind
+	text = label
+	tooltip_text = ""
+	fit_size()
+	queue_redraw()
+
+
 func fit_size() -> void:
 	var w := _font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
 	var pad := PAD * 2.0

@@ -49,8 +49,9 @@ func _init(effect_system: EffectSystem) -> void:
 			(_sources_by_event[event] as Array).append(src)
 
 
+## Czekanie na PLAY: wajcha za piasek moze zbic zegar do zera.
 func runs_in_pause() -> bool:
-	return false
+	return not Hourglass.is_blocked()
 
 
 func dispose() -> void:
@@ -124,7 +125,7 @@ func settle(summary: Dictionary) -> Dictionary:
 	s["time_s"] = life_s
 	s["minutes"] = minutes
 	s["victims_processed"] = victims_processed
-	s["finished"] = int(str(s.get("reason", "")) == String(LevelSystem.REASON_CLOSED))
+	s["finished"] = int(LevelSystem.is_win(StringName(str(s.get("reason", "")))))
 	# Zlecenie zerwane (26.12.2026): statystyki zostaja, Udzialow brak – zadnych wierszy, premii ani oferty.
 	var paid := str(s.get("outcome", "")) != LevelSystem.OUTCOME_ABANDONED
 	var found := scars_found if paid else 0

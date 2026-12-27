@@ -9,7 +9,7 @@
 # (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka, aż skończą się bębny, sztandar i przejścia
 # (targets.game_busy, najwyżej WAIT_MAX). W menu pauzy i na raporcie z kolejką plansz okno znika.
 # Enter: gdy DALEJ jest czynne, bierze go rozmowa (PhaseHud startuje nim falę); spacja zostaje dla wajchy.
-# Pytanie pada tylko przy pierwszej nowej grze albo po zamówieniu powtórki w Ustawieniach (27.12.2026).
+# Pytanie pada tylko przy pierwszej nowej grze; powtórka z Ustawień rusza od razu, sama pieczątka (27.12.2026).
 extends CanvasLayer
 
 const GROUP := &"tutorial_hub"
@@ -149,10 +149,17 @@ func _sync() -> void:
 	if GameAPI.between_screen == Run.TutorialSystem.SCREEN_ASK:
 		_leave_live()
 		_take_keys()
+		if Meta.tutorial_replay:
+			call_screen.open(VIEWS.NONE)
+			start_training()
+			return
 		call_screen.open(VIEWS.ASK)
 		_arm()
 		return
-	_disarm()
+	if GameAPI.main_menu_open and Meta.tutorial_replay:
+		_arm()
+	else:
+		_disarm()
 	match state:
 		"ringing":
 			_leave_live()
@@ -294,6 +301,8 @@ func _area(names: Array) -> Rect2:
 
 
 func _soft(names: Array) -> Array[Rect2]:
+	if TARGETS.PLACE.placing():
+		return targets.placing_keep()
 	# Między zleceniami (wybór postaci, raport) omija też napisy na kartach.
 	var out := TARGETS.clickable(get_parent(), self, _on_form(names) or not Run.is_alive)
 	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
@@ -312,10 +321,9 @@ func _text(d: Dictionary, suffix: String) -> String:
 	return "" if t == key + suffix else t.format(d["text_args"])
 
 
-## Zadanie na druku; gdy otwarta zakładka zasłania trasę, najpierw trzeba ją zamknąć.
+## Zadanie na druku.
 func _task(d: Dictionary) -> String:
-	var t := _text(d, "_DO")
-	return tr("UI_TUT_CLOSE_TAB") if t != "" and (d["highlight"] as Array).has("plaque") and PanelTabs.is_open() else t
+	return _text(d, "_DO")
 
 
 func _restart_idle() -> void:

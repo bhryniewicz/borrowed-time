@@ -123,7 +123,7 @@ func test_first_draw_always_stops_on_the_crystal() -> void:
 	assert_eq(al.find_children("DistillFlow", "", true, false).size(), 1, "drugi klik nie dubluje maszyny")
 	await _keys(al)
 	assert_eq(drum.crystals[drum.front_kind() - 1], "amethyst")
-	assert_false(Hourglass.is_paused(), "czas płynie")
+	assert_false(Hourglass.is_blocked(), "maszyna nie zatrzymuje czasu")
 	assert_eq(Run.crystal_count(&"amethyst"), 0, "nic przed wzięciem")
 	for l: Label in al._flow.find_children("*", "Label", true, false):
 		assert_false(l.text.contains("%"), "bez szans: %s" % l.text)
@@ -280,6 +280,29 @@ func test_pipes_die_on_x_and_stand_still_in_reduced_motion() -> void:
 	var at := p.pipes._flow
 	p.pipes._process(0.5)
 	assert_eq(p.pipes._flow, at, "„Ogranicz ruch” – stoi")
+
+
+## Ruch bez skoków: fala startu biegnie do bębna, fala wygranej od niego, a prędkość rośnie i opada stopniowo.
+func test_pipes_push_to_the_drum_and_ease_the_speed() -> void:
+	var p := AlembicDistillPanel.make(["quartz"] as Array[String], ReelBonusFrames.new())
+	add_child_autofree(p)
+	var pipes := p.pipes
+	pipes.surge()
+	pipes._process(0.1)
+	var far := pipes._pulse
+	pipes._process(0.2)
+	assert_lt(pipes._pulse, far, "do bębna")
+	pipes.win()
+	pipes._process(0.1)
+	var near := pipes._pulse
+	pipes._process(0.2)
+	assert_gt(pipes._pulse, near, "od bębna")
+	var was := AlembicDistillPipes.CALM
+	for i in 60:
+		var goal := AlembicDistillPipes.RUSH if i < 30 else AlembicDistillPipes.CALM
+		var now := AlembicDistillPipes._ease(was, goal, 1.0 / 60.0)
+		assert_lt(absf(now - was), 25.0, "bez skoku")
+		was = now
 
 
 # --- panel ----------------------------------------------------------------------------------------------------------

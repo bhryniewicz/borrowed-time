@@ -152,16 +152,15 @@ func test_reduced_motion_only_dims() -> void:
 	assert_false(_hub.lift.active())
 
 
-func test_every_floor_name_has_its_own_room() -> void:
-	var names: Array = Array(DB.floors["name_keys"]) + [DB.floors["bottom_name_key"]]
-	var seen := {}
+## Sal jest mniej niz pieter: sala moze wrocic, ale nie na sasiednim pietrze.
+func test_every_floor_name_has_a_room() -> void:
+	var names: Array = DB.floors["name_keys"]
 	for key: String in names:
 		assert_true(HUB.ROOMS.has(key), key)
-		seen[HUB.ROOMS.get(key)] = true
-	assert_eq(seen.size(), names.size())
-	DB.balance.override("phase.depths", names.size())
+		assert_eq(HUB.ROOMS.get(key), DB.rooms["by_floor_name"].get(key), "tlo i drogi z tej samej sali")
 	for i in names.size():
 		assert_eq(HUB.room_of(i + 1), HUB.ROOMS[names[i]])
+		assert_ne(HUB.room_of(i + 1), HUB.room_of(i) if i > 0 else "")
 		_hub.show_floor(i + 1)
 		assert_eq(_bg(), UiAssets.texture(StringName("room_floor_%s" % HUB.ROOMS[names[i]])))
 

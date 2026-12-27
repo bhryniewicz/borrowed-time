@@ -1,9 +1,13 @@
 # SOLNY ODRZUT (Pompa solna): strumień soli bije z dyszy w posadzkę, przez całą salę przechodzi szara fala na linii
-# stóp stworów. W chwili uderzenia każdy trafiony odjeżdża w tył, zostawia w soli ślady poślizgu i wraca krokami
+# stóp stworów (na drogach – na obu długich bokach obchodu). W chwili uderzenia każdy trafiony
+# odjeżdża w tył, zostawia w soli ślady poślizgu i wraca krokami
 # na swoje miejsce dokładnie tak długo, jak długo idzie od nowa (creature_pushed.walk_s; boss krócej) – póki jest
-# cofnięty, nie bije. Na posadzce zostaje kruszejący biały nalot.
+# cofnięty, nie bije. Na drodze cofa go logika, a poślizg rysuje WallView: tu zostają tylko ślady od starego miejsca
+# do nowego. Na posadzce zostaje kruszejący biały nalot.
 # Taśmy i czasy: data/trap_ability_fx/salt_pump.json.
 extends "res://scripts/ui/trap_abilities/_base.gd"
+
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 
 const CHIPS := 14
 
@@ -42,6 +46,11 @@ func on_event(ctx: RefCounted, name: StringName, p: Dictionary) -> void:
 	s.victim = id
 	s.find = _body_of.bind(ctx, id)
 	s.feet = ctx.ring_feet(int(p["ring"]))
+	var was: Dictionary = ctx.victim_at(id)  # figura stoi jeszcze tam, skąd ją odrzuca
+	s.road = RoomLayout.on()
+	if s.road and not was.is_empty():
+		s.from = was["feet"]
+		ctx.hub.wall.delay_slide(id, 0.0 if ctx.still else _hit_s(ctx))
 	s.walk_s = float(p["walk_s"])
 	s.delay = 0.0 if ctx.still else _hit_s(ctx)
 	_shoves[id] = s
@@ -57,11 +66,12 @@ static func _hit_s(ctx: RefCounted) -> float:
 ## Kafelki przez całą salę: ten sam start, więc zawsze ta sama klatka (bez szwów).
 static func _tile(ctx: RefCounted, tape: String, opts: Dictionary) -> void:
 	var f: Rect2 = ctx.field()
-	var y: float = ctx.ring_feet(0).y
-	var x := f.position.x
-	while x < f.end.x:
-		ctx.tape(tape, Vector2(x, y), opts)
-		x += ctx.param("tile_w", 384.0)
+	var lane := WallView.lane()
+	for y: float in [lane.position.y, lane.end.y] if lane.size.y > 0.0 else [lane.position.y]:
+		var x := f.position.x
+		while x < f.end.x:
+			ctx.tape(tape, Vector2(x, y), opts)
+			x += ctx.param("tile_w", 384.0)
 
 
 ## Rama nie ma przesuwania stwora: bierzemy jego węzeł `_body` (pierwsze dziecko figury). Przesunięcie ciała figura
@@ -70,10 +80,8 @@ static func _body_of(ctx: RefCounted, id: int) -> Control:
 	var wall: Control = ctx.hub.wall
 	if wall.is_boss(id):
 		return wall.get_tree().get_first_node_in_group(BossFigure.GROUP).get_child(0) as Control
-	for n in wall.get_children():
-		if n is Damned and (n as Damned).victim_id == id:
-			return n.get_child(0) as Control
-	return null
+	var d: Damned = wall.figure(id)
+	return d.get_child(0) as Control if d != null else null
 
 
 ## Bryzg soli na stworze: grudki lecą w tył i w górę, potem opadają.
@@ -107,6 +115,8 @@ class Shove:
 	var body: Control
 	var find: Callable  # figura nowego stwora powstaje dopiero w następnej klatce
 	var feet := Vector2.ZERO
+	var road := false
+	var from := Vector2.INF  # droga: skąd odrzucony
 	var walk_s := 1.0
 	var delay := 0.0
 
@@ -117,12 +127,17 @@ class Shove:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _exit_tree() -> void:
-		if is_instance_valid(body):
+		if is_instance_valid(body) and not road:
 			body.position.y = 0.0
 
 	func _process(delta: float) -> void:
 		_t += delta
 		if _t < delay:
+			return
+		if road:
+			if from == Vector2.INF or _t >= walk_s:
+				queue_free()
+			queue_redraw()
 			return
 		if body == null:
 			body = find.call()
@@ -154,6 +169,9 @@ class Shove:
 		queue_redraw()
 
 	func _draw() -> void:
+		if road:
+			_draw_road()
+			return
 		if _t < delay or not is_instance_valid(body):
 			return
 		var far: float = ctx.param("back_px")
@@ -164,6 +182,22 @@ class Shove:
 			for i in rows:
 				var wobble := 2.0 * float((i * 3 + victim + int(side)) % 3 - 1)
 				var at: Vector2 = ctx.snapped2(feet + Vector2(side * GROOVE + wobble, -i * GROOVE_STEP))
+				var w := GROOVE_W + 2.0 * float((i + victim) % 3)
+				draw_rect(Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
+				draw_rect(Rect2(at + Vector2(-w * 0.5 if i % 2 == 0 else w * 0.5, 2), Vector2(4, 2)), Pal.STEEL_DARK)
+
+	## Dwie bruzdy od miejsca, w którym stał, do tego, w które go cofnęło.
+	func _draw_road() -> void:
+		if _t < delay or from == Vector2.INF:
+			return
+		var way := feet - from
+		var fade := clampf((walk_s - _t) / 0.4, 0.0, 1.0)
+		var reach := 1.0 if ctx.still else clampf((_t - delay) / maxf(ctx.param("slide_s", 0.25), 0.01), 0.0, 1.0)
+		var n := int(way.length() * reach / GROOVE_STEP * (1.0 if fade > 0.5 else 0.5))
+		var across := way.normalized().orthogonal() * Vector2(GROOVE, GROOVE * 0.5)
+		for side: float in [-1.0, 1.0]:
+			for i in n:
+				var at: Vector2 = ctx.snapped2(from + way.normalized() * i * GROOVE_STEP + across * side)
 				var w := GROOVE_W + 2.0 * float((i + victim) % 3)
 				draw_rect(Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
 				draw_rect(Rect2(at + Vector2(-w * 0.5 if i % 2 == 0 else w * 0.5, 2), Vector2(4, 2)), Pal.STEEL_DARK)

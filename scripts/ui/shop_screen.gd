@@ -244,13 +244,20 @@ func _read() -> void:
 
 func _find(key: String) -> Dictionary:
 	if key == RESET_KEY and not _reset_act.is_empty():
-		return {"key": key, "name": tr(str(_reset_act.get("label_key", ""))), "desc": tr("UI_SHOP_RESET_DESC"),
+		return {"key": key, "name": tr(str(_reset_act.get("label_key", ""))), "desc": _reset_desc(),
 			"cost": _reset_act.get("cost", {}),
 			"why": "" if _reset_ok() else str(_reset_act.get("why_disabled", ""))}
 	for it in _items:
 		if str(it["key"]) == key:
 			return it
 	return {}
+
+
+## Opis resetu; pod nim szansa każdej brakującej części spustu na nowej półce (płatny los = liczba na wierzchu).
+func _reset_desc() -> String:
+	var odds: Array = Run.counter.part_chances().map(func(p: Dictionary) -> String:
+		return tr("UI_SHOP_PART_CHANCE_FMT").format({"part": tr(p["name_key"]), "p": roundi(p["chance"] * 100.0)}))
+	return tr("UI_SHOP_RESET_DESC") + ("" if odds.is_empty() else "\n" + " · ".join(odds))
 
 
 ## Zamknięte (przygaszone): zablokowane, jeszcze nie, wyprzedane, limit (brak środków to nie blokada – cena `alarm`).

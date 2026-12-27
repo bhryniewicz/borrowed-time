@@ -177,10 +177,7 @@ class Figure:
 			_damned().play_fall(_damned().position)  # od razu na miejscu, samo przysiadnięcie
 
 	func _damned() -> Damned:
-		for c in wall.get_children():
-			if c is Damned and (c as Damned).victim_id == victim and not c.is_queued_for_deletion():
-				return c
-		return null
+		return wall.figure(victim)
 
 
 ## Kratki sekund pod celą: pełne = tyle jeszcze siedzi (przy dwóch – ten, który wyjdzie pierwszy).
@@ -261,6 +258,8 @@ class Loss:
 		var v: Dictionary = ctx.victim_at(int(hit["victim"]))
 		if not v.is_empty():
 			_at = v["head"]
+		elif _at == Vector2.INF and hit.has("x"):
+			_at = Vector2(float(hit["x"]), float(hit["y"]) - NO_FIG)
 		elif _at == Vector2.INF:
 			_at = ctx.ring_feet(int(hit["ring"])) - Vector2(0, NO_FIG)
 		var top := maxf(float(hit["hp_max"]), 1.0)

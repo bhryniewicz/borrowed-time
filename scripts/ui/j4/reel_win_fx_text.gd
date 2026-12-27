@@ -1,7 +1,7 @@
-# ReelWinFxText – gładki napis „wygranych v2” (okrzyk, kwota, podpis): na ekranie przez shader reel_winfx_text
-# (rozżarzenie, połysk, poświata, rozcięcie po skosie, rozpad w popiół progiem szumu), filtr liniowy.
+# ReelWinFxText – gładki napis „wygranych v2” (kwota, podpis, nazwa umiejętności): na ekranie
+# przez shader reel_winfx_text (rozżarzenie, połysk, poświata, rozcięcie po skosie, rozpad w popiół
+# progiem szumu), filtr liniowy.
 # Źródła (kontrakt Animatora art/anim_v3/reels_bonus_src/wygrane_v2/README.md):
-# * `set_texture` – gotowe słowo `reel_winfx_shout_*` (+ maska lica `_face`) – barwy z tekstury;
 # * `set_row` – wiersz z części: glify z atlasu `reel_winfx_glyphs_s|l`, tekstury (`unit_*`, `icon_*`) i zapasowy
 #   krój BTSilkscreenPL – składany raz w SubViewport (ponownie przy zmianie, np. nabijanie kwoty);
 # * `set_font_lines` – zapas bez tekstur: krój BTSilkscreenPL (maska: lico kość, obrys void-deep → rampa tokenów).
@@ -78,20 +78,10 @@ func colors(top: Color, mid: Color, bot: Color, glow: Color, hot_rim: Color) -> 
 	_mat2 = ReelWinFxKit.material(SHADER, c)
 	_main.material = _mat
 	_half.material = _mat2
-	_key = null  # nowe materiały – następne set_texture / set_row / set_font_lines ustawia je od nowa
+	_key = null  # nowe materiały – następne set_row / set_font_lines ustawia je od nowa
 
 
 # --- źródła ---
-
-## Gotowa tekstura słowa (+ maska lica, może być null).
-func set_texture(tex: Texture2D, face: Texture2D) -> void:
-	if _key == tex:
-		return
-	_key = tex
-	_size = tex.get_size()
-	_letters = _size
-	_use(tex, 1.0, face)
-
 
 ## Zapas: linie krojem BTSilkscreenPL: [[tekst, rozmiar, przesunięcie x], ...].
 func set_font_lines(lines: Array) -> void:
@@ -223,10 +213,10 @@ func _render(keep: float) -> void:
 	_root.size = _size
 	_root.queue_redraw()
 	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-	_use(_vp.get_texture(), keep, null)
+	_use(_vp.get_texture(), keep)
 
 
-func _use(tex: Texture2D, keep: float, face: Texture2D) -> void:
+func _use(tex: Texture2D, keep: float) -> void:
 	_main.texture = tex
 	_half.texture = tex
 	var px := Vector2(1.0 / _size.x, 1.0 / _size.y)
@@ -235,8 +225,6 @@ func _use(tex: Texture2D, keep: float, face: Texture2D) -> void:
 		m.set_shader_parameter(&"px", px)
 		m.set_shader_parameter(&"box", Vector4(pad.x, pad.y, 1.0 - pad.x, 1.0 - pad.y))
 		m.set_shader_parameter(&"keep", keep)
-		m.set_shader_parameter(&"use_face", 1.0 if face != null else 0.0)
-		m.set_shader_parameter(&"face_tex", face)
 
 
 func _draw_pieces() -> void:

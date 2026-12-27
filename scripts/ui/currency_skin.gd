@@ -16,6 +16,12 @@ const ICONS := {
 	&"reel_sym_blood": &"reel_sym_coin",
 	&"reel_drum_big_blood": &"reel_drum_big_coin",
 }
+## ikona licznika → rysunek 12 px
+const TINY := {
+	&"side_cur_v6_coin": &"icon_coin_t",
+	&"side_cur_v6_soul": &"icon_soul_t",
+	&"icon_scrap": &"icon_scrap_t",
+}
 
 
 static func coins() -> bool:
@@ -27,9 +33,10 @@ static func icon(id: StringName) -> StringName:
 	return ICONS.get(id, id) if coins() else id
 
 
-## Ikona do liczby na kamiennej płytce (12 px): dwie monety z licznika zlewają się, więc mały rysunek 1:1.
+## Ikona do liczby na kamiennej płytce (12 px): osobny mały rysunek 1:1, bo ikona licznika by się zlała.
 static func tiny(id: StringName) -> StringName:
-	return &"icon_coin_s" if id == &"side_cur_v6_blood" and coins() else icon(id)
+	var i := icon(id)
+	return TINY.get(i, i)
 
 
 ## Barwa waluty: poświaty, smugi żetonów, pasy tabliczek, liczby na ciemnym tle.

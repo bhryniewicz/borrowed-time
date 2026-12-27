@@ -12,6 +12,7 @@ extends Node
 
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const Difficulty := preload("res://scripts/systems/difficulty_system.gd")
+const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 
 ## Z10: zrodlo piasku za Krew (sand_added.source).
 const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
@@ -145,6 +146,7 @@ func start(opts: Dictionary = {}) -> void:
 ## pierwsze pietro. M11: Maszyna startowa z postaci (CharacterDef.start_machine; brak – machines.start_machine).
 func start_floor() -> void:
 	scrap = int(effects.stat(&"scrap_start"))
+	blood = ReelSystem.ReelFuel.start_coins()
 	slots_total = int(effects.stat(&"slots_start"))
 	slots_used = 0
 	floor_sys.reset()
@@ -353,6 +355,7 @@ func snapshot() -> Dictionary:
 		"souls_total": souls_total_earned,
 		"screen": String(screen()),
 		"floor": floor_sys.to_json() if floor_sys != null else {},
+		"room": RoomLayout.to_json(phase.depth) if phase != null else {},
 		"machines": machines.to_json() if machines != null else [],
 		"zones": traps.field.zones_json() if traps != null else [],
 		"jailed": traps.field.jailed_json() if traps != null else [],

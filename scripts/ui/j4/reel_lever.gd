@@ -6,8 +6,9 @@
 # v3 (makieta automatu zatwierdzona 16.12.2026): czasy z ReelPlay – w dół LEVER_DOWN_S (ease in-out), na dole
 # LEVER_HOLD_S, powrót sprężysty LEVER_UP_S (gasnące drganie jak w makiecie, chwilowo ponad spoczynek). Klik od razu
 # gra `reel_spin` (od SND_PREROLL_S – zgrane: zapadka w czasie ruchu, „klang” w chwili decyzji, stopy kolumn).
-# Koszt pociągnięcia zawsze widoczny pod obudową wajchy (ikona klepsydry + m:ss z available_actions `cost.sand_s`);
-# akcja niedostępna (brak piasku) → gałka i koszt wygaszone, podpowiedź z powodem i kosztem.
+# Koszt pociągnięcia w dymku i pod obudową wajchy (układ C w SidePanelJ4 zostawia sam dymek; available_actions:
+# ikona monety + liczba dla `cost.blood`, klepsydra + m:ss dla `cost.sand_s`); brak monet albo czasu →
+# gałka i koszt wygaszone, podpowiedź z powodem i kosztem.
 #
 # Pociągnięcie „do widza” (poprawka Reżysera 16.12: panel stoi przy prawej krawędzi ekranu, obrót w płaszczyźnie
 # wyrzuciłby gałkę poza 1920 px): drążek skaluje się w osi własnej względem osi `lever_pivot` od 1 przez 0 do PULL_SY
@@ -60,6 +61,8 @@ var _deny_t := -1.0
 var _hover_t := -1.0
 var _cost: HBoxContainer
 var _cost_l: Label
+var _cost_icon: TextureRect
+var _cost_coins := false
 var _state_t := 0.0
 var _enabled := true
 
@@ -109,12 +112,13 @@ func _ready() -> void:
 	_refresh_state()
 
 
-## Koszt pod obudową: ikona klepsydry + m:ss (Silkscreen 24 bone, cień ink) – cena zawsze widoczna.
+## Koszt pod obudową: ikona paliwa + liczba (Silkscreen 24 bone, cień ink) – cena zawsze widoczna.
 func _make_cost() -> void:
 	_cost = UiBits.hbox(4)
 	_cost.name = "Cost"
 	_cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cost.add_child(UiBits.icon(COST_ICON, 2))
+	_cost_icon = UiBits.icon(COST_ICON, 2)
+	_cost.add_child(_cost_icon)
 	_cost_l = UiBits.label("", &"LabelTitle", Pal.BONE_SHADE)
 	_cost_l.add_theme_color_override(&"font_shadow_color", Pal.INK)
 	_cost_l.add_theme_constant_override(&"shadow_offset_x", 2)
@@ -123,11 +127,29 @@ func _make_cost() -> void:
 	add_child(_cost)
 
 
+## Ikona kosztu: moneta albo klepsydra (podmiana tylko przy zmianie paliwa).
+func _show_fuel(coins: bool) -> void:
+	if coins == _cost_coins:
+		return
+	_cost_coins = coins
+	var now := UiBits.currency_icon("blood", false, 1) if coins else UiBits.icon(COST_ICON, 2)
+	now.visible = _cost_icon.visible  # układ C chowa koszt pod wajchą (zostaje w dymku)
+	_cost.add_child(now)
+	_cost.move_child(now, 0)
+	_cost.remove_child(_cost_icon)
+	_cost_icon.queue_free()
+	_cost_icon = now
+
+
 ## Stan akcji: koszt, dostępność (wygaszenie), podpowiedź z powodem.
 func _refresh_state() -> void:
 	var a := _action()
-	var cost := float((a.get("cost", {}) as Dictionary).get("sand_s", 0.0))
-	_cost_l.text = Hourglass.format_seconds(ceili(cost))
+	var price: Dictionary = a.get("cost", {})
+	var coins := int(price.get("blood", 0))
+	var cost := float(coins) if coins > 0 else float(price.get("sand_s", 0.0))
+	if cost > 0.0:
+		_show_fuel(coins > 0)
+	_cost_l.text = str(coins) if coins > 0 else Hourglass.format_seconds(ceili(cost))
 	_cost.visible = cost > 0.0 and not hide_cost
 	_cost.reset_size()
 	_cost.position = Vector2(roundf((size.x - _cost.size.x) * 0.5), size.y + COST_GAP)
@@ -135,7 +157,10 @@ func _refresh_state() -> void:
 	var mod := Color.WHITE if _enabled or busy else Color.WHITE.darkened(OFF_DIM)
 	_cost.modulate = mod
 	_knob.self_modulate = mod
-	var tip := tr("HUD_LEVER_COST_FMT").format({"t": _cost_l.text}) if cost > 0.0 else tr("HUD_LEVER_TIP")
+	var tip := tr("HUD_LEVER_TIP")
+	if cost > 0.0:
+		tip = tr("HUD_LEVER_COST_COINS_FMT" if coins > 0 else "HUD_LEVER_COST_FMT").format(
+			{"n": coins, "t": _cost_l.text})
 	if not a.is_empty() and not bool(a.get("enabled", false)) and not busy:
 		tip += "\n" + tr("WHY_%s" % str(a.get("why_disabled", "")).to_upper())
 	tooltip_text = tip
