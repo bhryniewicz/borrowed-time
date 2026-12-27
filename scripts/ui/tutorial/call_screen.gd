@@ -1,14 +1,13 @@
-# Rozmównica na cały ekran (samouczek, 26.12.2026): rozmyte biuro (shaders/tutorial_blur.gdshader), a na nim druk
-# pytania (ASK), karta połączenia przychodzącego z dzwonkiem (RING) albo duże okno rozmowy z dymkiem (CALL).
-# Nic nie decyduje – sygnały do _hub.gd. Wyjście `leave`: okno zjeżdża do rogu, biuro gaśnie.
-# „Ogranicz ruch”: bez wjazdu karty, drgania dzwonka i zmniejszania – sama podmiana.
+# Komunikator firmowy na cały ekran (samouczek, 27.12.2026): druk pytania na rozmytym biurze (ASK), rozmyte okno
+# programu z kaflem dzwoniącej, falami dzwonka i samą zieloną słuchawką (RING) albo okno rozmowy na cały ekran
+# z obrazem prowadzącej i drukiem pierwszej kwestii (CALL). Nic nie decyduje – sygnały do _hub.gd.
+# Wyjście `leave`: okno zjeżdża do małego kafla w rogu, spod niego wychodzi gra.
+# „Ogranicz ruch”: bez wjazdu kafla, fal i zmniejszania – sama podmiana.
 extends Control
 
 signal answered(yes: bool)
 signal taken
-signal declined
 signal next_pressed
-signal skip_pressed
 
 enum View { NONE, ASK, RING, CALL }
 
@@ -18,19 +17,25 @@ const PORTRAIT := preload("res://scripts/ui/tutorial/tut_portrait.gd")
 const NOTE := preload("res://scripts/ui/tutorial/tut_note.gd")
 const ASK := preload("res://scenes/ui/tutorial/ask_form.tscn")
 const BLUR := preload("res://shaders/tutorial_blur.gdshader")
+const WAVES := preload("res://scripts/ui/tutorial/call_waves.gd")
+const VOICE := preload("res://scripts/ui/tutorial/call_voice.gd")
 const BG := &"tut_bg_office"
+const APP := &"tut_app_bg"
 const WIN := &"tut_call_window"
-const CARD := &"tut_call_incoming"
-const BELL := &"tut_call_ring"
+const CARD := &"tut_call_tile"
+const AVATAR := &"tut_call_avatar"
+const AVATAR_MASK := &"tut_call_avatar_mask"
+const VIDEO := &"tut_hr_call"
 const DESIGN := Vector2(1920, 1080)
-const CARD_AT := Vector2(640, 398)
-const WIN_AT := Vector2(250, 240)
-const BUBBLE_AT := Vector2(1006, 330)
-const BUBBLE_W := 660.0
+const CARD_AT := Vector2(600, 70)
+const CARD_TEXT: Array[Array] = [["title", "UI_TUT_CALL_INCOMING", 24], ["role", "UI_TUT_CALLER_ROLE", 25],
+	["desc", "UI_TUT_CALL_DESC", 20]]
+const VOICE_AT := Vector2(26, -74)  # od lewego dolnego rogu obrazu
 const QUIET_S := 0.9  # cisza, zanim zadzwoni
 const CARD_IN_S := 0.35
 const CARD_DROP := 60.0
 const RING_ON_S := 1.0  # dzwoni / milczy
+const BLINK_S := 0.25  # słuchawka miga, gdy dzwoni
 const RING_OFF_S := 1.1
 const RING_SFX := "trans_lift_bell"
 const LEAVE_S := 0.45
@@ -44,11 +49,15 @@ var buttons: Array[Control] = []
 var _bg: TextureRect
 var _stage: Control
 var _body: Control
-var _bell: TextureRect
+var _waves: Control
+var _voice: Control
+var _timer: Label
+var _office: Texture2D
 var _t := 0.0
 var _rung := -1
 var _pick := -1
 var _leaving := false
+var _tw: Tween  # zjazd do rogu
 
 
 func _init() -> void:
@@ -61,7 +70,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_bg = TextureRect.new()
 	_bg.name = "Office"
-	_bg.texture = _blurred()
+	_office = _blurred()
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -104,16 +113,22 @@ func open(to: View) -> void:
 		return
 	view = to
 	_leaving = false
+	if _tw != null:
+		_tw.kill()
 	_t = 0.0
 	_rung = -1
 	_pick = -1
 	bubble = null
 	portrait = null
 	ask = null
-	_bell = null
+	_waves = null
+	_voice = null
+	_timer = null
 	buttons.clear()
 	UiBits.clear(_stage)
 	visible = to != View.NONE
+	_bg.texture = _office if to == View.ASK else UiAssets.texture(APP, Vector2i(DESIGN))
+	_bg.modulate.a = 1.0
 	modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_body = Control.new()
@@ -140,58 +155,51 @@ func _build_ask() -> void:
 
 func _build_ring() -> void:
 	_body.position = CARD_AT
-	var face := PORTRAIT.new(ART.field(CARD, "thumb"), true)
-	_body.add_child(face)
 	_body.add_child(ART.pic(CARD, Vector2.ZERO))
-	_bell = TextureRect.new()
-	_bell.name = "Bell"
-	_bell.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_bell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bell.texture = ART.cell(BELL, 0)
-	_bell.position = ART.field(CARD, "ring").position
-	_body.add_child(_bell)
-	var r := ART.field(CARD, "text").grow_individual(-14, -8, -10, -8)
-	var y := r.position.y
-	for it: Array in [["UI_TUT_CALL_INCOMING", 16, Pal.FLESH, 24.0], ["UI_TUT_CALLER_NAME", 36, Pal.BONE, 54.0],
-			["UI_TUT_CALLER_ROLE", 18, Pal.BONE_SHADE, 34.0], ["UI_TUT_CALL_DESC", 17, Pal.FLESH, 60.0]]:
-		var box := Rect2(r.position.x, y, r.size.x, it[3])
-		var s := tr(it[0])
-		if it[0] == "UI_TUT_CALLER_NAME":
-			_body.add_child(ART.title(s, ART.fit(ScreenBanner.title_font(), s, it[1], box.size.x), box))
-		elif it[0] == "UI_TUT_CALL_DESC":
-			_body.add_child(ART.typed(s, it[1], it[2], box, false, true))
-		else:
-			_body.add_child(ART.typed(s, ART.fit(DocFont.REGULAR, s, it[1], box.size.x), it[2], box))
-		y += float(it[3])
+	var at := ART.field(CARD, "avatar")
+	_waves = WAVES.new(at.get_center(), at.size.x * 0.5)
+	_body.add_child(_waves)
+	_body.add_child(PORTRAIT.new(at, true, AVATAR_MASK))
+	_body.add_child(ART.pic(AVATAR, at.position))
+	for it in CARD_TEXT:
+		var box := ART.field(CARD, it[0])
+		var s := tr(it[1])
+		var l := ART.typed(s, ART.fit(DocFont.REGULAR, s, it[2], box.size.x), Pal.BONE if it[0] != "desc" else Pal.FLESH, box)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if it[0] != "title":
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_body.add_child(l)
+	var who := ART.field(CARD, "name")
+	var n := tr("UI_TUT_CALLER_NAME")
+	var big := ART.title(n, ART.fit(ScreenBanner.title_font(), n, 48, who.size.x), who)
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_body.add_child(big)
 	var yes := BUTTON.strip(&"tut_btn_answer", ART.field(CARD, "answer").position, tr("UI_TUT_ANSWER"))
 	yes.name = "Answer"
 	yes.pressed.connect(func() -> void: taken.emit())
-	var no := BUTTON.strip(&"tut_btn_decline", ART.field(CARD, "decline").position, tr("UI_TUT_DECLINE"))
-	no.name = "Decline"
-	no.sound = "ui_back"
-	no.pressed.connect(func() -> void: declined.emit())
-	buttons = [yes, no] as Array[Control]
-	for b in buttons:
-		_body.add_child(b)
+	buttons = [yes] as Array[Control]
+	_body.add_child(yes)
 
 
 func _build_call() -> void:
-	_body.position = WIN_AT
-	portrait = PORTRAIT.new(ART.field(WIN, "portrait"))
+	var video := ART.field(WIN, "portrait")
+	portrait = PORTRAIT.new(video)
+	portrait.tape = VIDEO
 	_body.add_child(portrait)
 	_body.add_child(ART.pic(WIN, Vector2.ZERO))
 	var head := "%s · %s" % [ScreenBanner.title_case(tr("UI_TUT_APP_TITLE")), tr("UI_TUT_CALLER_NAME")]
-	_body.add_child(ART.title(head, 26, ART.field(WIN, "title").grow_individual(-12, 0, 0, 0)))
-	var x := BUTTON.strip(&"tut_btn_close", ART.field(WIN, "close").position)
-	x.name = "Close"
-	x.sound = "ui_back"
-	x.tooltip_text = tr("UI_TUT_CLOSE_TIP")
-	x.pressed.connect(func() -> void: skip_pressed.emit())
-	_body.add_child(x)
-	bubble = NOTE.new(BUBBLE_W, 30)
-	bubble.position = BUBBLE_AT
+	_body.add_child(ART.title(head, 32, ART.field(WIN, "title")))
+	_timer = ART.typed("0:00", 24, Pal.BONE, ART.field(WIN, "timer"))
+	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_timer.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_body.add_child(_timer)
+	_voice = VOICE.new(tr("UI_TUT_CALLER_NAME"))
+	_voice.position = Vector2(video.position.x, video.end.y) + VOICE_AT
+	_body.add_child(_voice)
+	var text := ART.field(WIN, "text")
+	bubble = NOTE.new(text.size.x, 28)
+	bubble.position = text.position
 	bubble.next_pressed.connect(func() -> void: next_pressed.emit())
-	bubble.skip_pressed.connect(func() -> void: skip_pressed.emit())
 	_stage.add_child(bubble)
 
 
@@ -232,16 +240,19 @@ func leave(to: Rect2) -> void:
 	if Settings.reduce_motion:
 		_gone()
 		return
-	var tw := create_tween().set_parallel()
-	tw.tween_property(self, "modulate:a", 0.0, FADE_S).set_delay(LEAVE_S - FADE_S if shrink else 0.0)
-	if shrink:
-		var w := UiAssets.texture(WIN).get_width()
-		tw.tween_property(_body, "position", to.position - _stage.position, LEAVE_S) \
+	_tw = create_tween().set_parallel()
+	_tw.tween_property(self, "modulate:a", 0.0, FADE_S if not shrink else FADE_S * 0.5) \
+		.set_delay(LEAVE_S - FADE_S * 0.5 if shrink else 0.0)
+	if shrink:  # obraz rozmówczyni trafia środkiem w mały kafel, gra widać od razu
+		var video := ART.field(WIN, "portrait")
+		var k := to.size.y / video.size.y
+		_tw.tween_property(_bg, "modulate:a", 0.0, FADE_S)
+		_tw.tween_property(_body, "position", to.get_center() - _stage.position - video.get_center() * k, LEAVE_S) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-		tw.tween_property(_body, "scale", Vector2.ONE * (to.size.x / w), LEAVE_S) \
+		_tw.tween_property(_body, "scale", Vector2.ONE * k, LEAVE_S) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-		tw.tween_property(bubble, "modulate:a", 0.0, FADE_S * 0.5)
-	tw.chain().tween_callback(_gone)
+		_tw.tween_property(bubble, "modulate:a", 0.0, FADE_S * 0.5)
+	_tw.chain().tween_callback(_gone)
 
 
 func leaving() -> bool:
@@ -267,10 +278,12 @@ func _process(delta: float) -> void:
 	_t += delta
 	if portrait != null:
 		portrait.talking = bubble.typing()
+		_voice.talking = bubble.typing()
+		_timer.text = "%d:%02d" % [int(_t) / 60, int(_t) % 60]
 	_pose()
 
 
-## Karta wjeżdża po chwili ciszy, dzwonek dzwoni seriami.
+## Kafel wjeżdża po chwili ciszy, dzwonek dzwoni seriami: fale od portretu, słuchawka miga.
 func _pose() -> void:
 	if view != View.RING:
 		return
@@ -287,5 +300,5 @@ func _pose() -> void:
 		_rung = n
 		AudioHub.play(RING_SFX)
 	var ph := fmod(t, RING_ON_S + RING_OFF_S)
-	var f := int(ph * float(UiAssets.entry(BELL).get("fps", 16))) % int(UiAssets.entry(BELL)["frames"])
-	_bell.texture = ART.cell(BELL, f if ph < RING_ON_S and not still else 0)
+	_waves.pose(-1.0 if still else ph / (RING_ON_S + RING_OFF_S))
+	buttons[0].picked = _pick == 0 or not still and ph < RING_ON_S and int(ph / BLINK_S) % 2 == 0

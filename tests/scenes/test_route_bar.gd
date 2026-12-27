@@ -59,7 +59,6 @@ func test_bar_replaces_the_sign_and_reads_the_route() -> void:
 	assert_true(_hud.route.visible)
 	assert_eq(_hud.route.states().size(), Run.phase.route_nodes().size())
 	assert_eq(_hud.route.states()[0], "battle:current")
-	assert_string_contains(_hud.route.floor_text(), "001")
 	assert_false(_hud.plaque._axis.visible, "dawny pasek fal nie rysuje znaczników")
 
 
@@ -89,7 +88,16 @@ func test_tooltip_names_the_node() -> void:
 	await _start()
 	var bar := _hud.route
 	assert_eq(bar._get_tooltip(bar.node_rect(0).get_center()), "Walka\nJesteś tutaj")
-	assert_string_contains(bar._get_tooltip(Vector2(ROUTE.GLASS.get_center())), "Piętro 1")
+	assert_eq(bar._get_tooltip(Vector2.ZERO), "", "rama bez dymka")
+
+
+func test_bar_has_no_floor_name() -> void:
+	await _start()
+	var bar := _hud.route
+	var link := UiAssets.texture(&"route_link").get_width() * ROUTE.SC
+	var cap := UiAssets.texture(&"route_cap_l").get_width() * ROUTE.SC
+	assert_almost_eq(bar.node_rect(0).position.x, cap + link, 0.01, "pierwszy węzeł zaraz za końcem ramy")
+	assert_almost_eq(bar.position.x + bar.size.x * bar.scale.x * 0.5, _hud.size.x * 0.5, 1.0, "pasek na środku pola")
 
 
 func test_tooltip_hangs_below_the_bar() -> void:
@@ -156,14 +164,10 @@ func test_long_route_fits_its_place() -> void:
 	for i in 13:
 		long.append({"index": i, "kind": "battle", "state": "current" if i == 0 else "locked"})
 	var bar := _hud.route
-	bar.max_w = 1100.0
+	bar.max_w = 900.0
 	bar.sync({"depth": 1, "route": long}, 0.0, 0.0)
 	assert_lt(bar.scale.x, 1.0)
 	assert_almost_eq(bar.size.x * bar.scale.x, bar.max_w, 0.1)
-	var small := bar.scale.x
-	bar.may_fold = true
-	bar.sync({"depth": 1, "route": long}, 0.0, 0.0)
-	assert_gt(bar.scale.x, small, "bez tabliczki piętra węzły są większe")
 
 
 func test_switch_brings_the_old_sign_back() -> void:

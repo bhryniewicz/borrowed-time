@@ -2,7 +2,7 @@
 # prawdziwych węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
 extends RefCounted
 
-## Ekrany wyboru i raport: bez przygaszenia i ręki, okno rozmowy tylko je omija.
+## Ekrany wyboru i raport: bez przygaszenia i flamastra, okno rozmowy tylko je omija.
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
 const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
@@ -72,7 +72,7 @@ func form_open() -> bool:
 
 
 ## Cele do pokazania: [{name, rect}] w kolejności z danych. Otwarte druki pozwoleń zastępują zakładkę; gdy zakładka
-## zasłania pole, zamiast trasy ręka pokazuje jej przycisk (klik zamyka).
+## zasłania pole, zamiast trasy flamaster pokazuje jej przycisk (klik zamyka).
 func spots(names: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var view := panel.get_viewport_rect()

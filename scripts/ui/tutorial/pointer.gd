@@ -1,54 +1,54 @@
-# Wskazanie elementu gry (26.12.2026): dłoń pani z Kadr obrysowuje go tuszem i stuka palcem, a reszta ekranu miękko
-# gaśnie. Zamiast ramek: pętla pędzla (`tut_point_a_ring*`) dobrana do proporcji celu.
-# Nie łapie myszy – klik trafia w prawdziwy przycisk. „Ogranicz ruch”: obrys gotowy, ręka stoi.
+# Wskazanie elementu gry (27.12.2026): flamaster (tut_marker.gd) wylatuje z rynienki pod drukiem i obrysowuje element
+# czerwoną pętlą (`tut_point_a_ring*`, dobraną do proporcji celu), a reszta ekranu miękko gaśnie.
+# Gdy gracz ma w cel kliknąć, flamaster zostaje przy pętli i stuka; po samym pokazaniu wraca do rynienki.
+# Pierwszy raz przez chwilę leży, żeby było widać, czym prowadząca rysuje.
+# Nie łapie myszy – klik trafia w prawdziwy przycisk. „Ogranicz ruch”: pętla gotowa, flamaster stoi przy niej.
 extends Control
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
-const HAND := preload("res://scripts/ui/tutorial/hr_hand.gd")
+const PEN := preload("res://scripts/ui/tutorial/tut_marker.gd")
 const SHADER := preload("res://shaders/tutorial_vignette.gdshader")
+const RING := preload("res://shaders/tutorial_ring.gdshader")
 const RINGS: Array[StringName] = [&"tut_point_a_ring_s", &"tut_point_a_ring", &"tut_point_a_ring_t",
 	&"tut_point_a_ring_w"]
 const MAX := 4  # MAX_SPOTS shadera
 const DIM_STOP := 0.5  # zegar stoi
 const DIM_RUN := 0.14  # gra idzie dalej – ma być widoczna
 const FADE_S := 0.25
-const IN_S := 0.35
-const DRAW_S := 0.5
+const LIE_S := 1.2  # pierwsze zaznaczenie: flamaster najpierw leży
+const FLY_S := 0.4
+const DRAW_S := 0.85  # jedna pętla
+const HOP_S := 0.22  # do następnej pętli
 const SETTLE_S := 0.15
-const REST_S := 1.1  # potem ręka się chowa, jeśli zasłania
-const OUT_S := 0.25
+const REST_S := 0.6  # potem wraca do rynienki, jeśli nie ma w co klikać
+const BACK_S := 0.4
 const INK_OUT_S := 0.2
 const FOLLOW := 14.0  # jak szybko pętla dogania ruchomy cel
 const JUMP := 200.0  # dalej to już inny cel – obrys od nowa
-const TOUCH := 3.0  # od obrysu do palca
+const TOUCH := 6.0  # od obrysu do filcu
 const LIGHT := 1.35  # plama światła względem obrysu
-## Kąt ręki (stopnie, 0 = łokieć w prawo, 90 = w dół) dla celów z panelu; w polu gry liczy go _aim.
-const ANGLES := {"lever": 92.0, "reels": 32.0, "clock": 38.0, "currencies": 40.0, "tab_machines": 24.0,
-	"tab_alembic": 28.0, "shop_exit": 24.0, "stakes": 40.0, "chambers": 24.0}
-const FIELD_ANGLE := -14.0  # ręka z góry: na dole pola leży notatka
-const TIGHT_ANGLE := 62.0  # przy samej krawędzi pola ręka idzie z dołu
-const TIGHT := 260.0
-const TOP_ANGLE := 34.0  # cel przy górnej krawędzi: ręka idzie z dołu
-const TOP_Y := 140.0
-## Te cele ręka zasłania, więc po obrysowaniu znika.
-const LOOK: Array[String] = ["reels", "chambers", "stakes", "floor", "wall", "route"]
+const SWAY := 0.13  # kołysanie przy rysowaniu (rad)
 const SOUND := "papyrus_line"
 
 var rects: Array[Rect2] = []  # wskazane teraz
-var hand: Control
+var pen: Control
+var home := []  # [koniec filcu, kąt] w rynience; pusta = rynienki nie widać
+var avoid: Array[Rect2] = []  # druk i okienko – flamaster kładzie się obok
+var first := true  # jeszcze nic nie zaznaczono
 var _names: Array[String] = []
 var _dim: ColorRect
 var _mat := ShaderMaterial.new()
-var _marks: Control
-var _clip: Control
+var _rings: Array[TextureRect] = []
 var _a := 0.0
 var _goal := 0.0
 var _t := 0.0
+var _lie := 0.0
 var _tap := false
-var _paper := false
 var _ink := 0.0  # krycie obrysu
 var _closing := false
-var _away := 0.0
+var _angle := 0.0
+var _from := []  # skąd leci flamaster
+var _back := -1.0  # czas powrotu, −1 = nie wraca
 
 
 func _init() -> void:
@@ -64,21 +64,21 @@ func _ready() -> void:
 	_dim.name = "Dim"
 	_dim.color = Color(Pal.VOID_DEEP, 0.0)
 	_dim.material = _mat
+	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dim)
-	_marks = Control.new()
-	_marks.name = "Ink"
-	_marks.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_marks.draw.connect(_draw_ink)
-	add_child(_marks)
-	_clip = Control.new()
-	_clip.name = "Field"
-	_clip.clip_contents = true
-	add_child(_clip)
-	for c: Control in [_dim, _marks, _clip]:
-		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hand = HAND.new()
-	_clip.add_child(hand)
+	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for i in MAX:
+		var r := LevelPaper.art(null, Rect2())
+		r.name = "Ring%d" % i
+		var m := ShaderMaterial.new()
+		m.shader = RING
+		r.material = m
+		r.visible = false
+		add_child(r)
+		_rings.append(r)
+	pen = PEN.new()
+	pen.z_index = 1  # nad drukiem i rynienką
+	add_child(pen)
 
 
 ## `spots` – [{name, rect}] z targets.gd, `tap` – gracz ma w to kliknąć, `field` – pole gry bez panelu.
@@ -91,44 +91,57 @@ func show_on(spots: Array, stops: bool, tap: bool, field: Rect2) -> void:
 	for s: Dictionary in spots.slice(0, MAX):
 		names.append(str(s["name"]))
 		list.append(s["rect"])
+	if tap:  # to, w co gracz ma kliknąć, jest pierwsze w danych – flamaster kończy i zostaje przy nim
+		names.reverse()
+		list.reverse()
 	var jump := not list[0].grow(JUMP).intersects(rects[0]) if not rects.is_empty() else true
 	if names != _names or jump or not visible or _closing or tap != _tap:
 		_t = 0.0
-		_away = 0.0
+		_lie = LIE_S if first and not home.is_empty() else 0.0
+		first = false
 		_ink = 1.0
 		_closing = false
+		_back = -1.0
 		rects = list
-		hand.tapping = false
+		pen.tapping = false
+		_from = [pen.tip, pen.angle] if pen.out > 0.0 else home
+		_angle = _pick_angle(field)
 	_names = names
 	_tap = tap
-	_paper = names[0] == "permits"
 	visible = true
 	_goal = DIM_STOP if stops else DIM_RUN
 	_track(list)
-	_aim(field)
 
 
-## Czynność zrobiona albo DALEJ: obrys wsiąka, ręka się chowa.
+## Czynność zrobiona albo DALEJ: obrys wsiąka, flamaster wraca.
 func finish() -> void:
+	if not _closing and pen.out > 0.0 and _back < 0.0:
+		_go_back()
 	_closing = true
 	_goal = 0.0
 
 
-func clear() -> void:
+## `now` – ekran się zmienił, bez powrotu.
+func clear(now := false) -> void:
 	if not visible:
 		return
 	finish()
-	if Settings.reduce_motion:
+	if now or Settings.reduce_motion:
 		_gone()
 
 
 func nudge() -> void:
-	hand.nudge()
+	pen.nudge()
 
 
-## Obrys gotowy i ręka stoi przy celu (testy, sonda).
+## Obrys gotowy i flamaster stoi przy celu (testy, sonda).
 func settled() -> bool:
-	return visible and not _closing and _t >= IN_S + DRAW_S + SETTLE_S
+	return visible and not _closing and _t >= FLY_S + _draw_len() + SETTLE_S
+
+
+## Flamastra nie ma w rynience.
+func pen_away() -> bool:
+	return visible and pen.out > 0.0
 
 
 func _gone() -> void:
@@ -137,7 +150,8 @@ func _gone() -> void:
 	_names = []
 	_a = 0.0
 	_ink = 0.0
-	hand.out = 0.0
+	_back = -1.0
+	pen.out = 0.0
 
 
 func _track(list: Array[Rect2]) -> void:
@@ -151,61 +165,122 @@ func _track(list: Array[Rect2]) -> void:
 			if far else list[i]
 
 
-func _aim(field: Rect2) -> void:
-	var c := rects[0].get_center()
-	var inside := c.x < field.end.x
-	var key := "tab_machines" if not inside and _names[0] == "plaque" else _names[0]
-	_clip.set_deferred(&"size", Vector2(field.end.x if inside else size.x, size.y))
-	if not inside:
-		hand.angle = deg_to_rad(float(ANGLES.get(key, 30.0)))
-		return
-	var slope := deg_to_rad(TOP_ANGLE if c.y < TOP_Y else FIELD_ANGLE)
-	var from_left := c.x - field.position.x < field.end.x - c.x
-	hand.angle = PI - slope if from_left else slope
-	if minf(rects[0].position.x - field.position.x, field.end.x - rects[0].end.x) < TIGHT and c.y > TOP_Y:
-		hand.angle = deg_to_rad(TIGHT_ANGLE if from_left else 180.0 - TIGHT_ANGLE)
+## Kąt, przy którym flamaster najmniej zasłania: druk, inne cele, panel; najchętniej w prawo i w dół jak w dłoni.
+func _pick_angle(field: Rect2) -> float:
+	var best := INF
+	var out := 0.0
+	var fit := _fit(rects[-1])
+	for deg in range(-60, 241, 15):
+		var a := deg_to_rad(deg)
+		var at := _touch(fit, a)
+		var cost := absf(deg - 50.0) * 0.012 + (1.0 if deg < 0 or deg > 180 else 0.0)
+		cost += 0.8 if absf(sin(a)) < 0.2 else 0.0  # w dłoni trzyma się go skosem
+		for k in range(1, 7):
+			var p := at + Vector2.from_angle(a) * PEN.LENGTH * k / 6.0
+			if not get_viewport_rect().has_point(p):
+				cost += 1.5
+			if not field.has_point(p):
+				cost += 0.7
+			for r in avoid + rects:
+				if r.grow(24.0).has_point(p):
+					cost += 2.0
+		if cost < best:
+			best = cost
+			out = a
+	return out
 
 
 func _process(delta: float) -> void:
 	if not visible:
 		return
 	var still := Settings.reduce_motion
-	_t = 99.0 if still else _t + delta
+	if _lie > 0.0 and not still:
+		_lie -= delta
+	else:
+		_t = 99.0 if still else _t + delta
 	_a = _goal if still else move_toward(_a, _goal, delta / FADE_S * DIM_STOP)
 	_dim.color.a = _a
 	if _closing:
 		_ink = maxf(0.0, _ink - delta / INK_OUT_S)
-		hand.out = maxf(0.0, hand.out - delta / OUT_S)
-		if _ink <= 0.0 and hand.out <= 0.0 and _a <= 0.0:
-			_gone()
-	else:
-		_move_hand(delta)
-	hand.advance(delta)
+	if _back >= 0.0:
+		_fly_back(delta)
+	elif not _closing:
+		_move_pen(delta)
+	if _closing and _ink <= 0.0 and pen.out <= 0.0 and _a <= 0.0:
+		_gone()
+	pen.advance(delta)
 	_light()
-	_marks.queue_redraw()
+	_draw_rings()
 
 
-## Wjazd → palec za kreską → przy celu; przy celach do oglądania ręka po chwili wraca za krawędź.
-func _move_hand(delta: float) -> void:
-	var fit := _fit(rects[0])
-	var rest := _touch(fit)
-	if _t < IN_S:
-		var k := _t / IN_S
-		hand.out = 1.0 - pow(1.0 - k, 3.0)
-		hand.tip = _nib(fit, 0.0)
+func _draw_len() -> float:
+	return DRAW_S * rects.size() + HOP_S * (rects.size() - 1)
+
+
+## Ile z pętli `i` już narysowane (0…1); miękki start i koniec.
+func _done(i: int) -> float:
+	return smoothstep(0.0, 1.0, clampf((_t - FLY_S - i * (DRAW_S + HOP_S)) / DRAW_S, 0.0, 1.0)) * 0.6 \
+		+ clampf((_t - FLY_S - i * (DRAW_S + HOP_S)) / DRAW_S, 0.0, 1.0) * 0.4
+
+
+## Dolot → filc po kresce (kolejne pętle) → przy ostatnim celu; bez czynności po chwili z powrotem.
+func _move_pen(delta: float) -> void:
+	if _lie > 0.0 and not Settings.reduce_motion:
 		return
-	if _t - delta < IN_S and not Settings.reduce_motion:
-		AudioHub.play(SOUND)
-	hand.out = 1.0
-	var d := _t - IN_S
-	if d < DRAW_S:
-		hand.tip = _nib(fit, d / DRAW_S)
+	pen.out = 1.0
+	var d := _t - FLY_S
+	if d < 0.0:
+		var goal := _nib(_fit(rects[0]), 0.0)
+		var from: Array = _from if not _from.is_empty() else [goal + Vector2.from_angle(_angle) * 500.0, _angle]
+		_fly(from, [goal, _angle], _t / FLY_S)
 		return
-	hand.tip = _nib(fit, 1.0).lerp(rest, minf(1.0, (d - DRAW_S) / SETTLE_S))
-	hand.tapping = _tap and d >= DRAW_S + SETTLE_S
-	if not _tap and _names[0] in LOOK:
-		_away = 1.0 if Settings.reduce_motion else clampf((d - DRAW_S - REST_S) / OUT_S, 0.0, 1.0)
-		hand.out = 1.0 - _away
+	pen.lift = 0.0
+	pen.angle = _angle
+	var i := mini(int(d / (DRAW_S + HOP_S)), rects.size() - 1)
+	if d < _draw_len():
+		var u := d - i * (DRAW_S + HOP_S)
+		if u < DRAW_S:
+			if u - delta < 0.0:
+				AudioHub.play(SOUND)
+			var part := _done(i)
+			pen.tip = _nib(_fit(rects[i]), part)
+			pen.angle = _angle + SWAY * sin(part * TAU) * minf(1.0, u / 0.1)
+		else:
+			var k := (u - DRAW_S) / HOP_S
+			pen.lift = sin(k * PI)
+			pen.tip = _nib(_fit(rects[i]), 1.0).lerp(_nib(_fit(rects[i + 1]), 0.0), smoothstep(0.0, 1.0, k))
+		return
+	d -= _draw_len()
+	var fit := _fit(rects[-1])
+	pen.tip = _nib(fit, 1.0).lerp(_touch(fit, _angle), smoothstep(0.0, 1.0, minf(1.0, d / SETTLE_S)))
+	pen.tapping = _tap and d >= SETTLE_S
+	if not _tap and d >= SETTLE_S + REST_S and not Settings.reduce_motion:
+		_go_back()
+
+
+func _fly(from: Array, to: Array, k: float) -> void:
+	var e := smoothstep(0.0, 1.0, clampf(k, 0.0, 1.0))
+	pen.lift = sin(e * PI)
+	pen.tip = (from[0] as Vector2).lerp(to[0], e) - Vector2(0, 40.0 * pen.lift)
+	pen.angle = lerpf(float(from[1]), float(to[1]), e)
+
+
+func _go_back() -> void:
+	_back = BACK_S if Settings.reduce_motion else 0.0
+	_from = [pen.tip, pen.angle]
+	pen.tapping = false
+
+
+## Do rynienki, a gdy jej nie widać – za kraniec, gasnąc.
+func _fly_back(delta: float) -> void:
+	_back += delta
+	var k := _back / BACK_S
+	if home.is_empty():
+		_fly(_from, [_from[0] + Vector2.from_angle(_from[1]) * 260.0, _from[1]], k)
+		pen.out = 1.0 - clampf(k, 0.0, 1.0)
+	else:
+		_fly(_from, home, k)
+		pen.out = 1.0 if k < 1.0 else 0.0
 
 
 ## Pętla dobrana do celu: [grafika, prostokąt całej klatki na ekranie, skala].
@@ -224,20 +299,20 @@ static func _fit(r: Rect2) -> Array:
 
 
 static func _nib(fit: Array, u: float) -> Vector2:
-	var pts: Array = UiAssets.entry(fit[0])["nib"]
+	var pts: Array = UiAssets.entry(fit[0])["path"]
 	var f := clampf(u, 0.0, 1.0) * (pts.size() - 1)
 	var a := ART.vec(pts[int(f)])
 	var b := ART.vec(pts[mini(int(f) + 1, pts.size() - 1)])
 	return (fit[1] as Rect2).position + a.lerp(b, f - floorf(f)) * (fit[2] as Vector2)
 
 
-## Miejsce palca: na obrysie od strony ręki, tuż za kreską.
-func _touch(fit: Array) -> Vector2:
-	var dir := Vector2.from_angle(hand.angle)
+## Miejsce filcu po obrysowaniu: tuż za kreską, od strony skuwki.
+func _touch(fit: Array, a: float) -> Vector2:
+	var dir := Vector2.from_angle(a)
 	var c := ART.rect(UiAssets.entry(fit[0])["clear_rect"])
 	var half := c.size * (fit[2] as Vector2) * 0.5 + Vector2.ONE * 16.0
 	var reach := 1.0 / sqrt(pow(dir.x / half.x, 2.0) + pow(dir.y / half.y, 2.0))
-	return rects[0].get_center() + dir * (reach + TOUCH)
+	return rects[-1].get_center() + dir * (reach + TOUCH)
 
 
 func _light() -> void:
@@ -252,13 +327,26 @@ func _light() -> void:
 	_mat.set_shader_parameter(&"rect_size", size)
 
 
-## Drugi obrys rusza, gdy pierwszy jest gotowy.
-func _draw_ink() -> void:
-	for i in rects.size():
-		var fit := _fit(rects[i])
-		var n := int(UiAssets.entry(fit[0])["frames"])
-		var u := (_t - IN_S) / DRAW_S - i
-		if u < 0.0:
+func _draw_rings() -> void:
+	for i in MAX:
+		var r := _rings[i]
+		var part := _done(i) if i < rects.size() else 0.0
+		r.visible = part > 0.0 and _ink > 0.0
+		if not r.visible:
 			continue
-		var col := Pal.BLOOD if _paper else Color.WHITE
-		_marks.draw_texture_rect(ART.cell(fit[0], mini(n - 1, int(u * n))), fit[1], false, Color(col, _ink))
+		var fit := _fit(rects[i])
+		var id: StringName = fit[0]
+		var m := r.material as ShaderMaterial
+		if r.get_meta(&"ring", &"") != id:
+			r.set_meta(&"ring", id)
+			var pts := PackedVector2Array()
+			for p: Array in UiAssets.entry(id)["path"]:
+				pts.append(ART.vec(p))
+			r.texture = ART.cell(id, int(UiAssets.entry(id)["frames"]) - 1)
+			m.set_shader_parameter(&"path", pts)
+			m.set_shader_parameter(&"cell", ART.frame_px(id))
+			m.set_shader_parameter(&"frames", float(UiAssets.entry(id)["frames"]))
+		m.set_shader_parameter(&"done", part)
+		m.set_shader_parameter(&"ink", Color(Pal.BLOOD, _ink))
+		r.position = (fit[1] as Rect2).position
+		r.size = (fit[1] as Rect2).size

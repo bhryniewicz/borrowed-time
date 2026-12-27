@@ -50,6 +50,8 @@ var wins: int = 0
 ## Samouczek: pytanie przy pierwszej nowej grze juz padlo / szkolenie przerobione (brak w zapisie = false).
 var tutorial_asked: bool = false
 var tutorial_seen: bool = false
+## Samouczek: gracz poprosil w Ustawieniach o powtorke – nastepna nowa gra znowu pyta (brak w zapisie = false).
+var tutorial_replay: bool = false
 
 
 func _init() -> void:
@@ -72,6 +74,7 @@ func reset() -> void:
 	wins = 0
 	tutorial_asked = false
 	tutorial_seen = false
+	tutorial_replay = false
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -97,6 +100,7 @@ func to_dict() -> Dictionary:
 		"wins": wins,
 		"tutorial_asked": tutorial_asked,
 		"tutorial_seen": tutorial_seen,
+		"tutorial_replay": tutorial_replay,
 	}
 
 
@@ -133,6 +137,7 @@ func load_from_dict(src: Dictionary) -> void:
 	wins = maxi(0, int(d.get("wins", 0)))
 	tutorial_asked = bool(d.get("tutorial_asked", false))
 	tutorial_seen = bool(d.get("tutorial_seen", false))
+	tutorial_replay = bool(d.get("tutorial_replay", false))
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).

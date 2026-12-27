@@ -1,34 +1,37 @@
-# Małe okno rozmowy w trakcie zlecenia: malowane ostrołukowe okienko z panią z Kadr, a przy nim notatka na pinezce
-# (nad okienkiem – `tall`, obok – `wide`). Miejsce wybiera samo: róg, w którym najmniej zasłania wskazane elementy
-# (`avoid`) i klikalne rzeczy na ekranie (`soft`). Między kwestiami zostaje samo małe okienko z podpisem POMIŃ
-# SZKOLENIE. Zielona lampka mruga, gdy pani mówi. Nic nie decyduje.
+# Małe okno rozmowy w trakcie zlecenia: malowane ostrołukowe okienko z panią z Kadr, a przy nim druk
+# z tekstem punktu (obok – `wide`, pod drukiem wtedy rynienka z flamastrem; nad okienkiem – `tall`; wąski – `slim`).
+# Stoi na dole z lewej; miejsce zmienia samo: róg, w którym najmniej zasłania wskazane elementy
+# (`avoid`) i klikalne rzeczy na ekranie (`soft`). Między kwestiami zostaje samo małe okienko.
+# Zielona lampka mruga, gdy pani mówi. Nic nie decyduje.
 extends Control
 
 signal next_pressed
-signal skip_pressed
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
-const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const PORTRAIT := preload("res://scripts/ui/tutorial/tut_portrait.gd")
 const NOTE := preload("res://scripts/ui/tutorial/tut_note.gd")
 const WIN := &"tut_frame_small"
 const MASK := &"tut_frame_mask"
 const WIN_SIZE := Vector2(232, 268)
 const MINI_K := 0.5
-const MINI_SIZE := Vector2(150, 164)  # okienko i podpis pod nim
+const MINI_SIZE := WIN_SIZE * MINI_K
+const PEN := &"tut_marker"
+const TRAY := &"tut_marker_tray"
+const TRAY_GAP := 14.0
+const TRAY_X := 96.0  # od lewej druku
 const TALL_W := 380.0
-const TALL_X := 132.0  # okienko pod notatką, obok teczki z przedmiotami
-const WIDE_W := 500.0
-const SLIM_W := 250.0  # wąska notatka obok dużych druków (tylko ekrany wyboru)
+const TALL_X := 132.0  # okienko pod drukiem, obok teczki z przedmiotami
+const WIDE_W := 540.0
+const SLIM_W := 250.0  # wąski druk obok dużych druków (tylko ekrany wyboru)
 const SLIM_PX := 18
 const SLIM_X := 9.0
-const TALL_LAP := 16.0  # notatka zachodzi na ramę
+const TALL_LAP := 16.0  # druk zachodzi na ramę
 const WIDE_LAP := 16.0
 const MARGIN := 20.0
 const HARD := 12.0  # waga zasłonięcia wskazanego elementu
 const IN_S := 0.18
 const IN_DY := 14.0
-const NOTE_S := 0.2  # nowa kartka wpada pod pinezkę
+const NOTE_S := 0.2  # nowy druk wsuwa się
 const NOTE_DY := 22.0
 const BLINK_S := 0.14
 
@@ -37,12 +40,14 @@ enum Mode { NONE, FULL, MINI }
 var mode := Mode.NONE
 var bubble: Control
 var portrait: Control
-var _tall: Control  # notatka nad okienkiem
-var _wide: Control  # notatka obok
+var _tall: Control  # druk nad okienkiem
+var _wide: Control  # druk obok
 var _slim: Control  # wąska, gdy obok druków nie ma miejsca
 var _screen := false
 var _win: Control
 var _mini: Control
+var _tray: Control
+var _pen: Control
 var _frame: TextureRect
 var _home := Vector2.ZERO
 var _t := 1.0
@@ -70,7 +75,13 @@ func _ready() -> void:
 	_tall = _note(TALL_W)
 	_wide = _note(WIDE_W)
 	_slim = _note(SLIM_W, SLIM_PX)
-	bubble = _tall
+	bubble = _wide
+	_tray = ART.pic(TRAY, Vector2.ZERO)
+	_tray.name = "Tray"
+	_tray.visible = false
+	add_child(_tray)
+	_pen = ART.pic(PEN, ART.vec(UiAssets.entry(TRAY)["rest"]))
+	_tray.add_child(_pen)
 	_mini = Control.new()
 	_mini.name = "Mini"
 	_mini.size = MINI_SIZE
@@ -81,15 +92,7 @@ func _ready() -> void:
 	small.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	small.add_child(PORTRAIT.new(ART.field(WIN, "portrait"), true, MASK))
 	small.add_child(LevelPaper.art(ART.cell(WIN, 0), Rect2(Vector2.ZERO, WIN_SIZE)))
-	small.position.x = (MINI_SIZE.x - WIN_SIZE.x * MINI_K) * 0.5
 	_mini.add_child(small)
-	var link := BUTTON.printed(tr("ACTION_TUTORIAL_SKIP"), 14, true)
-	link.name = "Skip"
-	link.light = true
-	link.sound = "ui_back"
-	link.position = Vector2((MINI_SIZE.x - link.size.x) * 0.5, MINI_SIZE.y - link.size.y).round()
-	link.pressed.connect(func() -> void: skip_pressed.emit())
-	_mini.add_child(link)
 
 
 func _notes() -> Array[Control]:
@@ -99,7 +102,6 @@ func _notes() -> Array[Control]:
 func _note(w: float, px := 22) -> Control:
 	var b := NOTE.new(w, px)
 	b.next_pressed.connect(func() -> void: next_pressed.emit())
-	b.skip_pressed.connect(func() -> void: skip_pressed.emit())
 	b.visible = false
 	add_child(b)
 	return b
@@ -164,9 +166,22 @@ func mini(area: Rect2, soft: Array) -> void:
 		for b in _notes():
 			b.visible = false
 		_mini.visible = true
+		_tray.visible = false
 		_t = 0.0 if not Settings.reduce_motion else 1.0
 	_home = _best([[MINI_SIZE, _mini]], area, [], soft)[0]
 	_apply()
+
+
+## Flamaster w rynience [koniec filcu, kąt]; pusta – rynienki nie widać.
+func pen_home() -> Array:
+	if not visible or not _tray.visible:
+		return []
+	return [_pen.get_global_rect().position + ART.vec(UiAssets.entry(PEN)["nib"]), 0.0]
+
+
+## `away` – flamaster właśnie rysuje.
+func set_pen(away: bool) -> void:
+	_pen.visible = not away
 
 
 ## Prostokąt okienka na ekranie (cel zmniejszania dużego okna rozmowy).
@@ -179,12 +194,14 @@ func rects() -> Array[Rect2]:
 	var parts: Array[Control] = [_mini]
 	if mode == Mode.FULL:
 		parts = [_win, bubble]
+		if _tray.visible:
+			parts.append(_tray)
 	for c in parts:
 		out.append(c.get_global_rect())
 	return out
 
 
-## Pole na cały ekran (druki wyboru, raport) dopuszcza wąską notatkę.
+## Pole na cały ekran (druki wyboru, raport) dopuszcza wąski druk.
 func on_screen(on: bool) -> void:
 	_screen = on
 
@@ -193,8 +210,9 @@ func place(area: Rect2, avoid: Array, soft: Array) -> void:
 	if mode != Mode.FULL:
 		return
 	var tall := Vector2(TALL_W, _tall.size.y - TALL_LAP + WIN_SIZE.y)
-	var wide := Vector2(WIN_SIZE.x + _wide.size.x - WIDE_LAP, maxf(WIN_SIZE.y, _wide.size.y))
-	var shapes := [[tall, _tall], [wide, _wide]]
+	var low := TRAY_GAP + _tray.size.y
+	var wide := Vector2(WIN_SIZE.x + _wide.size.x - WIDE_LAP, maxf(WIN_SIZE.y, _wide.size.y + low))
+	var shapes := [[wide, _wide], [tall, _tall]]
 	if _screen:
 		shapes.append([Vector2(SLIM_W, _slim.size.y - TALL_LAP + WIN_SIZE.y), _slim])
 	var got := _best(shapes, area, avoid, soft)
@@ -202,16 +220,18 @@ func place(area: Rect2, avoid: Array, soft: Array) -> void:
 	bubble = got[1]
 	for b in _notes():
 		b.visible = b == bubble
+	_tray.visible = bubble == _wide
 	if bubble != _wide:
 		_note_at = Vector2.ZERO
 		_win.position = Vector2(TALL_X if bubble == _tall else SLIM_X, bubble.size.y - TALL_LAP)
 	else:
 		_win.position = Vector2(0, wide.y - WIN_SIZE.y)
-		_note_at = Vector2(WIN_SIZE.x - WIDE_LAP, roundf((wide.y - _wide.size.y) * 0.5))
+		_note_at = Vector2(WIN_SIZE.x - WIDE_LAP, 0)
+		_tray.position = Vector2(_note_at.x + TRAY_X, wide.y - _tray.size.y)
 	_apply()
 
 
-## [miejsce, notatka]: najmniej zasłonięte; przy remisie wcześniejsze na liście (dół z lewej, układ `tall`).
+## [miejsce, druk]: najmniej zasłonięte; przy remisie wcześniejsze na liście (dół z lewej, układ `wide`).
 func _best(shapes: Array, area: Rect2, avoid: Array, soft: Array) -> Array:
 	var best := INF
 	var out: Array = [area.position, shapes[0][1]]
@@ -220,7 +240,8 @@ func _best(shapes: Array, area: Rect2, avoid: Array, soft: Array) -> Array:
 		var x1 := area.end.x - MARGIN - sz.x
 		var y1 := area.end.y - MARGIN - sz.y
 		for y: float in [y1, y1 - 100.0, y1 - 300.0, area.position.y + (area.size.y - sz.y) * 0.5, area.position.y + MARGIN]:
-			for x: float in [area.position.x + MARGIN, area.position.x + 4.0, x1, area.position.x + (area.size.x - sz.x) * 0.5]:
+			var x0 := area.position.x
+			for x: float in [x0 + MARGIN + TALL_X, x0 + MARGIN, x0 + 4.0, x1, x0 + (area.size.x - sz.x) * 0.5]:
 				var r := Rect2(Vector2(x, y), sz)
 				var cost := 0.0
 				for a: Rect2 in avoid:

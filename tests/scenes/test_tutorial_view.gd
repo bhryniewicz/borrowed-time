@@ -1,11 +1,12 @@
-# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu ręką i obrysem, ptaszek po
-# czynności, pominięcie. Prawdziwa gra (main.tscn); decyzje klikane przyciskami okna albo przez GameAPI.
+# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu flamastrem i pętlą, ptaszek po
+# czynności, brak pominięcia. Prawdziwa gra (main.tscn); decyzje klikane przyciskami okna albo przez GameAPI.
 extends GutTest
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const FLOW := preload("res://tests/fixtures/flow.gd")
 const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 const MODES := preload("res://scripts/ui/tutorial/live_window.gd").Mode
+const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const WAIT := 400
 
 var _main: Node
@@ -81,6 +82,7 @@ func test_answering_the_call() -> void:
 	_hub.call_screen.answered.emit(true)
 	await wait_process_frames(2)
 	assert_eq(_hub.call_screen.view, VIEWS.RING)
+	assert_eq(_hub.call_screen.buttons.size(), 1, "tylko ODBIERZ")
 	_hub.call_screen.buttons[0].press()
 	await wait_process_frames(2)
 	assert_eq(_hub.call_screen.view, VIEWS.CALL)
@@ -109,22 +111,39 @@ func test_call_waits_for_the_floor_title() -> void:
 	title.drop()
 	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
 	assert_true(Hourglass.is_paused(), "piasek stoi do końca rozmowy")
-	_hub.call_screen.declined.emit()
+	_hub.call_screen.accept()
 	await wait_process_frames(2)
-	assert_true(Run.is_alive)
-	assert_false(Hourglass.is_paused())
+	assert_eq(_hub.call_screen.view, VIEWS.CALL)
+	assert_true(Hourglass.is_paused())
 
 
-func test_menu_training_starts_the_job() -> void:
-	var menu := _main.find_child("Training", true, false) as MenuItemButton
-	assert_not_null(menu)
-	menu.pressed.emit()
+## 27.12.2026: szkolenie nie jest pozycją menu głównego; powtórkę zamawia wiersz w Ustawieniach (STEROWANIE).
+func test_training_only_from_settings_replay() -> void:
+	assert_null(_main.find_child("Training", true, false))
+	Meta.tutorial_asked = true
+	Meta.lives_played = 3
+	SettingsScreen.last_tab = &"controls"
+	_main.show_screen(&"settings")
+	await wait_process_frames(2)
+	var row := _main.find_child("Row_tutorial_replay", true, false) as SettingsRow
+	assert_not_null(row)
+	assert_eq(row.value, false)
+	row.pressed.emit()
+	assert_true(Meta.tutorial_replay)
+	assert_eq(row.value, true)
+	_main.close_screen()
+	await wait_process_frames(2)
+	_act(&"next_life")
+	await wait_process_frames(2)
+	assert_eq(_hub.call_screen.view, VIEWS.ASK, "następna nowa gra znowu pyta")
+	_hub.call_screen.answered.emit(true)
 	await wait_process_frames(2)
 	assert_true(Run.is_alive)
+	assert_false(Meta.tutorial_replay)
 	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
 
 
-func test_hand_points_at_lever_and_action_ticks() -> void:
+func test_marker_points_at_lever_and_action_ticks() -> void:
 	await _to_job()
 	assert_true(_hub.live.bubble.next.visible, "krok do przeczytania ma DALEJ")
 	_hub.live.bubble.next.press()
@@ -133,11 +152,12 @@ func test_hand_points_at_lever_and_action_ticks() -> void:
 	assert_eq(_hub.mark.rects.size(), 1)
 	assert_true(_hub.mark.rects[0].intersects(lever), "obrys na wajsze")
 	await wait_process_frames(2)
-	assert_true(_hub.mark.hand.out > 0.0)
-	assert_true(lever.grow(60.0).has_point(_hub.mark.hand.tip), "palec przy wajsze")
-	assert_false(lever.grow(-10.0).has_point(_hub.mark.hand.tip), "palec nie zaslania wajchy")
+	assert_true(_hub.mark.pen.out > 0.0)
+	assert_false(_hub.live._pen.visible, "flamastra nie ma w rynience")
+	assert_true(lever.grow(60.0).has_point(_hub.mark.pen.tip), "flamaster przy wajsze")
+	assert_false(lever.grow(-10.0).has_point(_hub.mark.pen.tip), "flamaster nie zaslania wajchy")
 	assert_eq(_hub.mark.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_eq(_hub.mark.hand.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(_hub.mark.pen.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_false(_hub.live.bubble.next.visible)
 	assert_true(_hub.live.bubble.has_task())
 	assert_true(_act(&"pull_lever"))
@@ -151,24 +171,25 @@ func test_every_highlight_has_a_place() -> void:
 			assert_true(n in _hub.TARGETS.SCREENS or n == "permits" or _hub.targets._map().has(n), n)
 
 
-func test_skip_leaves_nothing_on_screen() -> void:
+## 27.12.2026: szkolenia nie da się pominąć – ani w oknie, ani w menu pauzy.
+func test_no_skip_anywhere() -> void:
 	await _to_job()
-	_hub.live.bubble.skip.press()
-	await wait_process_frames(2)
-	assert_false(Run.tutorial.active)
-	assert_false(_hub.mark.visible)
-	assert_false(_hub.live.bubble.skip.visible, "pozegnanie bez przyciskow")
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
-	assert_true(Run.is_alive, "gra trwa dalej")
-
-
-func test_mini_window_keeps_skip() -> void:
-	await _to_job()
+	for w: Control in [_hub.live, _hub.live._tall, _hub.live._mini]:
+		assert_eq(w.find_children("Skip*", "", true, false), [])
+	assert_eq(_buttons(_hub.live._tall), [_hub.live._tall.next], "na kartce tylko DALEJ")
 	_hub.live.mini(Rect2(0, 0, 1400, 1080), [])
-	var link: Control = _hub.live._mini.get_node(^"Skip")
-	assert_true(link.is_visible_in_tree())
-	link.press()
-	assert_false(Run.tutorial.active)
+	assert_eq(_buttons(_hub.live._mini), [], "małe okienko bez przycisków")
+	_act(&"open_menu")
+	await wait_process_frames(2)
+	var menu := _main.find_children("*", "PauseMenuScreen", true, false)
+	assert_eq(menu.size(), 1)
+	assert_not_null(menu[0].find_child("AbandonRun", true, false))
+	assert_null(menu[0].find_child("Tutorial*", true, false))
+
+
+func _buttons(root: Node) -> Array:
+	return root.find_children("*", "Control", true, false).filter(
+		func(c: Node) -> bool: return c.get_script() == BUTTON)
 
 
 ## Ocaleni bez wolnego naczynia (kilka linii naraz) nie zamykają zakładek – krok build musi dać się zrobić.

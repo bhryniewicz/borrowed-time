@@ -1,14 +1,15 @@
 # Samouczek „Szkolenie wstępne” – ekran (26.12.2026). main.gd dokłada ten węzeł i włącza logikę (GameAPI.tutorial_ui).
 # Czyta run.tutorial (Run.tutorial.to_json) i GameAPI.between_screen, a decyzje woła tylko przez GameAPI.decide:
-#   tutorial_ask  → druk pytania (TAK / NIE); TAK (i SZKOLENIE z menu) = pieczątka jak przy wyborze postaci, pod nią
-#   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące, `call` → duże okno,
-#   `live` → małe okienko z notatką w rogu + ręka i obrys tuszem (pointer.gd), `hold` → samo małe okienko.
+#   tutorial_ask  → druk pytania (TAK / NIE); TAK = pieczątka jak przy wyborze postaci, pod nią
+#   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące (tylko ODBIERZ), `call` → duże okno,
+#   prowadząca od razu mówi pierwszą kwestię,
+#   `live` → małe okienko z drukiem w rogu + flamaster i czerwona pętla (pointer.gd), `hold` → samo małe okienko.
 # Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
 # i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Zrobione zadanie najpierw dostaje ptaszek
 # (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka, aż skończą się bębny, sztandar i przejścia
 # (targets.game_busy, najwyżej WAIT_MAX). W menu pauzy i na raporcie z kolejką plansz okno znika.
 # Enter: gdy DALEJ jest czynne, bierze go rozmowa (PhaseHud startuje nim falę); spacja zostaje dla wajchy.
-# `start_after_abandon` – SZKOLENIE z menu przy zapisanym zleceniu, po druku zerwania (MainMenuScreen).
+# Pytanie pada tylko przy pierwszej nowej grze albo po zamówieniu powtórki w Ustawieniach (27.12.2026).
 extends CanvasLayer
 
 const GROUP := &"tutorial_hub"
@@ -43,7 +44,6 @@ var _idle_said := false
 var _wrong_said := false
 var _bye := ""  # pożegnanie czekające na wolny ekran
 var _bye_t := 0.0
-var _was := ""  # call_state sprzed końca
 var _cheer := 0.0
 var _forms := ""  # gdzie leżą druki na ekranie
 var _dodged := ""
@@ -68,10 +68,8 @@ func _ready() -> void:
 		if yes:
 			start_training()
 		else:
-			_decide(&"tutorial_skip"))
+			_decide(&"tutorial_refuse"))
 	call_screen.taken.connect(_decide.bind(&"tutorial_answer_call"))
-	for s: Signal in [call_screen.declined, call_screen.skip_pressed, live.skip_pressed]:
-		s.connect(_decide.bind(&"tutorial_skip"))
 	for s: Signal in [call_screen.next_pressed, live.next_pressed]:
 		s.connect(_decide.bind(&"tutorial_next"))
 	for s: Signal in [EventBus.tutorial_step, EventBus.menu_opened, EventBus.menu_closed, EventBus.screen_opened,
@@ -101,13 +99,6 @@ func _decide(id: StringName) -> void:
 	_poll = 0.0
 
 
-## Po zerwaniu zapisanego zlecenia main.gd w tej samej klatce otwiera wybór postaci albo pytanie; stamtąd szkolenie.
-func start_after_abandon() -> void:
-	if GameAPI.between_screen != Run.TutorialSystem.SCREEN_ASK and not GameAPI.main_menu_open:
-		GameAPI.decide({"id": "main_menu"})
-	start_training()
-
-
 ## Ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie, potem plansza piętra.
 func start_training() -> void:
 	if _passage != null and is_instance_valid(_passage) and _passage.active():
@@ -131,6 +122,7 @@ func _disarm() -> void:
 ## Dzwonek czeka, aż zejdzie pieczątka i plansza piętra.
 func _start_covered() -> bool:
 	return GameAPI.menu_open or SceneTransition3D.covering(get_tree()) \
+		or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
 		or targets.bind(get_parent()) and targets.covered()
 
 
@@ -138,6 +130,8 @@ func _start_covered() -> bool:
 
 func _process(delta: float) -> void:
 	_poll -= delta
+	mark.home = live.pen_home()
+	live.set_pen(mark.pen_away())
 	_bye_t -= delta
 	_cheer = maxf(0.0, _cheer - delta)
 	_idle_t += delta
@@ -203,7 +197,7 @@ func _say_call(d: Dictionary) -> void:
 
 func _leave_live() -> void:
 	live.hide_all()
-	mark.clear()
+	mark.clear(true)
 	_spot = ""
 
 
@@ -211,7 +205,7 @@ func _sync_live(d: Dictionary) -> void:
 	if GameAPI.menu_open or call_screen.view != VIEWS.NONE or not targets.bind(get_parent()) \
 			or targets.covered():
 		live.hide_all()
-		mark.clear()
+		mark.clear(true)
 		_spot = ""
 		if GameAPI.menu_open:
 			_sig = ""
@@ -254,6 +248,8 @@ func _sync_live(d: Dictionary) -> void:
 	live.set_task(_task(d))
 	if _on_form(names):
 		_dodge(names)
+	mark.home = live.pen_home()
+	mark.avoid = live.rects()
 	mark.show_on(marks, bool(d["pauses"]), not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
 		and not names.has("floor"), _area([]))
 	_idle(d, live.bubble)
@@ -316,7 +312,7 @@ func _text(d: Dictionary, suffix: String) -> String:
 	return "" if t == key + suffix else t.format(d["text_args"])
 
 
-## Zadanie na notatce; gdy otwarta zakładka zasłania trasę, najpierw trzeba ją zamknąć.
+## Zadanie na druku; gdy otwarta zakładka zasłania trasę, najpierw trzeba ją zamknąć.
 func _task(d: Dictionary) -> String:
 	var t := _text(d, "_DO")
 	return tr("UI_TUT_CLOSE_TAB") if t != "" and (d["highlight"] as Array).has("plaque") and PanelTabs.is_open() else t
@@ -365,12 +361,11 @@ func _check_wrong(sig: String) -> void:
 
 # --- koniec --------------------------------------------------------------------------------------------------------
 
-func _on_call(p: Dictionary) -> void:
-	_was = str(p["prev"])
+func _on_call(_p: Dictionary) -> void:
 	_poll = 0.0
 
 
-## Zadanie kroku zrobione: ptaszek na notatce, obrys wsiąka, chwila przerwy.
+## Zadanie kroku zrobione: ptaszek na druku, obrys wsiąka, chwila przerwy.
 func _on_step_done(p: Dictionary) -> void:
 	if live.mode != LIVE_MODE.FULL or not _sig.begins_with("%s|" % p["step"]) \
 			and not _sig.contains("|%s|" % p["step"]):
@@ -385,14 +380,8 @@ func _on_step_done(p: Dictionary) -> void:
 func _on_done(p: Dictionary) -> void:
 	_cheer = 0.0
 	_poll = 0.0
-	var by_player := int(p["index"]) > 0
-	match str(p["reason"]):
-		"completed", "life_ended":
-			_bye = "UI_TUT_BYE"
-		"skipped":
-			_bye = ("UI_TUT_DECLINED" if _was == "ringing" else "UI_TUT_SKIPPED") if by_player else ""
-		_:
-			_bye = ""
+	mark.first = true
+	_bye = "UI_TUT_BYE" if str(p["reason"]) in ["completed", "life_ended"] else ""
 	_sig = ""
 
 
@@ -405,7 +394,7 @@ func _sync_bye() -> void:
 			_bye = ""
 			return
 		targets.bind(get_parent())
-		live.farewell(tr(_bye), "smile" if _bye == "UI_TUT_BYE" else "impatient", _area([]), _soft([]))
+		live.farewell(tr(_bye), "smile", _area([]), _soft([]))
 		_bye = ""
 		_bye_t = BYE_S
 		_ended = true
@@ -424,7 +413,6 @@ func _renew_live() -> void:
 	live = LIVE.instantiate() as Control
 	add_child(live)
 	move_child(live, mark.get_index() + 1)
-	live.skip_pressed.connect(_decide.bind(&"tutorial_skip"))
 	live.next_pressed.connect(_decide.bind(&"tutorial_next"))
 
 

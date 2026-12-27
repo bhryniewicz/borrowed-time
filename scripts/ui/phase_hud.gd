@@ -1,5 +1,5 @@
 # PhaseHud – HUD pętli piętra w Piwnicy (24.12.2026, tylko przy fladze `phase.enabled` – bez niej niewidoczny i bez
-# wpływu na układ): pasek fal na małym sztandarze (PhasePlaque), pod nim „BEZ LIMITU” (PhaseTimer) albo życie
+# wpływu na układ): pasek fal na małym sztandarze (PhasePlaque), pod nim życie
 # bossa (PhaseBossBar) i trwające zaklęcia (PhaseSpellRow), bardzo delikatna poświata brzegów pola (zielona
 # w przygotowaniu, czerwona w walce) i „Co dalej?” (PhaseOfferFlow, także wybór perka po hordzie).
 # 25.12.2026: `ui.route_bar` – zamiast sztandaru piętra i paska fal pasek trasy (RouteBar), także w walce z bossem;
@@ -41,7 +41,6 @@ var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
 var route: ROUTE = ROUTE_BAR.instantiate()
 var boss := PhaseBossBar.new()
-var timer := PhaseTimer.new()
 var offer := PhaseOfferFlow.new()
 var calls := PhaseCalls.new()  # nazwy zaklęć automatu bitewnego, Krew za zapas czasu
 var spells := PhaseSpellRow.new()  # trwające zaklęcia
@@ -80,7 +79,6 @@ func _ready() -> void:
 	spells.hold = hold
 	add_child(boss)
 	plaque.pressed.connect(start)
-	add_child(timer)
 	add_child(spells)
 	add_child(calls)
 	add_child(offer)
@@ -95,8 +93,6 @@ func top_keep() -> float:
 		return 0.0
 	if boss.visible:
 		return boss.position.y + boss.size.y
-	if timer.visible:
-		return timer.position.y + timer.size.y
 	return route_keep() if route.visible else TOP + PhasePlaque.HEIGHT
 
 
@@ -158,7 +154,6 @@ func sync(snap: Dictionary, delta: float) -> void:
 	else:
 		plaque.over = Rect2()
 	plaque.sync(p, _t)
-	timer.sync(p)
 	boss.sync(p.get("boss", {}))
 	plaque.visible = not boss.visible  # w walce z bossem zostaje sam jego pasek (autor 25.12.2026)
 	var reels: Dictionary = snap.get("battle_reels", {})
@@ -229,12 +224,9 @@ func _place() -> void:
 	if not Settings.reduce_motion:
 		dy = ENTER_STEPS[mini(int(_t / STEP_S), ENTER_STEPS.size() - 1)]
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
-	var under := TOP + PhasePlaque.HEIGHT + 3.0
 	if route.visible:
 		route.position = Vector2(roundf((size.x - route.size.x * route.scale.x) * 0.5), ROUTE_TOP + dy)
 		plaque.position = route.position + plaque.over.position
-		under = route_keep() + 3.0
-	timer.position = Vector2(roundf((size.x - timer.size.x) * 0.5), under + dy)
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.SIZE.x) * 0.5), BOSS_TOP + route_keep() + PhaseBossBar.SKULL_UP)
 	calls.size = Vector2(size.x, 0.0)
 	var y := boss.position.y + PhaseBossBar.FULL.y + BAR_GAP

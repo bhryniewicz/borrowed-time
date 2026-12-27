@@ -343,7 +343,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2: czerwone koło zaworu z ukosa, three.js)",
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
       "display_scale": 0.25,
       "filter": "linear",
       "small": "icon_scrap_s",
@@ -364,7 +364,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
       "note": "Złom: stan „brak” (przekreślony); jeszcze niepodpięty"
     },
     {
@@ -378,7 +378,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
       "note": "Złom: stan „brak”, mały kadr; jeszcze niepodpięty"
     },
     {
@@ -392,8 +392,8 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2)",
-      "note": "symbol Zaworów (dawniej Złom) na bębny automatu: koło NA WPROST (odmiana a1), bo symbole bębnów są frontalne; w pasku walut koło z ukosa (a2); logika bębnów jeszcze go nie losuje"
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu)",
+      "note": "symbol Zaworów (dawniej Złom) na bębny automatu: ten sam rysunek co ikona waluty; logika bębnów jeszcze go nie losuje"
     },
     {
       "id": "icon_scrap_s",
@@ -406,7 +406,7 @@
       "frames": 1,
       "category": "Zasoby",
       "status": "ok",
-      "source": "art/v3/three/roj_25_12/scrap_valve (25.12.2026, odmiana a2, 12×12 komórek)",
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu, 12×12 komórek)",
       "note": "mały kadr (< 40 px): dymek łupu, ceny; wybiera UiAssets po polu small wpisu icon_scrap"
     },
     {
@@ -5326,16 +5326,16 @@
     },
     {
       "id": "part_scrap_32",
-      "file": "assets/sprites/ui/icon_scrap.png",
+      "file": "assets/sprites/v3/cellar/icon_scrap_s.png",
       "size": [
-        18,
-        14
+        12,
+        12
       ],
       "scale": 2,
       "frames": 1,
       "category": "Zasoby",
       "status": "placeholder",
-      "source": "art/src/icon_scrap.json",
+      "source": "art/v3/gen_valve_front.py (27.12.2026, koło zaworu od frontu, 12×12 komórek)",
       "alias_of": "icon_scrap",
       "note": "M4 faza B: id z data/parts (icon_id)"
     },
@@ -8490,8 +8490,8 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/src/char_glyphs_dokladne_wzorzec.png (generator, 22.12.2026 – ROBOCZE; wybór autora: wersja dokładna)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): klucz; pixel art 28 px ×3, tokeny palety, obrys ink.",
+      "source": "art/v3/three/char_glyphs (three.js jako podmalówka + pack.py, 28.12.2026 – ROBOCZE; styl wg art/v3/src/char_glyphs_dokladne_wzorzec.png)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): stary komputer biurowy z klawiaturą (Pracownik); siatka pikseli 168 → 84 px, kreska wewnątrz, światło z lewej-góry.",
       "filter": "linear"
     },
     {
@@ -8565,8 +8565,9 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_char_stone_glyphs.py (proceduralnie, 21.12.2026 – ROBOCZE)",
-      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): znak zapytania (postać zablokowana); pixel art 28 px ×3, tokeny palety, obrys ink."
+      "source": "art/v3/three/char_glyphs (three.js jako podmalówka + pack.py, 28.12.2026 – ROBOCZE; styl wg art/v3/src/char_glyphs_dokladne_wzorzec.png)",
+      "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): kuty znak zapytania (postać zablokowana); siatka pikseli 168 → 84 px, kreska wewnątrz, światło z lewej-góry.",
+      "filter": "linear"
     },
     {
       "id": "form_time_icon",
@@ -37913,8 +37914,8 @@
       "id": "tut_call_window",
       "file": "assets/sprites/v3/roj/tut_call_window.png",
       "size": [
-        760,
-        600
+        1920,
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -37922,110 +37923,102 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): rama duzego okna; portret 640x480 rysuj POD rama (cien brzegu jest w pliku)",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: komunikator Undevil na caly ekran; obraz rozmowczyni (portrait) rysuj POD rama, w kolumnie text staje druk",
       "rects": {
         "portrait": [
-          60,
-          72,
-          640,
-          480
-        ],
-        "title": [
+          28,
           112,
-          20,
-          536,
-          34
-        ],
-        "close": [
-          664,
-          17,
-          40,
-          40
-        ]
-      }
-    },
-    {
-      "id": "tut_call_small",
-      "file": "assets/sprites/v3/roj/tut_call_small.png",
-      "size": [
-        300,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): mala rama do rogu; portret 240x180 POD rama",
-      "rects": {
-        "portrait": [
-          30,
-          36,
-          240,
-          180
+          1240,
+          930
         ],
         "title": [
-          48,
-          9,
-          202,
-          19
+          82,
+          16,
+          1180,
+          60
         ],
-        "close": [
-          258,
-          0,
-          40,
-          40
-        ]
-      }
-    },
-    {
-      "id": "tut_call_incoming",
-      "file": "assets/sprites/v3/roj/tut_call_incoming.png",
-      "size": [
-        640,
-        376
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): polaczenie przychodzace; miniatura 192x192 POD rama",
-      "rects": {
-        "thumb": [
-          36,
-          40,
-          192,
-          192
+        "timer": [
+          1640,
+          16,
+          230,
+          60
         ],
         "text": [
-          256,
-          46,
-          346,
-          182
+          1316,
+          470,
+          556,
+          570
+        ]
+      }
+    },
+    {
+      "id": "tut_call_avatar",
+      "file": "assets/sprites/v3/roj/tut_call_avatar.png",
+      "size": [
+        420,
+        420
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: okrag portretu na kaflu (srodek przezroczysty)"
+    },
+    {
+      "id": "tut_call_tile",
+      "file": "assets/sprites/v3/roj/tut_call_tile.png",
+      "size": [
+        720,
+        940
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: kafel polaczenia przychodzacego",
+      "rects": {
+        "title": [
+          98,
+          40,
+          560,
+          50
+        ],
+        "avatar": [
+          150,
+          108,
+          420,
+          420
+        ],
+        "name": [
+          62,
+          530,
+          588,
+          56
+        ],
+        "role": [
+          62,
+          588,
+          588,
+          32
+        ],
+        "desc": [
+          62,
+          624,
+          588,
+          28
         ],
         "answer": [
-          48,
-          260,
-          240,
-          88
-        ],
-        "decline": [
-          352,
-          260,
-          240,
-          88
-        ],
-        "ring": [
-          240,
-          -146,
-          160,
-          160
+          272,
+          664,
+          176,
+          212
         ]
       }
     },
@@ -38033,8 +38026,8 @@
       "id": "tut_btn_answer",
       "file": "assets/sprites/v3/roj/tut_btn_answer.png",
       "size": [
-        240,
-        88
+        176,
+        212
       ],
       "scale": 1,
       "frames": 3,
@@ -38042,80 +38035,23 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): klatki: 0 zwykly, 1 najechany, 2 wcisniety",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: zielona sluchawka; klatki: 0 zwykly, 1 najechany / dzwoni, 2 wcisniety; podpis pod guzikiem",
       "rects": {
         "label": [
-          78,
-          18,
-          146,
-          48
+          0,
+          172,
+          176,
+          36
         ]
       }
     },
     {
-      "id": "tut_btn_decline",
-      "file": "assets/sprites/v3/roj/tut_btn_decline.png",
+      "id": "tut_call_avatar_mask",
+      "file": "assets/sprites/v3/roj/tut_call_avatar_mask.png",
       "size": [
-        240,
-        88
-      ],
-      "scale": 1,
-      "frames": 3,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): jak answer",
-      "rects": {
-        "label": [
-          78,
-          18,
-          146,
-          48
-        ]
-      }
-    },
-    {
-      "id": "tut_btn_close",
-      "file": "assets/sprites/v3/roj/tut_btn_close.png",
-      "size": [
-        40,
-        40
-      ],
-      "scale": 1,
-      "frames": 3,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): X do pol close; klatki jak answer"
-    },
-    {
-      "id": "tut_call_ring",
-      "file": "assets/sprites/v3/roj/tut_call_ring.png",
-      "size": [
-        160,
-        160
-      ],
-      "scale": 1,
-      "frames": 8,
-      "category": "Animacje",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "fps": 16.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): dzwonek parowy nad karta; petla, klatka 0 = pion (Ogranicz ruch)"
-    },
-    {
-      "id": "tut_bubble",
-      "file": "assets/sprites/v3/roj/tut_bubble.png",
-      "size": [
-        232,
-        160
+        420,
+        420
       ],
       "scale": 1,
       "frames": 1,
@@ -38123,27 +38059,15 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): 9-patch, ogonek w lewo (przy dole); tekst w kolorze void",
-      "patch_margin": {
-        "left": 60,
-        "top": 32,
-        "right": 32,
-        "bottom": 94
-      },
-      "content_margin": {
-        "left": 52,
-        "top": 26,
-        "right": 28,
-        "bottom": 54
-      }
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: maska portretu pod tut_call_avatar (sama alfa)"
     },
     {
-      "id": "tut_bubble_down",
-      "file": "assets/sprites/v3/roj/tut_bubble_down.png",
+      "id": "tut_app_bg",
+      "file": "assets/sprites/v3/roj/tut_app_bg.png",
       "size": [
-        232,
-        160
+        1920,
+        1080
       ],
       "scale": 1,
       "frames": 1,
@@ -38151,20 +38075,25 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): 9-patch, ogonek w dol z lewej; tekst w kolorze void",
-      "patch_margin": {
-        "left": 90,
-        "top": 32,
-        "right": 32,
-        "bottom": 62
-      },
-      "content_margin": {
-        "left": 54,
-        "top": 26,
-        "right": 28,
-        "bottom": 54
-      }
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
+      "note": "samouczek: rozmyte okno komunikatora pod dzwonkiem (rozmycie w pliku)"
+    },
+    {
+      "id": "tut_hr_call",
+      "file": "assets/sprites/v3/roj/tut_hr_call.png",
+      "size": [
+        1240,
+        930
+      ],
+      "scale": 1,
+      "frames": 4,
+      "category": "Postacie",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "python: art/v3/three/roj_25_12/tut_hr2/",
+      "note": "samouczek: Kunegunda Stempel w duzym oknie; klatka 0 spokojna, tasma = mowi",
+      "fps": 8.0
     },
     {
       "id": "tut_hr_neutral",
@@ -38264,145 +38193,6 @@
       "note": "samouczek: Kunegunda Stempel, kadry"
     },
     {
-      "id": "tut_point_a_hand_bare",
-      "file": "assets/sprites/v3/roj/tut_point_a_hand_bare.png",
-      "size": [
-        1240,
-        340
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "python: art/v3/three/runda27_reka_hr/reka.py",
-      "note": "samouczek (scripts/ui/tutorial): bez identyfikatora",
-      "tip": [
-        64.3,
-        89.2
-      ],
-      "badge_pivot": [
-        257,
-        142
-      ]
-    },
-    {
-      "id": "tut_point_a_tap_bare",
-      "file": "assets/sprites/v3/roj/tut_point_a_tap_bare.png",
-      "size": [
-        440,
-        340
-      ],
-      "scale": 1,
-      "frames": 8,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "python: art/v3/three/runda27_reka_hr/reka.py",
-      "note": "samouczek (scripts/ui/tutorial): badge_angle: dodatni = przeciwnie do zegara",
-      "fps": 12,
-      "tips": [
-        [
-          64.3,
-          89.2
-        ],
-        [
-          76.0,
-          81.7
-        ],
-        [
-          87.5,
-          75.3
-        ],
-        [
-          61.6,
-          87.4
-        ],
-        [
-          53.5,
-          93.9
-        ],
-        [
-          58.4,
-          88.5
-        ],
-        [
-          68.7,
-          85.3
-        ],
-        [
-          65.6,
-          88.3
-        ]
-      ],
-      "badge_offset": [
-        [
-          0,
-          0
-        ],
-        [
-          8,
-          -2
-        ],
-        [
-          14,
-          -4
-        ],
-        [
-          -4,
-          0
-        ],
-        [
-          -10,
-          1
-        ],
-        [
-          -6,
-          0
-        ],
-        [
-          3,
-          -1
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "badge_angle_deg": [
-        0,
-        -5,
-        -11,
-        4,
-        15,
-        12,
-        -7,
-        -4
-      ]
-    },
-    {
-      "id": "tut_point_a_badge",
-      "file": "assets/sprites/v3/roj/tut_point_a_badge.png",
-      "size": [
-        90,
-        150
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): zaczep identyfikatora -> badge_pivot (+ badge_offset klatki)",
-      "pivot": [
-        45,
-        8
-      ]
-    },
-    {
       "id": "tut_point_a_ring_s",
       "file": "assets/sprites/v3/roj/tut_point_a_ring_s.png",
       "size": [
@@ -38416,7 +38206,7 @@
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). path = srodek kreski od poczatku do konca (48 punktow, rowne odcinki): po nim idzie flamaster i shader tutorial_ring. Kolor: Pal.BLOOD.",
       "fps": 20,
       "clear_rect": [
         34,
@@ -38424,48 +38214,7 @@
         92,
         92
       ],
-      "nib": [
-        [
-          121.5,
-          43.0
-        ],
-        [
-          127.4,
-          110.1
-        ],
-        [
-          70.7,
-          139.7
-        ],
-        [
-          24.7,
-          108.4
-        ],
-        [
-          18.0,
-          59.4
-        ],
-        [
-          46.7,
-          27.2
-        ],
-        [
-          77.7,
-          15.2
-        ],
-        [
-          101.2,
-          14.2
-        ],
-        [
-          111.0,
-          14.5
-        ],
-        [
-          111.0,
-          14.5
-        ]
-      ]
+      "path": [[56.3, 34.3], [62.3, 32.0], [70.7, 29.8], [79.8, 28.7], [89.0, 28.7], [98.0, 29.9], [106.5, 32.8], [114.3, 37.5], [121.3, 43.4], [127.4, 50.2], [132.0, 58.0], [134.5, 66.6], [135.3, 75.7], [135.0, 84.9], [133.6, 93.9], [130.6, 102.4], [126.3, 110.6], [121.0, 118.0], [114.5, 124.4], [106.8, 129.4], [98.4, 133.0], [89.5, 135.7], [80.5, 137.6], [71.3, 138.8], [62.2, 138.7], [53.3, 136.8], [45.0, 133.1], [37.5, 128.0], [31.4, 121.5], [27.1, 113.7], [23.9, 105.1], [21.1, 96.2], [18.8, 87.2], [17.3, 78.2], [17.3, 69.0], [19.1, 60.1], [22.6, 51.7], [27.6, 44.1], [33.8, 37.4], [40.8, 31.3], [48.3, 26.0], [56.4, 22.0], [65.1, 19.1], [74.1, 16.9], [83.2, 15.4], [92.4, 14.8], [101.1, 14.6], [107.6, 14.5]]
     },
     {
       "id": "tut_point_a_ring",
@@ -38481,7 +38230,7 @@
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). path = srodek kreski od poczatku do konca (48 punktow, rowne odcinki): po nim idzie flamaster i shader tutorial_ring. Kolor: Pal.BLOOD.",
       "fps": 20,
       "clear_rect": [
         38,
@@ -38489,48 +38238,7 @@
         184,
         148
       ],
-      "nib": [
-        [
-          200.2,
-          44.9
-        ],
-        [
-          224.0,
-          151.9
-        ],
-        [
-          128.0,
-          198.1
-        ],
-        [
-          37.7,
-          167.2
-        ],
-        [
-          22.8,
-          84.7
-        ],
-        [
-          67.3,
-          29.9
-        ],
-        [
-          122.1,
-          17.3
-        ],
-        [
-          161.5,
-          13.7
-        ],
-        [
-          179.4,
-          13.2
-        ],
-        [
-          179.4,
-          13.2
-        ]
-      ]
+      "path": [[88.4, 34.7], [99.0, 32.4], [113.3, 30.2], [128.6, 29.2], [144.1, 29.5], [159.4, 31.2], [174.3, 34.6], [188.6, 40.1], [202.0, 47.6], [214.1, 56.8], [224.0, 68.0], [230.4, 81.4], [233.7, 96.2], [234.4, 111.5], [232.8, 126.6], [228.2, 141.0], [220.8, 154.3], [211.4, 166.3], [200.2, 176.6], [187.4, 184.9], [173.3, 190.8], [158.4, 194.7], [143.2, 196.7], [127.7, 197.4], [112.3, 196.9], [96.9, 195.2], [81.8, 192.4], [67.2, 188.0], [54.2, 181.1], [43.3, 171.0], [34.5, 158.6], [27.8, 144.9], [23.3, 130.3], [21.3, 115.1], [21.7, 99.9], [24.7, 85.0], [30.2, 70.8], [38.1, 57.7], [48.0, 46.0], [59.7, 36.3], [73.0, 28.9], [87.4, 24.0], [102.5, 20.9], [117.8, 18.5], [133.1, 16.4], [148.4, 14.7], [163.0, 13.7], [173.8, 13.3]]
     },
     {
       "id": "tut_point_a_ring_t",
@@ -38546,7 +38254,7 @@
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). path = srodek kreski od poczatku do konca (48 punktow, rowne odcinki): po nim idzie flamaster i shader tutorial_ring. Kolor: Pal.BLOOD.",
       "fps": 20,
       "clear_rect": [
         34,
@@ -38554,48 +38262,7 @@
         92,
         196
       ],
-      "nib": [
-        [
-          125.3,
-          78.1
-        ],
-        [
-          135.5,
-          188.7
-        ],
-        [
-          72.9,
-          256.7
-        ],
-        [
-          23.8,
-          188.7
-        ],
-        [
-          19.6,
-          110.1
-        ],
-        [
-          36.4,
-          47.3
-        ],
-        [
-          76.6,
-          17.5
-        ],
-        [
-          111.9,
-          25.0
-        ],
-        [
-          126.2,
-          31.8
-        ],
-        [
-          126.2,
-          31.8
-        ]
-      ]
+      "path": [[53.4, 44.1], [61.2, 38.4], [72.4, 33.1], [84.9, 31.8], [96.9, 35.9], [107.0, 44.5], [114.9, 55.7], [121.1, 68.3], [126.0, 81.5], [130.1, 95.0], [133.5, 108.7], [135.9, 122.6], [137.5, 136.7], [138.4, 150.7], [138.2, 164.8], [136.9, 178.8], [134.6, 192.7], [131.2, 206.3], [126.3, 219.4], [119.4, 231.5], [110.4, 241.8], [99.1, 249.3], [86.2, 253.4], [72.8, 253.7], [60.0, 250.1], [48.9, 242.7], [39.8, 232.4], [32.8, 220.5], [27.8, 207.5], [25.0, 193.9], [23.3, 179.9], [21.9, 165.8], [20.9, 151.7], [20.2, 137.6], [19.9, 123.4], [20.1, 109.3], [21.1, 95.3], [23.6, 81.5], [27.8, 68.1], [33.1, 55.1], [39.8, 42.9], [48.6, 32.6], [59.8, 25.1], [72.7, 20.8], [86.4, 19.8], [100.0, 21.7], [112.5, 25.8], [121.5, 29.7]]
     },
     {
       "id": "tut_point_a_ring_w",
@@ -38611,7 +38278,7 @@
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). nib = koniec kreski w klatce (za nim moze isc palec). Na papierze modulate = Pal.BLOOD.",
+      "note": "samouczek (scripts/ui/tutorial): clear_rect = [x,y,w,h] wolne na element; skalowac osobno w X i Y tak, by clear_rect objal element (najlepiej 0.8-1.3). path = srodek kreski od poczatku do konca (48 punktow, rowne odcinki): po nim idzie flamaster i shader tutorial_ring. Kolor: Pal.BLOOD.",
       "fps": 20,
       "clear_rect": [
         44,
@@ -38619,48 +38286,7 @@
         432,
         104
       ],
-      "nib": [
-        [
-          378.9,
-          34.6
-        ],
-        [
-          446.0,
-          131.8
-        ],
-        [
-          264.1,
-          157.9
-        ],
-        [
-          100.8,
-          149.3
-        ],
-        [
-          38.2,
-          61.1
-        ],
-        [
-          148.8,
-          26.9
-        ],
-        [
-          242.3,
-          15.7
-        ],
-        [
-          308.5,
-          11.6
-        ],
-        [
-          336.2,
-          10.5
-        ],
-        [
-          336.2,
-          10.5
-        ]
-      ]
+      "path": [[192.3, 33.2], [210.0, 31.7], [233.8, 30.4], [259.0, 30.2], [284.4, 30.6], [309.8, 31.2], [335.1, 32.1], [360.4, 33.6], [385.7, 36.0], [410.7, 39.8], [435.0, 45.9], [457.3, 55.6], [474.2, 70.1], [480.8, 88.4], [474.0, 106.9], [456.8, 121.7], [434.5, 132.0], [410.4, 139.4], [385.7, 144.7], [360.7, 148.6], [335.5, 151.6], [310.2, 154.1], [285.0, 156.3], [259.6, 158.0], [234.3, 158.7], [209.0, 158.4], [183.6, 157.6], [158.3, 156.1], [133.1, 153.6], [108.1, 149.6], [83.5, 144.0], [60.2, 135.7], [41.2, 122.6], [31.3, 103.8], [33.3, 82.5], [45.7, 63.4], [64.8, 48.9], [87.5, 39.1], [111.9, 32.8], [136.8, 28.8], [162.0, 25.7], [187.2, 22.7], [212.4, 20.0], [237.6, 17.3], [262.8, 14.7], [287.8, 12.3], [310.9, 10.8], [327.7, 10.4]]
     },
     {
       "id": "tut_point_a_check",
@@ -38680,11 +38306,11 @@
       "fps": 20
     },
     {
-      "id": "tut_point_a_note",
-      "file": "assets/sprites/v3/roj/tut_point_a_note.png",
+      "id": "tut_marker",
+      "file": "assets/sprites/v3/roj/tut_marker.png",
       "size": [
-        428,
-        228
+        344,
+        76
       ],
       "scale": 1,
       "frames": 1,
@@ -38692,19 +38318,99 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/tut_point_a/",
-      "note": "samouczek (scripts/ui/tutorial): pinezka w rogu 9-patch; naglowek od x 62; twardy cien w grafice (prawo/dol 8 px); min. 200x130",
+      "source": "art/v3/tut_marker/gen.py (27.12.2026 – ROBOCZE)",
+      "note": "samouczek: flamaster prowadzącej (scripts/ui/tutorial/tut_marker.gd), leży poziomo; nib = koniec filcu. Technika znaków na kamieniach wyboru postaci.",
+      "nib": [
+        5,
+        45
+      ]
+    },
+    {
+      "id": "tut_marker_tray",
+      "file": "assets/sprites/v3/roj/tut_marker_tray.png",
+      "size": [
+        388,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/tut_marker/gen.py (27.12.2026 – ROBOCZE)",
+      "note": "samouczek: rynienka na flamaster pod drukiem; rest = lewy górny róg flamastra.",
+      "rest": [
+        22,
+        -10
+      ]
+    },
+    {
+      "id": "form_tutorial",
+      "file": "assets/ui/form/form_tutorial.png",
+      "size": [
+        540,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/tut_marker/gen.py (27.12.2026 – ROBOCZE)",
+      "note": "samouczek: druk z tekstem punktów (9-patch), pasek na UNDEVIL INC. bez kodu; band = pole napisu.",
+      "band": [
+        28,
+        18,
+        490,
+        28
+      ],
       "patch_margin": {
-        "left": 56,
-        "top": 44,
-        "right": 48,
-        "bottom": 44
+        "left": 30,
+        "top": 56,
+        "right": 24,
+        "bottom": 30
       },
       "content_margin": {
         "left": 40,
-        "top": 20,
-        "right": 38,
+        "top": 62,
+        "right": 30,
+        "bottom": 24
+      }
+    },
+    {
+      "id": "form_tutorial_slim",
+      "file": "assets/ui/form/form_tutorial_slim.png",
+      "size": [
+        260,
+        300
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "status": "placeholder",
+      "source": "art/v3/tut_marker/gen.py (27.12.2026 – ROBOCZE)",
+      "note": "samouczek: wąski druk obok dużych druków (9-patch).",
+      "band": [
+        28,
+        18,
+        210,
+        28
+      ],
+      "patch_margin": {
+        "left": 30,
+        "top": 56,
+        "right": 24,
         "bottom": 30
+      },
+      "content_margin": {
+        "left": 32,
+        "top": 60,
+        "right": 20,
+        "bottom": 24
       }
     },
     {
@@ -38720,7 +38426,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "malowane proceduralnie (26.12.2026)",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
       "note": "samouczek: rama malego okienka rozmowy; klatka 0 lampka zgaszona, 1 zapalona",
       "rects": {
         "portrait": [
@@ -38744,7 +38450,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "malowane proceduralnie (26.12.2026)",
+      "source": "malowane 2D: art/v3/three/roj_25_12/tut_okno/okno.py",
       "note": "samouczek: maska portretu pod tut_frame_small (sama alfa)"
     },
     {
@@ -40072,13 +39778,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_battle_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40088,13 +39794,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_battle_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40104,13 +39810,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_battle_next.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40120,13 +39826,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_battle_locked.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40136,13 +39842,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_done.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40152,13 +39858,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_current.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40168,13 +39874,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_next.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40184,13 +39890,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_locked.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "mini-boss kończący piętro; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40200,13 +39906,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40216,13 +39922,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40232,13 +39938,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_next.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40248,13 +39954,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_locked.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40264,13 +39970,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_shop_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40280,13 +39986,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_shop_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40296,13 +40002,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_shop_next.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40312,13 +40018,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_shop_locked.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40328,13 +40034,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
       "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
@@ -40344,13 +40050,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_nimbus_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
       "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
@@ -40360,13 +40066,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
       "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
@@ -40376,13 +40082,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_sulphur_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
       "note": "węzeł oferty po wyborze drzwi (scripts/ui/route/route_bar.gd)"
@@ -40392,13 +40098,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_done.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40408,13 +40114,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_current.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40424,13 +40130,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_next.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40440,13 +40146,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_event_locked.png",
       "size": [
         144,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40456,13 +40162,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_boss_done.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40472,13 +40178,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_boss_current.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40488,13 +40194,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_boss_next.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40504,13 +40210,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_boss_locked.png",
       "size": [
         176,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40520,29 +40226,13 @@
       "file": "assets/sprites/v3/roj/route_nodes_c_link.png",
       "size": [
         24,
-        176
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
-    },
-    {
-      "id": "route_link_done",
-      "file": "assets/sprites/v3/roj/route_nodes_c_link_done.png",
-      "size": [
-        24,
-        176
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "HUD",
-      "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40551,14 +40241,14 @@
       "id": "route_cap_l",
       "file": "assets/sprites/v3/roj/route_nodes_c_cap_l.png",
       "size": [
-        72,
-        176
+        48,
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40567,14 +40257,14 @@
       "id": "route_cap_r",
       "file": "assets/sprites/v3/roj/route_nodes_c_cap_r.png",
       "size": [
-        72,
-        176
+        48,
+        168
       ],
       "scale": 1,
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40590,23 +40280,7 @@
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
-    },
-    {
-      "id": "route_plate",
-      "file": "assets/sprites/v3/roj/route_nodes_c_plate.png",
-      "size": [
-        432,
-        176
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "HUD",
-      "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40622,7 +40296,7 @@
       "frames": 1,
       "category": "HUD",
       "filter": "linear",
-      "display_scale": 0.5,
+      "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
@@ -40688,25 +40362,24 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "three.js + obróbka malarska (26.12.2026)",
-      "note": "plansza studia (scripts/ui/studio_intro.gd): mur lochu z pustym drukiem; bez liter"
+      "source": "art/v3/three/roj_25_12/studio_a/paint.py (27.12.2026)",
+      "note": "plansza studia (scripts/ui/studio_intro.gd): ciemne, rozmyte tło bez przedmiotów"
     },
     {
-      "id": "studio_a_anim",
-      "file": "assets/sprites/v3/roj/studio_a_anim.png",
+      "id": "studio_a_stamp",
+      "file": "assets/sprites/v3/roj/studio_a_stamp.png",
       "size": [
-        560,
-        560
+        1100,
+        440
       ],
       "scale": 1,
-      "frames": 12,
-      "category": "Animacje",
+      "frames": 1,
+      "category": "Ekrany",
       "filter": "linear",
       "display_scale": 1.0,
-      "fps": 12.0,
       "status": "placeholder",
-      "source": "three.js + obróbka malarska (26.12.2026)",
-      "note": "plansza studia: stempel i pieczęć ze świecą; uderzenie w klatce 2, ostatnia klatka = Ogranicz ruch"
+      "source": "art/v3/three/roj_25_12/studio_a/paint.py (27.12.2026)",
+      "note": "plansza studia: pieczątka CAMBODGAN STUDIOS, odcisk jak undevil_stamp"
     },
     {
       "id": "bonus_volt_top",

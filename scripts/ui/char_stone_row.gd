@@ -1,8 +1,8 @@
 # CharStoneRow – rząd kamieni postaci na dole ekranu wyboru postaci (21.12.2026, życzenie autora): jeden kamień na
 # postać, prostokąt wyższy niż szerszy, ścięte rogi. Kamień = kamień pola bębna automatu (wycinek `side_panel_v6_top`
 # ze slotu `reel_i`, jak PerkStrip / ReelGrid), przyciemniony mnożnikiem; na nim glif postaci (`char_glyph_<id>`:
-# klucz, działo z gazem, detektor, trzy karty, zegarek). Postać zablokowana – kamień prawie czarny i duży znak zapytania
-# (`char_glyph_unknown`). Wybór tylko klikiem w kamień (sygnał `picked`) – bez strzałek.
+# komputer, działo z gazem, detektor, trzy karty, zegarek). Postać zablokowana – kamień prawie czarny i duży znak
+# zapytania (`char_glyph_unknown`). Wybór tylko klikiem w kamień (sygnał `picked`) – bez strzałek.
 # Wybrany kamień = samo podświetlenie w kolorze światła postaci (CharEnterFx.COL `glow`; autor 23.12.2026: bez ramek):
 # ciasna jasna obwódka światła tuż przy kamieniu (`char_stone_glow_rim`) i szeroka miękka poświata
 # (`char_stone_glow_soft`), lekko pulsująca. Najechany – słabsza wersja tej samej poświaty. „Ogranicz ruch” – od razu

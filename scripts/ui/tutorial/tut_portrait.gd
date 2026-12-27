@@ -1,5 +1,6 @@
-# Portret pani z Kadr w oknie rozmowy: mina i mówienie. Taśma mówienia ma twarz spokojną, więc przy minach `impatient`
-# i `scared` zamiast ust porusza się cały kadr (o 1–2 px). „Ogranicz ruch”: sama mina.
+# Prowadząca z Kadr w oknie rozmowy: czarny kaptur bez twarzy, minę niesie poza i rekwizyt, mówienie to ruch kaptura
+# i dłoni. Taśma mówienia ma pozę spokojną, więc przy pozach `impatient` i `scared` porusza się cały kadr (o 1–2 px).
+# `tape` – duży obraz z własną taśmą (okno na cały ekran), bez min. „Ogranicz ruch”: sama poza.
 extends Control
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
@@ -19,7 +20,8 @@ var talking := false:
 			talking = v
 			_t = 0.0
 			queue_redraw()
-var head := false  # tylko twarz (kwadratowe pole)
+var tape := &""
+var head := false  # sama postać (kwadratowe pole)
 var _t := 0.0
 
 
@@ -51,6 +53,9 @@ func _draw() -> void:
 	var px := Vector2i(size)
 	var move := talking and not Settings.reduce_motion
 	var i := int(_t * FPS)
+	if tape != &"":
+		draw_texture_rect(ART.cell(tape, ORDER[i % ORDER.size()] if move else 0), Rect2(Vector2.ZERO, size), false)
+		return
 	if move and mood in TALKERS:
 		draw_texture(ART.face(mood, px, ORDER[i % ORDER.size()], head), Vector2.ZERO)
 		return

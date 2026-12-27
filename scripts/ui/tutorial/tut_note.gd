@@ -1,23 +1,25 @@
-# Notatka pani z Kadr: wydarta kartka na pinezce (`tut_point_a_note`), punkt programu, kwestia i zadanie z odręczną
-# kratką, którą po udanej czynności odhacza (`tick`). Reszta jak w tut_bubble.gd (pisanie, wtrącone linie, przyciski).
+# Druk pani z Kadr (27.12.2026): papier firmy z czerwonym paskiem UNDEVIL INC. bez kodu, pod nim wpisuje się tekst
+# punktu, niżej zadanie z odręczną kratką, którą po udanej czynności odhacza (`tick`). Licznik punktów drobno w rogu.
+# Reszta jak w tut_bubble.gd (pisanie, wtrącone linie, DALEJ).
 extends "res://scripts/ui/tutorial/tut_bubble.gd"
 
-const PAPER := &"tut_point_a_note"
+const PAPER := &"form_tutorial"
+const PAPER_SLIM := &"form_tutorial_slim"
 const CHECK := &"tut_point_a_check"
-const HEAD_AT := Vector2(62, 20)
+const SHADOW := Vector2(6, 8)
 const HEAD_PX := 16
-const HEAD_H := 28.0
 const TASK_PX := 20
 const TASK_H := 50.0
 const CHECK_SC := 0.8
 const CHECK_BACK := Vector2(8, 6)  # kratka stoi w swojej klatce z zapasem
-const PIN := Vector2(26, 18)
-const SLIM_W := 300.0  # węższa kartka ma mniejszy margines
-const SLIM_X := Vector2(30, 26)
-const TILT := -0.8  # stopnie; przechyla się sam papier
+const COUNT_PX := 14
+const COUNT_UP := 40.0  # od dołu druku
+const SLIM_W := 300.0
 const LOW := 150.0
 
 var ticked := false
+var _shade: NinePatchRect
+var _firm: Label
 var _head: Label
 var _task: Label
 var _box: TextureRect
@@ -25,11 +27,20 @@ var _tick_t := -1.0
 
 
 func _init(w := 372.0, font_px := 22) -> void:
-	super(PAPER, w, font_px)
+	super(PAPER if w > SLIM_W else PAPER_SLIM, w, font_px)
 	name = "Note"
-	_bg.pivot_offset = PIN
-	_bg.rotation_degrees = TILT
-	_head = ART.typed("", HEAD_PX, Pal.BLOOD, Rect2(HEAD_AT, Vector2(w - 100.0, 22.0)))
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_shade = ART.bubble(_id)
+	_shade.position = SHADOW
+	_shade.self_modulate = Color(Pal.VOID_DEEP, 0.6)
+	add_child(_shade)
+	move_child(_shade, 0)
+	var band := ART.rect(UiAssets.entry(_id)["band"])
+	band.size.x += w - ART.frame_px(_id).x
+	_firm = LevelPaper.ink(tr("UI_FORM_COMPANY"), HEAD_PX, Pal.BONE, band.grow_individual(-10, 0, -10, 0))
+	_firm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	add_child(_firm)
+	_head = ART.typed("", COUNT_PX, Pal.FLESH_DARK, Rect2())
 	add_child(_head)
 	_task = ART.typed("", TASK_PX, Pal.BLOOD, Rect2())
 	_task.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -45,7 +56,7 @@ func _init(w := 372.0, font_px := 22) -> void:
 	next.fit_size()
 
 
-## Nagłówek i zadanie („” – bez kratki); przed `say`.
+## Licznik i zadanie („” – bez kratki); przed `say`.
 func set_plan(head: String, task: String) -> void:
 	_head.text = head
 	_task.text = task
@@ -89,10 +100,10 @@ func _process(delta: float) -> void:
 func _layout() -> void:
 	if _box == null:  # jeszcze w _init dymka
 		return
-	var m: Dictionary = UiAssets.entry(PAPER)["content_margin"]
-	var x := float(m["left"]) if width > SLIM_W else SLIM_X.x
-	var w := width - x - (float(m["right"]) if width > SLIM_W else SLIM_X.y)
-	var y := float(m["top"]) + HEAD_H
+	var m: Dictionary = UiAssets.entry(_id)["content_margin"]
+	var x := float(m["left"])
+	var w := width - x - float(m["right"])
+	var y := float(m["top"])
 	var h := text_height(w)
 	_label.position = Vector2(x, y)
 	_label.size = Vector2(w, h)
@@ -107,12 +118,14 @@ func _layout() -> void:
 		_task.position = Vector2(tx, y)
 		_task.size = Vector2(x + w - tx, TASK_H - 8.0)
 		y += TASK_H
-	if _foot:
-		var foot := maxf(skip.size.y, next.size.y if next.visible else 0.0)
-		skip.px = ART.fit(DocFont.REGULAR, skip.text, 15, w - (next.size.x + 10.0 if next.visible else 0.0))
-		skip.fit_size()
-		skip.position = Vector2(x, y + (foot - skip.size.y) * 0.5).round()
-		next.position = Vector2(x + w - next.size.x + 6.0, y + (foot - next.size.y) * 0.5).round()
-		y += foot
+	if _foot and next.visible:
+		next.position = Vector2(x + w - next.size.x + 6.0, y).round()
+		y += next.size.y
+	elif _head.text != "":
+		y += COUNT_PX
 	size = Vector2(width, maxf(LOW, ceilf(y + float(m["bottom"]))))
+	_head.position = Vector2(x, size.y - COUNT_UP)  # przy zadaniu z prawej, przy DALEJ z lewej
+	_head.size = Vector2(w, COUNT_PX + 4.0)
+	_head.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if job else HORIZONTAL_ALIGNMENT_LEFT
 	_bg.size = size
+	_shade.size = size

@@ -71,7 +71,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 
 ## Zegar i bossowie
 
-- **ustalone:** Czas liczy zegarek. Na piętro losowo około 11–14 minut (od 26.12; wcześniej 10–15), zależnie od postaci i drogi. Zegar stoi, gdy wisi sztandar piętra.
+- **ustalone:** Czas liczy zegarek. Na piętro losowo około 11–14 minut (od 26.12; wcześniej 10–15), zależnie od postaci i drogi. Zegar stoi, gdy widać planszę tytułową piętra (dawniej: sztandar piętra).
 - **ustalone:** Na ostatnim piętrze trzeba pokonać głównego bossa w wyznaczonym czasie.
 - **ustalone:** Na niższych piętrach trzeba zabić co najmniej mini-bossa, żeby zejść.
 - **otwarte:** Zegar bossa: jeden zegar piętra, osobny krótki zegar po wejściu na bossa (na przykład minuta, porażka kończy bieg), czy baza plus część zaoszczędzonego czasu. Trzeba zamknąć drogę do nadużywania czasu.
@@ -262,7 +262,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Start fali:** przycisk w nowym stylu (nie stary pikselowy), np. wbicie pieczątki; miejsce do ustalenia (lewa strona pola albo panel boczny) – warianty w przygotowaniu.
 - **Przerwa po zwykłej fali:** 15 s (rozważane 30 s), licznik widoczny na ekranie, automat w tym czasie jest niebojowy. Czas przerwy odejmuje się od głównego czasu.
 - **Mini-boss i boss:** przed nimi znowu przygotowania bez limitu, start przyciskiem.
-- **Sztandar:** przy wejściu duży z nazwą piętra, potem zmienia się w mały z rozkładem fal – widać 6 fal, okno przekłada się po przejściu poprzedniej.
+- **Sztandar:** przy wejściu duży z nazwą piętra, potem zmienia się w mały z rozkładem fal – widać 6 fal, okno przekłada się po przejściu poprzedniej. **Nieaktualne od 27.12:** nazwę i numer piętra pokazuje tylko plansza tytułowa na starcie piętra; w trakcie gry pasek trasy jest bez nazwy (sekcja „Runda 27.12”).
 - **Odłożone do przemyślenia:** nowe postacie zamiast Rzeźnika i Pokutnika; co perki robią z automatem.
 - **Rodzina `seal`:** doszły Rozdzielacz Klątw i Archiwum Grzechów (razem 16 pułapek).
 - **Nieprawidłowości:** nowe kary i reguła 1→3, 2→2, 3+→1 druków wchodzą do istniejącej wizyty kontrolera (bez osobnego systemu).
@@ -321,7 +321,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Mapy: kierunek ponownie OTWARTY** (cofa „pewnik" o mapach płaskich bez ściany; rozstrzygnięte roboczo w rundzie 26.12 (3): płaskie plansze, same tła, bez narysowanych gniazd – sekcja na końcu pliku). Autor rozważa zostanie przy widoku ze ścianą, jak dziś i jak w The Binding of Isaac. Pewne: tła mają być **malowane**, bez sztywnych, widocznych ram. Pięć makiet płaskich układów (siatka, ścieżka, wyspy, pierścień, tory) jest w artefakcie „fale, walka i armia" jako materiał do namysłu. Próba: dwa tła ze ścianą w three.js (loch i biuro/archiwum).
 - **Zamysł pola gry:** rozstawianie pułapek przypomina tower defense, ale sens jest inny – **czyścimy pomieszczenia**; demony nie mają celu, do którego idą, i nie bronimy przejścia. Miejsca na pułapki (sloty) istnieją w zasadach, ale **nie są dosłownie narysowane** jako kratki.
 - **Pułapki:** cała szesnastka przemalowana – bez złota, prąd w błękicie `#559fe8` / `#275290` (tokeny `volt`, `volt-dark`).
-- **Niebieski:** wariant „C elektryczny" – `volt` `#559fe8`, `volt-dark` `#275290` (na razie; może wrócić do zmiany). Cyfry odliczania przerwy w liczniku w `volt` zamiast złota.
+- **Niebieski:** wariant „C elektryczny" – `volt` `#559fe8`, `volt-dark` `#275290` (na razie; może wrócić do zmiany). Cyfry odliczania przerwy w liczniku w `volt` zamiast złota. **Nieaktualne od 27.12:** cyfry przerwy są białe (sekcja „Runda 27.12”).
 - **Pułapki bez złota zaakceptowane.** Rodzina mechaniczna zostaje jak jest; później ewentualnie wyróżnić ją szarościami i odrobiną czerwieni.
 - **Ikona Złomu:** czerwone koło zaworu z ukosa (w grze); pozostałe próby usunięte. Obawa autora: reszta ikon ma perspektywę frontalną.
 - **Poprawki pola gry z 25.12 (paski życia, przerwa w liczniku, alarm czasu, kwit po fali, znacznik hordy) zaakceptowane** – „wygląda dobrze i spójnie".
@@ -338,7 +338,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Pewnik:** w obrębie jednego piętra układ pomieszczenia (miejsca na pułapki) jest STAŁY – nie zmienia się co falę/rundę.
 - **Otwarte, większy temat:** co się dzieje z pułapkami i układem przy przechodzeniu MIĘDZY piętrami.
 - **Deszcz monet (zmiana, 25.12 noc):** zamiana pól bębnów na monety odpada na razie. Robocza wersja: zaklęcie daje **więcej monet za zabite stwory** przez pewien czas; działa od razu w walce. Autor nie rozwija teraz tej mechaniki.
-- **Złom → „Zawory" (nazwa dla gracza; 25.12 noc).** Wewnętrzne id waluty zostaje `scrap`. Ikona: w pasku walut czerwone koło z ukosa (minimalnie pomniejszone), na bębnach koło na wprost (do sprawdzenia w kontekście).
+- **Złom → „Zawory" (nazwa dla gracza; 25.12 noc).** Wewnętrzne id waluty zostaje `scrap`. Ikona: od 27.12 wszędzie czerwone koło na wprost (wcześniej w pasku walut koło z ukosa) – sekcja „Runda 27.12”.
 - **Klimat:** steampunk rośnie, średniowiecze trochę ustępuje – na razie dopuszczalne. Średniowieczne MUSI zostać: religijne pomieszczenia, sztandary, druki na „papirusie".
 - **Stal** (`steel` `#a9adb8`, `steel-dark` `#74778a`) dodana do palety na próbę jako kolor metalu maszyn (paleta: 27 tokenów).
 
@@ -350,7 +350,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - Wszystko, co uruchamiam, ma iść jako workflow z wieloma agentami.
 - **Usunąć zakładkę Akta** (wybór piętra, 3 poziomy) – nie ma sensu w nowej grze. Uwaga: to nie znaczy, że wyboru poziomu przed grą nie ma – od rundy 26.12 (3) **poziom trudności zlecenia** wybiera się na ekranie wyboru bohatera (sekcja na końcu pliku).
 - **Usunąć stare ilustracje i koncepty**, które nie są i nie będą używane.
-- **Samouczek** całej gry po kolei: przy pierwszej nowej grze pytanie, czy go uruchomić; start – rozmyte biuro, odbieramy połączenie wideo od pani z HR, która wszystko tłumaczy.
+- **Samouczek** całej gry po kolei: przy pierwszej nowej grze pytanie, czy go uruchomić; start – odbieramy połączenie wideo od pani z HR, która wszystko tłumaczy. Od 27.12 rozmyte biuro jest tylko pod pytaniem; dzwonienie to cały ekran firmowego komunikatora, połączenia nie da się odrzucić, a pytanie pada tylko raz (sekcja „Runda 27.12”).
 - **Ścieżka piętra u góry ekranu:** sale bitewne, mini-bossy, bossy, sklep; grafiki mniej pikselowe, w stylu zakładek. **Bez rozgałęzień – idziemy prosto do przodu.**
 - **Pokoje eventowe (pomysł + wstępna implementacja):** przystanek na ścieżce, w którym gracz coś wybiera (jak pokoje z wyborem w roguelike'ach z salami). Szczegóły później; jeśli się nie sprawdzi – do usunięcia.
 - **Wejście do pokoju głównego bossa:** najpierw malowana ilustracja (plansza), potem wejście do sali, przygotowanie i dopiero walka. Na razie tak; dalej zobaczymy.
@@ -366,7 +366,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Prowadząca samouczek:** dotychczasowy portret (gładki render 3D) odrzucony – ma być **postać w kapturze, malowana, w stylu gry**.
 - **Ikony ukończenia klasy:** wersja „bardzo dokładna" odrzucona – poziom 1 jak tusz, poziom 2 ten sam rysunek pomalowany, prosto.
 - Na razie nic więcej nowego – tylko dokończyć przerwane zadania.
-- **Intro studia (26.12):** plansza studia przed menu, malowana w stylu gry; nazwa w jednym kluczu `UI_STUDIO_NAME` (podyktowana głosowo jako „Cambodgan Studios” – pisownia potwierdzona 26.12).
+- **Intro studia (26.12):** plansza studia przed menu, malowana w stylu gry; nazwa „Cambodgan Studios” (podyktowana głosowo, pisownia potwierdzona 26.12). Od 27.12 napis jest w grafice pieczątki, nie w kluczu tekstu – patrz „Runda 27.12”.
 - **Losowa ścieżka piętra:** piętro nie ma wyglądać zawsze tak samo – różne rozłożenie fal, eventów, sklepu (generator z ziarna, przełącznik `phase.route.random`). Bez rozgałęzień mapy.
 - **Wybór pokoju eventowego:** na przystanku eventu gracz wybiera drzwi niebiańskie albo piekielne (albo omija).
 - **Automat w bonusie:** dotychczasowy wygląd odstaje (stary, krwawy) – wersja elektryczna (volt + stal) z animacją przemiany; stary wygląd za przełącznikiem.
@@ -374,7 +374,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 
 ## Decyzje 26.12
 - **Ikony ukończenia klasy:** para A (czaszka) – poziom 1 sam tusz, poziom 2 ta sama pomalowana.
-- **Portret prowadzącej samouczek:** A (twarz w cieniu).
+- **Portret prowadzącej samouczek:** A (twarz w cieniu). **Nieaktualne od 27.12:** prowadząca to czarny kaptur bez twarzy (sekcja „Runda 27.12”).
 - **Nazwa studia:** „Cambodgan Studios” – pisownia potwierdzona.
 - **Piętra mają różne nazwy (robocze):** 1 Piwnica zakładowa, 2 Archiwum spraw, 3 Kotłownia, 4 Krypta założycieli, 5 Kaplica zakładowa; ostatnie piętro życia zawsze „Otchłań” (przy obecnych 3 piętrach: Piwnica zakładowa → Archiwum spraw → Otchłań). Nazwy w `data/floors.json` i `locale/strings.csv`.
 - **Start z samouczkiem** też ma pieczątkę i planszę piętra; prowadząca dzwoni dopiero po niej.
@@ -546,6 +546,7 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
   4. Pasek trasy u góry zasłania pas ściany (regały, witraże).
 
 ### 5. Ręka HR w samouczku – sam rękaw i czarna dłoń
+- **Nieaktualne od 27.12:** ręki nie ma – elementy zakreśla flamaster; pliki `tut_point_a_hand*`, `tut_point_a_tap*` i `hr_hand.gd` usunięte (sekcja „Runda 27.12” → „Samouczek po przebudowie”). Reszta tego punktu to historia.
 - **Co robi:** wskazująca ręka prowadzącej to teraz sam ciemnofioletowy rękaw szaty z postrzępionym brzegiem i cienką czerwoną lamówką oraz **czarna dłoń malowana luźnym pędzlem**, bez paznokci i detali. Identyfikator na łańcuszku zniknął. Rozmiary, 8 klatek stuknięcia i punkt czubka palca bez zmian.
 - **Gdzie zmienić:** `assets/sprites/v3/roj/tut_point_a_hand.png`, `tut_point_a_hand_bare.png`, `tut_point_a_tap.png`, `tut_point_a_tap_bare.png`; generator `art/v3/three/runda27_reka_hr/reka.py`; rysowanie w `scripts/ui/tutorial/hr_hand.gd`.
 - **Tymczasowe:** cała grafika; jaśniejszy brzeg dłoni (dodany, żeby nie ginęła na ciemnym panelu – wygląda trochę jak poświata).
@@ -582,3 +583,82 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
   2. Siódmy symbol sprawia, że każde z pozostałych zaklęć ładuje się o ok. 14% wolniej – obniżyć progi `charge_need` albo wagę `cleanup`?
   3. Logika liczy 4 s od pociągnięcia, więc gęsty dym widać krócej; pełne 4 s na ekranie = `duration_s` ok. 5,5 (to też wzmacnia zaklęcie).
   4. Stwory w dymie słabo widać; wydajność shadera na prawdziwej karcie graficznej niesprawdzona; dym ×3 (12 s) i dym po wczytaniu zapisu nieoglądane.
+
+## Runda 27.12
+
+### Samouczek tylko przy pierwszej nowej grze
+- **Co się zmieniło:** z menu głównego zniknęła pozycja SZKOLENIE (zostały: Nowe Zlecenie, Udziały, Ustawienia, Wyjdź; z zapisem dochodzi Kontynuuj). Samouczek odpala się tylko przy **pierwszej** nowej grze i tylko, gdy gracz odpowie TAK na pytanie. Odpowiedź (TAK albo NIE) jest zapamiętana w zapisie konta (`tutorial_asked`) – przy kolejnych nowych grach pytania nie ma.
+- **Powtórka:** Ustawienia → zakładka STEROWANIE → wiersz „Powtórz szkolenie” (WŁ. / WYŁ.). Włączone = następne Nowe Zlecenie znowu zacznie się od pytania o szkolenie (także u gracza z wieloma zleceniami); po odpowiedzi przełącznik sam się wyłącza. Działa też z Ustawień otwartych w pauzie. Zapis konta: `tutorial_replay` (stare zapisy = wyłączone).
+- **Gdzie zmienić:** logika `scripts/systems/tutorial_system.gd` (`should_ask`, akcja `tutorial_replay`), wiersz `scripts/ui/settings_screen.gd`, teksty `UI_SETTINGS_TUTORIAL_REPLAY`, `UI_SETTINGS_TUTORIAL_REPLAY_HINT` w `locale/strings.csv`; `data/balance.json` → `tutorial.enabled` wyłącza pytanie i wiersz naraz.
+- **Otwarte:** czy powtórka ma pytać (jak teraz), czy od razu startować szkolenie bez pytania; czy wiersz ma zostać w STEROWANIU, czy dostać własne miejsce.
+
+### Wybór bohatera: ikona Pracownika, znak zapytania, nagłówek karty
+- **Ikona Pracownika:** na kamieniu zamiast klucza stary komputer biurowy (monitor kineskopowy + klawiatura), malowany jak pozostałe kamienie (84×84, te same beże, plamy krwi). Plik `assets/ui/char_select/glyph_condemned.png`, wpis `char_glyph_condemned` w `data/assets.json`; źródła `art/v3/three/char_glyphs/`.
+- **Postać zablokowana:** pikselowy „?” zastąpiony malowanym znakiem zapytania w tym samym stylu (`glyph_unknown.png`, `char_glyph_unknown`). Stany kamienia (wybrany, najechany, zablokowany) dalej rysuje kod `CharStoneRow`.
+- **Nagłówek karty postaci:** tylko „UNDEVIL INC.” po lewej i sam kod po prawej – P-01 … P-05 (bez „AKTA OSOBOWE”); tekst `UI_CHAR_WORKER_FMT` w `locale/strings.csv`. Ta sama karta jest na planszy odblokowania postaci.
+- **Nazwy klas:** w tekstach gracza nie ma już „Skazańca” – jest Pracownik / Rzeźnik / Pokutnik / Hazardzista / Zegarmistrz (`CHAR_*_NAME`); stara nazwa została tylko w komentarzach kodu i id `condemned`.
+- **Otwarte:** kod z myślnikiem (P-01) czy bez (P01); czy pozostałe druki (raport, warunki, kwit, wykaz…) też skrócić do „firma + kod”.
+
+### Pasek trasy bez nazwy piętra
+- **Co się zmieniło:** z paska trasy zniknęła tabliczka z numerem i nazwą piętra (razem z dymkiem). Nazwę i numer piętra pokazuje tylko plansza tytułowa na starcie piętra. Pasek jest krótszy i dalej wyśrodkowany nad polem gry; rama, węzły, linia postępu i wózek „tu jesteś” bez zmian. Stary sztandar `floor_sign` zostaje tylko jako zapas przy `ui.route_bar` = false.
+- **Gdzie zmienić:** `scripts/ui/route/route_bar.gd`, `scripts/ui/route/route_stop.gd`; plansza tytułowa: `scripts/ui/transitions/_hub.gd`. Usunięte: wpis `route_plate` w `data/assets.json`, plik `route_nodes_c_plate.png`, teksty `UI_ROUTE_FLOOR_FMT`, `UI_ROUTE_FLOOR_TIP_FMT`.
+
+### Pasek trasy mniejszy, bez zielonej linii i lampek
+- **Co się zmieniło:** węzły mniejsze o 10% (`SC` 0,5 → 0,45), cały pasek węższy o ok. 12%, rama niższa o ok. 17%. Końce ramy gładkie (bez zębatek). Zniknęły: zielona linia postępu (także przy przejeździe znacznika) i lampki nad węzłami z poświatą. Pasek życia bossa i plakietki pod nim podjechały o 8 px.
+- **„Tu jesteśmy” bez linii:** bieżące okienko ma jasną obwódkę i lekką poświatę, pod nim czerwony znacznik, który dalej przejeżdża między węzłami. Ukończone węzły zostają zielone z ptaszkiem, zablokowane ciemne.
+- **Kontrola (zrzuty i film sondy `route_probe`):** w środku piętra, w Sklepie i na bossie miejsce widać od razu (zielone / jasne / ciemne). Najsłabiej na samym starcie piętra – nie ma jeszcze zielonych węzłów, a następny węzeł jest prawie tak jasny jak bieżący; różni je tylko obwódka i mały znacznik.
+- **Gdzie zmienić:** `scripts/ui/route/route_bar.gd` (`SC`), `scripts/ui/route/route_stop.gd`; grafiki `route_nodes_c_*` ze źródła `art/v3/three/roj_25_12/route_nodes_c/`; rozmiary wpisów `route_*` w `data/assets.json`. Usunięte: `route_nodes_c_link_done.png` z wpisem w manifeście.
+- **Otwarte:** czy na starcie piętra przyciemnić węzeł „następny” albo powiększyć znacznik; baner z nazwą hordy na chwilę zasłania pasek przy starcie fali – zostawić czy obniżyć.
+
+### Ikona Zaworów na wprost
+- **Co się zmieniło:** ikona Zaworów to koło widziane na wprost (karbowana obręcz, 4 ramiona, stalowa nakrętka), w tej samej czerwieni i siatce pikseli co sąsiednie waluty; w prawym panelu 44×44 px, równo z monetami i Duszą. Podmieniona wszędzie, gdzie gra bierze ją z manifestu (panel, koszt na druku budowy, plakietki naprawy, sklep, kwit, bębny, stan „brak”).
+- **Gdzie zmienić:** generator `art/v3/gen_valve_front.py`; pliki `assets/sprites/v3/cellar/icon_scrap*.png`, `assets/ui/reels/sym_scrap.png`; wysokość ikony w `scripts/ui/j4/resource_row.gd`.
+- **Otwarte:** stare, nieużywane już pliki `assets/sprites/ui/icon_scrap.png` i `assets/sprites/v3/roj/scrap_valve_a1*.png` – usunąć?
+
+### Plansza studia – sama pieczątka na ciemnym tle
+- **Co się zmieniło:** plansza przed menu to ciemne, malowane i rozmyte tło (kolory biura z menu) i na środku tylko pieczątka: duże „CAMBODGAN”, w linii niżej „STUDIOS” – ten sam krój i układ co „UNDEVIL INC.”. Pieczątka **nie jest wbijana**: płynnie się pojawia, stoi i gaśnie razem z tłem. Bez wstrząsu i bez dźwięku.
+- **Bez zmian:** dowolny klawisz, klik albo przycisk pada pomija planszę; gra wczytuje się pod nią w tle; „Ogranicz ruch” pokazuje od razu gotową planszę.
+- **Gdzie zmienić:** czasy i wyłącznik – `data/balance.json` → `ui.studio_intro` (`enabled`, `seconds`, `fade_s`, `stamp_delay_s`, `skip_s`); grafiki `studio_a_bg`, `studio_a_stamp` w `data/assets.json`; napis – generator `art/v3/three/roj_25_12/studio_a/paint.py` (napis jest w grafice, kluczy `UI_STUDIO_NAME` i `UI_STUDIO_PRESENTS` już nie ma); kod `scripts/ui/studio_intro.gd`.
+- **Przy okazji:** menu po planszy jest ciemne od pierwszej klatki (wcześniej jedna jasna klatka biura przed przyciemnieniem) – `scripts/ui/main_menu_screen.gd`, `INTRO_DIM`.
+- **Otwarte:** pisownia – 27.12 autor podyktował „Cambodżan”; zostało potwierdzone 26.12 „Cambodgan”. Zmiana to jedno słowo w `paint.py` i ponowne wygenerowanie pieczątki.
+
+### Przerwa i zejście na piętro: licznik, stempel
+- **Licznik przerwy biały:** odliczanie przerwy w prawym panelu ma białe cyfry (`Pal.BONE`) zamiast niebieskich; przerwę od zwykłego zegara piętra odróżnia tylko znak pauzy (dwie kreski) przed cyframi. Płytka „BEZ LIMITU” z przygotowania zniknęła razem z tekstem `UI_PHASE_UNTIMED`. Gdzie zmienić: `scripts/ui/j4/hourglass_niche.gd`.
+- **Druk zejścia dostaje stempel:** sprawdzone prawdziwymi kliknięciami – po kliknięciu „Schodzę” stempel uderza po ok. 0,15 s, odcisk UNDEVIL INC. stoi ok. 0,85 s, ekran gaśnie i dopiero wtedy rusza plansza piętra. Kodu gry nie trzeba było zmieniać; pilnuje tego test `tests/scenes/test_floor_stamp.gd`. Czas odcisku: `REST_S` w `scripts/ui/choice_fullscreen.gd` (wspólny dla wszystkich druków wyboru).
+- **Przejścia między salami i plansza piętra:** bez zmian, na razie zostają.
+- **Do przemyślenia (pomysł autora, nie decyzja): stały czas przygotowania na każdą rundę** – zawsze taki sam; kto przygotowuje się dłużej, ma mniej czasu na walki. Nie wdrażać bez osobnej decyzji. Od tego zależy też ostateczny wygląd licznika przerwy (kolor i znak pauzy są na razie).
+
+### Samouczek po przebudowie (uwagi autora z 27.12)
+- **Pytanie:** druk ma w nagłówku tylko „UNDEVIL INC.” i kod „K-1” (kod roboczy, oznaczenia druków do ustalenia później); zdania „znajdziesz to potem w menu” nie ma. Przyciski TAK / NIE bez zmian.
+- **Dzwoni:** cały ekran to rozmyte okno własnego, firmowego komunikatora („Rozmównica”, nie kopia żadnego prawdziwego programu), na środku kafel z prowadzącą i **jedna zielona słuchawka ODBIERZ**. Odrzucić się nie da – kto wybrał szkolenie, ten je ma.
+- **Prowadząca:** czarny kaptur, w środku sama czerń – bez twarzy, okularów i jasnych dłoni (czarne rękawiczki). Nastrój pokazuje poza (pióro, machanie, uniesiony palec).
+- **Po odebraniu od razu mówi** pierwszą kwestię w dużym oknie rozmowy; pod tekstem zwykłe DALEJ (nie ma „Zaczynajmy”). Po kliknięciu okno zjeżdża do rogu i zostaje tam mały kafel.
+- **Pominąć szkolenia się nie da:** przycisków „pomiń” / „zakończ szkolenie” nie ma na druku, w oknie ani w menu pauzy. Zostaje zwykłe „Porzuć zlecenie” z pauzy.
+- **Punkty lecą na jednym druku:** czerwony pasek „UNDEVIL INC.” bez kodu, tekst wpisuje się literami; bez karteczek, pinezek i „Punkt x z y” (został drobny licznik „3/19”). Klik w druk pokazuje cały tekst, drugi działa jak DALEJ. Zadanie do wykonania to czerwona linia z kratką, np. „Pociągnij wajchę”.
+- **Flamaster zamiast ręki:** przed pierwszym zakreśleniem leży w rynience pod drukiem (ok. 1,2 s), potem sam wylatuje i rysuje pętlę wokół elementu – gracz niczego nie klika. Gdy trzeba w coś kliknąć, zostaje przy tym elemencie i stuka; gdy tylko pokazuje, wraca do rynienki. Pętla jest wszędzie czerwona.
+- **Sprawdzone 27.12 prawdziwymi kliknięciami** (sonda `tests/scenes/tutorial_probe.gd --clicks`, PL i początek EN): TAK, ODBIERZ, wszystkie DALEJ, wajcha, wajcha bitewna, start fali i hordy z trasy, ROZŁĄCZ – działają. Nigdzie nie ma „pomiń”, „odrzuć”, ręki ani karteczek; prowadząca nie ma twarzy w żadnym ujęciu.
+- **Gdzie zmienić:** przebieg `data/tutorial/steps.json` i `scripts/systems/tutorial_system.gd`; wygląd `scripts/ui/tutorial/` (`call_screen.gd`, `live_window.gd`, `tut_note.gd`, `pointer.gd`, `tut_marker.gd`, `tut_portrait.gd`); grafiki `tut_*` i `form_tutorial*` w `data/assets.json` (wszystkie robocze – autor poprawi sam); nazwa komunikatora `UI_TUT_APP_TITLE`, kod druku `UI_TUT_FORM_NO`.
+- **Tymczasowe:** wszystkie grafiki samouczka, kod „K-1”, nazwa „Rozmównica”.
+- **Otwarte (z kontroli):**
+  1. Krok „Podbij pozwolenie”: flamaster zakreśla tylko zakładkę MASZYNY. Po jej otwarciu nie pokazuje już przycisku ZBUDUJ, a zadanie na druku się nie zmienia.
+  2. Przy otwartej zakładce MASZYNY druk leży na czwartej karcie pułapki (zasłania jej dół). Następny punkt każe wtedy „kliknąć świecącą salę u góry”, której nie widać – dopiero kratka mówi „Zamknij zakładkę”.
+  3. Na ekranach wyboru (premia, „Co dalej?”, drzwi firm) flamaster niczego nie zakreśla – jest sam wąski druk. Przy drzwiach firm druk z kaflem stoi między skrzydłami i lekko zachodzi na ramę prawych drzwi; przy premii dotyka krawędzi pierwszej karty.
+  4. Pusta rynienka pod drukiem jest widoczna cały czas, gdy flamaster jest przy elemencie – zostawić czy chować.
+  5. Na pożegnaniu i wtrąceniach w rogu druku jest napis „Przy okazji” (zamiast licznika) – przy pożegnaniu nie pasuje.
+  6. Ostatni punkt na raporcie ma ROZŁĄCZ zamiast DALEJ – zostawić?
+  7. Animacja startu zegara na 1. piętrze szkolenia: pierwsze punkty trzymają pauzę, więc może nie zagrać – do sprawdzenia razem ze zmianą „start zegara”.
+  8. Druk pytania leży jeszcze na starym rozmytym biurze (dzwonienie ma już tło komunikatora).
+  9. Kolor pętli na ciemnym tle: jest czerwony; wcześniej był kremowy – autor nie rozstrzygnął.
+
+### Start zegara piętra dopiero na ekranie gry
+- **Co się zmieniło:** zegar piętra stoi pod pieczątką i planszą piętra, a po ich zejściu jeszcze przez animację: czas piętra wbija się duży na środek pola (z zegarkiem), stoi ok. 1 s, maleje i łukiem wpada do licznika w prawym panelu; licznik błyska i dopiero wtedy zegar rusza. Całość 1,5 s. Do lądowania tabliczka licznika jest pusta. Tak samo na każdym piętrze.
+- **Kontrola liczbą (27.12, prawdziwy start: menu → wybór bohatera → pieczątka → plansza → gra, klatki co 0,25 s):** na pierwszej klatce ekranu gry ubyło **0,00 s** – piętro 1 (2,7 s po wejściu) i piętro 2 (1,8 s po zejściu). Zegar rusza 1,5 s później, razem z końcem animacji.
+- **Uwaga o „6 sekundach”:** tej straty nie udało się odtworzyć – pauza pod pieczątką i planszą była w grze już od 26.12; nowa jest dopiero pauza na czas animacji.
+- **Bezpiecznik:** gdyby animacja się nie skończyła, logika sama puszcza zegar po 2,5 s; start fali też go puszcza. „Ogranicz ruch”: czas stoi na środku 1,5 s i znika, bez lotu i błysku. W menu pauzy animacja stoi.
+- **Boty i symulacja:** bez tej pauzy i bez animacji (działa tylko z ekranem).
+- **Gdzie zmienić:** czasy i wyłącznik – `data/balance.json` → `ui.clock_start` (`enabled`, `seconds`, `hold_seconds`, `pop_seconds`, `flash_seconds`, `guard_seconds`; ROBOCZE); logika `scripts/systems/floor_clock.gd` (pauza `clock_start`, akcja `start_floor_clock`); animacja `scripts/ui/clock_start.gd`; licznik `scripts/ui/j4/hourglass_niche.gd`.
+- **Grafiki tła plansz pięter:** bez zmian – autor podmieni sam (mają być mocniej rozmyte, jak reszta grafik).
+- **Otwarte:**
+  1. Szkolenie: czasu nie ubywa (0,00 s), ale animacji nie widać – ekran dzwoniącego komunikatora zakrywa pole gry zaraz po planszy. Poprawka to jeden warunek w `scripts/ui/tutorial/_hub.gd` (`_start_covered()`: czekać też na pauzę `clock_start`).
+  2. Na środku pola stoi Maszyna – zegarek obok czasu przez chwilę częściowo ją zasłania; czas jest czytelny.
+  3. Piętro 3 nie było oglądane (idzie tą samą drogą co piętro 2).

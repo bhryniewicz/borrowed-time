@@ -12,9 +12,10 @@
 # wyśrodkowane w pionie i poziomie po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru).
 # 24.12.2026 (autor): w tabliczce jest zawsze tylko czas – linia kosztu pociągnięcia (zegarek + 0:05) usunięta;
 # koszt podaje dymek wajchy (ReelLever).
-# 25.12.2026 (autor): w przerwie między falami (pętla piętra) tabliczka odlicza przerwę – cyfry `gold` i znak pauzy;
+# 25.12.2026 (autor): w przerwie między falami (pętla piętra) tabliczka odlicza przerwę – cyfry `bone` i znak pauzy;
 # po przerwie wraca zegar piętra, który cały czas leciał w tle. Mało czasu (`ui.low_time_seconds`): cyfry `alarm`,
 # co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
+# 27.12.2026: na starcie piętra tabliczka jest pusta, aż ClockStart przyniesie czas ze środka ekranu (`land` – błysk).
 class_name HourglassNiche
 extends Control
 
@@ -66,6 +67,7 @@ const TICK_UP := 2.0  # px drgnięcia cyfr
 var _on_break := false
 var _low_s := -1  # ostatnia odtyknięta sekunda (-1 – czasu jest dość)
 var _tick_t := -1.0
+var _land_t := -1.0  # błysk po przylocie czasu (ClockStart)
 var _drop_t := -1.0
 var _drop_ticks := 0  # o tyle czasu zegar spadł
 
@@ -151,6 +153,23 @@ func drop_from(surplus_s: float) -> void:
 	refresh()
 
 
+## Czas piętra właśnie wpadł do tabliczki: błysk (`ui.clock_start.flash_seconds`) i podbicie cyfr.
+func land() -> void:
+	_land_t = 0.0
+	_bump_t = 0.0
+	refresh()
+
+
+## Czas pokazuje jeszcze ClockStart na środku ekranu (przy „Ogranicz ruch” nic nie leci, więc cyfry stoją).
+func awaits_time() -> bool:
+	return Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and not Settings.reduce_motion
+
+
+## Pauza startu zegara nie przygasza licznika.
+func _dimmed() -> bool:
+	return Hourglass.pause_reasons().any(func(r: StringName) -> bool: return r != Hourglass.PAUSE_CLOCK_START)
+
+
 ## Ile czasu dolicza jeszcze pokaz przycięcia.
 func _drop_left() -> int:
 	if _drop_t < 0.0 or _drop_t >= DROP_S or Settings.reduce_motion:
@@ -190,7 +209,11 @@ func clear_held() -> void:
 
 
 func _process(delta: float) -> void:
-	if _bump_t < 0.0 and _drop_t < 0.0 and _tick_t < 0.0:
+	if _land_t >= 0.0:
+		_land_t += delta
+		if _land_t >= float(DB.balance.get_value("ui.clock_start.flash_seconds", 0.0)):
+			_land_t = -1.0
+	if _bump_t < 0.0 and _drop_t < 0.0 and _tick_t < 0.0 and _land_t < 0.0:
 		if break_shown() or _on_break:
 			refresh()
 		return
@@ -239,7 +262,7 @@ func break_shown() -> bool:
 
 func refresh() -> void:
 	_tick_low()
-	var st := &"alarm" if low_time() else (&"paused" if Hourglass.is_paused() else &"normal")
+	var st := &"alarm" if low_time() else (&"paused" if _dimmed() else &"normal")
 	if st != _state:
 		_state = st
 		_show_glass(st == &"alarm")
@@ -250,50 +273,63 @@ func refresh() -> void:
 		else Hourglass.format_mmss(_shown_ticks() + _drop_left())
 	var bump := _bump_t >= 0.0
 	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
-	_timer.add_theme_color_override(&"font_color", Pal.VOLT if _on_break else ink)
+	_timer.add_theme_color_override(&"font_color", Pal.BONE if _on_break else ink)
 	var up := TICK_UP if bump and _bump_t < 0.16 or _tick_t >= 0.0 else 0.0
 	_timer.position = _timer_pos() - Vector2(0, up)
-	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" else Color.WHITE
+	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" and _land_t < 0.0 else Color.WHITE
 	_timer.tooltip_text = tr("HUD_BREAK" if _on_break else "HUD_SAND")
-	_timer.self_modulate.a = 0.0 if typewriter else 1.0
-	_type.visible = typewriter
+	_timer.self_modulate.a = 0.0 if typewriter or awaits_time() else 1.0
+	_type.visible = typewriter and not awaits_time()
 	_type.queue_redraw()
 
 
-## Czas krojem maszynowym: każda cyfra na środku stałego pola, całość na środku tabliczki.
+## Czas krojem maszynowym na środku tabliczki.
 func _draw_type() -> void:
-	var txt := _timer.text
-	var w := 0.0
-	for ch in txt:
-		w += TYPE_COLON if ch == ":" else TYPE_CELL
-	var base := timer_rect.position.y + roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5)
-	base -= _timer_pos().y  # układ Labela; podskok przy zysku czasu niesie sam Label
+	var mid := timer_rect.get_center() - _timer_pos()  # układ Labela; podskok przy zysku czasu niesie sam Label
+	mid.y = timer_rect.position.y + roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5) \
+		- TYPE_SIZE * TYPE_CAP * 0.5 - _timer_pos().y
 	var col := _timer.get_theme_color(&"font_color")
-	var left := timer_rect.position.x - _timer.position.x + roundf((timer_rect.size.x - w) * 0.5)
+	if _land_t >= 0.0:
+		_type.draw_rect(Rect2(timer_rect.position - _timer_pos(), timer_rect.size), Pal.BONE_SHADE)
+		paint_time(_type, _timer.text, mid, 1.0, Pal.INK, Pal.BONE_SHADE)
+		return
 	if _on_break:
-		left += roundf((BREAK_ICON_W + BREAK_ICON_GAP) * 0.5)
-		var at := Vector2(left - BREAK_ICON_GAP - BREAK_ICON_W,
-			roundf(base - (TYPE_SIZE * TYPE_CAP + BREAK_BAR.y) * 0.5))
+		mid.x += roundf((BREAK_ICON_W + BREAK_ICON_GAP) * 0.5)
+		var left := roundf(mid.x - time_width(_timer.text) * 0.5)
+		var at := Vector2(left - BREAK_ICON_GAP - BREAK_ICON_W, roundf(mid.y - BREAK_BAR.y * 0.5))
 		for x: float in [0.0, BREAK_ICON_W - BREAK_BAR.x]:
 			var bar := Rect2(at + Vector2(x, 0), BREAK_BAR)
 			_type.draw_rect(bar.grow(2.0), Pal.INK)
 			_type.draw_rect(bar, col)
+	paint_time(_type, _timer.text, mid, 1.0, col)
+
+
+static func time_width(txt: String) -> float:
+	var w := 0.0
+	for ch in txt:
+		w += TYPE_COLON if ch == ":" else TYPE_CELL
+	return w
+
+
+## Cyfry licznika na `ci`, środek w `mid`, `k` razy większe niż w tabliczce: każda cyfra na środku stałego pola.
+static func paint_time(ci: CanvasItem, txt: String, mid: Vector2, k: float, col: Color, edge := Pal.INK) -> void:
+	var base := mid.y + TYPE_SIZE * TYPE_CAP * k * 0.5
 	for layer in 3:  # cień, obrys, cyfra
-		var x := left
+		var x := roundf(mid.x - time_width(txt) * k * 0.5)
 		for ch in txt:
 			var colon := ch == ":"
-			var cell := TYPE_COLON if colon else TYPE_CELL
+			var cell := (TYPE_COLON if colon else TYPE_CELL) * k
 			var f := DocFont.REGULAR if colon else DocFont.BOLD
-			var fs := COLON_SIZE if colon else TYPE_SIZE
+			var fs := roundi((COLON_SIZE if colon else TYPE_SIZE) * k)
 			var adv := f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			var at := Vector2(roundf(x + (cell - adv) * 0.5), base - (COLON_UP if colon else 0.0))
+			var at := Vector2(roundf(x + (cell - adv) * 0.5), base - (COLON_UP * k if colon else 0.0))
 			match layer:
 				0:
-					_type.draw_string(f, at + Vector2.ONE * TIMER_SHADOW, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Pal.INK)
+					ci.draw_string(f, at + Vector2.ONE * TIMER_SHADOW * k, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, edge)
 				1:
-					_type.draw_string_outline(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, TYPE_OUTLINE, Pal.INK)
+					ci.draw_string_outline(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, roundi(TYPE_OUTLINE * k), edge)
 				2:
-					_type.draw_string(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+					ci.draw_string(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 			x += cell
 
 

@@ -29,6 +29,7 @@ func _ready() -> void:
 	Settings.set_value(&"locale", "pl")
 	Save.enabled = false
 	Meta.reset()
+	GameAPI.tutorial_ui = true  # jak w grze: wiersz POWTÓRZ SZKOLENIE w zakładce STEROWANIE
 	MainMenuScreen.skip_intro = true
 	if _state == "pause":
 		remove_from_group(&"main")

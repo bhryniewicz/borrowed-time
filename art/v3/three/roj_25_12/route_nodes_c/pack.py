@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -18,7 +18,6 @@ KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "event_ni
 WIDE = ("boss", "floor_boss")
 DOORS = ("event_nimbus", "event_sulphur")  # drzwi firmy znane dopiero na węźle: bez next i locked
 STATES = ("done", "current", "next", "locked")
-TUBE_Y = 79
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
 IRON = [C["void"], C["void-2"], C["panel"], mid("panel", "ash-light", .6), C["ash-light"], mid("ash-light", "steel-dark", .55)]
 RAIL = [C["void-deep"], C["void"], C["void-2"], C["wall-seam"], mid("wall-seam", "panel")]
@@ -104,15 +103,9 @@ def paint(d, state):
     lit, big, small = d["lit"], d["big"], d["small"]
     rgb = np.zeros((d["h"], d["w"], 3))
     y, x = np.mgrid[0:d["h"], 0:d["w"]] / S
-    cx = d["w"] / S / 2
     ramp = dict(RAMP)
     ramp[4] = ENAMEL.get(name, IRON)
     ramp[5] = [mid("ash-light", "flesh-dark", .5)] * 2 if name not in WIDE else [C["flesh"]] * 2
-    ramp[12] = {"done": [C["grace-dark"], C["grace"], mid("grace", "bone", .6)], "current": [mid("flesh", "bone"), C["bone"], C["bone"]],
-                "next": [C["void-2"], C["flesh-dark"], C["flesh"]], "locked": [C["void-deep"], C["void-2"], C["ash-light"]]}[state]
-    full = [mid("grace-dark", "void", .35), C["grace-dark"], C["grace"], mid("grace", "bone", .5)]
-    void = [C["void-deep"], C["void"], C["void-2"], C["panel"]]
-    ramp[13] = void
     for k, r in ramp.items():
         q = m == k
         if not q.any():
@@ -120,10 +113,6 @@ def paint(d, state):
         g = big * (.3 if k in (1, 2, 4) else .12) + small * (.12 if k in (1, 2) else .05)
         t = lit * (1.0 if k not in (1, 2) else .92) + g
         rgb[q] = tone(r, t[q])
-        if k == 13:                                                       # rurka z ektoplazmą = przebyta trasa
-            lim = {"done": 1e9, "current": cx}.get(state, -1)
-            f = q & (x < lim)
-            rgb[f] = tone(full, (lit + big * .5 + small * .25)[f])
     # kościany blik na krawędziach od światła (jak na płytkach zakładek), poprzerywany
     e = np.zeros_like(on)
     n = int(.75 * S)
@@ -137,10 +126,6 @@ def paint(d, state):
         e |= a
     rim = nd.gaussian_filter((e & np.isin(m, (1, 16, 21))).astype(float), 1.5) * np.clip(.35 + big * 2.4, 0, .85) * (lit > .3)
     rgb = blend(rgb, C["flesh-dark"], rim * on)
-    # blik na szkle
-    for k, q in ((12, (m == 12) & (lit > .9)), (13, (m == 13) & (y > 77.3) & (y < 78))):
-        glass = (.5 if state != "locked" else .12) if k == 12 else np.where((state == "done") | ((state == "current") & (x < cx)), .5, .12)
-        rgb = blend(rgb, C["bone"], nd.gaussian_filter(q.astype(float), 2) * (m == k) * glass)
     thin, ring_s, ring = lines(d)
     plate = (np.isin(m, (4, 5)) | (m == 14)) & ~d["sym"]
     inner = plate | d["sym"]
@@ -165,17 +150,18 @@ def paint(d, state):
             shift = np.roll(d["sym"], (int(1.5 * S), int(1.1 * S)), (0, 1))
             lip = np.clip((1.7 - deep) / .6, 0, 1) * d["sym"] * np.where(shift, .3, 1)
             rgb = blend(rgb, mid("steel", "bone", .2), lip)
-        top = np.clip(1 - np.hypot((x - cx) / 1.5, y - 20) / 24, 0, 1) ** 1.6    # poświata lampki na płycie
-        if state == "current":
-            rgb = blend(rgb, C["bone"], top * .4 * on * (m != 12))
-        elif state == "done":
-            rgb = blend(rgb, C["grace"], top * .35 * on * (m != 12))
     rgb = blend(rgb, C["void-deep"], nd.gaussian_filter(thin.astype(float), 1.5) * .92)
     rgb[ring_s] = C["void-deep"]
     if name in KINDS and state == "current":                              # jasna otoczka okienka
         fr = (m == 1) & ~nd.binary_dilation(d["sym"], structure=disk(1.4)) & (y > 17.5) & (y < 74.5)
         ins = nd.binary_dilation(plate, structure=disk(1.4)) & fr & ~d["sym"]
         rgb = blend(rgb, C["bone"], nd.gaussian_filter(ins.astype(float), 2.5) * .8)
+        win, rest = window(d), ~nd.binary_dilation(d["sym"], structure=disk(1.4))
+        near = np.clip(1 - nd.distance_transform_edt(~win) / (2.6 * S), 0, 1) ** 1.3 * ~win * (y > 14.6) * (y < 80.9)
+        rgb = blend(rgb, C["bone-shade"], near * .6 * on * rest)              # poświata na listwie wokół okienka
+        rgb = np.where((win & fr)[..., None], np.minimum(rgb * 1.25 + 8, 255), rgb)
+        band = win & ~nd.binary_erosion(win, structure=disk(1.5)) & rest
+        rgb = blend(rgb, C["bone"], nd.gaussian_filter(band.astype(float), 2) * .95)
     a = np.where(on, 1.0, 0.0)
     rgb[ring] = C["void-deep"]
     a[ring] = 1
@@ -183,21 +169,10 @@ def paint(d, state):
         for px, col in ((2.9, C["void-deep"]), (2.0, C["bone"]), (.45, C["void-deep"])):
             q = nd.binary_dilation(on, structure=disk(px)) & ~on
             rgb[q], a[q] = col, 1
-    if name in KINDS and state in ("current", "done"):                    # aureola lampki
-        r = np.hypot(x - cx, y - 9)
-        g = np.clip(1 - r / 9, 0, 1) ** 1.1 * (1 if state == "current" else .8)
-        col = C["bone"] if state == "current" else C["grace"]
-        rgb = np.where((a == 0)[..., None], col, blend(rgb, col, g * .5 * (m != 12)))
-        a = np.maximum(a, g)
     if name in KINDS + ("link",):                                         # brzegi = profil listwy
         n = int(1.5 * S)
         for sl, col in ((np.s_[:, :n], n), (np.s_[:, -n:], n)):
-            c = col if sl[1].start is None or name == "link" or state != "current" else None
-            if c is None:                                                 # bieżący: lewa połowa rurki pełna, prawa pusta
-                keep = m[:, -n - 1] == 13
-                prof = np.where(keep[:, None], rgb[:, -n - 1], rgb[:, n])
-            else:
-                prof = rgb[:, c]
+            prof = rgb[:, col]
             rgb[sl], a[sl] = prof[:, None], a[:, n:n + 1]
             if sl[1].start is not None:                                   # cień ościeżnicy gaśnie przed łącznikiem
                 k = int(2.6 * S)
@@ -206,6 +181,14 @@ def paint(d, state):
                 free = (m[zone] != 1) | (y[zone] < 20) | (y[zone] > 72)
                 rgb[zone] = blend(rgb[zone], prof[:, None], np.where(free, f[None], 0))
     return down(rgb, a)
+
+
+def window(d):
+    """Obrys okienka: ośmiokąt ościeżnicy z scene.js."""
+    x0, y0, x1, y1, c = 4 * S, 18 * S, d["w"] - 4 * S, 73.5 * S, 8 * S
+    im = Image.new("1", (d["w"], d["h"]))
+    ImageDraw.Draw(im).polygon([(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)], fill=1)
+    return np.asarray(im)
 
 
 def down(rgb, a):
@@ -221,11 +204,11 @@ def down(rgb, a):
 def seam(out):
     """Największa różnica koloru na styku każdej pary sąsiadów."""
     g = lambda n: np.asarray(Image.open(out / f"route_nodes_c_{n}.png").convert("RGBA")).astype(int)
-    li, ld, worst = g("link"), g("link_done"), {}
+    li, worst = g("link"), {}
     for k in KINDS:
         for s in STATES[:2] if k in DOORS else STATES:
             n = g(f"{k}_{s}")
-            worst[f"{k}_{s}"] = max(abs(n[:, 0] - (ld if s in ("done", "current") else li)[:, -1]).max(), abs(n[:, -1] - (ld if s == "done" else li)[:, 0]).max())
+            worst[f"{k}_{s}"] = max(abs(n[:, 0] - li[:, -1]).max(), abs(n[:, -1] - li[:, 0]).max())
     print("styk, maks. różnica 0-255:", {k: int(v) for k, v in worst.items() if v > 3} or "≤ 3 wszędzie")
 
 
@@ -241,17 +224,14 @@ def main():
         d = build(raw, k)
         for s in STATES[:2] if k in DOORS else STATES:
             save(paint(d, s), f"{k}_{s}")
-    d = build(raw, "link")
-    save(paint(d, "locked"), "link")
-    save(paint(d, "done"), "link_done")
-    for k in ("cap_l", "cap_r", "here"):
-        save(paint(build(raw, k), "done" if k == "cap_l" else "locked"), k)
+    for k in ("link", "cap_l", "cap_r", "here"):
+        save(paint(build(raw, k), "locked"), k)
     seam(OUT)
-    doc = {"id": "route_nodes_c", "units": "px pliku (×2); w grze skala 0,5", "sprites": made, "layout": {
-        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 176, "node_width": {"boss": 176, "floor_boss": 176, "inne": 144},
-        "link_width": 24, "cap_width": 72, "link": "link_done po węźle done, za current, next i locked – link",
+    doc = {"id": "route_nodes_c", "units": "px pliku (×2); w grze skala SC z route_bar.gd", "sprites": made, "layout": {
+        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 168, "node_width": {"boss": 176, "floor_boss": 176, "inne": 144},
+        "link_width": 24, "cap_width": 48,
         "here": "czubek na środku węzła current; w grze większy o HERE_K (route_bar.gd) i zachodzi na dolną ramę okienka",
-        "lamp_center": "środek węzła, y = 18", "tube": {"y": [153, 163], "note": "rurka z ektoplazmą = przebyta trasa"}, "symbol_center_y": 92}}
+        "symbol_center_y": 92}}
     (HERE / "fragment.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
 
 

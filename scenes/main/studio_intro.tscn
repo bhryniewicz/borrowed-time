@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/studio_intro.gd" id="1"]
-[ext_resource type="FontVariation" path="res://assets/fonts/typewriter.tres" id="2"]
 
 [node name="StudioIntro" type="Control"]
 texture_filter = 2
@@ -37,35 +36,13 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 
-[node name="Seal" type="TextureRect" parent="Stage"]
+[node name="Stamp" type="TextureRect" parent="Stage"]
 layout_mode = 0
-offset_left = 680.0
-offset_top = 142.0
-offset_right = 1240.0
-offset_bottom = 702.0
+offset_left = 410.0
+offset_top = 320.0
+offset_right = 1510.0
+offset_bottom = 760.0
 mouse_filter = 2
-
-[node name="Name" type="Label" parent="Stage"]
-layout_mode = 0
-offset_left = 590.0
-offset_top = 706.0
-offset_right = 1330.0
-offset_bottom = 794.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("2")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Presents" type="Label" parent="Stage"]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 792.0
-offset_right = 1230.0
-offset_bottom = 836.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("2")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Shade" type="ColorRect" parent="."]
 layout_mode = 1
@@ -75,5 +52,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Sound" type="AudioStreamPlayer" parent="."]

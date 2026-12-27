@@ -8,8 +8,7 @@ const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const PAPER := &"form_credit_warning"
 const SIZE := Vector2(880, 420)
 const HEAD := Rect2(36, 31, 814, 24)
-const TITLE := Rect2(36, 70, 814, 66)
-const NOTE := Rect2(36, 160, 814, 40)
+const TITLE := Rect2(36, 104, 814, 80)
 const YES := Rect2(56, 236, 368, 116)
 const NO := Rect2(456, 236, 368, 116)
 const SHADOW := Vector2(8, 10)
@@ -38,7 +37,6 @@ func _ready() -> void:
 	var title := ART.typed(q, ART.fit(DocFont.REGULAR, q, 44, TITLE.size.x), Pal.INK, TITLE)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(title)
-	add_child(ART.typed(tr("UI_TUT_ASK_BODY"), 26, Pal.VOID, NOTE))
 	_choice(YES, "UI_TUT_ASK_YES", true)
 	_choice(NO, "UI_TUT_ASK_NO", false)
 

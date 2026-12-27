@@ -16,21 +16,21 @@ def bar(nodes):
     here = None
     for i, (k, s) in enumerate(nodes):
         if i:
-            ims.append(g("link_done" if nodes[i - 1][1] == "done" else "link"))
+            ims.append(g("link"))
         if s == "current":
             here = sum(m.width for m in ims)
         ims.append(g(f"{k}_{s}"))
         if s == "current":
             here += ims[-1].width // 2
     ims.append(g("cap_r"))
-    o = Image.new("RGBA", (sum(m.width for m in ims), 184))
+    o = Image.new("RGBA", (sum(m.width for m in ims), 176))
     x = 0
     for m in ims:
         o.alpha_composite(m, (x, 0))
         x += m.width
     if here:
         h = g("here")
-        o.alpha_composite(h, (here - h.width // 2, 136))
+        o.alpha_composite(h, (here - h.width // 2, 128))
     return o
 
 
@@ -56,7 +56,7 @@ for r, k in enumerate(("battle", "mini_boss", "shop", "event")):
 for c, s in enumerate(("done", "current", "next", "locked")):
     o.alpha_composite(g(f"boss_{s}"), (20 + c * 190, y + 390))
 x = 800
-for n in ("cap_l", "link", "link_done", "cap_r", "here"):
+for n in ("cap_l", "link", "cap_r", "here"):
     m = g(n); o.alpha_composite(m, (x, y + 390)); x += m.width + 16
 x = 1400
 for t in ("tab-machines", "tab-shop", "tab-shop-lit", "tab-alembic"):    # wzorzec: ikony zakładek ×2

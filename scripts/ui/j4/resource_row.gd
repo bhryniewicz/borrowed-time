@@ -20,7 +20,7 @@ const NUM_SHADOW := 2
 ## 24.12.2026 (autor: „za mały padding z góry”): wspólna wysokość widocznego rysunku ikony (bez pustego marginesu
 ## PNG); tylko ten wiersz – wpisy `side_cur_v6_*` w manifeście (także bęben bonusu) zostają 66×60
 const ICON_H := 46.0
-const ICON_H_SCRAP := 40.0  # koło zaworu z ukosa jest szersze od reszty – minimalnie mniejsze (25.12.2026)
+const ICON_H_SCRAP := 44.0  # koło zaworu od frontu: 22 komórki po 2 px, z obrysem (27.12.2026)
 const ICON_GAP_V6 := 3  # dół ikony → góra slotu liczby (ikony rysowane przez grę, v6)
 ## liczba o tyle px wyżej niż środek slotu (18.12.2026: 3; 24.12.2026: 6 – równy oddech nad ikoną i pod liczbą)
 const NUM_LIFT := 6

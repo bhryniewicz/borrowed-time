@@ -36,20 +36,29 @@ func _run_to(s: INTRO, t: float) -> void:
 		left -= STEP
 
 
-func test_shows_seal_name_and_caption() -> void:
+func test_stamp_fades_in_stands_and_fades_out_without_hit() -> void:
 	var s := _open()
 	var shade := s.get_node("Shade") as ColorRect
-	var studio := s.get_node("Stage/Name") as Label
+	var mark := s.get_node("Stage/Stamp") as TextureRect
+	var at := mark.get_global_rect()
 	assert_eq(shade.color.a, 1.0, "start w ciemności")
-	assert_eq(studio.modulate.a, 0.0, "nazwa dopiero po pieczęci")
-	_run_to(s, s.seconds * 0.6)
-	assert_eq(shade.color.a, 0.0)
-	assert_true((s.get_node("Stage/Seal") as Control).visible)
-	assert_eq(studio.modulate.a, 1.0)
-	assert_eq(studio.text, tr("UI_STUDIO_NAME"))
-	assert_ne(studio.text, "UI_STUDIO_NAME", "tekst jest w strings.csv")
-	assert_eq((s.get_node("Stage/Presents") as Label).text, tr("UI_STUDIO_PRESENTS"))
+	assert_eq(mark.modulate.a, 0.0)
+	assert_not_null(mark.texture)
 	assert_not_null((s.get_node("Stage/Bg") as TextureRect).texture)
+	assert_eq(s.get_node("Stage").get_child_count(), 2, "tylko tło i pieczątka")
+	assert_eq(s.find_children("*", "AudioStreamPlayer").size(), 0, "bez dźwięku stempla")
+	var last := 0.0
+	while s._t < s.seconds * 0.5:
+		s._process(STEP)
+		assert_gte(mark.modulate.a, last, "płynnie w górę")
+		assert_lt(mark.modulate.a - last, 0.3, "bez skoku")
+		assert_eq(mark.get_global_rect(), at, "pieczątka stoi w miejscu")
+		last = mark.modulate.a
+	assert_eq(mark.modulate.a, 1.0)
+	assert_eq(shade.color.a, 0.0)
+	_run_to(s, s.seconds - s._t - 0.2)
+	assert_between(shade.color.a, 0.05, 0.99, "płynnie gaśnie")
+	assert_eq(mark.get_global_rect(), at)
 
 
 func test_ends_by_itself_after_seconds() -> void:
@@ -82,13 +91,11 @@ func test_key_and_click_skip() -> void:
 func test_reduce_motion_is_a_still_board() -> void:
 	Settings.reduce_motion = true
 	var s := _open()
-	var tape := (s.get_node("Stage/Seal") as TextureRect).texture as AtlasTexture
-	var at := tape.region.position.x
-	assert_eq(at, tape.region.size.x * 11.0, "od razu gotowa pieczęć")
+	var mark := s.get_node("Stage/Stamp") as Control
 	assert_eq((s.get_node("Shade") as ColorRect).color.a, 0.0)
-	assert_eq((s.get_node("Stage/Name") as Label).modulate.a, 1.0)
+	assert_eq(mark.modulate.a, 1.0, "od razu gotowa pieczątka")
 	_run_to(s, s.seconds * 0.5)
-	assert_eq(tape.region.position.x, at)
+	assert_eq(mark.modulate.a, 1.0)
 	watch_signals(s)
 	s.skip()
 	assert_signal_emitted(s, "finished", "pominięcie od razu")
@@ -118,7 +125,7 @@ func test_board_waits_for_the_game_to_load() -> void:
 		if s._loads.is_empty():
 			break
 		assert_eq(shade.color.a, 0.0)
-		assert_eq((s.get_node("Stage/Name") as Label).modulate.a, 1.0)
+		assert_eq((s.get_node("Stage/Stamp") as Control).modulate.a, 1.0)
 		await wait_process_frames(1)
 	assert_eq(s._loads, [] as Array[String], "wczytane")
 	assert_signal_not_emitted(s, "finished")

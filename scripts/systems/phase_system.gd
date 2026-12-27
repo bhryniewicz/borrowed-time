@@ -30,6 +30,7 @@
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
+# Start zegara pietra: FloorClock (pole clock) – piasek stoi, az UI pokaze czas pietra (tylko z ekranem).
 # Instancja: Run.phase.
 class_name PhaseSystem
 extends RefCounted
@@ -39,6 +40,7 @@ const Route := preload("res://scripts/systems/floor_route.gd")
 const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
+const FloorClock := preload("res://scripts/systems/floor_clock.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const STREAM: StringName = &"phase"
@@ -128,6 +130,7 @@ var health: MachineHealth = MachineHealth.new()
 var moves: Moves = Moves.new()
 var route: Route = Route.new()
 var card: BossCard = BossCard.new()
+var clock: FloorClock = FloorClock.new()
 
 
 ## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
@@ -153,9 +156,9 @@ static func time_allowed(source: StringName) -> bool:
 	return (DB.balance.get_value("phase.time_sources", []) as Array).has(name)
 
 
-## Tylko na odliczenie przejscia, ktore trzyma piasek (tick nic wiecej wtedy nie robi).
+## Tylko na odliczenie przejscia, karty albo startu zegara (tick nic wiecej wtedy nie robi).
 func runs_in_pause() -> bool:
-	return moves.holds() or card.active()
+	return moves.holds() or card.active() or clock.holds()
 
 
 func dispose() -> void:
@@ -178,6 +181,9 @@ func tick(_ticks: int = 1) -> void:
 	if card.active():
 		if card.tick():
 			_leave_card(false)
+		return
+	if clock.holds():
+		clock.tick()
 		return
 	match phase:
 		BREAK:
@@ -311,7 +317,7 @@ func to_json() -> Dictionary:
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
 		"break_total_s": break_total_s(),
 		"room": wave_idx + 1, "rooms_on_floor": plan.size(), "transition": moves.to_json(),
-		"boss_card": card.to_json(),
+		"boss_card": card.to_json(), "clock_start": clock.to_json(),
 		"reel_mode": String(BattleReelSystem.reel_mode()),
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": floor_entries(),
 		"route": route_nodes(),
@@ -350,6 +356,8 @@ func actions() -> Array[Dictionary]:
 		return out
 	if moves.holds():
 		out.append(_action(Moves.ACTION_SKIP, true, &""))
+	if clock.ready:
+		out.append(_action(FloorClock.ACTION_START, true, &""))
 	out.append(_action(ACTION_START_WAVE, phase == PREP_START or phase == BREAK, WHY_WRONG_PHASE))
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
 	if phase == SHOP:
@@ -395,8 +403,11 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			_after_horde()
 		Moves.ACTION_SKIP:
 			moves.finish(true)
+		FloorClock.ACTION_START:
+			clock.finish(FloorClock.BY_UI)
 		ACTION_START_WAVE, ACTION_START_HORDE:
 			moves.finish(true)
+			clock.finish(FloorClock.BY_WAVE)
 			_start_entry()
 		SideDeals.ACTION_ACCEPT, SideDeals.ACTION_DECLINE:
 			release()
@@ -428,6 +439,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			return TimeBomb.toggle(int(params["victim"]))
 		ACTION_DEBUG_SKIP:
 			moves.finish(true)
+			clock.finish(FloorClock.BY_WAVE)
 			_skip()
 	return {"phase": String(phase), "depth": depth, "wave": wave_idx + 1}
 
@@ -436,6 +448,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 func release() -> void:
 	moves.cancel()
 	card.cancel()
+	clock.cancel()
 	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL]:
 		if Hourglass.is_paused_by(why):
 			Hourglass.pop_pause(why)
@@ -498,6 +511,7 @@ func _enter_floor(to: int) -> void:
 	floor_time_ticks = DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult"))
 	floor_started_tick = Run.life_time_ticks
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
+	clock.begin()
 	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(),
 		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
 	_set_phase(PREP_START)
@@ -822,6 +836,7 @@ static func validate() -> Array[String]:
 	out.append_array(MachineHealth.validate())
 	out.append_array(Moves.validate())
 	out.append_array(BossCard.validate())
+	out.append_array(FloorClock.validate())
 	out.append_array(Route.validate())
 	out.append_array(FloorGen.validate())
 	out.append_array(TrapSystem.validate())

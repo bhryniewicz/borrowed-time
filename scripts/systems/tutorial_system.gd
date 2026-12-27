@@ -1,14 +1,18 @@
 # Samouczek „Szkolenie wstepne” (26.12.2026): rozmowa z Kadrami, ktora prowadzi pierwsze prawdziwe zlecenie.
 # Kroki i wtracenia: data/tutorial/steps.json (DB.tutorial), liczby: balance.json → tutorial. Teksty rysuje UI.
-# Przebieg: pytanie (ekran tutorial_ask, tylko pierwsza nowa gra) albo menu glowne -(tutorial_start)-> StartFlow.begin,
-#   juz w zleceniu dzwonek (UI pokazuje go po pieczatce i planszy pietra) -(tutorial_answer_call)-> krok hello w duzym
-#   oknie -(tutorial_next)-> male okno i dalej; ostatni krok na raporcie. Piasek stoi od dzwonka do konca hello.
+# Przebieg: pytanie (ekran tutorial_ask, tylko pierwsza nowa gra) -(tutorial_start)-> StartFlow.begin,
+#   juz w zleceniu dzwonek (UI pokazuje go po pieczatce i planszy pietra) -(tutorial_answer_call)-> od razu pierwsza
+#   kwestia (hello) w duzym oknie -(tutorial_next)-> male okno i punkty; ostatni na raporcie. Piasek stoi od dzwonka.
+# 27.12.2026 (autor): kto wybral szkolenie, ten je przechodzi – polaczenia nie da sie odrzucic, pominiecia nie ma.
+#   Wyjscia: NIE na pytaniu (tutorial_refuse), porzucenie zlecenia z menu pauzy, opuszczenie raportu.
 # Jedna trwala instancja Run.tutorial – poza Run.systems (zyje takze miedzy zleceniami). Bez Rng.
 # Nieaktywny: zadnych polaczen z EventBus i zadnych zdarzen (dziennik symulacji bez zmian).
 # Aktywny: zdarzenia z danych trafiaja do kolejki; przetwarza ja process() – koniec GameAPI.decide() i Run.tick().
 # Pauza Hourglass.PAUSE_TUTORIAL: najwyzej jedna, wklada i zdejmuje ja tylko _sync_pause().
 # Gracz szybszy od rozmowy: retro (zdarzenie juz bylo) i pass_phases (faza minela) przepuszczaja krok. Krok z pauza
 #   zawsze da sie skonczyc: DALEJ dziala takze, gdy need_action jest niedostepna.
+# 27.12.2026 (autor): szkolenie nie jest pozycja menu glownego. Powtorka: tutorial_replay {on} w Ustawieniach
+#   (menu glowne albo pauza) ustawia Meta.tutorial_replay – nastepna nowa gra znowu pyta; odpowiedz gasi flage.
 # Wlaczony tylko z ekranem: GameAPI.tutorial_ui ustawia main.gd (symulacja i boty – wylaczony).
 extends RefCounted
 
@@ -16,7 +20,9 @@ const KIND: StringName = &"tutorial"
 const ACTION_START: StringName = &"tutorial_start"
 const ACTION_ANSWER: StringName = &"tutorial_answer_call"
 const ACTION_NEXT: StringName = &"tutorial_next"
-const ACTION_SKIP: StringName = &"tutorial_skip"
+## NIE na ekranie pytania (jedyne miejsce, gdzie mozna podziekowac).
+const ACTION_REFUSE: StringName = &"tutorial_refuse"
+const ACTION_REPLAY: StringName = &"tutorial_replay"
 const WHY_DO_STEP: StringName = &"do_the_step"
 const SCREEN_ASK: StringName = &"tutorial_ask"
 const CALL_NONE := "none"
@@ -30,11 +36,10 @@ const BY_RETRO := "retro"
 const BY_PASSED := "passed"
 const BY_TIMEOUT := "timeout"
 const DONE_COMPLETED := "completed"
-const DONE_SKIPPED := "skipped"
+const DONE_REFUSED := "refused"
 const DONE_LIFE_ENDED := "life_ended"
 const DONE_ABANDONED := "abandoned"
 const SOURCE_ASK := "ask"
-const SOURCE_MENU := "menu"
 const THEN_LIVE := "go_live"
 const THEN_SEEN := "mark_seen"
 const FACE_DEFAULT := "neutral"
@@ -84,10 +89,12 @@ static func enabled() -> bool:
 	return GameAPI.tutorial_ui and not GameAPI.sim_mode and bool(_cfg("enabled", false)) and not steps().is_empty()
 
 
-## Pytanie przed wyborem postaci: tylko pierwsza nowa gra, bez zapisanego zlecenia.
+## Pytanie przed wyborem postaci: tylko pierwsza nowa gra albo powtorka zamowiona w Ustawieniach; bez zapisanego
+## zlecenia.
 static func should_ask() -> bool:
-	return enabled() and not Meta.tutorial_asked and Meta.lives_played <= int(_cfg("ask_max_lives", 0)) \
-		and not Save.has_run()
+	if not enabled() or Save.has_run():
+		return false
+	return Meta.tutorial_replay or not Meta.tutorial_asked and Meta.lives_played <= int(_cfg("ask_max_lives", 0))
 
 
 ## Ekran pytania: akcje startu zlecenia sa wtedy schowane (GameAPI._between_actions).
@@ -131,14 +138,15 @@ func _current() -> Dictionary:
 
 ## Dokleja akcje do gotowej listy GameAPI (dziala takze przy nakladkach, ktore zostawiaja tylko swoje akcje).
 func actions(out: Array[Dictionary]) -> void:
+	if enabled() and (GameAPI.main_menu_open or GameAPI.menu_open):
+		var a := _action(ACTION_REPLAY, true, &"")
+		a["params"] = {"on": not Meta.tutorial_replay}
+		out.append(a)
 	if GameAPI.main_menu_open:
-		if enabled():
-			var free := not Save.has_run()
-			out.append(_action(ACTION_START, free, GameAPI.WHY_RUN_SUSPENDED))
 		return
 	if not Run.is_alive and GameAPI.between_screen == SCREEN_ASK:
 		out.append(_action(ACTION_START, true, &""))
-		out.append(_action(ACTION_SKIP, true, &""))
+		out.append(_action(ACTION_REFUSE, true, &""))
 		return
 	if not active:
 		return
@@ -147,7 +155,6 @@ func actions(out: Array[Dictionary]) -> void:
 			out.append(_action(ACTION_ANSWER, true, &""))
 	elif not GameAPI.menu_open and not _current().is_empty():
 		out.append(_action(ACTION_NEXT, _next_ok(out), WHY_DO_STEP))
-	out.append(_action(ACTION_SKIP, true, &""))
 
 
 func _action(id: StringName, ok: bool, why: StringName) -> Dictionary:
@@ -166,7 +173,7 @@ static func _listed_on(list: Array[Dictionary], id: StringName) -> bool:
 	return list.any(func(a: Dictionary) -> bool: return a["id"] == id and bool(a["enabled"]))
 
 
-func decide(id: StringName) -> Dictionary:
+func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 	match id:
 		ACTION_START:
 			_ring()
@@ -177,8 +184,10 @@ func decide(id: StringName) -> Dictionary:
 				_end_aside(BY_NEXT)
 			else:
 				_complete(BY_NEXT)
-		ACTION_SKIP:
-			return _skip()
+		ACTION_REFUSE:
+			return _refuse()
+		ACTION_REPLAY:
+			return _set_replay(bool(params.get("on", true)))
 	return {"call_state": call_state, "step": _step_id()}
 
 
@@ -189,33 +198,32 @@ func ask() -> Dictionary:
 	return res
 
 
+## Powtorka szkolenia z Ustawien: sama flaga, pytanie padnie przy nastepnej nowej grze.
+func _set_replay(on: bool) -> Dictionary:
+	if Meta.tutorial_replay != on:
+		Meta.tutorial_replay = on
+		Save.save_meta()
+	return {"replay": Meta.tutorial_replay}
+
+
 ## Szkolenie rusza: zaczyna sie zlecenie, a w nim dzwoni telefon.
 func _ring() -> void:
-	var from_menu := GameAPI.main_menu_open
-	if from_menu:
-		StartFlow._leave_origin()
 	_close_screen()
 	_mark_asked()
 	reset()
 	active = true
 	_connect_events()
-	EventBus.emit(&"tutorial_started", {"source": SOURCE_MENU if from_menu else SOURCE_ASK})
+	EventBus.emit(&"tutorial_started", {"source": SOURCE_ASK})
 	_begin_run()
 	_set_call(CALL_RINGING)
 
 
-## Pytanie -> wybor postaci; w zleceniu (takze odrzucony dzwonek) gra trwa dalej bez okna; na raporcie = pozegnanie.
-func _skip() -> Dictionary:
-	var before := on_screen()
+## Pytanie -> wybor postaci bez szkolenia.
+func _refuse() -> Dictionary:
 	_mark_asked()
-	if settled != "":
-		_finish(_end_reason())
-	else:
-		_finish(DONE_SKIPPED)
-	if before:
-		_close_screen()
-		return StartFlow._open(GameAPI.SCREEN_CHARACTER_SELECT)
-	return {"call_state": call_state, "step": ""}
+	_finish(DONE_REFUSED)
+	_close_screen()
+	return StartFlow._open(GameAPI.SCREEN_CHARACTER_SELECT)
 
 
 func _close_screen() -> void:
@@ -226,8 +234,9 @@ func _close_screen() -> void:
 
 
 func _mark_asked() -> void:
-	if not Meta.tutorial_asked:
+	if not Meta.tutorial_asked or Meta.tutorial_replay:
 		Meta.tutorial_asked = true
+		Meta.tutorial_replay = false
 		Save.save_meta()
 
 
@@ -413,7 +422,7 @@ func _end_reason() -> String:
 ## GameAPI.start_life: zlecenie ruszylo poza szkoleniem (begin_life na raporcie).
 func on_life_start() -> void:
 	if active and not _starting:
-		_finish(DONE_SKIPPED if settled == "" else _end_reason())
+		_finish(DONE_ABANDONED if settled == "" else _end_reason())
 
 
 ## GameAPI._settle po life_settled: od razu pozegnanie na raporcie; zerwane zlecenie konczy szkolenie bez okna.

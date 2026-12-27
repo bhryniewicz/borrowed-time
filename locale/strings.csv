@@ -447,6 +447,8 @@ UI_KEY_ARROWS,Choose (characters),Wybór (postacie)
 UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
+UI_SETTINGS_TUTORIAL_REPLAY,REPEAT TRAINING,POWTÓRZ SZKOLENIE
+UI_SETTINGS_TUTORIAL_REPLAY_HINT,"When on, your next new job starts with the training question again.","Włączone: następne nowe zlecenie znowu zacznie się od pytania o szkolenie."
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
 UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jeszcze powstaje.
 UI_CREDITS_FONTS,FONTS,FONTY
@@ -677,7 +679,7 @@ UI_CHAR_DONE_1,CLEARED,PRZEJŚCIE
 UI_CHAR_DONE_1_DESC,"The final boss fell to this character. For the painted badge, do it without signing a single side contract.","Ostatni boss pokonany tą postacią. Kolorowa odznaka: zrób to bez podpisania ani jednej umowy na boku."
 UI_CHAR_DONE_2,FULL CLEANUP,KOMPLETNE SPRZĄTANIE
 UI_CHAR_DONE_2_DESC,The final boss fell to this character without a single side contract signed.,Ostatni boss pokonany tą postacią bez ani jednej podpisanej umowy na boku.
-UI_CHAR_WORKER_FMT,PERSONNEL FILE P-0{n},AKTA OSOBOWE P-0{n}
+UI_CHAR_WORKER_FMT,P-0{n},P-0{n}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
 UI_CS_BUTCHER_BOON_SUB,build cost,koszt budowy
@@ -909,6 +911,7 @@ ACTION_START_HORDE,Call the horde,Wezwij hordę
 ACTION_STAY_FLOOR,Stay on this floor,Zostań na piętrze
 ACTION_DESCEND_FLOOR,Go down,Zejdź niżej
 ACTION_SKIP_TRANSITION,Skip,Pomiń
+ACTION_START_FLOOR_CLOCK,Start the clock,Uruchom zegar
 ACTION_BOSS_CARD_DONE,Enter the room,Wejdź do sali
 ACTION_LEAVE_SHOP,Leave the shop,Wyjdź ze Sklepu
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
@@ -1072,7 +1075,6 @@ UI_SHARES_D_SACRED_LIGHT,Bright enough to read the fine print.,"Dość jasne, ż
 UI_SHARES_D_SOUL_SEPARATOR,"Two rings, one soul, no refunds.","Dwa pierścienie, jedna dusza, bez zwrotów."
 UI_REEL_MODE_BATTLE,BATTLE,BOJOWY
 UI_REEL_MODE_CALM,BREAK,PRZERWA
-UI_PHASE_UNTIMED,NO LIMIT,BEZ LIMITU
 UI_TRAP_ROLE,Role,Rola
 UI_TRAP_ROLE_ATTACK,attack,atak
 UI_TRAP_ROLE_DEFEND,defence,obrona
@@ -1134,17 +1136,13 @@ TUT_END_TRAPS,"Every trap is broken. You still get Shares for the time worked, a
 TUT_END_WON,"The whole building is clean, and during training. Your Shares are on the way, they unlock new things.","Cały budynek czysty, i to na szkoleniu. Udziały są w drodze, otworzą nowe rzeczy."
 UI_TUT_ASK_TITLE,Run the induction training?,Uruchomić szkolenie wstępne?
 UI_TUT_ANSWER,ANSWER,ODBIERZ
-UI_TUT_DECLINE,DECLINE,ODRZUĆ
-UI_TUT_DECLINED,Noted in your file.,Odnotowano w aktach.
-UI_TUT_BEGIN,LET'S BEGIN,ZACZYNAJMY
 UI_TUT_NEXT,NEXT,DALEJ
 UI_TUT_HANG_UP,HANG UP,ROZŁĄCZ
-UI_TUT_MENU,TRAINING,SZKOLENIE
-UI_TUT_END,END TRAINING,ZAKOŃCZ SZKOLENIE
 ACTION_TUTORIAL_START,TRAINING,SZKOLENIE
 ACTION_TUTORIAL_ANSWER_CALL,ANSWER,ODBIERZ
 ACTION_TUTORIAL_NEXT,NEXT,DALEJ
-ACTION_TUTORIAL_SKIP,SKIP THE TRAINING,POMIŃ SZKOLENIE
+ACTION_TUTORIAL_REFUSE,"NO, I'LL MANAGE","NIE, DAM RADĘ"
+ACTION_TUTORIAL_REPLAY,REPEAT THE TRAINING,POWTÓRZ SZKOLENIE
 WHY_DO_THE_STEP,DO THE STEP FIRST,NAJPIERW WYKONAJ KROK
 SIDE_NIMBUS_NAME,NIMBUS Mutual,"NIMB, Towarzystwo Wzajemnej Łaski"
 SIDE_NIMBUS_SHORT,NIMBUS,NIMB
@@ -1255,7 +1253,6 @@ SIDE_VOID_2,"Undevil does not share staff. ""{name}"" goes in the shredder.","Un
 SIDE_VOID_3,"Is this your signature? Not any more. ""{name}"" is void.","To pański podpis? Już nie. Umowa ""{name}"" przestaje obowiązywać."
 UI_ROUTE_EVENT_NIMBUS,NIMBUS,NIMB
 UI_ROUTE_EVENT_SULPHUR,Sulphur & Sons,Siarka i Synowie
-UI_TUT_ASK_BODY,You can find it later in the menu.,Potem znajdziesz je w menu.
 UI_TUT_ASK_YES,"YES, TRAIN ME","TAK, PROSZĘ SZKOLIĆ"
 UI_TUT_ASK_NO,"NO, I'LL MANAGE","NIE, DAM RADĘ"
 UI_TUT_APP_TITLE,SPEAKING TUBE,ROZMÓWNICA
@@ -1263,12 +1260,10 @@ UI_TUT_CALL_INCOMING,INCOMING CALL,POŁĄCZENIE PRZYCHODZĄCE
 UI_TUT_CALLER_NAME,Kunegunda Stempel,Kunegunda Stempel
 UI_TUT_CALLER_ROLE,"HR, the Living and Formerly Living","Kadry, Ludzie i Byli Ludzie"
 UI_TUT_CALL_DESC,"Induction, attendance mandatory in spirit.","Szkolenie wstępne, obecność duchowo obowiązkowa."
-UI_TUT_CLOSE_TIP,Skip the training,Pomiń szkolenie
-UI_TUT_SKIPPED,"Training waived, noted on file. The demons will take it from here.","Szkolenie pominięte, wpisane w akta. Resztę wytłumaczą demony."
 UI_TUT_BYE,"That ends the induction. Do write if anything haunts you, during office hours.","To koniec szkolenia. Gdyby coś straszyło, proszę pisać w godzinach pracy."
 UI_TUT_ASIDE,By the way,Przy okazji
 UI_TUT_CLOSE_TAB,Close the tab,Zamknij zakładkę
-UI_TUT_PROGRESS_FMT,Item {i} of {n},Punkt {i} z {n}
+UI_TUT_PROGRESS_FMT,{i}/{n},{i}/{n}
 TUT_HELLO_IDLE,"No rush, this call is being recorded. So is the silence.","Bez pośpiechu, rozmowa jest nagrywana. Cisza też."
 TUT_CLOCK_IDLE,"Please mind the watch. Overtime is not paid, nor refunded.","Proszę pamiętać o zegarku, nadgodziny nie są płatne ani zwrotne."
 TUT_LEVER_IDLE,"The lever on the right. Finance is waiting, and it charges for that too.","Wajcha po prawej. Finanse czekają, a za czekanie też liczą."
@@ -1296,7 +1291,7 @@ TUT_A_BONUS_IDLE,"Free, as in no charge. Rare here, do use it.","Darmowe, czyli 
 TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocalony czeka. Urlop po przejściach nie przysługuje.
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_ON_LINE,On the line,Na linii
-UI_TUT_FORM_NO,FORM HR-1,DRUK K-1
+UI_TUT_FORM_NO,K-1,K-1
 TUT_A_EVENT,"Rival firms are poaching our staff. Enter one or walk past, but every signature attracts an inspection.","Obce firmy podbierają nam ludzi. Można wejść do jednej albo ominąć, a każdy podpis przyciąga kontrolę."
 TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.
 TUT_LEVER_DO,Pull the lever,Pociągnij wajchę
@@ -1312,8 +1307,6 @@ TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
 TUT_A_SURVIVOR_DO,Send him to the Alembic,Wyślij go do Alembiku
 TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
 TUT_A_EVENT_DO,Pick a door or walk past,Wybierz drzwi albo omiń
-UI_ROUTE_FLOOR_FMT,F-%03d,P-%03d
-UI_ROUTE_FLOOR_TIP_FMT,Floor {n}: {name},Piętro {n}: {name}
 UI_ROUTE_BATTLE,Fight,Walka
 UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
 UI_ROUTE_SHOP,Shop,Sklep
@@ -1323,5 +1316,3 @@ UI_ROUTE_DONE,Cleared,Zaliczone
 UI_ROUTE_CURRENT,You are here,Jesteś tutaj
 UI_ROUTE_NEXT,Next stop,Następny przystanek
 UI_ROUTE_LOCKED,Further along the route,Dalej na trasie
-UI_STUDIO_NAME,Cambodgan Studios,Cambodgan Studios
-UI_STUDIO_PRESENTS,presents,przedstawia

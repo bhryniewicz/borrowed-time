@@ -123,6 +123,7 @@ func test_life_start_with_the_tutorial() -> void:
 	FLOW.stop()
 	GameAPI.tutorial_ui = true
 	GameAPI.enter_main_menu()
+	assert_true(FLOW.act(&"next_life"))
 	assert_true(FLOW.act(&"tutorial_start"))
 	assert_true(_hub.title.active())
 	assert_eq(_hub.title._number.text, "Piętro 1")
@@ -130,7 +131,7 @@ func test_life_start_with_the_tutorial() -> void:
 	assert_false(_hub.title.active())
 	assert_false(_paused())
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
-	assert_true(FLOW.act(&"tutorial_skip"))
+	Run.tutorial._finish(Run.TutorialSystem.DONE_ABANDONED)  # koniec rozmowy
 	assert_false(Hourglass.is_paused())
 	GameAPI.tutorial_ui = false
 

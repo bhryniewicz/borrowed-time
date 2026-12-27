@@ -1,12 +1,17 @@
 # Sonda samouczka (26.12.2026): prawdziwa gra (main.tscn), droga od pytania samymi akcjami GameAPI, zrzuty 1920×1080
-# kroków i wtrąceń po `id` z data/tutorial/steps.json (`ask` – pytanie, `ring` – połączenie przychodzące, `all`).
+# kroków i wtrąceń po `id` z data/tutorial/steps.json (`ask` – pytanie, `ring` – połączenie przychodzące,
+# `hello` – pierwsza kwestia w dużym oknie, `clock` i dalej – punkty w rogu, `all`).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --fixed-fps 12 --path . \
 #   res://tests/scenes/tutorial_probe.tscn -- --step=lever,build --shots=<katalog> [--lang=en] [--motion=reduced]
 #   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu] [--tick – odhaczenie kroku]
+#   [--film – klatki lotu i rysowania flamastra]
 #   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
+#   [--clicks – TAK, ODBIERZ, DALEJ i wskazane elementy klika prawdziwa mysz; wypisuje KLIK OK / KLIK NIC]
+#   krok `bye` – pożegnanie po szkoleniu
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
+const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 ## Czynność gracza dla kroku albo wtrącenia bez DALEJ (jak w test_tutorial_system.gd).
 const DO := {
 	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "break": [&"start_wave"],
@@ -58,13 +63,26 @@ func _run() -> void:
 	await _wait(1.0)
 	if _wants("ask"):
 		await _shot("ask")
-	_act([&"tutorial_start"])
+	if _args.has("clicks"):
+		await _click(_hub().call_screen.ask.choices[0].get_global_rect().get_center())
+	else:
+		_act([&"tutorial_start"])
+	for i in 600:  # pieczątka i plansza piętra schodzą, dopiero potem dzwoni
+		if _hub().call_screen.view == VIEWS.RING:
+			break
+		await get_tree().process_frame
 	await _wait(2.0)
 	if _wants("ring"):
 		await _shot("ring")
+	if _args.has("clicks"):
+		await _click(_hub().call_screen.buttons[0].get_global_rect().get_center())
+		print("KLIK %s ODBIERZ" % ("OK" if Run.tutorial.to_json()["call_state"] == "call" else "NIC"))
 	_act([&"tutorial_answer_call"])
 	Rng.set_seed(int(_args["seed"]))
 	await _play()
+	if _wants("bye"):
+		await _wait(1.5)
+		await _shot("bye")
 	print("ZROBIONE ", _done)
 	get_tree().quit()
 
@@ -128,6 +146,9 @@ func _show(id: String, t: Dictionary) -> void:
 		await _settle(id)
 		await _shot(tag + "_otwarte")
 	_done.append(id)
+	if _args.has("clicks"):
+		await _press(id, t)
+		return
 	if id == "a_bonus":
 		await _pull()
 		return
@@ -139,8 +160,12 @@ func _show(id: String, t: Dictionary) -> void:
 
 ## Czeka, aż okno rozmowy stanie z całym tekstem, a obrys i ręka będą gotowe.
 func _settle(id: String) -> bool:
+	var film := 0
 	for i in 400:
 		await get_tree().process_frame
+		if _args.has("film") and _hub().mark.visible and i % 2 == 0 and film < 16:
+			await _shot("%s_film%02d" % [id, film])
+			film += 1
 		var t := Run.tutorial.to_json()
 		if str(t["aside"] if t["aside"] != "" else t["step"]) != id:
 			return false
@@ -160,6 +185,49 @@ func _settle(id: String) -> bool:
 		" plansza=", h.targets.covered(), " hud=", h.targets.hud().late, h.targets.hud().hold.active(),
 		h.targets.hud().pay.pending() if h.targets.hud().pay != null else false)
 	return true
+
+
+## Prawdziwy klik myszą: ruch, wciśnięcie, puszczenie.
+func _click(at: Vector2) -> void:
+	var mv := InputEventMouseMotion.new()
+	mv.position = at
+	mv.global_position = at
+	Input.parse_input_event(mv)
+	for down: bool in [true, false]:
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var mb := InputEventMouseButton.new()
+		mb.button_index = MOUSE_BUTTON_LEFT
+		mb.pressed = down
+		mb.position = at
+		mb.global_position = at
+		Input.parse_input_event(mb)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+## --clicks: klik w DALEJ albo w zakreślony element; mówi, czy szkolenie poszło dalej (jak nie – zrobi to akcja).
+func _press(id: String, t: Dictionary) -> void:
+	var hub := _hub()
+	var b: Control = hub.call_screen.bubble if hub.call_screen.bubble != null else hub.live.bubble
+	var what := "DALEJ"
+	var at := Vector2.ZERO
+	if bool(t["next_enabled"]):
+		at = b.next.get_global_rect().get_center()
+	elif not hub.mark.rects.is_empty():
+		what = "cel"
+		at = (hub.mark.rects[-1] as Rect2).get_center()
+	else:
+		print("KLIK BEZ CELU ", id)
+		return
+	await _click(at)
+	for i in 40:
+		await get_tree().process_frame
+		var n := Run.tutorial.to_json()
+		if not n["active"] or str(n["step"]) != str(t["step"]) or str(n["aside"]) != str(t["aside"]):
+			print("KLIK OK %s (%s %s)" % [id, what, at.round()])
+			return
+	print("KLIK NIC %s (%s %s)" % [id, what, at.round()])
 
 
 ## Bonus kręci się wajchą na ekranie – gra musi go dograć, zanim sonda pójdzie dalej.
@@ -185,7 +253,7 @@ func _act(ids: Array) -> bool:
 func _shot(n: String) -> void:
 	await RenderingServer.frame_post_draw
 	var hub := _hub()
-	print("ZRZUT %s okno=%s cele=%s palec=%s" % [n, hub.live.rects() if hub.live.visible else [], hub.mark.rects,
-		hub.mark.hand.tip])
+	print("ZRZUT %s okno=%s cele=%s flamaster=%s" % [n, hub.live.rects() if hub.live.visible else [], hub.mark.rects,
+		hub.mark.pen.tip])
 	if _args["shots"] != "":
 		get_viewport().get_texture().get_image().save_png("%s/krok_%s.png" % [_args["shots"], n])

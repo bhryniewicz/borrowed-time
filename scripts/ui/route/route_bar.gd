@@ -1,7 +1,8 @@
 # RouteBar – pasek trasy piętra u góry pola (PhaseHud, 25.12.2026; przełącznik `ui.route_bar`): tablica kursu windy.
-# Z lewej tabliczka z numerem i nazwą piętra, dalej węzły `run.phase.route` po kolei: walka, mini-boss, Sklep, oferta
-# na boku, boss. Zaliczone mają zieloną lampkę i pieczątkę, bieżący świeci, dalsze są wygaszone; rurka pod węzłami
-# to przebyta droga, a wózek na niej – znacznik „tu jesteś”. Przy wejściu do następnego węzła wózek podjeżdża
+# Same węzły `run.phase.route` po kolei: walka, mini-boss, Sklep, oferta na boku, boss; bez numeru i nazwy piętra –
+# te pokazuje tylko plansza tytułowa na starcie piętra (autor 27.12.2026). Zaliczone są zielone i mają pieczątkę,
+# bieżący świeci (jasna obwódka), dalsze są wygaszone; wózek pod węzłem to znacznik „tu jesteś”.
+# Przy wejściu do następnego węzła wózek podjeżdża
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
 # Najechanie na węzeł: nazwa i stan. Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
@@ -9,21 +10,13 @@ extends Control
 
 signal pressed
 
-const SC := 0.5  # px ekranu na px pliku
-const HEIGHT := 94.0  # razem z wózkiem wystającym pod ramę
-const BOARD_H := 88.0
-const HERE_TOP := 63.0  # czubek wózka zachodzi na dolną ramę okienka
+const SC := 0.45  # px ekranu na px pliku
+const HEIGHT := 86.0  # razem z wózkiem wystającym pod ramę
+const BOARD_H := 75.6
+const HERE_TOP := 57.0  # czubek wózka zachodzi na dolną ramę okienka
 const HERE_K := 1.3  # wózek większy od reszty paska
-const TUBE := Rect2(0, 148, 24, 20)  # rurka w pliku łącznika
-const TUBE_X := 29.0  # początek rurki na lewym końcu paska
-const CHECK_AT := Vector2(23, 57)  # środek pieczątki od środka węzła i góry paska
+const CHECK_AT := Vector2(21, 51)  # środek pieczątki od środka węzła i góry paska
 const CHECK_K := 1.15
-const GLASS := Rect2(20, 24, 176, 42)  # szyba tabliczki piętra (px ekranu)
-const NO_PX := 16
-const NAME_PX := 28
-const NAME_MIN := 18
-const NO_Y := 38.0  # linie pisma na szybie
-const NAME_Y := 62.0
 const FAR := Color(0.62, 0.62, 0.68)  # dalsza trasa bez światła
 const SEEN := Color(0.84, 0.92, 0.84)
 const HOT := 1.18
@@ -50,12 +43,10 @@ var hot := false:  # kursor nad bieżącym węzłem
 			hot = v
 			queue_redraw()
 
-## Miejsce na pasek (px); długa trasa zmniejsza cały pasek, a gdy `may_fold`, najpierw składa tabliczkę piętra.
+## Miejsce na pasek (px); długa trasa zmniejsza cały pasek.
 var max_w := INF
-var may_fold := false
 
 var _route: Array = []
-var _folded := false
 var _depth := 0
 var _at := -1  # węzeł, przy którym stoi wózek
 var _x := 0.0  # wózek teraz
@@ -64,7 +55,6 @@ var _slide := 0.0  # od ruszenia wózka; < 0 – jeszcze czeka
 var _riding := false
 var _dim := false
 var _sig := ""
-var _floor_name := ""
 var _tip_at := Vector2.ZERO  # miejsce, o które silnik pytał dymkiem
 
 
@@ -90,9 +80,6 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 	_route = phase.get("route", [])
 	var depth := int(phase.get("depth", 1))
 	var here := spot(_route)
-	_floor_name = ScreenBanner.title_case(LevelPaper.circle_name(PhaseSystem.Moves.name_key(depth)))
-	_folded = false
-	_folded = may_fold and _width() > max_w
 	size = Vector2(_width(), HEIGHT)
 	scale = Vector2.ONE * minf(1.0, max_w / size.x)
 	if here != _at or depth != _depth:
@@ -106,7 +93,7 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 		_depth = depth
 	_ride(delta)
 	_dim = ready_to_start and not hot and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
-	var sig := "%s|%d|%s|%s|%s|%s" % [states(), depth, _x, _dim, _floor_name, _folded]
+	var sig := "%s|%s|%s" % [states(), _x, _dim]
 	if sig != _sig:
 		_sig = sig
 		queue_redraw()
@@ -160,13 +147,9 @@ func marker_x() -> float:
 	return _x
 
 
-func floor_text() -> String:
-	return "%s %s" % [tr("UI_ROUTE_FLOOR_FMT") % _depth, _floor_name]
-
-
 ## Miejsce węzła na pasku (px paska).
 func node_rect(i: int) -> Rect2:
-	var x := _w(&"route_cap_l") + _plate_w()
+	var x := _w(&"route_cap_l")
 	for k in i + 1:
 		x += _w(&"route_link")
 		if k < i:
@@ -201,8 +184,6 @@ func _get_tooltip(at: Vector2) -> String:
 	for i in _route.size():
 		if node_rect(i).has_point(at):
 			return node_text(i)
-	if at.x < _w(&"route_cap_l") + _plate_w():
-		return tr("UI_ROUTE_FLOOR_TIP_FMT").format({"n": _depth, "name": _floor_name})
 	return ""
 
 
@@ -211,7 +192,7 @@ func tip_rect() -> Rect2:
 	for i in _route.size():
 		if node_rect(i).has_point(_tip_at):
 			return Rect2(node_rect(i).position, Vector2(node_rect(i).size.x, HEIGHT))
-	return Rect2(0, 0, _w(&"route_cap_l") + _plate_w(), HEIGHT)
+	return Rect2(Vector2.ZERO, size)
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -223,10 +204,6 @@ func _gui_input(e: InputEvent) -> void:
 
 static func _w(id: StringName) -> float:
 	return UiAssets.texture(id).get_width() * SC
-
-
-func _plate_w() -> float:
-	return 0.0 if _folded else _w(&"route_plate")
 
 
 func _node_w(i: int) -> float:
@@ -255,20 +232,14 @@ func _draw() -> void:
 	if _route.is_empty():
 		return
 	var x := _put(&"route_cap_l", 0.0)
-	if not _folded:
-		x = _put(&"route_plate", x)
-		_draw_floor(_w(&"route_cap_l"))
-	_tube(&"route_link", TUBE_X, x)  # droga zaczyna się dopiero od pierwszego węzła
 	x = _put(&"route_link", x)
 	for i in _route.size():
 		var st := str(_route[i]["state"])
 		x = _put(_node_id(i), x, _light(st))
 		if i < _route.size() - 1:
 			var far := str(_route[i + 1]["state"]) == LOCKED and st != CURRENT
-			x = _put(&"route_link_done" if st == DONE else &"route_link", x, FAR if far else Color.WHITE)
+			x = _put(&"route_link", x, FAR if far else Color.WHITE)
 	_put(&"route_cap_r", x)
-	if _riding:
-		_tube(&"route_link", _x, node_rect(_at).get_center().x)
 	for i in _route.size():
 		if str(_route[i]["state"]) == DONE:
 			var mark := UiAssets.texture(&"route_check").get_size() * SC * CHECK_K
@@ -298,31 +269,3 @@ func _put(id: StringName, x: float, col := Color.WHITE) -> float:
 func _sprite(id: StringName, at: Vector2, col := Color.WHITE, k := 1.0) -> void:
 	var tex := UiAssets.texture(id)
 	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC * k), false, col)
-
-
-## Odcinek rurki pod węzłami: `route_link_done` – przebyty, `route_link` – pusty (przed jadącym wózkiem).
-func _tube(id: StringName, from: float, to: float) -> void:
-	var tex := UiAssets.texture(id)
-	var x := from
-	while x < to:
-		var w := minf(TUBE.size.x * SC, to - x)
-		draw_texture_rect_region(tex, Rect2(x, TUBE.position.y * SC, w, TUBE.size.y * SC),
-			Rect2(TUBE.position, Vector2(w / SC, TUBE.size.y)))
-		x += w
-
-
-func _draw_floor(x: float) -> void:
-	var left := HORIZONTAL_ALIGNMENT_LEFT
-	var mid := x + GLASS.get_center().x
-	var f := get_theme_font(&"font", &"LabelLabel")
-	var no := tr("UI_ROUTE_FLOOR_FMT") % _depth
-	var w := f.get_string_size(no, left, -1, NO_PX).x
-	draw_string(f, Vector2(roundf(mid - w * 0.5), NO_Y), no, left, -1, NO_PX, Pal.FLESH)
-	f = FloorSignBanner.line_font()
-	var px := NAME_PX
-	while px > NAME_MIN and f.get_string_size(_floor_name, left, -1, px).x > GLASS.size.x:
-		px -= 1
-	w = f.get_string_size(_floor_name, left, -1, px).x
-	var at := Vector2(roundf(mid - w * 0.5), NAME_Y)
-	draw_string_outline(f, at, _floor_name, left, -1, px, 5, Pal.VOID_DEEP)
-	draw_string(f, at, _floor_name, left, -1, px, Pal.BONE)

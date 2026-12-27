@@ -59,7 +59,7 @@ func _setup() -> void:
 func _start() -> void:
 	GameAPI.decide({"id": "next_life"})
 	if GameAPI.between_screen != GameAPI.SCREEN_CHARACTER_SELECT:  # pytanie o szkolenie
-		GameAPI.decide({"id": "tutorial_skip"})
+		GameAPI.decide({"id": "tutorial_refuse"})
 	_hub = get_tree().root.find_child("Transitions", true, false) as HUB
 	await _wait(1.0)
 	var screens := get_tree().root.find_children("*", "CharacterSelectScreen", true, false)

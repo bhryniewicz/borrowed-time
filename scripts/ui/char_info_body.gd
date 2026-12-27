@@ -1,6 +1,6 @@
 # CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku firmy:
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
-# `AKTA OSOBOWE P-0<kolejność postaci>`, pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
+# `P-0<kolejność postaci>` (sam kod, 27.12.2026), pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
 # nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
 # (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma

@@ -2,9 +2,9 @@
 // Przebieg id: R = materiał, G = część, B = symbol na tabliczce. Przebieg lit: samo światło (biały Lambert + cień).
 import * as T from 'three';
 T.ColorManagement.enabled = false;
-const S = 8, H = 88, kind = new URLSearchParams(location.search).get('kind');
-const W = { boss: 88, floor_boss: 88, link: 12, cap_l: 36, cap_r: 36, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
-const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, lamp: 12, tube: 13,
+const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
+const W = { boss: 88, floor_boss: 88, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
+const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, 
   red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
@@ -41,35 +41,14 @@ function horn(pts, r, mat, z, e = .06) {                                      //
   const c = new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, 0)));
   same(() => { for (let i = 0; i <= 70; i++) { const t = i / 70, p = c.getPoint(t); ball(r * (1 - t * (1 - e)) , mat, p.x, p.y, z, {}); } });
 }
-function gear(R, teeth, spokes, mat, x, y, z, rot) {
-  const s = new T.Shape(), th = R * .2;
-  for (let i = 0; i < teeth; i++) for (const [q, r] of [[-.95, R - th], [-.55, R], [.55, R], [.95, R - th]]) {
-    const a = i / teeth * Math.PI * 2 + q * Math.PI / teeth, p = [Math.cos(a) * r, Math.sin(a) * r];
-    if (i === 0 && q === -.95) s.moveTo(...p); else s.lineTo(...p);
-  }
-  for (let i = 0; i < spokes; i++) {                                         // okna między szprychami, jak w zakładce MASZYNY
-    const a0 = (i + .17) / spokes * Math.PI * 2, a1 = (i + .83) / spokes * Math.PI * 2, h = new T.Path();
-    h.absarc(0, 0, R * .62, a0, a1, false); h.absarc(0, 0, R * .34, a1 - .12, a0 + .12, true); s.holes.push(h);
-  }
-  ext(null, 2, .7, mat, x, y, z, { shape: s, seg: 2, r: [0, 0, rot] });
-  tor(R * .7, .55, mat, x, y, z + 2.8);
-  disc(R * .27, 3, mat, x, y, z + 3); disc(R * .12, 2, 'ink', x, y, z + 4.6);
-}
 // ---------------------------------------------------------------- listwa
-const TUBE = 79;
+const TOP = 14, END = 81.5;                                                  // góra i dół listwy
+const tube = (x0, x1, y) => add(new T.CylinderGeometry(2.6, 2.6, x1 - x0, 24), 'iron', (x0 + x1) / 2, y, 1, { r: [0, 0, Math.PI / 2] });
 function rail(x0, x1) {
-  box(x0, 14, x1, 86, 4, 'rail', -2);
-  add(new T.CylinderGeometry(2.6, 2.6, x1 - x0, 24), 'iron', (x0 + x1) / 2, 17, 1, { r: [0, 0, Math.PI / 2] });
-  box(x0, 72.6, x1, 74.6, 5, 'iron', 0, { shade: false }); box(x0, 83.6, x1, 86, 5, 'iron', 0, { shade: false });
-  box(x0, 74.6, x1, 83.6, .4, 'recess', .3, { shade: false });
-  add(new T.CylinderGeometry(2.5, 2.5, x1 - x0, 24), 'tube', (x0 + x1) / 2, TUBE, 1.2, { shade: false, r: [0, 0, Math.PI / 2] });
+  box(x0, TOP, x1, END, 4, 'rail', -2);
+  tube(x0, x1, TOP + 3); tube(x0, x1, END - 3);
 }
 const rivet = (x, y, z = 1) => ball(1.5, 'rivet', x, y, z, { s: [1, 1, .7] });
-function lamp(x, y, z) {
-  box(x - 5.5, y + 4, x + 5.5, y + 7.5, 7, 'iron', z);
-  ball(5.3, 'lamp', x, y, z + 1);
-  same(() => { tor(5.4, .5, 'iron', x, y, z + 1.6, { r: [Math.PI / 2 - .2, 0, 0] }); });
-}
 // ---------------------------------------------------------------- symbole (środek 0,0; ok. 44 wys.)
 function at(cx, cy, k, f) { const old = new Set(scene.children); sym = 1; f(); sym = 0; const g = new T.Group(); for (const m of scene.children.filter((q) => !old.has(q))) g.add(m); g.position.set(cx, -cy, 6); g.scale.setScalar(k); scene.add(g); return g; }
 function sword(a, z) {
@@ -147,27 +126,22 @@ function firmDoor(hell) {
 // ---------------------------------------------------------------- złożenie
 function windowed(w, boss) {
   rail(0, w);
-  const x0 = 4, x1 = w - 4, y0 = 18, y1 = 73.5, cx = w / 2;
+  const x0 = 4, x1 = w - 4, y0 = 18, y1 = 73.5;
   frame(x0, y0, x1, y1, 8, 5, 6, 'iron', 0, 1.2);
   if (boss) frame(x0 + 3.2, y0 + 3.2, x1 - 3.2, y1 - 3.2, 7, 1.7, 1.4, 'red', 6.4, .4);
   box(x0 + 3, y0 + 3, x1 - 3, y1 - 3, .4, 'recess', 0);
   ext(oct(x0 + 6, y0 + 6, x1 - 6, y1 - 6, 6), 1, 1, 'enamel', 0, 0, .6);
   part += 1; keep = true; frame(x0 + 8.2, y0 + 8.2, x1 - 8.2, y1 - 8.2, 5, .8, .1, 'line', 2.5, 0); keep = false;
   for (const [x, y] of [[x0 + 4.4, y0 + 4.4], [x1 - 4.4, y0 + 4.4], [x0 + 4.4, y1 - 4.4], [x1 - 4.4, y1 - 4.4]]) rivet(x, y, boss ? 9 : 7.4);
-  lamp(cx, 9, 3);
 }
 const mid = 45.8;
 if (kind === 'link') { rail(0, W); rivet(6, 28); rivet(6, 64); box(4.8, 34, 7.2, 58, 1.4, 'rail', .6); }
 else if (kind.startsWith('cap')) {
   const f = kind === 'cap_l' ? (x) => x : (x) => W - x, q = (a, b) => [Math.min(f(a), f(b)), Math.max(f(a), f(b))];
-  rail(...q(18, 36));
-  const p = [[36, 11], [12, 11], [4, 19], [4, 62], [10, 71], [10, 80], [16, 86.6], [36, 86.6]].map(([x, y]) => [f(x), y]);
-  p[0][0] = p[7][0] = f(33);
-  ext(p, 5, 1.4, 'iron', 0, 0, 0, { seg: 3 });
-  ext(p.map(([x, y], i) => [f([30, 13.4, 7.4, 7.4, 13, 13, 17.4, 30][i]), [14.4, 14.4, 20.4, 61, 70, 79, 83.4, 83.4][i]]), .4, .3, 'rail', 0, 0, 6.2);
-  disc(13.4, 1, 'recess', f(18.7), 40, 6.8);
-  gear(12.6, 10, 6, 'crown', f(18.7), 40, 7.4, kind === 'cap_l' ? .1 : .42);
-  for (const [x, y] of [[18.7, 20.4], [18.7, 62], [21, 77]]) rivet(f(x), y, 7);
+  rail(...q(12, 24));                                                        // czyste zakończenie: gładka ścięta płyta
+  const plate = (x, y0, y1, c, e) => [[e, y0], [x + c, y0], [x, y0 + c], [x, y1 - c], [x + c, y1], [e, y1]].map(([a, b]) => [f(a), b]);
+  ext(plate(3, TOP - 1.5, END + 1, 7, 21), 5, 1.4, 'iron', 0, 0, 0, { seg: 3 });
+  ext(plate(6.4, TOP + 2, END - 2.5, 5.6, 17.6), .4, .3, 'rail', 0, 0, 6.2);
 } else if (kind === 'here') {
   ext([[14, 3.4], [24.2, 13.2], [19.6, 13.2], [19.6, 20], [8.4, 20], [8.4, 13.2], [3.8, 13.2]], 3, 1.6, 'red', 0, 0, 0, { seg: 3 });
   ext([[14, 5.8], [20.4, 12], [17.2, 12], [14, 8.8], [10.8, 12], [7.6, 12]], .4, .2, 'bone', 0, 0, 5);

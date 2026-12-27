@@ -7,7 +7,8 @@
 #   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK (SettingsSlider),
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
-#   CONTROLS – LANGUAGE i klawisze (tylko odczyt),
+#   CONTROLS – LANGUAGE, POWTÓRZ SZKOLENIE (27.12.2026; akcja `tutorial_replay` – następna nowa gra znowu pyta
+#              o samouczek; wiersza nie ma, gdy samouczek jest wyłączony) i klawisze (tylko odczyt),
 #   CREDITS  – lista twórców (CreditsScreen.entries).
 # Na dole numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu).
 # Każda kontrolka → Settings.set_value(key, v) – zapis od razu, `settings_changed` (ruch reaguje na żywo).
@@ -36,6 +37,7 @@ const AUDIO_STEP := 108.0  # cztery suwaki rozstawione na wysokość LIST_H
 const HINT_GAP := 16.0
 const KEY_H := 50.0
 const KEY_PX := 32
+const REPLAY := &"tutorial_replay"
 const CREDIT_TITLE_PX := 40
 const CREDITS_H := 510.0
 ## Okrągły „wróć” w lewym dolnym rogu ekranu – to samo miejsce co na Kursie udziałów.
@@ -218,7 +220,7 @@ func _apply_setting(key: StringName, v: Variant) -> void:
 func _sync() -> void:
 	var stops: Array[Control] = [_tabs[TABS.find(_tab)]]
 	for r in _rows:
-		r.show_value(Settings.get(r.key))
+		r.show_value(Meta.tutorial_replay if r.key == REPLAY else Settings.get(r.key))
 		if r.key == &"window_size":
 			r.set_locked(Settings.fullscreen)
 		if not r.disabled:
@@ -282,7 +284,11 @@ func _build_controls() -> float:
 	for l: String in Settings.LOCALES:
 		lang.labels.append(LOCALE_NAMES.get(l, l.to_upper()))
 	_body.add_child(lang)
-	var y := SettingsRow.H + 24.0
+	var y := SettingsRow.H
+	if not MenuBits.find(REPLAY).is_empty():
+		_body.add_child(_replay_row(y))
+		y += SettingsRow.H
+	y += 24.0
 	for it: Array in KEYS:
 		var what := _gothic(tr(it[1]), KEY_PX, Pal.BONE_SHADE)
 		what.position = Vector2(SettingsRow.LABEL_X, y)
@@ -294,6 +300,22 @@ func _build_controls() -> float:
 		_body.add_child(k)
 		y += KEY_H
 	return y
+
+
+## Powtórka samouczka: przełącznik woła `tutorial_replay` (GameAPI), stan czyta z Meta.
+func _replay_row(y: float) -> SettingsRow:
+	var r := SettingsRow.of(SettingsRow.Kind.TOGGLE, REPLAY, tr("UI_SETTINGS_TUTORIAL_REPLAY"))
+	r.position = Vector2(0, y)
+	r.value = Meta.tutorial_replay
+	r.labels = [tr("UI_ON"), tr("UI_OFF")]
+	r.hint = tr("UI_SETTINGS_TUTORIAL_REPLAY_HINT")
+	r.picked.connect(func(_v: Variant) -> void:
+		var a := MenuBits.find(REPLAY)
+		if not a.is_empty() and bool(a.get("enabled", false)):
+			GameAPI.decide({"id": String(REPLAY), "params": a.get("params", {})})
+		_sync())
+	_rows.append(r)
+	return r
 
 
 func _build_credits() -> void:
@@ -360,11 +382,10 @@ func _process(delta: float) -> void:
 	var f := get_viewport().gui_get_focus_owner()
 	if f == null or not is_ancestor_of(f):
 		_tabs[TABS.find(_tab)].grab_focus()
-	if _tab != &"controls":
-		_hint.text = ""
-		for r in _rows:
-			if r.pointed():
-				_hint.text = r.hint
+	_hint.text = tr("UI_SETTINGS_CONTROLS_NOTE") if _tab == &"controls" else ""
+	for r in _rows:
+		if r.pointed() and r.hint != "":
+			_hint.text = r.hint
 	if _t < 1.0 or _tab_t < 1.0:
 		_t = minf(1.0, _t + delta / IN_S)
 		_tab_t = minf(1.0, _tab_t + delta / TAB_S)

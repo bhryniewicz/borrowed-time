@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Glify postaci na kamieniach ekranu wyboru postaci (21.12.2026, ROBOCZE – placeholder do ComfyUI / ręki autora).
 
-Symbole (pracownik – klucz, hazardzista – trzy karty, zegarmistrz – zegar; Rzeźnik i Pokutnik:
-gen_char_stone_glyphs_klasy.py) i znak zapytania zablokowanej postaci. Styl jak symbole bębnów automatu (assets/ui/reels/sym_*.png): gruby pixel
+Symbole: hazardzista – trzy karty, zegarmistrz – zegar (Rzeźnik i Pokutnik: gen_char_stone_glyphs_klasy.py; Pracownik
+i znak zapytania zablokowanej postaci: three/char_glyphs). Styl jak symbole bębnów automatu (assets/ui/reels/sym_*.png): gruby pixel
 art, obrys `ink`, światło z lewej-góry (blik na krawędzi od światła, cień po przeciwnej), ziarno kamienia, tylko
 tokeny palety (rampy materiałów). Kształty rysowane wielokątami w siatce 240 → próbkowane do GRID px → ×SCALE.
 
@@ -34,7 +34,6 @@ RAMPS = {
     "relic": ["void-deep", "scab-dark", "flesh-dark", "flesh", "bone-shade"],
     "blood": ["scab-deep", "scab", "scab", "blood", "blood"],
     "ink": ["ink", "void-deep", "void-deep", "iron-shadow", "iron-shadow"],
-    "unknown": ["void-2", "panel", "ash-light", "flesh-dark", "flesh"],
 }
 
 
@@ -73,20 +72,6 @@ def dilate(m: np.ndarray) -> np.ndarray:
 
 # --- kształty: lista warstw (maska bool GRID×GRID, rampa); późniejsza warstwa przykrywa wcześniejszą ---
 
-def key() -> list:
-    im, d = canvas()
-    d.ellipse((22, 18, 130, 126), fill=255)
-    hole, dh = canvas()
-    dh.ellipse((52, 48, 100, 96), fill=255)
-    shaft = rot(rect(100, 56, 236, 90), 45, (100, 72))
-    d.polygon(shaft, fill=255)
-    for t, ln in ((0.6, 44), (0.86, 56)):
-        bx = 100 + (236 - 100) * t
-        d.polygon(rot(rect(bx - 13, 90, bx + 13, 90 + ln), 45, (100, 72)), fill=255)
-    m = sample(im) & ~sample(hole)
-    return [(m, "steel")]
-
-
 def cards() -> list:
     out = []
     base = rect(84, 40, 156, 150)
@@ -122,16 +107,7 @@ def clock() -> list:
     return [(sample(rim), "iron"), (f, "bone"), (sample(hands) & f, "ink")]
 
 
-def unknown() -> list:
-    im, d = canvas()
-    d.arc((50, 14, 190, 130), 180, 410, fill=255, width=40)
-    d.polygon([(132, 112), (156, 128), (138, 168), (104, 168), (104, 140)], fill=255)
-    d.ellipse((98, 186, 142, 228), fill=255)
-    return [(sample(im), "unknown")]
-
-
-GLYPHS = {"condemned": key, "gambler": cards, "clockmaker": clock,
-          "unknown": unknown}
+GLYPHS = {"gambler": cards, "clockmaker": clock}
 
 
 def shade(layers: list, seed: int) -> Image.Image:

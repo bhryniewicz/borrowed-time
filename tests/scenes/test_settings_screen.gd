@@ -55,6 +55,31 @@ func test_every_setting_has_a_row() -> void:
 	assert_eq(seen, want)
 
 
+## Powtórka samouczka (27.12.2026): wiersz tylko przy włączonym samouczku, przełącza flagę akcją `tutorial_replay`.
+func test_tutorial_replay_row() -> void:
+	var was_ui := GameAPI.tutorial_ui
+	var was_menu := GameAPI.main_menu_open
+	var was_save := Save.enabled
+	Save.enabled = false
+	Meta.tutorial_replay = false
+	GameAPI.main_menu_open = true
+	GameAPI.tutorial_ui = false
+	var off := _open(&"controls")
+	assert_null(_row(off, "tutorial_replay"))
+	off.free()
+	GameAPI.tutorial_ui = true
+	var r := _row(_open(&"controls"), "tutorial_replay")
+	assert_not_null(r)
+	_press(r, &"ui_left")
+	assert_true(Meta.tutorial_replay)
+	assert_eq(r.value, true)
+	_press(r, &"ui_right")
+	assert_false(Meta.tutorial_replay)
+	GameAPI.tutorial_ui = was_ui
+	GameAPI.main_menu_open = was_menu
+	Save.enabled = was_save
+
+
 func test_slider_steps_and_drags() -> void:
 	var r := _row(_open(&"audio"), "volume_music")
 	_press(r, &"ui_left")

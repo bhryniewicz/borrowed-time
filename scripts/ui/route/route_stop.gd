@@ -31,7 +31,6 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	var field := size.x - SidePanelJ4.frame_width() - MARGIN
-	bar.may_fold = true
 	bar.max_w = field - TITLE_W
 	bar.sync(Run.phase.to_json(), _t, delta)
 	bar.position = Vector2(roundf(field - bar.size.x * bar.scale.x), PhaseHud.ROUTE_TOP)

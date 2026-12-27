@@ -24,7 +24,7 @@ var _view: FloorSignBanner
 var _held := false
 
 
-## Pasek trasy (RouteBar) sam pokazuje numer i nazwę piętra – wtedy sztandaru nie ma (`ui.route_bar`).
+## Przy pasku trasy (`ui.route_bar`) piętro zapowiada plansza tytułowa – wtedy sztandaru nie ma.
 static func used() -> bool:
 	return not bool(DB.balance.get_value("ui.route_bar", false))
 

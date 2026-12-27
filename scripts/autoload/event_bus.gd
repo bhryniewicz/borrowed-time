@@ -121,6 +121,13 @@ signal floor_transition(payload: Dictionary)
 ## Koniec przejscia, ktore trzymalo piasek: {kind (room|floor), skipped, left_s}.
 @warning_ignore("unused_signal")
 signal transition_ended(payload: Dictionary)
+## Sala odslonieta, zegar pietra stoi i czeka na animacje startu: {depth, time_s (czas pietra), seconds (dlugosc
+## animacji)}. UI konczy ja akcja start_floor_clock. Tylko z ekranem (GameAPI.clock_ui).
+@warning_ignore("unused_signal")
+signal floor_clock_ready(payload: Dictionary)
+## Zegar pietra ruszyl: {depth, time_s, by (ui | timeout | wave)}.
+@warning_ignore("unused_signal")
+signal floor_clock_started(payload: Dictionary)
 ## Przygotowania bez limitu, koniec tylko akcja start_wave / start_horde: {depth, wave, waves, kind (wave|mini|main –
 ## co czeka), untimed (true)}. Zegar pietra leci.
 @warning_ignore("unused_signal")
@@ -574,7 +581,7 @@ signal quit_requested(payload: Dictionary)
 ## Pytanie „uruchomic szkolenie?” na ekranie tutorial_ask: {}.
 @warning_ignore("unused_signal")
 signal tutorial_asked(payload: Dictionary)
-## {source: ask|menu}.
+## {source: ask}.
 @warning_ignore("unused_signal")
 signal tutorial_started(payload: Dictionary)
 ## Okno rozmowy: {state, prev}; ringing (dzwonek, zlecenie juz ruszylo, piasek stoi) | call (duze okno) |
@@ -588,7 +595,7 @@ signal tutorial_step(payload: Dictionary)
 ## Krok albo wtracenie (step = jego id) zaliczone: {step, index, by: event|next|retro|passed|timeout, time_s}.
 @warning_ignore("unused_signal")
 signal tutorial_step_done(payload: Dictionary)
-## {reason: completed|skipped|life_ended|abandoned, step, index}.
+## {reason: completed|refused (NIE na pytaniu, index 0)|life_ended|abandoned, step, index}.
 @warning_ignore("unused_signal")
 signal tutorial_done(payload: Dictionary)
 

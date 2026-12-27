@@ -1,10 +1,9 @@
-# Dymek rozmowy: tekst pisany litera po literze (klik = cały od razu), pod nim POMIŃ SZKOLENIE i DALEJ. Wysokość liczy
-# z pełnego tekstu, więc nic nie skacze przy pisaniu. „Ogranicz ruch”: cały tekst od razu.
+# Tekst rozmowy na papierze: pisany litera po literze (klik = cały od razu, drugi = DALEJ).
+# Wysokość liczy z pełnego tekstu, więc nic nie skacze przy pisaniu. „Ogranicz ruch”: cały tekst od razu.
 # `say` – nowa kwestia, `aside` – kwestia na chwilę (potem wraca poprzednia).
 extends Control
 
 signal next_pressed
-signal skip_pressed
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
@@ -12,7 +11,6 @@ const FOOT_GAP := 12.0
 const MIN_H := 160.0
 
 var next: Control
-var skip: Control
 var width := 372.0
 var _px := 22
 var _id := &""
@@ -26,7 +24,7 @@ var _foot := true
 var _next_on := false
 
 
-func _init(id := &"tut_bubble", w := 372.0, font_px := 22) -> void:
+func _init(id: StringName, w := 372.0, font_px := 22) -> void:
 	name = "Bubble"
 	_id = id
 	width = w
@@ -37,10 +35,6 @@ func _init(id := &"tut_bubble", w := 372.0, font_px := 22) -> void:
 	_label = ART.typed("", font_px, Pal.VOID, Rect2(), false, true)
 	_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	add_child(_label)
-	skip = BUTTON.printed(tr("ACTION_TUTORIAL_SKIP"), 16, true)
-	skip.sound = "ui_back"
-	skip.pressed.connect(func() -> void: skip_pressed.emit())
-	add_child(skip)
 	next = BUTTON.printed(tr("UI_TUT_NEXT"), 26 if font_px > 24 else 20)
 	next.pressed.connect(func() -> void: next_pressed.emit())
 	add_child(next)
@@ -50,7 +44,6 @@ func _init(id := &"tut_bubble", w := 372.0, font_px := 22) -> void:
 ## Bez przycisków (pożegnanie).
 func no_buttons() -> void:
 	_foot = false
-	skip.visible = false
 	next.visible = false
 
 
@@ -111,16 +104,12 @@ func _layout() -> void:
 	var h := text_height(w)
 	_label.position = at
 	_label.size = Vector2(w, h)
-	var foot := maxf(skip.size.y, next.size.y) if _foot else 0.0
+	var foot := next.size.y if _foot else 0.0
 	var full := at.y + h + (FOOT_GAP + foot if _foot else 0.0) + float(m["bottom"])
 	size = Vector2(width, maxf(MIN_H, ceilf(full)))
 	_bg.size = size
 	var y := size.y - float(m["bottom"]) - foot
-	var room := w - (next.size.x + 12.0 if next.visible else 0.0)
-	skip.px = ART.fit(DocFont.REGULAR, skip.text, 16, room)
-	skip.fit_size()
-	skip.position = Vector2(at.x, y + (foot - skip.size.y) * 0.5).round()
-	next.position = Vector2(at.x + w - next.size.x, y + (foot - next.size.y) * 0.5).round()
+	next.position = Vector2(at.x + w - next.size.x, y).round()
 
 
 func _process(delta: float) -> void:
@@ -142,3 +131,5 @@ func _gui_input(e: InputEvent) -> void:
 		finish()
 	elif _back != "":
 		say(_back, true)
+	elif next.visible:
+		next.press()

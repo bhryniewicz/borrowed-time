@@ -1,5 +1,6 @@
-# Samouczek (TutorialSystem): cala droga od pytania do tutorial_done samymi akcjami GameAPI, pominiecie w kazdym kroku,
-# flagi Meta, pytanie tylko raz, pauza, zapis zlecenia. Decyzje tylko przez GameAPI.decide (czas: GameAPI.advance).
+# Samouczek (TutorialSystem): cala droga od pytania do tutorial_done samymi akcjami GameAPI, bez pominiecia
+# i odrzucenia polaczenia, flagi Meta, pytanie tylko raz, pauza, zapis zlecenia. Decyzje tylko przez
+# GameAPI.decide (czas: GameAPI.advance).
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/flow.gd")
@@ -161,39 +162,26 @@ func test_whole_tutorial_by_actions_only() -> void:
 	assert_eq(Run.tutorial._links.size(), 0, "zdarzenia odlaczone")
 
 
-## Jedno przejscie: w kazdym kroku zlecenia pominiecie, sprawdzenie i powrot do stanu sprzed niego (slownik zapisu).
-func test_skip_on_every_step() -> void:
-	_act(&"next_life")
-	_act(&"tutorial_start")
-	_act(&"tutorial_answer_call")
-	_check_skip("hello")
-	assert_true(Run.is_alive)
-	before_each_again()
+## Jedno przejscie: w kazdym kroku zapis i wczytanie wracaja do tego samego miejsca, a wyjscia ze szkolenia nie ma.
+func test_every_step_saves_and_has_no_way_out() -> void:
 	_to_job()
 	for s: Dictionary in (DB.tutorial["steps"] as Array).slice(1):
 		var id := str(s["id"])
 		assert_true(_play_until(id), "dojscie do %s" % id)
+		assert_eq(_exits(), [], id)
 		if not Run.is_alive:
-			_check_skip(id)
 			continue
-		var d := Save.run_to_dict()
-		_check_skip(id)
-		if not Hourglass.is_paused():
-			var before := Hourglass.sand_s()
-			GameAPI.advance(IDLE_TICKS)
-			assert_true(Hourglass.sand_s() < before or not Run.is_alive, "%s: czas plynie" % id)
-		assert_true(bool(GameAPI.resume_from_save(d)["ok"]), id)
+		var paused := Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL)
+		assert_true(bool(GameAPI.resume_from_save(Save.run_to_dict())["ok"]), id)
 		assert_eq(Run.tutorial.to_json()["step"], id, "wczytany krok")
+		assert_eq(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL), paused, "%s: pauza po wczytaniu" % id)
 
 
-func _check_skip(id: String) -> void:
-	var alive := Run.is_alive
-	assert_true(_act(&"tutorial_skip"), "pominiecie: %s" % id)
-	var t := Run.tutorial.to_json()
-	assert_eq([t["active"], t["call_state"]], [false, "none"], id)
-	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL), id)
-	assert_eq(Run.is_alive, alive, "%s: zlecenie trwa dalej" % id)
-	assert_true(_listed(&"tutorial_next").is_empty(), id)
+## Akcje samouczka inne niz odebranie, DALEJ i powtorka w menu.
+func _exits() -> Array:
+	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["kind"] == Run.TutorialSystem.KIND and not a["id"] in [&"tutorial_answer_call", &"tutorial_next",
+			&"tutorial_replay"]).map(func(a: Dictionary) -> String: return str(a["id"]))
 
 
 func before_each_again() -> void:
@@ -201,18 +189,35 @@ func before_each_again() -> void:
 	before_each()
 
 
-func test_skip_ask_and_decline_call() -> void:
+func test_refusing_the_question() -> void:
 	_act(&"next_life")
-	assert_true(_act(&"tutorial_skip"))
+	assert_true(_act(&"tutorial_refuse"))
 	assert_true(Meta.tutorial_asked)
+	assert_eq(_payloads(&"tutorial_done"), [{"reason": "refused", "step": "", "index": 0}])
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 	assert_true(_act(&"back_from_characters"))
 	assert_true(GameAPI.main_menu_open)
-	assert_true(_act(&"tutorial_start"), "pozycja w menu")
-	assert_true(_act(&"tutorial_skip"), "odrzucone polaczenie")
-	assert_false(Meta.tutorial_seen)
-	assert_true(Run.is_alive, "zlecenie trwa bez szkolenia")
-	assert_false(Hourglass.is_paused())
+	assert_true(_listed(&"tutorial_start").is_empty(), "szkolenie nie jest pozycja menu")
+
+
+## Dzwonek: jedyna akcja samouczka to odebranie, a po nim od razu pierwsza kwestia w duzym oknie.
+func test_call_can_only_be_answered() -> void:
+	_act(&"next_life")
+	_act(&"tutorial_start")
+	var ids := GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return a["kind"] == Run.TutorialSystem.KIND).map(func(a: Dictionary) -> String: return str(a["id"]))
+	assert_eq(ids, ["tutorial_answer_call"])
+	for id: String in ["tutorial_refuse", "tutorial_skip"]:
+		assert_false(bool(GameAPI.decide({"id": id})["ok"]), id)
+	assert_eq(_tut()["call_state"], "ringing")
+	assert_true(_act(&"tutorial_answer_call"))
+	assert_eq(_exits(), [])
+	var t := _tut()
+	assert_eq([t["call_state"], t["text_key"], t["next_enabled"], t["next_key"]],
+		["call", "TUT_HELLO", true, "UI_TUT_NEXT"])
+	assert_true(_act(&"open_menu"))
+	assert_eq(_exits(), [], "menu pauzy")
+	assert_false(_listed(&"abandon_run").is_empty(), "porzucenie zlecenia zostaje")
 
 
 ## Telefon dzwoni w zleceniu: zapis i wczytanie, menu pauzy, zerwanie i koniec czasu.
@@ -241,10 +246,36 @@ func test_ringing_inside_the_job() -> void:
 
 func test_second_new_game_does_not_ask() -> void:
 	_act(&"next_life")
-	_act(&"tutorial_skip")
+	_act(&"tutorial_refuse")
 	_act(&"back_from_characters")
 	assert_true(_act(&"next_life"))
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+
+
+## Powtorka z Ustawien: flaga w Meta, jedno pytanie przy nastepnej nowej grze (takze dla starego gracza), potem cisza.
+func test_replay_asks_once_more() -> void:
+	Meta.tutorial_asked = true
+	Meta.lives_played = 5
+	assert_eq(_listed(&"tutorial_replay")["params"], {"on": true})
+	assert_true(_act(&"tutorial_replay"))
+	assert_true(Meta.tutorial_replay)
+	assert_eq(_listed(&"tutorial_replay")["params"], {"on": false}, "da sie cofnac")
+	assert_true(_act(&"tutorial_replay"))
+	assert_false(Meta.tutorial_replay)
+	_act(&"next_life")
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT, "cofniete – bez pytania")
+	_act(&"back_from_characters")
+	_act(&"tutorial_replay")
+	_act(&"next_life")
+	assert_eq(GameAPI.between_screen, &"tutorial_ask")
+	assert_true(_act(&"tutorial_refuse"))
+	assert_false(Meta.tutorial_replay, "odpowiedz gasi powtorke")
+	_act(&"back_from_characters")
+	_act(&"next_life")
+	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
+	_act(&"back_from_characters")
+	GameAPI.tutorial_ui = false
+	assert_true(_listed(&"tutorial_replay").is_empty(), "bez okna samouczka nie ma czego powtarzac")
 
 
 func test_ask_returns_after_escape_to_menu() -> void:
@@ -271,15 +302,17 @@ func test_no_question_for_old_player_or_without_window() -> void:
 func test_meta_flags_roundtrip() -> void:
 	Meta.tutorial_asked = true
 	Meta.tutorial_seen = true
+	Meta.tutorial_replay = true
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
 	Meta.reset()
 	assert_false(Meta.tutorial_asked)
 	Meta.load_from_dict(d)
-	assert_true(Meta.tutorial_asked and Meta.tutorial_seen)
+	assert_true(Meta.tutorial_asked and Meta.tutorial_seen and Meta.tutorial_replay)
 	d.erase("tutorial_asked")
 	d.erase("tutorial_seen")
+	d.erase("tutorial_replay")
 	Meta.load_from_dict(d)
-	assert_false(Meta.tutorial_asked or Meta.tutorial_seen)
+	assert_false(Meta.tutorial_asked or Meta.tutorial_seen or Meta.tutorial_replay)
 
 
 func test_next_unlocks_when_step_impossible() -> void:
@@ -375,7 +408,7 @@ func test_inactive_is_silent() -> void:
 	assert_true(_events.is_empty())
 	var t := _tut()
 	assert_eq([t["active"], t["call_state"], t["step"], t["text_key"]], [false, "none", "", ""])
-	assert_true(_listed(&"tutorial_skip").is_empty())
+	assert_eq(_exits(), [])
 
 
 ## Losowa trasa ze Sklepem i drzwiami obcych firm: szkolenie zawsze dochodzi do konca, wtracenia raz.

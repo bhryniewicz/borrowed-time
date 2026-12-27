@@ -5,6 +5,7 @@ extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
+const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 
 var _cellar: Control
 var _hud: PhaseHud
@@ -58,16 +59,11 @@ func test_waits_for_the_floor_sign() -> void:
 
 func test_counter_reads_the_snapshot() -> void:
 	await _start()
-	assert_eq(_hud.timer.text(), tr("UI_PHASE_UNTIMED").to_upper(), "przygotowanie bez limitu – napis, nic nie odlicza")
+	assert_null(_hud.find_child("PhaseTimer", true, false), "przygotowanie bez limitu – żadnego napisu")
 	assert_eq(_hud.plaque.cells(), [1, 5, 2, 5] as Array[int], "bieżąca fala, horda, fala, horda")
 	assert_true(FLOW.until(PhaseSystem.HORDE_READY))
 	_sync()
-	assert_false(_hud.timer.visible, "horda czeka na gracza – nic nie odlicza")
 	assert_eq(_hud.plaque.cells(), [0, 4, 2, 5] as Array[int])
-	assert_true(FLOW.until(PhaseSystem.OFFER))
-	FLOW.act(PhaseSystem.ACTION_STAY)
-	_sync()
-	assert_false(_hud.timer.visible, "przerwę odlicza zegar panelu")
 
 
 func test_panel_clock_counts_the_break_and_returns() -> void:
@@ -79,7 +75,7 @@ func test_panel_clock_counts_the_break_and_returns() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_true(niche.break_shown())
 	assert_eq(niche._timer.text, Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
-	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
 	var sand := Run.sand_ticks
 	GameAPI.advance(DB.balance.s_to_ticks(3.0))
 	niche._process(0.0)
@@ -87,7 +83,7 @@ func test_panel_clock_counts_the_break_and_returns() -> void:
 	assert_lt(Run.sand_ticks, sand, "zegar piętra leci w tle")
 	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE), "pominięta przerwa")
 	assert_eq(niche._timer.text, Hourglass.format_mmss(Run.sand_ticks))
-	assert_ne(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+	assert_ne(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
 
 
 func _seconds_left(s: float) -> void:
@@ -132,7 +128,7 @@ func test_no_low_time_alarm_during_the_break() -> void:
 	FLOW.act(PhaseSystem.ACTION_STAY)
 	_seconds_left(10.0)
 	niche.refresh()
-	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.VOLT)
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
 	assert_false(niche.low_time())
 	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
 	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM, "po przerwie wraca zegar piętra")
@@ -203,7 +199,8 @@ func test_offer_opens_and_closes_after_the_choice() -> void:
 	await _pick(_hud.offer.screen, 0)  # po ostatniej hordzie jest już tylko karta zejścia
 	assert_eq(Run.phase.depth, 2)
 	_sync()
-	assert_string_contains(_hud.route.floor_text(), "002")
+	assert_eq(ROUTE.spot(Run.phase.route_nodes()), 0, "nowa trasa od początku")
+	assert_true(_hud.route.visible)
 
 
 func test_last_wave_leaves_only_the_way_down() -> void:
@@ -216,8 +213,9 @@ func test_last_wave_leaves_only_the_way_down() -> void:
 	await _pick(s, 0)
 	assert_eq(Run.phase.depth, 2)
 	_sync()
-	assert_string_contains(_hud.route.floor_text(), "002")
-	assert_false(_hud.sign_view.busy(), "nazwa piętra na pasku trasy, bez sztandaru")
+	assert_eq(ROUTE.spot(Run.phase.route_nodes()), 0, "nowa trasa od początku")
+	assert_true(_hud.route.visible)
+	assert_false(_hud.sign_view.busy(), "piętro zapowiada plansza tytułowa, bez sztandaru")
 	assert_eq(GameAPI.overlay(), &"", "bez wyboru Paktu ani miejsca")
 
 

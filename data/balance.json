@@ -338,9 +338,21 @@
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
     "studio_intro": {
-      "_note": "Plansza studia przy starcie gry (26.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu, seconds – cały przebieg; nazwa studia: UI_STUDIO_NAME w locale/strings.csv",
+      "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",
       "enabled": true,
-      "seconds": 3.0
+      "seconds": 3.2,
+      "fade_s": 0.6,
+      "stamp_delay_s": 0.3,
+      "skip_s": 0.12
+    },
+    "clock_start": {
+      "_note": "Start zegara piętra (autor 27.12.2026, scripts/systems/floor_clock.gd) · ROBOCZE: zegar stoi od wejścia na piętro do końca animacji czasu (środek ekranu → licznik). enabled false = rusza zaraz po planszy; seconds – długość animacji; guard_seconds – tyle ponad nią czeka logika, gdyby UI nie zawołało start_floor_clock. Animacja (scripts/ui/clock_start.gd): pop_seconds – wbicie czasu na środek, hold_seconds – od pojawienia do startu lotu (reszta seconds to lot), flash_seconds – błysk licznika po lądowaniu",
+      "enabled": true,
+      "seconds": 1.5,
+      "hold_seconds": 0.95,
+      "pop_seconds": 0.15,
+      "flash_seconds": 0.12,
+      "guard_seconds": 1.0
     },
     "menu_intro": {
       "_note": "Wejście menu po planszy studia (26.12.2026, scripts/ui/main_menu_screen.gd) · ROBOCZE: lead_s – ile ciemnego biura z końcówką sygnału startu przed lotem znaku (było 1 s czerni + 1,9 s)",
@@ -348,7 +360,7 @@
     },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
-    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z numerem i nazwą piętra zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś” · ROBOCZE",
+    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś” · ROBOCZE",
     "route_bar": true,
     "route_slide_s": 0.6,
     "_note_tutorial": "Samouczek (26.12.2026, scripts/ui/tutorial) · ROBOCZE: tutorial_char_s – pisanie jednej litery, tutorial_idle_s – po tylu sekundach bezczynności HR dorzuca zdanie, tutorial_line_s – jak długo ono wisi",
@@ -597,7 +609,7 @@
     }
   },
   "tutorial": {
-    "_note": "Szkolenie wstępne (TutorialSystem, 26.12.2026; kroki: data/tutorial/steps.json) · ROBOCZE. enabled: czy gra pyta i pokazuje pozycję w menu. ask_max_lives: pytanie tylko, gdy skończonych zleceń jest najwyżej tyle. character: postać na zlecenie szkoleniowe. aside_s: jak długo wisi wtrącenie bez przycisku",
+    "_note": "Szkolenie wstępne (TutorialSystem, 26.12.2026; kroki: data/tutorial/steps.json) · ROBOCZE. enabled: czy gra pyta przy pierwszej nowej grze i pokazuje wiersz powtórki w Ustawieniach (27.12.2026: bez pozycji w menu). ask_max_lives: pytanie tylko, gdy skończonych zleceń jest najwyżej tyle. character: postać na zlecenie szkoleniowe. aside_s: jak długo wisi wtrącenie bez przycisku",
     "enabled": true,
     "ask_max_lives": 0,
     "character": "condemned",

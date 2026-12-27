@@ -49,7 +49,7 @@ func test_list_and_choice() -> void:
 func test_choice_reaches_life_from_character_screen() -> void:
 	GameAPI.decide({"id": "next_life"})
 	if GameAPI.between_screen != GameAPI.SCREEN_CHARACTER_SELECT:
-		GameAPI.decide({"id": "tutorial_skip"})
+		GameAPI.decide({"id": "tutorial_refuse"})
 	assert_true(_pick(HARD)["ok"])
 	assert_true(GameAPI.decide({"id": "choose_character", "params": {"character": "condemned"}})["ok"])
 	assert_eq(String(Run.difficulty), HARD)

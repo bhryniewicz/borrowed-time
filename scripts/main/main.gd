@@ -62,6 +62,7 @@ func _ready() -> void:
 	if ResourceLoader.exists(TUTORIAL_HUB):
 		add_child((load(TUTORIAL_HUB) as GDScript).new())
 		GameAPI.tutorial_ui = true
+	GameAPI.clock_ui = DisplayServer.get_name() != "headless"
 	EventBus.life_settled.connect(_on_life_settled)
 	EventBus.screen_opened.connect(_on_screen_opened)
 	EventBus.screen_closed.connect(_on_screen_closed)
@@ -76,6 +77,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	GameAPI.tutorial_ui = false
+	GameAPI.clock_ui = false
 
 
 ## Ekran pomocniczy z UI (settings, credits…): get_tree().call_group(&"main", &"show_screen", id).

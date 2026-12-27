@@ -48,6 +48,7 @@ const FLY_STEP_S := 0.05
 const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
 const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
 const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejścia sal i pięter, tło piętra (25.12)
+const CLOCK_START := preload("res://scripts/ui/clock_start.gd")  # czas piętra: środek pola → licznik (27.12)
 const BOSS_CARD := preload("res://scripts/ui/boss_card.gd")
 const SUSPICION := preload("res://scripts/ui/side_deal/side_deal_hud.gd")  # Podejrzenie (umowy na boku)
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
@@ -125,9 +126,14 @@ func _ready() -> void:
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
 	_ability_fx = ABILITY_FX.attach(_world, _floor, _wall)
 	SPELL_FX.attach(self, _phase_hud, %SidePanel, %SidePanel, _floor, _wall)
+	var clock := CLOCK_START.new()  # pod planszą piętra
+	_top_layer.add_child(clock)
+	clock.setup(_play, %SidePanel.get_node(^"HourglassNiche") as HourglassNiche)
 	var moves := TRANSITIONS.new()
 	add_child(moves)
 	moves.setup($PlayField/FieldClip as Control, FIELD_IN, UNDER_PANEL, _top_layer, _phase_hud)
+	clock.busy = func() -> bool:
+		return moves.title.active() or moves.lift.active() or SceneTransition3D.covering(get_tree())
 	BOSS_CARD.attach(_top_layer, _phase_hud.hold)  # plansza przed salą bossa kończącego piętro (26.12)
 	_floor.helper_pressed.connect(_open_helper_popup)
 	_floor.machine_pressed.connect(_on_machine_pressed)

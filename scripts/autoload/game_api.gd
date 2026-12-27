@@ -82,6 +82,8 @@ var allow_locked: bool = false
 var forced_circle: int = 0
 ## true = jest okno samouczka (ustawia main.gd): pytanie przy pierwszej grze i pozycja w menu. Bez ekranu – wylaczony.
 var tutorial_ui: bool = false
+## true = jest ekran gry (ustawia main.gd): zegar pietra czeka na animacje startu (FloorClock). Bez ekranu – wylaczony.
+var clock_ui: bool = false
 ## M12: menu pauzy otwarte (Esc w zyciu; pauza &"menu").
 var menu_open: bool = false
 ## M12: menu glowne (start gry, po MAIN MENU). Ustawia scripts/main/main.gd (enter_main_menu) i akcja main_menu.
@@ -424,8 +426,8 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"next_life", &"choose_character", &"back_from_characters", &"continue_unlock", &"play_as", \
 				&"set_difficulty":
 			result = StartFlow.decide(id, listed["params"])
-		&"tutorial_start", &"tutorial_answer_call", &"tutorial_next", &"tutorial_skip":
-			result = Run.tutorial.decide(id)
+		&"tutorial_start", &"tutorial_answer_call", &"tutorial_next", &"tutorial_refuse", &"tutorial_replay":
+			result = Run.tutorial.decide(id, params)
 		&"gamble_shares":
 			result = ShareGambleSystem.resolve(bool(listed["params"]["accept"]))
 		&"open_share_track":
@@ -491,7 +493,7 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
-				&"debug_skip_phase", &"skip_transition", &"leave_shop", &"boss_card_done", \
+				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"boss_card_done", \
 				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"spare_enemy":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake": result = Run.battle.decide(id, listed["params"])
