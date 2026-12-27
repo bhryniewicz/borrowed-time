@@ -4,7 +4,9 @@
 # Pętla piętra na drogach (27.12.2026): węzeł przesuwa WallView, a figura idzie – taśma `<art>_walk`, bez niej kołysanie
 # w tempie przebytych px. Stany `state` ze snapshotu (walk / attack / held), cios w nią (`hit`), śmierć (`die`, potem
 # węzeł sam znika). Taśmy: figure_tape.gd (brak w manifeście = ruch proceduralny). Odwrócenie = `face`; grafiki
-# patrzą w prawo. Pod stopami cień, nad głową pasek życia od pierwszego trafienia.
+# patrzą w prawo. Inne działanie na Maszynę niż bicie = jeden gest na cios (`gesture`): wyłącza – przyciska dłoń,
+# spowalnia – ciągnie w dół, kradnie czas – chwyta i szarpie do siebie; przy dłoni znak skutku.
+# Kontur światła i miękki cień: creature_look.gd. Nad głową pasek życia od pierwszego trafienia.
 # Bez drogi (dawne pierścienie): spadek z otworu Zsypu (`ui.victim_*` w balance.json), oddech skalą albo taśma `idle`.
 # Bijący Maszynę (`attack_to` – strona) zamachuje się, przechyla i błyska. „Ogranicz ruch” – bez klatek i kołysania.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
@@ -15,7 +17,7 @@ const SCALE := 3
 ## Powiększenie postaci w Piwnicy względem skali manifestu (D265: display_scale 0,4) – autor 19.11: ofiara ok. 100 px
 ## (Ciężki: obrys 180 px × 0,4 × 1,39 = 100); pomocnicy w HelperView.FIG_H. Inne ekrany rysują ofiary z manifestu.
 const FIG_ZOOM := 1.39
-const FLASH := preload("res://shaders/sprite_flash.gdshader")
+const LOOK := preload("res://scripts/ui/creature_look.gd")
 const TAPE := preload("res://scripts/ui/figure_tape.gd")
 const ATTACK_S := 0.9  # jeden zamach
 ## Klatki zamachu: do kiedy (część ATTACK_S), przechył (°), krok w stronę Maszyny (px).
@@ -24,6 +26,16 @@ const ATTACK: Array[Vector3] = [Vector3(0.45, 0, 0), Vector3(0.62, -9, -6), Vect
 const ATTACK_HIT := 2  # klatka uderzenia
 const ATTACK_FLASH := 0.2  # słabiej niż trafienie bossa – to on bije, nie obrywa
 const ROAD_ATTACK_S := 1.5  # w marszu: zamach, potem kilka kroków
+## Gesty: do której sekundy, przechył (°), krok w stronę Maszyny (px), klatka taśmy `attack`.
+const GESTURES := {
+	&"disable": [[0.08, -8, -6, 1], [0.16, 8, 10, 2], [0.55, 12, 18, 3], [0.7, 4, 6, 4]],
+	&"slow": [[0.08, -8, -6, 1], [0.18, 6, 12, 2], [0.4, 12, 14, 3], [0.65, 22, 10, 3], [0.8, 8, 4, 4]],
+	&"steal_time": [[0.08, 6, 4, 2], [0.26, 16, 20, 3], [0.36, -4, -4, 4], [0.65, -14, -16, 4], [0.8, -6, -6, 5]],
+}
+const SIGNS := {&"disable": &"icon_state_off", &"slow": &"icon_state_slow", &"steal_time": &"ui_hourglass_small_s"}
+const SIGN_R := 23.0  # krążek pod znakiem
+const SIGN_AT := 0.08  # od tej sekundy widać znak
+const SIGN_FAR := 62.0  # px od osi stwora: przy Maszynie
 const HIT_S := 0.1  # błysk i szarpnięcie po trafieniu
 const HIT_GAP_S := 0.4  # nie częściej (wiązki biją co chwilę)
 const HIT_FLASH := 0.35
@@ -31,15 +43,12 @@ const HIT_PX := 4.0
 const STRIDE := 34.0  # px na krok
 const SWAY_DEG := 3.0
 const BOB := 5.0
-const ROAD_LIGHT := Color(1.3, 1.3, 1.3)  # na drodze jaśniej: ciemne ciała ginęły na posadzce
 const REST_S := 0.15  # krótszy postój to przerwa między krokami logiki
 const APPEAR_S := 0.25
-const FADE_S := 0.35  # odejście
 const DIE_S := 0.55  # upadek bez taśmy
 const DIE_DEG := 78.0
 const BAR := Vector2(52, 4)  # pasek życia bez obrysu
 const BAR_UP := 9.0
-const SHADOW: Array[Vector3] = [Vector3(0.30, 0.075, 0.28), Vector3(0.21, 0.05, 0.36)]  # część wzrostu, krycie
 const CLAW := 27.0  # długość rysy
 const CLAW_U := 3.0
 
@@ -76,10 +85,14 @@ var _px := 0.0  # px w tej klatce
 var _rest_t := 0.0  # od ostatniego ruchu
 var _hit_t := INF
 var _die_t := 0.0
-var _fade := 0.0  # > 0 pojawia się, < 0 odchodzi
+var _fade := 0.0  # > 0 pojawia się
 var _attack_t := 0.0
 var _claw: Control
-var _mat := ShaderMaterial.new()
+var _mat := LOOK.material()
+var _act := &""  # trwający gest
+var _act_t := 0.0
+var _act_side := 1.0
+var _sign: Control
 var _hit := false  # klatka uderzenia zamachu
 
 
@@ -91,14 +104,17 @@ func _ready() -> void:
 	_body.add_child(_figure)
 	_sprite = TextureRect.new()
 	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sprite.material = _mat
 	_figure.add_child(_sprite)
-	_mat.shader = FLASH
 	_paint()
 	_claw = Control.new()
 	_claw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_claw.visible = false
 	_claw.draw.connect(_draw_claw)
 	add_child(_claw)
+	_sign = _holder()
+	_sign.draw.connect(_draw_sign)
+	add_child(_sign)
 	_bar = _holder()
 	_bar.draw.connect(_draw_bar)
 	add_child(_bar)
@@ -124,9 +140,7 @@ func set_victim(v: Dictionary) -> void:
 
 ## Co klatkę z WallView: `px` drogi od poprzedniej klatki, strona marszu.
 func walk(px: float, side: float) -> void:
-	if not on_road:
-		on_road = true
-		_sprite.self_modulate = ROAD_LIGHT
+	on_road = true
 	_px = px if str(victim.get("state", "")) != "held" else 0.0
 	_way += _px
 	face = side
@@ -147,6 +161,15 @@ func hit() -> void:
 		_tape.play(&"hit", 0, true)
 
 
+## Cios inny niż bicie (WallView): `effect` z SIGNS, `side` – strona Maszyny.
+func gesture(effect: StringName, side: float) -> void:
+	if dying or not GESTURES.has(effect):
+		return
+	_act = effect
+	_act_t = 0.0
+	_act_side = side
+
+
 ## Ginie tam, gdzie stoi: taśma `die` albo upadek; potem węzeł znika sam.
 func die() -> void:
 	if Settings.reduce_motion or not visible:
@@ -154,21 +177,13 @@ func die() -> void:
 		return
 	dying = true
 	attack_to = 0.0
+	_end_gesture()
 	modulate.a = 1.0
 	_hit_t = 0.0
 	_die_t = 0.0
 	_bar.visible = false
+	LOOK.no_rim(_mat)
 	_tape.play(&"die", 0, true)
-
-
-## Odchodzi żywy (Tykacz przepuszczony): blednie i znika.
-func leave() -> void:
-	if Settings.reduce_motion or not visible:
-		queue_free()
-		return
-	dying = true
-	attack_to = 0.0
-	_fade = -FADE_S
 
 
 ## Pojawienie się przy pierścieniu: sprite wypada z `from` (otwór Zsypu, współrzędne rodzica) i spada tweenem na
@@ -208,8 +223,11 @@ func _process(delta: float) -> void:
 		return
 	if attack_to != 0.0:
 		_attack_t += delta
-	_step_tape(delta)
-	_pose_attack()
+	if _act != &"":
+		_step_gesture(delta)
+	else:
+		_step_tape(delta)
+		_pose_attack()
 	_px = 0.0
 	if Settings.reduce_motion:
 		return
@@ -223,12 +241,6 @@ func _step_fade(delta: float) -> void:
 	if _fade > 0.0:
 		_fade = maxf(0.0, _fade - delta)
 		modulate.a = 1.0 - _fade / APPEAR_S
-	elif _fade < 0.0:
-		_fade += delta
-		modulate.a = maxf(0.0, -_fade / FADE_S)
-		if _fade >= 0.0:
-			_fade = -0.001
-			queue_free()
 
 
 ## Trafienie i zamach dogrywają do końca, potem chód albo stanie.
@@ -261,6 +273,55 @@ func _step_die(delta: float) -> void:
 	_paint(HIT_FLASH)
 	if _die_t >= full:
 		queue_free()
+
+
+func _end_gesture() -> void:
+	_act = &""
+	_sign.queue_redraw()
+
+
+## Gest klatka po klatce; „Ogranicz ruch” – jedna poza na cały gest.
+func _step_gesture(delta: float) -> void:
+	_act_t += delta
+	var rows: Array = GESTURES[_act]
+	if _act_t >= float(rows.back()[0]):
+		_end_gesture()
+		return
+	var i := 0
+	while _act_t >= float(rows[i][0]):
+		i += 1
+	if Settings.reduce_motion:
+		i = 2
+	_claw.visible = false
+	_tape.pose(&"attack", int(rows[i][3]))
+	_figure.scale.x = _act_side if on_road else 1.0
+	_figure.rotation_degrees = float(rows[i][1]) * _act_side * (0.5 if _tape.state == &"attack" else 1.0)
+	_figure.position = Vector2(float(rows[i][2]) * _act_side, 0)
+	_hit = false
+	_paint()
+	_sign.queue_redraw()
+
+
+## Znak skutku przy dłoni: wyłączenie i spowolnienie zostają przy Maszynie, skradziony czas jedzie do stwora.
+func _draw_sign() -> void:
+	if _act == &"" or _act_t < SIGN_AT:
+		return
+	var total := float((GESTURES[_act] as Array).back()[0])
+	var u := 0.3 if Settings.reduce_motion else (_act_t - SIGN_AT) / (total - SIGN_AT)
+	var x := SIGN_FAR
+	var y := -fig_h() * 0.55
+	if _act == &"steal_time":
+		x = lerpf(SIGN_FAR, 0.0, smoothstep(0.2, 0.9, u))
+		y -= sin(clampf(u, 0.0, 1.0) * PI) * 26.0
+	elif _act == &"slow":
+		y += 18.0 * smoothstep(0.2, 0.9, u)
+	var r := SIGN_R + (6.0 if u < 0.12 else 0.0)
+	var tex := UiAssets.texture(SIGNS[_act])
+	var at := Vector2(x * _act_side, y).round()
+	_sign.draw_circle(at, r, Pal.VOID)
+	_sign.draw_circle(at, r - 2.0, Pal.BONE_SHADE if _act == &"slow" else Pal.ALARM)
+	_sign.draw_circle(at, r - 4.0, Pal.VOID_2)
+	_sign.draw_texture(tex, at - tex.get_size() * 0.5)
 
 
 ## Miejsce w zamachu 0…1; ≥ 1 – między zamachami. Faza wg id, żeby stwory nie biły równo.
@@ -309,7 +370,6 @@ func _paint(flash := ATTACK_FLASH) -> void:
 		return
 	_mat.set_shader_parameter(&"flash_color", Pal.BONE if _hit else Pal.GRACE)
 	_mat.set_shader_parameter(&"amount", flash if _hit else smoke)
-	_sprite.material = _mat if _hit or smoke > 0.0 else null
 
 
 ## Trzy rysy pazurów po skosie.
@@ -334,12 +394,7 @@ func _draw_bar() -> void:
 
 
 func _draw_shadow() -> void:
-	var h := fig_h()
-	for s in SHADOW:
-		var pts := PackedVector2Array()
-		for i in 24:
-			pts.append(Vector2.from_angle(TAU * i / 24.0) * Vector2(s.x, s.y) * h)
-		draw_colored_polygon(pts, Color(Pal.INK, s.z))
+	LOOK.draw_shadow(self, fig_h() * LOOK.number(&"shadow_w"))
 
 
 ## Stopy w (0,0), wysokość postaci = obrys sprite'a × skala ekranu.

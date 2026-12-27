@@ -53,6 +53,7 @@ const BOSS_CARD := preload("res://scripts/ui/boss_card.gd")
 const SUSPICION := preload("res://scripts/ui/side_deal/side_deal_hud.gd")  # Podejrzenie (umowy na boku)
 const NESTS := preload("res://scripts/ui/nests/_hub.gd")  # gniazda i wskazywanie miejsca pod Maszynę (27.12)
 const ROADS := preload("res://scripts/ui/roads/_hub.gd")  # drogi, wyrwy i zapowiedź fali przy wejściach (27.12)
+const TIME_LOSS := preload("res://scripts/ui/time_loss_fx.gd")  # zabrany czas leci do licznika (27.12)
 const SCAR_POP := preload("res://scenes/ui/components/scar_pop.tscn")
 const SCAR_POP_AT := Vector2(1640, 40)  # bez Maszyny: przy klepsydrze w prawym panelu (B4: bez licznika w HUD)
 const POP_Y := -64  # `+n` Blizny nad Maszyną
@@ -133,10 +134,14 @@ func _ready() -> void:
 	add_child(_roads)
 	_roads.setup(_play, _world, _floor, _phase_hud)
 	add_child(_nests)
-	_nests.setup(_world, _floor, _top_layer, _phase_hud, (%SidePanel as SidePanelJ4).tabs())
+	_nests.setup(_world, _floor, _top_layer, (%SidePanel as SidePanelJ4).tabs())
 	var clock := CLOCK_START.new()  # pod planszą piętra
 	_top_layer.add_child(clock)
 	clock.setup(_play, %SidePanel.get_node(^"HourglassNiche") as HourglassNiche)
+	var loss := TIME_LOSS.new()
+	_top_layer.add_child(loss)
+	_top_layer.move_child(loss, 0)
+	loss.setup(_wall, %SidePanel.get_node(^"HourglassNiche") as HourglassNiche)
 	var moves := TRANSITIONS.new()
 	add_child(moves)
 	moves.setup($PlayField/FieldClip as Control, FIELD_IN, UNDER_PANEL, _top_layer, _phase_hud)
@@ -181,6 +186,7 @@ func _process(delta: float) -> void:
 		_phase_hud.sync(snap, delta)
 		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
+		_nests.mode.keep_clear = _roads.boards()
 		_nests.sync(snap, delta)
 		_roads.planning = _nests.mode.active()
 		_roads.sync(snap, delta)
@@ -195,12 +201,13 @@ func _process(delta: float) -> void:
 	_tick_flies(delta)
 
 
-## Stwory bijące Maszyny (`run.phase.attackers`): każdy zamachuje się w stronę swojej.
+## Stwory bijące Maszyny (`run.phase.attackers`, `effect` = break): każdy zamachuje się w stronę swojej. Pozostałe
+## działania to pojedyncze gesty ze zdarzeń (WallView).
 func _sync_attackers(list: Array) -> void:
 	var at := {}
 	for a: Dictionary in list:
 		var v := _floor.view(int(a["machine"]))
-		if v != null:
+		if v != null and str(a.get("effect", "break")) == "break":
 			at[int(a["victim"])] = (v.get_global_transform() * (MachineView.SIZE * 0.5)).x
 	_wall.set_attackers(at)
 

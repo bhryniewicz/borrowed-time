@@ -6,6 +6,7 @@
 # slabiej. Kolejka bez pierscienia nie bije. Ciosy po drodze: podzial Rozdzielacza (share_damage) -> niewrazliwosc
 # (immune_until) -> bariera (trap_abilities) -> oslona Projektora i pancerz -> krysztaly Kompresora
 # i Rozdzielacza (dostaja tyle razy mniej).
+# Zycie zabieraja tylko stwory z dzialaniem break; reszta wylacza, spowalnia albo kradnie czas (reach_effects.gd).
 # hp 0 = stan MachineSystem.BROKEN: Maszyna nie dziala, a stwory ida do nastepnej.
 # Naprawa do pelna: akcja repair_machine (Zlom, tylko fazy phase.repair.phases) albo zaklecie repair (wszystkie).
 # Wszystkie zepsute w fali lub hordzie = koniec zycia machines_destroyed (LifeSystem).
@@ -13,6 +14,7 @@ class_name MachineHealth
 extends RefCounted
 
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const Reach := preload("res://scripts/systems/reach_effects.gd")
 const KIND: StringName = &"repair"
 const ACTION_REPAIR: StringName = &"repair_machine"
 const WHY_FULL_HP: StringName = &"full_hp"
@@ -81,7 +83,8 @@ static func _nearest(v: VictimSystem.VictimInst, alive: Array[MachineSystem.Mach
 	return best
 
 
-## Ataki w tej chwili: [{victim, machine, attack}].
+## Kto teraz dziala na ktora Maszyne: [{victim, machine, attack (zycie na sekunde, liczy sie tylko przy break), effect
+## (reach_effects.gd)}].
 static func attacks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not Run.phase.is_fighting():
@@ -89,11 +92,20 @@ static func attacks() -> Array[Dictionary]:
 	var pace := 1.0 - TrapSystem.slow()
 	for a in assignments():
 		var v: VictimSystem.VictimInst = a["victim"]
-		if v.attack > 0.0 and v.walk_left <= 0.0 and not v.is_held():
-			var rate := v.attack * Run.traps.field.pace(v, pace) * Run.traps.field.attack_mult(v)
-			if rate > 0.0:
-				out.append({"victim": v.id, "machine": a["machine"].id, "attack": rate})
+		if v.walk_left <= 0.0 and not v.is_held() and Reach.is_hostile(v) and pace_of(v, pace) > 0.0:
+			out.append({"victim": v.id, "machine": a["machine"].id, "attack": v.attack * pace_of(v, pace),
+				"effect": String(Reach.effect_of(v))})
 	return out
+
+
+## Tempo ciosow stwora 0–1 (base = tempo z aur sali).
+static func pace_of(v: VictimSystem.VictimInst, base: float) -> float:
+	return Run.traps.field.pace(v, base) * Run.traps.field.attack_mult(v)
+
+
+## Czesc ciosu, ktora przechodzi przez oslone, pancerz i krysztaly Maszyny.
+static func exposure(m: MachineSystem.MachineInst) -> float:
+	return (1.0 - TrapSystem.shield(m)) * (1.0 - Run.traps.field.armor(m)) / _toughness(m)
 
 
 ## Pola Maszyny w snapshot.
@@ -107,7 +119,13 @@ static func json(m: MachineSystem.MachineInst) -> Dictionary:
 func tick() -> void:
 	var harm := {}
 	var field := Run.traps.field
+	var pace := 1.0 - TrapSystem.slow()
+	Reach.tick()
 	for a in attacks():
+		if a["effect"] != String(Reach.BREAK):
+			var v := Run.chute.victim_at_ring(int(a["victim"]))
+			Reach.strike(v, Run.machines.get_inst(a["machine"]), pace_of(v, pace))
+			continue
 		harm[a["machine"]] = float(harm.get(a["machine"], 0.0)) + float(a["attack"])
 		field.reflect(Run.machines.get_inst(a["machine"]), int(a["victim"]),
 			float(a["attack"]) * DB.balance.tick_seconds)
@@ -116,7 +134,7 @@ func tick() -> void:
 		var m := Run.machines.get_inst(id)
 		if m.immune_until <= Run.life_time_ticks:
 			var left := field.absorb(m, float(harm[id]) * DB.balance.tick_seconds)
-			_hurt(m, left * (1.0 - TrapSystem.shield(m)) * (1.0 - field.armor(m)) / _toughness(m))
+			_hurt(m, left * exposure(m))
 
 
 ## Rozdzielacz Klatw: ciosy w jego sasiadow dziela sie po rowno miedzy nich i niego; ciosy w niego zostaja jego.
@@ -138,6 +156,12 @@ static func _share(harm: Dictionary) -> void:
 static func _toughness(m: MachineSystem.MachineInst) -> float:
 	var def := DB.machine(m.def_id) as MachineDef
 	return TrapSystem.crystal_power(m) if def.effect == &"taunt" or def.effect == &"share_damage" else 1.0
+
+
+## Koniec fali (PhaseSystem): wylaczone i spowolnione Maszyny wracaja do pracy.
+static func leave_battle() -> void:
+	for m in Run.machines.instances:
+		Reach.clear(m)
 
 
 ## Przegrana: trwa fala albo horda, a zadna Maszyna nie dziala.
@@ -232,4 +256,5 @@ static func validate() -> Array[String]:
 		out.append("balance.json phase.machine_hp: base >= 1, per_tier >= 0")
 	if _num("repair.scrap_per_hp") < 0.0:
 		out.append("balance.json phase.repair.scrap_per_hp musi byc >= 0")
+	out.append_array(Reach.validate())
 	return out

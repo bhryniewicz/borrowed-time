@@ -12,3 +12,4 @@ souls = 15
 hp = 60.0
 only = &""
 art_id = &"victim_light"
+reach_effect = &"slow"

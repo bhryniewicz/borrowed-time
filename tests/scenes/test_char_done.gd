@@ -7,7 +7,8 @@ func before_each() -> void:
 	Meta.reset()
 	CharDoneBadge.forget_seen()
 	Settings.reduce_motion = false
-	Meta.character_goals = {CharDoneBadge.DONE_BY: {"butcher": 1, "penitent": 2, "gambler": 9}}
+	var at := PhaseSystem.Depth.boss_floors()
+	Meta.boss_stamps = {"butcher": {str(at[0]): 1}, "penitent": {str(at[0]): 4, str(at[1]): 1}}
 
 
 func after_each() -> void:
@@ -37,7 +38,6 @@ func test_level_from_meta() -> void:
 	assert_eq(CharDoneBadge.level_of(&"condemned"), 0)
 	assert_eq(CharDoneBadge.level_of(&"butcher"), 1)
 	assert_eq(CharDoneBadge.level_of(&"penitent"), 2)
-	assert_eq(CharDoneBadge.level_of(&"gambler"), CharDoneBadge.MAX_LEVEL, "spoza zakresu – przycięty")
 
 
 func test_level_survives_save_roundtrip() -> void:
@@ -89,6 +89,28 @@ func test_tooltip_explains_level() -> void:
 		autofree(tip)
 		var texts := tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		assert_has(texts, tr(key + "_DESC"))
+
+
+func test_class_marks_beside_badge() -> void:
+	Meta.character_goals = {CharacterSystem.KEY_MARKS_BY: {"butcher": ["nimbus"]}}
+	var chars := CharBits.characters(GameAPI.snapshot())
+	var body := Control.new()
+	add_child_autofree(body)
+	CharInfoBody.fill(body, chars[CharBits.find(chars, "butcher")])
+	var marks := body.get_node("ClassMarks") as Control
+	assert_eq(marks.get_child_count(), 3)
+	for id: String in ["clean", "nimbus", "sulphur"]:
+		for off: String in ["", "_off"]:
+			assert_true(UiAssets.has_file(StringName("mark_%s%s" % [id, off])))
+		var m := marks.get_node("Mark_" + id) as TextureRect
+		assert_eq(m.get(&"art"), StringName("mark_%s%s" % [id, "" if id == "nimbus" else "_off"]))
+		var tip := m._make_custom_tooltip("") as Control
+		autofree(tip)
+		var texts := tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		assert_has(texts, tr("CHAR_MARK_%s_DESC" % id.to_upper()))
+	var badge := body.get_node("Done") as Control
+	assert_almost_eq((badge.position.x + marks.position.x + marks.size.x) * 0.5, CharInfoBody.HEAD.get_center().x, 1.0)
+	assert_lte(marks.position.y + marks.size.y, CharInfoBody.H - 28.0)
 
 
 func test_centered_on_print() -> void:

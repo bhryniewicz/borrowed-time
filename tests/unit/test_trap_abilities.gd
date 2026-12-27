@@ -143,7 +143,7 @@ func test_revive() -> void:
 	var t := Flow.build(["relic_mill", "relic_mill"])
 	t[1].hp = 0.0
 	Run.machines.break_down(t[1])
-	assert_eq(_field().broken_near(t[0]), [t[1]])
+	assert_eq(TrapSystem.broken_near(t[0]), [t[1]])
 	_field().revive(t[1], 0.25)
 	assert_false(MachineHealth.is_broken(t[1]))
 	assert_almost_eq(t[1].hp, t[1].hp_max * 0.25, 0.01)

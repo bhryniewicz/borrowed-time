@@ -11,6 +11,8 @@
 # `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
 # podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
 # trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
+# Po pierwszym bossie głównym daną postacią obok raportu kładzie się druga kartka (summary_boss_note.gd): wpis,
+# odblokowane piętra i pieczątka.
 class_name LifeSummaryScreen
 extends Control
 
@@ -60,6 +62,8 @@ const SLOT_ROWS_S := 0.85  # wszystkie wiersze razem
 const SLOT_ROW_MAX_S := 0.2
 const SLOT_TOTAL_S := 0.16
 const STAMP_WAIT_S := 0.06
+const BossNote := preload("res://scripts/ui/summary_boss_note.gd")
+const NOTE_POS := Vector2(404, 300)  # na lewo od raportu, pod sztandarem
 const SHARES := &"icon_shares"  # waluta Akt przy RAZEM
 const SHARES_BIG := Vector2(66, 66)
 const DOTS := SummaryTypewriter.DOTS
@@ -90,6 +94,7 @@ var _art_tw: Tween
 var _banner: ScreenBanner
 var _sheet: SummarySheet
 var _gamble: SummaryGamble
+var _note: BossNote  # tylko po odblokowaniu głębi
 var _total_num: Label
 var _total_icon: Control
 var _next_btn: ArrowButton
@@ -176,6 +181,8 @@ func busy() -> bool:
 ## Raport gotowy – pojawia się przycisk; do tej chwili nie łapie myszy, więc klik pomijający wejście w niego nie trafia.
 func _on_report_done() -> void:
 	_done = true
+	if _note != null:
+		_note.play()
 	if _gamble != null and _gamble.pending():
 		_gamble.open()
 		create_tween().tween_property(_next_btn, "modulate:a", NEXT_WAIT_A, UI_FADE_S)
@@ -220,6 +227,7 @@ func _build_sheet(page: Control) -> void:
 		else:
 			drum = true
 	page.add_child(holder)
+	_build_note(page)
 	if _gamble is SummaryGambleAnnex:
 		page.add_child((_gamble as SummaryGambleAnnex).pins)
 	_sheet = SummarySheet.new(_won())
@@ -299,16 +307,19 @@ func _time() -> void:
 	_reason()
 
 
-## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”); po wygranej
-## w tym miejscu jedna linia z odblokowaną głębią (`summary.unlocked_floors` {from, to}).
-func _reason() -> void:
-	var deep: Dictionary = summary.get("unlocked_floors", {})
-	if not deep.is_empty():
-		var line := _typed(tr("UI_SUMMARY_UNLOCKED_FMT").format({"from": int(deep["from"]), "to": int(deep["to"])}),
-			T_LABEL, SummarySheet.TEXT_X + SummarySheet.TEXT_W, TIME_Y - 6.0, Pal.SCAB_DEEP, true)
-		line.name = "Unlocked"
-		_sheet.type([line], SLOT_CAP_S)
+## Kartka o bossie, gdy ta postać właśnie otworzyła sobie głębię (`summary.unlocked_floors`, {} = nic nowego).
+func _build_note(page: Control) -> void:
+	var floors: Dictionary = summary.get("unlocked_floors", {})
+	if floors.is_empty():
 		return
+	_note = BossNote.new(floors)
+	_note.position = NOTE_POS
+	ScreenFit.mark(_note, &"end", &"center")
+	page.add_child(_note)
+
+
+## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”).
+func _reason() -> void:
 	var key := "WHY_%s" % str(summary.get("reason", "")).to_upper()
 	if _won() or _abandoned() or tr(key) == key:
 		return

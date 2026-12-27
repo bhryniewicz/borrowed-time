@@ -21,6 +21,7 @@
 #   --style=a|b – wersja przejść między postaciami (a – ostra, b – malowana)
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
 #   --done=<0|1|2> – poziom ukończenia postaci --char (odznaka)
+#   --marks=<clean,nimbus,sulphur> – zdobyte znaki klasy postaci --char; --hover-mark=<id> – kursor nad znakiem
 #   --hover-done=1 – kursor nad odznaką ukończenia (dymek)
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
@@ -36,6 +37,7 @@ var _burst: PackedStringArray = []
 var _tour: PackedStringArray = []
 var _hover := ""
 var _hover_done := false
+var _hover_mark := ""
 var _begin := false
 var _hover_begin := false
 var _no_begin := false
@@ -52,6 +54,7 @@ func _ready() -> void:
 	var locked: PackedStringArray = []
 	var unlock := ""
 	var done := 0
+	var marks: PackedStringArray = []
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		if a.begins_with("--locale="):
@@ -75,6 +78,10 @@ func _ready() -> void:
 			_hover = v
 		elif a.begins_with("--done="):
 			done = int(v)
+		elif a.begins_with("--marks="):
+			marks = v.split(",", false)
+		elif a.begins_with("--hover-mark="):
+			_hover_mark = v
 		elif a == "--hover-done=1":
 			_hover_done = true
 		elif a.begins_with("--alive="):
@@ -104,8 +111,11 @@ func _ready() -> void:
 	Meta.reset()
 	Meta.lives_played = 2
 	Meta.best_life_s = 312
-	Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 1, "penitent": 1}}
-	Meta.character_goals[CharDoneBadge.DONE_BY] = {sel: done}
+	Meta.character_goals = {"recruited_total": 6, "lives_by_character": {"condemned": 1, "penitent": 1},
+		CharacterSystem.KEY_MARKS_BY: {sel: Array(marks)}}
+	Meta.boss_stamps = {sel: {}}
+	for at in PhaseSystem.Depth.boss_floors().slice(0, done):
+		Meta.boss_stamps[sel][str(at)] = 1
 	var open: Array[StringName] = []
 	for id in ALL:
 		if not locked.has(String(id)):
@@ -132,6 +142,9 @@ func _run() -> void:
 	if _hover_done:
 		await _wait(0.8)  # kartka już leży
 		_move((_screen._info.get_node("Page/Body/Done") as Control).get_global_rect().get_center())
+	if _hover_mark != "":
+		await _wait(0.8)
+		_move((_screen._info.get_node("Page/Body/ClassMarks/Mark_" + _hover_mark) as Control).get_global_rect().get_center())
 	if _hover_begin:
 		_move((_screen.get_node("BeginLife") as Control).get_global_rect().get_center())
 	if _hover_tag:

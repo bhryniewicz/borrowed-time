@@ -1,0 +1,4 @@
+[
+  {"icon": "off", "file": "assets/ui/phase/icon_state_off.png", "canvas": [28, 28], "box": [28, 28], "at": [0, 0], "ink": 0.4},
+  {"icon": "slow", "file": "assets/ui/phase/icon_state_slow.png", "canvas": [28, 28], "box": [28, 28], "at": [0, 0], "ink": 0.4}
+]

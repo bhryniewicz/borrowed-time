@@ -9,6 +9,7 @@ extends RefCounted
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const Reach := preload("res://scripts/systems/reach_effects.gd")
 const STREAM: StringName = &"victims"
 const SOURCE_CHUTE: StringName = &"chute"
 const PCT := 100.0
@@ -42,9 +43,8 @@ class VictimInst:
 	var path_id: StringName = &""
 	var dist: float = 0.0
 	var speed: float = 0.0
-	## Stwor z bomba (time_bomb.gd): ticki do odejscia i czy gracz kazal go przepuscic.
-	var leave_left: int = 0
-	var spared: bool = false
+	## Ticki do nastepnego ciosu w Maszyne (reach_effects.gd; break bije bez przerwy).
+	var strike_left: float = 0.0
 	## Stany do ticku Run.life_time_ticks: oslabienie (o weak_pct wiecej obrazen), przytrzymanie, Pietno (× mark_mult).
 	var weak_until: int = 0
 	var weak_pct: float = 0.0
@@ -89,6 +89,7 @@ class VictimInst:
 			j.merge({"hp": TrapSystem.points(self), "hp_max": hp_max, "walking": walk_left > 0.0,
 				"slowed": Run.traps.slow() > 0.0 or has_status(&"slow"), "weakened": is_weak(),
 				"held": is_held(), "marked": is_marked(), "statuses": statuses_json()})
+			j["reach_effect"] = String(Reach.effect_of(self))
 			var bomb := TimeBomb.json(self)
 			if not bomb.is_empty():
 				j["bomb"] = bomb
@@ -152,7 +153,7 @@ func roll_weight(with_bombs: bool = true) -> StringName:
 	var table := share_table()
 	var weights: Array = []
 	for d: VictimDef in defs:
-		weights.append(float(table[d.id]) if with_bombs or d.kill_time_s <= 0.0 else 0.0)
+		weights.append(float(table[d.id]) if with_bombs or not d.steals_time() else 0.0)
 	var def: VictimDef = Rng.pick_weighted(STREAM, defs, weights)
 	return def.id if def != null else &""
 

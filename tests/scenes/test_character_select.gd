@@ -446,6 +446,13 @@ func test_card_shows_character_trait() -> void:
 
 # --- poziom trudności (LevelTag, LevelModal) ---
 
+## Skazaniec pokonał wszystkich bossów – wyższe poziomy otwarte.
+func _open_all_levels() -> void:
+	Meta.boss_stamps = {"condemned": {}}
+	for at in PhaseSystem.Depth.boss_floors():
+		Meta.boss_stamps["condemned"][str(at)] = 1
+
+
 ## Czeka na koniec wejścia okna poziomów (wcześniej start nie działa).
 func _levels_in(s: CharacterSelectScreen) -> void:
 	assert_not_null(s.get_node_or_null("LevelModal"), "okno poziomów")
@@ -463,6 +470,7 @@ func test_level_tag_shows_current_and_stays_clear() -> void:
 
 
 func test_level_pick_stamps_and_starts_on_it() -> void:
+	_open_all_levels()
 	var s := _screen("condemned")
 	s._tag.pressed.emit()
 	await _levels_in(s)
@@ -477,7 +485,26 @@ func test_level_pick_stamps_and_starts_on_it() -> void:
 	assert_eq(Run.difficulty, &"overtime")
 
 
+func test_locked_levels_show_reason_and_refuse() -> void:
+	_open_all_levels()  # tylko Skazaniec
+	var s := _screen("butcher")
+	Meta.last_difficulty = &"overtime"
+	s._tag.pressed.emit()
+	await _levels_in(s)
+	var m := s._levels
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.locked), [false, true, true])
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [true, false, false])
+	var of := PhaseSystem.Depth.boss_floors().size()
+	assert_eq((m.sheets[1].find_child("Why", true, false) as Label).text,
+		tr("DIFFICULTY_LOCKED_FMT").format({"n": 0, "of": of}))
+	m.sheets[2].picked.emit()
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [true, false, false], "odmowa")
+	assert_eq(Meta.last_difficulty, &"overtime")
+	assert_eq(s._tag.text(), tr("DIFFICULTY_FULL_TIME_NAME"), "pasek: poziom dostępny dla tej postaci")
+
+
 func test_level_modal_closes_back_to_characters() -> void:
+	_open_all_levels()
 	var s := _screen("condemned")
 	_key(s, KEY_ENTER)
 	assert_false(Run.is_alive, "Enter otwiera okno")
@@ -504,6 +531,10 @@ func test_level_texts_fit() -> void:
 		s.open_levels()
 		for sheet: Control in s._levels.sheets:
 			for l: Label in sheet.find_children("*", "Label", true, false):
+				if l.name == &"Why":  # zawijany powód blokady
+					var h := l.get_line_count() * (l.get_line_height() + l.get_theme_constant(&"line_spacing"))
+					assert_lte(h, int(sheet.WHY.size.y), "%s (%s)" % [l.text, locale])
+					continue
 				var f := l.get_theme_font(&"font")
 				var w := f.get_string_size(l.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
 					l.get_theme_font_size(&"font_size")).x

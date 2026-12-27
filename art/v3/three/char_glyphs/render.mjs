@@ -1,4 +1,5 @@
-// Render brył: THREE_DIR=<…>/node_modules/three node render.mjs <katalog> → <znak>_{id,nrm}_000.png (84×84, ×8)
+// Render brył: THREE_DIR=<…>/node_modules/three node render.mjs <katalog> [folder sceny, domyślnie char_glyphs]
+// → <znak>_{id,nrm}_000.png (84×84, ×8)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +25,7 @@ const br = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swif
   ...(fs.existsSync('/opt/pw-browsers/chromium') && { executablePath: '/opt/pw-browsers/chromium' }) });
 const page = await br.newPage();
 page.on('console', (m) => console.log('[page]', m.text()));
-await page.goto(`http://127.0.0.1:${srv.address().port}/char_glyphs/index.html`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/${process.argv[3] || 'char_glyphs'}/index.html`);
 await page.waitForFunction('window.ready || window.failed', null, { timeout: 180000 });
 const failed = await page.evaluate('window.failed');
 if (failed) { console.error(failed); process.exit(1); }

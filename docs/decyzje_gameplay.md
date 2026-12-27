@@ -524,6 +524,7 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
   3. Perk `open_door` (więcej Skruszonych) działa tylko tam, gdzie Skruszeni są w puli – przy 3 piętrach tylko w Archiwum.
 
 ### 3. Tykacz – demon z bombą zegarową na plecach
+- **Zmienione 27.12 (12):** Tykacz kradnie czas dopiero przy Maszynie, sam nie odchodzi i nie da się go przepuścić; zabicie nic nie kosztuje. Poniższe zasady przepuszczania i odchodzenia są nieaktualne.
 - **Co robi:** stwór `timebomb` (PL „Tykacz”, EN „Ticker”). **Zabity zabiera czas** z zegara piętra (także z zegara bossa głównego). Nad głową ma plakietkę „−10 s”. Klik w stwora = **przepuść** (drugi klik cofa): pułapki i zaklęcia go omijają, a on po czasie sam odchodzi, nie zabiera czasu i nie liczy się jako zabity; do tej chwili zajmuje miejsce i bije pułapkę. Boss nigdy nie niesie bomby.
 - **Robocze liczby** – `data/victims/timebomb.tres`: `kill_time_s` = 10 (ile sekund zabiera), `leave_s` = 15 (po ilu sekundach odchodzi), `hp` = 90, `blood` = 10, `souls` = 10. Jak często się pojawia: wagi w `data/floors.json` (punkt 2).
 - **Kod i grafika:** `scripts/systems/time_bomb.gd`, akcja `spare_enemy {victim}`, zdarzenia `time_bomb_exploded`, `enemy_left`, `enemy_spared`; plakietka `scripts/ui/time_bomb_tag.gd`, wybuch `scripts/ui/time_bomb_blast.gd`; grafika `assets/sprites/v3/cellar/victim_timebomb.png`, pętle `assets/anim/victim/victim_timebomb_idle.png` i `victim_timebomb_death.png` (id `victim_timebomb`, `_idle`, `_death`), generator `art/v3/gen_creature_timebomb.py`. Nazwa: `WEIGHT_TIMEBOMB` w `locale/strings.csv`.
@@ -635,10 +636,11 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
 - **Po odebraniu od razu mówi** pierwszą kwestię w dużym oknie rozmowy; pod tekstem zwykłe DALEJ (nie ma „Zaczynajmy”). Po kliknięciu okno zjeżdża do rogu i zostaje tam mały kafel.
 - **Pominąć szkolenia się nie da:** przycisków „pomiń” / „zakończ szkolenie” nie ma na druku, w oknie ani w menu pauzy. Zostaje zwykłe „Porzuć zlecenie” z pauzy.
 - **Punkty lecą na jednym druku:** czerwony pasek „UNDEVIL INC.” bez kodu, tekst wpisuje się literami; bez karteczek, pinezek i „Punkt x z y” (został drobny licznik „3/19”). Klik w druk pokazuje cały tekst, drugi działa jak DALEJ. Zadanie do wykonania to czerwona linia z kratką, np. „Pociągnij wajchę”.
-- **Flamaster zamiast ręki:** przed pierwszym zakreśleniem leży w rynience pod drukiem (ok. 1,2 s), potem sam wylatuje i rysuje pętlę wokół elementu – gracz niczego nie klika. Gdy trzeba w coś kliknąć, zostaje przy tym elemencie i stuka; gdy tylko pokazuje, wraca do rynienki. Pętla jest wszędzie czerwona.
+- **Flamaster zamiast ręki:** sam wylatuje z okienka prowadzącej i rysuje pętlę wokół elementu – gracz niczego nie klika. Gdy trzeba w coś kliknąć, zostaje przy tym elemencie i stuka; gdy tylko pokazuje, wraca (rynienki pod drukiem już nie ma). Pętla jest wszędzie czerwona.
 - **Sprawdzone 27.12 prawdziwymi kliknięciami** (sonda `tests/scenes/tutorial_probe.gd --clicks`, PL i początek EN): TAK, ODBIERZ, wszystkie DALEJ, wajcha, wajcha bitewna, start fali i hordy z trasy, ROZŁĄCZ – działają. Nigdzie nie ma „pomiń”, „odrzuć”, ręki ani karteczek; prowadząca nie ma twarzy w żadnym ujęciu.
 - **Gdzie zmienić:** przebieg `data/tutorial/steps.json` i `scripts/systems/tutorial_system.gd`; wygląd `scripts/ui/tutorial/` (`call_screen.gd`, `live_window.gd`, `tut_note.gd`, `pointer.gd`, `tut_marker.gd`, `tut_portrait.gd`); grafiki `tut_*` i `form_tutorial*` w `data/assets.json` (wszystkie robocze – autor poprawi sam); nazwa komunikatora `UI_TUT_APP_TITLE`, kod druku `UI_TUT_FORM_NO`.
 - **Tymczasowe:** wszystkie grafiki samouczka, kod „K-1”, nazwa „Rozmównica”.
+- **Punkty 1–4 i 8 poniżej zamknięte** (runda 27.12 (12)).
 - **Otwarte (z kontroli):**
   1. Krok „Podbij pozwolenie”: flamaster zakreśla tylko zakładkę MASZYNY. Po jej otwarciu nie pokazuje już przycisku ZBUDUJ, a zadanie na druku się nie zmienia.
   2. Przy otwartej zakładce MASZYNY druk leży na czwartej karcie pułapki (zasłania jej dół). Następny punkt każe wtedy „kliknąć świecącą salę u góry”, której nie widać – dopiero kratka mówi „Zamknij zakładkę”.
@@ -710,29 +712,29 @@ Siedem rzeczy rzuconych przez autora 26.12 i wdrożonych jako **wersje wstępne*
 Wdrożone roboczo. Pełny opis i kontrakt: `docs/drogi_i_gniazda.md`. **Zastępuje** wcześniejsze ustalenia „gniazda nie są narysowane” (runda 26.12 (3), punkt 4) i „kupowanie zostaje jak jest”.
 
 **Zasady dla gracza**
-- W sali jest 12 gniazd, w tych samych punktach na każdym piętrze. Pułapka stoi tylko w gnieździe, jedna na gniazdo. Gniazda widać stale, dyskretnie; mocno świecą przy stawianiu.
+- W sali jest 12 gniazd; układ losuje piętro (runda 27.12 (12)). Pułapka stoi tylko w gnieździe, jedna na gniazdo. Gniazda widać stale, dyskretnie; mocno świecą przy stawianiu.
 - Zakup: klik w druk → pieczątka → powrót do sali → klik w wolne gniazdo. Płaci się dopiero przy kliknięciu gniazda. Esc, prawy przycisk albo klik obok = rezygnacja bez kosztu. Strzałki i Enter też działają.
 - Każda sala ma 3 wejścia. Od wejścia biegnie droga do obchodu, czyli zamkniętej pętli dookoła sali.
 - Przed falą przy każdym czynnym wejściu wisi tabliczka: rodzaje stworów i dokładne liczby. Zwykła fala używa 1–2 wejść (pierwsza w biegu jednego), mini-boss 2, boss główny 3.
 - Rodzaj stwora ma wejście domowe: 75% idzie nim, reszta losowym z czynnych.
 - Stwory idą cały czas i krążą po obchodzie, aż zginą. Nie uciekają; za okrążenie nie ma kary.
-- Pułapka z celami bije tylko w swoim zasięgu (koło przy stawianiu). Pułapki na całą salę i zaklęcia działają jak dotąd. Pułapki wspierające działają na sąsiednie gniazda; liczba sąsiadów jest pokazana przy stawianiu.
-- Stwór w marszu bije najbliższą sprawną pułapkę, obok której przechodzi.
+- Pułapka z celami bije tylko w swoim zasięgu (koło przy stawianiu). Pułapki na całą salę i zaklęcia działają jak dotąd. Pułapki wspierające działają na pułapki w swoim zasięgu; ich liczba jest pokazana przy stawianiu.
+- Stwór w marszu działa na najbliższą sprawną pułapkę, obok której przechodzi (jak: runda 27.12 (12)).
 - Boss też idzie, wolniej, wejściem z zapowiedzi, i bije pułapki po drodze.
 - Między falami pułapkę można za darmo przenieść do wolnego gniazda (karta Maszyny → PRZENIEŚ).
 - W walce z bossem pasek trasy znika, a w jego miejscu jest pasek życia bossa: ikona, kreski, liczba, bez nazwy. Po walce trasa wraca.
 
 **Przełączniki w danych**
 - `data/balance.json` → `phase.paths`: `enabled` (`false` = dawna siatka 5×3 i stwory przy pierścieniach), `range_px` (zasięg według działania; 420–540 px po pomiarze), `speed_px_s`, `speed_mult`, `boss_speed_px_s`, `active` (ile wejść), `first_wave_paths`, `home_share`, `near_px`, `gap_px`, `splash_px`, `chain_px`.
-- `data/balance.json` → `floor.neighbor_px` (sąsiedztwo gniazd), `phase.boss.bar_ticks_hp` (podziałka paska bossa).
-- `data/rooms.json`: gniazda, obchód, wejścia, sala dla nazwy piętra.
+- `data/balance.json` → `phase.boss.bar_ticks_hp` (podziałka paska bossa).
+- `data/rooms.json`: pula układów (gniazda, obchód, wejścia), sala dla nazwy piętra.
 
-**Pytania do autora** (odpowiedzi z rundy 27.12 (9) wpisane; to, czego jeszcze nie ma w grze, zaznaczone)
-1. Co na końcu drogi? W grze: stwory krążą, aż zginą. Autor: stwór, który dojdzie do Maszyn, działa zależnie od rodzaju (niszczy, wyłącza, spowalnia, zabiera czas) – **DO ZROBIENIA**.
-2. Czy pułapki mają zasięg? Autor: tak, wzmocnienia innych pułapek też w zasięgu. W grze wzmocnienia działają na sąsiednie gniazda (`floor.neighbor_px`) – **DO ZROBIENIA**.
+**Pytania do autora** (odpowiedzi z rundy 27.12 (9) wpisane)
+1. Co na końcu drogi? Autor: stwór, który dojdzie do Maszyn, działa zależnie od rodzaju (niszczy, wyłącza, spowalnia, zabiera czas). Wdrożone: runda 27.12 (12). Dalej krążą, aż zginą.
+2. Czy pułapki mają zasięg? Autor: tak, wzmocnienia innych pułapek też w zasięgu. Wdrożone: runda 27.12 (12).
 3. Czy przenoszenie między falami jest darmowe? Autor: tak. Wdrożone.
 4. Czy gniazda są widoczne stale? Przyjęte: tak, dyskretnie. **Otwarte.**
-5. Układ gniazd: w grze jeden dla wszystkich sal. Autor: pula kilku układów, piętro losuje swój – **DO ZROBIENIA**.
+5. Układ gniazd? Autor: pula kilku układów, piętro losuje swój. Wdrożone: runda 27.12 (12).
 6. Pierwszy klik w PLAY podczas wskazywania gniazda tylko rezygnuje, drugi puszcza falę. Zostawić? **Otwarte.**
 
 ### Runda 27.12 (6): ikony dokładne zamiast pikselowych, bez okrzyków przy wygranej
@@ -811,6 +813,38 @@ Wdrożone roboczo. Pełny opis i kontrakt: `docs/drogi_i_gniazda.md`. **Zastępu
 - Budzik Tykacza (kreskówkowy) i czytelność stworów na tłach – do poprawy.
 - Bęben Alembiku i mur obok – zostają na razie.
 
+## Runda 27.12 (12): drogi - poprawka
+
+Wdrożone roboczo; wszystkie liczby ROBOCZE. Kontrakt: `docs/drogi_i_gniazda.md`.
+
+- **Co robi stwór przy Maszynie:** ciężkie (Ciężki, Zatwardziały) i bossowie ją niszczą, jak dotąd. Lekkie spowalniają o 40% na 4 s. Średnie i Skruszeni wyłączają na 3 s, najwyżej co 6 s. Tykacz zabiera 2 s z zegara co 4 s.
+  - Gdzie zmienić: liczby `data/balance.json` → `phase.reach`, rodzaj → działanie `reach_effect` w `data/victims/*.tres`; logika `scripts/systems/reach_effects.gd`.
+- **Tykacz** nie odchodzi już sam i nie da się go przepuścić: kradnie, dopóki żyje i jest przy Maszynie. Zabicie nic nie kosztuje.
+- **Pułapki wspierające** działają na wszystkie pułapki w swoim zasięgu (320 px, kryształ zasięgu +160 px), nie na sąsiednie gniazda. Koło zasięgu jest tym samym, czego używa logika.
+  - Gdzie zmienić: `phase.paths.range_px` i `reach_add_px`.
+- **Układy gniazd i dróg:** pula 6 (`data/rooms.json` → `layouts`). Piętro losuje układ, nigdy ten sam co poprzednie; w obrębie piętra jest stały. Wejścia zostają tam, gdzie są namalowane drzwi. Stały układ na próbę: `phase.paths.layout`.
+- **Przenoszenie** między falami dalej darmowe.
+- **Wygląd stworów:** Tykacz to teraz demon z arkusza autora z pękniętym zegarem wrośniętym w pierś (bez kreskówkowego budzika i wybuchu). Wszystkie stwory i bossowie mają jaśniejsze ciało, kontur światła i miękki cień; boss robi się przejrzysty tam, gdzie zasłania stwora. Tła sal bez zmian.
+  - Gdzie zmienić: `data/balance.json` → `ui.creature_look`; malowanie `art/v3/gen_creature_timebomb.py`.
+- **Widok na sali:** wyłączona Maszyna gaśnie i liczy sekundy, spowolniona pokazuje −40%, zabrany czas leci jako „−2 s” do licznika. Każdy rodzaj stwora ma inny gest. Przy stawianiu wspierającej pułapki, które obejmie, mają złoty obrys. Fala soli kończy się na kole zasięgu Pompy.
+  - Gdzie zmienić: `scripts/ui/machine_state_tag.gd`, `time_loss_fx.gd`, `damned.gd` (`GESTURES`), czasy soli `data/trap_ability_fx/salt_pump.json`.
+- **Kontrola całości (film z trzech pięter):** Solny odrzut rani i cofa już tylko stwory w zasięgu Pompy, tak jak pokazuje obraz (wcześniej całą salę). Płytki „3 s” i „−40%” przeniesione wyżej na Maszynę, żeby nie zasłaniały stworów.
+  - Gdzie zmienić: `scripts/systems/trap_abilities/salt_pump.gd`, `BOTTOM` w `scripts/ui/machine_state_tag.gd`.
+- **Pomiar (bot budowniczy, 6 seedów, przebieg 5-piętrowy):** teraz wszystkie 6 kończy na 4. piętrze: 5 razy wszystkie Maszyny zepsute, raz skończył się czas. Dawne zasady na tych samych seedach: 4 razy piętro 4, 2 razy piętro 3, zawsze zepsute Maszyny. Tykacze zabrały w przebiegu 36–70 s. To mała próba, liczb po niej nie zmieniano.
+
+- **Samouczek, poprawki:** krok budowy ma trzy etapy i na każdym flamaster zakreśla to, co trzeba kliknąć: zakładka MASZYNY, pole pieczątki na druku, wolne gniazda. Każdy etap ma krótką kwestię i własne zadanie. Okno rozmowy jest wtedy małe i samo staje tam, gdzie nie zasłania kart pułapek, gniazd ani Maszyn.
+  - Na ekranach wyboru (premia, „Co dalej?”, Ocalony, rozporządzenie, drzwi firmy) flamaster zakreśla wszystkie karty, które można wziąć.
+  - Rynienka pod drukiem usunięta; flamaster wylatuje z okienka prowadzącej i tam wraca.
+  - Druk pytania na starcie leży na rozmytym tle obecnego menu.
+  - Lekcja kręcenia w walce: kogo nie stać na jedno kręcenie, dostaje Dusze na 2 (ROBOCZE).
+  - Gdzie zmienić: `data/tutorial/steps.json` (`grant_spins`), teksty `TUT_BUILD*` w `locale/strings.csv`, wygląd `scripts/ui/tutorial/`.
+
+**Pytania do autora**
+1. Czy zabicie Tykacza ma być darmowe? Tak odczytałem „kradnie tylko, gdy dojdzie”. Dawna kara (−10 s) wraca jedną liczbą: `kill_time_s` w `data/victims/timebomb.tres`.
+2. Pułapka przechodzi na następne piętro na gniazdo o tym samym numerze, więc w nowym układzie stoi gdzie indziej. Zostawić, czy ma wrócić do ręki do ustawienia?
+3. Układ może wrócić już po jednym piętrze (np. schodki, podkowa, schodki). Zostawić pełny los, czy nie powtarzać, dopóki nie przejdą wszystkie 6?
+4. Umiejętności Dzwonu, Kondensatora Strachu, Klatki, Prasy i Separatora działają na całą salę. Zostawić, czy też ograniczyć zasięgiem?
+
 ## Runda 27.12 (2): PLAY przed falą, panel bojowy, gra za Dusze
 
 Wdrożone roboczo; liczby i grafiki do zmiany w danych.
@@ -833,8 +867,22 @@ Wdrożone roboczo; liczby i grafiki do zmiany w danych.
 ## Runda 27.12 (7): 5 pięter, głębia do 8, firmy jako pakt
 
 - **5 pięter to minimum, na razie do 8 (autor 27.12).** Na 5. stoi pierwszy boss fabularny: lore i pieczątka. Pokonanie go otwiera na stałe piętra 6–8. Potem po bossie 5. piętra jest wybór „Zamykam zlecenie” albo „Schodzę głębiej”.
-- **Firmy (NIMB, Siarka i Synowie) to pakt, bez questów (autor 27.12).** Dają przedmioty, perki albo waluty i wpływ na późniejsze ścieżki. Nie zmieniają sal, cen ani zapłaty za fale. Umowa zwiększa szansę, że drzwi konkurencji będą zamknięte: 25% przy jednej, 50% od dwóch (ROBOCZE).
+- **Firmy (NIMB, Siarka i Synowie) to pakt, bez questów (autor 27.12).** Dają przedmioty, perki albo waluty i wpływ na późniejsze ścieżki. Nie zmieniają sal, cen ani zapłaty za fale. Szanse firm: runda 27.12 (11).
 - **Pieczęć na karcie „Schodzę” zostaje bez dymka (autor 27.12).** Grafika będzie inna; obecna jest tymczasowa.
 - **Problem:** najlepszy bot wygrał 0 z 20 żyć na 5 piętrach, 19 razy skończył na 4. z zepsutymi Maszynami. Na 3 piętrach przed zmianą wygrywał 4 z 8. Liczby orientacyjne.
-- **Czego jeszcze nie ma w grze:** lore i pieczątki na ekranie oraz decyzji z rundy 27.12 (9): głębia osobno dla każdej postaci, dokładnie jedna firma od 2. piętra, trudny poziom po bossach, trzy znaki klasy.
+- **Lore i pieczątka** są na drugiej kartce raportu, zob. runda 27.12 (11).
 - **Gdzie zmienić:** `data/balance.json` → `phase.floors`, `phase.boss`, `phase.route.firms`; plany i nazwy pięter `data/floors.json`. Pytania z rekomendacjami: `docs/trasa_i_odblokowania.md`, część 4.
+
+## Runda 27.12 (11): pietra i firmy - poprawka
+
+- **Jedna firma na piętro (autor 27.12):** na 1. piętrze firm nie ma, od 2. na każdym stoi dokładnie jedna. Na 2. piętrze szanse są równe (50% na 50%), potem każda podpisana umowa dodaje swojej firmie 10 punktów; żadna nie spada poniżej 10% (krok i granica ROBOCZE). Zamkniętych drzwi już nie ma. Gdzie zmienić: `data/balance.json` → `phase.route.firms`.
+- **Głębia osobno dla każdej postaci (autor 27.12):** pierwsza wygrana daną postacią kończy zlecenie na 5. piętrze. Dopiero potem ta postać dostaje wybór „Zamykam zlecenie” / „Schodzę głębiej”. Liczy się pokonanie bossa, nie sam numer przebiegu: po przegranym pierwszym przebiegu wyboru dalej nie ma.
+- **Trudne poziomy po bossach (autor 27.12):** oba wyższe poziomy są zamknięte, dopóki postać nie pokona bossa 5. i 8. piętra (ROBOCZE). Gdzie zmienić: `data/balance.json` → `difficulty.levels` → `needs_all_bosses`.
+- **Trzy znaki klasy (autor 27.12):** wygrana bez umów, z umową NIMB, z umową Siarki. Umowy z obiema firmami w jednej wygranej dają oba znaki, unieważniona też się liczy (ROBOCZE). Poziom ukończenia klasy to pokonani bossowie, nie umowy.
+- **Koszt czasu z druków (autor 27.12):** odroczone „za 180 s tracisz 45 s” przepada przy zejściu. Stały haczyk „co 90 s tracisz 10 s” działa dalej, bo jego zysk też trwa (ROBOCZE).
+- **Mnożnik Udziałów za poziom trudności (autor 27.12):** tylko za wykonane zlecenie, po przegranej nie działa.
+- **Moneta w Dziale Umów:** bez zmian, 50% na 50% (`credit.waiver.win_chance`).
+- **Wygląd (Grafik, 27.12, ROBOCZE):** moneta ma dwie strony: samo „×2” (wygrana) i sam rogaty demon (przegrana), w kolorach ikony monety; ta sama moneta leci na raporcie. Pod „Wszystko albo nic” w Dziale Umów stoi szansa z danych (50%). Zamknięty poziom trudności ma kłódkę i powód z licznikiem bossów. Trzy znaki klasy stoją na karcie postaci obok odznaki ukończenia. Po pierwszym bossie 5. piętra obok raportu kładzie się druga kartka: wpis, „Odblokowano: piętra 6–8”, pieczątka. Drzwi firmy stoją na środku ekranu.
+- **Stare zapisy:** wspólna otwarta głębia przechodzi na każdą postać z wygraną, dawne „bez umów” zamienia się w pierwszy znak.
+
+**Dopisek 27.12 (wieczór), moneta w Dziale Umów:** animacja rzutu jest dobra i zostaje. Rysunek monety ma być prostszy (mniej szczegółowy) i w kolorze monety z ikony zasobu. Strony: „×2" i demon.

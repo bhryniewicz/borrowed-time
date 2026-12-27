@@ -81,7 +81,7 @@ class Rig:
         self.walk = {k: (v * u if k in ("stride", "lift", "bob") else v) for k, v in d["walk"].items()}
         self.order = d.get("order", ORDER)
         self.j = {k: [sc(p) for p in v.get("j", [])] for k, v in d["parts"].items()}
-        self.tex = self._timebomb() if d.get("layers") == "timebomb" else self._cut(a, sc)
+        self.tex = self._timebomb(sc) if d.get("layers") == "timebomb" else self._cut(a, sc)
         self.robe = bool(d.get("robe"))
         self.cx = self.w / 2.0
 
@@ -113,10 +113,10 @@ class Rig:
             out[k] = self._underlap(a, m, solid, g, 1 if self.up == 1 else 2 * self.up + 1, 0.8 if self.up == 1 else 0.45)
             out[k][crumbs(out[k][..., 3] > 8)] = 0
         if "stub" in self.d["parts"].get("tail", {}):  # nasada ogona schowana w sprite za ręką
-            p, q, rad = self.d["parts"]["tail"]["stub"]
+            *pts, rad = self.d["parts"]["tail"]["stub"]
             t = out["tail"]
             m = np.zeros(t.shape[:2], np.uint8)
-            cv2.line(m, tuple(np.int32(sc(p))), tuple(np.int32(sc(q))), 255, int(rad * 2 * self.up), cv2.LINE_AA)
+            cv2.polylines(m, [np.int32([sc(p) for p in pts])], False, 255, int(rad * 2 * self.up), cv2.LINE_AA)
             core = cv2.erode(m, np.ones((3, 3), np.uint8), iterations=self.up)
             on = (m > 0) & (t[..., 3] < 128)
             t[on] = [26, 16, 28, 255]
@@ -147,57 +147,20 @@ class Rig:
         out[add, 3] = 255
         return out
 
-    def _timebomb(self) -> dict:
-        """Tykacz jest malowany kodem – te same pociągnięcia rozdzielone na warstwy, bez wycinania."""
+    def _timebomb(self, sc) -> dict:
+        """Tykacz: ciało cięte jak u innych, dzwony i zegar domalowane osobnymi warstwami (`layers()` generatora)."""
         spec = importlib.util.spec_from_file_location("tb", ROOT / "art/v3/gen_creature_timebomb.py")
-        tb = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tb)
-        import inspect
-        src, start = inspect.getsourcelines(tb.sprite)
-        marks = {"# ogon": "tail", "# dalsza ręka": "armF", "# zbiorniki": "torso", "# tułów": "torso",
-                 "# bliższa noga": "legN", "# przepaska": "cloth", "# szyja": "head", "# pasy ładunku": "straps",
-                 "# bliższa ręka": "armN"}
-        lines = {}
-        for i, ln in enumerate(src):
-            for m, k in marks.items():
-                if ln.strip().startswith(m):
-                    lines[start + i] = k
-            if "c.limb([(114, 146, 15)" in ln:
-                lines[start + i] = "legF"
-            if ln.strip().startswith("clock(c"):
-                lines[start + i] = "clock"
-        keys = sorted(lines)
+        self.tb = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.tb)
+        ls = self._tb_layers()
+        return {**self._cut(ls["body"], sc), "bells": ls["bells"], "clock": ls["clock"]}
 
-        def cur() -> str:
-            f = sys._getframe(2)
-            while f.f_code.co_name != "sprite":
-                f = f.f_back
-            return lines[max(k for k in keys if k <= f.f_lineno)]
-
-        real = tb.Canvas
-
-        class Router(real):
-            def __init__(self) -> None:
-                super().__init__()
-                self.sub = {k: real() for k in set(lines.values())}
-
-            def paint(self, *a, **k) -> None:
-                self.sub[cur()].paint(*a, **k)
-
-            def flat(self, *a, **k) -> None:
-                self.sub[cur()].flat(*a, **k)
-
-            def line(self, p, q, w, col, k=1.0) -> None:
-                self.sub[cur()].line(p, q, w, col, k)
-
-            def out(self):
-                return {k: v.out() for k, v in self.sub.items()}
-
-        tb.Canvas = Router
-        layers = tb.sprite()
-        tb.Canvas = real
+    def _tb_layers(self, *look) -> dict:
         x0, y0, x1, y1 = self.bb
-        return {k: v[y0:y1, x0:x1].astype(np.float32) for k, v in layers.items()}
+        return {k: v[y0:y1, x0:x1].astype(np.float32) for k, v in self.tb.layers(*look).items()}
+
+    def set_clock(self, deg: float, glow: float, burst=0.0) -> None:
+        self.tex["clock"] = self._tb_layers(deg, glow, burst)["clock"]
 
 
 def upscale(a: np.ndarray, u: int) -> np.ndarray:
@@ -258,7 +221,7 @@ def bones(r: Rig, p: dict) -> dict:
     tor = mul(pel, mat(g("lean"), r.pelvis))
     mid = r.pelvis * 0.6 + r.chest * 0.4
     stiff = r.d.get("layers") == "timebomb"  # ładunek na plecach się nie wygina
-    B = {"torso": ([tor], []) if stiff else ([pel, tor], [r.pelvis, mid]), "straps": ([tor], []), "clock": ([tor], []),
+    B = {"torso": ([tor], []) if stiff else ([pel, tor], [r.pelvis, mid]), "bells": ([tor], []), "clock": ([tor], []),
          "head": ([mul(tor, mat(g("head"), r.neck))], [])}
     for k in ("armN", "armF"):
         if k not in r.j:
@@ -602,13 +565,17 @@ def frames_of(r: Rig, state: str) -> tuple[list[np.ndarray], dict]:
                                      "armF": [-2 * l, -4 * b], "cloth": [2 * s, 4 * l], "tail": [4 * s, 7 * l],
                                      "wing": [3 * s, 5 * l]}, W, H))
             return fr, {"fps": 6, "dur": [1] * N, "loop": True}
-        fr = [render(r, gait(r, k / N), W, H) for k in range(N)]
+        fr = []
+        for k in range(N):
+            if r.id == "victim_timebomb":  # wskazówka drga, żar w wyrwie pulsuje
+                r.set_clock(-62 + 8 * (k % 2), (1.0, 0.75, 0.5, 0.3)[k % 4])
+            fr.append(render(r, gait(r, k / N), W, H))
         dist = r.walk["stride"] / STANCE
         fps = N * r.d["speed"] / (dist * r.zoom)
         return fr, {"fps": round(fps, 1), "dur": [1] * N, "loop": True, "loop_px": round(dist, 1), "px_s": r.d["speed"]}
     if state == "attack":
         W, H = half(1.45 if r.id == "boss_main" else 1.75), int(r.h * 1.15)
-        fr = [render(r, p, W, H) for p in attack_poses(r)]
+        fr = timebomb_attack(r) if r.id == "victim_timebomb" else [render(r, p, W, H) for p in attack_poses(r)]
         return fr, {"fps": 10, "dur": [2, 2, 1, 1, 2, 1], "loop": True, "hit": 3}
     cx, cy = r.chest[0] - r.cx, r.chest[1] - r.h
     if state == "hit":
@@ -650,20 +617,89 @@ def to_img(f: np.ndarray) -> Image.Image:
     return Image.fromarray((np.dstack([rgb * (a > 0.01), a]) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
-def timebomb_die() -> tuple[list[Image.Image], dict]:
-    """Śmierć Tykacza = gotowa taśma `victim_timebomb_death` w kadrze ze stopami na środku dołu."""
-    e, b = vi.man_entry("victim_timebomb_death"), vi.man_entry("victim_timebomb")
-    src = Image.open(ROOT / e["file"]).convert("RGBA")
-    bb = Image.open(ROOT / b["file"]).convert("RGBA").getbbox()
-    w, h = e["size"]
-    fx, fy = 60 + (bb[0] + bb[2]) / 2, 78 + bb[3]
-    W = int(math.ceil(max(fx, w - fx) / 8)) * 16
-    out = []
-    for k in range(e["frames"]):
-        c = Image.new("RGBA", (W, int(fy)))
-        c.paste(src.crop((k * w, 0, k * w + w, int(fy))), (round(W / 2 - fx), 0))
-        out.append(c)
-    return out, {"fps": e["fps"], "dur": e["durations"], "loop": False, "hit": e["hit_frame"]}
+# ---------- Tykacz: zegar na klatkach ----------
+def shard(f: np.ndarray, x, y, r, a, col, thin=0.7, k=1.0) -> None:
+    """Odłamek z tuszowym cieniem."""
+    p = np.array([(math.cos(a + b) * r * q, math.sin(a + b) * r * q)
+                  for b, q in ((0, 1.2), (math.pi / 2, thin), (math.pi, 1.0), (math.pi * 1.5, thin))])
+    h, w = f.shape[:2]
+    for d, c in ((0.9, (8, 6, 9)), (0.0, col)):
+        m = np.zeros((h * 4, w * 4), np.uint8)
+        cv2.fillPoly(m, [np.int32((p + [x + d, y + d]) * 4)], 255)
+        m = cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255 * k
+        f[:] = np.dstack([np.float32(np.broadcast_to(np.array(c) / 255, (h, w, 3))), np.ones((h, w))]) * m + f * (1 - m)
+
+
+def dial_at(r: Rig, pose: dict, W: int, H: int) -> np.ndarray:
+    d = np.array(r.tb.DIAL) - r.bb[:2]
+    return ap(bones(r, pose)["clock"][0][-1], d) + [W / 2 - r.cx, H - r.h]
+
+
+def timebomb_attack(r: Rig) -> list[np.ndarray]:
+    """Cios jak u innych; od uderzenia ziarna czasu lecą ze szponów do tarczy, a wskazówka przeskakuje."""
+    W, H = int(math.ceil(max(r.w, r.h * 0.75) * 1.75 / 8)) * 8, int(r.h * 1.15)
+    rng = np.random.default_rng(12)
+    seeds = [(rng.uniform(0, 0.55), rng.uniform(-1, 1), rng.uniform(1.0, 2.6), rng.random()) for _ in range(54)]
+    look = [(-62, 0.35), (-84, 0.5), (-62, 0.7), (-20, 1.0), (28, 1.0), (-40, 0.6)]
+    fr = []
+    for k, p in enumerate(attack_poses(r)):
+        r.set_clock(*look[k])
+        f = render(r, p, W, H)
+        if k >= 3:
+            c = dial_at(r, p, W, H)
+            ms, js = bones(r, p)["armN"]
+            a = ap(ms[-1], js[-1]) + [W / 2 - r.cx, H - r.h]
+            for lag, off, size, hue in seeds:
+                t = (k - 2) * 0.42 - lag
+                if not 0 < t < 1:
+                    continue
+                q = a + (c - a) * t + np.array([0, -34 * math.sin(math.pi * t)]) + off * np.array([5, 9]) * (1 - t * 0.7)
+                shard(f, q[0], q[1], size, t * 5 + off * 3, (226, 74, 40) if hue < 0.35 else (232, 196, 160), 0.6)
+        fr.append(f)
+    return fr
+
+
+def timebomb_die(r: Rig) -> tuple[list[np.ndarray], dict]:
+    """9 kl.: 0–2 tarcza pęka od żaru, nogi puszczają, 3 = pęknięcie (hit_frame), 4 upadek, 5–8 popiół, godziny ulatują."""
+    W, H = int(math.ceil(r.w * 2.0 / 8)) * 8, int(r.h * 1.3)
+    po = die_poses(r)
+    poses = po[:4] + [{**po[4], "armN": [-34, -14, 0]}] * 5
+    rng = np.random.default_rng(11)
+    bits = [(rng.uniform(0, math.tau), rng.uniform(0.35, 1.1), rng.uniform(2.4, 6.5), int(rng.integers(0, 4))) for _ in range(40)]
+    c = dial_at(r, poses[3], W, H)
+    fr, last = [], None
+    for k, p in enumerate(poses):
+        if k < 5:
+            r.set_clock(-62 + 40 * k, 1.0, (0.35, 0.7, 1.0, 2.0, 2.0)[k])
+            f = render(r, p, W, H)
+            last = f
+        if k in (0, 1, 2, 3):
+            q = dial_at(r, p, W, H)
+            spray(f, np.random.default_rng(90 + k), q[0], q[1], (0.25, 0.3, 0.4, 0.62)[k] * r.h, 0.25 + k * 0.1,
+                  way=1.0 if k == 3 else -1.0, n=(10, 14, 20, 46)[k])
+        if k == 4:
+            xs = np.nonzero(f[-int(0.25 * r.h):, :, 3].max(0) > 0.4)[0]
+            mx, sp = float(np.average([xs[0], xs[-1]])), (xs[-1] - xs[0]) * 0.42
+        if k >= 5:
+            f = decay(r, last, (0.14, 0.40, 0.66, 0.90)[k - 5], np.random.default_rng(50 + k))
+        if k >= 3:
+            pl = pool(W, H, W / 2 if k == 3 else mx, min(r.w * 0.22 if k == 3 else sp, W * 0.42)
+                      * (0.6, 0.8, 0.95, 1, 1, 1)[k - 3], 0.95 if k < 8 else 0.6, np.random.default_rng(3))
+            f = under(f, pl)
+            t = (k - 3) / 5
+            fade = 1.0 if k < 6 else (0.85, 0.6, 0.35)[k - 6]
+            for ang, sp_, rr, kind in bits:  # odłamki tarczy i obręczy spadają na posadzkę
+                d = 16 + sp_ * (40 + 70 * min(1, t * 1.6))
+                x, y = c[0] + math.cos(ang) * d, c[1] + math.sin(ang) * d * 0.7 + 190 * t * t
+                shard(f, x, min(y, H - 5 - sp_ * 5), rr * (1 - 0.3 * t), ang + min(t, 0.6) * 9,
+                      [(164, 138, 128), (92, 84, 90), (124, 18, 28), (94, 66, 68)][kind], 0.55, fade)
+            for i in range(12):  # godziny: czarno-żarowe kreski ulatują w górę
+                a = i * math.tau / 12 - math.pi / 2
+                d = 24 + (24 + i * 7 % 5 * 6) * t
+                shard(f, c[0] + math.cos(a) * d + 5 * math.sin(i * 2 + t * 5), c[1] + math.sin(a) * d * 0.8 - (50 + i * 5 % 7 * 9) * t,
+                      6.5 - 2 * t, a, (226, 74, 40) if i % 3 == 0 else (232, 196, 160), 0.34, fade)
+        fr.append(f)
+    return fr, {"fps": 12, "dur": [1, 1, 1, 1, 2, 2, 2, 2, 2], "loop": False, "hit": 3}
 
 
 # ---------- zapis ----------
@@ -729,6 +765,20 @@ def update_manifest(entries: list[dict]) -> None:
     vi.MANIFEST.write_text(txt, encoding="utf-8")
 
 
+def rebuild_tres() -> None:
+    """Oba creature.tres z wpisów manifestu – po przebiegu tylko części postaci (`--only` + `--manifest`)."""
+    man = {e["id"]: e for e in json.loads(vi.MANIFEST.read_text(encoding="utf-8"))["assets"]}
+    groups = {}
+    for cid in json.loads(DESC.read_text(encoding="utf-8"))["chars"]:
+        for st in ("walk", "attack", "hit", "die", "idle"):
+            e = man.get(f"{cid}_{st}")
+            if e and Path(e["spriteframes"]).name == "creature.tres":
+                m = {"n": e["frames"], "size": e["size"], "dur": e["durations"], "loop": e["loop"], "fps": e["fps"]}
+                groups.setdefault(e["spriteframes"], []).append((e["animations"][0], e["file"], m))
+    for tres, items in groups.items():
+        write_tres(ROOT / tres, items)
+
+
 def collect(src: Path) -> None:
     """Taśmy z równoległych przebiegów `--dry DIR/<id> --only <id>` → assets, .tres i manifest."""
     ents = []
@@ -771,11 +821,9 @@ def main() -> None:
         for st in states:
             if ns.states and st not in ns.states:
                 continue
-            if cid == "victim_timebomb" and st == "die":
-                imgs, m = timebomb_die()
-            else:
-                fr, m = frames_of(r, st)
-                imgs = [to_img(f) for f in fr]
+            tb = cid == "victim_timebomb"
+            fr, m = timebomb_die(r) if tb and st == "die" else frames_of(r, st)
+            imgs = [to_img(f) for f in fr]
             w, h = imgs[0].size
             m.update({"n": len(imgs), "size": [w, h], "fig_h": r.h})
             s = Image.new("RGBA", (w * len(imgs), h))
@@ -795,6 +843,8 @@ def main() -> None:
             write_tres(ROOT / f"assets/anim/{g}/creature.tres", items)
     if ns.manifest:
         update_manifest(entries)
+        if ns.only or ns.states:
+            rebuild_tres()
         print(f"manifest: {len(entries)} wpisów")
 
 

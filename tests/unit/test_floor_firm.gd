@@ -1,11 +1,11 @@
 extends GutTest
-# Z ktora firma gracz trzyma (FloorFirm): stan w snapshot, pieczec w ofercie zejscia, drzwi konkurencji. Trasa, ceny,
-# zaplata i Maszyny nie zaleza od umow.
+# Obca firma na pietrze (FloorFirm): na 1. pietrze zadnej, od 2. dokladnie jedna, waga dobra–zla przechylana umowami;
+# z kim gracz trzyma (pieczec w ofercie zejscia). Trasa, ceny, zaplata i Maszyny nie zaleza od umow.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Firm := preload("res://scripts/systems/floor_firm.gd")
-const NAMES := ["descend_offered"]
+const NAMES := ["descend_offered", "event_doors_offered"]
 const DEALS := {"nimbus": ["merit_bonus", "staff_rate"], "sulphur": ["overpressure", "head_contract"]}
 const ROLLS := 10000
 
@@ -42,6 +42,10 @@ func _ally() -> Dictionary:
 	return GameAPI.snapshot()["run"]["side_deals"]["ally"]
 
 
+func _num(key: String) -> float:
+	return float(DB.balance.get_value("phase.route.firms." + key))
+
+
 ## Plan bez skladu fali, ktory WavePaths dopisuje dopiero na pietrze.
 static func _bare(plan: Array) -> String:
 	return JSON.stringify(plan.map(func(e: Dictionary) -> Dictionary:
@@ -55,14 +59,67 @@ func _down() -> void:
 	assert_true(Flow.act(PhaseSystem.ACTION_DESCEND))
 
 
-func test_no_contracts_no_firm() -> void:
-	assert_eq(_offer(1), "")
-	assert_eq(_ally(), {})
+func test_no_firm_on_first_floor_then_exactly_one() -> void:
+	var seen := {}
+	for life_seed in 12:
+		GameAPI.max_ticks = 0
+		Meta.reset()
+		GameAPI.start_life({"seed": life_seed})
+		for d in range(1, Run.phase.depths_total + 1):
+			if d > 1:
+				Run.phase._enter_floor(d)
+			var p: Dictionary = Run.phase.to_json()
+			var stops: Array = p["route"].filter(func(n: Dictionary) -> bool: return n["kind"] == "event")
+			assert_eq(stops.size(), int(d > 1), "seed %d pietro %d" % [life_seed, d])
+			if d == 1:
+				assert_eq(p["floor_firm"], {})
+				continue
+			var firm := str(p["floor_firm"]["firm"])
+			assert_eq([stops[0]["firm"], stops[0]["door"]], [firm, ""])
+			seen[firm] = true
+			assert_true(Run.side_deals.open(d, firm))
+			assert_eq(Run.side_deals.to_json()["doors"].map(func(x: Dictionary) -> String: return x["firm"]), [firm])
+	assert_eq(seen.size(), 2)
+
+
+func test_second_floor_is_even() -> void:
+	_offer(1)
+	assert_eq(Run.phase.to_json()["ahead"]["firms"], {"nimbus": 0.5, "sulphur": 0.5})
 	_down()
-	assert_eq(Run.phase.to_json()["floor_firm"], {})
+	assert_eq(Run.phase.to_json()["floor_firm"]["chance"], 0.5)
+
+
+## Losowanie zgadza sie z szansa pokazana w snapshocie; kazda umowa przechyla o krok, uniewazniona tez.
+func test_contracts_tilt_the_draw() -> void:
+	var cases := [[[], [], 0], [["overpressure"], [], -1], [["overpressure", "onyx"], ["advance"], -3],
+		[["staff_rate", "quartz"], [], 2], [["staff_rate", "onyx"], [], 0]]
+	for c: Array in cases:
+		_offer(2, c[0])
+		Run.side_deals.voided.assign(c[1])
+		var p := _num("good_chance") + _num("step") * int(c[2])
+		assert_almost_eq(float(Run.phase.to_json()["ahead"]["firms"]["nimbus"]), p, 0.0001)
+		var good := 0
+		for _i in ROLLS:
+			good += int(Firm.roll(2)["firm"] == "nimbus")
+		assert_almost_eq(good / float(ROLLS), p, 0.015)
+
+
+func test_tilt_has_a_floor() -> void:
+	_offer(2, DEALS["sulphur"], {"phase.route.firms.step": 0.4})
+	assert_almost_eq(float(Firm.chances()["nimbus"]), _num("min_chance"), 0.0001)
+
+
+## Firma, ktorej zostaly tylko druki z warunkiem, nie wchodzi w gre; bez drukow obu firm nie ma przystanku.
+func test_firm_without_papers_never_comes() -> void:
+	_offer(2, ["merit_bonus", "quartz", "staff_rate", "procedure"])
+	assert_eq(Firm.chances(), {"nimbus": 0.0, "sulphur": 1.0})
+	for o: Dictionary in DB.side_deals["offers"]:
+		Run.side_deals.voided.append(str(o["id"]))
+	assert_eq(Firm.roll(2), {})
 
 
 func test_last_contract_decides_and_voided_stops_counting() -> void:
+	assert_eq(_offer(1), "")
 	assert_eq(_offer(3, ["overpressure", "staff_rate"]), "nimbus")
 	assert_eq(_ally(), {"firm": "nimbus", "because": "staff_rate", "signatures": 1})
 	assert_eq(rec.call(&"of", "descend_offered").back()["firm"], "nimbus")
@@ -72,7 +129,7 @@ func test_last_contract_decides_and_voided_stops_counting() -> void:
 	assert_eq(_ally(), {})
 
 
-func test_contracts_change_nothing_but_doors() -> void:
+func test_contracts_change_nothing_else() -> void:
 	_offer(5)
 	var plans := JSON.stringify(Run.phase.floor_plans)
 	var second: Array = Run.phase.floor_plans[1]
@@ -80,35 +137,23 @@ func test_contracts_change_nothing_but_doors() -> void:
 		assert_eq(_offer(5, DEALS[firm]), firm)
 		Run.machines.instances[0].hp = 1.0
 		_down()
-		assert_eq(Run.phase.floor_firm["firm"], firm)
 		assert_eq(JSON.stringify(Run.phase.floor_plans), plans, "ta sama trasa")
 		assert_eq(_bare(Run.phase.plan), _bare(second))
 		assert_eq(Run.effects.stat(&"price_mult_all"), 1.0)
 		assert_eq(Run.machines.instances[0].hp, 1.0, "bez darmowej naprawy")
 
 
-func test_rival_door_closed_as_in_data() -> void:
-	for n in [1, 2]:
-		_offer(5, DEALS["sulphur"].slice(0, n))
-		_down()
-		var shut := 0
-		for _i in ROLLS:
-			Run.side_deals.open(2)
-			var doors: Array = Run.side_deals.doors
-			assert(doors[1]["open"])
-			if not doors[0]["open"]:
-				shut += 1
-				assert(doors[0]["why"] == "door_rival")
-		assert_almost_eq(shut / float(ROLLS), Firm.rival_closed_chance(n), 0.015)
-	assert_gt(Firm.rival_closed_chance(2), Firm.rival_closed_chance(1))
-	assert_eq(Firm.rival_closed_chance(9), Firm.rival_closed_chance(2))
-
-
-func test_switch_off_keeps_only_the_state() -> void:
-	assert_eq(_offer(3, ["overpressure"], {"phase.route.firms.enabled": false}), "")
-	assert_eq(_ally()["firm"], "sulphur")
+## Odroczony koszt czasu z druku przepada przy zejsciu; staly haczyk (co 90 s) i zyski zostaja.
+func test_delayed_time_cost_stays_on_its_floor() -> void:
+	_offer(5)
+	for id: String in ["advance", "overpressure"]:
+		Run.side_deals.accept(id)
+	assert_eq(Run.effects.timers.size(), 1)
 	_down()
-	assert_eq(Run.phase.floor_firm, {})
+	assert_eq(Run.effects.timers.size(), 0)
+	assert_eq(Run.effects.periodics.size(), 1)
+	assert_eq(Run.effects.stat(&"trap_damage_mult"), 1.25)
+	assert_eq(Run.sand_ticks, Run.phase.floor_time_ticks)
 
 
 func test_save_during_offer() -> void:
@@ -118,11 +163,14 @@ func test_save_during_offer() -> void:
 	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
 	assert_eq(JSON.stringify(Run.snapshot()), before)
 	_down()
-	assert_eq(Run.phase.floor_firm["firm"], "nimbus")
+	before = JSON.stringify(Run.phase.floor_firm)
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(Save.run_to_dict()))), "")
+	assert_eq(JSON.stringify(Run.phase.floor_firm), before)
 
 
 func test_validate() -> void:
 	assert_eq(DB._validate_side_deals(), [] as Array[String])
-	for bad: Array in [[], [1.5]]:
-		DB.balance.override("phase.route.firms.rival_closed_chance", bad)
-		assert_eq(DB._validate_side_deals().size(), 1)
+	for bad: Array in [["evil", "nimbus"], ["min_chance", 0.6], ["good_chance", 1.5], ["from_floor", 0]]:
+		DB.balance.override("phase.route.firms." + str(bad[0]), bad[1])
+		assert_eq(DB._validate_side_deals().size(), 1, str(bad[0]))
+		DB.reset_overrides()

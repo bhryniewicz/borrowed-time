@@ -1,6 +1,6 @@
 extends GutTest
-# Dlugosc przebiegu (phase.floors): base pieter, po bossie pietra base odblokowanie glebi w Meta, wybor „zamykam /
-# schodze glebiej”, mocniejszy boss na dnie, wyplata zamiast perkow, plany i nazwy wszystkich pieter.
+# Dlugosc przebiegu (phase.floors): base pieter, po bossie pietra base odblokowanie glebi tej postaci w Meta, wybor
+# „zamykam / schodze glebiej”, mocniejszy boss na dnie, wyplata zamiast perkow, plany i nazwy wszystkich pieter.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -9,6 +9,7 @@ const Pool := preload("res://scripts/systems/creature_pool.gd")
 const PLAN := [{"kind": "horde", "count": 1}]
 const BASE := 2
 const DEEP := 4
+const WHO := "condemned"
 
 var rec: RefCounted
 var _floors: Dictionary
@@ -30,8 +31,16 @@ func _start(deep_open: bool, extra: Dictionary = {}) -> void:
 	var over := {"phase.floors.base": BASE, "phase.floors.deep": DEEP}.merged(extra, true)
 	Flow.start(over, [PLAN, PLAN, PLAN, PLAN])
 	if deep_open:
-		Meta.deep_unlocked = true
+		_open_deep()
 		GameAPI.start_life({"seed": Flow.SEED})
+
+
+func _open_deep(who: String = WHO) -> void:
+	Meta.boss_stamps = {who: {str(PhaseSystem.Depth.base()): 1}}
+
+
+func _stamps() -> Dictionary:
+	return Meta.boss_stamps.get(WHO, {})
 
 
 func _phase() -> Dictionary:
@@ -42,7 +51,7 @@ func _phase() -> Dictionary:
 func _beat_base() -> void:
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_true(Flow.act(PhaseSystem.ACTION_DESCEND))
-	if Meta.deep_unlocked:
+	if Run.phase.deep_open:
 		assert_true(Flow.until(PhaseSystem.OFFER))
 	else:
 		Flow.until(PhaseSystem.OFFER)
@@ -56,9 +65,12 @@ func test_first_win_closes_and_unlocks() -> void:
 	assert_false(Run.is_alive, "bez glebi boss konczy przebieg od razu")
 	var s := GameAPI.last_summary
 	assert_eq([s["reason"], s["outcome"], s["won"]], ["level_closed", "completed", true])
-	assert_eq(s["unlocked_floors"], {"from": BASE + 1, "to": DEEP, "lore_key": "LORE_BOSS_%d" % BASE})
-	assert_true(Meta.deep_unlocked)
-	assert_eq([Meta.boss_stamps, Meta.wins], [{str(BASE): 1}, 1])
+	assert_eq(s["unlocked_floors"], {"from": BASE + 1, "to": DEEP, "lore_key": "LORE_BOSS_%d" % BASE,
+		"character": WHO})
+	assert_eq(s["unlocked_difficulties"], [], "zostal jeszcze boss na dnie")
+	assert_true(PhaseSystem.Depth.is_open(&"condemned"))
+	assert_false(PhaseSystem.Depth.is_open(&"butcher"), "kazda postac osobno")
+	assert_eq([Meta.boss_stamps, Meta.wins], [{WHO: {str(BASE): 1}}, 1])
 	assert_eq(rec.call(&"count", "depth_unlocked"), 1)
 
 
@@ -81,7 +93,7 @@ func test_close_after_base_boss() -> void:
 	assert_true(Flow.act(PhaseSystem.ACTION_CLOSE))
 	assert_eq(GameAPI.overlay(), &"")
 	GameAPI.advance(1)
-	assert_eq([Run.end_reason, Meta.wins, Meta.boss_stamps], [LevelSystem.REASON_CLOSED, 1, {str(BASE): 1}])
+	assert_eq([Run.end_reason, Meta.wins, _stamps()], [LevelSystem.REASON_CLOSED, 1, {str(BASE): 2}])
 	assert_eq(GameAPI.last_summary["unlocked_floors"], {}, "odblokowane juz wczesniej")
 	assert_false(Hourglass.is_paused())
 
@@ -106,7 +118,8 @@ func test_deeper_to_the_last_boss() -> void:
 	var bosses: Array = rec.call(&"of", "boss_spawned").slice(-DEEP)
 	assert_eq(bosses.map(func(b: Dictionary) -> String: return b["kind"]), ["mini", "main", "mini", "main"])
 	assert_eq(int(bosses[3]["hp"]), int(bosses[1]["hp"]) * 2)
-	assert_eq([Meta.boss_stamps, Meta.wins], [{str(BASE): 1, str(DEEP): 1}, 1])
+	assert_eq([_stamps(), Meta.wins], [{str(BASE): 2, str(DEEP): 1}, 1])
+	assert_eq(GameAPI.last_summary["unlocked_difficulties"], ["overtime", "special_order"])
 
 
 ## Boss pietra base pokonany, smierc nizej: przebieg zostaje wygrany; zerwany – nie, ale pieczatka zostaje.
@@ -118,24 +131,36 @@ func test_loss_below_keeps_the_win() -> void:
 		var s := GameAPI.end_life(reason)
 		var kept := reason == &"sand_out"
 		assert_eq([s["won"], s["outcome"]], [kept, "completed" if kept else "abandoned"])
-		assert_eq([Meta.wins, Meta.boss_stamps], [int(kept), {str(BASE): 1}])
+		assert_eq([Meta.wins, _stamps()], [int(kept), {str(BASE): 2}])
 
 
 func test_loss_before_base_boss_unlocks_nothing() -> void:
 	_start(false)
 	var s := GameAPI.end_life(&"sand_out")
-	assert_eq([s["won"], s["unlocked_floors"], Meta.deep_unlocked, Meta.boss_stamps], [false, {}, false, {}])
+	assert_eq([s["won"], s["unlocked_floors"], Meta.boss_stamps], [false, {}, {}])
 
 
-func test_migration_from_11() -> void:
-	Meta.load_from_dict({"schema": 11, "wins": 9, "deep_unlocked": true})
-	assert_eq([Meta.wins, Meta.deep_unlocked, Meta.boss_stamps], [9, false, {}], "stary zapis bez odblokowania")
-	Meta.deep_unlocked = true
-	Meta.boss_stamps = {"5": 2}
+## Glebia otwarta jedna postacia: druga ma swoj pierwszy przebieg bez wyboru.
+func test_deep_is_per_character() -> void:
+	_start(true)
+	assert_true(bool(_phase()["floors"]["deep_open"]))
+	GameAPI.start_life({"seed": Flow.SEED, "character": "butcher"})
+	assert_false(bool(_phase()["floors"]["deep_open"]))
+	_beat_base()
+	assert_eq([Run.is_alive, Run.end_reason], [false, LevelSystem.REASON_CLOSED])
+	assert_eq(GameAPI.last_summary["unlocked_floors"]["character"], "butcher")
+	var open := {}
+	for c: Dictionary in GameAPI.snapshot()["characters"]:
+		open[c["id"]] = [c["deep_open"], c["done_level"], c["done_max"]]
+	assert_eq([open["condemned"], open["butcher"], open["penitent"]], [[true, 1, 2], [true, 1, 2], [false, 0, 2]])
+
+
+func test_stamps_survive_save() -> void:
+	Meta.boss_stamps = {WHO: {"5": 2}, "butcher": {"5": 1, "8": 3}}
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
 	Meta.reset()
 	Meta.load_from_dict(d)
-	assert_eq([Meta.deep_unlocked, Meta.boss_stamps], [true, {"5": 2}])
+	assert_eq(Meta.boss_stamps, {WHO: {"5": 2}, "butcher": {"5": 1, "8": 3}})
 
 
 ## Zycie zapisane przy krotszym przebiegu dostaje brakujace pietra.
@@ -186,7 +211,7 @@ func test_same_first_floors_with_and_without_depth() -> void:
 	GameAPI.start_life({"seed": 5})
 	var short := Run.phase.floor_plans.duplicate(true)
 	GameAPI.end_life(&"test")
-	Meta.deep_unlocked = true
+	_open_deep()
 	GameAPI.start_life({"seed": 5})
 	assert_eq(Run.phase.floor_plans.size(), PhaseSystem.Depth.deep())
 	assert_eq(JSON.stringify(Run.phase.floor_plans.slice(1, short.size())), JSON.stringify(short.slice(1)))

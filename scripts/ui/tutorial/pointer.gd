@@ -1,7 +1,7 @@
-# Wskazanie elementu gry (27.12.2026): flamaster (tut_marker.gd) wylatuje z rynienki pod drukiem i obrysowuje element
-# czerwoną pętlą (`tut_point_a_ring*`, dobraną do proporcji celu), a reszta ekranu miękko gaśnie.
-# Gdy gracz ma w cel kliknąć, flamaster zostaje przy pętli i stuka; po samym pokazaniu wraca do rynienki.
-# Pierwszy raz przez chwilę leży, żeby było widać, czym prowadząca rysuje.
+# Wskazanie elementu gry (27.12.2026): flamaster (tut_marker.gd) wylatuje z okienka prowadzącej i obrysowuje element
+# czerwoną pętlą (`tut_point_a_ring*`, dobraną do proporcji celu; duże druki – kreską liczoną z tej samej ścieżki),
+# a reszta ekranu miękko gaśnie. Gdy gracz ma w cel kliknąć, flamaster zostaje przy pętli i stuka; po samym pokazaniu
+# wraca do prowadzącej.
 # Nie łapie myszy – klik trafia w prawdziwy przycisk. „Ogranicz ruch”: pętla gotowa, flamaster stoi przy niej.
 extends Control
 
@@ -15,12 +15,11 @@ const MAX := 4  # MAX_SPOTS shadera
 const DIM_STOP := 0.5  # zegar stoi
 const DIM_RUN := 0.14  # gra idzie dalej – ma być widoczna
 const FADE_S := 0.25
-const LIE_S := 1.2  # pierwsze zaznaczenie: flamaster najpierw leży
 const FLY_S := 0.4
 const DRAW_S := 0.85  # jedna pętla
 const HOP_S := 0.22  # do następnej pętli
 const SETTLE_S := 0.15
-const REST_S := 0.6  # potem wraca do rynienki, jeśli nie ma w co klikać
+const REST_S := 0.6  # potem wraca, jeśli nie ma w co klikać
 const BACK_S := 0.4
 const INK_OUT_S := 0.2
 const FOLLOW := 14.0  # jak szybko pętla dogania ruchomy cel
@@ -29,20 +28,28 @@ const TOUCH := 6.0  # od obrysu do filcu
 const LIGHT := 1.35  # plama światła względem obrysu
 const SWAY := 0.13  # kołysanie przy rysowaniu (rad)
 const SOUND := "papyrus_line"
+const BIG := Vector2(300, 480)  # od tylu px pętla z grafiki byłaby za gruba i rozmyta
+const BIG_RING := &"tut_point_a_ring_t"
+const BIG_PAD := 7.0  # sąsiednie druki dzieli 48 px
+const BIG_POW := 0.3  # elipsa → zaokrąglony prostokąt
+const BIG_W := 8.0
+const BIG_STEPS := 110
+const BIG_PRESS := [Vector2(0, 0.6), Vector2(0.06, 1.0), Vector2(0.5, 0.82), Vector2(0.85, 1.0), Vector2(1, 0.55)]
+
+static var _loops := {}  # cel → kreska
 
 var rects: Array[Rect2] = []  # wskazane teraz
 var pen: Control
-var home := []  # [koniec filcu, kąt] w rynience; pusta = rynienki nie widać
+var home := []  # [koniec filcu, kąt] w okienku prowadzącej; pusta = okienka nie widać
 var avoid: Array[Rect2] = []  # druk i okienko – flamaster kładzie się obok
-var first := true  # jeszcze nic nie zaznaczono
 var _names: Array[String] = []
 var _dim: ColorRect
 var _mat := ShaderMaterial.new()
 var _rings: Array[TextureRect] = []
+var _lines: Array[Line2D] = []  # pętle dużych celów
 var _a := 0.0
 var _goal := 0.0
 var _t := 0.0
-var _lie := 0.0
 var _tap := false
 var _ink := 0.0  # krycie obrysu
 var _closing := false
@@ -76,13 +83,27 @@ func _ready() -> void:
 		r.visible = false
 		add_child(r)
 		_rings.append(r)
+		var l := Line2D.new()
+		l.name = "Line%d" % i
+		l.width = BIG_W
+		l.width_curve = Curve.new()  # nacisk ręki
+		for p: Vector2 in BIG_PRESS:
+			l.width_curve.add_point(p)
+		l.antialiased = true
+		l.joint_mode = Line2D.LINE_JOINT_ROUND
+		l.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		l.end_cap_mode = Line2D.LINE_CAP_ROUND
+		l.visible = false
+		add_child(l)
+		_lines.append(l)
 	pen = PEN.new()
-	pen.z_index = 1  # nad drukiem i rynienką
+	pen.z_index = 1  # nad drukiem
 	add_child(pen)
 
 
-## `spots` – [{name, rect}] z targets.gd, `tap` – gracz ma w to kliknąć, `field` – pole gry bez panelu.
-func show_on(spots: Array, stops: bool, tap: bool, field: Rect2) -> void:
+## `spots` – [{name, rect}] z targets.gd, `dim` – ile gaśnie reszta (DIM_*), `tap` – gracz ma w to kliknąć,
+## `field` – gdzie flamaster może leżeć.
+func show_on(spots: Array, dim: float, tap: bool, field: Rect2) -> void:
 	if spots.is_empty():
 		clear()
 		return
@@ -97,8 +118,6 @@ func show_on(spots: Array, stops: bool, tap: bool, field: Rect2) -> void:
 	var jump := not list[0].grow(JUMP).intersects(rects[0]) if not rects.is_empty() else true
 	if names != _names or jump or not visible or _closing or tap != _tap:
 		_t = 0.0
-		_lie = LIE_S if first and not home.is_empty() else 0.0
-		first = false
 		_ink = 1.0
 		_closing = false
 		_back = -1.0
@@ -109,7 +128,7 @@ func show_on(spots: Array, stops: bool, tap: bool, field: Rect2) -> void:
 	_names = names
 	_tap = tap
 	visible = true
-	_goal = DIM_STOP if stops else DIM_RUN
+	_goal = dim
 	_track(list)
 
 
@@ -137,11 +156,6 @@ func nudge() -> void:
 ## Obrys gotowy i flamaster stoi przy celu (testy, sonda).
 func settled() -> bool:
 	return visible and not _closing and _t >= FLY_S + _draw_len() + SETTLE_S
-
-
-## Flamastra nie ma w rynience.
-func pen_away() -> bool:
-	return visible and pen.out > 0.0
 
 
 func _gone() -> void:
@@ -194,10 +208,7 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	var still := Settings.reduce_motion
-	if _lie > 0.0 and not still:
-		_lie -= delta
-	else:
-		_t = 99.0 if still else _t + delta
+	_t = 99.0 if still else _t + delta
 	_a = _goal if still else move_toward(_a, _goal, delta / FADE_S * DIM_STOP)
 	_dim.color.a = _a
 	if _closing:
@@ -225,8 +236,6 @@ func _done(i: int) -> float:
 
 ## Dolot → filc po kresce (kolejne pętle) → przy ostatnim celu; bez czynności po chwili z powrotem.
 func _move_pen(delta: float) -> void:
-	if _lie > 0.0 and not Settings.reduce_motion:
-		return
 	pen.out = 1.0
 	var d := _t - FLY_S
 	if d < 0.0:
@@ -271,20 +280,48 @@ func _go_back() -> void:
 	pen.tapping = false
 
 
-## Do rynienki, a gdy jej nie widać – za kraniec, gasnąc.
+## Do prowadzącej, a gdy jej nie widać – za kraniec; po drodze gaśnie.
 func _fly_back(delta: float) -> void:
 	_back += delta
 	var k := _back / BACK_S
-	if home.is_empty():
-		_fly(_from, [_from[0] + Vector2.from_angle(_from[1]) * 260.0, _from[1]], k)
-		pen.out = 1.0 - clampf(k, 0.0, 1.0)
-	else:
-		_fly(_from, home, k)
-		pen.out = 1.0 if k < 1.0 else 0.0
+	_fly(_from, home if not home.is_empty() else [_from[0] + Vector2.from_angle(_from[1]) * 260.0, _from[1]], k)
+	pen.out = 1.0 - smoothstep(0.55, 1.0, k)
 
 
-## Pętla dobrana do celu: [grafika, prostokąt całej klatki na ekranie, skala].
+static func _big(r: Rect2) -> bool:
+	return r.size.x > BIG.x and r.size.y > BIG.y
+
+
+## Kreska dookoła dużego druku: ścieżka wysokiej pętli rozepchnięta do rogów, stałej grubości, punkty co równo.
+static func _loop(r: Rect2) -> PackedVector2Array:
+	if _loops.has(r):
+		return _loops[r]
+	if _loops.size() >= MAX * 2:
+		_loops.clear()
+	var c := Curve2D.new()
+	var pts: Array = UiAssets.entry(BIG_RING)["path"]
+	var box := Rect2(ART.vec(pts[0]), Vector2.ZERO)
+	for p: Array in pts:
+		box = box.expand(ART.vec(p))
+	var half := r.size * 0.5 + Vector2.ONE * BIG_PAD
+	for p: Array in pts:
+		var u := (ART.vec(p) - box.get_center()) / (box.size * 0.5)
+		c.add_point(r.get_center() + half * Vector2(signf(u.x) * pow(absf(u.x), BIG_POW),
+			signf(u.y) * pow(absf(u.y), BIG_POW)))
+	var out := PackedVector2Array()
+	for i in BIG_STEPS + 1:
+		var at := Vector2.ZERO  # średnia z sąsiedztwa wygładza załamania
+		for k: float in [-1.5, -0.5, 0.5, 1.5]:
+			at += c.sample_baked(clampf((i + k) / BIG_STEPS, 0.0, 1.0) * c.get_baked_length())
+		out.append(at / 4.0)
+	_loops[r] = out
+	return out
+
+
+## Pętla dobrana do celu: [grafika, prostokąt całej klatki na ekranie, skala]; duży cel – [&"", cel, 1].
 static func _fit(r: Rect2) -> Array:
+	if _big(r):
+		return [&"", r, Vector2.ONE]
 	var best := INF
 	var out: Array = []
 	for id in RINGS:
@@ -299,6 +336,8 @@ static func _fit(r: Rect2) -> Array:
 
 
 static func _nib(fit: Array, u: float) -> Vector2:
+	if fit[0] == &"":
+		return _upto(_loop(fit[1]), u)[-1]
 	var pts: Array = UiAssets.entry(fit[0])["path"]
 	var f := clampf(u, 0.0, 1.0) * (pts.size() - 1)
 	var a := ART.vec(pts[int(f)])
@@ -306,9 +345,22 @@ static func _nib(fit: Array, u: float) -> Vector2:
 	return (fit[1] as Rect2).position + a.lerp(b, f - floorf(f)) * (fit[2] as Vector2)
 
 
+## Początek kreski do ułamka `u`.
+static func _upto(pts: PackedVector2Array, u: float) -> PackedVector2Array:
+	var f := clampf(u, 0.0, 1.0) * (pts.size() - 1)
+	var out := pts.slice(0, int(f) + 1)
+	if f > floorf(f):
+		out.append(pts[int(f)].lerp(pts[int(f) + 1], f - floorf(f)))
+	return out
+
+
 ## Miejsce filcu po obrysowaniu: tuż za kreską, od strony skuwki.
 func _touch(fit: Array, a: float) -> Vector2:
 	var dir := Vector2.from_angle(a)
+	if fit[0] == &"":
+		var box := (fit[1] as Rect2).size * 0.5 + Vector2.ONE * (BIG_PAD + BIG_W)
+		return (fit[1] as Rect2).get_center() \
+			+ dir * (minf(box.x / maxf(absf(dir.x), 0.01), box.y / maxf(absf(dir.y), 0.01)) + TOUCH)
 	var c := ART.rect(UiAssets.entry(fit[0])["clear_rect"])
 	var half := c.size * (fit[2] as Vector2) * 0.5 + Vector2.ONE * 16.0
 	var reach := 1.0 / sqrt(pow(dir.x / half.x, 2.0) + pow(dir.y / half.y, 2.0))
@@ -331,7 +383,13 @@ func _draw_rings() -> void:
 	for i in MAX:
 		var r := _rings[i]
 		var part := _done(i) if i < rects.size() else 0.0
-		r.visible = part > 0.0 and _ink > 0.0
+		var on := part > 0.0 and _ink > 0.0
+		var big := on and _big(rects[i])
+		_lines[i].visible = big
+		r.visible = on and not big
+		if big:
+			_lines[i].points = _upto(_loop(rects[i]), part)
+			_lines[i].default_color = Color(Pal.BLOOD, _ink)
 		if not r.visible:
 			continue
 		var fit := _fit(rects[i])

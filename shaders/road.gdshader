@@ -66,7 +66,7 @@ void fragment() {
 	// strzałka: kąt ostry w stronę marszu, brzeg wykruszony jak kreda
 	float k = floor(along / gap);
 	float x = along - (k + 0.5) * gap + abs(across) * 0.85 + (fine - 0.5) * 3.0;
-	float mark = (1.0 - smoothstep(3.6, 6.4, abs(x - 6.0))) * (1.0 - smoothstep(16.0, 20.0, abs(across)));
+	float mark = (1.0 - smoothstep(3.6, 6.4, abs(x - 6.0))) * (1.0 - smoothstep(16.0, 20.0, best)); // best, nie across: na rogu kreda nie ucieka z pasa
 	mark *= smoothstep(0.20, 0.52, noise(w / 3.4) * 0.6 + drag * 0.2 + coarse * 0.35);
 	float lit = beat < 0.0 ? 0.8 : (abs(mod(k - beat, 3.0)) < 0.5 ? 1.0 : 0.55);
 	mark *= arrows * lit;

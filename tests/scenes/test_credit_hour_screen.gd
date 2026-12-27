@@ -159,7 +159,7 @@ func _texts(n: Node) -> String:
 	return " | ".join(out)
 
 
-func test_gamble_field_is_word_only() -> void:
+func test_gamble_field_shows_word_and_chance() -> void:
 	Run.earn(&"blood", 1000, &"test")
 	var s := _screen()
 	assert_false(s.form._gamble.available(), "bez kary nie ma zakładu")
@@ -170,7 +170,7 @@ func test_gamble_field_is_word_only() -> void:
 	for i in s.form.terms.size():
 		s.form.pick_at(i)
 		if s.form._gamble.available():
-			assert_eq(s.form._gamble.rule.text, "", "sam napis, bez szansy i kary")
+			assert_eq(s.form._gamble.rule.text, "%d%%" % roundi(float(_credit()["waiver"]["chance"]) * 100.0), "szansa z danych")
 	assert_eq(s.form._gamble.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
 	assert_lte(s.form._gamble.word.get_minimum_size().x, CreditHourForm.GAMBLE.size.x - 8.0, "napis w ramce")
 	assert_eq(CreditHourForm.GAMBLE.size, CreditHourForm.SEAL.size, "równe pola")
@@ -194,7 +194,7 @@ func test_won_waives_penalty() -> void:
 	var s := _picked(1.0)
 	s.form.gamble_here()
 	assert_eq(_states(), ["open", "won"], "wynik zna logika, zanim moneta poleci")
-	assert_true(s.coin.front_won(), "moneta staje na demonie")
+	assert_true(s.coin.front_won(), "moneta staje na ×2")
 	assert_eq(Run.sand_ticks, sand)
 	await _drawn(s)
 	assert_eq(_states(), ["taken", "won"])
@@ -209,7 +209,7 @@ func test_lost_takes_double_penalty() -> void:
 	var s := _picked(0.0)
 	var loss := int(_credit()["terms"][0]["waiver"]["loss_amount"])
 	s.form.gamble_here()
-	assert_false(s.coin.front_won(), "moneta staje na kontrolerze")
+	assert_false(s.coin.front_won(), "moneta staje na demonie")
 	await _drawn(s)
 	assert_eq(_states(), ["taken", "lost"])
 	assert_eq(before - Run.blood, loss)
@@ -226,7 +226,7 @@ func _uncovered(win: float) -> CreditHourScreen:
 func test_warning_before_bet_without_cover() -> void:
 	var s := _uncovered(1.0)
 	assert_true(s.form._gamble.available(), "zakład dostępny także bez pokrycia")
-	assert_eq(s.form._gamble.rule.text, "")
+	assert_eq(s.form._gamble.rule.text, "100%")
 	s.form.gamble_here()
 	assert_not_null(s.warning)
 	assert_eq(_states(), ["open", "available"], "najpierw pytanie, zakład jeszcze nie ruszył")

@@ -1,4 +1,4 @@
-# Sonda Tykacza (time_bomb_tag.gd): piętro 2, dwa Tykacze w fali – jeden przepuszczony klikiem, trzeci wybucha.
+# Sonda Tykacza (time_bomb_tag.gd): piętro 2, trzy Tykacze w fali – ostatni ginie.
 # godot --path . res://tests/scenes/time_bomb_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 14
 extends Node
 
@@ -25,18 +25,6 @@ func _setup() -> void:
 		if Run.chute.land_victim(v):
 			ids.append(v.id)
 	await _frames(5)
-	for tag: Node in find_children("BombTag", "", true, false):
-		if int(tag.get(&"_id")) == ids[2]:
-			var box := tag as Control
-			for down: bool in [true, false]:
-				var e := InputEventMouseButton.new()
-				e.button_index = MOUSE_BUTTON_LEFT
-				e.pressed = down
-				e.position = box.get_global_transform_with_canvas() * (box.size * 0.5)
-				e.global_position = e.position
-				get_viewport().push_input(e, true)
-	print("SPARED ", Run.chute.victim_at_ring(ids[2]).spared)
-	await _frames(2)
 	var last := Run.chute.victim_at_ring(ids.back())
 	Run.traps.hurt(last, last.hp_max * 2.0, null, &"probe")
 

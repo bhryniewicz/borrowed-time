@@ -1,23 +1,28 @@
 # Uklad sali (27.12.2026): gniazda na pulapki, wejscia i obchod, po ktorym chodza stwory. Dane: data/rooms.json
 # (DB.rooms), px swiata Piwnicy; predkosci i zasieg: balance.json phase.paths. Same funkcje statyczne.
+# Uklad pietra: jeden z puli layouts, losowany przy wejsciu na pietro (draw, strumien layout, nigdy dwa razy z rzedu ten
+# sam) i trzymany w Run.phase.layout do jego konca; phase.paths.layout = id wymusza jeden. Sprawdzanie danych:
+# room_layout_rules.gd.
 # Droga stwora = lamana wejscia, potem obchod w kolko (konca nie ma – po okrazeniu idzie dalej). dist < 0 = stoi jeszcze
 # za wejsciem. Gniazdo = indeks w floor.cells. Bez phase.paths.enabled obowiazuje dawna siatka i pierscienie.
 extends RefCounted
 
 const Moves := preload("res://scripts/systems/floor_moves.gd")
-const LOOKS: Array[String] = ["door", "breach", "edge"]
-const KINDS: Array[String] = ["wave", "mini", "main"]
-const MIN_PATHS := 3
+const Reach := preload("res://scripts/systems/reach_effects.gd")
+const STREAM: StringName = &"layout"
 ## Stan stwora na drodze (pole state).
 const STATE_ENTER := "enter"
 const STATE_WALK := "walk"
 const STATE_ATTACK := "attack"
 const STATE_HELD := "held"
 
-## Lamane policzone z _source (inny slownik DB.rooms = licz od nowa): id wejscia -> {entry, loop} (kazde: points, at,
-## len).
+## Pamiec biezacego ukladu (inne DB.rooms albo inne id = od nowa): sam uklad, punkty gniazd i lamane:
+## id wejscia -> {entry, loop} (kazde: points, at, len).
+static var _rooms: Dictionary = {}
+static var _id: String = ""
+static var _layout: Dictionary = {}
+static var _feet: Array[Vector2] = []
 static var _routes: Dictionary = {}
-static var _source: Dictionary = {}
 
 
 static func on() -> bool:
@@ -31,8 +36,37 @@ static func room_id(depth: int) -> String:
 	return id if rooms.has(id) else str(rooms.keys()[0])
 
 
+static func layouts() -> Array:
+	return DB.rooms.get("layouts", [])
+
+
+## Uklad biezacego pietra; nieznany (albo zapis sprzed puli) = pierwszy z puli.
+static func layout() -> Dictionary:
+	var id := Run.phase.layout if Run.phase != null else ""
+	if id != _id or not is_same(_rooms, DB.rooms):
+		_remember(id)
+	return _layout
+
+
+## Id ukladu dla nowego pietra; `before` = uklad poprzedniego pietra ("" = pierwsze). Bez drog "".
+static func draw(before: String) -> String:
+	if not on():
+		return ""
+	var fixed := str(DB.balance.get_value("phase.paths.layout", ""))
+	if fixed != "":
+		return fixed
+	var ids := layouts().map(func(l: Dictionary) -> String: return str(l["id"]))
+	ids.erase(before)
+	return str(ids[Rng.randi_range(STREAM, 0, ids.size() - 1)])
+
+
 static func nests() -> Array:
-	return DB.rooms.get("nests", [])
+	return layout().get("nests", [])
+
+
+## Punkty obchodu [[x, y]…].
+static func loop() -> Array:
+	return layout().get("loop", [])
 
 
 static func path_ids(depth: int) -> Array:
@@ -44,7 +78,7 @@ static func entry_len(path_id: StringName) -> float:
 
 
 static func loop_len() -> float:
-	var ids: Array = (DB.rooms.get("entries", {}) as Dictionary).keys()
+	var ids: Array = (layout()["entries"] as Dictionary).keys()
 	return float(_route(StringName(str(ids[0])))["loop"]["len"])
 
 
@@ -61,7 +95,8 @@ static func pos(v: VictimSystem.VictimInst) -> Vector2:
 
 
 static func nest_pos(cell: int) -> Vector2:
-	return _vec([nests()[cell]["x"], nests()[cell]["y"]])
+	layout()
+	return _feet[cell]
 
 
 ## Okrazenia zaliczone po wejsciu na obchod.
@@ -88,7 +123,7 @@ static func state_of(v: VictimSystem.VictimInst) -> String:
 		return STATE_ENTER
 	if v.is_held() or field.walk_pace(v, 1.0 - TrapSystem.slow()) <= 0.0:
 		return STATE_HELD
-	var strikes := v.attack > 0.0 and v.walk_left <= 0.0 and field.machine_of(v) != null
+	var strikes := v.walk_left <= 0.0 and Reach.is_hostile(v) and field.machine_of(v) != null
 	return STATE_ATTACK if strikes else STATE_WALK
 
 
@@ -115,10 +150,10 @@ static func to_json(depth: int) -> Dictionary:
 	var paths: Array = []
 	var looks := _looks(depth)
 	for id: String in looks:
-		var e: Dictionary = DB.rooms["entries"][id]
+		var e: Dictionary = layout()["entries"][id]
 		paths.append({"path_id": id, "look": str(looks[id]), "points": (e["points"] as Array).duplicate(true),
 			"join": int(e["join"]), "entry_len": entry_len(StringName(id)), "loop_len": loop_len()})
-	return {"id": room_id(depth), "loop": (DB.rooms["loop"] as Array).duplicate(true), "paths": paths}
+	return {"id": room_id(depth), "layout": str(layout()["id"]), "loop": loop().duplicate(true), "paths": paths}
 
 
 # --- wewnetrzne ------------------------------------------------------------------------------------------------
@@ -127,16 +162,26 @@ static func _looks(depth: int) -> Dictionary:
 	return DB.rooms["rooms"][room_id(depth)]["paths"]
 
 
+static func _remember(id: String) -> void:
+	var pool := layouts()
+	var found := pool.filter(func(l: Dictionary) -> bool: return str(l["id"]) == id)
+	_rooms = DB.rooms
+	_id = id
+	_layout = (pool if found.is_empty() else found)[0] if not pool.is_empty() else {}
+	_routes = {}
+	_feet = []
+	for n: Dictionary in _layout.get("nests", []):
+		_feet.append(Vector2(float(n["x"]), float(n["y"])))
+
+
 static func _route(path_id: StringName) -> Dictionary:
-	if not is_same(_source, DB.rooms):
-		_source = DB.rooms
-		_routes = {}
+	var now := layout()
 	if not _routes.has(path_id):
-		var e: Dictionary = DB.rooms["entries"][String(path_id)]
+		var e: Dictionary = now["entries"][String(path_id)]
 		var round_trip: Array = []
-		var loop: Array = DB.rooms["loop"]
-		for i in loop.size() + 1:
-			round_trip.append(loop[(int(e["join"]) + i) % loop.size()])
+		var ring: Array = now["loop"]
+		for i in ring.size() + 1:
+			round_trip.append(ring[(int(e["join"]) + i) % ring.size()])
 		_routes[path_id] = {"entry": _line(e["points"]), "loop": _line(round_trip)}
 	return _routes[path_id]
 
@@ -170,82 +215,3 @@ static func _vec(p: Array) -> Vector2:
 
 static func _num(key: String) -> float:
 	return float(DB.balance.get_value("phase.paths.%s" % key, 0.0))
-
-
-# --- walidacja (DB.validate) -----------------------------------------------------------------------------------
-
-static func validate() -> Array[String]:
-	var out: Array[String] = []
-	for k: String in ["nests", "loop", "entries", "rooms", "by_floor_name"]:
-		if DB.rooms.get(k, []).is_empty():
-			out.append("rooms.json: brak %s" % k)
-	if not out.is_empty():
-		return out
-	out.append_array(_layout_errors())
-	out.append_array(_nest_errors())
-	out.append_array(_balance_errors())
-	return out
-
-
-static func _layout_errors() -> Array[String]:
-	var out: Array[String] = []
-	var loop: Array = DB.rooms["loop"]
-	for id: String in DB.rooms["entries"]:
-		var e: Dictionary = DB.rooms["entries"][id]
-		var join := int(e.get("join", -1))
-		var points: Array = e.get("points", [])
-		if join < 0 or join >= loop.size() or points.size() <= 1 or _vec(points.back()) != _vec(loop[join]):
-			out.append("rooms.json entries.%s: join w zakresie loop, ostatni punkt = loop[join]" % id)
-	for id: String in DB.rooms["rooms"]:
-		var paths: Dictionary = DB.rooms["rooms"][id].get("paths", {})
-		if paths.size() < MIN_PATHS:
-			out.append("rooms.json rooms.%s: co najmniej %d wejscia" % [id, MIN_PATHS])
-		for p: String in paths:
-			if not (DB.rooms["entries"] as Dictionary).has(p) or not LOOKS.has(str(paths[p])):
-				out.append("rooms.json rooms.%s.%s: nieznane wejscie albo wyglad spoza %s" % [id, p, LOOKS])
-	for key: String in DB.floors.get("name_keys", []):
-		if not (DB.rooms["rooms"] as Dictionary).has(str(DB.rooms["by_floor_name"].get(key, ""))):
-			out.append("rooms.json by_floor_name: pietro '%s' bez sali" % key)
-	return out
-
-
-static func _nest_errors() -> Array[String]:
-	var out: Array[String] = []
-	var loop: Array = DB.rooms["loop"]
-	var seen := {}
-	for i in nests().size():
-		var id := str(nests()[i].get("id", ""))
-		if id == "" or seen.has(id):
-			out.append("rooms.json nests[%d]: id puste albo powtorzone ('%s')" % [i, id])
-		seen[id] = true
-		var best := INF
-		for k in loop.size():
-			var near := Geometry2D.get_closest_point_to_segment(nest_pos(i), _vec(loop[k]), _vec(loop[(k + 1) % loop.size()]))
-			best = minf(best, near.distance_to(nest_pos(i)))
-		if best > _num("near_px"):
-			out.append("rooms.json nests.%s: %d px od obchodu, wiecej niz near_px" % [id, roundi(best)])
-	return out
-
-
-static func _balance_errors() -> Array[String]:
-	var out: Array[String] = []
-	var where := "balance.json phase.paths"
-	for k: String in ["speed_px_s", "boss_speed_px_s.mini", "boss_speed_px_s.main", "gap_px", "near_px", "splash_px",
-			"chain_px"]:
-		if _num(k) <= 0.0:
-			out.append("%s.%s musi byc > 0" % [where, k])
-	var mults: Dictionary = DB.balance.get_value("phase.paths.speed_mult", {})
-	for id: String in mults:
-		if DB.victim(StringName(id)) == null or float(mults[id]) <= 0.0:
-			out.append("%s.speed_mult.%s: znany stwor i mnoznik > 0" % [where, id])
-	var active: Dictionary = DB.balance.get_value("phase.paths.active", {})
-	for kind in KINDS:
-		var row: Dictionary = active.get(kind, {})
-		if row.is_empty() or active.size() != KINDS.size():
-			out.append("%s.active: dokladnie %s, kazde niepuste" % [where, KINDS])
-		for n: String in row:
-			if int(n) < 1 or int(n) > MIN_PATHS or float(row[n]) <= 0.0:
-				out.append("%s.active.%s: 1–%d wejsc, waga > 0" % [where, kind, MIN_PATHS])
-	if _num("first_wave_paths") < 1.0 or _num("home_share") < 0.0 or _num("home_share") > 1.0:
-		out.append("%s: first_wave_paths >= 1, home_share 0–1" % where)
-	return out

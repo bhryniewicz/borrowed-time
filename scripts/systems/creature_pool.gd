@@ -4,7 +4,7 @@
 extends RefCounted
 
 
-## Od tego pietra wolno dac stwora z bomba (VictimDef.kill_time_s > 0).
+## Od tego pietra wolno dac stwora z bomba (VictimDef.reach_effect steal_time).
 static func bomb_from() -> int:
 	return int(DB.floors.get("bomb_from_floor", 1))
 
@@ -59,7 +59,7 @@ static func _row_errors(e: Dictionary, where: String, depth: int) -> Array[Strin
 			continue
 		if w <= 0.0:
 			out.append("%s.%s: waga musi byc > 0" % [where, id])
-		if def.kill_time_s <= 0.0:
+		if not def.steals_time():
 			plain += w
 		elif depth < bomb_from():
 			out.append("%s.%s: stwor z bomba dopiero od pietra %d" % [where, id, bomb_from()])

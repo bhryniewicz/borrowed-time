@@ -3,7 +3,7 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--abandoned=1]
-#   [--done=1] [--quit=<s>] [--unlock=1] – wiersz odblokowanych pięter
+#   [--done=1] [--quit=<s>] [--unlock=1] – druga kartka: wpis o bossie, odblokowane piętra, pieczątka
 #   [--center=1]
 #   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --abandoned=1 –
 #   porzucone (bez wierszy i Udziałów)
@@ -47,7 +47,8 @@ func _ready() -> void:
 		elif a == "--won=1":
 			won = true
 		elif a == "--unlock=1":
-			unlock = {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep()}
+			unlock = {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep(), "character": "butcher",
+				"lore_key": PhaseSystem.Depth.LORE_KEY_FMT % PhaseSystem.Depth.base()}
 		elif a == "--abandoned=1":
 			abandoned = true
 			n = 0

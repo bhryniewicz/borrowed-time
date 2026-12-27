@@ -1,12 +1,14 @@
 # Dlugosc przebiegu (autor 27.12.2026): phase.floors.base pieter ma kazdy przebieg, a na ostatnim z nich stoi boss
-# glowny. Pierwsze pokonanie go otwiera na stale glebie do phase.floors.deep (Meta.deep_unlocked), gdzie czeka
-# mocniejszy (phase.boss.deep_hp_mult). JEDYNE miejsce, ktore czyta phase.floors. Stan przebiegu:
-# PhaseSystem.depths_total, deep_open, main_bosses. Pieczatki bossow: Meta.boss_stamps {pietro: ile razy}, wpis lore:
-# tekst LORE_BOSS_<pietro>.
+# glowny. Pierwsze pokonanie go DANA POSTACIA otwiera jej na stale glebie do phase.floors.deep, gdzie czeka mocniejszy
+# (phase.boss.deep_hp_mult). JEDYNE miejsce, ktore czyta phase.floors. Stan przebiegu: PhaseSystem.depths_total,
+# deep_open, main_bosses. Wszystko, co trwale, wynika z pieczatek Meta.boss_stamps {postac: {pietro: ile razy}}:
+# glebia (is_open), poziom ukonczenia klasy (done_level) i wyzsze poziomy trudnosci (all_beaten – DifficultySystem).
+# Wpis lore: tekst LORE_BOSS_<pietro>.
 extends RefCounted
 
 const Moves := preload("res://scripts/systems/floor_moves.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
+const Difficulty := preload("res://scripts/systems/difficulty_system.gd")
 const LORE_KEY_FMT := "LORE_BOSS_%d"
 
 
@@ -18,6 +20,43 @@ static func base() -> int:
 ## Dno przebiegu z odblokowana glebia.
 static func deep() -> int:
 	return maxi(base(), int(DB.balance.get_value("phase.floors.deep", 1)))
+
+
+## Pietra z bossem glownym, od gory.
+static func boss_floors() -> Array[int]:
+	var out: Array[int] = [base()]
+	if deep() > base():
+		out.append(deep())
+	return out
+
+
+## Ile razy postac `who` pokonala bossa pietra `at`.
+static func beaten(who: StringName, at: int) -> int:
+	var by: Dictionary = Meta.boss_stamps.get(String(who), {})
+	return int(by.get(str(at), 0))
+
+
+## Glebia otwarta dla tej postaci.
+static func is_open(who: StringName) -> bool:
+	return deep() > base() and beaten(who, base()) > 0
+
+
+## Poziom ukonczenia klasy: ilu roznych bossow glownych padlo (0 – boss_floors().size()).
+static func done_level(who: StringName) -> int:
+	return boss_floors().filter(func(at: int) -> bool: return beaten(who, at) > 0).size()
+
+
+static func all_beaten(who: StringName) -> bool:
+	return done_level(who) >= boss_floors().size()
+
+
+## Bossowie glowni dla karty postaci: [{depth, name (pietro), boss_name, times}].
+static func bosses_json(who: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for at in boss_floors():
+		var g := goal(at)
+		out.append({"depth": at, "name": g["name"], "boss_name": g["boss_name"], "times": beaten(who, at)})
+	return out
 
 
 ## Mnoznik zycia bossa glownego na pietrze `depth`.
@@ -47,16 +86,24 @@ static func to_json(deep_open: bool) -> Dictionary:
 	return {"base": base(), "deep": deep(), "deep_open": deep_open}
 
 
-## Rozliczenie zycia (LevelSystem.settle): pieczatki za bossow glownych i pierwsze otwarcie glebi ->
-## summary.unlocked_floors {from, to, lore_key} ({} = nic nowego), depth_unlocked.
+## Rozliczenie zycia (LevelSystem.settle): pieczatki za bossow glownych tej postaci ->
+## summary.unlocked_floors {from, to, lore_key, character} ({} = nic nowego; depth_unlocked) i
+## summary.unlocked_difficulties [id] (poziomy trudnosci otwarte dla niej wlasnie teraz).
 static func settle(summary: Dictionary, main_bosses: Array[int]) -> void:
+	var who := Run.character
+	var was_open := is_open(who)
+	var locked := Difficulty.locked_ids(who)
 	summary["unlocked_floors"] = {}
+	var by: Dictionary = Meta.boss_stamps.get(String(who), {})
 	for at in main_bosses:
-		Meta.boss_stamps[str(at)] = int(Meta.boss_stamps.get(str(at), 0)) + 1
-	if main_bosses.is_empty() or Meta.deep_unlocked or deep() <= base():
+		by[str(at)] = int(by.get(str(at), 0)) + 1
+		Meta.boss_stamps[String(who)] = by
+	var still := Difficulty.locked_ids(who)
+	summary["unlocked_difficulties"] = locked.filter(func(id: String) -> bool: return not still.has(id))
+	if was_open or not is_open(who):
 		return
-	Meta.deep_unlocked = true
-	summary["unlocked_floors"] = {"from": base() + 1, "to": deep(), "lore_key": LORE_KEY_FMT % base()}
+	summary["unlocked_floors"] = {"from": base() + 1, "to": deep(), "lore_key": LORE_KEY_FMT % base(),
+		"character": String(who)}
 	EventBus.emit(&"depth_unlocked", (summary["unlocked_floors"] as Dictionary).merged({"boss_floor": base()}))
 
 

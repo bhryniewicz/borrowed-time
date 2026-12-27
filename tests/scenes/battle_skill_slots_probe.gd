@@ -71,13 +71,13 @@ func _states() -> void:
 	await _wait(0.4)
 
 
-## Wagi dobrane, żeby po dwóch–trzech kręceniach coś było gotowe.
+## Wagi dobrane, żeby po dwóch–trzech kręceniach coś było gotowe (zero wyłączyłoby komorę).
 func _klik() -> void:
 	for id: String in NEEDS:
 		DB.balance.override("battle_reels.spells.%s.charge_need" % id, NEEDS[id])
 	for w in SPINS:
 		DB.balance.override("battle_reels.symbols", _symbols.map(func(s: Dictionary) -> Dictionary:
-			return s.merged({"weight": w.get(s["id"], 0)}, true)))
+			return s.merged({"weight": w.get(s["id"], 0.02)}, true)))
 		_target = _lever().get_global_rect().get_center()
 		await _wait(0.6)
 		_click()

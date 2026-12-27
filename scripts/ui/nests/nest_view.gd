@@ -1,6 +1,6 @@
 # Gniazda na posadzce Piwnicy (27.12.2026): żelazna obręcz `nest_pad` w każdym punkcie `floor.cells[i].base_x/base_y`,
 # w warstwie pod Maszynami. Wolne widać dyskretnie (w walce ledwo), zajęte zasłania stojąca Maszyna. Przy stawianiu
-# (place_mode.gd) wolne żarzą się (`nest_pad_lit`), wskazane ma obrys pędzlem (`nest_pad_ring`), a gniazda sąsiednie
+# (place_mode.gd) wolne żarzą się (`nest_pad_lit`), wskazane ma obrys pędzlem (`nest_pad_ring`), a gniazda w zasięgu
 # pułapki wspierającej – słabszy obrys. „Ogranicz ruch”: żar stoi. Tylko rysuje.
 extends Control
 
@@ -21,6 +21,7 @@ var mode: Dictionary = {}
 var cells: Array = []
 
 var _pads: Array[Dictionary] = []
+var _points: Array = []
 var _t := 0.0
 
 
@@ -32,7 +33,9 @@ func _init() -> void:
 ## Co klatkę: `floor.cells` ze snapshotu; bez gniazd (dawna siatka) nic nie rysuje.
 func sync(list: Array, fight: bool, delta: float) -> void:
 	cells = list if not list.is_empty() and (list[0] as Dictionary).has("nest") else []
-	if _pads.size() != cells.size():
+	var points := cells.map(func(c: Dictionary) -> Vector2: return Vector2(c["base_x"], c["base_y"]))
+	if points != _points:  # nowe piętro ma inny układ gniazd
+		_points = points
 		_build()
 	_t += delta
 	var k := 1.0 if Settings.reduce_motion else minf(1.0, delta * FADE)

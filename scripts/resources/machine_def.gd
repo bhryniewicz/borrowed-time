@@ -58,7 +58,8 @@ const SLOT_SIZES: Array[int] = [1, 2, 4]
 @export var effect_s: float = 0.0
 ## Ile stworow naraz (single, chain, beam, hold, execute). ROBOCZE.
 @export var targets: int = 1
-## Zasieg „sasiednich” pulapek w miejscach siatki (suma kolumn i rzedow; 1 = cztery strony).
+## Zasieg wspierajacej w miejscach dawnej siatki (suma kolumn i rzedow; 1 = cztery strony); na gniazdach px:
+## phase.paths.range_px.
 @export var reach: int = 1
 ## Mnoznik zycia pulapki (MachineHealth.setup). ROBOCZE.
 @export var hp_mult: float = 1.0

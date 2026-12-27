@@ -93,7 +93,7 @@ signal survivor_appeared(payload: Dictionary)
 ## prep_start|wave|break|horde_ready|horde|reward|offer|shop.
 @warning_ignore("unused_signal")
 signal phase_changed(payload: Dictionary)
-## {depth, depths, waves, time_s (wylosowany czas pietra)}.
+## {depth, depths, waves, time_s (wylosowany czas pietra), layout (id ukladu gniazd z data/rooms.json, "" bez drog)}.
 @warning_ignore("unused_signal")
 signal floor_entered(payload: Dictionary)
 ## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
@@ -162,14 +162,13 @@ signal wave_cleared(payload: Dictionary)
 ## [numer fali, przed ktora stoja], events [tak samo], templates [na wpis, "" = horda], counts [stwory na wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
-## Przystanek event, najpierw drzwi: {depth, doors [{firm, open, why ("" | door_closed | door_empty | door_rival)}],
-## suspicion (%)}.
+## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.
 @warning_ignore("unused_signal")
 signal event_doors_offered(payload: Dictionary)
 ## Gracz wszedl w drzwi (potem route_changed i side_deal_offered): {depth, door (firma), wave}.
 @warning_ignore("unused_signal")
 signal event_door_chosen(payload: Dictionary)
-## Druki obcej korporacji (SideDealSystem, przystanek event, po wyborze drzwi): {depth, firms [id],
+## Druki obcej korporacji (SideDealSystem, przystanek event, po wejsciu w drzwi): {depth, firm,
 ## offers [id], suspicion (%)}.
 @warning_ignore("unused_signal")
 signal side_deal_offered(payload: Dictionary)
@@ -188,8 +187,8 @@ signal suspicion_changed(payload: Dictionary)
 ## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile}, depth, wave}.
 @warning_ignore("unused_signal")
 signal wave_paid(payload: Dictionary)
-## Z drogami (phase.paths.enabled) trap_hit, enemy_killed, enemy_left, time_bomb_exploded, boss_hit i boss_killed maja
-## tez path_id, x, y (stopy stwora, px swiata), a victim_arrived pola drogi z to_json stwora.
+## Z drogami (phase.paths.enabled) trap_hit, enemy_killed, time_bomb_exploded, machine_disrupted, time_stolen, boss_hit
+## i boss_killed maja tez path_id, x, y (stopy stwora, px swiata), a victim_arrived pola drogi z to_json stwora.
 ## Pulapki (TrapSystem). machine -1 = zaklecie (effect spell:<id>); boss "" | mini | main.
 ## {machine, def, effect, victim, ring, boss, damage (ile zycia ubylo), hp, hp_max, killed}.
 @warning_ignore("unused_signal")
@@ -202,16 +201,17 @@ signal trap_effect(payload: Dictionary)
 ## bounty (monety z premii Deszczu monet, 0 = nie dziala)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
-## Stwor z bomba zegarowa (time_bomb.gd). Zabity, po enemy_killed: {victim, ring, weight, cause, lost_s (ile naprawde
-## ubylo), sand_s, depth}.
+## Tykacz (time_bomb.gd) zabity, po enemy_killed: {victim, ring, weight, cause, lost_s (ile naprawde ubylo; 0 = smierc
+## nic nie zabiera), sand_s, depth}.
 @warning_ignore("unused_signal")
 signal time_bomb_exploded(payload: Dictionary)
-## Odszedl nie zabity, bez straty czasu: {victim, ring, weight, spared, hp, hp_max}.
+## Cios stwora, ktory doszedl do Maszyny (reach_effects.gd): {machine, def, effect (disable|slow), duration_s, pct
+## (tylko slow: o ile wolniej, 0-1), victim, weight}. Koniec: disabled_s / slowed_s w run.machines[i] spada do 0.
 @warning_ignore("unused_signal")
-signal enemy_left(payload: Dictionary)
-## Akcja spare_enemy (przelacznik): {victim, spared, leave_s}.
+signal machine_disrupted(payload: Dictionary)
+## Cios Tykacza w Maszyne: {victim, weight, machine, lost_s (ile naprawde ubylo), sand_s, depth}.
 @warning_ignore("unused_signal")
-signal enemy_spared(payload: Dictionary)
+signal time_stolen(payload: Dictionary)
 ## Umiejetnosci pulapek (trap_abilities/field.gd). Naladowana, szuka celu: {machine, trap (id definicji), ability}.
 @warning_ignore("unused_signal")
 signal trap_ability_ready(payload: Dictionary)
@@ -281,8 +281,8 @@ signal boss_killed(payload: Dictionary)
 ## goal {depth, name, boss, boss_name} (pietro z bossem glownym), depth, left_s}.
 @warning_ignore("unused_signal")
 signal descend_offered(payload: Dictionary)
-## Pierwszy boss glowny pokonany – glebia otwarta na stale, przy rozliczeniu zycia, przed life_settled:
-## {from, to (pietra), lore_key, boss_floor}.
+## Pierwszy boss glowny pokonany ta postacia – glebia otwarta dla niej na stale, przy rozliczeniu zycia, przed
+## life_settled: {from, to (pietra), lore_key, character, boss_floor}.
 @warning_ignore("unused_signal")
 signal depth_unlocked(payload: Dictionary)
 ## {limit_s (caly czas bossa), bonus_s (ile z niego za zapas), left_s (zegar pietra przed zmiana), surplus_s (o ile

@@ -9,7 +9,7 @@ const STREAM_NAMES: Array[StringName] = [
 	&"victims", &"trials", &"loot", &"alembic", &"stall", &"offers", &"shackles", &"upgrade",
 	&"scars", &"flavor", &"crystals", &"chute", &"reels", &"reels_bonus", &"shop", &"gamble",
 	&"distill", &"credit", &"phase", &"battle_reels", &"traps", &"trap_abilities", &"decrees", &"side_deal",
-	&"route", &"paths",
+	&"route", &"paths", &"layout",
 ]
 
 var _master_seed: int = 0

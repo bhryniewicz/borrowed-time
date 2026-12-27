@@ -12,3 +12,4 @@ souls = 0
 hp = 140.0
 only = &"blood"
 art_id = &"victim_hardened"
+reach_effect = &"break"

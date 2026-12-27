@@ -273,13 +273,6 @@ func revive(m: MachineSystem.MachineInst, part: float) -> void:
 		"restored": MachineHealth.points(m), "hp_max": m.hp_max, "was_broken": true, "scrap": 0})
 
 
-## Zepsute pulapki w zasiegu m.
-func broken_near(m: MachineSystem.MachineInst) -> Array:
-	var far := TrapSystem.def_of(m).reach + TrapSystem.reach_add(m)
-	return Run.machines.instances.filter(func(o: MachineSystem.MachineInst) -> bool:
-		return MachineHealth.is_broken(o) and Run.floor_sys.distance(m.cells[0], o.cells[0]) <= far)
-
-
 func add_zone(kind: StringName, machine: int, ability: StringName, spec: Dictionary) -> Zone:
 	var z := Zone.new()
 	z.id = next_zone_id

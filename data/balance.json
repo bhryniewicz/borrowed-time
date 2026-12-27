@@ -25,8 +25,6 @@
     "rows": 3,
     "cell_w_px": 204,
     "cell_h_px": 180,
-    "_note_neighbor": "neighbor_px: co tyle px między gniazdami (data/rooms.json) rośnie odległość o 1; sąsiad = do 1 × neighbor_px · ROBOCZE",
-    "neighbor_px": 300,
     "origin_px": [
       400,
       440
@@ -43,7 +41,7 @@
     "circle": 1
   },
   "difficulty": {
-    "_note": "Poziom trudności zlecenia (autor 26.12.2026: wybór na ekranie postaci) · ROBOCZE nazwy i liczby, niezmierzone. Pierwszy wpis = domyślny (boty, samouczek). creature_hp_mult: życie stworów i bossów, floor_time_mult: czas piętra (nie zegar bossa głównego), shares_mult: Udziały za wynik. Teksty: DIFFICULTY_<ID>_NAME i _DESC",
+    "_note": "Poziom trudności zlecenia (autor 26.12.2026: wybór na ekranie postaci) · ROBOCZE nazwy i liczby, niezmierzone. Pierwszy wpis = domyślny (boty, samouczek). creature_hp_mult: życie stworów i bossów, floor_time_mult: czas piętra (nie zegar bossa głównego), shares_mult: Udziały za wykonane zlecenie (przegrana bez mnożnika, autor 27.12.2026); needs_all_bosses: zamknięty, dopóki dana postać nie pokona wszystkich bossów głównych (piętra phase.floors.base i deep; autor 27.12.2026). Teksty: DIFFICULTY_<ID>_NAME i _DESC",
     "levels": [
       {
         "id": "full_time",
@@ -53,12 +51,14 @@
       },
       {
         "id": "overtime",
+        "needs_all_bosses": true,
         "creature_hp_mult": 1.25,
         "floor_time_mult": 0.9,
         "shares_mult": 1.5
       },
       {
         "id": "special_order",
+        "needs_all_bosses": true,
         "creature_hp_mult": 1.5,
         "floor_time_mult": 0.8,
         "shares_mult": 2.0
@@ -315,8 +315,6 @@
     "gambler_survivor_pts": 5,
     "gambler_sand_rate": 1.05,
     "clockmaker_upkeep_mult": 3.0,
-    "_note_done": "Odznaka ukończenia klasą, poziom 2 (26.12.2026) · ROBOCZE, kryterium do potwierdzenia przez autora: wygrane zlecenie, w którym podpisano najwyżej tyle umów obcych firm (liczą się też unieważnione przez kontrolera); -1 = poziomu 2 nie ma. Przy zmianie popraw UI_CHAR_DONE_1_DESC i UI_CHAR_DONE_2_DESC w locale/strings.csv",
-    "done_clean_max_side_deals": 0,
     "_note_unlock": "24.12.2026: postacie odblokowuje kurs udziałów – progi w data/share_track.json (warunek kind shares)",
     "balance_target_pct": 0.1
   },
@@ -345,6 +343,25 @@
     "loot_pop_s": 1.0,
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
+    "creature_look": {
+      "_note": "Czytelność stworów i bossów na posadzce (27.12.2026, scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: gain / gamma – jasność ciała i podbicie półcieni (gamma < 1 jaśniej), boss_* to samo dla bossów, boss_flash – siła błysku trafionego bossa (1 = biała plama); rim_px / rim_alpha – kontur światła (px, krycie), rim_low – część jego siły od dołu; halo_px / halo_alpha – miękka poświata za konturem; shadow_w – połowa szerokości cienia (część wzrostu; boss_shadow_w – część szerokości), shadow_flat – spłaszczenie, shadow_alpha – krycie; window_alpha – krycie bossa tam, gdzie zasłania stwora, window_fade_px – od ilu px za bossem okno jest pełne",
+      "gain": 1.35,
+      "gamma": 0.82,
+      "boss_gain": 1.05,
+      "boss_gamma": 0.92,
+      "boss_flash": 0.3,
+      "rim_px": 2.5,
+      "rim_alpha": 0.62,
+      "rim_low": 0.45,
+      "halo_px": 9.0,
+      "halo_alpha": 0.4,
+      "shadow_w": 0.4,
+      "boss_shadow_w": 0.34,
+      "shadow_flat": 0.3,
+      "shadow_alpha": 0.8,
+      "window_alpha": 0.3,
+      "window_fade_px": 24
+    },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",
       "enabled": true,
@@ -455,15 +472,12 @@
     "scars_step": 50
   },
   "side_deals": {
-    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). both_chance: szansa, że przychodzą obie firmy naraz; shown_single: ile druków kładzie jedna firma, shown_both_each: ile każda z dwóch. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
+    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). shown: ile druków kładzie firma. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
     "doors": {
-      "_note": "Drzwi na przystanku eventowym (26.12.2026) · ROBOCZE. enabled: najpierw wybór firmy (choose_event_door), potem jej druki; false = dawne losowanie firm (both_chance). single_chance: szansa, że otwarte są tylko jedne drzwi",
-      "enabled": true,
-      "single_chance": 0.25
+      "_note": "Drzwi na przystanku eventowym · ROBOCZE. enabled: najpierw drzwi firmy piętra (choose_event_door), potem jej druki; false = od razu druki. Która firma: phase.route.firms",
+      "enabled": true
     },
-    "both_chance": 0.25,
-    "shown_single": 3,
-    "shown_both_each": 1,
+    "shown": 3,
     "risk_pct": {
       "nimbus": 50,
       "sulphur": 100
@@ -501,7 +515,7 @@
    "_note": "Trasa piętra (FloorRoute; autor 25.12.2026: Sklep jako przystanek na trasie) · ROBOCZE. shop_every_floors: co które piętro ma Sklep (1 = każde, 0 = nigdzie). shop_before: przed czym stoi – last (ostatnia horda piętra), every_horde (każda horda) albo numer fali od 2; kilka pozycji = kilka przystanków. shop_only_on_route: true = zakupy i reset Sklepu tylko na przystanku, false = także tam, gdzie dotąd",
    "random": true,
    "gen": {
-    "_note": "Losowa trasa (FloorGen, autor 26.12.2026) · ROBOCZE, walka niezmierzona. random: false = stały układ z data/floors.json i reguł shop_before / event.before. Tablice są per piętro (głębiej = ostatni wiersz). battles: ile małych sal [min, max]; budget_roll: mnożnik sumy stworów piętra; mini_pos_min: mini-boss za tą częścią trasy, mini_gap_end: ile sal najmniej między nim a finałem. shop.count i event.count: wagi dla 0, 1, 2 przystanków; first_wave: najwcześniej przed tą falą; gap: odstęp w falach. templates: weight, count_mult, spawn_batch i spawn_every_s zamiast phase.spawn_*, elite_share: jaka część sali to elite_weight",
+    "_note": "Losowa trasa (FloorGen, autor 26.12.2026) · ROBOCZE, walka niezmierzona. random: false = stały układ z data/floors.json i reguł shop_before / event.before. Tablice są per piętro (głębiej = ostatni wiersz). battles: ile małych sal [min, max]; budget_roll: mnożnik sumy stworów piętra; mini_pos_min: mini-boss za tą częścią trasy, mini_gap_end: ile sal najmniej między nim a finałem. shop.count: wagi dla 0, 1, 2 Sklepów; first_wave: najwcześniej przed tą falą; gap: odstęp w falach. event: jedyny przystanek firmy na piętrze, od first_wave do mini-bossa (od którego piętra: phase.route.firms). templates: weight, count_mult, spawn_batch i spawn_every_s zamiast phase.spawn_*, elite_share: jaka część sali to elite_weight",
     "battles": [[4, 6], [5, 6], [5, 7]],
     "budget_roll": [0.95, 1.1],
     "min_count": 4,
@@ -513,11 +527,7 @@
      "gap": 3,
      "weights": {"last": 4, "mini": 2, "other": 1}
     },
-    "event": {
-     "count": [[0.2, 0.6, 0.2], [0.15, 0.55, 0.3], [0.1, 0.5, 0.4]],
-     "first_wave": 2,
-     "gap": 2
-    },
+    "event": {"first_wave": 2},
     "templates": {
      "standard": {"weight": 5, "count_mult": 1.0},
      "swarm": {"weight": 2, "count_mult": 0.8, "spawn_batch": 3, "spawn_every_s": 3},
@@ -526,18 +536,20 @@
     }
    },
    "firms": {
-    "_note": "Z którą obcą firmą gracz trzyma (FloorFirm; autor 27.12.2026: umowa to pakt, nie zmienia sal ani cen) · ROBOCZE. enabled false = bez pieczęci na karcie „Schodzę” i bez wpływu na drzwi; from_floor: od którego piętra. rival_closed_chance: szansa, że na następnym piętrze drzwi konkurencji są zamknięte, przy 1, 2… ważnych umowach (więcej = ostatnia)",
-    "enabled": true,
+    "_note": "Obca firma na piętrze (FloorFirm; autor 27.12.2026: na 1. piętrze żadnej, od from_floor na każdym dokładnie jedna) · ROBOCZE step i min_chance, niezmierzone. good, evil: firmy na osi dobra–zła; good_chance: szansa dobrej bez umów (na 2. piętrze zawsze ta); step: o tyle każda podpisana umowa przesuwa szansę w stronę swojej firmy; min_chance: żadna firma nie spada niżej. Umowa to pakt, nie zmienia sal ani cen",
     "from_floor": 2,
-    "rival_closed_chance": [0.25, 0.5]
+    "good": "nimbus",
+    "evil": "sulphur",
+    "good_chance": 0.5,
+    "step": 0.1,
+    "min_chance": 0.1
    },
    "shop_every_floors": 1,
    "shop_before": ["last"],
    "shop_only_on_route": false,
    "event": {
-    "_note": "Oferta obcej korporacji (SideDealSystem) jako przystanek na trasie · ROBOCZE. enabled: przełącznik, every_floors: co które piętro (1 = każde, 0 = nigdzie), before: jak shop_before (3 = przed trzecią falą, czyli przed pierwszym mini-bossem). Druki: data/side_deals/deals.json",
+    "_note": "Oferta obcej korporacji (SideDealSystem) jako przystanek na trasie · ROBOCZE. enabled: przełącznik (false = nie ma firm), before: miejsce w stałym układzie, dokładnie jedno: last albo numer fali (3 = przed trzecią falą, czyli przed pierwszym mini-bossem). Druki: data/side_deals/deals.json",
     "enabled": true,
-    "every_floors": 1,
     "before": [3]
    }
   },
@@ -569,7 +581,7 @@
    ]
   },
     "paths": {
-      "_note": "Drogi i zasięg (układ sal: data/rooms.json; RoomLayout, WavePaths) · ROBOCZE. enabled false = dawna siatka 5×3 i pierścienie bez pozycji. speed_px_s × speed_mult[rodzaj]: tempo stwora, boss_speed_px_s: bossów. gap_px: odstęp stworów wchodzących jednym wejściem. near_px: od tej odległości stwór jest przy Maszynie (bicie, strefy, creatures_near). range_px: zasięg pułapki według MachineDef.effect (brak klucza = cała sala; pomiar L3 27.12: +80 px, bo przy 380/340/460 zegar bossa głównego zamykał walkę przed czasem), splash_px: promień wybuchu, chain_px: skok łańcucha. active: rodzaj fali → {liczba czynnych wejść: waga}, first_wave_paths: czynne wejścia pierwszej fali biegu, home_share: szansa, że stwór idzie wejściem swojego rodzaju, inaczej losowym z czynnych",
+      "_note": "Drogi i zasięg (układ sal: data/rooms.json; RoomLayout, WavePaths) · ROBOCZE. enabled false = dawna siatka 5×3 i pierścienie bez pozycji. layout: pusty = każde piętro losuje układ z puli data/rooms.json layouts, id = zawsze ten jeden. speed_px_s × speed_mult[rodzaj]: tempo stwora, boss_speed_px_s: bossów. gap_px: odstęp stworów wchodzących jednym wejściem. near_px: od tej odległości stwór jest przy Maszynie (bicie, strefy, creatures_near). range_px: zasięg pułapki według MachineDef.effect (brak klucza = cała sala; wspierające *_neighbors, taunt i share_damage działają na Maszyny w tym zasięgu, a reach_add_px dokłada im punkt zasięgu z kryształu; pomiar L3 27.12: +80 px, bo przy 380/340/460 zegar bossa głównego zamykał walkę przed czasem), splash_px: promień wybuchu, chain_px: skok łańcucha. active: rodzaj fali → {liczba czynnych wejść: waga}, first_wave_paths: czynne wejścia pierwszej fali biegu, home_share: szansa, że stwór idzie wejściem swojego rodzaju, inaczej losowym z czynnych",
       "enabled": true,
       "speed_px_s": 70,
       "speed_mult": {"light": 1.25, "contrite": 1.0, "medium": 1.0, "timebomb": 0.9, "hardened": 0.8, "heavy": 0.75},
@@ -578,10 +590,20 @@
       "near_px": 200,
       "splash_px": 120,
       "chain_px": 260,
-      "range_px": {"single": 460, "chain": 460, "splash": 420, "hold": 460, "execute": 460, "beam": 540},
+      "range_px": {"single": 460, "chain": 460, "splash": 420, "hold": 460, "execute": 460, "beam": 540, "buff_neighbors": 320, "shield_neighbors": 320, "taunt": 320, "repair_neighbors": 320, "immune_neighbors": 320, "share_damage": 320},
+      "reach_add_px": 160,
+      "layout": "",
       "active": {"wave": {"1": 0.5, "2": 0.5}, "mini": {"2": 1}, "main": {"3": 1}},
       "first_wave_paths": 1,
       "home_share": 0.75
+    },
+    "reach": {
+      "_note": "Co stwór robi Maszynie, do której dojdzie (autor 27.12.2026; scripts/systems/reach_effects.gd) · ROBOCZE wszystkie liczby. Rodzaj → działanie: pole reach_effect w data/victims/*.tres, bossowie: boss_effect. break: bije ją attack z planu fali, aż się zepsuje. disable: cios co every_s wyłącza ją na duration_s. slow: cios co every_s spowalnia ją o pct (0–1) na duration_s. steal_time: cios co every_s zabiera steal_s sekund z zegara piętra. calm true = działa też w falach bez ataku (attack 0). enabled false = wszystkie stwory jak break",
+      "enabled": true,
+      "boss_effect": "break",
+      "disable": {"every_s": 6, "duration_s": 3},
+      "slow": {"every_s": 4, "duration_s": 4, "pct": 0.4},
+      "steal_time": {"every_s": 4, "steal_s": 2, "calm": true}
     },
     "boss": {
       "mini_hp": 900,

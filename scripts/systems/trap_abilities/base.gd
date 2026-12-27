@@ -112,12 +112,12 @@ func machine() -> MachineSystem.MachineInst:
 	return Run.machines.get_inst(machine_id)
 
 
-## Dzialajace pulapki w zasiegu (MachineDef.reach + krysztaly), bez tej; broken = zepsute zamiast dzialajacych.
+## Dzialajace pulapki w zasiegu (TrapSystem.range_of), bez tej; broken = zepsute zamiast dzialajacych.
 func neighbors(broken: bool = false) -> Array:
-	return Run.traps.field.broken_near(machine()) if broken else TrapSystem.neighbors(machine())
+	return TrapSystem.broken_near(machine()) if broken else TrapSystem.neighbors(machine())
 
 
-## Ta pulapka i jej sasiedzi.
+## Ta pulapka i te w jej zasiegu.
 func near() -> Array:
 	return [machine()] + neighbors()
 

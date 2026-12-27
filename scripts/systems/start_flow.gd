@@ -3,7 +3,8 @@
 # skad gracz przyszedl). begin_life {character?, seed?} – start od razu, bez ekranow (boty, runner, testy).
 # Po rozliczeniu kolejka plansz postaci (character_unlock) – continue_unlock, na koncu podsumowanie.
 # Pierwsza nowa gra: przed wyborem postaci ekran pytania o samouczek (TutorialSystem, tutorial_ask).
-# Poziom trudnosci (26.12.2026): set_difficulty {difficulty} w dowolnej chwili przed startem; difficulties() – lista.
+# Poziom trudnosci: set_difficulty {difficulty, character?} w dowolnej chwili przed startem; difficulties(postac) –
+# lista. Poziomy odblokowuje kazda postac osobno (DifficultySystem).
 # Stan: GameAPI (between_screen, pending_unlocks) i Meta.last_character. Bez wezlow (jak GameMenu).
 class_name StartFlow
 extends RefCounted
@@ -94,8 +95,18 @@ static func start_actions(out: Array[Dictionary]) -> void:
 	out.append(begin_listed({}))
 
 
+## Akcja set_difficulty dla podanych pol {difficulty, character?}; {} = nie teraz albo zle pola.
+static func difficulty_listed(params: Dictionary) -> Dictionary:
+	if begin_listed({}).is_empty() or GameAPI.main_menu_open or Run.tutorial.on_screen():
+		return {}
+	if params.has("character") and CharacterSystem.def_of(StringName(str(params["character"]))) == null:
+		return {}
+	return Difficulty.listed(params)
+
+
 ## Akcja begin_life dla podanych pol (kazde pole opcjonalne): zablokowana albo nieznana postac -> enabled
-## false z powodem (locked | unknown_character). Nieznane pole -> {}.
+## false z powodem (locked | unknown_character | difficulty_locked | unknown_difficulty; blokady
+## zdejmuje allow_locked). Nieznane pole -> {}.
 static func begin_listed(params: Dictionary) -> Dictionary:
 	if Run.is_alive or GameAPI.menu_open or unlock_pending():
 		return {}
@@ -105,8 +116,10 @@ static func begin_listed(params: Dictionary) -> Dictionary:
 	var who := _character(params)
 	var why: StringName = CharacterSystem.can_play(who, GameAPI.allow_locked)["why"]
 	var level := _difficulty(params)
-	if why == &"" and Difficulty.def_of(level).is_empty():
-		why = Difficulty.WHY_UNKNOWN
+	if why == &"":
+		why = Difficulty.why_not(level, who)
+		if why == Difficulty.WHY_LOCKED and GameAPI.allow_locked:
+			why = &""
 	var a := GameAPI._action(&"begin_life", GameAPI.KIND_META, params, {}, why == &"", why, "ACTION_BEGIN_LIFE")
 	a["preview"] = {"character": String(who), "start_machine": String(CharacterSystem.start_machine(who)),
 		"unlocked": CharacterSystem.is_unlocked(who), "difficulty": String(level)}
@@ -118,7 +131,7 @@ static func _character(params: Dictionary) -> StringName:
 
 
 static func _difficulty(params: Dictionary) -> StringName:
-	return StringName(str(params["difficulty"])) if params.has("difficulty") else Difficulty.selected()
+	return StringName(str(params["difficulty"])) if params.has("difficulty") else Difficulty.selected(_character(params))
 
 
 static func decide(id: StringName, params: Dictionary) -> Dictionary:
@@ -188,7 +201,7 @@ static func begin(params: Dictionary, source: String = "begin_life") -> Dictiona
 		r["seed"] = params["seed"]
 	if params.has("difficulty"):
 		Difficulty.select(_difficulty(params))
-	r["difficulty"] = Difficulty.default_id() if source == SOURCE_TUTORIAL else Difficulty.selected()
+	r["difficulty"] = Difficulty.default_id() if source == SOURCE_TUTORIAL else _difficulty(params)
 	GameAPI.main_menu_open = false
 	_select_character(r["character"], source)
 	return GameAPI.start_life(r)
@@ -196,9 +209,10 @@ static func begin(params: Dictionary, source: String = "begin_life") -> Dictiona
 
 # --- odczyt -------------------------------------------------------------------------------------------------------
 
-## Poziomy trudnosci dla UI (lista jak w snapshot.start_flow.difficulties; pola: DifficultySystem.to_json).
-static func difficulties() -> Array[Dictionary]:
-	return Difficulty.to_json()
+## Poziomy trudnosci dla UI z punktu widzenia postaci `who` (lista jak w snapshot.start_flow.difficulties i
+## snapshot.characters[].difficulties; pola: DifficultySystem.to_json).
+static func difficulties(who: StringName = CharacterSystem.default_character()) -> Array[Dictionary]:
+	return Difficulty.to_json(who)
 
 
 ## snapshot.start_flow: {step: none|character, selected: {character}, difficulty, difficulties} + stan plansz.

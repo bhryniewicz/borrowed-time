@@ -156,56 +156,49 @@ func test_last_character_must_be_unlocked() -> void:
 	assert_eq(Meta.characters_unlocked, [&"condemned", &"butcher"] as Array[StringName], "Skazaniec zawsze")
 
 
-## Wygrany bieg z `deals` umowami obcych firm (`voided` z nich uniewaznil kontroler).
+## Wygrany bieg z `deals` podpisanymi umowami obcych firm (`voided` uniewaznil kontroler).
 func _win(deals: Array, voided: Array = []) -> Dictionary:
 	GameAPI.start_life({"seed": 3, "character": "butcher"})
 	for id: String in deals:
-		Run.side_deals.signed.append({"id": id, "firm": "nimbus", "risk_pct": 1.0, "annullable": true, "depth": 1})
+		Run.side_deals.signed.append({"id": id, "firm": Run.side_deals.offer_def(id)["firm"], "risk_pct": 1.0,
+			"annullable": true, "depth": 1})
 	Run.side_deals.voided.assign(voided)
 	return GameAPI.end_life(LevelSystem.REASON_CLOSED)
 
 
-## Wygrany bieg z umowa zapisuje ukonczenie gry postacia (poziom 1); przegrany nic nie zmienia, wyzszy poziom zostaje.
-func test_win_marks_character_done() -> void:
-	Meta.characters_unlocked.append(&"butcher")
+## Trzy znaki klasy: bez umow, z NIMB, z Siarka – kazdy z osobnej wygranej, zbieraja sie i zostaja w zapisie.
+func test_three_marks() -> void:
 	_life(Callable(), "butcher")
-	assert_eq(CharDoneBadge.level_of(&"butcher"), 0, "bez wygranej")
-	var s := _win(["procedure"])
-	assert_true(bool(s["won"]))
-	assert_eq(CharDoneBadge.level_of(&"butcher"), CharacterSystem.DONE_WON)
-	assert_eq(CharDoneBadge.level_of(&"condemned"), 0, "tylko grana postac")
-	assert_eq(int(s["character_goals"][CharacterSystem.KEY_DONE_BY]["butcher"]), 1, "podsumowanie")
-	_life(Callable(), "butcher")
-	assert_eq(CharDoneBadge.level_of(&"butcher"), 1, "przegrana nie kasuje")
-	Meta.character_goals[CharacterSystem.KEY_DONE_BY]["butcher"] = 2
-	_win(["procedure"])
-	assert_eq(CharDoneBadge.level_of(&"butcher"), 2, "nie cofa poziomu")
-
-
-## Poziom 2 = wygrana bez podpisania umowy obcej firmy; uniewazniona przez kontrolera tez sie liczy.
-func test_clean_win_gives_level_two() -> void:
-	assert_eq(int(_win([], ["procedure"])["side_deals_signed"]), 1)
-	assert_eq(CharDoneBadge.level_of(&"butcher"), CharacterSystem.DONE_WON, "uniewazniona tez byla podpisana")
-	assert_eq(int(_win([])["side_deals_signed"]), 0)
-	assert_eq(CharDoneBadge.level_of(&"butcher"), CharacterSystem.DONE_CLEAN)
-	assert_eq(CharDoneBadge.level_of(&"condemned"), 0, "tylko grana postac")
+	assert_eq(CharacterSystem.marks_of(&"butcher"), [], "przegrana bez umow nic nie daje")
+	var s := _win([], ["procedure"])
+	assert_eq([s["side_deals_signed"], s["new_marks"]], [1, ["nimbus"]], "uniewazniona tez byla podpisana")
+	assert_eq(_win([])["new_marks"], ["clean"])
+	assert_eq(_win([])["new_marks"], [], "juz jest")
+	assert_eq(CharacterSystem.marks_of(&"condemned"), [], "tylko grana postac")
+	assert_eq(_win(["advance", "procedure"])["new_marks"], ["sulphur"])
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
 	Meta.reset()
 	Meta.load_from_dict(d)
-	assert_eq(CharDoneBadge.level_of(&"butcher"), CharacterSystem.DONE_CLEAN, "zostaje w zapisie")
+	assert_eq(CharacterSystem.marks_of(&"butcher"), ["nimbus", "clean", "sulphur"])
+	var marks: Array = CharacterSystem.character_json(CharacterSystem.def_of(&"butcher"))["marks"]
+	assert_eq(marks.map(func(m: Dictionary) -> Array: return [m["id"], m["got"]]),
+		[["clean", true], ["nimbus", true], ["sulphur", true]])
+	for m: Dictionary in marks:
+		assert_ne(tr(str(m["name_key"])), str(m["name_key"]))
+		assert_ne(tr(str(m["desc_key"])), str(m["desc_key"]))
 
 
-func test_clean_loss_gives_nothing() -> void:
-	_life(Callable(), "butcher")
+func test_both_firms_give_both_marks() -> void:
+	assert_eq(_win(["procedure", "advance"])["new_marks"], ["nimbus", "sulphur"])
+
+
+## Poziom ukonczenia klasy to bossowie, nie umowy.
+func test_done_level_counts_bosses() -> void:
+	_win([])
 	assert_eq(CharDoneBadge.level_of(&"butcher"), 0)
-
-
-func test_clean_limit_comes_from_balance() -> void:
-	DB.balance.override("characters.done_clean_max_side_deals", 1)
-	assert_eq([CharacterSystem.done_level(1), CharacterSystem.done_level(2)], [2, 1])
-	DB.balance.override("characters.done_clean_max_side_deals", -1)
-	assert_eq(CharacterSystem.done_level(0), CharacterSystem.DONE_WON, "poziom 2 wylaczony")
-
-
-func test_done_key_matches_badge() -> void:
-	assert_eq(CharacterSystem.KEY_DONE_BY, CharDoneBadge.DONE_BY)
+	var at := PhaseSystem.Depth.boss_floors()
+	Meta.boss_stamps = {"butcher": {str(at[0]): 3}}
+	assert_eq(CharDoneBadge.level_of(&"butcher"), 1)
+	Meta.boss_stamps["butcher"][str(at[1])] = 1
+	assert_eq(CharDoneBadge.level_of(&"butcher"), 2)
+	assert_eq(CharDoneBadge.level_of(&"condemned"), 0)

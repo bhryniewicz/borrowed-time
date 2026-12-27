@@ -92,6 +92,29 @@ func test_counters_killed_and_machines_only() -> void:
 		assert_does_not_have(texts, t)
 
 
+func test_boss_note_only_when_depth_opens() -> void:
+	assert_null(_screen({"won": true, "unlocked_floors": {}})._note)
+	var floors := {"from": 6, "to": 8, "lore_key": "LORE_BOSS_5", "character": "butcher"}
+	for locale: String in ["en", "pl"]:
+		TranslationServer.set_locale(locale)
+		var s := _screen({"won": true, "unlocked_floors": floors})
+		Settings.reduce_motion = true  # set_value przywraca też język ustawień
+		s._finish_all()
+		Settings.reduce_motion = false
+		var n := s._note
+		assert_true(n.stamped(), "pieczątka bossa")
+		assert_eq((n.find_child("Lore", true, false) as Label).text, tr("LORE_BOSS_5"))
+		assert_eq((n.find_child("Unlocked", true, false) as Label).text,
+			tr("UI_SUMMARY_UNLOCKED_FMT").format({"from": 6, "to": 8}))
+		assert_eq((n.find_child("Who", true, false) as Label).text, tr("CHAR_BUTCHER_NAME"))
+		await wait_physics_frames(2)
+		for part: Array in [["Lore", n.LORE], ["Unlocked", n.OPENED], ["Who", n.WHO]]:
+			var l := n.find_child(part[0], true, false) as Label
+			assert_lte(l.get_minimum_size().y, (part[1] as Rect2).size.y, "%s %s mieści się" % [locale, part[0]])
+		assert_lte(s.NOTE_POS.x + n.SIZE.x, s.SHEET_POS.x, "obok raportu")
+	TranslationServer.set_locale("en")
+
+
 func test_single_button() -> void:
 	var s := _screen()
 	assert_eq(s.find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")

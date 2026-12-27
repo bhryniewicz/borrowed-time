@@ -23,6 +23,7 @@ const FIX_FLASH := 0.6
 const SPARKS := 11
 const DEAD_TILT := 5.0
 const FIX_S := 0.4
+const OFF_S := 0.18  # gaśnięcie i zapalanie wyłączonej
 const PUFF_S := 1.8
 const PUFFS := 6
 const PUFF_RISE := 66.0
@@ -36,6 +37,7 @@ const SCRAP := &"icon_scrap_s"
 var hp := 0
 var hp_max := 0
 var broken := false
+var off := 0.0  # 0…1 zgaszenie wyłączonej (`disabled_s`)
 
 var _art: TextureRect
 var _mat := ShaderMaterial.new()
@@ -50,6 +52,7 @@ var _id := -1
 var _button := Control.new()
 var _action: Dictionary = {}
 var _hot := false
+var _dark := false  # stwór ją wyłączył
 
 
 func _init() -> void:
@@ -89,6 +92,7 @@ func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 		_lag = minf(maxf(_lag, float(hp) / hp_max), float(now) / hp_max + LAG_MAX)
 	hp = now
 	broken = bool(m.get("broken", false))
+	_dark = not broken and float(m.get("disabled_s", 0.0)) > 0.0
 	visible = hp_max > 0
 	_bar.position = Vector2((MachineView.SIZE.x - BAR.x) * 0.5, top - BAR_UP - BAR.y).round()
 	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5), _bar.position.y - GAP - BUTTON_H)
@@ -167,6 +171,7 @@ func _process(delta: float) -> void:
 		_lag = 0.0
 	elif _lag_t >= LAG_S:  # schodzi także pod ciągłymi ciosami – smuga nie może udawać życia
 		_lag = maxf(float(hp) / hp_max, _lag - LAG_SPEED * delta)
+	off = move_toward(off, float(_dark), 1.0 if Settings.reduce_motion else delta / OFF_S)
 	_pose_art()
 	queue_redraw()
 
@@ -185,9 +190,10 @@ func _pose_art() -> void:
 			flash = HIT_FLASH
 		elif _fix_t < FIX_S:
 			flash = FIX_FLASH * (1.0 - floorf(_fix_t / FIX_S * 4.0) / 4.0)
-	if broken or flash > 0.0:
+	if broken or flash > 0.0 or off > 0.0:
 		_art.material = _mat
 		_mat.set_shader_parameter(&"dead", 1.0 if broken else 0.0)
+		_mat.set_shader_parameter(&"off", off)
 		_mat.set_shader_parameter(&"flash", flash)
 		_mat.set_shader_parameter(&"flash_color", Pal.BONE)
 	elif _art.material == _mat:

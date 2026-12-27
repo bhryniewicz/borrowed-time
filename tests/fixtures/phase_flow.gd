@@ -21,6 +21,8 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 		"reels.fuel": "time",  # wajcha za czas, bez monet na start; monety: test_reel_fuel
 		"battle_reels.fuel": "currency",  # krecenie za Krew; Dusze: test_battle_fuel
 		"phase.paths.enabled": false,  # gniazda, drogi i zasieg: test_room_layout, test_wave_paths, test_paths_walk
+		"phase.paths.layout": "ring",  # losowanie ukladu: test_floor_layouts
+		"phase.reach.enabled": false,  # wszystkie stwory bija Maszyny; reszta dzialan: test_reach_effects
 		"phase.traps.abilities": false,  # umiejetnosci pulapek: ability_flow.gd
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals
 		"phase.boss_card.enabled": false,  # karta bossa: test_boss_card

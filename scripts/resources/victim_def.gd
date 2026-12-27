@@ -3,6 +3,8 @@ class_name VictimDef
 extends Resource
 
 const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
+const STEAL_TIME: StringName = &"steal_time"
+const REACH_EFFECTS: Array[StringName] = [&"break", &"disable", &"slow", STEAL_TIME]
 
 ## contrite / light / medium / heavy / hardened / timebomb
 @export var id: StringName = &""
@@ -16,12 +18,16 @@ const ONLY_VALUES: Array[StringName] = [&"", &"blood", &"souls"]
 @export var only: StringName = &""
 ## Petla pietra: zycie na pietrze 1 (× phase.creature.depth_hp_mult). ROBOCZE.
 @export var hp: float = 1.0
-## Bomba zegarowa (time_bomb.gd): ile s zegara pietra zabiera jego smierc (0 = zwykly stwor). ROBOCZE.
+## Co robi Maszynie, do ktorej dojdzie (reach_effects.gd): break | disable | slow | steal_time. ROBOCZE.
+@export var reach_effect: StringName = &"break"
+## Tylko steal_time (Tykacz, time_bomb.gd): ile s zegara pietra zabiera jego smierc (0 = nic). ROBOCZE.
 @export var kill_time_s: float = 0.0
-## Stwor z bomba odchodzi po tylu s od dojscia do pulapki, jesli nikt go nie zabije. ROBOCZE.
-@export var leave_s: float = 0.0
 ## id grafiki w data/assets.json (warianty plain/mask/sack: <art_id>_<look>).
 @export var art_id: StringName = &""
+
+
+func steals_time() -> bool:
+	return reach_effect == STEAL_TIME
 
 
 func _validate() -> PackedStringArray:
@@ -38,8 +44,10 @@ func _validate() -> PackedStringArray:
 		out.append("weight_share poza 0–1")
 	if hp <= 0.0:
 		out.append("hp musi byc > 0")
-	if kill_time_s < 0.0 or (kill_time_s > 0.0) != (leave_s > 0.0):
-		out.append("kill_time_s >= 0, a leave_s > 0 dokladnie wtedy, gdy kill_time_s > 0")
+	if not REACH_EFFECTS.has(reach_effect):
+		out.append("reach_effect '%s' spoza %s" % [reach_effect, REACH_EFFECTS])
+	if kill_time_s < 0.0 or (kill_time_s > 0.0 and not steals_time()):
+		out.append("kill_time_s >= 0, dodatnie tylko przy reach_effect steal_time")
 	if name_key == "":
 		out.append("brak name_key")
 	return out

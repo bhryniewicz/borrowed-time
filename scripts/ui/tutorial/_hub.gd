@@ -5,9 +5,11 @@
 #   prowadząca od razu mówi pierwszą kwestię,
 #   `live` → małe okienko z drukiem w rogu + flamaster i czerwona pętla (pointer.gd), `hold` → samo małe okienko.
 # Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
-# i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Zrobione zadanie najpierw dostaje ptaszek
-# (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka, aż skończą się bębny, sztandar i przejścia
-# (targets.game_busy, najwyżej WAIT_MAX). W menu pauzy i na raporcie z kolejką plansz okno znika.
+# i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Krok budowy ma trzy etapy (zakładka, druk,
+# gniazdo; targets.part): własna kwestia `<klucz>_PERMIT` / `_NEST` i małe okno, które nic nie zasłania.
+# Zrobione zadanie najpierw dostaje ptaszek (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka,
+# aż skończą się bębny, sztandar i przejścia (targets.game_busy, najwyżej WAIT_MAX).
+# W menu pauzy i na raporcie z kolejką plansz okno znika.
 # Enter: gdy DALEJ jest czynne, bierze go rozmowa (PhaseHud startuje nim falę); spacja zostaje dla wajchy.
 # Pytanie pada tylko przy pierwszej nowej grze; powtórka z Ustawień rusza od razu, sama pieczątka (27.12.2026).
 extends CanvasLayer
@@ -26,6 +28,8 @@ const WAIT_MAX := 9.0
 const BYE_S := 5.0
 const CHEER_S := 0.65  # ptaszek przed następną kwestią
 const CHEER_SFX := "papyrus_line"
+const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy i teczki
+const PEN_ROOM := 240.0  # tyle wolnego miejsca okno zostawia flamastrowi przy celu
 ## Czynności, które nie są pomyłką w kroku.
 const NEUTRAL: Array[String] = ["open_menu", "resume", "main_menu", "quit", "schematics_mark_seen", "noop",
 	"reels_survivor_pick", "crest_power"]
@@ -37,6 +41,8 @@ var targets := TARGETS.new()
 var _poll := 0.0
 var _sig := ""  # pokazana kwestia
 var _spot := ""  # co decydowało o miejscu okna
+var _keep: Array[Rect2] = []  # krok budowy i ekrany wyboru: na tym flamaster nie leży
+var _part := ""  # etap kroku (targets.part)
 var _wait := 0.0
 var _wait_id := ""
 var _idle_t := 0.0
@@ -131,7 +137,6 @@ func _start_covered() -> bool:
 func _process(delta: float) -> void:
 	_poll -= delta
 	mark.home = live.pen_home()
-	live.set_pen(mark.pen_away())
 	_bye_t -= delta
 	_cheer = maxf(0.0, _cheer - delta)
 	_idle_t += delta
@@ -203,6 +208,7 @@ func _say_call(d: Dictionary) -> void:
 
 
 func _leave_live() -> void:
+	_part = ""
 	live.hide_all()
 	mark.clear(true)
 	_spot = ""
@@ -219,9 +225,10 @@ func _sync_live(d: Dictionary) -> void:
 		return
 	if _cheer > 0.0:
 		return
-	var text := _text(d, "")
 	layer = LAYER_VISIT if str(d["aside"]) == "a_decree" else LAYER
 	var names: Array = d["highlight"]
+	_part = targets.part(names) if Run.is_alive else ""
+	var text := _text(d, "")
 	if text == "":
 		_sig = ""
 		mark.clear()
@@ -242,23 +249,32 @@ func _sync_live(d: Dictionary) -> void:
 	var spots: Array[Rect2] = []
 	for m in marks:
 		spots.append(m["rect"])
+	if _on_form(names):
+		spots.clear()  # druki omija już `_soft`
+	live.tight(names.has("nests"))
+	if id != _sig or _spot_key(names, spots) != _spot:
+		_keep.assign(_soft(names) if names.has("nests") or _on_form(names) else [])
 	if id != _sig:
 		_sig = id
 		_spot = _spot_key(names, spots)
 		live.on_screen(_on_form(names))
-		live.say(text, d, _task(d), _area(names), spots, _soft(names))
+		live.say(text, d, _task(d), _area(names), spots, _soft(names, spots))
 		_restart_idle()
 	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot:
 		_spot = _spot_key(names, spots)
-		live.place(_area(names), spots, _soft(names))
+		live.place(_area(names), spots, _soft(names, spots))
 	live.set_next(bool(d["next_enabled"]), str(d["next_key"]))
 	live.set_task(_task(d))
 	if _on_form(names):
 		_dodge(names)
 	mark.home = live.pen_home()
-	mark.avoid = live.rects()
-	mark.show_on(marks, bool(d["pauses"]), not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
-		and not names.has("floor"), _area([]))
+	mark.avoid = live.rects() + _keep
+	var dim: float = MARK.DIM_STOP if bool(d["pauses"]) and not _on_form(names) else MARK.DIM_RUN
+	if _on_form(names) and not marks.is_empty() \
+			and live.rects()[-1].get_center().x < (marks[0]["rect"] as Rect2).position.x:
+		marks.reverse()  # druk stoi z lewej: flamaster kończy przy ostatniej karcie, na wolnym brzegu
+	mark.show_on(marks, dim, not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
+		and not names.has("floor"), _area(names))
 	_idle(d, live.bubble)
 
 
@@ -300,11 +316,21 @@ func _area(names: Array) -> Rect2:
 	return view
 
 
-func _soft(names: Array) -> Array[Rect2]:
+func _soft(names: Array, spots: Array[Rect2] = []) -> Array[Rect2]:
+	var room: Array[Rect2] = []
+	if names.has("nests"):
+		for r in spots:
+			room.append(r.grow(PEN_ROOM))
+		if not PanelTabs.is_open():
+			for i in NESTS_WEIGHT:
+				room.append_array(targets.nests_keep())
+			room.append_array(targets.bag())
+			room.append_array(targets.top_bar())
 	if TARGETS.PLACE.placing():
-		return targets.placing_keep()
+		return room
 	# Między zleceniami (wybór postaci, raport) omija też napisy na kartach.
 	var out := TARGETS.clickable(get_parent(), self, _on_form(names) or not Run.is_alive)
+	out.append_array(room)
 	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
 		out.append_array(targets.rects(["floor", "wall", "plaque"].filter(
 			func(n: String) -> bool: return not names.has(n))))
@@ -317,8 +343,11 @@ func _text(d: Dictionary, suffix: String) -> String:
 	var key := str(d["text_key"])
 	if key == "":
 		return ""
-	var t := tr(key + suffix)
-	return "" if t == key + suffix else t.format(d["text_args"])
+	for k: String in [key + _part + suffix, key + suffix]:  # etap bez własnego tekstu bierze ogólny
+		var t := tr(k)
+		if t != k:
+			return t.format(d["text_args"])
+	return ""
 
 
 ## Zadanie na druku.
@@ -388,7 +417,6 @@ func _on_step_done(p: Dictionary) -> void:
 func _on_done(p: Dictionary) -> void:
 	_cheer = 0.0
 	_poll = 0.0
-	mark.first = true
 	_bye = "UI_TUT_BYE" if str(p["reason"]) in ["completed", "life_ended"] else ""
 	_sig = ""
 

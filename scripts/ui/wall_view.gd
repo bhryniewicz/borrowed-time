@@ -9,7 +9,7 @@
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
 # 27.12.2026 (drogi): stwory z `path_id` w snapshocie idą po drodze – pozycja z `x, y` wygładzona między krokami logiki
 # (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
-# Zabity (`enemy_killed`) ginie tam, gdzie stał; `enemy_left` – odchodzi; reszta znika od razu.
+# Zabity (`enemy_killed`) ginie tam, gdzie stał; reszta znika od razu.
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`).
 class_name WallView
 extends Control
@@ -62,7 +62,7 @@ var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
 var _tracks: Dictionary = {}  # victim id → TRACK (tylko na drodze)
-var _gone: Dictionary = {}  # victim id → "die" | "leave" (jak zniknie z sali)
+var _gone: Dictionary = {}  # victim id zabitych, które jeszcze nie zniknęły z sali
 var _dying: Array[Node] = []
 var _layer: Control = self  # rodzic stworów
 var _ground: FloorView
@@ -108,8 +108,9 @@ func _ready() -> void:
 	EventBus.ring_forged.connect(func(p: Dictionary) -> void: _forged = int(p.get("index", -1)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
 	EventBus.time_bomb_exploded.connect(_on_bomb)
-	EventBus.enemy_killed.connect(func(p: Dictionary) -> void: _gone[int(p.get("victim", -1))] = "die")
-	EventBus.enemy_left.connect(func(p: Dictionary) -> void: _gone[int(p.get("victim", -1))] = "leave")
+	EventBus.enemy_killed.connect(func(p: Dictionary) -> void: _gone[int(p.get("victim", -1))] = true)
+	EventBus.time_stolen.connect(func(p: Dictionary) -> void: _on_reach(p, &"steal_time"))
+	EventBus.machine_disrupted.connect(func(p: Dictionary) -> void: _on_reach(p, StringName(str(p["effect"]))))
 	EventBus.trap_hit.connect(_on_hit)
 	_apply_art()
 
@@ -207,12 +208,23 @@ func sync(chute: Dictionary, delta: float) -> void:
 			_tracks.erase(vid)
 	if _ground != null:
 		_ground.sort_by_feet()
+	if _boss.active():
+		_boss.see_through(_boxes())
 	_sync_summons(chute.get("summons", []))
 	_crowd_t -= delta
 	if _crowd_t <= 0.0:  # dymek Zsypu – odświeżanie co 1/4 s
 		_crowd_t = 0.25
 		if _tip != null and _tip.visible:
 			_tip.refresh()
+
+
+## Obrysy widocznych stworów (bez bossa).
+func _boxes() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for vid: int in _victims:
+		if (_victims[vid] as Damned).visible:
+			out.append(victim_box(vid))
+	return out
 
 
 ## Miejsce w bieżącym kroku logiki (0–1), z zegara GameLoop; true – krok właśnie minął. Pauza = figury stoją.
@@ -256,21 +268,17 @@ static func side_of(vid: int) -> Vector2:
 	return Vector2((vid * 37 % 29) / 14.0 - 1.0, (vid * 23 % 17) / 8.0 - 1.0) * SIDE
 
 
-## Zabity ginie na miejscu, przepuszczony odchodzi, zabrany (cela, koniec fali) znika od razu.
+## Zabity ginie na miejscu, zabrany (cela, koniec fali) znika od razu.
 func _remove(vid: int) -> void:
 	var d: Damned = _victims[vid]
 	_victims.erase(vid)
-	var how := str(_gone.get(vid, ""))
-	_gone.erase(vid)
-	if not d.on_road or how == "" or not d.visible:
+	var died := _gone.erase(vid)
+	if not d.on_road or not died or not d.visible:
 		d.queue_free()
 		return
 	_dying = _dying.filter(func(n: Variant) -> bool: return is_instance_valid(n))
 	_dying.append(d)
-	if how == "die":
-		d.die()
-	else:
-		d.leave()
+	d.die()
 
 
 func _on_hit(p: Dictionary) -> void:
@@ -298,7 +306,7 @@ static func lane() -> Rect2:
 	if not LAYOUT.on():
 		return Rect2(RING_X[0], VICTIM_FEET_Y, last - RING_X[0], 0)
 	var out := Rect2()
-	for p: Array in DB.rooms["loop"]:
+	for p: Array in LAYOUT.loop():
 		var at := Vector2(float(p[0]), float(p[1]))
 		out = Rect2(at, Vector2.ZERO) if out == Rect2() else out.expand(at)
 	return out
@@ -315,7 +323,7 @@ static func ring_feet(ring: int) -> Vector2:
 	return LAYOUT.pos(v) + (side_of(v.id) if v.boss == &"" else Vector2.ZERO)
 
 
-## Tykacz: plakietka z ceną zabicia i klikiem „przepuść”.
+## Tykacz: plakietka z czasem, który zabiera jeden jego cios w Maszynę.
 func _sync_bomb(d: Damned, v: Dictionary) -> void:
 	var tag := d.get_node_or_null(^"BombTag") as TIME_BOMB_TAG
 	if tag == null:
@@ -326,12 +334,17 @@ func _sync_bomb(d: Damned, v: Dictionary) -> void:
 
 
 func _on_bomb(p: Dictionary) -> void:
-	var box := victim_box(int(p["victim"]))
 	var d: Damned = _victims.get(int(p["victim"]), null)
 	if d != null and d.visible:
 		TIME_BOMB_BLAST.play(self, d)
-	if box.has_area() and float(p["lost_s"]) > 0.0:
-		TIME_BOMB_TAG.pop(self, Vector2(box.get_center().x, box.position.y), float(p["lost_s"]))
+
+
+## Cios inny niż bicie: stwór robi gest swojego rodzaju w stronę Maszyny.
+func _on_reach(p: Dictionary, effect: StringName) -> void:
+	var d: Damned = _victims.get(int(p["victim"]), null)
+	var m := _ground.view(int(p["machine"])) if _ground != null else null
+	if d != null and m != null:
+		d.gesture(effect, 1.0 if m.position.x + MachineView.SIZE.x * 0.5 >= d.position.x else -1.0)
 
 
 ## M8: następne ofiary z kart (Wezwij Ciężkiego…) – ciężar pierwszej w kolejce i liczba (`chute.summons`).

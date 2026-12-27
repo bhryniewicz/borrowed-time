@@ -1,4 +1,4 @@
-# Komunikator firmowy na cały ekran (samouczek, 27.12.2026): druk pytania na rozmytym biurze (ASK), rozmyte okno
+# Komunikator firmowy na cały ekran (samouczek, 27.12.2026): druk pytania na rozmytym tle menu (ASK), rozmyte okno
 # programu z kaflem dzwoniącej, falami dzwonka i samą zieloną słuchawką (RING) albo okno rozmowy na cały ekran
 # z obrazem prowadzącej i drukiem pierwszej kwestii (CALL). Nic nie decyduje – sygnały do _hub.gd.
 # Wyjście `leave`: okno zjeżdża do małego kafla w rogu, spod niego wychodzi gra.
@@ -19,7 +19,9 @@ const ASK := preload("res://scenes/ui/tutorial/ask_form.tscn")
 const BLUR := preload("res://shaders/tutorial_blur.gdshader")
 const WAVES := preload("res://scripts/ui/tutorial/call_waves.gd")
 const VOICE := preload("res://scripts/ui/tutorial/call_voice.gd")
-const BG := &"tut_bg_office"
+const BG := &"menu_office"  # to samo tło co w menu, spod którego wychodzi pytanie
+const BLUR_PX := 14.0
+const BLUR_DIM := 0.08  # grafika menu jest już ciemna
 const APP := &"tut_app_bg"
 const WIN := &"tut_call_window"
 const CARD := &"tut_call_tile"
@@ -97,6 +99,8 @@ func _blurred() -> Texture2D:
 	var m := ShaderMaterial.new()
 	m.shader = BLUR
 	m.set_shader_parameter(&"tint", Pal.VOID_DEEP)
+	m.set_shader_parameter(&"radius", BLUR_PX)
+	m.set_shader_parameter(&"dim", BLUR_DIM)
 	src.material = m
 	vp.add_child(src)
 	add_child(vp)

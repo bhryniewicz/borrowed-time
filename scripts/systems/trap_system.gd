@@ -8,11 +8,11 @@
 # Krysztaly (CrystalDef, rodziny MachineDef.FAMILIES): trap_rate_mult – czas miedzy uderzeniami (aura: sila / wartosc);
 #   trap_power_pct – obrazenia, a bez nich sila efektu; trap_double_chance – drugie uderzenie od razu (aura: sila);
 #   trap_reach_add – cele albo zasieg sasiedztwa (efekt na cala sale: sila, phase.traps.reach_power_pct).
-# Zasieg (27.12.2026): efekt z phase.paths.range_px bije tylko stwory w tylu px od gniazda, reszta cala sale. Pierwszy
-#   cel = najdluzsza przebyta droga. Zaklecia i umiejetnosci zasiegu nie maja.
+# Zasieg (27.12.2026): efekt z phase.paths.range_px dziala do tylu px od gniazda – pulapki z celami na stwory, a
+#   wspierajace (NEIGHBOR_EFFECTS) na Maszyny; reszta na cala sale. Pierwszy cel = najdluzsza przebyta droga. Zaklecia i
+#   umiejetnosci zasiegu nie maja (umiejetnosc „w sasiedztwie” = Maszyny w zasiegu).
 # Umiejetnosci specjalne pulapek, bariery i strefy, stany stworow i wzmocnienia pulapek: pole field
 #   (scripts/systems/trap_abilities/field.gd).
-# Stwor z bomba zegarowa (time_bomb.gd): smierc zabiera czas, przepuszczany (spared) nie jest celem i nie obrywa.
 # Zdarzenia: trap_hit, trap_effect, enemy_killed (boss dodatkowo boss_hit, boss_killed – PhaseSystem).
 class_name TrapSystem
 extends RefCounted
@@ -20,13 +20,14 @@ extends RefCounted
 const Field := preload("res://scripts/systems/trap_abilities/field.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const Reach := preload("res://scripts/systems/reach_effects.gd")
 const STREAM: StringName = &"traps"
 const SOURCE_PREFIX := "trap:"
 const CAUSE_TRAP: StringName = &"trap"
 const CAUSE_EXECUTE: StringName = &"execute"
 const CAUSE_SPELL: StringName = &"spell"
 const NO_MACHINE := -1
-## Zasieg z krysztalow dokłada pulapkom sasiednim miejsca, tym z lista celow – cele, reszcie – sile.
+## Zasieg z krysztalow dokłada pulapkom wspierajacym zasiegu, tym z lista celow – cele, reszcie – sile.
 const NEIGHBOR_EFFECTS: Array[StringName] = [&"buff_neighbors", &"shield_neighbors", &"taunt", &"repair_neighbors",
 	&"immune_neighbors", &"share_damage"]
 const TARGET_EFFECTS: Array[StringName] = [&"single", &"splash", &"chain", &"beam", &"hold", &"execute"]
@@ -60,7 +61,6 @@ func tick(_ticks: int = 1) -> void:
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
 		if not v.is_held():
 			_walk(v, field.walk_pace(v, pace))
-	TimeBomb.tick()
 	field.tick()
 	for m in active():
 		_charge(m)
@@ -95,20 +95,38 @@ static func active_with(effect: StringName) -> Array[MachineSystem.MachineInst]:
 	return active().filter(func(m: MachineSystem.MachineInst) -> bool: return def_of(m).effect == effect)
 
 
-## Sprawne Maszyny w sasiedztwie pulapki (FloorSystem.distance <= reach + krysztaly).
+## Sprawne Maszyny, na ktore dziala pulapka wspierajaca.
 static func neighbors(m: MachineSystem.MachineInst) -> Array[MachineSystem.MachineInst]:
-	var far := def_of(m).reach + reach_add(m)
-	return MachineHealth.working().filter(func(o: MachineSystem.MachineInst) -> bool:
-		return o != m and Run.floor_sys.distance(m.cells[0], o.cells[0]) <= far)
+	return _covered(m, MachineHealth.working())
+
+
+## Zepsute Maszyny w zasiegu pulapki.
+static func broken_near(m: MachineSystem.MachineInst) -> Array[MachineSystem.MachineInst]:
+	return _covered(m, Run.machines.instances.filter(MachineHealth.is_broken))
+
+
+## Ktore z `from` stoja w zasiegu Maszyny (bez niej): gniazda – px (range_of; 0 = cala sala), dawna siatka – reach w
+## polach.
+static func _covered(m: MachineSystem.MachineInst, from: Array[MachineSystem.MachineInst]
+		) -> Array[MachineSystem.MachineInst]:
+	if not RoomLayout.on():
+		var fields := def_of(m).reach + reach_add(m)
+		return from.filter(func(o: MachineSystem.MachineInst) -> bool:
+			return o != m and Run.floor_sys.distance(m.cells[0], o.cells[0]) <= fields)
+	var far := range_of(m)
+	return from.filter(func(o: MachineSystem.MachineInst) -> bool:
+		return o != m and (far <= 0.0 or Run.floor_sys.nest_px(m.cells[0], o.cells[0]) <= far))
 
 
 static func reach_add(m: MachineSystem.MachineInst) -> int:
 	return roundi(m.crystal_value(&"trap_reach_add"))
 
 
-## Zasieg razenia w px od gniazda (0 = cala sala).
+## Zasieg w px od gniazda (0 = cala sala); wspierajacym krysztaly dodaja phase.paths.reach_add_px za punkt.
 static func range_of(m: MachineSystem.MachineInst) -> float:
-	return def_range(def_of(m))
+	var def := def_of(m)
+	var out := def_range(def)
+	return out + reach_add(m) * _num("paths.reach_add_px") if out > 0.0 and NEIGHBOR_EFFECTS.has(def.effect) else out
 
 
 static func def_range(def: MachineDef) -> float:
@@ -137,6 +155,8 @@ static func power(m: MachineSystem.MachineInst) -> float:
 	if def.effect == &"chain":
 		return def.power
 	var out := def.power * crystal_power(m)
+	if MachineDef.AURAS.has(def.effect):  # spowolniona aura slabnie, bo nie ma czego ladowac
+		out *= 1.0 - Reach.slow_pct(m)
 	return minf(out, _num("traps.fraction_cap")) if MachineDef.FRACTION_EFFECTS.has(def.effect) else out
 
 
@@ -241,7 +261,6 @@ static func arm(v: VictimSystem.VictimInst) -> void:
 	if v.hp_max <= 0:
 		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult() * hp_mult())
 	v.walk_left = DB.balance.s_to_ticks(_num("creature.walk_s"))
-	TimeBomb.arm(v)
 
 
 static func set_hp(v: VictimSystem.VictimInst, hp: float) -> void:
@@ -262,7 +281,7 @@ static func depth_mult() -> float:
 
 ## Obrazenia dla stwora (razy taken_mult). m = null – zaklecie: boss zostaje z 1 punktem, dobija go pulapka.
 func hurt(v: VictimSystem.VictimInst, amount: float, m: MachineSystem.MachineInst, effect: StringName) -> void:
-	if v.hp <= 0.0 or v.spared:
+	if v.hp <= 0.0:
 		return
 	var before := points(v)
 	v.hp = maxf(1.0 if m == null and v.boss != &"" else 0.0, v.hp - amount * taken_mult(v))
@@ -392,9 +411,8 @@ func _strike_targets(m: MachineSystem.MachineInst) -> Array:
 				var g := group_of(o)
 				if g.size() > group.size():
 					group = g
-		group = group.filter(func(v: VictimSystem.VictimInst) -> bool: return not v.spared)
 		return group + _without(field, group).slice(0, _extra_targets(m))
-	var mine := group_of(m).filter(func(v: VictimSystem.VictimInst) -> bool: return not v.spared)
+	var mine := group_of(m)
 	return (mine + _without(field, mine)).slice(0, _targets(m))
 
 
@@ -499,11 +517,11 @@ static func _targets(m: MachineSystem.MachineInst) -> int:
 	return def_of(m).targets + _extra_targets(m)
 
 
-## Stwory na sali, w ktore pulapki celuja: bez przepuszczanych i bez tych, ktore jeszcze nie weszly. Na drogach
-## najdluzsza przebyta droga pierwsza (remis: nizsze id), bez drog kolejnosc pierscieni.
+## Stwory na sali, w ktore pulapki celuja: bez tych, ktore jeszcze nie weszly. Na drogach najdluzsza przebyta droga
+## pierwsza (remis: nizsze id), bez drog kolejnosc pierscieni.
 static func _targetable() -> Array:
 	var list := Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool:
-		return not v.spared and v.dist >= 0.0)
+		return v.dist >= 0.0)
 	if RoomLayout.on():
 		list.sort_custom(func(a: VictimSystem.VictimInst, b: VictimSystem.VictimInst) -> bool:
 			return a.dist > b.dist if a.dist != b.dist else a.id < b.id)

@@ -5,7 +5,7 @@ Flamaster: technika znaków na kamieniach wyboru postaci (gen_char_stone_glyphs_
 beżach skokowymi tonami, ciemna kreska, światło z lewej-góry, plamy krwi, ziarno. Leży poziomo, końcówka z lewej.
 Druk: papier i bordowy pasek pozostałych druków (gen_char_forms.sheet), 9-patch.
 
-Wyjście: assets/sprites/v3/roj/tut_marker.png, tut_marker_tray.png (rynienka na flamaster), assets/ui/form/form_tutorial.png, form_tutorial_slim.png
+Wyjście: assets/sprites/v3/roj/tut_marker.png, assets/ui/form/form_tutorial.png, form_tutorial_slim.png
 Użycie: python3 art/v3/tut_marker/gen.py [katalog wyjścia]
 """
 import random
@@ -124,38 +124,6 @@ def marker() -> Image.Image:
     return Image.fromarray(im).resize((W * 2, H * 2), Image.NEAREST)
 
 
-def rynienka() -> Image.Image:
-    """Żelazna rynienka pod flamaster: jasny brzeg u góry, ciemne wnętrze, dwa uchwyty z nitami."""
-    w, h = 194, 42
-    rng = np.random.default_rng(12)
-    zel = ["#141317", "#1b1a1d", "#24232a", "#353441", "#4b4a5a", "#74778a"]
-    szum = np.asarray(Image.fromarray(rng.uniform(-1, 1, (9, 40)).astype(np.float32)).resize((w, h), Image.BICUBIC))
-    ton = np.full((h, w), 1.4)
-    ton[10:27, 5:-5] = 0.6  # wnętrze
-    ton[7:10, 3:-3] = 3.6
-    ton[27:36, 3:-3] = np.linspace(4.3, 2.2, 9)[:, None]  # przednia listwa
-    maska = np.zeros((h, w), bool)
-    maska[7:36, 3:-3] = True
-    for x0 in (0, w - 20):
-        maska[3:40, x0:x0 + 20] = True
-        ton[3:40, x0:x0 + 20] = np.linspace(4.0, 2.0, 37)[:, None]
-        ton[3:5, x0:x0 + 20] = 4.8
-        ton[3:40, x0:x0 + 2] += 0.6
-        for cy in (10, 32):
-            y, x = np.mgrid[0:h, 0:w]
-            r = np.hypot(x - x0 - 9.5, y - cy)
-            ton[r < 3.6] = 0.4
-            ton[r < 2.6] = 4.0
-            ton[np.hypot(x - x0 - 8.8, y - cy + 0.8) < 1.3] = 5.4
-    t = np.clip((ton + szum * 0.7 + (np.indices((h, w)).sum(0) % 2) * 0.3).astype(int), 0, 5)
-    im = np.zeros((h, w, 4), np.uint8)
-    im[..., :3] = np.array([ImageColor.getrgb(k) for k in zel], np.uint8)[t]
-    im[..., 3] = maska * 255
-    m = np.pad(maska, 1)
-    im[maska & ~(m[:-2, 1:-1] & m[2:, 1:-1] & m[1:-1, :-2] & m[1:-1, 2:]), :3] = 0
-    return Image.fromarray(im).resize((w * 2, h * 2), Image.NEAREST)
-
-
 def druk(w: int, h: int, ziarno: int, pasek: tuple) -> Image.Image:
     return cf.sheet(w, h, ziarno, lambda d: None, band=pasek, wear=0.24)
 
@@ -163,7 +131,6 @@ def druk(w: int, h: int, ziarno: int, pasek: tuple) -> Image.Image:
 def main() -> None:
     a, b = (OUT, OUT) if OUT else (ROOT / "assets/sprites/v3/roj", ROOT / "assets/ui/form")
     marker().save(a / "tut_marker.png", optimize=True)
-    rynienka().save(a / "tut_marker_tray.png", optimize=True)
     druk(540, 240, 31, (18, 46)).save(b / "form_tutorial.png", optimize=True)
     druk(260, 300, 37, (18, 46)).save(b / "form_tutorial_slim.png", optimize=True)
 

@@ -361,7 +361,7 @@ func remove_all(source_prefix: String) -> int:
 ## Zdejmuje czekajace efekty typu `type` (delayed) ze zrodel z prefiksem; reszta efektow zrodla zostaje.
 func drop_delayed(source_prefix: String, type: StringName) -> int:
 	var late := timers.filter(func(t: Dictionary) -> bool:
-		return String(t["source"]).begins_with(source_prefix)
+		return String(t["source"]).begins_with(source_prefix) \
 			and str((t["effect"] as Dictionary).get("type", "")) == String(type))
 	for t: Dictionary in late:
 		timers.erase(t)

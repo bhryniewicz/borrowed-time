@@ -25,7 +25,7 @@ const TRAP_ABILITIES_DIR := "res://data/trap_abilities"
 const FLOORS_PATH := "res://data/floors.json"
 ## Uklad sal: gniazda, obchod, wejscia (RoomLayout).
 const ROOMS_PATH := "res://data/rooms.json"
-const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const RoomLayoutRules := preload("res://scripts/systems/room_layout_rules.gd")
 const SIDE_DEALS_PATH := "res://data/side_deals/deals.json"
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 ## Kurs udzialow (24.12.2026): progi -> odblokowania; czyta ShareTrackSystem.
@@ -64,7 +64,7 @@ var chute_upgrades: Dictionary = {}
 var circles: Array = []
 ## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
 var floors: Dictionary = {}
-## data/rooms.json (nests, loop, entries, rooms, by_floor_name) – czyta RoomLayout.
+## data/rooms.json (layouts, rooms, by_floor_name) – czyta RoomLayout.
 var rooms: Dictionary = {}
 ## data/side_deals/deals.json (firms, offers) – czyta SideDealSystem.
 var side_deals: Dictionary = {}
@@ -400,7 +400,7 @@ func validate() -> Array[String]:
 	out.append_array(LevelSystem.validate())
 	out.append_array(Run.Difficulty.validate(_string_keys()))
 	out.append_array(PhaseSystem.validate())
-	out.append_array(RoomLayout.validate())
+	out.append_array(RoomLayoutRules.validate())
 	out.append_array(BattleReelSystem.validate())
 	out.append_array(TrapSystem.Field.validate(_string_keys()))
 	out.append_array(DecreeOffer.validate(_string_keys()))

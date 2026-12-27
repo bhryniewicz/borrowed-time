@@ -1,5 +1,5 @@
 # Destylat (Destylator ektoplazmy): po zabojstwach na sali robi pierwsze, co pasuje: stawia na nogi jedna zepsuta
-# sasiednia pulapke, inaczej naprawia uszkodzonych sasiadow, a gdy wszyscy sa cali – przyspiesza im ladowanie.
+# pulapke w zasiegu, inaczej naprawia uszkodzone w zasiegu, a gdy wszystkie sa cale – przyspiesza im ladowanie.
 # Jednorazowa: przyspieszenie samo wygasa po buff_s. Tryb dla grafiki: extra.mode w trap_ability_cast.
 # Liczby: data/trap_abilities/ecto_still.json.
 extends "res://scripts/systems/trap_abilities/base.gd"

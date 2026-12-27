@@ -11,13 +11,13 @@ var mode := MODE.new()
 
 
 ## Widok leży na posadzce pod znakami i Maszynami, wskazywanie – na `top` (cały ekran, więc klik w panel to rezygnacja).
-func setup(world: Control, ground: FloorView, top: Control, hud: PhaseHud, tabs: PanelTabs) -> void:
+func setup(world: Control, ground: FloorView, top: Control, tabs: PanelTabs) -> void:
 	name = "Nests"
 	ground.add_child(view)
 	ground.move_child(view, ground.decal_layer().get_index())
 	top.add_child(mode)
 	top.move_child(mode, 0)
-	mode.setup(view, world, ground, hud)
+	mode.setup(view, world, ground)
 	if tabs != null:
 		tabs.place_requested.connect(mode.build)
 		tabs.move_requested.connect(mode.move)

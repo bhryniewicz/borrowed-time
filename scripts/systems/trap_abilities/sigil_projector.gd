@@ -1,4 +1,4 @@
-# Ladunek sasiadow (Projektor sigili): sasiednie pulapki, ktore zadaja obrazenia, dostaja premie do kilku najblizszych
+# Wspolny ladunek (Projektor sigili): pulapki w zasiegu, ktore zadaja obrazenia, dostaja premie do kilku najblizszych
 # uderzen. Sam projektor nie razi. Jednorazowa: niewykorzystany ladunek przepada po buff_s, kolejne odpalenie
 # uzupelnia go do pelna (nie sumuje sie). Liczby: data/trap_abilities/sigil_projector.json.
 extends "res://scripts/systems/trap_abilities/base.gd"

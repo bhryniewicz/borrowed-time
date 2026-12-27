@@ -367,8 +367,18 @@ func _walk() -> void:
 			if not shown and _is_ready(s):
 				shown = true
 				step_tick = Run.tick_count
+				_give_spins(int(s.get("grant_spins", 0)))
 				_announce()
 			return
+
+
+## Lekcja krecenia w walce: kogo nie stac na jedno krecenie, dostaje tyle, by starczylo na `n` (grant_spins).
+func _give_spins(n: int) -> void:
+	var price := BattleReelSystem.cost(1)
+	if n <= 0 or price.keys().all(func(k: String) -> bool: return Run.currency_value(StringName(k)) >= int(price[k])):
+		return
+	for k: String in price:
+		Run.earn(StringName(k), int(price[k]) * n - Run.currency_value(StringName(k)), KIND)
 
 
 func _is_ready(s: Dictionary) -> bool:

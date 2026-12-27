@@ -121,8 +121,5 @@ def door(m):
         r = get(f'd{i}'); d = tone(r, m, (1, .86, .62, .40, .30)[i]) * (1 - .75 * np.clip(sh, 0, 1) ** 1.3)[..., None]
         d = glowing(brush(d, 3, FINE, .75, relief=.07), r, m, .8); fr.append(cut(d, r['a'], 9)[y0:y1, x0:x1])
     save(np.concatenate(fr, 1), f'deal_{m}_door_leaf.png')
-    if m == 'hell':
-        r = get('k'); a, b, c, e = MIX['heaven']; s = r['amb'] * A3(.15, .14, .17) + r['key'] * A3(.62, .56, .56); s = srgb(s / (1 + .3 * s)); s = fill(s, r['a']) * (1 - .6 * ink(r, 1, 5))[..., None]
-        save(cut(brush(s, 3, FINE, .8), r['a'], 9)[300:640, 182:742], 'deal_door_lock.png')
 
 for w in WHAT: door(w)

@@ -189,15 +189,30 @@ func test_v9_broken_perk_fields() -> void:
 	assert_eq(Meta.characters_unlocked, [&"condemned"] as Array[StringName])
 
 
-## 10 -> 11: ukonczenia postaci zostaja, ale najwyzej na poziomie 1; w schemacie 11 poziom 2 przechodzi bez zmian.
-func test_v10_done_levels() -> void:
-	var d := {"schema": 10, "scars": 5, "character_goals": {"recruited_total": 3,
+## 12 -> 13: wspolna glebia -> kazda postac z wygrana; poziom 2 („bez umow”) -> pierwszy znak; pieczatki osobno.
+func test_v12_shared_depth_goes_to_winners() -> void:
+	var first := str(PhaseSystem.Depth.base())
+	var d := {"schema": 12, "deep_unlocked": true, "boss_stamps": {first: 4, "8": 1}, "character_goals": {
+		"recruited_total": 3, "done_by_character": {"butcher": 1, "penitent": 2}}}
+	Meta.load_from_dict(JSON.parse_string(JSON.stringify(d)))
+	assert_eq(Meta.boss_stamps, {"butcher": {first: 1}, "penitent": {first: 1}})
+	assert_eq(Meta.character_goals, {"recruited_total": 3, "marks_by_character": {"penitent": ["clean"]}})
+	assert_true(PhaseSystem.Depth.is_open(&"butcher") and not PhaseSystem.Depth.is_open(&"condemned"))
+	assert_false(Meta.to_dict().has("deep_unlocked"))
+	d["character_goals"]["done_by_character"] = {"butcher": 1}
+	Meta.load_from_dict(d)
+	assert_eq(Meta.boss_stamps, {"butcher": {first: 4, "8": 1}}, "jedyny zwyciezca przejmuje wszystko")
+
+
+## Wygrane sprzed 5 pieter (schemat < 12) nie otwieraja glebi; w schemacie 10 poziom 2 nic nie znaczyl.
+func test_old_wins_open_nothing() -> void:
+	var d := {"schema": 10, "wins": 9, "deep_unlocked": true, "character_goals": {"recruited_total": 3,
 		"done_by_character": {"butcher": 1, "penitent": 2}}}
 	Meta.load_from_dict(d)
-	assert_eq(Meta.character_goals, {"recruited_total": 3, "done_by_character": {"butcher": 1, "penitent": 1}})
+	assert_eq([Meta.wins, Meta.boss_stamps, Meta.character_goals], [9, {}, {"recruited_total": 3}])
 	assert_eq(int(d["character_goals"]["done_by_character"]["penitent"]), 2, "zrodlo bez zmian")
 	d["schema"] = 11
 	Meta.load_from_dict(d)
-	assert_eq(int(Meta.character_goals["done_by_character"]["penitent"]), 2)
+	assert_eq(CharacterSystem.marks_of(&"penitent"), ["clean"])
 	Meta.load_from_dict({"schema": 10, "character_goals": {"done_by_character": [1]}})
 	assert_eq(Meta.character_goals, {}, "zepsute pole znika")

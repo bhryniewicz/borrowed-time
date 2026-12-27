@@ -5,7 +5,8 @@
 # (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
-# Na samym dole, pod drugą linią, odznaka ukończenia gry tą postacią (CharDoneBadge, poziom z Meta).
+# Na samym dole, pod drugą linią, odznaka ukończenia gry tą postacią (CharDoneBadge, poziom z Meta) i trzy znaki
+# klasy (char_class_marks.gd: bez umów, NIMB, Siarka).
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
 # dobija się po położeniu kartki. Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
@@ -24,7 +25,8 @@ const DESC := Rect2(X, 140, X_END - X, 138)
 const NOTE := Rect2(X, 282, X_END - X, 208)  # pod linią druku (y 276); notka na środku pola
 const TRAIT_HEAD := Rect2(X, 286, X_END - X, 36)
 const TRAIT := Rect2(X, 326, X_END - X, 164)
-const MARKS_Y := 502.0  # pod drugą linią (y 494); odznaka na środku druku (X – X_END)
+const MARKS_Y := 502.0  # pod drugą linią (y 494); odznaka i znaki klasy razem na środku druku (X – X_END)
+const MARKS_GAP := 36.0  # od odznaki do znaków
 const NAME_PX := 48
 const DESC_PX := 27
 const NOTE_PX := 30
@@ -41,6 +43,8 @@ const SLANT := 0.2  # pochylenie notki
 const LIFT := &"lift"  # meta papieru: 0 leży, 1 w powietrzu (cień odjeżdża)
 const LIFT_SHADOW := Vector2(26, 34)
 const PUNCH := &"punch"  # meta etykiety liczby
+
+const ClassMarks := preload("res://scripts/ui/char_class_marks.gd")
 
 static var _slanted: FontVariation
 
@@ -106,7 +110,11 @@ static func fill(body: Control, c: Dictionary) -> void:
 	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)
 	_tail(_row(body), c)
 	var done := CharDoneBadge.new()
-	done.position = Vector2(roundf((X + X_END - done.size.x) * 0.5), MARKS_Y)
+	var marks := ClassMarks.new(c.get("marks", []))
+	var w := done.size.x + (MARKS_GAP + marks.size.x if marks.get_child_count() > 0 else 0.0)
+	done.position = Vector2(roundf((X + X_END - w) * 0.5), MARKS_Y)
+	marks.position = Vector2(done.position.x + done.size.x + MARKS_GAP, MARKS_Y)
+	body.add_child(marks)
 	body.add_child(done)
 	done.show_for(StringName(str(c.get("id", ""))))
 

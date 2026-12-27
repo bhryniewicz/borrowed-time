@@ -1,11 +1,9 @@
-# Tykacz: śmierć (26.12.2026, wersja wstępna) – taśma `victim_timebomb_death` w miejscu figury: tarcza błyska, wybuch,
-# kreski godzin ulatują. Figura znika od razu, taśma zaczyna się tym samym obrazem. „Ogranicz ruch” → jedna klatka
-# wybuchu (`hit_frame`) zamiast ruchu.
+# Tykacz: śmierć (27.12.2026) – taśma `victim_timebomb_death` w miejscu figury: tarcza pęka od żaru, ciało pada
+# i rozpada się w popiół, godziny ulatują. Figura znika od razu. „Ogranicz ruch” → jedna klatka (`hit_frame`).
 extends TextureRect
 
-const ART := &"victim_timebomb"
 const ANIM := &"victim_timebomb_death"
-const FRAME_OFF := Vector2(60, 78)  # lewy górny róg sprite'a w kadrze taśmy (art/v3/gen_creature_timebomb.py)
+const LOOK := preload("res://scripts/ui/creature_look.gd")
 
 var _frames: SpriteFrames
 var _name := &""
@@ -35,10 +33,15 @@ func _start(frames: SpriteFrames, anim: StringName, fig: Damned) -> void:
 	stretch_mode = TextureRect.STRETCH_SCALE
 	UiAssets.apply_filter(self, ANIM)
 	z_index = 1
-	var box := CellarArt.bbox(UiAssets.texture(ART), String(ART))
-	var k := fig.fig_h() / maxf(1.0, box.size.y)
+	material = LOOK.material()
+	LOOK.no_rim(material)
+	var e := UiAssets.entry(ANIM)
+	var k := fig.fig_h() / float(e["figure_h"])
+	var feet := Vector2(float(e["anchor"][0]), float(e["anchor"][1]))
 	size = Vector2(texture.get_size()) * k
-	position = fig.position - (FRAME_OFF + Vector2(box.position.x + box.size.x * 0.5, box.end.y)) * k
+	pivot_offset = feet * k
+	scale.x = fig.face
+	position = fig.position - feet * k
 
 
 func _process(delta: float) -> void:

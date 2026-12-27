@@ -22,7 +22,7 @@ const DO := {
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
 }
 const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline",
-	&"leave_shop"]
+	&"leave_shop", &"descend_floor", &"close_order"]
 const LIMIT := 60000
 
 var _args := {"step": "lever", "shots": "", "lang": "pl", "seed": "11", "open": "0", "menu": ""}
@@ -143,8 +143,9 @@ func _show(id: String, t: Dictionary) -> void:
 	if _args["menu"] == "pause":
 		_act([&"open_menu"])
 		await _wait(0.8)
-	if hub_forms(t):
+	if hub_forms(t):  # druki wjeżdżają, potem flamaster obrysowuje każdy
 		await _wait(2.5)
+		await _settle(id)
 	await _shot(tag)
 	if id == "build" and _args["open"] == "1":
 		var tabs := (get_tree().root.find_children("SidePanel", "SidePanelJ4", true, false)[0] as SidePanelJ4).tabs()

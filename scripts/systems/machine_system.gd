@@ -11,6 +11,7 @@
 class_name MachineSystem
 extends RefCounted
 
+const Reach := preload("res://scripts/systems/reach_effects.gd")
 const IDLE: StringName = &"idle"
 const ACTIVE: StringName = &"active"
 ## Petla pietra: zycie 0 – nie pracuje i nie przyjmuje do naprawy (MachineHealth).
@@ -60,6 +61,10 @@ class MachineInst:
 	## Pulapka (TrapSystem): niewrazliwosc do ticku czasu zycia; id stworow ostatniego celu (promien, przytrzymanie).
 	var immune_until: int = 0
 	var fx_victims: Array[int] = []
+	## Skutki dojscia stworow (reach_effects.gd): do ktorego ticku czasu zycia stoi albo pracuje wolniej o slow_pct.
+	var disabled_until: int = 0
+	var slowed_until: int = 0
+	var slow_pct: float = 0.0
 	## Wzmocnienia od umiejetnosci (trap_abilities/field.gd BUFFS): id -> {until, power, source, charges}.
 	var buffs: Dictionary = {}
 
@@ -385,9 +390,9 @@ func set_working(m: MachineInst, on: bool) -> void:
 
 
 ## Tempo pracy w ticku: boosty Maszyny (Szal, karty – EffectSystem.machine_speed) × stat helper_machine_speed_mult,
-## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID).
+## gdy przy Maszynie stoi aktywny pomocnik (HelperSystem.active_at – przypisany, nie UNPAID), i spowolnienie od stwora.
 func speed(m: MachineInst) -> float:
-	var v := effects.machine_speed(m.id) * (1.0 + Run.traps.field.machine_mod(m, &"haste"))
+	var v := effects.machine_speed(m.id) * (1.0 + Run.traps.field.machine_mod(m, &"haste")) * (1.0 - Reach.slow_pct(m))
 	if Run.helpers != null and Run.helpers.active_at(m.id) != null:
 		v *= effects.stat(&"helper_machine_speed_mult")
 	return v
@@ -457,6 +462,7 @@ func to_json() -> Array:
 		d["crystal_slots"] = crystal_slots(m)
 		d["speed"] = speed(m)
 		d["stalled_s"] = stalled_s(m)
+		d.merge(Reach.json(m))
 		var h: HelperSystem.HelperInst = Run.helpers.for_machine(m.id) if Run.helpers != null else null
 		d["helper"] = h.id if h != null else -1
 		d["helper_class"] = String(h.def_id) if h != null else ""
@@ -470,6 +476,7 @@ func break_down(m: MachineInst) -> void:
 	m.work_left_ticks = 0
 	m.immune_until = 0
 	m.buffs = {}
+	Reach.clear(m)
 	_set_state(m, BROKEN)
 
 
@@ -493,15 +500,15 @@ func _set_state(m: MachineInst, s: StringName) -> void:
 const CAUSE_CURSE: StringName = &"curse"
 
 
-## Czy Maszyna stoi (Zaciecie albo cala rodzina – Krwawy Weksel).
+## Czy Maszyna stoi (Zaciecie, cala rodzina – Krwawy Weksel albo wylaczona przez stwora).
 func is_stalled(m: MachineInst) -> bool:
 	var now := Run.life_time_ticks
-	return m.stall_until_tick > now or int(family_stall_until.get(m.family, 0)) > now
+	return m.stall_until_tick > now or int(family_stall_until.get(m.family, 0)) > now or Reach.is_disabled(m)
 
 
 ## Pozostale sekundy postoju (0 = pracuje).
 func stalled_s(m: MachineInst) -> float:
-	var until := maxi(m.stall_until_tick, int(family_stall_until.get(m.family, 0)))
+	var until := maxi(maxi(m.stall_until_tick, m.disabled_until), int(family_stall_until.get(m.family, 0)))
 	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
 
 

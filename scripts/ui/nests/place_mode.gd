@@ -24,17 +24,16 @@ const JUMP := 22.0  # 1/s – skok ducha do gniazda
 const FADE_S := 0.16
 const RANGE_S := 0.18  # koło rośnie do pełnego promienia
 const WHY_S := 1.6
-const SLIP_GAP := 0.0
+const SLIP_GAP := 12.0
 const SLIP_SEP := -2  # nisko: pod instrukcją wiszą tabliczki górnych wejść
 const TIP_GAP := 8.0
-const UNDER := 40.0  # górny rząd: karteczka pod gniazdem, gdy nad nim jest instrukcja
+const UNDER := 40.0  # karteczka pod gniazdem, gdy nad nim zakryłaby tabliczkę
 const ICON := Vector2(26, 26)
 
 static var _current: Control  # czynne wskazywanie
 
 var _nests: VIEW
 var _ground: FloorView
-var _hud: PhaseHud
 var _kind := &""  # BUILD albo MOVE; pusty – nieczynne
 var _def: MachineDef
 var _inst := -1
@@ -53,6 +52,8 @@ var _mat := ShaderMaterial.new()
 var _ghost := TextureRect.new()
 var _anim := UiAnim.new()
 var _at := Vector2.ZERO  # podstawa ducha w układzie posadzki
+var keep_clear: Array[Rect2] = []  # tabliczki zapowiedzi (px ekranu): karteczka ich nie zakrywa
+
 var _slip: PanelContainer
 var _tip: PanelContainer
 var _tip_sig := ""
@@ -68,10 +69,9 @@ func _init() -> void:
 	visible = false
 
 
-func setup(nests: VIEW, world: Control, ground: FloorView, hud: PhaseHud) -> void:
+func setup(nests: VIEW, world: Control, ground: FloorView) -> void:
 	_nests = nests
 	_ground = ground
-	_hud = hud
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_mat.shader = RANGE
 	_range.name = "Range"
@@ -169,6 +169,7 @@ func _stop() -> void:
 	_range.visible = false
 	if _nests != null:
 		_nests.mode = {}
+		_ground.set_aided([])
 	for p: PanelContainer in [_slip, _tip]:
 		if is_instance_valid(p):
 			p.queue_free()
@@ -257,7 +258,7 @@ func _sync_range(free: bool) -> void:
 	_mat.set_shader_parameter(&"power", _power * _grow)
 
 
-## Wskazane gniazdo: dźwięk, sąsiedzi pułapki wspierającej, koło rośnie od nowa.
+## Wskazane gniazdo: dźwięk, złoty obrys Maszyn w zasięgu wspierającej, koło rośnie od nowa.
 func _point(i: int) -> void:
 	if i == _over:
 		return
@@ -271,19 +272,21 @@ func _point(i: int) -> void:
 
 
 func _mark() -> void:
-	_nests.mode = {"on": true, "over": _over, "from": _from, "near": _near() if _supports() else []}
+	var near := _near() if _supports() else []
+	_nests.mode = {"on": true, "over": _over, "from": _from, "near": near}
+	_ground.set_aided(near.filter(func(i: int) -> bool: return i != _from).map(
+		func(i: int) -> int: return int(_nests.cells[i]["machine"])))
 
 
-## Pułapka działa na sąsiednie Maszyny, nie na stwory.
+## Pułapka działa na Maszyny w zasięgu, nie na stwory.
 func _supports() -> bool:
 	return TrapSystem.NEIGHBOR_EFFECTS.has(_def.effect)
 
 
-## Gniazda sąsiednie wskazanego (odległość z logiki).
+## Gniazda w zasięgu wskazanego.
 func _near() -> Array:
-	var reach := int(_entry.get("reach", _def.reach)) if _kind == MOVE else _def.reach
 	return range(_nests.cells.size()).filter(func(i: int) -> bool:
-		return _over >= 0 and i != _over and Run.floor_sys.distance(_over, i) <= reach)
+		return _over >= 0 and i != _over and Run.floor_sys.nest_px(_over, i) <= radius())
 
 
 # --- wejście -------------------------------------------------------------------------------------------------------
@@ -397,7 +400,7 @@ func _step(dir: Vector2) -> void:
 
 # --- karteczki -----------------------------------------------------------------------------------------------------
 
-## Instrukcja u góry pola, pod paskiem trasy.
+## Instrukcja u dołu pola: u góry zakrywała tabliczki zapowiedzi przy wejściach.
 func _make_slip() -> void:
 	_slip = _paper("Slip")
 	var box := UiBits.vbox(SLIP_SEP)
@@ -411,9 +414,9 @@ func _make_slip() -> void:
 
 
 func _place_slip() -> void:
-	var w := get_viewport_rect().size.x - SidePanelJ4.frame_width()
+	var room := get_viewport_rect().size - Vector2(SidePanelJ4.frame_width(), SLIP_GAP)
 	_slip.modulate.a = _power
-	_slip.position = Vector2((w - _slip.size.x) * 0.5, _hud.top_keep() + SLIP_GAP).round()
+	_slip.position = Vector2((room.x - _slip.size.x) * 0.5, room.y - _slip.size.y).round()
 
 
 func _paper(id: String) -> PanelContainer:
@@ -424,7 +427,7 @@ func _paper(id: String) -> PanelContainer:
 	return p
 
 
-## Karteczka nad duchem: koszt liczbą (przeniesienie – za darmo), u wspierającej ilu ma sąsiadów, przy całej sali
+## Karteczka nad duchem: koszt liczbą (przeniesienie – za darmo), u wspierającej ile Maszyn obejmie, przy całej sali
 ## napis zamiast koła, po odmowie powód.
 func _sync_tip(free: bool) -> void:
 	var lines: Array = []  # [tekst, ostrzeżenie]
@@ -459,10 +462,18 @@ func _sync_tip(free: bool) -> void:
 	var room := Vector2(get_viewport_rect().size.x - SidePanelJ4.frame_width(), get_viewport_rect().size.y)
 	_tip.modulate.a = _power
 	var spot := Rect2(at - Vector2(_tip.size.x * 0.5, _tip.size.y), _tip.size)
-	if spot.intersects(Rect2(_slip.position, _slip.size).grow(TIP_GAP)):
-		spot.position.y = (_ground.get_global_transform() * (head + Vector2(0, UNDER))).y
+	if not _is_clear(spot):
+		var low := Rect2(spot.position, spot.size)
+		low.position.y = (_ground.get_global_transform() * (head + Vector2(0, UNDER))).y
+		if _is_clear(low):
+			spot = low
 	_tip.position = spot.position.clamp(Vector2.ONE * TIP_GAP,
 		room - _tip.size - Vector2.ONE * TIP_GAP).round()
+
+
+func _is_clear(spot: Rect2) -> bool:
+	return not spot.intersects(Rect2(_slip.position, _slip.size)) \
+		and not keep_clear.any(func(r: Rect2) -> bool: return spot.intersects(r))
 
 
 func _price(cost: Dictionary) -> Control:

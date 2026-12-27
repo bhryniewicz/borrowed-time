@@ -70,6 +70,14 @@ DIFFICULTY_OVERTIME_NAME,Overtime,Nadgodziny
 DIFFICULTY_OVERTIME_DESC,"Creature life {hp}%, floor time {time}%, Shares {shares}%.","Życie stworów {hp}%, czas piętra {time}%, Udziały {shares}%."
 DIFFICULTY_SPECIAL_ORDER_NAME,Special Order,Zlecenie specjalne
 DIFFICULTY_SPECIAL_ORDER_DESC,"Creature life {hp}%, floor time {time}%, Shares {shares}%.","Życie stworów {hp}%, czas piętra {time}%, Udziały {shares}%."
+DIFFICULTY_LOCKED_FMT,Defeat every main boss with this character ({n}/{of}),Pokonaj tą postacią wszystkich bossów głównych ({n}/{of})
+WHY_DIFFICULTY_LOCKED,DEFEAT EVERY MAIN BOSS FIRST,NAJPIERW POKONAJ WSZYSTKICH BOSSÓW
+CHAR_MARK_CLEAN,No contracts,Bez umów
+CHAR_MARK_CLEAN_DESC,Complete an order without signing a single side contract.,Wykonaj zlecenie bez podpisania ani jednej umowy na boku.
+CHAR_MARK_NIMBUS,With NIMB,Z NIMB
+CHAR_MARK_NIMBUS_DESC,Complete an order with at least one NIMB contract signed.,Wykonaj zlecenie z co najmniej jedną podpisaną umową NIMB.
+CHAR_MARK_SULPHUR,With Sulphur & Sons,Z Siarką i Synami
+CHAR_MARK_SULPHUR_DESC,Complete an order with at least one Sulphur & Sons contract signed.,Wykonaj zlecenie z co najmniej jedną podpisaną umową Siarki i Synów.
 UI_LEVEL_TITLE,Difficulty,Trudność
 UI_LEVEL_TAG,DIFFICULTY,POZIOM TRUDNOŚCI
 UI_LEVEL_NO_FMT,TERMS W-{n},WARUNKI W-{n}
@@ -662,11 +670,11 @@ UI_CS_MARK_STATE_OFF,Not earned,Niezdobyty
 UI_CS_MARK_STATE_ON,Earned,Zdobyty
 UI_CS_MARK_STATE_BLOOD,Earned in blood,Zdobyty krwią
 UI_CHAR_DONE_0,NOT CLEARED YET,JESZCZE NIEUKOŃCZONE
-UI_CHAR_DONE_0_DESC,Bring down the final boss with this character.,Pokonaj ostatniego bossa tą postacią.
+UI_CHAR_DONE_0_DESC,Bring down the first main boss with this character.,Pokonaj tą postacią pierwszego bossa głównego.
 UI_CHAR_DONE_1,CLEARED,PRZEJŚCIE
-UI_CHAR_DONE_1_DESC,"The final boss fell to this character. For the painted badge, do it without signing a single side contract.","Ostatni boss pokonany tą postacią. Kolorowa odznaka: zrób to bez podpisania ani jednej umowy na boku."
+UI_CHAR_DONE_1_DESC,"The first main boss fell to this character. For the painted badge, bring down the one at the very bottom too.","Pierwszy boss główny pokonany tą postacią. Kolorowa odznaka: pokonaj też tego na samym dnie."
 UI_CHAR_DONE_2,FULL CLEANUP,KOMPLETNE SPRZĄTANIE
-UI_CHAR_DONE_2_DESC,The final boss fell to this character without a single side contract signed.,Ostatni boss pokonany tą postacią bez ani jednej podpisanej umowy na boku.
+UI_CHAR_DONE_2_DESC,Every main boss fell to this character.,Wszyscy bossowie główni pokonani tą postacią.
 UI_CHAR_WORKER_FMT,P-0{n},P-0{n}
 UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
 UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
@@ -935,9 +943,9 @@ ACTION_BATTLE_SET_STAKE,Set the stake,Ustaw stawkę
 ACTION_BATTLE_CAST,Cast the ready spell,Rzuć gotowe zaklęcie
 ACTION_REPAIR_MACHINE,Repair the machine,Napraw maszynę
 ACTION_MOVE_MACHINE,Move the machine,Przenieś maszynę
-ACTION_SPARE_ENEMY,Let it pass,Przepuść
 UI_BOMB_LOSS,−{n} s,−{n} s
-UI_BOMB_SPARED,Let pass: {n} s,Przepuszczasz: {n} s
+UI_MACHINE_OFF_FMT,{n} s,{n} s
+UI_MACHINE_SLOW_FMT,−{n}%,−{n}%
 ACTION_PICK_REWARD,Take this perk,Weź ten perk
 WHY_BATTLE_MODE,BATTLE IS ON,TRWA WALKA
 WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
@@ -966,6 +974,7 @@ UI_PAY_HORDE,HORDE PAID,ZAPŁATA ZA HORDĘ
 UI_REPAIR_TIP_FMT,Repair: {hp}/{max},Naprawa: {hp}/{max}
 UI_SUMMARY_REASON,REASON,POWÓD
 UI_SUMMARY_UNLOCKED_FMT,Unlocked: floors {from}–{to},Odblokowano: piętra {from}–{to}
+UI_BOSS_NOTE_NO_FMT,REPORT B-{n},RAPORT B-{n}
 UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
 UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
@@ -998,61 +1007,61 @@ MACHINE_SALT_PUMP_DESC,Sprays a group of creatures in range for {d} every {s} s.
 MACHINE_EXORCISM_BELL_NAME,EXORCISM BELL,DZWONNICA EGZORCYZMÓW
 MACHINE_EXORCISM_BELL_DESC,Rings every {s} s: all creatures take {p}% more damage for {t} s.,Bije co {s} s: wszystkie stwory dostają o {p}% więcej obrażeń przez {t} s.
 MACHINE_RELIC_MILL_NAME,RELIC MILL,MŁYN RELIKWII
-MACHINE_RELIC_MILL_DESC,Does not hit. Neighbouring traps deal {p}% more damage.,Sam nie bije. Sąsiednie pułapki zadają o {p}% więcej obrażeń.
+MACHINE_RELIC_MILL_DESC,Does not hit. Traps in range deal {p}% more damage.,Sam nie bije. Pułapki w zasięgu zadają o {p}% więcej obrażeń.
 MACHINE_FEAR_CONDENSER_NAME,FEAR CONDENSER,KONDENSATOR STRACHU
 MACHINE_FEAR_CONDENSER_DESC,"Lightning every {s} s: {d} to the first creature, then jumps on, up to {n} in all. Each jump keeps {p}% of its force.","Piorun co {s} s: {d} w pierwszego stwora, potem skacze dalej, razem najwyżej {n}. Każdy skok zachowuje {p}% siły."
 MACHINE_SACRED_LIGHT_NAME,SACRED LIGHT GENERATOR,GENERATOR ŚWIATŁA SAKRALNEGO
 MACHINE_SACRED_LIGHT_DESC,A steady beam on the creature with the most life: {d} every {s} s. Made for bosses.,"Ciągły promień w stwora, który ma najwięcej życia: {d} co {s} s. Stworzony na bossów."
 MACHINE_SIGIL_PROJECTOR_NAME,SIGIL PROJECTOR,PROJEKTOR SIGILI
-MACHINE_SIGIL_PROJECTOR_DESC,Shields neighbouring traps: absorbs {p}% of every hit.,Osłania sąsiednie pułapki: pochłania {p}% każdego ciosu.
+MACHINE_SIGIL_PROJECTOR_DESC,Shields traps in range: absorbs {p}% of every hit.,Osłania pułapki w zasięgu: pochłania {p}% każdego ciosu.
 MACHINE_PENANCE_CLOCK_NAME,PENANCE CLOCK,ZEGAR POKUTY
 MACHINE_PENANCE_CLOCK_DESC,All creatures walk and strike {p}% slower.,Wszystkie stwory chodzą i biją o {p}% wolniej.
 MACHINE_RESONANCE_CAGE_NAME,RESONANCE CAGE,KLATKA REZONANSU
 MACHINE_RESONANCE_CAGE_DESC,Every {s} s locks up one creature for {t} s: it cannot strike and takes {m} damage.,Co {s} s zamyka jednego stwora na {t} s: nie może bić i dostaje obrażenia {m}.
 MACHINE_MIST_COMPRESSOR_NAME,MIST COMPRESSOR,KOMPRESOR MGŁY
-MACHINE_MIST_COMPRESSOR_DESC,Draws creatures away from neighbouring traps. Has {h} life.,Ściąga na siebie stwory od sąsiednich pułapek. Ma {h} życia.
+MACHINE_MIST_COMPRESSOR_DESC,Draws creatures away from traps in range. Has {h} life.,Ściąga na siebie stwory od pułapek w zasięgu. Ma {h} życia.
 MACHINE_SOUL_SEPARATOR_NAME,SOUL SEPARATOR,SEPARATOR DUSZ
 MACHINE_SOUL_SEPARATOR_DESC,Every {s} s finishes off a creature with {p}% life or less. Souls for each: {n}. Bosses resist.,"Co {s} s dobija stwora, któremu zostało najwyżej {p}% życia. Dusze za każdego: {n}. Bossowie się opierają."
 MACHINE_ECTO_STILL_NAME,ECTOPLASM STILL,DESTYLATOR EKTOPLAZMY
-MACHINE_ECTO_STILL_DESC,Slowly mends damaged neighbouring traps: {h} life every {s} s.,Powoli łata uszkodzone sąsiednie pułapki: {h} życia co {s} s.
+MACHINE_ECTO_STILL_DESC,Slowly mends damaged traps in range: {h} life every {s} s.,Powoli łata uszkodzone pułapki w zasięgu: {h} życia co {s} s.
 MACHINE_SEAL_GENERATOR_NAME,SEAL GENERATOR,GENERATOR PIECZĘCI
-MACHINE_SEAL_GENERATOR_DESC,Every {s} s seals neighbouring traps: nothing can hurt them for {t} s.,Co {s} s pieczętuje sąsiednie pułapki: przez {t} s nic ich nie rani.
+MACHINE_SEAL_GENERATOR_DESC,Every {s} s seals traps in range: nothing can touch them for {t} s.,Co {s} s pieczętuje pułapki w zasięgu: przez {t} s nic ich nie rusza.
 MACHINE_CLEANSING_FURNACE_NAME,CLEANSING FURNACE,PIEC OCZYSZCZENIA
 MACHINE_CLEANSING_FURNACE_DESC,Burns every creature in the hall for {d} every {s} s.,Wypala wszystkie stwory na sali: {d} co {s} s.
 MACHINE_CURSE_SPLITTER_NAME,CURSE SPLITTER,ROZDZIELACZ KLĄTW
-MACHINE_CURSE_SPLITTER_DESC,Damage dealt to neighbouring traps is split equally between them and the Splitter.,Obrażenia zadane sąsiednim pułapkom dzielą się po równo między nie i Rozdzielacz.
+MACHINE_CURSE_SPLITTER_DESC,Damage dealt to traps in range is split equally between them and the Splitter.,Obrażenia zadane pułapkom w zasięgu dzielą się po równo między nie i Rozdzielacz.
 MACHINE_SIN_ARCHIVE_NAME,ARCHIVE OF SINS,ARCHIWUM GRZECHÓW
 MACHINE_SIN_ARCHIVE_DESC,"Files away every kill: all traps deal {p}% more damage until the end of the floor, up to {c}%.","Kataloguje każde zabójstwo: wszystkie pułapki zadają o {p}% więcej obrażeń do końca piętra, najwyżej o {c}%."
 ABILITY_HORN_CRUSHER_NAME,ARMOR PRESS,PRASA PANCERNA
 ABILITY_HORN_CRUSHER_DESC,"Every {n} strikes the press clamps shut on the creature with the most life: {d} damage and cracked armor, so it takes {p}% more damage for {t} s.","Co {n} uderzenia prasa zaciska się na stworze, który ma najwięcej życia: {d} obrażeń i pęknięty pancerz, przez {t} s dostaje o {p}% więcej obrażeń."
 ABILITY_SALT_PUMP_NAME,BRINE BLAST,SOLNY ODRZUT
-ABILITY_SALT_PUMP_DESC,"With {n} or more creatures in the hall, a pressure wave of brine throws them all back: {d} damage and {t} s of walking before they strike again.","Gdy na sali stoją co najmniej {n} stwory, fala solanki pod ciśnieniem odrzuca wszystkie: {d} obrażeń i {t} s marszu, zanim znów zaczną bić."
+ABILITY_SALT_PUMP_DESC,"With {n} or more creatures in the hall, a pressure wave of brine throws back everything in range: {d} damage and {t} s of walking before they strike again.","Gdy na sali stoją co najmniej {n} stwory, fala solanki pod ciśnieniem odrzuca wszystkie w zasięgu: {d} obrażeń i {t} s marszu, zanim znów zaczną bić."
 ABILITY_EXORCISM_BELL_NAME,DEAF TOLL,GŁUCHY DZWON
 ABILITY_EXORCISM_BELL_DESC,Every {s} s a single deep toll stuns every creature in the hall for {t} s.,Co {s} s jedno głębokie uderzenie dzwonu ogłusza wszystkie stwory na sali na {t} s.
 ABILITY_RELIC_MILL_NAME,FILINGS ARMOR,PANCERZ Z OPIŁKÓW
-ABILITY_RELIC_MILL_DESC,After {n} kills the mill grinds the remains into plating: for {t} s it and its neighbours take {p}% less damage and return {r}% of every hit.,Po {n} zabójstwach młyn miele resztki na pancerz: przez {t} s on i sąsiednie pułapki dostają o {p}% mniej obrażeń i oddają {r}% każdego ciosu.
+ABILITY_RELIC_MILL_DESC,After {n} kills the mill grinds the remains into plating: for {t} s it and traps in range take {p}% less damage and return {r}% of every hit.,Po {n} zabójstwach młyn miele resztki na pancerz: przez {t} s on i pułapki w zasięgu dostają o {p}% mniej obrażeń i oddają {r}% każdego ciosu.
 ABILITY_FEAR_CONDENSER_NAME,CROWD DISCHARGE,WYŁADOWANIE TŁUMU
 ABILITY_FEAR_CONDENSER_DESC,Every {n} strikes the stored fear goes off: each creature takes {d} damage for every creature in the hall.,Co {n} uderzeń zebrany strach się wyładowuje: każdy stwór dostaje {d} obrażeń za każdego stwora na sali.
 ABILITY_SACRED_LIGHT_NAME,BLINDING FLASH,OŚLEPIENIE
 ABILITY_SACRED_LIGHT_DESC,"Every {s} s a flash of light: creatures strike {p}% weaker for {t} s, and those standing at this trap are stunned for {u} s.","Co {s} s błysk światła: stwory biją o {p}% słabiej przez {t} s, a te, które stoją przy tej pułapce, są ogłuszone na {u} s."
-ABILITY_SIGIL_PROJECTOR_NAME,NEIGHBOUR CHARGE,ŁADUNEK SĄSIADÓW
-ABILITY_SIGIL_PROJECTOR_DESC,Every {s} s charges neighbouring traps: their next {n} strikes deal {p}% more damage.,Co {s} s ładuje sąsiednie pułapki: ich {n} najbliższe uderzenia zadają o {p}% więcej obrażeń.
+ABILITY_SIGIL_PROJECTOR_NAME,SHARED CHARGE,WSPÓLNY ŁADUNEK
+ABILITY_SIGIL_PROJECTOR_DESC,Every {s} s charges traps in range: their next {n} strikes deal {p}% more damage.,Co {s} s ładuje pułapki w zasięgu: ich {n} najbliższe uderzenia zadają o {p}% więcej obrażeń.
 ABILITY_PENANCE_CLOCK_NAME,STOPPED HOUR,ZATRZYMANA GODZINA
 ABILITY_PENANCE_CLOCK_DESC,"Every {s} s the clock holds its breath for {t} s: creatures move and strike {p}% slower, traps load {h}% faster.","Co {s} s zegar wstrzymuje czas na {t} s: stwory chodzą i biją o {p}% wolniej, a pułapki ładują się o {h}% szybciej."
 ABILITY_RESONANCE_CAGE_NAME,SPIRIT CELL,CELA DUCHÓW
 ABILITY_RESONANCE_CAGE_DESC,Every {s} s takes the creature with the most life out of the hall for {t} s. It returns having lost {p}% of its life. Bosses resist.,"Co {s} s zabiera z sali stwora, który ma najwięcej życia, na {t} s. Wraca słabszy o {p}% życia. Bossowie się opierają."
 ABILITY_MIST_COMPRESSOR_NAME,COLD FOG,ZIMNA MGŁA
-ABILITY_MIST_COMPRESSOR_DESC,"When {n} creatures stand at it, it lets out fog for {t} s: creatures at this trap and its neighbours strike {p}% weaker and move {w}% slower.","Gdy stoją przy nim {n} stwory, wypuszcza mgłę na {t} s: stwory przy nim i przy sąsiednich pułapkach biją o {p}% słabiej i ruszają się o {w}% wolniej."
+ABILITY_MIST_COMPRESSOR_DESC,"When {n} creatures stand at it, it lets out fog for {t} s: creatures at this trap and traps in range strike {p}% weaker and move {w}% slower.","Gdy stoją przy nim {n} stwory, wypuszcza mgłę na {t} s: stwory przy nim i przy pułapkach w zasięgu biją o {p}% słabiej i ruszają się o {w}% wolniej."
 ABILITY_SOUL_SEPARATOR_NAME,TORN SOUL,ROZDARCIE
 ABILITY_SOUL_SEPARATOR_DESC,"Every {s} s tears the soul off the creature with the most life: it loses {p}% of its life (bosses {b}%), and the torn part hits another creature just as hard.","Co {s} s odrywa duszę od stwora, który ma najwięcej życia: traci on {p}% życia (boss {b}%), a oderwana część uderza w innego stwora z tą samą siłą."
 ABILITY_ECTO_STILL_NAME,DISTILLATE,DESTYLAT
-ABILITY_ECTO_STILL_DESC,"After {n} kills pours a distillate: gets one broken neighbour working again with {r}% life, or mends neighbours by {h}, or if all are whole makes them load {q}% faster for {t} s.","Po {n} zabójstwach rozlewa destylat: przywraca do pracy jedną zepsutą sąsiednią pułapkę z {r}% życia, a gdy takiej nie ma, naprawia uszkodzonych sąsiadów o {h}. Gdy wszyscy są cali, ładują się o {q}% szybciej przez {t} s."
+ABILITY_ECTO_STILL_DESC,"After {n} kills pours a distillate: gets one broken trap in range working again with {r}% life, or mends traps in range by {h}, or if all are whole makes them load {q}% faster for {t} s.","Po {n} zabójstwach rozlewa destylat: przywraca do pracy jedną zepsutą pułapkę w zasięgu z {r}% życia, a gdy takiej nie ma, naprawia uszkodzone w zasięgu o {h}. Gdy wszystkie są całe, ładują się o {q}% szybciej przez {t} s."
 ABILITY_SEAL_GENERATOR_NAME,SEAL WALL,ŚCIANA PIECZĘCI
-ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and its neighbours: it stops creatures and takes every hit, up to {h}, for {t} s. When it falls, it stuns them for {u} s.","Co {s} s stawia ścianę przed sobą i sąsiednimi pułapkami: zatrzymuje stwory i bierze na siebie wszystkie ciosy, najwyżej {h}, przez {t} s. Gdy pada, ogłusza je na {u} s."
+ABILITY_SEAL_GENERATOR_DESC,"Every {s} s raises a wall before itself and traps in range: it stops creatures and takes every hit, up to {h}, for {t} s. When it falls, it stuns them for {u} s.","Co {s} s stawia ścianę przed sobą i pułapkami w zasięgu: zatrzymuje stwory i bierze na siebie wszystkie ciosy, najwyżej {h}, przez {t} s. Gdy pada, ogłusza je na {u} s."
 ABILITY_CLEANSING_FURNACE_NAME,BURNING CIRCLE,WYPALONY KRĄG
 ABILITY_CLEANSING_FURNACE_DESC,Every {s} s draws a burning circle at the trap most creatures stand at: {d} damage a second for {t} s. Creatures left when it dies out burn for {b} a second for {u} s more.,"Co {s} s rysuje płonący krąg przy pułapce, przy której stoi najwięcej stworów: {d} obrażeń na sekundę przez {t} s. Kto dotrwa do końca, płonie jeszcze {u} s po {b} na sekundę."
 ABILITY_CURSE_SPLITTER_NAME,MIRROR SEAL,PIECZĘĆ ZWIERCIADLANA
-ABILITY_CURSE_SPLITTER_DESC,"Every {n} strikes of neighbouring traps, the weakest of them or the Splitter itself gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back. Then strikes do not count for {c} s.","Co {n} uderzeń sąsiednich pułapek najsłabsza z nich albo sam Rozdzielacz dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły. Potem przez {c} s uderzenia się nie liczą."
+ABILITY_CURSE_SPLITTER_DESC,"Every {n} strikes of traps in range, the weakest of them or the Splitter itself gets a mirror shield for {t} s: it absorbs {a}% of hits, up to {h}, and throws {r}% of their force back. Then strikes do not count for {c} s.","Co {n} uderzeń pułapek w zasięgu najsłabsza z nich albo sam Rozdzielacz dostaje na {t} s lustrzaną tarczę: pochłania {a}% ciosów, najwyżej {h}, i odbija {r}% ich siły. Potem przez {c} s uderzenia się nie liczą."
 ABILITY_SIN_ARCHIVE_NAME,THRESHOLD SEAL,PIECZĘĆ PROGU
 ABILITY_SIN_ARCHIVE_DESC,"After {n} arrivals seals the way in for {t} s: each new creature, up to {m}, is stamped on entry for {d} damage and moves and strikes {p}% slower for {u} s.","Po {n} przybyłych stworach pieczętuje wejście na {t} s: każdy nowy stwór, najwyżej {m}, dostaje na progu stempel: {d} obrażeń i o {p}% wolniejszy ruch i ciosy przez {u} s."
 FAMILY_MECH_NAME,MECHANICAL,MECHANICZNE
@@ -1067,7 +1076,7 @@ WHY_FAMILY_LOCKED,BUY THE SEAL KIT IN THE SHOP,KUP ZESTAW PIECZĘCI W SKLEPIE
 CRYSTAL_QUARTZ_TRAP_DESC,Trap: time between strikes {rate}. A trap that works all the time gets stronger instead.,Pułapka: czas między uderzeniami {rate}. Pułapka działająca stale jest za to silniejsza.
 CRYSTAL_GARNET_TRAP_DESC,Trap: +{pow}% damage. A trap that does not hit gets a stronger effect.,"Pułapka: +{pow}% obrażeń. Pułapka, która nie bije, ma silniejszy efekt."
 CRYSTAL_ONYX_TRAP_DESC,Trap: {dbl}% chance to strike twice.,"Pułapka: {dbl}% szansy, że uderzy dwa razy."
-CRYSTAL_OPAL_TRAP_DESC,Trap: reaches {reach} further: more targets or more neighbours.,Pułapka: zasięg większy o {reach}: więcej celów albo sąsiadów.
+CRYSTAL_OPAL_TRAP_DESC,"Trap: {reach} more target, or a wider range for a supporting trap.","Pułapka: cele +{reach}, a u wspierającej szerszy zasięg."
 CRYSTAL_AMETHYST_TRAP_DESC,"Trap: +{pow}% damage or effect, but time between strikes {rate}.","Pułapka: +{pow}% obrażeń albo efektu, ale czas między uderzeniami {rate}."
 COUNTER_SEAL_KIT_NAME,SEAL KIT,ZESTAW PIECZĘCI
 COUNTER_SEAL_KIT_DESC,Opens the Seals family: {n} new traps to build in this job.,Otwiera rodzinę Pieczęci: nowe pułapki do budowy w tym zleceniu ({n}).
@@ -1097,8 +1106,7 @@ UI_TRAP_AT_ONE,one creature,jeden stwór
 UI_TRAP_AT_MANY_FMT,creatures: {n},stwory: {n}
 UI_TRAP_AT_GROUP,group in range,grupa w zasięgu
 UI_TRAP_AT_HALL,whole hall,cała sala
-UI_TRAP_AT_NEAR,traps next to it,pułapki obok
-UI_TRAP_AT_REACH_FMT,"traps, reach {n}","pułapki, zasięg {n}"
+UI_TRAP_AT_NEAR,traps in range,pułapki w zasięgu
 UI_TRAP_AT_TRAPS,all traps,wszystkie pułapki
 UI_TRAP_POWER_CHAIN,Next target takes,Następny cel dostaje
 UI_TRAP_POWER_WEAKEN_ALL,Damage they take,Obrażenia stworów
@@ -1120,7 +1128,9 @@ TUT_HELLO,"Good morning, Kunegunda Stempel, HR. We clear demons out of other peo
 TUT_CLOCK,"This is your watch for the whole floor. It runs during waves, and at zero the job is over.","To zegarek na całe piętro. Idzie, gdy trwa fala, a przy zerze zlecenie się kończy."
 TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin costs {cost} coins.","Automat to nasz dział finansów. Pociągnij wajchę, jedno kręcenie kosztuje {cost} monet."
 TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Souls and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Dusze i trochę czasu."
-TUT_BUILD,"Open the MACHINES tab and stamp a trap permit, then pick a nest for it. Basic traps cost time, better ones coins and Souls too.","Otwórz zakładkę MASZYNY i podbij pozwolenie na pułapkę, a potem wskaż dla niej gniazdo. Proste kosztują czas, lepsze też monety i Dusze."
+TUT_BUILD,"One trap is not much. Open the MACHINES tab, the trap permits are there.","Jedna pułapka to mało. Otwórz zakładkę MASZYNY, tam leżą pozwolenia na pułapki."
+TUT_BUILD_PERMIT,Click a trap permit to stamp it. The price is above the stamp field.,"Kliknij druk pułapki, by go podbić. Cena stoi nad polem pieczątki."
+TUT_BUILD_NEST,"Now click a glowing nest. The circle shows how far the trap reaches.","Teraz kliknij świecące gniazdo. Koło pokazuje zasięg pułapki."
 TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. Seals need the kit from the Shop.","Mechaniczne biją, Tesla razi i osłania, Widmowe trzymają. Pieczęcie otwiera zestaw ze Sklepu."
 TUT_START_WAVE,"Ready? Press the red PLAY button next to your watch and the demons will come in.","Gotowe? Proszę wcisnąć czerwony przycisk PLAY obok zegarka, a demony wejdą."
 TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
@@ -1198,9 +1208,7 @@ SIDE_HEAD_CONTRACT_PRICE,{pct}% less trap damage.,O {pct}% mniejsze obrażenia p
 ACTION_SIDE_DEAL_ACCEPT,Sign the side contract,Podpisz umowę na boku
 ACTION_SIDE_DEAL_DECLINE,Decline the offer,Odmów
 ACTION_CHOOSE_EVENT_DOOR,Open the door,Otwórz drzwi
-WHY_DOOR_CLOSED,CLOSED TODAY,DZIŚ ZAMKNIĘTE
-WHY_DOOR_EMPTY,NOTHING LEFT TO SIGN,BRAK UMÓW
-SIDE_DOOR_TITLE,Two doors,Dwoje drzwi
+SIDE_DOOR_TITLE,A side door,Boczne drzwi
 SIDE_DOOR_SKIP,Walk past,Omiń
 SIDE_DOOR_DEALS_FMT,Contracts: {n},Umowy: {n}
 SIDE_DOOR_NIMBUS_HINT,You pay up front. The perks are mild and come without a catch.,Płacisz z góry. Korzyści są spokojne i bez haczyków.
@@ -1302,10 +1310,12 @@ TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocal
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_ON_LINE,On the line,Na linii
 UI_TUT_FORM_NO,K-1,K-1
-TUT_A_EVENT,"Rival firms are poaching our staff. Enter one or walk past, but every signature attracts an inspection.","Obce firmy podbierają nam ludzi. Można wejść do jednej albo ominąć, a każdy podpis przyciąga kontrolę."
+TUT_A_EVENT,"A rival firm is poaching our staff. You can enter or walk past, but every signature attracts an inspection.","Obca firma podbiera nam ludzi. Można wejść albo ominąć, a każdy podpis przyciąga kontrolę."
 TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.
 TUT_LEVER_DO,Pull the lever,Pociągnij wajchę
-TUT_BUILD_DO,"Stamp a permit, pick a nest","Podbij druk, wskaż gniazdo"
+TUT_BUILD_DO,Open MACHINES,Otwórz MASZYNY
+TUT_BUILD_PERMIT_DO,Stamp a permit,Podbij druk
+TUT_BUILD_NEST_DO,Click a nest,Kliknij gniazdo
 TUT_START_WAVE_DO,"Press PLAY next to the watch","Wciśnij PLAY obok zegarka"
 TUT_FIGHT_DO,Defeat a demon,Pokonaj demona
 TUT_BREAK_DO,Start the next wave,Zacznij następną falę
@@ -1316,7 +1326,7 @@ TUT_OFFER_DO,Stay or go down,Zostań albo zejdź
 TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
 TUT_A_SURVIVOR_DO,Send him to the Alembic,Wyślij go do Alembiku
 TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
-TUT_A_EVENT_DO,Pick a door or walk past,Wybierz drzwi albo omiń
+TUT_A_EVENT_DO,Open the door or walk past,Otwórz drzwi albo omiń
 UI_ROUTE_BATTLE,Fight,Walka
 UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
 UI_ROUTE_SHOP,Shop,Sklep
@@ -1332,7 +1342,6 @@ COUNTER_TRIGGER_COIL_SAY,"Wound by hand. It waits for your word.","Nawinięta r�
 COUNTER_RELEASE_KEY_NAME,RELEASE KEY,KLUCZ ZWALNIAJĄCY
 COUNTER_RELEASE_KEY_DESC,"Part {part} of {parts}. With the Trigger Coil as well, a filled spell waits: click it to cast. Until then it takes no more symbols.","Część {part} z {parts}. Razem z Cewką Spustową naładowane zaklęcie czeka, aż je klikniesz. Do tego czasu nie zbiera symboli."
 COUNTER_RELEASE_KEY_SAY,One key. One thumb. All that ectoplasm.,Jeden klucz. Jeden kciuk. Cała ta ektoplazma.
-WHY_DOOR_RIVAL,YOU'RE WITH A RIVAL,TRZYMASZ Z KONKURENCJĄ
 UI_SKILL_AUTO,AUTO,AUTO
 UI_SKILL_CLICK,Click to cast,"Kliknij, aby odpalić"
 UI_SKILL_CHARGE_FMT,Charge: {n}/{need},Naładowanie: {n}/{need}
@@ -1345,7 +1354,7 @@ UI_NEST_PICK_FMT,Pick a nest: {name},Wskaż gniazdo: {name}
 UI_NEST_MOVE_FMT,Move to another nest: {name},Przenieś do innego gniazda: {name}
 UI_NEST_HELP,"Click a nest to place it. Esc, right button or a click elsewhere cancels, nothing is paid.","Klik w gniazdo stawia Maszynę. Esc, prawy przycisk albo klik obok: rezygnacja bez kosztu."
 UI_NEST_FREE,FREE,ZA DARMO
-UI_NEST_NEAR_FMT,Traps next to it: {n},Pułapek obok: {n}
+UI_NEST_NEAR_FMT,Traps in range: {n},Pułapek w zasięgu: {n}
 UI_NEST_WHOLE_ROOM,Works on the whole room,Działa na całą salę
 UI_NEST_SHEET_HEAD,PLACE,MIEJSCE
 UI_NEST_SHEET_FREE,"Moving is free, between waves.","Przenosiny za darmo, między falami."

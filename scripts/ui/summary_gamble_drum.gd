@@ -2,7 +2,7 @@
 # pasie raportu, obok RAZEM, dwa równe pola: BIORĘ (premia bez zmian) i WSZYSTKO ALBO NIC – same napisy, bez szans
 # i kwot (decyzja autora, jak w Alembiku). Na czas wyboru druk nie ma pola pieczątki (`SummarySheet.show_field`);
 # po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC rzuca na raport monetą firmy (CoinTossView:
-# demon ×2 albo kontroler), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia
+# strona „×2” albo demon), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia
 # przepadła) albo – po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – moneta od razu leży, pieczątka bez spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble

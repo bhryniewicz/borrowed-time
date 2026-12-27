@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://miq731b78bvi"
-path="res://.godot/imported/victim_timebomb_death.png-7f52e9a8804b6fd0743c4a9f8daa48a8.ctex"
+uid="uid://d3q4ccnipyruw"
+path="res://.godot/imported/summary_boss_note.png-663df409b3c5fdffca30df7dfb69e5c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/anim/victim/victim_timebomb_death.png"
-dest_files=["res://.godot/imported/victim_timebomb_death.png-7f52e9a8804b6fd0743c4a9f8daa48a8.ctex"]
+source_file="res://assets/ui/form/summary_boss_note.png"
+dest_files=["res://.godot/imported/summary_boss_note.png-663df409b3c5fdffca30df7dfb69e5c0.ctex"]
 
 [params]
 

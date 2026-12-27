@@ -8,6 +8,7 @@ const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 const MODES := preload("res://scripts/ui/tutorial/live_window.gd").Mode
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const WAIT := 400
+const LAYOUTS: Array[String] = ["ring", "eight", "horseshoe", "core", "diamond", "stairs"]
 
 var _main: Node
 var _hub: Node
@@ -35,6 +36,7 @@ func after_each() -> void:
 	FLOW.reset_between()
 	Settings.reduce_motion = false
 	Meta.reset()
+	DB.reset_overrides()
 
 
 func _act(id: StringName) -> bool:
@@ -151,7 +153,7 @@ func test_marker_points_at_lever_and_action_ticks() -> void:
 	assert_true(_hub.mark.rects[0].intersects(lever), "obrys na wajsze")
 	await wait_process_frames(2)
 	assert_true(_hub.mark.pen.out > 0.0)
-	assert_false(_hub.live._pen.visible, "flamastra nie ma w rynience")
+	assert_eq(_hub.live.find_children("Tray*", "", true, false), [], "bez pustej rynienki")
 	assert_true(lever.grow(60.0).has_point(_hub.mark.pen.tip), "flamaster przy wajsze")
 	assert_false(lever.grow(-10.0).has_point(_hub.mark.pen.tip), "flamaster nie zaslania wajchy")
 	assert_eq(_hub.mark.mouse_filter, Control.MOUSE_FILTER_IGNORE)
@@ -161,6 +163,68 @@ func test_marker_points_at_lever_and_action_ticks() -> void:
 	assert_true(_act(&"pull_lever"))
 	assert_true(_hub.live.bubble.ticked, "ptaszek po czynnosci")
 	assert_true(_shows("lever"), "najpierw ptaszek, potem nastepna kwestia")
+
+
+## Krok budowy ma trzy etapy: zakladka, druk, gniazdo; kazdy ma swoj cel i kwestie, a okno niczego nie zaslania.
+func test_build_step_points_at_every_click(id: String = use_parameters(LAYOUTS)) -> void:
+	DB.balance.override("phase.paths.layout", id)
+	await _to_job()
+	_act(&"tutorial_next")
+	_act(&"pull_lever")
+	_act(&"tutorial_next")
+	assert_true(await _until(_shows.bind("build")), "krok budowy")
+	var t: RefCounted = _hub.targets
+	assert_eq(_marked(), [t._tab(&"machines")[0]], "zakladka")
+	assert_true(_hub._sig.ends_with(tr("TUT_BUILD")))
+	_clear_of(t.nests_keep())
+	t.panel.tabs().open(&"machines")
+	assert_true(await _until(func() -> bool: return _hub._sig.ends_with(tr("TUT_BUILD_PERMIT"))), "druk")
+	assert_eq(_marked(), t._permits())
+	assert_eq(_hub.live.bubble._task.text, tr("TUT_BUILD_PERMIT_DO"))
+	await wait_seconds(0.4)
+	_hub._spot = ""
+	_hub._sync()
+	_clear_of(t.panel.tabs().find_children("*", "MachinePermit", true, false).map(
+		func(p: Control) -> Rect2: return p.get_global_rect()))
+	var hub: Node = t.cellar.get_node(^"Nests")
+	t.panel.tabs().close()
+	hub.mode.build(&"horn_crusher")
+	assert_true(await _until(func() -> bool: return _hub._sig.ends_with(tr("TUT_BUILD_NEST"))), "gniazdo")
+	assert_eq(_hub.mark.rects.size(), t.NESTS_MAX)
+	_clear_of(t.nests_keep())
+	assert_true(_act(&"build_machine"))
+	assert_true(_hub.live.bubble.ticked)
+
+
+func _marked() -> Array:
+	return Array(_hub.mark.rects)
+
+
+func _clear_of(keep: Array) -> void:
+	assert_gt(keep.size(), 0)
+	for r: Rect2 in _hub.live.rects():
+		for k: Rect2 in keep:
+			assert_false(r.intersects(k), "okno %s na %s" % [r, k])
+
+
+## Ekran wyboru: flamaster zakresla kazdy druk, ktory mozna wziac, dopiero gdy druki stana.
+func test_choice_sheets_are_circled() -> void:
+	await _to_job()
+	var view := ChoiceFullscreen.new()
+	_hub.targets.cellar.add_child(view)
+	var offers := range(3).map(func(i: int) -> Dictionary:
+		return {"name": "x", "desc": "y", "photo": &"choice_sheet_fog", "enabled": i != 1})
+	view.open({"title": "t", "line": "l"}, offers)
+	var spots: Array = _hub.targets.spots(["reward"])
+	assert_eq(spots.map(func(s: Dictionary) -> Rect2: return s["rect"]),
+		[view.forms()[0].get_global_rect(), view.forms()[2].get_global_rect()], "niedostepnego nie zakresla")
+	for r: Rect2 in spots.map(func(s: Dictionary) -> Rect2: return s["rect"]):
+		for p: Vector2 in _hub.MARK._loop(r):
+			assert_true(r.grow(12.0).has_point(p) and not r.grow(-60.0).has_point(p), "kreska idzie brzegiem druku")
+	assert_eq(_hub.targets.spots(["report"]), [], "na raporcie nic")
+	view.state = ChoiceFullscreen.St.PICK
+	assert_eq(_hub.targets.spots(["reward"]), [], "po pieczatce petle znikaja")
+	view.free()
 
 
 func test_every_highlight_has_a_place() -> void:

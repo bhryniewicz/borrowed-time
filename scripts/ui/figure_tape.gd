@@ -100,6 +100,16 @@ func step(delta: float, loop := true) -> void:
 		_show(f)
 
 
+## Jedna klatka taśmy na stałe (gest prowadzony z zewnątrz).
+func pose(s: StringName, f: int) -> void:
+	if not has(s):
+		return
+	if s != state:
+		play(s)
+	if f != frame:
+		_show(mini(f, _count() - 1))
+
+
 ## Chód idzie w tempie przebytych px, więc stopy nie jadą po posadzce.
 func walk(px: float) -> void:
 	if has(&"walk"):

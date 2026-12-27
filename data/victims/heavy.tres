@@ -12,3 +12,4 @@ souls = 5
 hp = 120.0
 only = &""
 art_id = &"victim_heavy"
+reach_effect = &"break"

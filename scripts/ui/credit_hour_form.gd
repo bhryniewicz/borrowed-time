@@ -108,7 +108,7 @@ func setup(run: Dictionary) -> void:
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
-	_gamble = CreditHourGamble.new(GAMBLE)
+	_gamble = CreditHourGamble.new(GAMBLE, float((credit.get("waiver", {}) as Dictionary).get("chance", 0.0)))
 	_gamble.pressed.connect(gamble_here)
 	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)

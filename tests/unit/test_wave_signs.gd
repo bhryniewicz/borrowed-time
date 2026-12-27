@@ -1,5 +1,5 @@
-# Tabliczki zapowiedzi fali (scripts/ui/roads/wave_sign.gd): w każdej sali, przy każdej liczbie rodzajów, przed falą
-# i w walce mieszczą się w polu, nie leżą na gniazdach ani na sobie.
+# Tabliczki zapowiedzi fali (scripts/ui/roads/wave_sign.gd): w każdej sali i każdym układzie gniazd, przy każdej
+# liczbie rodzajów, przed falą i w walce mieszczą się w polu, nie leżą na gniazdach ani na sobie.
 extends GutTest
 
 const SIGN := preload("res://scripts/ui/roads/wave_sign.gd")
@@ -12,7 +12,7 @@ const SLACK := 12.0
 
 
 func test_every_entry_has_a_spot_and_icons() -> void:
-	for id: String in DB.rooms["entries"]:
+	for id: String in ROOM.layouts()[0]["entries"]:
 		assert_true(SIGN.SPOTS.has(id), id)
 	for k: String in KINDS + (["miniboss", "boss"] as Array[String]):
 		for s: String in ["next", "now"]:
@@ -24,9 +24,10 @@ func test_signs_fit_and_do_not_overlap() -> void:
 	host.size = FIELD
 	add_child_autofree(host)
 	var bodies: Array[Rect2] = []
-	for i in ROOM.nests().size():
-		var foot := ROOM.nest_pos(i) * 0.9937 + Vector2(6, -56)
-		bodies.append(Rect2(foot - Vector2(BODY.x * 0.5, BODY.y), BODY).grow(-SLACK))
+	for l: Dictionary in ROOM.layouts():
+		for n: Dictionary in l["nests"]:
+			var foot := Vector2(n["x"], n["y"]) * 0.9937 + Vector2(6, -56)
+			bodies.append(Rect2(foot - Vector2(BODY.x * 0.5, BODY.y), BODY).grow(-SLACK))
 	for room: String in DB.rooms["rooms"]:
 		for n in range(1, KINDS.size() + 1):
 			for now: bool in [false, true]:

@@ -12,3 +12,4 @@ souls = 20
 hp = 50.0
 only = &"souls"
 art_id = &"victim_contrite"
+reach_effect = &"disable"

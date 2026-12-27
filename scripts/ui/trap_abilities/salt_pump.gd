@@ -1,10 +1,10 @@
-# SOLNY ODRZUT (Pompa solna): strumień soli bije z dyszy w posadzkę, przez całą salę przechodzi szara fala na linii
-# stóp stworów (na drogach – na obu długich bokach obchodu). W chwili uderzenia każdy trafiony
+# SOLNY ODRZUT (Pompa solna): strumień soli bije z dyszy w posadzkę, od Maszyny rozchodzi się po niej wał soli aż do
+# brzegu zasięgu (`range_px`; bez dróg – całe pole) i nigdy poza niego. Gdy wał dobiega, każdy trafiony
 # odjeżdża w tył, zostawia w soli ślady poślizgu i wraca krokami
 # na swoje miejsce dokładnie tak długo, jak długo idzie od nowa (creature_pushed.walk_s; boss krócej) – póki jest
 # cofnięty, nie bije. Na drodze cofa go logika, a poślizg rysuje WallView: tu zostają tylko ślady od starego miejsca
 # do nowego. Na posadzce zostaje kruszejący biały nalot.
-# Taśmy i czasy: data/trap_ability_fx/salt_pump.json.
+# Wał i nalot: shaders/salt_wave.gdshader. Taśmy i czasy: data/trap_ability_fx/salt_pump.json.
 extends "res://scripts/ui/trap_abilities/_base.gd"
 
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
@@ -16,12 +16,9 @@ var _shoves := {}  # id stwora → Shove
 
 func play_cast(ctx: RefCounted) -> void:
 	ctx.tape("cast", ctx.trap_at()["muzzle"])
-	_tile(ctx, "wave", {"delay": ctx.param("wave_delay_s")})
-	var crust: Dictionary = ctx.cfg["tapes"]["crust"]
-	var opts := {"delay": ctx.param("crust_delay_s")}
-	if ctx.still:  # nieruchomy nalot leży tyle, co zwykle
-		opts["loop_s"] = float(crust["frames"]) / float(crust["fps"])
-	_tile(ctx, "crust", opts)
+	var w := Wave.new()
+	w.setup(ctx, _reach(ctx), _center(ctx))
+	ctx.add(w, "under")
 	var ids: Array = ctx.payload.get("targets", [])
 	await ctx.wait(_hit_s(ctx))
 	var hit: Array[Dictionary] = []  # dopiero teraz: stwór, który zamknął tłum, w chwili odpalenia nie miał figury
@@ -50,28 +47,36 @@ func on_event(ctx: RefCounted, name: StringName, p: Dictionary) -> void:
 	s.road = RoomLayout.on()
 	if s.road and not was.is_empty():
 		s.from = was["feet"]
-		ctx.hub.wall.delay_slide(id, 0.0 if ctx.still else _hit_s(ctx))
+		s.delay = _arrive_s(ctx, was["feet"])
+		ctx.hub.wall.delay_slide(id, s.delay)
+	else:
+		s.delay = 0.0 if ctx.still else _hit_s(ctx)
 	s.walk_s = float(p["walk_s"])
-	s.delay = 0.0 if ctx.still else _hit_s(ctx)
 	_shoves[id] = s
 	ctx.add(s, "under")
 
 
-## Od odpalenia do klatki uderzenia fali.
+## Od odpalenia do chwili, w której wał dobiega do brzegu zasięgu.
 static func _hit_s(ctx: RefCounted) -> float:
-	var c: Dictionary = ctx.cfg["tapes"]["wave"]
-	return ctx.param("wave_delay_s") + float(c["hit_frame"]) / float(c["fps"])
+	return ctx.param("wave_delay_s") + ctx.param("wave_s")
 
 
-## Kafelki przez całą salę: ten sam start, więc zawsze ta sama klatka (bez szwów).
-static func _tile(ctx: RefCounted, tape: String, opts: Dictionary) -> void:
-	var f: Rect2 = ctx.field()
-	var lane := WallView.lane()
-	for y: float in [lane.position.y, lane.end.y] if lane.size.y > 0.0 else [lane.position.y]:
-		var x := f.position.x
-		while x < f.end.x:
-			ctx.tape(tape, Vector2(x, y), opts)
-			x += ctx.param("tile_w", 384.0)
+## Chwila, w której wał dosięga punktu.
+static func _arrive_s(ctx: RefCounted, at: Vector2) -> float:
+	if ctx.still:
+		return 0.0
+	var u := clampf(at.distance_to(_center(ctx)) / _reach(ctx), 0.0, 1.0)
+	return ctx.param("wave_delay_s") + ctx.param("wave_s") * (1.0 - sqrt(1.0 - u))
+
+
+static func _reach(ctx: RefCounted) -> float:
+	var far := float(ctx.machine_json().get("range_px", 0.0))
+	return far if far > 0.0 else (ctx.field() as Rect2).size.x * 0.5
+
+
+## Środek koła zasięgu = gniazdo.
+static func _center(ctx: RefCounted) -> Vector2:
+	return ctx.trap_at()["feet"]
 
 
 ## Rama nie ma przesuwania stwora: bierzemy jego węzeł `_body` (pierwsze dziecko figury). Przesunięcie ciała figura
@@ -98,6 +103,49 @@ static func _spray(ci: Control, u: float, ctx: RefCounted, t: Dictionary) -> voi
 		var at: Vector2 = ctx.snapped2(from + d)
 		ci.draw_rect(Rect2(at + Vector2(-2, 2), Vector2(px, px)), Pal.STEEL_DARK)  # cień grudki zamiast obrysu
 		ci.draw_rect(Rect2(at, Vector2(px, px - 2.0)), Pal.BONE if i % 2 == 0 else Pal.STEEL)
+
+
+## Wał soli na posadzce: biegnie, opada przy brzegu, potem kruszeje nalot.
+class Wave:
+	extends ColorRect
+
+	const SHADER := preload("res://shaders/salt_wave.gdshader")
+	const FALL_S := 0.28  # wał opada na brzegu
+	const STILL_FRONT := 0.72  # „Ogranicz ruch”: jedna klatka
+
+	var ctx: RefCounted
+
+	var _far := 0.0
+	var _t := 0.0
+	var _mat := ShaderMaterial.new()
+
+	func setup(p_ctx: RefCounted, far: float, center: Vector2) -> void:
+		ctx = p_ctx
+		_far = far
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size = Vector2.ONE * far * 2.0
+		position = center - size * 0.5
+		material = _mat
+		_mat.shader = SHADER
+		for row: Array in [[&"rect_px", size], [&"radius", far], [&"edge", Pal.VOID], [&"low", Pal.STEEL_DARK],
+				[&"mid", Pal.STEEL], [&"high", Pal.BONE], [&"height", ctx.param("wave_h_px")]]:
+			_mat.set_shader_parameter(row[0], row[1])
+		_apply()
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= ctx.param("wave_delay_s") + ctx.param("wave_s") + ctx.param("crust_s"):
+			queue_free()
+		_apply()
+
+	func _apply() -> void:
+		var run := clampf((_t - ctx.param("wave_delay_s")) / ctx.param("wave_s"), 0.0, 1.0)
+		var after: float = _t - ctx.param("wave_delay_s") - ctx.param("wave_s")
+		var part := 1.0 - (1.0 - run) * (1.0 - run)
+		_mat.set_shader_parameter(&"front", _far * (STILL_FRONT if ctx.still else part))
+		_mat.set_shader_parameter(&"power", 1.0 if ctx.still else
+			minf(run * 6.0, 1.0) * clampf(1.0 - maxf(after, 0.0) / FALL_S, 0.0, 1.0))
+		_mat.set_shader_parameter(&"crust", 1.0 - clampf(after / ctx.param("crust_s"), 0.0, 1.0))
 
 
 ## Odrzut jednego stwora: poślizg w tył, powrót krokami; pod nim ślady stóp wyżłobione w soli.

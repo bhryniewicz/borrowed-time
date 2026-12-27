@@ -129,3 +129,20 @@ func test_killed_by_blast_is_not_pushed() -> void:
 	var pushed: Array = _rec.call("of", "creature_pushed").map(func(p: Dictionary) -> int: return p["victim"])
 	assert_eq(pushed.size(), int(_trigger("n")) - 1)
 	assert_does_not_have(pushed, weak.id)
+
+
+func test_blast_ends_at_range() -> void:
+	_rec.call("stop")
+	Flow.stop()
+	_start({"phase.paths.enabled": true, "phase.paths.layout": "ring"})
+	var m: MachineSystem.MachineInst = Flow.build([TRAP])[0]
+	Run.machines.move(m.id, 6)
+	var list := _crowd()
+	for i in list.size():
+		list[i].path_id = &"e"
+		list[i].dist = 1500.0 if i == 0 else 250.0 + 40.0 * i  # pierwszy po drugiej stronie sali
+	GameAPI.advance(1)
+	assert_eq(list.map(func(v: VictimSystem.VictimInst) -> bool: return TrapSystem.in_range(m, v)), [false, true, true])
+	assert_eq(_rec.call("count", "trap_ability_cast"), 1)
+	assert_eq(_blast_hits().size(), 2, "poza zasiegiem bez obrazen i odrzutu")
+	assert_eq(list[0].hp, Flow.HP)

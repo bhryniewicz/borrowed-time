@@ -78,6 +78,15 @@ func sync(snap: Dictionary, delta: float) -> void:
 			(_entries[id] as ENTRY).sync(here and not now, (here and now) or near.has(id), kind != "", delta)
 
 
+## Obrysy widocznych tabliczek (px ekranu).
+func boards() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for b: SIGN in _boards.values():
+		if b.is_visible_in_tree():
+			out.append(b.get_global_transform() * b.rect())
+	return out
+
+
 func _sync_roads(active: Dictionary, fight: bool, delta: float) -> void:
 	var weak := fight and not planning
 	for id: String in _roads:

@@ -28,7 +28,7 @@ func after_each() -> void:
 func _start(overrides: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
 	# Oferta przed 2. wpisem = zaraz po pierwszej fali.
 	Flow.start({"phase.route.event.enabled": true, "phase.route.event.before": [2],
-		"side_deals.doors.enabled": false}.merged(overrides, true),
+		"side_deals.doors.enabled": false, "phase.route.firms.from_floor": 1}.merged(overrides, true),
 		Flow.PLANS, life_seed)
 
 
@@ -64,7 +64,6 @@ func _kinds() -> Array:
 
 
 func test_stop_waits_with_clock_stopped() -> void:
-	_start({"side_deals.both_chance": 0.0})
 	assert_eq(_kinds(), ["battle", "event", "mini_boss", "battle", "shop", "mini_boss"])
 	_go()
 	assert_eq(GameAPI.overlay(), &"side_deal")
@@ -96,19 +95,17 @@ func test_decline_is_free_and_goes_on() -> void:
 	assert_eq(_of("screen_closed").back()["id"], "side_deal")
 
 
-func test_draw_one_firm_or_both() -> void:
-	var seen := {}
-	for s in 60:
-		Rng.set_seed(s)
-		assert_true(Run.side_deals.open(1))
-		var firms: Array = Run.side_deals.firms
-		assert_eq(Run.side_deals.offered.size(), 3 if firms.size() == 1 else 2)
-		for id: String in Run.side_deals.offered:
-			assert_true(firms.has(str(SideDeals.offer_def(id)["firm"])))
-			assert_eq(Run.side_deals.offered.count(id), 1)
-			assert_ne(id, "warranty", "nic nie jest zepsute")
-		seen["+".join(firms)] = true
-	assert_eq(seen.size(), 3, "sama jedna, sama druga, obie: %s" % [seen.keys()])
+func test_draw_only_of_the_floor_firm() -> void:
+	for who: String in ["nimbus", "sulphur"]:
+		for s in 20:
+			Rng.set_seed(s)
+			assert_true(Run.side_deals.open(1, who))
+			assert_eq(Run.side_deals.offered.size(), 3)
+			for id: String in Run.side_deals.offered:
+				assert_eq(str(SideDeals.offer_def(id)["firm"]), who)
+				assert_eq(Run.side_deals.offered.count(id), 1)
+				assert_ne(id, "warranty", "nic nie jest zepsute")
+	assert_false(Run.side_deals.open(1, ""))
 
 
 func test_same_seed_same_offer() -> void:
@@ -327,8 +324,8 @@ func test_event_then_shop_before_same_entry() -> void:
 func test_switch_and_empty_pool() -> void:
 	_start({"phase.route.event.enabled": false})
 	assert_false(_kinds().has("event"))
-	_start({"phase.route.event.every_floors": 2})
-	assert_false(_kinds().has("event"), "pietro 1 z 2")
+	_start({"phase.route.firms.from_floor": 2})
+	assert_false(_kinds().has("event"), "na 1. pietrze nie ma firm")
 	_start()
 	for o: Dictionary in DB.side_deals["offers"]:
 		Run.side_deals.voided.append(str(o["id"]))

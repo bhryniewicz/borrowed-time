@@ -1,5 +1,5 @@
 # Posadzka: miejsca na Maszyny i Gniazda jako licznik (Run.slots_total/used). Miejsca (nested, 27.12.2026): gniazda sali
-# z data/rooms.json, jedna Maszyna na gniazdo, kolejnosc = kolejnosc listy, odleglosc = px / floor.neighbor_px w gore.
+# z data/rooms.json, jedna Maszyna na gniazdo, kolejnosc = kolejnosc listy. Uklad gniazd losuje pietro.
 # Bez drog (phase.paths.enabled false) dawna siatka COLS × ROWS z balance floor:
 # Zajmowanie: 1 miejsce; 2 Gniazda = 2 sasiednie w rzedzie; 4 = kwadrat 2×2 (M2 §5; mechaniki/03 §2.6 ROBOCZE).
 # Kolejnosc szukania: rzad po rzedzie od lewej (03 §2.4). Pozycje px dla UI: cell_to_px (balance floor.*).
@@ -73,11 +73,13 @@ func add_slot(source: StringName) -> bool:
 	return true
 
 
-## Odleglosc miejsc: gniazda – px / floor.neighbor_px w gore; siatka – roznica kolumn + rzedow (sasiad bokiem = 1).
+## Odleglosc gniazd w px swiata.
+func nest_px(a: int, b: int) -> float:
+	return RoomLayout.nest_pos(a).distance_to(RoomLayout.nest_pos(b))
+
+
+## Odleglosc miejsc dawnej siatki: roznica kolumn + rzedow (sasiad bokiem = 1).
 func distance(a: int, b: int) -> int:
-	if nested:
-		var step := float(DB.balance.get_value("floor.neighbor_px", 0.0))
-		return ceili(RoomLayout.nest_pos(a).distance_to(RoomLayout.nest_pos(b)) / maxf(1.0, step))
 	@warning_ignore("integer_division")
 	return absi(a % cols - b % cols) + absi(a / cols - b / cols)
 

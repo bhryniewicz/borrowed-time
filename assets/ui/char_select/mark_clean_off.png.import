@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clbdt0drtqedc"
-path="res://.godot/imported/ability_salt_pump_wave.png-39f884644f2dcfb6f841137767284836.ctex"
+uid="uid://dymqvut1wm7tk"
+path="res://.godot/imported/mark_clean_off.png-4c512bbc0ffd137a2eebefd5e24b7acc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/ability_salt_pump_wave.png"
-dest_files=["res://.godot/imported/ability_salt_pump_wave.png-39f884644f2dcfb6f841137767284836.ctex"]
+source_file="res://assets/ui/char_select/mark_clean_off.png"
+dest_files=["res://.godot/imported/mark_clean_off.png-4c512bbc0ffd137a2eebefd5e24b7acc.ctex"]
 
 [params]
 

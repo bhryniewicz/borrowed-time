@@ -3,7 +3,8 @@
 # `set_difficulty` (wybór pamięta Meta); strzałka = `confirmed`, dopiero wtedy ekran postaci zaczyna zlecenie.
 # Powrót: strzałka w rogu, klik w tło albo Esc – wybrany poziom zostaje. Klawiatura: strzałki chodzą po drukach
 # i przyciskach, Enter wybiera; fokus startuje na strzałce startu. „Ogranicz ruch” – sam zanik, odcisk od razu.
-#   LevelModal.open(self) → sygnały `confirmed`, `changed`, `closed`
+# Poziomy zamknięte dla postaci (`who`) stoją z kłódką i powodem; klik w nie to odmowa (druk drga).
+#   LevelModal.open(self, miejsce strzałki, postać) → sygnały `confirmed`, `changed`, `closed`
 extends MenuPlateScreen
 
 signal confirmed
@@ -21,16 +22,18 @@ var sheets: Array[LevelSheet] = []
 var back: ArrowButton
 var confirm: ArrowButton
 var confirm_at := Vector2.ZERO  # od prawego dolnego rogu ekranu (ujemne)
+var who := &""  # postać, dla której wybiera się poziom
 var busy := false  # start już idzie – bez zmian i powrotu
 
 
 ## `at` – miejsce strzałki startu względem prawego dolnego rogu ekranu.
-static func open(parent: Control, at: Vector2) -> Control:
+static func open(parent: Control, at: Vector2, character: StringName) -> Control:
 	var m := new()
 	m.name = "LevelModal"
 	m._dim_a = DIM_A
 	m.z_index = OVER_Z
 	m.confirm_at = at
+	m.who = character
 	parent.add_child(m)
 	return m
 
@@ -44,7 +47,7 @@ func _ready() -> void:
 func _build() -> void:
 	sheets.clear()
 	_banner("UI_LEVEL_TITLE", BANNER_Y)
-	var levels := StartFlow.difficulties()
+	var levels := StartFlow.difficulties(who)
 	var x := (DESIGN.x - levels.size() * LevelSheet.SIZE.x - (levels.size() - 1) * GAP) * 0.5
 	var stops: Array[Control] = []
 	back = ArrowButton.back()
@@ -70,7 +73,8 @@ func _build() -> void:
 func pick(s: LevelSheet) -> void:
 	if busy or s.chosen:
 		return
-	if not bool(GameAPI.decide({"id": "set_difficulty", "params": {"difficulty": s.id}}).get("ok", false)):
+	var params := {"difficulty": s.id, "character": String(who)}
+	if s.locked or not bool(GameAPI.decide({"id": "set_difficulty", "params": params}).get("ok", false)):
 		LevelPaper.jolt(s)
 		return
 	for o in sheets:

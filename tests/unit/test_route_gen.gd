@@ -34,10 +34,11 @@ func _life(life_seed: int, overrides: Dictionary = {}) -> void:
 	GameAPI.start_life({"seed": life_seed, "overrides": overrides})
 
 
-## Male plany z oferta zaraz po pierwszej fali.
+## Male plany z oferta zaraz po pierwszej fali, juz na 1. pietrze, zawsze Siarka.
 func _event(overrides: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
 	Flow.start({"phase.route.event.enabled": true, "phase.route.event.before": [2],
-		"side_deals.doors.single_chance": 0.0}.merged(overrides, true), Flow.PLANS, life_seed)
+		"phase.route.firms.from_floor": 1, "phase.route.firms.good_chance": 0.0, "phase.route.firms.min_chance": 0.0}
+		.merged(overrides, true), Flow.PLANS, life_seed)
 	assert_true(Flow.until(PhaseSystem.EVENT))
 
 
@@ -121,11 +122,8 @@ func _broken_rules(plan: Array, depth: int, g: Dictionary, seen: Dictionary) -> 
 		out.append("sklepy %s" % [shops])
 	if shops.size() == 2 and int(shops[1]) - int(shops[0]) < int(g["shop"]["gap"]):
 		out.append("sklepy za blisko %s" % [shops])
-	if events.size() > 2 or events.any(func(i: int) -> bool: return i < 1 or i == n - 1 or shops.has(i)):
-		out.append("eventy %s, sklepy %s" % [events, shops])
-	if events.size() == 2 and (int(events[0]) > mini_at or int(events[1]) <= mini_at
-			or int(events[1]) - int(events[0]) < int(g["event"]["gap"])):
-		out.append("eventy %s, mini %d" % [events, mini_at])
+	if events.size() != int(depth > 1) or events.any(func(i: int) -> bool: return i < 1 or i > mini_at or shops.has(i)):
+		out.append("firmy %s, sklepy %s, mini %d" % [events, shops, mini_at])
 	var before := ""
 	for i in n:
 		var e: Dictionary = plan[i]
@@ -161,8 +159,8 @@ func test_stop_counts_follow_weights() -> void:
 	var n := 3000
 	Rng.set_seed(3)
 	for _i in n:
-		hits[Gen._roll_count("event.count", 1)] += 1
-	var row: Array = DB.balance.get_value("phase.route.gen.event.count")[0]
+		hits[Gen._roll_count("shop.count", 2)] += 1
+	var row: Array = DB.balance.get_value("phase.route.gen.shop.count")[1]
 	for k in row.size():
 		assert_almost_eq(hits[k] / float(n), float(row[k]), 0.03)
 
@@ -172,7 +170,7 @@ func test_event_and_shop_switches() -> void:
 	DB.balance.override("phase.route.shop_every_floors", 2)
 	for s in 30:
 		Rng.set_seed(s)
-		assert_false(_shape(Gen.make_floor(1)).contains(Route.EVENT))
+		assert_false(_shape(Gen.make_floor(2)).contains(Route.EVENT))
 		assert_false(_shape(Gen.make_floor(1)).contains(Route.SHOP))
 		assert_true(_shape(Gen.make_floor(2)).contains(Route.SHOP))
 
@@ -181,7 +179,7 @@ func test_switch_off_keeps_static_layout() -> void:
 	_life(5, {"phase.route.random": false})
 	assert_eq(Run.phase.floor_plans, [])
 	assert_eq(_bare(Run.phase.plan), _bare(PhaseSystem.plan_of(1)))
-	assert_eq(Run.phase.route_nodes().map(func(n: Dictionary) -> String: return n["kind"]), ["battle", "battle", "event",
+	assert_eq(Run.phase.route_nodes().map(func(n: Dictionary) -> String: return n["kind"]), ["battle", "battle",
 		"battle", "mini_boss", "battle", "battle", "shop", "mini_boss"])
 	assert_eq(_of("floor_generated").size(), 0)
 
@@ -233,12 +231,13 @@ func test_validate() -> void:
 func test_doors_then_deals_of_that_firm() -> void:
 	_event()
 	var ids: Array = GameAPI.available_actions().map(func(a: Dictionary) -> StringName: return a["id"])
-	assert_eq(ids, [DOOR, DOOR, DECLINE, &"open_menu"])
+	assert_eq(ids, [DOOR, DECLINE, &"open_menu"])
 	assert_eq(_deals()["offer"], {})
 	var doors: Array = _deals()["doors"]
 	assert_eq(doors.map(func(d: Dictionary) -> Array: return [d["firm"], d["open"], d["deals"], int(d["risk_pct"])]),
-		[["nimbus", true, 3, 50], ["sulphur", true, 3, 100]])
-	assert_eq(_of("event_doors_offered").size(), 1)
+		[["sulphur", true, 3, 100]])
+	assert_eq(_of("event_doors_offered")[0]["doors"], [{"firm": "sulphur"}])
+	assert_false(bool(_choose("nimbus")["ok"]), "drugiej firmy tu nie ma")
 	assert_eq(_of("side_deal_offered").size(), 0)
 	assert_eq(_of("screen_opened").back()["id"], "side_deal")
 	var sand := Run.sand_ticks
@@ -247,11 +246,11 @@ func test_doors_then_deals_of_that_firm() -> void:
 	assert_eq(Run.sand_ticks, sand, "zegar dalej stoi")
 	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
 	assert_eq(_of("event_door_chosen"), [{"depth": 1, "door": "sulphur", "wave": 2}])
-	assert_eq(_of("side_deal_offered")[0]["firms"], ["sulphur"])
+	assert_eq(_of("side_deal_offered")[0]["firm"], "sulphur")
 	assert_eq(_deals()["doors"], [])
 	var deals: Array = _deals()["offer"]["deals"]
 	assert_eq(deals.map(func(d: Dictionary) -> String: return d["firm"]), ["sulphur", "sulphur", "sulphur"])
-	assert_false(bool(_choose("nimbus")["ok"]), "bez powrotu do drzwi")
+	assert_false(bool(_choose("sulphur")["ok"]), "bez powrotu do drzwi")
 	assert_true(Flow.act(DECLINE))
 	assert_eq(_of("side_deal_declined")[0]["stage"], "offer")
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
@@ -271,43 +270,16 @@ func test_walk_past_doors() -> void:
 	assert_eq(_deals()["doors"], [])
 
 
-func test_closed_door_and_empty_door() -> void:
-	_event({"side_deals.doors.single_chance": 1.0})
-	var shut: Array = _deals()["doors"].filter(func(d: Dictionary) -> bool: return not d["open"])
-	assert_eq(shut.size(), 1)
-	assert_eq(shut[0]["why"], "door_closed")
-	var r := _choose(shut[0]["firm"])
-	assert_false(bool(r["ok"]))
-	assert_eq(Run.side_deals.doors.size(), 2)
-	for o: Dictionary in DB.side_deals["offers"]:
-		if o["firm"] == "nimbus":
-			Run.side_deals.voided.append(str(o["id"]))
-	assert_true(Run.side_deals.open(1))
-	var why: Array = _deals()["doors"].map(func(d: Dictionary) -> Array: return [d["firm"], d["why"], d["deals"]])
-	assert_eq(why, [["nimbus", "door_empty", 0], ["sulphur", "", 3]], "jedyna firma z drukami jest zawsze otwarta")
-
-
-func test_single_door_chance() -> void:
-	_event()
-	DB.balance.override("side_deals.doors.single_chance", 0.25)
-	var single := 0
-	var n := 4000
-	for _i in n:
-		Run.side_deals.open(1)
-		single += int(Run.side_deals.doors.any(func(d: Dictionary) -> bool: return not d["open"]))
-	assert_almost_eq(single / float(n), 0.25, 0.03)
-
-
 func test_state_with_doors_survives_codec() -> void:
 	_event()
-	for door: String in ["", "nimbus"]:
+	for door: String in ["", "sulphur"]:
 		if door != "":
 			assert_true(bool(_choose(door)["ok"]))
 		var before := JSON.stringify(Run.snapshot())
 		var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
 		assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
 		assert_eq(JSON.stringify(Run.snapshot()), before)
-	assert_eq(Run.phase.route_nodes()[1]["door"], "nimbus")
+	assert_eq(Run.phase.route_nodes()[1]["door"], "sulphur")
 
 
 func test_generated_floors_survive_save() -> void:

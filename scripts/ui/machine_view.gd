@@ -9,6 +9,8 @@
 # raz na zabójstwo.
 # Nad Maszyną: życie, zepsucie i przycisk naprawy – MachineHealthView (`health`). Klik – zaznaczenie (obrys), podwójny
 # klik – `double_pressed` (PANEL MASZYNY).
+# Wyłączona ciosem stwora (`disabled_s`, 27.12.2026) stoi na bieżącej klatce i gaśnie, spowolniona (`slow_pct`) rusza
+# się wolniej; znak i liczba – StateTag. `aided` – złoty obrys: obejmie ją wspierająca Maszyna, której szukamy gniazda.
 # M4: kryształ w gnieździe z błyskiem `crystal_glint_<id>` – ukryty, `SHOW_CRYSTALS_ON_MACHINE`.
 # M8: plakietka pod Maszyną `STALLED 0:20` / `DOOMED` i pasek ładowania – ukryte (SHOW_STATUS, SHOW_CYCLE_BAR).
 # Komponent nic nie liczy – wszystko ze snapshotu i payloadów zdarzeń.
@@ -38,6 +40,7 @@ const SHOW_STATUS := false
 const SHOW_CYCLE_BAR := false
 const STRIKE_HOLD_S := 0.4  # tyle pułapka czeka przed ciosem, gdy nie ma celu
 const ABILITY_METER := preload("res://scripts/ui/trap_abilities/_meter.gd")
+const STATE_TAG := preload("res://scripts/ui/machine_state_tag.gd")
 const ON_KILL: StringName = &"stacking_buff"  # Archiwum: działa przy zabójstwie, nie co czas
 
 var machine_id := -1
@@ -47,8 +50,13 @@ var art := &""
 var selected := false:
 	set(v):
 		selected = v
-		if _outline != null:
-			_outline.visible = v
+		_show_outline()
+## W zasięgu wspierającej, którą gracz właśnie stawia (place_mode.gd).
+var aided := false:
+	set(v):
+		if v != aided:
+			aided = v
+			_show_outline()
 
 var _sprite: TextureRect
 var _anim := UiAnim.new()
@@ -67,9 +75,11 @@ var _lift := 0.0  # v6: o ile paski idą wyżej, żeby nie chowały się za powi
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var health: MachineHealthView
 var _ability := ABILITY_METER.new()  # gotowość umiejętności specjalnej, pod paskiem życia
+var state_tag := STATE_TAG.new()
 var _strike_t := -1.0  # czas taśmy uderzenia; < 0 – nie bije
 var _struck := false  # cios tej taśmy już padł
 var _held := 0.0
+var _pace := 1.0  # tempo taśm (spowolnienie)
 var _fresh := false  # klatka gry, w której padł cios, pokazuje `hit_frame`
 var _spent := false  # naładowana, ale bez celu – następna taśma dopiero po zdarzeniu
 
@@ -106,6 +116,7 @@ func _ready() -> void:
 	health = MachineHealthView.new()
 	add_child(health)
 	add_child(_ability)
+	add_child(state_tag)
 	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
 	_curse.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_curse_l = UiBits.label("", &"LabelLabel", Pal.BONE)
@@ -167,6 +178,25 @@ func sync(m: Dictionary) -> void:
 	elif _strike_due():
 		_begin_strike()
 	_apply_visual(fell)
+	_sync_reach(m)
+
+
+## Skutek ciosu stwora: taśma stoi albo zwalnia.
+func _sync_reach(m: Dictionary) -> void:
+	state_tag.sync(m)
+	var off := float(m.get("disabled_s", 0.0)) > 0.0
+	if _strike_t < 0.0:
+		_anim.paused = off
+	var pace := 1.0 - float(m.get("slow_pct", 0.0))
+	if not is_equal_approx(pace, _pace):  # tylko przy zmianie: tempo ustawia też pokaz zaklęcia
+		_pace = pace
+		_anim.speed_scale = pace
+
+
+func _show_outline() -> void:
+	if _outline != null:
+		_outline.visible = selected or aided
+		_outline.self_modulate = Pal.GOLD if aided else Color.WHITE
 
 
 ## M8: `DOOMED` (Rozbiórka czeka na koniec cyklu) albo `STALLED m:ss` (postój z karty) – ze snapshotu.

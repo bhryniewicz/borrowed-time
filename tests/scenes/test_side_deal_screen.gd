@@ -14,8 +14,14 @@ const PLAN := [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"ki
 
 func before_each() -> void:
 	Settings.reduce_motion = true
-	Flow.start({"phase.route.random": false, "phase.route.event": {"enabled": true, "every_floors": 1, "before": [2]},
-		"side_deals.doors.enabled": true, "side_deals.doors.single_chance": 0.0}, PLAN)
+	_start("nimbus")
+
+
+## Zycie z firma `firm` na przystanku juz na 1. pietrze.
+func _start(firm: String) -> void:
+	Flow.start({"phase.route.random": false, "phase.route.event": {"enabled": true, "before": [2]},
+		"phase.route.firms.from_floor": 1, "phase.route.firms.good_chance": float(firm == "nimbus"),
+		"phase.route.firms.min_chance": 0.0}, PLAN)
 
 
 func after_each() -> void:
@@ -33,6 +39,7 @@ func _screen() -> Screen:
 
 
 func _offer(firm: String, coins := 5000) -> Screen:
+	_start(firm)
 	var s := _screen()
 	for cur: StringName in [&"blood", &"souls", &"scrap"]:
 		Run.spend(cur, Run.currency_value(cur), &"test")
@@ -50,20 +57,19 @@ func _texts(n: Node) -> String:
 	return out
 
 
-func test_opens_with_doors_then_contracts() -> void:
+func test_opens_with_door_then_contracts() -> void:
 	var s := _screen()
 	assert_true(s.visible)
 	assert_true(s.at_doors())
-	assert_eq(s.doors.buttons.size(), 2)
+	assert_eq(s.doors.buttons.size(), 1)
 	var t := _texts(s.doors)
-	for firm: String in ["nimbus", "sulphur"]:
-		assert_string_contains(t, Bits.risk(Run.side_deals.risk_of(firm)))
-	s.doors.buttons[1].pressed.emit()
+	assert_string_contains(t, Bits.risk(Run.side_deals.risk_of("nimbus")))
+	s.doors.buttons[0].pressed.emit()
 	s.sync(Run.snapshot())
 	assert_false(s.at_doors())
 	assert_between(s.papers.size(), 2, 3)
 	for p in s.papers:
-		assert_eq(str(p.deal["firm"]), "sulphur")
+		assert_eq(str(p.deal["firm"]), "nimbus")
 
 
 func test_numbers_are_on_the_paper() -> void:
@@ -78,7 +84,6 @@ func test_numbers_are_on_the_paper() -> void:
 				assert_string_contains(t, str(d["cost"][cur]))
 			assert_false("{" in t, "podstawione liczby: %s" % d["id"])
 		Flow.stop()
-		before_each()
 
 
 func test_sign_goes_through_logic() -> void:
@@ -113,12 +118,8 @@ func test_no_money_blocks_and_says_why() -> void:
 	assert_false(s.locked())
 
 
-func test_closed_door_and_walk_past() -> void:
+func test_walk_past() -> void:
 	var s := _screen()
-	Run.side_deals.doors[0].merge({"open": false, "why": "door_closed"}, true)
-	s.sync(Run.snapshot())
-	assert_true(s.doors.buttons[0].disabled)
-	assert_string_contains(_texts(s.doors), tr("WHY_DOOR_CLOSED"))
 	s.refuse()
 	s.hurry()
 	assert_ne(Run.phase.phase, PhaseSystem.EVENT)

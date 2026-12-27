@@ -1,9 +1,10 @@
 # CoinTossView – rzut monetą firmy (autor 26.12.2026) w miejsce kręcącego się bębna: Dział Umów i premia na raporcie.
 # Ekran przygasa, ciężka moneta leci w górę, obraca się, uderza w druk, odbija się, przewraca na drugą stronę i staje:
-# awers – rogaty demon i ×2 (wygrana), rewers – melonik kontrolera (przegrana). Pod monetą stoi skutek (`caption`).
+# awers – samo „×2” (wygrana), rewers – sam rogaty demon (przegrana; autor 27.12.2026).
+# Pod monetą stoi skutek (`caption`).
 # Wynik przychodzi z zewnątrz (logika rozstrzyga przed startem, scripts/systems/coin_toss.gd) – tu nic się nie losuje.
 # Przebieg: run(won) → lot, uderzenie, odbicie, wynik → `finished`. Klik / Enter – od razu wynik. „Ogranicz ruch” –
-# bez lotu, moneta od razu leży. Taśma `coin_toss`: 16 klatek pełnego obrotu (0 = demon, 8 = kontroler) i cień.
+# bez lotu, moneta od razu leży. Taśma `coin_toss`: 16 klatek pełnego obrotu (0 = ×2, 8 = demon) i cień.
 extends Control
 
 signal finished
@@ -161,7 +162,7 @@ func _process(delta: float) -> void:
 		finished.emit()
 
 
-## Położenie monety w chwili `_t`: lot (demon na wierzchu na starcie), uderzenie stroną przeciwną do wyniku, przewrót.
+## Położenie monety w chwili `_t`: lot („×2” na wierzchu na starcie), uderzenie stroną przeciwną do wyniku, przewrót.
 func _pose() -> void:
 	var home := 0 if _won else TURN / 2
 	if landed():

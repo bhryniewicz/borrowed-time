@@ -1,7 +1,8 @@
 # LevelSheet – jeden druk poziomu trudności w oknie wyboru (LevelModal): papier `form_level_<n>`
 # (art/v3/gen_level_forms.py), pasek firmy, nazwa, trzy liczby (życie stworów, czas piętra, Udziały) i pole stempla.
 # Wybrany ma odcisk firmy; `hit()` podbija go stemplem (czasy SurvivorForm). Niewybrane są lekko przygaszone, wskazane –
-# pełne światło i gruba ramka pola. Dane z StartFlow.difficulties(), nic nie liczy.
+# pełne światło i gruba ramka pola. Zamknięty dla postaci: w polu stempla kłódka i powód, papier zawsze przygaszony,
+# klik – odmowa. Dane z StartFlow.difficulties(postać), nic nie liczy.
 extends Control
 
 signal picked
@@ -28,11 +29,16 @@ const STAMP_DEG: Array[float] = [-6.0, 4.0, -3.0]
 const TOOL := Vector2(190, 261)
 const TOOL_FOOT := 28.0
 const TOOL_FALL := 230.0
+const LOCK_PX := 84
+const LOCK_Y := 12.0
+const WHY := Rect2(12, 98, 348, 80)  # powód pod kłódką, w polu
+const WHY_PX := 22
 const PLAIN := 100  # wartość bez zmiany – czarnym tuszem, inne czerwonym
 const ROWS: Array = [["UI_LEVEL_HP", "hp"], ["UI_LEVEL_TIME", "time"], ["UI_LEVEL_SHARES", "shares"]]
 
 var id := ""
 var chosen := false
+var locked := false
 var _hover := false
 var _paper: Control
 var _field: Control
@@ -45,10 +51,11 @@ var _landed := false
 func _init(level: Dictionary) -> void:
 	id = str(level.get("id", ""))
 	chosen = bool(level.get("selected", false))
+	locked = bool(level.get("locked", false))
 	name = "Level_%s" % id
 	size = SIZE
 	focus_mode = Control.FOCUS_ALL
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN if locked else Control.CURSOR_POINTING_HAND
 	_build(level)
 	mouse_entered.connect(_point.bind(true))
 	mouse_exited.connect(_point.bind(false))
@@ -85,6 +92,8 @@ func _build(level: Dictionary) -> void:
 	_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_field.draw.connect(_draw_field)
 	_paper.add_child(_field)
+	if locked:
+		_lock(tr(str(level["locked_key"])).format(level["locked_args"]))
 	_imprint = LevelPaper.stamp(FIELD.grow(-STAMP_PAD), STAMP_DEG[n % STAMP_DEG.size()])
 	_imprint.name = "Stamp"
 	_paper.add_child(_imprint)
@@ -94,6 +103,21 @@ func _build(level: Dictionary) -> void:
 	_tool.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_paper.add_child(_tool)
 	_refresh()
+
+
+## Kłódka i pod nią powód, w miejscu na stempel.
+func _lock(why: String) -> void:
+	var px := Vector2(LOCK_PX, LOCK_PX)
+	var icon := LevelPaper.art(LevelPaper.scaled(&"level_glyph_locked", Vector2i(px)),
+		Rect2(Vector2(roundf((FIELD.size.x - px.x) * 0.5), LOCK_Y), px))
+	icon.name = "Lock"
+	_field.add_child(icon)
+	var l := LevelPaper.body(why, Pal.SCAB_DEEP, WHY)
+	l.name = "Why"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DocFont.apply(l, WHY_PX, true)
+	_field.add_child(l)
 
 
 func _line(t: String, px: int, col: Color, r: Rect2, align: HorizontalAlignment) -> Label:
@@ -139,7 +163,7 @@ func _point(on: bool) -> void:
 
 
 func _refresh() -> void:
-	_paper.modulate = Color.WHITE if chosen or lit() else LevelPaper.shade(DIM)
+	_paper.modulate = Color.WHITE if chosen or (lit() and not locked) else LevelPaper.shade(DIM)
 	_imprint.visible = chosen and (_stamp_t < 0.0 or _stamp_t >= SurvivorForm.FALL_S + SurvivorForm.HOLD_S)
 	_field.queue_redraw()
 	if _stamp_t < 0.0:
@@ -190,9 +214,9 @@ func _move_tool() -> void:
 
 ## Pole stempla: wskazane – gruba ramka; bez odcisku – blady napis, co się tu robi.
 func _draw_field() -> void:
-	if lit():
+	if lit() and not locked:
 		SurvivorForm.draw_field(_field)
-	if chosen:
+	if chosen or locked:
 		return
 	var f := DocFont.BOLD
 	var s := tr("UI_LEVEL_PICK")

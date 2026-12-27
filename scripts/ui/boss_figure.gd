@@ -19,7 +19,7 @@ const BOB := 6.0
 const REST_S := 0.15
 const HIT_GAP_S := 0.5  # taśma `hit` nie częściej
 const LUNGE_ROAD_S := 2.2  # w marszu: zamach, potem kilka kroków
-const FLASH := preload("res://shaders/sprite_flash.gdshader")
+const LOOK := preload("res://scripts/ui/creature_look.gd")
 const FLASH_S := 0.1
 const SHAKE: Array[float] = [6.0, -5.0, 4.0, -2.0, 1.0]
 const SHAKE_STEP_S := 0.035
@@ -51,7 +51,7 @@ var _art := &""
 var _px := Vector2.ZERO
 var _body := Control.new()
 var _sprite := TextureRect.new()
-var _mat := ShaderMaterial.new()
+var _mat := LOOK.material(true)
 var _wait := 0.0  # do wejścia figury
 var _in_t := 0.0
 var _hit_t := INF
@@ -67,7 +67,6 @@ func _init() -> void:
 	draw.connect(_draw_shadow)
 	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_body)
-	_mat.shader = FLASH
 	_mat.set_shader_parameter(&"flash_color", Pal.BONE)
 	_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -98,6 +97,8 @@ func box() -> Rect2:
 
 func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	clear()
+	_mat = LOOK.material(true)
+	_sprite.material = _mat
 	_art = art_of(boss)
 	var tex := UiAssets.texture(_art)
 	_px = tex.get_size() * ZOOM
@@ -154,6 +155,22 @@ func walk_to(at: Vector2, px: float, side: float) -> void:
 		_px_now = px
 
 
+## Obrysy stworów (układ rodzica) idących za bossem: w tych miejscach figura jest przejrzysta.
+func see_through(behind: Array[Rect2]) -> void:
+	var at: Array[Vector4] = []
+	if active() and _die_t < 0.0:
+		var to_sprite := _sprite.get_transform().affine_inverse() * _body.get_transform().affine_inverse()
+		for r in behind:
+			var deep := (position.y - r.end.y) / LOOK.number(&"window_fade_px")
+			if deep <= 0.0 or absf(r.get_center().x - position.x) > (_px.x + r.size.x) * 0.5 \
+					or r.end.y < position.y - _px.y:
+				continue
+			var half := r.size * Vector2(1.1, 0.72) * minf(deep, 1.0)
+			var mid := to_sprite * (r.get_center() - position)
+			at.append(Vector4(mid.x, mid.y, half.x, half.y))
+	LOOK.open_windows(_mat, at)
+
+
 func release_ring() -> void:
 	victim_id = -1
 
@@ -177,6 +194,8 @@ func die() -> void:
 		clear()
 		return
 	_die_t = 0.0
+	LOOK.no_rim(_mat)
+	see_through([])
 	_tape.play(&"die", 0, true)
 
 
@@ -238,7 +257,7 @@ func _apply() -> void:
 	modulate.a = a
 	var hit := not calm and _hit_t < FLASH_S
 	_mat.set_shader_parameter(&"flash_color", Pal.BONE if hit else Pal.GRACE)
-	_mat.set_shader_parameter(&"amount", 1.0 if hit else smoke)
+	_mat.set_shader_parameter(&"amount", LOOK.number(&"boss_flash") if hit else smoke)
 	var i := int(_hit_t / SHAKE_STEP_S) if _hit_t < 1.0 else SHAKE.size()
 	_body.position.x = SHAKE[i] if not calm and i < SHAKE.size() else 0.0
 	var step := sin(_way / STRIDE * PI) if on_road and not calm and not _tape.has(&"walk") else 0.0
@@ -281,8 +300,4 @@ func _pop(damage: int) -> void:
 
 
 func _draw_shadow() -> void:
-	var pts := PackedVector2Array()
-	for i in 24:
-		var t := TAU * i / 24.0
-		pts.append(Vector2(cos(t) * _px.x * 0.24, sin(t) * _px.x * 0.04))
-	draw_colored_polygon(pts, Color(Pal.INK, 0.55))
+	LOOK.draw_shadow(self, _px.x * LOOK.number(&"boss_shadow_w"))

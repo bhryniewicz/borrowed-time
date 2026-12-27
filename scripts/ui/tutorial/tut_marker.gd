@@ -1,4 +1,4 @@
-# Flamaster prowadzącej (`tut_marker`): leci z rynienki pod drukiem, filcem idzie po rysowanej pętli.
+# Flamaster prowadzącej (`tut_marker`): leci z okienka, filcem idzie po rysowanej pętli.
 # Tylko rysuje: miejsce, kierunek i uniesienie podaje pointer.gd. Nie łapie myszy.
 extends Control
 

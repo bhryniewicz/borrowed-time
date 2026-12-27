@@ -2,6 +2,7 @@
 extends GutTest
 
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const Rules := preload("res://scripts/systems/room_layout_rules.gd")
 const HubRooms := preload("res://scripts/ui/transitions/_hub.gd")
 
 
@@ -10,24 +11,40 @@ func after_each() -> void:
 
 
 func test_data_is_valid() -> void:
-	assert_eq(RoomLayout.validate(), [] as Array[String])
+	assert_eq(Rules.validate(), [] as Array[String])
 	assert_eq(DB.rooms["by_floor_name"], HubRooms.ROOMS, "te same sale co plansze pieter")
 
 
 func test_validate_catches_broken_data() -> void:
 	DB.rooms = DB.rooms.duplicate(true)
-	DB.rooms["entries"]["n"]["join"] = 5
-	DB.rooms["nests"][1]["id"] = "n0"
-	DB.rooms["nests"][2]["x"] = 5000
+	var pool: Array = DB.rooms["layouts"]
+	pool[0]["entries"]["n"]["join"] = 5
+	pool[0]["nests"][1]["id"] = "n0"
+	pool[0]["nests"][2]["x"] = 5000
 	DB.balance.override("phase.paths.speed_px_s", 0)
-	assert_eq(RoomLayout.validate().size(), 4)
+	assert_eq(Rules.validate().size(), 4)
+	pool[1]["nests"][0] = {"id": "n0", "x": 700, "y": 640}  # na skrzyzowaniu osemki
+	assert_eq(Rules.validate().size(), 5)
+	pool[2]["nests"].pop_back()
+	pool[3]["entries"].erase("e")
+	pool[4]["id"] = "ring"
+	assert_eq(Rules.validate().size(), 8)
+	DB.rooms["layouts"] = pool.slice(0, 1)
+	DB.balance.override("phase.paths.layout", "nie_ma")
+	assert_eq(Rules.validate().size(), 6, "za mala pula i nieznany wymuszony uklad")
 
 
 func test_point_at_walks_entry_then_loops() -> void:
-	for id: String in DB.rooms["entries"]:
-		var e: Dictionary = DB.rooms["entries"][id]
+	for l: Dictionary in RoomLayout.layouts():
+		DB.rooms = DB.rooms.merged({"layouts": [l]}, true)  # bez zycia obowiazuje pierwszy z puli
+		_walk(l)
+
+
+func _walk(l: Dictionary) -> void:
+	for id: String in l["entries"]:
+		var e: Dictionary = l["entries"][id]
 		var first: Array = e["points"][0]
-		var join: Array = DB.rooms["loop"][int(e["join"])]
+		var join: Array = l["loop"][int(e["join"])]
 		var entry := RoomLayout.entry_len(id)
 		assert_eq(RoomLayout.point_at(id, -50.0), Vector2(first[0], first[1]), id)
 		assert_eq(RoomLayout.point_at(id, 0.0), Vector2(first[0], first[1]), id)

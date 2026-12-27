@@ -8158,15 +8158,15 @@
       "file": "assets/sprites/v3/cellar/victim_timebomb.png",
       "size": [
         200,
-        216
+        228
       ],
       "scale": 1,
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
-      "note": "Tykacz: przygarbiony demon z ładunkiem i tarczą zegara na plecach (data/victims/timebomb.tres); pętla victim_timebomb_idle, śmierć victim_timebomb_death",
-      "display_scale": 0.42,
+      "source": "ciało: grafika autora fiend_devil_2 (20.12.2026), zegar i dzwony malowane kodem 27.12.2026 · art/v3/gen_creature_timebomb.py",
+      "note": "Tykacz: demon z mechanizmem zegara wrośniętym w klatkę piersiową, na garbie dwa pęknięte dzwony (data/victims/timebomb.tres); pętla victim_timebomb_idle, śmierć victim_timebomb_die",
+      "display_scale": 0.3423,
       "filter": "linear"
     },
     {
@@ -8174,11 +8174,11 @@
       "file": "assets/anim/victim/victim_timebomb_die.png",
       "category": "Animacje",
       "size": [
-        352,
-        292
+        360,
+        295
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 9,
       "fps": 12,
@@ -8188,11 +8188,11 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
-        1
+        2,
+        2,
+        2,
+        2,
+        2
       ],
       "hit_frame": 3,
       "gore": "blood",
@@ -8201,10 +8201,10 @@
         "timebomb_die"
       ],
       "anchor": [
-        176,
-        292
+        180,
+        295
       ],
-      "figure_h": 181,
+      "figure_h": 227,
       "status": "placeholder",
       "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
@@ -8214,11 +8214,11 @@
       "file": "assets/anim/victim/victim_timebomb_hit.png",
       "category": "Animacje",
       "size": [
-        272,
-        195
+        288,
+        245
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 3,
       "fps": 12,
@@ -8235,10 +8235,10 @@
         "timebomb_hit"
       ],
       "anchor": [
-        136,
-        195
+        144,
+        245
       ],
-      "figure_h": 181,
+      "figure_h": 227,
       "status": "placeholder",
       "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
@@ -8248,11 +8248,11 @@
       "file": "assets/anim/victim/victim_timebomb_attack.png",
       "category": "Animacje",
       "size": [
-        296,
-        208
+        320,
+        261
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 6,
       "fps": 10,
@@ -8272,10 +8272,10 @@
         "timebomb_attack"
       ],
       "anchor": [
-        148,
-        208
+        160,
+        261
       ],
-      "figure_h": 181,
+      "figure_h": 227,
       "status": "placeholder",
       "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
@@ -8285,14 +8285,14 @@
       "file": "assets/anim/victim/victim_timebomb_walk.png",
       "category": "Animacje",
       "size": [
-        288,
-        195
+        312,
+        245
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 8,
-      "fps": 10.4,
+      "fps": 10.6,
       "loop": true,
       "durations": [
         1,
@@ -8311,11 +8311,11 @@
         "timebomb_walk"
       ],
       "anchor": [
-        144,
-        195
+        156,
+        245
       ],
-      "figure_h": 181,
-      "loop_px": 83.3,
+      "figure_h": 227,
+      "loop_px": 100.0,
       "walk_px_s": 63,
       "status": "placeholder",
       "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
@@ -8327,10 +8327,10 @@
       "category": "Animacje",
       "size": [
         200,
-        216
+        228
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 12,
       "fps": 6,
@@ -8361,14 +8361,14 @@
     },
     {
       "id": "victim_timebomb_death",
-      "file": "assets/anim/victim/victim_timebomb_death.png",
+      "file": "assets/anim/victim/victim_timebomb_die.png",
       "category": "Animacje",
       "size": [
-        320,
-        300
+        360,
+        295
       ],
       "scale": 1,
-      "display_scale": 0.42,
+      "display_scale": 0.3423,
       "filter": "linear",
       "frames": 9,
       "fps": 12,
@@ -8378,21 +8378,26 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
-        1
+        2,
+        2,
+        2,
+        2,
+        2
       ],
       "hit_frame": 3,
-      "gore": "none",
+      "gore": "blood",
       "spriteframes": "assets/anim/victim/timebomb.tres",
       "animations": [
         "timebomb_death"
       ],
+      "anchor": [
+        180,
+        295
+      ],
+      "figure_h": 227,
       "status": "placeholder",
-      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
-      "note": "śmierć 9 kl. · 12 fps, jednorazowa: tarcza błyska, wybuch, kreski godzin ulatują (zabrany czas). Kadr szerszy od sprite'a: lewy górny róg sprite'a = (60, 78). Gra ją scripts/ui/time_bomb_blast.gd"
+      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "note": "śmierć w miejscu figury (scripts/ui/time_bomb_blast.gd); te same klatki co victim_timebomb_die"
     },
     {
       "id": "victim_succubus_glow_1",
@@ -9646,6 +9651,78 @@
       "status": "placeholder",
       "source": "art/v3/three/char_glyphs (three.js jako podmalówka + pack.py, 28.12.2026 – ROBOCZE; styl wg art/v3/src/char_glyphs_dokladne_wzorzec.png)",
       "note": "Glif na kamieniu postaci (ekran wyboru postaci, CharStoneRow): kuty znak zapytania (postać zablokowana); siatka pikseli 168 → 84 px, kreska wewnątrz, światło z lewej-góry.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_clean",
+      "file": "assets/ui/char_select/mark_clean.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy na karcie postaci (char_class_marks.gd): wygrana bez umów – podarta umowa.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_clean_off",
+      "file": "assets/ui/char_select/mark_clean_off.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy bez umów, niezdobyty – blady odcisk.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_nimbus",
+      "file": "assets/ui/char_select/mark_nimbus.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy: wygrana z umową NIMB – krążek z aureolą i skrzydłami.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_nimbus_off",
+      "file": "assets/ui/char_select/mark_nimbus_off.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy NIMB, niezdobyty – blady odcisk.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_sulphur",
+      "file": "assets/ui/char_select/mark_sulphur.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy: wygrana z umową Siarki – krążek z rogami i płomieniem.",
+      "filter": "linear"
+    },
+    {
+      "id": "mark_sulphur_off",
+      "file": "assets/ui/char_select/mark_sulphur_off.png",
+      "size": [84, 84],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/char_marks (three.js jako podmalówka + pack.py, 27.12.2026 – ROBOCZE)",
+      "note": "Znak klasy Siarka, niezdobyty – blady odcisk.",
       "filter": "linear"
     },
     {
@@ -28520,6 +28597,22 @@
       "filter": "linear"
     },
     {
+      "id": "summary_boss_note",
+      "file": "assets/ui/form/summary_boss_note.png",
+      "size": [
+        640,
+        600
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_summary_gamble.py boss (proceduralnie, 27.12.2026 – ROBOCZE)",
+      "note": "Druga kartka raportu po pierwszym bossie głównym daną postacią (summary_boss_note.gd): wpis, kreska, pole pieczątki.",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "stamp_denied",
       "file": "assets/ui/stamp/stamp_denied.png",
       "size": [
@@ -29454,8 +29547,8 @@
       "frames": 17,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/runda27_moneta/moneta.py (26.12.2026 – ROBOCZE)",
-      "note": "Rzut monetą firmy (CoinTossView: premia na raporcie, Dział Umów): klatki 0–15 = pełny obrót (0 awers – rogaty demon i ×2, 8 rewers – melonik kontrolera), 16 = cień na druku. Jedyne miejsce na złoto: moneta.",
+      "source": "art/v3/three/runda27_moneta/moneta.py (27.12.2026 – ROBOCZE)",
+      "note": "Rzut monetą firmy (CoinTossView: premia na raporcie, Dział Umów): klatki 0–15 = pełny obrót (0 awers – samo ×2, wygrana; 8 rewers – sam rogaty demon, przegrana), 16 = cień na druku. Kolory z icon_coin. Jedyne miejsce na złoto: moneta.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -33479,6 +33572,34 @@
       "status": "placeholder",
       "source": "art/v3/gen_battle_hud.py (25.12.2026 – ROBOCZE)",
       "note": "mały klucz: przycisk naprawy i znak zepsutej Maszyny (MachineHealthView)"
+    },
+    {
+      "id": "icon_state_off",
+      "file": "assets/ui/phase/icon_state_off.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G5/gen_g5.py (27.12.2026 – ROBOCZE)",
+      "note": "znak wyłączonej Maszyny na sali (machine_state_tag.gd) i przy geście stwora (Damned)"
+    },
+    {
+      "id": "icon_state_slow",
+      "file": "assets/ui/phase/icon_state_slow.png",
+      "size": [
+        28,
+        28
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G5/gen_g5.py (27.12.2026 – ROBOCZE)",
+      "note": "znak spowolnionej Maszyny na sali (machine_state_tag.gd) i przy geście stwora (Damned)"
     },
     {
       "id": "reel_sym_cleanup",
@@ -39633,22 +39754,6 @@
       "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
     },
     {
-      "id": "tut_bg_office",
-      "file": "assets/sprites/v3/roj/tut_bg_office.png",
-      "size": [
-        1920,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/tut_call/",
-      "note": "samouczek (scripts/ui/tutorial): stanowisko pracownika; w grze rozmyc shaderem i przyciemnic ok. 30% (podglad: gauss 9 px)"
-    },
-    {
       "id": "tut_call_window",
       "file": "assets/sprites/v3/roj/tut_call_window.png",
       "size": [
@@ -40077,26 +40182,6 @@
       "nib": [
         5,
         45
-      ]
-    },
-    {
-      "id": "tut_marker_tray",
-      "file": "assets/sprites/v3/roj/tut_marker_tray.png",
-      "size": [
-        388,
-        84
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/tut_marker/gen.py (27.12.2026 – ROBOCZE)",
-      "note": "samouczek: rynienka na flamaster pod drukiem; rest = lewy górny róg flamastra.",
-      "rest": [
-        22,
-        -10
       ]
     },
     {
@@ -42579,22 +42664,6 @@
       "note": "skrzydło drzwi Siarka i Synowie: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
     },
     {
-      "id": "deal_door_lock",
-      "file": "assets/sprites/v3/roj/deal_door_lock.png",
-      "size": [
-        560,
-        340
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "łańcuch z kłódką na zamkniętych drzwiach, w (182, 300)"
-    },
-    {
       "id": "deal_heaven_booth",
       "file": "assets/sprites/v3/roj/deal_heaven_booth.png",
       "size": [
@@ -43641,34 +43710,6 @@
       "source": "art/v3/three/roj_25_12/ability_salt_pump/"
     },
     {
-      "id": "ability_salt_pump_wave",
-      "file": "assets/sprites/v3/roj/ability_salt_pump_wave.png",
-      "size": [
-        384,
-        128
-      ],
-      "scale": 1,
-      "frames": 10,
-      "filter": "nearest",
-      "category": "Animacje",
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/ability_salt_pump/"
-    },
-    {
-      "id": "ability_salt_pump_crust",
-      "file": "assets/sprites/v3/roj/ability_salt_pump_crust.png",
-      "size": [
-        384,
-        64
-      ],
-      "scale": 1,
-      "frames": 8,
-      "filter": "nearest",
-      "category": "Animacje",
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/ability_salt_pump/"
-    },
-    {
       "id": "fx_ability_seal_generator_rise",
       "file": "assets/sprites/v3/roj/ability_seal_generator_rise.png",
       "size": [
@@ -44441,21 +44482,21 @@
       "id": "icons_waves_timebomb_next",
       "file": "assets/sprites/v3/cellar/victim_timebomb.png",
       "size": [
-        84,
-        92
+        92,
+        100
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "region": [
-        30,
-        26,
-        84,
-        92
+        48,
+        2,
+        92,
+        100
       ],
       "display_scale": 1,
-      "source": "wycinek victim_timebomb (zegar na plecach)",
+      "source": "wycinek victim_timebomb (zegar w piersi)",
       "note": "tabliczka zapowiedzi fali; brak osobnej ikony",
       "filter": "linear"
     },
@@ -44463,21 +44504,21 @@
       "id": "icons_waves_timebomb_now",
       "file": "assets/sprites/v3/cellar/victim_timebomb.png",
       "size": [
-        84,
-        92
+        92,
+        100
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
       "region": [
-        30,
-        26,
-        84,
-        92
+        48,
+        2,
+        92,
+        100
       ],
       "display_scale": 1,
-      "source": "wycinek victim_timebomb (zegar na plecach)",
+      "source": "wycinek victim_timebomb (zegar w piersi)",
       "note": "tabliczka zapowiedzi fali; brak osobnej ikony",
       "filter": "linear"
     },

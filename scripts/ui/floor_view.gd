@@ -218,6 +218,12 @@ func set_selected_machine(machine_id: int) -> void:
 		(_views[id] as MachineView).selected = id == machine_id
 
 
+## Maszyny, które obejmie stawiana wspierająca (id; puste – nikt).
+func set_aided(ids: Array) -> void:
+	for id: int in _views:
+		(_views[id] as MachineView).aided = ids.has(id)
+
+
 ## Warstwa znaków na posadzce: nad tłem, pod podestami, Maszynami i ich cieniem (MachineSummonFx).
 func decal_layer() -> Control:
 	return _decals

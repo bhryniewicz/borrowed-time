@@ -13,6 +13,7 @@ func before_each() -> void:
 	GameAPI.max_ticks = 0
 	GameAPI.sim_mode = true
 	Meta.reset()
+	_beat_all("condemned")
 
 
 func after_each() -> void:
@@ -20,6 +21,13 @@ func after_each() -> void:
 	Flow.reset_between()
 	DB.reset_overrides()
 	Meta.reset()
+
+
+## Postac pokonala wszystkich bossow glownych – wyzsze poziomy otwarte.
+func _beat_all(who: String) -> void:
+	Meta.boss_stamps[who] = {}
+	for at in PhaseSystem.Depth.boss_floors():
+		Meta.boss_stamps[who][str(at)] = 1
 
 
 func _pick(id: String) -> Dictionary:
@@ -44,6 +52,49 @@ func test_list_and_choice() -> void:
 	assert_false(_pick("nope")["ok"])
 	var bad := GameAPI.decide({"id": "begin_life", "params": {"difficulty": "nope"}})
 	assert_eq(bad["result"]["why_disabled"], "unknown_difficulty")
+
+
+func test_locked_until_all_bosses_of_that_character() -> void:
+	Meta.boss_stamps = {"condemned": {str(PhaseSystem.Depth.base()): 1}}
+	var list := StartFlow.difficulties()
+	assert_eq(list.map(func(l: Dictionary) -> bool: return l["locked"]), [false, true, true])
+	assert_eq([list[1]["why"], list[1]["locked_args"]], ["difficulty_locked", {"n": 1, "of": 2}])
+	assert_eq(tr(str(list[1]["locked_key"])).format(list[1]["locked_args"]).count("{"), 0)
+	assert_eq([list[0]["why"], list[0]["locked_key"]], ["", ""])
+	assert_eq(_pick(HARD)["result"]["why_disabled"], "difficulty_locked")
+	var r := GameAPI.decide({"id": "begin_life", "params": {"difficulty": HARD}})
+	assert_eq(r["result"]["why_disabled"], "difficulty_locked")
+	_beat_all("butcher")
+	var for_butcher := {"id": "set_difficulty", "params": {"difficulty": HARD, "character": "butcher"}}
+	assert_true(GameAPI.decide(for_butcher)["ok"])
+	assert_eq(String(StartFlow.Difficulty.selected(&"butcher")), HARD)
+	assert_eq(String(StartFlow.Difficulty.selected(&"condemned")), "full_time", "zamkniety dla niej = domyslny")
+	var rows := {}
+	for c: Dictionary in GameAPI.snapshot()["characters"]:
+		rows[c["id"]] = c["difficulties"][2]["locked"]
+	assert_eq([rows["butcher"], rows["condemned"]], [false, true])
+	_begin()
+	assert_eq(String(Run.difficulty), "full_time")
+
+
+func test_simulation_can_force_a_locked_level() -> void:
+	Meta.boss_stamps = {}
+	GameAPI.allow_locked = true
+	_begin({"difficulty": HARD})
+	GameAPI.allow_locked = false
+	assert_eq(String(Run.difficulty), HARD)
+
+
+## Przegrana: Udzialy bez mnoznika poziomu, bez jego wiersza.
+func test_loss_pays_without_multiplier() -> void:
+	DB.balance.override("share_gamble.offer_chance_lost", 0.0)
+	_begin({"difficulty": HARD})
+	Run.life.add_found(10, &"test")
+	var s := GameAPI.end_life(&"sand_out")
+	assert_eq(int(s["scars_total"]), int(s["scars_time"]) + int(s["scars_bonus"]) + int(s["scars_found"]))
+	assert_gt(int(s["scars_total"]), 0)
+	assert_eq(int(s["scars_difficulty"]), 0)
+	assert_false((s["scar_rows"] as Array).any(func(r: Dictionary) -> bool: return r["id"] == "difficulty"))
 
 
 func test_choice_reaches_life_from_character_screen() -> void:
@@ -136,7 +187,7 @@ func test_tutorial_always_first_level() -> void:
 
 
 func test_validate_catches_bad_data() -> void:
-	var keys := {}
+	var keys := {Run.Difficulty.LOCKED_KEY: true}
 	for l in StartFlow.difficulties():
 		keys[l["name_key"]] = true
 		keys[l["desc_key"]] = true

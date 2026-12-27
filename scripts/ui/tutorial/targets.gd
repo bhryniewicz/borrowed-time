@@ -2,7 +2,7 @@
 # prawdziwych węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
 extends RefCounted
 
-## Ekrany wyboru i raport: bez przygaszenia i flamastra, okno rozmowy tylko je omija.
+## Ekrany wyboru i raport: okno rozmowy je omija, a flamaster zakreśla druki do wyboru (na raporcie nic).
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
 const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
@@ -82,7 +82,11 @@ func spots(names: Array) -> Array[Dictionary]:
 	if names.has("permits"):
 		permits = _permits()
 	for n: String in names:
-		if n in SCREENS or n == "tab_machines" and (PLACE.placing() or not permits.is_empty()):
+		if n in SCREENS:
+			for r: Rect2 in _choices() if n != "report" else _one(Rect2()):
+				out.append({"name": n, "rect": r})
+			continue
+		if n == "tab_machines" and (PLACE.placing() or not permits.is_empty()):
 			continue
 		var found := permits if n == "permits" else _of(n)
 		if n in FIELD and PanelTabs.is_open():
@@ -91,6 +95,28 @@ func spots(names: Array) -> Array[Dictionary]:
 		for r: Rect2 in found.slice(0, most):
 			if r.has_area():
 				out.append({"name": n, "rect": r.intersection(view)})
+	return out
+
+
+## Etap kroku budowy – końcówka klucza tekstu: zakładka → pieczątka na druku → gniazdo.
+func part(names: Array) -> String:
+	if names.has("nests") and PLACE.placing():
+		return "_NEST"
+	return "_PERMIT" if names.has("permits") and not _permits().is_empty() else ""
+
+
+## Druki, które można teraz wybrać: ekran wyboru stoi i czeka albo otwarte są drzwi firm.
+func _choices() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for n: Node in cellar.find_children("*", "ChoiceFullscreen", true, false):
+		var c := n as ChoiceFullscreen
+		if c.state == ChoiceFullscreen.St.OPEN and c.is_visible_in_tree():
+			for f in c.forms():
+				if f.available():
+					out.append(f.get_global_rect())
+	for n: Node in cellar.find_children("Doors", "Control", true, false):
+		if n is DOORS and (n as DOORS).is_visible_in_tree():
+			out.append_array((n as DOORS).leaves())
 	return out
 
 
@@ -172,6 +198,12 @@ func bag() -> Array[Rect2]:
 	return _node(cellar.get(&"_gear") as Control if cellar != null else null)
 
 
+## Pasek trasy (albo sztandar) u góry pola.
+func top_bar() -> Array[Rect2]:
+	var bar := hud().route if hud() != null else null
+	return _node(bar) if bar != null and bar.is_visible_in_tree() else _plaque()
+
+
 ## Tabliczka zakładki: miejsce z ramy (węzeł przycisku bywa szerszy).
 func _tab(id: StringName) -> Array[Rect2]:
 	var b := panel.tabs().button(id) if panel.tabs() != null else null
@@ -219,19 +251,25 @@ func _floor() -> Array[Rect2]:
 
 ## Wolne gniazda, gdy gracz wskazuje miejsce pod kupioną Maszynę.
 func _nests() -> Array[Rect2]:
+	return _free_nests(false) if PLACE.placing() else _one(Rect2())
+
+
+## Wolne gniazda: sama obręcz albo (`body`) z miejscem na Maszynę.
+func _free_nests(body: bool) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var hub := cellar.get_node_or_null(^"Nests")
-	if hub != null and PLACE.placing():
+	if hub != null:
 		for i in hub.view.cells.size():
 			if hub.view.is_free(i):
-				out.append(hub.mode.pad_rect(i))
+				out.append(hub.mode.nest_rect(i) if body else hub.mode.pad_rect(i))
 	return out
 
 
-## Czego okno rozmowy ma nie zasłaniać przy wskazywaniu: instrukcja i wszystkie wolne gniazda.
-func placing_keep() -> Array[Rect2]:
-	var out := _nests()
-	out.append((cellar.get_node(^"Nests").mode as PLACE).slip_rect())
+## Czego okno rozmowy ma nie zasłaniać w kroku budowy: gniazda, stojące Maszyny i instrukcja wskazywania.
+func nests_keep() -> Array[Rect2]:
+	var out := _free_nests(true)
+	out.append_array(_floor())
+	out.append_array(_one((cellar.get_node(^"Nests").mode as PLACE).slip_rect()))
 	return out
 
 

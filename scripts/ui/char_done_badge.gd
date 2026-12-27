@@ -1,7 +1,6 @@
 # CharDoneBadge – odznaka ukończenia gry daną postacią, na dole karty pracownika (CharInfoBody). Trzy stany:
-# 0 – puste miejsce (blady odcisk), 1 – przejście (tusz), 2 – przejście bez umów obcych firm (pomalowana).
-# Poziom czyta z Meta.character_goals[DONE_BY] = {id postaci: 0–2}; brak wpisu = 0. Tylko odczyt – zapis należy do
-# rozliczenia życia (CharacterSystem).
+# 0 – puste miejsce (blady odcisk), 1 – pierwszy boss główny (tusz), 2 – wszyscy bossowie główni (pomalowana).
+# Poziom = ilu bossów głównych pokonała postać (run_depth.gd, done_level). Tylko odczyt.
 # Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 dogrywa taśmę `_2_gain` (para bez
 # taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH (sprawa samego widoku, poza zapisem gry).
 # „Ogranicz ruch” – od razu stan końcowy.
@@ -12,7 +11,6 @@ extends Control
 ## Para ikon: 1 – sam tusz, 2 – ten sam rysunek pomalowany. Czaszka (wybór autora, 26.12.2026).
 const PAIR := "done_ink_a"
 
-const DONE_BY := "done_by_character"
 const MAX_LEVEL := 2
 const LEVEL_TEX: Array[String] = ["_empty", "_1", "_2"]
 const GAIN_TEX := "_2_gain"
@@ -40,10 +38,9 @@ var _frame := -1  # klatka taśmy; -1 = obraz poziomu
 var _tw: Tween
 
 
-## Poziom ukończenia postaci `id` zapisany w Meta.
+## Poziom ukończenia klasy postaci `id`.
 static func level_of(id: StringName) -> int:
-	var by: Variant = Meta.character_goals.get(DONE_BY, {})
-	return clampi(int((by as Dictionary).get(String(id), 0)), 0, MAX_LEVEL) if by is Dictionary else 0
+	return mini(PhaseSystem.Depth.done_level(id), MAX_LEVEL)
 
 
 static func tex_id(lvl: int, small := true) -> StringName:
@@ -139,17 +136,23 @@ func _draw() -> void:
 
 ## Dymek: duża odznaka, nazwa poziomu i co oznacza.
 func _make_custom_tooltip(_text: String) -> Object:
+	return tip(tex_id(level, false), BIG, tr("UI_CHAR_DONE_%d" % level), tr("UI_CHAR_DONE_%d_DESC" % level))
+
+
+## Dymek z rysunkiem `art`, nagłówkiem i opisem – też dla znaków klasy (char_class_marks.gd).
+static func tip(art: StringName, px: Vector2, title: String, about: String) -> Control:
 	var row := UiBits.hbox(16)
-	var icon := LevelPaper.art(UiAssets.texture(tex_id(level, false)), Rect2(Vector2.ZERO, BIG))
-	icon.custom_minimum_size = BIG
-	icon.texture_filter = UiAssets.texture_filter(tex_id(level, false))
+	var icon := LevelPaper.art(UiAssets.texture(art), Rect2(Vector2.ZERO, px))
+	icon.custom_minimum_size = px
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.texture_filter = UiAssets.texture_filter(art)
 	row.add_child(icon)
 	var col := UiBits.vbox(6)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	var head := CharInfoBody.silk(tr("UI_CHAR_DONE_%d" % level), 16, Pal.SCAB)
+	var head := CharInfoBody.silk(title, 16, Pal.SCAB)
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	head.custom_minimum_size.x = TIP_W
-	var desc := CharInfoBody.text(tr("UI_CHAR_DONE_%d_DESC" % level), Pal.INK, TIP_W)
+	var desc := CharInfoBody.text(about, Pal.INK, TIP_W)
 	for l: Label in [head, desc]:
 		CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
 		col.add_child(l)

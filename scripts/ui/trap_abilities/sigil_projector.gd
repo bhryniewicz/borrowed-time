@@ -1,4 +1,4 @@
-# ŁADUNEK SĄSIADÓW (Projektor sigili): po posadzce biegnie prąd do ładowanych pułapek, a na ich obudowach zapala się
+# WSPÓLNY ŁADUNEK (Projektor sigili): po posadzce biegnie prąd do ładowanych pułapek, a na ich obudowach zapala się
 # tyle lampek, ile zostało mocniejszych uderzeń (`charges` wzmocnienia `charged` ze snapshotu). Mocniejsze uderzenie
 # gasi jedną i sypie iskrami na trafionym stworze; przed przepadnięciem ładunku reszta miga.
 # Taśmy i czasy: data/trap_ability_fx/sigil_projector.json.

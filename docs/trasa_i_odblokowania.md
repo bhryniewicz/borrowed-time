@@ -4,16 +4,16 @@ Stan na 27.12.2026. **Część 1 opisuje grę sprzed zmiany. Część 2 (firmy z
 
 **W skrócie**
 
-- Dziś wybór firmy (NIMB albo Siarka i Synowie) nie zmienia trasy. Wszystkie piętra losują się na starcie, zanim gracz zobaczy pierwsze drzwi firm.
-- Umowa z firmą to **pakt**: daje przedmioty, perk albo waluty i nie zmienia sal ani cen. Na karcie „Schodzę” widać pieczęć firmy, a drzwi konkurencji są potem częściej zamknięte.
+- Na 1. piętrze nie ma firm. Od 2. piętra na każdym stoi **dokładnie jedna**: NIMB albo Siarka i Synowie. Na 2. piętrze szanse są równe, potem każda podpisana umowa przechyla je w stronę tej firmy (część 6).
+- Umowa z firmą to **pakt**: daje przedmioty, perk albo waluty i nie zmienia sal ani cen. Na karcie „Schodzę” widać pieczęć firmy.
 - Pomysł, żeby firma układała sale następnego piętra (część 2), jest odłożony.
-- Przebieg ma **5 pięter**. Na 5. stoi pierwszy boss fabularny; pokonanie go odblokowuje na stałe piętra 6–8 (części 3 i 7). Rozwidlenie dróg to dalej tylko propozycja.
+- Przebieg ma **5 pięter**. Na 5. stoi pierwszy boss fabularny; pokonanie go daną postacią odblokowuje jej na stałe piętra 6–8 (części 3 i 7). Rozwidlenie dróg to dalej tylko propozycja.
 
 **Słowa w tym pliku**
 
 - **Sala** – jedna zwykła fala stworów.
 - **Horda** – duża fala z bossem. Na piętrze są dwie: w środku i na końcu.
-- **Drzwi firm** – przystanek, na którym wybiera się NIMB albo Siarkę i można podpisać jedną umowę.
+- **Drzwi firmy** – przystanek z jednymi drzwiami. Można wejść i podpisać jedną umowę albo ominąć.
 
 ---
 
@@ -174,7 +174,7 @@ Decyzje z 27.12.2026. Wcześniejsza propozycja (3 piętra na start) odpada.
 - **Minimum to 5 pięter.** Tyle ma każdy przebieg.
 - **Na 5. piętrze stoi pierwszy boss fabularny.** Daje kawałek lore i pieczątkę. Bossowie na piętrach 1–4 to mini-bossowie.
 - **Głębia sięga na razie 8. piętra.** Co stanie dalej i jacy bossowie, autor ustali później.
-- **Po bossie 5. piętra gracz wybiera:** „Zamykam zlecenie” (wygrana) albo „Schodzę głębiej”. Przy pierwszej wygranej wyboru nie ma, zlecenie się kończy.
+- **Po bossie 5. piętra gracz wybiera:** „Zamykam zlecenie” (wygrana) albo „Schodzę głębiej”. Przy pierwszej wygranej daną postacią wyboru nie ma, zlecenie się kończy.
 - **Firmy to pakt.** Dają przedmioty, perki albo waluty i wpływ na późniejsze ścieżki. Nie dają questów.
 
 ### Co z tego jest w grze
@@ -182,16 +182,18 @@ Decyzje z 27.12.2026. Wcześniejsza propozycja (3 piętra na start) odpada.
 | Decyzja | Stan |
 | --- | --- |
 | 5 pięter, potem do 8 | działa |
-| Boss na 5. otwiera piętra 6–8, raport pisze „Odblokowano: piętra 6–8” | działa |
+| Boss na 5. otwiera piętra 6–8, druga kartka raportu pisze „Odblokowano: piętra 6–8” z imieniem postaci | działa |
 | Wybór „Zamykam zlecenie” / „Schodzę głębiej” | działa |
 | Pieczątka za bossa | tylko w zapisie, gracz jej nie widzi |
-| Lore za bossa | tekst gotowy (`LORE_BOSS_5`), gra go nie pokazuje |
-| Głębia otwiera się osobno dla każdej postaci | **nie działa:** otwiera się od razu dla wszystkich |
-| Na 1. piętrze nie ma firm, od 2. stoi na każdym dokładnie jedna | **nie działa:** liczbę drzwi dalej losuje tabela z części 1 |
-| Trudny poziom dopiero po pokonaniu wszystkich bossów daną postacią | **nie działa:** wszystkie poziomy są otwarte od razu |
-| Trzy znaki klasy: bez umów, z NIMB, z Siarką | **nie działa** |
+| Lore za bossa | działa: druga kartka raportu z wpisem (`LORE_BOSS_5`) i pieczątką, po pierwszym pokonaniu daną postacią |
+| Głębia otwiera się osobno dla każdej postaci | działa |
+| Na 1. piętrze nie ma firm, od 2. stoi na każdym dokładnie jedna | działa |
+| Trudny poziom dopiero po pokonaniu wszystkich bossów daną postacią | działa w zasadach; ekran wyboru nie pokazuje jeszcze powodu |
+| Trzy znaki klasy: bez umów, z NIMB, z Siarką | działa: karta postaci, obok odznaki ukończenia; niezdobyte są blade, dymek mówi, za co są |
+| Koszt czasu z druku nie przechodzi na następne piętro | działa |
+| Mnożnik Udziałów za poziom trudności tylko za wykonane zlecenie | działa |
 
-Cztery ostatnie wiersze pochodzą z odpowiedzi autora zapisanych w `docs/decyzje_gameplay.md`, „Runda 27.12 (9)”.
+Sześć ostatnich wierszy pochodzi z odpowiedzi autora zapisanych w `docs/decyzje_gameplay.md`, „Runda 27.12 (9)”.
 
 ### Czy da się to dziś wygrać
 
@@ -338,15 +340,18 @@ Nowych grafik nie potrzeba: ikony i pieczęcie obu firm już są. Do sprawdzenia
 
 ## 6. Wdrożone roboczo (27.12.2026)
 
-Umowa z NIMB albo Siarką i Synami to pakt. Liczby są robocze, z walką nikt ich nie zmierzył.
+Na 1. piętrze nie ma firm, od 2. na każdym stoi dokładnie jedna. Umowa z nią to pakt. Liczby są robocze, z walką nikt ich nie zmierzył.
 
 **Co działa**
 
 - Umowa daje to, co stoi na druku: przedmioty, perk albo waluty. Tak jak przed tą zmianą.
 - Gracz „trzyma” z firmą z **ostatniej ważnej** umowy. Umowa unieważniona przez kontrolera się nie liczy.
 - Na karcie „Schodzę” wisi pieczęć tej firmy, bez dymka. Grafika pieczęci jest tymczasowa.
-- Na następnym piętrze drzwi tej firmy są zawsze otwarte, o ile ma jeszcze druki. Drzwi konkurencji są zamknięte z szansą **25%** przy jednej ważnej umowie i **50%** od dwóch. Bez umów to 12,5% na firmę.
-- Na zamkniętych drzwiach jest napis „Trzymasz z konkurencją”.
+- Która firma stoi na piętrze, losuje się przy wejściu na nie. Na 2. piętrze szanse są równe: **50% na 50%**. Każda podpisana umowa dodaje swojej firmie **10 punktów** (jedna umowa z Siarką: 60% na 40%). Żadna nie spada poniżej 10%.
+- Umowa unieważniona przez kontrolera dalej przechyla szanse, bo gracz ją podpisał.
+- Firma, której skończyły się druki, już nie przychodzi. Zamkniętych drzwi nie ma.
+- Drzwi stoją najwcześniej przed 2. falą, najpóźniej przed mini-bossem w środku piętra.
+- Czas do oddania „za 180 s” przepada, jeśli gracz wcześniej zejdzie na następne piętro. Stały haczyk („co 90 s tracisz 10 s”) działa dalej, bo jego zysk też trwa.
 
 **Czego umowa nie zmienia:** sal, liczby stworów, Sklepów na trasie, zapłaty za fale i kontroli na trasie. Firma nie daje też sama z siebie zniżki ani darmowej naprawy na następnym piętrze. Trasa wylosowana na starcie zostaje taka sama. Same druki mogą dalej dawać na przykład niższe ceny, jeśli tak na nich napisano.
 
@@ -355,9 +360,10 @@ Umowa z NIMB albo Siarką i Synami to pakt. Liczby są robocze, z walką nikt ic
 **Dla programistów**
 
 - Stan: `run.side_deals.ally` = `{firm, signatures, because}`, `{}` = z nikim. Wynika z zapisanej listy `signed`, więc zapis gry się nie zmienił.
-- Karta: `run.phase.offer.firm` (id firmy albo `""`), to samo pole w zdarzeniu `descend_offered`. Piętro: `run.phase.floor_firm` = `ally` z chwili wejścia.
-- Liczby: `data/balance.json` → `phase.route.firms` (`enabled`, `from_floor`, `rival_closed_chance`). `enabled: false` wyłącza pieczęć i wpływ na drzwi, stan zostaje.
-- Kod: `scripts/systems/floor_firm.gd`, drzwi `scripts/systems/side_deal_system.gd`, pieczęć `scripts/ui/stay_card.gd`. Test: `tests/unit/test_floor_firm.gd`. Podgląd: `tests/scenes/floor_firm_probe.tscn`.
+- Karta: `run.phase.offer.firm` (id firmy albo `""`), to samo pole w zdarzeniu `descend_offered`.
+- Firma piętra: `run.phase.floor_firm` = `{firm, chance}` (`{}` na 1. piętrze), ta sama w `run.phase.route[].firm` na węźle `event`; `door` wypełnia się po wejściu. Szanse piętro niżej: `run.phase.ahead.firms` = `{nimbus, sulphur}`.
+- Liczby: `data/balance.json` → `phase.route.firms` (`from_floor`, `good`, `evil`, `good_chance`, `step`, `min_chance`). Firmy wyłącza `phase.route.event.enabled`.
+- Kod: `scripts/systems/floor_firm.gd`, miejsce na trasie `scripts/systems/floor_gen.gd`, drzwi `scripts/systems/side_deal_system.gd`, pieczęć `scripts/ui/stay_card.gd`. Test: `tests/unit/test_floor_firm.gd`. Podgląd: `tests/scenes/floor_firm_probe.tscn`.
 
 ---
 
@@ -368,12 +374,15 @@ Wszystkie liczby są robocze.
 **Co widzi gracz**
 
 - Każdy przebieg ma 5 pięter. Na końcu pięter 1–4 stoi mini-boss, na końcu 5. boss główny (Audytor generalny).
-- Pierwsze pokonanie go kończy przebieg wygraną i na stałe otwiera piętra 6–8. Na raporcie końcowym stoi jedna linia: „Odblokowano: piętra 6–8”.
-- Od następnego przebiegu po bossie 5. piętra gra pyta „Co dalej?”: **Zamykam zlecenie** (wygrana jak dziś) albo **Schodzę głębiej**.
+- Pierwsze pokonanie go daną postacią kończy przebieg wygraną i na stałe otwiera tej postaci piętra 6–8. Na raporcie końcowym stoi jedna linia: „Odblokowano: piętra 6–8”.
+- Od następnego przebiegu tą postacią po bossie 5. piętra gra pyta „Co dalej?”: **Zamykam zlecenie** (wygrana jak dziś) albo **Schodzę głębiej**.
 - Na 8. piętrze czeka ten sam boss główny z większym życiem (×1,5).
 - Karta zejścia pokazuje nazwę następnego piętra i to, na którym piętrze czeka jaki boss.
 - Śmierć na piętrach 6–8 nie odbiera wygranej z 5. piętra. Zerwanie zlecenia odbiera, ale pieczątka bossa zostaje.
-- Stare zapisy zaczynają bez odblokowanej głębi, także z wygranymi na koncie.
+- Dwa wyższe poziomy trudności są zamknięte, dopóki postać nie pokona bossa 5. i bossa 8. piętra. Pierwszy poziom jest zawsze otwarty.
+- Poziom ukończenia klasy to liczba pokonanych bossów: 0, 1 albo 2. Osobno zbiera się trzy znaki za wygrane zlecenie: bez umów, z umową NIMB, z umową Siarki. Wygrana z umowami obu firm daje oba znaki.
+- Mnożnik Udziałów za poziom trudności działa tylko za wykonane zlecenie. Po przegranej Udziały są bez mnożnika.
+- Stare zapisy: jeśli głębia była już otwarta, dostaje ją każda postać z wygraną. Wygrane sprzed 5 pięter głębi nie otwierają. Dawna odznaka „bez umów” zamienia się w znak „bez umów”.
 - Gdy kończą się perki po hordach, wolne miejsca w wyborze zajmują wypłaty: Krew, Dusze, Zawory.
 
 **Piętra**
@@ -401,7 +410,8 @@ Piętra 1–3 mają te same plany co wcześniej. Wzory przedłużenia, n = numer
 - Plany, nazwy i pule stworów: `data/floors.json`, po jednym wpisie na piętro. Osobnych pól dla ostatniego piętra już nie ma.
 - Snapshot `run.phase`: `depths` (piętra tego przebiegu), `floors` = `{base, deep, deep_open}`, `ahead` = `{depth, name, boss, locked, goal {depth, name, boss, boss_name}}` (`{}` na dnie). `offer`: `can_close`, `next_name`, `next_boss`, `goal`.
 - Akcja `close_order` („Zamykam zlecenie”); zejście głębiej to zwykłe `descend_floor`.
-- Zapis stały, schemat 12: `deep_unlocked`, `boss_stamps` {piętro: ile razy}. Zdarzenie `depth_unlocked`, pole podsumowania `unlocked_floors` = `{from, to, lore_key}`.
+- Zapis stały, schemat 13: `boss_stamps` {postać: {piętro: ile razy}} – z niego wynika głębia, poziom ukończenia i trudność; `character_goals.marks_by_character` {postać: [znaki]}. Zdarzenie `depth_unlocked`, pola podsumowania `unlocked_floors` = `{from, to, lore_key, character}`, `unlocked_difficulties`, `new_marks`.
+- Karta postaci, `characters[]`: `deep_open`, `bosses`, `done_level`, `done_max`, `marks`, `difficulties` (z `locked`, `why`, `locked_key`, `locked_args`). Poziom zamyka `needs_all_bosses` w `difficulty.levels`.
 - Wpis lore: tekst `LORE_BOSS_5`. Gra jeszcze nigdzie nie pokazuje jego treści.
 - Wypłaty zamiast perków: `phase.reward.supplies`.
 - Test: `tests/unit/test_deep_floors.gd`.

@@ -24,7 +24,6 @@ func _ready() -> void:
 				Settings.reduce_motion = true
 	add_child(AudioHub.new())
 	Calm.apply()
-	DB.balance.override("credit.waiver.win_chance", win)
 	GameAPI.start_life({"seed": 5})
 	Run.earn(&"blood", 1000, &"probe")
 	Run.credit._offer()
@@ -33,5 +32,6 @@ func _ready() -> void:
 	add_child(s)
 	s.skip()
 	s.form.pick_at(0)
-	await get_tree().create_timer(0.5).timeout
+	DB.balance.override("credit.waiver.win_chance", win)  # po zbudowaniu druku – na nim stoi szansa z danych
+	await get_tree().create_timer(1.0).timeout
 	s.form.gamble_here()

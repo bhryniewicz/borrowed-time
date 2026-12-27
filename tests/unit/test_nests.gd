@@ -31,9 +31,7 @@ func test_nests_and_cells() -> void:
 	assert_eq(Run.machines.instances[0].cells, [0] as Array[int])
 	var c: Dictionary = GameAPI.snapshot()["run"]["floor"]["cells"][0]
 	assert_eq([c["nest"], c["base_x"], c["base_y"], c["x"], c["y"]], ["n0", 698.0, 716.0, 596.0, 536.0])
-	assert_eq(Run.floor_sys.distance(0, 0), 0)
-	assert_eq(Run.floor_sys.distance(0, 1), 1)
-	assert_eq(Run.floor_sys.distance(7, 1), 2)
+	assert_eq(Run.floor_sys.nest_px(0, 1), 221.0)
 
 
 func test_build_slot() -> void:

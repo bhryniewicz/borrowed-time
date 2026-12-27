@@ -1,4 +1,4 @@
-# Pancerz z opilkow (Mlyn relikwii): po zabojstwach na sali mlyn i sasiedzi dostaja pancerz (mniej obrazen) i kolce
+# Pancerz z opilkow (Mlyn relikwii): po zabojstwach na sali mlyn i pulapki w zasiegu dostaja pancerz i kolce
 # (czesc ciosu wraca do bijacego). Jednorazowa: trwaja same wzmocnienia (buff_s), kolejne odpalenie liczy ich czas
 # od nowa. Liczby: data/trap_abilities/relic_mill.json.
 extends "res://scripts/systems/trap_abilities/base.gd"

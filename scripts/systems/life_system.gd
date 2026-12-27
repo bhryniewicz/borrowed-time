@@ -4,7 +4,7 @@
 # potem GameAPI.end_life(&"sand_out"). Zero w pauzie albo przy otwartej nakladce Kajdan czeka na jej koniec.
 # Wygrana biegu: PhaseSystem.won (boss ostatniego pietra) → end_life(level_closed) przed sprawdzeniem piasku.
 # Wzor Blizn (D6 – ROBOCZE, dobiera Analityk): floor(minuty × scars_per_minute)
-# + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione, razem × stat shares_mult (poziom trudnosci);
+# + premie first_bonuses (w tym za ukonczone zlecenie) + znalezione, razem × stat shares_mult (trudnosc, tylko wygrana);
 # naliczanie i progi kursu – ShareTrackSystem.
 # Liczby: balance.json → life. Specyfikacja: mechaniki/00 §10, API.md.
 class_name LifeSystem
@@ -149,8 +149,8 @@ func settle(summary: Dictionary) -> Dictionary:
 	if found > 0:
 		rows.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": found})
 	var base := maxi(0, scars_time + bonus_total + found)
-	# Poziom trudnosci (stat shares_mult): osobny wiersz z roznica.
-	var mult := effects.stat(&"shares_mult")
+	# Poziom trudnosci (stat shares_mult): osobny wiersz z roznica, tylko za wykonane zlecenie (autor 27.12.2026).
+	var mult := effects.stat(&"shares_mult") if s["finished"] == 1 else 1.0
 	var total := roundi(base * mult)
 	if total != base:
 		rows.append({"id": "difficulty", "label_key": "SCARS_DIFFICULTY_FMT", "args": {"k": mult}, "scars": total - base})

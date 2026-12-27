@@ -12,11 +12,13 @@
 # zapis: stan konta + perks_paid), shares_seen; pola perks_owned, perks_paid, perk_choices znikaja.
 # Schemat 11 (26.12.2026): character_goals.done_by_character {id: 1 | 2} – poziom 2 = wygrana bez umow obcych firm.
 # Schemat 12 (27.12.2026): deep_unlocked, boss_stamps; stary zapis zaczyna bez odblokowanej glebi, takze z wygranymi.
+# Schemat 13 (27.12.2026): boss_stamps osobno dla kazdej postaci (z nich glebia, trudnosc i ukonczenie klasy; pole
+# deep_unlocked znika), character_goals.marks_by_character zamiast done_by_character.
 # shares_pending (24.12.2026, bez zmiany schematu – brak = 0): premia czekajaca na decyzje ShareGambleSystem.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
-const SCHEMA_VERSION := 12
+const SCHEMA_VERSION := 13
 const DEFAULT_CHARACTER: StringName = &"condemned"
 ## head_only: licznik po Lombardzie Ciala (usuniety 22.12.2026) – zostaje tylko dla zgodnosci starych zapisow.
 const TOTALS_KEYS: Array[String] = ["kills", "spared", "survivors", "lives", "time_s", "trials_won", "head_only"]
@@ -30,7 +32,7 @@ var shares_pending: int = 0
 var lives_played: int = 0
 var characters_unlocked: Array[StringName] = [DEFAULT_CHARACTER]
 ## M11: postep celow odblokowania (CharacterSystem): {recruited_total: int, lives_by_character: {id: n},
-## done_by_character: {id: poziom ukonczenia 1–2}}.
+## marks_by_character: {id: [clean, <firma>…]}}.
 var character_goals: Dictionary = {}
 ## M11: ostatnio wybrana postac (begin_life / play_as) – zaznaczona na ekranie wyboru, domyslna dla begin_life {}.
 var last_character: StringName = DEFAULT_CHARACTER
@@ -48,9 +50,7 @@ var last_life_top_family: StringName = &""
 var carried_helper: StringName = &""
 ## M9: wygrane biegi.
 var wins: int = 0
-## Glebia (pietra phase.floors.base + 1 … deep) otwarta na stale po pierwszym bossie glownym (run_depth.gd).
-var deep_unlocked: bool = false
-## Pieczatki bossow glownych: {pietro (tekst): ile razy pokonany}.
+## Pieczatki bossow glownych: {id postaci: {pietro (tekst): ile razy pokonany}} (odczyt: run_depth.gd).
 var boss_stamps: Dictionary = {}
 ## Samouczek: pytanie przy pierwszej nowej grze juz padlo / szkolenie przerobione (brak w zapisie = false).
 var tutorial_asked: bool = false
@@ -77,7 +77,6 @@ func reset() -> void:
 	last_life_top_family = &""
 	carried_helper = &""
 	wins = 0
-	deep_unlocked = false
 	boss_stamps = {}
 	tutorial_asked = false
 	tutorial_seen = false
@@ -105,8 +104,7 @@ func to_dict() -> Dictionary:
 		"last_life_top_family": String(last_life_top_family),
 		"carried_helper": String(carried_helper),
 		"wins": wins,
-		"deep_unlocked": deep_unlocked,
-		"boss_stamps": boss_stamps.duplicate(),
+		"boss_stamps": boss_stamps.duplicate(true),
 		"tutorial_asked": tutorial_asked,
 		"tutorial_seen": tutorial_seen,
 		"tutorial_replay": tutorial_replay,
@@ -144,15 +142,15 @@ func load_from_dict(src: Dictionary) -> void:
 	last_life_top_family = StringName(str(d.get("last_life_top_family", "")))
 	carried_helper = StringName(str(d.get("carried_helper", "")))
 	wins = maxi(0, int(d.get("wins", 0)))
-	deep_unlocked = bool(d.get("deep_unlocked", false))
 	var stamps: Variant = d.get("boss_stamps", {})
-	boss_stamps = _json_ints((stamps as Dictionary).duplicate()) if stamps is Dictionary else {}
+	boss_stamps = _json_ints((stamps as Dictionary).duplicate(true)) if stamps is Dictionary else {}
 	tutorial_asked = bool(d.get("tutorial_asked", false))
 	tutorial_seen = bool(d.get("tutorial_seen", false))
 	tutorial_replay = bool(d.get("tutorial_replay", false))
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).
+## 12 -> 13 (27.12.2026): _to_character_stamps.
 ## 11 -> 12 (27.12.2026): deep_unlocked false, boss_stamps {} – dawna wygrana to boss 3. pietra, nie 5.
 ## 10 -> 11 (26.12.2026): poziomy ukonczenia postaci najwyzej 1 (wczesniej nic nie przyznawalo 2, a zapis nie pamieta,
 ## czy byly umowy obcych firm); zepsute pole znika.
@@ -199,7 +197,35 @@ static func migrate(src: Dictionary) -> Dictionary:
 		d["deep_unlocked"] = false
 		d["boss_stamps"] = {}
 		d["schema"] = 12
+	if int(d.get("schema", 1)) < 13:
+		_to_character_stamps(d)
+		d["schema"] = 13
 	return d
+
+
+## 12 -> 13: wspolna glebia przechodzi na kazda postac z wygrana (pieczatka bossa pietra base); dokladne pieczatki
+## przejmuje tylko jedyna taka postac – przy kilku nie wiadomo, czyje byly. Poziom ukonczenia 2 = znak „bez umow”.
+static func _to_character_stamps(d: Dictionary) -> void:
+	var goals: Dictionary = d["character_goals"] if d.get("character_goals") is Dictionary else {}
+	var done: Variant = goals.get("done_by_character")
+	goals.erase("done_by_character")
+	var old: Dictionary = d["boss_stamps"] if d.get("boss_stamps") is Dictionary else {}
+	var winners: Array = (done as Dictionary).keys().filter(func(id: Variant) -> bool:
+		return int(done[id]) >= 1) if done is Dictionary else []
+	var stamps := {}
+	if bool(d.get("deep_unlocked", false)):
+		var first := str(PhaseSystem.Depth.base())
+		for id: Variant in winners:
+			stamps[str(id)] = {first: 1}.merged(old, true) if winners.size() == 1 else {first: 1}
+	d["boss_stamps"] = stamps
+	d.erase("deep_unlocked")
+	var marks := {}
+	for id: Variant in winners:
+		if int(done[id]) >= 2:
+			marks[str(id)] = [CharacterSystem.MARK_CLEAN]
+	if not marks.is_empty():
+		goals[CharacterSystem.KEY_MARKS_BY] = marks
+	d["character_goals"] = goals
 
 
 ## 10 -> 11: poziom ukonczenia ze starego zapisu to najwyzej wygrany bieg.
@@ -207,12 +233,12 @@ static func _to_done_levels(d: Dictionary) -> void:
 	if not d.get("character_goals") is Dictionary:
 		return
 	var goals: Dictionary = d["character_goals"]
-	var done: Variant = goals.get(CharacterSystem.KEY_DONE_BY)
+	var done: Variant = goals.get("done_by_character")
 	if not done is Dictionary:
-		goals.erase(CharacterSystem.KEY_DONE_BY)
+		goals.erase("done_by_character")
 		return
 	for id: Variant in done:
-		done[id] = clampi(int(done[id]), 0, CharacterSystem.DONE_WON)
+		done[id] = clampi(int(done[id]), 0, 1)
 
 
 ## 9 -> 10: wydane Udzialy wracaja do kursu lacznego, postacie z minietych progow sa odblokowane.

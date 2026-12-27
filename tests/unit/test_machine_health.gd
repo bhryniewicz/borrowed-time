@@ -91,7 +91,7 @@ func test_attack_per_second_and_grouped_events() -> void:
 	assert_almost_eq(hp - _m(0).hp, 4.0, 0.001)
 	assert_eq(int(rec.call(&"count", "machine_hit")), 4)
 	assert_eq(Run.phase.to_json()["attackers"], [{"victim": (Run.chute.waiting()[0] as VictimSystem.VictimInst).id,
-		"machine": _m(0).id, "attack": 2.0}])
+		"machine": _m(0).id, "attack": 2.0, "effect": "break"}])
 
 
 func test_waiting_attack_by_ring() -> void:
@@ -217,7 +217,7 @@ func test_boss_attacks() -> void:
 	assert_true(Flow.until(PhaseSystem.HORDE))
 	GameAPI.advance(2)
 	assert_eq(MachineHealth.attacks(),
-		[{"victim": Run.phase.boss_id, "machine": _m(0).id, "attack": 3.0}] as Array[Dictionary])
+		[{"victim": Run.phase.boss_id, "machine": _m(0).id, "attack": 3.0, "effect": "break"}] as Array[Dictionary])
 	var hp := _m(0).hp
 	GameAPI.advance(DB.balance.s_to_ticks(1.0))
 	assert_almost_eq(hp - _m(0).hp, 3.0, 0.001)

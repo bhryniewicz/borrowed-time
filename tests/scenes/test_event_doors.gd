@@ -1,5 +1,5 @@
-# Ekran drzwi eventu (scripts/ui/side_deal/side_deal_doors.gd): malowane drzwi obu firm od razu na ekranie, jedno
-# zdanie i liczby z danych, wskazane się uchylają, zamknięte mają kłódkę i nie wpuszczają, wybór i „Omiń” idą przez
+# Ekran drzwi eventu (scripts/ui/side_deal/side_deal_doors.gd): malowane drzwi firmy piętra od razu na ekranie, jedno
+# zdanie i liczby z danych, wskazane się uchylają, wybór i „Omiń” idą przez
 # GameAPI, teksty mieszczą się w EN i PL; pasek trasy pokazuje znak wybranej firmy.
 extends GutTest
 
@@ -15,8 +15,14 @@ const FIRMS: Array[String] = ["nimbus", "sulphur"]
 
 func before_each() -> void:
 	Settings.reduce_motion = true
-	Flow.start({"phase.route.random": false, "phase.route.event": {"enabled": true, "every_floors": 1, "before": [2]},
-		"side_deals.doors.enabled": true, "side_deals.doors.single_chance": 0.0}, PLAN)
+	_start("nimbus")
+
+
+## Zycie z firma `firm` na przystanku juz na 1. pietrze.
+func _start(firm: String) -> void:
+	Flow.start({"phase.route.random": false, "phase.route.event": {"enabled": true, "before": [2]},
+		"phase.route.firms.from_floor": 1, "phase.route.firms.good_chance": float(firm == "nimbus"),
+		"phase.route.firms.min_chance": 0.0}, PLAN)
 
 
 func after_each() -> void:
@@ -45,14 +51,15 @@ func test_pictures_are_in_the_manifest() -> void:
 		assert_true(UiAssets.has(Bits.art(firm, "door_frame")))
 		assert_true(UiAssets.has(Bits.art(firm, "door_leaf")))
 		assert_eq(Vector2(UiAssets.frame_size(Bits.art(firm, "door_leaf"), Vector2i.ZERO)), Doors.LEAF.size)
-	assert_true(UiAssets.has(&"deal_door_lock"))
 
 
 func test_shown_at_once_with_numbers_from_data() -> void:
-	var s := _screen()
-	assert_true(s.visible and s.at_doors())
 	for i in FIRMS.size():
-		var d: Dictionary = Run.snapshot()["side_deals"]["doors"][i]
+		_start(FIRMS[i])
+		var s := _screen()
+		assert_true(s.visible and s.at_doors())
+		assert_eq(s.doors.buttons.size(), 1)
+		var d: Dictionary = Run.snapshot()["side_deals"]["doors"][0]
 		var t := _texts(s.doors.find_child("Room_" + FIRMS[i], true, false))
 		assert_string_contains(t, tr(str(d["name_key"])))
 		assert_string_contains(t, tr("SIDE_DOOR_%s_HINT" % FIRMS[i].to_upper()))
@@ -64,13 +71,12 @@ func test_shown_at_once_with_numbers_from_data() -> void:
 
 func test_pointed_door_opens_and_shuts_again() -> void:
 	var s := _screen()
-	s.doors.buttons[1].grab_focus()
-	s.doors._process(0.0)
-	assert_eq(s.doors.leaf_frame(1), Doors.OPEN_FRAMES - 1, "Ogranicz ruch: od razu otwarte")
-	assert_eq(s.doors.leaf_frame(0), 0)
 	s.doors.buttons[0].grab_focus()
 	s.doors._process(0.0)
-	assert_eq(s.doors.leaf_frame(1), 0)
+	assert_eq(s.doors.leaf_frame(0), Doors.OPEN_FRAMES - 1, "Ogranicz ruch: od razu otwarte")
+	s.decline.grab_focus()
+	s.doors._process(0.0)
+	assert_eq(s.doors.leaf_frame(0), 0)
 
 
 func test_door_swings_frame_by_frame() -> void:
@@ -91,18 +97,6 @@ func test_click_on_the_door_itself_enters() -> void:
 	assert_false(s.at_doors())
 	assert_eq(str(s.papers[0].deal["firm"]), "nimbus")
 	assert_eq(ROUTE.node_id(_event_node()), &"route_event_nimbus_current")
-
-
-func test_only_one_door_open() -> void:
-	var s := _screen()
-	Run.side_deals.doors[1].merge({"open": false, "why": "door_closed"}, true)
-	s.sync(Run.snapshot())
-	var room := s.doors.find_child("Room_sulphur", true, false)
-	assert_not_null(room.find_child("Lock", true, false))
-	assert_null(s.doors.find_child("Room_nimbus", true, false).find_child("Lock", true, false))
-	assert_true(s.doors.buttons[1].disabled)
-	assert_string_contains(_texts(room), tr("WHY_DOOR_CLOSED"))
-	assert_eq((room as Control).gui_input.get_connections().size(), 0)
 
 
 func test_walk_past_is_free() -> void:

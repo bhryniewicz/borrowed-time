@@ -1,16 +1,17 @@
 # Sonda oferty obcej korporacji w prawdziwej grze (main.tscn): przewija piętro do przystanku `event`.
 # Gra ręczna: godot --path . res://tests/scenes/side_deal_probe.tscn
 # Opcje: --corp=heaven|hell – wchodzi w drzwi tej firmy (bez opcji zostaje przy drzwiach)
+#   --firm=heaven|hell – czyje drzwi stoją (domyślnie jak --corp, bez niej NIMB)
 #   --step=doors|offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
 #   --deals=<id,id> – konkretne druki zamiast wylosowanych; --signed=<id,id> – umowy podpisane wcześniej
-#   --shut=heaven|hell – zamknięte drzwi; --coins=<n>; --lang=pl|en; --rm
+#   --coins=<n>; --lang=pl|en; --rm
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const FIRMS := {"heaven": "nimbus", "hell": "sulphur"}
 const MAX_STEPS := 4000
 
-var _arg := {"corp": "", "step": "", "deals": "", "signed": "", "shut": "", "coins": "4000", "lang": "pl"}
+var _arg := {"corp": "", "step": "", "deals": "", "signed": "", "firm": "", "coins": "4000", "lang": "pl"}
 
 
 func _ready() -> void:
@@ -26,8 +27,10 @@ func _ready() -> void:
 
 
 func _setup() -> void:
+	var hell := "hell" in [_arg["firm"], _arg["corp"]]
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.transitions.start_title": false, "phase.route.random": false,
-		"phase.route.event.enabled": true, "side_deals.doors.enabled": true, "side_deals.doors.single_chance": 0.0}})
+		"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1, "phase.route.firms.min_chance": 0.0,
+		"phase.route.firms.good_chance": float(not hell)}})
 	for cur: StringName in [&"blood", &"souls", &"scrap"]:
 		Run.earn(cur, int(_arg["coins"]), &"probe")
 	for id: String in str(_arg["signed"]).split(",", false):
@@ -38,10 +41,6 @@ func _setup() -> void:
 			break
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
-	for d: Dictionary in Run.side_deals.doors:
-		if d["firm"] == FIRMS.get(_arg["shut"], ""):
-			d["open"] = false
-			d["why"] = "door_closed"
 	if _arg["corp"] == "" or _arg["step"] == "doors":
 		return
 	GameAPI.decide({"id": "choose_event_door", "params": {"door": FIRMS[_arg["corp"]]}})

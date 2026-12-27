@@ -71,7 +71,8 @@ static func _stands_before(plan: Array, idx: int, places: Array) -> bool:
 static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	var out: Array[String] = []
 	if idx < plan.size() and (plan[idx] as Dictionary).has("stops"):
-		out.assign((plan[idx]["stops"] as Array).filter(func(s: String) -> bool: return s != EVENT or FloorFirm.stands_on(depth)))
+		out.assign((plan[idx]["stops"] as Array).filter(func(s: String) -> bool:
+			return s != EVENT or FloorFirm.stands_on(depth)))
 		return out
 	if event_before(plan, idx, depth):
 		out.append(EVENT)

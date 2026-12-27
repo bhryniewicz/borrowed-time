@@ -289,8 +289,9 @@ func open_levels() -> void:
 	_show_tip(-1)
 	_begin_btn.close_tip()
 	var corner := Vector2(1920, 1080)
-	_levels = LevelModal.open(self, _begin_btn.position - corner - ScreenFit.extra(self))
-	_levels.changed.connect(func(_id: String) -> void: _tag.refresh())
+	_levels = LevelModal.open(self, _begin_btn.position - corner - ScreenFit.extra(self),
+		StringName(str(_cur().get("id", ""))))
+	_levels.changed.connect(func(_id: String) -> void: _tag.refresh(_levels.who))
 	_levels.confirmed.connect(_begin)
 	_levels.closed.connect(func() -> void: _levels = null)
 
@@ -301,6 +302,7 @@ func _fill_begin(c: Dictionary) -> void:
 	var why := tr("WHY_%s" % str(a.get("why_disabled", "locked")).to_upper())
 	_begin_btn.caption = "" if on else why
 	_begin_btn.disabled = not on
+	_tag.refresh(StringName(str(c.get("id", ""))))
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 
 

@@ -35,6 +35,7 @@
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
+# Uklad gniazd i drog pietra: pole layout, losowany przy wejsciu (RoomLayout.draw).
 # Sklad fali i wejscia: WavePaths, losowane na wejsciu do fazy z PLANNED (przed fala), pole incoming = zapowiedz.
 # Start zegara pietra: FloorClock (pole clock) – piasek stoi, az UI pokaze czas pietra (tylko z ekranem).
 # Instancja: Run.phase.
@@ -51,7 +52,6 @@ const BossCard := preload("res://scripts/systems/boss_card.gd")
 const FloorClock := preload("res://scripts/systems/floor_clock.gd")
 const PlayWait := preload("res://scripts/systems/play_wait.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
-const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const WavePaths := preload("res://scripts/systems/wave_paths.gd")
 const STREAM: StringName = &"phase"
@@ -102,6 +102,8 @@ const SOURCE_BOSS_DRAIN: StringName = &"boss_drain"
 const SOURCE_WAVE_PAY: StringName = &"wave_pay"
 
 var depth: int = 0
+## Uklad gniazd i drog tego pietra (id z data/rooms.json layouts; "" = pierwszy z puli albo bez drog).
+var layout: String = ""
 var depths_total: int = 0
 var phase: StringName = &""
 ## Reszta przerwy (tylko BREAK odlicza; 0, gdy przerwa czeka na PLAY).
@@ -337,7 +339,7 @@ func is_last_entry() -> bool:
 
 
 ## Co czeka pietro nizej (Depth.ahead) + firms {firma: szansa 0–1} ({} = tam nie ma firmy); {} = to juz dno.
-func ahead_json() -> Dictionary:
+func _ahead_json() -> Dictionary:
 	var out := Depth.ahead(depth, deep_open)
 	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(depth + 1)})
 
@@ -361,7 +363,7 @@ func offer_json() -> Dictionary:
 func to_json() -> Dictionary:
 	return {
 		"enabled": true, "phase": String(phase), "mode": String(mode()), "depth": depth, "depths": depths_total,
-		"floors": Depth.to_json(deep_open), "ahead": ahead_json(),
+		"floors": Depth.to_json(deep_open), "ahead": _ahead_json(),
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
 		"break_total_s": break_total_s(),
 		"room": wave_idx + 1, "rooms_on_floor": plan.size(), "transition": moves.to_json(),
@@ -414,7 +416,6 @@ func actions() -> Array[Dictionary]:
 	if phase == SHOP:
 		out.append(_action(ACTION_LEAVE_SHOP, true, &""))
 	out.append_array(health.actions())
-	out.append_array(TimeBomb.actions())
 	return out
 
 
@@ -492,8 +493,6 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			_enter_floor(depth + 1)
 		MachineHealth.ACTION_REPAIR:
 			return health.repair_slot(int(params["slot"]))
-		TimeBomb.ACTION_SPARE:
-			return TimeBomb.toggle(int(params["victim"]))
 		ACTION_DEBUG_SKIP:
 			moves.finish(true)
 			clock.finish(FloorClock.BY_WAVE)
@@ -541,7 +540,7 @@ func mark_target(mult: float, ticks: int, source: StringName) -> bool:
 		return Run.effects.add_mod(&"boss_damage_mult", &"mult", mult, source, ticks)
 	var best: VictimSystem.VictimInst = null
 	for v: VictimSystem.VictimInst in Run.chute.waiting():
-		if not v.spared and (best == null or v.hp > best.hp):
+		if best == null or v.hp > best.hp:
 			best = v
 	if best == null or mult <= 0.0:
 		return false
@@ -559,6 +558,7 @@ func refill() -> void:
 
 func _enter_floor(to: int) -> void:
 	depth = to
+	layout = RoomLayout.draw(layout)
 	plan = floor_plan(depth).duplicate(true)
 	floor_firm = FloorFirm.roll(depth)
 	wave_idx = 0
@@ -572,7 +572,7 @@ func _enter_floor(to: int) -> void:
 	floor_started_tick = Run.life_time_ticks
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
 	clock.begin()
-	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(),
+	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(), "layout": layout,
 		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
 	_set_phase(PREP_START)
 	_announce_prep()
@@ -677,6 +677,7 @@ func _start_boss_clock() -> void:
 func _entry_done() -> void:
 	var horde := phase == HORDE
 	Run.traps.field.leave_battle()
+	MachineHealth.leave_battle()
 	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
 	_pay_entry(KIND_HORDE if horde else KIND_WAVE)
@@ -725,7 +726,8 @@ func _after_horde() -> void:
 ## Nastepny wpis planu; gdy stoi przed nim oferta obcej korporacji albo Sklep – najpierw przystanek.
 func _next_entry() -> void:
 	wave_idx += 1
-	if Route.stops_before(plan, wave_idx, depth).has(Route.EVENT) and Run.side_deals.open(depth, str(floor_firm.get("firm", ""))):
+	if Route.stops_before(plan, wave_idx, depth).has(Route.EVENT) \
+			and Run.side_deals.open(depth, str(floor_firm.get("firm", ""))):
 		_open_decision(EVENT)
 		Run.side_deals.announce()
 	else:

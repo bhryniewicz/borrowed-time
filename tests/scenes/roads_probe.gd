@@ -1,6 +1,7 @@
 # Sonda dróg i zapowiedzi fali (27.12.2026): wszystkie sale piętro po piętrze, plan fali z zapowiedzią i ta sama fala
 # w walce. godot --path . res://tests/scenes/roads_probe.tscn --write-movie X.avi --fixed-fps 10 --
 #   --shots=<katalog> [--only=plan|fight] [--rooms=cellar,abyss] [--machines=12] [--lang=pl|en] [--kind=main] [--rm]
+#   [--layouts=ring,eight,…]  kolejne sale w kolejnych układach (domyślnie układ wylosowany na piętro)
 # Zapisuje `<sala>_plan.png`, `<sala>_fight.png` (i `<sala>_fight2.png` po kilku sekundach) i kończy.
 extends Node
 
@@ -12,7 +13,7 @@ const COUNT := 14
 
 var _arg := {"shots": "", "only": "",
 	"rooms": "cellar,archive,boiler,crypt,chapel,abyss", "machines": "12",
-	"lang": "pl", "kind": "main"}
+	"lang": "pl", "kind": "main", "layouts": ""}
 
 
 func _ready() -> void:
@@ -41,6 +42,9 @@ func _run() -> void:
 
 ## Sala `id` na bieżącym piętrze: podmiana nazwy piętra, tło i świeżo wylosowana fala wszystkimi wejściami.
 func _room(id: String) -> void:
+	var layouts := str(_arg["layouts"]).split(",", false)
+	if not layouts.is_empty():
+		Run.phase.layout = layouts[str(_arg["rooms"]).split(",").find(id) % layouts.size()]
 	for key: String in DB.rooms["by_floor_name"]:
 		DB.rooms["by_floor_name"][key] = id
 	for t in ["floor", "wall"]:

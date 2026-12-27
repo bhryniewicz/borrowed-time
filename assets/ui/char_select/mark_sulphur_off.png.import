@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e4et30ltqmsh"
-path="res://.godot/imported/tut_marker_tray.png-3ac0b7895276c587fee39054c11b8337.ctex"
+uid="uid://g0dqis10lsbd"
+path="res://.godot/imported/mark_sulphur_off.png-e9f2291ad40db0ed157e4320860b1b9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/tut_marker_tray.png"
-dest_files=["res://.godot/imported/tut_marker_tray.png-3ac0b7895276c587fee39054c11b8337.ctex"]
+source_file="res://assets/ui/char_select/mark_sulphur_off.png"
+dest_files=["res://.godot/imported/mark_sulphur_off.png-e9f2291ad40db0ed157e4320860b1b9b.ctex"]
 
 [params]
 

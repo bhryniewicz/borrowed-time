@@ -14,12 +14,11 @@ const MODE_ANY := "any"
 ## Klucze Meta.character_goals: zrekrutowani Ocaleni lacznie (Pokutnik) i zycia per postac (plakietka NEW, metryki).
 const KEY_RECRUITED := "recruited_total"
 const KEY_LIVES_BY := "lives_by_character"
-## Ukonczenie gry postacia: {id: poziom}; czyta odznaka na karcie postaci (CharDoneBadge).
-const KEY_DONE_BY := "done_by_character"
-## Poziom 1 = wygrany bieg; 2 („kompletne sprzatanie”) = wygrany bieg z najwyzej characters.done_clean_max_side_deals
-## podpisanymi umowami obcych firm (ROBOCZE 0).
-const DONE_WON := 1
-const DONE_CLEAN := 2
+## Trzy znaki klasy (autor 27.12.2026): {id postaci: [znaki]}. Znak daje wygrane zlecenie: clean – bez zadnej umowy
+## obcej firmy, id firmy – z co najmniej jedna jej umowa (z obiema firmami wpadaja oba; uniewazniona przez kontrolera
+## tez byla podpisana). Poziom ukonczenia klasy to osobna sprawa: pokonani bossowie (Depth.done_level).
+const KEY_MARKS_BY := "marks_by_character"
+const MARK_CLEAN := "clean"
 const GOAL_LIVES := "lives_played"
 const GOAL_RECRUITED := "recruited_total"
 const GOAL_BEST_LIFE := "best_life_s"
@@ -189,7 +188,7 @@ static func check_unlocks() -> Array[StringName]:
 
 ## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s juz nowe):
 ## licznik rekrutacji (summary.recruits – HelperSystem; najem nie liczy sie), zycia postaci, potem odblokowania.
-## Uzupelnia summary o unlocks, character_goals i side_deals_signed.
+## Uzupelnia summary o unlocks, character_goals, side_deals_signed i new_marks (znaki klasy zdobyte teraz).
 static func settle(summary: Dictionary) -> Array[StringName]:
 	var goals := Meta.character_goals
 	goals[KEY_RECRUITED] = int(goals.get(KEY_RECRUITED, 0)) + int(summary.get("recruits", 0))
@@ -198,19 +197,46 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	by[ch] = int(by.get(ch, 0)) + 1
 	goals[KEY_LIVES_BY] = by
 	summary["side_deals_signed"] = side_deals_signed()
-	if bool(summary.get("won", false)):
-		var done: Dictionary = goals.get(KEY_DONE_BY, {}) if goals.get(KEY_DONE_BY, {}) is Dictionary else {}
-		done[ch] = maxi(int(done.get(ch, 0)), done_level(int(summary["side_deals_signed"])))
-		goals[KEY_DONE_BY] = done
+	summary["new_marks"] = _earn_marks(ch) if bool(summary.get("won", false)) else []
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)
 	return unlocks
 
 
-## Poziom ukonczenia za wygrany bieg z tyloma podpisanymi umowami obcych firm.
-static func done_level(deals: int) -> int:
-	return DONE_CLEAN if deals <= int(DB.balance.get_value("characters.done_clean_max_side_deals", -1)) else DONE_WON
+## Kolejnosc znakow klasy: bez umow, potem firmy z danych.
+static func mark_ids() -> Array[String]:
+	var out: Array[String] = [MARK_CLEAN]
+	for f: Dictionary in DB.side_deals.get("firms", []):
+		out.append(str(f["id"]))
+	return out
+
+
+## Znaki zdobyte postacia.
+static func marks_of(id: StringName) -> Array:
+	var by: Variant = Meta.character_goals.get(KEY_MARKS_BY, {})
+	var list: Variant = (by as Dictionary).get(String(id), []) if by is Dictionary else []
+	return list if list is Array else []
+
+
+## Wygrane zlecenie postaci `ch`: dopisuje nalezne znaki, zwraca nowe.
+static func _earn_marks(ch: String) -> Array:
+	var had := marks_of(StringName(ch))
+	var fresh: Array = mark_ids().filter(func(m: String) -> bool:
+		var due := side_deals_signed() == 0 if m == MARK_CLEAN else Run.side_deals.signed_with(m) > 0
+		return due and not had.has(m))
+	if not fresh.is_empty():
+		var by: Dictionary = Meta.character_goals.get(KEY_MARKS_BY, {})
+		by[ch] = had + fresh
+		Meta.character_goals[KEY_MARKS_BY] = by
+	return fresh
+
+
+static func _marks_json(id: StringName) -> Array:
+	var had := marks_of(id)
+	return mark_ids().map(func(m: String) -> Dictionary:
+		var key := "CHAR_MARK_" + m.to_upper()
+		return {"id": m, "got": had.has(m), "name_key": key, "desc_key": key + "_DESC"})
 
 
 ## Umowy obcych firm podpisane w tym zyciu, takze uniewaznione przez kontrolera.
@@ -232,7 +258,8 @@ static func _effects_json(list: Array[Dictionary]) -> Array:
 
 
 ## Dane postaci dla UI i botow (typy JSON): teksty, Maszyna startowa, plus/minus (liczby rozwiazane), warunki
-## z postepem, unlocked, new (odblokowana, jeszcze nie grana – plakietka NEW), art.
+## z postepem, unlocked, new (odblokowana, jeszcze nie grana – plakietka NEW), art; stan klasy: deep_open (glebia),
+## bosses, done_level / done_max (ukonczenie), marks (trzy znaki), difficulties (poziomy z powodem zamkniecia).
 static func character_json(def: CharacterDef) -> Dictionary:
 	var unlocked := is_unlocked(def.id)
 	return {
@@ -247,6 +274,9 @@ static func character_json(def: CharacterDef) -> Dictionary:
 		"met": goals_met(def.id),
 		"thumb_id": String(def.thumb_id),
 		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
+		"deep_open": PhaseSystem.Depth.is_open(def.id), "bosses": PhaseSystem.Depth.bosses_json(def.id),
+		"done_level": PhaseSystem.Depth.done_level(def.id), "done_max": PhaseSystem.Depth.boss_floors().size(),
+		"marks": _marks_json(def.id), "difficulties": StartFlow.difficulties(def.id),
 		"class_power": ReelClassPower.info(String(def.id)),
 		"trait_name_key": def.trait_name_key, "trait_key": def.trait_key,
 		"trait_args": TextFmt.args(def.trait_args, def), "traits": _effects_json(def.traits),

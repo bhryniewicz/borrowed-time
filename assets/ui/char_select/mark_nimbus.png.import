@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv7xi4dqfwjdm"
-path="res://.godot/imported/deal_door_lock.png-20edeb59c74041a03826e0eafc07a3cb.ctex"
+uid="uid://dhy27tmwchsiu"
+path="res://.godot/imported/mark_nimbus.png-e10b3fe0828240efe68da9663264cc64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/deal_door_lock.png"
-dest_files=["res://.godot/imported/deal_door_lock.png-20edeb59c74041a03826e0eafc07a3cb.ctex"]
+source_file="res://assets/ui/char_select/mark_nimbus.png"
+dest_files=["res://.godot/imported/mark_nimbus.png-e10b3fe0828240efe68da9663264cc64.ctex"]
 
 [params]
 

@@ -334,6 +334,27 @@ func test_next_unlocks_when_step_impossible() -> void:
 	assert_ne(_tut()["step"], "lever")
 
 
+## Lekcja krecenia w walce: bez Dusz szkolenie daje na dwa krecenia; kogo stac, nie dostaje nic.
+func test_battle_lesson_gives_souls_when_broke() -> void:
+	var cost := int(DB.balance.get_value("battle_reels.cost_souls"))
+	for have: int in [0, cost * 5]:
+		before_each_again()
+		_to_job()
+		for id: String in ["break", "battle_pull"]:
+			assert_true(_play_until(id), id)
+			if id == "break":
+				Run.spend(&"souls", Run.souls, &"test")
+				Run.earn(&"souls", have, &"test")
+		if have == 0:
+			assert_eq(Run.souls, cost * 2)
+			assert_false(_tut()["next_enabled"], "czynnosc da sie zrobic")
+		else:
+			assert_gte(Run.souls, have)
+			assert_lt(Run.souls, have + cost * 2)
+		assert_true(_act(&"battle_pull"))
+		assert_ne(_tut()["step"], "battle_pull")
+
+
 func test_faster_player_passes_steps() -> void:
 	_to_job()
 	assert_true(_act(&"build_machine"))
@@ -424,6 +445,7 @@ func test_random_routes_with_shop_and_doors() -> void:
 		before_each_again()
 		DB.balance.override("phase.route.shop_every_floors", 1)
 		DB.balance.override("phase.route.event.enabled", true)
+		DB.balance.override("phase.route.firms.from_floor", 1)  # naprawde od 2. pietra
 		_to_job()
 		Rng.set_seed(life_seed)
 		assert_true(_play_until(""), "ziarno %d: koniec szkolenia" % life_seed)

@@ -12,5 +12,4 @@ souls = 10
 hp = 90.0
 only = &""
 art_id = &"victim_timebomb"
-kill_time_s = 10.0
-leave_s = 15.0
+reach_effect = &"steal_time"

@@ -4,8 +4,10 @@ oferty – te rysuje gra (SummaryGambleAnnex).
   sheet   assets/ui/form/summary_gamble_sheet.png  620×560 – arkusz jak raport (firm_sheet) z siatką milimetrową
           notowania i dwoma przerywanymi polami.
   staple  assets/ui/form/summary_gamble_staple.png  12×44 – zszywka spinająca raport z aneksem.
+  boss    assets/ui/form/summary_boss_note.png  640×600 – druga kartka raportu po pierwszym bossie głównym
+          (SummaryBossNote): miejsce na wpis, kreska i pole pieczątki.
 Pieczątki wyniku: gen_stamp_signs.py.
-Użycie: python3 art/v3/gen_summary_gamble.py [sheet staple]
+Użycie: python3 art/v3/gen_summary_gamble.py [sheet staple boss]
 """
 import sys
 from pathlib import Path
@@ -18,6 +20,9 @@ SIZE = (620, 560)  # SummaryGambleAnnex.SIZE
 PLOT = (36, 160, 360, 364)  # SummaryGambleAnnex.PLOT
 FIELDS = ((36, 424, 290, 530), (302, 424, 556, 530))  # SummaryGambleAnnex.TAKE / STAKE
 RULE_Y = 142
+NOTE = (640, 600)  # SummaryBossNote.SIZE
+NOTE_RULE_Y = 378  # SummaryBossNote.RULE_Y
+NOTE_FIELD = (330, 398, 618, 556)  # SummaryBossNote.FIELD
 
 
 def sheet() -> None:
@@ -37,6 +42,18 @@ def sheet() -> None:
 
     img = fs.printed(fs.paper(w, h, 131), 145, ink)
     fs.torn(img, 33).save(ROOT / "assets/ui/form/summary_gamble_sheet.png", optimize=True)
+
+
+def boss() -> None:
+    import firm_sheet as fs
+    w, h = NOTE
+
+    def ink(d):
+        fs.rule(d, 28, w - 22, NOTE_RULE_Y)
+        fs.field(d, *NOTE_FIELD)
+
+    img = fs.printed(fs.paper(w, h, 163), 177, ink)
+    fs.torn(img, 47).save(ROOT / "assets/ui/form/summary_boss_note.png", optimize=True)
 
 
 def staple() -> None:
@@ -59,6 +76,6 @@ def staple() -> None:
 
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["sheet", "staple"]:
-        {"sheet": sheet, "staple": staple}[k]()
+    for k in sys.argv[1:] or ["sheet", "staple", "boss"]:
+        {"sheet": sheet, "staple": staple, "boss": boss}[k]()
         print("ok", k)

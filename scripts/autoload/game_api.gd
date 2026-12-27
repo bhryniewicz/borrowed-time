@@ -405,10 +405,20 @@ func decide(action: Dictionary) -> Dictionary:
 	return out
 
 
+## Akcja z listy; begin_life i set_difficulty przyjmuja dowolny zestaw swoich pol.
+func _listed(id: StringName, params: Dictionary) -> Dictionary:
+	match id:
+		&"begin_life":
+			return StartFlow.begin_listed(params)
+		&"set_difficulty":
+			return StartFlow.difficulty_listed(params)
+	return _find_listed(id, params)
+
+
 func _decide(action: Dictionary) -> Dictionary:
 	var id := StringName(str(action.get("id", "")))
 	var params: Dictionary = action.get("params", {}) if action.get("params", {}) is Dictionary else {}
-	var listed := StartFlow.begin_listed(params) if id == &"begin_life" else _find_listed(id, params)
+	var listed := _listed(id, params)
 	var usable := not listed.is_empty() and bool(listed.get("enabled", false))
 	var slot_why := _slot_why(id, params) if usable else &""
 	if not usable or slot_why != &"":
@@ -517,7 +527,7 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"boss_card_done", \
-				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"spare_enemy", &"close_order":
+				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"close_order":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":

@@ -21,29 +21,34 @@ Specyfikacja rundy 27.12 (5) uzupełniona o to, co wyszło inaczej. Zasady w skr
 
 **Stwory i bossowie (U3, A1)**
 - Skala bossów to `ZOOM` 2,5 w `boss_figure.gd`. Boss wchodzi od razu, bez czekania na zapowiedź.
-- Stwory rozjaśnione ×1,3, rozsunięte na boki o ±14 / ±8 px. Fala soli idzie po obu długich bokach obchodu.
+- Czytelność na posadzce: wspólny materiał stworów i bossów (`shaders/creature.gdshader`, `scripts/ui/creature_look.gd`) – jaśniejsze ciało, kontur światła z poświatą, miękki cień; liczby `ui.creature_look` w `data/balance.json`. Boss jest przejrzysty tylko tam, gdzie idzie za nim stwór. „Ogranicz ruch” nic tu nie zmienia.
+- Tykacz: ciało demona z arkusza autora (`fiend_devil_2`) z zegarem wrośniętym w pierś; `art/v3/gen_creature_timebomb.py`, stany `art/anim_v3/src/creature_states.py`. `victim_timebomb_death` używa klatek `victim_timebomb_die`.
+- Stwory rozsunięte na boki o ±14 / ±8 px. Fala soli rozchodzi się od Pompy kołem i kończy na brzegu jej zasięgu (`shaders/salt_wave.gdshader`); obrażenia i odrzut też tylko w zasięgu (`trap_abilities/salt_pump.gd`), a wyzwala ją dalej tłok na całej sali. Pozostałe umiejętności „na całą salę” zostają bez zasięgu.
+- Skutek dojścia do Maszyny widać na sali: wyłączona gaśnie i stoi (znak zasilania, sekundy), spowolniona rusza się wolniej (szewrony, −%) – `machine_state_tag.gd`; płytki leżą na bryle, nad głowami stworów. Film kontrolny trzech pięter: `tests/scenes/roads_control_probe.gd`. Stwór robi gest swojego rodzaju (`Damned.gesture`): bije / przyciska / ciągnie w dół / szarpie do siebie. Zabrany czas leci jako „−N s” do licznika, który miga na czerwono (`time_loss_fx.gd`).
+- Wskazywanie gniazda dla wspierającej: Maszyny, które obejmie, mają złoty obrys. Instrukcja leży u dołu pola, a karteczka z ceną omija tabliczki zapowiedzi. Sonda: `tests/scenes/reach_states_probe.gd`.
 - Chód bossów ma 12 klatek; bossowie mają też `idle` i `attack`. Znak Piętna idzie za celem.
 
 **Pasek bossa (U4)**
 - Belka ok. 60 px (z medalionem ok. 80 px), medalion ok. 78×75 px, wypełnienie z malowanych tekstur.
 
-**Jeszcze nie zrobione (odpowiedzi autora, runda 27.12 (9))**
-- Działanie stworów przy Maszynach zależne od rodzaju, wzmocnienia pułapek w zasięgu zamiast sąsiedztwa, pula układów gniazd losowana na piętro.
+**Poprawka 27.12 (12): odpowiedzi autora z rundy (9)**
+- Działanie stworów przy Maszynach zależne od rodzaju (§2.5), wzmocnienia pułapek w zasięgu (§2.3), pula układów losowana na piętro (§2.2). Paragrafy 1–3 opisują już ten stan; 4–6 to plan pierwszej wersji, zostawiony jako historia.
+- Samouczek: krok budowy prowadzi przez zakładkę, druk i gniazdo (`targets.part`); okno rozmowy omija gniazda i karty (`targets.nests_keep`).
 
 Wersja minimalna, działająca na wszystkich piętrach. Wszystkie liczby i grafiki ROBOCZE. Repo: `/home/user/borrowed-time`.
 
 ## 1. Zasady dla gracza
 
-1. W sali jest **12 gniazd**. Pułapka stoi tylko w gnieździe, jedna na gniazdo. Gniazda są w tych samych punktach na każdym piętrze, więc pułapki przechodzą dalej bez zmian.
+1. W sali jest **12 gniazd**. Pułapka stoi tylko w gnieździe, jedna na gniazdo. Układ gniazd i dróg losuje piętro z puli 6; dwa piętra z rzędu nie mają tego samego, a w obrębie piętra nic się nie zmienia. Pułapki przechodzą na następne piętro na gniazda o tych samych numerach.
 2. **Zakup:** klik w druk Maszyny → pieczątka → wracamy do sali → klik w wolne gniazdo stawia pułapkę. Płaci się dopiero przy kliknięciu gniazda. Esc, prawy przycisk albo klik obok = rezygnacja bez kosztu.
 3. Każda sala ma **3 wejścia**, inne na każdym piętrze. Od wejścia biegnie droga, która wpada w **obchód**: zamkniętą pętlę dookoła sali.
 4. **Zapowiedź:** przed falą przy każdym czynnym wejściu widać, jakie stwory i ile ich przyjdzie. Liczby są dokładne. Mała fala używa 1–2 wejść, mini-boss 2, boss główny 3.
 5. Jeden rodzaj stwora trzyma się zwykle jednego wejścia, więc da się przygotować „na tych z tej strony”.
-6. Stwory **cały czas idą**: wejściem, potem obchodem w kółko, aż zginą. Nie uciekają i niczego nie kradną.
+6. Stwory **cały czas idą**: wejściem, potem obchodem w kółko, aż zginą. Nie uciekają.
 7. **Koniec drogi = następne okrążenie.** Fala dalej kończy się pustą salą, a przegrana to dalej zegar albo wszystkie Maszyny zepsute. Bez żyć, rdzenia i kary za przejście (zgodne z zasadą autora „czyścimy salę, nie bronimy przejścia”).
 8. Pułapki z celami biją tylko stwory w swoim **zasięgu** (koło widoczne przy stawianiu). Efekty na całą salę (Piec, Dzwon, Zegar Pokuty) i zaklęcia działają jak dotąd.
-9. Stwór w marszu bije najbliższą sprawną pułapkę, obok której przechodzi. Kompresor Mgły ściąga ciosy jak dotąd.
-10. Gniazda w środku sięgają długiego odcinka obchodu, gniazda przy wejściach pierwsze trafiają stwory z danej strony. Pułapki wspierające działają na gniazda sąsiednie.
+9. Stwór w marszu działa na najbliższą sprawną pułapkę, obok której przechodzi, zależnie od rodzaju: ciężkie i bossowie ją **niszczą**, lekkie **spowalniają**, Tykacz **kradnie czas**, reszta **wyłącza** na chwilę. Kompresor Mgły ściąga ciosy jak dotąd.
+10. Gniazda w środku sięgają długiego odcinka obchodu, gniazda przy wejściach pierwsze trafiają stwory z danej strony. Pułapki wspierające działają na pułapki w swoim zasięgu.
 11. **Boss też idzie**, wolniej, wejściem pokazanym w zapowiedzi, i bije pułapki po drodze.
 12. W przygotowaniach i przerwie postawioną pułapkę można za darmo przenieść do innego wolnego gniazda.
 
@@ -55,46 +60,17 @@ Px **świata** Piwnicy (te same co dzisiejsze `floor.cells`). Ekran = świat × 
 ### 2.2 `data/rooms.json` (nowy; `DB.rooms`)
 Osobny plik, bo fixture `phase_flow.gd` podmienia całe `DB.floors`. Kolejność gniazd = kolejność domyślnego stawiania (0 = środek; tam staje pułapka startowa).
 
-```json
+```
 {
-  "_note": "Układ sal: gniazda, obchód, wejścia · px świata Piwnicy (ekran = świat × 0,9937 + (6, −56)) · ROBOCZE. nests: punkt = środek podstawy Maszyny, kolejność = kolejność domyślnego stawiania (0 = środek). loop: obchód w kolejności marszu, zamyka się do punktu 0. entries: droga od wejścia do obchodu, join = indeks punktu loop, w którym się kończy. rooms.<sala>.paths: czynne w tej sali wejścia i ich wygląd (door = namalowane w tle, breach = nakładka, edge = stwór wychodzi zza brzegu obrazu). by_floor_name: nazwa piętra (data/floors.json) → sala, zgodnie z ROOMS w scripts/ui/transitions/_hub.gd. Kod: scripts/systems/room_layout.gd",
-  "nests": [
-    {"id": "n0", "x": 698, "y": 716}, {"id": "n1", "x": 477, "y": 716}, {"id": "n2", "x": 920, "y": 716},
-    {"id": "n3", "x": 558, "y": 424}, {"id": "n4", "x": 849, "y": 424}, {"id": "n5", "x": 336, "y": 424},
-    {"id": "n6", "x": 1071, "y": 424}, {"id": "n7", "x": 140, "y": 751}, {"id": "n8", "x": 1292, "y": 791},
-    {"id": "n9", "x": 698, "y": 947}, {"id": "n10", "x": 417, "y": 947}, {"id": "n11", "x": 980, "y": 947}
-  ],
-  "loop": [
-    [246, 539], [306, 479], [447, 479], [703, 479], [960, 479], [1091, 479], [1151, 539], [1151, 580], [1151, 731],
-    [1091, 791], [839, 791], [558, 791], [306, 791], [246, 731], [246, 560]
-  ],
-  "entries": {
-    "nw": {"join": 0, "points": [[147, 313], [175, 479], [246, 539]]},
-    "n": {"join": 3, "points": [[703, 343], [703, 479]]},
-    "n1": {"join": 2, "points": [[408, 308], [447, 400], [447, 479]]},
-    "n2": {"join": 4, "points": [[1000, 308], [960, 400], [960, 479]]},
-    "ne": {"join": 6, "points": [[1252, 313], [1222, 479], [1151, 539]]},
-    "e": {"join": 7, "points": [[1398, 580], [1151, 580]]},
-    "w": {"join": 14, "points": [[-1, 530], [110, 538], [246, 560]]},
-    "w_edge": {"join": 14, "points": [[84, 560], [246, 560]]},
-    "s1": {"join": 11, "points": [[558, 997], [558, 791]]},
-    "s2": {"join": 10, "points": [[839, 997], [839, 791]]}
-  },
-  "rooms": {
-    "cellar": {"paths": {"nw": "door", "n": "door", "e": "edge"}},
-    "archive": {"paths": {"w": "edge", "ne": "breach", "s1": "breach"}},
-    "boiler": {"paths": {"n1": "door", "n2": "door", "e": "edge"}},
-    "crypt": {"paths": {"n": "door", "w": "edge", "s2": "breach"}},
-    "chapel": {"paths": {"nw": "breach", "ne": "breach", "s2": "breach"}},
-    "abyss": {"paths": {"w_edge": "edge", "e": "edge", "s1": "breach"}}
-  },
-  "by_floor_name": {
-    "UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_FLOOR_NAME_3": "boiler",
-    "UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_6": "archive",
-    "UI_FLOOR_NAME_7": "crypt", "UI_FLOOR_NAME_BOTTOM": "abyss"
-  }
+  "layouts": [{"id": "ring", "nests": [{"id": "n0", "x": 698, "y": 716}, … 12],
+               "loop": [[246, 539], …], "entries": {"nw": {"join": 0, "points": [[147, 313], …]}, … 10}}, …],
+  "rooms": {"cellar": {"paths": {"nw": "door", "n": "door", "e": "edge"}}, …},
+  "by_floor_name": {"UI_FLOOR_NAME_1": "cellar", …}
 }
 ```
+- Pula ma 6 układów: `ring` (dawny), `eight` (ósemka), `horseshoe` (podkowa), `core` (mały obchód), `diamond` (romb), `stairs` (schodki). Długość obchodu 1622–2905 px.
+- Układ zmienia gniazda, obchód i dojścia. **Początki wejść są w każdym układzie te same**, bo drzwi są namalowane w tle; które wejścia ma sala, dalej mówi `rooms`.
+- Każdy układ ma 12 gniazd i wszystkie 10 wejść, więc pasuje do każdej sali, a pułapki przechodzą na gniazda o tych samych numerach.
 - Obchód idzie w kolejności listy (zgodnie z zegarem) i zamyka się do punktu 0. Długość ok. 2293 px, wejścia 136–262 px. `path_id` = klucz z `entries`.
 - Wygląd wejścia: `door` = namalowane w tle, bez nakładki; `breach` = nakładka `fx_wave_entry_*`; `edge` = stwór wychodzi zza brzegu obrazu.
 - Sprawdzone rachunkiem: żadna droga nie przechodzi przez bryłę Maszyny (110 × 138 px nad podstawą), każde gniazdo sięga obchodu. **Niesprawdzone na zrzucie** – U2 ogląda 6 sal i w razie kolizji z tłem przesuwa punkty (max ok. 40 px).
@@ -102,7 +78,6 @@ Osobny plik, bo fixture `phase_flow.gd` podmienia całe `DB.floors`. Kolejność
 
 ### 2.3 `data/balance.json`
 ```json
-"floor": { "neighbor_px": 300 },
 "phase": {
   "paths": {
     "_note": "Drogi i zasięg · ROBOCZE. enabled false = dawna siatka 5×3 i pierścienie bez pozycji",
@@ -114,7 +89,10 @@ Osobny plik, bo fixture `phase_flow.gd` podmienia całe `DB.floors`. Kolejność
     "near_px": 200,
     "splash_px": 120,
     "chain_px": 260,
-    "range_px": {"single": 460, "chain": 460, "splash": 420, "hold": 460, "execute": 460, "beam": 540},
+    "range_px": {"single": 460, "chain": 460, "splash": 420, "hold": 460, "execute": 460, "beam": 540,
+      "buff_neighbors": 320, "shield_neighbors": 320, "taunt": 320, "repair_neighbors": 320, "immune_neighbors": 320, "share_damage": 320},
+    "reach_add_px": 160,
+    "layout": "",
     "active": {"wave": {"1": 0.5, "2": 0.5}, "mini": {"2": 1}, "main": {"3": 1}},
     "first_wave_paths": 1,
     "home_share": 0.75
@@ -122,13 +100,30 @@ Osobny plik, bo fixture `phase_flow.gd` podmienia całe `DB.floors`. Kolejność
   "boss": { "bar_ticks_hp": {"mini": [50, 250], "main": [250, 1000]} }
 }
 ```
-- Zasięg według `MachineDef.effect`; brak klucza = cała sala (`range_px` 0 w JSON). Pliki `.tres` pułapek bez zmian. `MachineDef.reach` dalej znaczy sąsiedztwo Maszyna–Maszyna.
+- Zasięg według `MachineDef.effect`; brak klucza = cała sala (`range_px` 0 w JSON). Wspierające (`*_neighbors`, `taunt`, `share_damage`) działają na Maszyny do tylu px od swojego gniazda; punkt zasięgu z kryształu dokłada `reach_add_px`. `MachineDef.reach` działa już tylko na dawnej siatce.
+- `layout`: pusty = losowanie, id = zawsze ten układ (testy, podgląd).
 - `near_px` = kiedy stwór jest „przy Maszynie”: bicie, `creatures_near`, strefy.
 - `phase.creature.walk_s` (1,5 s) zostaje: tyle po wejściu stwór jeszcze nie bije. `chute.rings` = 4 i Tłum też zostają: limit stworów naraz na sali; reszta czeka za wejściem.
 - Skąd zasięgi: szybki model papierowy (nie silnik gry). Czas czyszczenia fali rośnie wobec dziś o ok. 5–40%, boss główny przy 8 pułapkach z ok. 88 s do 101–118 s (limit 120–150 s). Przy zasięgach 340/300/420 było 109–135 s, czyli na styk.
 
-### 2.4 Walidacja (`RoomLayout.validate()` → `DB.validate()`)
-Unikalne `id` gniazd; `join` w zakresie i ostatni punkt wejścia = `loop[join]`; każda sala ma ≥ 3 wejścia; każda nazwa piętra ma salę; każde gniazdo ≤ `near_px` od obchodu; prędkości > 0; klucze `active` = wave/mini/main, wartości 1–3.
+### 2.4 Walidacja (`room_layout_rules.gd` → `DB.validate()`)
+Dla każdego układu z puli (co najmniej 5): tyle samo gniazd, te same początki wejść, żadna droga nie przecina bryły Maszyny, bryły się nie nakładają. Poza tym: unikalne `id` gniazd; `join` w zakresie i ostatni punkt wejścia = `loop[join]`; każda sala ma ≥ 3 wejścia; każda nazwa piętra ma salę; każde gniazdo ≤ `near_px` od obchodu; prędkości > 0; klucze `active` = wave/mini/main, wartości 1–3.
+
+### 2.5 Co stwór robi Maszynie (`phase.reach`, `scripts/systems/reach_effects.gd`)
+Rodzaj → działanie: pole `reach_effect` w `data/victims/*.tres`, bossowie `phase.reach.boss_effect`.
+
+| Działanie | Kto (roboczo) | Liczby (ROBOCZE) |
+| --- | --- | --- |
+| `break` | Ciężki, Zatwardziały, bossowie | `attack` z planu fali na sekundę, aż się zepsuje |
+| `disable` | Średni, Skruszony | co 6 s wyłącza na 3 s |
+| `slow` | Lekki | co 4 s spowalnia o 40% na 4 s (aura słabnie o tyle samo) |
+| `steal_time` | Tykacz | co 4 s zabiera 2 s z zegara piętra |
+
+- Pierwszy cios zaraz po dojściu. Skutki się nie sumują: liczy się najdłuższy. Koniec fali i awaria je czyszczą.
+- Niewrażliwość kasuje cios, bariera, osłona, pancerz i kryształy wytrzymałości go skracają. Trzymany stwór nie bije.
+- W falach bez ataku (początek 1. piętra) działa tylko `calm: true`, czyli kradzież czasu.
+- Tykacz sam już nie odchodzi i nie da się go przepuścić. Jego śmierć nic nie zabiera (`kill_time_s` = 0 w `timebomb.tres`; liczba > 0 przywraca dawną karę).
+- `phase.reach.enabled` false = wszystkie stwory niszczą, jak przedtem.
 
 ## 3. Kontrakt logika ↔ UI
 
@@ -137,6 +132,8 @@ Unikalne `id` gniazd; `join` w zakresie i ostatni punkt wejścia = `loop[join]`;
 ```gdscript
 static func on() -> bool                                  # phase.paths.enabled i niepuste DB.rooms
 static func room_id(depth: int) -> String
+static func layouts() -> Array; static func layout() -> Dictionary   # pula; układ tego piętra
+static func draw(before: String) -> String                # losuje inny niż before (strumień `layout`)
 static func nests() -> Array                              # [{id, x, y}]
 static func path_ids(depth: int) -> Array
 static func entry_len(path_id: StringName) -> float
@@ -145,7 +142,6 @@ static func point_at(path_id: StringName, dist: float) -> Vector2   # dist < 0 =
 static func pos(v: VictimSystem.VictimInst) -> Vector2    # point_at(v.path_id, v.dist)
 static func nest_pos(cell: int) -> Vector2
 static func to_json(depth: int) -> Dictionary
-static func validate() -> Array[String]
 ```
 `scripts/systems/wave_paths.gd` (`extends RefCounted`, bez `class_name`): `ensure(entry, kind, first)` losuje skład i wejścia fali; `incoming_json()` daje zapowiedź.
 
@@ -163,13 +159,15 @@ static func validate() -> Array[String]
 ```
 run.floor.cells[i]   {index, x, y, machine}  – x, y dalej lewy górny róg (= podstawa − (102, 180))
                      + nest: "n0", base_x, base_y      machine −1 = wolne
-run.room             {id: "cellar", loop: [[x,y]…], paths: [{path_id, look: door|breach|edge,
+run.room             {id: "cellar", layout: "ring", loop: [[x,y]…], paths: [{path_id, look: door|breach|edge,
                       points: [[x,y]…] (wejście aż do obchodu), entry_len, loop_len, join}]}
 run.phase.incoming   {} albo {wave, kind: wave|mini|main, state: next|now, count,
                       boss: {} | {kind, path_id},
                       paths: [{path_id, count, kinds: [{weight: "light", count: 4}…]}]}   – tylko czynne wejścia
-run.chute.rings[k]   + path_id, dist, progress (0…1), lap (int), x, y, speed, state
-run.machines[i]      + range_px (0 = cała sala)
+run.chute.rings[k]   + path_id, dist, progress (0…1), lap (int), x, y, speed, state, reach_effect;
+                     bomb: {steal_s, every_s, kill_time_s} (tylko Tykacz)
+run.machines[i]      + range_px (0 = cała sala), disabled_s, slowed_s (ile jeszcze; 0 = nie), slow_pct (0–1)
+run.phase.attackers  + effect (break|disable|slow|steal_time)
 run.phase.boss       + bar_ticks_hp: [drobna, gruba], path_id
 ```
 - `state` stwora: `enter` (jeszcze za wejściem, `dist` < 0) / `walk` / `attack` (idzie i bije) / `held` (trzymany albo zatrzymany). **`hit` i `die` nie są stanami** – UI bierze je ze zdarzeń `trap_hit` i `enemy_killed` / `boss_killed`.
@@ -184,7 +182,10 @@ run.phase.boss       + bar_ticks_hp: [drobna, gruba], path_id
 | `machine_moved` (nowe) | `{machine, def, from, to}` |
 | `machine_built` | `cells` bez zmian (`cells[0]` = gniazdo) |
 | `victim_arrived` | + `path_id, dist, progress, x, y, state` (z `to_json`) |
-| `enemy_killed`, `enemy_left`, `time_bomb_exploded`, `trap_hit`, `boss_hit`, `boss_killed` | + `path_id, x, y` (figura po śmierci zostaje w tym miejscu) |
+| `machine_disrupted` (nowe) | `{machine, def, effect: disable\|slow, duration_s, pct, victim, weight, path_id, x, y}` |
+| `time_stolen` (nowe) | `{victim, weight, machine, lost_s, sand_s, depth, path_id, x, y}` |
+| `floor_entered` | + `layout` |
+| `enemy_killed`, `time_bomb_exploded`, `trap_hit`, `boss_hit`, `boss_killed` | + `path_id, x, y` (figura po śmierci zostaje w tym miejscu) |
 | `boss_spawned` | + `path_id` |
 | `creature_pushed` | bez zmian pól (`walk_s`); stwór dodatkowo cofa się na drodze |
 
@@ -193,7 +194,7 @@ Pole `ring` zostaje wszędzie (numer miejsca na liście, już nie pozycja).
 ### 3.5 Zgodność wstecz
 `phase.paths.enabled` false daje dawne zachowanie: siatka 5×3 z `floor.*`, `assignments()` = `k % n`, cele z całej sali. Fixture `tests/fixtures/phase_flow.gd` (a przez nią `ability_flow.gd`) ustawia `"phase.paths.enabled": false`, więc stare testy walki zostają. Nowe testy włączają jawnie.
 
-## 4. Podział pracy
+## 4. Podział pracy (wykonany, historia)
 
 Kolejność: **L1 i L2 równolegle; A1, U4, U1, U2, U3 mogą ruszyć od razu według §3** (z zapasem, gdy pola jeszcze nie ma); **L3 na końcu**.
 

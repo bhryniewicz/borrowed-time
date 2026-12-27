@@ -46,8 +46,7 @@ static func _target(d: MachineDef, n: Dictionary) -> String:
 		return _t("UI_TRAP_AT_GROUP")
 	if d.effect == &"stacking_buff":
 		return _t("UI_TRAP_AT_TRAPS")
-	var reach := int(n.get("reach", d.reach))
-	return _t("UI_TRAP_AT_NEAR") if reach == 1 else _t("UI_TRAP_AT_REACH_FMT").format({"n": reach})
+	return _t("UI_TRAP_AT_NEAR")
 
 
 static func _seconds(s: float) -> String:

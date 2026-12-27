@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcocq8wc6cnv1"
-path="res://.godot/imported/ability_salt_pump_crust.png-4548db806d8fdba55425830eeed3ff8d.ctex"
+uid="uid://cr6fj4j0cadk3"
+path="res://.godot/imported/icon_state_off.png-e3fff7deff649d39d800d398f570c6a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/ability_salt_pump_crust.png"
-dest_files=["res://.godot/imported/ability_salt_pump_crust.png-4548db806d8fdba55425830eeed3ff8d.ctex"]
+source_file="res://assets/ui/phase/icon_state_off.png"
+dest_files=["res://.godot/imported/icon_state_off.png-e3fff7deff649d39d800d398f570c6a3.ctex"]
 
 [params]
 

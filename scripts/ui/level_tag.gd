@@ -1,6 +1,6 @@
 # LevelTag – pasek z wybranym poziomem trudności na ekranie wyboru postaci (26.12.2026): świstek druku firmy
 # (`form_level_tag`) między kamieniami postaci a strzałką startu. Klik = to samo okno co po „dalej” (LevelModal),
-# najechanie – jaśniejszy papier, czerwona nazwa i dymek z liczbami poziomu. Tylko czyta StartFlow.difficulties().
+# najechanie – jaśniejszy papier, czerwona nazwa i dymek z liczbami poziomu. Tylko czyta StartFlow.difficulties(postać).
 extends Control
 
 signal pressed
@@ -49,13 +49,12 @@ func _ready() -> void:
 	add_child(_tip)
 	mouse_entered.connect(_point.bind(true))
 	mouse_exited.connect(_point.bind(false))
-	refresh()
 	_point(false)
 
 
-## Bieżący poziom z API.
-func refresh() -> void:
-	for l: Dictionary in StartFlow.difficulties():
+## Poziom najbliższego zlecenia postaci `who`.
+func refresh(who: StringName) -> void:
+	for l: Dictionary in StartFlow.difficulties(who):
 		if bool(l.get("selected", false)):
 			_name.text = tr(str(l.get("name_key", "")))
 			LevelSheet.fit(_name, NAME_PX, 20, NAME.size.x)

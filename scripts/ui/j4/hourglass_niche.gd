@@ -62,6 +62,7 @@ const BUMP_S := 0.42
 const DROP_S := 0.9
 const DROP_STEPS := 12
 const DROP_BLINK_S := 0.9
+const LOSS_RED_S := 0.3  # zabrany czas: tyle ciągłej czerwieni przed mruganiem
 const BLINK_S := 0.15
 const BREAK_BAR := Vector2(6, 21)  # znak pauzy przed cyframi: dwie belki
 const BREAK_ICON_W := 18.0
@@ -163,6 +164,14 @@ func drop_from(surplus_s: float) -> void:
 func land() -> void:
 	_land_t = 0.0
 	_bump_t = 0.0
+	refresh()
+
+
+## Stwór zabrał czas (TimeLossFx doleciał): cyfry podskakują i chwilę mrugają na czerwono.
+func lose() -> void:
+	_drop_ticks = 0
+	_drop_t = DROP_S - LOSS_RED_S
+	_bump_t = 0.0 if not Settings.reduce_motion else -1.0
 	refresh()
 
 
