@@ -75,6 +75,8 @@ func _build() -> void:
 	for n: Dictionary in (Run.snapshot().get("schematics", {}) as Dictionary).get("nodes", []):
 		seen.append(str(n.get("id", "")))
 	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": seen}})
+	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START):
+		await get_tree().process_frame  # start piętra: plansza i wlot czasu do licznika
 	if film:
 		await _film()
 		return

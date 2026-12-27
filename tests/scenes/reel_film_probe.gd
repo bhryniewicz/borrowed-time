@@ -117,6 +117,8 @@ func _process(delta: float) -> void:
 	if busy != _was_busy:
 		_was_busy = busy
 		_mark("busy" if busy else "free")
+	if SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START):
+		return  # start piętra: plansza i wlot czasu do licznika
 	_t += delta
 	match _phase:
 		0:

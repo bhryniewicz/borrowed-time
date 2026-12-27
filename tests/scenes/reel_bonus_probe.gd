@@ -109,6 +109,8 @@ func _process(delta: float) -> void:
 	if _bonus != null and int(_bonus.state) != _last_state:
 		_last_state = int(_bonus.state)
 		_mark("state_%s" % ReelBonus.St.keys()[_last_state])
+	if SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START):
+		return  # start piętra: plansza i wlot czasu do licznika
 	_t += delta
 	match _phase:
 		0:
