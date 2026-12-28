@@ -6,10 +6,12 @@
 extends RefCounted
 
 const ACTION_DONE: StringName = &"boss_card_done"
-const NAME_KEY_FMT := "UI_BOSS_%s_NAME"
+const BossPool := preload("res://scripts/systems/boss_pool.gd")
 
 ## Rodzaj bossa na karcie: mini | main (&"" = karty nie ma) i reszta jej czasu.
 var boss: StringName = &""
+## Kto to (id z data/bosses.json).
+var boss_def: String = ""
 var left_ticks: int = 0
 
 
@@ -27,12 +29,13 @@ func active() -> bool:
 	return boss != &""
 
 
-func open(kind: StringName, depth: int, wave: int, waves: int) -> void:
+func open(kind: StringName, def: String, depth: int, wave: int, waves: int) -> void:
 	boss = kind
+	boss_def = def
 	left_ticks = DB.balance.s_to_ticks(seconds())
 	Hourglass.push_pause(Hourglass.PAUSE_BOSS_CARD)
-	EventBus.emit(&"boss_card", {"boss": String(boss), "depth": depth, "name": name_key(), "wave": wave,
-		"waves": waves, "seconds": seconds()})
+	EventBus.emit(&"boss_card", info().merged({"boss": String(boss), "depth": depth, "name": name_key(), "wave": wave,
+		"waves": waves, "seconds": seconds()}))
 
 
 ## Odliczanie (true = czas minal); menu pauzy i wybor Kajdan je zatrzymuja.
@@ -44,7 +47,7 @@ func tick() -> bool:
 
 
 func finish(skipped: bool, depth: int) -> void:
-	var p := {"boss": String(boss), "depth": depth, "skipped": skipped, "left_s": left_s()}
+	var p := {"boss": String(boss), "id": boss_def, "depth": depth, "skipped": skipped, "left_s": left_s()}
 	cancel()
 	EventBus.emit(&"boss_card_ended", p)
 
@@ -52,13 +55,19 @@ func finish(skipped: bool, depth: int) -> void:
 ## Zdejmuje karte i pauze bez zdarzenia (koniec zycia).
 func cancel() -> void:
 	boss = &""
+	boss_def = ""
 	left_ticks = 0
 	if Hourglass.is_paused_by(Hourglass.PAUSE_BOSS_CARD):
 		Hourglass.pop_pause(Hourglass.PAUSE_BOSS_CARD)
 
 
+## Tozsamosc bossa z karty (BossPool.info); zapis sprzed puli bossow ma sam rodzaj.
+func info() -> Dictionary:
+	return BossPool.info(boss_def if boss_def != "" else String(boss))
+
+
 func name_key() -> String:
-	return NAME_KEY_FMT % String(boss).to_upper() if active() else ""
+	return str(info()["name_key"])
 
 
 func left_s() -> float:
@@ -66,7 +75,7 @@ func left_s() -> float:
 
 
 func to_json() -> Dictionary:
-	return {"active": active(), "boss": String(boss), "name": name_key(), "left_s": left_s()}
+	return info().merged({"active": active(), "boss": String(boss), "name": name_key(), "left_s": left_s()})
 
 
 static func validate() -> Array[String]:

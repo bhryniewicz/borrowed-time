@@ -88,7 +88,7 @@ func test_close_after_base_boss() -> void:
 	_beat_base()
 	var o: Dictionary = _phase()["offer"]
 	assert_eq([o["can_close"], o["can_stay"], o["next_depth"], o["next_boss"]], [true, false, BASE + 1, "mini"])
-	assert_eq([o["goal"]["depth"], o["goal"]["boss_name"]], [DEEP, "UI_BOSS_MAIN_NAME"])
+	assert_eq([o["goal"]["depth"], o["goal"]["boss_name"]], [DEEP, "UI_BOSS_RANDOM_NAME"])
 	assert_false(Flow.act(PhaseSystem.ACTION_STAY))
 	assert_true(Flow.act(PhaseSystem.ACTION_CLOSE))
 	assert_eq(GameAPI.overlay(), &"")

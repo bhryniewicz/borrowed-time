@@ -103,6 +103,8 @@ func find_place(slot_size: int, at: int = FREE) -> Array[int]:
 
 ## Gniazdo miesci kazda Maszyne; na siatce liczy sie ksztalt.
 func _place_at(i: int, slot_size: int) -> Array[int]:
+	if Run.phase != null and Run.phase.ability.ctx.is_nest_blocked(i):
+		return []
 	if nested:
 		if cells[i] != FREE:
 			return []

@@ -1,0 +1,30 @@
+{
+  "note": "Komornik z dzwonami, boss losowy nr 4: TRZY DZWONY · ROBOCZE, nic nie mierzone. bells: kolejne dzwony, at_pct = próg życia bossa (część pełnego), weight i count = obstawa (rodzaj z data/victims); dzwon nr i woła i-tym wejściem piętra (kolejność z ctx.entrances). lead_s: od zapowiedzi do uderzenia. rush_mult, rush_s: tempo stworów w sali po uderzeniu i jak długo. entrance_names: <path_id>_key = nazwa wejścia. icon_*: id z data/assets.json",
+  "lead_s": 4,
+  "bells": [
+    {"at_pct": 0.75, "weight": "light", "count": 2},
+    {"at_pct": 0.5, "weight": "medium", "count": 2},
+    {"at_pct": 0.25, "weight": "heavy", "count": 2}
+  ],
+  "rush_mult": 1.4,
+  "rush_s": 5,
+  "icon_bell": "boss_fx_bell_bailiff_icon",
+  "icon_silence": "boss_fx_bell_bailiff_icon_out",
+  "icon_rush": "icon_chip_frenzy",
+  "preview_bell_key": "BOSS_BELL_BAILIFF_PRE_BELL",
+  "preview_silence_key": "BOSS_BELL_BAILIFF_PRE_SILENCE",
+  "preview_rush_key": "BOSS_BELL_BAILIFF_PRE_RUSH",
+  "announce_key": "BOSS_BELL_BAILIFF_TOLL",
+  "entrance_names": {
+    "nw_key": "BOSS_BELL_BAILIFF_AT_TOP_LEFT",
+    "n1_key": "BOSS_BELL_BAILIFF_AT_TOP_LEFT",
+    "n_key": "BOSS_BELL_BAILIFF_AT_TOP",
+    "n2_key": "BOSS_BELL_BAILIFF_AT_TOP_RIGHT",
+    "ne_key": "BOSS_BELL_BAILIFF_AT_TOP_RIGHT",
+    "e_key": "BOSS_BELL_BAILIFF_AT_RIGHT",
+    "w_key": "BOSS_BELL_BAILIFF_AT_LEFT",
+    "w_edge_key": "BOSS_BELL_BAILIFF_AT_LEFT",
+    "s1_key": "BOSS_BELL_BAILIFF_AT_BOTTOM_LEFT",
+    "s2_key": "BOSS_BELL_BAILIFF_AT_BOTTOM_RIGHT"
+  }
+}

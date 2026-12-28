@@ -93,7 +93,8 @@ signal survivor_appeared(payload: Dictionary)
 ## prep_start|wave|break|horde_ready|horde|reward|offer|shop.
 @warning_ignore("unused_signal")
 signal phase_changed(payload: Dictionary)
-## {depth, depths, waves, time_s (wylosowany czas pietra), layout (id ukladu gniazd z data/rooms.json, "" bez drog)}.
+## {depth, depths, waves, time_s (wylosowany czas pietra), layout (id ukladu gniazd z data/rooms.json, "" bez drog),
+## boss (id z data/bosses.json: kto stoi na koncu pietra)}.
 @warning_ignore("unused_signal")
 signal floor_entered(payload: Dictionary)
 ## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
@@ -104,10 +105,11 @@ signal floor_descended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal room_transition(payload: Dictionary)
 ## Karta bossa pietra, przed wejsciem do ostatniej sali (po phase_changed boss_card, przed room_transition); piasek
-## stoi: {boss (mini|main), depth, name (klucz tekstu), wave, waves, seconds}.
+## stoi: {boss (mini|main), depth, name (klucz tekstu), wave, waves, seconds} + BOSS = {id, name_key, intro_key, splash,
+## figure, pool (random|main|mini)} z data/bosses.json (splash i figure: id z data/assets.json).
 @warning_ignore("unused_signal")
 signal boss_card(payload: Dictionary)
-## Koniec karty bossa, zaraz potem room_transition i horde_ready: {boss, depth, skipped (true = gracz), left_s}.
+## Koniec karty bossa, zaraz potem room_transition i horde_ready: {boss, id, depth, skipped (true = gracz), left_s}.
 @warning_ignore("unused_signal")
 signal boss_card_ended(payload: Dictionary)
 ## Trasa pietra sie zmienila (nowe pietro albo stan wezla; po phase_changed): {depth, current (indeks, -1 = zaden),
@@ -207,6 +209,7 @@ signal enemy_killed(payload: Dictionary)
 signal time_bomb_exploded(payload: Dictionary)
 ## Cios stwora, ktory doszedl do Maszyny (reach_effects.gd): {machine, def, effect (disable|slow), duration_s, pct
 ## (tylko slow: o ile wolniej, 0-1), victim, weight}. Koniec: disabled_s / slowed_s w run.machines[i] spada do 0.
+## Bez zdarzenia: Maszyna trzymana przez bossa (disabled_held / slowed_held w run.machines[i]).
 @warning_ignore("unused_signal")
 signal machine_disrupted(payload: Dictionary)
 ## Cios Tykacza w Maszyne: {victim, weight, machine, lost_s (ile naprawde ubylo), sand_s, depth}.
@@ -266,15 +269,42 @@ signal machine_repaired(payload: Dictionary)
 ## {depth, wave, count, boss (mini|main)} – czeka na start_horde bez limitu czasu fazy.
 @warning_ignore("unused_signal")
 signal horde_ready(payload: Dictionary)
-## {victim, kind, depth, hp, hp_max, path_id} – potem victim_arrived (takze po kazdym ciosie, gdy wraca).
+## {victim, kind, depth, hp, hp_max, path_id} + BOSS (zob. boss_card) – potem victim_arrived (takze po
+## kazdym ciosie, gdy wraca).
 @warning_ignore("unused_signal")
 signal boss_spawned(payload: Dictionary)
+## Walka z bossem ruszyla (po boss_spawned i boss_clock_set): BOSS (zob. boss_card) + {victim, kind, depth, wave,
+## limit_s (0 = zegar pietra)}.
+@warning_ignore("unused_signal")
+signal boss_started(payload: Dictionary)
 ## {victim, kind, machine (-1 = zaklecie), damage, hp, hp_max}.
 @warning_ignore("unused_signal")
 signal boss_hit(payload: Dictionary)
 ## {victim, kind, machine, depth, time_s}.
 @warning_ignore("unused_signal")
 signal boss_killed(payload: Dictionary)
+## Umiejetnosci bossow (boss_abilities/_ctx.gd; boss = id z data/bosses.json). Zapowiedz na lead_s przed skutkiem:
+## {boss, ability, text_key, args, lead_s}.
+@warning_ignore("unused_signal")
+signal boss_ability_announced(payload: Dictionary)
+## Skutek: {boss, ability, …pola umiejetnosci}.
+@warning_ignore("unused_signal")
+signal boss_ability_fired(payload: Dictionary)
+## {victim, kind, amount, hp, hp_max, path_id, x, y}.
+@warning_ignore("unused_signal")
+signal boss_healed(payload: Dictionary)
+## Boss stanal na progu wejscia: {victim, kind, entrance, from {path_id, x, y}, path_id, x, y}.
+@warning_ignore("unused_signal")
+signal boss_teleported(payload: Dictionary)
+## Niewrazliwosc bossa: {boss, on, victim}.
+@warning_ignore("unused_signal")
+signal boss_shield_changed(payload: Dictionary)
+## Gniazdo zablokowane, Maszyna na nim (-1 = puste) stoi: {boss, nest, duration_s, machine}.
+@warning_ignore("unused_signal")
+signal nest_blocked(payload: Dictionary)
+## Boss oproznil komore automatu bojowego: {boss, index, spell, lost, was_ready, meters}.
+@warning_ignore("unused_signal")
+signal battle_chamber_drained(payload: Dictionary)
 ## {chance (ktora okazja), chances, final, can_stay, next_depth, next_time_min_s, next_time_max_s,
 ## next_wave {kind, count}, firm (z ktora firma gracz trzyma – FloorFirm; "" = z zadna),
 ## can_close (boss konczacy przebieg padl – mozna zamknac zlecenie), next_name, next_boss (mini|main),

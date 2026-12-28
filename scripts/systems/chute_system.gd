@@ -28,6 +28,7 @@ var spawn_attack: float = 0.0
 var elite_left: int = 0
 var elite_weight: StringName = &""
 ## Stwory biezacej fali, ktore jeszcze nie wyszly: [{weight, path_id}] (WavePaths); [] = losowanie przy wyjsciu.
+## Wpis bossa (boss_abilities/_creatures.gd) ma tez id i hp: dokladnie ten stwor, bez podmiany przez karty.
 var spawns: Array = []
 
 
@@ -233,6 +234,19 @@ func _next_victim(lead: StringName = &"") -> VictimSystem.VictimInst:
 	return v
 
 
+## Stwor z listy spawns; wpis z id (boss) dostaje je razem ze swoim zyciem.
+func _planned_victim(planned: Dictionary) -> VictimSystem.VictimInst:
+	var weight := StringName(str(planned["weight"]))
+	if not planned.has("id"):
+		return _next_victim(weight)
+	var v := victims.roll_victim_as(weight)
+	v.id = int(planned["id"])
+	v.attack = spawn_attack
+	if float(planned["hp"]) > 0.0:
+		TrapSystem.set_hp(v, float(planned["hp"]))
+	return v
+
+
 func _roll_next(lead: StringName) -> VictimSystem.VictimInst:
 	if not summons.is_empty():
 		var s: Dictionary = summons.pop_front()
@@ -281,7 +295,7 @@ func _fall(n: int, with_lead: bool) -> void:
 		else:
 			var planned: Dictionary = spawns.pop_front()
 			path_id = StringName(str(planned["path_id"]))
-			v = _next_victim(StringName(str(planned["weight"])))
+			v = _planned_victim(planned)
 		_land(v, k, path_id)
 		landed.append(k)
 		ids.append(v.id)

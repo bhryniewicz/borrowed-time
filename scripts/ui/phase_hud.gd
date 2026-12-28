@@ -233,10 +233,26 @@ func _place() -> void:
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.FULL.x) * 0.5), BOSS_TOP + _drop(minf(_t, _boss_t)))
 	calls.size = Vector2(size.x, 0.0)
 	var y := BAR_GAP + (route_keep() if route.visible else TOP + PhasePlaque.HEIGHT)
-	if _boss_on:
-		y = BOSS_TOP + PhaseBossBar.FULL.y + BAR_GAP
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)
 	calls.position = Vector2(0.0, y + (PhaseSpellRow.CHIP.y + BAR_GAP if spells.visible else 0.0))
+	if _boss_on:
+		_place_aside()
+
+
+## Walka z bossem: pod jego paskiem jest tylko zdanie zapowiedzi (`told_y`), a zaklęcia automatu i ich nazwy stoją
+## na lewo od paska, bo na środku zasłaniałyby bossa przy górnej ścianie i znaki nad jego głową.
+func _place_aside() -> void:
+	var room := boss.position.x - BAR_GAP * 2.0
+	spells.position = Vector2(maxf(BAR_GAP, roundf((room - spells.size.x) * 0.5) + BAR_GAP), BOSS_TOP)
+	if spells.size.x > room:  # za dużo zaklęć naraz: rząd pod paskiem
+		spells.position = Vector2(BAR_GAP, told_y())
+	calls.size.x = room
+	calls.position = Vector2(BAR_GAP, spells.position.y + (PhaseSpellRow.CHIP.y + BAR_GAP if spells.visible else 0.0))
+
+
+## Góra zdania zapowiedzi umiejętności (boss_fx/<id>.gd), tuż pod paskiem bossa.
+func told_y() -> float:
+	return BOSS_TOP + PhaseBossBar.FULL.y + BAR_GAP
 
 
 ## Wjazd z góry: przesunięcie po `t` od pokazania.

@@ -1,0 +1,16 @@
+{
+  "_howto": "Bossowie (autor 28.12.2026). pool: main = boss fabularny, zawsze na piętrze phase.floors.base (data/balance.json); random = pula losowa na końce wszystkich innych pięter, bez powtórzeń w przebiegu; mini = mini-boss w środku piętra. Nowy boss losowy = nowy wpis z pool random + teksty UI_BOSS_<ID>_NAME i UI_BOSS_<ID>_INTRO w locale/strings.csv + grafiki boss_splash_<id> (scenka) i boss_fig_<id> (postać w sali) w data/assets.json. Życie, czas i atak NIE są tutaj: phase.boss w balance.json i boss_attack w floors.json.",
+  "_note": "Nazwy i zdania ROBOCZE",
+  "bosses": [
+    {"id": "main", "pool": "main", "name_key": "UI_BOSS_MAIN_NAME", "intro_key": "UI_BOSS_MAIN_INTRO", "splash": "bosscard_main", "figure": "boss_main"},
+    {"id": "mini", "pool": "mini", "name_key": "UI_BOSS_MINI_NAME", "intro_key": "UI_BOSS_MINI_INTRO", "splash": "bosscard_mini", "figure": "boss_mini"},
+    {"id": "boiler_warden", "pool": "random", "name_key": "UI_BOSS_BOILER_WARDEN_NAME", "intro_key": "UI_BOSS_BOILER_WARDEN_INTRO", "splash": "boss_splash_boiler_warden", "figure": "boss_fig_boiler_warden"},
+    {"id": "iron_stoker", "pool": "random", "name_key": "UI_BOSS_IRON_STOKER_NAME", "intro_key": "UI_BOSS_IRON_STOKER_INTRO", "splash": "boss_splash_iron_stoker", "figure": "boss_fig_iron_stoker"},
+    {"id": "overtime", "pool": "random", "name_key": "UI_BOSS_OVERTIME_NAME", "intro_key": "UI_BOSS_OVERTIME_INTRO", "splash": "boss_splash_overtime", "figure": "boss_fig_overtime"},
+    {"id": "bell_bailiff", "pool": "random", "name_key": "UI_BOSS_BELL_BAILIFF_NAME", "intro_key": "UI_BOSS_BELL_BAILIFF_INTRO", "splash": "boss_splash_bell_bailiff", "figure": "boss_fig_bell_bailiff"},
+    {"id": "distiller", "pool": "random", "name_key": "UI_BOSS_DISTILLER_NAME", "intro_key": "UI_BOSS_DISTILLER_INTRO", "splash": "boss_splash_distiller", "figure": "boss_fig_distiller"},
+    {"id": "the_clog", "pool": "random", "name_key": "UI_BOSS_THE_CLOG_NAME", "intro_key": "UI_BOSS_THE_CLOG_INTRO", "splash": "boss_splash_the_clog", "figure": "boss_fig_the_clog"},
+    {"id": "triple_seven", "pool": "random", "name_key": "UI_BOSS_TRIPLE_SEVEN_NAME", "intro_key": "UI_BOSS_TRIPLE_SEVEN_INTRO", "splash": "boss_splash_triple_seven", "figure": "boss_fig_triple_seven"},
+    {"id": "turned_back", "pool": "random", "name_key": "UI_BOSS_TURNED_BACK_NAME", "intro_key": "UI_BOSS_TURNED_BACK_INTRO", "splash": "boss_splash_turned_back", "figure": "boss_fig_turned_back"}
+  ]
+}

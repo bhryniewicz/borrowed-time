@@ -7,7 +7,7 @@
 extends RefCounted
 
 const Moves := preload("res://scripts/systems/floor_moves.gd")
-const BossCard := preload("res://scripts/systems/boss_card.gd")
+const BossPool := preload("res://scripts/systems/boss_pool.gd")
 const Difficulty := preload("res://scripts/systems/difficulty_system.gd")
 const LORE_KEY_FMT := "LORE_BOSS_%d"
 
@@ -64,11 +64,22 @@ static func boss_hp_mult(depth: int) -> float:
 	return float(DB.balance.get_value("phase.boss.deep_hp_mult", 1.0)) if depth > base() else 1.0
 
 
-## Pietro z bossem glownym, do ktorego prowadzi pietro `depth`.
+## Czas bossa glownego dla zegara pietra `left_s` (0 = brak wlasnego czasu). Pelne sekundy za zapas tylko, gdy
+## boss_surplus jest w phase.time_sources.
+static func boss_time_s(left_s: float) -> float:
+	var limit := float(DB.balance.get_value("phase.boss.limit_s.main", 0.0))
+	var per := float(DB.balance.get_value("phase.boss.surplus_s_per_time_s", 0.0))
+	if limit <= 0.0 or per <= 0.0 or not PhaseSystem.time_allowed(PhaseSystem.SOURCE_BOSS_SURPLUS):
+		return limit
+	return maxf(limit, minf(limit + floorf(left_s / per), float(DB.balance.get_value("phase.boss.limit_max_s", 0.0))))
+
+
+## Pietro z bossem glownym, do ktorego prowadzi pietro `depth`. Na dnie glebi stoi losowy – nazwy jeszcze nie ma.
 static func goal(depth: int) -> Dictionary:
 	var at := base() if depth <= base() else deep()
+	var name := str(BossPool.info(BossPool.POOL_MAIN)["name_key"]) if at == base() else BossPool.UNKNOWN_KEY
 	return {"depth": at, "name": Moves.name_key(at), "boss": String(PhaseSystem.BOSS_MAIN),
-		"boss_name": BossCard.NAME_KEY_FMT % String(PhaseSystem.BOSS_MAIN).to_upper()}
+		"boss_name": name}
 
 
 ## Co czeka pod pietrem `depth`: {depth, name (klucz tekstu), boss (mini|main), locked (glebia zamknieta), goal};

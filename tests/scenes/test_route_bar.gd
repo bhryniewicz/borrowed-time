@@ -134,7 +134,8 @@ func test_click_starts_the_wave() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 
 
-## Walka z bossem (27.12.2026): pasek życia bossa zastępuje trasę, zaklęcia wiszą pod nim.
+## Walka z bossem (27.12.2026): pasek życia bossa zastępuje trasę, zaklęcia i ich nazwy stoją na lewo
+## od niego, żeby nie zasłaniać bossa przy górnej ścianie (28.12.2026).
 ## Po walce trasa wraca: test_phase_hud, test_offer_opens_and_closes_after_the_choice.
 func test_boss_life_replaces_the_route() -> void:
 	await _start()
@@ -144,7 +145,9 @@ func test_boss_life_replaces_the_route() -> void:
 	assert_false(_hud.route.visible)
 	assert_true(_hud.boss.visible and _hud.spells.visible)
 	assert_lt(_hud.boss.position.y, ROUTE.HEIGHT)
-	assert_gt(_hud.spells.position.y, _hud.boss.position.y + PhaseBossBar.FULL.y)
+	assert_gt(_hud.spells.position.x, 0.0)
+	assert_lt(_hud.spells.position.x + _hud.spells.size.x, _hud.boss.position.x)
+	assert_lt(_hud.calls.position.x + _hud.calls.size.x, _hud.boss.position.x)
 
 
 func test_open_shop_shows_the_stop() -> void:

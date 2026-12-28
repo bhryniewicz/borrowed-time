@@ -7,6 +7,7 @@ extends RefCounted
 
 const WALK_PX_S := 70.0
 const STATES: Array[StringName] = [&"idle", &"walk", &"attack", &"hit", &"die"]
+const ACTS: Array[StringName] = [&"charge", &"vent"]  # poza umiejętności bossa, klatki z boss_fx/<id>.gd
 
 var state := &""  # grana taśma; "" – stoi sprite
 var t := 0.0  # czas bieżącej klatki
@@ -32,7 +33,7 @@ func setup(sprite: TextureRect, art: StringName) -> void:
 	_k = sprite.size.y / maxf(1.0, _still.get_height())
 	_sets.clear()
 	state = &""
-	for s in STATES:
+	for s: StringName in STATES + ACTS:
 		var id := StringName("%s_%s" % [art, s])
 		var fr := UiAssets.sprite_frames(id)
 		var anim := UiAssets.anim_name(id)

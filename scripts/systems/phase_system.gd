@@ -34,6 +34,7 @@
 #   nakladka i pauza side_deal; najpierw drzwi (choose_event_door), potem side_deal_accept
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
+# Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
 # Uklad gniazd i drog pietra: pole layout, losowany przy wejsciu (RoomLayout.draw).
 # Sklad fali i wejscia: WavePaths, losowane na wejsciu do fazy z PLANNED (przed fala), pole incoming = zapowiedz.
@@ -49,6 +50,8 @@ const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
+const BossPool := preload("res://scripts/systems/boss_pool.gd")
+const BossAbility := preload("res://scripts/systems/boss_abilities/_hub.gd")
 const FloorClock := preload("res://scripts/systems/floor_clock.gd")
 const PlayWait := preload("res://scripts/systems/play_wait.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
@@ -156,6 +159,9 @@ var health: MachineHealth = MachineHealth.new()
 var moves: Moves = Moves.new()
 var route: Route = Route.new()
 var card: BossCard = BossCard.new()
+var bosses: BossPool = BossPool.new()
+## Umiejetnosc bossa biezacego wpisu (snapshot boss.ability).
+var ability: BossAbility = BossAbility.new()
 var clock: FloorClock = FloorClock.new()
 var play: PlayWait = PlayWait.new()
 
@@ -222,6 +228,7 @@ func tick(_ticks: int = 1) -> void:
 			_release()
 			_land()
 			health.tick()
+			ability.tick()
 	if is_fighting() and _is_clear():
 		_entry_done()
 
@@ -274,6 +281,16 @@ func floor_entries() -> Array[Dictionary]:
 	return out
 
 
+## Tozsamosc bossa (BossPool.info): walczacego teraz, a poza walka tego z konca pietra.
+func boss_info() -> Dictionary:
+	return bosses.floor_info() if boss_kind == &"" else _info_of(boss_kind)
+
+
+## Boss z ostatniego wpisu pietra jest z puli; horda w srodku pietra ma zawsze zwyklego mini-bossa.
+func _info_of(kind: StringName) -> Dictionary:
+	return bosses.floor_info() if is_last_entry() else BossPool.info(String(kind))
+
+
 ## Trasa pietra dla UI i botow (opis wezla: floor_route.gd).
 func route_nodes() -> Array[Dictionary]:
 	return Route.nodes(plan, floor_entries(), depth, String(phase) if phase == SHOP or phase == EVENT else "",
@@ -302,7 +319,7 @@ static func plan_of(floor_depth: int) -> Array:
 
 
 ## Plan pietra w tym zyciu: wylosowany albo staly.
-func floor_plan(floor_depth: int) -> Array:
+func _floor_plan(floor_depth: int) -> Array:
 	return floor_plans[floor_depth - 1] if floor_depth <= floor_plans.size() else plan_of(floor_depth)
 
 
@@ -310,7 +327,7 @@ func floor_plan(floor_depth: int) -> Array:
 func waves_in_run() -> int:
 	var n := 0
 	for d in range(1, depths_total + 1):
-		n += floor_plan(d).size()
+		n += _floor_plan(d).size()
 	return n
 
 
@@ -372,8 +389,10 @@ func to_json() -> Dictionary:
 		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": floor_entries(),
 		"route": route_nodes(), "floor_firm": floor_firm.duplicate(),
 		"to_spawn": to_spawn, "queue": queue,
-		"boss": {"id": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
-			"limit_s": boss_limit_s, "bar_ticks_hp": _bar_ticks(), "path_id": String(boss_path)},
+		"floor_boss": bosses.floor_info(),
+		"boss": boss_info().merged({"victim": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
+			"limit_s": boss_limit_s, "bar_ticks_hp": _bar_ticks(), "path_id": String(boss_path),
+			"ability": ability.to_json()}),
 		"incoming": WavePaths.incoming_json(),
 		"last_pay": last_pay.duplicate(true), "attackers": MachineHealth.attacks(),
 		"offer": offer_json(), "reward": reward.to_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
@@ -383,6 +402,7 @@ func to_json() -> Dictionary:
 
 ## Pole podsumowania zycia (life_settled.phase).
 func settle(summary: Dictionary) -> void:
+	ability.finish(false)
 	summary["phase"] = {"depth": depth, "depths": depths_total, "phase": String(phase), "wave": wave_idx + 1,
 		"waves": plan.size(), "bosses": bosses_killed, "sand_left_s": Hourglass.sand_s(),
 		"main_bosses": main_bosses.duplicate()}
@@ -518,6 +538,8 @@ func on_boss_hit(v: VictimSystem.VictimInst, damage: int, machine: int) -> void:
 	boss_hp = TrapSystem.points(v)
 	EventBus.emit(&"boss_hit", {"victim": boss_id, "kind": String(boss_kind), "machine": machine,
 		"damage": damage, "hp": boss_hp, "hp_max": boss_hp_max}.merged(RoomLayout.where(v)))
+	if damage > 0:
+		ability.on_hurt()
 
 
 ## TrapSystem: boss padl.
@@ -527,6 +549,7 @@ func on_boss_killed(v: VictimSystem.VictimInst, machine: int) -> void:
 	bosses_killed += 1
 	EventBus.emit(&"boss_killed", {"victim": v.id, "kind": String(boss_kind), "machine": machine, "depth": depth,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)}.merged(RoomLayout.where(v)))
+	ability.finish(true)
 	if boss_kind == BOSS_MINI:
 		Hourglass.add_sand(DB.balance.s_to_ticks(_num("boss.mini_kill_time_s")), SOURCE_BOSS_KILL)
 
@@ -559,8 +582,9 @@ func refill() -> void:
 func _enter_floor(to: int) -> void:
 	depth = to
 	layout = RoomLayout.draw(layout)
-	plan = floor_plan(depth).duplicate(true)
+	plan = _floor_plan(depth).duplicate(true)
 	floor_firm = FloorFirm.roll(depth)
+	bosses.enter_floor(depth, Depth.base())
 	wave_idx = 0
 	descend_offers_used = 0
 	_clear_boss()
@@ -573,6 +597,7 @@ func _enter_floor(to: int) -> void:
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
 	clock.begin()
 	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(), "layout": layout,
+		"boss": bosses.floor_id,
 		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
 	_set_phase(PREP_START)
 	_announce_prep()
@@ -585,6 +610,8 @@ func _set_phase(to: StringName, left_s: float = 0.0) -> void:
 	var waits := play.sync(phase)
 	if PLANNED.has(phase):
 		_plan_entry()
+	if PLANNED.has(phase) or phase == BOSS_CARD:
+		ability.prepare(ability_boss())
 	EventBus.emit(&"phase_changed", {"phase": String(phase), "mode": String(mode()), "depth": depth,
 		"wave": wave_idx + 1, "waves": plan.size(), "left_s": left_s})
 	route.sync(route_nodes(), depth)
@@ -594,6 +621,12 @@ func _set_phase(to: StringName, left_s: float = 0.0) -> void:
 
 func _plan_entry() -> void:
 	WavePaths.ensure(entry(), entry_kind(), depth == 1 and wave_idx == 0)
+
+
+## Id bossa biezacego wpisu (BossPool), po ktorym laduje sie umiejetnosc: z konca pietra, w srodku mini; "" = fala.
+func ability_boss() -> String:
+	var kind := _boss_of(entry())
+	return bosses.floor_id if kind != &"" and is_last_entry() else String(kind)
 
 
 ## SaveCodec: zapis sprzed czekania na PLAY (albo z innym phase.wait_for_play) dostaje pauze wedlug danych.
@@ -607,6 +640,10 @@ func after_load() -> void:
 		for d in range(floor_plans.size() + 1, Depth.base() + 1 if not floor_plans.is_empty() else 0):
 			floor_plans.append(FloorGen.make_floor(d))
 		depths_total = Depth.base()
+	if bosses.depth != depth:  # zycie sprzed puli bossow
+		bosses.enter_floor(depth, Depth.base())
+	if ability.id == "" and PLANNED.has(phase):  # zycie sprzed umiejetnosci bossow
+		ability.prepare(ability_boss())
 
 
 ## Start przygotowan bez limitu (PREP_START, HORDE_READY).
@@ -646,23 +683,16 @@ func _start_entry() -> void:
 		boss_path = StringName(str(e.get("boss_path", "")))
 		_spawn_boss(_boss_of(e), float(e.get("boss_attack", 0.0)))
 		_start_boss_clock()
+		EventBus.emit(&"boss_started", boss_info().merged({"victim": boss_id, "kind": String(boss_kind),
+			"depth": depth, "wave": wave_idx + 1, "limit_s": boss_limit_s}))
 		Hourglass.remove_sand(DB.balance.s_to_ticks(float(e.get("time_drain_s", 0.0))), SOURCE_BOSS_DRAIN)
+		ability.start_fight()
 
 
-## Czas bossa glownego dla zegara pietra `left_s` (0 = brak wlasnego czasu). Pelne sekundy za zapas tylko, gdy
-## boss_surplus jest w phase.time_sources.
-func boss_time_s(left_s: float) -> float:
-	var base := _num("boss.limit_s.main")
-	var per := _num("boss.surplus_s_per_time_s")
-	if base <= 0.0 or per <= 0.0 or not time_allowed(SOURCE_BOSS_SURPLUS):
-		return base
-	return maxf(base, minf(base + floorf(left_s / per), _num("boss.limit_max_s")))
-
-
-## Start hordy z bossem glownym: zegar = boss_time_s, takze gdy na pietrze zostalo mniej.
+## Start hordy z bossem glownym: zegar = Depth.boss_time_s, takze gdy na pietrze zostalo mniej.
 func _start_boss_clock() -> void:
 	var left := Hourglass.sand_s()
-	boss_limit_s = boss_time_s(left) if boss_kind == BOSS_MAIN else 0.0
+	boss_limit_s = Depth.boss_time_s(left) if boss_kind == BOSS_MAIN else 0.0
 	if boss_limit_s <= 0.0:
 		return
 	var surplus := maxf(0.0, left - boss_limit_s)
@@ -747,7 +777,7 @@ func _go_to_entry() -> void:
 	var boss := _boss_of(plan[wave_idx])
 	if is_last_entry() and BossCard.shows(boss):
 		_set_phase(BOSS_CARD)
-		card.open(boss, depth, wave_idx + 1, plan.size())
+		card.open(boss, bosses.floor_id, depth, wave_idx + 1, plan.size())
 	else:
 		_enter_entry_room()
 
@@ -865,11 +895,12 @@ func _spawn_boss(kind: StringName, attack: float) -> void:
 	TrapSystem.set_hp(v, _num("boss.%s_hp" % kind) * deep_mult * TrapSystem.hp_mult())
 	boss_hp_max = v.hp_max
 	boss_hp = boss_hp_max
-	EventBus.emit(&"boss_spawned", {"victim": v.id, "kind": String(kind), "depth": depth, "hp": boss_hp,
-		"hp_max": boss_hp_max, "path_id": String(boss_path)})
+	EventBus.emit(&"boss_spawned", boss_info().merged({"victim": v.id, "kind": String(kind), "depth": depth, "hp": boss_hp,
+		"hp_max": boss_hp_max, "path_id": String(boss_path)}))
 
 
 func _clear_boss() -> void:
+	ability.finish(false)
 	boss_id = -1
 	boss_kind = &""
 	boss_hp = 0

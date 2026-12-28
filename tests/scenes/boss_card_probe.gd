@@ -1,7 +1,8 @@
 # Sonda planszy bossa (scripts/ui/boss_card.gd) w prawdziwej grze: droga do ostatniej sali piętra, zrzuty, wyjście.
 #   GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . --fixed-fps 60 res://tests/scenes/boss_card_probe.tscn -- --boss=main --shots=<kat>
-# Opcje: --boss=mini|main (mini = piętro 1 z 2, main = ostatnie); --click=<s> – klik po tylu s planszy (domyślnie 2);
+# Opcje: --boss=mini|main (mini = piętro 1 z 2, main = ostatnie); --id=<boss z data/bosses.json>;
+#   --click=<s> – klik po tylu s planszy (domyślnie 2);
 #   --at=0,1.5 – chwile zrzutów planszy; --out=0.08,0.2,0.4 – chwile po kliknięciu; --mouse=<x> – mysz, 0…1;
 #   --fight – jeszcze start walki i zapowiedź w sali; --rm – „Ogranicz ruch”; --lang=pl|en. Bez --shots gra zostaje.
 extends "res://tests/scenes/phase_hud_probe.gd"
@@ -28,6 +29,8 @@ func _setup() -> void:
 	Run.phase.depths_total = 1 if kind == "main" else 2
 	_card = get_tree().root.find_child("BossCard", true, false) as CARD
 	_hud.sign_view.clear()
+	if _arg.has("id"):  # kto z data/bosses.json stoi na końcu piętra
+		Run.phase.bosses.floor_id = str(_arg["id"])
 	RenderingServer.render_loop_enabled = _arg["shots"] == ""
 	while Run.phase.phase != PhaseSystem.BOSS_CARD:
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})

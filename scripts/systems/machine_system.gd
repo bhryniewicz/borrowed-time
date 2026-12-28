@@ -25,6 +25,7 @@ const WHY_FAMILY_LOCKED: StringName = &"family_locked"
 ## Wskazane miejsce (slot = indeks w floor.cells): nie ma takiego gniazda, zajete.
 const WHY_NO_NEST: StringName = &"no_nest"
 const WHY_NEST_TAKEN: StringName = &"nest_taken"
+const WHY_NEST_BLOCKED: StringName = &"nest_blocked"
 const WHY_NO_PLACE: StringName = &"no_place"
 const NO_SLOT := -1
 
@@ -65,6 +66,9 @@ class MachineInst:
 	var disabled_until: int = 0
 	var slowed_until: int = 0
 	var slow_pct: float = 0.0
+	## Boss trzyma Maszyne bez terminu (Reach.hold): wylaczona albo wolniejsza o held_slow.
+	var held_off: bool = false
+	var held_slow: float = 0.0
 	## Wzmocnienia od umiejetnosci (trap_abilities/field.gd BUFFS): id -> {until, power, source, charges}.
 	var buffs: Dictionary = {}
 
@@ -232,10 +236,12 @@ func floor_cells(def: MachineDef) -> int:
 	return 1 if floor_sys.nested or bool(DB.balance.get_value("floor.one_cell_per_machine", false)) else def.slot_size
 
 
-## Dlaczego Maszyna o `need` miejscach nie stanie na `slot`: no_nest, nest_taken albo "".
+## Dlaczego Maszyna o `need` miejscach nie stanie na `slot`: no_nest, nest_blocked (boss), nest_taken albo "".
 func slot_error(slot: int, need: int = 1) -> StringName:
 	if slot < 0 or slot >= floor_sys.size():
 		return WHY_NO_NEST
+	if Run.phase != null and Run.phase.ability.ctx.is_nest_blocked(slot):
+		return WHY_NEST_BLOCKED
 	return WHY_NEST_TAKEN if floor_sys.find_place(need, slot).is_empty() else &""
 
 
@@ -508,8 +514,8 @@ func is_stalled(m: MachineInst) -> bool:
 
 ## Pozostale sekundy postoju (0 = pracuje).
 func stalled_s(m: MachineInst) -> float:
-	var until := maxi(maxi(m.stall_until_tick, m.disabled_until), int(family_stall_until.get(m.family, 0)))
-	return DB.balance.ticks_to_s(maxi(0, until - Run.life_time_ticks))
+	var until := maxi(m.stall_until_tick, int(family_stall_until.get(m.family, 0)))
+	return DB.balance.ticks_to_s(maxi(Reach.disabled_left(m), until - Run.life_time_ticks))
 
 
 ## Postoj: random_active (losowa Maszyna active – strumien `stream`, domyslnie stall; M9 Kajdany: shackles;

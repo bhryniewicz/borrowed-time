@@ -36,9 +36,9 @@ func test_main_time_formula() -> void:
 	Flow.start(NUMBERS)
 	for row: Array in [[0.0, 120.0], [11.9, 120.0], [12.0, 121.0], [120.0, 130.0], [359.0, 149.0], [360.0, 150.0],
 			[900.0, 150.0]]:
-		assert_eq(Run.phase.boss_time_s(row[0]), row[1], str(row))
+		assert_eq(PhaseSystem.Depth.boss_time_s(row[0]), row[1], str(row))
 	DB.balance.override("phase.time_sources", ["reels"])
-	assert_eq(Run.phase.boss_time_s(900.0), 120.0, "boss_surplus wylaczony")
+	assert_eq(PhaseSystem.Depth.boss_time_s(900.0), 120.0, "boss_surplus wylaczony")
 
 
 func test_main_clock_is_set_with_surplus() -> void:

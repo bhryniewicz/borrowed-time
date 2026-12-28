@@ -3,8 +3,12 @@
 # zapowiedź. Taśmy `<art>_walk|hit|die` z manifestu (figure_tape.gd), bez nich ciężkie kołysanie krokiem. Bez drogi
 # (dawne pierścienie) stoi w FEET i wchodzi po zapowiedzi. Cios (`boss_hit`) = błysk, drgnięcie i „−N”, śmierć
 # (`boss_killed`) = taśma `die` albo rozpad w kilku krokach.
-# Wygląd z manifestu: `boss_<id>` (gdy logika poda własne id bossa), zapasowo `boss_mini` / `boss_main` – ZASTĘPCZE
-# wycięte stwory (art/v3/gen_boss_figures.py). „Ogranicz ruch”: bez drgania, błysku i rozpadu.
+# Wygląd z manifestu: pole `figure` bossa (data/bosses.json, np. `boss_fig_boiler_warden` – malowane postacie z
+# art/v3/three/bossy/), potem `boss_<id>`, zapasowo `boss_mini` / `boss_main` – ZASTĘPCZE wycięte stwory
+# (art/v3/gen_boss_figures.py). Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez
+# drgania, błysku i rozpadu.
+# Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej kontur i
+# jasność zamiast wspólnych (ciemne postacie; klucze jak ui.creature_look: gain, gamma, rim_*, halo_*).
 class_name BossFigure
 extends Control
 
@@ -40,6 +44,8 @@ var last_id := -1  # ofiara-boss tej walki, także gdy jest w Maszynie
 var smoke := 0.0  # siła zielonego odcienia (dym na sali, WallView)
 var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 
+var act := &""  # poza umiejętności (taśma) i jej klatka – ustawia boss_fx/<id>.gd; przed ciosem i marszem
+var act_frame := 0
 var on_road := false
 var face := 1.0
 
@@ -48,6 +54,7 @@ var _way := 0.0
 var _rest_t := 0.0
 var _px_now := 0.0
 var _art := &""
+var _turns := true  # odbija się w lewo; `no_flip` we wpisie = cyfry na piersi zostają czytelne
 var _px := Vector2.ZERO
 var _body := Control.new()
 var _sprite := TextureRect.new()
@@ -83,8 +90,11 @@ func _ready() -> void:
 		s.connect(func(_p: Dictionary) -> void: clear())
 
 
-## Id grafiki bossa: własna z manifestu albo zapasowa po rodzaju.
+## Id grafiki bossa: `figure` albo `boss_<id>` z manifestu, a bez nich zapasowa po rodzaju.
 static func art_of(boss: Dictionary) -> StringName:
+	var fig := StringName(str(boss.get("figure", "")))
+	if fig != &"" and UiAssets.has_file(fig):
+		return fig
 	var own := StringName(ART_FMT % str(boss.get("id", "")))
 	return own if UiAssets.has(own) else StringName(ART_FMT % str(boss.get("kind", "mini")))
 
@@ -97,9 +107,10 @@ func box() -> Rect2:
 
 func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	clear()
-	_mat = LOOK.material(true)
-	_sprite.material = _mat
 	_art = art_of(boss)
+	_turns = not bool(UiAssets.entry(_art).get("no_flip", false))
+	_mat = LOOK.material(true, UiAssets.entry(_art).get("look", {}))
+	_sprite.material = _mat
 	var tex := UiAssets.texture(_art)
 	_px = tex.get_size() * ZOOM
 	_sprite.texture = tex
@@ -119,6 +130,7 @@ func clear() -> void:
 	_die_t = -1.0
 	_hit_t = INF
 	attack_to = 0.0
+	act = &""
 	last_id = -1
 	on_road = false
 	_way = 0.0
@@ -137,7 +149,8 @@ func on_ring(v: Dictionary) -> void:
 	victim_id = int(v.get("id", -1))
 	last_id = victim_id
 	if not active():  # wczytana gra: zdarzenia `boss_spawned` nie było
-		enter({"kind": v["boss"]})
+		var who := Run.phase.boss_info() if Run.phase != null else {}
+		enter(who.merged({"kind": v["boss"]}, true))
 
 
 ## Co klatkę z WallView: stopy na drodze, `px` od poprzedniej klatki, strona marszu.
@@ -149,7 +162,7 @@ func walk_to(at: Vector2, px: float, side: float) -> void:
 		_wait = 0.0
 	position = at
 	_way += px
-	face = side
+	face = side if _turns else 1.0
 	if px > 0.0:
 		_rest_t = 0.0
 		_px_now = px
@@ -179,7 +192,7 @@ func strike(damage: int) -> void:
 	if not active() or _die_t >= 0.0:
 		return
 	_wait = 0.0  # pierwszy cios nie trafia w pustkę
-	if _hit_t > HIT_GAP_S and _tape.has(&"hit") and not Settings.reduce_motion:
+	if _hit_t > HIT_GAP_S and _tape.has(&"hit") and act == &"" and not Settings.reduce_motion:
 		_tape.play(&"hit", 0, true)
 	_hit_t = 0.0
 	_pop(damage)
@@ -197,6 +210,11 @@ func die() -> void:
 	LOOK.no_rim(_mat)
 	see_through([])
 	_tape.play(&"die", 0, true)
+
+
+## Ile trwa malowana śmierć; 0 = bez taśmy, bez bossa albo „Ogranicz ruch” (stempel nie czeka).
+func die_s() -> float:
+	return _tape.length_s(&"die") if active() and not Settings.reduce_motion else 0.0
 
 
 func _when_seen(f: Callable) -> void:
@@ -232,6 +250,8 @@ func _process(delta: float) -> void:
 func _step_tape(delta: float) -> void:
 	if _tape.state == &"die" or _tape.state == &"hit" and not _tape.done:
 		_tape.step(delta, false)
+	elif act != &"" and _tape.has(act):
+		_tape.pose(act, act_frame)
 	elif attack_to != 0.0 and _lunge_u() < 1.0 and _tape.has(&"attack"):
 		_tape.play(&"attack")
 		_tape.step(delta * _tape.length_s(&"attack") / LUNGE_S, false)
@@ -265,13 +285,13 @@ func _apply() -> void:
 		_body.position.y = -absf(step) * BOB
 	var to := face
 	var tilt := 0.0
-	if attack_to != 0.0 and not calm and _die_t < 0.0:
+	if attack_to != 0.0 and act == &"" and not calm and _die_t < 0.0:
 		var u := _lunge_u()
 		var k := 0
 		while u >= LUNGE[k].x and k < LUNGE.size() - 1:
 			k += 1
 		tilt = LUNGE[k].y * attack_to
-		if u < 1.0:
+		if u < 1.0 and _turns:
 			to = attack_to  # na czas ciosu zwraca się do Maszyny
 		if _tape.state == &"attack":
 			tilt = 0.0

@@ -22,7 +22,10 @@ const CHUTE_PATHS: Array[StringName] = [&"crowd"]
 const CIRCLES_PATH := "res://data/circles.json"
 ## Umiejetnosci pulapek: po pliku na pulapke, w pamieci DB.balance pod trap_abilities.<id> (--override dziala).
 const TRAP_ABILITIES_DIR := "res://data/trap_abilities"
+## Umiejetnosci bossow: tak samo, pod boss_abilities.<id>; pliki z „_” na poczatku to wzorce, nie wczytuja sie.
+const BOSS_ABILITIES_DIR := "res://data/boss_abilities"
 const FLOORS_PATH := "res://data/floors.json"
+const BOSSES_PATH := "res://data/bosses.json"
 ## Uklad sal: gniazda, obchod, wejscia (RoomLayout).
 const ROOMS_PATH := "res://data/rooms.json"
 const RoomLayoutRules := preload("res://scripts/systems/room_layout_rules.gd")
@@ -64,6 +67,8 @@ var chute_upgrades: Dictionary = {}
 var circles: Array = []
 ## data/floors.json (caly slownik: plans) – plany fal pieter, czyta PhaseSystem.
 var floors: Dictionary = {}
+## data/bosses.json -> "bosses" (pula bossow) – czyta PhaseSystem.BossPool.
+var bosses: Array = []
 ## data/rooms.json (layouts, rooms, by_floor_name) – czyta RoomLayout.
 var rooms: Dictionary = {}
 ## data/side_deals/deals.json (firms, offers) – czyta SideDealSystem.
@@ -94,6 +99,7 @@ func reload() -> void:
 	counter_items = _load_list(COUNTER_ITEMS_PATH, "items")
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	floors = _load_whole(FLOORS_PATH)
+	bosses = _load_list(BOSSES_PATH, "bosses")
 	rooms = _load_whole(ROOMS_PATH)
 	side_deals = _load_whole(SIDE_DEALS_PATH)
 	share_track = _load_whole(SHARE_TRACK_PATH)
@@ -111,17 +117,28 @@ func reload() -> void:
 
 func load_balance() -> void:
 	balance = Balance.from_json(Balance.PATH)
-	var abilities := {}
-	if DirAccess.dir_exists_absolute(TRAP_ABILITIES_DIR):
-		for f in DirAccess.get_files_at(TRAP_ABILITIES_DIR):  # posortowane przez Godota
-			if f.ends_with(".json"):
-				abilities[f.get_basename()] = _load_whole("%s/%s" % [TRAP_ABILITIES_DIR, f])
-	balance.data["trap_abilities"] = abilities
+	balance.data["trap_abilities"] = _load_folder(TRAP_ABILITIES_DIR)
+	balance.data["boss_abilities"] = _load_folder(BOSS_ABILITIES_DIR)
+
+
+## Pliki .json folderu: nazwa bez rozszerzenia -> zawartosc.
+func _load_folder(dir: String) -> Dictionary:
+	var out := {}
+	if DirAccess.dir_exists_absolute(dir):
+		for f in DirAccess.get_files_at(dir):  # posortowane przez Godota
+			if f.ends_with(".json") and not f.begins_with("_"):
+				out[f.get_basename()] = _load_whole("%s/%s" % [dir, f])
+	return out
 
 
 ## Dane umiejetnosci pulapki ({} = pulapka bez umiejetnosci).
 func trap_ability(id: StringName) -> Dictionary:
 	return balance.get_value("trap_abilities.%s" % id, {})
+
+
+## Dane umiejetnosci bossa ({} = nie ma pliku).
+func boss_ability(id: String) -> Dictionary:
+	return balance.get_value("boss_abilities.%s" % id, {})
 
 
 ## Czysci nadpisania definicji i wczytuje dane od nowa (testy, kolejne przebiegi).
@@ -400,9 +417,11 @@ func validate() -> Array[String]:
 	out.append_array(LevelSystem.validate())
 	out.append_array(Run.Difficulty.validate(_string_keys()))
 	out.append_array(PhaseSystem.validate())
+	out.append_array(PhaseSystem.BossPool.validate(_string_keys()))
 	out.append_array(RoomLayoutRules.validate())
 	out.append_array(BattleReelSystem.validate())
 	out.append_array(TrapSystem.Field.validate(_string_keys()))
+	out.append_array(PhaseSystem.BossAbility.validate(_string_keys()))
 	out.append_array(DecreeOffer.validate(_string_keys()))
 	out.append_array(ShareTrackSystem.validate(_string_keys()))
 	out.append_array(_validate_side_deals())

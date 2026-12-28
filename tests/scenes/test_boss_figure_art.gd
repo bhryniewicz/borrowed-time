@@ -1,0 +1,73 @@
+# Boss losowy jako pełna postać na polu (BossFigure): grafika z pola `figure` bossa (data/bosses.json), komplet taśm
+# z manifestu, stopy i rozmiar jak boss główny, materiał czytelności stworów; bez grafiki – dawna figura po rodzaju.
+extends GutTest
+
+const ART := &"boss_fig_boiler_warden"
+const LOOK := preload("res://scripts/ui/creature_look.gd")
+
+var _fig: BossFigure
+
+
+func before_each() -> void:
+	Settings.persist = false
+	Settings.reduce_motion = false
+	_fig = BossFigure.new()
+	add_child_autofree(_fig)
+
+
+func after_each() -> void:
+	Settings.reduce_motion = false
+
+
+func test_art_comes_from_boss_data() -> void:
+	assert_eq(BossFigure.art_of({"id": "boiler_warden", "figure": String(ART), "kind": "mini"}), ART)
+	assert_eq(BossFigure.art_of({"figure": "boss_fig_nie_ma", "kind": "main"}), &"boss_main", "zapas po rodzaju")
+	assert_eq(BossFigure.art_of({"kind": "mini"}), &"boss_mini")
+	assert_true(DB.bosses.any(func(b: Dictionary) -> bool: return b["figure"] == String(ART)), "boss jest w puli")
+
+
+func test_all_tapes_play_on_one_figure() -> void:
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	for s: StringName in _fig._tape.STATES:
+		assert_true(_fig._tape.has(s), "taśma %s" % s)
+		var e := UiAssets.entry("%s_%s" % [ART, s])
+		var fr := UiAssets.sprite_frames(e["id"])
+		assert_eq(fr.get_frame_count(e["id"]), int(e["frames"]), "klatki %s" % s)
+		var rect: Rect2 = _fig._tape._sets[s]["rect"]
+		var shown := rect.size.y * float(e["figure_h"]) / float(e["size"][1])
+		assert_almost_eq(shown, _fig._px.y, 2.0, "ta sama skala w taśmie %s" % s)
+	assert_between(int(UiAssets.entry("%s_attack" % ART)["hit_frame"]), 1, 7)
+
+
+func test_size_is_like_main_boss() -> void:
+	_fig.enter({"kind": "main"})
+	var main := _fig._px
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	assert_between(_fig._px.y, main.y, main.y * 1.2)
+	assert_lt(_fig._px.x, main.x)
+
+
+func test_walk_attack_hit_die() -> void:
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	assert_eq(_fig._tape.state, &"idle")
+	assert_eq((_fig._sprite.material as ShaderMaterial).shader, LOOK.SHADER, "czytelność jak stwory")
+	_fig.walk_to(Vector2(600, 500), 5.0, -1.0)
+	_fig._process(0.1)
+	assert_eq(_fig._tape.state, &"walk")
+	assert_eq(_fig._body.scale.x, -1.0, "zwrot w lewo")
+	_fig.attack_to = 1.0
+	_fig._process(0.1)
+	assert_eq(_fig._tape.state, &"attack")
+	_fig.strike(10)
+	assert_eq(_fig._tape.state, &"hit")
+	_fig.die()
+	assert_eq(_fig._tape.state, &"die")
+	_fig._process(_fig._tape.length_s(&"die") + 0.1)
+	assert_false(_fig.active(), "po rozpadzie znika")
+
+
+func test_reduced_motion_keeps_first_frame() -> void:
+	Settings.reduce_motion = true
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	_fig._process(1.0)
+	assert_eq(_fig._tape.frame, 0)

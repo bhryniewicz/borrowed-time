@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/boss_card.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/boss_splash.gd" id="2"]
+[ext_resource type="Shader" path="res://shaders/boss_splash.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="4"]
+shader = ExtResource("3")
 
 [node name="BossCard" type="Control"]
 visible = false
@@ -27,6 +32,31 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Splash" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Picture" type="ColorRect" parent="Splash"]
+material = SubResource("4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Note" type="TextureRect" parent="Splash"]
+layout_mode = 0
 mouse_filter = 2
 
 [node name="Text" type="Control" parent="."]

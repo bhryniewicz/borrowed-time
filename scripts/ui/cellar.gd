@@ -47,6 +47,7 @@ const FLY_STEPS := 8
 const FLY_STEP_S := 0.05
 const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
 const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
+const BOSS_FX := preload("res://scripts/ui/boss_fx/_hub.gd")  # umiejętności bossów (28.12)
 const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejścia sal i pięter, tło piętra (25.12)
 const CLOCK_START := preload("res://scripts/ui/clock_start.gd")  # czas piętra: środek pola → licznik (27.12)
 const BOSS_CARD := preload("res://scripts/ui/boss_card.gd")
@@ -66,6 +67,7 @@ const POP_Y := -64  # `+n` Blizny nad Maszyną
 
 var _trap_fx: TrapFx
 var _ability_fx: Control  # ABILITY_FX
+var _boss_fx: Control  # BOSS_FX
 var _roads := ROADS.new()
 var _nests := NESTS.new()
 var _sel_machine := -1  # zaznaczona Maszyna (obrys)
@@ -130,6 +132,7 @@ func _ready() -> void:
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
 	_ability_fx = ABILITY_FX.attach(_world, _floor, _wall)
+	_boss_fx = BOSS_FX.attach(_world, _floor, _wall, _phase_hud)
 	SPELL_FX.attach(self, _phase_hud, %SidePanel, %SidePanel, _floor, _wall)
 	add_child(_roads)
 	_roads.setup(_play, _world, _floor, _phase_hud)
@@ -193,6 +196,7 @@ func _process(delta: float) -> void:
 		_wall.sync(snap.get("chute", {}), delta)
 		_trap_fx.sync(snap)
 		_ability_fx.sync(snap)
+		_boss_fx.sync(snap, delta)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_sync_perks(snap)
 		_credit_offer.sync(snap.get("credit", {}))

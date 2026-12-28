@@ -886,3 +886,22 @@ Wdrożone roboczo; liczby i grafiki do zmiany w danych.
 - **Stare zapisy:** wspólna otwarta głębia przechodzi na każdą postać z wygraną, dawne „bez umów” zamienia się w pierwszy znak.
 
 **Dopisek 27.12 (wieczór), moneta w Dziale Umów:** animacja rzutu jest dobra i zostaje. Rysunek monety ma być prostszy (mniej szczegółowy) i w kolorze monety z ikony zasobu. Strony: „×2" i demon.
+
+## Runda 28.12: losowi bossowie
+
+- **Losowi bossowie na końcu pięter (autor 28.12):** 5. piętro ma zawsze głównego bossa (lore, znaki postaci). Na końcu każdego innego piętra, także 6–8, stoi losowy z puli 8. W jednym przebiegu się nie powtarzają; gdy pula się skończy, losowanie rusza od nowa. Losuje się przy wejściu na piętro, a zapis pamięta wylosowanych.
+- **Zmienia się tylko to, kto stoi:** nazwa, zdanie przed walką i grafiki. Życie, czas i atak zostają takie jak dotąd. Mini-boss w środku piętra też bez zmian.
+- **Nazwy (ROBOCZE):**
+  1. widmo z latarnią – Dozorca kotłowni (`boiler_warden`)
+  2. rogaty golem-piec – Żelazny palacz (`iron_stoker`)
+  3. widmo-zegar – Pan Nadgodzina (`overtime`)
+  4. rogaty z dzwonami – Komornik z dzwonami (`bell_bailiff`)
+  5. alchemik z kolbą – Główny destylator (`distiller`)
+  6. masa z wieloma twarzami – Zator (`the_clog`)
+  7. hazardzista z automatem – Potrójna Siódemka (`triple_seven`)
+  8. postać tyłem z kolcami – Odwrócony (`turned_back`)
+- **Gdzie zmienić:** lista `data/bosses.json` (nowy boss = nowy wpis), teksty `UI_BOSS_*` w `locale/strings.csv`; logika `scripts/systems/boss_pool.gd`.
+
+**Pytania do autora**
+1. Czy mini-boss w środku piętra też ma być losowy? Teraz to zawsze Młodszy audytor.
+2. Boss 8. piętra jest teraz losowy, ale nadal daje znak ukończenia i odblokowuje trudne poziomy. Zostawić go w puli, czy 8. piętro ma dostać własnego stałego bossa?

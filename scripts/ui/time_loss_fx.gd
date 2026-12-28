@@ -44,11 +44,15 @@ func _clear() -> void:
 
 func _on_loss(p: Dictionary) -> void:
 	var box := _wall.victim_box(int(p["victim"]))
-	if not box.has_area() or float(p["lost_s"]) <= 0.0:
-		return
-	var head := _wall.get_global_transform() * Vector2(box.get_center().x, box.position.y)
+	if box.has_area() and float(p["lost_s"]) > 0.0:
+		show_loss(_wall.get_global_transform() * box, float(p["lost_s"]))
+
+
+## Strata znad obrysu `box` (układ globalny); woła też umiejętność bossa (boss_fx/overtime.gd).
+func show_loss(box: Rect2, lost_s: float) -> void:
+	var head := Vector2(box.get_center().x, box.position.y)
 	_items.append({"from": get_global_transform().affine_inverse() * head, "t": 0.0,
-		"text": tr("UI_BOMB_LOSS").format({"n": roundi(float(p["lost_s"]))})})
+		"text": tr("UI_BOMB_LOSS").format({"n": roundi(lost_s)})})
 
 
 func _process(delta: float) -> void:

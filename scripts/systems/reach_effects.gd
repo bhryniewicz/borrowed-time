@@ -57,26 +57,47 @@ static func strike(v: VictimSystem.VictimInst, m: MachineSystem.MachineInst, pac
 
 
 static func is_disabled(m: MachineSystem.MachineInst) -> bool:
-	return m.disabled_until > Run.life_time_ticks
+	return m.disabled_until > Run.life_time_ticks or (m.held_off and not _is_immune(m))
 
 
 ## O ile wolniej pracuje Maszyna (0 = zwykle tempo).
 static func slow_pct(m: MachineSystem.MachineInst) -> float:
-	return m.slow_pct if m.slowed_until > Run.life_time_ticks else 0.0
+	return maxf(m.slow_pct if m.slowed_until > Run.life_time_ticks else 0.0, 0.0 if _is_immune(m) else m.held_slow)
+
+
+## Boss trzyma Maszyne bez terminu, az ja pusci (boss_abilities/_ctx.gd hold_machine): slow 1 = stoi, mniej = pracuje
+## o tyle wolniej, 0 = puszczona. Bez zdarzen.
+static func hold(m: MachineSystem.MachineInst, slow: float) -> void:
+	m.held_off = slow >= 1.0
+	m.held_slow = 0.0 if m.held_off else slow
 
 
 static func clear(m: MachineSystem.MachineInst) -> void:
 	m.disabled_until = 0
 	m.slowed_until = 0
 	m.slow_pct = 0.0
+	hold(m, 0.0)
 
 
-## Pola Maszyny w snapshocie.
+## Ticki do konca wylaczenia; trzymana bez terminu = co najmniej 1 (dziala dalej, koniec nieznany).
+static func disabled_left(m: MachineSystem.MachineInst) -> int:
+	return maxi(m.disabled_until - Run.life_time_ticks, int(is_disabled(m)))
+
+
+## Pola Maszyny w snapshocie. disabled_held / slowed_held: skutek trwa, dopoki boss nie pusci – sekundy nic wtedy nie
+## znacza (sa tylko > 0), licznika nie pokazywac.
 static func json(m: MachineSystem.MachineInst) -> Dictionary:
-	return {"disabled_s": _left_s(m.disabled_until), "slowed_s": _left_s(m.slowed_until), "slow_pct": slow_pct(m)}
+	var slowed := maxi(m.slowed_until - Run.life_time_ticks, int(slow_pct(m) > 0.0))
+	return {"disabled_s": DB.balance.ticks_to_s(disabled_left(m)), "slowed_s": DB.balance.ticks_to_s(slowed),
+		"slow_pct": slow_pct(m), "disabled_held": m.held_off and not _is_immune(m),
+		"slowed_held": m.held_slow > 0.0 and not _is_immune(m)}
 
 
 # --- wewnetrzne ------------------------------------------------------------------------------------------------
+
+static func _is_immune(m: MachineSystem.MachineInst) -> bool:
+	return m.immune_until > Run.life_time_ticks
+
 
 ## Czesc ciosu 0–1, ktora przechodzi przez bariere (zuzywa ja jak zwykly atak z calej przerwy), oslone i pancerz.
 static func _through(v: VictimSystem.VictimInst, m: MachineSystem.MachineInst, every_s: float) -> float:
@@ -89,17 +110,20 @@ static func _through(v: VictimSystem.VictimInst, m: MachineSystem.MachineInst, e
 static func _disrupt(v: VictimSystem.VictimInst, m: MachineSystem.MachineInst, effect: StringName, ticks: int) -> void:
 	if ticks <= 0:
 		return
+	var pct := 0.0 if effect == DISABLE else _num(effect, "pct")
+	disrupt(m, effect, ticks, pct, {"victim": v.id, "weight": String(v.weight_id)}.merged(RoomLayout.where(v)))
+
+
+## Wylacza (disable) albo spowalnia (slow o pct) Maszyne na `ticks`; `who` = sprawca w machine_disrupted.
+static func disrupt(m: MachineSystem.MachineInst, effect: StringName, ticks: int, pct: float, who: Dictionary) -> void:
 	var until := Run.life_time_ticks + ticks
-	var pct := 0.0
 	if effect == DISABLE:
 		m.disabled_until = maxi(m.disabled_until, until)
 	else:
-		pct = _num(effect, "pct")
 		m.slow_pct = maxf(pct, slow_pct(m))
 		m.slowed_until = maxi(m.slowed_until, until)
 	EventBus.emit(&"machine_disrupted", {"machine": m.id, "def": String(m.def_id), "effect": String(effect),
-		"duration_s": DB.balance.ticks_to_s(ticks), "pct": pct, "victim": v.id, "weight": String(v.weight_id)}
-		.merged(RoomLayout.where(v)))
+		"duration_s": DB.balance.ticks_to_s(ticks), "pct": pct}.merged(who))
 
 
 static func _steal(v: VictimSystem.VictimInst, m: MachineSystem.MachineInst, seconds: float) -> void:

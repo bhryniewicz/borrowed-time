@@ -1,0 +1,427 @@
+[gd_resource type="SpriteFrames" load_steps=55 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/anim/boss/boss_fig_distiller/boss_fig_distiller_idle.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/anim/boss/boss_fig_distiller/boss_fig_distiller_walk.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/anim/boss/boss_fig_distiller/boss_fig_distiller_attack.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/anim/boss/boss_fig_distiller/boss_fig_distiller_hit.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/anim/boss/boss_fig_distiller/boss_fig_distiller_die.png" id="5"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("1")
+region = Rect2(434, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("1")
+region = Rect2(868, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("1")
+region = Rect2(1302, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("1")
+region = Rect2(1736, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("1")
+region = Rect2(2170, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("1")
+region = Rect2(2604, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_7"]
+atlas = ExtResource("1")
+region = Rect2(3038, 0, 434, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("2")
+region = Rect2(442, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("2")
+region = Rect2(884, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("2")
+region = Rect2(1326, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_4"]
+atlas = ExtResource("2")
+region = Rect2(1768, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_5"]
+atlas = ExtResource("2")
+region = Rect2(2210, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_6"]
+atlas = ExtResource("2")
+region = Rect2(2652, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_7"]
+atlas = ExtResource("2")
+region = Rect2(3094, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_8"]
+atlas = ExtResource("2")
+region = Rect2(3536, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_9"]
+atlas = ExtResource("2")
+region = Rect2(3978, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_10"]
+atlas = ExtResource("2")
+region = Rect2(4420, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_11"]
+atlas = ExtResource("2")
+region = Rect2(4862, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_12"]
+atlas = ExtResource("2")
+region = Rect2(5304, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_13"]
+atlas = ExtResource("2")
+region = Rect2(5746, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_14"]
+atlas = ExtResource("2")
+region = Rect2(6188, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="walk_15"]
+atlas = ExtResource("2")
+region = Rect2(6630, 0, 442, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("3")
+region = Rect2(532, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("3")
+region = Rect2(1064, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("3")
+region = Rect2(1596, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("3")
+region = Rect2(2128, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_5"]
+atlas = ExtResource("3")
+region = Rect2(2660, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_6"]
+atlas = ExtResource("3")
+region = Rect2(3192, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_7"]
+atlas = ExtResource("3")
+region = Rect2(3724, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack_8"]
+atlas = ExtResource("3")
+region = Rect2(4256, 0, 532, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit_0"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 434, 394)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit_1"]
+atlas = ExtResource("4")
+region = Rect2(434, 0, 434, 394)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit_2"]
+atlas = ExtResource("4")
+region = Rect2(868, 0, 434, 394)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit_3"]
+atlas = ExtResource("4")
+region = Rect2(1302, 0, 434, 394)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_0"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_1"]
+atlas = ExtResource("5")
+region = Rect2(482, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_2"]
+atlas = ExtResource("5")
+region = Rect2(964, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_3"]
+atlas = ExtResource("5")
+region = Rect2(1446, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_4"]
+atlas = ExtResource("5")
+region = Rect2(1928, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_5"]
+atlas = ExtResource("5")
+region = Rect2(2410, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_6"]
+atlas = ExtResource("5")
+region = Rect2(2892, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_7"]
+atlas = ExtResource("5")
+region = Rect2(3374, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_8"]
+atlas = ExtResource("5")
+region = Rect2(3856, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_9"]
+atlas = ExtResource("5")
+region = Rect2(4338, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_10"]
+atlas = ExtResource("5")
+region = Rect2(4820, 0, 482, 409)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="die_11"]
+atlas = ExtResource("5")
+region = Rect2(5302, 0, 482, 409)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}],
+"loop": true,
+"name": &"boss_fig_distiller_idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_15")
+}],
+"loop": true,
+"name": &"boss_fig_distiller_walk",
+"speed": 7.22
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_1")
+}, {
+"duration": 2.0,
+"texture": SubResource("attack_2")
+}, {
+"duration": 2.0,
+"texture": SubResource("attack_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_4")
+}, {
+"duration": 2.0,
+"texture": SubResource("attack_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_8")
+}],
+"loop": true,
+"name": &"boss_fig_distiller_attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hit_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hit_3")
+}],
+"loop": false,
+"name": &"boss_fig_distiller_hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("die_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_2")
+}, {
+"duration": 2.0,
+"texture": SubResource("die_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_11")
+}],
+"loop": false,
+"name": &"boss_fig_distiller_die",
+"speed": 10.0
+}]

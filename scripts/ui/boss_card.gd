@@ -4,10 +4,13 @@
 # leci już przejście `room_transition` (scripts/ui/transitions).
 # Grafiki: `bosscard_<rodzaj>` (całość) i warstwy LAYERS z data/assets.json; tam też `text_area` [x, y, szer., wys.]
 # na napisy. Boss bez własnej planszy dostaje DEFAULT_ART ze swoim imieniem.
+# Boss z ilustracją `boss_splash_<id>` (losowi z puli, data/bosses.json) dostaje zamiast planszy scenkę BossSplash
+# (scripts/ui/boss_splash.gd): obraz na cały ekran, nazwa na sztandarze w lewym górnym rogu, zdanie na druku u dołu.
 # „Ogranicz ruch”: sama całość bez paralaksy, dymu i przenikania.
 extends Control
 
 const TAPES := preload("res://scripts/ui/transitions/_tapes.gd")
+const SPLASH := preload("res://scripts/ui/boss_splash.gd")
 const STAGE := Vector2(1920, 1080)
 const ART_FMT := "bosscard_%s"
 const DEFAULT_ART := "bosscard_main"
@@ -35,6 +38,7 @@ const FLOOR_PX := 40
 const HINT_PX := 28
 const FLOOR_H := 38.0
 const HINT_H := 40.0
+const SPLASH_AREA := Rect2(0.0, 900.0, 1920.0, 122.0)  # pod nim wskazówka, pod drukiem scenki
 const STAMP_S := 0.16
 const STAMP_SCALE := 1.25
 const HINT_S := 0.25
@@ -53,6 +57,7 @@ var _look := Vector2.ZERO
 
 @onready var _back: ColorRect = $Back
 @onready var _stage: Control = $Stage
+@onready var _splash: SPLASH = $Splash
 @onready var _text: Control = $Text
 @onready var _floor: Label = $Text/Floor
 @onready var _boss: Label = $Text/Boss
@@ -105,12 +110,22 @@ func drop() -> void:
 	_out = -1.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hide()
+	_splash.drop()
 	if _tapes != null:
 		_tapes.release()
 
 
-## Wczytuje w tle planszę bossa `kind`.
-func prepare(kind: String) -> void:
+## Czas wyjścia z planszy albo scenki.
+func out_s() -> float:
+	return SPLASH.OUT_S if _splash.art != "" else OUT_S
+
+
+## Wczytuje w tle planszę bossa `kind` albo ilustrację `splash`.
+func prepare(kind: String, splash := "") -> void:
+	if SPLASH.has(splash):
+		_splash.prepare(splash)
+		return
+	_splash.drop()
 	var id := art_of(kind)
 	if id != _art or _whole != Settings.reduce_motion:
 		if _tapes != null:
@@ -131,8 +146,9 @@ func prepare(kind: String) -> void:
 func open(p: Dictionary) -> void:
 	var kind := str(p.get("boss", ""))
 	_out = -1.0
-	prepare(kind)
-	_tapes.take()
+	prepare(kind, str(p.get("splash", "")))
+	if _splash.art == "":
+		_tapes.take()
 	var key := str(p.get("name", ""))
 	var title := tr(key)
 	if title == key:
@@ -142,6 +158,11 @@ func open(p: Dictionary) -> void:
 	var place := LevelPaper.circle_name(PhaseSystem.Moves.name_key(depth))
 	_floor.text = ScreenBanner.title_case("%s · %s" % [
 		tr("UI_FLOOR_NO_FMT").format({"n": depth}), place])
+	if _splash.art != "":
+		_splash.open(_splash.art, key, str(p.get("intro_key", "")), _floor.text)
+	_stage.visible = _splash.art == ""
+	_floor.visible = _stage.visible
+	_boss.visible = _stage.visible
 	_hint.text = tr("UI_BOSS_CARD_HINT")
 	_place_text()
 	_s = maxf(0.1, float(p.get("seconds", 0.0)))
@@ -177,7 +198,7 @@ func _on_loaded(_p: Dictionary) -> void:
 	if Run.phase == null or not Run.phase.card.active():
 		return
 	var c: Dictionary = GameAPI.snapshot()["run"]["phase"]["boss_card"]
-	open({"boss": c["boss"], "name": c["name"], "depth": Run.phase.depth, "seconds": c["left_s"]})
+	open(c.merged({"depth": Run.phase.depth, "seconds": c["left_s"]}))
 
 
 ## Obraz czeka gotowy od sali przed bossem.
@@ -189,7 +210,7 @@ func _on_phase(_p: Dictionary) -> void:
 		return
 	var kind := str(list.back()["kind"])
 	if PhaseSystem.BossCard.shows(StringName(kind)):
-		prepare(kind)
+		prepare(kind, str(Run.phase.bosses.floor_info()["splash"]))
 
 
 func _enter() -> void:
@@ -217,10 +238,10 @@ func _process(delta: float) -> void:
 	_t += d
 	if _out >= 0.0:
 		_out += d
-		if _out >= OUT_S:
+		if _out >= out_s():
 			drop()
 			return
-	if not _whole:
+	if not Settings.reduce_motion:
 		var m := (get_local_mouse_position() / size * 2.0 - Vector2.ONE).clamp(-Vector2.ONE, Vector2.ONE)
 		_look = _look.lerp(m, minf(1.0, d * FOLLOW))
 	_apply()
@@ -229,6 +250,8 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	_stage.queue_redraw()
 	_text.visible = _out < 0.0
+	if _splash.art != "":
+		_splash.pose(_t, _way(), clampf(_out / out_s(), 0.0, 1.0), _eye())
 	if Settings.reduce_motion:
 		_boss.scale = Vector2.ONE
 		_boss.modulate.a = 1.0
@@ -237,12 +260,25 @@ func _apply() -> void:
 	var into := clampf(_t / STAMP_S, 0.0, 1.0)
 	_boss.scale = Vector2.ONE * lerpf(STAMP_SCALE, 1.0, into * into)
 	_boss.modulate.a = into
-	_hint.modulate.a = clampf((_t - GUARD_S) / HINT_S, 0.0, 1.0)
-	modulate.a = 1.0 if _out < 0.0 else clampf((1.0 - _out / OUT_S) / (1.0 - DARK), 0.0, 1.0)
+	var hint_at := GUARD_S if _splash.art == "" else SPLASH.NOTE_AT + SPLASH.NOTE_S  # dopiero gdy druk stoi
+	_hint.modulate.a = clampf((_t - hint_at) / HINT_S, 0.0, 1.0)
+	modulate.a = 1.0 if _out < 0.0 else clampf((1.0 - _out / out_s()) / (1.0 - DARK), 0.0, 1.0)
+
+
+## Spojrzenie: mysz i własne kołysanie, -1…1.
+func _eye() -> Vector2:
+	var sway := Vector2(sin(_t * TAU / SWAY_S), sin(_t * TAU / SWAY_S * 0.7)) * SWAY
+	return (_look * (Vector2.ONE - SWAY) + sway) * Vector2(1.0, RISE)
+
+
+## Droga kamery 0…1 przez cały czas planszy.
+func _way() -> float:
+	var way := clampf(_t / _s, 0.0, 1.0)
+	return way * (2.0 - way)
 
 
 func _draw_art() -> void:
-	if not active() or _tapes == null:
+	if not active() or _tapes == null or _splash.art != "":
 		return
 	if _out >= OUT_S * DARK:  # sala wychodzi z ciemności, nie prześwituje przez bossa
 		_stage.draw_rect(Rect2(Vector2.ZERO, STAGE), Pal.VOID_DEEP)
@@ -250,10 +286,8 @@ func _draw_art() -> void:
 	if _whole:
 		_tapes.draw(_stage, StringName(_art), Vector2.ZERO)
 		return
-	var sway := Vector2(sin(_t * TAU / SWAY_S), sin(_t * TAU / SWAY_S * 0.7)) * SWAY
-	var eye := (_look * (Vector2.ONE - SWAY) + sway) * Vector2(1.0, RISE)
-	var way := clampf(_t / _s, 0.0, 1.0)
-	way *= 2.0 - way
+	var eye := _eye()
+	var way := _way()
 	var walk := pow(clampf(_out / OUT_S, 0.0, 1.0), 1.5) * WALK
 	for i in LAYERS.size():
 		var l := LAYERS[i]
@@ -281,6 +315,8 @@ func _fit() -> void:
 
 
 func _text_area() -> Rect2:
+	if _splash.art != "":
+		return SPLASH_AREA
 	var a: Array = UiAssets.entry(StringName(_art)).get("text_area", [0.0, STAGE.y - 190.0, STAGE.x, 130.0])
 	return Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
 

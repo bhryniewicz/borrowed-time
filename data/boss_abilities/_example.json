@@ -1,0 +1,16 @@
+{
+  "note": "Wzorzec danych umiejętności bossa (gra go nie wczytuje) · ROBOCZE. Pola *_key muszą być w locale/strings.csv",
+  "every_s": 12,
+  "lead_s": 2,
+  "disable_s": 5,
+  "steal_s": 3,
+  "rage_pct": 0.5,
+  "rage_speed_mult": 1.5,
+  "rage_s": 6,
+  "icon_disable": "icon_stall",
+  "icon_steal": "icon_time",
+  "icon_rage": "icon_speed",
+  "disable_text_key": "BOSS_EXAMPLE_DISABLE",
+  "steal_text_key": "BOSS_EXAMPLE_STEAL",
+  "rage_text_key": "BOSS_EXAMPLE_RAGE"
+}

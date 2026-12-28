@@ -4,6 +4,8 @@
 # Ruch jak przy pieczątkach raportu: spada, uderza (wstrząs całymi pikselami), stoi HOLD_S i gaśnie; pole pod nim
 # przygasa. Wybór nagrody i „Co dalej?” czekają, aż zniknie (PhaseHud), a gdy zabicie kończy zlecenie – raport:
 # wtedy pod stemplem zostaje ostatni obraz Piwnicy, a ekran raportu wyłania się dopiero po nim.
+# Boss z taśmą śmierci (`<art>_die`) najpierw pada do końca, bez przygaszenia; stempel spada AFTER_S później
+# (28.12.2026, dotąd zasłaniał śmierć). Ekrany czekają już od zabicia.
 # Cios zadany zaklęciem: stempel czeka na bębny (PhaseSpellHold). Klik w obraz po końcu zlecenia pomija.
 # „Ogranicz ruch”: odcisk od razu, bez spadania i wstrząsu.
 class_name BossEndStamp
@@ -19,6 +21,7 @@ const MID_Y := 0.46  # środek odcisku w wysokości pola
 const DIM_A := 0.45
 const FALL_FROM := SummarySheet.STAMP_FROM
 const FALL_S := SummarySheet.STAMP_FALL_S
+const AFTER_S := 0.2  # chwila pustej sali między końcem śmierci a stemplem
 const HOLD_S := 1.3
 const OUT_S := 0.3
 const OUT_STEPS := 5
@@ -30,6 +33,7 @@ var hold: PhaseSpellHold
 
 var _t := -1.0
 var _due := false  # boss padł od zaklęcia, bębny jeszcze jadą
+var _wait := 0.0  # do końca taśmy śmierci bossa
 var _shot: Texture2D  # ostatni obraz gry pod stemplem, gdy zlecenie się skończyło
 var _kill_shot: Texture2D
 var _over := false  # zlecenie skończone
@@ -76,6 +80,7 @@ static func closes_floor(p: Dictionary) -> bool:
 
 func play() -> void:
 	_due = false
+	_wait = 0.0
 	_t = 0.0
 	playing = self
 	visible = true
@@ -90,6 +95,7 @@ func busy() -> bool:
 
 func clear() -> void:
 	_due = false
+	_wait = 0.0
 	_over = false
 	_shot = null
 	_kill_shot = null
@@ -111,7 +117,14 @@ func _on_killed(p: Dictionary) -> void:
 
 
 func _play_due() -> void:
-	if _due:
+	if not _due:
+		return
+	var figure := get_tree().get_first_node_in_group(BossFigure.GROUP) as BossFigure
+	_wait = figure.die_s() if figure != null else 0.0
+	if _wait > 0.0:
+		_wait += AFTER_S
+		playing = self
+	else:
 		play()
 
 
@@ -135,6 +148,11 @@ func _screen() -> Texture2D:
 
 
 func _process(delta: float) -> void:
+	if _wait > 0.0:
+		_wait -= delta
+		if _wait <= 0.0:
+			play()
+		return
 	if _t < 0.0:
 		return
 	_t += delta

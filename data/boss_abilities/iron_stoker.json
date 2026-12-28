@@ -1,0 +1,23 @@
+{
+  "note": "Żelazny palacz (boss losowy nr 2) · ROBOCZE wszystkie liczby. Cykl: ruszt zamknięty closed_s (boss dostaje closed_taken_mult obrażeń), potem czeka, aż w steam_px stanie działająca Maszyna (najwyżej max_wait_s), staje i przez warn_s zapowiada parę, potem otwiera ruszt na open_s: Maszyny w steam_px pracują wolniej o steam_slow_pct (0–1) za każdą Maszynę w parze, najwyżej o steam_slow_max, a boss dostaje open_taken_mult obrażeń. Poniżej hot_pct życia zamknięty tylko hot_closed_s. steam_px mniejsze niż zasięg pułapek (phase.paths.range_px 420–540): pułapki stojące dalej biją w otwarty ruszt pełnym tempem",
+  "closed_s": 14,
+  "closed_taken_mult": 0.7,
+  "max_wait_s": 6,
+  "warn_s": 4,
+  "open_s": 6,
+  "open_taken_mult": 2.5,
+  "steam_px": 320,
+  "steam_slow_pct": 0.25,
+  "steam_slow_max": 0.9,
+  "hot_pct": 0.4,
+  "hot_closed_s": 9,
+  "icon_grate": "icon_lock_closed",
+  "icon_steam": "icon_state_slow",
+  "icon_open": "icon_charge_skull",
+  "icon_hot": "icon_machine_cleansing_furnace",
+  "grate_text_key": "BOSS_IRON_STOKER_GRATE",
+  "steam_text_key": "BOSS_IRON_STOKER_STEAM",
+  "open_text_key": "BOSS_IRON_STOKER_OPEN",
+  "hot_text_key": "BOSS_IRON_STOKER_HOT",
+  "warn_text_key": "BOSS_IRON_STOKER_WARN"
+}

@@ -1,0 +1,22 @@
+{
+  "note": "Pan Nadgodzina (boss losowy 3) · ROBOCZE wszystko, bez pomiaru Analityka. Wskazówka robi obrót w every_s; na dwunastej zabiera bite_s sekund z zegara piętra, mniej o step_s za każde step_pct życia zdjęte od poprzedniego bicia, w całej walce najwyżej cap_s; na zegarze zawsze zostawia min_left_s (samo bicie nie kończy życia). swing_at_s: chwila obrotu, w której wahadło jest w skrajnym położeniu – na zmianę kolejne pozycje swings (mult = tempo marszu przez s sekund). lead_s: zapowiedź każdego skutku; lead_s <= swing_at_s i swing_at_s + lead_s <= every_s, żeby zapowiedzi się nie nakładały. Gdy boss nie idzie (przytrzymany albo ogłuszony), wskazówka stoi",
+  "every_s": 8,
+  "lead_s": 3,
+  "bite_s": 30,
+  "step_pct": 0.1,
+  "step_s": 3,
+  "cap_s": 120,
+  "min_left_s": 10,
+  "swing_at_s": 3,
+  "swings": [
+    {"ability": "rush", "mult": 1.8, "s": 3, "text_key": "BOSS_OVERTIME_RUSH"},
+    {"ability": "drag", "mult": 0.4, "s": 3, "text_key": "BOSS_OVERTIME_DRAG"}
+  ],
+  "icon_bite": "boss_fx_overtime_icon",
+  "icon_hold": "icon_machine_resonance_cage",
+  "icon_swing": "icon_state_slow",
+  "bite_text_key": "BOSS_OVERTIME_BITE",
+  "preview_bite_text_key": "BOSS_OVERTIME_PREVIEW_BITE",
+  "preview_hold_text_key": "BOSS_OVERTIME_PREVIEW_HOLD",
+  "preview_swing_text_key": "BOSS_OVERTIME_PREVIEW_SWING"
+}

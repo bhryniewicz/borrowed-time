@@ -93,7 +93,8 @@ func test_surplus_waits_in_queue() -> void:
 
 func test_boss_takes_damage_until_dead() -> void:
 	var damage := roundi((DB.machine(&"horn_crusher") as MachineDef).damage)
-	Flow.start({"phase.boss.mini_hp": 3 * damage}, [[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
+	Flow.start({"phase.boss.mini_hp": 3 * damage, "phase.boss.abilities": false},
+		[[{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.HORDE))
 	assert_eq(Run.phase.boss_hp, 3 * damage)
 	while (rec.call(&"of", "boss_hit") as Array).is_empty():

@@ -284,7 +284,8 @@ func hurt(v: VictimSystem.VictimInst, amount: float, m: MachineSystem.MachineIns
 	if v.hp <= 0.0:
 		return
 	var before := points(v)
-	v.hp = maxf(1.0 if m == null and v.boss != &"" else 0.0, v.hp - amount * taken_mult(v))
+	v.hp = maxf(1.0 if m == null and v.boss != &"" else 0.0, v.hp - amount * taken_mult(v)
+		* Run.phase.ability.ctx.damage_factor(v))
 	_after_hit(v, before, m, effect, CAUSE_SPELL if m == null else CAUSE_TRAP)
 
 

@@ -44,7 +44,8 @@ func test_order_card_room_prep_fight() -> void:
 	assert_true(_to_card())
 	assert_eq(_of("boss_card").size(), 1, "horda w srodku pietra bez karty")
 	var p: Dictionary = _of("boss_card")[0]
-	assert_eq([p["boss"], p["depth"], p["name"], p["wave"], p["waves"]], ["mini", 1, "UI_BOSS_MINI_NAME", 4, 4])
+	assert_eq([p["boss"], p["depth"], p["wave"], p["waves"], p["pool"]], ["mini", 1, 4, 4, "random"])
+	assert_eq([p["name"], p["id"]], [_snap()["floor_boss"]["name_key"], _snap()["floor_boss"]["id"]])
 	assert_ne(tr(str(p["name"])), str(p["name"]))
 	rec.call(&"clear")
 	assert_true(Flow.act(DONE))
@@ -64,7 +65,7 @@ func test_card_holds_sand_and_blocks_actions() -> void:
 	assert_eq(GameAPI.overlay(), Hourglass.PAUSE_BOSS_CARD)
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_BOSS_CARD))
 	var card: Dictionary = _snap()["boss_card"]
-	assert_eq([card["active"], card["boss"], card["name"]], [true, "mini", "UI_BOSS_MINI_NAME"])
+	assert_eq([card["active"], card["boss"], card["name"]], [true, "mini", _snap()["floor_boss"]["name_key"]])
 	assert_false(Flow.act(&"start_horde"))
 	var sand := Run.sand_ticks
 	GameAPI.advance(10)
@@ -83,14 +84,16 @@ func test_card_ends_alone_after_seconds() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.BOSS_CARD)
 	GameAPI.advance(1)
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
-	assert_eq(_of("boss_card_ended")[0], {"boss": "mini", "depth": 1, "skipped": false, "left_s": 0.0})
+	assert_eq(_of("boss_card_ended")[0], {"boss": "mini", "id": Run.phase.bosses.floor_id, "depth": 1,
+		"skipped": false, "left_s": 0.0})
 
 
 func test_main_boss_on_last_floor() -> void:
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_true(Flow.act(&"descend_floor"))
 	assert_true(Flow.until(PhaseSystem.BOSS_CARD))
-	assert_eq([_of("boss_card")[-1]["boss"], _of("boss_card")[-1]["depth"]], ["main", 2])
+	var p: Dictionary = _of("boss_card")[-1]
+	assert_eq([p["boss"], p["id"], p["depth"]], ["main", "main", 2])
 
 
 func test_switches() -> void:

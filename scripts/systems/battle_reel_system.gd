@@ -353,6 +353,7 @@ func pull() -> Dictionary:
 		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json(),
 		"fuel": BattleFuel.to_json(price, cost(1))}.merged(_last_json())
 	EventBus.emit(&"battle_reels_spun", payload)
+	Run.phase.ability.on_reels_spun(payload)
 	_cast_all(last_spells, BattleTrigger.BY_AUTO)
 	return payload
 
@@ -406,11 +407,13 @@ func _cast(id: String, count: int, overload: bool = false, by: String = BattleTr
 			if i > 0:
 				Run.phase.refill()  # Maszyny biora nastepnych, zanim zaklecie uderzy drugi raz
 			applied = Run.effects.apply_effect(effect, _source(id)) or applied
-	EventBus.emit(&"spell_cast", {"id": id, "count": count, "overload": overload, "applied": applied,
+	var payload := {"id": id, "count": count, "overload": overload, "applied": applied,
 		"duration_s": spell_left_s(id), "spins": Run.reels.rain.spins_left if rains else 0,
 		"mult": bounty.mult if type == KillBounty.EFFECT else 0.0,
 		"source": FROM_METER if collects() else FROM_LINE, "trigger": by,
-		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
+		"depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1}
+	EventBus.emit(&"spell_cast", payload)
+	Run.phase.ability.on_spell_cast(payload)
 
 
 # --- pomocnicze ------------------------------------------------------------------------------------------------

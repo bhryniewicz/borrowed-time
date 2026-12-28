@@ -31,6 +31,8 @@ func after_each() -> void:
 
 func _to_card(main := false) -> void:
 	FLOW.start(ON, [PLAN] if main else [PLAN, PLAN])
+	if not main:  # koniec piętra ma dziś losowego bossa ze scenką (test_boss_splash), tu zwykła plansza
+		Run.phase.bosses.floor_id = "mini"
 	assert_true(FLOW.until(PhaseSystem.BOSS_CARD))
 
 

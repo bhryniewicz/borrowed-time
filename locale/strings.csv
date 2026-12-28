@@ -979,6 +979,105 @@ UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
 UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
 UI_BOSS_MAIN_NAME,Auditor General,Audytor generalny
+UI_BOSS_RANDOM_NAME,Demon at random,Losowy demon
+UI_BOSS_MINI_INTRO,He has checked your working hours. Twice.,Sprawdził twoje godziny pracy. Dwa razy.
+UI_BOSS_MAIN_INTRO,He came to close this branch. You are on the list.,Przyszedł zamknąć ten oddział. Jesteś na liście.
+UI_BOSS_BOILER_WARDEN_NAME,Boiler Warden,Dozorca kotłowni
+UI_BOSS_BOILER_WARDEN_INTRO,"His shift ended years ago, but nobody took the lantern.","Zmiana skończyła mu się lata temu, ale nikt nie odebrał latarni."
+BOSS_BOILER_WARDEN_LIGHT,Machines standing in his lantern light switch off until he walks on. At least {n} always keeps working.,"Maszyny w świetle jego latarni gasną, dopóki nie pójdzie dalej. Co najmniej {n} zawsze działa."
+BOSS_BOILER_WARDEN_BURST,Take {pct}% of his life within {window} s and the lantern goes out for {s} s. The valves stop too. Relit it cannot go out for {hold} s.,"Zabierz mu {pct}% życia w {window} s, a latarnia zgaśnie na {s} s. Zawory też staną. Zapalonej ponownie nie zgasisz przez {hold} s."
+BOSS_BOILER_WARDEN_VALVE,"Every {every} s he shuts the next valve: the {n} leftmost Machines, one after another, lose power for {s} s.","Co {every} s zakręca kolejny zawór: {n} Maszyny najbardziej z lewej po kolei tracą zasilanie na {s} s."
+BOSS_BOILER_WARDEN_LIGHT_WARN,The lantern lights up in {s} s,Latarnia zapali się za {s} s
+BOSS_BOILER_WARDEN_VALVE_WARN,Valve {n} shuts in {s} s,Zawór {n} zamknie się za {s} s
+BOSS_BOILER_WARDEN_HUD_BURST,Snuff it: {n} / {max},Zgaś: {n} / {max}
+BOSS_BOILER_WARDEN_HUD_STEADY,Stays lit: {s} s,Nie zgasisz: {s} s
+BOSS_BOILER_WARDEN_HUD_OUT,Lights up in {s} s,Zapali się za {s} s
+BOSS_BOILER_WARDEN_HUD_VALVE_IN,Valve in {s} s,Zawór za {s} s
+BOSS_BOILER_WARDEN_HUD_NEXT,Valve {n} in {s} s,Zawór {n} za {s} s
+BOSS_BOILER_WARDEN_HUD_SHUT,Valve {n} shut,Zawór {n} zamknięty
+BOSS_BOILER_WARDEN_HUD_VALVES_STOP,Valves stand still,Zawory stoją
+UI_BOSS_IRON_STOKER_NAME,Iron Stoker,Żelazny palacz
+UI_BOSS_IRON_STOKER_INTRO,The grate in his belly takes any fuel. Staff included.,Ruszt w jego brzuchu przyjmie każdy opał. Personel też.
+BOSS_IRON_STOKER_GRATE,"While the grate is shut, he takes {pct}% less damage.","Gdy krata jest zamknięta, dostaje o {pct}% mniej obrażeń."
+BOSS_IRON_STOKER_STEAM,"About every {every} s he stops, and {warn} s later he vents steam for {s} s. Traps close to him work {slow}% slower for each trap in the steam, {max}% at most.","Mniej więcej co {every} s staje, a {warn} s później wypuszcza parę na {s} s. Pułapki blisko niego działają o {slow}% wolniej za każdą pułapkę w parze, najwyżej o {max}%."
+BOSS_IRON_STOKER_OPEN,"The grate then stays open for {s} s and he takes damage ×{mult}. Traps further away hit at full speed.","Krata jest wtedy otwarta przez {s} s, a on dostaje obrażenia ×{mult}. Pułapki stojące dalej biją pełnym tempem."
+BOSS_IRON_STOKER_HOT,Below {hp}% life he vents about every {every} s.,Poniżej {hp}% życia wypuszcza parę mniej więcej co {every} s.
+BOSS_IRON_STOKER_HUD_SHUT,Damage: -{pct}%,Obrażenia: -{pct}%
+BOSS_IRON_STOKER_HUD_OPEN,Damage: {mult},Obrażenia: {mult}
+BOSS_IRON_STOKER_HUD_NEXT,Steam warning: {s} s,Zapowiedź pary: {s} s
+BOSS_IRON_STOKER_HUD_WAIT,Waiting for a trap,Czeka na pułapkę
+BOSS_IRON_STOKER_HUD_IN,"In steam: {count}, -{slow}%","W parze: {count}, -{slow}%"
+BOSS_IRON_STOKER_HUD_HOT,Overheated! Steam about every {every} s.,Przegrzany! Para mniej więcej co {every} s.
+BOSS_IRON_STOKER_WARN,"Steam is coming! Traps in it: {count}, {slow}% slower. Then damage ×{mult} for {s} s.","Zaraz buchnie para! Pułapki w parze: {count}, o {slow}% wolniej. Potem obrażenia ×{mult} przez {s} s."
+UI_BOSS_OVERTIME_NAME,Mister Overtime,Pan Nadgodzina
+UI_BOSS_OVERTIME_INTRO,Every swing of the pendulum goes on your timesheet.,Każde wahnięcie wahadła dopisuje do twojej karty pracy.
+BOSS_OVERTIME_PREVIEW_BITE,"Every {every} s the hand in his chest strikes twelve and takes {s} s off your clock. Each {pct}% of his life lost since the last strike makes it {step} s less. At most {cap} s per fight, and he always leaves you {min} s.","Co {every} s wskazówka w jego piersi wybija dwunastą i zabiera {s} s z twojego zegara. Za każde {pct}% życia, które stracił od ostatniego bicia, zabiera o {step} s mniej. Najwyżej {cap} s w całej walce, a na zegarze zawsze zostawia {min} s."
+BOSS_OVERTIME_PREVIEW_HOLD,"Hold him or stun him and the hand stops too.","Przytrzymaj go albo ogłusz, a wskazówka też stanie."
+BOSS_OVERTIME_PREVIEW_SWING,"Between strikes the pendulum swings out. By turns he walks at {fast}% speed for {fast_s} s, then at {slow}% for {slow_s} s.","Między biciami wahadło się wychyla. Na zmianę idzie z prędkością {fast}% przez {fast_s} s albo {slow}% przez {slow_s} s."
+BOSS_OVERTIME_BITE,"Strikes twelve in {lead} s: -{s} s off the clock. Hit him to make it less.","Za {lead} s wybije dwunasta: -{s} s z zegara. Bij go, a zabierze mniej."
+BOSS_OVERTIME_RUSH,"In {lead} s he speeds up: {pct}% speed for {s} s","Za {lead} s przyspieszy: prędkość {pct}% przez {s} s"
+BOSS_OVERTIME_DRAG,"In {lead} s he slows down: {pct}% speed for {s} s","Za {lead} s zwolni: prędkość {pct}% przez {s} s"
+BOSS_OVERTIME_SPEED,Walking speed {pct}%,Prędkość marszu {pct}%
+BOSS_OVERTIME_HELD,Hand stopped,Wskazówka stoi
+BOSS_OVERTIME_TAKEN,Taken {n} of {cap} s,Zabrał {n} z {cap} s
+UI_BOSS_BELL_BAILIFF_NAME,Bell Bailiff,Komornik z dzwonami
+UI_BOSS_BELL_BAILIFF_INTRO,"One toll is a reminder, the third is a seizure.","Jedno uderzenie to upomnienie, trzecie to zajęcie."
+BOSS_BELL_BAILIFF_PRE_BELL,"Bell {n}, at {pct}% life: calls {count} × {weight}. Entrance: {entrance}.","Dzwon {n}, przy {pct}% życia: woła {count} × {weight}. Wejście: {entrance}."
+BOSS_BELL_BAILIFF_PRE_SILENCE,Every bell warns {s} s before it rings. Kill him first and it stays silent.,"Każdy dzwon ostrzega {s} s, zanim uderzy. Zabij bossa wcześniej, a dzwon zamilknie."
+BOSS_BELL_BAILIFF_PRE_RUSH,"After a bell rings, creatures in the room walk {pct}% faster for {s} s.",Po uderzeniu dzwonu stwory w sali idą o {pct}% szybciej przez {s} s.
+BOSS_BELL_BAILIFF_TOLL,"Bell {n} rings in {s} s: {count} × {weight}. Entrance: {entrance}.","Dzwon {n} uderzy za {s} s: {count} × {weight}. Wejście: {entrance}."
+BOSS_BELL_BAILIFF_AT_TOP_LEFT,top left,lewe górne
+BOSS_BELL_BAILIFF_AT_TOP,top,górne
+BOSS_BELL_BAILIFF_AT_TOP_RIGHT,top right,prawe górne
+BOSS_BELL_BAILIFF_AT_LEFT,left,lewe
+BOSS_BELL_BAILIFF_AT_RIGHT,right,prawe
+BOSS_BELL_BAILIFF_AT_BOTTOM_LEFT,bottom left,lewe dolne
+BOSS_BELL_BAILIFF_AT_BOTTOM_RIGHT,bottom right,prawe dolne
+UI_BOSS_DISTILLER_NAME,Chief Distiller,Główny destylator
+UI_BOSS_DISTILLER_INTRO,He needs one more sample. It has to be warm.,Brakuje mu jednej próbki. Musi być ciepła.
+BOSS_DISTILLER_PRE_SIP,"Every {every} s he drinks all charges from your fullest chamber. He points at it {lead} s before.","Co {every} s wypija wszystkie ładunki z najpełniejszej komory. Wskazuje ją {lead} s wcześniej."
+BOSS_DISTILLER_PRE_SOULS,"All chambers empty? He drinks up to {souls} Souls. {per} Souls = 1 charge.","Wszystkie komory puste? Wypija do {souls} Dusz. {per} Dusz = 1 ładunek."
+BOSS_DISTILLER_PRE_CHOKE,Cast the spell he points at and he chokes: nothing goes into the flask.,"Rzuć zaklęcie, które wskazał, a się zakrztusi: nic nie trafi do kolby."
+BOSS_DISTILLER_PRE_BREW,"{max} charges fill the flask. After {s} s it heals him by {heal}%, unless you deal {dmg}% of his life in that time.","{max} ładunków napełnia kolbę. Po {s} s leczy go o {heal}%, chyba że w tym czasie zadasz mu {dmg}% jego życia."
+BOSS_DISTILLER_PRE_SLOW,"The fuller the flask, the slower he walks, down to -{pct}%.","Im pełniejsza kolba, tym wolniej idzie, do -{pct}%."
+BOSS_DISTILLER_SIP,He is about to drink: {chamber},Zaraz wypije: {chamber}
+BOSS_DISTILLER_SIP_SOULS,He is about to drink {souls} Souls,Zaraz wypije Dusze: {souls}
+BOSS_DISTILLER_CHOKE,He choked on: {chamber},Zakrztusił się: {chamber}
+BOSS_DISTILLER_BREW,"Flask full! Deal {dmg} in {s} s or he heals {heal}%","Kolba pełna! Zadaj {dmg} w {s} s albo wyleczy {heal}%"
+BOSS_DISTILLER_BROKEN,Flask broken. No healing.,Kolba rozbita. Nic nie wyleczył.
+BOSS_DISTILLER_HEALED,He drank the brew: +{hp} life,Wypił wywar: +{hp} życia
+BOSS_DISTILLER_SPEED,Pace -{pct}%,Marsz -{pct}%
+UI_BOSS_THE_CLOG_NAME,The Clog,Zator
+UI_BOSS_THE_CLOG_INTRO,Everything the crew ever washed down the drain has come back.,"Wróciło wszystko, co ekipa kiedykolwiek spuściła w kanał."
+BOSS_THE_CLOG_FACES,At {at}% life a face tears off him and comes in by another entrance. It has {hp}% of his life.,Przy {at}% życia odrywa się od niego twarz i wchodzi innym wejściem. Ma {hp}% jego życia.
+BOSS_THE_CLOG_RETURN,A face left alive for {s} s goes back and heals him by {heal}%.,"Twarz, której nie dobijesz w {s} s, wraca i leczy go o {heal}%."
+BOSS_THE_CLOG_WEAK,"He takes {out}% more damage for each face in the room, and {dead}% more for each dead one, until the end of the fight.","Za każdą twarz na sali dostaje o {out}% więcej obrażeń, a za każdą dobitą o {dead}% więcej, już do końca walki."
+BOSS_THE_CLOG_SLUDGE,"When he reaches a Machine, {lead} s later sludge slows it by {pct}% for {s} s.","Gdy dojdzie do Maszyny, po {lead} s szlam spowalnia ją o {pct}% na {s} s."
+BOSS_THE_CLOG_TEAR_WARN,A face is tearing off. Watch the marked entrance.,Odrywa się twarz. Pilnuj wskazanego wejścia.
+BOSS_THE_CLOG_RETURN_WARN,A face is going back. It will heal him by {heal}%.,Twarz zaraz wróci i wyleczy go o {heal}%.
+BOSS_THE_CLOG_SLUDGE_WARN,Sludge is rising: the marked Machine will slow down by {pct}%.,Szlam się podnosi: wskazana Maszyna zwolni o {pct}%.
+UI_BOSS_TRIPLE_SEVEN_NAME,Triple Seven,Potrójna Siódemka
+UI_BOSS_TRIPLE_SEVEN_INTRO,"He always pays out, only never in money.","Zawsze wypłaca, tylko nigdy w pieniądzach."
+BOSS_TRIPLE_SEVEN_SPIN,Every {every} s he spins his own slot machine. You see the result {s} s before it hits.,"Co {every} s kręci własnym automatem. Wynik widzisz {s} s, zanim zadziała."
+BOSS_TRIPLE_SEVEN_COINS,"{chance}%: he takes {pct}% of your coins, {max} at most.","{chance}%: zabiera {pct}% twoich monet, najwyżej {max}."
+BOSS_TRIPLE_SEVEN_HAMMER,{chance}%: your most expensive trap stops for {s} s.,{chance}%: twoja najdroższa pułapka staje na {s} s.
+BOSS_TRIPLE_SEVEN_JACKPOT,"{chance}%: three sevens, his chest opens and he takes {pct}% more damage for {s} s.","{chance}%: trzy siódemki, pierś mu się otwiera i przez {s} s obrywa o {pct}% mocniej."
+BOSS_TRIPLE_SEVEN_RAISE,"Raise: put {n} Souls into your battle machine before a bad result hits and it is void. Each raise costs {step} more, up to {max}.","Przebicie: wydaj {n} Dusz na automat bojowy, zanim zły wynik zadziała, a przepadnie. Każde przebicie drożeje o {step}, najwyżej do {max}."
+BOSS_TRIPLE_SEVEN_COINS_SOON,In {s} s he takes your coins: {coins}. Void it for {n} Souls.,Za {s} s zabierze monety: {coins}. Unieważnisz to za {n} Dusz.
+BOSS_TRIPLE_SEVEN_HAMMER_SOON,In {s} s he stops the marked trap for {duration} s. Void it for {n} Souls.,Za {s} s zatrzyma wskazaną pułapkę na {duration} s. Unieważnisz to za {n} Dusz.
+BOSS_TRIPLE_SEVEN_JACKPOT_SOON,Three sevens! In {s} s he starts taking {pct}% more damage.,Trzy siódemki! Za {s} s zacznie obrywać o {pct}% mocniej.
+BOSS_TRIPLE_SEVEN_HUD_NEXT,Spins in {s} s,Kręci za {s} s
+BOSS_TRIPLE_SEVEN_CANCELED,Result void. The next raise costs {n} Souls.,Wynik unieważniony. Następne przebicie kosztuje {n} Dusz.
+UI_BOSS_TURNED_BACK_NAME,The Turned Back,Odwrócony
+UI_BOSS_TURNED_BACK_INTRO,He will turn around when the paperwork is done.,"Odwróci się, gdy papiery będą gotowe."
+BOSS_TURNED_BACK_PRE_MARKS,"Places 1–{n} are marked. One after another, {every} s apart, he drives a spike into each. He aims {lead} s before.","Miejsca 1–{n} są oznaczone. Po kolei, z przerwą {every} s, wbija w nie kolce. Celuje {lead} s wcześniej."
+BOSS_TURNED_BACK_PRE_TRAP,Spike in a trap: it works {pct}% slower.,Kolec w pułapce: działa o {pct}% wolniej.
+BOSS_TURNED_BACK_PRE_EMPTY,"Spike in an empty place: he takes {pct}% less damage, up to {cap}% in total.","Kolec w pustym miejscu: dostaje o {pct}% mniej obrażeń, razem najwyżej {cap}%."
+BOSS_TURNED_BACK_PRE_RIP,"Take {pct}% of his life and the oldest spike comes out, and he stops for {s} s. At most {max} spikes at once.","Zabierz mu {pct}% życia, a najstarszy kolec wypadnie i boss stanie na {s} s. Najwyżej {max} kolce naraz."
+BOSS_TURNED_BACK_AIM_TRAP,Spike hits the trap in place {n} in {s} s,Za {s} s kolec trafi pułapkę w miejscu {n}
+BOSS_TURNED_BACK_AIM_EMPTY,Spike hits empty place {n} in {s} s,Za {s} s kolec trafi w puste miejsce {n}
+BOSS_TURNED_BACK_MARK_AIM,{n} · {s} s,{n} · {s} s
+BOSS_TURNED_BACK_NEXT,{s} s,{s} s
 UI_ROAD_KIND_FMT,"Coming this way: {name} × {n}","Tędy przyjdą: {name} × {n}"
 UI_ROAD_WAITING_FMT,"Still outside: {name} × {n}","Jeszcze nie weszli: {name} × {n}"
 UI_BOSS_CARD_HINT,Click to go in,"Kliknij, żeby wejść"
@@ -1350,6 +1449,7 @@ UI_SKILL_MISSING_FMT,MISSING: {part} {n}/{need},BRAK: {part} {n}/{need}
 UI_SKILL_MISSING_TIP_FMT,"The other part is missing: {part}. With both parts, you click the charged skills yourself. Until then they go off on their own.","Brakuje drugiej części: {part}. Z kompletem sam klikasz naładowane umiejętności. Do tego czasu odpalają się same."
 WHY_NO_NEST,NO NEST HERE,TU NIE MA GNIAZDA
 WHY_NEST_TAKEN,NEST TAKEN,GNIAZDO ZAJĘTE
+WHY_NEST_BLOCKED,NEST BLOCKED BY THE BOSS,GNIAZDO ZABLOKOWAŁ BOSS
 UI_NEST_PICK_FMT,Pick a nest: {name},Wskaż gniazdo: {name}
 UI_NEST_MOVE_FMT,Move to another nest: {name},Przenieś do innego gniazda: {name}
 UI_NEST_HELP,"Click a nest to place it. Esc, right button or a click elsewhere cancels, nothing is paid.","Klik w gniazdo stawia Maszynę. Esc, prawy przycisk albo klik obok: rezygnacja bez kosztu."

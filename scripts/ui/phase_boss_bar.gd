@@ -1,8 +1,8 @@
 # PhaseBossBar – pasek życia bossa u góry pola (PhaseHud, 27.12.2026): na czas walki z bossem zastępuje pasek trasy.
-# Kamienna belka w żelaznych okuciach (`boss_bar_*`, art/v3/three/boss_bar/), z lewej medalion z samą głową bossa – bez
-# nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z `phase.boss.bar_ticks_hp` ([drobna, gruba]
-# w punktach życia) i liczba „4871 / 5500”. Wąska rynienka pod spodem to bieżący gruby odcinek – widać na niej
-# każdy cios.
+# Kamienna belka w żelaznych okuciach (`boss_bar_*`, art/v3/three/boss_bar/), z lewej medalion z samą głową bossa
+# (losowy ma własną, po id: medals.py) – bez nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z
+# `phase.boss.bar_ticks_hp` ([drobna, gruba] w punktach życia) i liczba „4871 / 5500”. Wąska rynienka pod spodem to
+# bieżący gruby odcinek – widać na niej każdy cios.
 # Cios (`boss_hit`): krew szybko spływa, utracona część zostaje na chwilę jasna i znika płynnie z opóźnieniem; ciosy
 # zaklęcia czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: krew od razu na miejscu, smuga znika naraz.
 class_name PhaseBossBar
@@ -15,7 +15,7 @@ const SC := 0.5  # px ekranu na px pliku
 const FRAME := &"boss_bar_frame"
 const LIFE := &"boss_bar_life"
 const LAG := &"boss_bar_lag"
-const MEDAL_FMT := "boss_bar_medal_%s"
+const MEDAL_FMT := "boss_bar_medal_%s"  # <id bossa>, a bez grafiki rodzaj (mini, main)
 const MEDAL_AT := Vector2(-4, -8)  # medalion ma margines na rogi
 const DEAD := Color(0.5, 0.5, 0.55)  # boss padł, horda jeszcze trwa
 const U := 3.0  # piksel płytek HUD-u bitwy (`plate`)
@@ -35,7 +35,7 @@ var hold: PhaseSpellHold
 
 var _hp := 0
 var _max := 0
-var _kind := &""
+var _medal := &""  # id grafiki głowy
 var _ticks: Array = []
 var _shown := 0.0  # punkty życia na ekranie (dogania _hp)
 var _lag_px := 0.0  # szerokość życia razem z jasną smugą
@@ -68,19 +68,25 @@ func sync(boss: Dictionary) -> void:
 		_debt = 0
 	var hp := int(boss.get("hp", 0)) + _debt
 	var top := int(boss.get("hp_max", 0))
-	var kind := StringName(str(boss.get("kind", "")))
+	var medal := medal_of(boss)
 	visible = top > 0
 	_ticks = boss.get("bar_ticks_hp", [])
-	if hp == _hp and top == _max and kind == _kind:
+	if hp == _hp and top == _max and medal == _medal:
 		return
-	var other := top != _max or kind != _kind
+	var other := top != _max or medal != _medal
 	_hp = hp
 	_max = top
-	_kind = kind
+	_medal = medal
 	if other:
 		_lag_px = 0.0
 		_shown = hp
 	_redraw()
+
+
+## Głowa na medalionie: własna bossa, a bez niej zapasowa po rodzaju.
+static func medal_of(boss: Dictionary) -> StringName:
+	var own := StringName(MEDAL_FMT % str(boss.get("id", "")))
+	return own if UiAssets.has_file(own) else StringName(MEDAL_FMT % str(boss.get("kind", "")))
 
 
 ## Część życia, którą zabrał ostatni cios (px smugi).
@@ -174,7 +180,7 @@ func _draw() -> void:
 	_fill(LAG, w, maxf(w, _lag_px))
 	_fill(LIFE, 0.0, w)
 	_draw_belt()
-	_sprite(StringName(MEDAL_FMT % _kind), MEDAL_AT, Color.WHITE if _hp > 0 else DEAD)
+	_sprite(_medal, MEDAL_AT, Color.WHITE if _hp > 0 else DEAD)
 
 
 ## Wycinek wypełnienia rynny od `a` do `b` (px).

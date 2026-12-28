@@ -14,7 +14,8 @@ static func number(key: StringName) -> float:
 	return float(DB.balance.get_value("%s.%s" % [KEY, key], 0.0))
 
 
-static func material(boss := false) -> ShaderMaterial:
+## `look` – poprawki jednej figury z jej wpisu w data/assets.json (pole `look`: gain, gamma i klucze RIM).
+static func material(boss := false, look: Dictionary = {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	m.set_shader_parameter(&"rim_color", Pal.BONE)
@@ -23,6 +24,8 @@ static func material(boss := false) -> ShaderMaterial:
 	m.set_shader_parameter(&"gain", number(&"boss_gain" if boss else &"gain"))
 	m.set_shader_parameter(&"gamma", number(&"boss_gamma" if boss else &"gamma"))
 	m.set_shader_parameter(&"window_alpha", number(&"window_alpha"))
+	for k: String in look:
+		m.set_shader_parameter(StringName(k), float(look[k]))
 	return m
 
 
