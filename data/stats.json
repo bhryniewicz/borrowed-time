@@ -553,6 +553,16 @@
       "kind": "mult",
       "owner": "life",
       "note": "26.12.2026 · Udziały za wynik zlecenia (LifeSystem.settle) · poziom trudności. Test: test_difficulty.gd · ROBOCZE zakres"
+    },
+    {
+      "id": "battle_spell_charges_max",
+      "default": 1,
+      "min": 1,
+      "max": 5,
+      "kind": "add",
+      "owner": "battle",
+      "balance": "battle_reels.storage.max_charges",
+      "note": "Autor 29.12.2026 · ile ładunków mieści komora zaklęcia automatu bitewnego (BattleReelSystem.max_charges) = największa siła jednego rzutu. Test: test_battle_slots.gd · ROBOCZE zakres"
     }
   ]
 }

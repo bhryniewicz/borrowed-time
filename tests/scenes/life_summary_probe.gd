@@ -13,7 +13,7 @@
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
 #   [--gamble=1 --pick=take|stake --result=win|lose] – „wszystko albo nic” za premię
 #   (oferta z danych gry, wynik z `--result`): przyciski na raporcie i rzut monetą.
-#   Bez `--pick` oferta czeka na klik.
+#   Bez `--pick` oferta czeka na klik. --sign=0|1 – symbol pola (ui.all_or_nothing.sign)
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -70,6 +70,8 @@ func _ready() -> void:
 			gamble = true
 		elif a.begins_with("--pick="):
 			pick = v
+		elif a.begins_with("--sign="):
+			DB.balance.override("ui.all_or_nothing.sign", int(v))
 		elif a.begins_with("--result="):
 			result = v
 		elif a == "--center=1":

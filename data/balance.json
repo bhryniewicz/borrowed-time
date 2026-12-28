@@ -401,6 +401,10 @@
       "_note": "Sztandar postaci (28.12.2026, scripts/ui/screen_banner_hero.gd) · variant \"c\" = sama nazwa klasy (decyzja autora, na razie), \"a\" = dwie linijki (nazwa, pod nią stanowisko), \"b\" = jedna linijka „Nazwa – stanowisko”",
       "variant": "c"
     },
+    "all_or_nothing": {
+      "_note": "Symbol pola WSZYSTKO ALBO NIC na drukach: Dział Umów i premia na raporcie (29.12.2026, scripts/ui/paper_sign_field.gd). sign 0 = moneta w locie z koroną i demonem, 1 = szalki: pełna i pusta",
+      "sign": 0
+    },
     "char_marks": {
       "_note": "Znaki i odznaka ukończenia na karcie postaci (28.12.2026, scripts/ui/char_done_badge.gd, char_class_marks.gd): tone 0 = czarny tusz z białym (podstawa), 1 = w kolorze (na przyszły wyższy poziom)",
       "tone": 0
@@ -523,7 +527,7 @@
     "clock": {
       "_note": "Autor 28.12.2026: czas startowy piętra (po losowaniu i stacie floor_time_mult) zaokrąglany w górę do pełnych round_start_to_s sekund (9:53 → 10:00); 0 = bez zaokrąglenia",
       "round_start_to_s": 10,
-      "_note_prep": "Autor 28.12.2026: jeden licznik (czas piętra), przygotowanie bez limitu i bez własnego odliczania, falę puszcza tylko PLAY. runs_in_prep: czy zegar piętra leci w przygotowaniu (przed falą, hordą, bossem i w Sklepie) – false = stoi do PLAY (jak od 27.12.2026), true = leci, więc długie przygotowanie skraca czas na walkę, a zero kończy życie · ROBOCZE, do decyzji autora",
+      "_note_prep": "Autor 28.12.2026: jeden licznik (czas piętra), przygotowanie bez limitu i bez własnego odliczania, falę puszcza tylko PLAY. runs_in_prep: czy zegar piętra leci w przygotowaniu (przed falą, hordą, bossem i w Sklepie) – true = leci, więc długie przygotowanie skraca czas na walkę, a zero kończy życie; false = stoi do PLAY (jak 27–28.12.2026) · decyzja autora 29.12.2026: true, czas leci zawsze, także przed PLAY i w Sklepie",
       "runs_in_prep": true
     },
     "_note_reel": "Autor 25.12.2026: battle_reel_every_wave true = automat bitewny w każdej fali (zwykła, mini-boss, boss), w przygotowaniach i przerwie zwykły; false = tylko w fazach battle_phases (horda). Nie zmienia blokad zakupów: battle_locks dalej idą za battle_phases",
@@ -698,9 +702,9 @@
       "abilities_only": [],
       "pulse_s": 1.0
     },
-    "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna za ceil(brakujące życie × scrap_per_hp) Złomu, tylko w fazach phases. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
-    "machine_hp": {"base": 100, "per_tier": 50},
-    "repair": {"scrap_per_hp": 0.04, "phases": ["prep_start", "break", "horde_ready"]},
+    "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. heavy_at: od tej części życia w dół uszkodzenie jest mocne (wyżej lekkie, 0 = zniszczona; tylko widok). repair: naprawa do pełna, tylko w fazach phases; cost: składnik (scrap = Zawory, blood, souls) → {hp_per_unit, min}, cena = max(min, ceil(brakujące życie / hp_per_unit)); 25 = ta sama cena co dawne 0,04 Złomu za punkt. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
+    "machine_hp": {"base": 100, "per_tier": 50, "heavy_at": 0.5},
+    "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "break", "horde_ready"]},
     "reward": {
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
       "choices": 3,
@@ -716,7 +720,7 @@
     }
   },
   "battle_reels": {
-    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i traci próg; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n progów albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). enemies_damage_all: value punktów życia każdemu stworowi na sali (razy phase.creature.depth_hp_mult); boss zostaje z 1 punktem – dobija go pułapka. enemies_smoke_timed (cleanup, Czyszczenie ogólne, autor 26.12.2026): value = obrażenia na sekundę każdemu stworowi na sali, slow = o ile wolniej idą i biją, every_s = co ile schodzi porcja życia",
+    "_note": "Automat bitewny (24.12.2026, BattleReelSystem, akcja battle_pull; tylko pętla piętra w trybie battle) · ROBOCZE całość. Siatka i linie jak w reels (cols, rows, lines), bez wilda. mode: collect = wszystkie symbole siatki wpadają do komór, pełna komora (spells.<id>.charge_need) sama rzuca zaklęcie i jest pusta; lines = trójka w linii. meters_persist: floor = komory trzymają się do końca piętra, battle = zerują się po walce. pay: currency = cost, charges = 1 ładunek (komplet przy wejściu w tryb, potem +1 co charge_every_s), both = jedno i drugie. symbols: waga 0 = symbol zablokowany. spells: effect z data/effects_catalog.json; pause_s: ile widok ma zatrzymać grę na animację (logika nie pauzuje); n ładunków (najwyżej storage.max_charges) albo linii tego samego zaklęcia w jednym kręceniu = n razy mocniej (na czas: n razy dłużej). enemies_damage_all: value punktów życia każdemu stworowi na sali (razy phase.creature.depth_hp_mult); boss zostaje z 1 punktem – dobija go pułapka. enemies_smoke_timed (cleanup, Czyszczenie ogólne, autor 26.12.2026): value = obrażenia na sekundę każdemu stworowi na sali, slow = o ile wolniej idą i biją, every_s = co ile schodzi porcja życia",
     "enabled": true,
     "mode": "collect",
     "meters_persist": "floor",
@@ -733,6 +737,10 @@
       {"cost_mult": 4, "gain_mult": 6, "overload": true}
     ],
     "overload_count": 1,
+    "_note_storage": "Magazyn zaklęć (autor 29.12.2026: najwyżej jeden ładunek) · ROBOCZE. max_charges: ile ładunków mieści komora = największa siła jednego rzutu (baza statu battle_spell_charges_max); przy 1 nie ma ×2 ani przeładowania ze stawki. overflow: false = symbole ponad próg przepadają, true = zostają w komorze",
+    "storage": {"max_charges": 1, "overflow": false},
+    "_note_slots": "Sloty zaklęć (autor 29.12.2026: 8 slotów, ósmy zablokowany; battle_slots.gd) · ROBOCZE. open = dostępne od początku, kolejne otwiera efekt battle_slot_unlock (towar albo perk)",
+    "slots": {"total": 8, "open": 7},
     "_note_manual": "Wyzwalanie zaklęć (autor 27.12.2026; battle_trigger.gd) · ROBOCZE. Domyślnie zebrana komora rzuca zaklęcie sama. Gdy gracz ma wszystkie parts (efekt battle_manual_part {part} w data/counter_items.json albo perku), pełna komora zostaje gotowa i czeka na kliknięcie (akcja battle_cast {spell}), a kolejne symbole tego zaklęcia przepadają",
     "manual": {"parts": ["trigger_coil", "release_key"]},
     "charges_max": 3,

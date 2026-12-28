@@ -7,6 +7,8 @@
    "ramps": {"paper": "dial"}},
   {"icon": "schematic", "file": "assets/ui/reels/drum/sym_schematic.png", "canvas": [126, 93], "box": [126, 93],
    "ramps": {"grey": "drawing"}},
+  {"icon": "schematic_sheet", "file": "assets/ui/reels/drum/sym_schematic_sheet.png", "canvas": [126, 93], "box": [120, 87],
+   "ramps": {"grey": "drawing"}},
   {"icon": "jackpot", "file": "assets/ui/reels/drum/sym_jackpot.png", "canvas": [129, 93], "box": [129, 93],
    "ramps": {"green": "ember"}}
 ]

@@ -219,7 +219,8 @@ export const ICONS = {
     goldWatch(new Cells(k, 20.8, 15, 21));
   },
 
-  schematic(k) {
+  schematic_sheet(k) { ICONS.schematic(k, false); },  // sam rysunek: lot i podpis pokazu wygranej
+  schematic(k, knife = true) {
     const c = new Cells(k, 22, 15, 22);
     const edge = [[3, 6.2], [9, 5.6], [9.6, 6], [16, 4.9], [22, 4.4], [22.7, 5], [30, 3.7], [36.5, 3.2], [37, 8], [38, 8.6], [38.4, 14], [39.2, 14.6], [40, 23.4],
       [36, 23.2], [33, 24], [32.4, 28.6], [24, 28.8], [23.4, 28.2], [16, 28.6], [6.4, 28], [6, 21], [5, 20.4], [4.6, 13], [3.8, 12.4]];
@@ -237,6 +238,7 @@ export const ICONS = {
     c.poly(ellipse(22, 17, 3), 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 1.3)] });
     for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.6; c.line(22 + 2.8 * Math.cos(a), 17 + 2.8 * Math.sin(a), 22 + 5.8 * Math.cos(a), 17 + 5.8 * Math.sin(a), 0.9, 0.9, { ramp: 'grey', part: 1 }); }
     c.ring(22, 17, 0.95, 6.5, 0.16, { ramp: 'cloth', part: 1 });
+    if (!knife) return;
     // krew spod ostrza
     c.poly(smooth([[19.4, 18.4], [21, 16.6], [24, 16.6], [26.6, 18.4], [26.4, 20], [25.8, 23.8], [25, 23.8], [24.7, 20.8], [23.4, 21], [22.7, 27.2], [21.2, 27.2], [21, 21], [19.8, 20.2]], 200),
       1.05, { ramp: 'red', part: 3, h: 0.3, bevel: 0.35, lift: 0.5 });

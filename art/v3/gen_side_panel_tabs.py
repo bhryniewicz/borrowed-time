@@ -13,7 +13,6 @@ Wszystko z pikseli samej ramy v6 (kafle bębnów, belka, kolumna, cegły), ści�
   najechana, wciśnięta / otwarta, zablokowana. Płyta stoi w komórce zawsze tak samo – przesunięcie robi gra;
 * tabs/tab-<id>-stone.png (i alembic-ready-stone) – ikony spoczynku: szare jak dotąd, z cienkim jaśniejszym brzegiem od
   strony światła, żeby nie ginęły na kamieniu;
-* tabs/tab-stud.png – znacznik „czeka coś nowego”: 3 klatki 18 × 18 (żar rośnie).
 `--p2` – druga propozycja (trzy płytkie nisze z niskim łukiem) zamiast P1, zapis tylko do podanego katalogu.
 
   python3 art/v3/gen_side_panel_tabs.py [--p2 --out KATALOG] ; potem godot --headless --import
@@ -288,7 +287,7 @@ save(rgba(sheet), "tabs/tab-stones.png")
 # ikony spoczynku: szara bryła bez zmian, 1 px `flesh` tam, gdzie jej jasna część styka się z konturem z góry / lewej
 # (jaśniejszej szarości w palecie nie ma; całe wypełnienie `flesh` udawałoby otwarty SKLEP)
 RIM = tuple(int(TOK["flesh"][i:i + 2], 16) for i in (1, 3, 5))
-for n in ["machines", "shop", "alembic", "alembic-ready"]:
+for n in ["machines", "alembic", "alembic-ready"]:
     a = np.array(Image.open(SRC / f"tabs/tab-{n}.png").convert("RGBA"))
     body = (a[..., :3] == RGB[AL]).all(-1) & (a[..., 3] > 0)
     dark = (a[..., :3] == RGB[VD]).all(-1) | (a[..., 3] == 0)
@@ -302,21 +301,6 @@ for n in ["machines", "shop", "alembic", "alembic-ready"]:
     a[body & second, :3] = RGB[FD]
     a[body & rim, :3] = RIM
     save(Image.fromarray(a), f"tabs/tab-{n}-stone.png")
-
-# znacznik „czeka coś nowego”: czerwony kamień w żelaznej oprawie wbity w róg tabliczki; 3 klatki – żar rośnie
-SR = 18
-sy, sx = np.mgrid[0:SR, 0:SR] + 0.5 - SR / 2
-sr = np.hypot(sx, sy)
-stud = np.zeros((SR, SR * 3, 4), np.uint8)
-for i, (lo, mid, hi) in enumerate([("scab-deep", "scab", "blood"), ("scab", "blood", "alarm"),
-                                   ("blood", "alarm", "flesh")]):
-    f = np.zeros((SR, SR, 4), np.uint8)
-    for m, n in [(sr <= 9, "void-deep"), ((sr <= 8) & (sx + sy <= 1), "flesh-dark"), ((sr <= 8) & (sx + sy > 1), "panel"),
-                 (sr <= 6.2, "void-deep"), (sr <= 5.2, lo), (np.hypot(sx + 0.8, sy + 0.8) <= 3.9, mid),
-                 (np.hypot(sx + 1.5, sy + 1.5) <= 1.6, hi)]:
-        f[m] = [int(TOK[n][k:k + 2], 16) for k in (1, 3, 5)] + [255]
-    stud[:, i * SR:(i + 1) * SR] = f
-save(Image.fromarray(stud), "tabs/tab-stud.png")
 
 # położenia dla gry (PanelTabs, PanelTabButton) – dopisane do slotów ramy; po gen_side_panel_v6.py uruchom ten skrypt
 if not P2 and OUT == SRC:

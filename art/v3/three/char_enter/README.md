@@ -1,6 +1,6 @@
-# Zmiana bohatera z three.js (24.12.2026, w grze na ekranie wyboru postaci)
+# Zmiana bohatera (24.12.2026, w grze na ekranie wyboru postaci)
 
-three.js działa tu tylko jako aparat: renderuje klatki poza grą. Gra dostaje WebP/PNG i shader Godota.
+Klatki powstają poza grą w skryptach postaci (numpy, OpenCV). Gra dostaje WebP/PNG i shader Godota.
 Po jednym przejściu na wchodzącą postać, 49 klatek przy 60 kl./s (0,82 s):
 
 - `condemned` (Pracownik, 29.12.2026) – cały kadr to ekran starego monitora: szum, start systemu firmy, logowanie, rozbłysk,
@@ -22,18 +22,11 @@ Po jednym przejściu na wchodzącą postać, 49 klatek przy 60 kl./s (0,82 s):
 
 Ilustracji NIE ma w klatkach: maska mówi, gdzie widać starą i nową, a macierze – jak leci każdy kawałek starej.
 
-1. `THREE_DIR=<katalog pakietu three>` (albo `npm install three` tutaj), potrzebny Playwright z Chromium.
-2. `node render.mjs clockmaker --out=DIR/clockmaker` (`--frames=0,18,30 --samples=4` = próba); wszystko: `sh run_all.sh DIR`.
-3. `python3 pack.py DIR` → `assets/anim/char_enter_3d/`, potem `godot --headless --import`.
-   Import: taśma i `_mask` jako VRAM Compressed (`compress/mode=2`, BC1, bez mipmap) – cała postać to ok. 25–32 MB
-   pamięci karty zamiast 150; `_id` i `_path` bezstratne z `fix_alpha_border=false` (to dane, nie obraz).
+Po zapisaniu taśm (`--pack`) uruchom `godot --headless --import`. Taśma i `_mask` jako VRAM Compressed (`compress/mode=2`,
+BC1, bez mipmap) – cała postać to ok. 25–32 MB pamięci karty zamiast 150; `_path` bezstratny z `fix_alpha_border=false`
+(to dane, nie obraz).
 
-4. Wersja B (malowana jak stempel wejścia, słabiej): `python3 pack.py DIR --style=b` → `char_enter_3d_<id>_b*`; `_path`
-   i `_id` wspólne. Przełącznik: `CharEnter3D.DEFAULT_STYLE` (`a`/`b`), sonda `--style=a|b`. Po wyborze autora zbędny
-   zestaw i jego wpisy w manifeście usunąć (każdy to ok. 127 MB po imporcie).
-
-`malowanie.py` – pędzle wersji B (funkcje z `../transitions/paint.py`). `aparat.js` – kamera, światła, maski, pękanie, lot odłamków. `kit.js` – szum, materiały, próbkowanie
-(własna kopia z przejść ekranów). `kolory.py` – sprowadzenie klatek do palety: rampy z tokenów i barw zmierzonych na
-ilustracjach postaci, jasność nie wyższa niż ilustracji.
+`pack.py` – wspólny zapis taśm (`save`). `malowanie.py` – pędzle (funkcje z `../transitions/paint.py`).
+Dawny render three.js (`render.mjs`, `aparat.js`, `kit.js`, `kolory.py`) usunięty 29.12.2026 – w razie potrzeby w gicie.
 `HIT` w skrypcie = `hit_frame` we wpisach `char_enter_3d_*` w `data/assets.json`. W grze: `scripts/ui/char_enter_3d.gd`
 (węzeł w `char_art_stage.gd`), film: `tests/scenes/character_select_probe.tscn -- --tour=…`.

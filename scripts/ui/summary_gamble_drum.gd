@@ -1,29 +1,29 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
-# pasie raportu, obok RAZEM, dwa równe pola: BIORĘ (premia bez zmian) i WSZYSTKO ALBO NIC – same napisy, bez szans
-# i kwot (decyzja autora, jak w Alembiku). Na czas wyboru druk nie ma pola pieczątki (`SummarySheet.show_field`);
-# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu
-# (CoinTossView: korona albo demon), a na pole spada jedna pieczątka: worek (premia razy win_mult), demon (premia
-# przepadła) albo – po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – moneta od razu leży, pieczątka bez spadania.
+# pasie raportu, obok RAZEM, dwa równe pola na pieczątkę ze znakami (autor 29.12.2026): BIORĘ (premia bez zmian) i
+# WSZYSTKO ALBO NIC – bez szans i kwot (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
+# (`SummarySheet.show_field`). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
+# a jedyna pieczątka spada na wybrane pole: worek (premia razy win_mult), demon (premia przepadła) albo – po BIORĘ –
+# zwykła pieczątka raportu; oba pola zostają na druku wygaszone. „Ogranicz ruch” – moneta od razu leży, pieczątka bez
+# spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble
 
 const BOX := Vector2(248, 146)
 const STAKE := Rect2(Vector2(530, 724), BOX)  # prawy brzeg = brzeg kresek druku
 const TAKE := Rect2(Vector2(270, 724), BOX)
-const WORD := Rect2(Vector2(0, 6), BOX)  # wielkie litery optycznie na środku pola
-const WORD_PX := 36
-const STAMP_PAD := 10.0
-const TILT := -4.0
+const TAKE_SIGN := &"form_sign_take"
 const IN_S := 0.2
 const REST_S := 0.15  # od powrotu raportu do pieczątki
+const SignField := preload("res://scripts/ui/paper_sign_field.gd")
 const CoinTossView := preload("res://scripts/ui/coin_toss_view.gd")
 
 var coin: CoinTossView  # moneta – tylko na czas rzutu
 var _host: Control
 var _sheet: SummarySheet
 var _plain := &""
-var _take: PaperChoice
-var _stake: PaperChoice
+var _take: SignField
+var _stake: SignField
+var _picked: SignField  # tu spada pieczątka
 
 
 ## `host` – cały ekran (nad nim leci moneta), `plain` – pieczątka raportu bez losowania.
@@ -37,22 +37,15 @@ func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummaryShe
 	size = SummarySheet.SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	_take = PaperChoice.new(TAKE, WORD, WORD_PX, Rect2(), 0, true)
+	_take = SignField.new(TAKE, TAKE_SIGN, "UI_SUMMARY_GAMBLE_TAKE", true)
 	_take.name = "Take"
-	_take.word.text = _tr("UI_SUMMARY_GAMBLE_TAKE")
 	_take.pressed.connect(choose.bind(false))
 	add_child(_take)
-	_stake = PaperChoice.new(STAKE, WORD, WORD_PX)
+	_stake = SignField.new(STAKE, SignField.stake_sign(), "UI_ALL_OR_NOTHING")
 	_stake.name = "Stake"
-	_stake.word.text = PaperChoice.two_lines(_tr("UI_ALL_OR_NOTHING"))
 	_stake.pressed.connect(choose.bind(true))
 	add_child(_stake)
-	_stake.word.add_theme_constant_override(&"line_spacing", 1)
 	_sheet.show_field(false)
-
-
-static func _tr(key: String) -> String:
-	return String(TranslationServer.translate(key))
 
 
 func open() -> void:
@@ -70,8 +63,9 @@ func choose(stake: bool) -> void:
 		return
 	get_viewport().gui_release_focus()  # Enter w trakcie losowania ma je pominąć
 	var accepted := _settle_in_logic(stake)
-	visible = false
-	_sheet.show_field(true)
+	_picked = _stake if accepted else _take  # odrzucony zakład = premia bez zmian
+	for f: SignField in [_take, _stake]:
+		f.close(f == _picked)
 	if not accepted:
 		_drop(_plain, closed.emit)
 		return
@@ -91,7 +85,7 @@ func focus_first() -> void:
 
 
 func verdict_mid() -> Vector2:
-	return SummarySheet.FIELD.get_center()
+	return _picked.get_rect().get_center() if _picked != null else super()
 
 
 func _verdict() -> void:
@@ -101,12 +95,11 @@ func _verdict() -> void:
 		settled.emit(int(_offer["win"]) if _won else 0, _won))
 
 
-## Jedyna pieczątka raportu spada na jej pole.
+## Jedyna pieczątka raportu spada na wybrane pole.
 func _drop(id: StringName, done: Callable) -> void:
-	var st := LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), TILT, id)
+	_picked.use(id)
+	var st := _picked.imprint
 	st.name = "Verdict"
-	st.visible = false
-	_sheet.body().add_child(st)
 	var hit := func() -> void: SummaryGambleField.fall(st, func() -> void:
 		_state = &"done"
 		_sheet.jolt()

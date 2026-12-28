@@ -1,6 +1,6 @@
 // ZEGAR TERMINU: kieszonkowy zegarek Zegarmistrza zamiast klepsydry (makieta 24.12.2026). Aparat równoległy na wprost,
 // 10 px gry = 1, kadr 160×160 px ze środkiem w (0, 0); tarcza ma środek w (0, CY). Każda warstwa osobno, w tym samym
-// kadrze – gra składa je w scripts/ui/j4/clock_niche.gd, a cień koperty na tarczy jest już policzony.
+// kadrze – gra składa je w scripts/ui/stay_watch.gd, a cień koperty na tarczy jest już policzony.
 // Mechanizm: 48 klatek = 8 tyknięć po pół zęba; koła 20 / 12 / 8 zębów mają symetrię co 4 zęby, więc pętla się domyka,
 // a puszczona wstecz jest cofaniem czasu.
 import * as THREE from 'three';

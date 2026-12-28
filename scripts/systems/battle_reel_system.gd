@@ -3,15 +3,17 @@
 # (battle_reels.pay: currency – paliwo wg battle_reels.fuel: Dusze albo cost, battle_fuel.gd; charges – ladunek, both),
 # losuje siatke wagami battle_reels.symbols (strumien Rng battle_reels) i odpala zaklecia wg battle_reels.mode:
 #  - collect (domyslny): wszystkie symbole siatki wpadaja do komor (meters, jedna na zaklecie); komora, ktora zbierze
-#    spells.<id>.charge_need, rzuca zaklecie sama i traci prog (nadwyzka zostaje). Kolejnosc: lista symbols.
+#    spells.<id>.charge_need, rzuca zaklecie sama i jest pusta. Kolejnosc: lista symbols.
 #    meters_persist: floor = komory do konca pietra, battle = zeruja sie po kazdej walce;
 #  - lines: linia 3× symbol = zaklecie (linie te same co w zwyklym automacie, reels.lines, bez wilda).
-# n progow albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas: dluzsze
-# o n; natychmiastowe: n razy). Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem
+# Magazyn (autor 29.12.2026): komora trzyma najwyzej storage.max_charges ladunkow (stat battle_spell_charges_max,
+# bazowo 1 = bez ×2 i bez przeladowania), a symbole ponad prog przepadaja (storage.overflow true = zostaja w komorze).
+# n ladunkow (do limitu) albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas:
+# dluzsze o n; natychmiastowe: n razy). Sloty zaklec (8, ostatni zablokowany): battle_slots.gd. Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem
 # (zrodlo spell:<id>); wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
 # Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
 # koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
-# przekroczy prog, rzuca o battle_reels.overload_count razy mocniej.
+# przekroczy prog, rzuca o battle_reels.overload_count razy mocniej (tylko przy limicie ladunkow > 1).
 # Deszcz monet (blood_rain) wg reels.rain_mode: bounty = premia za zabite stwory do konca fali (KillBounty; n razy
 # mocniej = wyzszy mnoznik), convert = zamiana pol zwyklego automatu po walce (ReelCoinRain; n razy wiecej krecen).
 # Czyszczenie ogolne (cleanup): zielony dym na sali (hall_smoke.gd) rani w czasie i spowalnia.
@@ -25,6 +27,7 @@ extends RefCounted
 const HallSmoke := preload("res://scripts/systems/hall_smoke.gd")
 const BattleTrigger := preload("res://scripts/systems/battle_trigger.gd")
 const BattleFuel := preload("res://scripts/systems/battle_fuel.gd")
+const BattleSlots := preload("res://scripts/systems/battle_slots.gd")
 const STREAM: StringName = &"battle_reels"
 const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
@@ -47,6 +50,8 @@ const FROM_LINE := "line"
 const CURRENCIES: Array[String] = ["blood", "souls", "scrap"]
 const SOURCE_PULL: StringName = &"battle_pull"
 const SOURCE_PREFIX := "spell:"
+## Najwiecej ladunkow jednej komory (baza: battle_reels.storage.max_charges).
+const STAT_CHARGES: StringName = &"battle_spell_charges_max"
 ## Stawka, gdy stawki nie dzialaja (linie, ladunki).
 const FLAT_STAKE := {"cost_mult": 1, "gain_mult": 1, "overload": false}
 
@@ -72,6 +77,8 @@ var bounty: KillBounty = KillBounty.new()
 var smoke: HallSmoke = HallSmoke.new()
 ## Tryb wyzwalania (snapshot battle_reels.trigger) i gotowe komory (meters[].ready).
 var trigger: BattleTrigger = BattleTrigger.new()
+## Otwarte sloty zaklec przy ostatnim battle_slots_changed (0 = jeszcze nie bylo).
+var slots_known: int = 0
 
 
 func runs_in_pause() -> bool:
@@ -85,6 +92,7 @@ func dispose() -> void:
 func tick(_ticks: int = 1) -> void:
 	sync()
 	sync_trigger()
+	sync_slots()
 	smoke.tick()
 	if not in_battle or charges >= charges_max():
 		return
@@ -124,9 +132,24 @@ static func has_stakes() -> bool:
 	return collects() and _pay() != PAY_CHARGES
 
 
+## Przeladowanie dziala tylko, gdy komora miesci wiecej niz jeden ladunek.
 static func stake_def(level: int) -> Dictionary:
 	var list: Array = _cfg("stakes", [])
-	return list[clampi(level, 1, list.size()) - 1] if has_stakes() and not list.is_empty() else FLAT_STAKE
+	if not has_stakes() or list.is_empty():
+		return FLAT_STAKE
+	var d: Dictionary = (list[clampi(level, 1, list.size()) - 1] as Dictionary).duplicate()
+	d["overload"] = bool(d["overload"]) and max_charges() > 1
+	return d
+
+
+## Ile ladunkow miesci komora = najwieksza sila jednego rzutu.
+static func max_charges() -> int:
+	return maxi(1, roundi(Run.effects.stat(STAT_CHARGES))) if Run.effects != null else 1
+
+
+## Symbole ponad prog zostaja w komorze (false = przepadaja).
+static func keeps_overflow() -> bool:
+	return bool(_cfg("storage.overflow", false))
 
 
 ## Koszt krecenia na danym poziomie stawki {waluta: ile}; {} przy samych ladunkach.
@@ -162,7 +185,7 @@ static func meter_ids() -> Array[String]:
 	return out
 
 
-## [{id, have, need, ready}]; gotowa komora ma have = need, nadwyzka pokazuje sie po rzuceniu.
+## [{id, have, need, ready}]; gotowa komora ma have = need.
 func meters_json() -> Array:
 	if not collects():
 		return []
@@ -257,7 +280,8 @@ func to_json() -> Dictionary:
 	return {
 		"enabled": true, "mode": str(_cfg("mode", MODE_COLLECT)), "pay": _pay(), "cost": cost(stake),
 		"fuel": BattleFuel.to_json(cost(stake), cost(1)), "stake": stake, "stakes": stakes_json(),
-		"meters": meters_json(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
+		"meters": meters_json(), "slots": BattleSlots.to_json() if collects() else [],
+		"spell_charges_max": max_charges(), "grid": grid.duplicate(), "charges": charges, "charges_max": charges_max(),
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
 		"bounty": bounty.to_json(), "smoke": smoke.to_json(),
@@ -302,6 +326,22 @@ func reset_meters() -> void:
 func sync_trigger() -> void:
 	if trigger.announce() and active():
 		_cast_all(trigger.take(meter_ids()), BattleTrigger.BY_AUTO)
+
+
+## Zmiana liczby otwartych slotow (EffectSystem, tick).
+func sync_slots() -> void:
+	var now := BattleSlots.open_count()
+	if now == slots_known:
+		return
+	var prev := slots_known
+	slots_known = now
+	if prev > 0:
+		EventBus.emit(&"battle_slots_changed", {"open": now, "prev": prev, "total": BattleSlots.total()})
+
+
+## Zycie z zapisu sprzed limitu ladunkow moze miec mocniejszy gotowy rzut.
+func after_load() -> void:
+	trigger.limit(max_charges())
 
 
 ## Akcja battle_cast: jedna gotowa komora.
@@ -363,9 +403,9 @@ func _cast_all(list: Array, by: String) -> void:
 		_cast(str(s["id"]), int(s["count"]), bool(s.get("overload", false)), by)
 
 
-## Tryb collect: siatka × gain_mult stawki do komor, pelne komory oddaja prog -> zaklecia do rzucenia od razu
-## [{id, count (ile progow + przeladowanie), lines [], overload}]. Manual: zamiast tego komora staje sie gotowa,
-## a gotowa nic juz nie zbiera.
+## Tryb collect: siatka × gain_mult stawki do komor, pelne komory -> zaklecia do rzucenia od razu
+## [{id, count (ile progow + przeladowanie, najwyzej max_charges), lines [], overload}]. Manual: zamiast tego komora
+## staje sie gotowa, a gotowa nic juz nie zbiera. last_gained = symbole przyjete przez komore (bez przepadajacych).
 func _collect() -> Array:
 	var out: Array = []
 	var bet := stake_def(stake)
@@ -376,14 +416,18 @@ func _collect() -> Array:
 			continue
 		var hits := grid.filter(func(sym: String) -> bool: return _spell_of(sym) == id).size()
 		var have := float(meters.get(id, 0)) + hits * float(bet["gain_mult"])
-		last_gained[id] = _whole(have) - _whole(meters.get(id, 0))
 		var need := charge_need(id)
 		var fills := floori(have / need + ResolveSystem.EPS)
-		meters[id] = maxf(0.0, have - fills * need)
-		if fills > 0 and BattleTrigger.manual():
-			trigger.hold(id, fills + extra, extra > 0)
-		elif fills > 0:
-			out.append({"id": id, "count": fills + extra, "lines": [], "overload": extra > 0})
+		var kept := minf(have, need) if fills > 0 and not keeps_overflow() else have
+		last_gained[id] = maxi(0, _whole(kept) - _whole(meters.get(id, 0)))
+		meters[id] = maxf(0.0, kept - fills * need)
+		if fills == 0:
+			continue
+		var count := mini(fills + extra, max_charges())
+		if BattleTrigger.manual():
+			trigger.hold(id, count, extra > 0)
+		else:
+			out.append({"id": id, "count": count, "lines": [], "overload": extra > 0})
 	return out
 
 
@@ -491,6 +535,9 @@ static func _spell_of(sym: String) -> String:
 static func validate() -> Array[String]:
 	var out: Array[String] = BattleTrigger.validate()
 	out.append_array(BattleFuel.validate())
+	out.append_array(BattleSlots.validate())
+	if int(_cfg("storage.max_charges", 0)) < 1 or not _cfg("storage.overflow", null) is bool:
+		out.append("balance.json battle_reels.storage: max_charges >= 1 i overflow true|false")
 	var spells: Dictionary = _cfg("spells", {})
 	for rule: Array in [["mode", [MODE_COLLECT, MODE_LINES]], ["pay", [PAY_CURRENCY, PAY_CHARGES, PAY_BOTH]],
 			["meters_persist", [PERSIST_FLOOR, PERSIST_BATTLE]]]:

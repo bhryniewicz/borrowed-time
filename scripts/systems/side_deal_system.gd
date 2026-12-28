@@ -120,6 +120,15 @@ func signed_with(who: String) -> int:
 	return ids.filter(func(id: String) -> bool: return str(offer_def(id).get("firm", "")) == who).size()
 
 
+## Firmy, z ktorymi gracz podpisal w tym zyciu co najmniej jedna umowe (takze uniewazniona).
+func signed_firms() -> Array[String]:
+	var out: Array[String] = []
+	for f: Dictionary in DB.side_deals.get("firms", []):
+		if signed_with(str(f["id"])) > 0:
+			out.append(str(f["id"]))
+	return out
+
+
 ## Druki firmy, ktore maja teraz sens: niepodpisane w tym zyciu i wykonalne.
 func _pool(who: String) -> Array:
 	var out: Array = []
@@ -360,6 +369,8 @@ static func validate(keys: Dictionary, effect_errors: Callable) -> Array[String]
 		for k: String in ["name_key", "short_key", "slogan_key", "rep_key"]:
 			if not keys.has(str(f.get(k, ""))):
 				out.append("side_deals firma '%s': klucz '%s' nie istnieje w strings.csv" % [f["id"], f.get(k, "")])
+		if not DB.bosses.any(func(b: Dictionary) -> bool: return b.get("id", "") == f.get("boss_id", "")):
+			out.append("side_deals firma '%s': boss_id '%s' spoza bosses.json" % [f["id"], f.get("boss_id", "")])
 	var seen := {}
 	for o: Dictionary in list:
 		var where := "side_deals '%s'" % o.get("id", "")

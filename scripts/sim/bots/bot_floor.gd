@@ -77,9 +77,6 @@ func step() -> void:
 	for what: String in params["order"]:
 		if _do(what):
 			return
-	if bool(params.get("wait_breaks", false)) and _phase_name() == BREAK_PHASE \
-			and not bool(_phase()["untimed"]):
-		return
 	for id: StringName in [PhaseSystem.ACTION_LEAVE_SHOP, PhaseSystem.ACTION_START_HORDE, PhaseSystem.ACTION_START_WAVE]:
 		var start := legal_of(id)
 		if not start.is_empty():

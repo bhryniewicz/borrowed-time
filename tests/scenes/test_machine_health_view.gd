@@ -86,7 +86,7 @@ func test_repair_button_pays_scrap_and_heals() -> void:
 	await wait_seconds(POLL)
 	assert_true(_health().bar_visible(), "uszkodzona")
 	assert_true(_health().button().visible)
-	var price := Run.phase.health.repair_cost(_inst())
+	var price := int(MachineHealth.repair_cost(_inst())["scrap"])
 	assert_eq(_health()._price(), str(price))
 	var scrap := Run.scrap
 	_click(_health().button())
@@ -123,7 +123,7 @@ func test_broken_machine_looks_dead_until_repaired() -> void:
 
 
 func test_three_stakes_switch_by_click_and_key() -> void:
-	await _start({"phase.boss.mini_hp": 40})
+	await _start({"phase.boss.mini_hp": 40, "battle_reels.storage.max_charges": 2})
 	assert_false(_stakes().visible, "przygotowanie")
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(POLL)

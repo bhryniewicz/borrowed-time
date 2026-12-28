@@ -16,6 +16,7 @@ const star = (parent, k = 'B') => {  // czteroramienny błysk
   add(g, box(2, 34, 1, 0.1), m); add(g, box(34, 2, 1, 0.1), m); add(g, box(6, 6, 1, 0.1), m);
   return g;
 };
+const glint = (name) => { const m = mat('B', K.FX, { flat: true }); m.uniforms.over.value = K.TOK.indexOf(name); return m; };  // płaska barwa po nazwie tokenu
 const ring = (parent, k, dither) => add(parent, new THREE.RingGeometry(0.93, 1, 72), mat(k, K.FX, { flat: true, dither }));
 
 // strumienie: każdy to sznur kropli o tej samej drodze i coraz późniejszym starcie (łuk chlustu); aim(i) → [kąt/π, prędkość]
@@ -177,25 +178,29 @@ function souls() {
 }
 
 function sand() {
-  const scene = new THREE.Scene(), T = { hit: 1.06, out: 1.4, end: 1.6 };
+  const scene = new THREE.Scene(), T = { hit: 1.06, out: 2.44, end: 2.64 };  // out − hit = 1,38 s: gra nie zatrzymuje taśmy na podpis
   const PY = 122, piv = grp(scene, 0, PY), w = M.watch(piv), all = grp(piv);
   const links = M.chain(all, 14), arc = grp(w.g), r = rng(9);
-  const trail = [...Array(3)].map((_, i) => add(w.g, new THREE.RingGeometry(9 + i * 3.4, 10.6 + i * 3.4, 40, 1, 0, 1.2 + i * 0.25), mat(['D', 'r', 'R'][i], K.FX, { flat: true }), 0, 0, 6));
-  const st = star(w.g), st2 = star(w.g), rg = ring(scene, 'B', 0.5), rg2 = ring(scene, 'F', 0.5);
-  const bits = new Drops(scene, null, [...Array(44)].map((_, i) => { const a = i / 44 * 6.2832; const s = 90 + r() * 120; return { p: [Math.cos(a) * 34, Math.sin(a) * 34, 8],
-    v: [Math.cos(a) * s, Math.sin(a) * s, 0], t0: T.hit, r: 0.9 + r(), life: 0.25 + r() * 0.25, m: mat('BbFR'[i % 4], K.FX, { flat: true }) }; }), { g: 60, geo: box(1.8, 1.8, 1.8, 0.1) });
+  const st = star(w.g), st2 = star(w.g);
+  // złoty pył: osypuje się z koperty, gdy zegarek się buja, i strząsa się przy zatrzymaniu – powoli opada i migocze
+  const dust = [...Array(120)].map((_, i) => {
+    const shake = i >= 38, x = -100 + r() * 164, big = r() < 0.2;
+    const m = grp(scene), k = glint(['gold', 'gold+bone', 'gold-dark+gold', 'gold'][i % 4]);
+    if (big) { add(m, box(0.9, 5.4, 0.4, 0.05), k); add(m, box(5.4, 0.9, 0.4, 0.05), k); } else add(m, box(1.4, 1.4, 0.4, 0.05), k);
+    return { m, x, y: 48 - r() * 78, z: r() < 0.8 ? -26 : 24, t0: shake ? T.hit + r() * 0.85 - 0.02 : 0.3 + r() * 0.75, life: 0.7 + r() * 0.7,
+      fall: 20 + r() * 26, drift: (r() - 0.5) * 9, sway: r() * 6.28, k: big ? 1 + r() * 0.5 : 0.9 + r() * 0.9, big };
+  });
   return { T, scene, update(t) {
     const b = t - T.hit, u = seg(t, T.out, T.end);
     // wahadło: rozbujanie, dwa wychylenia, stop w kulminacji
     const amp = 0.27 * smooth(seg(t, 0.03, 0.25)) * (1 - smooth(seg(t, 0.82, T.hit)));
-    piv.rotation.z = amp * Math.sin((t - 0.03) * 8.2) + wob(b, 5, 8) * 0.03;
+    piv.rotation.z = amp * Math.sin((t - 0.03) * 8.2) + wob(b, 5, 8) * 0.03 + 0.022 * smooth(seg(b, 0.25, 0.7)) * Math.sin((b - 0.25) * 5.2);
     w.g.position.y = -PY;
     w.g.rotation.set(0.05, -amp * 2.2 * Math.cos((t - 0.03) * 8.2), 0);
     const k = seg(t, 0.16, T.hit), back = 1.1 * k * k * k * 6.2832 * 5;  // wskazówki cofają się coraz szybciej
     w.hands[1].rotation.z = -1.05 + back; w.hands[0].rotation.z = 0.96 + back / 5; w.hands[2].rotation.z = 0.9 + back * 1.7;  // 10:10 jak na symbolu
     w.lid.rotation.y = 1.02 - amp * 0.7 * Math.sin((t - 0.03) * 8.2) - wob(b, 4, 6) * 0.3;
-    if (b >= 0) { w.hands.forEach((h, i) => { h.rotation.z = wob(b, 9, 14) * 0.5 * (i + 1); }); }
-    trail.forEach((q, i) => { q.visible = k > 0.55 && b < 0; q.rotation.z = back + 1.57 - 1.2 - i * 0.25; });
+    if (b >= 0) { w.hands.forEach((h, i) => { h.rotation.z = wob(b, 9, 14) * 0.5 * (i + 1); }); w.hands[2].rotation.z -= Math.floor(Math.max(b - 0.2, 0) / 0.3 + 0.001) * Math.PI / 30; }
     // łańcuch spada z góry ekranu, na końcu zostaje porwany w górę
     links.forEach((l, i) => { const a = seg(t, 0.0, 0.10); l.position.y = -PY + 46 + i * 6.2 + (1 - outC(a)) * 110 + inC(u) * 130; l.visible = true; });
     const s = u <= 0 ? 1 : u < 0.3 ? 1 + 0.1 * u / 0.3 : 1.1 * (1 - ((u - 0.3) / 0.7) ** 2) + 0.001;
@@ -205,8 +210,14 @@ function sand() {
     // błysk koperty
     st.visible = b >= 0 && b < 0.3; st.position.set(-15, 15, 14); st.scale.setScalar(1.5 * Math.sin(seg(b, -0.02, 0.3) * Math.PI) + 0.01); st.rotation.z = b * 3;
     st2.visible = b > 0.1 && b < 0.33; st2.position.set(17, -9, 14); st2.scale.setScalar(0.8 * Math.sin(seg(b, 0.1, 0.33) * Math.PI) + 0.01);
-    [rg, rg2].forEach((q, i) => { const e = seg(b, i * 0.05, 0.34 + i * 0.05); q.visible = e > 0 && e < 1; q.scale.setScalar(36 + 42 * outC(e)); q.position.z = -14; });
-    bits.at(t);
+    dust.forEach((d) => {
+      const a = t - d.t0, e = a / d.life;
+      d.m.visible = a >= 0 && e < 1;
+      if (!d.m.visible) return;
+      d.m.position.set(d.x + d.drift * a + Math.sin(a * 5 + d.sway) * 1.6, d.y - d.fall * a - 14 * a * a, d.z);
+      const tw = d.big ? 0.45 + 0.55 * Math.abs(Math.sin(a * 9 + d.sway)) : 1;
+      d.m.scale.setScalar(d.k * tw * Math.min(1, e * 8, (1 - e) * 3) * (1 - u) + 0.001);
+    });
     K.setColor(w.disc.material, b >= 0 && b < 0.05 ? 'B' : null);
   } };
 }
@@ -222,7 +233,7 @@ function schematic() {
       if (edge < side || e < tear) c = ' ';
       else if (edge === side || e === tear || e === tear + 1) c = 'b';
       else if (y > 9 && (x % 10 === 5 || y % 10 === 4)) c = 'b';
-      else if (y >= 4 && y < 9 && edge > 4) c = y === 8 ? 'S' : 'D';  // pasek druku (bez napisów)
+      else if (y >= 4 && y < 9 && edge > 4) c = y === 8 ? 'A' : 'a';  // pasek druku (bez napisów)
       s(x, y, c);
     }
     for (const [x, y, n] of [[8, 14, 12], [8, 17, 8], [80, 62, 12], [84, 65, 8], [8, 65, 14]]) K.line(s, x, y, x + n, y, 'F');  // dopiski kreślarza
@@ -233,12 +244,10 @@ function schematic() {
   const rollM = mat(K.CLOTH), roll = add(g, K.cyl(1, SW - 2, 28), rollM);
   roll.rotation.z = Math.PI / 2;
   const caps = [-1, 1].map((q) => { const c = grp(g), id = K.newPart(); add(c, K.cyl(1, 5, 24), mat(K.BONE, id)).rotation.z = Math.PI / 2; add(c, K.cyl(0.5, 0.6, 20), mat('D', id, { flat: true }), q * 2.6).rotation.z = Math.PI / 2; return c; });
-  const kn = M.knife(g), wound = grp(g, 34, TOP - 9, 2.5), wm = mat('Drr');
-  const runs = [[-3, 30, 2.6], [0.6, 46, 3.4], [3.6, 20, 2]].map(([x, l, w]) => { const s = add(wound, box(w, 1, 1.4, 0.4), wm, x, 0, 0); s.userData.l = l; return s; });
-  const hole = add(wound, ball(1), wm); hole.scale.set(6, 4.4, 1.4);
-  const spl = new Drops(g, mat(K.RED), [...Array(46)].map(() => { const a = r() * 6.2832, s = 30 + r() * 130; return { p: [34, TOP - 9, 12], v: [Math.cos(a) * s, Math.sin(a) * s + 40, 30],
-    t0: T.hit, r: 0.9 + r() * 2.2, life: 0.3 + r() * 0.3 }; }), { g: 330 });
-  const smear = [...Array(4)].map((_, i) => add(g, box(1.6, 60 - i * 8, 1, 0.1), mat('BbFf'[i], K.FX, { flat: true })));
+  // pył z papieru spod wałka, gdy zwój uderza i się rozwija
+  const puff = new Drops(g, null, [...Array(34)].map((_, i) => { const q = i % 2 ? 1 : -1; return { p: [q * (8 + r() * 42), TOP - 6 - r() * 5, -8],
+    v: [q * (12 + r() * 60), 8 + r() * 46, 0], t0: T.hit + r() * 0.05, r: 0.5 + r() * 0.8, life: 0.3 + r() * 0.35, m: mat('BbFb'[i % 4], K.FX, { flat: true }) }; }),
+  { g: 120, geo: box(1.8, 1.8, 1.8, 0.1) });
   return { T, scene, update(t) {
     const b = t - T.hit, wind = seg(t, T.out, T.out + 0.2);
     let len = lerp(3, SH, smooth(seg(t, T.hit + 0.06, T.open - 0.1))) + wob(t - T.open + 0.1, 5, 10) * 2;
@@ -250,24 +259,14 @@ function schematic() {
     const left = 1 - len / SH, rad = 1.6 + 7.4 * Math.sqrt(left), flat = left < 0.004;
     roll.visible = !flat; caps.forEach((c, i) => { c.visible = !flat; c.position.set((i ? 1 : -1) * (SW / 2 + 1), y1, rad * 0.5); c.rotation.x = len * 0.14; c.scale.set(1, rad + 1.4, rad + 1.4); });
     roll.position.set(0, y1, rad * 0.5); roll.scale.set(rad, 1, rad);
-    // nóż: z prawej góry, wbicie, drganie rękojeści
-    const f = inC(seg(t, 0.12, T.hit)), gone = outC(wind), q = wob(b, 13, 7) * 0.2;
-    kn.visible = t >= 0.12;
-    kn.position.set(34 + (1 - f) * 95 + gone * 70, TOP - 9 + (1 - f) * 100 + gone * 90, 6 + (1 - f) * 90);
-    kn.rotation.set(0.55, 0, -0.72 + q);
-    kn.scale.setScalar(0.82);
-    smear.forEach((m, i) => { m.visible = t > 0.16 && t < T.hit + 0.03; m.position.set(58 + i * 7 + (1 - f) * 90, TOP + 22 - i * 6 + (1 - f) * 90, 0); m.rotation.z = -0.76; });
-    wound.visible = b >= 0;
-    wound.scale.setScalar(1 - inC(wind) + 0.001);
-    runs.forEach((s, i) => { const l = Math.min(s.userData.l * outC(seg(b, 0.05 + i * 0.05, 0.75)), Math.max(len - 11, 0.1)); s.scale.y = Math.max(l, 0.01); s.position.y = -l / 2; });
-    spl.at(t);
+    puff.at(t);
     const u = out(g, t, T.out + 0.12, T.end);
     if (t < 0.3) land(g, t);
-    // zwój na początku pośrodku, po przybiciu wjeżdża na górę kompozycji
+    // zwój podskakuje i uderza (hit), potem wjeżdża na górę kompozycji i się rozwija
+    const h = seg(t, 0.1, T.hit), hop = 20 * (h < 0.6 ? outC(h / 0.6) : 1 - ((h - 0.6) / 0.4) ** 2);
     const mid = 1 - smooth(seg(t, T.hit + 0.06, T.open - 0.1)), rew = inC(wind);
-    g.position.set(0, -TOP * mid * 0.9 - TOP * rew * 0.9 - wob(b, 8, 9) * 5, 0);
-    g.rotation.z = wob(b, 6, 9) * 0.05;
-    wound.position.y = kn.visible ? TOP - 9 : 0;
+    g.position.set(0, -TOP * mid * 0.9 - TOP * rew * 0.9 + hop - wob(b, 8, 9) * 5, 0);
+    g.rotation.z = -0.07 * hop / 20 + wob(b, 6, 9) * 0.05;
     void u;
   } };
 }

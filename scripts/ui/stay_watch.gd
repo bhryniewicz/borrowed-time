@@ -1,5 +1,5 @@
 # StayWatch – zegarek kieszonkowy na druku decyzji po fali (StayScreen): jasna część tarczy = ile czasu zostało na
-# piętrze, reszta wypalona, w ostatniej części terminu czerwona. Warstwy i shader zegara terminu (ClockNiche), stoi w
+# piętrze, reszta wypalona, w ostatniej części terminu czerwona. Warstwy: art/v3/three/clock, stoi w
 # miejscu – decyzja zatrzymuje czas. Nic nie liczy: część pozostałą podaje wołający.
 class_name StayWatch
 extends Control
@@ -10,6 +10,7 @@ const PIVOT := Vector2(160, 168)  # oś wskazówki w kadrze
 const BODY := Rect2(43, 2, 234, 283)  # sam zegarek z uszkiem w kadrze
 const WELL_R := 112.0  # ciemne dno koperty
 const HAND_SHADE := Vector2(4, 6)
+const LAST_PART := 0.1  # czerwone pole na tarczy (część terminu)
 
 
 ## `left` – część czasu piętra, która została (0…1); `box` – pole, na którego środku stoi zegarek.
@@ -25,7 +26,7 @@ func _init(box: Rect2, left: float) -> void:
 	dial.set_shader_parameter(&"spent", UiAssets.texture(&"clock_dial_a_spent"))
 	dial.set_shader_parameter(&"red", UiAssets.texture(&"clock_dial_a_alarm"))
 	dial.set_shader_parameter(&"left_frac", left)
-	dial.set_shader_parameter(&"red_amt", 1.0 if left <= ClockNiche.LAST_PART else 0.0)
+	dial.set_shader_parameter(&"red_amt", 1.0 if left <= LAST_PART else 0.0)
 	for shade: bool in [true, false]:
 		var hand := _layer(&"clock_hand_a")
 		hand.pivot_offset = PIVOT

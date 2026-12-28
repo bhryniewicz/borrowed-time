@@ -1,8 +1,8 @@
 # PhaseBossBar – pasek życia bossa u góry pola (PhaseHud, 27.12.2026): na czas walki z bossem zastępuje pasek trasy.
 # Kamienna belka w żelaznych okuciach (`boss_bar_*`, art/v3/three/boss_bar/), z lewej medalion z samą głową bossa
-# (każdy ma własną, po id: medals.py) – bez nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z
-# `phase.boss.bar_ticks_hp` ([drobna, gruba] w punktach życia) i liczba „4871 / 5500”.
-# Autor 28.12.2026: pasek o 12% mniejszy, mniejsza liczba, bez rynienki odcinka pod spodem, prawy koniec osobno od ramy.
+# (każdy ma własną, po id: medals.py) – bez nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px.
+# Autor 28.12.2026: pasek o 12% mniejszy, bez rynienki odcinka pod spodem, prawy koniec osobno od ramy.
+# Autor 29.12.2026: sam czerwony pasek, który ubywa – bez liczby życia, bez podziałki i bez znaków firm obok.
 # Cios (`boss_hit`): krew szybko spływa, utracona część zostaje na chwilę jasna i znika płynnie z opóźnieniem; ciosy
 # zaklęcia czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: krew od razu na miejscu, smuga znika naraz.
 class_name PhaseBossBar
@@ -18,13 +18,8 @@ const MEDAL_FMT := "boss_bar_medal_%s"  # <id bossa>, a bez grafiki rodzaj (mini
 const MEDAL_AT := Vector2(-3.5, -7)  # medalion ma margines na cień
 const DEAD := Color(0.5, 0.5, 0.55)  # boss padł, horda jeszcze trwa
 const U := 3.0  # piksel płytek HUD-u bitwy (`plate`)
-const FINE_H := 8.0
-const FINE_W := 1.0
-const THICK_W := 2.0
 const EDGE_W := 2.0  # jasny brzeg krwi
-const MIN_STEP := 5.0  # gęstszej podziałki nie rysuje (px)
-const OUTLINE := 8
-const MARK_H := 6.0  # znak na życiu: kreska u góry i u dołu rynny, środek zostaje dla liczby
+const MARK_H := 6.0  # znak na życiu: kreska u góry i u dołu rynny, środek zostaje czysty
 const FALL_K := 16.0  # krew dogania stan (1/s)
 const HOLD_S := 0.45
 const LAG_K := 3.5  # smuga: im dłuższa, tym szybciej (1/s)
@@ -36,12 +31,11 @@ var hold: PhaseSpellHold
 var _hp := 0
 var _max := 0
 var _medal := &""  # id grafiki głowy
-var _ticks: Array = []
 var _shown := 0.0  # punkty życia na ekranie (dogania _hp)
 var _lag_px := 0.0  # szerokość życia razem z jasną smugą
 var _t := 0.0
 var _debt := 0  # ciosy zaklęcia, których jeszcze nie widać
-var _over := Control.new()  # podziałka i liczby: ostre piksele nad malowaną krwią
+var _over := Control.new()  # jasny brzeg krwi: ostre piksele nad malowaną krwią
 
 
 func _init() -> void:
@@ -50,10 +44,10 @@ func _init() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiAssets.linear(self)
-	_over.name = "Scale"
+	_over.name = "Edge"
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_over.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_over.draw.connect(_draw_scale)
+	_over.draw.connect(_draw_edge)
 	add_child(_over)
 
 
@@ -70,7 +64,6 @@ func sync(boss: Dictionary) -> void:
 	var top := int(boss.get("hp_max", 0))
 	var medal := medal_of(boss)
 	visible = top > 0
-	_ticks = boss.get("bar_ticks_hp", [])
 	if hp == _hp and top == _max and medal == _medal:
 		return
 	var other := top != _max or medal != _medal
@@ -94,24 +87,9 @@ func streak() -> float:
 	return maxf(0.0, _lag_px - _px(_hp))
 
 
-## Liczby na pasku (testy).
-func hp_text() -> String:
-	return "%d / %d" % [_hp, _max]
-
-
-## Miejsca podziałki w rynnie (px od jej lewej): `i` 0 – drobna, 1 – gruba; za gęsta – pusto.
-func ticks(i: int) -> Array[float]:
-	var out: Array[float] = []
-	var every := _tick(i)
-	if every <= 0 or IN.size.x * every / maxf(1.0, _max) < MIN_STEP:
-		return out
-	for hp in range(every, _max, every):
-		out.append(_px(hp))
-	return out
-
-
-func _tick(i: int) -> int:
-	return int(_ticks[i]) if i < _ticks.size() else 0
+## Życie, które pokazuje pasek (testy).
+func shown_hp() -> int:
+	return _hp
 
 
 func _on_hit(p: Dictionary) -> void:
@@ -186,26 +164,13 @@ func _sprite(id: StringName, at: Vector2, col := Color.WHITE) -> void:
 	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC), false, col)
 
 
-func _draw_scale() -> void:
+func _draw_edge() -> void:
 	var w := _px(_shown)
-	for x in ticks(0):
-		var col := Pal.SCAB_DEEP if x < w else Pal.ASH_LIGHT
-		_over.draw_rect(Rect2(IN.position + Vector2(x, IN.size.y - FINE_H), Vector2(FINE_W, FINE_H)), col)
-	for x in ticks(1):
-		var col := Pal.VOID if x < w else Pal.ASH_LIGHT
-		_over.draw_rect(Rect2(IN.position + Vector2(x - THICK_W * 0.5, 0), Vector2(THICK_W, IN.size.y)), col)
 	if w > EDGE_W and w < IN.size.x:
 		_over.draw_rect(Rect2(IN.position + Vector2(w - EDGE_W, 0), Vector2(EDGE_W, IN.size.y)), Pal.BONE)
-	var f := get_theme_font(&"font", &"LabelLabel")
-	var px := get_theme_font_size(&"font_size", &"LabelLabel")
-	var s := hp_text()
-	var half := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5
-	var at := (IN.get_center() + Vector2(-half, (f.get_ascent(px) - f.get_descent(px)) * 0.5)).round()
-	_over.draw_string_outline(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, OUTLINE, Pal.VOID)
-	_over.draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BONE)
 
 
-## Znak na życiu w `x` (układ `c`), `top` – góra rynny: przerwana kreska, która nie wchodzi na liczbę.
+## Znak na życiu w `x` (układ `c`), `top` – góra rynny: przerwana kreska, środek rynny czysty.
 static func mark(c: CanvasItem, x: float, top: float, col: Color) -> void:
 	for y: float in [top, top + IN.size.y - MARK_H]:
 		c.draw_rect(Rect2(x - 2.0, y, 4.0, MARK_H), Pal.VOID)

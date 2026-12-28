@@ -5,7 +5,7 @@
 
 Każda komórka siatki wyjścia głosuje klasami pikseli źródła (tło / kontur / cień / ton / światło / blik), kontur ma większą
 wagę – kreska przeżywa zmniejszenie; na koniec obrys zewnętrzny 1 px siatki.
-Stany: `` spoczynek, `-lit` najechana / aktywna (kość), `-dim` inna otwarta, `-off` zablokowana; Alembik `-ready*` –
+Stany: `` spoczynek, `-lit` najechana / aktywna (kość), `-off` zablokowana; Alembik `-ready*` –
 bąble w płynie i iskry (komora gotowa).
 Wyjście: assets/ui/side_panel/v6/tabs/tab-<id>[-stan].png. Użycie: python3 art/v3/gen_panel_tab_mono.py [katalog]
 Stare kolorowe ikony: art/v3/src/panel_tabs_stare/ (gen_panel_tab_icons.py, silnik brył nadal używany gdzie indziej).
@@ -24,12 +24,11 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets/ui/side_panel/v
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 W, H = 64, 72  # płótno (px ekranu)
 PX = 1  # piksel siatki rysunku na płótnie
-BOX = {"": (62, 66), "shop": (50, 56)}  # największy prostokąt znaku z obrysem; worek (pełna bryła) mniejszy –
+BOX = {"": (62, 66)}  # największy prostokąt znaku z obrysem; worek (pełna bryła) mniejszy –
 # 24.12.2026 autor: „worek pomniejszony, skalą podobny do poprzednich”; pole ma być bliskie zębatce i butelce
 # id: arkusz, wiersze, kolumny, komórka (od 0), percentyle progów cień / ton / światło / blik
 ICONS = {
     "machines": ("staff_tabs_wzorzec.png", 2, 5, (1, 0), (10, 38, 86)),
-    "shop": ("perk_icons_wzorzec.png", 4, 8, (2, 7), (18, 40, 88)),
     "alembic": ("shop_items_wzorzec.png", 3, 4, (1, 3), (8, 32, 86)),
 }
 CONTOUR_LUM = 62
@@ -38,7 +37,6 @@ CONTOUR_W = 1.7  # waga konturu w głosowaniu
 STATES = {
     "": ("void-deep", "wall-seam", "panel", "ash-light", "ash-light"),
     "-lit": ("void-deep", "panel", "ash-light", "bone-shade", "bone"),
-    "-dim": ("void-deep", "void-2", "wall-seam", "panel", "panel"),
     "-off": ("void-deep", "void-2", "void-2", "wall-seam", "wall-seam"),
 }
 
@@ -107,7 +105,7 @@ def paint(g: np.ndarray, state: str, ready: bool) -> Image.Image:
     for i, n in enumerate(STATES[state]):
         im[g == i + 1] = rgba(n)
     if ready:
-        spark = rgba({"": "bone-shade", "-lit": "bone", "-dim": "flesh-dark"}[state])
+        spark = rgba({"": "bone-shade", "-lit": "bone"}[state])
         for y, x, r in SPARKS:
             for dy, dx in [(0, 0)] + [(s * j, 0) for s in (-1, 1) for j in range(1, r + 1)] \
                     + [(0, s * j) for s in (-1, 1) for j in range(1, r + 1)]:

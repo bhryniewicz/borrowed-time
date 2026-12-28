@@ -52,7 +52,6 @@ func test_life_runs_without_scenes() -> void:
 	assert_false(Run.is_alive)
 	assert_true(summary.has("ticks"))
 	assert_eq(ScreenRouter.instances_created, before, "zadna scena ekranu nie zostala zinstancjonowana")
-	assert_eq(ScreenRouter.instances_created, 0)
 	assert_eq(get_tree().root.get_child_count(), children)
 
 

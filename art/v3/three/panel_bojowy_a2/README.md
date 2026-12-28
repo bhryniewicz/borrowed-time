@@ -3,4 +3,4 @@ Uwagi autora: mniej dokładnie, bardziej malowane, poziom szczegółu jak automa
 - `scene.js` – kamienny pierścień z cegieł, jedna zębatka na stronę, bańki z duchami podłączone tylko do pierścienia, izolatory.
 - `pack.py` – farba: szeroki pędzel (Kuwahara), cyfry malowane na kamieniach, mur 1:1 z obudowy v6; dół (`altar`) = czysta ściana.
 - `pack_out.py` – nakładki światła (jedna barwa: ektoplazma), duchy, ciecz, taśmy. `manifest.py` – wpisy w `data/assets.json`.
-- Zbędne w tej wersji: `battle_a_pipe`, `battle_a_needle`, `battle_a_corona`.
+- `../panel_bojowy_a/` zostaje: robi `battle_a_fill` i `battle_a_niche`; jego `battle_a_pipe`, `_needle` i `_corona` usunięte z gry.

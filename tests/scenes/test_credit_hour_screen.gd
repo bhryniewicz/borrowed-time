@@ -159,7 +159,7 @@ func _texts(n: Node) -> String:
 	return " | ".join(out)
 
 
-func test_gamble_field_shows_only_the_word() -> void:
+func test_gamble_field_shows_only_the_sign() -> void:
 	Run.earn(&"blood", 1000, &"test")
 	var s := _screen()
 	assert_false(s.form._gamble.available(), "bez kary nie ma zakładu")
@@ -171,8 +171,11 @@ func test_gamble_field_shows_only_the_word() -> void:
 		s.form.pick_at(i)
 		if s.form._gamble.available():
 			assert_eq(s.form._gamble.rule.text, "", "bez szansy (autor 28.12.2026)")
-	assert_eq(s.form._gamble.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
-	assert_lte(s.form._gamble.word.get_minimum_size().x, CreditHourForm.GAMBLE.size.x - 8.0, "napis w ramce")
+	assert_false(s.form._gamble.word.visible, "znak zamiast napisu")
+	assert_not_null(s.form._gamble.icon.texture)
+	s.form._gamble.grab_focus()
+	assert_true(s.form._gamble._tip.visible, "nazwa akcji na karteczce także przy fokusie")
+	assert_eq(s.form._gamble._tip_text.text, tr("UI_ALL_OR_NOTHING"))
 	assert_eq(CreditHourForm.GAMBLE.size, CreditHourForm.SEAL.size, "równe pola")
 
 
@@ -265,21 +268,41 @@ func test_lost_without_cover_ends_the_job() -> void:
 	await wait_seconds(0.2)
 	assert_true(Run.is_alive, "najpierw widać odcisk")
 	assert_string_contains(_texts(s.form.picked_term()), tr("UI_CREDIT_WAIVER_END"))
-	assert_eq(s.form._seal.find_children("*", "TextureRect", true, false).size(), 1, "jeden odcisk")
+	assert_eq(_prints(s.form), [true, false], "jeden odcisk, w polu zakładu")
 	await wait_until(func() -> bool: return not Run.is_alive, 4.0)
 	assert_false(Run.is_alive)
 	assert_false(s.visible, "ekran nie zasłania raportu")
 	assert_eq(str(GameAPI.last_summary.get("reason", "")), String(CreditSystem.REASON_GAMBLE))
 
 
-func test_seal_keeps_one_imprint_on_the_right() -> void:
+func _prints(f: CreditHourForm) -> Array:
+	return [f._gamble, f._seal].map(func(q: CreditHourForm.SignField) -> bool: return q.imprint != null and q.imprint.visible)
+
+
+func test_stamp_hits_the_chosen_field_and_both_go_out() -> void:
+	Settings.set_value(&"reduce_motion", true)
 	Run.earn(&"blood", 1000, &"test")
 	var s := _picked(1.0)
 	s.form.gamble_here()
 	await _drawn(s)
-	var prints := s.form._seal.find_children("*", "TextureRect", true, false)
-	assert_eq(prints.size(), 1, "jeden odcisk na druku")
-	assert_gt(CreditHourForm.SEAL.get_center().x, CreditHourForm.SIZE.x * 0.5, "stempel z prawej")
+	assert_eq(_prints(s.form), [true, false], "wynik rzutu w polu WSZYSTKO ALBO NIC")
+	for f: CreditHourForm.SignField in [s.form._gamble, s.form._seal]:
+		assert_false(f.available(), "pole wygaszone")
+		assert_eq(f.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_false(f._tip.visible)
+
+
+func test_click_on_pay_field_pays() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	Run.earn(&"blood", 1000, &"test")
+	var s := _screen()
+	s.form._seal.press()
+	assert_false(s.form.locked(), "bez kary nie ma za co płacić")
+	s.form.pick_at(0)
+	s.form._seal.press()
+	await wait_seconds(0.2)
+	assert_eq(_states(), ["taken", "declined"])
+	assert_eq(_prints(s.form), [false, true], "pieczątka działu w polu PŁACĘ")
 
 
 # --- moneta ---

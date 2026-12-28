@@ -271,7 +271,7 @@ signal machine_hit(payload: Dictionary)
 ## {machine, def, family, working (ile Maszyn jeszcze dziala), depth, wave} – po machine_state_changed (broken).
 @warning_ignore("unused_signal")
 signal machine_broken(payload: Dictionary)
-## {machine, def, by (player|spell|ability), restored, hp_max, was_broken, scrap}.
+## {machine, def, by (player|spell|ability), restored, hp_max, was_broken, cost ({waluta: ile}, {} = darmo), scrap}.
 @warning_ignore("unused_signal")
 signal machine_repaired(payload: Dictionary)
 ## {depth, wave, count, boss (mini|main)} – czeka na start_horde bez limitu czasu fazy.
@@ -344,7 +344,7 @@ signal reel_mode_changed(payload: Dictionary)
 ## meters [{id, have, need, ready}] (po kreceniu), gained {id: n}, fired [id], lines [indeksy reels.lines],
 ## spells [{id, count, lines, overload}] (leca teraz – tyle spell_cast przyjdzie),
 ## fuel (battle_fuel.gd, po zaplacie)} – przed spell_cast. Tryb manual: spells puste, a komora zapelniona w tym
-## kreceniu ma ready i gained > 0 (gotowa juz wczesniej: gained 0).
+## kreceniu ma ready i gained > 0 (gotowa juz wczesniej: gained 0). gained = symbole przyjete, bez przepadajacych.
 @warning_ignore("unused_signal")
 signal battle_reels_spun(payload: Dictionary)
 ## Stawka krecenia: {level, prev, cost {waluta: ile}}.
@@ -361,6 +361,9 @@ signal spell_cast(payload: Dictionary)
 ## need}.
 @warning_ignore("unused_signal")
 signal battle_trigger_changed(payload: Dictionary)
+## Zmienila sie liczba otwartych slotow zaklec (efekt battle_slot_unlock, battle_slots.gd): {open, prev, total}.
+@warning_ignore("unused_signal")
+signal battle_slots_changed(payload: Dictionary)
 ## Efekt battle_fuel_set zmienil paliwo automatu bitewnego (battle_fuel.gd): {mode, prev (souls|currency|both), source}.
 @warning_ignore("unused_signal")
 signal battle_fuel_changed(payload: Dictionary)
@@ -669,7 +672,7 @@ signal tutorial_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal tutorial_call(payload: Dictionary)
 ## Tresc pokazana, takze po powrocie z wtracenia do przykrytego kroku: {step, index (od 1), total, aside ("" = krok),
-## face (neutral|smile|impatient|scared), pauses}.
+## pauses}.
 @warning_ignore("unused_signal")
 signal tutorial_step(payload: Dictionary)
 ## Krok albo wtracenie (step = jego id) zaliczone: {step, index, by: event|next|retro|passed|timeout, time_s}.

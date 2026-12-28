@@ -1,9 +1,8 @@
 # Zrzut kontrolny pułapek (Grafik, 25.12.2026, art/v3/roj_traps_wire.py): prawdziwa Piwnica, 15 pułapek zbudowanych
 # przez MachineSystem (tyle miejsc ma posadzka), 16. dostawiona jako sam MachineView w wolnym miejscu z lewej.
 # Użycie: godot --path . res://tests/scenes/trap_art_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 \
-#   -- [--pose=idle|hit] [--frame=n] [--filter=nearest|linear] [--px=120] [--sheet]
-#   (`hit` = klatka `hit_frame` taśmy pracy; `--frame` = ta klatka taśmy; `--px` – rozmiar płótna na ekranie;
-#   `--sheet` – dawne wersje wycięte z arkuszy, wpisy `*_sheet`)
+#   -- [--pose=idle|hit] [--frame=n] [--filter=nearest|linear] [--px=120]
+#   (`hit` = klatka `hit_frame` taśmy pracy; `--frame` = ta klatka taśmy; `--px` – rozmiar płótna na ekranie)
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -21,7 +20,6 @@ func _ready() -> void:
 	Settings.persist = false
 	var filter := ""
 	var px := 0.0
-	var sheet := false
 	for a in OS.get_cmdline_user_args():
 		var v := a.get_slice("=", 1)
 		match a.get_slice("=", 0):
@@ -33,15 +31,9 @@ func _ready() -> void:
 				filter = v
 			"--px":
 				px = float(v)
-			"--sheet":
-				sheet = true
 	for d: MachineDef in _defs():
 		for tail: String in ["", "_outline"]:
 			var e := UiAssets.entry(StringName(String(d.art_id) + tail))
-			if sheet:
-				var old := UiAssets.entry(StringName("%s%s_sheet" % [d.art_id, tail])).duplicate()
-				e.clear()
-				e.merge(old)
 			if filter != "":
 				e["filter"] = filter
 				e["floor_filter"] = filter

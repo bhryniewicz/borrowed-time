@@ -161,6 +161,26 @@ func test_loss_below_keeps_the_win() -> void:
 		assert_eq([Meta.wins, _stamps()], [int(kept), {str(BASE): 2}])
 
 
+## Pokonani bossowie z umowami z tamtej chwili (oznaki firm) – z prawdziwej petli i po wczytaniu zapisu.
+func test_beaten_bosses_remember_firms() -> void:
+	_start(true)
+	Run.side_deals.voided.assign(["procedure"])
+	_beat_base()
+	var log: Array = Run.phase.beaten_bosses
+	assert_eq(log.back(), {"id": "main", "firms": ["nimbus"]})
+	assert_eq(log.size(), BASE)
+	var codec := preload("res://scripts/systems/save_codec.gd").new()
+	var fields: Dictionary = JSON.parse_string(JSON.stringify(codec.encode_fields(Run.phase)))
+	var copy := PhaseSystem.new()
+	codec.decode_fields(copy, fields)
+	assert_eq(copy.beaten_bosses, log)
+	fields.erase("beaten_bosses")
+	var old := PhaseSystem.new()
+	codec.decode_fields(old, fields)
+	assert_eq(old.beaten_bosses, [] as Array[Dictionary], "zapis zycia sprzed tego pola")
+	assert_eq(GameAPI.end_life(&"sand_out")["new_marks"], ["nimbus"])
+
+
 func test_loss_before_base_boss_unlocks_nothing() -> void:
 	_start(false)
 	var s := GameAPI.end_life(&"sand_out")

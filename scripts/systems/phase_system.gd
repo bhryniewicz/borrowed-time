@@ -159,6 +159,9 @@ var won: bool = false
 var deep_open: bool = false
 ## Pietra, na ktorych w tym zyciu padl boss glowny (LevelSystem: wygrana, pieczatki, odblokowanie glebi).
 var main_bosses: Array[int] = []
+## Bossowie pokonani w tym zyciu: {id (data/bosses.json), firms [firmy, z ktorymi gracz mial juz wtedy umowe]} –
+## oznaki firm (CharacterSystem).
+var beaten_bosses: Array[Dictionary] = []
 var reward: PhaseReward = PhaseReward.new()
 var health: MachineHealth = MachineHealth.new()
 var moves: Moves = Moves.new()
@@ -669,6 +672,8 @@ func _entry_done() -> void:
 	EventBus.emit(&"wave_cleared", {"depth": depth, "wave": wave_idx + 1, "kind": KIND_HORDE if horde else KIND_WAVE,
 		"time_s": DB.balance.ticks_to_s(Run.life_time_ticks - wave_started_tick)})
 	_pay_entry(KIND_HORDE if horde else KIND_WAVE)
+	if boss_kind != &"":
+		beaten_bosses.append({"id": str(boss_info()["id"]), "firms": Run.side_deals.signed_firms()})
 	_clear_boss()
 	if is_last_entry() and depth >= depths_total:
 		main_bosses.append(depth)

@@ -351,15 +351,6 @@
       "note": "Rozbiórka (D8e): najsłabsza Maszyna tier ≥ min_tier (2) – najniższy tier, potem najtańsza (Krew+Dusze), remis → najstarsza; zero zwrotu, kryształ przepada, schemat zostaje, pomocnik bez Maszyny; w cyklu (active/occupied) – rozbiórka po końcu cyklu (łup wpada, ROBOCZE) → machine_dismantled {cause: curse}; brak → false · test_cards_effects.gd"
     },
     {
-      "id": "add_floor_slot",
-      "kind": "instant",
-      "params": [],
-      "status": "implemented",
-      "owner": "floor",
-      "milestone": "Z-feedback",
-      "note": "+1 Gniazdo posadzki (bez użycia od 28.12.2026: towar +1 SLOT usunięty) – FloorSystem.add_slot, limit floor.max_slots; false przy pełnej → floor_slot_added"
-    },
-    {
       "id": "cond_stat_mod",
       "kind": "stat_mod",
       "params": [
@@ -507,6 +498,15 @@
       "owner": "battle",
       "milestone": "27.12.2026",
       "note": "Część wyzwalacza automatu bitewnego (battle_trigger.gd). part = id z balance.json battle_reels.manual.parts. Sama nie robi nic; komplet wszystkich części = pełna komora czeka gotowa na akcję battle_cast {spell} zamiast rzucać się sama. Działa do końca życia; ta sama część z dwóch źródeł liczy się raz, a Sklep nie wystawia części, którą gracz już ma. Test: test_battle_trigger.gd"
+    },
+    {
+      "id": "battle_slot_unlock",
+      "kind": "flag",
+      "params": [],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "29.12.2026",
+      "note": "Otwiera następny zablokowany slot zaklęcia automatu bitewnego (battle_slots.gd; balance.json battle_reels.slots) do końca zlecenia; jedno źródło = jeden slot, zdjęcie źródła zamyka go z powrotem. Slot jest pusty, zaklęcie do niego nie jest jeszcze ustalone. Zdarzenie battle_slots_changed. Test: test_battle_slots.gd"
     },
     {
       "id": "battle_fuel_set",

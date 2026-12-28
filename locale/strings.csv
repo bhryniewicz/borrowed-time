@@ -36,7 +36,6 @@ WHY_LOCKED,LOCKED,ZABLOKOWANE
 WHY_CIRCLE_LOCKED,CIRCLE LOCKED,KRĄG ZAMKNIĘTY
 WHY_BUSY,WORKING,PRACUJE
 UI_BUILD,BUILD,ZBUDUJ
-UI_NO_SLOTS,NO SLOTS,BRAK GNIAZD
 UI_FREE,FREE,WOLNY
 UI_SLOTS_FMT,{n} SLOT,{n} GNIAZDO
 UI_FAMILY_VERDICT,VERDICT,WYROK
@@ -168,22 +167,7 @@ CRYSTAL_QUARTZ_NAME,QUARTZ,KWARC
 CRYSTAL_GARNET_NAME,GARNET,GRANAT
 CRYSTAL_ONYX_NAME,ONYX,ONYKS
 CRYSTAL_OPAL_NAME,OPAL,OPAL
-CRYSTAL_QUARTZ_VERDICT_DESC,Verdict: work time {cyc}.,Wyrok: czas pracy {cyc}.
-CRYSTAL_QUARTZ_PENANCE_DESC,Penance: every spared one gives +{sand} on the clock.,Pokuta: każdy ocalony daje +{sand} na zegarku.
-CRYSTAL_QUARTZ_TRIAL_DESC,Trial: +{pts} pts to survive.,Próba: +{pts} pkt do przeżycia.
-CRYSTAL_GARNET_VERDICT_DESC,Verdict: +{vloot}% Blood.,Wyrok: +{vloot}% Krwi.
-CRYSTAL_GARNET_PENANCE_DESC,Penance: +{ploot}% Souls.,Pokuta: +{ploot}% Dusz.
-CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays {other}% in Souls, a survival {other}% in Blood.","Próba: śmierć daje też {other}% w Duszach, przeżycie {other}% w Krwi."
-CRYSTAL_ONYX_VERDICT_DESC,"Verdict: {x3}% – loot {x3m}. {bite}% – it bites back (−{bite_s}, even at the end).","Wyrok: {x3}% – łup {x3m}. {bite}% – odbicie (−{bite_s}, nawet na końcu)."
-CRYSTAL_ONYX_PENANCE_DESC,Penance: {rep}% – the same one goes round again.,Pokuta: {rep}% – ten sam idzie na drugi cykl.
-CRYSTAL_ONYX_TRIAL_DESC,"Trial: {rolls} rolls, survival if any hits (never above {cap}%).","Próba: rzuty ({rolls}), przeżycie, jeśli trafi którykolwiek (nigdy ponad {cap}%)."
-CRYSTAL_OPAL_VERDICT_DESC,Verdict: every kill also gives {souls} Soul.,Wyrok: każde zabójstwo daje też Dusze: {souls}.
-CRYSTAL_OPAL_PENANCE_DESC,Penance: no effect.,Pokuta: bez efektu.
-CRYSTAL_OPAL_TRIAL_DESC,Trial: no effect.,Próba: bez efektu.
 CRYSTAL_AMETHYST_NAME,AMETHYST,AMETYST
-CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Blood, work time {cyc}.","Wyrok: +{loot}% Krwi, czas pracy {cyc}."
-CRYSTAL_AMETHYST_PENANCE_DESC,"Penance: +{loot}% Souls, work time {cyc}.","Pokuta: +{loot}% Dusz, czas pracy {cyc}."
-CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Blood or Souls, work time {cyc}.","Próba: +{loot}% Krwi albo Dusz, czas pracy {cyc}."
 COUNTER_DISCOUNT_NAME,BLEED OUT,UPUST
 COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your blood (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twojej Krwi (min. {min}); +{step}% za każdym razem.
 COUNTER_DISCOUNT_SAY,Bleed a little. Live a little.,Upuść trochę. Pożyj trochę.
@@ -219,7 +203,6 @@ MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and
 MACHINE_COIL_OF_FATE_NAME,COIL OF FATE,CEWKA LOSU
 MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Krew {mult} za martwych."
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
-CHIP_SLOW_SAND,SLOW WATCH,WOLNY ZEGAREK
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
 UI_SLOTS_PL_FMT,{n} SLOTS,{n} GNIAZDA
@@ -350,15 +333,11 @@ CHAR_BUTCHER_ROLE,Disposal specialist,Specjalista od utylizacji
 CHAR_BUTCHER_MOTTO,Nothing left over. Nothing to report.,Zero resztek. Zero uwag w protokole.
 CHAR_BUTCHER_DESC,"Sprays first, files the form later. Whatever the gas touches is a closed case. Mercy is not in his job description.","Najpierw rozpyla, potem wypełnia druk. Czego dotknie gaz, to sprawa zamknięta. Litości nie ma w zakresie obowiązków."
 CHAR_BUTCHER_STYLE,VERDICTS,WYROKI
-CHAR_BUTCHER_BOON,Verdict Machines cost {pct}% less to build.,Maszyny Wyroku kosztują {pct}% mniej przy budowie.
-CHAR_BUTCHER_BANE,Penance Machines cost {pct}% more to build.,Maszyny Pokuty kosztują {pct}% więcej przy budowie.
 CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Employee.,Dołącza po dość wielu zleceniach Pracownika.
 CHAR_PENITENT_NAME,THE CLEANSER,CZYŚCICIEL
 CHAR_PENITENT_ROLE,Purification specialist,Specjalista od oczyszczania
 CHAR_PENITENT_MOTTO,Detect. Cleanse. Repent.,Wykryć. Oczyścić. Odpokutować.
 CHAR_PENITENT_STYLE,PENANCE,POKUTA
-CHAR_PENITENT_BOON,Penance Machines cost {pct}% less to build.,Maszyny Pokuty kosztują {pct}% mniej przy budowie.
-CHAR_PENITENT_BANE,Verdict Machines cost {pct}% more to build.,Maszyny Wyroku kosztują {pct}% więcej przy budowie.
 CHAR_PENITENT_LOCKED_HINT,Joins the staff after enough jobs as the Disposer.,Dołącza po dość wielu zleceniach Utylizatora.
 CHAR_GAMBLER_NAME,THE GAMBLER,HAZARDZISTA
 CHAR_GAMBLER_ROLE,Risk department,Dział ryzyka
@@ -375,12 +354,9 @@ CHAR_CLOCKMAKER_ROLE,Time control department,Dział kontroli czasu
 CHAR_CLOCKMAKER_MOTTO,Every gear needs a hand. Ideally someone else's.,Każdy tryb potrzebuje ręki. Najlepiej cudzej.
 CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate sends him the bill in blood.,"Zbudował sobie kolegę z pracy, który się nie męczy. Kolega wystawia mu rachunek we krwi."
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
-CHAR_CLOCKMAKER_BOON,Every job starts with an Executioner at the Key Chest.,Każde zlecenie zaczyna się z Katem przy Skrzyni Kluczy.
 CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Blood every {every}.,Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}.
 CHAR_CLOCKMAKER_LOCKED_HINT,Joins the staff after enough jobs as the Gambler.,Dołącza po dość wielu zleceniach Hazardzisty.
 UI_CHAR_LOCKED_TITLE,YOU MUST COMPLETE THE GOALS,MUSISZ WYPEŁNIĆ CELE
-UI_BOON_NONE_DESC,The baseline every other character is measured against.,"Miara, do której przykłada się każdą inną postać."
-UI_BANE_NONE_DESC,No strings attached. Yet.,Bez haczyków. Na razie.
 UI_LIFE_FMT,JOB {n},ZLECENIE {n}
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
 ACTION_OPEN_MENU,MENU,MENU
@@ -444,15 +420,10 @@ UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jes
 UI_CREDITS_FONTS,FONTS,FONTY
 UI_KEY_CONFIRM,Confirm,Potwierdź
 UI_SOURCES_FMT,{n} SOURCES,ŹRÓDŁA: {n}
-UI_BUILD_FAM_SUB_VERDICT,KILLS -> BLOOD,ZABIJA -> KREW
-UI_BUILD_FAM_SUB_TRIAL,GAMBLE,ZAKŁAD
-UI_BUILD_FAM_SUB_PENANCE,SPARE -> SOULS,OSZCZĘDZA -> DUSZE
 UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
 HUD_SLOTS_NAME,SLOTS,GNIAZDA
 CHAR_PENITENT_DESC,"Took the job to pay off his own sins. Sweeps every room with a detector and trusts spectral traps over blades.","Wziął tę robotę za własne winy. Każdy pokój bada detektorem i ufa widmowym pułapkom bardziej niż ostrzom."
-CHAR_PENITENT_BOON_TITLE,Penance -{pct}% cost,Pokuta -{pct}% kosztu
 CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
-CHAR_PENITENT_BANE_TITLE,Verdicts +{pct}% cost,Wyroki +{pct}% kosztu
 CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
 COUNTER_HOUR_VIAL_NAME,HOUR VIAL,FIOLKA GODZINY
 COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} blood, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
@@ -531,8 +502,6 @@ HUD_LEVER_COST_COINS_FMT,Pull the lever · cost in coins: {n},Pociągnij wajchę
 HUD_REEL_BONUS_NAME,SCATTER BONUS,SCATTER BONUS
 UI_GEAR_TITLE,EQUIPMENT LIST,WYKAZ WYPOSAŻENIA
 UI_GEAR_NO,W-1,W-1
-UI_GEAR_EMPTY,NO EQUIPMENT,BRAK WYPOSAŻENIA
-UI_GEAR_EMPTY_DESC,Things you buy in the shop are listed here.,Tu trafiają przedmioty kupione w sklepie.
 UI_GEAR_SCOPE_FLOOR,For this floor,Na to piętro
 UI_GEAR_SCOPE_LIFE,Until the job ends,Do końca zlecenia
 UI_GEAR_OWNED_FMT,You have {n} of {max},Masz {n} z {max}
@@ -546,8 +515,6 @@ UI_SHOP_PART_CHANCE_FMT,{part}: {p}%,{part}: {p}%
 UI_SHOP_UNKNOWN_DESC,Nobody knows yet what this one does.,"Nikt jeszcze nie wie, co to robi."
 UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
 UI_PANEL_TAB_MACHINES_TIP,"Workshop: machines, schematics, building","Warsztat: Maszyny, schematy, budowa"
-UI_PANEL_TAB_SHOP,SHOP,SKLEP
-UI_PANEL_TAB_SHOP_TIP,The demon's wares,Towary demona
 HUD_REEL_WIN_SURVIVOR_ONE,+{n} SURVIVOR,+{n} OCALONY
 HUD_REEL_WIN_SURVIVOR_FEW,+{n} SURVIVOR,+{n} OCALENI
 HUD_REEL_WIN_SURVIVOR_MANY,+{n} SURVIVOR,+{n} OCALONYCH
@@ -565,9 +532,6 @@ UI_REEL_SURVIVOR_CONFESSOR,CONFESSOR,SPOWIEDNIK
 UI_REEL_SURVIVOR_CONFESSOR_DESC,He spares for you now. Leads the next Damned to penance.,Odtąd ocala za ciebie. Prowadzi kolejnych do pokuty.
 UI_REEL_SURVIVOR_ALEMBIC,ALEMBIC,ALEMBIK
 UI_REEL_SURVIVOR_ALEMBIC_DESC,Into the kettle. Distil him into something harder.,Do kotła. Przedestyluj go w coś twardszego.
-UI_MACHINES_SCHEM_FMT,SCHEMATICS {have}/{total},SCHEMATY {have}/{total}
-UI_MACHINES_READY,READY TO BUILD,GOTOWA DO BUDOWY
-UI_MACHINES_SCHEMATIC,SCHEMATIC,SCHEMAT
 UI_MACHINES_IN_HAND,IN HAND,W RĘKU
 UI_MACHINES_SCHEM_FROM_BONUS,"Schematics are not sold. This one drops only from the bonus on the reel machine.","Schematów się nie kupuje. Ten wypada tylko z bonusu na automacie."
 UI_PANEL_TAB_ALEMBIC,ALEMBIC,ALEMBIK
@@ -612,32 +576,7 @@ UI_CS_CHARGES,CHARGES,ŁADUNKI
 UI_CS_BOONS,ADVANTAGES,ZALETY
 UI_CS_BANES,DRAWBACKS,WADY
 UI_CS_NONE,NONE,BRAK
-UI_CS_POSITION,POSITION,STANOWISKO
-UI_CS_NOTES,NOTES,UWAGI
 UI_CHAR_WORKER_FMT,P-%03d,P-%03d
-UI_CS_BUTCHER_BOON_VAL,-{pct}%,-{pct}%
-UI_CS_BUTCHER_BOON_LBL,VERDICT MACHINES,MASZYNY WYROKU
-UI_CS_BUTCHER_BOON_SUB,build cost,koszt budowy
-UI_CS_BUTCHER_BANE_VAL,+{pct}%,+{pct}%
-UI_CS_BUTCHER_BANE_LBL,PENANCE MACHINES,MASZYNY POKUTY
-UI_CS_BUTCHER_BANE_SUB,build cost,koszt budowy
-UI_CS_PENITENT_BOON_VAL,-{pct}%,-{pct}%
-UI_CS_PENITENT_BOON_LBL,PENANCE MACHINES,MASZYNY POKUTY
-UI_CS_PENITENT_BOON_SUB,build cost,koszt budowy
-UI_CS_PENITENT_BANE_VAL,+{pct}%,+{pct}%
-UI_CS_PENITENT_BANE_LBL,VERDICT MACHINES,MASZYNY WYROKU
-UI_CS_PENITENT_BANE_SUB,build cost,koszt budowy
-UI_CS_GAMBLER_BOON_VAL,+{pts} PTS,+{pts} PKT
-UI_CS_GAMBLER_BOON_LBL,TRIAL SURVIVAL,PRZEŻYCIE PRÓBY
-UI_CS_GAMBLER_BANE_VAL,+{pct}%,+{pct}%
-UI_CS_GAMBLER_BANE_LBL,WATCH SPEED,TEMPO ZEGARKA
-UI_CS_GAMBLER_BANE_SUB,watch runs faster,chodzi szybciej
-UI_CS_CLOCKMAKER_BOON_VAL,+1,+1
-UI_CS_CLOCKMAKER_BOON_LBL,EXECUTIONER,KAT
-UI_CS_CLOCKMAKER_BOON_SUB,from the start,od startu
-UI_CS_CLOCKMAKER_BANE_VAL,{mult},{mult}
-UI_CS_CLOCKMAKER_BANE_LBL,EXECUTIONER UPKEEP,UTRZYMANIE KATA
-UI_CS_CLOCKMAKER_BANE_SUB,{blood} Blood every {every},{blood} Krwi co {every}
 SCREEN_TITLE_SHOP,SHOP,SKLEP
 SCREEN_TITLE_ALEMBIC,ALEMBIC,ALEMBIK
 SCREEN_TITLE_MACHINES,MACHINES,MASZYNY
@@ -693,36 +632,23 @@ UI_PERMIT_NO_FMT,B-{n},B-{n}
 UI_PERMIT_STANDS_FMT,stands: {n},stoi: {n}
 UI_MACHINES_OPEN_HINT,Click to open its sheet.,"Kliknij, żeby otworzyć jej kartę."
 UI_MSHEET_NO_FMT,M-{n},M-{n}
-UI_MSHEET_SLOTS,Takes slots,Zajmuje gniazd
 UI_MSHEET_CRYSTAL,Crystal socket,Gniazdo kryształu
 UI_MSHEET_CRYSTALS,Crystal sockets,Gniazda kryształów
 UI_MSHEET_SECONDS_FMT,{s} s,{s} s
-UI_MSHEET_COST,BUILDING COST,KOSZT BUDOWY
-UI_MSHEET_BUILT,STANDS IN THE CELLAR,STOI W PIWNICY
-UI_MSHEET_FROM_BONUS,Not sold. Drops only from the bonus on the reel machine.,Nie do kupienia. Wypada tylko z bonusu na automacie.
 UI_MPANEL_TRAY,CRYSTAL TRAY,ZASOBNIK KRYSZTAŁÓW
 UI_MPANEL_TRAY_HINT,Click a crystal to set it in the socket.,"Kliknij kryształ, żeby wszedł do oprawy."
 UI_MPANEL_TRAY_EMPTY,No crystals. The Alembic makes them.,Brak kryształów – powstają w Alembiku.
 UI_MPANEL_SOCKET_EMPTY,EMPTY SOCKET,PUSTA OPRAWA
 UI_MPANEL_SOCKET_OPEN,Click to choose a crystal.,"Kliknij, żeby wybrać kryształ."
 UI_MPANEL_TRAY_LOCKED,"This crystal is set for good. It cannot be removed or swapped, and it is lost on dismantle.","Kryształ siedzi na stałe. Nie da się go wyjąć ani zamienić, a przy rozbiórce ginie."
-UI_MPANEL_SOCKET_PICK,Take a crystal from the tray.,Weź kryształ z zasobnika.
-UI_MPANEL_SOCKET_PLACE,Click the socket to set it.,"Kliknij oprawę, żeby go osadzić."
-UI_MPANEL_SOCKET_LATER,A crystal can be set once the machine stands in the cellar.,"Kryształ osadzisz, gdy Maszyna stanie w Piwnicy."
-UI_MPANEL_SOCKET_NEVER,This machine takes no crystals.,Ta Maszyna nie przyjmuje kryształów.
 UI_MPANEL_LOST,Set crystals are lost.,Osadzone kryształy giną.
 UI_MPANEL_BROKE,The crystal shattered in the socket.,Kryształ pękł w oprawie.
-UI_MPANEL_PREV,PREVIOUS MACHINE,POPRZEDNIA MASZYNA
-UI_MPANEL_NEXT,NEXT MACHINE,NASTĘPNA MASZYNA
-UI_MPANEL_COUNT_FMT,{n} / {total},{n} / {total}
-UI_MPANEL_BACK,ALL MACHINES,WSZYSTKIE MASZYNY
 UI_MPANEL_DISMANTLE,DISMANTLE,ROZBIERZ
 UI_MPANEL_DISM_HEAD,DISMANTLING,ROZBIÓRKA
 UI_MPANEL_DISM_ASK,DISMANTLE FOR GOOD?,ROZEBRAĆ NA DOBRE?
 UI_MPANEL_DISM_REFUND_FMT,Valves back: {n},Zwrot Zaworów: {n}
 UI_MPANEL_DISM_YES,YES,TAK
 UI_MPANEL_DISM_NO,NO,NIE
-UI_MPANEL_MISSING_SCRAP_FMT,MISSING {n} VALVES,BRAKUJE {n} ZAWORÓW
 UI_SHARES_TITLE,SHARES,UDZIAŁY
 UI_SHARES_QUOTE_NO,7-K,7-K
 UI_SHARES_CARD_NO_FMT,7-{n},7-{n}
@@ -815,31 +741,12 @@ UI_FLOOR_NAME_7,BOARD VAULT,SKARBIEC ZARZĄDU
 UI_FLOOR_NAME_BOTTOM,THE ABYSS,OTCHŁAŃ
 LORE_BOSS_5,"The Auditor General stamped floor five and stopped breathing, in that order. Head Office thanks you for the vacancy. The floors below were never on any plan. Please do not ask who drew them.","Audytor generalny podbił piąte piętro i przestał oddychać, w tej kolejności. Centrala dziękuje za wolny etat. Niższych pięter nie było na żadnym planie. Prosimy nie pytać, kto je narysował."
 UI_STAY_TITLE,WHAT NEXT?,CO DALEJ?
-UI_STAY_LINE_OPEN,There is a way down. Stamp one form.,Trafiło się zejście. Podbij jedno.
-UI_STAY_LINE_LAST,The next way down opens only once the floor is clean.,Następne zejście dopiero po wyczyszczeniu piętra.
-UI_STAY_LINE_CLEARED,The floor is clean. Nothing left to do here.,Piętro wyczyszczone. Nic tu już po tobie.
 UI_STAY_DOC_FMT,5-{n},5-{n}
-UI_STAY_WHERE_FMT,"{floor}, wave {n} of {of}","{floor}, fala {n} z {of}"
 UI_STAY_STAY,STAY,ZOSTAJĘ
 UI_STAY_DESCEND,GO DOWN,SCHODZĘ
 UI_STAY_LEFT_SHORT,LEFT,ZOSTAŁO
-UI_STAY_DONE_FMT,Wave {n} of {of} done.,Fala {n} z {of} za tobą.
-UI_STAY_LEFT,TIME LEFT,ZOSTAŁO CZASU
-UI_STAY_WAVE_FMT,Next wave: {n} Damned,Następna fala: {n} Potępionych
 UI_STAY_CLEARED,No more waves on this floor.,Na tym piętrze nie ma więcej fal.
-UI_STAY_LOOT,UP FOR GRABS,DO ZGARNIĘCIA
-UI_STAY_LOOT_FMT,~{n},~{n}
-UI_STAY_CHANCE_FMT,{n}%,{n}%
-UI_STAY_NONE,0,0
-UI_STAY_WARN,This way down may not come back.,Zejście może już nie wrócić.
 UI_STAY_LAST,LAST CHANCE TO GO DOWN,OSTATNIA OKAZJA ZEJŚCIA
-UI_STAY_TAKE,COMING WITH YOU,ZABIERASZ
-UI_STAY_NEW_TIME,TIME DOWN THERE,CZAS NA DOLE
-UI_STAY_NEW_TIME_FMT,Time down there: {t},Czas na dole: {t}
-UI_STAY_BLOOD,BLOOD,KRWI
-UI_STAY_SOUL,SOULS,DUSZ
-UI_STAY_SCRAP,VALVES,ZAWORÓW
-UI_STAY_CRYSTAL,CRYSTAL,NA KRYSZTAŁ
 UI_STAY_INFO_FMT,Floor {floor} · Wave {n} of {of},Piętro {floor} · Fala {n} z {of}
 UI_STAY_FLOOR_FMT,FLOOR {n},PIĘTRO {n}
 UI_STAY_NEXT_WAVE,NEXT WAVE,NASTĘPNA FALA
@@ -864,9 +771,6 @@ ACTION_BOSS_CARD_DONE,Enter the room,Wejdź do sali
 ACTION_BOSS_PASS,Let the boss go on,Odpuść bossowi
 ACTION_LEAVE_SHOP,Leave the shop,Wyjdź ze Sklepu
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
-UI_PHASE_WAVE_FMT,WAVE {n}/{of},FALA {n}/{of}
-UI_PHASE_HORDE,HORDE,HORDA
-UI_PHASE_HORDE_WAITS,HORDE WAITS,HORDA CZEKA
 UI_PHASE_START_WAVE,START WAVE,ZACZNIJ FALĘ
 UI_PHASE_START_HORDE,CALL THE HORDE,WEZWIJ HORDĘ
 UI_PLAY_WAVE,"PLAY: wave {n} of {of}\nDemons: {count}","START: fala {n} z {of}\nDemonów: {count}"
@@ -874,9 +778,6 @@ UI_PLAY_HORDE,"PLAY: horde with a mini-boss\nDemons: {count}","START: horda z mi
 UI_PLAY_BOSS,"PLAY: the boss of this contract\nDemons with it: {count}","START: boss zlecenia\nDemonów przy nim: {count}"
 UI_PLAY_ROOM,"PLAY: on to the next room\nThere: {what}","START: do następnej sali\nTam: {what}"
 UI_PLAY_NOT_NOW,"Finish the open decision first.","Najpierw dokończ otwartą decyzję."
-UI_PHASE_WAVE_ON,WAVE IS ON,FALA TRWA
-UI_PHASE_HORDE_ON,HORDE IS ON,HORDA TRWA
-UI_PHASE_NEXT_HORDE_FMT,Next: a horde of {n} Damned,Następna horda: {n} Potępionych
 ACTION_BATTLE_PULL,Spin the battle reels,Zakręć automatem bitewnym
 ACTION_BATTLE_SET_STAKE,Set the stake,Ustaw stawkę
 ACTION_BATTLE_CAST,Cast the ready spell,Rzuć gotowe zaklęcie
@@ -888,6 +789,7 @@ UI_MACHINE_SLOW_FMT,−{n}%,−{n}%
 ACTION_PICK_REWARD,Take this perk,Weź ten perk
 WHY_BATTLE_MODE,BATTLE IS ON,TRWA WALKA
 WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
+WHY_SPELL_SLOT_LOCKED,SLOT LOCKED: NEEDS AN ITEM OR A PERK,SLOT ZABLOKOWANY: POTRZEBNY PRZEDMIOT ALBO PERK
 WHY_LAST_MACHINE,YOUR LAST MACHINE,TO OSTATNIA MASZYNA
 WHY_WRONG_PHASE,NOT NOW,NIE TERAZ
 WHY_BETWEEN_WAVES,NOT BETWEEN WAVES,NIE MIĘDZY FALAMI
@@ -903,7 +805,6 @@ UI_SPELL_OVERTIME_NAME,Overtime,Nadgodziny
 UI_SPELL_BLAST_NAME,Blast,Wybuch
 UI_SPELL_REPAIR_NAME,Repair,Naprawa
 UI_SPELL_CLEANUP_NAME,General cleanup,Czyszczenie ogólne
-UI_PHASE_LIMIT_FMT,LIMIT {t},LIMIT {t}
 UI_STAKE_GAIN_FMT,×{n},×{n}
 UI_STAKE_OVERLOAD_FMT,×{n} + OVERLOAD,×{n} + PRZEŁADOWANIE
 UI_STAKE_TIP_FMT,"Stake {level}: {cost} per spin, symbols ×{gain}. Key {level}.","Stawka {level}: {cost} za kręcenie, symbole ×{gain}. Klawisz {level}."
@@ -1164,7 +1065,7 @@ UI_TRAP_DOES_SHARE_DAMAGE,splits their hits,dzieli ich ciosy
 UI_TRAP_DOES_HOLD,holds it still,unieruchamia
 UI_TRAP_DOES_IMMUNE_NEIGHBORS,cannot be hurt,nietykalne
 TUT_HELLO,"Good morning, Kunegunda Stempel, HR. We clear demons out of other people's rooms, and this is your first job.","Dzień dobry, Kunegunda Stempel, kadry. Odczyniamy demony z cudzych pomieszczeń, a to pierwsze zlecenie."
-TUT_CLOCK,"This is your watch for the whole floor. It runs during waves, and at zero the job is over.","To zegarek na całe piętro. Idzie, gdy trwa fala, a przy zerze zlecenie się kończy."
+TUT_CLOCK,"This is your watch for the whole floor. It never stops, not even between waves, and at zero the job is over.","To zegarek na całe piętro. Idzie cały czas, także między falami, a przy zerze zlecenie się kończy."
 TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin costs {cost} coins.","Automat to nasz dział finansów. Pociągnij wajchę, jedno kręcenie kosztuje {cost} monet."
 TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Souls and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Dusze i trochę czasu."
 TUT_BUILD,"One trap is not much. Open the MACHINES tab, the trap permits are there.","Jedna pułapka to mało. Otwórz zakładkę MASZYNY, tam leżą pozwolenia na pułapki."
@@ -1174,10 +1075,10 @@ TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. 
 TUT_START_WAVE,"Ready? Press the red PLAY button next to your watch and the demons will come in.","Gotowe? Proszę wcisnąć czerwony przycisk PLAY obok zegarka, a demony wejdą."
 TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
-TUT_BREAK,"Between waves, build and think. The next wave comes only when you start it.","Między falami buduj i planuj. Następna fala przyjdzie dopiero, gdy ją zaczniesz."
+TUT_BREAK,"Between waves, build and plan. The next wave waits for you, but your watch keeps running.","Między falami buduj i planuj. Następna fala poczeka na ciebie, ale zegarek idzie dalej."
 TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. It runs on souls: {cost} per spin.,"W walce automat staje się bitewny. Napędzają go dusze, {cost} za kręcenie."
 TUT_SPELLS,"Symbols charge seven chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują siedem komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
-TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first, the horde will wait.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj, horda poczeka."
+TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first: the horde will wait, the watch will not.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj: horda poczeka, zegarek nie."
 TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
 TUT_START_HORDE,"When everything is set, press PLAY next to your watch.","Gdy wszystko stoi, wciśnij PLAY obok zegarka."
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
@@ -1290,8 +1191,6 @@ SIDE_NIMBUS_FINE_3,The halo is for illustrative purposes only.,Aureola ma charak
 SIDE_SULPHUR_FINE_1,By reading this line you agree to having read it.,"Czytając ten wiersz, zgadzasz się, że go przeczytałeś."
 SIDE_SULPHUR_FINE_2,"""Sons"" means any sons, present, future or legally convenient.","""Synowie"" to synowie obecni, przyszli oraz wygodni prawnie."
 SIDE_SULPHUR_FINE_3,"Complaints are accepted in person, in the furnace, on Sundays never.","Reklamacje przyjmujemy osobiście, w piecu, w porze nigdy."
-SIDE_NODE_NAME,RIVAL OFFER,OBCA OFERTA
-SIDE_NODE_DESC,Another company wants you on the side. Sign one contract or walk past.,Obca firma chce cię na boku. Podpisz jedną umowę albo idź dalej.
 SIDE_UI_TITLE,SIDE CONTRACT,UMOWA NA BOKU
 SIDE_UI_RULE,Sign one at most. Declining is free.,Podpisz najwyżej jedną. Odmowa nic nie kosztuje.
 SIDE_UI_GET,YOU GET,DOSTAJESZ
@@ -1346,7 +1245,7 @@ TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it decl
 TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
 TUT_SPELLS_IDLE,The stakes are under your watch. So is most of our risk policy.,Stawki są pod zegarkiem. Nasza polityka ryzyka też.
 TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
-TUT_TABS_IDLE,Browsing is free between waves. Do enjoy it while it lasts.,"Między falami oglądanie jest darmowe. Proszę korzystać, póki można."
+TUT_TABS_IDLE,Browsing costs nothing between waves. Except time.,"Między falami oglądanie nic nie kosztuje. Poza czasem."
 TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.
 TUT_START_HORDE_WRONG,"Preparing is lovely, but the horde starts with the PLAY button next to the watch.","Przygotowania są miłe, ale hordę zaczyna przycisk PLAY obok zegarka."
 TUT_REWARD_IDLE,"One only. We checked with the board, twice.","Tylko jedna. Pytaliśmy zarząd, dwa razy."

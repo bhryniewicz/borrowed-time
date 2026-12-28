@@ -14,9 +14,10 @@ const MODE_ANY := "any"
 ## Klucze Meta.character_goals: zrekrutowani Ocaleni lacznie (Pokutnik) i zycia per postac (plakietka NEW, metryki).
 const KEY_RECRUITED := "recruited_total"
 const KEY_LIVES_BY := "lives_by_character"
-## Trzy znaki klasy (autor 27.12.2026): {id postaci: [znaki]}. Znak daje wygrane zlecenie: clean – bez zadnej umowy
-## obcej firmy, id firmy – z co najmniej jedna jej umowa (z obiema firmami wpadaja oba; uniewazniona przez kontrolera
-## tez byla podpisana). Poziom ukonczenia klasy to osobna sprawa: pokonani bossowie (Depth.done_level).
+## Oznaki klasy: {id postaci: [znaki]}. clean – wygrane zlecenie bez zadnej umowy obcej firmy; id firmy (autor
+## 29.12.2026) – pokonany boss tej firmy (deals.json firms[].boss_id; ROBOCZE: boss fabularny), gdy gracz mial juz
+## wtedy jej umowe (uniewazniona tez sie liczy). Wynik zlecenia nie ma dla firm znaczenia, jak przy pieczatkach bossow.
+## Poziom ukonczenia klasy to osobna sprawa: Depth.done_level. Oznaki ze starszych zapisow zostaja.
 const KEY_MARKS_BY := "marks_by_character"
 const MARK_CLEAN := "clean"
 const GOAL_LIVES := "lives_played"
@@ -197,7 +198,7 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	by[ch] = int(by.get(ch, 0)) + 1
 	goals[KEY_LIVES_BY] = by
 	summary["side_deals_signed"] = side_deals_signed()
-	summary["new_marks"] = _earn_marks(ch) if bool(summary.get("won", false)) else []
+	summary["new_marks"] = _earn_marks(ch, bool(summary.get("won", false)))
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)
@@ -219,11 +220,20 @@ static func marks_of(id: StringName) -> Array:
 	return list if list is Array else []
 
 
-## Wygrane zlecenie postaci `ch`: dopisuje nalezne znaki, zwraca nowe.
-static func _earn_marks(ch: String) -> Array:
+## Czy w tym zyciu padl boss firmy `firm` podczas umowy z nia.
+static func _firm_boss_beaten(firm: String) -> bool:
+	if Run.phase == null or Run.side_deals == null:
+		return false
+	var boss := str(Run.side_deals.firm_def(firm).get("boss_id", ""))
+	return Run.phase.beaten_bosses.any(func(b: Dictionary) -> bool:
+		return str(b["id"]) == boss and (b["firms"] as Array).has(firm))
+
+
+## Koniec zlecenia postaci `ch` (`won` – wygrane): dopisuje nalezne znaki, zwraca nowe.
+static func _earn_marks(ch: String, won: bool) -> Array:
 	var had := marks_of(StringName(ch))
 	var fresh: Array = mark_ids().filter(func(m: String) -> bool:
-		var due := side_deals_signed() == 0 if m == MARK_CLEAN else Run.side_deals.signed_with(m) > 0
+		var due := won and side_deals_signed() == 0 if m == MARK_CLEAN else _firm_boss_beaten(m)
 		return due and not had.has(m))
 	if not fresh.is_empty():
 		var by: Dictionary = Meta.character_goals.get(KEY_MARKS_BY, {})
@@ -232,10 +242,11 @@ static func _earn_marks(ch: String) -> Array:
 	return fresh
 
 
+## Tylko zdobyte oznaki w kolejnosci mark_ids; [] = zadnej. `got` zawsze true (zgodnosc z widokiem).
 static func _marks_json(id: StringName) -> Array:
 	var had := marks_of(id)
-	return mark_ids().map(func(m: String) -> Dictionary:
-		return {"id": m, "got": had.has(m)})
+	return mark_ids().filter(func(m: String) -> bool: return had.has(m)).map(func(m: String) -> Dictionary:
+		return {"id": m, "got": true})
 
 
 ## Umowy obcych firm podpisane w tym zyciu, takze uniewaznione przez kontrolera.
@@ -258,7 +269,7 @@ static func _effects_json(list: Array[Dictionary]) -> Array:
 
 ## Dane postaci dla UI i botow (typy JSON): teksty, Maszyna startowa, plus/minus (liczby rozwiazane), warunki
 ## z postepem, unlocked, new (odblokowana, jeszcze nie grana – plakietka NEW), art; stan klasy: deep_open (glebia),
-## bosses, done_level / done_max (ukonczenie), marks (trzy znaki), difficulties (poziomy z powodem zamkniecia).
+## bosses, done_level / done_max (ukonczenie), marks (tylko zdobyte), difficulties (poziomy z powodem zamkniecia).
 static func character_json(def: CharacterDef) -> Dictionary:
 	var unlocked := is_unlocked(def.id)
 	return {

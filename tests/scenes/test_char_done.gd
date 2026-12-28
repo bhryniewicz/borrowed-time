@@ -110,13 +110,12 @@ func test_class_marks_beside_badge() -> void:
 	add_child_autofree(body)
 	CharInfoBody.fill(body, chars[CharBits.find(chars, "butcher")])
 	var marks := body.get_node("ClassMarks") as Control
-	assert_eq(marks.get_child_count(), 3)
+	assert_eq(marks.get_child_count(), 1, "tylko zdobyte")
 	for id: String in ["clean", "nimbus", "sulphur"]:
 		for state: String in ["", "_ink", "_off"]:
 			assert_true(UiAssets.has_file(StringName("mark_%s%s" % [id, state])))
-		var want := StringName("mark_%s%s" % [id, "_ink" if id == "nimbus" else "_off"])
-		assert_eq((marks.get_node("Mark_" + id) as TextureRect).texture,
-			LevelPaper.scaled(want, Vector2i(CharInfoBody.ClassMarks.CELL)))
+	assert_eq((marks.get_node("Mark_nimbus") as TextureRect).texture,
+		LevelPaper.scaled(&"mark_nimbus_ink", Vector2i(CharInfoBody.ClassMarks.CELL)))
 	var badge := body.get_node("Done") as Control
 	assert_almost_eq((badge.position.x + marks.position.x + marks.size.x) * 0.5, CharInfoBody.HEAD.get_center().x, 1.0)
 	assert_lte(marks.position.y + marks.size.y, CharInfoBody.H - 28.0)

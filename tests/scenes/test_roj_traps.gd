@@ -61,7 +61,7 @@ func test_view_rests_and_strikes_once_per_event() -> void:
 			continue
 		assert_true(v._anim.is_playing(&"idle"), "%s czeka w spoczynku" % d.id)
 		if d.effect == MachineView.ON_KILL:
-			EventBus.enemy_killed.emit({"machine": 7, "cause": "trap"})
+			EventBus.enemy_killed.emit({"machine": 7, "cause": "trap", "weight": "light"})
 		else:
 			EventBus.trap_effect.emit({"machine": 2})
 			assert_true(v._anim.is_playing(&"idle"), "cudze uderzenie")

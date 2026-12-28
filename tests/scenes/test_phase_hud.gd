@@ -174,24 +174,24 @@ func test_boss_bar_shows_the_last_hit() -> void:
 	assert_almost_eq(_hud.boss.streak(), PhaseBossBar.IN.size.x * 0.5, 1.0)
 
 
-## Podziałka z `phase.boss.bar_ticks_hp`; życie co 1 px, bez nazwy bossa.
-func test_boss_bar_scale_comes_from_the_data() -> void:
-	var bar := _hud.boss
-	bar.sync({"kind": "main", "hp": 4871, "hp_max": 5500, "bar_ticks_hp": [250, 1000]})
-	assert_eq(bar.hp_text(), "4871 / 5500")
-	assert_eq(bar.ticks(0).size(), 21)
-	assert_eq(bar.ticks(1).size(), 5)
-	assert_almost_eq(bar.ticks(1)[0], PhaseBossBar.IN.size.x * 1000.0 / 5500.0, 1.0)
-	bar.sync({"kind": "mini", "hp": 3, "hp_max": 5, "bar_ticks_hp": [50, 250]})
-	assert_eq(bar.ticks(0), [] as Array[float])
-	bar.sync({"kind": "main", "hp": 90000, "hp_max": 90000, "bar_ticks_hp": [250, 1000]})
-	assert_eq(bar.ticks(0), [] as Array[float], "za gęsta podziałka znika")
+## Sam czerwony pasek (autor 29.12.2026): żadnego napisu i żadnych znaków firm obok, także przy podpisanej umowie.
+func test_boss_bar_stands_alone() -> void:
+	await _start()
+	Run.side_deals.signed.append({"id": "quartz", "firm": "nimbus", "risk_pct": 10, "annullable": false, "depth": 1})
+	_sync()
+	assert_true(_hud.deal_signs.visible, "obok paska trasy znak umowy zostaje")
+	assert_gt(_hud.deal_signs.size.x, 0.0)
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	_sync()
+	assert_true(_hud.boss.visible)
+	assert_false(_hud.deal_signs.visible)
+	assert_eq(_hud.boss.find_children("*", "Label", true, false), [])
 
 
 func test_streak_waits_and_drains_smoothly() -> void:
 	Settings.reduce_motion = false
 	var bar := _hud.boss
-	bar.sync({"kind": "main", "hp": 1000, "hp_max": 1000, "bar_ticks_hp": [50, 250]})
+	bar.sync({"kind": "main", "hp": 1000, "hp_max": 1000})
 	EventBus.emit(&"boss_hit", {"victim": 1, "kind": "main", "machine": 1, "damage": 400, "hp": 600, "hp_max": 1000})
 	var full := bar.streak()
 	assert_gt(full, 0.0)
@@ -317,15 +317,15 @@ func test_spell_damage_waits_for_the_reels() -> void:
 	while Run.chute.victim_at_ring(Run.phase.boss_id) == null:
 		GameAPI.advance(1)
 	_sync()
-	var before := _hud.boss.hp_text()
+	var before := _hud.boss.shown_hp()
 	var hp := Run.phase.boss_hp
 	_spin_hit()
 	assert_eq(Run.phase.boss_hp, hp - 1)
 	_sync()
-	assert_eq(_hud.boss.hp_text(), before, "bębny jeszcze jadą")
+	assert_eq(_hud.boss.shown_hp(), before, "bębny jeszcze jadą")
 	assert_eq(_hud.boss.streak(), 0.0)
 	_hud.sync(Run.snapshot(), PhaseSpellHold.reel_s())
-	assert_ne(_hud.boss.hp_text(), before)
+	assert_ne(_hud.boss.shown_hp(), before)
 	assert_gt(_hud.boss.streak(), 0.0)
 
 
@@ -337,7 +337,7 @@ func test_spell_damage_shows_at_once_with_reduced_motion() -> void:
 	_sync()
 	_spin_hit()
 	assert_gt(_hud.boss.streak(), 0.0)
-	assert_string_starts_with(_hud.boss.hp_text(), "%d / " % Run.phase.boss_hp)
+	assert_eq(_hud.boss.shown_hp(), Run.phase.boss_hp)
 
 
 ## Deszcz monet (premia za zabicia): bez odliczania – mnożnik, dopóki premia działa.
@@ -362,5 +362,5 @@ func test_running_spells_and_the_bar_without_a_limit() -> void:
 	_sync()
 	assert_eq(_hud.spells.labels(), {"frenzy": str(ceili(BattleReelSystem.spell_left_s("frenzy")))})
 	_hud.boss.sync({"kind": "main", "hp": 3, "hp_max": 3, "limit_s": 120.0})
-	assert_eq(_hud.boss.hp_text(), "3 / 3", "same liczby; czas bossa tylko na zegarze panelu")
+	assert_eq(_hud.boss.shown_hp(), 3, "czas bossa tylko na zegarze panelu")
 	assert_false(_hud.plaque.visible, "w walce z bossem bez paska fal")

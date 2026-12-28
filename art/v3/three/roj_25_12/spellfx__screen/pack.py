@@ -17,7 +17,7 @@ mid = lambda a, b, k=.5: (C[a] * (1 - k) + C[b] * k).astype(int)
 RAMP = {"volt": ("volt-dark", C["volt-dark"], C["volt"], mid("volt", "bone"), C["bone"]),
         "red": ("blood", C["blood"], C["alarm"], mid("alarm", "bone"), C["bone"]),
         "ghost": ("grace-dark", C["grace-dark"], C["grace"], mid("grace", "bone"), C["bone"])}
-HUE = {"bolt": "volt", "mark": "red", "frenzy": "red", "rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red"}
+HUE = {"bolt": "volt", "mark": "red", "frenzy": "volt", "rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red"}
 NAME = {"rain": "blood_rain"}
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - .47
 SIZE = {"cell": (64, 72, 12), "cast": (176, 196, 12), "impact": (88, 96, 12), "travel": (72, 88, 8)}

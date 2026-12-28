@@ -236,7 +236,6 @@ func _drain_bar() -> void:
 	_stage.add_child(bar)
 	bar.position = hud.boss.position
 	bar._max = hud.boss._max
-	bar._ticks = hud.boss._ticks
 	bar._medal = hud.boss._medal
 	bar._shown = hud.boss._shown
 	bar.visible = true

@@ -2,7 +2,7 @@
 # postaci zabiera starą ilustrację i odsłania nową. Pracownik – ekran starego monitora, klasa `butcher` – gaz na cały
 # kadr, `penitent` (Czyściciel) – odczyt detektora 0 → 100 % na cały ekran, Hazardzista – malowana zamieć kart i dwie
 # kości, Zegarmistrz – malowana tarcza z przysłoną.
-# Klatki wyrenderowane poza grą w three.js (art/v3/three/char_enter/ – README tam); w grze to tekstury z manifestu
+# Klatki namalowane poza grą w numpy (art/v3/three/char_enter/ – README tam); w grze to tekstury z manifestu
 # `char_enter_3d_<id>` (+ `_mask`, `_path`, czasem `_id`) i shaders/char_enter_3d.gdshader. Ilustracje są żywe, nie
 # wypalone w taśmie. Taśmy czytają się w wątku i tylko te z `want()` (sąsiedzi wybranej postaci) zostają w pamięci.
 # `play()` w trakcie poprzedniego przejścia zaczyna od razu nowe, a przerwana klatka rozpływa się nad nim przez GHOST_S.

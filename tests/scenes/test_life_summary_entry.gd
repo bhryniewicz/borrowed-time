@@ -332,11 +332,13 @@ func test_gamble_lives_on_the_report() -> void:
 	assert_eq(_stamps(s), [], "pole pieczątki czeka na wynik")
 	var g := s._gamble as SummaryGambleDrum
 	assert_eq(g._take.size, g._stake.size, "równe pola")
-	assert_eq(g._take.word.text, tr("UI_SUMMARY_GAMBLE_TAKE"))
-	assert_eq(g._stake.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
-	for f: PaperChoice in [g._take, g._stake]:
-		assert_eq(f.rule.text, "", "same napisy, bez szans i kwot")
-		assert_lte(f.word.get_minimum_size().x, f.size.x - 8.0, "w ramce: " + f.word.text)
+	var names := {g._take: "UI_SUMMARY_GAMBLE_TAKE", g._stake: "UI_ALL_OR_NOTHING"}
+	for f: SummaryGambleDrum.SignField in names:
+		assert_eq(f.rule.text, "", "same znaki, bez szans i kwot")
+		assert_false(f.word.visible, "znak zamiast napisu")
+		f.grab_focus()
+		assert_true(f._tip.visible, "nazwa akcji na karteczce także przy fokusie")
+		assert_eq(f._tip_text.text, tr(names[f]))
 	var total := s._total_icon.get_rect().end.x
 	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
 
@@ -358,8 +360,11 @@ func test_one_stamp_after_every_decision() -> void:
 			var s := await _play(stake, won)
 			assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
 			assert_eq(_stamps(s), [], "bez zwykłej pieczątki raportu")
-			assert_false(s._gamble.is_visible_in_tree(), "pola zniknęły")
-			assert_false(s._sheet._blank.visible, "wróciło pole pieczątki")
+			var g := s._gamble as SummaryGambleDrum
+			assert_not_null((g._stake if stake else g._take).find_child("Verdict", false, false), "w wybranym polu")
+			for f: SummaryGambleDrum.SignField in [g._take, g._stake]:
+				assert_false(f.available(), "pola wygaszone")
+				assert_eq(f.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
 
 func test_gamble_decides_in_logic() -> void:

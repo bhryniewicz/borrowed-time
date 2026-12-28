@@ -17,7 +17,7 @@ STEAM, STEEL, RED, VOLT, DARK, HOT, HEAT, HALO = range(1, 9)
 RAMP = {
     STEAM: [(.34, "panel"), (.52, "ash-light"), (.72, "steel-dark"), (.93, "steel"), (9, "bone-shade")],
     STEEL: [(.30, "panel"), (.48, "ash-light"), (.70, "steel-dark"), (.92, "steel"), (9, "bone")],
-    RED: [(.25, "scab"), (.62, "blood"), (.97, "alarm"), (9, "alarm")],
+    RED: [(.45, "volt-dark"), (9, "volt")],  # strzałki – niebieskie jak w ikonie (29.12.2026)
     VOLT: [(.45, "volt-dark"), (.85, "volt"), (9, "bone")],
     DARK: [(9, "void-deep")],
     HOT: [(.30, "scab"), (.50, "blood"), (.80, "alarm"), (9, "bone")],

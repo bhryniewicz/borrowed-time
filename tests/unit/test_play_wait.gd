@@ -1,6 +1,7 @@
 extends GutTest
 # Czekanie na PLAY (autor 27.12.2026): przed kazda fala, horda i bossem gra czeka bez limitu, az gracz kliknie start.
-# Zegar pietra wtedy stoi (phase.clock.runs_in_prep = false) albo leci (true) – licznik jest jeden (autor 28.12.2026).
+# Zegar pietra wtedy leci (phase.clock.runs_in_prep = true, domyslnie od 29.12.2026) albo stoi (false) – licznik jest
+# jeden (autor 28.12.2026).
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -248,6 +249,6 @@ func _floor_bot() -> BotBase:
 
 
 func test_switch_default_and_validation() -> void:
-	assert_eq(DB.balance.get_value("phase.clock.runs_in_prep"), false, "zegar stoi do PLAY (decyzja autora 27.12.2026)")
+	assert_eq(DB.balance.get_value("phase.clock.runs_in_prep"), true, "czas leci zawsze (decyzja autora 29.12.2026)")
 	DB.balance.override("phase.clock.runs_in_prep", "nie")
 	assert_true(PhaseSystem.Checks.validate().any(func(e: String) -> bool: return e.contains("runs_in_prep")))

@@ -4,6 +4,7 @@
 extends GutTest
 
 const SCENE := preload("res://scenes/screens/character_select/character_select.tscn")
+const TAPES_TIMEOUT_S := 20.0
 
 
 func before_each() -> void:
@@ -134,18 +135,22 @@ func test_3d_enter_plays_under_card_and_hits_once() -> void:
 	assert_lt(s._art.get_index(), s._stones.get_index(), "kamienie nad przejściem")
 
 
+## Taśmy wczytują się w tle, a na obciążonej maszynie trwa to dłużej – czekamy na stan, nie na sekundy.
+func _held_tapes(s: CharacterSelectScreen, want: Array) -> Array:
+	var held := func() -> Array:
+		var keys := s._art._fx._tapes.keys()
+		keys.sort()
+		return keys
+	await wait_until(func() -> bool: return held.call() == want, TAPES_TIMEOUT_S)
+	return held.call()
+
+
 func test_only_neighbour_tapes_stay_in_memory() -> void:
 	Meta.characters_unlocked = [&"condemned", &"butcher", &"penitent", &"gambler", &"clockmaker"] as Array[StringName]
 	var s := _screen()
-	await wait_seconds(0.8)
-	var held := s._art._fx._tapes.keys()
-	held.sort()
-	assert_eq(held, ["butcher", "clockmaker"])
+	assert_eq(await _held_tapes(s, ["butcher", "clockmaker"]), ["butcher", "clockmaker"])
 	s.pick(1)
-	await wait_seconds(CharEnterFx.DURATION + 0.5)
-	held = s._art._fx._tapes.keys()
-	held.sort()
-	assert_eq(held, ["condemned", "penitent"])
+	assert_eq(await _held_tapes(s, ["condemned", "penitent"]), ["condemned", "penitent"])
 
 
 func test_missing_tape_falls_back_to_fade() -> void:

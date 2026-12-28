@@ -1,8 +1,8 @@
 # Wyzwalanie zaklec automatu bitewnego (autor 27.12.2026). Domyslnie (auto) komora, ktora zbierze prog, rzuca zaklecie
 # sama w tym samym kreceniu. Gdy gracz ma WSZYSTKIE czesci battle_reels.manual.parts (efekt battle_manual_part {part}
 # z towaru Sklepu albo perka; ta sama czesc z dwoch zrodel liczy sie raz), tryb = manual: pelna komora zostaje gotowa
-# (ready) i czeka na akcje battle_cast {spell}. Sila rzutu (ile progow, przeladowanie) ustala sie w chwili zapelnienia,
-# nadwyzka ponad prog zostaje w komorze; kolejne symbole gotowego zaklecia przepadaja. Gotowe komory zyja tak dlugo
+# (ready) i czeka na akcje battle_cast {spell}. Sila rzutu ustala sie w chwili zapelnienia i nie przekracza limitu
+# ladunkow (bazowo 1), nadwyzka ponad prog przepada (battle_reels.storage); kolejne symbole gotowego zaklecia przepadaja. Gotowe komory zyja tak dlugo
 # jak ladunki (BattleReelSystem.reset_meters). Utrata czesci = powrot do auto: gotowe rzucaja sie same (w walce od
 # razu, inaczej przy najblizszym kreceniu). Tryb linii nie ma komor, wiec jest zawsze auto.
 # Czesci: EffectSystem.battle_parts; stan = pole BattleReelSystem.trigger (zapis: SaveCodec).
@@ -50,6 +50,13 @@ static func mode() -> String:
 ## Pelna komora czeka na gracza.
 func hold(id: String, count: int, overload: bool) -> void:
 	ready[id] = {"count": count, "overload": overload}
+
+
+## Przycina gotowe rzuty do limitu ladunkow (jeden ladunek nie ma przeladowania).
+func limit(most: int) -> void:
+	for id: String in ready:
+		ready[id]["count"] = mini(int(ready[id]["count"]), most)
+		ready[id]["overload"] = bool(ready[id]["overload"]) and most > 1
 
 
 func is_ready(id: String) -> bool:

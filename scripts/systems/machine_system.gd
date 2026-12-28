@@ -461,7 +461,7 @@ func insert_crystal(inst_id: int, crystal: StringName) -> Dictionary:
 func to_json() -> Array:
 	var out: Array = []
 	for m in instances:
-		var d := m.to_json().merged(MachineHealth.json(m)).merged(Run.traps.json(m))
+		var d := m.to_json().merged(MachineHealth.snapshot(m)).merged(Run.traps.json(m))
 		var def := DB.machine(m.def_id) as MachineDef
 		if def != null:
 			d["slot_size"] = def.slot_size

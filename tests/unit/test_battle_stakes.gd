@@ -96,7 +96,7 @@ func test_half_symbols_carry_over() -> void:
 
 
 func test_overload_casts_stronger() -> void:
-	_horde(_only("overtime", CELLS * 6))
+	_horde(_only("overtime", CELLS * 6).merged({"battle_reels.storage.max_charges": 2}))
 	assert_true(_bet(3))
 	var sand := Run.sand_ticks
 	assert_true(Flow.act(&"battle_pull"))

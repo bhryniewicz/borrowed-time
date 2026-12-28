@@ -2854,7 +2854,8 @@
     "loops": {
       "machines": "forge_bed_loop",
       "shop": "whisper_bed_loop",
-      "alembic": "alembic_bubble_loop"
+      "alembic": "alembic_bubble_loop",
+      "journal": "whisper_bed_loop"
     }
   },
   "loop_triggers": {

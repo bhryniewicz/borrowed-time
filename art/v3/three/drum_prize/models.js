@@ -150,7 +150,8 @@ export function briefcase(parent) {
 export function watch(parent) {
   const w = cells(parent, (c) => goldWatch(c, true), {}, ...WATCH), g = w.g, id = K.newPart();
   let disc, lid;
-  g.traverse((m) => { if (m.isMesh && RAMP[m.userData.ramp] === 'paper') disc = m; if (m.isMesh && m.userData.part === 6) lid = m.parent; });
+  g.traverse((m) => { if (m.isMesh && RAMP[m.userData.ramp] === 'paper') disc = m; if (m.isMesh && m.userData.part === 6) lid = m.parent;
+    if (m.isMesh && RAMP[m.userData.ramp] === 'gold') m.material.uniforms.tone.value *= 0.74; });  // w powiększeniu rant ma być złoty, nie kościany
   const hand = (len, wd, ramp, z, spade) => {
     const h = grp(g, 0, 0, z), s = new THREE.Shape([[-wd * 0.4, -3], [wd * 0.4, -3], [wd * 0.45, len * 0.6], [wd * spade, len * 0.72], [0.15, len], [-0.15, len],
       [-wd * spade, len * 0.72], [-wd * 0.45, len * 0.6]].map((p) => new THREE.Vector2(...p)));
@@ -186,16 +187,4 @@ export function boss(parent) {
   const sk = skull(head, 0.94, true);
   sk.g.position.set(0, 0, 10);
   return { g, head, sk };
-}
-
-export function knife(parent) {  // ostrze w dół (0,0 = czubek)
-  const g = grp(parent), bl = K.newPart(), s = new THREE.Shape();
-  s.moveTo(0, 0); s.lineTo(6, 12); s.lineTo(6, 30); s.lineTo(-4, 30); s.lineTo(-4, 9);
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: true, bevelThickness: 1.4, bevelSize: 1.2, bevelSegments: 1 });
-  add(g, geo, P('steel', bl, 1.25), 0, 0, -0.8);
-  add(g, box(1.6, 18, 1, 0.2), P('steel', bl, 0.7), 1.5, 19, 2.3);
-  add(g, box(20, 4.4, 6, 1.6), P('steel', K.newPart()), 1, 32, 0);
-  add(g, sculpt((x, y, z) => ell(x, y, z, [0, 0, 0], [4.4, 11, 4]), [-6, -13, -6], [6, 13, 6]), P('red', K.newPart()), 1, 43, 0);
-  add(g, ball(4.4), P('bone', K.newPart()), 1, 54, 0);
-  return g;
 }

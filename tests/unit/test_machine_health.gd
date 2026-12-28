@@ -140,7 +140,7 @@ func test_repair_only_between_waves_for_scrap() -> void:
 	assert_eq(_repair_actions()[0]["why_disabled"], PhaseSystem.WHY_WRONG_PHASE, "w fali nie")
 	assert_true(Flow.until(PhaseSystem.BREAK))
 	var a: Dictionary = _repair_actions()[0]
-	var price := ceili((_m(0).hp_max - 50) * float(DB.balance.get_value("phase.repair.scrap_per_hp")))
+	var price := ceili((_m(0).hp_max - 50) / float(DB.balance.get_value("phase.repair.cost.scrap.hp_per_unit")))
 	assert_eq(a["cost"], {"scrap": price})
 	assert_eq(a["params"], {"slot": _m(0).cells[0]})
 	assert_eq(_repair_actions()[1]["why_disabled"], MachineHealth.WHY_FULL_HP)
@@ -151,6 +151,59 @@ func test_repair_only_between_waves_for_scrap() -> void:
 	assert_eq([_m(0).hp, Run.scrap], [float(_m(0).hp_max), 0])
 	var ev: Dictionary = rec.call(&"of", "machine_repaired")[0]
 	assert_eq([ev["by"], ev["restored"], ev["was_broken"], ev["scrap"]], ["player", _m(0).hp_max - 50, false, price])
+
+
+func test_repair_cost_grows_with_missing_hp_min_one() -> void:
+	Flow.start({"phase.repair.cost.scrap.hp_per_unit": 25})
+	var full := _m(0).hp_max
+	assert_eq(MachineHealth.repair_cost(_m(0)), {}, "cala")
+	for row: Array in [[1, 1], [25, 1], [26, 2], [50, 2], [51, 3]]:
+		_m(0).hp = float(full - int(row[0]))
+		assert_eq(MachineHealth.repair_cost(_m(0)), {"scrap": row[1]}, "brakuje %d" % row[0])
+
+
+## Slownik kosztow: kolejny skladnik to tylko wpis w danych.
+func test_repair_cost_with_second_currency() -> void:
+	_wave(0.0, 1, 2, {"phase.repair.cost": {"scrap": {"hp_per_unit": 25, "min": 1},
+		"blood": {"hp_per_unit": 10, "min": 5}}})
+	assert_true(Flow.until(PhaseSystem.BREAK))
+	_m(0).hp = float(_m(0).hp_max - 20)
+	Run.scrap = 1
+	Run.blood = 4
+	var a: Dictionary = _repair_actions()[0]
+	assert_eq(a["cost"], {"scrap": 1, "blood": 5})
+	assert_eq(a["why_disabled"], &"no_blood")
+	assert_eq(str(GameAPI.decide({"id": "repair_machine", "params": a["params"]})["reason"]), "not_available")
+	assert_eq([Run.scrap, Run.blood], [1, 4], "nic nie pobrane")
+	Run.blood = 5
+	assert_true(bool(GameAPI.decide({"id": "repair_machine", "params": a["params"]})["ok"]))
+	assert_eq([Run.scrap, Run.blood], [0, 0])
+	assert_eq(rec.call(&"of", "machine_repaired")[0]["cost"], {"scrap": 1, "blood": 5})
+
+
+## Kontrakt dla UI: run.machines[i] ma stopien uszkodzenia i naprawe zgodna z akcja.
+func test_snapshot_damage_and_repair() -> void:
+	_wave(0.0, 1, 2)
+	var see := func() -> Dictionary: return GameAPI.snapshot()["run"]["machines"][0]
+	assert_eq([see.call()["damaged"], see.call()["damage"]], [false, "none"])
+	_m(0).hp = _m(0).hp_max - 1.0
+	assert_eq([see.call()["damaged"], see.call()["damage"]], [true, "light"])
+	assert_eq(see.call()["repair"]["why"], "wrong_phase", "w fali")
+	_m(0).hp = _m(0).hp_max * float(DB.balance.get_value("phase.machine_hp.heavy_at"))
+	assert_eq(see.call()["damage"], "heavy")
+	assert_true(Flow.until(PhaseSystem.BREAK))
+	Run.machines.break_down(_m(0))
+	_m(0).hp = 0.0
+	for scrap: int in [0, RICH]:
+		Run.scrap = scrap
+		var a: Dictionary = _repair_actions()[0]
+		var m: Dictionary = see.call()
+		assert_eq([m["damaged"], m["damage"], m["broken"]], [true, "broken", true])
+		assert_eq(m["repair"], {"cost": a["cost"], "enabled": a["enabled"], "why": String(a["why_disabled"]),
+			"slot": a["params"]["slot"]})
+		assert_eq(m["repair"]["enabled"], scrap > 0)
+	GameAPI.decide({"id": "repair_machine", "params": {"slot": see.call()["repair"]["slot"]}})
+	assert_eq([see.call()["damage"], see.call()["repair"]["why"], see.call()["repair"]["cost"]], ["none", "full_hp", {}])
 
 
 func test_repair_brings_broken_back() -> void:

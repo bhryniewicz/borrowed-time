@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Warstwa zegara terminu (scripts/ui/j4/clock_niche.gd). `dial` = tarcza: część od wskazówki do XII (pozostały czas)
+// Warstwa zegara terminu (scripts/ui/stay_watch.gd). `dial` = tarcza: część od wskazówki do XII (pozostały czas)
 // z tekstury węzła, część miniona – z `spent`, w końcówce pozostały czas przechodzi w `red`. `gray` = pauza.
 uniform sampler2D spent : filter_linear_mipmap;
 uniform sampler2D red : filter_linear_mipmap;

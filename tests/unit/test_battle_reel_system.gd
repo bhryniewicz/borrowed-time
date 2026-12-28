@@ -12,6 +12,8 @@ const RICH := 1000
 const OLD_RULES := {"battle_reels.mode": "lines", "battle_reels.pay": "charges"}
 ## Horda, ktorej test nie zdazy skonczyc.
 const PLANS := [[{"kind": "horde", "count": 30}], [{"kind": "horde", "count": 1}]]
+## Magazyn na wiecej niz jeden ladunek (w podstawie: 1, bez nadwyzki).
+const BIG_STORAGE := {"battle_reels.storage": {"max_charges": 3, "overflow": true}}
 
 var rec: RefCounted = null
 
@@ -262,7 +264,7 @@ func test_pull_collects_every_symbol() -> void:
 
 
 func test_meter_fires_at_need_and_keeps_surplus() -> void:
-	_horde(_all([_only("overtime"), _need("overtime", CELLS + 2)]))
+	_horde(_all([BIG_STORAGE, _only("overtime"), _need("overtime", CELLS + 2)]))
 	assert_true(Flow.act(&"battle_pull"))
 	assert_eq(_meter("overtime"), {"id": "overtime", "have": CELLS, "need": CELLS + 2, "ready": false})
 	assert_eq(rec.call(&"count", "spell_cast"), 0)
@@ -275,8 +277,17 @@ func test_meter_fires_at_need_and_keeps_surplus() -> void:
 	assert_eq(str(rec.call(&"of", "spell_cast")[0]["source"]), BattleReelSystem.FROM_METER)
 
 
-func test_exact_need_empties_and_double_need_casts_stronger() -> void:
+func test_base_storage_is_one_charge_without_surplus() -> void:
 	_horde(_all([_only("overtime"), _need("overtime", 4)]))
+	var sand := Run.sand_ticks
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq(int(_meter("overtime")["have"]), 0, "nadwyzka przepada")
+	assert_eq(rec.call(&"of", "spell_cast").map(func(p: Dictionary) -> int: return int(p["count"])), [1])
+	assert_eq(Run.sand_ticks - sand, DB.balance.s_to_ticks(_spell_num("overtime", "value")))
+
+
+func test_exact_need_empties_and_double_need_casts_stronger() -> void:
+	_horde(_all([BIG_STORAGE, _only("overtime"), _need("overtime", 4)]))
 	var sand := Run.sand_ticks
 	assert_true(Flow.act(&"battle_pull"))
 	assert_eq(int(_meter("overtime")["have"]), 1)

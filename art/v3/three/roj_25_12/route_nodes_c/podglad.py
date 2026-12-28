@@ -59,7 +59,7 @@ x = 800
 for n in ("cap_l", "link", "cap_r", "here"):
     m = g(n); o.alpha_composite(m, (x, y + 390)); x += m.width + 16
 x = 1400
-for t in ("tab-machines", "tab-shop", "tab-shop-lit", "tab-alembic"):    # wzorzec: ikony zakładek ×2
+for t in ("tab-machines", "tab-alembic"):    # wzorzec: ikony zakładek ×2
     m = Image.open(R / f"assets/ui/side_panel/v6/tabs/{t}.png").convert("RGBA")
     m = m.resize((m.width * 2, m.height * 2), Image.NEAREST); o.alpha_composite(m, (x, y)); x += 126
 x = 1400

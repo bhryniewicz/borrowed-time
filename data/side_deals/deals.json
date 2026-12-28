@@ -1,8 +1,9 @@
 {
   "_note": "Oferta obcej korporacji (26.12.2026, SideDealSystem) · ROBOCZE wszystkie liczby, strojone po pomiarze Analityka 26.12.2026 (zatwierdzil autor). offers[]: effects = efekty z effects_catalog.json, zrodlo deal:<id>; currency + cost = oplata z gory (brak = nic z gory); annullable = kontroler moze uniewaznic (wtedy znika zysk i haczyk, oplata nie wraca); requires = damaged_machine (oferta odpada, gdy nie ma czego naprawic); gain_args / price_args = liczby do tekstow (TextFmt). Ryzyko za podpis, losowanie i sufit: balance.json side_deals; miejsce na trasie: phase.route.event.",
+  "_note_boss_id": "firms[].boss_id = boss (id z data/bosses.json), ktorego pokonanie w zleceniu zwiazanym z ta firma daje postaci oznake tej firmy (autor 29.12.2026). ROBOCZE: main (boss fabularny) u obu, dopoki sciezki firm nie maja wlasnych bossow – wtedy podmienic tylko te pola",
   "firms": [
-    {"id": "nimbus", "name_key": "SIDE_NIMBUS_NAME", "short_key": "SIDE_NIMBUS_SHORT", "slogan_key": "SIDE_NIMBUS_SLOGAN", "rep_key": "SIDE_NIMBUS_REP"},
-    {"id": "sulphur", "name_key": "SIDE_SULPHUR_NAME", "short_key": "SIDE_SULPHUR_SHORT", "slogan_key": "SIDE_SULPHUR_SLOGAN", "rep_key": "SIDE_SULPHUR_REP"}
+    {"id": "nimbus", "name_key": "SIDE_NIMBUS_NAME", "short_key": "SIDE_NIMBUS_SHORT", "slogan_key": "SIDE_NIMBUS_SLOGAN", "rep_key": "SIDE_NIMBUS_REP", "boss_id": "main"},
+    {"id": "sulphur", "name_key": "SIDE_SULPHUR_NAME", "short_key": "SIDE_SULPHUR_SHORT", "slogan_key": "SIDE_SULPHUR_SLOGAN", "rep_key": "SIDE_SULPHUR_REP", "boss_id": "main"}
   ],
   "offers": [
     {"id": "warranty", "firm": "nimbus", "name_key": "SIDE_WARRANTY_NAME", "gain_key": "SIDE_WARRANTY_GAIN", "price_key": "SIDE_WARRANTY_PRICE", "gain_args": {}, "price_args": {"n": ["@cost", "int"]}, "currency": "blood", "cost": 40, "effects": [{"type": "machines_repair_all"}], "annullable": false, "requires": "damaged_machine"},

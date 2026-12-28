@@ -46,7 +46,7 @@ func set_prize(p: Dictionary, accent: Color) -> void:
 	_px = NAME_PX if str(p.get("res", "")) == SCHEMATIC else BIG_PX
 	_accent = accent
 	var res := str(p.get("res", ""))
-	_icon = UiAssets.texture(StringName(ReelBonusDrum.ICON_ID % SCHEMATIC) if res == SCHEMATIC
+	_icon = UiAssets.texture(ReelBonusPrize.SCHEMATIC_SHEET if res == SCHEMATIC
 		else CurrencySkin.icon(ReelBonusDrum.TOKEN_SYM.get(res, &"reel_sym_blood")))
 	var im := _icon.get_image() if _icon != null else null
 	_crop = Rect2(im.get_used_rect()) if im != null and not im.is_compressed() else Rect2(Vector2.ZERO, _icon.get_size())

@@ -1,6 +1,6 @@
 extends GutTest
 # Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): B – pomocnicy bez limitu miejsc (no_free_machine);
-# C – efekt add_floor_slot; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
+# F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 
 const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
@@ -50,18 +50,6 @@ func test_slots_block_restores_limit() -> void:
 	assert_false(Run.helpers.can_add())
 	DB.balance.override("helpers.slots_block", false)
 	assert_true(Run.helpers.can_add())
-
-
-# --- C: add_floor_slot (towar +1 SLOT usuniety 28.12.2026) -----------------------------------------------------
-
-func test_floor_slot_effect_and_limit() -> void:
-	rec = Recorder.new(["floor_slot_added"])
-	var before := Run.slots_total
-	assert_true(Run.effects.apply_effect({"type": "add_floor_slot"}, &"test"))
-	assert_eq(Run.slots_total, before + 1)
-	assert_eq(rec.call(&"count", "floor_slot_added"), 1)
-	Run.slots_total = Run.floor_sys.max_slots()
-	assert_false(Run.effects.apply_effect({"type": "add_floor_slot"}, &"test"))
 
 
 # --- D: faza demona --------------------------------------------------------------------------------------------

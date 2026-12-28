@@ -1,6 +1,6 @@
 # PaperChoice – pole wyboru na druku: napis i pod nim (niekoniecznie) jeden drobny wiersz. Ramka tuszem albo
 # czerwona (`accent`). Klik / Enter → `pressed`, a gdy nie wolno (`enabled` = false) – odmowa. Nic nie liczy.
-# Używają: WSZYSTKO ALBO NIC na druku Działu Umów (CreditHourGamble) i na raporcie (SummaryGambleDrum).
+# Używają: ostrzeżenie Działu Umów (CreditHourWarning); pola na pieczątkę (paper_stamp_field.gd) dziedziczą zachowanie.
 class_name PaperChoice
 extends Control
 

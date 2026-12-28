@@ -554,23 +554,6 @@
       "note": "mały kadr (< 40 px): ceny, lista Alembiku, gniazdo w spisie; wybiera UiAssets po polu small wpisu icon_crystal_garnet"
     },
     {
-      "id": "icon_helper",
-      "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon.png",
-      "display_scale": 0.3333,
-      "filter": "linear",
-      "_old_scale": 2,
-      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
-    },
-    {
       "id": "theme_9p_meter_thin",
       "file": "assets/theme/9p_meter_thin.png",
       "size": [
@@ -1252,40 +1235,8 @@
       "note": "kamienne tabliczki zakładek: 3 kolumny (MASZYNY, ALEMBIK, DZIENNIK) × 4 wiersze (spoczynek, najechana, wciśnięta / otwarta, zablokowana) – PanelTabButton"
     },
     {
-      "id": "panel_tab_stud",
-      "file": "assets/ui/side_panel/v6/tabs/tab-stud.png",
-      "size": [
-        18,
-        18
-      ],
-      "scale": 1,
-      "frames": 3,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_side_panel_tabs.py (24.12.2026)",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "znacznik „czeka coś nowego” w rogu tabliczki zakładki: czerwony kamień w oprawie, 3 klatki żaru (PanelTabButton)"
-    },
-    {
       "id": "panel_tab_machines_stone",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines-stone.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_side_panel_tabs.py (24.12.2026, z pikseli ramy v6)",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "ikona zakładki w spoczynku na kamiennej tabliczce: szara, brzeg od światła `flesh`"
-    },
-    {
-      "id": "panel_tab_shop_stone",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-stone.png",
       "size": [
         64,
         72
@@ -1332,272 +1283,6 @@
       "note": "ikona zakładki w spoczynku na kamiennej tabliczce: szara, brzeg od światła `flesh`"
     },
     {
-      "id": "panel_tab_machines_ember",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-ember.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 4,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
-    },
-    {
-      "id": "panel_tab_machines_eye",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-eye.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
-    },
-    {
-      "id": "panel_tab_machines_slab",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-slab.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
-    },
-    {
-      "id": "panel_tab_machines_ash",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-ash.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
-    },
-    {
-      "id": "panel_tab_machines_recess",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-recess.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
-    },
-    {
-      "id": "panel_tab_machines_dim",
-      "file": "assets/ui/side_panel/v6/tabs/tab-machines-dim.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona przygaszona (inna zakładka otwarta)"
-    },
-    {
-      "id": "panel_tab_shop_ember",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-ember.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 4,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
-    },
-    {
-      "id": "panel_tab_shop_eye",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-eye.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
-    },
-    {
-      "id": "panel_tab_shop_slab",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-slab.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
-    },
-    {
-      "id": "panel_tab_shop_ash",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-ash.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
-    },
-    {
-      "id": "panel_tab_shop_recess",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-recess.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
-    },
-    {
-      "id": "panel_tab_shop_dim",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-dim.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona przygaszona (inna zakładka otwarta)"
-    },
-    {
-      "id": "panel_tab_alembic_ember",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ember.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 4,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 1: wciśnięta wnęka i żar od parapetu"
-    },
-    {
-      "id": "panel_tab_alembic_eye",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-eye.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 2: zapalone oko i linia pod ikoną"
-    },
-    {
-      "id": "panel_tab_alembic_slab",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-slab.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 3: wysunięty jaśniejszy kamień"
-    },
-    {
-      "id": "panel_tab_alembic_ash",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ash.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "aktywna zakładka, wariant 4 (domyślny): szara poświata za ikoną, bez czerwieni"
-    },
-    {
-      "id": "panel_tab_alembic_recess",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-recess.png",
-      "size": [
-        48,
-        90
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_active.py",
-      "note": "wnęka nieaktywnej zakładki, gdy inna jest otwarta"
-    },
-    {
-      "id": "panel_tab_alembic_dim",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-dim.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona przygaszona (inna zakładka otwarta)"
-    },
-    {
-      "id": "panel_tab_alembic_ready_dim",
-      "file": "assets/ui/side_panel/v6/tabs/tab-alembic-ready-dim.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona przygaszona, komora gotowa"
-    },
-    {
       "id": "panel_tab_machines",
       "file": "assets/ui/side_panel/v6/tabs/tab-machines.png",
       "size": [
@@ -1638,48 +1323,6 @@
       "status": "placeholder",
       "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
       "note": "ikona zakładki MACHINES w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_tab_shop",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – zwykły; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_tab_shop_lit",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-lit.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – najechany / wciśnięty / fokus; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
-    },
-    {
-      "id": "panel_tab_shop_off",
-      "file": "assets/ui/side_panel/v6/tabs/tab-shop-off.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
-      "note": "ikona zakładki SHOP w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
       "id": "panel_tab_alembic",
@@ -1798,22 +1441,6 @@
       "display_scale": 1,
       "filter": "nearest",
       "note": "ikona zakładki DZIENNIK – zablokowany"
-    },
-    {
-      "id": "panel_tab_journal_dim",
-      "file": "assets/ui/side_panel/v6/tabs/tab-journal-dim.png",
-      "size": [
-        64,
-        72
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_journal.py (28.12.2026, księga z art/v3/src/perk_icons_wzorzec.png)",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "ikona zakładki DZIENNIK – przygaszona (inna zakładka otwarta)"
     },
     {
       "id": "panel_tab_journal_stone",
@@ -2032,6 +1659,22 @@
       "note": "pole wielkiego bębna bonusu: rysunek maszyny przybity nożem. accent = token barwy błysku"
     },
     {
+      "id": "reel_drum_schematic_sheet",
+      "file": "assets/ui/reels/drum/sym_schematic_sheet.png",
+      "size": [
+        126,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 29.12.2026)",
+      "filter": "linear",
+      "accent": "bone-shade",
+      "note": "pokaz wygranej wielkiego bębna: sam rysunek maszyny, bez noża i krwi (lot symbolu i ikona podpisu w ReelBonusPrize)"
+    },
+    {
       "id": "reel_drum_jackpot",
       "file": "assets/ui/reels/drum/sym_jackpot.png",
       "size": [
@@ -2124,14 +1767,14 @@
         160
       ],
       "scale": 3,
-      "frames": 48,
+      "frames": 79,
       "fps": 30,
       "loop": false,
       "hit_frame": 32,
       "gore": "none",
       "events": {
         "hit": 32,
-        "out": 42,
+        "out": 73,
         "still": 0
       },
       "spriteframes": "assets/anim/reels_drum_prize/big_sand.tres",
@@ -2141,7 +1784,7 @@
       "layer": "prize_icon",
       "status": "placeholder",
       "source": "three.js: art/v3/three/drum_prize/",
-      "note": "pokaz wygranej wielkiego bębna: złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, błysk koperty. Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+      "note": "pokaz wygranej wielkiego bębna: złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, stop na dwunastej, wokół opada złoty pył. Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
       "id": "reel_drum_prize_schematic",
@@ -2160,7 +1803,7 @@
       "fps": 30,
       "loop": false,
       "hit_frame": 9,
-      "gore": "full",
+      "gore": "none",
       "events": {
         "hit": 9,
         "open": 26,
@@ -2175,7 +1818,7 @@
       "layer": "prize_icon",
       "status": "placeholder",
       "source": "three.js: art/v3/three/drum_prize/",
-      "note": "pokaz wygranej wielkiego bębna: nóż przybija zwój, arkusz się rozwija (rysunek Maszyny dokłada gra). Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+      "note": "pokaz wygranej wielkiego bębna: zwój uderza, arkusz się rozwija (rysunek Maszyny dokłada gra). Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
       "id": "reel_drum_prize_jackpot",
@@ -2327,23 +1970,6 @@
       "note": "maszyna bonusowa: statyczny symbol nagrody; środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
     },
     {
-      "id": "reel_sym_scar",
-      "file": "assets/ui/reels/bonus/sym_scar.png",
-      "size": [
-        90,
-        90
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "klatka 0 idle_scar → art/v3/gen_reel_bonus_assets.py",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "scab",
-      "note": "maszyna bonusowa: statyczny symbol nagrody (scar poza workiem – zapas); środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
-    },
-    {
       "id": "side_hourglass_v5",
       "file": "assets/ui/side_panel/v5/icons_hd/hourglass.png",
       "size": [
@@ -2481,26 +2107,6 @@
       "status": "ok",
       "source": "art/v3/three/ikony/G4/gen_g4.py (27.12.2026, dokładna, 24 px 1:1)",
       "note": "mały kadr (< 40 px): dymek łupu; wybiera UiAssets po polu small wpisu icon_kill"
-    },
-    {
-      "id": "icon_select_arrow",
-      "file": "assets/sprites/v3/cellar/icon_select_arrow.png",
-      "size": [
-        72,
-        48
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: replace/B.SPRITES.selectDown.svg.png",
-      "display_scale": 0.375,
-      "filter": "linear",
-      "_old_size": [
-        9,
-        6
-      ],
-      "_old_scale": 3
     },
     {
       "id": "icon_soul_none",
@@ -5253,28 +4859,6 @@
       "_old_scale": 5
     },
     {
-      "id": "icon_chip_grace",
-      "file": "assets/sprites/v3/e6/chip_grace.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "v3: assets/Counter/chip-grace.png",
-      "alias_of": "chip_grace",
-      "note": "EffectChip Łaska (GRACE) – alias chip_grace (16×16, Q-093)",
-      "display_scale": 0.625,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 5
-    },
-    {
       "id": "crystal_glint_garnet",
       "file": "assets/anim/crystal/crystal_glint_garnet.png",
       "category": "Animacje",
@@ -7798,26 +7382,6 @@
       "note": "work: przenikanie 1 kl. pośr. (8→16 fps) – placeholder płynności (decyzja autora 09.11, wariant B); docelowo klatki pośrednie z systemu designu"
     },
     {
-      "id": "chip_slow_sand",
-      "file": "assets/sprites/v3/e6/chip_slow_sand.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "art/v3/gen_watches.py --tusz (24.12.2026 – zegarek zamiast klepsydry; oryginał: art/v3/src/klepsydry_archiwum)",
-      "filter": "linear",
-      "display_scale": 0.25,
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
       "id": "helper_executioner",
       "file": "assets/sprites/v3/helpers/helper-executioner.png",
       "size": [
@@ -7868,22 +7432,6 @@
       "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem · nowy styl 22.11: HelperView w Piwnicy (przodem także w górę ekranu – bez _back, flip_h), skalowany płynnie do FIG_H – filtr liniowy (INSTRUKCJA §1)"
     },
     {
-      "id": "helper_executioner_back",
-      "file": "assets/sprites/v3/helpers/helper-executioner-back.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
-    },
-    {
       "id": "helper_confessor_small",
       "file": "assets/sprites/v3/helpers/helper-confessor-small.png",
       "size": [
@@ -7900,22 +7448,6 @@
       "note": "v5: pomocnik w Piwnicy – przód (stoi, pracuje, idzie w bok/w dół), ×1, stopy 2 px nad dołem · nowy styl 22.11: HelperView w Piwnicy (przodem także w górę ekranu – bez _back, flip_h), skalowany płynnie do FIG_H – filtr liniowy (INSTRUKCJA §1)"
     },
     {
-      "id": "helper_confessor_back",
-      "file": "assets/sprites/v3/helpers/helper-confessor-back.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-back.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5: pomocnik w Piwnicy – tył (idzie w górę ekranu), ×1, stopy 2 px nad dołem"
-    },
-    {
       "id": "helper_executioner_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-executioner-hd.png",
       "size": [
@@ -7927,54 +7459,6 @@
       "category": "Postacie",
       "status": "ok",
       "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-hd.png",
-      "display_scale": 1,
-      "filter": "nearest",
-      "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
-    },
-    {
-      "id": "helper_executioner_back_hd",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-back-hd.png",
-      "size": [
-        167,
-        273
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-back-hd.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
-      "id": "helper_executioner_small_hd",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-small-hd.png",
-      "size": [
-        167,
-        263
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-executioner-small-hd.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
-      "id": "helper_executioner_icon_hd",
-      "file": "assets/sprites/v3/helpers/hd/helper-executioner-icon-hd.png",
-      "size": [
-        205,
-        205
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon-hd.png",
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
@@ -7996,38 +7480,6 @@
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
     },
     {
-      "id": "helper_confessor_back_hd",
-      "file": "assets/sprites/v3/helpers/hd/helper-confessor-back-hd.png",
-      "size": [
-        152,
-        274
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-back-hd.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
-      "id": "helper_confessor_small_hd",
-      "file": "assets/sprites/v3/helpers/hd/helper-confessor-small-hd.png",
-      "size": [
-        124,
-        279
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "paczka autora borrowed-time-pomocnicy-v5 (19.11.2026) · helper-confessor-small-hd.png",
-      "display_scale": 1,
-      "filter": "linear",
-      "note": "v5 HD: Piwnica (HelperView) – zmniejszone płynnie do wysokości postaci (Kat 104, Spowiednik 92 px; autor 19.11: bliżej ofiar), mipmapy; też źródło karty HELPERS"
-    },
-    {
       "id": "helper_confessor_icon_hd",
       "file": "assets/sprites/v3/helpers/hd/helper-confessor-icon-hd.png",
       "size": [
@@ -8042,23 +7494,6 @@
       "display_scale": 1,
       "filter": "nearest",
       "note": "v5 HD (×1): źródło karty HELPERS (art/v5/gen_j4_helpers_v5.py); rezerwa na duże ujęcia"
-    },
-    {
-      "id": "icon_executioner",
-      "file": "assets/sprites/v3/helpers/helper-executioner-icon.png",
-      "size": [
-        96,
-        96
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "ok",
-      "source": "nowy styl (22.11.2026): arkusz autora Gothic Hooded Pixel Sprites (art/v3/gen_helpers_hooded.py) · helper-executioner-icon.png",
-      "display_scale": 0.3333,
-      "filter": "linear",
-      "_old_scale": 2,
-      "note": "v5: ikona 96×96 → 32 px na ekranie (⅓, filtr liniowy – brak pliku 32 px; listy ×1 = 16 px, ramki boxed 24–88 px)"
     },
     {
       "id": "icon_executioner_32",
@@ -8106,26 +7541,6 @@
       "category": "Zaplecze",
       "status": "ok",
       "source": "v3: assets/Backroom/alembic-idle.png",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "_old_size": [
-        48,
-        48
-      ],
-      "_old_scale": 5
-    },
-    {
-      "id": "alembic_work",
-      "file": "assets/sprites/v3/backroom/alembic-work-0.png",
-      "size": [
-        480,
-        480
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "ok",
-      "source": "v3: assets/Backroom/alembic-work-0.png",
       "display_scale": 0.5,
       "filter": "linear",
       "_old_size": [
@@ -8916,27 +8331,6 @@
       "status": "ok",
       "source": "v3: assets/Years/shackle-usury.png",
       "note": "Kajdany usury (tag economy) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
-      "display_scale": 0.1667,
-      "filter": "linear",
-      "_old_size": [
-        16,
-        16
-      ],
-      "_old_scale": 2
-    },
-    {
-      "id": "icon_shackle_year_thief",
-      "file": "assets/sprites/v3/years/icon_shackle_year_thief.png",
-      "size": [
-        192,
-        192
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "ok",
-      "source": "v3: assets/Years/shackle-year-thief.png",
-      "note": "Kajdany year_thief (tag economy) 16×16 ×2 – symbol + obręcz; ramkę `blood` rysuje scena (M9, placeholder)",
       "display_scale": 0.1667,
       "filter": "linear",
       "_old_size": [
@@ -9856,6 +9250,70 @@
       "source": "art/v3/three/char_marks/ink.py (28.12.2026 – ROBOCZE)",
       "note": "Znak klasy Siarka, niezdobyty – sam blady obrys.",
       "filter": "linear"
+    },
+    {
+      "id": "form_sign_all_or_nothing_a",
+      "file": "assets/ui/form/form_sign_all_or_nothing_a.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). WSZYSTKO ALBO NIC: moneta w locie, pół korony, pół demona (ui.all_or_nothing.sign 0). Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_all_or_nothing_b",
+      "file": "assets/ui/form/form_sign_all_or_nothing_b.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). WSZYSTKO ALBO NIC: szalki, pełna i pusta (ui.all_or_nothing.sign 1). Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_take",
+      "file": "assets/ui/form/form_sign_take.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). BIORĘ na raporcie: dłoń z monetami. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_pay",
+      "file": "assets/ui/form/form_sign_pay.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). PŁACĘ w Dziale Umów: pióro i parafka. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
     },
     {
       "id": "form_time_icon",
@@ -16358,22 +15816,6 @@
       "note": "tabliczka kwoty bez ruchu („ogranicz ruch”; kwota wpisana od razu). README strzal_v2."
     },
     {
-      "id": "smith_face",
-      "file": "assets/sprites/v3/e6/smith_face.webp",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "display_scale": 0.5,
-      "filter": "linear",
-      "category": "Postacie",
-      "status": "ok",
-      "source": "v3: assets/Screens/shop/shop-smith-face.webp",
-      "note": "portret Kowala w dymku Warsztatu 64×64"
-    },
-    {
       "id": "machine_hd_iron_maiden",
       "file": "assets/sprites/v6_3/machines/idle/trap-iron-maiden.png",
       "size": [
@@ -19360,33 +18802,6 @@
       "note": "kłąb dymu (szum w kole, alfa ≤ 0,8); kod mnoży alfę ×0,45 i rozciąga r·(1 + 0,5 t). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
-      "id": "reel_winfx_fx_speed",
-      "file": "assets/anim/reels_winfx/fx_speed.png",
-      "category": "Animacje",
-      "size": [
-        1024,
-        1024
-      ],
-      "anchor": [
-        512.0,
-        512.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "bone / void-deep / blood",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "linie pędu promieniste (90 klinów od r 118–173 px); klatki uderzeniowe: skala (3,3, 2,2) wokół S; linie uderzenia okrzyku: skala ≈ (0,9, 0,35), alfa przez promień. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
       "id": "reel_winfx_p_ember",
       "file": "assets/anim/reels_winfx/p_ember.png",
       "category": "Animacje",
@@ -20244,62 +19659,6 @@
       "status": "placeholder",
       "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
       "note": "wachlarz 16 promieni za czaszką (obrót 14°/s; alfa × radialny zanik w shaderze); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_sym_scar_open",
-      "file": "assets/anim/reels_winfx/sym/scar_open.png",
-      "category": "Animacje",
-      "size": [
-        100,
-        100
-      ],
-      "anchor": [
-        50.0,
-        50.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "ink (szczelina) / blood (brzegi)",
-      "channels": "R=order A=coverage",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "rozchodząca się blizna po przekątnej (od dołu-lewej); R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_sym_scar_stitch",
-      "file": "assets/anim/reels_winfx/sym/scar_stitch.png",
-      "category": "Animacje",
-      "size": [
-        12,
-        6
-      ],
-      "anchor": [
-        6.0,
-        3.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "bone-shade / flesh-dark",
-      "symbol": "scar",
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pęknięty szew – cząsteczka (odpryskuje w bok od szczeliny); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
       "id": "reel_winfx_board",
@@ -21804,38 +21163,6 @@
       "display_scale": 0.7
     },
     {
-      "id": "credit_dater",
-      "file": "assets/sprites/v3/credit_hour/credit-dater.png",
-      "size": [
-        540,
-        620
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/dater/ → render.mjs + pack.py, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA klauzuli losowej druku N-1: datownik losujący, korpus z pustym okienkiem (CreditGambleDater).",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_dater_drum",
-      "file": "assets/sprites/v3/credit_hour/credit-dater-drum.webp",
-      "size": [
-        2232,
-        1416
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/dater/ → render.mjs + pack.py, 23.12.2026 – ROBOCZE)",
-      "note": "PROPOZYCJA: bęben datownika, siatka 6 × 6 po 372×236: 18 faz pola jasnego, potem 18 bordowego; napisy rysuje gra.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
       "id": "form_stay_order",
       "file": "assets/ui/form/form_stay_order.png",
       "size": [
@@ -22021,7 +21348,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, przerywane pole stempla, stopka na strzałkę „Płacę”.",
+      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, stopka na strzałkę „Płacę”; pola na pieczątkę rysuje gra.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -24232,22 +23559,6 @@
       "note": "Burza: osmalenie posadzki – 4 warianty; R = sadza, G = pęknięcia (shaders/skill_scorch.gdshader)"
     },
     {
-      "id": "clock_back",
-      "file": "assets/ui/clock/clock-back.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – kamienna rozeta za zegarem (zakrywa czaszkę wypaloną w ramie panelu)"
-    },
-    {
       "id": "clock_case",
       "file": "assets/ui/clock/clock-case.png",
       "size": [
@@ -24261,7 +23572,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – koperta zegarka z koronką i pałąkiem"
+      "note": "zegarek druku decyzji (StayWatch) – koperta zegarka z koronką i pałąkiem"
     },
     {
       "id": "clock_dial_a_full",
@@ -24277,7 +23588,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – A: pozostały czas"
+      "note": "zegarek druku decyzji (StayWatch) – A: pozostały czas"
     },
     {
       "id": "clock_dial_a_spent",
@@ -24293,7 +23604,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – A: czas miniony"
+      "note": "zegarek druku decyzji (StayWatch) – A: czas miniony"
     },
     {
       "id": "clock_dial_a_alarm",
@@ -24309,55 +23620,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – A: końcówka terminu"
-    },
-    {
-      "id": "clock_dial_b_full",
-      "file": "assets/ui/clock/clock-dial-b-full.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, pozostały czas"
-    },
-    {
-      "id": "clock_dial_b_spent",
-      "file": "assets/ui/clock/clock-dial-b-spent.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, czas miniony"
-    },
-    {
-      "id": "clock_dial_b_alarm",
-      "file": "assets/ui/clock/clock-dial-b-alarm.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – B: obręcz, końcówka terminu"
+      "note": "zegarek druku decyzji (StayWatch) – A: końcówka terminu"
     },
     {
       "id": "clock_hand_a",
@@ -24373,23 +23636,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – A: wskazówka na XII, oś (160, 168)"
-    },
-    {
-      "id": "clock_hand_b",
-      "file": "assets/ui/clock/clock-hand-b.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – B: wskazówka na XII, oś (160, 168)"
+      "note": "zegarek druku decyzji (StayWatch) – A: wskazówka na XII, oś (160, 168)"
     },
     {
       "id": "clock_glass",
@@ -24405,45 +23652,7 @@
       "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
       "display_scale": 0.5,
       "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – odblask szkła"
-    },
-    {
-      "id": "clock_glow",
-      "file": "assets/ui/clock/clock-glow.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "MAKIETA zegar terminu (ClockNiche) – poświata alarmu – sama jasność, barwi kod"
-    },
-    {
-      "id": "clock_move",
-      "file": "assets/ui/clock/clock-move.webp",
-      "size": [
-        1120,
-        840
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "three.js (art/v3/three/clock/ → render.mjs + pack.py, 24.12.2026)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "cell": [
-        140,
-        140
-      ],
-      "cols": 8,
-      "count": 48,
-      "note": "MAKIETA zegar terminu (ClockNiche) – B: mechanizm, 48 klatek = 8 tyknięć, pętla; wstecz = cofanie czasu"
+      "note": "zegarek druku decyzji (StayWatch) – odblask szkła"
     },
     {
       "id": "skill_rain_splash",
@@ -24853,22 +24062,6 @@
       "note": "Żelazny stempel wali w środek pola, odłamki; klatki przycięte, położenia w bonus_slam.json. Import BC7, wczytywane w tle i zwalniane po odegraniu (BonusStampEntry)."
     },
     {
-      "id": "bonus_stamp_drum",
-      "file": "assets/ui/bonus_entry/bonus_stamp_drum.png",
-      "size": [
-        960,
-        474
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_bonus_signs.py (25.12.2026)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Odcisk wejścia w bonus: bęben z czaszką, bez słów (nazwa bonusu pod spodem: bonus_glyphs)."
-    },
-    {
       "id": "bonus_stamp_plate",
       "file": "assets/ui/bonus_entry/bonus_stamp_plate.png",
       "size": [
@@ -24899,22 +24092,6 @@
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Farba odcisku na całym polu (ton, przetarcia, ubytki) – pod napis i linie wbite w stempel (BonusStampInk)."
-    },
-    {
-      "id": "bonus_glyphs",
-      "file": "assets/ui/bonus_entry/bonus_glyphs.png",
-      "size": [
-        3072,
-        1312
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_bonus_title.py (25.12.2026)",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "note": "Atlas liter nazwy bonusu (BonusTitle): Grenze Gotisch Black, 3 warstwy na glif, położenia w bonus_glyphs.json. Import BC7."
     },
     {
       "id": "panel_hood_a",
@@ -25051,396 +24228,6 @@
       "filter": "linear"
     },
     {
-      "id": "char_mark_horns_off",
-      "file": "assets/ui/char_marks/char_mark_horns_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_horns_on",
-      "file": "assets/ui/char_marks/char_mark_horns_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_horns_blood",
-      "file": "assets/ui/char_marks/char_mark_horns_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_skull_off",
-      "file": "assets/ui/char_marks/char_mark_skull_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_skull_on",
-      "file": "assets/ui/char_marks/char_mark_skull_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_skull_blood",
-      "file": "assets/ui/char_marks/char_mark_skull_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_eye_off",
-      "file": "assets/ui/char_marks/char_mark_eye_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_eye_on",
-      "file": "assets/ui/char_marks/char_mark_eye_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_eye_blood",
-      "file": "assets/ui/char_marks/char_mark_eye_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crown_off",
-      "file": "assets/ui/char_marks/char_mark_crown_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crown_on",
-      "file": "assets/ui/char_marks/char_mark_crown_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crown_blood",
-      "file": "assets/ui/char_marks/char_mark_crown_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_gate_off",
-      "file": "assets/ui/char_marks/char_mark_gate_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_gate_on",
-      "file": "assets/ui/char_marks/char_mark_gate_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_gate_blood",
-      "file": "assets/ui/char_marks/char_mark_gate_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_axe_off",
-      "file": "assets/ui/char_marks/char_mark_axe_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_axe_on",
-      "file": "assets/ui/char_marks/char_mark_axe_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_axe_blood",
-      "file": "assets/ui/char_marks/char_mark_axe_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_dice_off",
-      "file": "assets/ui/char_marks/char_mark_dice_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_dice_on",
-      "file": "assets/ui/char_marks/char_mark_dice_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_dice_blood",
-      "file": "assets/ui/char_marks/char_mark_dice_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crystal_off",
-      "file": "assets/ui/char_marks/char_mark_crystal_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crystal_on",
-      "file": "assets/ui/char_marks/char_mark_crystal_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_crystal_blood",
-      "file": "assets/ui/char_marks/char_mark_crystal_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_watch_off",
-      "file": "assets/ui/char_marks/char_mark_watch_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_watch_on",
-      "file": "assets/ui/char_marks/char_mark_watch_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_watch_blood",
-      "file": "assets/ui/char_marks/char_mark_watch_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_seal_off",
-      "file": "assets/ui/char_marks/char_mark_seal_off.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_seal_on",
-      "file": "assets/ui/char_marks/char_mark_seal_on.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
-      "id": "char_mark_seal_blood",
-      "file": "assets/ui/char_marks/char_mark_seal_blood.png",
-      "size": [
-        24,
-        26
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_char_marks.py (pikselowa, tokeny palety, 24.12.2026)"
-    },
-    {
       "id": "phase_marks",
       "file": "assets/ui/phase/phase_marks.png",
       "size": [
@@ -25573,8 +24360,8 @@
       "source": "art/v3/gen_icons_painted.py g2 (29.12.2026, bryły art/v3/three/ikony/G2/g2.js)",
       "display_scale": 1,
       "filter": "linear",
-      "accent": "alarm",
-      "note": "Automat bitewny: Rozruch – zębatka z podwójną strzałką."
+      "accent": "volt",
+      "note": "Automat bitewny: Rozruch – zębatka z podwójną niebieską strzałką."
     },
     {
       "id": "reel_sym_blood_rain",
@@ -25700,7 +24487,7 @@
       "display_scale": 1,
       "filter": "linear",
       "accent": "bone",
-      "note": "Automat bitewny: Wybuch (waga 0) – bomba z iskrą."
+      "note": "Automat bitewny: Wybuch (waga 0) – steampunkowy ładunek: trzy laski w obejmie, manometr-zapalnik, lont z iskrą."
     },
     {
       "id": "boss_mini",
@@ -26636,22 +25423,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_salt_pump",
-      "file": "assets/sprites/v3/roj/trap_v3_salt_pump.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
-      "note": "pułapka, rodzina mech; duży kadr"
-    },
-    {
       "id": "icon_machine_salt_pump",
       "file": "assets/sprites/v3/roj/icons_traps_salt_pump.png",
       "size": [
@@ -26717,22 +25488,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_exorcism_bell",
-      "file": "assets/sprites/v3/roj/trap_v3_exorcism_bell.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
-      "note": "pułapka, rodzina mech; duży kadr"
-    },
-    {
       "id": "icon_machine_exorcism_bell",
       "file": "assets/sprites/v3/roj/icons_traps_exorcism_bell.png",
       "size": [
@@ -26792,22 +25547,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_relic_mill",
-      "file": "assets/sprites/v3/roj/trap_v3_relic_mill.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
-      "note": "pułapka, rodzina mech; duży kadr"
     },
     {
       "id": "icon_machine_relic_mill",
@@ -26873,22 +25612,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_fear_condenser",
-      "file": "assets/sprites/v3/roj/trap_v3_fear_condenser.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
-      "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
       "id": "icon_machine_fear_condenser",
@@ -27034,22 +25757,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_sigil_projector",
-      "file": "assets/sprites/v3/roj/trap_v3_sigil_projector.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
-      "note": "pułapka, rodzina tesla; duży kadr"
-    },
-    {
       "id": "icon_machine_sigil_projector",
       "file": "assets/sprites/v3/roj/icons_traps_sigil_projector.png",
       "size": [
@@ -27109,22 +25816,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_penance_clock",
-      "file": "assets/sprites/v3/roj/trap_v3_penance_clock.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
-      "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
       "id": "icon_machine_penance_clock",
@@ -27188,22 +25879,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_resonance_cage",
-      "file": "assets/sprites/v3/roj/trap_v3_resonance_cage.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
-      "note": "pułapka, rodzina ecto; duży kadr"
-    },
-    {
       "id": "icon_machine_resonance_cage",
       "file": "assets/sprites/v3/roj/icons_traps_resonance_cage.png",
       "size": [
@@ -27263,22 +25938,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_mist_compressor",
-      "file": "assets/sprites/v3/roj/trap_v3_mist_compressor.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
-      "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
       "id": "icon_machine_mist_compressor",
@@ -27342,22 +26001,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_soul_separator",
-      "file": "assets/sprites/v3/roj/trap_v3_soul_separator.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
-      "note": "pułapka, rodzina ecto; duży kadr"
-    },
-    {
       "id": "icon_machine_soul_separator",
       "file": "assets/sprites/v3/roj/icons_traps_soul_separator.png",
       "size": [
@@ -27417,22 +26060,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_ecto_still",
-      "file": "assets/sprites/v3/roj/trap_v3_ecto_still.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
-      "note": "pułapka, rodzina ecto; duży kadr"
     },
     {
       "id": "icon_machine_ecto_still",
@@ -27496,22 +26123,6 @@
       "note": "obrys celu"
     },
     {
-      "id": "machine_hd_seal_generator",
-      "file": "assets/sprites/v3/roj/trap_v3_seal_generator.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
-      "note": "pułapka, rodzina seal; duży kadr"
-    },
-    {
       "id": "icon_machine_seal_generator",
       "file": "assets/sprites/v3/roj/icons_traps_seal_generator.png",
       "size": [
@@ -27571,22 +26182,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_cleansing_furnace",
-      "file": "assets/sprites/v3/roj/trap_v3_cleansing_furnace.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
-      "note": "pułapka, rodzina seal; duży kadr"
     },
     {
       "id": "icon_machine_cleansing_furnace",
@@ -27678,76 +26273,6 @@
       "source": "art/v3/three/trap_families (three.js, 25.12.2026)",
       "note": "Glif rodziny pułapek na kamieniu (MachineFamilyStones): matryca zgaszona, kłódka (rodzina przed zakupem w Sklepie).",
       "filter": "nearest"
-    },
-    {
-      "id": "machine_horn_crusher_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-horn_crusher.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_horn_crusher_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-horn_crusher-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_horn_crusher_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-horn_crusher-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_horn_crusher_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_horn_crusher.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_horn_crusher",
@@ -27845,76 +26370,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_salt_pump_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-salt_pump.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_salt_pump_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-salt_pump-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_salt_pump_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-salt_pump-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_salt_pump_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_salt_pump.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech; miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_salt_pump",
       "file": "assets/sprites/v3/roj/cards_schematics_all_salt_pump.png",
       "size": [
@@ -28008,76 +26463,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_exorcism_bell_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-exorcism_bell.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_exorcism_bell_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-exorcism_bell-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_exorcism_bell_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-exorcism_bell-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_exorcism_bell_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_exorcism_bell.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_exorcism_bell",
@@ -28175,76 +26560,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_relic_mill_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-relic_mill.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_relic_mill_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-relic_mill-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_relic_mill_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-relic_mill-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_relic_mill_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_relic_mill.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina mech – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_relic_mill",
       "file": "assets/sprites/v3/roj/cards_schematics_all_relic_mill.png",
       "size": [
@@ -28338,76 +26653,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_fear_condenser_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-fear_condenser.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_fear_condenser_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-fear_condenser-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_fear_condenser_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-fear_condenser-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_fear_condenser_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_fear_condenser.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_fear_condenser",
@@ -28505,76 +26750,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_sacred_light_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-sacred_light.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_sacred_light_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-sacred_light-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_sacred_light_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-sacred_light-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_sacred_light_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_sacred_light.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 10; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla – GRAFIKA ZASTĘPCZA (kadr pożyczony, czeka na rysunek autora); miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_sacred_light",
       "file": "assets/sprites/v3/roj/cards_schematics_all_sacred_light.png",
       "size": [
@@ -28668,76 +26843,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_sigil_projector_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-sigil_projector.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_sigil_projector_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-sigil_projector-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_sigil_projector_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-sigil_projector-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_sigil_projector_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_sigil_projector.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 12; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_sigil_projector",
@@ -28835,76 +26940,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_penance_clock_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-penance_clock.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_penance_clock_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-penance_clock-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_penance_clock_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-penance_clock-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_penance_clock_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_penance_clock.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/prasa_duza.png; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina tesla; miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_penance_clock",
       "file": "assets/sprites/v3/roj/cards_schematics_all_penance_clock.png",
       "size": [
@@ -28998,76 +27033,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_resonance_cage_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-resonance_cage.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_resonance_cage_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-resonance_cage-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_resonance_cage_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-resonance_cage-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_resonance_cage_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_resonance_cage.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_resonance_cage",
@@ -29165,76 +27130,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_mist_compressor_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-mist_compressor.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_mist_compressor_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-mist_compressor-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_mist_compressor_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-mist_compressor-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_mist_compressor_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_mist_compressor.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_2.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_mist_compressor",
       "file": "assets/sprites/v3/roj/cards_schematics_all_mist_compressor.png",
       "size": [
@@ -29328,76 +27223,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_soul_separator_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-soul_separator.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_soul_separator_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-soul_separator-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_soul_separator_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-soul_separator-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_soul_separator_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_soul_separator.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 02; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_soul_separator",
@@ -29495,76 +27320,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_ecto_still_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-ecto_still.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_ecto_still_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-ecto_still-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_ecto_still_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-ecto_still-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_ecto_still_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_ecto_still.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 01; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina ecto; miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_ecto_still",
       "file": "assets/sprites/v3/roj/cards_schematics_all_ecto_still.png",
       "size": [
@@ -29660,76 +27415,6 @@
       "note": "taśma work"
     },
     {
-      "id": "machine_seal_generator_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-seal_generator.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_seal_generator_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-seal_generator-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_seal_generator_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-seal_generator-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_seal_generator_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_seal_generator.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 00; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; miniatura; wariant z arkusza, nieużywany"
-    },
-    {
       "id": "schem_card_seal_generator",
       "file": "assets/sprites/v3/roj/cards_schematics_all_seal_generator.png",
       "size": [
@@ -29823,76 +27508,6 @@
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
       "note": "taśma work"
-    },
-    {
-      "id": "machine_cleansing_furnace_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/idle/trap-cleansing_furnace.png",
-      "size": [
-        320,
-        320
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_cleansing_furnace_outline_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/outline/trap-cleansing_furnace-outline.png",
-      "size": [
-        330,
-        330
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "style": "v6",
-      "display_scale": 0.4,
-      "floor_scale": 1.225,
-      "floor_filter": "linear",
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "obrys celu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "machine_hd_cleansing_furnace_sheet",
-      "file": "assets/sprites/v6_3/machines/traps/hd/trap-cleansing_furnace-hd.png",
-      "size": [
-        512,
-        512
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; duży kadr do panelu; wariant z arkusza, nieużywany"
-    },
-    {
-      "id": "icon_machine_cleansing_furnace_sheet",
-      "file": "assets/ui/machines/icons/icon_machine_cleansing_furnace.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "linear",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "art/v3/cut_traps_25_12.py (pulapki_25_12/arkusz_1.png kadr 11; ilustracja autora 25.12.2026)",
-      "note": "pułapka, rodzina seal; miniatura; wariant z arkusza, nieużywany"
     },
     {
       "id": "schem_card_cleansing_furnace",
@@ -30033,22 +27648,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_curse_splitter",
-      "file": "assets/sprites/v3/roj/trap_v3_curse_splitter.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
-      "note": "pułapka, rodzina seal; duży kadr"
     },
     {
       "id": "icon_machine_curse_splitter",
@@ -30205,22 +27804,6 @@
       "status": "ok",
       "source": "art/v3/roj_traps_wire.py",
       "note": "obrys celu"
-    },
-    {
-      "id": "machine_hd_sin_archive",
-      "file": "assets/sprites/v3/roj/trap_v3_sin_archive.png",
-      "size": [
-        240,
-        240
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Maszyny",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
-      "note": "pułapka, rodzina seal; duży kadr"
     },
     {
       "id": "icon_machine_sin_archive",
@@ -30616,54 +28199,6 @@
         292
       ],
       "note": "para ze szwu rolety (ReelModeSwap); `at` – px panelu"
-    },
-    {
-      "id": "reel_mode_swap_badge_battle",
-      "file": "assets/sprites/v3/roj/reel_mode_swap_badge_battle.png",
-      "size": [
-        168,
-        56
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
-      "display_scale": 1,
-      "filter": "nearest",
-      "at": [
-        175,
-        180
-      ],
-      "text": [
-        84,
-        34
-      ],
-      "note": "tabliczka trybu bitewnego; `text` – środek napisu"
-    },
-    {
-      "id": "reel_mode_swap_badge_calm",
-      "file": "assets/sprites/v3/roj/reel_mode_swap_badge_calm.png",
-      "size": [
-        168,
-        56
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/reel_mode_swap",
-      "display_scale": 1,
-      "filter": "nearest",
-      "at": [
-        175,
-        180
-      ],
-      "text": [
-        84,
-        34
-      ],
-      "note": "tabliczka trybu zwykłego; `text` – środek napisu"
     },
     {
       "id": "fx_trap_bolt",
@@ -31219,22 +28754,6 @@
       "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): okno piętra: biuro, ciepła biel"
     },
     {
-      "id": "trans_floor_shaft_ropes",
-      "file": "assets/sprites/v3/roj/trans_floor_shaft_ropes.png",
-      "size": [
-        160,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): cztery liny nośne, powtarzalne w pionie co 1080 px"
-    },
-    {
       "id": "trans_floor_shaft_ropes_cw",
       "file": "assets/sprites/v3/roj/trans_floor_shaft_ropes_cw.png",
       "size": [
@@ -31766,22 +29285,6 @@
       ]
     },
     {
-      "id": "done_ink_a_empty",
-      "file": "assets/sprites/v3/roj/done_ink_a_empty.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
       "id": "done_ink_a_empty_s",
       "file": "assets/sprites/v3/roj/done_ink_a_empty_s.png",
       "size": [
@@ -31830,43 +29333,11 @@
       "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR), ton 0 – czarny tusz z białym"
     },
     {
-      "id": "done_ink_a_1",
-      "file": "assets/sprites/v3/roj/done_ink_a_1.png",
-      "size": [
-        96,
-        104
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
       "id": "done_ink_a_1_s",
       "file": "assets/sprites/v3/roj/done_ink_a_1_s.png",
       "size": [
         48,
         52
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/done_ink_a/",
-      "note": "odznaka ukończenia klasy (CharDoneBadge.PAIR)"
-    },
-    {
-      "id": "done_ink_a_2",
-      "file": "assets/sprites/v3/roj/done_ink_a_2.png",
-      "size": [
-        96,
-        104
       ],
       "scale": 1,
       "frames": 1,
@@ -35788,42 +33259,6 @@
       "note": "umiejętność OŚLEPIENIE"
     },
     {
-      "id": "fx_ability_sacred_light_rays",
-      "file": "assets/sprites/v3/roj/ability_sacred_light_rays.png",
-      "size": [
-        480,
-        256
-      ],
-      "scale": 3,
-      "frames": 8,
-      "fps": 14,
-      "hit_frame": 1,
-      "category": "Efekty",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
-      "note": "umiejętność OŚLEPIENIE"
-    },
-    {
-      "id": "fx_ability_sacred_light_hit",
-      "file": "assets/sprites/v3/roj/ability_sacred_light_hit.png",
-      "size": [
-        64,
-        96
-      ],
-      "scale": 1,
-      "frames": 9,
-      "fps": 12,
-      "hit_frame": 1,
-      "category": "Efekty",
-      "filter": "nearest",
-      "display_scale": 1.0,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
-      "note": "umiejętność OŚLEPIENIE"
-    },
-    {
       "id": "ability_salt_pump_cast",
       "file": "assets/sprites/v3/roj/ability_salt_pump_cast.png",
       "size": [
@@ -36157,12 +33592,10 @@
     {"id": "battle_a_niche", "file": "assets/sprites/v3/roj/battle_a_niche.png", "size": [116, 188], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "dy": 10, "note": "panel bojowy a: komora zaklęcia zapalona; środek grafiki = środek komory, `dy` – góra względem ołtarza"},
     {"id": "battle_a_tank", "file": "assets/sprites/v3/roj/battle_a_tank.png", "size": [480, 140], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [60, 140], "fps": 5, "points": [[17, 633], [442, 633]], "level_y": [768, 654], "note": "panel bojowy a: ektoplazma w bańce, pętla; kod odsłania od dołu, `level_y` – lustro przy 0 i 1"},
     {"id": "battle_a_surface", "file": "assets/sprites/v3/roj/battle_a_surface.png", "size": [480, 18], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [60, 18], "fps": 5, "note": "panel bojowy a: lustro ektoplazmy; środek pionowy = poziom"},
-    {"id": "battle_a_pipe", "file": "assets/sprites/v3/roj/battle_a_pipe.png", "size": [519, 216], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [519, 18], "fps": 10, "at": [0, 8], "note": "panel bojowy a: przepływ w kolektorze (klatki jedna pod drugą), `at` – px ołtarza"},
     {"id": "battle_a_lamp", "file": "assets/sprites/v3/roj/battle_a_lamp.png", "size": [30, 30], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "points": [[479.7, 330.3], [487.5, 359.3], [487.5, 450.7], [479.7, 479.7], [38.3, 479.7], [30.5, 450.7], [30.5, 359.3], [38.3, 330.3]], "note": "panel bojowy a: zapalona lampka tarczy (zostało życia bossa / fali), `points` – środki zgodnie z zegarem"},
     {"id": "battle_a_gears_l", "file": "assets/sprites/v3/roj/battle_a_gears_l.png", "size": [768, 310], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [64, 310], "at": [34, 250], "note": "panel bojowy a: zębatka za szkłem, obrót o jeden ząb"},
     {"id": "battle_a_gears_r", "file": "assets/sprites/v3/roj/battle_a_gears_r.png", "size": [768, 310], "scale": 1, "frames": 12, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [64, 310], "at": [421, 250], "note": "panel bojowy a: zębatka za szkłem, obrót o jeden ząb"},
     {"id": "battle_a_arc", "file": "assets/sprites/v3/roj/battle_a_arc.png", "size": [3520, 100], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [440, 100], "fps": 14, "at": [40, 0], "note": "panel bojowy a: łuki między izolatorami a szczytem"},
-    {"id": "battle_a_corona", "file": "assets/sprites/v3/roj/battle_a_corona.png", "size": [960, 76], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [120, 76], "fps": 12, "points": [[4, 28], [395, 28]], "note": "panel bojowy a: drobne wyładowania na cewkach"},
     {"id": "battle_a_slot", "file": "assets/sprites/v3/roj/battle_a_slot.png", "size": [2736, 368], "scale": 1, "frames": 8, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [342, 368], "fps": 14, "at": [88, 222], "note": "panel bojowy a: iskry w szczelinie okna bębnów (kręcenie, wygrana)"},
     {"id": "battle_a_hand_floor", "file": "assets/sprites/v3/roj/battle_a_hand_floor.png", "size": [40, 56], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-20, -259], "note": "panel bojowy a: wskazówka zegara piętra, obrót wokół środka tarczy"},
     {"id": "battle_a_hand_sec", "file": "assets/sprites/v3/roj/battle_a_hand_sec.png", "size": [40, 62], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a2/ (28.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-20, -261], "note": "panel bojowy a: wskazówka sekundowa"},
@@ -36179,7 +33612,6 @@
     {"id": "battle_lever_b_front", "file": "assets/sprites/v3/roj/battle_lever_b_front.png", "size": [119, 250], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/dzwignia_bojowa/ (28.12.2026)", "display_scale": 1, "filter": "linear", "note": "dźwignia automatu bojowego: dławnica, stopa i szkło"},
     {"id": "battle_lever_b_glow", "file": "assets/sprites/v3/roj/battle_lever_b_glow.png", "size": [96, 160], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/dzwignia_bojowa/ (28.12.2026)", "display_scale": 1, "filter": "linear", "note": "dźwignia automatu bojowego: poświata cylindra"},
     {"id": "battle_lever_ghost", "file": "assets/sprites/v3/roj/battle_lever_ghost.png", "size": [26, 32], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/dzwignia_bojowa/ (28.12.2026)", "display_scale": 1, "filter": "linear", "note": "dźwignia automatu bojowego: duszek w wizjerze i cylindrze"},
-    {"id": "battle_a_needle", "file": "assets/sprites/v3/roj/battle_a_needle.png", "size": [20, 32], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/panel_bojowy_a/ (27.12.2026)", "display_scale": 1, "filter": "linear", "offset": [-10, -24], "points": [[50, 198], [469, 198]], "note": "panel bojowy a: wskazówka manometru ładunku, `points` – osie (px ołtarza)"},
     {
       "id": "side_panel_play_wall",
       "file": "assets/ui/side_panel/v6/play/play_wall.png",

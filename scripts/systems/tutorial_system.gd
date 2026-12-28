@@ -44,7 +44,6 @@ const SOURCE_ASK := "ask"
 const SOURCE_REPLAY := "replay"
 const THEN_LIVE := "go_live"
 const THEN_SEEN := "mark_seen"
-const FACE_DEFAULT := "neutral"
 const NEXT_KEY := "UI_TUT_NEXT"
 ## Okablowanie i pamiec podreczna – poza zapisem zlecenia.
 const SAVE_SKIP: Array[StringName] = [&"_links", &"_queue", &"_busy", &"_starting", &"_need_key", &"_need_ok"]
@@ -546,7 +545,7 @@ func _announce() -> void:
 	_sync_pause()
 	var d := _current()
 	EventBus.emit(&"tutorial_step", {"step": _step_id(), "index": pos + 1, "total": steps().size(), "aside": aside,
-		"face": str(d.get("face", FACE_DEFAULT)), "pauses": bool(d.get("pause", false))})
+		"pauses": bool(d.get("pause", false))})
 
 
 func _emit_done(id: String, by: String, since: int) -> void:
@@ -583,7 +582,7 @@ func to_json() -> Dictionary:
 		"active": active, "step": _step_id(), "text_key": str(d.get("text_key", "")), "text_args": args,
 		"highlight": (d.get("highlight", []) as Array).duplicate(), "call_state": call_state,
 		"index": pos + 1 if active else 0, "total": steps().size() if active else 0,
-		"face": str(d.get("face", FACE_DEFAULT)) if active else "", "aside": aside,
+		"aside": aside,
 		"next_enabled": next_on and not GameAPI.menu_open,
 		"next_key": str(d.get("next_key", NEXT_KEY)) if not d.is_empty() else "", "pauses": bool(d.get("pause", false)),
 	}

@@ -4,8 +4,8 @@
 # bryły co symbole bębna, Nearest, px na komórkę = `scale` wpisu; czasy `hit`/`out`/`hold`/`still` we wpisie manifestu
 # w klatkach):
 #   Krew – moneta wbija się w stos (skórka `blood`: serce pęka w imadle); Dusze – teczka się otwiera;
-#   Czas – zegarek na łańcuchu; najwyższa – Szef;
-#   schemat – nóż przybija zwój, arkusz się rozwija, na nim rysuje się Maszyna (`schem_ink_<id>`; bez wielkiego
+#   Czas – złoty zegarek na łańcuchu, wokół opada złoty pył; najwyższa – Szef;
+#   schemat – zwój uderza i się rozwija (sam rysunek, bez noża i krwi – autor 29.12.2026), na nim rysuje się Maszyna (`schem_ink_<id>`; bez wielkiego
 #   napisu – autor 24.12.2026), potem symbol LECI do ikony MASZYN na murze pod zegarem (ReelBonusLower).
 # Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
 # `out` stoi tak długo, żeby dało się go przeczytać (CAPTION_S).
@@ -58,13 +58,15 @@ const ARRIVE_S := 0.40
 const LAND_SHAKE := [3.0, 0.12]
 const BIG_EXIT_S := 0.2
 const INK_ID := "schem_ink_%s"
-const INK_OFF := Vector2(-20, 30)
+const INK_OFF := Vector2(0, 30)
 const INK_H := 324.0
 const INK_OUT_S := 0.10
 const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
 const SIL_SHADER := preload("res://shaders/reel_silhouette.gdshader")
 const SCHEMATIC := "schematic"
 const JACKPOT := "jackpot"
+## symbol schematu w pokazie (lot, podpis): sam rysunek – pole bębna ma własny
+const SCHEMATIC_SHEET := &"reel_drum_schematic_sheet"
 ## wstrząs w kulminacji [px, s]
 const SHAKE := {"big_blood": [6.0, 0.22], "big_souls": [4.0, 0.16], "big_sand": [4.0, 0.16], SCHEMATIC: [8.0, 0.24],
 	JACKPOT: [11.0, 0.40]}
@@ -386,7 +388,7 @@ func _fade() -> float:
 
 # --- dźwięk, wstrząs, światło ---
 
-## Dźwięk nagrody trafia kulminacją pliku w kulminację taśmy; nóż i Szef – dodatkowo huk.
+## Dźwięk nagrody trafia kulminacją pliku w kulminację taśmy; zwój i Szef – dodatkowo huk.
 func _sounds() -> void:
 	if sfx == null:
 		return
@@ -457,7 +459,7 @@ func _update_caption() -> void:
 	_caption.update(_a - from, (_a - off) / CAPTION_OUT.y)
 
 
-## Światło od lądowania, rozbłysk w kulminacji (schemat – z wejściem podpisu), wybuch: nóż schematu i Szef.
+## Światło od lądowania, rozbłysk w kulminacji (schemat – z wejściem podpisu), wybuch: uderzenie zwoju i Szef.
 func _update_big() -> void:
 	if Settings.reduce_motion:
 		var glow := 1.0 if _sym == SCHEMATIC else 0.5 + 0.5 * clampf(1.0 - _a / 0.4, 0.0, 1.0)
@@ -577,7 +579,8 @@ func _draw_fly() -> void:
 
 ## Symbol pola po łuku `a` → `b` ze smugą sylwetek; `scale_at(u)` – skala na drodze.
 func _draw_symbol(a: Vector2, b: Vector2, arc: float, scale_at: Callable, u: float) -> void:
-	var tex := UiAssets.texture(CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % _sym)))
+	var tex := UiAssets.texture(SCHEMATIC_SHEET if _sym == SCHEMATIC
+		else CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % _sym)))
 	if tex == null:
 		return
 	var ctrl := Vector2((a.x + b.x) * 0.5, minf(a.y, b.y) - arc)

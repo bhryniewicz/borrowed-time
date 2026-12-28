@@ -100,6 +100,8 @@ Od 29.12.2026 pokaz gra na TYCH SAMYCH bryłach co symbole bębna (`../ikony/G3/
 ekranie (`scale` wpisu), 30 kl./s, tokeny i półtony ikon, alfa 0/255, Nearest; klatki przycięte, `margin` w `.tres`.
 
 - `models.js` – bryły (ikony przejęte przez `kit.adopt`, ruchome części osobno); serce w imadle = skórka `blood`.
+- 29.12.2026 (autor): schemat to sam rysunek, bez noża i krwi – także symbol w locie i w podpisie (`schematic_sheet` w
+  `../ikony/G3`); zegarek bez obręczy, wokół opada złoty pył (`dust`), `out` − `hit` = 1,38 s, więc taśma się nie zatrzymuje.
 - `prizes.js` – sceny: `update(t)` to czysta funkcja czasu; `big_coin` = Krew w skórce monet. `T` = zdarzenia (s).
 - `kit.js` – shader zapisuje numer barwy, części i głębię; `paint` = rampy ikon malowanych; obrys `void`. W serwerze
   `render.mjs` leży pod `/prizekit.js`, bo `/kit.js` to klocki ikon.

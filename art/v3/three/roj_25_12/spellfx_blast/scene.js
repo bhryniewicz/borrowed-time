@@ -1,6 +1,6 @@
-// Wybuch: kapsuła kotłowa (rzucenie, lot), dym za nią i eksplozja na linii stworów.
+// Wybuch: ładunek z ikony zaklęcia – trzy laski w obejmie z manometrem (rzucenie, lot), dym za nią i eksplozja na linii stworów.
 // Jednostka = 1 logiczny piksel (w pliku 2×2). Wyjście: R = światło, G = żar, B = rodzaj/8
-// (1 dym i ogień, 2 stal, 3 czyste światło, 4 sadza na posadzce). Kolory nadaje pack.py.
+// (1 dym i ogień, 2 stal, 3 czyste światło, 4 sadza na posadzce, 5 mosiądz). Kolory nadaje pack.py.
 import * as THREE from 'three';
 const SS = 5, PITCH = Math.asin(0.3); // posadzka widziana pod kątem: koło = elipsa 1 : 0,3
 const SIZE = { cast: [96, 96, 70, 12], fly: [64, 64, 32, 8], trail: [48, 48, 26, 8], hit: [480, 180, 108, 14] }; // w, h, y punktu (0,0) od góry, klatki
@@ -20,6 +20,7 @@ const NOISE = `float h3(vec3 p){ p = fract(p*.3183099+vec3(.71,.113,.419)); p *=
  float fbm(vec3 p){ return vn(p)*.6+vn(p*2.1+3.7)*.28+vn(p*4.3+9.1)*.12; }`;
 const glow = { value: new THREE.Vector4(0, 8, 0, 0) }; // xyz + zasięg światła żaru (0 = brak)
 function mat(kind, heat = 0) {
+  const metal = kind === 2 || kind === 5;
   return new THREE.ShaderMaterial({ side: THREE.DoubleSide,
     uniforms: { uHeat: { value: heat }, uErode: { value: 0 }, uSeed: { value: rnd() * 40 }, uGlow: glow },
     vertexShader: `varying vec3 n, p, o; uniform float uSeed; ${NOISE}
@@ -28,8 +29,8 @@ function mat(kind, heat = 0) {
       vec4 w = modelMatrix*vec4(q,1.); p = w.xyz; n = mat3(modelMatrix)*normal; gl_Position = projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `varying vec3 n, p, o; uniform float uHeat, uErode, uSeed; uniform vec4 uGlow; ${NOISE}
       void main(){ vec3 g = normalize(cross(dFdx(p), dFdy(p)));
-      vec3 f = ${kind === 1 ? 'normalize(normalize(n)*.55 + g*.75)' : kind === 2 ? 'normalize(normalize(n)*.7+g*.3)' : 'g'};
-      if (!gl_FrontFacing && ${kind === 2 ? 'true' : 'false'}) f = -f;
+      vec3 f = ${kind === 1 ? 'normalize(normalize(n)*.55 + g*.75)' : metal ? 'normalize(normalize(n)*.7+g*.3)' : 'g'};
+      if (!gl_FrontFacing && ${metal ? 'true' : 'false'}) f = -f;
       float l = clamp(dot(f, normalize(vec3(-.55,.72,.42)))*.55+.45, 0., 1.), h = uHeat;
       ${kind === 1 ? `float a = fbm(p*.16+uSeed), b = fbm(o*2.6+uSeed*2.);
         if (b < uErode) discard;
@@ -37,7 +38,7 @@ function mat(kind, heat = 0) {
         l = (l*1.05 - .1 + (b-.5)*.34) * mix(.62, 1.06, smoothstep(0., 74., p.y + uGlow.y*step(uGlow.w,0.)*4.));
         if (uGlow.w > 0.) { vec3 d = uGlow.xyz-p; float k = 1.-clamp(length(d)/uGlow.w,0.,1.);
           h = max(h, k*(.35+.45*max(dot(f,normalize(d)),0.))); }` : ''}
-      ${kind === 2 ? 'h = uHeat*(.6+.55*fbm(o*.35+uSeed)) + uHeat*.35*(l-.5);' : ''}
+      ${metal ? 'h = uHeat*(.6+.55*fbm(o*.35+uSeed)) + uHeat*.35*(l-.5);' : ''}
       ${kind === 3 ? 'if (uErode > 0. && fbm(p*vec3(.09,.09,.3)+uSeed) < uErode) discard;' : ''}
       ${kind === 4 ? `float r = length(o.xy), e = fbm(vec3(o.xy*5.,uSeed)); float ang = atan(o.y,o.x);
         float ray = fbm(vec3(cos(ang)*4.,sin(ang)*4.,uSeed+7.));
@@ -49,31 +50,31 @@ const PUFF = new THREE.IcosahedronGeometry(1, 5);
 const mesh = (geo, kind, heat = 0) => new THREE.Mesh(geo, mat(kind, heat));
 const puffAt = (m, x, y, z, r, heat, erode) => { m.visible = r > 0.3 && erode < .8; m.position.set(x, y, z); m.scale.setScalar(Math.max(r, .01)); m.material.uniforms.uHeat.value = heat; m.material.uniforms.uErode.value = erode; };
 
-// ---- kapsuła ciśnieniowa: walec kotła z dennicami, obręcze, nity, okienko z żarem, zawór z kółkiem
+// ---- ładunek (jak assets/ui/reels/sym_blast.png): trzy żeliwne laski w mosiężnych okuciach, obejma, manometr z przodu i z tyłu, lont z iskrą
 function bomb() {
   const g = new THREE.Group(), steel = [], hot = [];
-  const add = (geo, kind, set) => { const m = mesh(geo, kind); g.add(m); (kind === 2 ? steel : hot).push(m); if (set) set(m); return m; };
-  add(new THREE.CapsuleGeometry(11, 9, 10, 28), 2);
-  for (const y of [-6, 6]) {
-    add(new THREE.TorusGeometry(11.6, 1.7, 8, 28), 2, (m) => { m.position.y = y; m.rotation.x = Math.PI / 2; });
-    for (let i = 0; i < 10; i++) add(new THREE.SphereGeometry(1.25, 8, 6), 2, (m) => { const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 13, y, Math.sin(a) * 13); });
+  const add = (geo, kind, set) => { const m = mesh(geo, kind); g.add(m); (kind === 3 ? hot : steel).push(m); if (set) set(m); return m; };
+  for (const [x, top] of [[-10.5, 13], [0, 17], [10.5, 13]]) {
+    add(new THREE.CylinderGeometry(4.9, 4.9, top + 15, 20), 2, (m) => { m.position.set(x, (top - 15) / 2, 0); });
+    for (const y of [top, -15]) add(new THREE.CylinderGeometry(5.6, 5.6, 4.6, 20), 5, (m) => { m.position.set(x, y, 0); });
   }
-  for (const a of [0, Math.PI]) { // okienka z żarem z przodu i z tyłu
-    add(new THREE.CylinderGeometry(5, 5, 2.4, 18), 2, (m) => { m.position.set(Math.sin(a) * 11, 0, Math.cos(a) * 11); m.rotation.x = Math.PI / 2; });
-    add(new THREE.CylinderGeometry(3.5, 3.5, 3.4, 18), 3, (m) => { m.position.set(Math.sin(a) * 11, 0, Math.cos(a) * 11); m.rotation.x = Math.PI / 2; });
+  add(new THREE.BoxGeometry(33, 6, 11.6), 5);
+  for (const a of [0, Math.PI]) {
+    const at = (m, r, x = 0, y = 0) => { m.position.set(Math.cos(a) * x, y, Math.cos(a) * r); };
+    add(new THREE.CylinderGeometry(8.6, 8.6, 4, 28), 5, (m) => { at(m, 6.5); m.rotation.x = Math.PI / 2; });
+    add(new THREE.CylinderGeometry(6, 6, 4.6, 28), 3, (m) => { at(m, 6.8); m.rotation.x = Math.PI / 2; m.userData.heat = .97; });
+    add(new THREE.BoxGeometry(2, 8, .8), 3, (m) => { at(m, 9.6, .8, .8); m.rotation.z = -Math.cos(a) * .8; m.userData.heat = .5; });
   }
-  add(new THREE.CylinderGeometry(3, 4, 6, 12), 2, (m) => { m.position.y = 17; });
-  add(new THREE.TorusGeometry(5.6, 1.3, 8, 20), 2, (m) => { m.position.y = 21; m.rotation.x = Math.PI / 2 - .35; });
-  for (let i = 0; i < 2; i++) add(new THREE.BoxGeometry(11, 1.3, 1.3), 2, (m) => { m.position.y = 21; m.rotation.set(-.35, i * Math.PI / 2, 0); });
-  add(new THREE.ConeGeometry(5, 5, 6), 2, (m) => { m.position.y = -17.5; m.rotation.x = Math.PI; });
-  g.heat = (v) => { steel.forEach((m) => { m.material.uniforms.uHeat.value = v; }); hot.forEach((m) => { m.material.uniforms.uHeat.value = clamp(.6 + v * .7); }); };
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 18, 0], [.5, 23, 0], [5, 24.5, 0], [10, 22.5, 0]].map((p) => new THREE.Vector3(...p))), 20, 1.3, 8), 2);
+  add(new THREE.OctahedronGeometry(3.4), 3, (m) => { m.position.set(11, 22.5, 0); });
+  g.heat = (v) => { steel.forEach((m) => { m.material.uniforms.uHeat.value = v; }); hot.forEach((m) => { m.material.uniforms.uHeat.value = m.userData.heat ?? clamp(.8 + v * .3); }); };
   return g;
 }
 
 const tapes = {};
 function stage(name) { const sc = new THREE.Scene(); tapes[name] = { sc }; return sc; }
 
-// ---- cast: kapsuła wyjeżdża znad ołtarza, rozgrzewa się, para bije z zaworu, start na klatce 5
+// ---- cast: ładunek wyjeżdża znad ołtarza, rozgrzewa się, para bije spod okuć, start na klatce 5
 {
   seed(11); const sc = stage('cast'), b = bomb(); sc.add(b);
   const jets = [], kick = [], sparks = [];
@@ -93,7 +94,7 @@ function stage(name) { const sc = new THREE.Scene(); tapes[name] = { sc }; retur
     ring.visible = u >= 0 && u < 3; ring.scale.setScalar(16 + 11 * (u + .4)); ring.position.y = 6; ring.material.uniforms.uHeat.value = 1 - u * .22; ring.material.uniforms.uErode.value = u > 1 ? .45 : 0;
   };
 }
-// ---- fly: pełny obrót kapsuły w pętli + płomień i dym zostające z prawej (leci w lewo)
+// ---- fly: pełny obrót ładunku w pętli + płomień i dym zostające z prawej (leci w lewo)
 {
   seed(23); const sc = stage('fly'), b = bomb(); sc.add(b); b.heat(0); b.scale.setScalar(.92);
   const puffs = [];
@@ -125,16 +126,16 @@ function stage(name) { const sc = new THREE.Scene(); tapes[name] = { sc }; retur
   const mkRing = (w) => { const m = mesh(new THREE.RingGeometry(1 - w, 1, 128), 3, 1); m.rotation.x = -Math.PI / 2; m.position.y = 1; sc.add(m); return m; };
   const ringA = mkRing(.05), ringB = mkRing(.045);
   const scorch = mesh(new THREE.PlaneGeometry(2.4, 2.4), 4); scorch.rotation.x = -Math.PI / 2; scorch.scale.setScalar(98); sc.add(scorch);
-  // odłamki: gięte blachy kotła, nity, trzy duże kawałki (dennica, obręcz, kółko zaworu)
+  // odłamki: gięte blachy lasek, nity, trzy duże kawałki (okucie laski, obejma, manometr)
   const plate = (w, h, bend) => new THREE.CylinderGeometry(w / bend, w / bend, h, 6, 1, false, 0, bend);
   const shards = [];
   for (let i = 0; i < 60; i++) {
     let o, big = 0;
-    if (i === 0) { o = mesh(new THREE.SphereGeometry(9, 16, 8, 0, 6.283, 0, 1.4), 2); big = 1; }
-    else if (i === 1) { o = mesh(new THREE.TorusGeometry(10, 2, 8, 20, 4.4), 2); big = 1; }
+    if (i === 0) { o = mesh(new THREE.CylinderGeometry(6.4, 6.4, 7, 18), 5); big = 1; }
+    else if (i === 1) { o = mesh(new THREE.TorusGeometry(10, 2, 8, 20, 4.4), 5); big = 1; }
     else if (i === 2) {
-      o = new THREE.Group(); o.add(mesh(new THREE.TorusGeometry(7, 1.6, 8, 20), 2)); big = 1;
-      for (let j = 0; j < 2; j++) { const q = mesh(new THREE.BoxGeometry(13, 1.7, 1.7), 2); q.rotation.z = j * Math.PI / 2; o.add(q); }
+      o = new THREE.Group(); o.add(mesh(new THREE.TorusGeometry(7, 1.8, 8, 20), 5)); big = 1;
+      o.add(mesh(new THREE.CylinderGeometry(6.4, 6.4, 1.6, 20).rotateX(Math.PI / 2), 2), mesh(new THREE.BoxGeometry(1.7, 8, 2.4), 5));
     } else if (i < 30) { const g = plate(rr(5, 10), rr(5, 12), rr(.8, 1.5)); g.center(); o = mesh(g, 2); }
     else o = mesh(new THREE.BoxGeometry(rr(1.6, 3), rr(1.6, 4), rr(1.4, 2.4)), 2);
     sc.add(o);

@@ -10,6 +10,8 @@ const PLANS := [[{"kind": "horde", "count": 30}], [{"kind": "horde", "count": 1}
 ## Kazde krecenie zbiera dokladnie jedno zaklecie (dolewka czasu).
 const ONE_SPELL := {"battle_reels.symbols": [{"id": "overtime", "weight": 1, "spell": "overtime"}],
 	"battle_reels.spells.overtime.charge_need": 9, "battle_reels.manual.parts": PARTS}
+## Magazyn na wiecej niz jeden ladunek (w podstawie: 1, bez nadwyzki).
+const BIG_STORAGE := {"battle_reels.storage": {"max_charges": 3, "overflow": true}}
 
 var rec: RefCounted = null
 
@@ -127,15 +129,67 @@ func test_symbols_over_ready_are_lost() -> void:
 	assert_true(bool(_meter()["ready"]), "po rzucie zbiera od nowa")
 
 
-## Nadwyzka krecenia, ktore zapelnilo komore: pelne progi wzmacniaja rzut, reszta zostaje (jak w auto).
-func test_surplus_of_the_filling_spin_stays() -> void:
+## Jeden ladunek: 9 symboli przy progu 4 to nadal jeden rzut, a nadwyzka przepada.
+func test_surplus_of_the_filling_spin_is_lost() -> void:
 	_horde({"battle_reels.spells.overtime.charge_need": 4})
+	_give_both()
+	_pull()
+	assert_eq([_meter()["have"], _meter()["ready"]], [4, true])
+	assert_eq(Flow.action(&"battle_cast")["preview"], {"count": 1, "overload": false})
+	assert_eq(rec.call(&"of", "battle_reels_spun")[0]["gained"], {"overtime": 4}, "tyle przyjela komora")
+	assert_true(_cast())
+	assert_eq(int(rec.call(&"of", "spell_cast")[0]["count"]), 1)
+	assert_eq([_meter()["have"], _meter()["ready"]], [0, false])
+
+
+## Z wiekszym magazynem (przyszly przedmiot albo perk): progi wzmacniaja rzut, reszta zostaje.
+func test_bigger_storage_keeps_surplus() -> void:
+	_horde(BIG_STORAGE.merged({"battle_reels.spells.overtime.charge_need": 4}))
 	_give_both()
 	_pull()
 	assert_eq([_meter()["have"], _meter()["ready"]], [4, true])
 	assert_true(_cast())
 	assert_eq(int(rec.call(&"of", "spell_cast")[0]["count"]), 2)
 	assert_eq([_meter()["have"], _meter()["ready"]], [1, false])
+
+
+## Najwyzsza stawka tez nie robi z ladunku dwoch.
+func test_top_stake_still_gives_one_charge() -> void:
+	_horde({"battle_reels.stakes": [{"cost_mult": 1, "gain_mult": 6, "overload": true}]})
+	assert_false(bool(BattleReelSystem.stakes_json()[0]["overload"]), "stawka nie obiecuje przeladowania")
+	_pull()
+	_give_both()
+	_pull()
+	assert_true(_cast())
+	assert_eq(rec.call(&"of", "spell_cast").map(func(p: Dictionary) -> Array:
+		return [p["trigger"], int(p["count"]), p["overload"]]), [["auto", 1, false], ["manual", 1, false]])
+
+
+## Bez kompletu czesci leca wszystkie pelne komory naraz; z kompletem wszystkie czekaja.
+func test_all_full_chambers_cast_or_wait(parts: int = use_parameters([0, 1, 2])) -> void:
+	_horde({"battle_reels.symbols": DB.balance.get_value("battle_reels.symbols")})
+	for i in parts:
+		_give(PARTS[i])
+	var ids := BattleReelSystem.meter_ids()
+	for id in ids:
+		DB.balance.override("battle_reels.spells.%s.charge_need" % id, 1)
+		Run.battle.meters[id] = 1
+	_pull()
+	var manual := parts == PARTS.size()
+	assert_eq(rec.call(&"count", "spell_cast"), 0 if manual else ids.size())
+	for id in ids:
+		assert_eq(bool(_meter(id)["ready"]), manual, id)
+		assert_eq(_cast(id), manual, id)
+	assert_eq(rec.call(&"count", "spell_cast"), ids.size())
+
+
+func test_old_save_with_double_charge_is_trimmed() -> void:
+	_horde()
+	_give_both()
+	Run.battle.trigger.hold("overtime", 2, true)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
+	assert_eq(Flow.action(&"battle_cast")["preview"], {"count": 1, "overload": false})
 
 
 func test_each_chamber_is_its_own_button() -> void:
@@ -153,7 +207,7 @@ func test_each_chamber_is_its_own_button() -> void:
 
 
 func test_overload_waits_with_the_chamber() -> void:
-	_horde({"battle_reels.stakes": [{"cost_mult": 1, "gain_mult": 1, "overload": true}]})
+	_horde(BIG_STORAGE.merged({"battle_reels.stakes": [{"cost_mult": 1, "gain_mult": 1, "overload": true}]}))
 	_give_both()
 	_pull()
 	assert_true(_cast())
@@ -265,7 +319,7 @@ func test_perk_block_returns_part() -> void:
 
 
 func test_save_keeps_ready_and_parts() -> void:
-	_horde({"battle_reels.spells.overtime.charge_need": 4})
+	_horde(BIG_STORAGE.merged({"battle_reels.spells.overtime.charge_need": 4}))
 	_give_both()
 	_pull()
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))

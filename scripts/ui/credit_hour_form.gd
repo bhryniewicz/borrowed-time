@@ -1,10 +1,10 @@
 # CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku firmy:
 # papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
-# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej z lewej
-# opcja WSZYSTKO ALBO NIC (CreditHourGamble), z prawej pole stempla (CreditHourSeal), a w stopce – jak na raporcie –
-# mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje zawsze
-# najwyżej jeden odcisk: teczka działu (zapłacono) albo wynik losowania (`stamp_verdict`).
-# Przebieg: zaznaczona kara → strzałka „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
+# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej dwa równe pola
+# na pieczątkę ze znakami (autor 29.12.2026): z lewej WSZYSTKO ALBO NIC (CreditHourGamble), z prawej PŁACĘ
+# (CreditHourSeal), a w stopce – jak na raporcie – mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje
+# zawsze najwyżej jeden odcisk, w polu wybranej decyzji: teczka działu (zapłacono) albo wynik rzutu (`stamp_verdict`).
+# Przebieg: zaznaczona kara → „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
 # sygnał `stamped`; klik w grę → sygnał `gambled`, rzut monetą prowadzi ekran (CoinTossView). „Ogranicz ruch”:
 # druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
 class_name CreditHourForm
@@ -13,14 +13,15 @@ extends Control
 signal stamped(term: String)  # stempel uderzył – kara do pobrania
 signal gambled(term: String)
 
+const SignField := preload("res://scripts/ui/paper_sign_field.gd")
 const ART := &"form_credit"
 const SIZE := Vector2(880, 1032)
 const TEXT_X := 36.0
 const TEXT_W := 814.0
 const FIELD_X := 280.0  # lewa krawędź wpisanych wartości
 const HEAD := Rect2(36, 31, 814, 24)
-# Linie arkusza (gen_credit_hour.py): 130 pod tytułem, 178 i 226 wiersze, 310 nad karami, 674 nad polem
-# stempla, 882 nad stopką (jak na raporcie).
+# Linie arkusza (gen_credit_hour.py): 130 pod tytułem, 178 i 226 wiersze, 310 nad karami, 674 nad polami
+# na pieczątkę, 882 nad stopką (jak na raporcie).
 const TITLE := Rect2(36, 82, 814, 46)
 const WHO_Y := 131.0
 const WHY_Y := 179.0
@@ -33,7 +34,7 @@ const WATCH := Vector2(45, 44)  # zegarek tuż za liczbą, stoi na jej linii (ar
 const WATCH_GAP := 12.0
 const WATCH_Y := 12.0  # od góry wiersza HOURS
 const GAMBLE := Rect2(36, 686, 400, 184)  # oba pola równe (autor 24.12.2026)
-const SEAL := Rect2(450, 686, 400, 184)  # gen_credit_hour.py: SEAL
+const SEAL := Rect2(450, 686, 400, 184)
 const PAY_MID := Vector2(818, 946)  # strzałka w stopce, jak „dalej” na raporcie
 const PAY_GAP := 18.0
 const PAY_PX := 26
@@ -59,6 +60,7 @@ var picked := ""
 var _body: Control
 var _seal: CreditHourSeal
 var _gamble: CreditHourGamble
+var _stamp_on: SignField  # pole, w które wali stempel
 var _pay: ArrowButton
 var _pay_note: Label
 var _tool: TextureRect
@@ -111,6 +113,7 @@ func setup(run: Dictionary) -> void:
 	_gamble.pressed.connect(gamble_here)
 	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)
+	_seal.pressed.connect(stamp_here)
 	_body.add_child(_seal)
 	_build_pay()
 	_tool = UiAssets.boxed(&"undevil_stamp_tool", TOOL)
@@ -142,12 +145,13 @@ func _sync_pay() -> void:
 	_pay_note.text = tr("UI_CREDIT_PICK_FIRST" if picked == "" else "UI_CREDIT_WAIVER_PAY")
 	_pay.modulate.a = DONE_A if _pay.disabled else 1.0
 	_pay_note.modulate.a = DONE_A if _locked else 1.0
+	_seal.set_ready(picked != "")
 	_preview()
 
 
-## Wskazana strzałka pokazuje w polu stempla blady ślad pieczęci.
+## Wskazana strzałka podświetla pole PŁACĘ – to ta sama decyzja.
 func _preview() -> void:
-	_seal.ghost(not _pay.disabled and (_pay.is_hovered() or _pay.has_focus()))
+	_seal.hint = (not _pay.disabled and (_pay.is_hovered() or _pay.has_focus()))
 
 
 func _who() -> String:
@@ -193,7 +197,7 @@ func reset() -> void:
 	_locked = false
 	_stamp_t = -1.0
 	_hit = false
-	_seal.clear()
+	_seal.reopen()
 	_gamble.reopen()
 	for t in terms:
 		t.locked = false
@@ -230,15 +234,16 @@ func stamp_here() -> void:
 		return
 	lock()
 	_gamble.close(false)
-	_drop()
+	_seal.close(true)
+	_drop(_seal)
 
 
-## WSZYSTKO ALBO NIC: druk czeka na wynik losowania z pustym polem stempla.
+## WSZYSTKO ALBO NIC: pole czeka puste na wynik losowania.
 func gamble_here() -> void:
 	if _locked or not _gamble.available():
 		return
 	lock()
-	_seal.close()
+	_seal.close(false)
 	_gamble.close(true)
 	gambled.emit(picked)
 
@@ -247,8 +252,8 @@ func gamble_here() -> void:
 ## (`ends_run`) KONIEC ZLECENIA.
 func stamp_verdict(won: bool, ends_run := false) -> void:
 	_verdict = verdict_text(won, ends_run)
-	_seal.use(VERDICT_WON if won else VERDICT_LOST)
-	_drop()
+	_gamble.use(VERDICT_WON if won else VERDICT_LOST)
+	_drop(_gamble)
 
 
 ## Skutek zakładu słownie – w wierszu kary.
@@ -258,8 +263,8 @@ func verdict_text(won: bool, ends_run := false) -> String:
 	return tr("UI_CREDIT_WAIVER_WON") if won else CreditHourTerm.price(picked_term().term.get("waiver", {}))
 
 
-func _drop() -> void:
-	_seal.close()
+func _drop(field: SignField) -> void:
+	_stamp_on = field
 	_stamp_t = SurvivorForm.FALL_S if Settings.reduce_motion else 0.0
 
 
@@ -336,7 +341,7 @@ func _apply_stamp() -> void:
 		if _verdict != "":
 			picked_term().strike(_verdict)
 		stamped.emit(picked)
-	_seal.close(_hit and (still or _stamp_t >= up_at))
+	_stamp_on.imprint.visible = _hit and (still or _stamp_t >= up_at)
 	_tool.visible = not still and _stamp_t < up_at + SurvivorForm.LIFT_S
 	if not _tool.visible:
 		return
@@ -349,5 +354,5 @@ func _apply_stamp() -> void:
 		var g := (_stamp_t - up_at) / SurvivorForm.LIFT_S
 		dy = -TOOL_FALL * 0.7 * g
 		a = 1.0 - g * g
-	_tool.position = (SEAL.get_center() - Vector2(TOOL.x * 0.5, TOOL.y - 28.0) + Vector2(0, dy)).round()
+	_tool.position = (_stamp_on.get_rect().get_center() - Vector2(TOOL.x * 0.5, TOOL.y - 28.0) + Vector2(0, dy)).round()
 	_tool.modulate.a = a

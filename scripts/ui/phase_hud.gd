@@ -4,6 +4,7 @@
 # w przygotowaniu, czerwona w walce) i „Co dalej?” (PhaseOfferFlow, także wybór perka po hordzie).
 # 25.12.2026: `ui.route_bar` – zamiast sztandaru piętra i paska fal pasek trasy (RouteBar); reszta HUD-u wisi pod nim.
 # 27.12.2026: na czas walki z bossem pasek trasy znika, w jego miejscu jest pasek życia bossa.
+# 29.12.2026: w walce z bossem nie ma znaków firm (wiszą tylko obok paska trasy).
 # TYMCZASOWO (autor 24.12.2026: przycisk startu „nie ma istnieć”; miejsce startu do decyzji): `start_wave` /
 # `start_horde` woła Enter albo klik w pasek fal.
 # Czyta `snapshot.run.phase`, nic nie liczy. Skutki zaklęcia automatu bitewnego (życie bossa, łup, trwające zaklęcia,
@@ -20,7 +21,7 @@ const GLOW_PULSE := 0.25  # część siły, o którą światło przygasa w pulsi
 const TOP := 28.0  # pasek fal od górnej krawędzi (autor 25.12.2026: odsunięty; było 5)
 const BAR_GAP := 8.0
 const BOSS_TOP := 8.0  # żelazo medalionu wypada na ROUTE_TOP
-const ASIDE_DOWN := 8.0  # zaklęcia, znaki firm i tabliczki obok paska bossa: równo z żelazem medalionu
+const ASIDE_DOWN := 8.0  # zaklęcia i ich nazwy obok paska bossa: równo z żelazem medalionu
 const ENTER_STEPS: Array[int] = [-110, -60, -26, -8, 0]
 const STEP_S := 0.04
 const POLL_S := 0.2
@@ -33,7 +34,7 @@ const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
 const ROUTE_TOP := 16.0  # autor 28.12.2026: o 10 px niżej, bo zlewał się z krawędzią ekranu
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
-const SIGNS_GAP := 12.0  # między paskiem trasy (albo bossa) a znakami firm
+const SIGNS_GAP := 12.0  # między paskiem trasy a znakami firm
 const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
@@ -43,7 +44,7 @@ var late := false  # obraz czeka na bębny – logika jest już po hordzie
 var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
 var route: ROUTE = ROUTE_BAR.instantiate()
-var deal_signs := DEAL_SIGNS.new()  # znaki firm, z którymi gracz ma umowę
+var deal_signs := DEAL_SIGNS.new()  # znaki firm, z którymi gracz ma umowę; tylko obok paska trasy
 var boss := PhaseBossBar.new()
 var offer := PhaseOfferFlow.new()
 var calls := PhaseCalls.new()  # nazwy zaklęć automatu bitewnego, Krew za zapas czasu
@@ -153,6 +154,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_t += delta
 	_boss_on = int((p.get("boss", {}) as Dictionary).get("hp_max", 0)) > 0
 	route.visible = ROUTE.enabled() and not _boss_on
+	deal_signs.visible = not _boss_on
 	deal_signs.sync(snap.get("side_deals", {}))
 	if route.visible:
 		route.ready_to_start = plaque.ready_to_start
@@ -251,18 +253,16 @@ func _place() -> void:
 		_place_aside()
 
 
-## Miejsce na zaklęcia między brzegiem pola a paskiem bossa; znaki firm stoją przy samym pasku.
+## Miejsce na zaklęcia między brzegiem pola a paskiem bossa.
 func _aside_w() -> float:
-	var signs := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
-	return roundf((size.x - PhaseBossBar.FULL.x) * 0.5) - BAR_GAP * 2.0 - signs
+	return roundf((size.x - PhaseBossBar.FULL.x) * 0.5) - BAR_GAP * 2.0
 
 
 ## Walka z bossem: pod jego paskiem jest tylko zdanie zapowiedzi (`told_y`), a zaklęcia automatu i ich nazwy stoją
-## na lewo od paska, bo na środku zasłaniałyby bossa przy górnej ścianie i znaki nad jego głową. Znaki
-## firm też są z lewej: na prawo od paska stoją tabliczki umiejętności bossa (boss_fx).
+## na lewo od paska, bo na środku zasłaniałyby bossa przy górnej ścianie i znaki nad jego głową.
+## Na prawo od paska stoją tabliczki umiejętności bossa (boss_fx).
 func _place_aside() -> void:
 	var room := _aside_w()
-	deal_signs.position = Vector2(boss.position.x - SIGNS_GAP - deal_signs.size.x, boss.position.y + ASIDE_DOWN)
 	spells.position = Vector2(maxf(BAR_GAP, roundf((room - spells.size.x) * 0.5) + BAR_GAP), BOSS_TOP + ASIDE_DOWN)
 	calls.size.x = room
 	calls.position = Vector2(BAR_GAP, spells.position.y + (spells.size.y + BAR_GAP if spells.visible else 0.0))

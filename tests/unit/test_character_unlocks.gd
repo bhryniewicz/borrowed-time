@@ -156,17 +156,54 @@ func test_last_character_must_be_unlocked() -> void:
 	assert_eq(Meta.characters_unlocked, [&"condemned", &"butcher"] as Array[StringName], "Skazaniec zawsze")
 
 
-## Wygrany bieg z `deals` podpisanymi umowami obcych firm (`voided` uniewaznil kontroler).
-func _win(deals: Array, voided: Array = []) -> Dictionary:
+## Bieg z `deals` podpisanymi umowami obcych firm (`voided` uniewaznil kontroler) i pokonanym bossem `boss`.
+func _win(deals: Array, voided: Array = [], boss := "main", reason := LevelSystem.REASON_CLOSED) -> Dictionary:
 	GameAPI.start_life({"seed": 3, "character": "butcher"})
 	for id: String in deals:
 		Run.side_deals.signed.append({"id": id, "firm": Run.side_deals.offer_def(id)["firm"], "risk_pct": 1.0,
 			"annullable": true, "depth": 1})
 	Run.side_deals.voided.assign(voided)
-	return GameAPI.end_life(LevelSystem.REASON_CLOSED)
+	if boss != "":
+		Run.phase.beaten_bosses.append({"id": boss, "firms": Run.side_deals.signed_firms()})
+	return GameAPI.end_life(reason)
 
 
-## Trzy znaki klasy: bez umow, z NIMB, z Siarka – kazdy z osobnej wygranej, zbieraja sie i zostaja w zapisie.
+func _marks_json(id: StringName) -> Array:
+	return CharacterSystem.character_json(CharacterSystem.def_of(id))["marks"]
+
+
+## Oznaka firmy: konkretny boss (firms[].boss_id) pokonany podczas umowy z nia, a nie samo zlecenie z umowa.
+func test_firm_mark_needs_its_boss() -> void:
+	assert_eq(_win(["procedure"], [], "")["new_marks"], [], "wygrana z umowa, ale bez bossa")
+	assert_eq(_win(["procedure"], [], "distiller")["new_marks"], [], "inny boss")
+	assert_eq(_win([])["new_marks"], ["clean"], "boss bez umowy")
+	GameAPI.start_life({"seed": 3, "character": "butcher"})
+	Run.phase.beaten_bosses.append({"id": "main", "firms": []})
+	Run.side_deals.voided.assign(["procedure"])
+	assert_eq(GameAPI.end_life(&"sand_out")["new_marks"], [], "umowa podpisana dopiero po bossie")
+	assert_eq(_win(["procedure"], [], "main", &"sand_out")["new_marks"], ["nimbus"], "smierc po bossie nie odbiera")
+
+
+## Podmiana bossa firmy to samo pole w danych.
+func test_firm_boss_comes_from_data() -> void:
+	var firm: Dictionary = DB.side_deals["firms"][1]
+	var before: String = firm["boss_id"]
+	firm["boss_id"] = "distiller"
+	assert_eq(_win(["advance"])["new_marks"], [])
+	assert_eq(_win(["advance"], [], "distiller")["new_marks"], ["sulphur"])
+	firm["boss_id"] = before
+
+
+## UI dostaje tylko zdobyte; na poczatku gry nic. Oznaki ze starego zapisu zostaja.
+func test_only_earned_marks_are_listed() -> void:
+	for d in CharacterSystem.all_defs():
+		assert_eq(_marks_json(d.id), [], String(d.id))
+	Meta.load_from_dict({"schema": 13, "character_goals": {"marks_by_character": {"butcher": ["sulphur", "clean"]}}})
+	assert_eq(_marks_json(&"butcher"), [{"id": "clean", "got": true}, {"id": "sulphur", "got": true}])
+	assert_eq(_marks_json(&"penitent"), [])
+
+
+## Trzy znaki klasy: bez umow, boss NIMB, boss Siarki – zbieraja sie i zostaja w zapisie.
 func test_three_marks() -> void:
 	_life(Callable(), "butcher")
 	assert_eq(CharacterSystem.marks_of(&"butcher"), [], "przegrana bez umow nic nie daje")

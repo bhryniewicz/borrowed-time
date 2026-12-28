@@ -10,7 +10,7 @@ Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-nail.png – gwóźdź, na którym wisi kwit,
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
-  assets/ui/form/form_credit.png  880×1032 – wniosek N-1: kreski rubryk, przerywane pole stempla,
+  assets/ui/form/form_credit.png  880×1032 – wniosek N-1: kreski rubryk (pola na pieczątkę rysuje gra),
   assets/ui/form/form_credit_warning.png 880×420 – ostrzeżenie: przegrana kończy zlecenie (CreditHourWarning),
   assets/sprites/v3/credit_hour/credit-hour-offer.png 156×128 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
@@ -402,7 +402,6 @@ FORM_W, FORM_H = 880, 1032  # na całą wysokość ekranu, równy odstęp od gó
 RULES = (130, 310, 674, 882)  # pod tytułem, nad karami, nad polem stempla, nad stopką z „Płacę” (jak raport)
 FIELDS = (178, 226)  # linijki: wykonawca, powód – co 48 px, równo od linii tytułu (autor 24.12.2026)
 BAND = (30, 56)  # bordowy pasek = CreditHourForm.HEAD; 8 px niżej (autor 24.12.2026)
-SEAL = (450, 686, 850, 870)  # pole stempla po prawej; z lewej gra stawia opcję GRAM (CreditHourGamble)
 OFFER = (156, 128)
 NAIL = (80, 22)  # dziurka po gwoździu = CreditHourOffer.PIVOT
 
@@ -417,7 +416,6 @@ def form():
             cf.rule(d, y, x0, x1)
         for y in FIELDS:
             d.line([(x0, y), (x1, y)], fill=wf.RULE + (220,), width=1)
-        wf.Form._dashes(d, *SEAL)
 
     img = cf.sheet(FORM_W, FORM_H, 173, draw, band=BAND, wear=0.26)
     img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)

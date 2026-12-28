@@ -1,0 +1,19 @@
+{
+ "_note": "Farba toy.py. ramp: 5 barw NA EKRANIE od cienia do światła; mat: numer materiału z figure.js -> rampa; glow: materiały świecące (ton z emit()); keep: waga cienkich części w komórce (palce, pręty > 1); lift: ± ton materiału; power: siła blasku latarni/pieca na ciele",
+ "ramp": {
+  "skin":  ["#3a2238","#573650","#74506a","#926b80","#b48d98"],
+  "robe":  ["#271c36","#3b2b4d","#523f66","#6d5880","#93819f"],
+  "red":   ["#3c0f22","#5f1730","#86203f","#ab3050","#cf5868"],
+  "bone":  ["#4a3040","#77505c","#a57c7e","#cda79c","#f0d3c0"],
+  "iron":  ["#1f1a2a","#332c42","#4c445c","#6e6679","#9c95a2"],
+  "rust":  ["#2c1620","#4a2529","#6e3a33","#965842","#c48662"],
+  "dark":  ["#0f0a14","#150f1c","#1c1526","#241b30","#2e233c"],
+  "fire":  ["#7a1c1c","#b93320","#ea6426","#ffa84a","#ffe9a8"],
+  "green": ["#1c5a3c","#2f8a4e","#55c065","#98ea80","#e2ffc0"],
+  "blue":  ["#1f3478","#3459b4","#5b8ce6","#9cc4ff","#e4f3ff"]
+ },
+ "mat": {"1":"robe","2":"dark","3":"bone","4":"iron","5":"green","6":"red"},
+ "glow": [5], "keep": {"3":1.5}, "lift": {},
+ "light_a": [0.30,0.86,0.44], "light_b": [0.34,0.92,0.48], "power": [0.55,0.6],
+ "height": 11, "ink": "#100b12", "ink_depth": 0.34, "ink_ao": 0.30, "cover": 0.42
+}

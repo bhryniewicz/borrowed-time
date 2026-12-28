@@ -18,7 +18,6 @@
 # M9: periodic (co every_s czasu zycia efekt), once_per_life
 # (event_hook z limitem uses) – _apply_m9.
 # 25.12.2026: family_unlock (Sklep – SchematicSystem.unlock_family).
-# Feedback 14.11.2026: add_floor_slot (FloorSystem.add_slot; towar +1 SLOT usuniety 28.12.2026).
 # Specyfikacja: docs/mechaniki/API.md §EffectSystem, docs/perki/00 §5, docs/mechaniki/10 §5.
 class_name EffectSystem
 extends RefCounted
@@ -70,6 +69,8 @@ var periodics: Array[Dictionary] = []
 var battle_parts: Array[Dictionary] = []
 ## Paliwo automatu bitewnego zmienione w biegu (battle_fuel_set): [{fuel, source}], ostatnie obowiazuje; battle_fuel.gd.
 var battle_fuels: Array[Dictionary] = []
+## Odblokowane sloty zaklec automatu bitewnego (battle_slot_unlock): [{source}]; czyta battle_slots.gd.
+var battle_slots: Array[Dictionary] = []
 
 
 func _init(registry: Variant = null) -> void:
@@ -474,8 +475,7 @@ func apply_effect(effect_in: Dictionary, source: StringName) -> bool:
 			rescues.append({"source": source, "value_s": float(effect.get("value", 0.0)), "used": false})
 			return true
 	# M4–M9: reszta typow (krysztaly, Sklep, pomocnicy, efekty na czas i ladunki, Kajdany).
-	if M9_TYPES.has(type) or type == &"add_floor_slot" \
-			or type == &"family_unlock":
+	if M9_TYPES.has(type) or type == &"family_unlock":
 		return _apply_m9(type, effect, source)
 	return _apply_m4(type, effect, source)
 
@@ -559,8 +559,6 @@ func _apply_m8_actions(type: StringName, effect: Dictionary, source: StringName,
 func _apply_m9(type: StringName, effect: Dictionary, source: StringName) -> bool:
 	if type == &"family_unlock":
 		return Run.schematics.unlock_family(StringName(str(effect.get("family", ""))), source)
-	if type == &"add_floor_slot":
-		return Run.floor_sys != null and Run.floor_sys.add_slot(source)
 	match type:
 		&"periodic":
 			var inner: Variant = effect.get("effect", {})
@@ -608,6 +606,10 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 		BattleReelSystem.BattleTrigger.EFFECT:
 			battle_parts.append({"part": str(effect.get("part", "")), "source": source})
 			Run.battle.sync_trigger()
+			return true
+		BattleReelSystem.BattleSlots.EFFECT:
+			battle_slots.append({"source": source})
+			Run.battle.sync_slots()
 			return true
 		BattleReelSystem.BattleFuel.EFFECT:
 			var prev := BattleReelSystem.BattleFuel.mode()
@@ -729,6 +731,11 @@ func _remove_where(pred: Callable) -> int:
 			battle_parts.remove_at(i)
 			n += 1
 			Run.battle.sync_trigger()
+	for i in range(battle_slots.size() - 1, -1, -1):
+		if pred.call(battle_slots[i]):
+			battle_slots.remove_at(i)
+			n += 1
+			Run.battle.sync_slots()
 	for i in range(battle_fuels.size() - 1, -1, -1):
 		var bf: Dictionary = battle_fuels[i]
 		if pred.call(bf):

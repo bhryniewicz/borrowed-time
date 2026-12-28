@@ -41,6 +41,7 @@ RAMPS = {
     "steel": [(0, "void-2"), (.14, "panel"), (.30, "ash-light"), (.48, "flesh-dark"), (.66, "flesh"), (.80, "bone-shade"), (.93, "bone")],
     "bone": [(0, "scab-dark"), (.14, "flesh-dark"), (.36, "flesh"), (.56, "bone-shade"), (.76, "bone")],
     "red": [(0, "scab-deep"), (.14, "scab-dark"), (.28, "scab"), (.48, "blood"), (.80, "alarm"), (.96, "bone-shade")],
+    "volt": [(0, "void-2"), (.12, "volt-dark"), (.46, "volt-dark+volt"), (.62, "volt"), (.94, "volt+bone")],  # przez "ramps": {"red": "volt"}
     "green": [(0, "panel"), (.20, "grace-dark"), (.50, "grace"), (.93, "bone-shade")],
     # bogatsza zieleń (półtony) – przez "ramps": {"green": "green_mix"}, tylko dla ikon BEZ taśm reels_symbole.py
     "green_mix": [(0, "panel"), (.12, "grace-dark"), (.34, "grace-dark+grace"), (.52, "grace"), (.80, "grace+bone"), (.95, "bone")],

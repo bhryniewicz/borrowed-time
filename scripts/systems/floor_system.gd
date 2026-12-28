@@ -3,7 +3,7 @@
 # Bez drog (phase.paths.enabled false) dawna siatka COLS × ROWS z balance floor:
 # Zajmowanie: 1 miejsce; 2 Gniazda = 2 sasiednie w rzedzie; 4 = kwadrat 2×2 (M2 §5; mechaniki/03 §2.6 ROBOCZE).
 # Kolejnosc szukania: rzad po rzedzie od lewej (03 §2.4). Pozycje px dla UI: cell_to_px (balance floor.*).
-# Limit miejsc: floor.max_slots (nie wiecej niz siatka); +1 miejsce: add_slot (efekt add_floor_slot).
+# Limit miejsc: floor.max_slots (nie wiecej niz siatka); +1 miejsce: add_slot.
 # Limit Gniazd przy budowie tylko przy floor.slots_block (MachineSystem.has_slots_for); siatka zawsze (no_place).
 # Instancja: Run.floor_sys. Nie tickuje.
 class_name FloorSystem
@@ -61,7 +61,7 @@ func max_slots() -> int:
 	return mini(int(DB.balance.get_value("floor.max_slots", 0)), size())
 
 
-## +1 Gniazdo (efekt add_floor_slot). false = posadzka pelna -> nic.
+## +1 Gniazdo. false = posadzka pelna -> nic.
 ## floor_slot_added {slots_total, source, bought, max, life_time_s}.
 func add_slot(source: StringName) -> bool:
 	if Run.slots_total >= max_slots():

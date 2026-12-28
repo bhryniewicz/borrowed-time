@@ -23,10 +23,10 @@ LUT = np.zeros((HOLE + 1, 4), np.uint8)
 for i, n in enumerate(NAMES):
     LUT[i] = [round(np.mean([int(TOK[q][k:k + 2], 16) for q in n.split("+")])) for k in (1, 3, 5)] + [255]
 WHAT = {"big_coin": "moneta wyskakuje ze stosu, wiruje i wbija się w niego – fontanna monet", "big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, wylatują duszki",
-        "big_sand": "złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, błysk koperty",
-        "schematic": "nóż przybija zwój, arkusz się rozwija (rysunek Maszyny dokłada gra)",
+        "big_sand": "złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, stop na dwunastej, wokół opada złoty pył",
+        "schematic": "zwój uderza, arkusz się rozwija (rysunek Maszyny dokłada gra)",
         "jackpot": "Szef wyjeżdża, oczy zapalają się, wybuch i deszcz krwi"}
-GORE = {"big_blood": "full", "jackpot": "full", "schematic": "full"}
+GORE = {"big_blood": "full", "jackpot": "full"}
 
 
 def load(d, k):

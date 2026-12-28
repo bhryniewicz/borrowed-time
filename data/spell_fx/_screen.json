@@ -26,6 +26,6 @@
     "travel_s": 0.22,
     "own_cells": ["bolt"],
     "hue_default": "volt",
-    "hue": {"bolt": "volt", "mark": "red", "frenzy": "red", "blood_rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red", "cleanup": "ghost"}
+    "hue": {"bolt": "volt", "mark": "red", "frenzy": "volt", "blood_rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red", "cleanup": "ghost"}
   }
 }

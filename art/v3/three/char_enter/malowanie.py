@@ -1,8 +1,8 @@
 """Wersja B przejść (24.12.2026, do wyboru autora): klatki malowane jak stempel wejścia, ale słabiej – kształty czytelne,
 znikają ostre krawędzie, drobny detal i połysk renderu. Pędzle (Kuwahara, smuga wzdłuż krawędzi, plamy jasności) bierze
 z transitions/paint.py – tylko czyta. Siła na tle stempla: ok. połowy (promień pędzla 4,5 → 4 bez dużego pędzla otoczenia, strzępienie 2,3 → 0,8,
-plamy jasności w połowie). Kolory na końcu i tak ustawia kolory.py. Obraz i maska dostają tę samą falę brzegów, więc
-ilustracje dalej pasują do przedmiotów. Używa pack.py --style=b."""
+plamy jasności w połowie). Obraz i maska dostają tę samą falę brzegów, więc
+ilustracje dalej pasują do przedmiotów. Używają skrypty postaci."""
 from pathlib import Path
 from types import SimpleNamespace
 

@@ -8,7 +8,8 @@
 # i Rozdzielacza (dostaja tyle razy mniej).
 # Zycie zabieraja tylko stwory z dzialaniem break; reszta wylacza, spowalnia albo kradnie czas (reach_effects.gd).
 # hp 0 = stan MachineSystem.BROKEN: Maszyna nie dziala, a stwory ida do nastepnej.
-# Naprawa do pelna: akcja repair_machine (Zlom, tylko fazy phase.repair.phases) albo zaklecie repair (wszystkie).
+# Naprawa do pelna, takze zepsutej: akcja repair_machine (Zawory = scrap, slownik kosztow phase.repair.cost, tylko
+# fazy phase.repair.phases) albo zaklecie repair (wszystkie, za darmo, w walce).
 # Wszystkie zepsute w fali lub hordzie = koniec zycia machines_destroyed (LifeSystem).
 class_name MachineHealth
 extends RefCounted
@@ -21,6 +22,12 @@ const WHY_FULL_HP: StringName = &"full_hp"
 const REASON_DESTROYED: StringName = &"machines_destroyed"
 const BY_PLAYER: StringName = &"player"
 const BY_SPELL: StringName = &"spell"
+## Stopnie uszkodzenia (pole damage w snapshot).
+const DAMAGE_NONE: StringName = &"none"
+const DAMAGE_LIGHT: StringName = &"light"
+const DAMAGE_HEAVY: StringName = &"heavy"
+const DAMAGE_BROKEN: StringName = &"broken"
+const CURRENCIES: Array[String] = ["scrap", "blood", "souls"]  # dozwolone skladniki ceny naprawy
 
 
 ## Nowa Maszyna: pelne zycie wg tieru.
@@ -108,11 +115,30 @@ static func exposure(m: MachineSystem.MachineInst) -> float:
 	return (1.0 - TrapSystem.shield(m)) * (1.0 - Run.traps.field.armor(m)) / _toughness(m)
 
 
-## Pola Maszyny w snapshot.
+## Stopien uszkodzenia: none | light | heavy (zycie <= phase.machine_hp.heavy_at) | broken.
+static func damage_level(m: MachineSystem.MachineInst) -> StringName:
+	if is_broken(m):
+		return DAMAGE_BROKEN
+	if points(m) >= m.hp_max:
+		return DAMAGE_NONE
+	return DAMAGE_HEAVY if points(m) <= m.hp_max * _num("machine_hp.heavy_at") else DAMAGE_LIGHT
+
+
+## Zycie Maszyny (podglad akcji i snapshot).
 static func json(m: MachineSystem.MachineInst) -> Dictionary:
 	if m.hp_max <= 0:
 		return {}
-	return {"hp": points(m), "hp_max": m.hp_max, "broken": is_broken(m)}
+	return {"hp": points(m), "hp_max": m.hp_max, "broken": is_broken(m), "damaged": points(m) < m.hp_max,
+		"damage": String(damage_level(m))}
+
+
+## Pola Maszyny w snapshot: zycie + naprawa {cost, enabled, why, slot (parametr akcji repair_machine)}.
+static func snapshot(m: MachineSystem.MachineInst) -> Dictionary:
+	var d := json(m)
+	if not d.is_empty():
+		var why := _repair_block(m)
+		d["repair"] = {"cost": repair_cost(m), "enabled": why == &"", "why": String(why), "slot": m.cells[0]}
+	return d
 
 
 ## Jeden tick walki (PhaseSystem.tick w fali i hordzie).
@@ -169,9 +195,17 @@ func all_destroyed() -> bool:
 	return Run.phase.is_fighting() and working().is_empty()
 
 
-## Zlom za naprawe do pelna (0 = nic do naprawy).
-func repair_cost(m: MachineSystem.MachineInst) -> int:
-	return ceili((m.hp_max - points(m)) * _num("repair.scrap_per_hp") - ResolveSystem.EPS)
+## Cena naprawy do pelna {waluta: ile} wg phase.repair.cost; {} = nic do naprawy.
+static func repair_cost(m: MachineSystem.MachineInst) -> Dictionary:
+	var out := {}
+	var missing := m.hp_max - points(m)
+	if missing <= 0:
+		return out
+	var parts: Dictionary = DB.balance.get_value("phase.repair.cost", {})
+	for currency: String in parts:
+		var units := ceili(missing / float(parts[currency]["hp_per_unit"]) - ResolveSystem.EPS)
+		out[currency] = maxi(int(parts[currency]["min"]), units)
+	return out
 
 
 ## repair_machine {slot} na kazda Maszyne; slot = pierwsze miejsce Maszyny na posadzce (run.machines[i].cells[0]).
@@ -180,7 +214,7 @@ func actions() -> Array[Dictionary]:
 	for m in Run.machines.instances:
 		var why := _repair_block(m)
 		out.append({"id": ACTION_REPAIR, "kind": KIND, "params": {"slot": m.cells[0]},
-			"cost": {"scrap": repair_cost(m)}, "enabled": why == &"", "why_disabled": why,
+			"cost": repair_cost(m), "enabled": why == &"", "why_disabled": why,
 			"label_key": "ACTION_REPAIR_MACHINE", "preview": json(m).merged({"machine": m.id})})
 	return out
 
@@ -190,9 +224,10 @@ func repair_slot(slot: int) -> Dictionary:
 	for m in Run.machines.instances:
 		if m.cells[0] == slot:
 			var price := repair_cost(m)
-			Run.spend(&"scrap", price, KIND)
+			for currency: String in price:
+				Run.spend(StringName(currency), int(price[currency]), KIND)
 			_repair(m, BY_PLAYER, price)
-			return {"machine": m.id, "scrap": price}
+			return {"machine": m.id, "cost": price, "scrap": int(price.get("scrap", 0))}
 	return {}
 
 
@@ -201,7 +236,7 @@ func repair_all() -> bool:
 	var any := false
 	for m in Run.machines.instances:
 		if points(m) < m.hp_max:
-			_repair(m, BY_SPELL, 0)
+			_repair(m, BY_SPELL, {})
 			any = true
 	return any
 
@@ -211,22 +246,28 @@ static func in_repair_phase() -> bool:
 	return (DB.balance.get_value("phase.repair.phases", []) as Array).has(String(Run.phase.phase))
 
 
-func _repair_block(m: MachineSystem.MachineInst) -> StringName:
+## wrong_phase, full_hp, no_scrap | no_blood | no_souls (pierwszy brakujacy skladnik); pusty = wolno.
+static func _repair_block(m: MachineSystem.MachineInst) -> StringName:
 	if not in_repair_phase():
 		return PhaseSystem.WHY_WRONG_PHASE
 	if points(m) >= m.hp_max:
 		return WHY_FULL_HP
-	return &"no_scrap" if Run.scrap < repair_cost(m) else &""
+	var price := repair_cost(m)
+	for currency: String in price:
+		if Run.currency_value(StringName(currency)) < int(price[currency]):
+			return StringName("no_%s" % currency)
+	return &""
 
 
-func _repair(m: MachineSystem.MachineInst, by: StringName, price: int) -> void:
+func _repair(m: MachineSystem.MachineInst, by: StringName, price: Dictionary) -> void:
 	var before := points(m)
 	var was_broken := is_broken(m)
 	m.hp = m.hp_max
 	if was_broken:
 		Run.machines.restore(m)
 	EventBus.emit(&"machine_repaired", {"machine": m.id, "def": String(m.def_id), "by": String(by),
-		"restored": m.hp_max - before, "hp_max": m.hp_max, "was_broken": was_broken, "scrap": price})
+		"restored": m.hp_max - before, "hp_max": m.hp_max, "was_broken": was_broken, "cost": price,
+		"scrap": int(price.get("scrap", 0))})
 
 
 ## machine_hit leci dopiero, gdy ubedzie pelny punkt.
@@ -254,7 +295,14 @@ static func validate() -> Array[String]:
 	var out: Array[String] = []
 	if _num("machine_hp.base") < 1.0 or _num("machine_hp.per_tier") < 0.0:
 		out.append("balance.json phase.machine_hp: base >= 1, per_tier >= 0")
-	if _num("repair.scrap_per_hp") < 0.0:
-		out.append("balance.json phase.repair.scrap_per_hp musi byc >= 0")
+	if _num("machine_hp.heavy_at") <= 0.0 or _num("machine_hp.heavy_at") >= 1.0:
+		out.append("balance.json phase.machine_hp.heavy_at musi byc miedzy 0 a 1")
+	var parts: Dictionary = DB.balance.get_value("phase.repair.cost", {})
+	if parts.is_empty():
+		out.append("balance.json phase.repair.cost: brak skladnikow ceny")
+	for currency: String in parts:
+		var part: Dictionary = parts[currency]
+		if not CURRENCIES.has(currency) or float(part.get("hp_per_unit", 0.0)) <= 0.0 or int(part.get("min", -1)) < 0:
+			out.append("balance.json phase.repair.cost.%s: waluta %s, hp_per_unit > 0, min >= 0" % [currency, CURRENCIES])
 	out.append_array(Reach.validate())
 	return out

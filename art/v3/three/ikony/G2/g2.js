@@ -139,18 +139,27 @@ export const ICONS = {
     k.ball(1.25 * U, { ramp: 'green', part: 7, tone: 1.1, pos: P(19.8, 21.8, 0.58) });
   },
 
-  blast(k) {
+  blast(k, THREE) {
+    // ładunek wybuchowy (29.12.2026, zamiast okrągłej bomby): trzy żeliwne laski w mosiężnych okuciach, szeroka obejma,
+    // manometr-zapalnik i lont z iskrą
+    for (const [x, top, z, part] of [[6.6, 8.6, -0.08, 1], [19.4, 8.6, -0.08, 2], [13, 6, 0.08, 3]]) {
+      stand(k, THREE, x, [[2.9, top], [2.9, 25]], { ramp: 'grey', part, z });
+      stand(k, THREE, x, [[0, top - 0.9], [2.6, top - 0.9], [3.3, top - 0.2], [3.3, top + 1.9], [2.8, top + 2]], { ramp: 'gold', part: part + 10, tone: 1.35, z });
+      stand(k, THREE, x, [[2.8, 23.2], [3.3, 23.3], [3.3, 25.2], [2.7, 25.9], [0, 25.9]], { ramp: 'gold', part: part + 14, tone: 1.35, z });
+    }
+    k.plate(pts(box(3, 14.6, 23, 18.6, 0.4)), { ramp: 'gold', part: 20, tone: 0.8, h: 0.05, bevel: 0.03, pos: [0, 0, 0.3] });
+    for (const x of [4.9, 21.1]) dot(k, x, 16.6, 0.7, 0.4, { ramp: 'gold', part: 20, tone: 1.4 });
     const cx = 13, cy = 16.6;
-    k.ball(8.4 * U, { ramp: 'grey', part: 1, rough: 0.95, pos: P(cx, cy, -0.3) });
-    k.tube(Array.from({ length: 14 }, (_, i) => P(...polar(cx, cy, 8.05, Math.PI * (0.98 + i / 13 * 0.56)), 0)), 0.36 * U,
-      { ramp: 'grey', part: 1, tone: 2.4 });
-    k.plate(pts(smooth([[8.4, 13.9], [9.3, 11.9], [11, 10.6], [12.4, 10.5], [11.2, 12], [10, 13.4], [9.4, 15], [8.6, 15.4]], 60)),
-      { ramp: 'bone', part: 1, tone: 1.4, h: 0.02, bevel: 0, pos: [0, 0, 0.24] });
-    const c = (x, y) => [18.2 + x * 0.78 + y * 0.62, 9.4 + x * 0.62 - y * 0.78];
-    k.plate(pts([c(-2.3, 1.5), c(-2.3, -1.3), c(2.3, -1.3), c(2.3, 1.5)]), { ramp: 'bone', part: 2, tone: 0.8, h: 0.12, bevel: 0.04, pos: [0, 0, 0.42] });
-    k.tube([P(19.2, 8, 0.4), P(19.2, 5.4, 0.4), P(20.6, 4.6, 0.4), P(22.4, 6.4, 0.4)], 0.55 * U, { ramp: 'wood', part: 3, tone: 1.3 });
-    k.plate(pts(star(22.6, 6.6, 3.5, 1.35, 8)), { ramp: 'red', part: 4, tone: 1.2, h: 0.04, bevel: 0.02, pos: [0, 0, 0.5] });
-    k.plate(pts(star(22.6, 6.6, 1.9, 0.9, 4)), { ramp: 'bone', part: 4, tone: 1.4, h: 0.04, bevel: 0, pos: [0, 0, 0.6] });
+    k.ring(4.9 * U, 0.95 * U, { ramp: 'gold', part: 22, pos: P(cx, cy, 0.58) });
+    k.plate(pts(disc(cx, cy, 4.7)), { ramp: 'bone', part: 23, tone: 1.3, h: 0.02, bevel: 0, pos: [0, 0, 0.52] });
+    for (const a of [-1, -0.5, 0]) {
+      const [x, y] = polar(cx, cy, 3.1, Math.PI * a);
+      k.plate(pts(box(x - 0.45, y - 0.45, x + 0.45, y + 0.45, 0)), { ramp: 'ink', part: 23, h: 0.01, bevel: 0, pos: [0, 0, 0.54] });
+    }
+    k.plate(pts([[cx - 1.7, cy + 0.7], [cx - 0.6, cy + 1.8], [cx + 2.9, cy - 2.7]]), { ramp: 'red', part: 23, h: 0.01, bevel: 0, pos: [0, 0, 0.54] });
+    k.tube([P(13, 5.2, 0.1), P(13.3, 3.2, 0.1), P(15.4, 2.2, 0.1), P(18, 3, 0.1), P(20.4, 3.6, 0.1)], 0.6 * U, { ramp: 'wood', part: 24, tone: 1.3 });
+    k.plate(pts(star(21.2, 3.6, 3.6, 1.4, 8)), { ramp: 'red', part: 25, tone: 1.2, h: 0.04, bevel: 0.02, pos: [0, 0, 0.5] });
+    k.plate(pts(star(21.2, 3.6, 1.9, 0.9, 4)), { ramp: 'bone', part: 25, tone: 1.4, h: 0.04, bevel: 0, pos: [0, 0, 0.6] });
   },
 
   // koło zaworu (sym_scrap.png) maluje G4 – ta sama bryła co w liczniku

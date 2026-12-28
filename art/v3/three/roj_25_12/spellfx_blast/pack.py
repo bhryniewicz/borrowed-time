@@ -31,6 +31,7 @@ HEAT = [(.16, TOK["scab-deep"]), (.27, TOK["scab-dark"]), (.40, TOK["scab"]), (.
 SMOKE = [(.20, TOK["void-2"]), (.34, TOK["wall-seam"]), (.48, TOK["panel"]), (.63, TOK["ash-light"]),
          (.80, mix("ash-light", "steel-dark", .55)), (9, TOK["steel-dark"])]
 STEEL = [(.30, TOK["iron-shadow"]), (.48, TOK["panel"]), (.68, TOK["ash-light"]), (.88, TOK["steel-dark"]), (9, TOK["steel"])]
+BRASS = [(.30, TOK["scab-dark"]), (.50, TOK["gold-dark"]), (.68, mix("gold-dark", "gold", .5)), (.86, TOK["gold"]), (9, mix("gold", "bone", .5))]
 SOOT = [(.38, TOK["void-deep"]), (9, TOK["iron-shadow"])]
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16 - .5
 
@@ -53,16 +54,16 @@ def cell_frame(name, i):
         k = kind[y, x]
         if (k == 3).mean() > .3:
             kk = 3
-        elif (k == 2).mean() > .34:
-            kk = 2
+        elif ((k == 2) | (k == 5)).mean() > .34:
+            kk = 5 if (k == 5).sum() >= (k == 2).sum() else 2
         else:
             kk = int(np.bincount(k[k > 0]).argmax())
         m = k == kk
         lum, heat, d = c[y, x, m, 0].mean(), c[y, x, m, 1].mean(), BAYER[y % 4, x % 4]
         if kk == 3:
             col, al = ramp(HEAT, heat), 255
-        elif kk == 2:
-            base = ramp(STEEL, lum)
+        elif kk in (2, 5):
+            base = ramp(STEEL if kk == 2 else BRASS, lum)
             col, al = (ramp(HEAT, heat * .78 + (lum - .5) * .5 + .08) if heat > .22 else base), 255
         elif kk == 4:
             col, al = (ramp(HEAT, heat) if heat > .3 else ramp(SOOT, lum + d * .2)), (235 if heat > .3 else 190)
@@ -70,7 +71,7 @@ def cell_frame(name, i):
             hh = heat + d * .07 + (lum - .5) * .22
             col, al = (ramp(HEAT, hh) if hh > .2 else ramp(SMOKE, lum + d * .07)), 255
         out[y, x] = (*np.rint(col).astype(int), al)
-        solid[y, x] = kk in (1, 2)
+        solid[y, x] = kk in (1, 2, 5)
     p = np.pad(solid, 1)
     near = sum(np.roll(p.astype(int), (dy, dx), (0, 1)) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
     p &= near >= 5

@@ -270,7 +270,8 @@ func revive(m: MachineSystem.MachineInst, part: float) -> void:
 	m.hp = clampf(m.hp_max * part, 1.0, m.hp_max)
 	Run.machines.restore(m)
 	EventBus.emit(&"machine_repaired", {"machine": m.id, "def": String(m.def_id), "by": BY_ABILITY,
-		"restored": MachineHealth.points(m), "hp_max": m.hp_max, "was_broken": true, "scrap": 0})
+		"restored": MachineHealth.points(m), "hp_max": m.hp_max, "was_broken": true,
+		"cost": {}, "scrap": 0})
 
 
 func add_zone(kind: StringName, machine: int, ability: StringName, spec: Dictionary) -> Zone:
