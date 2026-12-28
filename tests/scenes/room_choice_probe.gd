@@ -1,15 +1,13 @@
-# Sonda ekranu „Co dalej?” (RoomChoiceScreen) w prawdziwej grze (main.tscn): zrzuty na raz.
-#   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
-#     [--only=trzy,dwoje,sala,sklep,oferta,siarka,wybor] [--lang=pl|en] [--rm]
-# trzy – 3 drzwi (sala, Sklep, oferta) bez kursora; dwoje – 2 drzwi z walką; sala – wskazane; sklep / oferta
-# / siarka – 3 drzwi,
-# jedne wskazane; wybor – Sklep wybrany: drzwi po kliknięciu (wybrane) i Piwnica przed i po (pasek trasy).
+# Sonda „Co dalej?” (wspólny ekran druków ChoiceFullscreen + ChoiceOffers.room) w prawdziwej grze: zrzuty na raz.
+#   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 10
+#     --path . res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
+#     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek] [--lang=pl|en] [--rm]
+# trzy – sala, Sklep, oferta; dwoje – dwie sale; siarka – oferta drugiej firmy; najechanie – wskazany Sklep;
+# wybor – pieczątka na Sklepie; premia – premia uznaniowa do porównania; samouczek – wtrącenie a_choice.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
-const ALL := "trzy,dwoje,sala,sklep,oferta,siarka,wybor"
+const ALL := "trzy,dwoje,siarka,najechanie,wybor,premia,samouczek"
 const PATH := "phase.route.choice."
-const HOVER := {"sala": "battle", "sklep": "shop", "oferta": "event", "siarka": "event", "wybor": "shop"}
 
 
 func _setup() -> void:
@@ -25,7 +23,7 @@ func _setup() -> void:
 func _start(step: String) -> void:
 	DB.reset_overrides()
 	var pool: Dictionary = DB.balance.get_value(PATH + "pool")
-	var ids: Array = ["swarm", "elite"] if step in ["dwoje", "sala"] else ["swarm", "shop", "event"]
+	var ids: Array = ["swarm", "elite"] if step == "dwoje" else ["swarm", "shop", "event"]
 	var mine := {}
 	for id: String in ids:
 		mine[id] = pool[id]
@@ -37,30 +35,40 @@ func _start(step: String) -> void:
 	_build_traps()
 
 
+## Rozmowa z Kadrami w toku, wszystkie kroki przed końcem zlecenia za nami.
+func _call_on() -> void:
+	var t := Run.tutorial
+	t.reset()
+	t.active = true
+	t.taught = true
+	t.pos = t.steps().size() - 1
+	t._connect_events()
+	t._set_call(t.CALL_LIVE)
+
+
 func _step(step: String) -> void:
 	_start(step)
-	if step == "wybor":
-		_skip_to(PhaseSystem.CHOICE, 1, 2)
-		var wave := Run.phase.wave_idx
-		_start(step)
-		_skip_to(PhaseSystem.WAVE, wave, 2)
-		await _shot("pasek_przed", 4.0)
-	_skip_to(PhaseSystem.CHOICE, 1, 2)
-	var screen := (get_tree().root.find_child("PhaseOfferFlow", true, false) as PhaseOfferFlow).rooms
-	while not screen.visible or screen.doors.is_empty():
+	if step == "samouczek":
+		_call_on()
+	var flow := get_tree().root.find_child("PhaseOfferFlow", true, false) as PhaseOfferFlow
+	var screen := flow.reward if step == "premia" else flow.rooms
+	_skip_to(PhaseSystem.REWARD if step == "premia" else PhaseSystem.CHOICE, 1, 1 if step == "premia" else 2)
+	while screen.state != ChoiceFullscreen.St.OPEN:
 		await get_tree().process_frame
-	await _wait(0.8)
-	Input.warp_mouse(Vector2(960, 1064))  # pod drzwiami
-	for d in screen.doors:
-		if HOVER.has(step) and str(d.data["kind"]) == str(HOVER[step]):
-			d.button.grab_focus()
-			if step == "wybor":
-				await _wait(0.5)
-				d.button.pressed.emit()
-				await _shot("wybrane", 0.2)
-				await _shot("pasek_po", 3.0)
-				return
-	await _shot(step, 0.8)
+	var shop := -1
+	for o: Dictionary in Run.phase.choice.options:
+		if o["kind"] == "shop":
+			shop = int(o["index"])
+	match step:
+		"najechanie":
+			screen._point(shop)
+		"wybor":
+			screen.pick(shop)
+		"samouczek":
+			await _wait(4.0)
+	await _shot(step, 0.7)
+	if step == "samouczek":
+		Run.tutorial.reset()
 
 
 func _shot(file: String, after: float) -> void:

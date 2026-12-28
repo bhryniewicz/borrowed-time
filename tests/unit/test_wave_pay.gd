@@ -29,7 +29,8 @@ func test_wave_and_horde_pay_from_data() -> void:
 	Flow.start()
 	assert_eq(Run.phase.to_json()["last_pay"], {})
 	assert_true(Flow.until(PhaseSystem.HORDE_READY))
-	assert_eq(Run.phase.last_pay, {"kind": "wave", "boss": "", "pay": _sum(["wave"])})
+	assert_eq(Run.phase.last_pay, {"kind": "wave", "boss": "", "pay": _sum(["wave"]), "base": _sum(["wave"]),
+		"loot": {}, "loot_sources": {}})
 	assert_eq([Run.blood, Run.souls, Run.scrap], [_sum(["wave"])["blood"], 0, _sum(["wave"])["scrap"]])
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	var paid: Array = rec.call(&"of", "wave_paid")
@@ -46,7 +47,7 @@ func test_main_boss_pays_before_win() -> void:
 	assert_eq(rec.call(&"of", "wave_paid")[0]["pay"], _sum(["horde", "main"]))
 
 
-## Zabojstwo pulapka nie placi walutami (zarabia sie na falach); wyjatek: Dusze Separatora (test_trap_system).
+## Zabojstwo pulapka nie placi walutami (zarabia sie na falach); wyjatki: Dusze Separatora i premia (test_wave_loot).
 func test_kills_pay_nothing() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.WAVE))

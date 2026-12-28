@@ -1,12 +1,13 @@
 # Klikalne umiejętności automatu bojowego (autor 27.12.2026: „przyciskami będą te skille, na których to się ładuje”).
 # Przyciski leżą na komorach ołtarza (BattleSkin), wspólne dla paneli old / a / b. Zasady: battle_trigger.gd.
-# * RĘCZNY (obie części): pełna komora czeka – poświata wnęki w kolorze umiejętności, ramka, jasna ikona, „×n” przy
-#   mocniejszym rzucie; kursor ręki, klik = `battle_cast`, błysk i pusta komora. Pełna, ale zablokowana (przerwa,
+# * RĘCZNY (obie części): pełna komora czeka – poświata wnęki w kolorze umiejętności, ramka, jasna ikona;
+#   kursor ręki, klik = `battle_cast`, błysk i pusta komora. Pełna, ale zablokowana (przerwa,
 #   przemiana panelu) – szara ramka. Niepełna nie reaguje, dymek podaje postęp liczbami.
 # * AUTO: komory jak zawsze, bez przycisków; przy tej, która rzuciła się sama, plakietka „AUTO”.
 # * JEDNA CZĘŚĆ: pod tabliczką mała blaszka z nazwą brakującej.
 # KAMIENNE TABLICZKI (battle_spell_stones.gd, 29.12.2026): przycisk = cały kamień, światło rysuje kamień (`shine`),
-# wszystko w jednej zieleni; bez ramek i plakietki AUTO.
+# wszystko w jednej zieleni; bez ramek i plakietki AUTO. Kamień bez zaklęcia (`Seat_<i>`): zablokowany ma dymek, co go
+# otwiera; po odblokowaniu dymka nie ma.
 # Barwy: `ui.skill_fx.<id>` (te same co efekt na salę). Tylko czyta stan ze skóry i woła GameAPI.
 # „Ogranicz ruch”: bez poświaty, pulsu i błysku – sama jasna ramka.
 extends Control
@@ -28,7 +29,6 @@ const STONE_LOW := 0.5  # światło kamienia nie schodzi niżej
 const BURST_S := 0.28
 const BURST_PX := 12.0
 const BURST_STEP := 3.0
-const COUNT_DY := -36.0  # „×n” w szczycie wnęki
 const TAG_DY := 37.0  # „AUTO” między ikoną komory a jej paskiem
 const TAG_H := 18.0
 const TAG_PAD := 5.0
@@ -39,6 +39,7 @@ const SIGN_PAD := 10.0
 var skin: BattleSkin
 
 var _slots: Array[Control] = []
+var _seats := {}  # nr kamienia bez zaklęcia → pole dymka
 var _why := {}  # id → powód blokady („” – klik zadziała)
 var _how := {}  # id → kto rzucił ostatnio (spell_cast.trigger)
 var _burst := {}  # id → s od kliknięcia
@@ -79,6 +80,9 @@ func _init() -> void:
 func _ready() -> void:
 	for i in skin._spells.size() if skin._stones != null else mini(_points().size(), skin._spells.size()):
 		_slots.append(_slot(i))
+	if skin._stones != null:
+		for i in range(_slots.size(), STONES.COUNT):
+			_seats[i] = _seat(i)
 	_sign = Control.new()
 	_sign.name = "MissingPart"
 	_sign.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -136,7 +140,7 @@ func _slot(i: int) -> Control:
 	var id: String = skin._spells[i]["id"]
 	var s := Control.new()
 	s.name = "Skill_" + id
-	var hit := _stone(i) if skin._stones != null else Rect2(skin.spot(i) + HIT.position, HIT.size)
+	var hit := STONES.box(i) if skin._stones != null else Rect2(skin.spot(i) + HIT.position, HIT.size)
 	s.position = hit.position
 	s.size = hit.size
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -147,8 +151,14 @@ func _slot(i: int) -> Control:
 	return s
 
 
-func _stone(i: int) -> Rect2:
-	return STONES.box(i, skin._spells.size())
+func _seat(i: int) -> Control:
+	var s := Control.new()
+	s.name = "Seat_%d" % i
+	s.position = STONES.box(i).position
+	s.size = STONES.box(i).size
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(s)
+	return s
 
 
 func _on_input(e: InputEvent, id: String) -> void:
@@ -185,6 +195,10 @@ func _sync() -> void:
 		var live := manual and bool(skin._spells[i]["on"])
 		_slots[i].mouse_filter = Control.MOUSE_FILTER_STOP if live else Control.MOUSE_FILTER_IGNORE
 		_slots[i].tooltip_text = _tip(id) if live else ""
+	for i: int in _seats:
+		var why := str(skin._stones.call(&"why", i))
+		_seats[i].mouse_filter = Control.MOUSE_FILTER_IGNORE if why == "" else Control.MOUSE_FILTER_STOP
+		_seats[i].tooltip_text = "" if why == "" else tr("WHY_" + why.to_upper())
 	_read_sign(manual)
 
 
@@ -203,18 +217,8 @@ func _tip(id: String) -> String:
 	if not skin.is_charged(id):
 		var m := skin.charge_of(id)
 		return t + "\n" + tr("UI_SKILL_CHARGE_FMT").format({"n": m.x, "need": m.y})
-	var shot := _shot(id)
-	if int(shot.get("count", 1)) > 1:
-		t += " ×%d" % int(shot["count"])
-	if bool(shot.get("overload", false)):
-		t += " · " + tr("UI_SKILL_OVERLOAD")
 	var why := str(_why.get(id, PhaseSystem.WHY_WRONG_PHASE))
 	return t + "\n" + tr("UI_SKILL_CLICK" if why == "" else "WHY_" + why.to_upper())
-
-
-## Siła czekającego rzutu: {count, overload}.
-static func _shot(id: String) -> Dictionary:
-	return (Run.battle.trigger as TRIGGER).ready.get(id, {}) if Run.battle != null else {}
 
 
 func _read_sign(manual: bool) -> void:
@@ -269,7 +273,7 @@ func _draw() -> void:
 		var id: String = skin._spells[i]["id"]
 		var at := skin.spot(i)
 		if skin._stones != null:
-			_draw_on_stone(id, _stone(i))
+			_draw_on_stone(id, STONES.box(i))
 			continue
 		if skin.is_charged(id):
 			_draw_ready(id, at)
@@ -280,9 +284,6 @@ func _draw() -> void:
 
 
 func _draw_on_stone(id: String, box: Rect2) -> void:
-	var n := int(_shot(id).get("count", 1)) if skin.is_charged(id) else 1
-	if n > 1:
-		_plate("×%d" % n, Vector2(box.end.x - 22.0, box.position.y + 18.0), Pal.VOID)
 	if _burst.has(id) and not Settings.reduce_motion:
 		draw_rect(box.grow(-6.0), Color(Pal.GRACE, 0.6 * (1.0 - float(_burst[id]) / BURST_S)))
 
@@ -300,9 +301,6 @@ func _draw_ready(id: String, at: Vector2) -> void:
 	draw_rect(track, ink)
 	if on:
 		draw_rect(Rect2(track.position, Vector2(track.size.x, 2.0)), Pal.BONE)
-	var n := int(_shot(id).get("count", 1))
-	if n > 1:
-		_plate("×%d" % n, at + Vector2(0, COUNT_DY), Pal.VOID)
 
 
 func _frame(box: Rect2, ink: Color) -> void:

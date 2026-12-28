@@ -1,5 +1,5 @@
 """Rendery -> taśmy, fx_fragment.json: python3 pack.py <rendery> <katalog roboczy>. Komórka 2 px, barwy z tokenów.
-Energia ma trzy odmiany barw (volt, red, ghost) z tych samych renderów; travel_<id> dostaje barwę swojego zaklęcia."""
+Energia ma dwie odmiany barw (red, ghost; w panelu bojowym prąd jest zielony, 29.12.2026) z tych samych renderów; travel_<id> dostaje barwę swojego zaklęcia."""
 import json
 import sys
 from pathlib import Path
@@ -14,10 +14,9 @@ C = {t["name"]: np.array([int(t["value"][i:i + 2], 16) for i in (1, 3, 5)])
      for t in json.loads((REPO / "assets/palette/tokens.json").read_text())["color"]["tokens"] if t["value"][0] == "#"}
 mid = lambda a, b, k=.5: (C[a] * (1 - k) + C[b] * k).astype(int)
 # poświata (alfa rośnie progami), rant, kanał, jasny, rdzeń
-RAMP = {"volt": ("volt-dark", C["volt-dark"], C["volt"], mid("volt", "bone"), C["bone"]),
-        "red": ("blood", C["blood"], C["alarm"], mid("alarm", "bone"), C["bone"]),
+RAMP = {"red": ("blood", C["blood"], C["alarm"], mid("alarm", "bone"), C["bone"]),
         "ghost": ("grace-dark", C["grace-dark"], C["grace"], mid("grace", "bone"), C["bone"])}
-HUE = {"bolt": "volt", "mark": "red", "frenzy": "volt", "rain": "red", "overtime": "ghost", "repair": "volt", "blast": "red"}
+HUE = {"bolt": "ghost", "mark": "red", "frenzy": "ghost", "rain": "red", "overtime": "ghost", "repair": "ghost", "blast": "red"}
 NAME = {"rain": "blood_rain"}
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - .47
 SIZE = {"cell": (64, 72, 12), "cast": (176, 196, 12), "impact": (88, 96, 12), "travel": (72, 88, 8)}

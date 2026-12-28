@@ -108,7 +108,7 @@ func test_every_prize_has_its_own_show() -> void:
 		assert_lt(_drum().prize.length_s(), 4.0, "%s: nie dłużej niż dawny pokaz schematu" % id)
 		assert_lt(_run(), LIMIT)
 		assert_false(_drum().prize.prepared(), "%s posprzątany" % id)
-	assert_eq(tapes.size(), 5, "pięć różnych animacji")
+	assert_eq(tapes.size(), 6, "sześć różnych animacji")
 
 
 ## Autor 24.12.2026: pod pokazem tylko ikona i liczba (bez waluty i opisu), przy schemacie nazwa Maszyny.
@@ -157,3 +157,34 @@ func test_fields_are_symbols_only() -> void:
 func test_old_reels_removed() -> void:
 	for path in ["res://scripts/ui/j4/reel_bonus_reels.gd", "res://scripts/ui/j4/reel_bonus_plaque.gd"]:
 		assert_false(ResourceLoader.exists(path), path)
+
+
+## 29.12.2026: jeden Ocalony na bębnie = ten sam wybór losu co linia 3× – dopiero po powrocie z maszyny bonusowej.
+func test_survivor_opens_choice_after_bonus() -> void:
+	DB.balance.override("helpers.enabled", true)
+	DB.balance.override("helpers.require_free_machine", false)
+	var bonus := _panel.find_child("ReelBonus", true, false) as ReelBonus
+	var ch := _panel.survivor_choice()
+	bonus.state = ReelBonus.St.SPIN
+	assert_eq(int(_throw("survivor")["survivor_pending"]), 1)
+	for i in 3:
+		ch._process(ReelSurvivorChoice.REOPEN_S)
+	assert_eq(ch.state, ReelSurvivorChoice.St.HIDDEN, "w trakcie bonusu wybór czeka")
+	assert_false(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR_ANIM))
+	_run()
+	bonus.state = ReelBonus.St.IDLE
+	for i in 3:
+		ch._process(ReelSurvivorChoice.REOPEN_S)
+	assert_ne(ch.state, ReelSurvivorChoice.St.HIDDEN, "druki losu Ocalonego")
+	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR_ANIM), "decyzja – piasek stoi")
+
+
+## Ocalony bez wolnej opcji: ten sam pokaz, ale podpis i żetony to Dusze, które naprawdę wpłynęły.
+func test_routed_survivor_pays_souls() -> void:
+	var p := {"sym": "survivor", "res": "survivor", "amount": 1, "ids": [], "field": 0, "survivor_pending": 0,
+		"survivor_routed": [ReelSystem.ROUTE_SOULS], "fields": [{"sym": "survivor", "res": "survivor", "amount": 1}]}
+	_drum().start(p)
+	assert_eq(_drum()._res(), "souls")
+	assert_eq(_drum().prize._sym, "survivor")
+	assert_eq(ReelBonusPrizeCaption.what_text(_drum()._p), "+%d" % ReelSystem.survivor_souls_value())
+	assert_lt(_run(), LIMIT)

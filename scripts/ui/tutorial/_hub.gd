@@ -3,7 +3,7 @@
 #   tutorial_ask  → druk pytania (TAK / NIE, odcisk w polu); po TAK pieczątka jak przy wyborze postaci, pod nią
 #   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące (tylko ODBIERZ), `call` → duże okno,
 #   prowadząca od razu mówi pierwszą kwestię,
-#   `live` → kamerka w lewym górnym rogu z drukiem + zakreślacz (pointer.gd), `hold` → sama kamerka.
+#   `live` → kamerka w lewym górnym rogu z drukiem + czerwone kółka (pointer.gd), `hold` → sama kamerka.
 # Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
 # i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Krok budowy ma trzy etapy (zakładka, druk,
 # gniazdo; targets.part): własna kwestia `<klucz>_PERMIT` / `_NEST`, a druk staje tak, by nic nie zasłaniać.
@@ -27,6 +27,7 @@ const POLL_S := 0.1
 const WAIT_MAX := 9.0
 const BYE_S := 5.0
 const CHEER_S := 0.65  # ptaszek przed następną kwestią
+const ASIDE_S := 1.0
 const CHEER_SFX := "papyrus_line"
 const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy i teczki
 const NEST_ROOM := 24.0
@@ -50,6 +51,7 @@ var _wrong_said := false
 var _bye := ""  # pożegnanie czekające na wolny ekran
 var _bye_t := 0.0
 var _cheer := 0.0
+var _aside_t := 0.0
 var _forms := ""  # gdzie leżą druki na ekranie
 var _dodged := ""
 var _ended := false
@@ -104,12 +106,15 @@ func _decide(id: StringName) -> void:
 	_poll = 0.0
 
 
-## Ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie, potem plansza piętra.
+## Druk pytania schodzi i zostaje samo biuro (teczka pieczątki pokazuje jako zdjęcie to, co jest na ekranie).
+## Dalej ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie, potem
+## plansza piętra.
 func start_training() -> void:
 	if _passage != null and is_instance_valid(_passage) and _passage.active():
 		return
 	_arm()
-	_passage.play(SceneTransition3D.STAMP, _decide.bind(&"tutorial_start"))
+	call_screen.show_scene(func() -> void:
+		_passage.play(SceneTransition3D.STAMP, _decide.bind(&"tutorial_start")))
 
 
 func _arm() -> void:
@@ -138,6 +143,7 @@ func _process(delta: float) -> void:
 	_bye_t -= delta
 	_cheer = maxf(0.0, _cheer - delta)
 	_idle_t += delta
+	_aside_t -= delta
 	var fresh := _poll <= 0.0
 	if fresh:
 		_poll = POLL_S
@@ -152,8 +158,9 @@ func _sync() -> void:
 	if GameAPI.between_screen == Run.TutorialSystem.SCREEN_ASK:
 		_leave_live()
 		_take_keys()
+		if call_screen.view == VIEWS.SCENE:  # pieczątka w toku
+			return
 		if Meta.tutorial_replay:
-			call_screen.open(VIEWS.NONE)
 			start_training()
 			return
 		call_screen.open(VIEWS.ASK)
@@ -253,13 +260,13 @@ func _sync_live(d: Dictionary) -> void:
 		_spot = _spot_key(names, spots)
 		live.say(text, d, _task(d), _area(names), spots, _soft(names, spots))
 		_restart_idle()
-	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot:
+	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot or _step_aside(spots):
 		_spot = _spot_key(names, spots)
 		live.place(_area(names), spots, _soft(names, spots))
 	live.set_next(bool(d["next_enabled"]), str(d["next_key"]))
 	live.set_task(_task(d))
-	if _on_form(names):
-		_dodge(names)
+	if _on_form(names) or names.has("permits") and PanelTabs.is_open():
+		_dodge(names, spots)
 	var dim: float = MARK.DIM_STOP if bool(d["pauses"]) and not _on_form(names) else MARK.DIM_RUN
 	mark.show_on(marks, dim, not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
 		and not names.has("floor"))
@@ -270,13 +277,23 @@ static func _on_form(names: Array) -> bool:
 	return names.any(func(n: String) -> bool: return n in TARGETS.SCREENS)
 
 
+## Wskazany demon wszedł pod druk – druk się odsuwa, nie częściej niż co ASIDE_S.
+func _step_aside(spots: Array[Rect2]) -> bool:
+	if _aside_t > 0.0 or not spots.any(func(r: Rect2) -> bool: return r.intersects(live.rects()[-1])):
+		return false
+	_aside_t = ASIDE_S
+	return true
+
+
 ## Druki wjeżdżają: gdy staną, okno schodzi z tych, które zasłoniło.
-func _dodge(names: Array) -> void:
-	var soft := _soft(names)
+func _dodge(names: Array, spots: Array[Rect2] = []) -> void:
+	var soft := _soft(names, spots)
 	var key := str(soft.map(func(r: Rect2) -> Vector2i: return Vector2i(r.position.snapped(Vector2.ONE * 8.0))))
-	if key == _forms and key != _dodged:
+	if key != _forms:
+		_dodged = ""
+	elif key != _dodged:
 		_dodged = key
-		live.place(_area(names), [], soft)
+		live.place(_area(names), spots, soft)
 	_forms = key
 
 
@@ -295,10 +312,12 @@ func _place(kind: String, names: Array, spots: Array[Rect2]) -> void:
 	live.mini(_area(names), _soft(names) + targets.bag())
 
 
-## Pole gry; przy ekranach wyboru i na raporcie – cały ekran.
+## Pole gry; przy ekranach wyboru – cały ekran, na raporcie – pod sztandarem.
 func _area(names: Array) -> Rect2:
 	var view := get_viewport().get_visible_rect()
-	if not Run.is_alive or _on_form(names) or targets.panel == null:
+	if not Run.is_alive:
+		return view.grow_side(SIDE_TOP, live.CORNER.y - ScreenBanner.CONTENT_Y)
+	if _on_form(names) or targets.panel == null:
 		return view
 	view.size.x -= SidePanelJ4.frame_width()
 	return view
@@ -314,15 +333,23 @@ func _soft(names: Array, spots: Array[Rect2] = []) -> Array[Rect2]:
 				room.append_array(targets.nests_keep())
 			room.append_array(targets.bag())
 			room.append_array(targets.top_bar())
+			room.append_array(targets.signs())
 	if TARGETS.PLACE.placing():
+		if room.is_empty():
+			room = targets.nests_keep() + targets.top_bar() + targets.signs()
 		return room
 	# Między zleceniami (wybór postaci, raport) omija też napisy na kartach.
 	var out := TARGETS.clickable(get_parent(), self, _on_form(names) or not Run.is_alive)
+	if PanelTabs.is_open():  # pasek trasy jest pod zakładką
+		var under := targets.top_bar()
+		out = out.filter(func(r: Rect2) -> bool: return not r in under)
+		out.append_array(targets.permit_cards())
 	out.append_array(room)
 	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
 		out.append_array(targets.rects(["floor", "wall", "plaque"].filter(
 			func(n: String) -> bool: return not names.has(n))))
 		out.append_array(targets.top_bar())
+		out.append_array(targets.signs())
 	return out
 
 

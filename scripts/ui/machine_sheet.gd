@@ -3,7 +3,8 @@
 # (art/v3/gen_machine_sheet.py – te same współrzędne), pismo DocFont. Od góry: pasek z numerem; małe zdjęcie (Maszyna
 # z manifestu w taśmie `work`), obok nazwa, rodzaj i poziom; opis; do sześciu parametrów
 # w dwóch kolumnach (TrapInfo – tylko te, które ma);
-# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), pod nimi MIEJSCE (`move`: przeniesienie
+# w dolnej części gniazda kryształów (`sockets` – MachinePanelSockets), pod nimi STAN (`repair`: życie i pole NAPRAW,
+# 29.12.2026), MIEJSCE (`move`: przeniesienie
 # do innego gniazda), na samym dole ROZBIÓRKA (`dismantle`).
 # Liczby tylko z definicji Maszyny, `DB.balance` (TextFmt) i wpisu snapshotu – nic nie liczy. `update()` podmienia same
 # parametry, gniazda, miejsce i rozbiórkę, bez przebudowy druku. „Ogranicz ruch” – arkusz przenika
@@ -37,6 +38,8 @@ const CAP_PX := 17
 const VAL_PX := 24
 const VAL_MIN_PX := 16
 const SOCKETS_Y := 560.0
+const REPAIR_ROW := preload("res://scripts/ui/machine_sheet_repair.gd")
+const REPAIR_Y := 818.0
 const DISMANTLE_Y := 922.0
 const MOVE_ROW := preload("res://scripts/ui/nests/move_row.gd")
 const MOVE_Y := 870.0
@@ -56,6 +59,7 @@ var def: MachineDef
 var sockets: MachinePanelSockets
 var dismantle: MachineSheetDismantle
 var move: MOVE_ROW
+var repair: REPAIR_ROW
 var _inst: Dictionary = {}  # wpis `machines` snapshotu
 var _body: Control
 var _sheet: Control
@@ -65,8 +69,9 @@ var _tw: Tween
 
 
 ## `no` – numer karty, `inst` – stojąca sztuka (wpis snapshotu), `act`, `move_act` – jej akcje
-## `dismantle` i `move_machine`.
-func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}, move_act: Dictionary = {}) -> void:
+## `dismantle`, `move_machine` i `repair_machine`.
+func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}, move_act: Dictionary = {},
+		repair_act: Dictionary = {}) -> void:
 	def = p_def
 	name = "MachineSheet"
 	size = SIZE
@@ -91,11 +96,14 @@ func setup(p_def: MachineDef, no: int, inst: Dictionary, act: Dictionary = {}, m
 	move = MOVE_ROW.new()
 	move.position = Vector2(X, MOVE_Y)
 	_sheet.add_child(move)
-	update(inst, act, move_act)
+	repair = REPAIR_ROW.new()
+	repair.position = Vector2(X, REPAIR_Y)
+	_sheet.add_child(repair)
+	update(inst, act, move_act, repair_act)
 
 
 ## Nowy wpis tej samej sztuki: parametry, gniazda i rozbiórka, gdy coś się zmieniło.
-func update(inst: Dictionary, act: Dictionary, move_act: Dictionary = {}) -> void:
+func update(inst: Dictionary, act: Dictionary, move_act: Dictionary = {}, repair_act: Dictionary = {}) -> void:
 	_inst = inst
 	var sig := str(_cells())
 	if sig != _table_sig:
@@ -104,6 +112,7 @@ func update(inst: Dictionary, act: Dictionary, move_act: Dictionary = {}) -> voi
 	sockets.setup(int(inst.get("crystal_slots", def.crystal_slots)), inst.get("crystals", []), def.family)
 	dismantle.setup(act, (inst.get("crystals", []) as Array).size())
 	move.setup(move_act, 0)
+	repair.setup(inst, repair_act)
 
 
 ## Karta zeszła pod następną: zostaje sam obraz.
@@ -112,6 +121,7 @@ func retire() -> void:
 	sockets.retire()
 	dismantle.retire()
 	move.retire()
+	repair.retire()
 
 
 # --- treść ---------------------------------------------------------------------------------------------------------
@@ -152,10 +162,11 @@ func _fill_photo() -> void:
 
 func _fill_text() -> void:
 	var title := tr(def.name_key).to_upper()
-	var t := LevelPaper.ink(title, TITLE_PX, Pal.INK, TITLE)
+	var t := LevelPaper.ink("", TITLE_PX, Pal.INK, TITLE)
 	t.name = "Title"
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.uppercase = false
+	t.text = title  # dopiero po włączeniu zawijania – inaczej etykieta rośnie do całej nazwy
 	fit(t, title, TITLE_PX, TITLE_MIN_PX, false)
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_sheet.add_child(t)
@@ -189,7 +200,7 @@ func _draw_kind(ci: Control) -> void:
 
 ## Pola [podpis, wartość, ikony przed wartością], po dwa w wierszu.
 func _cells() -> Array:
-	return TrapInfo.rows(def, _inst)
+	return TrapInfo.rows(def, _inst, false)  # życie ma własną pozycję STAN
 
 
 func _fill_table() -> void:

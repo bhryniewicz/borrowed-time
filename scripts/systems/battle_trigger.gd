@@ -2,9 +2,10 @@
 # sama w tym samym kreceniu. Gdy gracz ma WSZYSTKIE czesci battle_reels.manual.parts (efekt battle_manual_part {part}
 # z towaru Sklepu albo perka; ta sama czesc z dwoch zrodel liczy sie raz), tryb = manual: pelna komora zostaje gotowa
 # (ready) i czeka na akcje battle_cast {spell}. Sila rzutu ustala sie w chwili zapelnienia i nie przekracza limitu
-# ladunkow (bazowo 1), nadwyzka ponad prog przepada (battle_reels.storage); kolejne symbole gotowego zaklecia przepadaja. Gotowe komory zyja tak dlugo
-# jak ladunki (BattleReelSystem.reset_meters). Utrata czesci = powrot do auto: gotowe rzucaja sie same (w walce od
-# razu, inaczej przy najblizszym kreceniu). Tryb linii nie ma komor, wiec jest zawsze auto.
+# ladunkow (bazowo 1), nadwyzka ponad prog przepada (battle_reels.storage); kolejne symbole gotowego
+# zaklecia przepadaja. Gotowe komory zyja tak dlugo jak ladunki (BattleReelSystem.reset_meters).
+# Utrata czesci = powrot do auto: gotowe rzucaja sie same (w walce od razu, inaczej przy najblizszym kreceniu).
+# Tryb linii nie ma komor, wiec jest zawsze auto.
 # Czesci: EffectSystem.battle_parts; stan = pole BattleReelSystem.trigger (zapis: SaveCodec).
 extends RefCounted
 

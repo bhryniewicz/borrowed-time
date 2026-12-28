@@ -11,7 +11,8 @@ class_name ScreenBanner
 extends Control
 
 const SCALE := 1.5                   # 1 px grafiki (BannerCloth) = 1,5 px ekranu
-const TOP_Y := 34                    # górna krawędź tkaniny na ekranie
+const TOP_Y := 16                    # górna krawędź tkaniny: środek sztandaru = środek paska trasy (RouteBar.mid_y)
+const CONTENT_Y := 122.0             # tu zaczyna się treść pod sztandarem (druki, drzwi, arkusze)
 const FONT_PATH := "res://assets/fonts/GrenzeGotisch-Variable.ttf"
 const FONT_WEIGHT := 800
 const FONT_SIZE := 46                # wielka litera z kreską i ogonek (Ż + ą) mieszczą się w tkaninie z zapasem 10 px

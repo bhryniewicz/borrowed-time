@@ -1,9 +1,11 @@
 # ReelModeSwap – wrota przejścia panel przygotowań ↔ panel bojowy (27.12.2026; wcześniej roleta na oknie bębnów).
-# Dwa stalowe skrzydła zasłaniają cały prawy panel, pod nimi BattleSkin podmienia wygląd – dlatego działa tak samo dla
+# Dwa kamienne skrzydła (29.12.2026, w stylu tarczy panelu bojowego) zasłaniają cały prawy panel, pod nimi BattleSkin
+# podmienia wygląd – dlatego działa tak samo dla
 # każdego wariantu panelu. Czasy: `ui.reel_mode_swap` w data/balance.json (`enter` / `leave`, s od startu).
-# * WEJŚCIE: skrzydła wjeżdżają z boków i zatrzaskują się na zębach (iskry, para) → koło zamka się obraca, ektoplazma
-#   wlewa się do walców, potem do szkła zamka, cewki się ładują → skrzydła się rozchodzą, a między elektrodami ciągną
-#   się łuki, aż pękną (cewki nowego panelu odpala wtedy BattleSkin).
+# * WEJŚCIE: skrzydła wjeżdżają z boków i zatrzaskują się (iskry, para) → kamienne koło zamka się obraca, ektoplazma
+#   wlewa się do żłobów, potem do szklanego oka zamka, gałki sztab się żarzą → skrzydła się rozchodzą, a między
+#   elektrodami ciągną
+#   się łuki, aż pękną (izolatory nowego panelu odpala wtedy BattleSkin).
 # * POWRÓT (krótszy): zatrzask, koło w drugą stronę, szkło się opróżnia, rozejście bez łuków.
 # Sama nic nie wie o grze: BattleSkin podaje czas i wygląd.
 # Grafika: art/v3/three/przejscie_panelu/ (px panelu 519×1080). Wyższe okno: cokół skrzydeł powtarza się w dół.
@@ -14,7 +16,7 @@ const PATH := "ui.reel_mode_swap.%s"
 const DOORS: Array[StringName] = [&"battle_swap_door_l", &"battle_swap_door_r"]
 const GEAR := &"battle_swap_gear"
 const STEAM := &"reel_mode_swap_steam"
-enum Cell { BASE, VOLT, GLOW, ECTO }  # klatki arkusza skrzydła
+enum Cell { BASE, SPARK, GLOW, ECTO }  # klatki arkusza skrzydła
 
 const PANEL := Vector2(519, 1080)
 const AXIS := 259.5  # szew
@@ -26,13 +28,13 @@ const TILE := Vector2(960, 120)  # powtarzalny cokół: od y, wysokość
 const REBOUND := Vector2(7, 0.09)  # odskok po zatrzaśnięciu: px, s
 const TURN := Vector2(150, -100)  # obrót koła zamka: wejście, powrót (stopnie)
 const TURN_OVER := 0.12  # koło przelatuje cel o tyle drogi
-## Szkło: walce [połowa szerokości, środek od szwu, góra, dół] i kula zamka [promień].
-const TUBE := Vector4(30, 96, 634, 850)
+## Szkło: żłoby [połowa szerokości, środek od szwu, góra, dół] i kula zamka [promień].
+const TUBE := Vector4(17, 96, 634, 850)
 const GLASS_R := 56.0
-const TUBES_DONE := 0.62  # część napełniania na walce, reszta na kulę
+const TUBES_DONE := 0.62  # część napełniania na żłoby, reszta na kulę
 const MENISCUS := 3.0
 ## Pary elektrod [odległość od szwu, y]; ostatnie dwie – krawędzie zamka.
-const RODS: Array[Vector2] = [Vector2(8, 134), Vector2(8, 906), Vector2(2, 300), Vector2(2, 512)]
+const RODS: Array[Vector2] = [Vector2(10, 134), Vector2(10, 906), Vector2(2, 300), Vector2(2, 512)]
 const ARC_FPS := 18.0
 const ARC_STEP := 13.0  # px na odcinek łuku
 const ARC_AMP := 0.12  # wychylenie jako część długości
@@ -151,7 +153,7 @@ func _draw_door(i: int, dx: float) -> void:
 	var side := -1.0 if i == 0 else 1.0
 	_pour(i, x, TUBE.z, TUBE.w, tube, AXIS + side * TUBE.y + dx, TUBE.x, 0.0)
 	_pour(i, x, LOCK.y - GLASS_R, LOCK.y + GLASS_R, ball, LOCK.x + dx, GLASS_R, side)
-	_part(i, Cell.VOLT, full, x, Color(Color.WHITE, _volt()))
+	_part(i, Cell.SPARK, full, x, Color(Color.WHITE, _spark()))
 
 
 ## Ciecz w jednym szkle do poziomu `u`; `half` ≠ 0 – połówka kuli po tej stronie szwu.
@@ -169,11 +171,11 @@ func _pour(i: int, x: float, top: float, bottom: float, u: float, mid: float, r:
 		var c := sqrt(maxf(0.0, r * r - (y - LOCK.y) * (y - LOCK.y)))
 		from = mid if half > 0.0 else mid - c
 		to = mid + c if half > 0.0 else mid
-	draw_rect(Rect2(from, y, to - from, MENISCUS), Pal.GRACE.lerp(Pal.BONE, 0.6))
+	draw_rect(Rect2(from, y, to - from, MENISCUS), Pal.GRACE.lerp(Pal.BONE, 0.35))
 
 
-## Światło cewek: narasta z ładunkiem i drży; po rozejściu i w powrocie gaśnie.
-func _volt() -> float:
+## Światło gałek i szczeliny koła: narasta z ładunkiem i drży; po rozejściu i w powrocie gaśnie.
+func _spark() -> float:
 	var flick := 0.8 + 0.2 * signf(sin(_t * 71.0) + sin(_t * 43.0))
 	if _enter:
 		return smoothstep(0.25, 1.0, _hold_part()) * flick
@@ -226,17 +228,17 @@ func _bolt(a: Vector2, b: Vector2, key: int, power: float) -> void:
 		pts.append(a.lerp(b, float(i) / n) + Vector2(0, drift))
 	pts.append(b)
 	for fat in ARC_FAT:
-		draw_polyline(pts, Color(Pal.VOLT, fat.y * power), fat.x)
-	draw_polyline(pts, Color(Pal.VOLT.lerp(Pal.BONE, 0.8), power), 2.5)
+		draw_polyline(pts, Color(Pal.GRACE, fat.y * power), fat.x)
+	draw_polyline(pts, Color(Pal.GRACE.lerp(Pal.BONE, 0.7), power), 2.5)
 	for i in range(2, n - 1):  # odnogi
 		if _h(key, i + 50) < 0.16:
 			var way := Vector2.from_angle((_h(key, i + 90) - 0.5) * PI) * (14.0 + 26.0 * _h(key, i + 70))
 			var fork := PackedVector2Array([pts[i], pts[i] + way * 0.5 + Vector2(0, 5), pts[i] + way])
-			draw_polyline(fork, Color(Pal.VOLT, 0.3 * power), 6.0)
-			draw_polyline(fork, Color(Pal.VOLT.lerp(Pal.BONE, 0.5), power), 1.5)
+			draw_polyline(fork, Color(Pal.GRACE, 0.3 * power), 6.0)
+			draw_polyline(fork, Color(Pal.GRACE.lerp(Pal.BONE, 0.4), power), 1.5)
 
 
-## Iskry z zębów po zatrzaśnięciu.
+## Zielone iskry ze szwu po zatrzaśnięciu.
 func _draw_sparks(since: float) -> void:
 	var u := since / SPARK_S
 	if u >= 1.0:
@@ -245,7 +247,7 @@ func _draw_sparks(since: float) -> void:
 		var way := Vector2.from_angle(TAU * _h(i, 1)) * lerpf(60.0, 190.0, _h(i, 2))
 		var from := Vector2(AXIS, size.y * (i + _h(i, 3)) / SPARKS)
 		var p := from + way * u + Vector2(0, 90.0 * u * u)
-		var hue := Pal.BONE if u < 0.35 else Pal.GOLD
+		var hue := Pal.BONE if u < 0.35 else Pal.GRACE
 		draw_line(p, p - (way + Vector2(0, 180.0 * u)) * 0.07, Color(hue, 1.0 - u * u), 2.0)
 
 

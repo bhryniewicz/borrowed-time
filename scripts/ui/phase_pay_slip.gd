@@ -2,11 +2,15 @@
 # FALĘ +50 +1” u góry pola gry, po chwili kwoty odlatują do liczników zasobów panelu (kroki całymi pikselami, jak
 # łup w cellar.gd), a licznik rośnie, gdy kwota doleci. Zawsze PO fali (autor 25.12.2026): po
 # hordzie wisi po stemplu, a przed nagrodą i „Co dalej?” (PhaseHud czeka – `pending`); następna fala ją zdejmuje.
+# Z łupem z zabójstw (`loot`, 29.12.2026: waluty z fali wchodzą dopiero po niej) kartka rozpisuje stawkę, łup i sumę.
+# Kwoty lecą dopiero na automat przygotowawczy: dopóki stoi panel bojowy (nagroda, „Co dalej?”, wrota), czekają.
 # Nic nie blokuje i nie łapie myszy. „Ogranicz ruch”: sama karteczka, liczniki od razu.
 class_name PhasePaySlip
 extends Control
 
 const STAY_S := 1.7
+const STAY_LOOT_S := 2.6  # z rozpisanym łupem
+const ROW_ICON := Vector2(20, 20)
 const POP: Array[float] = [-10.0, 3.0, 0.0]  # wejście: przesunięcie w pionie
 const POP_STEP_S := 0.05
 const FLY_STEPS := 9
@@ -25,8 +29,10 @@ var _slip: PanelContainer
 var _items := {}  # waluta → wiersz „+n ikona” na karteczce
 var _pay := {}
 var _t := 0.0
+var _stay := STAY_S
 var _flies: Array[Dictionary] = []  # [{node, cur, n, from, to, i, t}]
 var _held := {}
+var _late := {}  # waluta → [kwota, skąd]: karteczka zniknęła, a liczniki zasłania jeszcze panel bojowy
 
 
 func _init() -> void:
@@ -62,8 +68,9 @@ func texts() -> Array[String]:
 
 ## Karteczka znika, liczniki od razu pokazują całą zapłatę (kwoty w locie lecą dalej).
 func drop() -> void:
-	if not pending():
+	if not pending() and _late.is_empty():
 		return
+	_late.clear()
 	_queue.clear()
 	_drop_slip()
 	for k: String in _held.keys():
@@ -71,6 +78,7 @@ func drop() -> void:
 
 
 func clear() -> void:
+	_late.clear()
 	_queue.clear()
 	_drop_slip()
 	for f in _flies:
@@ -98,10 +106,12 @@ func _open() -> bool:
 
 func _process(delta: float) -> void:
 	_tick_flies(delta)
+	if not _late.is_empty() and not _battle_panel():
+		_launch()
 	if _slip != null:
 		_t += delta
 		_place()
-		if _t >= STAY_S:
+		if _t >= _stay:
 			_send()
 	elif not _queue.is_empty() and _open():
 		_show(_queue.pop_front())
@@ -116,12 +126,23 @@ func _show(p: Dictionary) -> void:
 	var title := UiBits.label(tr(TITLES.get(str(p.get("kind", "wave")), TITLES["wave"])), &"LabelDark")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
+	var loot: Dictionary = p.get("loot", {})
+	_stay = STAY_S if loot.is_empty() else STAY_LOOT_S
 	var row := UiBits.hbox(18)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for k: String in _pay:
 		var item := _amount(k, int(_pay[k]), &"LabelTitle", Pal.VOID)
 		row.add_child(item)
 		_items[k] = item
+	if loot.is_empty():
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+	else:
+		col.add_child(_line("UI_PAY_BASE", _amounts(p.get("base", {}))))
+		col.add_child(_line("UI_PAY_LOOT", _amounts(loot)))
+		var rule := ColorRect.new()
+		rule.color = Pal.FLESH_DARK
+		rule.custom_minimum_size.y = 2
+		col.add_child(rule)
+		row = _line("UI_PAY_TOTAL", row)
 	col.add_child(row)
 	_slip.add_child(col)
 	add_child(_slip)
@@ -129,13 +150,30 @@ func _show(p: Dictionary) -> void:
 	_place()
 
 
-static func _amount(cur: String, n: int, style: StringName, col: Color) -> HBoxContainer:
+## Wiersz rozpisanej zapłaty: nazwa z lewej, kwoty z prawej.
+static func _line(key: String, sums: HBoxContainer) -> HBoxContainer:
+	var h := UiBits.hbox(24)
+	var l := UiBits.label(TranslationServer.translate(key), &"LabelDark")
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	h.add_child(sums)
+	return h
+
+
+static func _amounts(pay: Dictionary) -> HBoxContainer:
+	var h := UiBits.hbox(12)
+	for k: String in pay:
+		h.add_child(_amount(k, int(pay[k]), &"LabelDark", Pal.VOID, ROW_ICON))
+	return h
+
+
+static func _amount(cur: String, n: int, style: StringName, col: Color, icon := ICON) -> HBoxContainer:
 	var h := UiBits.hbox(5)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := UiBits.label("+%d" % n, style, col)
 	CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
 	h.add_child(l)
-	h.add_child(UiAssets.boxed(CurrencySkin.icon(ICONS.get(cur, ICONS["blood"])), ICON))
+	h.add_child(UiAssets.boxed(CurrencySkin.icon(ICONS.get(cur, ICONS["blood"])), icon))
 	return h
 
 
@@ -159,14 +197,27 @@ func _send() -> void:
 	if not Settings.reduce_motion and res != null and res.is_visible_in_tree():
 		var inv := get_global_transform().affine_inverse()
 		for k: String in _items:
-			var node := amount(k, int(_pay[k]))
-			add_child(node)
-			node.reset_size()
-			var from := inv * (_items[k] as Control).global_position
-			var to: Vector2 = inv * res.anchor(k) - node.size * 0.5
-			node.position = from.round()
-			_flies.append({"node": node, "cur": k, "from": from, "to": to, "i": 0, "t": -0.1 * _flies.size()})
+			_late[k] = [int(_pay[k]), inv * (_items[k] as Control).global_position]
 	_drop_slip()
+
+
+## Prawy panel jest jeszcze bojowy (z samym licznikiem Dusz) albo zasłaniają go wrota.
+func _battle_panel() -> bool:
+	var skin := res.get_parent().get_node_or_null(^"BattleSkin") as BattleSkin
+	return skin != null and (skin.shown() or skin.morphing())
+
+
+func _launch() -> void:
+	var inv := get_global_transform().affine_inverse()
+	for k: String in _late:
+		var node := amount(k, int(_late[k][0]))
+		add_child(node)
+		node.reset_size()
+		var from: Vector2 = _late[k][1]
+		var to: Vector2 = inv * res.anchor(k) - node.size * 0.5
+		node.position = from.round()
+		_flies.append({"node": node, "cur": k, "from": from, "to": to, "i": 0, "t": -0.1 * _flies.size()})
+	_late.clear()
 
 
 func _drop_slip() -> void:

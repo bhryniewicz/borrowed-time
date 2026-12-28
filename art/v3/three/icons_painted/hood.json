@@ -1,3 +1,4 @@
 [
-  {"icon": "hood", "file": "assets/ui/form/icon_charge_hood.png", "canvas": [40, 44], "box": [40, 44], "ink": 0.9}
+  {"icon": "hood", "file": "assets/ui/form/icon_charge_hood.png", "canvas": [40, 44], "box": [40, 44], "ink": 0.8,
+   "ramps": {"grey": "cloak", "ink": "pit"}}
 ]

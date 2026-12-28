@@ -49,6 +49,9 @@ RAMPS = {
     "paper": [(0, "flesh-dark"), (.24, "flesh"), (.42, "bone-shade"), (.62, "bone")],
     "wood": [(0, "scab-deep"), (.24, "scab-dark"), (.52, "flesh-dark"), (.86, "flesh")],
     "grey": [(0, "void"), (.16, "wall-seam"), (.34, "panel"), (.62, "ash-light"), (.92, "flesh-dark")],
+    # czarna tkanina z chłodnym światłem i głęboka czerń (kaptur ładunku) – przez "ramps": {"grey": "cloak", "ink": "pit"}
+    "cloak": [(0, "void-deep"), (.12, "void"), (.28, "void-2"), (.46, "wall-seam"), (.60, "panel"), (.72, "ash-light")],
+    "pit": [(0, "ink")],
     "glass": [(0, "void-2"), (.30, "panel"), (.60, "ash-light"), (.88, "bone-shade")],
 }
 SS = 12  # podpikseli na piksel ikony

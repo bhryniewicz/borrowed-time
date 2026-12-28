@@ -1,0 +1,20 @@
+{
+ "_note": "Farba bossy/kit/toy.py. ramp: 5 barw NA EKRANIE od cienia do światła; mat: numer materiału ze scene.js -> rampa; glow: materiały świecące; keep: waga cienkich części w komórce; lift: ± ton materiału",
+ "ramp": {
+  "rust":  ["#351826","#5c2a37","#873f44","#ac5f56","#d58f78"],
+  "iron":  ["#261d30","#40344a","#5e5066","#837486","#b3a4ae"],
+  "tar":   ["#271a2c","#402b41","#5b4058","#785a70","#9b7f8f"],
+  "brass": ["#4c2a2a","#80503c","#b48058","#dcb07c","#f6dcae"],
+  "red":   ["#45101f","#741a2e","#a32a3e","#c84450","#ea7a70"],
+  "bone":  ["#5a3c48","#8a6466","#b98f88","#dcb9a8","#f6dfcb"],
+  "dark":  ["#150e18","#1d141f","#2b1d28","#3f2a32","#5b3d40"],
+  "fire":  ["#7a1c1c","#c43820","#f06a26","#ffac4a","#ffeba8"],
+  "eye":   ["#7a1c1c","#d8401f","#ff8a30","#ffc858","#fff3b8"],
+  "smoke": ["#2c2434","#42374c","#5c4e65","#7b6b82","#9f8fa2"],
+  "ash":   ["#2a1e2a","#43323e","#5f4a53","#7f676c","#a48b8b"]
+ },
+ "mat": {"1":"rust","2":"iron","3":"tar","4":"brass","5":"red","6":"bone","7":"dark","8":"fire","9":"eye","10":"smoke","11":"ash"},
+ "glow": [8,9], "keep": {"4":1.5,"5":1.3,"6":1.2,"7":1.4,"9":1.7}, "lift": {"6":0.08,"5":0.05},
+ "light_a": [0.98,0.42,0.16], "power": [1.1], "heat": [0.95,0.25,0.12],
+ "height": 11, "ink": "#100b12", "ink_depth": 0.3, "ink_ao": 0.26, "cover": 0.42
+}

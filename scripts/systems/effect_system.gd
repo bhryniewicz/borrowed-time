@@ -603,6 +603,12 @@ func _apply_m4(type: StringName, effect: Dictionary, source: StringName) -> bool
 		&"counter_item_unlock":
 			unlocked_items[StringName(str(effect.get("item", "")))] = source
 			return true
+	return _apply_battle_gear(type, effect, source)
+
+
+## Wyposazenie automatu bitewnego do konca zlecenia: czesci wyzwalacza, sloty zaklec, paliwo.
+func _apply_battle_gear(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	match type:
 		BattleReelSystem.BattleTrigger.EFFECT:
 			battle_parts.append({"part": str(effect.get("part", "")), "source": source})
 			Run.battle.sync_trigger()

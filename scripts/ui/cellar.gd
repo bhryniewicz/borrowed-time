@@ -8,7 +8,7 @@
 # (Esc / klik obok zamyka).
 # 22.12.2026: Koperty, karty, Ręka, Drobny Druk i samouczek usunięte z gry.
 # M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
-# (`reels_spun.survivor_routed` = "souls") → toast „+n DUSZ” po pokazie wygranej.
+# (`survivor_routed` = "souls" w `reels_spun` / `reels_bonus_spun`) → toast „+n DUSZ” po pokazie wygranej.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
 # prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
@@ -41,10 +41,6 @@ const SHACKLE_SCENE := "res://scenes/screens/shackles/shackle_pick.tscn"
 const FIELD_TOAST_Y := 80  # toast pola (PlayField), wyśrodkowany
 const FIELD_TOAST_S := 3.0
 const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
-## Premia za stwora: dymek stoi FLY_HOLD_S, potem leci do licznika – kroki całymi pikselami
-const FLY_HOLD_S := 0.45
-const FLY_STEPS := 8
-const FLY_STEP_S := 0.05
 const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
 const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
 const BOSS_FX := preload("res://scripts/ui/boss_fx/_hub.gd")  # umiejętności bossów (28.12)
@@ -85,7 +81,6 @@ var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
 var _visit: ControllerVisitFlow  # Wizyta kontrolera: wejście i kartki na cały ekran
 var _routed_souls := 0  # Dusze za Ocalonych bez wolnej opcji – toast po pokazie wygranej
 var _pay: PhasePaySlip  # pętla piętra: zapłata za falę
-var _flies: Array[Dictionary] = []  # premie za stwory: {node, from, to, i, t}
 
 
 func _ready() -> void:
@@ -165,6 +160,10 @@ func _ready() -> void:
 	var reels := (%SidePanel as SidePanelJ4).reels()
 	if reels != null:
 		reels.play_finished.connect(_on_reels_finished)
+	EventBus.reels_bonus_spun.connect(_on_reels_spun)
+	var bonus := (%SidePanel as SidePanelJ4).survivor_choice().bonus
+	if bonus != null:
+		bonus.drum.play_finished.connect(_on_reels_finished)
 	_visit = ControllerVisitFlow.new()
 	_visit.grid = reels
 	add_child(_visit)
@@ -202,7 +201,6 @@ func _process(delta: float) -> void:
 		_credit_offer.sync(snap.get("credit", {}))
 		_suspicion.sync(snap.get("side_deals", {}), delta)
 	_tick_toasts(delta)
-	_tick_flies(delta)
 
 
 ## Stwory bijące Maszyny (`run.phase.attackers`, `effect` = break): każdy zamachuje się w stronę swojej. Pozostałe
@@ -262,6 +260,7 @@ func _on_enemy_killed(p: Dictionary) -> void:
 		f.call()
 
 
+## Sam dymek: kwota wchodzi na licznik dopiero z zapłatą po fali (autor 29.12.2026), więc nic do niego nie leci.
 func _pop_bounty(n: int, cur: String, head: Vector2) -> void:
 	var inv := _overlay.get_global_transform().affine_inverse()
 	var row := PhasePaySlip.amount(cur, n)
@@ -269,27 +268,7 @@ func _pop_bounty(n: int, cur: String, head: Vector2) -> void:
 	_overlay.add_child(row)
 	row.reset_size()
 	row.position = (inv * head - Vector2(row.size.x * 0.5, row.size.y)).round()
-	var res := %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
-	if Settings.reduce_motion or res == null or not res.is_visible_in_tree():
-		_toasts.append({"node": row, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0))})
-		return
-	_flies.append({"node": row, "from": row.position, "to": inv * res.anchor(cur) - row.size * 0.5, "i": 0,
-		"t": -FLY_HOLD_S})
-
-
-func _tick_flies(delta: float) -> void:
-	for f in _flies.duplicate():
-		f["t"] = float(f["t"]) + delta
-		if float(f["t"]) < FLY_STEP_S:
-			continue
-		f["t"] = 0.0
-		f["i"] = int(f["i"]) + 1
-		var n := f["node"] as Control
-		if int(f["i"]) >= FLY_STEPS:
-			n.queue_free()
-			_flies.erase(f)
-			continue
-		n.position = (f["from"] as Vector2).lerp(f["to"], float(f["i"]) / FLY_STEPS).round()
+	_toasts.append({"node": row, "t": float(DB.balance.get_value("ui.loot_pop_s", 0.0))})
 
 
 func _tick_toasts(delta: float) -> void:
@@ -465,9 +444,6 @@ func _on_life_started(_p: Dictionary) -> void:
 	for t in _toasts:
 		(t["node"] as Node).queue_free()
 	_toasts.clear()
-	for f in _flies:
-		(f["node"] as Node).queue_free()
-	_flies.clear()
 
 
 # --- anulowanie ---------------------------------------------------------------------------------------------------

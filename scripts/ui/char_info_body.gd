@@ -1,20 +1,20 @@
 # CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku firmy:
-# papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
+# papier `form_worker_card` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
 # `P-001` (litera i trzy cyfry kolejności), pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
 # nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
 # (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
 # (słowo w dymku ikony), zalet i wad karta nie pokazuje – ich efekty działają dalej.
-# Na samym dole, pod drugą linią, odznaka ukończenia gry tą postacią (CharDoneBadge, poziom z Meta) i trzy znaki
-# klasy (char_class_marks.gd: bez umów, NIMB, Siarka).
+# Na samym dole, pod drugą linią, TYLKO zdobyte oznaki: ukończone zlecenie i głębia (CharDoneBadge, poziom z Meta),
+# potem znaki klasy (char_class_marks.gd: bez umów, NIMB, Siarka). Bez żadnej nie ma rzędu ani linii (autor 29.12.2026).
 # Karta = kartka (`page`: papier i treść) w stałym węźle – CharEnterPanel przekłada kartki jak w aktach. Liczba z PUNCH
 # dobija się po położeniu kartki. Tylko formatowanie snapshotu – nic nie liczy.
 class_name CharInfoBody
 extends RefCounted
 
 const W := 600.0
-const H := 592.0
-const PAPER := &"form_worker"
+const H := 640.0
+const PAPER := &"form_worker_card"
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const X := 36.0  # tekst: od – do (px druku)
@@ -22,11 +22,13 @@ const X_END := 570.0
 const HEAD := Rect2(X, 23, X_END - X, 24)
 const NAME := Rect2(X, 72, X_END - X, 64)  # wiersz: nazwa mocy, liczba ładunków i kaptur
 const DESC := Rect2(X, 140, X_END - X, 138)
-const NOTE := Rect2(X, 282, X_END - X, 208)  # pod linią druku (y 276); notka na środku pola
+const NOTE := Rect2(X, 282, X_END - X, 218)  # pod linią druku (y 276); notka na środku pola
 const TRAIT_HEAD := Rect2(X, 286, X_END - X, 36)
-const TRAIT := Rect2(X, 326, X_END - X, 164)
-const MARKS_Y := 502.0  # pod drugą linią (y 494); odznaka i znaki klasy razem na środku druku (X – X_END)
-const MARKS_GAP := 36.0  # od odznaki do znaków
+const TRAIT := Rect2(X, 326, X_END - X, 174)
+const NOTE_FREE := 324.0  # wysokość pola notki bez oznak
+const RULE := &"form_worker_card_rule"
+const RULE_AT := Vector2(28, 508)  # druga linia druku
+const MARKS_Y := 539.0  # rząd oznak na środku druku (X – X_END), w połowie między linią a oderwanym brzegiem
 const NAME_PX := 48
 const DESC_PX := 27
 const NOTE_PX := 30
@@ -35,7 +37,7 @@ const TRAIT_PX := 27
 const LEAD := 9  # interlinia
 const MIN_PX := 18
 const ICON := &"icon_charge_hood"
-const ICON_SIZE := Vector2(40, 44)  # 20×22 px w skali ×2
+const ICON_SIZE := Vector2(40, 44)  # 1:1
 const ICON_GAP := 9.0  # od atramentu cyfry do ikony
 const NAME_GAP := 24.0  # nazwa – liczba
 const SLANT := 0.2  # pochylenie notki
@@ -108,15 +110,38 @@ static func fill(body: Control, c: Dictionary) -> void:
 	var power := _row(body)
 	_power(power, c)
 	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)
-	_tail(_row(body), c)
-	var done := CharDoneBadge.new()
-	var marks := ClassMarks.new(c.get("marks", []))
-	var w := done.size.x + (MARKS_GAP + marks.size.x if marks.get_child_count() > 0 else 0.0)
-	done.position = Vector2(roundf((X + X_END - w) * 0.5), MARKS_Y)
-	marks.position = Vector2(done.position.x + done.size.x + MARKS_GAP, MARKS_Y)
-	body.add_child(marks)
-	body.add_child(done)
-	done.show_for(StringName(str(c.get("id", ""))))
+	var earned := _earned(c)
+	_tail(_row(body), c, earned.is_empty())
+	if earned.is_empty():
+		return
+	var line := UiAssets.texture(RULE)
+	var rule := LevelPaper.art(line, Rect2(RULE_AT, line.get_size()))
+	rule.name = "MarksRule"
+	body.add_child(rule)
+	var w := ClassMarks.GAP * (earned.size() - 1)
+	for n in earned:
+		w += n.size.x
+	var x := roundf((X + X_END - w) * 0.5)
+	for n in earned:
+		n.position = Vector2(x, MARKS_Y)
+		x += n.size.x + ClassMarks.GAP
+		body.add_child(n)
+
+
+## Zdobyte oznaki od lewej: ukończenie, znaki klasy.
+static func _earned(c: Dictionary) -> Array[Control]:
+	var out: Array[Control] = []
+	var who := StringName(str(c.get("id", "")))
+	if CharDoneBadge.level_of(who) > 0:
+		var done := CharDoneBadge.new()
+		done.show_for(who)
+		out.append(done)
+	else:
+		CharDoneBadge.mark_seen(who, 0)  # nowe konto – następne zdobycie znów się przybije
+	var marks: Array = c.get("marks", [])
+	if not marks.is_empty():
+		out.append(ClassMarks.new(marks))
+	return out
 
 
 static func silk(t: String, size: int, col: Color) -> Label:
@@ -242,9 +267,10 @@ static func ink_box(font: Font, px: int, t: String) -> Rect2:
 
 
 ## Dół karty: cecha postaci (`trait_name_key` / `trait_key` – np. Gorąca seria Hazardzisty), a bez cechy – notka.
-static func _tail(n: Control, c: Dictionary) -> void:
+static func _tail(n: Control, c: Dictionary, free: bool) -> void:
 	if str(c.get("trait_key", "")) == "":
-		var l := _para(n, _note(c), NOTE_PX, Pal.SCAB_DEEP, NOTE)
+		var l := _para(n, _note(c), NOTE_PX, Pal.SCAB_DEEP,
+			Rect2(NOTE.position, Vector2(NOTE.size.x, NOTE_FREE if free else NOTE.size.y)))
 		l.add_theme_font_override(&"font", _slant())
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		return

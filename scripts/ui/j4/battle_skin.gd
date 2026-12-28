@@ -20,7 +20,7 @@
 #   PRZEŁADOWANIE”), a po zaklęciu jego nazwę; `spell_cast.overload` = czerwona wnęka z promieniami i „×n” przy nazwie.
 # * Klik w wajchę albo Spacja, gdy bębny jadą: bębny stają od razu (ReelGrid.skip_play), bez nowego pociągnięcia.
 # * Zakładki: ołtarz łapie kliknięcia od początku przemiany; otwarta zakładka zamyka się na wejściu w walkę.
-# * WROTA (27.12.2026, `ui.reel_mode_swap.on`; false = przemiana jak wyżej): cały panel zasłaniają stalowe skrzydła
+# * WROTA (27.12.2026, `ui.reel_mode_swap.on`; false = przemiana jak wyżej): cały panel zasłaniają kamienne skrzydła
 #   (ReelModeSwap), a krąg, ołtarz, symbole, stawki i zakładki podmieniają się pod nimi naraz w chwili `swap`;
 #   BattleReelView czeka na nią przez `shows()`. Światła zapalają się przy rozejściu, na koniec strzelają cewki
 #   wariantu (`strike()`). Wajcha wolna od chwili `free`. Bez odwracania kamieni kolumn.
@@ -248,7 +248,8 @@ func niche_center(id: String) -> Vector2:
 	if _stones != null:
 		n = _spells.find_custom(func(s: Dictionary) -> bool: return s["id"] == id)
 	var known := n >= 0 and n < (pts.size() if _stones == null else _spells.size())
-	var at := spot(n) if known else (spot(0) + spot(mini(pts.size(), _spells.size()) - 1)) * 0.5
+	var last := STONES.COUNT if _stones != null else mini(pts.size(), _spells.size())
+	var at := spot(n) if known else (spot(0) + spot(last - 1)) * 0.5
 	return at + Vector2(0, float(e["cut"]))
 
 
@@ -257,14 +258,14 @@ func niche_box(id: String) -> Rect2:
 	var c := niche_center(id)
 	if _stones == null:
 		return Rect2(c + NICHE_BOX.position, NICHE_BOX.size)
-	var b := STONES.box(maxi(0, _spells.find_custom(func(s: Dictionary) -> bool: return s["id"] == id)), _spells.size())
+	var b := STONES.box(maxi(0, _spells.find_custom(func(s: Dictionary) -> bool: return s["id"] == id)))
 	return Rect2(c + b.position - STONES.icon_center(b), b.size)
 
 
 ## Środek ikony `i`-tego zaklęcia (układ ołtarza).
 func spot(i: int) -> Vector2:
 	if _stones != null:
-		return STONES.icon_center(STONES.box(i, _spells.size()))
+		return STONES.icon_center(STONES.box(i))
 	return _v2(UiAssets.entry(_id("altar"))["niches"][i])
 
 
@@ -999,7 +1000,10 @@ func _build() -> void:
 	var plain := STONES.wanted()
 	_stakes.plain = plain
 	var live := _spells.filter(func(s: Dictionary) -> bool: return s["on"])
-	_spells = (live + _spells.filter(func(s: Dictionary) -> bool: return not s["on"])).slice(0, room)
+	if plain:  # kamienie: same grające zaklęcia, reszta slotów pusta albo zablokowana
+		_spells = live.slice(0, STONES.COUNT)
+	else:
+		_spells = (live + _spells.filter(func(s: Dictionary) -> bool: return not s["on"])).slice(0, room)
 	_frame = _piece("Frame", "frame", self)
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"size_px", _frame.size)

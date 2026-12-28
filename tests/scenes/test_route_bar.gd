@@ -104,7 +104,8 @@ func test_tooltip_hangs_below_the_bar() -> void:
 	var bar := _hud.route
 	bar._get_tooltip(bar.node_rect(1).get_center())
 	assert_eq(bar.tip_rect().get_center().x, bar.node_rect(1).get_center().x)
-	assert_eq(bar.tip_rect().end.y, ROUTE.HEIGHT)
+	assert_between(bar.tip_rect().end.y, ROUTE.BOARD_H, ROUTE.HEIGHT, "tuż pod kamieniem")
+	assert_gte(bar.tip_rect().end.y + UiTip.GAP, ROUTE.HEIGHT - 2.0, "nie na wózku")
 
 
 func test_tooltip_is_a_small_papyrus() -> void:
@@ -133,6 +134,25 @@ func test_tooltip_names_the_chosen_door() -> void:
 	var bar := _hud.route
 	bar.sync({"depth": 1, "route": [{"index": 0, "kind": "event", "state": "done", "door": "nimbus"}]}, 0.0, 0.0)
 	assert_eq(bar.node_text(0), "Oferta na boku · NIMB")
+
+
+## Po wyborze drzwi troje drzwi zostaje na trasie jako ślad, a za nimi dochodzi wybrany pokój (autor 29.12.2026).
+func test_picked_choice_stays_on_the_bar() -> void:
+	var plan: Array = PLAN.duplicate(true)
+	for e: Dictionary in plan:
+		e["stops"] = []
+	plan[1]["stops"] = ["choice"]
+	FLOW.start({"ui.route_bar": true}, [plan])
+	assert_true(FLOW.until(PhaseSystem.CHOICE))
+	_sync()
+	var bar := _hud.route
+	assert_eq(bar.states()[1], "choice:current")
+	var n := bar.states().size()
+	assert_true(bool(GameAPI.decide({"id": "choice_pick", "params": {"index": 0}})["ok"]))
+	_sync()
+	assert_eq(bar._node_id(1), &"route_choice_done")
+	assert_true(bar.states()[2].ends_with(":current"), bar.states()[2])
+	assert_eq(bar.states().size(), n + 1, "za drzwiami dochodzi wybrany pokój")
 
 
 func test_click_starts_the_wave() -> void:
@@ -171,7 +191,46 @@ func test_open_shop_shows_the_stop() -> void:
 		return
 	var bar: ROUTE = stop.get("bar")
 	assert_has(bar.states(), "shop:current")
+	assert_eq(bar.global_position, _hall_spot(bar), "to samo miejsce co w sali")
 	assert_eq(bar.marker_x(), bar.node_rect(ROUTE.spot(Run.phase.route_nodes())).get_center().x)
+
+
+## Jedna lista ekranów bez paska: zakładki panelu (po zamknięciu pasek wraca) i ekrany decyzji.
+func test_no_bar_on_tabs() -> void:
+	await _start()
+	var tabs := get_tree().root.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
+	for t: Array in PanelTabs.TABS:
+		assert_has(ROUTE.NO_BAR_TABS, t[0])
+		tabs.open(t[0])
+		assert_eq(PanelTabs.open_id(), t[0])
+		_sync()
+		assert_false(_hud.route.is_visible_in_tree(), t[0])
+		tabs.close()
+		_sync()
+		assert_true(_hud.route.is_visible_in_tree(), "sala po zamknięciu")
+	assert_false(ROUTE.NO_BAR_TABS.has(PanelTabs.SHOP))
+
+
+func test_no_bar_on_decisions() -> void:
+	await _start()
+	for phase: StringName in [PhaseSystem.CHOICE, PhaseSystem.REWARD, PhaseSystem.OFFER]:
+		var snap := Run.snapshot().duplicate(true)
+		snap["phase"]["phase"] = String(phase)
+		_hud._last = {}
+		_hud.sync(snap, 0.0)
+		assert_false(_hud.route.is_visible_in_tree(), phase)
+
+
+## Sztandar nazwy ekranu wisi na linii paska (autor 29.12.2026).
+func test_banner_hangs_on_the_line_of_the_bar() -> void:
+	var b := ScreenBanner.attach(self, "SCREEN_TITLE_SHOP")
+	assert_almost_eq(b.position.y + b.cloth_height() * 0.5, ROUTE.mid_y(), 0.5)
+	b.free()
+
+
+## Gdzie w sali stałby pasek tej szerokości.
+func _hall_spot(bar: ROUTE) -> Vector2:
+	return _hud.global_position + Vector2(roundf((_hud.size.x - bar.size.x * bar.scale.x) * 0.5), PhaseHud.ROUTE_TOP)
 
 
 func _long(n: int, here: int) -> Dictionary:

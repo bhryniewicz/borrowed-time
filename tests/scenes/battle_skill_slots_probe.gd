@@ -56,7 +56,7 @@ func _states() -> void:
 	Run.battle.meters["mark"] = 5
 	if SLOTS.TRIGGER.manual():
 		Run.battle.trigger.hold("bolt", 1, false)
-		Run.battle.trigger.hold("frenzy", 2, true)
+		Run.battle.trigger.hold("frenzy", 1, false)
 	await _wait(1.6)
 	_mark("rest")
 	_aim("bolt")

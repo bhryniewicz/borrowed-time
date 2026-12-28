@@ -172,12 +172,15 @@ func reset(rs: Dictionary) -> void:
 ## Rzut (zdarzenie reels_bonus_spun): bęben rusza i staje na `field`.
 func start(p: Dictionary) -> void:
 	_p = p
+	var routed := (p.get("survivor_routed", []) as Array).count(ReelSystem.ROUTE_SOULS)
+	if routed > 0:  # Ocalony bez wolnej opcji – pokaz ten sam, a z niego lecą Dusze (toast: cellar.gd)
+		_p = p.merged({"res": "souls", "amount": routed * ReelSystem.survivor_souls_value()}, true)
 	_set_fields(p.get("fields", []), int(p.get("field", 0)))
 	_t = 0.0
 	_pz = -1.0
 	if prize != null:
 		prize.drum_at = CENTER
-		prize.prepare(ReelBonusPrize.pick(p))
+		prize.prepare(ReelBonusPrize.pick(_p))
 	if Settings.reduce_motion:
 		_drum.rest(_slot)
 		_lock()
@@ -348,7 +351,7 @@ func _lock() -> void:
 	sfx.play("reel_drum_stop")
 	sfx.play("reel_bonus_card_hit", ReelBonusTime.BANNER_HIT_SND_AT)
 	if prize == null or not prize.prepared():
-		sfx.play("reel_bonus_win_%s" % sym_of(_won()), SND_PEAK_S)
+		sfx.play(ReelBonusPrize.win_snd(sym_of(_won())), SND_PEAK_S)
 
 
 # --- pokaz i wypłata ---

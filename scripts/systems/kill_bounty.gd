@@ -18,7 +18,7 @@ var mult: float = 0.0
 var base: float = 0.0
 var currency: String = ""
 var source: String = ""
-## Od startu: zaplacone zabicia i suma.
+## Od startu: zabicia z premia i suma (takze ta, ktora czeka w puli fali).
 var kills: int = 0
 var paid: int = 0
 
@@ -50,12 +50,12 @@ func start(effect: Dictionary, from: StringName) -> bool:
 	return true
 
 
-## Zabity stwor: wyplata; zwraca kwote (0 = premia nie dziala).
+## Zabity stwor: premia do puli fali albo od razu (WaveLoot); zwraca kwote (0 = premia nie dziala).
 func pay() -> int:
 	if not active():
 		return 0
 	var n := per_kill()
-	Run.earn(StringName(currency), n, SOURCE)
+	Run.phase.loot.add(StringName(currency), n, SOURCE)
 	kills += 1
 	paid += n
 	return n

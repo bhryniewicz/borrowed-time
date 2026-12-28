@@ -12,7 +12,7 @@ extends RefCounted
 ## Zdarzenia, po których zmieniają się akcje / ceny / stan pokazywany w zakładkach (waluty, budowa, schematy,
 ## kryształy, Lada, Alembik, Ocaleni, efekty – mnożniki cen, język). Brakujące w EventBus są pomijane.
 const EVENTS: Array[StringName] = [
-	&"currency_changed", &"machine_built", &"machine_dismantled", &"floor_slot_added", &"sand_added",
+	&"currency_changed", &"machine_built", &"machine_dismantled", &"sand_added",
 	&"sand_removed", &"schematic_bought", &"schematic_goal_met", &"crystal_gained", &"crystal_spent",
 	&"crystal_inserted", &"crystal_destroyed", &"counter_bought", &"counter_restocked", &"counter_reset",
 	&"effect_added", &"effect_removed", &"alembic_started", &"alembic_inserted",

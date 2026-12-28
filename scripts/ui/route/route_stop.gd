@@ -1,12 +1,12 @@
 # RouteStop – pasek trasy (RouteBar) na otwartym Sklepie, gdy Sklep jest przystankiem trasy: pełny ekran zakładki
-# zasłania pasek Piwnicy, więc ten wisi obok szyldu Sklepu, z prawej, a wózek podjeżdża z poprzedniego węzła.
+# zasłania pasek Piwnicy, więc ten wisi dokładnie w jego miejscu (środek pola na lewo od panelu; autor 29.12.2026),
+# a wózek podjeżdża z poprzedniego węzła.
 # Dokłada go PanelTabs do ekranu Sklepu; znika razem z nim. Tylko czyta `Run.phase`.
 extends Control
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
-const MARGIN := 16.0
-const TITLE_W := 250.0  # szyld Sklepu z lewej
+const TITLE_W := 250.0  # szyld Sklepu z lewej; tyle samo wolnego z prawej, żeby środek się zgadzał
 
 var bar: ROUTE = BAR.instantiate()
 var _t := 0.0
@@ -26,11 +26,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	bar.visible = ROUTE.enabled() and Run.is_alive and Run.phase != null
+	bar.visible = ROUTE.allowed() and Run.is_alive and Run.phase != null
 	if not bar.visible:
 		return
 	_t += delta
-	var field := size.x - SidePanelJ4.frame_width() - MARGIN
-	bar.max_w = field - TITLE_W
+	var field := size.x - SidePanelJ4.frame_width()
+	bar.max_w = field - TITLE_W * 2.0
 	bar.sync(Run.phase.to_json(), _t, delta)
-	bar.position = Vector2(roundf(field - bar.size.x * bar.scale.x), PhaseHud.ROUTE_TOP)
+	bar.center_in(field)

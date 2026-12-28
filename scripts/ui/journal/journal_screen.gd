@@ -1,8 +1,9 @@
-# DZIENNIK – zakładka prawego panelu (autor 28.12.2026). U góry dwa kamienie-kategorie: STATYSTYKI (dwa arkusze:
+# DZIENNIK – zakładka prawego panelu (autor 28.12.2026). Na dole dwa kamienie-kategorie (jak w Maszynach; autor
+# 29.12.2026): STATYSTYKI (dwa arkusze:
 # obrażenia Maszyn i zaklęć automatu w tym zleceniu) i STWORY (kartoteki grupami, spotkane na stałe). Tło malowane jak
 # w Maszynach i Alembiku (`journal_bg`). Bez dymków.
 # Tylko odczyt `Run.journal.to_json()`; jedyna akcja: `journal_seen` – ekran gasi złotą ikonę, a to, co było nowe,
-# zapamiętuje do wyjścia (złote ramki kart, romb na kamieniu STWORY). Coś nowego = ekran otwiera się na STWORACH.
+# zapamiętuje do wyjścia (złote ramki kart). Coś nowego = ekran otwiera się na STWORACH.
 # Kontrakt PanelTabs: `setup(args)`, `close_requested` (Esc). Strzałki lewo / prawo zmieniają kategorię.
 extends Control
 
@@ -17,11 +18,11 @@ const CREATURES: StringName = &"creatures"
 const TABS: Array[StringName] = [STATS, CREATURES]
 const BG_ID := &"journal_bg"
 const DIM_A := 0.28
-const STONES_Y := 20.0
-const SHEET_Y := 212.0
+const STONES_BOTTOM := 24.0  # do dołu ekranu, jak w Maszynach
+const CONTENT_Y := ScreenBanner.CONTENT_Y
 const SHEET_GAP := 48.0
-const WALL_AT := Vector2(38, 222)
-const WALL_BOTTOM := 24.0
+const WALL_X := 38.0
+const WALL_GAP := 20.0  # nad kamieniami
 const LIVE_S := 0.5  # obrażenia rosną w trakcie walki
 
 ## ostatnio oglądana kategoria (do końca programu)
@@ -91,12 +92,13 @@ func _add_room() -> void:
 
 func _place() -> void:
 	var w := _field.size.x
-	_stones.position = Vector2(roundf((w - _stones.size.x) * 0.5), STONES_Y)
+	_stones.position = Vector2(roundf((w - _stones.size.x) * 0.5),
+		_field.size.y - STONES_BOTTOM - STONES.row_height())
 	var x := roundf((w - SHEET.SIZE.x * 2.0 - SHEET_GAP) * 0.5)
-	_machines.position = Vector2(x, SHEET_Y)
-	_spells.position = Vector2(x + SHEET.SIZE.x + SHEET_GAP, SHEET_Y)
-	_wall.position = WALL_AT
-	_wall.size = Vector2(w - WALL_AT.x * 2.0, _field.size.y - WALL_AT.y - WALL_BOTTOM)
+	_machines.position = Vector2(x, CONTENT_Y)
+	_spells.position = Vector2(x + SHEET.SIZE.x + SHEET_GAP, CONTENT_Y)
+	_wall.position = Vector2(WALL_X, CONTENT_Y)
+	_wall.size = Vector2(w - WALL_X * 2.0, _stones.position.y - WALL_GAP - CONTENT_Y)
 	refresh()
 
 
@@ -139,7 +141,6 @@ func refresh() -> void:
 		return
 	var d: Dictionary = Run.journal.to_json()
 	_take_news(d)
-	_stones.fresh = TABS.find(CREATURES) if tab == STATS and not _news.is_empty() else -1
 	_stats.visible = tab == STATS
 	_wall.visible = tab == CREATURES
 	if tab == CREATURES:

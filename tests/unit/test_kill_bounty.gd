@@ -45,7 +45,7 @@ func _clear_wave() -> void:
 		GameAPI.advance(1)
 
 
-func test_default_mode_pays_for_kills_at_once() -> void:
+func test_default_mode_pays_for_kills() -> void:
 	assert_eq(ReelCoinRain.mode(), ReelCoinRain.MODE_BOUNTY)
 	var before := Run.blood
 	_kill()
@@ -57,12 +57,13 @@ func test_default_mode_pays_for_kills_at_once() -> void:
 	assert_eq(float(_snap()["mult"]), _num("value"))
 	assert_eq(int(_snap()["enemies_left"]), 3)
 	_kill()
-	assert_eq(Run.blood, before + per)
+	assert_eq(Run.blood, before, "premia czeka na koniec fali")
+	assert_eq(Run.phase.loot.totals(), {"blood": per})
 	assert_eq(int(_snap()["enemies_left"]), 2)
 	var kills: Array = rec.call(&"of", "enemy_killed")
 	assert_eq(int(kills[0]["bounty"]), 0)
 	assert_eq(int(kills[1]["bounty"]), per)
-	assert_eq(str((rec.call(&"of", "currency_changed") as Array).back()["source"]), String(KillBounty.SOURCE))
+	assert_eq(rec.call(&"count", "currency_changed"), 0)
 	var cast: Dictionary = rec.call(&"of", "spell_cast")[0]
 	assert_true(cast["applied"])
 	assert_eq(float(cast["mult"]), _num("value"))

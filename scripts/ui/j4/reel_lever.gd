@@ -16,7 +16,8 @@
 # Ruch: w dół PULL_S (ease-out), chwila na dole HOLD_S, powrót sprężysty RETURN_S (overshoot). Najechanie: gałka
 # jaśnieje i drga. Klik (obszar `lever`) albo Spacja: akcja `pull_lever` dostępna i bębny stoją → animacja, a na dole
 # `GameAPI.decide`; inaczej krótkie szarpnięcie i nic. „Ogranicz ruch”: bez animacji (decyzja od razu).
-# W walce wygląd bierze BattleLever (`ui.battle_panel.lever`); klik, akcja i czasy zostają tutaj.
+# W walce wygląd bierze BattleLever (`ui.battle_panel.lever`); klik, akcja i czasy zostają tutaj. Bez dymka
+# (29.12.2026).
 class_name ReelLever
 extends Control
 
@@ -166,7 +167,7 @@ func _refresh_state() -> void:
 			{"n": coins, "t": _cost_l.text})
 	if not a.is_empty() and not bool(a.get("enabled", false)) and not busy:
 		tip += "\n" + tr("WHY_%s" % str(a.get("why_disabled", "")).to_upper())
-	tooltip_text = tip
+	tooltip_text = "" if BattleReelSystem.active() else tip
 
 
 ## Drążek z gałką schowany, gdy w walce rysuje BattleLever.

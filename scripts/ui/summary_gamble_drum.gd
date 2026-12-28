@@ -1,6 +1,7 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
-# pasie raportu, obok RAZEM, dwa równe pola na pieczątkę ze znakami (autor 29.12.2026): BIORĘ (premia bez zmian) i
-# WSZYSTKO ALBO NIC – bez szans i kwot (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
+# pasie raportu, obok RAZEM, dwa równe pola na pieczątkę ze znakami (autor 29.12.2026), jak w Dziale Umów:
+# z lewej moneta – WSZYSTKO ALBO NIC, z prawej dłoń – BIORĘ (premia bez zmian), bez szans i kwot
+# (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
 # (`SummarySheet.show_field`). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
 # a jedyna pieczątka spada na wybrane pole: worek (premia razy win_mult), demon (premia przepadła) albo – po BIORĘ –
 # zwykła pieczątka raportu; oba pola zostają na druku wygaszone. „Ogranicz ruch” – moneta od razu leży, pieczątka bez
@@ -9,9 +10,8 @@ class_name SummaryGambleDrum
 extends SummaryGamble
 
 const BOX := Vector2(248, 146)
-const STAKE := Rect2(Vector2(530, 724), BOX)  # prawy brzeg = brzeg kresek druku
-const TAKE := Rect2(Vector2(270, 724), BOX)
-const TAKE_SIGN := &"form_sign_take"
+const STAKE := Rect2(Vector2(270, 724), BOX)
+const TAKE := Rect2(Vector2(530, 724), BOX)  # prawy brzeg = brzeg kresek druku
 const IN_S := 0.2
 const REST_S := 0.15  # od powrotu raportu do pieczątki
 const SignField := preload("res://scripts/ui/paper_sign_field.gd")
@@ -37,14 +37,14 @@ func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummaryShe
 	size = SummarySheet.SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	_take = SignField.new(TAKE, TAKE_SIGN, "UI_SUMMARY_GAMBLE_TAKE", true)
-	_take.name = "Take"
-	_take.pressed.connect(choose.bind(false))
-	add_child(_take)
-	_stake = SignField.new(STAKE, SignField.stake_sign(), "UI_ALL_OR_NOTHING")
+	_stake = SignField.new(STAKE, SignField.COIN, "UI_ALL_OR_NOTHING")
 	_stake.name = "Stake"
 	_stake.pressed.connect(choose.bind(true))
 	add_child(_stake)
+	_take = SignField.new(TAKE, SignField.HAND, "UI_SUMMARY_GAMBLE_TAKE")
+	_take.name = "Take"
+	_take.pressed.connect(choose.bind(false))
+	add_child(_take)
 	_sheet.show_field(false)
 
 

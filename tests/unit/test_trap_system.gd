@@ -125,7 +125,8 @@ func test_execute_finishes_the_weak_for_souls() -> void:
 	boss.hp = 1.0
 	var souls := Run.souls
 	_one_shot(m)
-	assert_eq(Run.souls, souls + _def(m).souls)
+	assert_eq(Run.souls, souls, "Dusze czekaja na koniec fali")
+	assert_eq(Run.phase.loot.totals(), {"souls": _def(m).souls})
 	assert_eq(Run.chute.ring_of(weak.id), -1)
 	assert_ne(Run.chute.ring_of(healthy.id), -1)
 	assert_ne(Run.chute.ring_of(boss.id), -1, "bossa sie nie dobija")

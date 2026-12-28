@@ -13,7 +13,7 @@
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
 #   [--gamble=1 --pick=take|stake --result=win|lose] – „wszystko albo nic” za premię
 #   (oferta z danych gry, wynik z `--result`): przyciski na raporcie i rzut monetą.
-#   Bez `--pick` oferta czeka na klik. --sign=0|1 – symbol pola (ui.all_or_nothing.sign)
+#   Bez `--pick` oferta czeka na klik. --hover=take|stake – najechanie na pole
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
 
@@ -31,6 +31,7 @@ func _ready() -> void:
 	var gamble := false
 	var unlock := {}
 	var pick := ""
+	var hover := ""
 	var result := "win"
 	var n := ROWS.size()
 	var abandoned := false
@@ -70,8 +71,8 @@ func _ready() -> void:
 			gamble = true
 		elif a.begins_with("--pick="):
 			pick = v
-		elif a.begins_with("--sign="):
-			DB.balance.override("ui.all_or_nothing.sign", int(v))
+		elif a.begins_with("--hover="):
+			hover = v
 		elif a.begins_with("--result="):
 			result = v
 		elif a == "--center=1":
@@ -106,6 +107,9 @@ func _ready() -> void:
 		holder.position = ((Vector2(1920, 1080) - SummarySheet.SIZE) * 0.5).round()
 	if done:
 		s.call(&"_finish_all")
+	if gamble and hover != "":
+		await get_tree().create_timer(0.8).timeout
+		(s._gamble.get(StringName("_" + hover)) as Control).mouse_entered.emit()
 	if gamble and pick != "":
 		_auto_pick(s, pick == "stake")
 	if quit_s > 0.0:

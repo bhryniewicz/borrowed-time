@@ -5,8 +5,11 @@
 # w klatkach):
 #   Krew – moneta wbija się w stos (skórka `blood`: serce pęka w imadle); Dusze – teczka się otwiera;
 #   Czas – złoty zegarek na łańcuchu, wokół opada złoty pył; najwyższa – Szef;
-#   schemat – zwój uderza i się rozwija (sam rysunek, bez noża i krwi – autor 29.12.2026), na nim rysuje się Maszyna (`schem_ink_<id>`; bez wielkiego
-#   napisu – autor 24.12.2026), potem symbol LECI do ikony MASZYN na murze pod zegarem (ReelBonusLower).
+#   Ocalony – skute dłonie zrywają łańcuch i składają się do modlitwy (autor 29.12.2026); po powrocie maszyny te same
+#   druki losu co po linii 3× na zwykłym automacie (ReelSurvivorChoice);
+#   schemat – zwój uderza i się rozwija (sam rysunek, bez noża i krwi – autor 29.12.2026), na nim rysuje się Maszyna
+#   (`schem_ink_<id>`; bez wielkiego napisu – autor 24.12.2026), potem symbol LECI do ikony MASZYN na murze pod
+#   zegarem (ReelBonusLower).
 # Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
 # `out` stoi tak długo, żeby dało się go przeczytać (CAPTION_S).
 # Malowana, pełnoekranowa wersja Krwi wycofana 24.12.2026 („za mocna”) – wszystkie nagrody mają taśmy pikselowe.
@@ -65,11 +68,14 @@ const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
 const SIL_SHADER := preload("res://shaders/reel_silhouette.gdshader")
 const SCHEMATIC := "schematic"
 const JACKPOT := "jackpot"
+const SURVIVOR := "survivor"
+## dźwięk pokazu bez własnego pliku `reel_bonus_win_<nagroda>`: Ocalony – szklany akord i chór Dusz
+const WIN_SND := {SURVIVOR: "big_souls"}
 ## symbol schematu w pokazie (lot, podpis): sam rysunek – pole bębna ma własny
 const SCHEMATIC_SHEET := &"reel_drum_schematic_sheet"
 ## wstrząs w kulminacji [px, s]
 const SHAKE := {"big_blood": [6.0, 0.22], "big_souls": [4.0, 0.16], "big_sand": [4.0, 0.16], SCHEMATIC: [8.0, 0.24],
-	JACKPOT: [11.0, 0.40]}
+	SURVIVOR: [4.0, 0.16], JACKPOT: [11.0, 0.40]}
 
 var panel: Control
 var sfx: ReelSfx
@@ -239,7 +245,7 @@ func prepare(pr: Dictionary) -> void:
 ## Barwa nagrody (światło, pasy tabliczki podpisu).
 func _accent() -> Color:
 	return {"big_blood": CurrencySkin.color(), "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
-		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM}.get(_sym, Pal.BONE_SHADE)
+		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM, SURVIVOR: Pal.GRACE_DARK}.get(_sym, Pal.BONE_SHADE)
 
 
 func _tape() -> StringName:
@@ -388,11 +394,16 @@ func _fade() -> float:
 
 # --- dźwięk, wstrząs, światło ---
 
+## Id dźwięku wygranej nagrody `sym` (bez zestawu – ReelSfx.entry).
+static func win_snd(sym: String) -> String:
+	return "reel_bonus_win_%s" % WIN_SND.get(sym, sym)
+
+
 ## Dźwięk nagrody trafia kulminacją pliku w kulminację taśmy; zwój i Szef – dodatkowo huk.
 func _sounds() -> void:
 	if sfx == null:
 		return
-	var win := "reel_bonus_win_%s" % _sym
+	var win := win_snd(_sym)
 	if Settings.reduce_motion:
 		_cue(&"win", 0.0, func(a: float) -> void: sfx.play(win, SND_PEAK_S + a))
 		return

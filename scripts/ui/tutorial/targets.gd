@@ -2,7 +2,7 @@
 # prawdziwych węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
 extends RefCounted
 
-## Ekrany wyboru i raport: okno rozmowy je omija, a zakreślacz obwodzi druki do wyboru (na raporcie nic).
+## Ekrany wyboru i raport: okno rozmowy je omija, a kółka obwodzą druki do wyboru (na raporcie nic).
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
 const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
@@ -207,6 +207,12 @@ func top_bar() -> Array[Rect2]:
 	return _node(bar) if bar != null and bar.is_visible_in_tree() else _plaque()
 
 
+## Zapowiedzi fali przy wejściach do sali.
+func signs() -> Array[Rect2]:
+	var roads := cellar.get(&"_roads") as Node if cellar != null else null
+	return roads.call(&"boards") if roads != null else _one(Rect2())
+
+
 ## Tabliczka zakładki: miejsce z ramy (węzeł przycisku bywa szerszy).
 func _tab(id: StringName) -> Array[Rect2]:
 	var b := panel.tabs().button(id) if panel.tabs() != null else null
@@ -284,6 +290,14 @@ func _wall() -> Array[Rect2]:
 		if r.has_area():
 			return _one(_at(w, r))
 	return _one(Rect2())
+
+
+## Wszystkie druki pozwoleń w otwartej zakładce (także zablokowane).
+func permit_cards() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for n: Node in panel.tabs().find_children("*", "MachinePermit", true, false) if panel.tabs() != null else []:
+		out.append_array(_node(n as Control))
+	return out
 
 
 ## Pole stempla pierwszego druku, na który gracza stać (zakładka MASZYNY).

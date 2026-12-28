@@ -11,6 +11,6 @@
 | `travel_<zaklęcie>` | 144×176, 8, 20 | środek | 0 | symbol z wokseli skręca się w warkocz; lot 0,4 s = jeden przebieg |
 | `impact_<barwa>` | 176×192, 12, 20 | środek wnęki | 4 | lej, błysk, fala po dnie wnęki |
 
-Barwy: `volt`, `red`, `ghost`; przypisanie zaklęć w `params.hue`. Przebieg: `cast` i `cell` (każde `hit_cells`) od 0 s,
+Barwy: `red`, `ghost` (prąd na panelu jest zielony); przypisanie zaklęć w `params.hue`. Przebieg: `cast` i `cell` (każde `hit_cells`) od 0 s,
 `travel` od `travel_at`, `impact` od `travel_at + travel_s - impact_lead` (błysk w chwili dolotu). Pochylenie warkocza
 (`TILT`) policzone dla położenia wnęk na ołtarzu. Układ szczelin i ramy (`GX, GY, FW, FH`) – dla pól 100×109 px.

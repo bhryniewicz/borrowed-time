@@ -17,6 +17,7 @@ const DO := {
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
+	"a_choice": [&"choice_pick"],
 }
 
 var _events: Array[Dictionary] = []
@@ -97,7 +98,7 @@ func _play_one(t: Dictionary) -> void:
 		return
 	var id := str(t["aside"]) if t["aside"] != "" else (str(t["step"]) if t["text_key"] != "" else "")
 	var want: Array = DO.get(id, [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle",
-		&"side_deal_decline", &"leave_shop"])
+		&"side_deal_decline", &"leave_shop", &"choice_pick"])
 	for a in GameAPI.available_actions():
 		if want.has(a["id"]) and bool(a["enabled"]):
 			GameAPI.decide({"id": a["id"], "params": a["params"]})
@@ -437,6 +438,19 @@ func test_inactive_is_silent() -> void:
 	var t := _tut()
 	assert_eq([t["active"], t["call_state"], t["step"], t["text_key"]], [false, "none", "", ""])
 	assert_eq(_exits(), [])
+
+
+## „Co dalej?”: wtracenie wskazuje druki, konczy je wybor pokoju, a wraca krok sprzed niego.
+func test_room_choice_aside() -> void:
+	_to_job()
+	var before := str(_tut()["step"])
+	EventBus.emit(&"choice_offered", {"depth": 1, "wave": 2, "options": []})
+	GameAPI.advance(1)
+	var t := _tut()
+	assert_eq([t["aside"], t["text_key"], t["highlight"], t["pauses"]], ["a_choice", "TUT_A_CHOICE", ["forms"], false])
+	EventBus.emit(&"choice_picked", {"id": "shop", "kind": "shop"})
+	GameAPI.advance(1)
+	assert_eq([_tut()["aside"], _tut()["step"]], ["", before])
 
 
 ## Losowa trasa ze Sklepem i drzwiami obcych firm: szkolenie zawsze dochodzi do konca, wtracenia raz.

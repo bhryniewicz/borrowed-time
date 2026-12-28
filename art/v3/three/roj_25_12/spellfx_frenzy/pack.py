@@ -59,7 +59,11 @@ def frame(name, i, w, h):
 
 FR = {}
 for name, (w, h, n, cols) in TAPES.items():
+    if name == "cast":  # na panelu bojowym światło jest zielone (autor 29.12.2026), na sali niebieskie
+        KEEP, TOK = TOK, {**TOK, "volt": TOK["grace"], "volt-dark": TOK["grace-dark"]}
     FR[name] = [frame(name, i, w, h) for i in range(n)]
+    if name == "cast":
+        TOK = KEEP
     rows = -(-n // cols)
     sheet = Image.new("RGBA", (w * 2 * cols, h * 2 * rows))
     for i, f in enumerate(FR[name]):

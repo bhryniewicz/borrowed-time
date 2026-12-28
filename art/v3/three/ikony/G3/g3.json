@@ -9,6 +9,8 @@
    "ramps": {"grey": "drawing"}},
   {"icon": "schematic_sheet", "file": "assets/ui/reels/drum/sym_schematic_sheet.png", "canvas": [126, 93], "box": [120, 87],
    "ramps": {"grey": "drawing"}},
+  {"icon": "survivor", "file": "assets/ui/reels/drum/sym_survivor.png", "canvas": [93, 93], "box": [90, 93],
+   "ramps": {"green": "g1_green", "cloth": "g1_robe"}},
   {"icon": "jackpot", "file": "assets/ui/reels/drum/sym_jackpot.png", "canvas": [129, 93], "box": [129, 93],
    "ramps": {"green": "ember"}}
 ]

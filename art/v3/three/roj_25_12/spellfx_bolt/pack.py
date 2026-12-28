@@ -10,7 +10,7 @@ from PIL import Image
 RAW, OUT, PX = Path(sys.argv[1]), Path("assets/sprites/v3/roj"), 2
 C = {t["name"]: tuple(int(t["value"][i:i + 2], 16) for i in (1, 3, 5))
      for t in json.loads(Path("assets/palette/tokens.json").read_text())["color"]["tokens"] if t["value"][0] == "#"}
-PALE = tuple((a + b) // 2 for a, b in zip(C["bone"], C["volt"]))
+PANEL = ("cell", "cast", "fly")  # na panelu bojowym prąd jest zielony (autor 29.12.2026), na sali niebieski
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - .47
 
 
@@ -26,6 +26,8 @@ def load(d, f, w, h):
 
 
 def frame(kind, f, w, h, n):
+    volt, dark = (C["grace"], C["grace-dark"]) if kind in PANEL else (C["volt"], C["volt-dark"])
+    pale = tuple((a + b) // 2 for a, b in zip(C["bone"], volt))
     s = load(f"{kind}_core", f, w, h)
     c, m, g = s.mean(2), s.max(2), load(f"{kind}_glow", f, w, h).mean(2)
     line, hot = c > .2, c > .55
@@ -45,11 +47,11 @@ def frame(kind, f, w, h, n):
         out[(so > .25) & keep] = (*C["void"], 150)
         out[(so > .6) & keep] = (*C["void"], 215)
     for t, al in ((.09, 70), (.19, 120), (.32, 170), (.46, 215)):
-        out[q > t] = (*C["volt-dark"], al)
-    out[rim] = (*C["volt-dark"], 255)
-    out[rim & near(hot)] = (*C["volt"], 255)
-    out[ink] = (*C["volt"], 255)
-    out[line & near(hot)] = (*PALE, 255)
+        out[q > t] = (*dark, al)
+    out[rim] = (*dark, 255)
+    out[rim & near(hot)] = (*volt, 255)
+    out[ink] = (*volt, 255)
+    out[line & near(hot)] = (*pale, 255)
     out[hot] = (*C["bone"], 255)
     return out
 

@@ -4,13 +4,17 @@
   assets/sprites/v3/journal/journal-bg.png  1401×1080 tło: kancelaria autora z menu (src/menu_biuro_autor.webp, ta sama
                                             malowana seria co Maszyny i Alembik) w kadrze na pisarzy; zieleń okien
                                             przechodzi w stare złoto – barwę Dziennika
-  assets/ui/journal/sheet_{1,2}.png         600×846 arkusz statystyk (papier i pasek firmy, blade linijki)
+  assets/ui/journal/sheet_{1,2}.png         600×716 arkusz statystyk (papier i pasek firmy, blade linijki)
   assets/ui/journal/card_{1,2,3}.png        140×232 kartoteka stwora (na zdjęcie, nazwę i liczbę zabitych)
   assets/sprites/v3/journal/glyph_{stats,creatures}.png  84×84 ikony kategorii w stylu glifów Maszyn
-Uruchom: python3 art/v3/gen_journal.py [tlo druki glify]
+                                            (stats – „glify”, creatures – „diablik”)
+Uruchom: python3 art/v3/gen_journal.py [tlo druki glify diablik]
 """
 import colorsys
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -18,6 +22,7 @@ import numpy as np
 from PIL import Image
 
 import firm_sheet as fs
+import gen_icons_painted as ip
 import gen_machine_permits as mp
 import gen_share_track as st
 
@@ -27,7 +32,7 @@ UI, ART = ROOT / "assets/ui/journal", ROOT / "assets/sprites/v3/journal"
 FIELD = (1401, 1080)
 CROP_X = 84  # lewa krawędź kadru w skali 1080 px: pisarz z kartą na osi pola
 GOLD_HUE = 0.105  # barwa `gold`
-SHEET, CARD = (600, 846), (140, 232)  # = StatsView.SHEET, CreatureCard.SIZE
+SHEET, CARD = (600, 716), (140, 232)  # = StatsSheet.SIZE, CreatureCard.SIZE
 
 
 def save(img, path):
@@ -71,32 +76,30 @@ def stats():
 
 
 def creatures():
-    """Łeb demona: rogi, brwi, świecące oczy, kły."""
-    g = mp.Ink(64, 64, mp.K84)
-    for s in (1, -1):
-        f = lambda p, s=s: [(x if s > 0 else 64 - x, y) for x, y in p]
-        g.poly(f([(20, 27), (11, 23), (5.5, 14), (7, 3), (12, 10), (17, 15), (26, 19)]), "bone-shade")
-        g.poly(f([(20, 27), (11, 23), (7.5, 17), (15, 20), (25, 23)]), "flesh-dark")
-        g.poly(f([(15, 34), (4, 29), (9, 41), (16, 43)]), "scab")
-    head = g.poly([(17, 24), (25, 18), (39, 18), (47, 24), (50, 35), (46, 47), (38, 58), (32, 61), (26, 58), (18, 47),
-                   (14, 35)], "alarm")
-    g.poly([(47, 24), (50, 35), (46, 47), (38, 58), (32, 61), (41, 46), (43, 32)], "scab", head)
-    for s in (1, -1):
-        f = lambda p, s=s: [(x if s > 0 else 64 - x, y) for x, y in p]
-        g.poly(f([(17, 28), (30, 35), (29, 41), (21, 39)]), "void")
-        g.poly(f([(21, 33.4), (28.5, 36.6), (27.5, 39), (23, 37.6)]), "bone")
-    g.poly([(30, 42), (34, 42), (35, 46), (32, 47.5), (29, 46)], "void")
-    g.poly([(22, 48), (32, 51), (42, 48), (37, 56), (27, 56)], "void")
-    for x in (25, 36.4):
-        g.poly([(x, 49), (x + 3.4, 50), (x + 1.8, 55)], "bone")
-    return mp.shaded(g.im, 67)
+    """Cały diablik (29.12.2026): podmalówka three.js (three/icons_painted/journal.js) → pędzel i tony jak na malowanych
+    ikonach → materiał i ziarno glifów Maszyn, jak STATYSTYKI. Wymaga THREE_DIR (patrz gen_icons_painted.py)."""
+    ip.RAMPS["red_matt"] = ip.RAMPS["red"][:-1]  # bez białych blików
+    with tempfile.TemporaryDirectory() as raw:
+        subprocess.run(["node", str(ip.SRC / "render.mjs"), "journal", raw, "creatures"], check=True,
+                       env={**os.environ, "THREE_DIR": ip.three_dir()})
+        im = ip.finish(Path(raw), {"icon": "creatures", "canvas": [84, 84], "box": [82, 82], "ink": 0.9,
+                                   "ramps": {"dark": "ink", "red": "red_matt"}})
+    a = np.asarray(im).copy()
+    void, deep = ((a[..., :3] == ip.TOK[t]).all(-1) for t in ("void", "scab-deep"))
+    a[deep, :3] = ip.TOK["scab-dark"]
+    bare = cv2.dilate((a[..., 3] == 0).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    a[bare & void] = 0  # obrys dokłada `shaded`
+    return mp.shaded(Image.fromarray(a, "RGBA"), 67, 1.2)
 
 
 def glify():
-    for name, fn in (("stats", stats), ("creatures", creatures)):
-        save(fn(), ART / f"glyph_{name}.png")
+    save(stats(), ART / "glyph_stats.png")
+
+
+def diablik():
+    save(creatures(), ART / "glyph_creatures.png")
 
 
 if __name__ == "__main__":
-    for what in sys.argv[1:] or ("tlo", "druki", "glify"):
-        {"tlo": tlo, "druki": druki, "glify": glify}[what]()
+    for what in sys.argv[1:] or ("tlo", "druki", "glify", "diablik"):
+        {"tlo": tlo, "druki": druki, "glify": glify, "diablik": diablik}[what]()

@@ -1,8 +1,7 @@
-# Trzy znaki klasy na dole karty pracownika, obok odznaki ukończenia (CharDoneBadge): wygrana bez umów, z umową NIMB,
-# z umową Siarki (decyzja autora 27.12.2026). Bez dymków – gracz sam odkrywa, co znaczą (autor 28.12.2026).
-# Zdobyty: czarny tusz z białym (`_ink`, ton 0) albo w kolorze (ton 1); niezdobyty – sam blady obrys (`_off`).
-# Ton wspólny z odznaką: `ui.char_marks.tone`; `tone` w danych znaku ma pierwszeństwo (przyszły wyższy poziom).
-# Dane: snapshot.characters[].marks [{id, got}]; nic nie liczy.
+# Zdobyte znaki klasy na dole karty pracownika, za odznaką ukończenia (CharDoneBadge): wygrana bez umów, boss NIMB,
+# boss Siarki. Niezdobytych nie widać (autor 29.12.2026). Bez dymków – gracz sam odkrywa, co znaczą (autor 28.12.2026).
+# Czarny tusz z białym (`_ink`, ton 0) albo kolor (ton 1). Ton wspólny z odznaką: `ui.char_marks.tone`; `tone` w danych
+# znaku ma pierwszeństwo (przyszły wyższy poziom). Dane: snapshot.characters[].marks [{id, got}]; nic nie liczy.
 # Grafiki 84×84 (art/v3/three/char_marks), na karcie pomniejszone do CELL.
 extends Control
 
@@ -12,8 +11,6 @@ const TEX := "mark_%s%s"
 
 
 static func tex_id(m: Dictionary) -> StringName:
-	if not bool(m["got"]):
-		return StringName(TEX % [m["id"], "_off"])
 	return StringName(TEX % [m["id"], CharDoneBadge.tone_suffix(int(m.get("tone", CharDoneBadge.tone())))])
 
 

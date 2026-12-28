@@ -3,10 +3,9 @@
 # zapowiedź. Taśmy `<art>_walk|hit|die` z manifestu (figure_tape.gd), bez nich ciężkie kołysanie krokiem. Bez drogi
 # (dawne pierścienie) stoi w FEET i wchodzi po zapowiedzi. Cios (`boss_hit`) = błysk, drgnięcie i „−N”, śmierć
 # (`boss_killed`) = taśma `die` albo rozpad w kilku krokach.
-# Wygląd z manifestu: pole `figure` bossa (data/bosses.json, np. `boss_fig_boiler_warden` – malowane postacie z
-# art/v3/three/bossy/), potem `boss_<id>`, zapasowo `boss_mini` / `boss_main` – ZASTĘPCZE wycięte stwory
-# (art/v3/gen_boss_figures.py). Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez
-# drgania, błysku i rozpadu.
+# Wygląd z manifestu: pole `figure` bossa (data/bosses.json, np. `boss_fig_boiler_warden`), potem `boss_<id>`,
+# zapasowo `boss_mini` / `boss_main` (źródła wszystkich: art/v3/three/boss_figures/).
+# Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez drgania, błysku i rozpadu.
 # Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej jasność
 # zamiast wspólnej (ciemne postacie; gain, gamma). Kontur jest jeden dla wszystkich: ui.creature_outline.
 class_name BossFigure

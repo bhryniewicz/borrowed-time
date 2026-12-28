@@ -319,7 +319,87 @@ function jackpot() {
   } };
 }
 
-export const PRIZES = { big_coin: coins, big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
+// Ocalony: skute dłonie szarpią łańcuch, łańcuch pęka, dłonie składają się do modlitwy – zielone światło łaski i iskierki w górę.
+function survivor() {
+  const scene = new THREE.Scene(), T = { snap: 0.46, hit: 0.9, out: 2.28, end: 2.48 }, r = rng(31);
+  const g = grp(scene, 0, 0), turn = grp(g, 0, 2);
+  turn.scale.setScalar(0.96);
+  turn.rotation.set(0.10, 0.62, 0);
+  const side = [-1, 1].map((q) => {
+    const arm = grp(turn), h = M.hand(arm, q), low = grp(arm, q * 5.5, -27, -1);
+    const sl = M.sleeve(low, q > 0 ? 5 : 11), cf = grp(arm, q * 5.6, -22, -1);
+    M.cuff(cf);
+    return { q, arm, h, low, sl, cf };
+  });
+  const N = 9, links = [...Array(N)].map((_, i) => ({ g: M.link(turn, i % 2), v: [(i - 4) * 26 + (r() - 0.5) * 40, 60 + r() * 80, 40 + r() * 50], w: [(r() - 0.5) * 24, (r() - 0.5) * 24] }));
+  const chip = new Drops(scene, null, [...Array(34)].map((_, i) => { const a = r() * 6.2832, s = 60 + r() * 130;
+    return { p: [0, -22, 34], v: [Math.cos(a) * s, Math.sin(a) * s + 30, 0], t0: T.snap, r: 0.6 + r() * 0.8, life: 0.22 + r() * 0.3, m: mat('BbFB'[i % 4], K.FX, { flat: true }) }; }),
+  { g: 260, geo: box(1.8, 1.8, 1.8, 0.1) });
+  const bm = [mat('g', K.FX, { flat: true, dither: 0.5 }), mat('g', K.FX, { flat: true, dither: 0.25 }), mat('G', K.FX, { flat: true, dither: 0.25 })];
+  const fan = grp(scene, 0, 6, -70), rays = [...Array(13)].map((_, i) => {
+    const s = new THREE.Shape(), a = (i - 6) * 0.235, L = Math.min(84 / Math.max(Math.cos(a), 0.01), 126), w = (i % 2 ? 5 : 9) * L / 100;
+    s.moveTo(-1.5, 0); s.lineTo(1.5, 0); s.lineTo(w, L); s.lineTo(-w, L);
+    const m = add(fan, new THREE.ShapeGeometry(s), bm[i % 3], 0, 0, -i * 0.1);
+    m.rotation.z = -a;
+    return { m, a };
+  });
+  // iskierki łaski: rodzą się przy dłoniach i powoli wznoszą
+  const motes = [...Array(84)].map((_, i) => {
+    const big = r() < 0.22, m = grp(scene), k = mat(['G', 'G', 'B', 'g'][i % 4], K.FX, { flat: true }), burst = i < 34, a = (0.5 + (r() - 0.5) * 1.3) * Math.PI;
+    if (big) { add(m, box(0.9, 5.2, 0.4, 0.05), k); add(m, box(5.2, 0.9, 0.4, 0.05), k); } else add(m, box(1.4, 1.4, 0.4, 0.05), k);
+    return { m, x: burst ? Math.cos(a) * 8 : (r() - 0.5) * 120, y: burst ? 16 : -40 + r() * 60, vx: burst ? Math.cos(a) * (40 + r() * 60) : 0, vy: burst ? Math.sin(a) * (30 + r() * 50) : 0,
+      up: 16 + r() * 22, z: r() < 0.7 ? -30 : 40, t0: burst ? T.hit + r() * 0.04 : T.hit + r() * 0.95, life: 0.7 + r() * 0.7, sway: r() * 6.28, big, k: big ? 0.8 + r() * 0.5 : 0.8 + r() * 0.9 };
+  });
+  const st = star(scene), st2 = star(scene);
+  return { T, scene, update(t) {
+    const b = t - T.hit, c = t - T.snap, u = out(g, t, T.out, T.end);
+    land(g, t);
+    // dwa szarpnięcia łańcucha, przy drugim pęka; potem dłonie składają się z rozpędu
+    const pull = Math.sin(seg(t, 0.12, 0.27) * Math.PI) * 0.6 + smooth(seg(t, 0.32, T.snap));
+    const fold = c < 0 ? 0 : seg(t, T.snap + 0.13, T.hit) ** 2.2, fling = c < 0 ? 0 : wob(c, 2.2, 7) * 7;
+    const gap = b >= 0 ? wob(b, 7, 11) * 1.6 : lerp(25 + pull * 7 + fling, 0, fold), open = b >= 0 ? 0 : 1 - fold;
+    const shake = c < 0 ? pull * Math.sin(t * 95) * 0.8 : 0;
+    const calm = smooth(seg(b, 0.15, 0.6)), rise = calm * (4 + Math.sin((b - 0.15) * 3.6) * 1.1);
+    turn.rotation.y = lerp(0.12, 0.62, b >= 0 ? 1 : smooth(fold));
+    g.position.y = rise - wob(b, 7, 9) * 3;
+    side.forEach(({ q, arm, h, low, cf }) => {
+      arm.position.set(q * gap + shake, -open * 3 - Math.abs(fling) * 0.3, 0);
+      arm.rotation.z = -q * open * (0.16 + pull * 0.10);
+      arm.rotation.y = q * open * 0.55;  // otwarte dłonie widać od wnętrza
+      low.rotation.z = q * lerp(0.30, 0.10, open);
+      h.fingers.forEach((f, i) => { f.rotation.x = open * (1.5 - i) * -0.10; f.rotation.z = q * open * (0.26 + 0.06 * i + pull * 0.22); });
+      h.thumb.rotation.x = open * 0.42;
+      const d = Math.max(0, c);  // obręcz spada razem z łańcuchem
+      cf.position.set(q * (5.6 + d * 34), -22 + d * 30 - 260 * d * d, -1 + d * 20);
+      cf.rotation.z = -q * d * 5;
+      cf.visible = d < 0.62;
+    });
+    links.forEach((l, i) => {
+      const s = i / (N - 1), x0 = -gap - 5, sag = (1 - Math.min(1, pull)) * 9 + 2;
+      if (c < 0) { l.g.position.set(lerp(x0, -x0, s) + shake, -24 - Math.sin(s * Math.PI) * sag, 13 + Math.sin(s * Math.PI) * 6); l.g.rotation.z = Math.cos(s * Math.PI) * -sag * 0.05; l.g.scale.setScalar(1); l.g.visible = true; return; }
+      l.g.visible = c < 0.6;
+      l.g.position.set(lerp(-30, 30, s) + l.v[0] * c, -24 + l.v[1] * c - 200 * c * c, 16 + l.v[2] * c);
+      l.g.rotation.set(l.w[0] * c, 0, l.w[1] * c);
+      l.g.scale.setScalar(Math.min(1, (0.6 - c) / 0.2) + 0.001);
+    });
+    chip.at(t);
+    st.visible = c >= 0 && c < 0.2; st.position.set(0, -24, 60); st.scale.setScalar(1.1 * Math.sin(seg(c, -0.02, 0.2) * Math.PI) + 0.01); st.rotation.z = c * 4;
+    st2.visible = b >= 0 && b < 0.3; st2.position.set(-12, 34, 60); st2.scale.setScalar(1.1 * Math.sin(seg(b, -0.02, 0.3) * Math.PI) + 0.01); st2.rotation.z = b * 3;
+    fan.visible = b >= 0 && t < T.out + 0.05;
+    const on = backOut(seg(b, 0, 0.16)) * (1 - 0.18 * seg(b, 0.3, 0.8)) * (1 - inC(seg(t, T.out - 0.2, T.out + 0.05)));
+    rays.forEach(({ m, a }, i) => { m.scale.set(on * (0.8 + 0.25 * Math.sin(t * 5 + i * 1.9)) + 0.001, Math.min(1, on) * (0.86 + 0.14 * Math.sin(t * 4 + i * 1.3)) + 0.001, 1); m.rotation.z = -a - 0.03 * Math.sin(t * 2.4 + i); });
+    motes.forEach((d) => {
+      const a = t - d.t0, e = a / d.life;
+      d.m.visible = a >= 0 && e < 1;
+      if (!d.m.visible) return;
+      const dr = 1 - Math.exp(-a * 3.2);
+      d.m.position.set(d.x + d.vx * dr / 1.6 + Math.sin(a * 4 + d.sway) * 2, d.y + d.vy * dr / 1.6 + d.up * a, d.z);
+      d.m.scale.setScalar(d.k * (d.big ? 0.45 + 0.55 * Math.abs(Math.sin(a * 8 + d.sway)) : 1) * Math.min(1, e * 8, (1 - e) * 3) * (1 - u) + 0.001);
+    });
+  } };
+}
+
+export const PRIZES = { survivor,  big_coin: coins, big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
 let cur;
 export function open(id) {
   cur = PRIZES[id]();

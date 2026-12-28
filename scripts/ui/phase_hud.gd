@@ -32,11 +32,11 @@ const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wej
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
-const ROUTE_TOP := 16.0  # autor 28.12.2026: o 10 px niżej, bo zlewał się z krawędzią ekranu
+const ROUTE_TOP := ROUTE.TOP
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
 const SIGNS_GAP := 12.0  # między paskiem trasy a znakami firm
 const SHADER := preload("res://shaders/phase_glow.gdshader")
-const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
+const DECISIONS := ROUTE.NO_BAR_PHASES  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
 
 var pay: PhasePaySlip  # zapłata po hordzie wisi przed nagrodą i „Co dalej?”
@@ -56,6 +56,7 @@ var _phase := &""
 var _last: Dictionary = {}  # ostatnia pokazana faza
 var _kill_t := 0.0
 var _t := 0.0  # od pokazania HUD-u
+var _route_on := false  # HUD wisi na pasku trasy (też wtedy, gdy zasłania go zakładka)
 var _boss_on := false  # walka z bossem: jego pasek zamiast paska trasy
 var _boss_t := 0.0  # od wejścia paska bossa (po zapowiedzi)
 var _poll := 0.0
@@ -102,7 +103,7 @@ func top_keep() -> float:
 		return 0.0
 	if boss.visible:
 		return boss.position.y + boss.size.y
-	return route_keep() if route.visible else TOP + PhasePlaque.HEIGHT
+	return route_keep() if _route_on else TOP + PhasePlaque.HEIGHT
 
 
 ## Dolny brzeg paska trasy (0 – paska nie ma, także w walce z bossem).
@@ -153,10 +154,11 @@ func sync(snap: Dictionary, delta: float) -> void:
 		_glow_t = 0.0
 	_t += delta
 	_boss_on = int((p.get("boss", {}) as Dictionary).get("hp_max", 0)) > 0
-	route.visible = ROUTE.enabled() and not _boss_on
+	_route_on = ROUTE.enabled() and not _boss_on
+	route.visible = _route_on and ROUTE.allowed()
 	deal_signs.visible = not _boss_on
 	deal_signs.sync(snap.get("side_deals", {}))
-	if route.visible:
+	if _route_on:
 		route.ready_to_start = plaque.ready_to_start
 		route.hot = plaque.hovered
 		var aside := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
@@ -211,7 +213,7 @@ func _sync_start(phase: StringName, delta: float) -> void:
 	plaque.ready_to_start = ok
 	plaque.tooltip_text = tr("UI_PHASE_START_HORDE" if phase == PhaseSystem.HORDE_READY else "UI_PHASE_START_WAVE") \
 		if ok else ""
-	if ok and route.visible:
+	if ok and _route_on:
 		plaque.tooltip_text = route.here_text()
 
 
@@ -238,15 +240,15 @@ func _place() -> void:
 	_mat.set_shader_parameter(&"rect_px", size)
 	var dy := _drop(_t)
 	plaque.position = Vector2(roundf((size.x - plaque.size.x) * 0.5), TOP + dy)
-	if route.visible:
-		route.position = Vector2(roundf((size.x - route.size.x * route.scale.x) * 0.5), ROUTE_TOP + dy)
+	if _route_on:
+		route.center_in(size.x, dy)
 		plaque.position = route.position + plaque.over.position
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.FULL.x) * 0.5), BOSS_TOP + _drop(minf(_t, _boss_t)))
-	var bar: Control = route if route.visible else boss
-	var bar_w := route.size.x * route.scale.x if route.visible else PhaseBossBar.FULL.x
+	var bar: Control = route if _route_on else boss
+	var bar_w := route.size.x * route.scale.x if _route_on else PhaseBossBar.FULL.x
 	deal_signs.position = Vector2(bar.position.x + bar_w + SIGNS_GAP, bar.position.y)
 	calls.size = Vector2(size.x, 0.0)
-	var y := BAR_GAP + (route_keep() if route.visible else TOP + PhasePlaque.HEIGHT)
+	var y := BAR_GAP + (route_keep() if _route_on else TOP + PhasePlaque.HEIGHT)
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)
 	calls.position = Vector2(0.0, y + (PhaseSpellRow.CHIP.y + BAR_GAP if spells.visible else 0.0))
 	if _boss_on:

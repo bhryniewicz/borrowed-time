@@ -14,4 +14,4 @@ python3 pack.py /tmp/raw && godot --headless --import
   `shaders/panel_hood_glow.gdshader`.
 - `lamp_off.png` (ciemne szkło) i `lamp_<white|red|green>_on.png` – lampki w barwie klasy (`pack.py RAW --lampki`);
   `lamp_blue_on.png` (Zegarmistrz) = zielona przebarwiona: `art/v3/char_screen_clockmaker_blue.py --lampka`.
-- Ikona ładunku na karcie postaci: `art/v3/gen_icon_charge_hood.py`.
+- Ikona ładunku na karcie postaci: `art/v3/three/icons_painted/hood.json`.

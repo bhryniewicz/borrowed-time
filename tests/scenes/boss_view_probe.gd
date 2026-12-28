@@ -22,6 +22,9 @@ func _run() -> void:
 		_spots.append(Vector2(float(p.get_slice(",", 0)), float(p.get_slice(",", 1))))
 	DB.floors = DB.floors.merged({"plans": [PLAN.duplicate(true)], "generator": false}, true)
 	DB.bosses = DB.bosses.filter(func(b: Dictionary) -> bool: return b["pool"] != "random" or b["id"] == _o["boss"])
+	for b: Dictionary in DB.bosses.duplicate():
+		if b["id"] == _o["boss"] and b["pool"] != "random":  # main i mini też na końcu pierwszego piętra
+			DB.bosses.append(b.merged({"pool": "random"}, true))
 	GameAPI.start_life({"seed": int(_o["seed"]), "overrides": {"phase.paths.layout": str(_o["layout"]),
 		"phase.route.shop_every_floors": 0, "phase.route.event.enabled": false, "phase.boss_card.enabled": false,
 		"phase.boss.mini_hp": 90000,

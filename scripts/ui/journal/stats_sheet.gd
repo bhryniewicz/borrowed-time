@@ -2,13 +2,13 @@
 # najlepszego (jego pasek jest krwisty). Wiersze ścieśniają się, gdy jest ich dużo. Tylko rysuje podane dane.
 extends Control
 
-const SIZE := Vector2(600, 846)  # = gen_journal.py SHEET
+const SIZE := Vector2(600, 716)  # = gen_journal.py SHEET
 const BAND := Rect2(34, 22, 546, 28)
 const BAND_PX := 19
 const X0 := 40.0
 const X1 := 570.0
 const TOP := 74.0
-const END := 806.0
+const END := 676.0
 const ROW_H := 82.0  # najwyższy wiersz
 const ICON := 64.0
 const GAP := 14.0

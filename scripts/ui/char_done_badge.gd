@@ -1,32 +1,25 @@
-# CharDoneBadge – odznaka ukończenia gry daną postacią, na dole karty pracownika (CharInfoBody). Trzy stany:
-# 0 – puste miejsce (blady odcisk), 1 – pierwszy boss główny, 2 – wszyscy bossowie główni. Ton (`ui.char_marks.tone`):
-# 0 – czarny tusz z białym (`_ink`; na poziomie 2 z pełną czarną tarczą), 1 – farba (poziom 2 w kolorze).
-# Bez dymka – gracz sam odkrywa, co znaczy (autor 28.12.2026).
-# Poziom = ilu bossów głównych pokonała postać (run_depth.gd, done_level). Tylko odczyt.
-# Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 w kolorze dogrywa taśmę `_2_gain`
-# (ton 0 i para bez taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH
-# (sprawa samego widoku, poza zapisem gry).
-# „Ogranicz ruch” – od razu stan końcowy.
-# Grafiki `<PAIR>_empty|_1[_ink]|_2[_ink]` + `_s` (48×52) w data/assets.json.
+# CharDoneBadge – ukończenie gry daną postacią, pierwsze oznaki w rzędzie na dole karty pracownika (CharInfoBody).
+# Poziom = ilu bossów głównych pokonała postać (run_depth.gd, done_level), każdy daje osobną oznakę: 1 – duszek
+# w słoiku (ukończone zlecenie; przywrócony na prośbę autora 29.12.2026), 2 – obok niego czaszka (boss głębi).
+# Niezdobytych nie widać; przy poziomie 0 karta w ogóle nie dokłada odznaki.
+# Ton (`ui.char_marks.tone`): 0 – czarny tusz z białym (`_ink`), 1 – kolor.
+# Bez dymka – gracz sam odkrywa, co znaczy (autor 28.12.2026). Tylko odczyt.
+# Nowa oznaka przy pierwszym pokazaniu przybija się jak stempel. Co gracz już widział, pamięta SEEN_PATH
+# (sprawa samego widoku, poza zapisem gry). „Ogranicz ruch” – od razu stan końcowy.
 class_name CharDoneBadge
 extends Control
 
-## Para ikon: 1 – sam tusz, 2 – ten sam rysunek wypełniony. Czaszka (wybór autora, 26.12.2026).
-const PAIR := "done_ink_a"
-
 const MAX_LEVEL := 2
-const LEVEL_TEX: Array[String] = ["_empty", "_1", "_2"]
-const GAIN_TEX := "_2_gain"
-const SMALL := "_s"
 const TONE_COLOR := 1
 const INK_TEX := "_ink"
-const CELL := Vector2(48, 52)
+const CELL := Vector2(56, 56)
+const GAP := 20.0  # jak w char_class_marks.gd
+const SKULL := Vector2(48, 52)  # czaszka 1:1, na środku pola
 
 const PRESS_AT := 0.75  # kartka leży, liczby dobite
 const PRESS_S := 0.13
 const PRESS_SCALE := 1.7
-const GAIN_AT := 0.35  # od przybicia czarnej do taśmy
-const GAIN_FPS := 12.0
+const NEXT_AT := 0.35  # od przybicia pierwszej do drugiej
 
 const SEEN_PATH := "user://badges_seen.cfg"
 const SEEN_SECTION := "done"
@@ -36,8 +29,8 @@ static var _seen_loaded := false
 
 var level := 0
 var _who := &""
-var _shown := 0  # rysowany poziom
-var _frame := -1  # klatka taśmy; -1 = obraz poziomu
+var _shown := 0  # ile oznak widać
+var _k := 1.0  # skala przybijanej (ostatniej widocznej) oznaki
 var _tw: Tween
 
 
@@ -55,35 +48,25 @@ static func tone_suffix(t: int) -> String:
 	return "" if t >= TONE_COLOR else INK_TEX
 
 
+## Oznaka poziomu `lvl` (1 – duszek, 2 – czaszka).
 static func tex_id(lvl: int) -> StringName:
-	return StringName(PAIR + LEVEL_TEX[lvl] + (tone_suffix(tone()) if lvl > 0 else "") + SMALL)
-
-
-static func has_gain() -> bool:
-	return tone() >= TONE_COLOR and UiAssets.has(gain_id())
-
-
-## Taśma zdobycia; para bez małej taśmy bierze dużą.
-static func gain_id() -> StringName:
-	var small := StringName(PAIR + GAIN_TEX + SMALL)
-	return small if UiAssets.has(small) else StringName(PAIR + GAIN_TEX)
+	return StringName("mark_done" + tone_suffix(tone()) if lvl == 1 else "done_ink_a_2" + tone_suffix(tone()) + "_s")
 
 
 func _init() -> void:
 	name = "Done"
 	size = CELL
-	pivot_offset = CELL * 0.5
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	texture_filter = UiAssets.texture_filter(tex_id(0))
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 
-## Pokazuje poziom postaci `id`; nowy (wyższy niż ostatnio widziany) – z animacją.
+## Pokazuje oznaki postaci `id`; nowe (ponad ostatnio widziany poziom) – z animacją.
 func show_for(id: StringName) -> void:
 	_who = id
 	level = level_of(id)
+	size = Vector2(maxi(level, 1) * (CELL.x + GAP) - GAP, CELL.y)
 	var before := seen_level(id)
 	_shown = level
-	_frame = -1
 	if level <= before or Settings.reduce_motion:
 		mark_seen(id, level)
 	elif is_inside_tree():
@@ -98,51 +81,30 @@ func animating() -> bool:
 	return _tw != null and _tw.is_running()
 
 
+## Przybija po kolei oznaki od `before` + 1 do `level`.
 func _gain(before: int) -> void:
 	_shown = before
 	_tw = create_tween()
 	_tw.tween_interval(PRESS_AT)
-	if before < 1:
-		_press(1)
-		_tw.parallel().tween_property(self, "modulate:a", 1.0, PRESS_S * 0.6).from(0.0)
-		if level > 1:
-			_tw.tween_interval(GAIN_AT)
-	if level > 1:
-		if has_gain():
-			for f in frames():
-				_tw.tween_callback(_set_view.bind(2, f))
-				_tw.tween_interval(1.0 / GAIN_FPS)
-			_tw.tween_callback(_set_view.bind(2, -1))
-		else:
-			_press(2)
+	for lvl in range(before + 1, level + 1):
+		if lvl > before + 1:
+			_tw.tween_interval(NEXT_AT)
+		_tw.tween_callback(func() -> void: _shown = lvl)
+		_tw.tween_method(_set_k, PRESS_SCALE, 1.0, PRESS_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tw.tween_callback(mark_seen.bind(_who, level))
 
 
-## Dokłada do animacji przybicie poziomu `lvl` jak stempel.
-func _press(lvl: int) -> void:
-	_tw.tween_callback(_set_view.bind(lvl, -1, PRESS_SCALE))
-	_tw.tween_property(self, "scale", Vector2.ONE, PRESS_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-
-
-func _set_view(lvl: int, frame: int, k := 1.0) -> void:
-	_shown = lvl
-	_frame = frame
-	scale = Vector2.ONE * k
+func _set_k(k: float) -> void:
+	_k = k
 	queue_redraw()
 
 
-static func frames() -> int:
-	return maxi(1, int(UiAssets.entry(gain_id()).get("frames", 1)))
-
-
 func _draw() -> void:
-	var box := Rect2(Vector2.ZERO, CELL)
-	if _frame < 0:
-		draw_texture_rect(UiAssets.texture(tex_id(_shown)), box, false)
-		return
-	var tex := UiAssets.texture(gain_id())
-	var cell := Vector2(tex.get_width() / float(frames()), tex.get_height())
-	draw_texture_rect_region(tex, box, Rect2(Vector2(cell.x * _frame, 0), cell))
+	for lvl in range(1, _shown + 1):
+		var px := (CELL if lvl == 1 else SKULL) * (_k if lvl == _shown else 1.0)
+		var mid := Vector2((lvl - 1) * (CELL.x + GAP), 0) + CELL * 0.5
+		var tex := LevelPaper.scaled(tex_id(lvl), Vector2i(CELL)) if lvl == 1 else UiAssets.texture(tex_id(lvl))
+		draw_texture_rect(tex, Rect2((mid - px * 0.5).round(), px), false)
 
 
 # --- co gracz już widział ---

@@ -10,7 +10,7 @@ const TILE := Vector2(84, 84)
 const GAP := 8.0
 const ICON := 76.0
 const EDGE := 24.0  # od prawej krawędzi pola
-const TOP := 48.0  # linia tkaniny sztandaru (jak w Alembiku)
+const TOP := ScreenBanner.TOP_Y + 14.0  # linia tkaniny sztandaru (jak w Alembiku)
 const PER_ROW := 11  # więcej – drugi rząd
 const TIP_W := 342.0
 

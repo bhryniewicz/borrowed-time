@@ -1,9 +1,10 @@
 # CreditHourForm – druk „Przedłużenie terminu” (`WNIOSEK N-1`) na ekranie działu umów, w stylu druku firmy:
 # papier `form_credit` (art/v3/gen_credit_hour.py) o oderwanych brzegach, pismo maszynowe (DocFont).
-# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej dwa równe pola
-# na pieczątkę ze znakami (autor 29.12.2026): z lewej WSZYSTKO ALBO NIC (CreditHourGamble), z prawej PŁACĘ
-# (CreditHourSeal), a w stopce – jak na raporcie – mała strzałka z dopiskiem „Płacę” (autor 24.12.2026). Na druku zostaje
-# zawsze najwyżej jeden odcisk, w polu wybranej decyzji: teczka działu (zapłacono) albo wynik rzutu (`stamp_verdict`).
+# Na druku: wykonawca, powód, dodatkowy czas, trzy kary do wyboru (CreditHourTerm – ikona i ilość), niżej
+# dwa równe pola na pieczątkę ze znakami (autor 29.12.2026): z lewej moneta – WSZYSTKO ALBO NIC (CreditHourGamble),
+# z prawej dłoń – PŁACĘ (CreditHourSeal), a w stopce – jak na raporcie – mała strzałka z dopiskiem „Płacę”
+# (autor 24.12.2026).
+# Na druku zostaje najwyżej jeden odcisk, w polu wybranej decyzji: teczka działu albo wynik rzutu (`stamp_verdict`).
 # Przebieg: zaznaczona kara → „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
 # sygnał `stamped`; klik w grę → sygnał `gambled`, rzut monetą prowadzi ekran (CoinTossView). „Ogranicz ruch”:
 # druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.
@@ -149,7 +150,7 @@ func _sync_pay() -> void:
 	_preview()
 
 
-## Wskazana strzałka podświetla pole PŁACĘ – to ta sama decyzja.
+## Wskazana strzałka przyciemnia pole PŁACĘ – to ta sama decyzja.
 func _preview() -> void:
 	_seal.hint = (not _pay.disabled and (_pay.is_hovered() or _pay.has_focus()))
 

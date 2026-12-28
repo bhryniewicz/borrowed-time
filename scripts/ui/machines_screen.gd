@@ -42,7 +42,7 @@ const ENTER_DY := 26.0
 const TIP_W := 400.0
 const TIP_PAD := 15.0
 const TIP_GAP := 10.0
-const TITLE_END := Vector2(304, 124)  # sztandar nazwy ekranu – wyższy dymek staje obok niego
+const TITLE_END := Vector2(304, ScreenBanner.TOP_Y + 90)  # sztandar nazwy ekranu – wyższy dymek staje obok niego
 const RARE_S := 1.0
 const DWELL_S := 0.2  # kursor przelatujący nad drukami nie otwiera dymka
 const DIM_A := 0.5
@@ -75,6 +75,7 @@ var _acts: Dictionary = {}  # machine id → akcja build_machine
 var _inserts: Dictionary = {}  # id sztuki → {crystal → akcja insert_crystal}
 var _dismantles: Dictionary = {}  # id sztuki → akcja dismantle
 var _moves: Dictionary = {}  # id sztuki → akcja move_machine
+var _repairs: Dictionary = {}  # id sztuki → akcja repair_machine
 var _stock: Dictionary = {}
 var _schem: Dictionary = {}  # machine id → węzeł `run.schematics.nodes[]`
 var _new: Dictionary = {}  # machine id → schematic id (nowy, nieobejrzany)
@@ -224,6 +225,7 @@ func _read() -> void:
 	_inserts.clear()
 	_dismantles.clear()
 	_moves.clear()
+	_repairs.clear()
 	for a: Dictionary in GameAPI.available_actions():
 		match a["id"]:
 			&"build_machine":
@@ -232,6 +234,8 @@ func _read() -> void:
 				_dismantles[int(a["params"]["machine"])] = a
 			&"move_machine":
 				_moves[int(a["params"]["machine"])] = a
+			MachineHealth.ACTION_REPAIR:
+				_repairs[int(a["preview"]["machine"])] = a
 			&"insert_crystal":
 				var by: Dictionary = _inserts.get_or_add(int(a["params"]["machine"]), {})
 				by[StringName(str(a["params"]["crystal"]))] = a
@@ -285,10 +289,11 @@ func refresh() -> void:
 	if not Run.is_alive or _field == null or _field.size.x <= 0.0:
 		return
 	_read()
-	var sig := "%s|%s|%s|%s|%s|%s|%s" % [str(_field.size), str(wallet()), str(_stock),
+	var sig := "%s|%s|%s|%s|%s|%s|%s|%s" % [str(_field.size), str(wallet()), str(_stock),
 		str(_insts.values().map(func(m: Dictionary) -> String:
-			return "%s:%s:%s:%s" % [str(m["id"]), str(m.get("crystal", "")), str(m.get("cycles", 0)),
-				str(m.get("last_loot", {}))])),
+			return "%s:%s:%s:%s:%s" % [str(m["id"]), str(m.get("crystal", "")), str(m.get("cycles", 0)),
+				str(m.get("last_loot", {})), str(m.get("hp", 0))])),
+		str(_repairs.values().map(func(a: Dictionary) -> String: return str(a["why_disabled"]))),
 		str(_new.keys()),
 		str(_acts.values().map(func(a: Dictionary) -> String:
 			return "%s:%s:%s" % [str(a["params"]), str(a.get("cost", {})), str(a.get("why_disabled", ""))])),
@@ -438,7 +443,7 @@ func panel_data(id: StringName, inst: int) -> Dictionary:
 	return {"def": DB.machine(id), "sheet_no": number_of(id), "no": ring.find([id, inst]) + 1, "total": ring.size(),
 		"act": _acts.get(id, {}), "inst": _insts.get(inst, {}), "known": _known(id), "stock": _stock,
 		"inserts": _inserts.get(inst, {}), "dismantle": _dismantles.get(inst, {}),
-		"move": _moves.get(inst, {})}
+		"move": _moves.get(inst, {}), "repair": _repairs.get(inst, {})}
 
 
 func _open_panel(id: StringName, inst: int, from: Rect2) -> void:

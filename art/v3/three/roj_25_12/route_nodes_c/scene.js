@@ -123,15 +123,22 @@ function firmDoor(hell) {
   if (hell) { for (const x of [-2.2, 2.2]) box(x - .8, -7, x + .8, 3.8, 1, 'iron', 8.4); for (const y of [9, 16.4]) box(-12, y - 1.5, 12, y + 1.5, 1.6, 'iron', 7.4); }
   else { for (const s of [-1, 1]) ext([[s * 6.2 - 3.4, 8], [s * 6.2 + 3.4, 8], [s * 6.2 + 3.4, 17.6], [s * 6.2 - 3.4, 17.6]], .6, .3, 'bone', 0, 0, 6.8); }
 }
-/** „Co dalej?”: troje jednakowych zamkniętych drzwi – środkowe z przodu, boczne niższe; nic nie zdradza, co za nimi. */
+/** „Co dalej?”: troje jednakowych zamkniętych drzwi – środkowe z przodu, boczne niższe; nic nie zdradza, co za nimi.
+ *  Skrzydło z desek w kamiennym łuku, dwa żelazne zawiasy, mosiężna klamka, wspólny próg. */
 function doors() {
-  const arch = (w, top, bot) => { const p = [[-w, bot]]; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, bot]); return p; };
-  const one = (x, w, top, z) => {
-    ext(arch(w, top, 20), 2.4, 1.2, 'bone', x, 0, z);
-    ext(arch(w - 3.4, top + 3.4, 20), 2, 1, 'wood', x, 0, z + 2.6);
-    ball(1.7, 'gold', x + w - 6.6, 5, z + 7);
+  const BOT = 19;
+  const arc = (w, top, a, b) => { const p = [[a, BOT]]; for (let i = 0; i <= 16; i++) { const x = a + (b - a) * i / 16; p.push([x, top + w - Math.sqrt(Math.max(0, w * w - x * x))]); } p.push([b, BOT]); return p; };
+  const one = (x, w, top, z, planks) => {
+    const l = w - 3.3, t = top + 3.3, step = 2 * l / planks;
+    same(() => {                                                              // deski: rowki widać ze światła, bez kreski
+      for (let i = 0; i < planks; i++) ext(arc(l, t, -l + i * step, -l + (i + 1) * step), .6, 1.1, 'wood', x, 0, z + .4, { t: 1.6 });
+    });
+    ext([...arc(w, top, -w, w), ...arc(l, t, -l, l).reverse()], 4.4, .5, 'bone', x, 0, z, { seg: 3 });
+    for (const y of [t + l + .6, 13.4]) ext([[-l - .4, y - 1.7], [l * .1, y - 1.7], [l * .1 + 1.7, y], [l * .1, y + 1.7], [-l - .4, y + 1.7]], .8, .3, 'crown', x, 0, z + 3.2);   // zawias
+    ball(2, 'gold', x + l - 3, 5.4, z + 5);                                  // klamka
   };
-  one(-16.6, 8.6, -11, 0); one(16.6, 8.6, -11, 0); one(0, 11, -20, 5);
+  one(-16.8, 8.8, -11, 0, 2); one(16.8, 8.8, -11, 0, 2); one(0, 11.4, -20, 6, 3);
+  ext([[-27, 19.6], [27, 19.6], [27, 22.6], [-27, 22.6]], 9, .7, 'crown', 0, 0, 0);
 }
 // ---------------------------------------------------------------- złożenie
 const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
@@ -167,7 +174,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'boss') at(W / 2, mid + 1, 1.06, king);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
-  if (kind === 'choice') at(W / 2, mid - .2, .8, doors);
+  if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

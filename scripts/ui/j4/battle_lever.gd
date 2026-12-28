@@ -1,8 +1,10 @@
 # BattleLever – dźwignia automatu bojowego (28.12.2026, `ui.battle_panel.lever`; grafika `battle_lever_*` z
 # art/v3/three/dzwignia_bojowa/). Dziecko ReelLever: podmienia sam wygląd, gdy panel ma skórę bojową (wariant a) –
 # klik, Spacja, akcja i czasy zostają w ReelLever. "old" – dawna wajcha z gałką.
-# * "a" KORBA: koło zaworu z uchwytem robi pełny obrót (decyzja pada w jego trakcie); w piaście wizjer z duszkiem.
-# * "b" POMPA: poprzeczka wpycha tłok w szklany cylinder i ściska ektoplazmę z duszkiem; wraca razem z nią.
+# * "a" KORBA: koło zaworu z uchwytem robi pełny obrót (decyzja pada w jego trakcie); w piaście gładkie zielone
+#   szkiełko.
+# * "b" POMPA (wąska, obok tarczy – godzina III odsłonięta): poprzeczka wpycha tłok w szklany cylinder i ściska
+#   ektoplazmę z duszkiem; wraca razem z nią.
 # Najechanie: koło lekko się wychyla / poprzeczka się unosi, wizjer świeci mocniej. Brak ektoplazmy: wizjer albo
 # cylinder pusty, całość przygaszona, klik tylko szarpie. „Ogranicz ruch”: bez ruchu, zostają stany.
 class_name BattleLever
@@ -12,6 +14,7 @@ const KEY := "ui.battle_panel.lever"
 const OLD := "old"
 const VARIANT := "a"  # wariant panelu, do którego narysowano dźwignie
 const ID := "battle_lever_%s"
+const GHOST := &"battle_a_ghost"  # ten sam duch co w bańkach
 const ORIGIN := Vector2(400, 360)  # lewy górny róg wycinków w panelu
 const DRAWN := Vector2(130, 250)  # tyle zajmuje rysunek od ORIGIN
 ## Obszar klikania w panelu: dawny prostokąt wajchy powiększony do całej bryły.
@@ -31,8 +34,8 @@ const TURN := Vector2(130, 185)  # kąt przy decyzji i na końcu przytrzymania
 const HOVER_DEG := 12.0
 const DENY_DEG := 5.0
 # pompa
-const TUBE := Rect2(448, 474, 38, 76)  # wnętrze cylindra pod tłokiem w spoczynku
-const TRAVEL := 58.0
+const TUBE := Rect2(434, 474, 32, 76)  # wnętrze cylindra pod tłokiem w spoczynku
+const TRAVEL := 46.0
 const HOVER_PX := 3.0
 const DENY_PX := 3.0
 const FLOW_PX := 9.0
@@ -162,9 +165,6 @@ func _draw_crank() -> void:
 	if _power <= 0.0:
 		return
 	draw_texture_rect_region(lens, Rect2(-eye * 0.5, eye), Rect2(Vector2(eye.x, 0), eye), Color(Color.WHITE, _power))
-	var bob := Vector2(sin(TAU * GHOST_HZ * 0.5 * _t) * 1.5, sin(TAU * GHOST_HZ * _t) * 1.5)
-	_from(WHEEL_AT + bob, deg_to_rad(turn if _phase != 0 else 0.0))
-	_ghost(Vector2(20, 25))
 	_from(Vector2.ZERO)
 	_centered("a_glow", WHEEL_AT, _glow())
 
@@ -212,17 +212,16 @@ func _draw_pump() -> void:
 func _draw_squashed(top: float, h: float, press: float) -> void:
 	if h < 8.0:
 		return
-	var tall := minf(32.0, h - 2.0)
+	var tall := minf(36.0, h - 2.0)
 	var free := maxf(0.0, h - tall - 4.0) * 0.5
 	var y := top + h * 0.5 + sin(TAU * GHOST_HZ * _t) * minf(free, 11.0)
 	var x := TUBE.get_center().x + sin(TAU * GHOST_HZ * 0.6 * _t) * 3.0 * (1.0 - press)
 	_from(Vector2(x, y))
-	_ghost(Vector2(26.0 + 10.0 * press, tall))
+	var box := Vector2(26.0 + 5.0 * press, tall)
+	var sheet := UiAssets.texture(GHOST)
+	var cell := Vector2(sheet.get_width() / float(UiAssets.entry(GHOST)["frames"]), sheet.get_height())
+	draw_texture_rect_region(sheet, Rect2(-box * 0.5, box), Rect2(Vector2.ZERO, cell), Color(Color.WHITE, _power))
 	_from(Vector2.ZERO)
-
-
-func _ghost(box: Vector2) -> void:
-	draw_texture_rect(_tex("ghost"), Rect2(-box * 0.5, box), false, Color(Color.WHITE, _power))
 
 
 func _centered(part: String, at: Vector2, c: Color) -> void:

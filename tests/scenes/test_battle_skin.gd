@@ -157,3 +157,6 @@ func test_kill_bounty_pops_over_the_creature() -> void:
 	assert_eq(pops.size(), 1)
 	var l := (pops[0] as Node).find_children("*", "Label", true, false)[0] as Label
 	assert_eq(l.text, "+7")
+	var at := (pops[0] as Control).position
+	await wait_seconds(0.7)
+	assert_eq((pops[0] as Control).position, at, "dymek stoi: licznik rośnie dopiero po fali")

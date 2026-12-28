@@ -113,6 +113,7 @@ func test_broken_machine_looks_dead_until_repaired() -> void:
 	await wait_seconds(POLL)
 	var art: TextureRect = _cellar._floor.view(_inst().id).art_node()
 	assert_true(_health().broken)
+	assert_eq(_cellar._floor.view(_inst().id).damage_fx.level, &"broken", "nakładka uszkodzeń")
 	assert_eq(art.material, _health()._mat)
 	assert_ne(art.rotation_degrees, 0.0)
 	Run.phase.health.repair_all()
@@ -123,7 +124,7 @@ func test_broken_machine_looks_dead_until_repaired() -> void:
 
 
 func test_three_stakes_switch_by_click_and_key() -> void:
-	await _start({"phase.boss.mini_hp": 40, "battle_reels.storage.max_charges": 2})
+	await _start({"phase.boss.mini_hp": 40, "battle_reels.storage.max_charges": 2, BattleStakes.VISIBLE_KEY: true})
 	assert_false(_stakes().visible, "przygotowanie")
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(POLL)
@@ -181,6 +182,17 @@ func test_wave_payment_slip() -> void:
 	assert_true(slip.pending())
 	EventBus.emit(&"wave_started", {"depth": 1, "wave": 2, "kind": "wave", "boss": "", "count": 1})
 	assert_false(slip.pending(), "następna fala zdejmuje kwit")
+
+
+## Łup z zabójstw wchodzi z zapłatą: kartka rozpisuje stawkę, łup i sumę.
+func test_payment_lists_the_wave_loot() -> void:
+	await _start()
+	var slip := _cellar.find_child("PaySlip", true, false) as PhasePaySlip
+	EventBus.emit(&"wave_paid", {"kind": "wave", "boss": "", "pay": {"blood": 60, "scrap": 1, "souls": 8},
+		"base": {"blood": 50, "scrap": 1}, "loot": {"blood": 10, "souls": 8}, "depth": 1, "wave": 1})
+	await wait_process_frames(3)
+	assert_eq(slip.texts(), ["ZAPŁATA ZA FALĘ", tr("UI_PAY_BASE"), "+50", "+1", tr("UI_PAY_LOOT"), "+10", "+8",
+		tr("UI_PAY_TOTAL"), "+60", "+1", "+8"] as Array[String])
 
 
 func test_payment_flies_and_the_counter_waits() -> void:

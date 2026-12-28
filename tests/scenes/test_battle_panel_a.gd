@@ -24,8 +24,9 @@ func after_each() -> void:
 	Settings.reduce_motion = false
 
 
-func _fight(id: String) -> PANEL:
-	FLOW.start({"phase.boss.mini_hp": 4, "ui.battle_panel.variant": id, "battle_reels.fuel": "souls"})
+func _fight(id: String, stakes := false) -> PANEL:
+	FLOW.start({"phase.boss.mini_hp": 4, "ui.battle_panel.variant": id, "battle_reels.fuel": "souls",
+		BattleStakes.VISIBLE_KEY: stakes})
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(POLL)
 	return _skin.find_child("PanelA", true, false) as PANEL
@@ -49,6 +50,18 @@ func test_lamps_show_the_boss_life() -> void:
 	Run.phase.boss_hp = 1
 	await wait_seconds(POLL)
 	assert_eq(_skin.runes().x, ceili(p.ring_count() / 4.0))
+
+
+## Autor 29.12.2026: licznik Dusz w walce bez dymka; w zwykłym panelu dymki zostają.
+func test_souls_have_no_tooltip_in_battle() -> void:
+	await _fight("a")
+	var row := get_tree().root.find_children("*", "ResourceRowJ4", true, false)[0] as ResourceRowJ4
+	var box := row._cols[&"souls"]["box"] as Control
+	row.solo(&"souls")
+	row.refresh()
+	assert_eq(box.tooltip_text, "")
+	row.solo(&"")
+	assert_ne(box.tooltip_text, "")
 
 
 func test_tanks_follow_the_souls() -> void:
@@ -79,7 +92,7 @@ func test_ghosts_swim_with_the_charge() -> void:
 
 ## Pod zegarem tylko duch z wartością; po walce wracają wszystkie waluty.
 func test_only_the_ghost_under_the_clock() -> void:
-	await _fight("a")
+	await _fight("a", true)
 	var row := _skin.panel.get_node("Resources") as ResourceRowJ4
 	assert_true((row.find_child("Cur_souls", true, false) as Control).visible)
 	assert_false((row.find_child("Cur_blood", true, false) as Control).visible)
@@ -95,13 +108,51 @@ func test_only_the_ghost_under_the_clock() -> void:
 	assert_true((row.find_child("Cur_scrap", true, false) as Control).visible)
 
 
-## Rząd kamieni sięga od brzegu do brzegu, dwa rzędy przy większej liczbie.
-func test_stones_fill_the_width() -> void:
-	for n: int in [3, 4, 5, 7, 8]:
-		var rows := {}
-		for i in n:
-			var b := STONES.box(i, n)
-			rows[b.position.y] = (rows.get(b.position.y, b) as Rect2).merge(b)
-		assert_eq(rows.size(), 1 if n <= STONES.ONE_ROW else 2)
-		for r: Rect2 in rows.values():
-			assert_eq([r.position.x, r.end.x], [STONES.AREA.position.x, STONES.AREA.end.x])
+## Autor 29.12.2026: na razie bez stawek – ani po najechaniu, ani po klawiszu; kręcenie na stawce 1.
+func test_hidden_stakes_never_come_out() -> void:
+	assert_false(bool(DB.balance.get_value(BattleStakes.VISIBLE_KEY)), "tak jest w grze")
+	await _fight("a")
+	var stakes := _skin.panel.find_child("Stakes", true, false) as BattleStakes
+	stakes.wake()
+	var k := InputEventKey.new()
+	k.keycode = KEY_3
+	k.pressed = true
+	stakes._unhandled_input(k)
+	await wait_seconds(0.4)
+	assert_false(stakes.visible or stakes.any())
+	assert_eq(stakes.shown(), 0.0, "duch na srodku kieszeni")
+	assert_eq(Run.battle.stake, BattleStakes.BASE_LEVEL)
+	Run.battle.stake = 3  # stary zapis
+	await wait_seconds(POLL)
+	assert_eq(Run.battle.stake, BattleStakes.BASE_LEVEL)
+	assert_true((_skin.panel.get_node("Resources").find_child("Cur_souls", true, false) as Control).visible)
+
+
+## Osiem jednakowych kamieni w dwóch rzędach po cztery, od brzegu do brzegu, jeden pod drugim.
+func test_eight_equal_stones_four_over_four() -> void:
+	var all := STONES.box(0)
+	for i in STONES.COUNT:
+		assert_eq(STONES.box(i).size, STONES.box(0).size)
+		assert_eq(STONES.box(i).position.x, STONES.box(i % 4).position.x)
+		all = all.merge(STONES.box(i))
+	assert_eq(all, STONES.AREA)
+
+
+## Ósmy kamień: zablokowany z dymkiem, po odblokowaniu pusty; lot, samouczek i boss celują w kamień zaklęcia.
+func test_eighth_stone_is_locked_until_unlocked() -> void:
+	await _fight("a")
+	var seat := _skin.panel.find_child("Seat_7", true, false) as Control
+	assert_eq(_skin._spells.size(), STONES.COUNT - 1)
+	assert_eq(_skin._stones.why(7), "spell_slot_locked")
+	assert_eq(_skin._stones.why(6), "")
+	assert_eq(seat.mouse_filter, Control.MOUSE_FILTER_STOP)
+	assert_eq(seat.tooltip_text, tr("WHY_SPELL_SLOT_LOCKED"))
+	for i in _skin._spells.size():
+		var id: String = _skin._spells[i]["id"]
+		var cut := Vector2(0, float(UiAssets.entry(BattleSkin._id("altar"))["cut"]))
+		assert_eq(_skin.niche_box(id), Rect2(STONES.box(i).position + cut, STONES.box(i).size), id)
+	Run.effects.apply_effect({"type": "battle_slot_unlock"}, &"test:slot")
+	await wait_seconds(POLL)
+	assert_eq(_skin._stones.why(7), "")
+	assert_eq(seat.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(seat.tooltip_text, "")

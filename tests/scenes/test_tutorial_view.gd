@@ -1,4 +1,4 @@
-# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu zakreślaczem, ptaszek po
+# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu czerwonym kółkiem, ptaszek po
 # czynności, brak pominięcia. Prawdziwa gra (main.tscn); decyzje klikane przyciskami okna albo przez GameAPI.
 extends GutTest
 
@@ -126,6 +126,19 @@ func test_answering_the_call() -> void:
 	assert_true(Run.is_alive)
 
 
+## Teczka pieczątki pokazuje jako zdjęcie to, co jest na ekranie: ma być samo biuro, bez druku pytania.
+func test_stamp_photo_has_no_question_form(still: bool = use_parameters([true, false])) -> void:
+	Settings.reduce_motion = still
+	_act(&"next_life")
+	await wait_process_frames(2)
+	assert_not_null(_hub.call_screen.ask)
+	var seen: Array = []
+	_hub.call_screen.show_scene(func() -> void:
+		seen.append([_hub.call_screen.view, _hub.call_screen.ask, _hub.call_screen._body.get_child_count()]))
+	assert_true(await _until(func() -> bool: return not seen.is_empty()))
+	assert_eq(seen, [[VIEWS.SCENE, null, 0]])
+
+
 ## Ta sama kolejność co bez szkolenia: pieczątka, plansza piętra, dopiero potem dzwonek.
 func test_call_waits_for_the_floor_title() -> void:
 	var moves := _main.find_child("Transitions", true, false)
@@ -175,24 +188,28 @@ func test_training_only_from_settings_replay() -> void:
 	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
 
 
-func test_highlighter_covers_lever_and_action_ticks() -> void:
+func test_ring_goes_around_lever_and_action_ticks() -> void:
 	await _to_job()
 	assert_true(_hub.live.bubble.next.visible, "krok do przeczytania ma DALEJ")
 	_hub.live.bubble.next.press()
 	assert_true(await _until(_shows.bind("lever")))
 	var lever: Rect2 = _hub.targets.panel.lever().get_global_rect()
 	assert_eq(_hub.mark.rects.size(), 1)
-	assert_true(_hub.mark.rects[0].intersects(lever), "pas na wajsze")
+	assert_true(_hub.mark.rects[0].intersects(lever), "kółko przy wajsze")
 	await wait_process_frames(2)
-	assert_true(_hub.mark.settled(), "ogranicz ruch: pas od razu gotowy")
-	for s: Dictionary in _hub.mark.strokes(_hub.mark.rects[0]):
-		for p: Vector2 in s["points"]:
-			assert_true(_hub.mark.rects[0].grow(12.0).has_point(p), "pas idzie po wajsze")
-	for c: Control in [_hub.mark] + _hub.mark.get_children():
+	assert_true(_hub.mark.settled(), "ogranicz ruch: kółko od razu gotowe")
+	var ring: TextureRect = _hub.mark._rings[0]
+	assert_true(ring.visible)
+	assert_true(ring.get_global_rect().encloses(_hub.mark._inside(lever)), "kółko obejmuje wajchę")
+	assert_eq((ring.material as ShaderMaterial).get_shader_parameter(&"done"), 1.0)
+	for c: Control in [_hub.mark] + _hub.mark.find_children("*", "Control", true, false):
 		assert_eq(c.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	var cam: Rect2 = _hub.live.rects()[0]
-	assert_true(cam.position.x < 40.0 and cam.position.y < 40.0, "kamerka w lewym gornym rogu: %s" % cam)
-	assert_lt(cam.size.x, 130.0)
+	assert_eq(cam, Rect2(24, 24, 156, 156), "kamerka w lewym gornym rogu, odsunieta od krawedzi")
+	var note: Rect2 = _hub.live.rects()[1]
+	assert_false(note.intersects(cam.grow(12.0)), "druk nie styka sie z kamerka")
+	for bar: Rect2 in _hub.targets.top_bar():
+		assert_false(note.intersects(bar) or cam.intersects(bar), "pasek trasy odsloniety")
 	assert_false(_hub.live.bubble.next.visible)
 	assert_true(_hub.live.bubble.has_task())
 	assert_true(_act(&"pull_lever"))
@@ -216,9 +233,7 @@ func test_build_step_points_at_every_click(id: String = use_parameters(LAYOUTS))
 	assert_true(await _until(func() -> bool: return _hub._sig.ends_with(tr("TUT_BUILD_PERMIT"))), "druk")
 	assert_eq(_marked(), t._permits())
 	assert_eq(_hub.live.bubble._task.text, tr("TUT_BUILD_PERMIT_DO"))
-	await wait_seconds(0.4)
-	_hub._spot = ""
-	_hub._sync()
+	await wait_seconds(0.8)  # druki stanely, okno samo z nich zeszlo
 	_clear_of(t.panel.tabs().find_children("*", "MachinePermit", true, false).map(
 		func(p: Control) -> Rect2: return p.get_global_rect()))
 	var hub: Node = t.cellar.get_node(^"Nests")
@@ -242,7 +257,7 @@ func _clear_of(keep: Array) -> void:
 			assert_false(r.intersects(k), "okno %s na %s" % [r, k])
 
 
-## Ekran wyboru: zakreslacz obwodzi kazdy druk, ktory mozna wziac, dopiero gdy druki stana.
+## Ekran wyboru: kolko dookola kazdego druku, ktory mozna wziac, dopiero gdy druki stana.
 func test_choice_sheets_are_circled() -> void:
 	await _to_job()
 	var view := ChoiceFullscreen.new()
@@ -254,7 +269,7 @@ func test_choice_sheets_are_circled() -> void:
 	assert_eq(spots.map(func(s: Dictionary) -> Rect2: return s["rect"]),
 		[view.forms()[0].get_global_rect(), view.forms()[2].get_global_rect()], "niedostepnego nie zakresla")
 	for r: Rect2 in spots.map(func(s: Dictionary) -> Rect2: return s["rect"]):
-		for p: Vector2 in _hub.MARK.strokes(r)[0]["points"]:
+		for p: Vector2 in _hub.MARK.loop(r):
 			assert_true(r.grow(14.0).has_point(p) and not r.grow(-60.0).has_point(p), "kreska idzie brzegiem druku")
 	assert_eq(_hub.targets.spots(["report"]), [], "na raporcie nic")
 	view.state = ChoiceFullscreen.St.PICK

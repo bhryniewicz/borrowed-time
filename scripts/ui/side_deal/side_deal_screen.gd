@@ -24,9 +24,7 @@ const DECLINE := Vector2(360, 75)
 const DECLINE_AT := Vector2(1500, 892)  # najdłuższy napis (EN) poszerza tabliczkę do ok. 386
 const RULE := Rect2(1500, 984, 388, 72)
 const SIGNED := Rect2(32, 892, 578, 166)  # stopka drzwi: podpisane umowy (przy drukach stoi tu przedstawiciel)
-const ROUTE_LEFT := 470.0  # za sztandarem
-const ROUTE_TOP := 16.0
-const EDGE := 16.0
+const ROUTE_LEFT := 470.0  # za sztandarem; tyle samo wolnego z prawej
 const REP := Vector2(520, 640)
 const REP_AT := {"nimbus": Vector2(50, 272), "sulphur": Vector2(50, 212)}
 const BOOTH := Vector2(1400, 1080)
@@ -142,7 +140,7 @@ func _build(phase: Dictionary) -> void:
 	_route = ROUTE_BAR.instantiate()
 	_stage.add_child(_route)
 	_sync_route(phase, 0.0)
-	ScreenFit.mark(_route, &"end", &"start")
+	ScreenFit.mark(_route, &"skip", &"start")  # środek ekranu liczy _sync_route
 	ScreenFit.attach(_stage)
 	set_process(true)
 	AudioHub.play("papyrus_unroll")
@@ -359,9 +357,9 @@ func _sync_route(phase: Dictionary, delta: float) -> void:
 	if not _route.visible:
 		return
 	var w := ScreenFit.screen(self).x if is_inside_tree() else 1920.0
-	_route.max_w = w - ROUTE_LEFT - EDGE
+	_route.max_w = w - ROUTE_LEFT * 2.0
 	_route.sync(phase, _t, delta)
-	_route.position = Vector2(roundf(w - EDGE - _route.size.x * _route.scale.x), ROUTE_TOP)
+	_route.center_in(w)
 
 
 func _gui_input(e: InputEvent) -> void:

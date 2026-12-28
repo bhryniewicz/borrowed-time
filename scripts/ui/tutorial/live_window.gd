@@ -1,4 +1,5 @@
-# Kamerka pani z Kadr w trakcie zlecenia (29.12.2026): mały kafelek w lewym górnym rogu, a przy nim druk z tekstem
+# Kamerka pani z Kadr w trakcie zlecenia (29.12.2026): kafelek w lewym górnym rogu, odsunięty od krawędzi jak pasek
+# trasy, a przy nim, z odstępem, druk z tekstem
 # punktu. Kamerka stoi w rogu przez całe szkolenie; schodzi niżej tylko, gdy róg zajmuje napis ekranu (raport)
 # albo wskazany element. Druk staje z prawej kamerki albo pod nią, a gdy tam zasłaniałby wskazane elementy (`avoid`)
 # lub klikalne rzeczy (`soft`) – w najbliższym wolnym miejscu. Między kwestiami zostaje sama kamerka.
@@ -11,15 +12,15 @@ const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const PORTRAIT := preload("res://scripts/ui/tutorial/tut_portrait.gd")
 const NOTE := preload("res://scripts/ui/tutorial/tut_note.gd")
 const WIN := &"tut_frame_small"
-const WIN_SIZE := Vector2(108, 108)
-const CORNER := Vector2(8, 8)
+const WIN_SIZE := Vector2(156, 156)
+const CORNER := Vector2(24, 24)  # rama grafiki zaczyna się 6 px dalej
 const DOWN := 24.0  # krok w dół, gdy róg zajęty
 const DOWN_MAX := 14
 const NOTE_W := 312.0  # mieści się przed paskiem trasy
 const NOTE_PX := 20
-const SLIM_W := 236.0  # wąski druk obok dużych druków
+const SLIM_W := 224.0  # wąski druk obok dużych druków
 const SLIM_PX := 18
-const LAP := 4.0  # druk zachodzi na ramkę
+const GAP := 14.0  # między kamerką a drukiem (z cieniem ramki ok. 20 px)
 const GRID := 32.0  # siatka szukania wolnego miejsca
 const FAR := 12.0  # koszt oddalenia druku od kamerki za px
 const APART := 4000.0  # druk odklejony od kamerki
@@ -174,7 +175,7 @@ func place(area: Rect2, avoid: Array, soft: Array) -> void:
 
 ## Z prawej kamerki albo pod nią.
 func _beside() -> Array[Vector2]:
-	return [_home + Vector2(WIN_SIZE.x - LAP, 0), _home + Vector2(0, WIN_SIZE.y - LAP)]
+	return [_home + Vector2(WIN_SIZE.x + GAP, 0), _home + Vector2(0, WIN_SIZE.y + GAP)]
 
 
 ## Róg pola; niżej tylko, gdy coś ważnego by zasłaniał.
@@ -210,7 +211,7 @@ func _search(best: float, area: Rect2, avoid: Array, soft: Array) -> void:
 				var r := Rect2(Vector2(x, y), b.size)
 				var gap := from.distance_to(from.clamp(r.position, r.end))
 				var cost := APART + gap * FAR
-				if cost >= best or r.intersects(cam):
+				if cost >= best or r.intersects(cam.grow(GAP)):
 					continue
 				cost += _cost(r, area, avoid, soft)
 				if cost < best - 1.0:

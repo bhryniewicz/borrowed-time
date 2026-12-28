@@ -136,8 +136,7 @@ func _tour_all() -> void:
 		await _click()
 		await _wait(3.0)
 	_log("wszystkie w Piwnicy")
-	while Run.floor_sys.add_slot(&"probe"):
-		pass
+	Run.slots_total = maxi(Run.slots_total, Run.floor_sys.max_slots())
 	await _tab()
 	for m: MachineDef in DB.all(&"machines"):
 		if _inst(String(m.id)) < 0:

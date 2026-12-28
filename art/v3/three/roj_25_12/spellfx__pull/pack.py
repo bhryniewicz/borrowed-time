@@ -17,7 +17,7 @@ TOK = {c["name"]: tuple(int(c["value"][i:i + 2], 16) for i in (1, 3, 5))
 # materiał: rampa (próg jasności, token), krycie
 RAMP = {1: ([(.42, "steel-dark"), (.84, "steel"), (9, "bone")], 225),
         2: ([(.72, "grace-dark"), (9, "grace")], 150),
-        3: ([(.22, "volt-dark"), (.52, "volt"), (.70, "steel"), (9, "bone")], 255),
+        3: ([(.22, "grace-dark"), (.52, "grace"), (.70, "steel"), (9, "bone")], 255),
         4: ([(.30, "ash-light"), (.50, "steel-dark"), (.78, "steel"), (9, "bone")], 255)}
 COVER = {1: .5, 2: .5, 3: .26, 4: .45}
 B4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16

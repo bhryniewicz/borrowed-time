@@ -5,8 +5,7 @@ Użycie:  python3 art/v3/cut_fiend_ranks_20_12.py [--preview DIR] [--recolor]
 
 25.12.2026 (demony zamiast ludzi): domyślnie CZYSTE WYCIĘCIE – piksele i kolory autora 1:1, bez skalowania; tylko
 tło → alfa, wspólna linia stóp (FOOT_PAD) i płótno wg środka masy (kroki 1 i 4 poniżej). Wysokość na ekranie ustala
-`display_scale` w data/assets.json. `--recolor` = dawna droga z 20.12 (kroki 2–3); jej funkcji używa też
-gen_boss_figures.py.
+`display_scale` w data/assets.json. `--recolor` = dawna droga z 20.12 (kroki 2–3).
 
 Źródło: art/v3/src/demony_rangi_20_12/demony_rangi_src.png (1536×1024, tło ≈ (10,9,11), 6 grup z podpisami i liniami
 podłoża). Pixel art jest rozmyty (piksel logiczny ≈ 2,5–3 px, nierówny, wygładzony), więc – inaczej niż

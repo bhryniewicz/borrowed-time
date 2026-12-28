@@ -24,7 +24,7 @@
 #   wolny pierscien; boss_hp to kopia VictimInst.hp do odczytu).
 # Zaplata (25.12.2026): nic przy starcie fali; placi dopiero oczyszczony wpis planu (_entry_done) –
 #   phase.wave_pay (wave albo horde + rodzaj bossa) -> wave_cleared,
-#   wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
+#   wave_paid; razem z nia pula lupow z zabojstw (WaveLoot, pole loot). Zycie i naprawa Maszyn: MachineHealth (health).
 # Losowy uklad pieter: FloorGen (pole floor_plans, losowane na starcie zycia; puste = staly plan z data/floors.json).
 # Obca firma pietra: FloorFirm (floor_firm, losowana przy wejsciu; ahead.firms = szanse na nastepnym; offer.firm =
 #   z ktora gracz trzyma).
@@ -62,6 +62,7 @@ const Checks := preload("res://scripts/systems/phase_checks.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const WavePaths := preload("res://scripts/systems/wave_paths.gd")
+const WaveLoot := preload("res://scripts/systems/wave_loot.gd")
 const STREAM: StringName = &"phase"
 const PREP_START: StringName = &"prep_start"
 const WAVE: StringName = &"wave"
@@ -90,8 +91,6 @@ const ENTRY_CURRENT := "current"
 const ENTRY_NEXT := "next"
 const BOSS_MINI: StringName = &"mini"
 const BOSS_MAIN: StringName = &"main"
-## Podzialka paska bossa: drobna i gruba.
-const BAR_TICKS := 2
 ## Akcje GameAPI (kind phase).
 const KIND: StringName = &"phase"
 const ACTION_START_WAVE: StringName = &"start_wave"
@@ -142,8 +141,10 @@ var boss_path: StringName = &""
 ## Boss poza sala – staje na pierwszym wolnym pierscieniu.
 var boss_out: VictimSystem.VictimInst = null
 var bosses_killed: int = 0
-## Ostatnia wyplata za fale: {kind, boss, pay {waluta: ile}} ({} = jeszcze nie bylo).
+## Ostatnia wyplata za fale: {kind, boss, pay (razem), base (stawka), loot (z zabojstw), loot_sources} ({} = nie bylo).
 var last_pay: Dictionary = {}
+## Lupy z zabojstw biezacej fali, wyplacane po niej.
+var loot: WaveLoot = WaveLoot.new()
 ## Czas dany na biezacego bossa (0 = walka na zegarze pietra).
 var boss_limit_s: float = 0.0
 var descend_offers_used: int = 0
@@ -691,7 +692,7 @@ func _entry_done() -> void:
 		_after_horde()
 
 
-## Zaplata za oczyszczony wpis: phase.wave_pay.<wave|horde> + phase.wave_pay.<rodzaj bossa>.
+## Zaplata za oczyszczony wpis: phase.wave_pay.<wave|horde> + phase.wave_pay.<rodzaj bossa> + pula fali (loot).
 func _pay_entry(kind: String) -> void:
 	var table: Dictionary = DB.balance.get_value("phase.wave_pay", {})
 	var pay := {}
@@ -701,8 +702,14 @@ func _pay_entry(kind: String) -> void:
 			pay[cur] = int(pay.get(cur, 0)) + int(row[cur])
 	for cur: String in pay:
 		Run.earn(StringName(cur), int(pay[cur]), SOURCE_WAVE_PAY)
-	last_pay = {"kind": kind, "boss": String(boss_kind), "pay": pay}
-	EventBus.emit(&"wave_paid", last_pay.merged({"depth": depth, "wave": wave_idx + 1}))
+	var base := pay.duplicate()
+	var extra := loot.totals()
+	var sources := loot.pay_out()
+	for cur: String in extra:
+		pay[cur] = int(pay.get(cur, 0)) + int(extra[cur])
+	last_pay = {"kind": kind, "boss": String(boss_kind), "pay": pay, "base": base, "loot": extra,
+		"loot_sources": sources}
+	EventBus.emit(&"wave_paid", last_pay.duplicate(true).merged({"depth": depth, "wave": wave_idx + 1}))
 
 
 ## Po nagrodzie: oferta zejscia albo nastepny wpis.

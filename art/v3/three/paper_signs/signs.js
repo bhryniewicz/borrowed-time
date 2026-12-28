@@ -1,5 +1,5 @@
-// Znaki wydrukowane w polach na pieczątkę (PaperSignField): „wszystko albo nic” – A moneta w locie z dwiema stronami,
-// B szalki; „biorę” – dłoń z monetami; „płacę” – pióro i parafka. Bryły to podmalówka – tusz nakłada pack.py.
+// Znaki wydrukowane w polach na pieczątkę (PaperSignField): „wszystko albo nic” – moneta w locie z dwiema
+// stronami; „biorę” i „płacę” – dłoń z monetami. Bryły to podmalówka – tusz nakłada pack.py.
 // 1 jednostka = 1 px znaku 200×140, środek (0, 0), y w górę.
 import * as THREE from 'three';
 import { solids } from '/alembic_distill/solids.js';
@@ -60,25 +60,6 @@ function toss() {
   return g;
 }
 
-function scales() {
-  const g = new THREE.Group();
-  const L = [-62, 31], R = [62, 51]; // końce belki: pełna szalka niżej
-  g.add(band(2, [L, [-30, 42], [0, 46], [30, 50], R], (t) => 2.6 + 2.6 * Math.sin(Math.PI * t), 6, 5, 1));
-  g.add(plate(4, P([[-4, 44], [-3.4, -48], [3.4, -48], [4, 44]]), 0, 4));
-  g.add(plate(4, P([[-28, -62], [-26, -55], [-9, -51], [-5, -44], [5, -44], [9, -51], [26, -55], [28, -62]]), 1, 5));
-  g.add(plate(4, P(at(DEMON, 0, 50, .56), [at(EYE, 0, 50, .56), at(EYE.map(([u, v]) => [-u, v]), 0, 50, .56)]), 14, 2));
-  for (const [[x, y], full] of [[L, 1], [R, 0]]) {
-    const by = y - 58, w = 31;
-    for (const s of [-1, 1]) g.add(band(4, [[x, y - 2], [x + s * w * .5, (y + by) / 2 - 1], [x + s * w, by]], () => 1.25, 2));
-    g.add(plate(4, P(arc(x, y, 4.2)), 12, 2));
-    const bowl = arc(x, by, w, 17, 180, 360); g.add(plate(full ? 4 : 1, P(bowl), 12, 4, 0));
-    g.add(plate(2, P(arc(x, by, w + 2, 3.2)), 17, 2));
-    if (full) [[-14, 5], [13, 5], [0, 7], [-9, 14], [10, 15], [0, 23]].forEach(([u, v], i) => coin(g, x + u, by + v, -6 + i * 1.2, 13, 5));
-  }
-  g.scale.setScalar(.95); g.position.y = -3;
-  return g;
-}
-
 function take() {
   const g = new THREE.Group();
   // rękaw i mankiet
@@ -102,21 +83,6 @@ function take() {
   return g;
 }
 
-function pay() {
-  const g = new THREE.Group(), pen = new THREE.Group();
-  // pióro: stalówka na końcu parafki
-  pen.add(plate(1, P([[0, 0], [-9, 24], [-7, 36], [7, 36], [9, 24]]), 0, 4, 1), plate(4, P(arc(0, 21, 2.9)), 5, 1), plate(4, P([[-.9, 3], [-.9, 20], [.9, 20], [.9, 3]]), 5, 1));
-  const lathe = (id, y0, y1, r0, r1) => { const m = mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 40), id); m.position.y = (y0 + y1) / 2; return m; };
-  pen.add(lathe(2, 34, 41, 8.4, 9.4), lathe(4, 41, 88, 9, 10.5), lathe(2, 88, 93, 11.4, 11.4), lathe(4, 93, 117, 10.6, 7.2));
-  pen.position.set(30, -33, 12); pen.rotation.z = -.72; g.add(pen);
-  // parafka jednym pociągnięciem i linia podpisu
-  g.add(band(4, [[-84, -20], [-72, -2], [-62, 20], [-60, 34], [-69, 32], [-70, 8], [-64, -24], [-52, -28], [-42, -8], [-38, -4], [-39, -22], [-32, -29],
-    [-22, -12], [-17, -8], [-19, -24], [-11, -30], [0, -18], [8, -14], [10, -26], [20, -33], [30, -33]], (t) => 1.3 + 1.3 * Math.abs(Math.sin(t * 17)), 0, 2, 0, 420));
-  g.add(plate(4, P([[-92, -50], [-92, -46.6], [88, -47.4], [88, -50]]), 0, 1));
-  g.scale.setScalar(.84); g.position.set(-8, 0, 0);
-  return g;
-}
-
-const make = { all_or_nothing_a: toss, all_or_nothing_b: scales, take, pay };
+const make = { all_or_nothing: toss, take };
 export const kinds = Object.keys(make);
 export const render = (k) => shoot(k, make[k]());

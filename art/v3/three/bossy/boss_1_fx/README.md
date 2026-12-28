@@ -5,4 +5,4 @@
 
     THREE_DIR=<…/node_modules/three> ./run.sh <katalog roboczy>    # zapis do assets/sprites/v3/boss_fx/
 
-Pozycje latarni w ręku (stała `HAND` w `boiler_warden.gd`) są policzone z póz `../boss_1/figure.js`. Zmiana póz = policzyć je od nowa.
+Pozycje latarni w ręku (stała `HAND` w `boiler_warden.gd`) są policzone z póz `../../boss_figures/boiler_warden/figure.js`. Zmiana póz = policzyć je od nowa.

@@ -811,7 +811,16 @@ UI_STAKE_TIP_FMT,"Stake {level}: {cost} per spin, symbols ×{gain}. Key {level}.
 UI_STAKE_TIP_OVERLOAD_FMT,Overload: a filled chamber casts ×{n}.,Przeładowanie: pełna komora rzuca ×{n}.
 UI_PAY_WAVE,WAVE PAID,ZAPŁATA ZA FALĘ
 UI_PAY_HORDE,HORDE PAID,ZAPŁATA ZA HORDĘ
+UI_PAY_BASE,Base pay,Stawka
+UI_PAY_LOOT,Kill bounty,Łup z fali
+UI_PAY_TOTAL,Total,Razem
 UI_REPAIR_TIP_FMT,Repair: {hp}/{max},Naprawa: {hp}/{max}
+UI_REPAIR_DO,REPAIR,NAPRAW
+UI_REPAIR_LIFE_FMT,LIFE {hp} / {max},ŻYCIE {hp} / {max}
+UI_REPAIR_STAGE_NONE,In working order,Sprawna
+UI_REPAIR_STAGE_LIGHT,Slightly damaged,Lekko uszkodzona
+UI_REPAIR_STAGE_HEAVY,Badly damaged,Mocno uszkodzona
+UI_REPAIR_STAGE_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
 UI_SUMMARY_REASON,REASON,POWÓD
 UI_SUMMARY_UNLOCKED_FMT,Unlocked: floors {from}–{to},Odblokowano: piętra {from}–{to}
 UI_SUMMARY_FLOORS_OPEN_FMT,FLOORS {from}–{to} UNLOCKED,ODBLOKOWANO PIĘTRA {from}–{to}
@@ -1077,7 +1086,7 @@ TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above 
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
 TUT_BREAK,"Between waves, build and plan. The next wave waits for you, but your watch keeps running.","Między falami buduj i planuj. Następna fala poczeka na ciebie, ale zegarek idzie dalej."
 TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. It runs on souls: {cost} per spin.,"W walce automat staje się bitewny. Napędzają go dusze, {cost} za kręcenie."
-TUT_SPELLS,"Symbols charge seven chambers, and a full one casts its spell by itself. A higher stake charges faster.","Symbole ładują siedem komór, a pełna sama rzuca zaklęcie. Wyższa stawka ładuje szybciej."
+TUT_SPELLS,"Symbols charge seven chambers, and a full one casts its spell by itself.","Symbole ładują siedem komór, a pełna sama rzuca zaklęcie."
 TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first: the horde will wait, the watch will not.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj: horda poczeka, zegarek nie."
 TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
 TUT_START_HORDE,"When everything is set, press PLAY next to your watch.","Gdy wszystko stoi, wciśnij PLAY obok zegarka."
@@ -1243,7 +1252,7 @@ TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",N
 TUT_BREAK_IDLE,Still planning? The next wave is waiting politely for your PLAY.,Nadal planujemy? Następna fala grzecznie czeka na PLAY.
 TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
 TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
-TUT_SPELLS_IDLE,The stakes are under your watch. So is most of our risk policy.,Stawki są pod zegarkiem. Nasza polityka ryzyka też.
+TUT_SPELLS_IDLE,The spells cast themselves. Nobody here had to be trained.,Zaklęcia rzucają się same. Nikogo nie trzeba było szkolić.
 TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
 TUT_TABS_IDLE,Browsing costs nothing between waves. Except time.,"Między falami oglądanie nic nie kosztuje. Poza czasem."
 TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.
@@ -1256,6 +1265,8 @@ TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocal
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_FORM_NO,K-1,K-1
 TUT_A_EVENT,"A rival firm is poaching our staff. You can enter or walk past, but every signature attracts an inspection.","Obca firma podbiera nam ludzi. Można wejść albo ominąć, a każdy podpis przyciąga kontrolę."
+TUT_A_CHOICE,"Here you choose where to go next: a fight, the Shop or a company offer. It replaces the next room.","Tu wybiera się, dokąd dalej: sala walki, Sklep albo oferta firmy. Wybrany pokój zastępuje następną salę."
+TUT_A_CHOICE_IDLE,The doors will wait. The form has no deadline.,Drzwi poczekają. Druk nie ma terminu.
 TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.
 TUT_LEVER_DO,Pull the lever,Pociągnij wajchę
 TUT_BUILD_DO,Open MACHINES,Otwórz MASZYNY
@@ -1271,6 +1282,7 @@ TUT_OFFER_DO,Stay or go down,Zostań albo zejdź
 TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
 TUT_A_SURVIVOR_DO,Send him to the Alembic,Wyślij go do Alembiku
 TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
+TUT_A_CHOICE_DO,Pick a room,Wybierz pokój
 TUT_A_EVENT_DO,Open the door or walk past,Otwórz drzwi albo omiń
 UI_ROUTE_BATTLE,Fight,Walka
 UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
@@ -1279,6 +1291,9 @@ UI_ROUTE_EVENT,Side offer,Oferta na boku
 UI_ROUTE_CHOICE,What next?,Co dalej?
 UI_ROUTE_BOSS,Boss,Boss
 ACTION_CHOICE_PICK,Take this door,Wybierz te drzwi
+UI_CHOICE_LINE,Choose the room you enter next.,"Wybierz pokój, do którego wejdziesz."
+UI_CHOICE_DOC_FMT,9-{n},9-{n}
+UI_CHOICE_NO_CREATURES,No creatures,Bez stworów
 UI_CHOICE_COUNT_FMT,Creatures: {n},Stwory: {n}
 UI_CHOICE_STANDARD,Ordinary room,Zwykła sala
 UI_CHOICE_STANDARD_DESC,A regular wave.,Zwykła fala stworów.
@@ -1304,7 +1319,6 @@ COUNTER_COIN_FEED_SAY,Keep your Souls. Pay like everyone else.,Zostaw sobie Dusz
 UI_SKILL_AUTO,AUTO,AUTO
 UI_SKILL_CLICK,Click to cast,"Kliknij, aby odpalić"
 UI_SKILL_CHARGE_FMT,Charge: {n}/{need},Naładowanie: {n}/{need}
-UI_SKILL_OVERLOAD,OVERLOAD,PRZEŁADOWANIE
 UI_SKILL_MISSING_FMT,MISSING: {part} {n}/{need},BRAK: {part} {n}/{need}
 UI_SKILL_MISSING_TIP_FMT,"The other part is missing: {part}. With both parts, you click the charged skills yourself. Until then they go off on their own.","Brakuje drugiej części: {part}. Z kompletem sam klikasz naładowane umiejętności. Do tego czasu odpalają się same."
 WHY_NO_NEST,NO NEST HERE,TU NIE MA GNIAZDA

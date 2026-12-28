@@ -3,10 +3,11 @@
 # scenes/ui/reel_survivor_choice.tscn; wpina ją SidePanelJ4 (własny CanvasLayer LAYER) i podaje bębny, wajchę
 # i maszynę bonusową. Druki = akcje `reels_survivor_pick` z GameAPI.available_actions() (SurvivorOptions.for_reels).
 #
-# Kiedy: `reels.survivor_pending` > 0 (zdarzenie `reels_spun.survivor_pending`, snapshot przy wczytaniu / nowym życiu /
-# po wyborze) i automat w spoczynku – po całym pokazie wygranej z okrzykiem (ReelGrid.busy() == false) i po powrocie
-# z maszyny bonusowej (ReelBonus.state == IDLE). Ocalony odesłany zwykłą trasą (`reels_spun.survivor_routed`, gdy żadna
-# opcja nie jest dostępna) nie zwiększa `survivor_pending` – wtedy tylko pokaz linii i okrzyk. Dopóki wybór jest
+# Kiedy: `reels.survivor_pending` > 0 (zdarzenia `reels_spun` / `reels_bonus_spun`, snapshot przy wczytaniu /
+# nowym życiu / po wyborze) i automat w spoczynku – po całym pokazie wygranej z okrzykiem (ReelGrid.busy() == false)
+# i po powrocie z maszyny bonusowej (ReelBonus.state == IDLE). Ocalony odesłany
+# zwykłą trasą (`survivor_routed`, gdy żadna opcja nie jest dostępna) nie zwiększa
+# `survivor_pending` – wtedy tylko pokaz linii i okrzyk. Dopóki wybór jest
 # otwarty, wajcha zablokowana (logika i tak nie wystawia `pull_lever`, dopóki `survivor_pending` > 0).
 # Piasek stoi tylko na czas decyzji (`Hourglass.PAUSE_REELS_SURVIVOR_ANIM`, decyzja autora 23.12.2026): od otwarcia
 # druków do uderzenia stempla; wyjście druków już kosztuje czas. Pauza nie trafia do zapisu życia, po wczytaniu
@@ -32,6 +33,7 @@ func _ready() -> void:
 	super()
 	name = "ReelSurvivorChoice"
 	EventBus.reels_spun.connect(_on_spun)
+	EventBus.reels_bonus_spun.connect(_on_spun)  # jeden Ocalony na wielkim bębnie = to samo co linia 3×
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _refresh(true))
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: _close_now())
 	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _refresh(true))

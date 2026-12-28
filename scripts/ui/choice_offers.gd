@@ -1,5 +1,6 @@
-# ChoiceOffers – treść wspólnego ekranu wyboru (ChoiceFullscreen): nagłówek i druki dla trzech wyborów z gry –
-# perk, los Ocalonego, nieprawidłowości (kara). Tylko układa gotowe teksty i id grafik; nic nie liczy.
+# ChoiceOffers – treść wspólnego ekranu wyboru (ChoiceFullscreen): nagłówek i druki dla wyborów z gry – perk, los
+# Ocalonego, nieprawidłowości (kara), drzwi do następnej sali („Co dalej?”).
+# Tylko układa gotowe teksty i id grafik; nic nie liczy.
 class_name ChoiceOffers
 extends RefCounted
 
@@ -8,6 +9,14 @@ const PHOTO_CUT := Rect2(0.025, 0.03, 0.95, 0.94)  # odbitka `form_photo_*` bez 
 const CURRENCY_ICONS := {"blood": &"icon_blood", "souls": &"icon_soul", "scrap": &"icon_scrap"}
 const SHACKLE_STAMP := &"stamp_control_paper"  # karę podbija kontroler, nie firma (autor 24.12.2026)
 const DECREE := "decree"  # tag kary DecreeDef w ofercie (reszta to dawne Kajdany)
+const DEAL := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
+const DEAL_DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
+const ROOM_SHOP := "shop"
+const ROOM_EVENT := "event"
+const DOOR_AJAR := 3  # klatka skrzydła: widać i drzwi, i pokój za nimi
+const SHOP_VIEW := Rect2(61, -30, 1000, 771)  # lada z kupcem w świetle drzwi
+const REP_VIEW := Rect2(314, 126, 416, 512)  # przedstawiciel firmy obok uchylonego skrzydła
+const HALL_VIEW := Rect2(108, 40, 707, 600)  # zdjęcie piętra w świetle drzwi
 const ICON_CUT := Rect2(0.07, 0.14, 0.86, 0.715)  # ikona Kajdan bez ramki kafla, na wysokość obiektu
 
 
@@ -100,3 +109,41 @@ static func _decree_subject(c: Dictionary, art: StringName) -> StringName:
 		return fine
 	var ic := ShackleBits.icon_id(c)
 	return ic if ic != art else &""
+
+
+# --- „Co dalej?” (przystanek `choice` na trasie piętra) ---
+
+static func room_head() -> Dictionary:
+	return {"title": _t("UI_ROUTE_CHOICE"), "line": _t("UI_CHOICE_LINE")}
+
+
+## `o` – wpis z `run.phase.choice.options`, `hall` – id zdjęcia piętra (za drzwiami sali walki).
+static func room(o: Dictionary, hall: StringName) -> Dictionary:
+	var out := {"key": str(o["id"]), "doc": _t("UI_CHOICE_DOC_FMT"), "name": _t(str(o["name_key"])),
+		"desc": _t(str(o["desc_key"])), "layers": room_layers(o, hall), "layers_w": DEAL_DOORS.DOOR_ART.x}
+	var note := _t("UI_CHOICE_NO_CREATURES")
+	if int(o["count"]) > 0:
+		note = _t("UI_CHOICE_COUNT_FMT").format({"n": int(o["count"])})
+	elif str(o["firm"]) != "":
+		note = _t("UI_ROUTE_EVENT_" + str(o["firm"]).to_upper())
+	out["kind"] = note.to_upper()
+	return out
+
+
+## Uchylone malowane drzwi, a za nimi pokój: sala piętra, lada Sklepu albo kantorek firmy z przedstawicielem.
+static func room_layers(o: Dictionary, hall: StringName) -> Array:
+	var kind := str(o["kind"])
+	var firm := str(o["firm"])
+	var door := "deal_%s_door_" % DEAL.ART.get(firm, "") if kind == ROOM_EVENT else "choice_%s_door_" % kind
+	var out: Array = []
+	match kind:
+		ROOM_EVENT:
+			out = [[UiAssets.texture(DEAL.art(firm, "booth")), Rect2(DEAL_DOORS.BOOTH_AT[firm], DEAL_DOORS.BOOTH)],
+				[DEAL.frame(DEAL.art(firm, "rep"), DEAL.POLITE), REP_VIEW]]
+		ROOM_SHOP:
+			out = [[UiAssets.texture(&"shop_bg"), SHOP_VIEW]]
+		_:
+			out = [[UiAssets.texture(hall), HALL_VIEW]]
+	out.append([DEAL.frame(StringName(door + "leaf"), DOOR_AJAR), DEAL_DOORS.LEAF])
+	out.append([UiAssets.texture(StringName(door + "frame")), Rect2(Vector2.ZERO, DEAL_DOORS.DOOR_ART)])
+	return out

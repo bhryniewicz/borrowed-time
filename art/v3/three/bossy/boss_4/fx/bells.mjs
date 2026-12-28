@@ -1,9 +1,9 @@
 // Gdzie na każdej klatce taśm wiszą trzy dzwony postaci: node bells.mjs → JSON {stan: [[x1,y1,k1, x2,y2,k2, x3,y3,k3]…]}
 // px ekranu od stóp (jak BossFigure), k = przechył w radianach. Wynik wkleja się w pole `bells` taśm w data/assets.json.
 import * as THREE from 'three';
-import { PLAN, pose, rig } from '../rig.js';
+import { PLAN, pose, rig } from '../../../boss_figures/bell_bailiff/rig.js';
 
-const YAW = 0.56, PITCH = 0.14, PX = 160, PACK = 0.8, SCREEN = 0.9444; // jak scene.js i pack.py
+const YAW = 0.56, PITCH = 0.14, PX = 160, PACK = 0.8, SCREEN = 0.9444; // PX × PACK = 128 px taśmy na jednostkę, SCREEN = px taśmy -> ekran
 const F = new THREE.Vector3(Math.sin(YAW) * Math.cos(PITCH), -Math.sin(PITCH), -Math.cos(YAW) * Math.cos(PITCH));
 const R = new THREE.Vector3().crossVectors(F, new THREE.Vector3(0, 1, 0)).normalize(), U = new THREE.Vector3().crossVectors(R, F);
 const k = PX * PACK * SCREEN, at = (v) => [v.dot(R) * k, -v.dot(U) * k], out = {};

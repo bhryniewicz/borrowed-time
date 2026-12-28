@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { smooth } from '/kit.js';
 import { ICONS as COIN } from '/coin.js';
+import { ICONS as G1 } from '/g1.js';
 import { sculpt, sm, ell, rbox, tube as taper } from '/prizekit.js';
 
 const TAU = Math.PI * 2;
@@ -125,6 +126,7 @@ export function goldWatch(c, show = false) {
 }
 
 export const ICONS = {
+  survivor: G1.survivor,  // ten sam Ocalony co na zwykłym automacie, tylko większy
   big_coin(k) {
     const c = new Cells(k, 20.5, 15.5, 22);
     let part = 2;

@@ -586,7 +586,7 @@ def frames_of(r: Rig, state: str) -> tuple[list[np.ndarray], dict]:
             spray(f, np.random.default_rng(r.d["seed"] + 40), W / 2 + cx - 0.04 * r.h, H + cy, 0.4 * r.h, 0.22 + k * 0.33, n=26 - 7 * k)
             fr.append(f)
         return fr, {"fps": 12, "dur": [1, 1, 1], "loop": False, "hit": 0}
-    W, H = half({"back": 2.7}.get(r.d.get("fall"), 2.0) if big == 1 else {"back": 2.3}.get(r.d.get("fall"), 2.3 if r.id == "boss_mini" else 1.7)), int(r.h * 1.1)
+    W, H = half({"back": 2.7}.get(r.d.get("fall"), 2.0) if big == 1 else {"back": 2.3}.get(r.d.get("fall"), 1.7)), int(r.h * 1.1)
     fr = []
     last = None
     for k, p in enumerate(die_poses(r)):

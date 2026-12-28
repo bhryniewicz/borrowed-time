@@ -1,6 +1,8 @@
 # Zaklęcia automatu bojowego na KAMIENNYCH TABLICZKACH (29.12.2026, autor: „na całą szerokość, większe, na kamieniach;
 # gotowe świecą na zielono”). Wariant panelu z wpisem `battle_<wariant>_spell_stone` dostaje je zamiast wnęk ołtarza.
-# Do czterech zaklęć jeden rząd, więcej – dwa; rząd zawsze sięga od brzegu do brzegu panelu.
+# Zawsze osiem jednakowych kamieni 4 + 4 od brzegu do brzegu (autor 29.12.2026), miejsca wg `battle_reels.slots`:
+# zaklęcia po kolei, otwarty slot bez zaklęcia – pusty kamień, zablokowany – ciemny kamień z kłódką bez paska
+# (dymek „przedmiot albo perk” daje battle_skill_slots.gd).
 # Na kamieniu ikona i pasek ładowania. Świeci (jeden kolor, `grace`): zaklęcie rzucone albo trwające, a przy ręcznym
 # wyzwalaniu – pełna komora czekająca na klik (puls; najechana pełnym światłem; zablokowana – szary brzeg).
 # Stan i klikanie jak dotąd: BattleSkin i battle_skill_slots.gd. Grafika: art/v3/gen_battle_spell_stones.py.
@@ -11,16 +13,20 @@ const STONE := "spell_stone"
 const GLOW := "spell_glow"
 const AREA := Rect2(6, 5, 507, 257)  # układ ołtarza
 const GAP := 5.0
-const ONE_ROW := 4
+const COLS := 4
+const ROWS := 2
+const COUNT := COLS * ROWS
 const ICON := 84.0  # rozmiar pliku symbolu
 const ICON_UP := 12.0  # środek ikony nad środkiem kamienia
 const BAR_H := 10.0
 const BAR_IN := 20.0  # pasek od boków kamienia
 const BAR_UP := 27.0  # góra paska od dołu kamienia
-const TAG_AT := Vector2(-24, 23)  # „+N”, „×2” od prawego górnego rogu (linia pisma)
+const TAG_AT := Vector2(-24, 23)  # „+N” od prawego górnego rogu (linia pisma)
 const IDLE_ICON := 0.45  # przygaszenie ikony, gdy komora się ładuje
 const FLASH_A := 0.45
 const BLOCKED_A := 0.7
+const LOCK := &"icon_lock_closed"
+const LOCK_PX := Vector2(56, 64)
 
 var skin: BattleSkin
 var slots: Control  # battle_skill_slots – kto jest klikalny i pod kursorem
@@ -63,19 +69,16 @@ func _process(_delta: float) -> void:
 		_top.queue_redraw()
 
 
-## Kamień `i` z `n`: przy dwóch rzędach górny ma o jeden więcej, gdy liczba nieparzysta.
-static func box(i: int, n: int) -> Rect2:
-	var rows := 1 if n <= ONE_ROW else 2
-	var top := ceili(float(n) / rows)
-	var row := 0 if i < top else 1
-	var cols := maxi(1, top if row == 0 else n - top)
-	var k := i if row == 0 else i - top
-	var h := (AREA.size.y - GAP) * 0.5  # jeden rząd nie rośnie na całą ścianę
-	var y := AREA.position.y + (row * (h + GAP) if rows == 2 else (AREA.size.y - h) * 0.5)
-	var w := (AREA.size.x - GAP * (cols - 1)) / cols
-	var x0 := roundf(AREA.position.x + k * (w + GAP))
-	var x1 := roundf(AREA.position.x + k * (w + GAP) + w)
-	return Rect2(x0, roundf(y), x1 - x0, h)
+## Kamień `i` (0–3 górny rząd, 4–7 dolny).
+static func box(i: int) -> Rect2:
+	var one := ((AREA.size - Vector2(COLS - 1, ROWS - 1) * GAP) / Vector2(COLS, ROWS)).floor()
+	return Rect2(AREA.position + Vector2(i % COLS, i / COLS) * (one + Vector2.ONE * GAP), one)
+
+
+## Powód blokady slotu ("" – otwarty).
+func why(i: int) -> String:
+	var list: Array = skin._data.get("slots", [])
+	return str(list[i]["why"]) if i < list.size() and bool(list[i]["locked"]) else ""
 
 
 static func icon_center(b: Rect2) -> Vector2:
@@ -95,31 +98,35 @@ func light(id: String) -> float:
 
 func _draw() -> void:
 	var n := skin._spells.size()
-	for i in n:
-		draw_style_box(_box[STONE], _outer(STONE, box(i, n)))
+	for i in COUNT:
+		var stone: StyleBoxTexture = _box[STONE]
+		stone.modulate_color = Color.WHITE if why(i) == "" else Pal.STEEL_DARK
+		draw_style_box(stone, _outer(STONE, box(i)))
 	for i in n:  # światło nad wszystkimi kamieniami – poświata wchodzi na sąsiadów
 		var id: String = skin._spells[i]["id"]
 		var a := light(id)
 		if a > 0.0:
-			_glow(box(i, n), Color(Pal.GRACE, a))
+			_glow(box(i), Color(Pal.GRACE, a))
 		elif skin.is_charged(id):
-			_glow(box(i, n), Color(Pal.ASH_LIGHT, BLOCKED_A))
-	for i in n:
-		_draw_face(skin._spells[i], box(i, n))
+			_glow(box(i), Color(Pal.ASH_LIGHT, BLOCKED_A))
+	for i in COUNT:
+		if i < n:
+			_draw_face(skin._spells[i], box(i))
+		elif why(i) == "":
+			_draw_track(bar(box(i)))
+		else:
+			draw_texture_rect(UiAssets.texture(LOCK), Rect2((box(i).get_center() - LOCK_PX * 0.5).round(), LOCK_PX),
+				false, Pal.FLESH)
 
 
 func _draw_face(s: Dictionary, b: Rect2) -> void:
 	var id: String = s["id"]
 	var ready := skin.niche_lit(id) or skin.is_charged(id)
 	var tint := Color.WHITE if ready else Color.WHITE.lerp(Pal.PANEL, IDLE_ICON)
-	if not s["on"]:
-		tint = Pal.ASH_LIGHT
 	draw_texture_rect(UiAssets.texture(StringName(BattleSkin.SYM % s["sym"])),
 		Rect2((icon_center(b) - Vector2.ONE * ICON * 0.5).round(), Vector2.ONE * ICON), false, tint)
 	var r := bar(b)
-	draw_rect(r.grow(2.0), Pal.VOID_DEEP)
-	draw_rect(Rect2(r.position.x - 2.0, r.end.y + 2.0, r.size.x + 4.0, 1.0), Pal.ASH_LIGHT)
-	draw_rect(r, Pal.IRON_SHADOW)
+	_draw_track(r)
 	var w := r.size.x if skin.is_charged(id) else snappedf(r.size.x * skin.fill_of(id), 2.0)
 	if skin.flashing(id):
 		draw_rect(r, Pal.BONE)
@@ -130,17 +137,19 @@ func _draw_face(s: Dictionary, b: Rect2) -> void:
 		_glow(b, Color(Pal.BONE, FLASH_A))
 
 
+## Pusty tor paska ładowania.
+func _draw_track(r: Rect2) -> void:
+	draw_rect(r.grow(2.0), Pal.VOID_DEEP)
+	draw_rect(Rect2(r.position.x - 2.0, r.end.y + 2.0, r.size.x + 4.0, 1.0), Pal.ASH_LIGHT)
+	draw_rect(r, Pal.IRON_SHADOW)
+
+
 func _draw_top() -> void:
-	var n := skin._spells.size()
-	for i in n:
-		var id: String = skin._spells[i]["id"]
-		var b := box(i, n)
-		var at := Vector2(b.end.x, b.position.y) + TAG_AT
-		var got := skin.gain_shown(id)
+	for i in skin._spells.size():
+		var got := skin.gain_shown(skin._spells[i]["id"])
 		if got > 0:
-			skin._say(_top, "+%d" % got, at)
-		elif skin._mult.has(id):
-			skin._say(_top, PhaseSpellRow.mult_text(skin._mult[id]), at)
+			var b := box(i)
+			skin._say(_top, "+%d" % got, Vector2(b.end.x, b.position.y) + TAG_AT)
 
 
 func _glow(b: Rect2, tint: Color) -> void:

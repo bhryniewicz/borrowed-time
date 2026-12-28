@@ -11,7 +11,7 @@ extends Control
 signal pressed(index: int)
 signal settled
 
-const SIZE := Vector2(474, 358)  # niżej na druku stoi ROZBIÓRKA
+const SIZE := Vector2(474, 256)  # niżej na druku stoją STAN, MIEJSCE i ROZBIÓRKA
 const PX := Vector2(176, 176)
 const GEM := Vector2(96, 96)  # kadr kamienia (ilustracja 128 px)
 const FLASH := Vector2(144, 144)  # klatka taśmy błysku = 1,5 × pudełko kamienia
@@ -19,9 +19,9 @@ const CLAW := Vector2(40, 48)
 const CLAW_IN := 14.0  # odsunięcie zamkniętej łapy od krawędzi kołnierza
 const CLAW_OPEN := -10.0
 const RING_R := 92.0
-const CENTER_Y := 138.0
-const SCALE_3 := 0.75  # trzy oprawy: siatka ×4 → ×3
-const TEXT_Y := 244.0
+const CENTER_Y := 106.0
+const SCALE := 0.75  # siatka ×4 → ×3 (od 29.12.2026 zawsze – druk ma też pozycję STAN)
+const TEXT_Y := 180.0
 const NAME_H := 30.0
 const TEXT_W_MAX := 400.0
 const HEAD_PX := 23
@@ -94,7 +94,7 @@ func _rebuild() -> void:
 
 
 func _scale() -> float:
-	return SCALE_3 if _n > 2 else 1.0
+	return SCALE
 
 
 func _column() -> float:

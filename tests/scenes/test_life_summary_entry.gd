@@ -336,11 +336,16 @@ func test_gamble_lives_on_the_report() -> void:
 	for f: SummaryGambleDrum.SignField in names:
 		assert_eq(f.rule.text, "", "same znaki, bez szans i kwot")
 		assert_false(f.word.visible, "znak zamiast napisu")
+		assert_eq(f.accessibility_name, tr(names[f]))
+		var faded := f.icon.self_modulate
 		f.grab_focus()
-		assert_true(f._tip.visible, "nazwa akcji na karteczce także przy fokusie")
-		assert_eq(f._tip_text.text, tr(names[f]))
+		assert_eq(f.icon.self_modulate, Pal.VOID, "wskazany znak jest w pełni czarny")
+		assert_eq(faded, Color(Pal.VOID, faded.a), "wyblakły nadruk tym samym tuszem")
+		assert_lt(faded.a, 0.6)
+		assert_eq(f.find_children("*", "PanelContainer", true, false), [], "bez karteczki")
 	var total := s._total_icon.get_rect().end.x
-	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
+	assert_lt(g._stake.position.x, g._take.position.x, "z lewej moneta, z prawej dłoń")
+	assert_gt(g._stake.position.x, total, "pola nie zachodzą na RAZEM")
 
 
 func test_coin_lands_in_the_middle_of_the_screen() -> void:

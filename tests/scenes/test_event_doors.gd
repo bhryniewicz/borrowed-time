@@ -121,14 +121,16 @@ func test_walk_past_is_free() -> void:
 	assert_ne(Run.phase.phase, PhaseSystem.EVENT)
 	assert_eq(Run.currency_value(&"blood"), had)
 	assert_eq(Run.side_deals.signed.size(), 0)
-	assert_eq(ROUTE.node_id(_event_node()), &"route_event_done", "ominięte – bez znaku firmy")
+	assert_eq(ROUTE.node_id(_event_node()), &"route_event_nimbus_done", "ominięte – nadal znak firmy")
 
 
 func test_every_door_node_has_its_picture() -> void:
 	for firm in FIRMS:
-		for st: String in ["current", "done"]:
-			assert_eq(ROUTE.node_id({"kind": "event", "state": st, "door": firm}),
-				StringName("route_event_%s_%s" % [firm, st]))
+		for st: String in ["current", "done", "next", "locked"]:
+			var id := StringName("route_event_%s_%s" % [firm, st])
+			assert_true(UiAssets.has(id), id)
+			assert_eq(ROUTE.node_id({"kind": "event", "state": st, "door": firm}), id)
+			assert_eq(ROUTE.node_id({"kind": "event", "state": st, "door": "", "firm": firm}), id, "przed wejściem w drzwi")
 	assert_eq(ROUTE.node_id({"kind": "event", "state": "locked", "door": ""}), &"route_event_locked")
 
 

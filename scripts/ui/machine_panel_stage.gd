@@ -1,9 +1,11 @@
 # MachinePanelStage – duża Maszyna w panelu Maszyny: ta sama bryła co w Piwnicy ×4, na plamie cienia. Ruch: spoczynek
 # IDLE_S, potem taśma `work` (WORK_LOOPS obiegów) i znowu spoczynek.
+# Uszkodzona nosi tę samą nakładkę co na sali (`damage`, `repair()`; 29.12.2026).
 # „Ogranicz ruch” – stoi. Pozycja węzła = punkt podstawy Maszyny. Tylko wygląd.
 class_name MachinePanelStage
 extends Control
 
+const DAMAGE_FX := preload("res://scripts/ui/machine_damage_fx.gd")
 const K := 4.0
 const IDLE_S := 1.6
 const WORK_LOOPS := 3
@@ -12,11 +14,13 @@ const DROP_S := 0.2
 const SIDE := 130.0
 const SIDE_S := 0.16
 
+var fx: DAMAGE_FX
 var _art: TextureRect
 var _anim: UiAnim
 var _shadow: TextureRect
 var _id := &""
 var _working := false
+var _broken := false  # zniszczona nie pracuje także na karcie
 var _t := 0.0
 var _work_s := 0.0
 var _tw: Tween
@@ -27,7 +31,8 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func setup(def: MachineDef) -> void:
+## `inst` – wpis `machines` snapshotu (stopień uszkodzenia).
+func setup(def: MachineDef, inst: Dictionary = {}) -> void:
 	if _tw != null:
 		_tw.kill()
 	UiBits.clear(self)
@@ -48,6 +53,19 @@ func setup(def: MachineDef) -> void:
 	add_child(_anim)
 	_work_s = CellarArt.anim_seconds(_id, &"work") * WORK_LOOPS
 	_anim.play(_id, &"idle")
+	fx = DAMAGE_FX.new()
+	add_child(fx)
+	fx.bind(_art, int(inst.get("id", 0)))
+	sync(inst)
+
+
+func sync(inst: Dictionary) -> void:
+	fx.set_level(StringName(str(inst.get("damage_stage", MachineHealth.DAMAGE_NONE))))
+	_broken = bool(inst.get("broken", false))
+	if _broken and _working:
+		_working = false
+		_anim.play(_id, &"idle")
+	_anim.paused = _broken  # zniszczona stoi
 
 
 ## Maszyna opada na posadzkę (wejście panelu).
@@ -84,7 +102,7 @@ func settle(at: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
-	if _anim == null or Settings.reduce_motion or _work_s <= 0.0:
+	if _anim == null or Settings.reduce_motion or _work_s <= 0.0 or _broken:
 		return
 	_t -= delta
 	if _t > 0.0:

@@ -1,8 +1,8 @@
 # MachineHealthView – życie Maszyny w pętli piętra (25.12.2026; dziecko MachineView, dane `hp`, `hp_max`, `broken`
 # ze snapshotu): pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`,
-# zepsuta – szara, przekrzywiona, dymi i ma znak klucza; w fazach naprawy nad paskiem kamienny przycisk:
-# klucz i cena w Złomie (akcja `repair_machine`, przekazuje ją FloorView). „Ogranicz ruch”: bez drgań, iskier i dymu
-# w ruchu. Nic nie liczy.
+# kolor paska ze stopnia uszkodzenia (29.12.2026), zepsuta – szara, przekrzywiona i ma znak klucza (dym, łuki,
+# osmalenie: machine_damage_fx.gd); w fazach naprawy nad paskiem kamienny przycisk: klucz i cena w Złomie (akcja
+# `repair_machine`, przekazuje ją FloorView). „Ogranicz ruch”: bez drgań i iskier. Nic nie liczy.
 class_name MachineHealthView
 extends Control
 
@@ -10,7 +10,6 @@ const U := 3.0
 const SHADER := preload("res://shaders/machine_state.gdshader")
 const BAR := Vector2(102, 15)
 const BAR_UP := 4.0  # od góry bryły (rząd wyżej stoi 64 px nad nią: pasek i przycisk naprawy się mieszczą)
-const LOW := 0.35  # od tylu życia pasek jest czerwony
 const LAG_MAX := 0.15  # najdłuższa smuga (część paska)
 const LAG_SPEED := 0.4  # część paska na sekundę
 const LAG_S := 0.35  # ubytek zostaje jasny, potem znika
@@ -24,9 +23,6 @@ const SPARKS := 11
 const DEAD_TILT := 5.0
 const FIX_S := 0.4
 const OFF_S := 0.18  # gaśnięcie i zapalanie wyłączonej
-const PUFF_S := 1.8
-const PUFFS := 6
-const PUFF_RISE := 66.0
 const BADGE := Vector2(36, 36)
 const BUTTON_H := 36.0
 const GAP := 3.0  # przycisk naprawy nad paskiem
@@ -37,6 +33,8 @@ const SCRAP := &"icon_scrap_s"
 var hp := 0
 var hp_max := 0
 var broken := false
+var stage := MachineHealth.DAMAGE_NONE  # stopień uszkodzenia ze snapshotu – kolor paska
+var shake := 0.0  # drżenie mocno uszkodzonej (stopnie; machine_damage_fx.gd przez MachineView)
 var off := 0.0  # 0…1 zgaszenie wyłączonej (`disabled_s`)
 
 var _art: TextureRect
@@ -46,7 +44,6 @@ var _lag_t := 0.0
 var _hit_t := INF
 var _hits := 0
 var _fix_t := INF
-var _t := 0.0
 var _bar := Rect2(Vector2.ZERO, BAR)  # w układzie MachineView
 var _id := -1
 var _button := Control.new()
@@ -92,6 +89,7 @@ func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 		_lag = minf(maxf(_lag, float(hp) / hp_max), float(now) / hp_max + LAG_MAX)
 	hp = now
 	broken = bool(m.get("broken", false))
+	stage = StringName(str(m.get("damage_stage", MachineHealth.DAMAGE_NONE)))
 	_dark = not broken and float(m.get("disabled_s", 0.0)) > 0.0
 	visible = hp_max > 0
 	_bar.position = Vector2((MachineView.SIZE.x - BAR.x) * 0.5, top - BAR_UP - BAR.y).round()
@@ -163,7 +161,6 @@ func _on_hit() -> void:
 func _process(delta: float) -> void:
 	if not visible or _art == null:
 		return
-	_t += delta
 	_hit_t += delta
 	_fix_t += delta
 	_lag_t += delta
@@ -178,7 +175,7 @@ func _process(delta: float) -> void:
 
 func _pose_art() -> void:
 	var calm := Settings.reduce_motion
-	var deg := DEAD_TILT if broken else 0.0
+	var deg := DEAD_TILT if broken else shake
 	var i := int(_hit_t / HIT_S * SHAKE.size()) if _hit_t < HIT_S else SHAKE.size()
 	if not calm and not broken and i < SHAKE.size():
 		deg = SHAKE[i] * (1.0 if _hits % 2 == 0 else -1.0)
@@ -201,8 +198,6 @@ func _pose_art() -> void:
 
 
 func _draw() -> void:
-	if broken:
-		_draw_smoke()
 	if not Settings.reduce_motion and _hit_t < HIT_S:
 		_draw_sparks()
 	if bar_visible():
@@ -223,7 +218,7 @@ func _draw_bar() -> void:
 		draw_rect(Rect2(box.position, Vector2(_w(_lag), box.size.y)), Pal.ASH_LIGHT)
 	if hp <= 0:
 		return
-	var low := k <= LOW
+	var low := stage == MachineHealth.DAMAGE_HEAVY
 	var w := maxf(U, _w(k))
 	if hp < hp_max:  # choć jedna kratka ubytku, inaczej pasek wygląda na pełny
 		w = minf(w, box.size.x - U)
@@ -246,21 +241,6 @@ func _draw_sparks() -> void:
 		var big := U * (3.0 if u < 0.3 else (2.0 if u < 0.7 else 1.0))
 		draw_rect(Rect2((from + v).snapped(Vector2(U, U)), Vector2(big, big)),
 			Pal.BONE if i % 3 == 0 else (Pal.ALARM if u < 0.6 else Pal.BLOOD))
-
-
-## Dym z zepsutej: kłęby z kwadratów, wolno w górę; „Ogranicz ruch” – stoją.
-func _draw_smoke() -> void:
-	var t := 0.6 if Settings.reduce_motion else _t
-	for i in PUFFS:
-		var u := fposmod(t / PUFF_S + float(i) / PUFFS, 1.0)
-		var at := Vector2(26.0 + 40.0 * _rnd(i + 3) + 26.0 * u, 16.0 - PUFF_RISE * u)
-		var r := 6.0 + 12.0 * u
-		var col := Color(Pal.FLESH_DARK if i % 2 == 0 else Pal.ASH_LIGHT, ceilf((1.0 - u) * 5.0) / 5.0 * 0.8)
-		at = at.snapped(Vector2(U, U))
-		r = snappedf(r, U)
-		for k in range(-int(r / U), int(r / U) + 1):  # koło z rzędów kratek
-			var half := snappedf(sqrt(maxf(0.0, r * r - k * k * U * U)), U)
-			draw_rect(Rect2(at + Vector2(-half, k * U), Vector2(half * 2.0 + U, U)), col)
 
 
 func _draw_badge() -> void:

@@ -219,7 +219,8 @@ func _draw_tanks() -> void:
 		_strip(self, "surface", k, Vector2(at.x, y - top.y * 0.5))
 
 
-## Duchy krążą w bańkach po owalu, po przeciwnych stronach; z tyłu bledną i odwracają się tam, dokąd płyną.
+## Duchy (kształt ikony Dusz) krążą w bańkach po owalu, po przeciwnych stronach; z tyłu bledną i odwracają się tam,
+## dokąd płyną.
 func _draw_ghosts() -> void:
 	var e := _entry("ghost")
 	var cell := _v2(e["cell_size"])
@@ -229,8 +230,12 @@ func _draw_ghosts() -> void:
 	var top := minf(maxf(float(span[0]), lerpf(float(deep[0]), float(deep[1]), _level) + cell.y * 0.5 + 4.0),
 		float(span[1]))
 	for i in xs.size():
-		for g in ceili(_ghosts):
-			var phase := TAU * (_flow / GHOST_S + float(g) / GHOSTS + 0.18 + 0.37 * i)
+		var start := TAU * (_flow / GHOST_S + 0.18 + 0.37 * i)
+		var order := range(ceili(_ghosts))
+		order.sort_custom(func(a: int, b: int) -> bool:  # najpierw ten z tyłu
+			return cos(start + TAU * a / GHOSTS) < cos(start + TAU * b / GHOSTS))
+		for g: int in order:
+			var phase := start + TAU * g / GHOSTS
 			var y := lerpf(top, float(span[1]), 0.5 + 0.5 * sin(phase))
 			var at := Vector2(float(xs[i]) + float(e["sway"]) * cos(phase), y) - cell * 0.5
 			var k := (int(_flow * float(e["fps"])) + g * 2 + i) % int(e["frames"])

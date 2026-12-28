@@ -401,10 +401,6 @@
       "_note": "Sztandar postaci (28.12.2026, scripts/ui/screen_banner_hero.gd) · variant \"c\" = sama nazwa klasy (decyzja autora, na razie), \"a\" = dwie linijki (nazwa, pod nią stanowisko), \"b\" = jedna linijka „Nazwa – stanowisko”",
       "variant": "c"
     },
-    "all_or_nothing": {
-      "_note": "Symbol pola WSZYSTKO ALBO NIC na drukach: Dział Umów i premia na raporcie (29.12.2026, scripts/ui/paper_sign_field.gd). sign 0 = moneta w locie z koroną i demonem, 1 = szalki: pełna i pusta",
-      "sign": 0
-    },
     "char_marks": {
       "_note": "Znaki i odznaka ukończenia na karcie postaci (28.12.2026, scripts/ui/char_done_badge.gd, char_class_marks.gd): tone 0 = czarny tusz z białym (podstawa), 1 = w kolorze (na przyszły wyższy poziom)",
       "tone": 0
@@ -440,7 +436,9 @@
       "_note": "Prawy panel w walce (27.12.2026, scripts/ui/j4/battle_skin.gd + scripts/ui/battle_panel_<wariant>.gd) · ROBOCZE: variant – old = ołtarz z runami i świecami, a = zegar i ektoplazma (domyślny od 28.12.2026), b = drugi wariant; souls_full – tyle Dusz = pełny ładunek zbiorników (tylko obraz, dopóki ładunek nie przyjdzie z logiki); lever – dźwignia w wariancie a (scripts/ui/j4/battle_lever.gd): a = korba-zawór, b = pompa z tłokiem, old = wajcha z gałką",
       "variant": "a",
       "lever": "a",
-      "souls_full": 100
+      "souls_full": 100,
+      "_note_stakes_visible": "Płytki stawek I / II / III pod zegarem (battle_stakes.gd). Autor 29.12.2026: na razie ukryte, pod czasem sam duch z liczbą; wrócą przy temacie stawek. false = bez płytek i klawiszy 1 / 2 / 3, kręcenie zawsze na stawce 1; true = dawne zachowanie (wtedy dopisać o stawkach w TUT_SPELLS: „Wyższa stawka ładuje szybciej.”)",
+      "stakes_visible": false
     },
     "skill_fx": {
       "_note": "Umiejętności automatu bojowego na całą salę (27.12.2026, scripts/ui/skill_screen_fx.gd + shaders/skill_screen.gdshader) · ROBOCZE, sam obraz. base = domyślne, reszta nadpisuje. Czas: rise_s (zbiera się przy krawędziach do siły lead), uderzenie najpóźniej po enter_s, flash_s/flash_a (błysk), main_s, out_s; cut_s – wygaszenie, gdy wchodzi następna. Czytelność: cap = najwyższe krycie nad środkiem sali, calm/calm_r = o ile rzednie przy pułapkach i stworach. Klocki 0…1: edge (chmura przy krawędziach, edge_side = zasięg [lewa, góra, prawa, dół]), sweep, ring, veins, rain, halo, focus, glint (odblask na panelu). Barwy = tokeny palety",
@@ -666,8 +664,6 @@
       "deep_hp_mult": 1.5,
       "abilities": true,
       "_note_abilities": "Umiejętności bossów (data/boss_abilities/<id>.json, 28.12.2026): false = każdy boss bez umiejętności",
-      "bar_ticks_hp": {"mini": [50, 250], "main": [250, 1000]},
-      "_note_bar": "bar_ticks_hp: co ile punktów życia podziałka na pasku bossa [drobna, gruba] · ROBOCZE",
       "_note": "FALA 2 · ROBOCZE. Mini-boss: walka na zegarze piętra, zabity dolewa mini_kill_time_s (źródło boss_kill w time_sources). Boss główny: zegar = min(limit_max_s, limit_s.main + 1 s za każde surplus_s_per_time_s s, które zostały na zegarze piętra) (autor: każde 10–15 s = 1 s, najwyżej 2:15–2:30); limit_s.main 0 = walka na zegarze piętra. surplus_blood_per_s: Krew za czas ponad limit, wyłączone (0), najwyżej surplus_blood_max. Boss zabierający czas: time_drain_s w data/floors.json",
       "mini_kill_time_s": 10,
       "limit_s": {
@@ -684,6 +680,10 @@
       "horde": {"blood": 100, "scrap": 2},
       "mini": {"blood": 50, "scrap": 1},
       "main": {"blood": 150, "scrap": 5}
+    },
+    "loot": {
+      "_note": "Łupy z zabójstw (decyzja autora 29.12.2026: waluty wpadają dopiero po fali, na automacie przygotowawczym; wave_loot.gd) · ROBOCZE. pay_after_wave: true = premia Deszczu monet i Dusze Separatora czekają w puli fali i wchodzą razem z zapłatą (śmierć w środku fali = pula przepada), false = od razu na liczniki",
+      "pay_after_wave": true
     },
     "creature": {
       "_note": "Stwory pętli piętra (25.12.2026, TrapSystem) · ROBOCZE. Życie bazowe: pole hp w data/victims/*.tres, razy depth_hp_mult[piętro − 1] (nie dotyczy bossów; tyle samo rosną obrażenia zaklęć). walk_s: ile stwór idzie od pierścienia do pułapki, zanim zacznie ją bić (trafić go można od razu)",
@@ -919,7 +919,7 @@
       },
       "spins": 1,
       "jackpot_sym": "jackpot",
-      "drum": ["big_blood", "big_sand", "big_souls", "schematic", "big_blood", "big_souls", "big_sand", "jackpot"],
+      "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_blood", "big_souls", "big_sand", "jackpot"],
       "symbols": [
         {
           "id": "big_blood",
@@ -948,6 +948,13 @@
             "res": "blood",
             "amount": 60
           }
+        },
+        {
+          "id": "survivor",
+          "weight": 2,
+          "res": "survivor",
+          "amount": 1,
+          "note": "Ocalony (decyzja autora 29.12.2026): jeden symbol na wielkim bębnie = to samo co linia 3× na zwykłym automacie (amount Ocalonych do wyboru reels_survivor_pick, bez waluty; gdy żadna opcja nie jest dostępna – Dusze). Zajął jedno z dwóch pól big_sand (bęben ma 8 ścianek; szanse zależą tylko od wag). Waga ROBOCZA jak schematu: 2/19 = 10,5%; pozostałe nagrody × 17/19 (np. jackpot 5,9% -> 5,3%)"
         },
         {
           "id": "jackpot",

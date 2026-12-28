@@ -20,10 +20,11 @@ static func to_json(p: PhaseSystem) -> Dictionary:
 		"to_spawn": p.to_spawn, "queue": p.queue,
 		"floor_boss": p.bosses.floor_info(),
 		"boss": p.boss_info().merged({"victim": p.boss_id, "kind": String(p.boss_kind), "hp": p.boss_hp,
-			"hp_max": p.boss_hp_max, "limit_s": p.boss_limit_s, "bar_ticks_hp": _bar_ticks(p),
+			"hp_max": p.boss_hp_max, "limit_s": p.boss_limit_s,
 			"path_id": String(p.boss_path), "ability": p.ability.to_json()}),
 		"incoming": PhaseSystem.WavePaths.incoming_json(),
-		"last_pay": p.last_pay.duplicate(true), "attackers": MachineHealth.attacks(),
+		"last_pay": p.last_pay.duplicate(true), "wave_loot": p.loot.totals(),
+		"attackers": MachineHealth.attacks(),
 		"offer": offer(p), "reward": p.reward.to_json(), "floor_time_s": b.ticks_to_s(p.floor_time_ticks),
 		"floor_elapsed_s": b.ticks_to_s(Run.life_time_ticks - p.floor_started_tick),
 	}
@@ -79,11 +80,6 @@ static func summary(p: PhaseSystem) -> Dictionary:
 static func _ahead(p: PhaseSystem) -> Dictionary:
 	var out := Depth.ahead(p.depth, p.deep_open)
 	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(p.depth + 1)})
-
-
-## Podzialka paska bossa w punktach zycia: [drobna, gruba] ([] = nie ma bossa).
-static func _bar_ticks(p: PhaseSystem) -> Array:
-	return DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % p.boss_kind, []) if p.boss_kind != &"" else []
 
 
 ## Granica losowanego czasu pietra (po stacie floor_time_mult i zaokragleniu – tyle, ile pokaze licznik).

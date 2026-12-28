@@ -72,7 +72,6 @@ func test_horde_announces_boss_entry() -> void:
 	var boss := Run.chute.victim_at_ring(Run.phase.boss_id)
 	assert_eq(String(boss.path_id), spawned["path_id"])
 	assert_eq(_incoming()["boss"], {}, "boss wszedl")
-	assert_eq(Run.phase.to_json()["boss"]["bar_ticks_hp"], [50.0, 250.0])
 	assert_eq(boss.speed, 45.0)
 
 

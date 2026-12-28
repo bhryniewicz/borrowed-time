@@ -20,6 +20,8 @@
 # Pola bebna w kolejnosci rysowania: reels.bonus.drum (id z reels.bonus.symbols); waga pola = waga nagrody / liczba
 # jej pol, wiec szanse nagrod zaleza tylko od symbols[].weight (strumien &"reels_bonus"). Opis pol: bonus_fields().
 # Po ostatnim spinie mode wraca do "normal".
+# Pole Ocalonego (res survivor, decyzja autora 29.12.2026): jeden symbol = to samo co linia 3× na zwyklym automacie –
+# ta sama sciezka _add_survivors -> survivor_pending -> reels_survivor_pick (po powrocie do trybu normal).
 # Zdarzenie reels_bonus_spun. Tryb przetrwa zapis zycia (pola skryptu -> SaveCodec).
 # Ocalony na bebnach (zyczenie autora 17.12.2026): linia 3× symbol z res "survivor" (reels.symbols, id survivor) =
 # wygrana {res survivor, amount = liczba Ocalonych} bez waluty; kazdy Ocalony czeka (survivor_pending) na wybor
@@ -723,9 +725,9 @@ static func bonus_drum_ids() -> Array[String]:
 	return out if not out.is_empty() else known
 
 
-## Pola bebna do narysowania i losowania: [{idx, sym, res blood|souls|sand|schematic, amount (piasek w s), weight,
-## chance 0..1, fallback}]. fallback true = nagroda zastepcza (schemat bez kandydata) – res i amount juz zastepcze,
-## wiec pole pokazuje dokladnie to, co wyplaci.
+## Pola bebna do narysowania i losowania: [{idx, sym, res blood|souls|sand|schematic|survivor, amount (piasek w s),
+## weight, chance 0..1, fallback}]. fallback true = nagroda zastepcza (schemat bez kandydata) – res i amount juz
+## zastepcze, wiec pole pokazuje dokladnie to, co wyplaci.
 static func bonus_fields() -> Array:
 	var ids := bonus_drum_ids()
 	var out: Array = []
@@ -764,7 +766,7 @@ static func validate_bonus() -> Array[String]:
 	for id in ids:
 		if not drum.has(id):
 			out.append("balance.json reels.bonus.drum: nagroda '%s' nie ma pola na bebnie" % id)
-		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCHEMATIC].has(str(bonus_symbol_def(id).get("res", ""))):
+		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCHEMATIC, RES_SURVIVOR].has(str(bonus_symbol_def(id).get("res", ""))):
 			out.append("balance.json reels.bonus.symbols: nieznane res nagrody '%s'" % id)
 	return out
 
@@ -791,7 +793,8 @@ static func schematic_candidates() -> Array[StringName]:
 
 
 ## Spin bonusowy (tryb bonus, darmowy): jedno pole wielkiego bebna -> reels_bonus_spun, potem wyplata albo darmowy
-## schemat (SchematicSystem.grant -> schematic_bought {source "reels"}). Zwraca payload reels_bonus_spun.
+## schemat (SchematicSystem.grant -> schematic_bought {source "reels"}). Ocalony: survivor_pending rosnie przed
+## zdarzeniem (jak w spin_normal). Zwraca payload reels_bonus_spun.
 func spin_bonus() -> Dictionary:
 	var fields := bonus_fields()
 	var weights := fields.map(func(f: Dictionary) -> float: return f["weight"])
@@ -803,11 +806,14 @@ func spin_bonus() -> Dictionary:
 	var amount: Variant = f["amount"]
 	var total := _zero_total()
 	var ids: Array = []
+	var routed: Array = []
 	if res == RES_SCHEMATIC:
 		var pool := schematic_candidates()
 		for _i in mini(int(amount), pool.size()):
 			ids.append(String(pool.pop_at(Rng.randi_range(STREAM_BONUS, 0, pool.size() - 1))))
 		amount = ids.size()
+	elif res == RES_SURVIVOR:
+		_add_survivors(int(amount), routed)
 	else:
 		total[res] = amount
 	total["schematics"] = ids
@@ -822,6 +828,7 @@ func spin_bonus() -> Dictionary:
 		"total": total, "jackpot": jackpot, "big": jackpot, "spins_left": bonus_spins_left, "spin_n": bonus_spin_n,
 		"mode": MODE_BONUS,
 		"grid": [sym], "prizes": [{"sym": sym, "res": res, "amount": amount, "ids": ids.duplicate()}],
+		"survivor_pending": survivor_pending, "survivor_routed": routed,
 	}
 	EventBus.emit(&"reels_bonus_spun", last_bonus.duplicate(true))
 	_pay(total)

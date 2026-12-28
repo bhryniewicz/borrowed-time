@@ -13,7 +13,8 @@
 # na stałe (logika nie zna wyjęcia ani zamiany) – klik w zajętą oprawę tylko to mówi.
 # Klawisze (przed MachinesScreen): Esc przy otwartym zasobniku albo pytaniu o rozbiórkę, strzałki – sąsiednia stojąca.
 #
-# Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, move, stock.
+# NAPRAW na druku (29.12.2026): `repair_machine`, potem odcisk na polu.
+# Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, move, repair, stock.
 # `step_requested(n)` – o n miejsc w kolejce stojących (kolejność snapshotu).
 # Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – przejście zakładki do
 # Piwnicy. Zmiana Maszyny: tło od razu, stary druk zjeżdża w dół, nowy wsuwa się z prawej.
@@ -159,7 +160,8 @@ func sync(d: Dictionary) -> void:
 	if leaving or _sheet == null or (d["inst"] as Dictionary).is_empty():
 		return
 	data = d
-	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
+	_stage.sync(inst())
+	_update_sheet()
 	if not _busy():
 		_tray.setup(def().family, data["stock"])
 	_fill_nav()
@@ -167,7 +169,7 @@ func sync(d: Dictionary) -> void:
 
 func _fill(dir: int) -> void:
 	_banner.set_title(def().name_key)
-	_stage.setup(def())
+	_stage.setup(def(), inst())
 	_show_sheet(dir)
 	_tray.setup(def().family, data["stock"])
 	_fill_nav()
@@ -182,7 +184,7 @@ func _show_sheet(dir: int) -> void:
 			old.queue_free()
 	_sheet = MachineSheet.new()
 	_sheets.add_child(_sheet)
-	_sheet.setup(def(), int(data["sheet_no"]), inst(), data["dismantle"], data.get("move", {}))
+	_sheet.setup(def(), int(data["sheet_no"]), inst(), data["dismantle"], data.get("move", {}), data.get("repair", {}))
 	_sheet.position = Vector2(size.x - SHEET_RIGHT - MachineSheet.SIZE.x,
 		roundf((size.y - MachineSheet.SIZE.y) * 0.5) - 4)
 	_sheet.sockets.pressed.connect(_on_socket)
@@ -190,6 +192,7 @@ func _show_sheet(dir: int) -> void:
 	_sheet.dismantle.asked.connect(_on_dismantle_asked)
 	_sheet.dismantle.confirmed.connect(_on_dismantle)
 	_sheet.move.asked.connect(_on_move)
+	_sheet.repair.asked.connect(_on_repair)
 	if dir != 0:
 		_sheet.enter_side(MachineSheet.IN_AT_S)
 
@@ -309,7 +312,7 @@ func _finish_flight() -> void:
 
 
 func _on_settled() -> void:
-	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
+	_update_sheet()
 	_tray.setup(def().family, data["stock"])
 
 
@@ -322,7 +325,7 @@ func _on_dismantle_asked() -> void:
 	for a: Dictionary in GameAPI.available_actions():
 		if StringName(str(a["id"])) == &"dismantle" and int(a["params"]["machine"]) == id:
 			data["dismantle"] = a
-	_sheet.update(inst(), data["dismantle"], data.get("move", {}))
+	_update_sheet()
 	_sheet.dismantle.ask(true)
 	if not _sheet.dismantle.asking:
 		LevelPaper.jolt(_sheet.dismantle)
@@ -344,6 +347,22 @@ func _on_move() -> void:
 		move_requested.emit(int(inst()["id"]))
 	else:
 		LevelPaper.jolt(_sheet.move)
+
+
+## NAPRAW: płaci i naprawia od razu, pieczątka spada na pole; nowe życie przychodzi z `sync()`.
+func _on_repair() -> void:
+	if leaving or _busy():
+		return
+	var r := GameAPI.decide({"id": MachineHealth.ACTION_REPAIR, "params": _sheet.repair.params()})
+	if bool(r.get("ok", false)):
+		_sheet.repair.stamp()
+		_stage.fx.repair()
+	else:
+		LevelPaper.jolt(_sheet.repair)
+
+
+func _update_sheet() -> void:
+	_sheet.update(inst(), data["dismantle"], data.get("move", {}), data.get("repair", {}))
 
 
 func _on_step(delta: int) -> void:

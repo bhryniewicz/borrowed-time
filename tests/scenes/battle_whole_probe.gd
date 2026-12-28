@@ -1,7 +1,10 @@
 # Sonda całego automatu bojowego (wariant a): film start fali → kręcenia → zaklęcia rzucane same → z częściami
 # wyzwalacza zaklęcie czeka na zielono i odpala je klik → koniec fali i zamknięcie automatu.
 # godot --path . res://tests/scenes/battle_whole_probe.tscn --write-movie X.avi --fixed-fps 30 -- --variant=a
-#   [--still --lever=a|b --out=<plik.png>] – sam zrzut ekranu: trzy stany komór naraz; --hover = kursor na stawkach
+#   [--still --lever=a|b --out=<plik.png>] – sam zrzut ekranu: trzy stany komór naraz; --auto = bez części, zaklęcie
+#   właśnie rzuciło się samo; --slot8 = ósmy slot odblokowany; --hover8 = kursor na ósmym; --hover = kursor na stawkach,
+#   --loot = Deszcz monet przed zaklęciami i dobicia (dymki premii, kartka zapłaty z łupem); --deny = bez Dusz
+#   --stakes = ze stawkami I / II / III pod zegarem (ukryte od 29.12.2026)
 # Na stdout `MARK <nazwa> <klatka>`.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
@@ -23,6 +26,7 @@ func _ready() -> void:
 func _horda() -> void:
 	DB.balance.override("phase.boss.mini_hp", 5000)
 	DB.balance.override("phase.boss.random_hp", 5000)
+	DB.balance.override(BattleStakes.VISIBLE_KEY, "--stakes" in _flags)
 	DB.balance.override("battle_reels.symbols", _symbols)
 	DB.balance.override(BattleLever.KEY, str(_arg["lever"]))
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
@@ -30,7 +34,7 @@ func _horda() -> void:
 	while not _hud.visible or SceneTransition3D.covering(get_tree()) \
 			or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START):
 		await get_tree().process_frame
-	Run.souls = int(_arg["souls"])
+	Run.souls = 0 if "--deny" in _flags else int(_arg["souls"])
 	Run.sand_ticks = DB.balance.s_to_ticks(525.0)
 	if "--still" in _flags:
 		await _still()
@@ -40,19 +44,41 @@ func _horda() -> void:
 
 
 func _still() -> void:
-	_parts()
+	var auto := "--auto" in _flags
+	if not auto:
+		_parts()
+	if "--slot8" in _flags:
+		Run.effects.apply_effect({"type": "battle_slot_unlock"}, &"counter:probe")
 	GameAPI.decide({"id": PhaseSystem.ACTION_START_HORDE})
 	await _wait(2.5)
 	Run.battle.meters["mark"] = 4
 	Run.battle.meters["cleanup"] = 3
-	Run.battle.trigger.hold("bolt", 1, false)
-	Run.battle.trigger.hold("frenzy", 1, false)
+	if auto:
+		await _auto_cast()
+	else:
+		Run.battle.trigger.hold("bolt", 1, false)
+		Run.battle.trigger.hold("frenzy", 1, false)
 	if "--hover" in _flags:
 		_target = (get_tree().root.find_child("Stakes", true, false) as Control).get_global_rect().get_center()
 		get_viewport().warp_mouse(_target)
-	await _wait(3.0)
+	if "--hover8" in _flags:
+		_target = (get_tree().root.find_child("Seat_7", true, false) as Control).get_global_rect().get_center()
+	if not auto:
+		await _wait(3.0)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(str(_arg["out"]))
+
+
+## Prawdziwe pociągnięcie dobija komorę Pioruna; zrzut, gdy kamień świeci po rzucie.
+func _auto_cast() -> void:
+	var skin := get_tree().root.find_child("BattleSkin", true, false) as BattleSkin
+	Run.battle.meters["bolt"] = skin.charge_of("bolt").y - 1
+	DB.balance.override("battle_reels.symbols", _symbols.map(func(s: Dictionary) -> Dictionary:
+		return s.merged({"weight": 0 if int(s["weight"]) == 0 else (60 if s["id"] == "bolt" else 1)}, true)))
+	GameAPI.decide({"id": BattleReelSystem.ACTION_PULL})
+	while not skin.niche_lit("bolt"):
+		await get_tree().process_frame
+	await _wait(0.6)
 
 
 func _movie() -> void:
@@ -61,7 +87,12 @@ func _movie() -> void:
 	await _click_start()
 	await _wait(2.6)
 	_mark("automat")
-	await _pulls(TURNS)
+	if "--loot" in _flags:
+		await _pulls(TURNS.slice(0, 1))
+		await _kills()
+		await _pulls(TURNS.slice(1))
+	else:
+		await _pulls(TURNS)
 	_parts()
 	_mark("reczny")
 	await _pulls(MANUAL)
@@ -81,7 +112,7 @@ func _movie() -> void:
 	while BattleReelSystem.active():
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
-	await _wait(1.6)
+	await _wait(3.4 if "--loot" in _flags else 1.6)
 	_mark("nagroda")
 	GameAPI.decide({"id": PhaseReward.ACTION_PICK, "params": {"id": String(Run.phase.reward.choices[0])}})
 	await _wait(1.2)
@@ -89,6 +120,19 @@ func _movie() -> void:
 	_mark("zamkniecie")
 	await _wait(4.0)
 	_mark("stop %s" % Run.phase.phase)
+
+
+## Zabójstwa z premią: dymek nad stworem, licznik stoi; Dusze Separatora wchodzą do tej samej puli.
+func _kills() -> void:
+	Run.battle.bounty.start(DB.balance.get_value("battle_reels.spells.blood_rain.effect_bounty", {}), &"spell:blood_rain")
+	_mark("zabojstwa")
+	for i in 4:
+		var list := Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool: return v.boss == &"")
+		if not list.is_empty():
+			Run.traps.hurt(list[0], 1e6, null, &"probe")
+			Run.phase.loot.add(&"souls", 4, &"trap:soul_separator")
+			_mark("trup %s licznik %d" % [Run.phase.loot.totals(), Run.blood])
+		await _wait(1.0)
 
 
 func _pulls(list: Array[Dictionary]) -> void:

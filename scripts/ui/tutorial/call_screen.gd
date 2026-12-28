@@ -1,6 +1,7 @@
 # Komunikator firmowy na cały ekran (samouczek, 27.12.2026): druk pytania na rozmytym tle menu (ASK), rozmyte okno
 # programu z kaflem dzwoniącej, falami dzwonka i samą zieloną słuchawką (RING) albo okno rozmowy na cały ekran
-# z obrazem prowadzącej i drukiem pierwszej kwestii (CALL). Nic nie decyduje – sygnały do _hub.gd.
+# z obrazem prowadzącej i drukiem pierwszej kwestii (CALL). SCENE – samo biuro, bez druku: tło pieczątki na start.
+# Nic nie decyduje – sygnały do _hub.gd.
 # Wyjście `leave`: okno zjeżdża do małego kafla w rogu, spod niego wychodzi gra.
 # „Ogranicz ruch”: bez wjazdu kafla, fal i zmniejszania – sama podmiana.
 extends Control
@@ -9,7 +10,7 @@ signal answered(yes: bool)
 signal taken
 signal next_pressed
 
-enum View { NONE, ASK, RING, CALL }
+enum View { NONE, ASK, RING, CALL, SCENE }
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
@@ -40,6 +41,7 @@ const BLINK_S := 0.25  # słuchawka miga, gdy dzwoni
 const RING_OFF_S := 1.1
 const RING_SFX := "trans_lift_bell"
 const LEAVE_S := 0.45
+const CLEAR_S := 0.35  # druk pytania zjeżdża z ekranu
 const FADE_S := 0.3
 
 var view := View.NONE
@@ -130,7 +132,13 @@ func open(to: View) -> void:
 	buttons.clear()
 	UiBits.clear(_stage)
 	visible = to != View.NONE
-	_bg.texture = _office if to == View.ASK else UiAssets.texture(APP, Vector2i(DESIGN))
+	match to:
+		View.ASK:
+			_bg.texture = _office
+		View.SCENE:
+			_bg.texture = UiAssets.texture(BG, Vector2i(DESIGN))
+		_:
+			_bg.texture = UiAssets.texture(APP, Vector2i(DESIGN))
 	_bg.modulate.a = 1.0
 	modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -154,6 +162,26 @@ func _build_ask() -> void:
 	_body.position = ((DESIGN - ask.size) * 0.5).round()
 	_body.add_child(ask)
 	ask.answered.connect(func(yes: bool) -> void: answered.emit(yes))
+
+
+## Druk pytania zjeżdża, tło wraca do ostrości, potem `then`. Bez druku i przy „Ogranicz ruch” – od razu.
+func show_scene(then: Callable) -> void:
+	if view != View.ASK or Settings.reduce_motion:
+		open(View.SCENE)
+		then.call()
+		return
+	var sharp := _bg.duplicate() as TextureRect
+	sharp.texture = UiAssets.texture(BG, Vector2i(DESIGN))
+	sharp.modulate.a = 0.0
+	_bg.add_child(sharp)
+	_tw = create_tween().set_parallel()
+	_tw.tween_property(sharp, "modulate:a", 1.0, CLEAR_S)
+	_tw.tween_property(_body, "position:y", size.y - _stage.position.y, CLEAR_S) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_tw.chain().tween_callback(func() -> void:
+		sharp.queue_free()
+		open(View.SCENE)
+		then.call())
 
 
 func _build_ring() -> void:

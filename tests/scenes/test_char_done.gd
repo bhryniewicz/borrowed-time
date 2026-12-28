@@ -1,5 +1,5 @@
-# Odznaka ukończenia na karcie postaci (CharDoneBadge): komplet tekstur pary, poziom z Meta, ton, brak dymków,
-# jednorazowa animacja nowego poziomu i „Ogranicz ruch”, miejsce na druku.
+# Oznaki na karcie postaci (CharDoneBadge, char_class_marks.gd): tylko zdobyte i linia tylko z nimi, komplet tekstur,
+# poziom z Meta, ton, brak dymków, jednorazowa animacja nowej oznaki i „Ogranicz ruch”, miejsce na druku.
 extends GutTest
 
 
@@ -24,15 +24,12 @@ func _badge(id: StringName) -> CharDoneBadge:
 	return b
 
 
-func test_pair_has_all_textures() -> void:
-	for lvl in CharDoneBadge.MAX_LEVEL + 1:
+func test_levels_have_textures() -> void:
+	for lvl: int in [1, 2]:
 		for tone in [1, 0]:
 			DB.balance.override("ui.char_marks.tone", tone)
 			var id := CharDoneBadge.tex_id(lvl)
 			assert_true(UiAssets.has_file(id), String(id))
-	if CharDoneBadge.has_gain():  # taśma zdobycia nieobowiązkowa
-		assert_true(UiAssets.has_file(CharDoneBadge.gain_id()))
-		assert_gt(CharDoneBadge.frames(), 1)
 
 
 func test_level_from_meta() -> void:
@@ -50,26 +47,47 @@ func test_level_survives_save_roundtrip() -> void:
 
 func test_new_level_plays_once() -> void:
 	var b := _badge(&"penitent")
-	assert_true(b.animating(), "nowy poziom – animacja")
+	assert_true(b.animating(), "nowe oznaki – animacja")
 	assert_eq(b._shown, 0, "przed przybiciem widać dotychczasowy stan")
-	await wait_seconds(CharDoneBadge.PRESS_AT + CharDoneBadge.PRESS_S + CharDoneBadge.GAIN_AT + 1.0)
+	var steps := CharDoneBadge.PRESS_AT + 2.0 * CharDoneBadge.PRESS_S + CharDoneBadge.NEXT_AT
+	await wait_seconds(steps + 1.0)
 	assert_false(b.animating())
-	assert_eq([b._shown, b._frame, b.scale], [2, -1, Vector2.ONE])
+	assert_eq([b._shown, b._k], [2, 1.0])
 	assert_eq(CharDoneBadge.seen_level(&"penitent"), 2)
 	var again := _badge(&"penitent")
 	assert_false(again.animating(), "drugi raz bez animacji")
 	assert_eq(again._shown, 2)
 
 
-func test_empty_has_no_animation() -> void:
-	assert_false(_badge(&"condemned").animating())
+## Początek gry: dół druku czysty – bez oznak i bez linii nad nimi.
+func test_nothing_earned_leaves_print_clean() -> void:
+	var chars := CharBits.characters(GameAPI.snapshot())
+	var body := Control.new()
+	add_child_autofree(body)
+	CharInfoBody.fill(body, chars[CharBits.find(chars, "condemned")])
+	for what: String in ["Done", "ClassMarks", "MarksRule"]:
+		assert_null(body.get_node_or_null(what), what)
+
+
+## Sam znak klasy (bez ukończenia) też stawia linię.
+func test_single_mark_brings_the_rule() -> void:
+	Meta.character_goals = {CharacterSystem.KEY_MARKS_BY: {"condemned": ["sulphur"]}}
+	var chars := CharBits.characters(GameAPI.snapshot())
+	var body := Control.new()
+	add_child_autofree(body)
+	CharInfoBody.fill(body, chars[CharBits.find(chars, "condemned")])
+	assert_null(body.get_node_or_null("Done"))
+	assert_not_null(body.get_node_or_null("MarksRule"))
+	var marks := body.get_node("ClassMarks") as Control
+	assert_eq(marks.get_child_count(), 1)
+	assert_almost_eq(marks.get_rect().get_center().x, CharInfoBody.HEAD.get_center().x, 1.0)
 
 
 func test_reduce_motion_shows_final_state() -> void:
 	Settings.reduce_motion = true
 	var b := _badge(&"penitent")
 	assert_false(b.animating())
-	assert_eq([b._shown, b._frame], [2, -1])
+	assert_eq(b._shown, 2)
 	assert_eq(CharDoneBadge.seen_level(&"penitent"), 2, "zapamiętany bez animacji")
 
 
@@ -77,10 +95,16 @@ func test_lower_level_resets_seen() -> void:
 	CharDoneBadge.mark_seen(&"butcher", 2)
 	_badge(&"butcher")
 	assert_eq(CharDoneBadge.seen_level(&"butcher"), 1, "nowe konto – niższy poziom zapamiętany")
+	Meta.boss_stamps = {}
+	var body := Control.new()
+	add_child_autofree(body)
+	CharInfoBody.fill(body, {"id": "butcher"})
+	assert_eq(CharDoneBadge.seen_level(&"butcher"), 0, "bez ukończenia – też")
 
 
 ## Osiągnięć nic nie tłumaczy: bez dymków i reakcji na kursor.
 func test_no_tooltips() -> void:
+	Meta.character_goals = {CharacterSystem.KEY_MARKS_BY: {"butcher": ["clean", "nimbus"]}}
 	var chars := CharBits.characters(GameAPI.snapshot())
 	var body := Control.new()
 	add_child_autofree(body)
@@ -92,13 +116,14 @@ func test_no_tooltips() -> void:
 
 func test_ink_by_default_color_by_tone() -> void:
 	assert_eq(CharDoneBadge.tone(), 0)
+	assert_eq(CharDoneBadge.tex_id(1), &"mark_done_ink")
 	assert_eq(CharDoneBadge.tex_id(2), &"done_ink_a_2_ink_s")
 	var got := {"id": "nimbus", "got": true}
 	assert_eq(CharInfoBody.ClassMarks.tex_id(got), &"mark_nimbus_ink")
 	assert_eq(CharInfoBody.ClassMarks.tex_id({"id": "nimbus", "got": true, "tone": 1}), &"mark_nimbus")
 	DB.balance.override("ui.char_marks.tone", 1)
 	assert_eq(CharDoneBadge.tex_id(2), &"done_ink_a_2_s")
-	assert_eq(CharDoneBadge.tex_id(0), &"done_ink_a_empty_s")
+	assert_eq(CharDoneBadge.tex_id(1), &"mark_done")
 	assert_eq(CharInfoBody.ClassMarks.tex_id(got), &"mark_nimbus")
 	DB.balance.override("ui.char_marks.tone", 0)
 
@@ -112,7 +137,7 @@ func test_class_marks_beside_badge() -> void:
 	var marks := body.get_node("ClassMarks") as Control
 	assert_eq(marks.get_child_count(), 1, "tylko zdobyte")
 	for id: String in ["clean", "nimbus", "sulphur"]:
-		for state: String in ["", "_ink", "_off"]:
+		for state: String in ["", "_ink"]:
 			assert_true(UiAssets.has_file(StringName("mark_%s%s" % [id, state])))
 	assert_eq((marks.get_node("Mark_nimbus") as TextureRect).texture,
 		LevelPaper.scaled(&"mark_nimbus_ink", Vector2i(CharInfoBody.ClassMarks.CELL)))

@@ -194,7 +194,8 @@ signal side_deal_voided(payload: Dictionary)
 ## {suspicion (%), before, reason (accepted|voided), id, controller_chance (0–1 na zakrecenie)}.
 @warning_ignore("unused_signal")
 signal suspicion_changed(payload: Dictionary)
-## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile}, depth, wave}.
+## Zaplata po wave_cleared: {kind (wave|horde), boss (""|mini|main), pay {waluta: ile} (wszystko razem), base (stawka za
+## fale), loot (lupy z zabojstw, wave_loot.gd; {} = nic), loot_sources {zrodlo: {waluta: ile}}, depth, wave}.
 @warning_ignore("unused_signal")
 signal wave_paid(payload: Dictionary)
 ## Z drogami (phase.paths.enabled) trap_hit, enemy_killed, time_bomb_exploded, machine_disrupted, time_stolen, boss_hit
@@ -208,7 +209,7 @@ signal trap_hit(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trap_effect(payload: Dictionary)
 ## {victim, machine, def, ring (przed smiercia), weight, look, boss, cause (trap|execute|spell), stacks_pct,
-## bounty (monety z premii Deszczu monet, 0 = nie dziala)}.
+## bounty (monety z premii Deszczu monet, 0 = nie dziala; przy phase.loot.pay_after_wave wchodza po fali)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
 ## Tykacz (time_bomb.gd) zabity, po enemy_killed: {victim, ring, weight, cause, lost_s (ile naprawde ubylo; 0 = smierc
@@ -414,10 +415,12 @@ signal reels_survivor_picked(payload: Dictionary)
 signal reels_bonus_started(payload: Dictionary)
 ## Rzut wielkim bebnem (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata): {fields: [{idx, sym, res,
 ## amount, weight, chance, fallback}] (beben z chwili rzutu), field (wylosowany indeks), sym, res blood|souls|sand|
-## schematic, amount (piasek w s), ids (schematy), total: {blood, souls, sand (s), schematics: [id]}, jackpot (pole
+## schematic|survivor, amount (piasek w s), ids (schematy), total: {blood, souls, sand (s), schematics: [id]},
+## jackpot (pole
 ## jackpot_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus", grid: [sym], prizes: [{sym, res,
 ## amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem schematic_bought {source
-## "reels"}. Piasek leci przez caly bonus.
+## "reels"}. survivor_pending i survivor_routed jak w reels_spun: pole Ocalonego (jeden symbol) = to samo co linia 3×,
+## wybor reels_survivor_pick po powrocie do trybu normal. Piasek leci przez caly bonus.
 @warning_ignore("unused_signal")
 signal reels_bonus_spun(payload: Dictionary)
 ## Moc klasy na automacie (ReelClassPower; czaszka nad bebnami). Zmiana ladunku (spin, uzycie -> 0):
@@ -619,10 +622,6 @@ signal shackle_offer(payload: Dictionary)
 signal shackle_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal shackle_skipped(payload: Dictionary)
-## Feedback 14.11.2026: +1 miejsce posadzki ze Sklepu (FloorSystem.add_slot)
-## {slots_total, source, bought, max, life_time_s}.
-@warning_ignore("unused_signal")
-signal floor_slot_added(payload: Dictionary)
 
 # M11 – postacie (API.md §3.z)
 @warning_ignore("unused_signal")

@@ -54,10 +54,6 @@ static func validate() -> Array[String]:
 	for k: String in limits:
 		if k != String(PhaseSystem.BOSS_MAIN) or float(limits[k]) < 0.0:
 			out.append("balance.json phase.boss.limit_s: tylko klucz main, wartosc >= 0 (jest '%s')" % k)
-	for k: String in bosses:
-		var bar: Array = DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % k, [])
-		if bar.size() != PhaseSystem.BAR_TICKS or float(bar.min()) <= 0.0:
-			out.append("balance.json phase.boss.bar_ticks_hp.%s: [drobna, gruba], obie > 0" % k)
 	out.append_array(PhaseSystem.Depth.validate())
 	for k: String in ["boss.mini_hp", "boss.random_hp", "boss.main_hp", "boss.deep_hp_mult", "spawn_batch"]:
 		if _num(k) < 1.0:

@@ -14,7 +14,7 @@ const COUNTED: Array[StringName] = [&"single", &"chain", &"beam", &"hold", &"exe
 const WHOLE_HALL: Array[StringName] = [&"burn_all", &"weaken_all", &"slow"]
 
 
-static func rows(d: MachineDef, n: Dictionary) -> Array:
+static func rows(d: MachineDef, n: Dictionary, life := true) -> Array:
 	var out := [[_t("UI_TRAP_ROLE"), _t("UI_TRAP_ROLE_%s" % String(d.role).to_upper()), []]]
 	if d.damage > 0.0:
 		out.append([_t("UI_TRAP_DAMAGE"), _num(n.get("damage", d.damage), "int"), []])
@@ -31,7 +31,7 @@ static func rows(d: MachineDef, n: Dictionary) -> Array:
 	if d.souls > 0:
 		out.append([_t("UI_TRAP_SOULS"), "+%d" % d.souls, [&"icon_soul"]])
 	var hp_max := int(n.get("hp_max", 0))
-	if hp_max > 0:
+	if life and hp_max > 0:
 		out.append([_t("UI_TRAP_LIFE"), "%d / %d" % [int(n["hp"]), hp_max] if n.has("hp") else str(hp_max), []])
 	return out
 

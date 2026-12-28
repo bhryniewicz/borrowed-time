@@ -22,7 +22,7 @@ const WHY_FULL_HP: StringName = &"full_hp"
 const REASON_DESTROYED: StringName = &"machines_destroyed"
 const BY_PLAYER: StringName = &"player"
 const BY_SPELL: StringName = &"spell"
-## Stopnie uszkodzenia (pole damage w snapshot).
+## Stopnie uszkodzenia (pole damage_stage w snapshot; damage to obrazenia pulapki z TrapSystem.json).
 const DAMAGE_NONE: StringName = &"none"
 const DAMAGE_LIGHT: StringName = &"light"
 const DAMAGE_HEAVY: StringName = &"heavy"
@@ -129,7 +129,7 @@ static func json(m: MachineSystem.MachineInst) -> Dictionary:
 	if m.hp_max <= 0:
 		return {}
 	return {"hp": points(m), "hp_max": m.hp_max, "broken": is_broken(m), "damaged": points(m) < m.hp_max,
-		"damage": String(damage_level(m))}
+		"damage_stage": String(damage_level(m))}
 
 
 ## Pola Maszyny w snapshot: zycie + naprawa {cost, enabled, why, slot (parametr akcji repair_machine)}.

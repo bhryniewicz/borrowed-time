@@ -1,0 +1,97 @@
+{
+ "_note": "Farba toy.py. ramp: 5 barw NA EKRANIE od cienia do światła; mat: numer materiału z figure.js -> rampa; glow: materiały świecące (ton z emit()); keep: waga cienkich części w komórce (palce, pręty > 1); lift: ± ton materiału; power: siła blasku latarni/pieca na ciele",
+ "ramp": {
+  "skin": [
+   "#35233f",
+   "#523850",
+   "#775370",
+   "#9b7590",
+   "#c39fae"
+  ],
+  "red": [
+   "#43101f",
+   "#701930",
+   "#9d2540",
+   "#c33a50",
+   "#e2646a"
+  ],
+  "bone": [
+   "#4a3040",
+   "#77505c",
+   "#a57c7e",
+   "#cda79c",
+   "#f0d3c0"
+  ],
+  "dark": [
+   "#0f0a14",
+   "#150f1c",
+   "#1c1526",
+   "#241b30",
+   "#2e233c"
+  ],
+  "eyes": [
+   "#c23a1e",
+   "#f0701f",
+   "#ffa62e",
+   "#ffd84e",
+   "#fff6b0"
+  ],
+  "face": [
+   "#4b3245",
+   "#74525f",
+   "#9f7a7f",
+   "#c9a29c",
+   "#ecccba"
+  ],
+  "blood": [
+   "#4a0d1c",
+   "#6b1226",
+   "#8e1a30",
+   "#b0283c",
+   "#cf4a55"
+  ]
+ },
+ "mat": {
+  "1": "skin",
+  "2": "red",
+  "3": "bone",
+  "4": "dark",
+  "5": "eyes",
+  "6": "face",
+  "7": "red",
+  "8": "blood"
+ },
+ "glow": [
+  5
+ ],
+ "keep": {
+  "3": 1.7,
+  "5": 1.8
+ },
+ "lift": {
+  "2": 0.1,
+  "7": 0.02,
+  "3": 0.08,
+  "1": 0.06,
+  "6": 0.05
+ },
+ "light_a": [
+  0.3,
+  0.86,
+  0.44
+ ],
+ "light_b": [
+  0.95,
+  0.45,
+  0.18
+ ],
+ "power": [
+  0,
+  0.25
+ ],
+ "height": 9,
+ "ink": "#100b12",
+ "ink_depth": 0.24,
+ "ink_ao": 0.36,
+ "cover": 0.42
+}

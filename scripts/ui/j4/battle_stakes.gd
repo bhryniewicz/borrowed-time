@@ -5,9 +5,13 @@
 # `plain` (29.12.2026, autor: pod zegarem tylko duch): małe płytki z samym numerem – cena, mnożnik i przeładowanie
 # zostają w dymku. Na co dzień schowane (pod czasem sam duch z liczbą): wychodzą, gdy kursor jest w kieszeni waluty,
 # po klawiszu 1 / 2 / 3 i gdy wskazuje je samouczek (`wake`).
+# `ui.battle_panel.stakes_visible` = false (29.12.2026, autor: na razie bez wartości, za które kupujemy) – płytek nie ma
+# wcale, klawisze nic nie robią, a kręcenie idzie za stawkę domyślną.
 class_name BattleStakes
 extends Control
 
+const VISIBLE_KEY := "ui.battle_panel.stakes_visible"
+const BASE_LEVEL := 1
 const PLATE := &"panel_battle_stake"
 const CELL := Vector2(105, 39)
 const STEP := 108.0
@@ -59,9 +63,15 @@ func _init() -> void:
 	visible = false
 
 
+static func enabled() -> bool:
+	return bool(DB.balance.get_value(VISIBLE_KEY, true))
+
+
 ## Stan z `run.battle_reels`; płytki budują się raz na liczbę stawek.
 func sync(d: Dictionary) -> void:
-	var list: Array = d.get("stakes", [])
+	var list: Array = d.get("stakes", []) if enabled() else []
+	if not enabled() and int(d.get("stake", BASE_LEVEL)) != BASE_LEVEL:  # wyższa stawka ze starego zapisu
+		GameAPI.decide({"id": BattleReelSystem.ACTION_STAKE, "params": {"level": BASE_LEVEL}})
 	if list.size() != _plates.size():
 		_build(list.size())
 	_list = list

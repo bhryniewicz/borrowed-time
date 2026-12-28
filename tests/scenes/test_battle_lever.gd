@@ -66,6 +66,22 @@ func test_same_place_same_action() -> void:
 	assert_signal_emitted(EventBus, "battle_reels_spun")
 
 
+## Autor 29.12.2026: w walce dźwignia bez dymka, także gdy brakuje Dusz; poza walką dymek z kosztem zostaje.
+func test_no_tooltip_in_battle() -> void:
+	FLOW.start()
+	await wait_seconds(POLL)
+	assert_ne(_lever.tooltip_text, "")
+	FLOW.stop()
+	for kind: String in ["a", "b"]:
+		await _fight(kind)
+		assert_eq(_lever.tooltip_text, "", kind)
+		Run.souls = 0
+		await wait_seconds(POLL)
+		assert_eq(_lever.tooltip_text, "", kind)
+		FLOW.stop()
+		_view.visible = false
+
+
 func test_no_ectoplasm_no_pull() -> void:
 	await _fight("b")
 	Run.souls = 0

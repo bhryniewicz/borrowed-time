@@ -59,6 +59,8 @@
       "highlight": ["forms"], "done_on": [{"event": "shackle_picked"}], "late": true},
     {"id": "a_shop", "on": {"event": "route_node_entered", "where": {"kind": "shop"}}, "text_key": "TUT_A_SHOP",
       "highlight": ["shop_exit"], "pause": true, "next": true, "late": true},
+    {"id": "a_choice", "on": {"event": "choice_offered"}, "text_key": "TUT_A_CHOICE",
+      "highlight": ["forms"], "done_on": [{"event": "choice_picked"}], "late": true},
     {"id": "a_event", "on": {"event": "event_doors_offered"}, "text_key": "TUT_A_EVENT",
       "highlight": ["forms"], "done_on": [{"event": "event_door_chosen"}, {"event": "side_deal_declined"}], "late": true}
   ]

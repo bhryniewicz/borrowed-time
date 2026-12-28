@@ -10,7 +10,7 @@ from scipy import ndimage as nd
 
 RAW, OUT = map(Path, sys.argv[1:3])
 X0, Y0, W, H, S, FR = 400, 360, 119, 250, 4, 24
-AX, AY, BX = 468 - X0, 522 - Y0, 467 - X0
+AX, AY, BX = 468 - X0, 522 - Y0, 450 - X0
 STEEL, DARK, RED, RECESS, BONE = range(1, 6)
 C = lambda *h: np.array([[int(x[i:i + 2], 16) for i in (0, 2, 4)] for x in h], float)
 STONE = np.array([(13, 12, 15), (20, 19, 23), (27, 26, 29), (32, 31, 36), (36, 35, 42), (44, 43, 55), (53, 52, 65), (75, 74, 90),
@@ -142,44 +142,18 @@ save("a_lens", np.hstack([lens(14, False), lens(14, True)]))
 save("b_back", paint("b_back"))
 save("b_move", paint("b_move"))
 f = paint("b_front")
-tube = (np.abs(xx - BX) < 20) & (yy > 466 - Y0) & (yy < 550 - Y0)
-s = (xx - BX) / 20
+tube = (np.abs(xx - BX) < 17) & (yy > 466 - Y0) & (yy < 550 - Y0)
+s = (xx - BX) / 17
 gl = (np.exp(-((s + .58) / .12) ** 2) * .30 + np.exp(-((s - .7) / .08) ** 2) * .16 + np.clip(np.abs(s) - .8, 0, 1) * 1.1) * tube
 g = np.dstack([np.full((H, W), 150.), np.full((H, W), 176.), np.full((H, W), 172.), gl * 255])
 save("b_front", over(g, f))
 n = 96  # słup ektoplazmy: pętla w pionie
 rg = np.random.default_rng(5)
-v = nd.gaussian_filter(rg.standard_normal((n, 38)), (9, 3.4), mode=("wrap", "reflect"))
+v = nd.gaussian_filter(rg.standard_normal((n, 32)), (9, 3.4), mode=("wrap", "reflect"))
 v /= v.std()
-x = (np.arange(38) - 18.5) / 19
+x = (np.arange(32) - 15.5) / 16
 t = 3.3 + v * .95 - np.abs(x) ** 3 * 1.7
-save("b_ecto", np.dstack([ramp(ECT, np.rint(t * 2) / 2), np.full((n, 38), 246.)]))
-
-
-def ghost():
-    """Duszek w cylindrze i w wizjerze: jasna plama z ogonem, oczy i usta."""
-    k, w, h = 8, 26, 32
-    y, x = np.mgrid[0:h * k, 0:w * k] / k
-    x -= 13
-    head = np.hypot(x / 8.4, (y - 11) / 8.6) < 1
-    wave = np.sin(y * .5) * (y - 14).clip(0) * .12
-    tail = (y >= 11) & (np.abs(x - wave) < 8.4 * np.clip(1 - ((y - 11).clip(0) / 19) ** 1.6, 0, 1))
-    arms = (np.hypot((np.abs(x) - 8.6) / 2.6, (y - 16.5) / 2.2) < 1)
-    m = head | tail | arms
-    t = 6.9 - (y - 6) * .17 - x * .09
-    face = (np.hypot((np.abs(x) - 3.1) / 1.7, (y - 10.5) / 2.3) < 1) | (np.hypot(x / 1.7, (y - 16) / 2.1) < 1)
-    c = ramp(ECT, t)
-    c[face] = ECT[0]
-    a = m.astype(float)
-    cm = (c * a[..., None]).reshape(h, k, w, k, 3).mean((1, 3))
-    a = a.reshape(h, k, w, k).mean((1, 3))
-    rgb = cm / np.maximum(a, .01)[..., None]
-    A = np.maximum(a, nd.gaussian_filter(a, 1.2) * .55) * np.clip(1.25 - np.arange(h) / h * .7, 0, 1)[:, None]
-    q = np.clip(a / np.maximum(A, .01), 0, 1)[..., None]
-    return np.dstack([rgb * q + ECT[2] * (1 - q), A * 240])
-
-
-save("ghost", ghost())
+save("b_ecto", np.dstack([ramp(ECT, np.rint(t * 2) / 2), np.full((n, 32), 246.)]))
 # poświata (biała alfa ×zieleń): okrągła do wizjera, podłużna do cylindra
 for nm, w, h, ex, ey in (("a_glow", 104, 104, 1, 1), ("b_glow", 96, 160, 1, 1.75)):
     y, x = np.mgrid[0:h, 0:w]

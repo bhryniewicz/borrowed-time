@@ -16,12 +16,12 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const FIRST_WAIT_S := 1.0
 const MOVE_S := 0.6
 const CLICK_S := 0.12
-const END_S := 1.0
 const REST := Vector2(1240, 640)
 
 var _seed := 1
 var _trigger := 1
 var _wait_s := 1.5
+var _end_s := 1.0  # --end=<s>: dogrywka po powrocie maszyny (druki Ocalonego)
 var _only := ""
 var _machines := false
 var _lang := "en"
@@ -48,6 +48,8 @@ func _ready() -> void:
 			_trigger = int(v)
 		elif a.begins_with("--wait="):
 			_wait_s = float(v)
+		elif a.begins_with("--end="):
+			_end_s = float(v)
 		elif a.begins_with("--only="):
 			_only = v
 		elif a == "--machines":
@@ -142,7 +144,7 @@ func _process(delta: float) -> void:
 				_mark("end")
 				_next(5)
 		5:
-			if _t >= END_S:
+			if _t >= _end_s:
 				get_tree().quit()
 		6:
 			if _t >= _wait_s + 1.0:

@@ -479,7 +479,7 @@ func _execute(m: MachineSystem.MachineInst) -> bool:
 		var before := points(v)
 		v.hp = 0.0
 		_after_hit(v, before, m, &"execute", CAUSE_EXECUTE)
-		Run.earn(&"souls", def_of(m).souls, StringName(SOURCE_PREFIX + String(m.def_id)), m.id)
+		Run.phase.loot.add(&"souls", def_of(m).souls, StringName(SOURCE_PREFIX + String(m.def_id)), m.id)
 	return true
 
 

@@ -21,7 +21,7 @@ const LIGHT := "light"
 const NEXT := "valve_next"
 const CLOSED := "valve_closed"
 ## Szkło latarni w ręku figury w każdej klatce taśm (px świata od stóp, zwrot w prawo; z = obrót), policzone z póz
-## art/v3/three/bossy/boss_1/figure.js. Tu wychodzi smuga i tu leży ciemna latarnia, gdy zgasła.
+## art/v3/three/boss_figures/boiler_warden/figure.js. Tu wychodzi smuga i tu leży ciemna latarnia, gdy zgasła.
 const HAND := {
 	&"idle": [Vector3(77, -118, 0.08), Vector3(84, -123, -0.01), Vector3(91, -126, -0.10), Vector3(93, -125, -0.13),
 		Vector3(90, -120, -0.08), Vector3(83, -115, 0.01), Vector3(76, -113, 0.10), Vector3(74, -114, 0.13)],

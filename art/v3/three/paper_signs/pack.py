@@ -4,8 +4,7 @@
     THREE_DIR=<…>/node_modules/three node ../char_glyphs/render.mjs /tmp/raw paper_signs
     python3 pack.py /tmp/raw [katalog]      # domyślnie assets/ui/form/form_sign_<znak>.png, 400×280 (znak 200×140, ×2)
 
-Plik to sam odcisk: biel z kryciem (alfa). Kolor tuszu nadaje gra (`Pal`, PaperSignField), więc jeden plik służy czarnemu
-i czerwonemu polu. Części: 1 papier (tylko kontur), 2 papier z kreskowanym cieniem, 3 i 4 pełny tusz, 5 papier w tuszu.
+Plik to sam odcisk: biel z kryciem (alfa). Kolor tuszu nadaje gra (`Pal`, PaperSignField). Części: 1 papier (tylko kontur), 2 papier z kreskowanym cieniem, 3 i 4 pełny tusz, 5 papier w tuszu.
 """
 import sys
 from pathlib import Path
@@ -17,7 +16,7 @@ from scipy import ndimage as nd
 ROOT = Path(__file__).resolve().parents[4]
 W, H, S, OUT_K = 200, 140, 8, 2
 LINE = 1.15  # połowa kreski konturu (px znaku)
-KINDS = {"all_or_nothing_a": 11, "all_or_nothing_b": 12, "take": 13, "pay": 14}
+KINDS = {"all_or_nothing": 11, "take": 13}
 LIGHT = np.array([-0.45, 0.62, 0.64])
 
 

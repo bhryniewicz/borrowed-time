@@ -16,6 +16,7 @@
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
 extends Node
 
+const Calm := preload("res://tests/fixtures/calm.gd")
 const MAIN := preload("res://scenes/main/main.tscn")
 
 var _opt: Dictionary = {}
@@ -36,6 +37,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	Calm.apply()  # w danych gry `credit` nie jest źródłem czasu, więc oferta sama nie przyjdzie
+	DB.balance.override("ui.clock_start.enabled", false)
 	GameAPI.start_life({"seed": 3})
 	if not _opt.has("poor"):
 		Run.earn(&"blood", int(_opt.get("blood", 900)), &"probe")

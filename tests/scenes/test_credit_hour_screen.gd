@@ -174,8 +174,10 @@ func test_gamble_field_shows_only_the_sign() -> void:
 	assert_false(s.form._gamble.word.visible, "znak zamiast napisu")
 	assert_not_null(s.form._gamble.icon.texture)
 	s.form._gamble.grab_focus()
-	assert_true(s.form._gamble._tip.visible, "nazwa akcji na karteczce także przy fokusie")
-	assert_eq(s.form._gamble._tip_text.text, tr("UI_ALL_OR_NOTHING"))
+	assert_eq(s.form._gamble.icon.self_modulate, Pal.VOID, "wskazany znak jest w pełni czarny")
+	assert_lt(s.form._seal.icon.self_modulate.a, 0.6, "niewskazany – wyblakły")
+	assert_eq(s.form._gamble.find_children("*", "PanelContainer", true, false), [], "bez karteczki")
+	assert_eq(s.form._gamble.accessibility_name, tr("UI_ALL_OR_NOTHING"))
 	assert_eq(CreditHourForm.GAMBLE.size, CreditHourForm.SEAL.size, "równe pola")
 
 
@@ -276,7 +278,8 @@ func test_lost_without_cover_ends_the_job() -> void:
 
 
 func _prints(f: CreditHourForm) -> Array:
-	return [f._gamble, f._seal].map(func(q: CreditHourForm.SignField) -> bool: return q.imprint != null and q.imprint.visible)
+	return [f._gamble, f._seal].map(func(q: CreditHourForm.SignField) -> bool:
+		return q.imprint != null and q.imprint.visible)
 
 
 func test_stamp_hits_the_chosen_field_and_both_go_out() -> void:
@@ -289,7 +292,6 @@ func test_stamp_hits_the_chosen_field_and_both_go_out() -> void:
 	for f: CreditHourForm.SignField in [s.form._gamble, s.form._seal]:
 		assert_false(f.available(), "pole wygaszone")
 		assert_eq(f.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-		assert_false(f._tip.visible)
 
 
 func test_click_on_pay_field_pays() -> void:

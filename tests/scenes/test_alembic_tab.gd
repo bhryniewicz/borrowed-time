@@ -158,7 +158,7 @@ func test_strength_follows_rarity() -> void:
 func test_store_starts_on_the_banner_edge() -> void:
 	var al := _screen(&"quartz")
 	assert_eq(al._store.position.y, al._banner.position.y + AlembicTabScreen.CLOTH_TOP)
-	assert_gt(al._store.position.y, 30.0, "nie pod samą krawędzią ekranu")
+	assert_gte(al._store.position.y, AlembicTabScreen.STORE_M, "od góry co najmniej tyle, co od prawej")
 
 
 func test_store_order_and_unknown_crystal_last() -> void:

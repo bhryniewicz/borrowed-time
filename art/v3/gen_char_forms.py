@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Papier karty postaci na wyborze postaci (Grafik, 22–24.12.2026, ROBOCZE): ten sam papier, bordowy pasek i
-oderwana góra i dół co druki zleceń poziomów (gen_level_orders), linie pod opisem mocy i nad znakami. Teksty i cień
-rysuje gra (CharInfoBody). `sheet` i `scrap` składają też druki działu kadr (gen_credit_hour).
+oderwana góra i dół co druki zleceń poziomów (gen_level_orders). Teksty i cień rysuje gra. `sheet` i `scrap` składają
+też druki działu kadr (gen_credit_hour).
 
-  assets/ui/form/form_worker.png
+  assets/ui/form/form_worker_card.png       karta postaci (CharInfoBody): linia pod opisem mocy, dół czysty (29.12.2026)
+  assets/ui/form/form_worker_card_rule.png  linia nad zdobytymi oznakami – gra kładzie ją dopiero z pierwszą oznaką
+  assets/ui/form/form_worker.png            krótszy druk z dwiema liniami: okólnik przy drzwiach firmy (SideDealLeaflet)
 
-Linie druku (LINE_Y, MARKS_Y) muszą zgadzać się z układem w scripts/ui/char_info_body.gd.
+Linie druku (LINE_Y, CARD_MARKS_Y) muszą zgadzać się z układem w scripts/ui/char_info_body.gd.
 Użycie: python3 art/v3/gen_char_forms.py
 """
 import numpy as np
@@ -16,7 +18,9 @@ import gen_work_form as wf
 
 W, H, SEED = 600, 592, 211
 LINE_Y = 276
-MARKS_Y = 494  # nad rzędem znaków ukończeń
+MARKS_Y = 494  # druga linia krótszego druku
+CARD_H = 640
+CARD_MARKS_Y = 508  # nad oznakami
 MARGIN = 22  # linia marginesu – jak na druku poziomu
 X0, X1 = MARGIN + 6, W - 22
 STRONG = wf.PRINT + (210,)
@@ -64,7 +68,20 @@ def rule(d, y, x0=X0, x1=X1, col=STRONG):
     d.rectangle([x0, y, x1, y + 1], fill=col)
 
 
+def card_rule():
+    """Sama linia nad oznakami, przezroczyste tło (ten sam nierówny druk co linie na papierze)."""
+    h = 2
+    a = np.clip(0.62 + 0.5 * lo.noise(X1 - X0 + 1, 24, 2, SEED + 9)[:h], 0, 1) * STRONG[3]
+    img = np.zeros((h, X1 - X0 + 1, 4), np.uint8)
+    img[..., :3], img[..., 3] = wf.PRINT, a
+    return Image.fromarray(img, "RGBA")
+
+
 if __name__ == "__main__":
-    img = sheet(W, H, SEED, lambda d: (rule(d, LINE_Y), rule(d, MARKS_Y)))
-    img.save(wf.FORM / "form_worker.png", optimize=True)
-    print("form_worker", img.size)
+    for name, img in {
+        "form_worker": sheet(W, H, SEED, lambda d: (rule(d, LINE_Y), rule(d, MARKS_Y))),
+        "form_worker_card": sheet(W, CARD_H, SEED, lambda d: rule(d, LINE_Y)),
+        "form_worker_card_rule": card_rule(),
+    }.items():
+        img.save(wf.FORM / f"{name}.png", optimize=True)
+        print(name, img.size)

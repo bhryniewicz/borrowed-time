@@ -4,7 +4,7 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --fixed-fps 12 --path . \
 #   res://tests/scenes/tutorial_probe.tscn -- --step=lever,build --shots=<katalog> [--lang=en] [--motion=reduced]
 #   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu] [--tick – odhaczenie kroku]
-#   [--film – klatki rysowania zakreślacza]
+#   [--film – klatki rysowania kółek]
 #   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
 #   [--clicks – TAK, ODBIERZ, DALEJ i wskazane elementy klika prawdziwa mysz; wypisuje KLIK OK / KLIK NIC]
 #   [--answer=yes|no – klik w pole pytania, zrzut z odciskiem i koniec (do filmu z --write-movie)]
@@ -21,6 +21,7 @@ const DO := {
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
+	"a_choice": [&"choice_pick"],
 }
 const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline",
 	&"choice_pick", &"leave_shop", &"descend_floor", &"close_order"]
@@ -158,7 +159,7 @@ func _show(id: String, t: Dictionary) -> void:
 	if _args["menu"] == "pause":
 		_act([&"open_menu"])
 		await _wait(0.8)
-	if hub_forms(t):  # druki wjeżdżają, potem zakreślacz obwodzi każdy
+	if hub_forms(t):  # druki wjeżdżają, potem kółko dookoła każdego
 		await _wait(2.5)
 		await _settle(id)
 	await _shot(tag)

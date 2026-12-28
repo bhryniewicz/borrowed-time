@@ -45,23 +45,23 @@ const wheel = new T.Group(); wheel.position.set(AX, -AY, 40);
   disc([[14, 0], [14, 3], [11, 4], [0, 4]], M.STEEL, 0, 0, 0, g);
 }
 // ===== b: pompa – poprzeczka na trzpieniu wpycha tłok w szklany cylinder z ektoplazmą =====
-const BX = 467;
+const BX = 450;  // wąska, między oknem bębnów a tarczą: godzina III i lampki zostają odsłonięte
 {
   const s = add('b_back');
   box(415, 487, 501, 600, 0, 8, M.STEEL, s, 12, 4);                                             // płyta zakrywa starą obudowę
-  mesh(new T.PlaneGeometry(40, 92), M.RECESS, BX, 508, 15, s);
+  mesh(new T.PlaneGeometry(34, 92), M.RECESS, BX, 508, 15, s);
   const f = add('b_front');
-  mesh(lathe([[0, 0], [17, 0], [23, 3], [25, 6], [25, 13], [22, 16], [0, 16]]), M.STEEL, BX, 452, 26, f);  // dławnica
-  mesh(lathe([[0, 0], [23, 0], [26, 3], [26, 9], [31, 14], [31, 22], [0, 22]]), M.STEEL, BX, 548, 26, f);  // stopa cylindra
+  mesh(lathe([[0, 0], [15, 0], [19, 3], [21, 6], [21, 13], [18, 16], [0, 16]]), M.STEEL, BX, 452, 26, f);  // dławnica
+  mesh(lathe([[0, 0], [19, 0], [22, 3], [22, 9], [26, 14], [26, 22], [0, 22]]), M.STEEL, BX, 548, 26, f);  // stopa cylindra
   box(423, 567, 511, 600, 20, 18, M.STEEL, f, 7, 4);
   for (const x of [434, 500]) rivet(x, 584, 43, 4.6, f);
-  for (const x of [-24, 24]) rod(BX + x, 462, BX + x, 552, 24, 3.6, M.DARK, f);
+  for (const x of [-19, 19]) rod(BX + x, 462, BX + x, 552, 24, 3, M.DARK, f);
   const m = add('b_move');
-  rod(BX, 384, BX, 474, 22, 5.6, M.STEEL, m);
-  mesh(lathe([[0, 0], [17, 0], [18, 2], [18, 8], [17, 10], [0, 10]]), M.DARK, BX, 468, 20, m);   // tłok
-  const h = mesh(lathe([[0, -36], [8, -36], [10, -34], [10.4, -20], [9, -9], [9, 9], [10.4, 20], [10, 34], [8, 36], [0, 36]]), M.RED, BX, 384, 24, m); h.rotation.z = Math.PI / 2;
-  for (const q of [-1, 1]) { const e = mesh(lathe([[0, -4], [9, -4], [11.5, -2], [11.5, 2], [9, 4], [0, 4]]), M.STEEL, BX + q * 37, 384, 24, m); e.rotation.z = Math.PI / 2; }
-  mesh(lathe([[0, -13], [11, -13], [13, -10], [13, 10], [9, 15], [6, 19], [0, 19]]), M.STEEL, BX, 384, 26, m);
+  rod(BX, 398, BX, 474, 22, 5, M.STEEL, m);
+  mesh(lathe([[0, 0], [14, 0], [15, 2], [15, 8], [14, 10], [0, 10]]), M.DARK, BX, 468, 20, m);   // tłok
+  const h = mesh(lathe([[0, -17], [8, -17], [10, -15], [10.4, -9], [9, 0], [10.4, 9], [10, 15], [8, 17], [0, 17]]), M.RED, BX, 398, 24, m); h.rotation.z = Math.PI / 2;
+  for (const q of [-1, 1]) { const e = mesh(lathe([[0, -3], [9, -3], [11.5, -1.5], [11.5, 1.5], [9, 3], [0, 3]]), M.STEEL, BX + q * 18, 398, 24, m); e.rotation.z = Math.PI / 2; }
+  mesh(lathe([[0, -12], [6, -12], [8, -9], [8, 9], [7, 15], [5, 19], [0, 19]]), M.STEEL, BX, 398, 26, m);
 }
 const FR = 24;
 const shot = (n) => { const [k, i] = n.split('#'); if (i) wheel.rotation.z = -i / FR * TAU; const sc = shots[k], out = {};

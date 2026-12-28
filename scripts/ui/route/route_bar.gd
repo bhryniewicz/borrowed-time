@@ -8,15 +8,19 @@
 # Widać najwyżej `ui.route_max_visible` węzłów (28.12.2026): dłuższa trasa przesuwa się pod oknem razem z wózkiem,
 # a brzeg, za którym jest dalszy ciąg, blaknie. Okno nie zmienia szerokości przez całe piętro.
 # Najechanie na węzeł: mały dymek z samą nazwą (RouteTip). Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
+# Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
 signal pressed
 
 const SC := 0.45  # px ekranu na px pliku
+const TOP := 16.0  # od góry ekranu, wszędzie tyle samo (28.12.2026: o 10 px niżej, zlewał się z krawędzią)
 const HEIGHT := 86.0  # razem z wózkiem wystającym pod ramę
 const BOARD_H := 75.6
+const BOARD_ROWS := Vector2(25, 166)  # rzędy ramy w pliku (nad nią pusto)
 const HERE_TOP := 57.0  # czubek wózka zachodzi na dolną ramę okienka
+const TIP_Y := 77.0  # tu kończy się „element” dla UiTip: dymek tuż pod kamieniem (29.12.2026: o połowę bliżej)
 const HERE_K := 1.3  # wózek większy od reszty paska
 const CHECK_AT := Vector2(19, 54)  # środek pieczątki od środka węzła i góry paska
 const CHECK_K := 0.9
@@ -32,6 +36,10 @@ const DONE := "done"
 const CURRENT := "current"
 const NEXT := "next"
 const LOCKED := "locked"
+## Ekrany bez paska (autor 29.12.2026): zakładki prawego panelu i ekrany decyzji („Co dalej?”, nagroda). Zostaje
+## w sali walki, na Sklepie i na przystankach firm.
+const NO_BAR_TABS: Array[StringName] = [&"machines", &"alembic", &"journal"]
+const NO_BAR_PHASES: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER, PhaseSystem.CHOICE]
 const TIP := preload("res://scripts/ui/route/route_tip.gd")
 const EDGE_SHADER := preload("res://shaders/route_edge.gdshader")
 
@@ -84,6 +92,16 @@ static func enabled() -> bool:
 	return bool(DB.balance.get_value("ui.route_bar", false))
 
 
+## Czy na tym, co teraz widać, wisi pasek trasy.
+static func allowed() -> bool:
+	return enabled() and not PanelTabs.open_id() in NO_BAR_TABS
+
+
+## Środek ramy na ekranie – na tej linii wiszą też sztandary (ScreenBanner.TOP_Y).
+static func mid_y() -> float:
+	return TOP + (BOARD_ROWS.x + BOARD_ROWS.y) * 0.5 * SC
+
+
 ## `phase` – `run.phase`, `t` – czas HUD-u.
 func sync(phase: Dictionary, t: float, delta: float) -> void:
 	_route = phase.get("route", [])
@@ -106,6 +124,11 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 		_sig = sig
 		_sync_edge()
 		queue_redraw()
+
+
+## Miejsce paska w sali, na Sklepie i na ekranach drzwi (autor 29.12.2026): środek obszaru `w`, wysokość TOP.
+func center_in(w: float, dy := 0.0) -> void:
+	position = Vector2(roundf((w - size.x * scale.x) * 0.5), TOP + dy)
 
 
 ## Nowy pasek od razu przy węźle poprzednim – pierwsze `sync` podjeżdża do bieżącego.
@@ -225,9 +248,9 @@ func current_rect() -> Rect2:
 func node_text(i: int) -> String:
 	var n: Dictionary = _route[i]
 	var title := tr("UI_ROUTE_" + str(n["kind"]).to_upper())
-	var door := str(n.get("door", ""))  # firma, której drzwi gracz wybrał (węzeł oferty)
-	if door != "":
-		title += " · " + tr("UI_ROUTE_EVENT_" + door.to_upper())
+	var firm := firm_of(n)
+	if firm != "":
+		title += " · " + tr("UI_ROUTE_EVENT_" + firm.to_upper())
 	return title
 
 
@@ -248,11 +271,11 @@ func _get_tooltip(at: Vector2) -> String:
 	return ""
 
 
-## Element pod kursorem (px paska) – UiTip kładzie dymek pod nim, czyli pod całym paskiem.
+## Element pod kursorem (px paska) – UiTip kładzie dymek pod nim.
 func tip_rect() -> Rect2:
 	for i in _route.size():
 		if node_rect(i).has_point(_tip_at):
-			return Rect2(node_rect(i).position, Vector2(node_rect(i).size.x, HEIGHT))
+			return Rect2(node_rect(i).position, Vector2(node_rect(i).size.x, TIP_Y))
 	return Rect2(Vector2.ZERO, size)
 
 
@@ -275,14 +298,20 @@ func _node_id(i: int) -> StringName:
 	return node_id(_route[i], i == _route.size() - 1)
 
 
-## Grafika węzła; oferta po wyborze drzwi ma znak firmy, przed wyborem i po ominięciu – teczkę z dwiema rozetami.
+## Firma przystanku oferty: ta, w której drzwi gracz wszedł, a przed tym (i po ominięciu) firma piętra; "" = żadna.
+static func firm_of(n: Dictionary) -> String:
+	var door := str(n.get("door", ""))
+	return door if door != "" else str(n.get("firm", ""))
+
+
+## Grafika węzła; oferta ma znak firmy piętra (autor 29.12.2026: w każdym stanie), bez firmy – teczkę z rozetami.
 ## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa.
 static func node_id(n: Dictionary, last := false) -> StringName:
 	if last and str(n["kind"]) == MINI:
 		return StringName(FMT % [FLOOR_BOSS, n["state"]])
-	var door := str(n.get("door", ""))
-	var own := StringName(FMT % ["event_" + door, n["state"]])
-	return own if door != "" and UiAssets.has(own) else StringName(FMT % [n["kind"], n["state"]])
+	var firm := firm_of(n)
+	var own := StringName(FMT % ["event_" + firm, n["state"]])
+	return own if firm != "" and UiAssets.has(own) else StringName(FMT % [n["kind"], n["state"]])
 
 
 ## Cała trasa z końcami ramy.

@@ -106,7 +106,7 @@ func test_normal_spin_switches_to_bonus_mode() -> void:
 	var snap: Dictionary = Run.snapshot()["reels"]
 	assert_eq(snap["mode"], "bonus")
 	assert_eq(snap["bonus_spins_left"], ReelSystem.bonus_spins_cfg())
-	assert_eq(snap["bonus_symbols"], ["big_blood", "big_souls", "big_sand", "schematic", "jackpot"])
+	assert_eq(snap["bonus_symbols"], ["big_blood", "big_souls", "big_sand", "schematic", "survivor", "jackpot"])
 	assert_eq(snap["last_bonus"], {})
 	assert_true(bool(snap["bonus_drum"]["active"]))
 	assert_eq(int(snap["bonus_drum"]["field"]), -1)
@@ -272,7 +272,7 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 	var keys := r.keys()
 	keys.sort()
 	assert_eq(keys, ["amount", "big", "field", "fields", "grid", "ids", "jackpot", "mode", "prizes", "res", "spin_n",
-		"spins_left", "sym", "total"])
+		"spins_left", "survivor_pending", "survivor_routed", "sym", "total"])
 	assert_eq(r["grid"], [r["sym"]])
 	assert_eq(r["fields"][int(r["field"])]["sym"], r["sym"])
 	var tk := (r["total"] as Dictionary).keys()
@@ -335,3 +335,78 @@ func test_loaded_bonus_does_not_pause() -> void:
 	assert_eq(Save.apply_run_dict(Save.run_to_dict()), "")
 	assert_eq(Run.reels.mode, "bonus")
 	assert_false(Hourglass.is_paused())
+
+
+# --- Ocalony na wielkim bebnie (decyzja autora 29.12.2026): jeden symbol = linia 3× zwyklego automatu ---
+
+func _picks() -> Array:
+	return GameAPI.available_actions().filter(
+		func(a: Dictionary) -> bool: return a["id"] == ReelSystem.ACTION_SURVIVOR_PICK)
+
+
+## Rzut bonusu przez GameAPI, w ktorym wypada tylko Ocalony.
+func _survivor_throw() -> Dictionary:
+	DB.balance.override("helpers.enabled", true)
+	DB.balance.override("helpers.require_free_machine", false)
+	_spin_until_bonus()
+	_only("survivor")
+	return _pull()["result"]
+
+
+func test_bonus_survivor_same_as_line_of_three() -> void:
+	EventBus.reels_bonus_spun.connect(_on_event)
+	assert_eq(_amount("survivor"), float(ReelSystem.symbol_def("survivor")["amount"]), "tyle samo co linia 3×")
+	var r := _survivor_throw()
+	assert_eq(r["res"], "survivor")
+	assert_eq(r["sym"], "survivor")
+	assert_eq(r["total"], {"blood": 0, "souls": 0, "sand": 0, "schematics": []}, "bez waluty")
+	assert_eq(int(r["survivor_pending"]), 1)
+	assert_eq(r["survivor_routed"], [])
+	assert_false(bool(r["jackpot"]))
+	assert_eq(int(_events[-1]["survivor_pending"]), 1)
+	assert_eq(Run.reels.mode, "normal")
+	assert_eq(_lever()["why_disabled"], ReelSystem.WHY_SURVIVOR_PENDING)
+	assert_eq(_picks().map(func(a: Dictionary) -> String: return a["params"]["target"]), ReelSystem.SURVIVOR_TARGETS)
+	var n0: int = Run.helpers.list.size()
+	assert_true(bool(GameAPI.decide({"id": "reels_survivor_pick", "params": {"target": "executioner"}})["ok"]))
+	assert_eq(Run.helpers.list.size(), n0 + 1)
+	assert_eq(Run.reels.survivor_pending, 0)
+	assert_true(bool(_lever()["enabled"]))
+
+
+func test_bonus_survivor_adds_to_waiting_and_waits_for_last_spin() -> void:
+	DB.balance.override("helpers.enabled", true)
+	DB.balance.override("helpers.require_free_machine", false)
+	DB.balance.override("reels.bonus.spins", 2)
+	_spin_until_bonus()
+	_only("survivor")
+	Run.reels.survivor_pending = 1  # linia Ocalonych w spinie, ktory wlaczyl bonus
+	assert_eq(int(_pull()["result"]["survivor_pending"]), 2)
+	for a: Dictionary in _picks():
+		assert_eq(a["why_disabled"], ReelSystem.WHY_BONUS_FIRST)
+	assert_eq(int(_pull()["result"]["survivor_pending"]), 3)
+	assert_true(_picks().any(func(a: Dictionary) -> bool: return a["enabled"]))
+
+
+func test_bonus_survivor_without_options_becomes_souls() -> void:
+	DB.balance.override("helpers.enabled", true)
+	DB.balance.override("helpers.slots_block", true)
+	while Run.helpers.can_add():
+		Run.helpers.add(&"executioner", HelperSystem.ORIGIN_HIRE)
+	Run.survivors.cauldrons.clear()
+	_only("survivor")
+	var souls0 := Run.souls
+	var r := Run.reels.spin_bonus()
+	assert_eq(r["survivor_routed"], [ReelSystem.ROUTE_SOULS])
+	assert_eq(int(r["survivor_pending"]), 0)
+	assert_eq(Run.souls - souls0, ReelSystem.survivor_souls_value())
+
+
+func test_bonus_survivor_survives_save() -> void:
+	_survivor_throw()
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_eq(Save.apply_run_dict(d), "")
+	assert_eq(Run.reels.mode, "normal")
+	assert_eq(Run.reels.survivor_pending, 1)
+	assert_eq(Run.reels.last_bonus["sym"], "survivor")
+	assert_false(_picks().is_empty())

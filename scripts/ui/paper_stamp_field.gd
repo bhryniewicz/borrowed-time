@@ -44,7 +44,10 @@ func _draw() -> void:
 	var col := Color(tone(), tone().a * _spent_a)
 	if on:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(col, TINT))
-	var w := LINE_LIT if on else LINE_W
+	_outline(LINE_LIT if on else LINE_W, col)
+
+
+func _outline(w: float, col: Color) -> void:
 	_dashes(size.x, w, col, true)
 	_dashes(size.y, w, col, false)
 

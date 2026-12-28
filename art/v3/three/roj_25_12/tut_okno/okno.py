@@ -99,13 +99,13 @@ def window():
     cam=np.zeros((1080,1920,3),np.float32); cam[142:434,1326:1862]=cv2.resize(im,(536,292),interpolation=cv2.INTER_AREA)/np.float32(255)
     p.put(p.warp(q,1.),np.clip(cam*1.25,0,1))  # nowy pracownik = ta sama malowana postac co na ekranie bohatera
     p.save('tut_call_window')
-# ---------- KAMERKA W ROGU 108x108 x2 (29.12.2026) ----------
+# ---------- KAMERKA W ROGU 156x156 x2 (29.12.2026) ----------
 def small():
     F=[]
     for on in(False,True):
         p=P(216,216,120); m=p.rect(8,8,200,200,10); p.shadow(m,6,3,6,.7); p.paint(m,SLATE*.8,5,.14,3)
         v=p.rect(22,22,172,172,6); s=1-blur(v,7); p.hole(v); k=p.a.copy(); p.put(np.clip(s*1.4,0,1)*v,INK*.5,.8); p.a=np.maximum(k*(1-v),p.a*v); lamp(p,40,40,11,on)
-        a=cv2.resize(np.dstack([p.c[...,::-1]*p.a[...,None],p.a]),(108,108),interpolation=cv2.INTER_AREA); a[...,:3]/=np.maximum(a[...,3:],1e-4); F.append(a)
+        a=cv2.resize(np.dstack([p.c[...,::-1]*p.a[...,None],p.a]),(156,156),interpolation=cv2.INTER_AREA); a[...,:3]/=np.maximum(a[...,3:],1e-4); F.append(a)
     cv2.imwrite(f'{OUT}/tut_frame_small.png',(np.clip(np.hstack(F),0,1)*255+.5).astype(np.uint8))
 for f in(bg,tile,ring,answer,window,small):
     if len(sys.argv)<3 or f.__name__ in sys.argv[2:]: f()

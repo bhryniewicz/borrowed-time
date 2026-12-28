@@ -1,6 +1,8 @@
 """Zapis kompletu: rama i ściana (bez ładunku), nakładki świateł, ektoplazma, duchy, zębatki, łuki, wskazówki, podgląd."""
+from pathlib import Path
+
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy import ndimage as nd
 
 TANK = (17, 633, 77, 773)  # okienko lewej bańki [x0, y0, x1, y1)
@@ -8,6 +10,7 @@ TX = 47
 GEAR = [(34, 250, 98, 560), (421, 250, 485, 560)]
 TF, GF = 8, 6
 GHOST = (40, 50)
+ROOT = Path(__file__).resolve().parents[4]
 LAMP = 30
 
 
@@ -82,43 +85,25 @@ def surface(P):
     return o
 
 
-def ghosts(P):
-    """Duch ektoplazmy (rodzina ikony waluty): kaptur, dwa oczodoły, usta, falujący ogon; ×4, potem zmniejszony."""
-    k, (w, h) = 4, GHOST
+def ghosts():
+    """Duch w bańce = ikona Dusz (icon_soul): ten sam kształt, zmniejszony; w pętli leniwie faluje ogon i kiwa się głowa."""
+    src = Image.open(ROOT / "assets/sprites/v3/cellar/icon_soul.png").convert("RGBA")
+    k, big = 8, 5  # nadpróbkowanie; px źródła → k·skala px roboczych
+    w, h = GHOST
+    src = np.asarray(src.crop(src.getbbox()).resize([v * big for v in src.crop(src.getbbox()).size], Image.NEAREST)).astype(float)
+    src[..., :3] *= src[..., 3:] / 255
+    sh, sw = src.shape[:2]
+    z = sh / ((h - 5) * k)
+    Y, X = np.mgrid[0:h * k, 0:w * k].astype(float)
     out = []
     for f in range(GF):
         p = 2 * np.pi * f / GF
-        im = Image.new("L", (w * k, h * k))
-        d = ImageDraw.Draw(im)
-        rows = np.arange(4, h - 4, .25)
-        L, Rr = [], []
-        for y in rows:
-            u = (y - 4) / (h - 8)
-            half = 11.5 * np.sqrt(np.clip(1 - ((u - .3) / .3) ** 2, 0, 1)) if u < .3 else 11.5 - 9.6 * ((u - .3) / .7) ** 1.7
-            mid = w / 2 + 5.4 * max(0, u - .3) * np.sin(p - u * 5.5) + (7 * max(0, u - .55) ** 1.2)
-            L.append((mid - half, y))
-            Rr.append((mid + half, y))
-        d.polygon([(x * k, y * k) for x, y in L + Rr[::-1]], fill=255)
-        s = np.sin(p) * 1.2
-        for sg in (-1, 1):  # rączki
-            x = w / 2 + sg * 11
-            d.ellipse([(x - 4.2) * k, (19 + s * sg) * k, (x + 4.2) * k, (27 + s * sg) * k], fill=255)
-        a = np.asarray(im).astype(float) / 255
-        eye = Image.new("L", im.size)
-        e = ImageDraw.Draw(eye)
-        for sg in (-1, 1):
-            e.ellipse([(w / 2 + sg * 4.6 - 2.5) * k, 11.5 * k, (w / 2 + sg * 4.6 + 2.5) * k, 18.5 * k], fill=255)
-        e.ellipse([(w / 2 - 1.8) * k, 21 * k, (w / 2 + 1.8) * k, 25.5 * k], fill=255)
-        ey = np.asarray(eye).astype(float) / 255
-        Y, X = np.mgrid[0:h * k, 0:w * k] / k
-        t = 6.6 - (X - w / 2 + 6) * .11 - np.clip(Y - 20, 0, 99) * .055
-        t = np.rint(t * 1.6) / 1.6
-        edge = np.clip(a - nd.grey_erosion(a, 2 * k + 1), 0, 1)
-        col = P.ramp(P.ECT, t) * (1 - ey[..., None]) + P.ECT[1] * ey[..., None]
-        col = col * (1 - .45 * edge[..., None]) + P.ECT[2] * .45 * edge[..., None]
-        fade = np.clip((h - 3 - Y) / 16, 0, 1) ** .7
-        q = np.dstack([col * (a * fade)[..., None], a * fade]).reshape(h, k, w, k, 4).mean((1, 3))
-        out.append(rgba(q[..., :3] / np.maximum(q[..., 3:], .01), q[..., 3]))
+        u = np.clip(Y / (h * k), 0, 1)
+        dx = (1.0 * np.sin(p) * (1 - u) + 3.4 * np.clip(u - .45, 0, 1) * np.sin(p - u * 5) * 1.8) * k
+        at = [(Y - 2.5 * k) * z, (X - w * k / 2 - dx) * z + sw / 2]
+        fr = np.dstack([nd.map_coordinates(src[..., c], at, order=0, cval=0) for c in range(4)])
+        q = fr.reshape(h, k, w, k, 4).mean((1, 3))
+        out.append(rgba(q[..., :3] / np.maximum(q[..., 3:] / 255, .01), q[..., 3] / 255))
     return out
 
 
@@ -169,7 +154,7 @@ def run(P, q, img):
     glow = P.over(img, B)
     P.save(glow.crop((0, 0, W, CUT)), "ecto_light")
     P.save(glow.crop((0, CUT, W, H)), "altar_ecto")
-    tank, surf, gh, la = tank_frames(P, q), surface(P), ghosts(P), lamp(P)
+    tank, surf, gh, la = tank_frames(P, q), surface(P), ghosts(), lamp(P)
     P.save(sheet(tank), "tank")
     P.save(sheet(surf), "surface")
     P.save(sheet(gh), "ghost")

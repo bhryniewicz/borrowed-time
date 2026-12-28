@@ -32,7 +32,7 @@ def metrics(log: Path, summary: dict) -> dict:
     sand_in, sand_out = collections.Counter(), collections.Counter()
     spells, void, late = collections.Counter(), collections.Counter(), collections.Counter()
     bosses, floors, hordes, built = [], [], [], []
-    boss = horde = None
+    boss, horde = {"killed_s": None, "pulls": 0, "hits": 0, "spell": 0}, {"pulls": 0}  # przed pierwszym bossem
     pulls = levers = hordes_done = waves_done = queue_wait = 0
     timed = []  # trwajace zaklecia na czas: [id, koniec, cykli]
     now = 0.0

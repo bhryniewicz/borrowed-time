@@ -181,16 +181,23 @@ func test_repair_cost_with_second_currency() -> void:
 	assert_eq(rec.call(&"of", "machine_repaired")[0]["cost"], {"scrap": 1, "blood": 5})
 
 
+## 29.12: stopien uszkodzenia nie moze przykryc liczby obrazen pulapki (karta pokazywala 0).
+func test_damage_stage_keeps_trap_damage() -> void:
+	_wave(0.0, 1, 1)
+	var seen: Dictionary = Run.snapshot()["machines"][0]
+	assert_eq(float(seen["damage"]), float(Run.traps.json(_m(0))["damage"]))
+
+
 ## Kontrakt dla UI: run.machines[i] ma stopien uszkodzenia i naprawe zgodna z akcja.
 func test_snapshot_damage_and_repair() -> void:
 	_wave(0.0, 1, 2)
 	var see := func() -> Dictionary: return GameAPI.snapshot()["run"]["machines"][0]
-	assert_eq([see.call()["damaged"], see.call()["damage"]], [false, "none"])
+	assert_eq([see.call()["damaged"], see.call()["damage_stage"]], [false, "none"])
 	_m(0).hp = _m(0).hp_max - 1.0
-	assert_eq([see.call()["damaged"], see.call()["damage"]], [true, "light"])
+	assert_eq([see.call()["damaged"], see.call()["damage_stage"]], [true, "light"])
 	assert_eq(see.call()["repair"]["why"], "wrong_phase", "w fali")
 	_m(0).hp = _m(0).hp_max * float(DB.balance.get_value("phase.machine_hp.heavy_at"))
-	assert_eq(see.call()["damage"], "heavy")
+	assert_eq(see.call()["damage_stage"], "heavy")
 	assert_true(Flow.until(PhaseSystem.BREAK))
 	Run.machines.break_down(_m(0))
 	_m(0).hp = 0.0
@@ -198,12 +205,13 @@ func test_snapshot_damage_and_repair() -> void:
 		Run.scrap = scrap
 		var a: Dictionary = _repair_actions()[0]
 		var m: Dictionary = see.call()
-		assert_eq([m["damaged"], m["damage"], m["broken"]], [true, "broken", true])
+		assert_eq([m["damaged"], m["damage_stage"], m["broken"]], [true, "broken", true])
 		assert_eq(m["repair"], {"cost": a["cost"], "enabled": a["enabled"], "why": String(a["why_disabled"]),
 			"slot": a["params"]["slot"]})
 		assert_eq(m["repair"]["enabled"], scrap > 0)
 	GameAPI.decide({"id": "repair_machine", "params": {"slot": see.call()["repair"]["slot"]}})
-	assert_eq([see.call()["damage"], see.call()["repair"]["why"], see.call()["repair"]["cost"]], ["none", "full_hp", {}])
+	assert_eq([see.call()["damage_stage"], see.call()["repair"]["why"], see.call()["repair"]["cost"]],
+		["none", "full_hp", {}])
 
 
 func test_repair_brings_broken_back() -> void:

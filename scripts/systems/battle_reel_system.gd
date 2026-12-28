@@ -8,9 +8,10 @@
 #  - lines: linia 3× symbol = zaklecie (linie te same co w zwyklym automacie, reels.lines, bez wilda).
 # Magazyn (autor 29.12.2026): komora trzyma najwyzej storage.max_charges ladunkow (stat battle_spell_charges_max,
 # bazowo 1 = bez ×2 i bez przeladowania), a symbole ponad prog przepadaja (storage.overflow true = zostaja w komorze).
-# n ladunkow (do limitu) albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze (na czas:
-# dluzsze o n; natychmiastowe: n razy). Sloty zaklec (8, ostatni zablokowany): battle_slots.gd. Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem
-# (zrodlo spell:<id>); wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
+# n ladunkow (do limitu) albo n linii tego samego zaklecia w jednym kreceniu = jedno rzucenie n razy mocniejsze
+# (na czas: dluzsze o n; natychmiastowe: n razy). Sloty zaklec (8, ostatni zablokowany): battle_slots.gd.
+# Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem (zrodlo spell:<id>);
+# wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
 # Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
 # koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
 # przekroczy prog, rzuca o battle_reels.overload_count razy mocniej (tylko przy limicie ladunkow > 1).

@@ -133,10 +133,15 @@ func _exit_tree() -> void:
 ## Czy jakikolwiek ekran z SCREENS (zakładka albo Sklep) jest otwarty. Zakładki nie emitują `screen_opened`
 ## (host zamyka je przy `screen_opened`), więc inne UI pytają tutaj.
 static func is_open() -> bool:
+	return open_id() != &""
+
+
+## Id otwartego ekranu z SCREENS (&"" – żaden).
+static func open_id() -> StringName:
 	for t: PanelTabs in _live:
 		if is_instance_valid(t) and t._screen != null and is_instance_valid(t._screen):
-			return true
-	return false
+			return t.open_tab
+	return &""
 
 
 func button(id: StringName) -> PanelTabButton:

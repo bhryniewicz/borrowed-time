@@ -2,7 +2,7 @@
 """Malowanie dzwonu Komornika: python3 fx.py <katalog z render.mjs> <wynik.png>
 
 Taśma 10 klatek 320×226: 0–8 wychył od lewej do prawej, 9 = dzwon pęknięty (już uderzył albo zamilkł).
-Pędzle z ../../../transitions/paint.py (tylko czyta), jak postać (../paint.py).
+Pędzle z ../../../transitions/paint.py (tylko czyta).
 """
 import sys
 from pathlib import Path

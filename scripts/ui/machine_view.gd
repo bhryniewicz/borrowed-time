@@ -39,6 +39,7 @@ const V6_FRAME := 128.0  # v6: płótno pliku (obrys ma margines (rozmiar − p�
 const SHOW_STATUS := false
 const SHOW_CYCLE_BAR := false
 const STRIKE_HOLD_S := 0.4  # tyle pułapka czeka przed ciosem, gdy nie ma celu
+const DAMAGE_FX := preload("res://scripts/ui/machine_damage_fx.gd")
 const ABILITY_METER := preload("res://scripts/ui/trap_abilities/_meter.gd")
 const STATE_TAG := preload("res://scripts/ui/machine_state_tag.gd")
 const ON_KILL: StringName = &"stacking_buff"  # Archiwum: działa przy zabójstwie, nie co czas
@@ -74,6 +75,7 @@ var _zoom := 1.0  # v6: `floor_scale` wpisu `art` (tylko Piwnica)
 var _lift := 0.0  # v6: o ile paski idą wyżej, żeby nie chowały się za powiększoną bryłą (autor 20.11)
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var health: MachineHealthView
+var damage_fx := DAMAGE_FX.new()  # osmalenie, dym i łuki uszkodzonej (29.12.2026), za paskiem życia
 var _ability := ABILITY_METER.new()  # gotowość umiejętności specjalnej, pod paskiem życia
 var state_tag := STATE_TAG.new()
 var _strike_t := -1.0  # czas taśmy uderzenia; < 0 – nie bije
@@ -113,6 +115,7 @@ func _ready() -> void:
 	_bar.position = Vector2(roundf((SIZE.x - BAR.x) * 0.5), BAR_Y)
 	_bar.visible = false
 	add_child(_bar)
+	add_child(damage_fx)
 	health = MachineHealthView.new()
 	add_child(health)
 	add_child(_ability)
@@ -127,6 +130,9 @@ func _ready() -> void:
 		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
 	add_child(_curse)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
+	EventBus.machine_repaired.connect(func(p: Dictionary) -> void:
+		if int(p.get("machine", -1)) == machine_id:
+			damage_fx.repair())
 	EventBus.trap_effect.connect(func(p: Dictionary) -> void:
 		if int(p.get("machine", -1)) == machine_id:
 			strike())
@@ -145,6 +151,7 @@ func setup(m: Dictionary) -> void:
 	_v6 = UiAssets.is_v6(art)
 	_zoom = float(e.get("floor_scale", 1.0)) if _v6 else 1.0
 	_lift = 0.0
+	damage_fx.bind(_sprite, machine_id)
 	if _v6:  # pasek BAR_GAP px nad górą bryły (obrys alfa idle ×_zoom), nie w stałym BAR_Y nad płytą
 		var tex := UiAssets.texture(art)
 		var top := V6_BASE.y - (V6_FOOT.y - CellarArt.bbox(tex, String(art)).position.y * _art_px()) * _zoom
@@ -169,6 +176,7 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")) if SHOW_CRYSTALS_ON_MACHINE else "")
 	_sync_curse(m)
 	var fell := state == String(MachineSystem.BROKEN) and not health.broken
+	set_damage_stage(StringName(str(m.get("damage_stage", MachineHealth.DAMAGE_NONE))))
 	health.sync(m, _sprite, BAR_Y - _lift + BAR.y + BAR_GAP)
 	_ability.sync(m, health.bar_rect())
 	if fell and _finishing >= 0:
@@ -186,11 +194,16 @@ func _sync_reach(m: Dictionary) -> void:
 	state_tag.sync(m, health.bar_rect())
 	var off := float(m.get("disabled_s", 0.0)) > 0.0
 	if _strike_t < 0.0:
-		_anim.paused = off
+		_anim.paused = off or bool(m.get("broken", false))  # zniszczona stoi
 	var pace := 1.0 - float(m.get("slow_pct", 0.0))
 	if not is_equal_approx(pace, _pace):  # tylko przy zmianie: tempo ustawia też pokaz zaklęcia
 		_pace = pace
 		_anim.speed_scale = pace
+
+
+## Stopień uszkodzenia ze snapshotu (`damage_stage`: none | light | heavy | broken) → nakładka.
+func set_damage_stage(stage: StringName) -> void:
+	damage_fx.set_level(stage)
 
 
 func _show_outline() -> void:
@@ -355,6 +368,7 @@ func _place_v6(r: TextureRect, id: StringName) -> void:
 
 
 func _process(delta: float) -> void:
+	health.shake = damage_fx.tremble()
 	if _strike_t >= 0.0:
 		if Settings.reduce_motion:
 			_end_strike()

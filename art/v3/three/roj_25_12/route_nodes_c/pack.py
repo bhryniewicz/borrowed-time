@@ -16,7 +16,6 @@ C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TO
 S = 8
 KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur")
 WIDE = ("boss", "floor_boss")
-DOORS = ("event_nimbus", "event_sulphur")  # drzwi firmy znane dopiero na węźle: bez next i locked
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
 IRON = [C["void"], C["void-2"], C["panel"], mid("panel", "ash-light", .6), C["ash-light"], mid("ash-light", "steel-dark", .55)]
@@ -210,7 +209,7 @@ def seam(out):
     g = lambda n: np.asarray(Image.open(out / f"route_nodes_c_{n}.png").convert("RGBA")).astype(int)
     li, worst = g("link"), {}
     for k in KINDS:
-        for s in STATES[:2] if k in DOORS else STATES:
+        for s in STATES:
             n = g(f"{k}_{s}")
             worst[f"{k}_{s}"] = max(abs(n[:, 0] - li[:, -1]).max(), abs(n[:, -1] - li[:, 0]).max())
     print("styk, maks. różnica 0-255:", {k: int(v) for k, v in worst.items() if v > 3} or "≤ 3 wszędzie")
@@ -227,7 +226,7 @@ def main():
                    "filter": "linear", "pivot": [w // 2, 8] if n == "here" else [w // 2, h // 2]}
     for k in [k for k in KINDS if not only or k in only]:
         d = build(raw, k)
-        for s in STATES[:2] if k in DOORS else STATES:
+        for s in STATES:
             save(paint(d, s), f"{k}_{s}")
     for k in [k for k in ("link", "cap_l", "cap_r", "here") if not only or k in only]:
         save(paint(build(raw, k), "locked"), k)

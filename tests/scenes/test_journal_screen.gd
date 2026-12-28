@@ -54,8 +54,6 @@ func test_news_open_creatures_and_put_the_light_out() -> void:
 	var locked := _card("Card_creature_light")
 	assert_false(locked.known() or locked.fresh)
 	assert_eq(locked.title(), "???", "nazwa zakryta")
-	screen.pick(JOURNAL.STATS)
-	assert_eq(screen._stones.fresh, 1, "romb na STWORACH do konca wizyty")
 
 
 func test_no_tooltips_and_escape() -> void:
@@ -69,6 +67,27 @@ func test_no_tooltips_and_escape() -> void:
 	esc.pressed = true
 	screen._input(esc)
 	assert_signal_emitted(screen, "close_requested")
+
+
+## Autor 29.12.2026: kamienie na dole, arkusze i karty od linii treści pod sztandarem.
+func test_stones_below_content_below_banner() -> void:
+	await _open()
+	var stones := screen._stones
+	assert_almost_eq(stones.position.x + stones.size.x * 0.5, screen._field.size.x * 0.5, 1.0)
+	assert_almost_eq(stones.position.y + stones.row_height(), screen._field.size.y - screen.STONES_BOTTOM, 1.0)
+	for c: Control in [screen._machines, screen._spells, screen._wall]:
+		assert_eq(c.position.y, ScreenBanner.CONTENT_Y)
+		assert_lte(c.position.y + c.size.y, stones.position.y)
+
+
+## Autor 29.12.2026: kamienie bez podpisow i bez znacznika nowosci.
+func test_stones_are_bare() -> void:
+	await _open()
+	assert_true(screen._stones.find_children("*", "Label", true, false).is_empty())
+	assert_eq(screen._stones.size.y, screen._stones.row_height(), "pod kamieniem nic nie ma")
+	for t: Control in screen._stones._tiles:
+		assert_eq(t.tooltip_text, "")
+		assert_ne(t.accessibility_name, "", "nazwa dla czytnika ekranu")
 
 
 func test_rows_fit_the_sheet() -> void:

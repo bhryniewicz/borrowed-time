@@ -11,7 +11,7 @@
 # 24.12.2026 (autor): limit Gniazd wyłączony – trzecią przegródkę zajmuje ZŁOM; z limitem (SchemBits.slots_shown)
 # wracają w niej Gniazda, a Złom nie ma wtedy miejsca w panelu.
 # `solo(waluta)` (29.12.2026, autor: „w walce tylko duch i jego wartość”) – jedna waluta na środku kieszeni, ikona obok
-# liczby; reszta schowana. „” – zwykłe trzy kolumny.
+# liczby, bez dymka; reszta schowana. „” – zwykłe trzy kolumny.
 # `anchor(waluta)` – cel lecących kwot (cellar.gd, PhasePaySlip).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -252,6 +252,8 @@ func refresh() -> void:
 	(_cols[&"scrap"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SCRAP"), shown(&"scrap")]
 	(_cols[&"slots"]["box"] as Control).tooltip_text = "%s · %d/%d" % [tr("HUD_SLOTS_NAME"), Run.slots_used,
 		Run.slots_total]
+	if _solo != &"":
+		(_cols[_solo]["box"] as Control).tooltip_text = ""
 
 
 func _set_col(key: StringName, text: String) -> void:
