@@ -23,6 +23,7 @@ func _ready() -> void:
 
 func _horda() -> void:
 	DB.balance.override("phase.boss.mini_hp", 5000)
+	DB.balance.override("phase.boss.random_hp", 5000)
 	DB.balance.override("battle_reels.symbols", _symbols)
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
 	_hud.sign_view.clear()
@@ -53,7 +54,7 @@ func _aim(id: String) -> void:
 
 func _states() -> void:
 	Run.battle.meters["mark"] = 5
-	if int(_arg["parts"]) == 2:
+	if SLOTS.TRIGGER.manual():
 		Run.battle.trigger.hold("bolt", 1, false)
 		Run.battle.trigger.hold("frenzy", 2, true)
 	await _wait(1.6)

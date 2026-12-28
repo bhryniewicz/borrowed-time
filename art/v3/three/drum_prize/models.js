@@ -1,31 +1,55 @@
-// Bryły symboli bębna (2 jednostki = 1 komórka symbolu z art/v3/gen_drum_symbols.py).
-import * as K from './kit.js';
+// Bryły pokazu: od 29.12.2026 te same co w dokładnych symbolach bębna (ikony/G3/g3.js) i automatu (ikony/G1/g1.js),
+// 2 jednostki = 1 komórka symbolu. Serce w imadle to dawna waluta (skórka `blood`) – bryły bez zmian.
+import * as K from './prizekit.js';
+import { Icon, RAMP } from '/kit.js';
+import { ICONS as G3, Cells, goldWatch, skull as skullG3, WATCH } from '/g3.js';
+import { ICONS as G1 } from '/g1.js';
+import { ICONS as COIN } from '/coin.js';
 const { THREE, add, grp, mat, box, ball, cyl, tube, sculpt, ell, rbox, sm } = K;
 
+const P = K.paint;
+/** Ikona z ikony/… jako grupa sceny: 1 jednostka ikony (−1…1) = `size` jednostek pokazu. */
+function icon(parent, make, size, ramps) {
+  const k = new Icon(), holder = grp(parent);
+  make(k, THREE);
+  K.adopt(k.root, ramps, RAMP);
+  k.root.scale.multiplyScalar(size);
+  holder.add(k.root);
+  return { g: holder, root: k.root };
+}
+const cells = (parent, make, ramps, cx = 0, cy = 0) => {  // scena rysowana w komórkach symbolu, środek (cx, cy)
+  let c;
+  const r = icon(parent, (k) => { c = new Cells(k, cx, cy, 1.08); make(c); }, 2, ramps);
+  return { ...r, c };
+};
+
 export const JAW = -11.5;
-export function skull(parent, k = 1) {
-  const g = grp(parent), id = K.newPart(), bone = mat(K.BONE, id), hole = mat(K.BLACK, id);
-  const f = (x, y, z) => {
-    x = Math.abs(x);
-    let d = sm(ell(x, y, z, [0, 6, -2], [20, 15.5, 18]), ell(x, y, z, [12, -4, 6], [7, 5, 8]), 4);
-    d = sm(d, rbox(x, y, z, [0, -9, 5], [10.5, 5.5, 8], 3), 4);
-    d = Math.max(d, -ell(x, y, z, [8.6, -1, 18], [5.4, 5, 9]));
-    return Math.max(d, -ell(x, y, z, [0, -7, 18], [2.2, 3.6, 7]));
-  };
-  add(g, sculpt(f, [-23, -17, -23], [23, 24, 20]), bone);
-  for (const q of [-1, 1]) add(g, ball(1), hole, q * 8.6, -1, 9.2).scale.set(5.8, 5.4, 5.6);
-  add(g, ball(1), hole, 0, -7, 11).scale.set(2.6, 3.8, 3);
-  for (let i = 0; i < 6; i++) add(g, box(2.6, 7, 3, 0.8), bone, (i - 2.5) * 3.4, -16, 14.4 - Math.abs(i - 2.5) * 0.7);
-  add(g, box(19, 5, 4, 1), hole, 0, -15.5, 8.4);
-  const jaw = grp(g, 0, JAW, -4);
-  add(jaw, sculpt((x, y, z) => Math.max(rbox(x, y, z, [0, -11, 8], [11, 4, 9], 3), -rbox(x, y, z, [0, -7, 4], [7, 4, 8], 2)),
-    [-14, -17, -4], [14, -5, 20]), bone);
-  for (let i = 0; i < 5; i++) add(jaw, box(2.6, 4, 3, 0.8), bone, (i - 2) * 3.4, -7, 14 - Math.abs(i - 2) * 0.8);
-  add(g, box(18, 16, 6, 2), hole, 0, -17, 1);
-  const eyes = [-1, 1].map((q) => add(g, ball(1), mat('R', id, { flat: true }), q * 8.6, -1, 13.4));
+export function skull(parent, k = 1, brow = false) {
+  const s = icon(parent, (q) => skullG3(new Cells(q, 0, 0, 1.08), 0, 0, 0, 40, brow), 1, { green: 'ember' });
+  const g = s.g, jaw = grp(g, 0, JAW, -4), all = [];
+  s.root.traverse((m) => { if (m.isMesh) all.push(m); });
+  for (const m of all) {
+    if (m.userData.part === 22) jaw.attach(m);
+    else if (RAMP[m.userData.ramp] === 'green') m.removeFromParent();
+  }
+  const dark = K.newPart(), low = K.newPart();
+  add(g, box(17, 14, 5, 2), P('ink', dark), 0, -18, 6);
+  for (let i = 0; i < 4; i++) add(jaw, box(3, 4.4, 2, 0.6), P('bone', low), (i - 1.5) * 3.9, -6.2, 17.4);
+  const eyes = [-1, 1].map((q) => add(g, ball(1), mat('R', K.newPart(), { flat: true }), q * 8.8, -1.4, 16.2));
   eyes.forEach((e) => e.scale.set(2.3, 2.3, 2.3));
   g.scale.setScalar(k);
-  return { g, jaw, eyes, bone };
+  return { g, jaw, eyes };
+}
+export const ghost = (parent, size) => icon(parent, G1.soul, size, { green: 'ghost' }).g;
+export const coin = (parent, size) => {  // lecąca moneta: jaśniejsza, bo obraca się bokiem do światła
+  const g = icon(parent, COIN.coin, size).g;
+  g.traverse((m) => { if (m.isMesh) m.material.uniforms.tone.value *= 1.25; });
+  return g;
+};
+/** Stos monet z bębna: leżące osobno i stojąca na wierzchu. */
+export function pile(parent) {
+  const r = icon(parent, G3.big_coin, 2 * 22 / 1.08), list = [...r.root.children[0].children];
+  return { g: r.g, lying: list.slice(0, 9), top: list[9] };
 }
 
 export const heartF = (x, y, z) => {
@@ -82,67 +106,65 @@ export function heart(parent) {
 export function briefcase(parent) {
   const g = grp(parent), D = 28, W = 84;
   const low = grp(g, 0, -8, 0), lid = grp(g, 0, 3, -D / 2);  // oś zawiasu z tyłu
-  const li = K.newPart(), lo = K.newPart(), str = mat(K.STEELB);
+  const li = K.newPart(), lo = K.newPart();
   const shell = (p, h, y, z, id, up) => {
-    const m = mat(K.LEATHER, id), t = 3, dark = mat('SD', id);
+    const m = P('leather', id, 0.85), t = 3, dark = P('red', id, 0.35);
     add(p, box(W, h, t, 1.2), m, 0, y, z + D / 2 - t / 2);
     add(p, box(W, h, t, 1), m, 0, y, z - D / 2 + t / 2);
     for (const q of [-1, 1]) add(p, box(t, h, D, 1), m, q * (W / 2 - t / 2), y, z);
     add(p, box(W, t, D, 1.2), m, 0, y + (up ? 1 : -1) * (h / 2 - t / 2), z);
     add(p, box(W - 6, 1, D - 4, 0.3), dark, 0, y + (up ? 1 : -1) * (h / 2 - t - 1), z);
-    for (let i = 0; i < 19; i++) add(p, box(1.8, 1.8, 1, 0.2), mat('F', id, { flat: true }), (i - 9) * 4.2, y + (up ? 1 : -1) * (h / 2 - 4), z + D / 2);
+    for (let i = 0; i < 25; i++) add(p, box(1.7, 0.75, 1, 0.1), P('cloth', id, 1), (i - 12) * 3, y + (up ? 1 : -1) * (h / 2 - 4), z + D / 2);
     for (const q of [-1, 1]) {
-      const c = mat(K.BONE);
-      add(p, box(9, 9, 4, 1.5), c, q * (W / 2 - 4), y + (up ? 1 : -1) * (h / 2 - 4), z + D / 2 - 1);
-      add(p, box(6, h - 0.5, 3, 1), mat(K.CLOTH), q * 23, y, z + D / 2 + 0.6);
+      const v = up ? 1 : -1, cn = new THREE.Shape([[0.6, 0.6], [-8.4, 0.6], [-7.2, -3], [-3.2, -6.8], [0.6, -8.4]].map(([a, e]) => new THREE.Vector2(q * a, v * e))), ci = K.newPart();
+      add(p, new THREE.ExtrudeGeometry(cn, { depth: 1.6, bevelEnabled: true, bevelSize: 0.5, bevelThickness: 0.6, bevelSegments: 3 }), P('bone', ci), q * W / 2, y + v * h / 2, z + D / 2);
+      add(p, ball(0.95), P('cloth', ci, 0.6), q * (W / 2 - 2.6), y + v * (h / 2 - 2.6), z + D / 2 + 2.4);
+      if (!up) for (const e of [-1.5, -5.5]) add(p, ball(0.8), P('ink', K.newPart()), q * 23, y + e, z + D / 2 + 2.2);
+      add(p, box(6.4, h - 0.5, 3, 1), P('cloth', K.newPart(), 1.1), q * 23, y, z + D / 2 + 0.6);
     }
   };
   shell(low, 22, 0, 0, lo, false);
   shell(lid, 20, 10, D / 2, li, true);
-  const hd = mat(K.STEELB);
+  for (const [p, x0, y0, x1, y1, z] of [[low, -17, 4, -14, -2, D / 2], [low, 29, 7, 33, 2, D / 2], [lid, 15, 14, 17, 9, D], [lid, -34, 13, -31, 8, D]]) {  // zadrapania
+    const m = add(p, box(0.7, Math.hypot(x1 - x0, y1 - y0), 0.6, 0.1), P('red', p === low ? lo : li, 0.8), (x0 + x1) / 2, (y0 + y1) / 2, z + 0.2);
+    m.rotation.z = Math.atan2(x0 - x1, y0 - y1) * -1;
+  }
+  const hd = P('steel', K.newPart(), 1.2);
   add(lid, tube([[-13, 19, D / 2], [-13, 28, D / 2], [-8, 31, D / 2], [8, 31, D / 2], [13, 28, D / 2], [13, 19, D / 2]], () => 2.4, 40, 12), hd);
   const clasps = [-1, 1].map((q) => {
     const c = grp(low, q * 23, 11, D / 2 + 2), id = K.newPart();
-    add(c, box(11, 11, 4, 1), mat(K.BONE, id));
-    add(c, box(6.4, 6.4, 1, 0.3), mat('V', id, { flat: true }), 0, 0, 2);
-    add(c, box(2.4, 2.4, 1, 0.2), mat('B', id, { flat: true }), 0, 0, 2.6);
+    add(c, box(10.4, 10.8, 4, 1.2), P('bone', id));
+    add(c, box(6.4, 6.4, 1, 0.3), P('ink', id), 0, 0, 2);
+    add(c, box(1.8, 4.4, 1, 0.2), P('bone', id, 1.2), 0, 1.4, 2.6);
     return c;
   });
+  const plate = add(low, new THREE.CylinderGeometry(14.2, 14.2, 1.4, 48), P('ink', K.newPart()), 0, 8, D / 2 + 1.6);
+  plate.rotation.x = Math.PI / 2;
   const sk = skull(low, 0.64);  // klamra zostaje na dolnej połowie
   sk.g.position.set(0, 10, D / 2 + 2);
   const glow = add(low, box(W - 7, 1, D - 6, 0.2), mat('G', K.newPart(), { flat: true }), 0, 10, 0);
   return { g, low, lid, sk, clasps, glow };
 }
 
+/** Złoty zegarek z bębna (goldWatch): wskazówki osobno, koperta na zawiasie, tarcza do błysku. */
 export function watch(parent) {
-  const g = grp(parent), st = mat(K.STEELB), id = K.newPart();
-  add(g, cyl(23, 9, 56), mat(K.STEELB, id)).rotation.x = Math.PI / 2;
-  add(g, new THREE.TorusGeometry(21.2, 3.2, 16, 64), mat(K.STEELB, id), 0, 0, 4);
-  add(g, new THREE.TorusGeometry(18, 1.1, 8, 64), mat('V', id, { flat: true }), 0, 0, 5.8);
-  const face = K.decal(48, 48, (s) => {
-    for (let i = 0; i < 12; i++) {
-      const a = i / 12 * 6.2832, big = i % 3 === 0;
-      for (let r = big ? 18 : 20.5; r < 22.5; r += 0.5) for (const e of big ? [0, 0.9] : [0])
-        s(23.5 + Math.sin(a) * r + Math.cos(a) * e, 23.5 - Math.cos(a) * r - Math.sin(a) * e, big ? 'D' : 'F');
-    }
-    K.line(s, 34, 8, 38, 14, 'F'); K.line(s, 38, 14, 35, 18, 'F'); K.line(s, 35, 18, 40, 23, 'f');
-  });
-  const disc = add(g, new THREE.CircleGeometry(17.6, 48), mat('bBBB', id, { map: face }), 0, 0, 5.2);
-  const hand = (len, w, k, z) => {
-    const h = grp(g, 0, 0, z);
-    add(h, box(w, len, 0.8, 0.2), mat(k, id, { flat: true }), 0, len / 2 - 2, 0);
+  const w = cells(parent, (c) => goldWatch(c, true), {}, ...WATCH), g = w.g, id = K.newPart();
+  let disc, lid;
+  g.traverse((m) => { if (m.isMesh && RAMP[m.userData.ramp] === 'paper') disc = m; if (m.isMesh && m.userData.part === 6) lid = m.parent; });
+  const hand = (len, wd, ramp, z, spade) => {
+    const h = grp(g, 0, 0, z), s = new THREE.Shape([[-wd * 0.4, -3], [wd * 0.4, -3], [wd * 0.45, len * 0.6], [wd * spade, len * 0.72], [0.15, len], [-0.15, len],
+      [-wd * spade, len * 0.72], [-wd * 0.45, len * 0.6]].map((p) => new THREE.Vector2(...p)));
+    add(h, new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: false }), P(ramp, id));
     return h;
   };
-  const hands = [hand(10, 2.6, 'V', 6.4), hand(15, 2, 'V', 7), hand(16, 1.2, 'r', 7.6)];
-  add(g, cyl(2.4, 1.6, 20), mat('V', id, { flat: true }), 0, 0, 8).rotation.x = Math.PI / 2;
-  add(g, box(9, 7, 7, 1.6), st, 0, 26, 0);
-  add(g, new THREE.TorusGeometry(5.2, 1.9, 12, 28), mat(K.STEELB), 0, 32.5, 0);
-  return { g, hands, disc };
+  const hands = [hand(9.6, 2.2, 'ink', 6.4, 0.95), hand(13.4, 1.7, 'ink', 6.9, 0.95), hand(14, 0.9, 'red', 7.4, 0.5)];
+  add(g, ball(2), P('red', id, 1), 0, 0, 7.4).scale.z = 0.4;
+  return { g, hands, disc, lid };
 }
 export function chain(parent, n, step = 6.4) {  // ogniwa w górę od (0,0)
   const links = [];
   for (let i = 0; i < n; i++) {
-    const l = add(parent, new THREE.TorusGeometry(3, 1.25, 10, 20), mat(i % 2 ? K.CLOTH : K.STEELB), 0, i * step, 0);
+    const l = add(parent, new THREE.TorusGeometry(3, 1.25, 10, 20), P('gold', K.newPart()), 0, i * step, 0);
     l.scale.set(1, 1.35, 1);
     l.rotation.y = i % 2 ? 1.25 : 0.15;
     links.push(l);
@@ -151,38 +173,29 @@ export function chain(parent, n, step = 6.4) {  // ogniwa w górę od (0,0)
 }
 
 export function boss(parent) {
-  const g = grp(parent), head = grp(g, 0, 8, 6), sk = skull(head, 1.12);
-  const horn = mat('WAaafFb');
-  for (const q of [-1, 1]) {
-    add(head, tube([[q * 15, 9, -4], [q * 26, 9, -3], [q * 35, 15, 2], [q * 38, 25, 5], [q * 36, 36, 6]],
-      (u) => (1 - u) ** 0.75 * 7.2 * (1 + 0.10 * Math.sin(u * 46)) + 0.3, 70, 16), q > 0 ? horn : mat('WAaafFb'));
-    const br = add(head, box(13, 4, 5, 1), mat('V', K.newPart(), { flat: true }), q * 9.5, 7.2, 17.6);
-    br.rotation.z = q * 0.42;
-    br.rotation.y = q * 0.3;
+  const g = grp(parent), head = grp(g, 0, 8, 6);
+  const s = icon(g, G3.jackpot, 2 * 22 / 1.08, { green: 'ember' }), all = [];
+  s.g.position.y = 6;  // garnitur na miejscu z symbolu; głowa na własnym zawiasie
+  g.updateWorldMatrix(true, true);
+  s.root.traverse((m) => { if (m.isMesh) all.push(m); });
+  for (const m of all) {
+    const p = m.userData.part;
+    if (p >= 20 && p < 23) m.removeFromParent();
+    else if (p === 2 || p >= 23) head.attach(m);
   }
-  const suit = mat(K.DARK), collar = K.newPart();
-  add(g, sculpt((x, y, z) => sm(rbox(x, y, z, [0, -30, 0], [37, 8, 10], 7), ell(x, y, z, [0, -22, 0], [18, 9, 9]), 6),
-    [-41, -42, -14], [41, -10, 14]), suit);
-  for (const q of [-1, 1]) {
-    const c = add(g, box(17, 8, 3, 1), mat(q < 0 ? K.BONE : 'ffFbb', collar), q * 8.5, -19, 13);
-    c.rotation.z = -q * 0.75;
-    const l = add(g, box(7, 24, 2, 0.8), mat('WAAa'), q * 16, -27, 11);
-    l.rotation.z = q * 0.5;
-  }
-  const tie = grp(g, 0, -20, 15), tm = mat(K.RED);
-  add(tie, box(8, 6, 4, 1.5), tm);
-  add(tie, sculpt((x, y, z) => rbox(x, y, z, [0, -9, 0], [3 - 0.22 * (y + 2), 8, 1.4], 1), [-8, -18, -3], [8, 0, 3]), mat(K.RED));
-  return { g, head, sk, tie };
+  const sk = skull(head, 0.94, true);
+  sk.g.position.set(0, 0, 10);
+  return { g, head, sk };
 }
 
 export function knife(parent) {  // ostrze w dół (0,0 = czubek)
   const g = grp(parent), bl = K.newPart(), s = new THREE.Shape();
   s.moveTo(0, 0); s.lineTo(6, 12); s.lineTo(6, 30); s.lineTo(-4, 30); s.lineTo(-4, 9);
   const geo = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: true, bevelThickness: 1.4, bevelSize: 1.2, bevelSegments: 1 });
-  add(g, geo, mat('aFbBB', bl), 0, 0, -0.8);
-  add(g, box(1.6, 18, 1, 0.2), mat('F', bl, { flat: true }), 1.5, 19, 2.3);
-  add(g, box(20, 4.4, 6, 1.6), mat(K.STEELB), 1, 32, 0);
-  add(g, sculpt((x, y, z) => ell(x, y, z, [0, 0, 0], [4.4, 11, 4]), [-6, -13, -6], [6, 13, 6]), mat(K.RED), 1, 43, 0);
-  add(g, ball(4.4), mat(K.BONE), 1, 54, 0);
+  add(g, geo, P('steel', bl, 1.25), 0, 0, -0.8);
+  add(g, box(1.6, 18, 1, 0.2), P('steel', bl, 0.7), 1.5, 19, 2.3);
+  add(g, box(20, 4.4, 6, 1.6), P('steel', K.newPart()), 1, 32, 0);
+  add(g, sculpt((x, y, z) => ell(x, y, z, [0, 0, 0], [4.4, 11, 4]), [-6, -13, -6], [6, 13, 6]), P('red', K.newPart()), 1, 43, 0);
+  add(g, ball(4.4), P('bone', K.newPart()), 1, 54, 0);
   return g;
 }

@@ -36,7 +36,7 @@ func _ready() -> void:
 	add_child(face)
 	add_child(LevelPaper.art(paper, Rect2(Vector2.ZERO, SIZE)))
 	for h: Array in [[tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT],
-			[tr("UI_CONTROLLER_DOC"), HORIZONTAL_ALIGNMENT_RIGHT]]:
+			[tr("UI_CONTROLLER_NO"), HORIZONTAL_ALIGNMENT_RIGHT]]:
 		var l := LevelPaper.ink(h[0], 16, Pal.BONE, HEAD, h[1])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		add_child(l)

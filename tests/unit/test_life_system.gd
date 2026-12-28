@@ -70,6 +70,7 @@ func test_settle_scars_formula() -> void:
 
 func test_settle_floors_partial_minutes() -> void:
 	DB.balance.override("life.scars_per_minute", 1.0)
+	DB.balance.override("phase.clock.round_start_to_s", 0)  # 2:59 bez zaokraglenia do 3:00
 	var s := _idle_life(1, 179.0)
 	assert_eq(s["scars_time"], 2, "2:59 przy 1/min → 2 Blizny (floor, nie round)")
 

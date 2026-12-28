@@ -13,9 +13,11 @@ Użycie (z katalogu repo; THREE_DIR = katalog pakietu three 0.170–0.188):
   … --gra                  także podmiana plików w assets/ (potem import Godota)
 Zadania grupy: art/v3/three/icons_painted/<grupa>.json – lista
   {"icon": "coin", "file": "assets/…png", "canvas": [84, 84], "box": [57, 57], "at": [0, 0], "ink": 1.0, "gain": 1.0,
-   "ramps": {"gold": "grey"}, "strike": false}
+   "ramps": {"gold": "grey"}, "strike": false,
+   "glow": [[2, "volt", 255], …]}
   box = największy wymiar rysunku RAZEM z obrysem; at = przesunięcie środka; ink = waga kreski (0 = bez, przy ≤ 26 px ok. 0.5);
-  gain = jaśniej / ciemniej; ramps = podmiana rampy (stan `_none`: szarość); strike = ukośna kreska „brak”.
+  gain = jaśniej / ciemniej; ramps = podmiana rampy (stan `_none`: szarość); strike = ukośna kreska „brak”; glow = poświata za obrysem: kolejne pasy [px, token, alfa]
+  (jedyny wyjątek od alfy 0/255).
 """
 import json
 import os
@@ -127,6 +129,10 @@ def finish(raw, job):
         img[s] = (*TOK["flesh"], 255)
     a = (img[..., 3] > 0).astype(np.uint8)
     img[(cv2.dilate(a, np.ones((3, 3), np.uint8)) > 0) & (a == 0)] = (*TOK["void"], 255)
+    out, r = cv2.distanceTransform((img[..., 3] == 0).astype(np.uint8), cv2.DIST_L2, 5), 0
+    for px_w, tok, alpha in job.get("glow", []):
+        img[(out > r) & (out <= r + px_w)] = (*TOK[tok], alpha)
+        r += px_w
     return Image.fromarray(img, "RGBA")
 
 

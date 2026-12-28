@@ -1,6 +1,6 @@
 // G2 – symbole automatu bojowego (27.12.2026). Te same ikony co dotąd, przerysowane z siatki 28×28 kratek na bryły:
 // współrzędne w kratkach starego rysunku (0…28, y w dół), żeby kształt i układ zostały bez zmian.
-import { smooth } from '/kit.js';
+import { mirror, smooth } from '/kit.js';
 
 const U = 1 / 13;
 const P = (x, y, z = 0) => [(x - 14) * U, (14 - y) * U, z];
@@ -30,23 +30,20 @@ export const ICONS = {
     const edge = B.map(([x, y]) => [x + 0.75, y + 0.45]);
     k.plate(pts(edge), { ramp: 'grey', part: 1, h: 0.05, bevel: 0.01, tone: 0.9, pos: [0, 0, -0.2] });
     k.plate(pts(B), { ramp: 'bone', part: 1, tone: 1.1, h: 0.08, bevel: 0.075, lift: 0.07 });
-    // załamanie blachy: ciemniejsza prawa połać i rysa światła przy lewej krawędzi
-    k.plate(pts([[17.8, 3.7], [18.3, 3.7], [14.4, 9.8], [18.6, 9.8], [8.6, 21.8], [13.9, 11.6], [12.6, 11.6]]),
+    // załamanie blachy: wąska ciemniejsza połać przy prawej krawędzi i cienka rysa światła (28.12.2026: mniejsze)
+    k.plate(pts([[17.9, 3.9], [18.2, 3.9], [14.8, 9.6], [18.4, 9.9], [10.4, 19.6], [14.6, 11.2], [13.7, 10.6]]),
       { ramp: 'bone', part: 1, tone: 0.55, h: 0.02, bevel: 0, pos: [0, 0, 0.15] });
-    k.plate(pts([[13, 4.6], [13.5, 4.6], [9.6, 11.6], [8.9, 11.6]]), { ramp: 'bone', part: 1, tone: 0.75, h: 0.02, bevel: 0, pos: [0, 0, 0.15] });
   },
 
   mark(k) {
     const cx = 13, cy = 9;
     k.plate(pts(disc(cx, cy, 6.4)), { ramp: 'ink', part: 2, h: 0.04, bevel: 0, pos: [0, 0, -0.1] });
-    k.ring(6.9 * U, 1.5 * U, { ramp: 'red', part: 1, tone: 1.15, pos: P(cx, cy) });
-    const d = 5.0 * Math.SQRT1_2 * 1.2;
+    k.ring(7.2 * U, 1.2 * U, { ramp: 'red', part: 1, tone: 1.15, pos: P(cx, cy) });
+    const d = 3.3; // znak na żelazie: mały krzyżyk z odstępem od obręczy (28.12.2026: mniejszy)
     for (const s of [1, -1]) {
-      k.tube([P(cx - d, cy - d * s), P(cx, cy), P(cx + d, cy + d * s)], 0.95 * U, { ramp: 'red', part: 1, tone: 1.1 });
-      k.tube([P(cx - d * 0.62, cy - d * 0.62 * s, 0.07), P(cx, cy, 0.07), P(cx + d * 0.62, cy + d * 0.62 * s, 0.07)], 0.34 * U,
-        { ramp: 'bone', part: 1, tone: 1.4 });
+      k.tube([P(cx - d, cy - d * s), P(cx, cy), P(cx + d, cy + d * s)], 0.85 * U, { ramp: 'red', part: 1, tone: 1.1 });
     }
-    k.ball(1.5 * U, { ramp: 'bone', part: 1, tone: 1.4, pos: P(cx, cy, 0.02) });
+    k.ball(1.2 * U, { ramp: 'bone', part: 1, tone: 1.4, pos: P(cx, cy, 0.02) });
   },
 
   frenzy(k) {
@@ -59,22 +56,22 @@ export const ICONS = {
     k.ring(7.7 * U, 0.42 * U, { ramp: 'bone', part: 1, pos: P(cx, cy, 0.18) });
     k.turn([[0, 0.06], [4 * U, 0.04], [7.4 * U, -0.06]], { ramp: 'grey', part: 2, pos: P(cx, cy, 0) });
     const chev = (y, w, t) => [[cx, y], [cx + w, y + w], [cx + w, y + w + t], [cx, y + t], [cx - w, y + w + t], [cx - w, y + w]];
-    k.plate(pts(chev(6.8, 5.4, 3.1)), { ramp: 'red', part: 3, tone: 2.2, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
-    k.plate(pts(chev(12.4, 4.5, 2.9)), { ramp: 'red', part: 4, tone: 0.9, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
+    k.plate(pts(chev(8.3, 4.1, 2.3)), { ramp: 'red', part: 3, tone: 2.2, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
+    k.plate(pts(chev(12.5, 4.1, 2.3)), { ramp: 'red', part: 4, tone: 0.9, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
   },
 
   rain(k, THREE) {
     for (const [x, y, r] of [[5.2, 10.6, 2.8], [8.2, 8.6, 3.5], [12, 7.4, 4.3], [16.6, 8, 3.5], [19.6, 9.8, 3.0], [21.4, 11, 2.1],
       [9, 11, 2.9], [14, 10.8, 3.2], [17.8, 11.2, 2.6]]) dot(k, x, y, r, 0, { ramp: 'bone', part: 1, scale: [1, 1, 0.55] });
-    const drop = (x, y, s, part) => stand(k, THREE, x, [[0, y - 3.3 * s], [0.45 * s, y - 2.2 * s], [1.15 * s, y - 0.9 * s],
-      [1.75 * s, y + 0.5 * s], [1.6 * s, y + 1.5 * s], [0.9 * s, y + 2.2 * s], [0, y + 2.45 * s]], { ramp: 'red', part, tone: 3.2, z: 0.3 });
-    const wet = (x, y, part) => k.tube([P(x - 0.1, y - 1.6, 0.6), P(x - 0.75, y - 0.1, 0.6), P(x - 0.8, y + 1, 0.6)], 0.3 * U,
-      { ramp: 'red', part: part, tone: 4 });
-    const drip = (x, y, len) => k.tube([P(x - 1.2, y - 1, 0.32), P(x, y, 0.36), P(x + 0.3, y + len, 0.36)], 0.58 * U,
-      { ramp: 'red', part: 2, tone: 0.7 });
-    drip(7.4, 13.3, 1.5); drip(13.3, 13.3, 2.6); drip(19.4, 13.0, 1.6);
-    drop(7.4, 19.2, 1.05, 3); drop(13.4, 21.4, 1.05, 4); drop(19.4, 19.2, 1.05, 5);
-    wet(7.4, 19.2, 3); wet(13.4, 21.4, 4); wet(19.4, 19.2, 5);
+    // zamiast kropel spadają monety (28.12.2026) – złoto jak w icons_painted/coin.js, uproszczona czaszka z rogami
+    const coin = (x, y, r, part, turn, tilt) => {
+      const at = { pos: P(x, y, 0.3), rot: [0, turn, tilt] }, R = r * U;
+      k.turn([[0, 0.05], [0.72 * R, 0.03], [0.80 * R, 0.07], [0.93 * R, 0.07], [R, 0]], { ramp: 'gold', part, rough: 0.4, ...at });
+      const head = mirror([[0, 0.34], [0.26, 0.34], [0.52, 0.70], [0.56, 0.08], [0.32, -0.26], [0.26, -0.62], [0, -0.62]]).map(([u, v]) => [u * R, v * R]);
+      const eye = [[0.08, -0.16], [0.08, 0.12], [0.36, 0.12], [0.36, -0.16]].map(([u, v]) => [u * R, v * R]);
+      k.plate(head, { ramp: 'ink', part, h: 0.08, bevel: 0, holes: [eye, eye.map(([u, v]) => [-u, v]).reverse()], ...at });
+    };
+    coin(6.2, 18.0, 3.4, 3, 0, 0.25); coin(13.3, 21.8, 3.4, 4, 0, 0); coin(20.4, 17.8, 3.4, 5, 0, -0.25);
   },
 
   overtime(k) {

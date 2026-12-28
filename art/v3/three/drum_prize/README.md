@@ -95,16 +95,15 @@ wysoki na 324 px. Własne światło z gry (białe promienie) zostaje. `T` = { hi
 
 # 2. Pikselowe sceny (w grze)
 
-Taśmy `assets/anim/reels_drum_prize/<id>.png` (220×160 komórek, komórka = 6 px na ekranie, 30 kl./s, tylko tokeny
-palety, alfa 0/255, Nearest) i `.tres`.
+Od 29.12.2026 pokaz gra na TYCH SAMYCH bryłach co symbole bębna (`../ikony/G3/g3.js`) i duszek z automatu
+(`../ikony/G1/g1.js`). Taśmy `assets/anim/reels_drum_prize/<id>.png`: płótno klatki 440×320 komórek, komórka = 3 px na
+ekranie (`scale` wpisu), 30 kl./s, tokeny i półtony ikon, alfa 0/255, Nearest; klatki przycięte, `margin` w `.tres`.
 
-- `models.js` – bryły symboli z bębna (imadło z sercem, teczka, zegarek, Szef, nóż); 2 jednostki = 1 komórka symbolu
-  z `art/v3/gen_drum_symbols.py`, te same rampy barw i kierunek światła.
-- `prizes.js` – pięć scen: `update(t)` to czysta funkcja czasu. `T` = zdarzenia (s): `hit` kulminacja, `out` wyjście (tu
-  skacze klik), `hold` – klatka, na której stoi schemat, gdy gra rysuje na nim Maszynę.
-- `kit.js` – „piksel”: shader zapisuje numer barwy z rampy, numer części i głębię; render ×4, komórka = barwa
-  większościowa, obrys `void` na sylwetce i tam, gdzie część zasłania inną. Części ≥ `FX` (światło, iskry) bez obrysu.
-- `render.mjs` – Chromium przez Playwright; `pack.py` – atlasy, `.tres`, wpisy `reel_drum_prize_*` w `data/assets.json`.
+- `models.js` – bryły (ikony przejęte przez `kit.adopt`, ruchome części osobno); serce w imadle = skórka `blood`.
+- `prizes.js` – sceny: `update(t)` to czysta funkcja czasu; `big_coin` = Krew w skórce monet. `T` = zdarzenia (s).
+- `kit.js` – shader zapisuje numer barwy, części i głębię; `paint` = rampy ikon malowanych; obrys `void`. W serwerze
+  `render.mjs` leży pod `/prizekit.js`, bo `/kit.js` to klocki ikon.
+- `pack.py` – atlasy, `.tres`, wpisy `reel_drum_prize_*`. Przy braku pamięci renderuj po jednej nagrodzie (`--only=`).
 
 ```
 THREE_DIR=<pakiet three 0.170> node render.mjs --out=/tmp/raw [--only=jackpot] [--step=3]     # całość ok. 20 s

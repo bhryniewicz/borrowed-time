@@ -1,6 +1,7 @@
 # CharEnter3D – zmiana bohatera na ekranie wyboru (24.12.2026, węzeł w CharArtStage): trójwymiarowy przedmiot wchodzącej
-# postaci zabiera starą ilustrację i odsłania nową. Skazaniec – pękający łańcuch, klasa `butcher` – gaz z działa,
-# Pokutnik – odczyty procentowe z detektora, Hazardzista – talia i kości, Zegarmistrz – zegarek z przysłoną.
+# postaci zabiera starą ilustrację i odsłania nową. Pracownik – ekran starego monitora, klasa `butcher` – gaz na cały
+# kadr, `penitent` (Czyściciel) – odczyt detektora 0 → 100 % na cały ekran, Hazardzista – malowana zamieć kart i dwie
+# kości, Zegarmistrz – malowana tarcza z przysłoną.
 # Klatki wyrenderowane poza grą w three.js (art/v3/three/char_enter/ – README tam); w grze to tekstury z manifestu
 # `char_enter_3d_<id>` (+ `_mask`, `_path`, czasem `_id`) i shaders/char_enter_3d.gdshader. Ilustracje są żywe, nie
 # wypalone w taśmie. Taśmy czytają się w wątku i tylko te z `want()` (sąsiedzi wybranej postaci) zostają w pamięci.
@@ -27,12 +28,14 @@ const GHOST_S := 0.1
 ## Najdłuższy krok (s) – po przycięciu na wczytywaniu ruch nie przeskakuje.
 const MAX_STEP := 1.0 / 30.0
 ## Wstrząs po uderzeniu: siła (px ekranu 1920), kierunek, wygaszanie (s).
-const SHAKE_PX := {"condemned": 13.0, "butcher": 4.0, "penitent": 4.0, "gambler": 5.0, "clockmaker": 6.0}
-const SHAKE_DIR := {"condemned": Vector2(1.0, 0.35), "butcher": Vector2(1.0, -0.15), "penitent": Vector2(0.15, 1.0),
+const SHAKE_PX := {"condemned": 3.0, "butcher": 4.0, "penitent": 4.0, "gambler": 5.0, "clockmaker": 6.0}
+const SHAKE_DIR := {"condemned": Vector2(1.0, 0.1), "butcher": Vector2(1.0, -0.15), "penitent": Vector2(0.15, 1.0),
 	"gambler": Vector2(0.4, 1.0), "clockmaker": Vector2(0.3, 1.0)}
 const SHAKE_S := 0.26
 ## Nowa ilustracja dojeżdża od tylu ponad 1 do 1:1.
 const PUSH := 0.035
+## Taśma z `over_ui` w manifeście leży nad kartą, sztandarem i kamieniami; odsłania je razem z nową ilustracją.
+const OVER_UI_Z := 21  # ScreenBanner: 20, okno poziomów: 21 (dalej w drzewie, więc wyżej)
 
 static var style := DEFAULT_STYLE
 
@@ -176,6 +179,9 @@ func _start_if_ready() -> void:
 	for u: StringName in tape:
 		_mat.set_shader_parameter(u, tape[u])
 	_mat.set_shader_parameter(&"has_ids", tape.has(&"ids"))
+	var over := bool(UiAssets.entry(StringName(PREFIX + _id)).get("over_ui", false))
+	_mat.set_shader_parameter(&"over_ui", over)
+	z_index = OVER_UI_Z if over else 0
 	_mat.set_shader_parameter(&"old_tex", _old)
 	_mat.set_shader_parameter(&"new_tex", _new)
 	var key := StringName(PREFIX + _id)

@@ -235,8 +235,7 @@ static func _earn_marks(ch: String) -> Array:
 static func _marks_json(id: StringName) -> Array:
 	var had := marks_of(id)
 	return mark_ids().map(func(m: String) -> Dictionary:
-		var key := "CHAR_MARK_" + m.to_upper()
-		return {"id": m, "got": had.has(m), "name_key": key, "desc_key": key + "_DESC"})
+		return {"id": m, "got": had.has(m)})
 
 
 ## Umowy obcych firm podpisane w tym zyciu, takze uniewaznione przez kontrolera.

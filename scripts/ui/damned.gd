@@ -6,7 +6,7 @@
 # węzeł sam znika). Taśmy: figure_tape.gd (brak w manifeście = ruch proceduralny). Odwrócenie = `face`; grafiki
 # patrzą w prawo. Inne działanie na Maszynę niż bicie = jeden gest na cios (`gesture`): wyłącza – przyciska dłoń,
 # spowalnia – ciągnie w dół, kradnie czas – chwyta i szarpie do siebie; przy dłoni znak skutku.
-# Kontur światła i miękki cień: creature_look.gd. Nad głową pasek życia od pierwszego trafienia.
+# Kontur i miękki cień: creature_look.gd. Nad głową pasek życia od pierwszego trafienia.
 # Bez drogi (dawne pierścienie): spadek z otworu Zsypu (`ui.victim_*` w balance.json), oddech skalą albo taśma `idle`.
 # Bijący Maszynę (`attack_to` – strona) zamachuje się, przechyla i błyska. „Ogranicz ruch” – bez klatek i kołysania.
 # Komponent nic nie liczy: dane z wpisu ofiary w snapshot (`Run.snapshot().chute.rings[i]`).
@@ -182,7 +182,7 @@ func die() -> void:
 	_hit_t = 0.0
 	_die_t = 0.0
 	_bar.visible = false
-	LOOK.no_rim(_mat)
+	LOOK.no_outline(_mat)
 	_tape.play(&"die", 0, true)
 
 

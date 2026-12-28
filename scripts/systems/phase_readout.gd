@@ -11,13 +11,12 @@ static func to_json(p: PhaseSystem) -> Dictionary:
 	return {
 		"enabled": true, "phase": String(p.phase), "mode": String(p.mode()), "depth": p.depth, "depths": p.depths_total,
 		"floors": Depth.to_json(p.deep_open), "ahead": _ahead(p),
-		"wave": p.wave_idx + 1, "waves": p.plan.size(), "left_s": p.break_left_s(), "untimed": p.is_untimed(),
-		"break_total_s": break_total_s(p),
+		"wave": p.wave_idx + 1, "waves": p.plan.size(), "untimed": p.is_untimed(), "clock": clock(),
 		"room": p.wave_idx + 1, "rooms_on_floor": p.plan.size(), "transition": p.moves.to_json(),
 		"boss_card": p.card.to_json(), "clock_start": p.clock.to_json(), "play": p.play.to_json(),
 		"reel_mode": String(BattleReelSystem.reel_mode()),
 		"plan": p.plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": entries(p),
-		"route": p.route_nodes(), "floor_firm": p.floor_firm.duplicate(),
+		"route": p.route_nodes(), "choice": p.choice.to_json(), "floor_firm": p.floor_firm.duplicate(),
 		"to_spawn": p.to_spawn, "queue": p.queue,
 		"floor_boss": p.bosses.floor_info(),
 		"boss": p.boss_info().merged({"victim": p.boss_id, "kind": String(p.boss_kind), "hp": p.boss_hp,
@@ -62,11 +61,11 @@ static func offer(p: PhaseSystem) -> Dictionary:
 	}
 
 
-## Cala dlugosc trwajacej przerwy (0 poza BREAK); zapis sprzed losowania nie ma dlugosci – wtedy reszta.
-static func break_total_s(p: PhaseSystem) -> float:
-	if p.phase != PhaseSystem.BREAK:
-		return 0.0
-	return DB.balance.ticks_to_s(maxi(p.break_total_ticks, p.phase_left_ticks))
+## Jedyny licznik gry, w kazdej fazie ten sam: reszta czasu pietra (u bossa glownego jego czas). running = teraz leci
+## (samo przygotowanie nie zmienia wygladu licznika), runs_in_prep = przelacznik z danych.
+static func clock() -> Dictionary:
+	return {"left_s": Hourglass.sand_s(), "running": Run.is_alive and not Hourglass.is_paused(),
+		"runs_in_prep": PhaseSystem.PlayWait.clock_runs()}
 
 
 ## Pole phase podsumowania zycia (life_settled).
@@ -87,9 +86,10 @@ static func _bar_ticks(p: PhaseSystem) -> Array:
 	return DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % p.boss_kind, []) if p.boss_kind != &"" else []
 
 
-## Granica losowanego czasu pietra (po stacie floor_time_mult).
+## Granica losowanego czasu pietra (po stacie floor_time_mult i zaokragleniu – tyle, ile pokaze licznik).
 static func _time_s(edge: String) -> float:
-	return _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
+	var s := _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
+	return DB.balance.ticks_to_s(PhaseSystem.FloorClock.round_start(DB.balance.s_to_ticks(s)))
 
 
 static func _num(key: String) -> float:

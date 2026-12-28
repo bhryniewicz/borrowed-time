@@ -41,7 +41,7 @@ const BAR_PITCH := 112.0
 const ANIM_BY_SCREEN := {
 	"share_track": &"ink",
 	# zakładki prawego panelu (PanelTabs): krata piwnicy (17.12.2026, zamiast żaluzji)
-	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE,
+	"tab_machines": GATE, "tab_shop": GATE, "tab_alembic": GATE, "tab_journal": GATE,
 }
 ## Zapas na twardy limit blokady (s) ponad czas taśmy (czas klatek, ten sam co taśmy – nie zegar ścienny).
 const BLOCK_MARGIN_S := 0.05

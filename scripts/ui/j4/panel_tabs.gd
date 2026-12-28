@@ -1,19 +1,19 @@
-# PanelTabs – trzy zakładki pod licznikami prawego panelu v6 (17.12.2026, prośba autora): MACHINES · SHOP · ALEMBIC
-# (trzeci łuk – slot ramy `tab_soon` – był zaślepką SOON; od 17.12 Alembik, AlembicTabScreen).
+# PanelTabs – trzy zakładki pod licznikami prawego panelu: MASZYNY · ALEMBIK · DZIENNIK (autor 28.12.2026: Sklep to
+# wydarzenie na trasie i zakładki nie ma; Dziennik – statystyki i stwory, scripts/ui/journal/). Miejsce zakładki =
+# kolejność w TABS; nazwy slotów ramy (`tab_shop`, `tab_soon`) są historyczne.
 # 24.12.2026 (autor: kamienne tabliczki zamiast łuków): przyciski (PanelTabButton) stoją we wnęce między dwiema
 # kolumnami (`panel_tab_bay`, sloty `tab_machines`, `tab_shop`, `tab_soon`, `_tab_bay` – art/v3/gen_side_panel_tabs.py);
 # wnękę rysuje ten węzeł, więc na wyższym oknie i przy chowaniu zakładek (destylacja) pod nią jest gładki mur. Klik:
-# - MACHINES (17.12.2026 – nowy MachinesScreen – jedyne wejście do Maszyn), SHOP, ALEMBIC → ekran-zakładka
+# - MASZYNY (jedyne wejście do Maszyn), ALEMBIK, DZIENNIK → ekran-zakładka
 #   UI (bez akcji GameAPI – nic nie zmienia w stanie gry, czas płynie,
 #   D237): scena z SCREENS instancjonowana tutaj na JEDYNEJ warstwie zakładek (CanvasLayer 2 – nad Piwnicą, pod
 #   przejściem; ekran zakładki nie tworzy własnej), przejście z TransitionLayer (`tab_<id>`) przy
 #   otwarciu i zamknięciu.
-# Kontrakt sceny zakładki (18.12.2026 – jeden dla MASZYN, SKLEPU i ALEMBIKU): korzeń `Control`, rysuje pole gry
+# Kontrakt sceny zakładki (jeden dla wszystkich, także dla Sklepu): korzeń `Control`, rysuje pole gry
 # (x 0 … 1920 − SidePanelJ4.frame_width(), prawy panel zostaje widoczny i klikalny – przyciski zakładek przełączają),
 # `signal close_requested` (‹ BACK albo Esc – ekran sam łapie `ui_cancel` w `_input` i tylko prosi; zwalnia go
 # host), opcjonalnie `setup(args: Dictionary)` (przed dodaniem do drzewa, args `{"tab": id}` + args z `open`),
-# opcjonalnie `signal tab_requested(id, args)` – przełącz na inną zakładkę (MASZYNY → ZDOBĄDŹ SCHEMAT → sklep
-# `{"tab": "schematics"}`).
+# opcjonalnie `signal tab_requested(id, args)` – przełącz na inną zakładkę.
 # Nie otwiera się (przycisk wyłączony), gdy trwa inny ekran gry (`Run.screen()`), wybór Kajdan (`GameAPI.overlay()`)
 # albo wybór w automacie (bonus, papirusy Ocalonego – `Run.reels`); otwarta zamyka się, gdy któryś z nich się zacznie.
 # Zamyka: `close_requested`, otwarcie ekranu gry (`screen_opened`), wybór w automacie, nowe życie i koniec życia.
@@ -22,11 +22,12 @@
 # 18.12.2026 (autor: „nie mamy aktywnego taba”): przycisk otwartej zakładki w stanie AKTYWNYM (wygląd: PanelTabButton
 # `active`), pozostałe przygaszone (`dimmed`); klik w aktywną zakładkę ją zamyka (wcześniej nic nie robił).
 # 24.12.2026 (autor): sygnał „coś tu czeka” = tylko ikona (`fresh`, TabSignal): ALEMBIK – gotowe naczynie, MASZYNY –
-# nieobejrzany schemat (`Run.schematics.new_ids`), SKLEP – towar, którego nie było przy ostatniej wizycie (nowe
-# piętro, odnowiony kryształ). Otwarcie zakładki gasi: „widziane” naczynia i towary pamięta UI (`_seen_*`, do końca
-# życia albo programu – w zapisie ich nie ma).
-# 25.12.2026 (autor: Sklep jako przystanek na trasie): w fazie `shop` pętli piętra Sklep otwiera się sam; wyjście
-# z niego (Esc albo klik w zakładkę) woła `leave_shop`. MASZYNY i ALEMBIK można wtedy otworzyć – po nich wraca Sklep.
+# nieobejrzany schemat (`Run.schematics.new_ids`), DZIENNIK – odkryty stwór (`Meta.bestiary_new`, gasi go akcja
+# `journal_seen` z ekranu Dziennika). Otwarcie zakładki gasi: „widziane” naczynia pamięta UI (`_seen_*`, do końca życia
+# albo programu – w zapisie ich nie ma).
+# Sklep = przystanek na trasie (SHOP, bez ikony): w fazie `shop` pętli piętra otwiera się sam w tym samym miejscu,
+# a poza nią wcale. Wyjście: strzałka przy zegarze (PlayButton) albo Esc – oba wołają `leave_shop`. Zakładki można
+# wtedy otworzyć – po nich wraca Sklep.
 # Gdy gracz wskazuje gniazdo (nests/place_mode.gd), Sklep czeka z powrotem.
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
@@ -40,20 +41,21 @@ signal move_requested(inst: int)  # MASZYNY: PRZENIEŚ stojącą
 ## [id, klucz napisu, klucz podpowiedzi, slot ramy]
 const TABS := [
 	[&"machines", "UI_PANEL_TAB_MACHINES", "UI_PANEL_TAB_MACHINES_TIP", "tab_machines"],
-	[&"shop", "UI_PANEL_TAB_SHOP", "UI_PANEL_TAB_SHOP_TIP", "tab_shop"],
-	[&"alembic", "UI_PANEL_TAB_ALEMBIC", "UI_PANEL_TAB_ALEMBIC_TIP", "tab_soon"],
+	[&"alembic", "UI_PANEL_TAB_ALEMBIC", "UI_PANEL_TAB_ALEMBIC_TIP", "tab_shop"],
+	[&"journal", "UI_PANEL_TAB_JOURNAL", "UI_PANEL_TAB_JOURNAL_TIP", "tab_soon"],
 ]
-## zakładki-ekrany UI
+## ekran przystanku trasy – jest w SCREENS, ale nie ma zakładki
+const SHOP: StringName = &"shop"
+## ekrany UI na warstwie zakładek
 const SCREENS := {
 	&"machines": "res://scenes/screens/machines/machines_screen.tscn",
 	&"shop": "res://scenes/screens/shop/shop_screen.tscn",
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
+	&"journal": "res://scenes/screens/journal/journal_screen.tscn",
 }
 const LAYER := 2
 const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
 const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na Sklepie-przystanku
-## towar bez sztuk na sprzedaż – nie liczy się jako nowy
-const SOLD: Array[StringName] = [CounterSystem.WHY_SOLD_OUT, CounterSystem.WHY_LIMIT]
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
 ## otwarta zakładka-ekran (&"" – żadna)
@@ -61,9 +63,8 @@ var open_tab: StringName = &""
 
 ## żywe instancje – odczyt `is_open()`
 static var _live: Array[PanelTabs] = []
-## widziane w tym życiu (statyczne – panel bywa budowany od nowa): towary na półce, gotowe naczynia; `_seen_life` –
+## widziane w tym życiu (statyczne – panel bywa budowany od nowa): gotowe naczynia, schematy; `_seen_life` –
 ## instancja Lady (nowa w każdym życiu)
-static var _seen_shop: Dictionary = {}
 static var _seen_ready: Dictionary = {}
 static var _seen_schem: Dictionary = {}  # do chwili, gdy ekran Maszyn odda `schematics_mark_seen`
 static var _seen_life := 0
@@ -129,7 +130,7 @@ func _exit_tree() -> void:
 		AudioHub.set_tab_bed("")
 
 
-## Czy jakakolwiek zakładka-ekran (MACHINES/SHOP/ALEMBIC) jest otwarta. Zakładki nie emitują `screen_opened`
+## Czy jakikolwiek ekran z SCREENS (zakładka albo Sklep) jest otwarty. Zakładki nie emitują `screen_opened`
 ## (host zamyka je przy `screen_opened`), więc inne UI pytają tutaj.
 static func is_open() -> bool:
 	for t: PanelTabs in _live:
@@ -160,14 +161,12 @@ static func blocked() -> String:
 	return ""
 
 
-## Otwiera zakładkę `id` (ekran UI); `args` trafiają do `setup` (np. `{"tab": "schematics"}` dla sklepu).
-## Nic nie robi, gdy `blocked()` – inny ekran / nakładka / wybór ma pierwszeństwo.
+## Otwiera ekran `id`; `args` trafiają do `setup`. Nic nie robi, gdy `blocked()` – inny ekran / nakładka / wybór ma
+## pierwszeństwo – i gdy to Sklep poza swoim przystankiem.
 func open(id: StringName, args := {}) -> void:
 	if not SCREENS.has(id) or not ResourceLoader.exists(SCREENS[id]):
 		return
-	if blocked() != "":
-		return
-	if open_tab == id:
+	if blocked() != "" or open_tab == id or (id == SHOP and not _at_stop()):
 		return
 	_free_screen()
 	_transition(id)
@@ -176,7 +175,7 @@ func open(id: StringName, args := {}) -> void:
 		var a := {"tab": String(id)}
 		a.merge(args, true)
 		node.call(&"setup", a)
-	if node.has_signal(&"tab_requested"):  # ekran prosi o inną zakładkę (MASZYNY → sklep)
+	if node.has_signal(&"tab_requested"):  # ekran prosi o inną zakładkę
 		node.connect(&"tab_requested", func(to: StringName, to_args: Dictionary) -> void: open(to, to_args))
 	if node.has_signal(&"close_requested"):  # ‹ BACK / Esc – ekran prosi, host zamyka
 		node.connect(&"close_requested", _leave)
@@ -184,7 +183,7 @@ func open(id: StringName, args := {}) -> void:
 		if node.has_signal(sig):
 			node.connect(sig, func(what: Variant) -> void: emit_signal(sig, what))
 	_layer.add_child(node)
-	if id == &"shop" and _at_stop():
+	if id == SHOP:
 		node.add_child(ROUTE_STOP.new())
 	_screen = node
 	open_tab = id
@@ -208,9 +207,9 @@ func _card() -> bool:
 	return _screen is MachinesScreen and (_screen as MachinesScreen).is_card()
 
 
-## Gracz sam zamyka zakładkę: Sklep na przystanku trasy = idzie do następnego węzła.
+## Gracz sam zamyka ekran: ze Sklepu idzie do następnego węzła trasy.
 func _leave() -> void:
-	if open_tab == &"shop" and _at_stop():
+	if open_tab == SHOP and _at_stop():
 		GameAPI.decide({"id": PhaseSystem.ACTION_LEAVE_SHOP})
 	close()
 
@@ -223,8 +222,8 @@ static func _at_stop() -> bool:
 func _sync_stop() -> void:
 	var stop := _at_stop()
 	if stop and _screen == null and not PLACE.placing() and not ReelNearMiss.secret and blocked() == "":
-		open(&"shop")
-	elif _was_stop and not stop and open_tab == &"shop":
+		open(SHOP)
+	elif _was_stop and not stop and open_tab == SHOP:
 		close()
 	_was_stop = stop
 
@@ -337,7 +336,6 @@ func _new_in(id: StringName) -> bool:
 		return false
 	if _seen_life != Run.counter.get_instance_id():
 		_seen_life = Run.counter.get_instance_id()
-		_seen_shop = {}
 		_seen_ready = {}
 		_seen_schem = {}
 	match id:
@@ -350,14 +348,8 @@ func _new_in(id: StringName) -> bool:
 			if open_tab == id and not _card():
 				_seen_schem = ids
 			return not _seen_schem.has_all(ids.keys())
-		&"shop":
-			var stock := {}
-			for item in Run.counter.shelf:
-				if not SOLD.has(StringName(Run.counter.can_buy(item, {}, false)["why"])):
-					stock[item] = true
-			if open_tab == id:
-				_seen_shop = stock
-			return not _seen_shop.has_all(stock.keys())
+		&"journal":
+			return open_tab != id and not Meta.bestiary_new.is_empty()
 		&"alembic":
 			var ready := {}
 			for i in Run.survivors.cauldrons.size():

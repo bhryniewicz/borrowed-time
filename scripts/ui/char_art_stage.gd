@@ -217,6 +217,7 @@ func _update_alive_art(char_id: String) -> void:
 		return
 	_alive_mat.set_shader_parameter(&"art_tex", texture)
 	_alive_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
+	_alive_mat.set_shader_parameter(&"gas", CharEnterFx.GAS.get(StringName(char_id), Vector4.ZERO))
 	_ember_to = CharEnterFx.colors(char_id)["glow"]
 	_ember_step = EMBER_S
 

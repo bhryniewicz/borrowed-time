@@ -16,6 +16,7 @@ const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 
 ## Z10: zrodlo piasku za Krew (sand_added.source).
 const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
+const Journal := preload("res://scripts/systems/journal_system.gd")
 const TutorialSystem := preload("res://scripts/systems/tutorial_system.gd")
 
 var tick_count: int = 0
@@ -86,6 +87,8 @@ var traps: TrapSystem = null
 var battle: BattleReelSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
 var reels: ReelSystem = null
+## Dziennik: statystyki zlecenia i bestiariusz (slucha EventBus, nie tickuje).
+var journal: Journal = null
 ## Samouczek: jedna instancja na caly czas gry (start() jej nie rusza, poza systems; tick na koncu, takze w pauzie).
 var tutorial: TutorialSystem = TutorialSystem.new()
 
@@ -130,6 +133,7 @@ func start(opts: Dictionary = {}) -> void:
 	chute = ChuteSystem.new(victims, effects)
 	reels = ReelSystem.new()
 	profile = RunProfile.new()
+	journal = Journal.new()
 	survivors = SurvivorSystem.new(effects)
 	helpers = HelperSystem.new(effects)
 	years_sys = YearsSystem.new()
@@ -299,6 +303,8 @@ func dispose_systems() -> void:
 	# M9: RunProfile slucha EventBus (poza lista ticku).
 	if profile != null:
 		profile.dispose()
+	if journal != null:
+		journal.dispose()
 
 
 ## Jeden krok staly. Pauza zatrzymuje systemy bez runs_in_pause(); licznik ticku plynie zawsze.
@@ -365,6 +371,7 @@ func snapshot() -> Dictionary:
 		"battle_reels": battle.to_json() if battle != null else {"enabled": false},
 		"reels": reels.to_json() if reels != null else {},
 		"profile": profile.to_json() if profile != null else {},
+		"journal": journal.to_json() if journal != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},
 		"alembic": survivors.alembic_json() if survivors != null else {},
 		"helpers": helpers.to_json() if helpers != null else {},

@@ -26,6 +26,30 @@ func test_time_in_range_and_varies() -> void:
 	assert_gt(seen.size(), 10, "czas jest losowy")
 
 
+## Autor 28.12.2026: start zawsze pelne dziesiatki, w gore; losowanie bez zmian.
+func test_start_is_rounded_up_to_full_tens() -> void:
+	var step := DB.balance.s_to_ticks(float(DB.balance.get_value("phase.clock.round_start_to_s")))
+	assert_eq(step, DB.balance.s_to_ticks(10.0))
+	for i in LIVES:
+		var raw := _sand_for(i + 1, {"phase.clock.round_start_to_s": 0})
+		var full := _sand_for(i + 1, {"phase.clock.round_start_to_s": DB.balance.ticks_to_s(step)})
+		assert_eq(full % step, 0)
+		assert_between(full - raw, 0, step - 1)
+
+
+func test_rounding_examples() -> void:
+	for row: Array in [[593, 1.0, 600.0], [821, 1.0, 830.0], [600, 1.0, 600.0], [601, 1.0, 610.0]]:
+		_sand_for(1, {"phase.floor_time_s.min": row[0], "phase.floor_time_s.max": row[0]})
+		assert_eq(Hourglass.sand_s(), float(row[2]), str(row))
+	Flow.start({"phase.floor_time_s.min": 100, "phase.floor_time_s.max": 100})
+	Run.effects.add_mod(&"floor_time_mult", &"mult", 1.33, &"perk:test")
+	assert_true(Flow.until(PhaseSystem.OFFER))
+	var offer: Dictionary = GameAPI.snapshot()["run"]["phase"]["offer"]
+	assert_eq(float(offer["next_time_min_s"]), 140.0, "podglad = licznik")
+	assert_true(Flow.act(&"descend_floor"))
+	assert_eq(Hourglass.sand_s(), 140.0, "zaokraglenie po perkach")
+
+
 func test_same_seed_same_time() -> void:
 	assert_eq(_sand_for(5), _sand_for(5))
 

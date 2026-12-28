@@ -31,8 +31,6 @@ static func validate() -> Array[String]:
 			out.append("%s: ostatni wpis musi byc horda" % where)
 	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
 		out.append("balance.json phase.floor_time_s: 0 < min <= max")
-	if _num("break_seconds_min") < 1.0 or _num("break_seconds_max") < _num("break_seconds_min"):
-		out.append("balance.json phase.break_seconds_min/max: 1 <= min <= max")
 	out.append_array(PhaseReward.validate())
 	out.append_array(MachineHealth.validate())
 	out.append_array(PhaseSystem.Moves.validate())
@@ -41,6 +39,7 @@ static func validate() -> Array[String]:
 	out.append_array(PhaseSystem.PlayWait.validate())
 	out.append_array(PhaseSystem.Route.validate())
 	out.append_array(PhaseSystem.FloorGen.validate())
+	out.append_array(PhaseSystem.RoomChoice.validate())
 	out.append_array(TrapSystem.validate())
 	out.append_array(PhaseSystem.Pool.validate())
 	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
@@ -60,7 +59,7 @@ static func validate() -> Array[String]:
 		if bar.size() != PhaseSystem.BAR_TICKS or float(bar.min()) <= 0.0:
 			out.append("balance.json phase.boss.bar_ticks_hp.%s: [drobna, gruba], obie > 0" % k)
 	out.append_array(PhaseSystem.Depth.validate())
-	for k: String in ["boss.mini_hp", "boss.main_hp", "boss.deep_hp_mult", "spawn_batch"]:
+	for k: String in ["boss.mini_hp", "boss.random_hp", "boss.main_hp", "boss.deep_hp_mult", "spawn_batch"]:
 		if _num(k) < 1.0:
 			out.append("balance.json phase.%s musi byc >= 1" % k)
 	return out

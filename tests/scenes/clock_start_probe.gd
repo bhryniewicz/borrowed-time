@@ -2,13 +2,13 @@
 # licznik, a po zjeździe to samo na piętrze 2. Zrzut co klatkę od `floor_clock_ready`.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 30 res://tests/scenes/clock_start_probe.tscn -- --shots=<kat>
-#     [--floors=2] [--from=1] [--every=3] [--rm]
+#     [--floors=2] [--from=1] [--every=3] [--rm] [--tail=s po lądowaniu]
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const TAIL_S := 0.5
 
-var _arg := {"shots": "", "floors": "1", "every": "3", "from": "1"}
+var _arg := {"shots": "", "floors": "1", "every": "3", "from": "1", "tail": str(TAIL_S)}
 var _t := -1.0
 var _n := 0
 var _done := 0
@@ -29,6 +29,9 @@ func _ready() -> void:
 		print("czas gotowy ", p))
 	EventBus.floor_clock_started.connect(func(p: Dictionary) -> void:
 		print("%.2f zegar rusza %s, pełny=%s" % [_t, p, Run.sand_ticks == Run.phase.floor_time_ticks]))
+	EventBus.sand_changed.connect(func(p: Dictionary) -> void:
+		if _t >= 0.0:
+			print("%.2f piasek %s" % [_t, p]))
 	GameAPI.decide.call_deferred({"id": "begin_life", "params": {"seed": 11}})
 
 
@@ -42,7 +45,7 @@ func _process(delta: float) -> void:
 		get_viewport().get_texture().get_image().save_png("%s/p%d_%03d.png" % [_arg["shots"], _done + 1, _n])
 	_n += 1
 	_t += delta
-	if _t > float(DB.balance.get_value("ui.clock_start.seconds")) + TAIL_S:
+	if _t > float(DB.balance.get_value("ui.clock_start.seconds")) + float(_arg["tail"]):
 		_t = -1.0
 		_n = 0
 		_done += 1
@@ -63,6 +66,7 @@ func _descend() -> void:
 		return
 	GameAPI.decide({"id": "debug_skip_phase"})
 	for a: Dictionary in GameAPI.available_actions():
-		if String(a["id"]) in ["pick_reward", "side_deal_decline", "boss_card_done", "leave_shop"] and a["enabled"]:
+		if String(a["id"]) in ["pick_reward", "side_deal_decline", "boss_card_done", "leave_shop", "choice_pick"] \
+				and a["enabled"]:
 			GameAPI.decide({"id": a["id"], "params": a["params"]})
 			break

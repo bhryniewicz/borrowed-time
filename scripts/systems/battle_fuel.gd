@@ -1,6 +1,8 @@
 # Paliwo automatu bitewnego (27.12.2026, prosba autora: gramy za Dusze = ektoplazme, ktora napedza maszyne) · ROBOCZE.
 # Przelacznik battle_reels.fuel: souls = krecenie za cost_souls Dusz; currency = dawny slownik cost (Krew); both = jedno
 # i drugie. Stawka mnozy kazda kwote tak samo. Dotyczy platnosci pay currency i both; pay charges paliwa nie bierze.
+# Bieg moze zmienic paliwo efektem battle_fuel_set {fuel} (towar Sklepu coin_feed – kreci sie za monety, waluta blood);
+# stan: EffectSystem.battle_fuels, liczy sie ostatni wpis, zmiana -> battle_fuel_changed {mode, prev, source}.
 # Snapshot battle_reels.fuel (to samo pole fuel w battle_reels_spun, juz po zaplacie):
 #   {mode, currency, have, cost, pulls_left, charge, full}: currency – waluta, ktorej starczy na najmniej krecen;
 #   pulls_left przy wybranej stawce (-1 = krecenie nic nie kosztuje); charge 0..1 = have / full;
@@ -11,14 +13,38 @@ const MODE_SOULS := "souls"
 const MODE_CURRENCY := "currency"
 const MODE_BOTH := "both"
 const MODES: Array[String] = [MODE_SOULS, MODE_CURRENCY, MODE_BOTH]
+const EFFECT: StringName = &"battle_fuel_set"
 const SOULS := "souls"
 const WHY_NO_SOULS: StringName = &"no_souls"
 ## pulls_left, gdy krecenie jest darmowe.
 const FREE := -1
 
 
+## Paliwo w tym biegu: ostatni efekt battle_fuel_set, bez niego dane.
 static func mode() -> String:
+	if Run.effects != null and not Run.effects.battle_fuels.is_empty():
+		return str(Run.effects.battle_fuels[-1]["fuel"])
+	return data_mode()
+
+
+static func data_mode() -> String:
 	return str(_cfg("fuel", MODE_CURRENCY))
+
+
+## Zmienily sie efekty paliwa (EffectSystem); prev = paliwo sprzed zmiany.
+static func announce(prev: String, source: StringName) -> void:
+	if mode() != prev:
+		EventBus.emit(&"battle_fuel_changed", {"mode": mode(), "prev": prev, "source": String(source)})
+
+
+## Bledy jednego efektu battle_fuel_set.
+static func validate_effect(effect: Dictionary) -> Array[String]:
+	var fuel := str(effect.get("fuel", ""))
+	if not MODES.has(fuel):
+		return ["%s: fuel '%s' – dozwolone %s" % [EFFECT, fuel, ", ".join(MODES)]]
+	if fuel != MODE_SOULS and (_cfg("cost", {}) as Dictionary).is_empty():
+		return ["%s: fuel '%s' bez battle_reels.cost" % [EFFECT, fuel]]
+	return []
 
 
 ## Cena krecenia bez stawki {waluta: ile}.
@@ -61,9 +87,9 @@ static func to_json(price: Dictionary, base: Dictionary) -> Dictionary:
 ## Bledy battle_reels.fuel* (DB.validate).
 static func validate() -> Array[String]:
 	var out: Array[String] = []
-	if not MODES.has(mode()):
+	if not MODES.has(data_mode()):
 		out.append("balance.json battle_reels.fuel: dozwolone %s" % ", ".join(MODES))
-	if mode() != MODE_CURRENCY and int(_cfg("cost_souls", 0)) < 1:
+	if data_mode() != MODE_CURRENCY and int(_cfg("cost_souls", 0)) < 1:
 		out.append("balance.json battle_reels.cost_souls: >= 1 przy fuel souls albo both")
 	if int(_cfg("fuel_full_pulls", 0)) < 1:
 		out.append("balance.json battle_reels.fuel_full_pulls: >= 1")

@@ -1,11 +1,13 @@
 # Czekanie na PLAY (autor 27.12.2026: przed kazda fala, takze zwykla, gracz sam klika start). Pole PhaseSystem.play.
-# W fazach phase.wait_phases (przygotowania, przerwa, przed horda, Sklep) zegar pietra stoi: pauza
-#   Hourglass.PAUSE_WAVE_READY, bez limitu, az do start_wave / start_horde / leave_shop. Zakupy, budowa i automat
-#   dzialaja (to nie nakladka); Alembik i efekty na czas stoja razem z zegarem.
-# phase.wait_for_play = false: jak dawniej – zegar leci w przygotowaniach, a przerwa po zwyklej fali ma losowany limit.
+# Fazy z ACTIONS (przygotowania, miedzy falami, przed horda, Sklep) nie maja limitu ani wlasnego odliczania (autor
+#   28.12.2026: jeden licznik, czas pietra) – koncza je tylko start_wave / start_horde / leave_shop.
+# phase.clock.runs_in_prep = false: zegar pietra wtedy stoi (pauza Hourglass.PAUSE_WAVE_READY; zakupy, budowa i automat
+#   dzialaja, bo to nie nakladka, a Alembik i efekty na czas stoja razem z zegarem). true: zegar leci dalej, wiec
+#   dlugie przygotowanie skraca czas na walke, a zero w przygotowaniu konczy zycie.
 # Kazda zmiana (takze faza czekania -> inna faza czekania) -> play_wait_changed z polami to_json().
 extends RefCounted
 
+const KEY_RUNS := "phase.clock.runs_in_prep"
 const KIND_WAVE := "wave"
 const KIND_HORDE := "horde"
 const KIND_BOSS := "boss"
@@ -16,24 +18,24 @@ const ACTIONS := {
 	PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE, PhaseSystem.SHOP: PhaseSystem.ACTION_LEAVE_SHOP,
 }
 
-## Gra czeka na PLAY (pauza PAUSE_WAVE_READY jest na stosie).
+## Gra czeka na PLAY (zegar pietra moze przy tym leciec: clock_runs()).
 var held: bool = false
 
 
-## Czy w tej fazie gra czeka na gracza ze stojacym zegarem.
-static func wants(phase: StringName) -> bool:
-	return bool(DB.balance.get_value("phase.wait_for_play", false)) \
-		and (DB.balance.get_value("phase.wait_phases", []) as Array).has(String(phase))
+## Czy zegar pietra leci, gdy gra czeka na PLAY.
+static func clock_runs() -> bool:
+	return bool(DB.balance.get_value(KEY_RUNS, false))
 
 
 ## PhaseSystem po kazdej zmianie fazy (i po wczytaniu). true = stan czekania sie zmienil albo trwa w nowej fazie.
 func sync(phase: StringName) -> bool:
 	var was := held
-	held = wants(phase)
+	held = ACTIONS.has(phase)
+	var stands := held and not clock_runs()
 	var on_stack := Hourglass.is_paused_by(Hourglass.PAUSE_WAVE_READY)
-	if held and not on_stack:
+	if stands and not on_stack:
 		Hourglass.push_pause(Hourglass.PAUSE_WAVE_READY)
-	elif on_stack and not held:
+	elif on_stack and not stands:
 		Hourglass.pop_pause(Hourglass.PAUSE_WAVE_READY)
 	return was or held
 
@@ -66,7 +68,6 @@ func to_json() -> Dictionary:
 
 static func validate() -> Array[String]:
 	var out: Array[String] = []
-	for v: Variant in DB.balance.get_value("phase.wait_phases", []):
-		if not ACTIONS.has(StringName(str(v))):
-			out.append("balance.json phase.wait_phases: '%s' – faza bez akcji startu" % v)
+	if not DB.balance.get_value(KEY_RUNS, null) is bool:
+		out.append("balance.json %s: true albo false" % KEY_RUNS)
 	return out

@@ -212,7 +212,7 @@ func _play_death() -> void:
 	sprite.texture = UiAssets.texture(_ghost["art"])
 	sprite.texture_filter = UiAssets.texture_filter(_ghost["art"])
 	var mat := BossFigure.LOOK.material(true, UiAssets.entry(_ghost["art"]).get("look", {}))
-	BossFigure.LOOK.no_rim(mat)
+	BossFigure.LOOK.no_outline(mat)
 	sprite.material = mat
 	var rest: Rect2 = _ghost["rest"]
 	sprite.position = rest.position

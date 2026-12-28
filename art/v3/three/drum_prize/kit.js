@@ -1,13 +1,14 @@
-// Aparat „pikselowy”: bryły three.js → siatka 220×160 komórek z numerami tokenów palety (bez gradientów i połysku).
-// Jednostka świata = 1 komórka przy z = 0. Shader zapisuje numer barwy z rampy, numer części i głębię; po renderze ×4
+// Aparat: bryły three.js → siatka 440×320 komórek z numerami barw (bez gradientów i połysku).
+// Jednostka świata = 2 komórki przy z = 0 (kadr 220×160 jednostek; 29.12.2026 siatka dwa razy drobniejsza, jak ikony bębna). Shader zapisuje numer barwy z rampy, numer części i głębię; po renderze ×4
 // każda komórka dostaje barwę większościową, a na granicy części (bliższa zasłania dalszą) – obrys `void`.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export { THREE };
-export const W = 220, H = 160, SS = 4, FPS = 30;
+export const W = 440, H = 320, SS = 3, FPS = 30;
 export const TOK = ['void', 'void-deep', 'wall-seam', 'panel', 'ash-light', 'flesh-dark', 'flesh', 'bone-shade', 'bone',
-  'alarm', 'blood', 'scab', 'scab-dark', 'grace', 'grace-dark', 'iron-shadow'];
+  'alarm', 'blood', 'scab', 'scab-dark', 'grace', 'grace-dark', 'iron-shadow',
+  'scab-deep', 'gold-dark', 'gold-dark+gold', 'gold', 'gold+bone', 'grace-dark+grace'];  // te same nazwy w pack.py
 const KEY = { V: 0, X: 1, W: 2, A: 3, a: 4, f: 5, F: 6, b: 7, B: 8, R: 9, r: 10, D: 11, S: 12, G: 13, g: 14, I: 15 };
 // rampy jak w art/v3/gen_drum_symbols.py (ciemny → jasny)
 export const BONE = 'fFbBB', CLOTH = 'fFFbbB', STEEL = 'WAaafFb', STEELB = 'WAaafFbB', DARK = 'XWAAa', RED = 'SDrrR',
@@ -73,6 +74,46 @@ export function mat(ramp, part = newPart(), o = {}) {
         gl_FragColor = vec4(c, part, floor(d / 256.0), mod(floor(d), 256.0)) / 255.0;
       }`,
   });
+}
+// Materiał ikon malowanych (art/v3/gen_icons_painted.py, RAMPS): progi jasności 0…1 → barwa. Dzięki niemu pokaz bierze
+// TE SAME bryły co symbole bębna (ikony/G3/g3.js, ikony/G1/g1.js) i ma ich barwy.
+const RAMPS = {
+  ink: [[0, 'void']],
+  gold: [[0, 'scab-dark'], [0.08, 'gold-dark'], [0.32, 'gold-dark+gold'], [0.52, 'gold'], [0.84, 'gold+bone'], [0.97, 'bone']],
+  dark: [[0, 'void'], [0.62, 'scab-deep'], [0.92, 'gold-dark']],
+  steel: [[0, 'wall-seam'], [0.14, 'panel'], [0.28, 'ash-light'], [0.42, 'flesh-dark'], [0.56, 'flesh'], [0.74, 'bone-shade'], [0.92, 'bone']],
+  bone: [[0, 'scab-dark'], [0.10, 'flesh-dark'], [0.28, 'flesh'], [0.46, 'bone-shade'], [0.68, 'bone']],
+  red: [[0, 'scab-deep'], [0.14, 'scab-dark'], [0.28, 'scab'], [0.48, 'blood'], [0.88, 'alarm']],
+  leather: [[0, 'void'], [0.08, 'scab-deep'], [0.20, 'scab-dark'], [0.44, 'scab'], [0.95, 'blood']],
+  ember: [[0, 'blood'], [0.45, 'alarm']],
+  ghost: [[0, 'panel'], [0.07, 'grace-dark'], [0.24, 'grace-dark+grace'], [0.42, 'grace']],
+  cloth: [[0, 'scab-dark'], [0.20, 'flesh-dark'], [0.46, 'flesh'], [0.76, 'bone-shade']],
+  paper: [[0, 'flesh'], [0.10, 'bone-shade'], [0.40, 'bone']],
+  grey: [[0, 'void'], [0.16, 'wall-seam'], [0.40, 'panel'], [0.74, 'ash-light']],
+};
+export function paint(name, part, tone = 1) {
+  const m = mat('V', part), r = RAMPS[name];
+  if (!r) throw new Error(`brak rampy ${name}`);
+  m.uniforms.ramp.value = [...r.map(([, k]) => TOK.indexOf(k)), ...Array(8 - r.length).fill(0)];
+  m.uniforms.n.value = r.length;
+  m.uniforms.at = { value: [...r.map(([v]) => v), ...Array(8 - r.length).fill(9)] };
+  m.uniforms.tone = { value: tone };
+  m.side = THREE.DoubleSide;
+  m.fragmentShader = m.fragmentShader.replace('uniform float ramp[8];', 'uniform float ramp[8], at[8], tone;')
+    .replace('if (flat_) i = n - 1;', `float v = (0.10 + 0.95 * max(dot(N, normalize(vec3(-4.2, 4.2, 4.4))), 0.0)) * tone + gain;
+        i = 0; for (int k = 1; k < 8; k++) if (k < n && v >= at[k]) i = k;`);
+  return m;
+}
+/** Bryła ikony (klocki icons_painted/kit.js) z materiałami pokazu; `ramps` = podmiana ramp jak w g3.json. */
+export function adopt(root, ramps = {}, names) {
+  const ids = new Map();
+  root.traverse((m) => {
+    if (!m.isMesh) return;
+    const { ramp, part } = m.userData, n = names[ramp];
+    if (!ids.has(part)) ids.set(part, newPart());
+    m.material = paint(ramps[n] ?? n, ids.get(part), Math.min(m.material.color.r / 0.62, 2.4));
+  });
+  return root;
 }
 export const setColor = (m, k) => { m.uniforms.over.value = k ? KEY[k] : -1; };
 
@@ -225,7 +266,7 @@ export function shoot(scene) {
   if (!R) {
     R = new THREE.WebGLRenderer({ antialias: false, alpha: true });
     RT = new THREE.WebGLRenderTarget(W * SS, H * SS, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-    cam = new THREE.PerspectiveCamera(2 * Math.atan(H / 2 / 420) * 57.29578, W / H, 200, 640);
+    cam = new THREE.PerspectiveCamera(2 * Math.atan(80 / 420) * 57.29578, W / H, 200, 640);
     cam.position.z = 420;
   }
   R.setRenderTarget(RT);

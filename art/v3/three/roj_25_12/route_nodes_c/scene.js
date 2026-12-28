@@ -3,8 +3,8 @@
 import * as T from 'three';
 T.ColorManagement.enabled = false;
 const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
-const W = { boss: 88, floor_boss: 88, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 72, HH = kind === 'here' ? 24 : H;
-const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, 
+const W = { boss: 80, floor_boss: 80, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 64, HH = kind === 'here' ? 24 : H;
+const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, wood: 12,
   red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
@@ -123,10 +123,20 @@ function firmDoor(hell) {
   if (hell) { for (const x of [-2.2, 2.2]) box(x - .8, -7, x + .8, 3.8, 1, 'iron', 8.4); for (const y of [9, 16.4]) box(-12, y - 1.5, 12, y + 1.5, 1.6, 'iron', 7.4); }
   else { for (const s of [-1, 1]) ext([[s * 6.2 - 3.4, 8], [s * 6.2 + 3.4, 8], [s * 6.2 + 3.4, 17.6], [s * 6.2 - 3.4, 17.6]], .6, .3, 'bone', 0, 0, 6.8); }
 }
+/** „Co dalej?”: troje jednakowych zamkniętych drzwi – środkowe z przodu, boczne niższe; nic nie zdradza, co za nimi. */
+function doors() {
+  const arch = (w, top, bot) => { const p = [[-w, bot]]; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, bot]); return p; };
+  const one = (x, w, top, z) => {
+    ext(arch(w, top, 20), 2.4, 1.2, 'bone', x, 0, z);
+    ext(arch(w - 3.4, top + 3.4, 20), 2, 1, 'wood', x, 0, z + 2.6);
+    ball(1.7, 'gold', x + w - 6.6, 5, z + 7);
+  };
+  one(-16.6, 8.6, -11, 0); one(16.6, 8.6, -11, 0); one(0, 11, -20, 5);
+}
 // ---------------------------------------------------------------- złożenie
+const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
 function windowed(w, boss) {
-  rail(0, w);
-  const x0 = 4, x1 = w - 4, y0 = 18, y1 = 73.5;
+  const x0 = 0, x1 = w, y0 = 18, y1 = 73.5;
   frame(x0, y0, x1, y1, 8, 5, 6, 'iron', 0, 1.2);
   if (boss) frame(x0 + 3.2, y0 + 3.2, x1 - 3.2, y1 - 3.2, 7, 1.7, 1.4, 'red', 6.4, .4);
   box(x0 + 3, y0 + 3, x1 - 3, y1 - 3, .4, 'recess', 0);
@@ -149,14 +159,20 @@ else if (kind.startsWith('cap')) {
   for (const x of [8.6, 19.4]) rivet(x, 17.8, 7.4);
   ball(1.9, 'bone', 14, 17.8, 7.4);
 } else {
-  windowed(W, W === 88);
+  const old = new Set(scene.children);
+  windowed(W, W === 80);
   if (kind === 'battle') at(W / 2, mid + 1.4, .95, () => { sword(.82, 0); sword(-.82, 5); });
   if (kind === 'mini_boss') at(W / 2, mid + .6, .94, beast);
   if (kind === 'floor_boss') at(W / 2, mid + .6, 1.08, beast);
   if (kind === 'boss') at(W / 2, mid + 1, 1.06, king);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
+  if (kind === 'choice') at(W / 2, mid - .2, .8, doors);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
+  const g = new T.Group();
+  for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);
+  g.scale.set(GAP, GAP, 1); g.position.set(W / 2 * (1 - GAP), -MY * (1 - GAP), 0); scene.add(g);
+  rail(0, W);
 }
 const cam = new T.OrthographicCamera(-W / 2, W / 2, HH / 2, -HH / 2, 1, 600);
 cam.position.set(W / 2, -HH / 2, 300); cam.lookAt(W / 2, -HH / 2, 0);

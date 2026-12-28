@@ -30,7 +30,8 @@ func before_each() -> void:
 	GameAPI.tutorial_ui = true
 	Meta.reset()
 	DB.floors = {"plans": PLANS.duplicate(true)}
-	var over := {"phase.floors.base": PLANS.size(), "phase.boss.mini_hp": 2, "phase.boss.main_hp": 3,
+	var over := {"phase.floors.base": PLANS.size(), "phase.boss.mini_hp": 2,
+		"phase.boss.random_hp": 2, "phase.boss.main_hp": 3,
 		"phase.traps.abilities": false, "phase.route.shop_every_floors": 0,
 		"phase.route.event.enabled": false}
 	for k: String in over:

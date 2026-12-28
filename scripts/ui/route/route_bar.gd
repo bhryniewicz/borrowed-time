@@ -1,10 +1,13 @@
 # RouteBar – pasek trasy piętra u góry pola (PhaseHud, 25.12.2026; przełącznik `ui.route_bar`): tablica kursu windy.
 # Same węzły `run.phase.route` po kolei: walka, mini-boss, Sklep, oferta na boku, boss; bez numeru i nazwy piętra –
-# te pokazuje tylko plansza tytułowa na starcie piętra (autor 27.12.2026). Zaliczone są zielone i mają pieczątkę,
+# te pokazuje tylko plansza tytułowa na starcie piętra (autor 27.12.2026). Zaliczone są w zieleni gry
+# (`grace` / `grace-dark` w grafice, bez przygaszania) i mają pieczątkę,
 # bieżący świeci (jasna obwódka), następny jest przyciemniony (`ui.route_next_light`), dalsze są wygaszone;
 # wózek pod węzłem to znacznik „tu jesteś”. Przy wejściu do następnego węzła wózek podjeżdża
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
-# Najechanie na węzeł: nazwa i stan. Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
+# Widać najwyżej `ui.route_max_visible` węzłów (28.12.2026): dłuższa trasa przesuwa się pod oknem razem z wózkiem,
+# a brzeg, za którym jest dalszy ciąg, blaknie. Okno nie zmienia szerokości przez całe piętro.
+# Najechanie na węzeł: mały dymek z samą nazwą (RouteTip). Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
@@ -15,10 +18,9 @@ const HEIGHT := 86.0  # razem z wózkiem wystającym pod ramę
 const BOARD_H := 75.6
 const HERE_TOP := 57.0  # czubek wózka zachodzi na dolną ramę okienka
 const HERE_K := 1.3  # wózek większy od reszty paska
-const CHECK_AT := Vector2(21, 51)  # środek pieczątki od środka węzła i góry paska
-const CHECK_K := 1.15
+const CHECK_AT := Vector2(19, 54)  # środek pieczątki od środka węzła i góry paska
+const CHECK_K := 0.9
 const FAR := Color(0.62, 0.62, 0.68)  # dalsza trasa bez światła
-const SEEN := Color(0.84, 0.92, 0.84)
 const HOT := 1.18
 const WAIT_S := 0.35  # najpierw wjeżdża pasek, potem rusza wózek
 const BLINK_S := 0.6
@@ -30,6 +32,8 @@ const DONE := "done"
 const CURRENT := "current"
 const NEXT := "next"
 const LOCKED := "locked"
+const TIP := preload("res://scripts/ui/route/route_tip.gd")
+const EDGE_SHADER := preload("res://shaders/route_edge.gdshader")
 
 var ready_to_start := false:
 	set(v):
@@ -49,8 +53,10 @@ var max_w := INF
 var _route: Array = []
 var _depth := 0
 var _at := -1  # węzeł, przy którym stoi wózek
-var _x := 0.0  # wózek teraz
+var _x := 0.0  # wózek teraz (px całej trasy)
 var _from := 0.0
+var _scroll := 0.0  # o tyle trasa jest przesunięta pod oknem
+var _scroll_from := 0.0
 var _slide := 0.0  # od ruszenia wózka; < 0 – jeszcze czeka
 var _riding := false
 var _dim := false
@@ -64,6 +70,9 @@ func _init() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var mat := ShaderMaterial.new()
+	mat.shader = EDGE_SHADER
+	material = mat
 
 
 func _ready() -> void:
@@ -85,17 +94,17 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 	if here != _at or depth != _depth:
 		var ride := _at >= 0 and here > _at and depth == _depth and not Settings.reduce_motion
 		_from = _x
+		_scroll_from = _scroll
 		_slide = -WAIT_S
-		if not ride and here >= 0:
-			_x = node_rect(here).get_center().x
 		_riding = ride
 		_at = here
 		_depth = depth
 	_ride(delta)
 	_dim = ready_to_start and not hot and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
-	var sig := "%s|%s|%s" % [states(), _x, _dim]
+	var sig := "%s|%s|%s|%s" % [states(), _x, _scroll, _dim]
 	if sig != _sig:
 		_sig = sig
+		_sync_edge()
 		queue_redraw()
 
 
@@ -104,19 +113,60 @@ func arrive(phase: Dictionary) -> void:
 	_route = phase.get("route", [])
 	_depth = int(phase.get("depth", 1))
 	_at = maxi(spot(_route) - 1, -1)
-	if _at >= 0:
-		_x = node_rect(_at).get_center().x
+	_settle()
 
 
 func _ride(delta: float) -> void:
 	if not _riding:
+		_settle()
 		return
 	_slide += delta
-	var to := node_rect(_at).get_center().x
+	var to := _strip_rect(_at).get_center().x
 	var k := clampf(_slide / maxf(0.01, float(DB.balance.get_value("ui.route_slide_s", 0.0))), 0.0, 1.0)
-	_x = lerpf(_from, to, k * k * (3.0 - 2.0 * k))
+	k = k * k * (3.0 - 2.0 * k)
+	_x = lerpf(_from, to, k)
+	_scroll = lerpf(_scroll_from, _scroll_for(_at), k)
 	if k >= 1.0:
 		_riding = false
+
+
+## Wózek i okno od razu na swoim miejscu.
+func _settle() -> void:
+	_scroll = _scroll_for(_at)
+	if _at >= 0:
+		_x = _strip_rect(_at).get_center().x
+
+
+static func max_visible() -> int:
+	return maxi(1, int(DB.balance.get_value("ui.route_max_visible", 1)))
+
+
+## Pierwszy węzeł okna, gdy wózek stoi przy `at`: bieżący stoi tuż przed środkiem okna,
+## więc dalszej trasy widać o węzeł więcej niż przebytej.
+func first_visible(at: int) -> int:
+	var n := max_visible()
+	return clampi(at - floori((n - 1) / 2.0), 0, maxi(0, _route.size() - n))
+
+
+func _scroll_for(at: int) -> float:
+	var first := first_visible(at)
+	if first >= _route.size() - max_visible():
+		return maxf(0.0, _strip_width() - _width())  # koniec trasy: domknięcie ramy przy prawym brzegu
+	return _strip_rect(first).position.x - _edge()
+
+
+## Od brzegu okna do pierwszego całego węzła.
+static func _edge() -> float:
+	return _w(&"route_cap_l") + _w(&"route_link")
+
+
+func _sync_edge() -> void:
+	var edge := Vector2(_edge(), _w(&"route_cap_r"))
+	var hidden := Vector2(_scroll, _strip_width() - size.x - _scroll).snappedf(0.01)
+	var mat := material as ShaderMaterial
+	mat.set_shader_parameter(&"width", size.x)
+	mat.set_shader_parameter(&"edge", edge)
+	mat.set_shader_parameter(&"more", (hidden / edge).clampf(0.0, 1.0))
 
 
 ## Węzeł „tu jesteś”: bieżący, a gdy go nie ma (nagroda, „Co dalej?”) – ostatni zaliczony.
@@ -144,11 +194,18 @@ func riding() -> bool:
 
 
 func marker_x() -> float:
-	return _x
+	return _x - _scroll
 
 
-## Miejsce węzła na pasku (px paska).
+## Miejsce węzła na pasku (px paska); schowany węzeł leży poza jego szerokością.
 func node_rect(i: int) -> Rect2:
+	var r := _strip_rect(i)
+	r.position.x -= _scroll
+	return r
+
+
+## Miejsce węzła na całej trasie.
+func _strip_rect(i: int) -> Rect2:
 	var x := _w(&"route_cap_l")
 	for k in i + 1:
 		x += _w(&"route_link")
@@ -171,12 +228,16 @@ func node_text(i: int) -> String:
 	var door := str(n.get("door", ""))  # firma, której drzwi gracz wybrał (węzeł oferty)
 	if door != "":
 		title += " · " + tr("UI_ROUTE_EVENT_" + door.to_upper())
-	return "%s\n%s" % [title, tr("UI_ROUTE_" + str(n["state"]).to_upper())]
+	return title
 
 
 ## Nazwa bieżącego węzła.
 func here_text() -> String:
-	return tr("UI_ROUTE_" + str(_route[_at]["kind"]).to_upper()) if _at >= 0 else ""
+	return node_text(_at) if _at >= 0 else ""
+
+
+func _make_custom_tooltip(text: String) -> Object:
+	return TIP.new(text)
 
 
 func _get_tooltip(at: Vector2) -> String:
@@ -224,8 +285,20 @@ static func node_id(n: Dictionary, last := false) -> StringName:
 	return own if door != "" and UiAssets.has(own) else StringName(FMT % [n["kind"], n["state"]])
 
 
+## Cała trasa z końcami ramy.
+func _strip_width() -> float:
+	return _strip_rect(_route.size()).position.x - _w(&"route_link") + _w(&"route_cap_r")
+
+
+## Okno: najszerszy odcinek `max_visible` węzłów trasy, z miejscem na końce ramy.
 func _width() -> float:
-	return node_rect(_route.size()).position.x - _w(&"route_link") + _w(&"route_cap_r")
+	var n := max_visible()
+	if _route.size() <= n:
+		return _strip_width()
+	var out := 0.0
+	for i in _route.size() - n + 1:
+		out = maxf(out, _strip_rect(i + n - 1).end.x - _strip_rect(i).position.x)
+	return out + _edge() + _w(&"route_cap_r")
 
 
 func _draw() -> void:
@@ -243,7 +316,7 @@ func _draw() -> void:
 	for i in _route.size():
 		if str(_route[i]["state"]) == DONE:
 			var mark := UiAssets.texture(&"route_check").get_size() * SC * CHECK_K
-			var at := Vector2(node_rect(i).get_center().x, 0) + CHECK_AT - mark * 0.5
+			var at := Vector2(_strip_rect(i).get_center().x, 0) + CHECK_AT - mark * 0.5
 			_sprite(&"route_check", at, Color.WHITE, CHECK_K)
 	if _at >= 0:
 		_sprite(&"route_here", Vector2(_x - _w(&"route_here") * HERE_K * 0.5, HERE_TOP), Color.WHITE, HERE_K)
@@ -253,8 +326,6 @@ func _light(state: String) -> Color:
 	match state:
 		LOCKED:
 			return FAR
-		DONE:
-			return SEEN
 		CURRENT:
 			var k := HOT if hot and ready_to_start else (DIM if _dim else 1.0)
 			return Color(k, k, k)
@@ -273,6 +344,7 @@ func _put(id: StringName, x: float, col := Color.WHITE) -> float:
 	return x + _w(id)
 
 
+## `at` – miejsce na całej trasie.
 func _sprite(id: StringName, at: Vector2, col := Color.WHITE, k := 1.0) -> void:
 	var tex := UiAssets.texture(id)
-	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC * k), false, col)
+	draw_texture_rect(tex, Rect2(at - Vector2(_scroll, 0), tex.get_size() * SC * k), false, col)

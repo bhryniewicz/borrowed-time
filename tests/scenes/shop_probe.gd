@@ -1,11 +1,11 @@
 # Sonda Sklepu Demona v3 (Grafik, 21.12.2026): Piwnica (main.tscn) ze stanem – Krew / Dusze / Złom – i sklep otwarty
-# tak jak otwiera go ikona prawego panelu (`PanelTabs.open(&"shop")` – ikona świeci jako aktywna). Sklep = jeden stały
+# tak jak na przystanku trasy (sonda ustawia fazę `shop` wprost; zakładki Sklepu nie ma od 28.12.2026). Jeden stały
 # rząd towarów z półki (bez zakładek i schematów). Bez zapisu Meta.
 # Użycie: godot --path . res://tests/scenes/shop_probe.tscn --write-movie <out>.avi --fixed-fps 60 \
 #   [-- --locale=pl] [--still] [--hover=i|reset] [--reset] [--target] [--reset-film] [--poor]
 #   [--shot=<png>] [--note=wall] [--hold=<s>]
 #   --hold=<s> – film: po zakupach sonda stoi w sklepie jeszcze <s> sekund (odsłuch tła zakładki), potem Esc.
-#   bez --still – film: wejście z Piwnicy (klik w ikonę sklepu), najechanie po ramkach, kupno towaru, najechanie na
+#   bez --still – film: wejście z Piwnicy (przystanek otwiera Sklep), najechanie po ramkach, kupno towaru, najechanie na
 #   towar, którego nie stać, wyjście Esc (pikselowy kursor rysowany przez sondę).
 #   --still – sam sklep (zrzut); --hover=i – najechana i-ta ramka; --reset – po 1 s
 #   reset sklepu (podmiana półki); --target – z --reset: okienko wyboru Maszyny dla Szału.
@@ -128,13 +128,11 @@ func _run() -> void:
 	await _leave()
 
 
-## Wejście: kursor na ikonę sklepu w prawym panelu, klik.
+## Wejście: zaczyna się przystanek, Sklep otwiera się sam.
 func _enter() -> void:
 	await _wait(1.0)
-	_target = _center(_tabs.button(&"shop"))
-	await _wait(0.9)
-	_tabs.button(&"shop").pressed.emit()
-	await _wait(0.2)
+	Run.phase.phase = PhaseSystem.SHOP
+	await _wait(0.4)
 	_shop = _find_shop()
 	await _wait(1.0)
 
@@ -166,7 +164,8 @@ func _film_reset() -> void:
 
 func _open(args: Dictionary) -> void:
 	if _tabs != null:
-		_tabs.open(&"shop", args)
+		Run.phase.phase = PhaseSystem.SHOP
+		_tabs.open(PanelTabs.SHOP, args)
 	_shop = _find_shop()
 
 

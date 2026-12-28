@@ -9,6 +9,17 @@ extends RefCounted
 const DIM := 0.62
 
 
+## Czy UI w ogóle pokazuje poziomy trudności (`ui.difficulty.visible`; ukryte = logika działa dalej).
+static func levels_visible() -> bool:
+	return bool(DB.balance.get_value("ui.difficulty.visible", true))
+
+
+## Czy postać `who` ma z czego wybierać: otwarty więcej niż jeden poziom (autor 28.12.2026).
+static func levels_choice(who: StringName) -> bool:
+	return levels_visible() and StartFlow.difficulties(who).filter(
+		func(l: Dictionary) -> bool: return not bool(l.get("locked", false))).size() > 1
+
+
 ## Postacie ze snapshotu w kolejności `order`.
 static func characters(snap: Dictionary) -> Array:
 	var out: Array = (snap.get("characters", []) as Array).duplicate()

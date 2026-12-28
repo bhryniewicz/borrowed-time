@@ -5,6 +5,8 @@
 #   przemiana panelu) – szara ramka. Niepełna nie reaguje, dymek podaje postęp liczbami.
 # * AUTO: komory jak zawsze, bez przycisków; przy tej, która rzuciła się sama, plakietka „AUTO”.
 # * JEDNA CZĘŚĆ: pod tabliczką mała blaszka z nazwą brakującej.
+# KAMIENNE TABLICZKI (battle_spell_stones.gd, 29.12.2026): przycisk = cały kamień, światło rysuje kamień (`shine`),
+# wszystko w jednej zieleni; bez ramek i plakietki AUTO.
 # Barwy: `ui.skill_fx.<id>` (te same co efekt na salę). Tylko czyta stan ze skóry i woła GameAPI.
 # „Ogranicz ruch”: bez poświaty, pulsu i błysku – sama jasna ramka.
 extends Control
@@ -17,10 +19,12 @@ const HIT := Rect2(-32, -58, 64, 122)  # od środka komory
 const BOX := Rect2(-29, -52, 58, 112)
 const LINE := 3.0
 const EDGE := 1.0
+const STONES := preload("res://scripts/ui/battle_spell_stones.gd")
 const CORNER := 9.0
 const PULSE_S := 1.1
 const PULSE_LOW := 0.4
 const PULSE_STEPS := 8.0
+const STONE_LOW := 0.5  # światło kamienia nie schodzi niżej
 const BURST_S := 0.28
 const BURST_PX := 12.0
 const BURST_STEP := 3.0
@@ -73,7 +77,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	for i in mini(_points().size(), skin._spells.size()):
+	for i in skin._spells.size() if skin._stones != null else mini(_points().size(), skin._spells.size()):
 		_slots.append(_slot(i))
 	_sign = Control.new()
 	_sign.name = "MissingPart"
@@ -104,6 +108,13 @@ func auto_tag(id: String) -> bool:
 	return skin._lit.has(id) and _how.get(id, "") in [TRIGGER.BY_AUTO]
 
 
+## Światło czekającego kamienia (0 – klik nic nie zrobi).
+func shine(id: String) -> float:
+	if not clickable(id):
+		return 0.0
+	return 1.0 if _hot == id or Settings.reduce_motion else lerpf(STONE_LOW, 1.0, _pulse())
+
+
 func missing_shown() -> bool:
 	return _sign.visible
 
@@ -125,14 +136,19 @@ func _slot(i: int) -> Control:
 	var id: String = skin._spells[i]["id"]
 	var s := Control.new()
 	s.name = "Skill_" + id
-	s.position = BattleSkin._v2(_points()[i]) + HIT.position
-	s.size = HIT.size
+	var hit := _stone(i) if skin._stones != null else Rect2(skin.spot(i) + HIT.position, HIT.size)
+	s.position = hit.position
+	s.size = hit.size
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	s.gui_input.connect(_on_input.bind(id))
 	s.mouse_entered.connect(func() -> void: _hot = id)
 	s.mouse_exited.connect(func() -> void: _hot = "" if _hot == id else _hot)
 	add_child(s)
 	return s
+
+
+func _stone(i: int) -> Rect2:
+	return STONES.box(i, skin._spells.size())
 
 
 func _on_input(e: InputEvent, id: String) -> void:
@@ -213,8 +229,13 @@ func _read_sign(manual: bool) -> void:
 	_sign_text = tr("UI_SKILL_MISSING_FMT").format({"part": part, "n": have.size(), "need": TRIGGER.parts().size()})
 	_sign.tooltip_text = tr("UI_SKILL_MISSING_TIP_FMT").format({"part": part})
 	_sign.size = Vector2(roundf(_width(_sign_text) + SIGN_PAD * 2.0), SIGN_H)
-	_sign.position = Vector2(roundf(BattleSkin.CENTER.x - _sign.size.x * 0.5), SIGN_Y - SIGN_H * 0.5)
+	_sign.position = Vector2(roundf(BattleSkin.CENTER.x - _sign.size.x * 0.5), roundf(_sign_y() - SIGN_H * 0.5))
 	_sign.queue_redraw()
+
+
+## Na tabliczkach blaszka leży na szparze między rzędami.
+func _sign_y() -> float:
+	return STONES.AREA.get_center().y if skin._stones != null else SIGN_Y
 
 
 ## Nazwa towaru Sklepu, który daje część `id`.
@@ -229,7 +250,7 @@ static func part_name_key(id: String) -> String:
 # --- rysowanie -------------------------------------------------------------------------------------------------
 
 func _draw_glow() -> void:
-	if Settings.reduce_motion:
+	if Settings.reduce_motion or skin._stones != null:
 		return
 	var tex := UiAssets.texture(BattleSkin._id("niche"))
 	var dy := float(UiAssets.entry(BattleSkin._id("niche"))["dy"])
@@ -246,13 +267,24 @@ func _draw_glow() -> void:
 func _draw() -> void:
 	for i in _slots.size():
 		var id: String = skin._spells[i]["id"]
-		var at := BattleSkin._v2(_points()[i])
+		var at := skin.spot(i)
+		if skin._stones != null:
+			_draw_on_stone(id, _stone(i))
+			continue
 		if skin.is_charged(id):
 			_draw_ready(id, at)
 		if _burst.has(id) and not Settings.reduce_motion:
 			_draw_burst(id, at, float(_burst[id]) / BURST_S)
 		if auto_tag(id):
 			_draw_tag(at)
+
+
+func _draw_on_stone(id: String, box: Rect2) -> void:
+	var n := int(_shot(id).get("count", 1)) if skin.is_charged(id) else 1
+	if n > 1:
+		_plate("×%d" % n, Vector2(box.end.x - 22.0, box.position.y + 18.0), Pal.VOID)
+	if _burst.has(id) and not Settings.reduce_motion:
+		draw_rect(box.grow(-6.0), Color(Pal.GRACE, 0.6 * (1.0 - float(_burst[id]) / BURST_S)))
 
 
 func _draw_ready(id: String, at: Vector2) -> void:

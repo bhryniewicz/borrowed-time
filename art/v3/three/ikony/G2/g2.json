@@ -1,10 +1,10 @@
 [
-  {"icon": "bolt", "file": "assets/ui/reels/sym_bolt.png", "canvas": [84, 84], "box": [45, 69], "at": [-1, -1]},
-  {"icon": "mark", "file": "assets/ui/reels/sym_mark.png", "canvas": [84, 84], "box": [57, 75], "at": [-1, -1]},
-  {"icon": "frenzy", "file": "assets/ui/reels/sym_frenzy.png", "canvas": [84, 84], "box": [75, 75], "at": [-1, -1]},
-  {"icon": "rain", "file": "assets/ui/reels/sym_rain.png", "canvas": [84, 84], "box": [69, 66], "at": [-1, 0]},
-  {"icon": "overtime", "file": "assets/ui/reels/sym_overtime.png", "canvas": [84, 84], "box": [57, 75], "at": [-1, -1]},
-  {"icon": "repair", "file": "assets/ui/reels/sym_repair.png", "canvas": [84, 84], "box": [78, 78], "at": [0, 0]},
-  {"icon": "cleanup", "file": "assets/ui/reels/sym_cleanup.png", "canvas": [84, 84], "box": [78, 78], "at": [-3, 0], "ramps": {"green": "green_mix"}},
-  {"icon": "blast", "file": "assets/ui/reels/sym_blast.png", "canvas": [84, 84], "box": [69, 72], "at": [2, 0], "ramps": {"grey": "glass"}}
+  {"icon": "bolt", "file": "assets/ui/reels/sym_bolt.png", "canvas": [84, 84], "box": [46, 58], "at": [0, 0], "glow": [[2, "volt", 255], [2, "volt", 150], [2, "volt-dark", 150], [2, "volt-dark", 70]]},
+  {"icon": "mark", "file": "assets/ui/reels/sym_mark.png", "canvas": [84, 84], "box": [66, 66], "at": [0, 0]},
+  {"icon": "frenzy", "file": "assets/ui/reels/sym_frenzy.png", "canvas": [84, 84], "box": [66, 66], "at": [0, 0]},
+  {"icon": "rain", "file": "assets/ui/reels/sym_rain.png", "canvas": [84, 84], "box": [66, 66], "at": [0, 0]},
+  {"icon": "overtime", "file": "assets/ui/reels/sym_overtime.png", "canvas": [84, 84], "box": [66, 66], "at": [0, 0]},
+  {"icon": "repair", "file": "assets/ui/reels/sym_repair.png", "canvas": [84, 84], "box": [68, 68], "at": [0, 0]},
+  {"icon": "cleanup", "file": "assets/ui/reels/sym_cleanup.png", "canvas": [84, 84], "box": [68, 68], "at": [0, 0], "ramps": {"green": "green_mix"}},
+  {"icon": "blast", "file": "assets/ui/reels/sym_blast.png", "canvas": [84, 84], "box": [62, 64], "at": [0, 0], "ramps": {"grey": "glass"}}
 ]

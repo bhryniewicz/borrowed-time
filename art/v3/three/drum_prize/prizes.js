@@ -1,7 +1,7 @@
 // Pokazy wygranych wielkiego bębna: jedna scena na nagrodę, update(t) – czysta funkcja czasu (30 kl./s).
 // Zdarzenia (s) idą do manifestu: `hit` – kulminacja (wstrząs, błysk), `out` – początek wyjścia (tu wskakuje klik),
 // `still` – klatka dla „Ogranicz ruch”, `hold` – klatka, na której schemat stoi, póki rysuje się tusz.
-import * as K from './kit.js';
+import * as K from './prizekit.js';
 import * as M from './models.js';
 const { THREE, add, grp, mat, box, ball, tube, seg, lerp, clamp, smooth, outC, inC, backOut, wob, Drops, rng } = K;
 
@@ -77,6 +77,55 @@ function blood() {
   } };
 }
 
+// Monety (skórka `coins`): stojąca moneta wyskakuje i wiruje, wbija się w stos – stos wybucha monetami.
+function coins() {
+  const scene = new THREE.Scene(), g = grp(scene, 0, 0), T = { hit: 0.7, out: 1.3, end: 1.5 }, r = rng(17);
+  const c = M.pile(g), home = c.lying.map((l) => l.position.clone()), top0 = c.top.position.clone();
+  c.lying.forEach((l) => l.traverse((m) => { if (m.isMesh) m.material.uniforms.tone.value *= 0.72; }));
+  const fly = [...Array(16)].map((_, i) => {  // duże monety ze znakiem firmy
+    const a = (0.5 + (i / 15 - 0.5) * 1.05 + (r() - 0.5) * 0.06) * Math.PI, s = 120 + r() * 85;
+    return { m: M.coin(scene, 6.5 + r() * 4), v: [Math.cos(a) * s, Math.sin(a) * s], z: 24 + i * 4, w: [6 + r() * 12, 4 + r() * 10], life: 0.62 + r() * 0.3, t0: T.hit + r() * 0.05 };
+  });
+  const gold = [...Array(6)].map(() => K.paint('gold', K.newPart(), 1.35));
+  const small = new Drops(scene, null, [...Array(80)].map((_, i) => { const a = (0.5 + (r() - 0.5) * 1.25) * Math.PI, s = 70 + r() * 170;
+    return { p: [(r() - 0.5) * 50, -8 + r() * 10, 6], v: [Math.cos(a) * s, Math.sin(a) * s, (r() - 0.4) * 60], t0: T.hit + r() * 0.12, r: 1.8 + r() * 2.2, life: 0.5 + r() * 0.35, m: gold[i % 6] }; }),
+  { g: 330, spin: true, geo: K.cyl(1, 0.34, 20) });
+  const rays = grp(scene, 0, -10, -60), rm = [mat('b', K.FX, { flat: true, dither: 0.25 }), mat('B', K.FX, { flat: true, dither: 0.25 })];
+  const fan = [...Array(11)].map((_, i) => { const s = new THREE.Shape(), w = i % 2 ? 4 : 8;
+    s.moveTo(-1, 0); s.lineTo(1, 0); s.lineTo(w, 125); s.lineTo(-w, 125);
+    const m = add(rays, new THREE.ShapeGeometry(s), rm[i % 2], 0, 0, -i * 0.1); m.rotation.z = (i - 5) * 0.25; return m; });
+  const st = star(scene), st2 = star(scene), rg = ring(scene, 'B', 0.5);
+  return { T, scene, update(t) {
+    const b = t - T.hit, hit = b >= 0, up = seg(t, 0.12, T.hit), u = out(g, t, T.out, T.end), s = inC(u);
+    land(g, t);
+    g.position.y = -wob(b, 7, 9) * 4;
+    // stojąca moneta: przysiad, skok z obrotem, wbicie w stos i jeszcze jeden, mniejszy obrót
+    const h = up > 0 && !hit ? Math.sin(Math.PI * up ** 0.8) * 20 : 0;
+    c.top.position.set(top0.x, top0.y + h - 1.2 * smooth(seg(t, 0.04, 0.12)) * (1 - up) + (hit ? outC(seg(b, 0, 0.16)) * 7 - wob(b, 3, 6) * 3 : 0), top0.z);
+    c.top.rotation.y = smooth(up) * Math.PI * 4 + (hit ? wob(b, 2.4, 5) * 0.5 : 0);
+    c.lying.forEach((l, i) => {  // stos drży, w kulminacji rozskakuje się i zjeżdża
+      const q = home[i], a = hit ? wob(b + 0.03 * (i % 3), 5, 7) : 0, dx = q.x * 0.10;
+      l.position.set(q.x + dx * outC(seg(b, 0, 0.2)), q.y + Math.abs(a) * (5 + (i % 4)) + (hit ? 0 : Math.abs(Math.sin(t * 60 + i)) * 0.35 * up), q.z);
+      l.rotation.z = a * (i % 2 ? 0.35 : -0.35);
+    });
+    fly.forEach((f, i) => {
+      const a = t - f.t0;
+      f.m.visible = a >= 0 && a < f.life;
+      if (!f.m.visible) return;
+      const x = f.v[0] * a, y = 4 + f.v[1] * a - 165 * a * a, k = Math.min(1, (f.life - a) / 0.16) * clamp((100 - Math.abs(x)) / 14) * clamp((72 - y) / 10);
+      f.m.position.set(lerp(x, 0, s), lerp(y, 0, s), f.z);
+      f.m.rotation.set(a * f.w[0], a * f.w[1], a * 3 * (i % 2 ? 1 : -1));
+      f.m.scale.setScalar(k * (1 - s * 0.7) + 0.001);
+    });
+    small.at(t, s, [0, 0, 20]);
+    rays.visible = hit && t < T.out + 0.05;
+    fan.forEach((m, i) => { const k = backOut(seg(b, 0, 0.14)) * (1 - seg(t, 1.12, T.out + 0.05)); m.scale.set(k * (0.7 + 0.3 * Math.sin(t * 9 + i * 1.7)) + 0.001, k * (0.8 + 0.2 * Math.sin(t * 7 + i)) + 0.001, 1); });
+    const e = seg(b, 0, 0.32); rg.visible = e > 0 && e < 1; rg.scale.setScalar(24 + 60 * outC(e)); rg.position.set(0, -6, -14);
+    st.visible = hit && b < 0.3; st.position.set(-10, 24, 60); st.scale.setScalar(1.2 * Math.sin(seg(b, -0.02, 0.3) * Math.PI) + 0.01); st.rotation.z = b * 3;
+    st2.visible = b > 0.14 && b < 0.4; st2.position.set(30, -12, 60); st2.scale.setScalar(0.7 * Math.sin(seg(b, 0.14, 0.4) * Math.PI) + 0.01);
+  } };
+}
+
 function souls() {
   const scene = new THREE.Scene(), g = grp(scene, 0, 0), T = { hit: 0.42, out: 1.34, end: 1.54 };
   const c = M.briefcase(g), r = rng(5);
@@ -88,12 +137,9 @@ function souls() {
     m.rotation.z = -a;
     return m;
   });
-  const wisps = [...Array(6)].map((_, i) => {
-    const w = grp(scene), id = K.newPart(), m = mat(K.SOUL, id), body = [];
-    body.push(add(w, ball(1, 18), m)); const tail = add(w, new THREE.BufferGeometry(), m);
-    const eyes = [-1, 1].map(() => add(w, ball(1, 8), mat('V', id, { flat: true })));
-    const mouth = add(w, ball(1, 8), mat('V', id, { flat: true }));
-    return { w, body, tail, eyes, mouth, x0: (i - 2.5) * 11, a: [-62, 34, -26, 64, -4, 12][i], h: [54, 66, 74, 50, 70, 40][i], t0: [0.02, 0.07, 0.13, 0.17, 0.0, 0.24][i], s: [1, 0.9, 0.8, 0.95, 1.25, 0.8][i], ph: i * 1.7 };
+  const wisps = [...Array(6)].map((_, i) => {  // ten sam duszek co na bębnach i w liczniku
+    const s = [1, 0.9, 0.8, 0.95, 1.25, 0.8][i], w = M.ghost(scene, 12.5 * s);
+    return { w, x0: (i - 2.5) * 11, a: [-62, 34, -26, 64, -4, 12][i], h: [50, 62, 70, 46, 64, 38][i], t0: [0.02, 0.07, 0.13, 0.17, 0.0, 0.24][i], ph: i * 1.7, z: i * 5, q: i % 2 ? -1 : 1 };
   });
   const motes = new Drops(scene, null, [...Array(60)].map(() => ({ p: [(r() - 0.5) * 66, 4, (r() - 0.5) * 16], v: [(r() - 0.5) * 70, 50 + r() * 120, 0],
     t0: T.hit + r() * 0.6, r: 0.8 + r() * 0.9, life: 0.4 + r() * 0.3, m: mat(r() > 0.5 ? 'G' : r() > 0.5 ? 'B' : 'g', K.FX, { flat: true }) })), { g: 20, geo: box(1.6, 1.6, 1.6, 0.1), stretch: 0 });
@@ -107,7 +153,7 @@ function souls() {
     c.lid.rotation.x = -(0.10 * rat * Math.abs(Math.sin(t * 47)) + 1.75 * (open - shut));
     c.clasps.forEach((k, i) => { const o = outC(seg(t, 0.24 + i * 0.08, 0.32 + i * 0.08)) * (1 - shut); k.rotation.x = o * 1.5; k.position.y = 11 - o * 5; });
     c.sk.jaw.rotation.x = 0.4 * rat;
-    c.sk.eyes.forEach((e) => { K.setColor(e.material, t > 0.16 && t < 1.3 ? 'G' : null); e.scale.setScalar(2.3 + rat * 1.6); });
+    c.sk.eyes.forEach((e) => { e.scale.setScalar(2.3 + rat * 1.6); });
     c.glow.visible = b > -0.1 && t < T.out;
     const on = outC(seg(b, 0, 0.12)) * (1 - shut);
     beams.visible = on > 0.02;
@@ -121,19 +167,10 @@ function souls() {
         const e = outC(clamp(q / 0.62)) * (1 - back), s = Math.sin(q * 9 + w.ph) * 6 * e;
         return [lerp(w.x0, w.a, e ** 1.5) + s, g.position.y + 2 + w.h * e + Math.sin(q * 6 + w.ph) * 2, 8 + 10 * e];
       };
-      const k0 = w.s * 8.4 * Math.min(1, a * 7) * (1 - back * 0.6), pts = [];
-      for (let j = 0; j < 9; j++) {
-        const p = path(Math.max(a - j * 0.036, 0));
-        pts.push([p[0] + Math.sin(j * 1.1 - t * 15) * j * 0.55, p[1] - j * 1.9, p[2] - j]);
-      }
-      w.body[0].position.set(...pts[0]);
-      w.body[0].scale.set(k0, k0 * 1.12, k0);
-      w.tail.geometry.dispose();
-      w.tail.geometry = tube(pts, (q) => k0 * 0.97 * (1 - q) ** 0.7 + 0.2, 30, 16);
-      const hd = w.body[0].position, k = w.body[0].scale.x / 8.4;
-      w.eyes.forEach((e, i) => { e.position.set(hd.x + (i ? 1 : -1) * 3.1 * k, hd.y + 1.4 * k, hd.z + 7.4 * k); e.scale.set(1.7 * k, 2.3 * k, 1.4 * k); });
-      w.mouth.position.set(hd.x, hd.y - 4 * k, hd.z + 7 * k);
-      w.mouth.scale.set(1.5 * k, 2.4 * k * (0.7 + 0.5 * Math.sin(t * 20 + w.ph) ** 2), 1.4 * k);
+      const p = path(a), p1 = path(Math.max(a - 0.05, 0)), k = Math.min(1, 0.25 + a * 6) * (1 - back * 0.75), pull = clamp((p[1] - p1[1]) / 9);
+      w.w.position.set(p[0], p[1], p[2] + w.z);
+      w.w.scale.set(w.q * k * (1 - pull * 0.22), k * (1 + pull * 0.35), k * 0.5);  // wyrywa się w górę – wydłuża się
+      w.w.rotation.z = clamp((p1[0] - p[0]) * 0.05, -0.5, 0.5) + Math.sin(t * 9 + w.ph) * 0.13;
     });
     motes.at(t, inC(u), [0, 0, 20]);
   } };
@@ -155,11 +192,12 @@ function sand() {
     w.g.position.y = -PY;
     w.g.rotation.set(0.05, -amp * 2.2 * Math.cos((t - 0.03) * 8.2), 0);
     const k = seg(t, 0.16, T.hit), back = 1.1 * k * k * k * 6.2832 * 5;  // wskazówki cofają się coraz szybciej
-    w.hands[1].rotation.z = back; w.hands[0].rotation.z = 2.18 + back / 5 * 0.861; w.hands[2].rotation.z = 0.9 + back * 1.7;
+    w.hands[1].rotation.z = -1.05 + back; w.hands[0].rotation.z = 0.96 + back / 5; w.hands[2].rotation.z = 0.9 + back * 1.7;  // 10:10 jak na symbolu
+    w.lid.rotation.y = 1.02 - amp * 0.7 * Math.sin((t - 0.03) * 8.2) - wob(b, 4, 6) * 0.3;
     if (b >= 0) { w.hands.forEach((h, i) => { h.rotation.z = wob(b, 9, 14) * 0.5 * (i + 1); }); }
     trail.forEach((q, i) => { q.visible = k > 0.55 && b < 0; q.rotation.z = back + 1.57 - 1.2 - i * 0.25; });
     // łańcuch spada z góry ekranu, na końcu zostaje porwany w górę
-    links.forEach((l, i) => { const a = seg(t, 0.0, 0.10); l.position.y = -PY + 50 + i * 6.2 + (1 - outC(a)) * 110 + inC(u) * 130; l.visible = true; });
+    links.forEach((l, i) => { const a = seg(t, 0.0, 0.10); l.position.y = -PY + 46 + i * 6.2 + (1 - outC(a)) * 110 + inC(u) * 130; l.visible = true; });
     const s = u <= 0 ? 1 : u < 0.3 ? 1 + 0.1 * u / 0.3 : 1.1 * (1 - ((u - 0.3) / 0.7) ** 2) + 0.001;
     const pop = 1 + wob(b, 4, 9) * 0.22, w0 = wob(t + 0.03, 4, 12) * 0.12;
     w.g.scale.set(s * pop * (1 + w0), s * pop * (1 - w0), s * pop);
@@ -237,7 +275,7 @@ function schematic() {
 function jackpot() {
   const scene = new THREE.Scene(), g = grp(scene, 0, -6), T = { hit: 0.62, out: 2.2, end: 2.45 };
   const m = M.boss(g), r = rng(21), eyes = m.sk.eyes;
-  const glare = [-1, 1].map((q) => { const e = grp(m.head, q * 9.6, -1, 24), rays = [];
+  const glare = [-1, 1].map((q) => { const e = grp(m.head, q * 8.3, -1.3, 28), rays = [];
     for (let i = 0; i < 4; i++) rays.push(add(e, box(i % 2 ? 2 : 2.4, [58, 15, 9, 15][i], 1, 0.1), mat(i % 2 ? 'r' : 'R', K.FX, { flat: true })));
     add(e, ball(3.6), mat('B', K.FX + 1, { flat: true }), 0, 0, 2);
     rays.forEach((a, i) => { a.rotation.z = i * 0.785 + (i % 2 ? 0 : 1.57); });
@@ -282,7 +320,7 @@ function jackpot() {
   } };
 }
 
-export const PRIZES = { big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
+export const PRIZES = { big_coin: coins, big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
 let cur;
 export function open(id) {
   cur = PRIZES[id]();

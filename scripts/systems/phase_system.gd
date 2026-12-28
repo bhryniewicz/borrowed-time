@@ -13,15 +13,15 @@
 #   min(limit_max_s, limit_s.main + floor(reszta zegara pietra / surplus_s_per_time_s)); limit_s.main 0 = zegar pietra.
 #   Pole time_drain_s hordy (data/floors.json): boss zabiera tyle s przy pojawieniu sie.
 # Czas: dolewaja go tylko zrodla z phase.time_sources (time_allowed, sprawdza Hourglass.add_sand).
-# Blokady (lock_actions): tryb battle – phase.battle_locks; male fale i przerwy (break_lock_phases) – phase.break_locks.
+# Blokady (lock_actions): tryb battle – phase.battle_locks; male fale (break_lock_phases) – phase.break_locks.
 # Czas pietra losuje strumien Rng phase i wpisuje do Run.sand_ticks (reszta z poprzedniego pietra przepada);
-#   leci w walce; przed kazda fala stoi i czeka na PLAY (PlayWait, pole play; phase.wait_for_play = false: leci,
-#   a przerwa BREAK sama konczy sie po wylosowanym czasie); stoi tez na REWARD i OFFER (phase.decision_pauses).
+#   to jedyny licznik gry. Leci w walce; przed kazda fala gra czeka na PLAY bez limitu (PlayWait, pole play), a czy
+#   zegar wtedy leci, mowi phase.clock.runs_in_prep; stoi tez na REWARD i OFFER (phase.decision_pauses).
 #   Przegrana = zwykle sand_out.
 # Naplyw: co spawn_every_s wychodzi spawn_batch ofiar; bez wolnego pierscienia CZEKAJA w queue (nic nie przepada).
 # Walka: stwory maja zycie i stoja na pierscieniach, pulapki bija je same (TrapSystem); wpis konczy pusta sala.
-# Boss: stwor z polem boss i zyciem phase.boss.<rodzaj>_hp (boss_out czeka na wolny pierscien; boss_hp to kopia
-#   VictimInst.hp do odczytu).
+# Boss: stwor z polem boss i zyciem phase.boss.<rodzaj>_hp, losowy z puli random_hp (boss_out czeka na
+#   wolny pierscien; boss_hp to kopia VictimInst.hp do odczytu).
 # Zaplata (25.12.2026): nic przy starcie fali; placi dopiero oczyszczony wpis planu (_entry_done) –
 #   phase.wave_pay (wave albo horde + rodzaj bossa) -> wave_cleared,
 #   wave_paid. Zycie i naprawa Maszyn: MachineHealth (pole health).
@@ -33,6 +33,8 @@
 # Oferta obcej korporacji (SideDealSystem, phase.route.event): faza EVENT tak samo przed wpisem, ale to decyzja –
 #   nakladka i pauza side_deal; najpierw drzwi (choose_event_door), potem side_deal_accept
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
+# „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
+#   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
@@ -49,6 +51,7 @@ const Route := preload("res://scripts/systems/floor_route.gd")
 const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
+const RoomChoice := preload("res://scripts/systems/room_choice.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
 const BossPool := preload("res://scripts/systems/boss_pool.gd")
 const BossAbility := preload("res://scripts/systems/boss_abilities/_hub.gd")
@@ -69,13 +72,16 @@ const OFFER: StringName = &"offer"
 const REWARD: StringName = &"reward"
 const SHOP: StringName = &"shop"
 const EVENT: StringName = &"event"
+const CHOICE: StringName = &"choice"
 const BOSS_CARD: StringName = &"boss_card"
 const MODE_BATTLE: StringName = &"battle"
 const MODE_PREP: StringName = &"prep"
 const KIND_WAVE := "wave"
 const KIND_HORDE := "horde"
-## Fazy bez odliczania takze przy wylaczonym phase.wait_for_play.
-const UNTIMED: Array[StringName] = [PREP_START, HORDE_READY, SHOP, EVENT]
+## Fazy, ktore trwaja, az gracz je zakonczy.
+const UNTIMED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP, EVENT, CHOICE]
+## Fazy, w ktorych gracz stoi na przystanku trasy, a nie w sali.
+const STOPS: Array[StringName] = [SHOP, EVENT, CHOICE]
 ## Fazy, w ktorych czeka juz konkretna fala: jej sklad i wejscia sa wylosowane i zapowiedziane.
 const PLANNED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP]
 ## Stan wpisu planu dla UI (Readout.entries).
@@ -111,14 +117,11 @@ var depth: int = 0
 var layout: String = ""
 var depths_total: int = 0
 var phase: StringName = &""
-## Reszta przerwy (tylko BREAK odlicza; 0, gdy przerwa czeka na PLAY).
-var phase_left_ticks: int = 0
-## Wylosowana dlugosc ostatniej przerwy (phase.break_seconds_min–max, strumien Rng phase).
-var break_total_ticks: int = 0
 ## Indeks biezacego (albo nastepnego) wpisu planu.
 var wave_idx: int = 0
 ## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main), attack?, boss_attack?} + pola FloorGen
-## (template, stops, spawn_batch?, spawn_every_s?, elite?) i door (firma wybrana na przystanku event).
+## (template, stops, spawn_batch?, spawn_every_s?, elite?), door (firma wybrana na przystanku event) i choice
+## (id drzwi wybranych na przystanku choice; Sklep i oferta skracaja plan o jedna sale).
 var plan: Array = []
 ## Wylosowane plany wszystkich pieter tego zycia ([] = staly uklad).
 var floor_plans: Array = []
@@ -166,6 +169,7 @@ var bosses: BossPool = BossPool.new()
 var ability: BossAbility = BossAbility.new()
 var clock: FloorClock = FloorClock.new()
 var play: PlayWait = PlayWait.new()
+var choice: RoomChoice = RoomChoice.new()
 
 
 ## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
@@ -191,9 +195,10 @@ static func time_allowed(source: StringName) -> bool:
 	return (DB.balance.get_value("phase.time_sources", []) as Array).has(name)
 
 
-## Tylko na odliczenie przejscia, karty albo startu zegara (tick nic wiecej wtedy nie robi).
+## Tylko na odliczenie przejscia, karty albo startu zegara i na drzwi bez ekranu (tick nic wiecej wtedy nie robi).
 func runs_in_pause() -> bool:
-	return moves.holds() or card.active() or clock.holds()
+	return moves.holds() or card.active() or clock.holds() or (phase == CHOICE and RoomChoice.auto()) \
+		or ability.decides_alone()
 
 
 func dispose() -> void:
@@ -221,11 +226,15 @@ func tick(_ticks: int = 1) -> void:
 	if clock.holds():
 		clock.tick()
 		return
+	if phase == CHOICE:
+		if RoomChoice.auto() and not GameAPI.menu_open and GameAPI.overlay() == overlay():
+			GameAPI.decide({"id": RoomChoice.ACTION_PICK, "params": {"index": 0}})
+		return
+	if ability.held():
+		if ability.decides_alone():
+			ability.decide_alone()
+		return
 	match phase:
-		BREAK when not play.held:
-			phase_left_ticks -= 1
-			if phase_left_ticks <= 0:
-				_start_entry()
 		WAVE, HORDE:
 			_release()
 			_land()
@@ -255,12 +264,7 @@ func reel_battle() -> bool:
 
 ## Przygotowania bez limitu: faza trwa, az gracz ja zakonczy.
 func is_untimed() -> bool:
-	return UNTIMED.has(phase) or play.held
-
-
-## Reszta przerwy w sekundach (0 poza BREAK).
-func break_left_s() -> float:
-	return DB.balance.ticks_to_s(phase_left_ticks) if phase == BREAK else 0.0
+	return UNTIMED.has(phase)
 
 
 ## Tozsamosc bossa (BossPool.info): walczacego teraz, a poza walka tego z konca pietra.
@@ -275,7 +279,7 @@ func _info_of(kind: StringName) -> Dictionary:
 
 ## Trasa pietra dla UI i botow (opis wezla: floor_route.gd).
 func route_nodes() -> Array[Dictionary]:
-	return Route.nodes(plan, Readout.entries(self), depth, String(phase) if phase == SHOP or phase == EVENT else "",
+	return Route.nodes(plan, Readout.entries(self), depth, String(phase) if STOPS.has(phase) else "",
 		str(floor_firm.get("firm", "")))
 
 
@@ -287,6 +291,8 @@ func overlay() -> StringName:
 		return Hourglass.PAUSE_SIDE_DEAL
 	if phase == BOSS_CARD:
 		return Hourglass.PAUSE_BOSS_CARD
+	if phase == CHOICE:
+		return Hourglass.PAUSE_PHASE_CHOICE
 	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER and not won else &""
 
 
@@ -305,9 +311,9 @@ func _floor_plan(floor_depth: int) -> Array:
 	return floor_plans[floor_depth - 1] if floor_depth <= floor_plans.size() else plan_of(floor_depth)
 
 
-## Wszystkie fale biegu (gdy gracz wyczysci kazde pietro do konca).
+## Wszystkie fale biegu (gdy gracz wyczysci kazde pietro do konca), bez sal zamienionych na Sklep albo oferte.
 func waves_in_run() -> int:
-	var n := 0
+	var n := -choice.rooms_skipped
 	for d in range(1, depths_total + 1):
 		n += _floor_plan(d).size()
 	return n
@@ -359,6 +365,8 @@ func actions() -> Array[Dictionary]:
 		return reward.actions()
 	if phase == EVENT:
 		return Run.side_deals.actions()
+	if phase == CHOICE:
+		return choice.actions()
 	if phase == BOSS_CARD:
 		out.append(_action(BossCard.ACTION_DONE, true, &""))
 		return out
@@ -376,12 +384,14 @@ func actions() -> Array[Dictionary]:
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
 	if phase == SHOP:
 		out.append(_action(ACTION_LEAVE_SHOP, true, &""))
+	if ability.held():
+		out.append(_action(BossAbility.ACTION_PASS, true, &""))
 	out.append_array(health.actions())
 	return out
 
 
 ## Wylacza akcje, ktorych kind albo id jest na liscie: tryb battle – battle_locks (battle_mode), fazy
-## break_lock_phases – break_locks (between_waves; nie, gdy gra czeka na PLAY). Jedyne miejsce blokady –
+## break_lock_phases – break_locks (between_waves). Jedyne miejsce blokady –
 ## wola GameAPI.available_actions(), wiec decide() tez je odrzuca.
 func lock_actions(list: Array[Dictionary]) -> void:
 	var locks: Array = []
@@ -389,7 +399,7 @@ func lock_actions(list: Array[Dictionary]) -> void:
 	if mode() == MODE_BATTLE:
 		locks = DB.balance.get_value("phase.battle_locks", [])
 		why = BattleReelSystem.WHY_BATTLE_MODE
-	elif not play.held and (DB.balance.get_value("phase.break_lock_phases", []) as Array).has(String(phase)):
+	elif (DB.balance.get_value("phase.break_lock_phases", []) as Array).has(String(phase)):
 		locks = DB.balance.get_value("phase.break_locks", [])
 	for a in list:
 		if locks.has(String(a["kind"])) or locks.has(String(a["id"])):
@@ -426,8 +436,13 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			release()
 			var deal := Run.side_deals.accept(str(params["id"])) if id == SideDeals.ACTION_ACCEPT \
 				else Run.side_deals.decline()
-			_after_event()
+			_visit_stops(Route.EVENT)
 			return deal
+		RoomChoice.ACTION_PICK:
+			release()
+			var room := choice.pick(self, int(params["index"]))
+			_visit_stops(Route.CHOICE)
+			return room
 		SideDeals.ACTION_DOOR:
 			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)
 			plan[wave_idx]["door"] = chosen["door"]
@@ -435,9 +450,11 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			Run.side_deals.announce_offer()
 			return chosen
 		ACTION_LEAVE_SHOP:
-			_go_to_entry()
+			_visit_stops(Route.SHOP)
 		BossCard.ACTION_DONE:
 			_leave_card(true)
+		BossAbility.ACTION_PASS:
+			return ability.pass_up()
 		ACTION_STAY:
 			release()
 			_next_entry()
@@ -467,7 +484,8 @@ func release() -> void:
 	card.cancel()
 	clock.cancel()
 	play.cancel()
-	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL]:
+	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL,
+			Hourglass.PAUSE_PHASE_CHOICE]:
 		if Hourglass.is_paused_by(why):
 			Hourglass.pop_pause(why)
 
@@ -527,13 +545,14 @@ func _enter_floor(to: int) -> void:
 	floor_firm = FloorFirm.roll(depth)
 	bosses.enter_floor(depth, Depth.base())
 	wave_idx = 0
+	choice.enter_floor()
 	descend_offers_used = 0
 	_clear_boss()
 	Run.battle.enter_floor()
 	Run.traps.enter_floor()
 	Run.effects.drop_delayed(SideDeals.SOURCE_PREFIX, &"add_sand_instant")  # czas z drukow nie przechodzi nizej
 	var s := Rng.randi_range(STREAM, int(_num("floor_time_s.min")), int(_num("floor_time_s.max")))
-	floor_time_ticks = DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult"))
+	floor_time_ticks = FloorClock.round_start(DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult")))
 	floor_started_tick = Run.life_time_ticks
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
 	clock.begin()
@@ -544,9 +563,8 @@ func _enter_floor(to: int) -> void:
 	_announce_prep()
 
 
-func _set_phase(to: StringName, left_s: float = 0.0) -> void:
+func _set_phase(to: StringName) -> void:
 	phase = to
-	phase_left_ticks = DB.balance.s_to_ticks(left_s)
 	Run.battle.sync()
 	var waits := play.sync(phase)
 	if PLANNED.has(phase):
@@ -554,7 +572,7 @@ func _set_phase(to: StringName, left_s: float = 0.0) -> void:
 	if PLANNED.has(phase) or phase == BOSS_CARD:
 		ability.prepare(ability_boss())
 	EventBus.emit(&"phase_changed", {"phase": String(phase), "mode": String(mode()), "depth": depth,
-		"wave": wave_idx + 1, "waves": plan.size(), "left_s": left_s})
+		"wave": wave_idx + 1, "waves": plan.size()})
 	route.sync(route_nodes(), depth)
 	if waits:
 		EventBus.emit(&"play_wait_changed", play.to_json().merged({"phase": String(phase), "depth": depth}))
@@ -570,12 +588,12 @@ func ability_boss() -> String:
 	return bosses.floor_id if kind != &"" and is_last_entry() else String(kind)
 
 
-## SaveCodec: zapis sprzed czekania na PLAY (albo z innym phase.wait_for_play) dostaje pauze wedlug danych.
+## SaveCodec: zapis sprzed czekania na PLAY (albo z innym phase.clock.runs_in_prep) dostaje pauze wedlug danych.
 func after_load() -> void:
 	play.sync(phase)
-	if play.held:
-		phase_left_ticks = 0
-	if not floor_firm.has("chance"):  # zycie sprzed jednej firmy na pietro
+	var bound := FloorFirm.bound()
+	# zycie sprzed jednej firmy na pietro albo jednej na przebieg (otwartej oferty nie ruszamy)
+	if not floor_firm.has("chance") or (bound != "" and phase != EVENT and str(floor_firm.get("firm", bound)) != bound):
 		floor_firm = FloorFirm.roll(depth)
 	if depths_total < Depth.base():  # zycie sprzed dluzszego przebiegu: dolosuj brakujace pietra
 		for d in range(floor_plans.size() + 1, Depth.base() + 1 if not floor_plans.is_empty() else 0):
@@ -604,8 +622,7 @@ func _start_entry() -> void:
 		_announce_prep()
 		return
 	if phase == BREAK:
-		EventBus.emit(&"break_ended", {"depth": depth, "wave": wave_idx + 1, "left_s": break_left_s(),
-			"early": phase_left_ticks > 0 or play.held})
+		EventBus.emit(&"break_ended", {"depth": depth, "wave": wave_idx + 1})
 	_plan_entry()
 	to_spawn = int(e.get("count", 0))
 	queue = 0
@@ -694,23 +711,37 @@ func _after_horde() -> void:
 		_next_entry()
 
 
-## Nastepny wpis planu; gdy stoi przed nim oferta obcej korporacji albo Sklep – najpierw przystanek.
+## Nastepny wpis planu; gdy stoi przed nim przystanek (oferta obcej korporacji, wybor drzwi, Sklep) – najpierw on.
 func _next_entry() -> void:
 	wave_idx += 1
-	if Route.stops_before(plan, wave_idx, depth).has(Route.EVENT) \
-			and Run.side_deals.open(depth, str(floor_firm.get("firm", ""))):
-		_open_decision(EVENT)
-		Run.side_deals.announce()
-	else:
-		_after_event()
+	_visit_stops("")
 
 
-func _after_event() -> void:
-	if Route.stops_before(plan, wave_idx, depth).has(Route.SHOP):
-		Run.counter.new_stop()
-		_set_phase(SHOP)
-	else:
-		_go_to_entry()
+## Nastepny przystanek przed biezacym wpisem, za `after` ("" = od pierwszego); gdy juz zadnego nie ma – sala.
+func _visit_stops(after: String) -> void:
+	var stops := Route.stops_before(plan, wave_idx, depth)
+	for stop in stops.slice(stops.find(after) + 1):
+		if _open_stop(stop):
+			return
+	_go_to_entry()
+
+
+## false = przystanek nie ma nic do zaproponowania.
+func _open_stop(stop: String) -> bool:
+	match stop:
+		Route.EVENT when Run.side_deals.open(depth, str(floor_firm.get("firm", ""))):
+			_open_decision(EVENT)
+			Run.side_deals.announce()
+			return true
+		Route.CHOICE when choice.open(self):
+			_open_decision(CHOICE)
+			choice.announce(self)
+			return true
+		Route.SHOP:
+			Run.counter.new_stop()
+			_set_phase(SHOP)
+			return true
+	return false
 
 
 ## Droga do sali biezacego wpisu; przed ostatnia sala pietra najpierw karta bossa.
@@ -728,20 +759,14 @@ func _leave_card(skipped: bool) -> void:
 	_enter_entry_room()
 
 
-## Wejscie do sali biezacego wpisu: mala fala po przerwie (z limitem tylko bez czekania na PLAY),
-## horda od razu w HORDE_READY.
+## Wejscie do sali biezacego wpisu: mala fala czeka w BREAK, horda w HORDE_READY – obie bez limitu.
 func _enter_entry_room() -> void:
 	moves.enter_room(wave_idx, wave_idx + 1, depth, plan.size())
 	if str((plan[wave_idx] as Dictionary).get("kind", "")) == KIND_HORDE:
 		_start_entry()
 	else:
-		var s := 0
-		if not PlayWait.wants(BREAK):
-			s = Rng.randi_range(STREAM, int(_num("break_seconds_min")), int(_num("break_seconds_max")))
-		break_total_ticks = DB.balance.s_to_ticks(s)
-		_set_phase(BREAK, s)
-		EventBus.emit(&"break_started", {"depth": depth, "wave": wave_idx + 1, "waves": plan.size(),
-			"left_s": break_left_s(), "total_s": Readout.break_total_s(self)})
+		_set_phase(BREAK)
+		EventBus.emit(&"break_started", {"depth": depth, "wave": wave_idx + 1, "waves": plan.size()})
 
 
 func _open_decision(to: StringName) -> void:
@@ -758,7 +783,7 @@ func _open_offer() -> void:
 ## Debug: przygotowania i przerwa – start; fala i horda – stwory znikaja, wpis sie konczy.
 func _skip() -> void:
 	if phase == SHOP:
-		_go_to_entry()
+		_visit_stops(Route.SHOP)
 		return
 	if phase == PREP_START or phase == BREAK or phase == HORDE_READY:
 		_start_entry()
@@ -827,7 +852,9 @@ func _spawn_boss(kind: StringName, attack: float) -> void:
 	boss_id = v.id
 	boss_kind = kind
 	var deep_mult := Depth.boss_hp_mult(depth) if kind == BOSS_MAIN else 1.0
-	TrapSystem.set_hp(v, _num("boss.%s_hp" % kind) * deep_mult * TrapSystem.hp_mult())
+	var from_pool: bool = kind == BOSS_MINI and boss_info()["pool"] == BossPool.POOL_RANDOM
+	var hp_key := BossPool.POOL_RANDOM if from_pool else String(kind)
+	TrapSystem.set_hp(v, _num("boss.%s_hp" % hp_key) * deep_mult * TrapSystem.hp_mult())
 	boss_hp_max = v.hp_max
 	boss_hp = boss_hp_max
 	EventBus.emit(&"boss_spawned", boss_info().merged({"victim": v.id, "kind": String(kind), "depth": depth, "hp": boss_hp,

@@ -127,7 +127,8 @@ func _until(kind: String) -> bool:
 			GameAPI.decide({"id": play["action"]})
 		GameAPI.decide({"id": "debug_skip_phase"})
 		for a: Dictionary in GameAPI.available_actions():
-			if String(a["id"]) in ["pick_reward", "side_deal_decline", "boss_card_done", "descend_floor"] and a["enabled"]:
+			if String(a["id"]) in ["pick_reward", "side_deal_decline", "boss_card_done", "descend_floor", "choice_pick"] \
+					and a["enabled"]:
 				GameAPI.decide({"id": a["id"], "params": a["params"]})
 				break
 		await get_tree().process_frame

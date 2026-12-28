@@ -19,7 +19,8 @@ const GLOW_PREP := 0.09
 const GLOW_PULSE := 0.25  # część siły, o którą światło przygasa w pulsie
 const TOP := 28.0  # pasek fal od górnej krawędzi (autor 25.12.2026: odsunięty; było 5)
 const BAR_GAP := 8.0
-const BOSS_TOP := 8.0
+const BOSS_TOP := 8.0  # żelazo medalionu wypada na ROUTE_TOP
+const ASIDE_DOWN := 8.0  # zaklęcia, znaki firm i tabliczki obok paska bossa: równo z żelazem medalionu
 const ENTER_STEPS: Array[int] = [-110, -60, -26, -8, 0]
 const STEP_S := 0.04
 const POLL_S := 0.2
@@ -30,7 +31,7 @@ const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wej
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
-const ROUTE_TOP := 6.0
+const ROUTE_TOP := 16.0  # autor 28.12.2026: o 10 px niżej, bo zlewał się z krawędzią ekranu
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
 const SIGNS_GAP := 12.0  # między paskiem trasy (albo bossa) a znakami firm
 const SHADER := preload("res://shaders/phase_glow.gdshader")
@@ -209,7 +210,7 @@ func _sync_start(phase: StringName, delta: float) -> void:
 	plaque.tooltip_text = tr("UI_PHASE_START_HORDE" if phase == PhaseSystem.HORDE_READY else "UI_PHASE_START_WAVE") \
 		if ok else ""
 	if ok and route.visible:
-		plaque.tooltip_text = "%s\n%s" % [route.here_text(), plaque.tooltip_text]
+		plaque.tooltip_text = route.here_text()
 
 
 func _sync_glow(battle: bool, delta: float) -> void:
@@ -261,8 +262,8 @@ func _aside_w() -> float:
 ## firm też są z lewej: na prawo od paska stoją tabliczki umiejętności bossa (boss_fx).
 func _place_aside() -> void:
 	var room := _aside_w()
-	deal_signs.position = Vector2(boss.position.x - SIGNS_GAP - deal_signs.size.x, boss.position.y)
-	spells.position = Vector2(maxf(BAR_GAP, roundf((room - spells.size.x) * 0.5) + BAR_GAP), BOSS_TOP)
+	deal_signs.position = Vector2(boss.position.x - SIGNS_GAP - deal_signs.size.x, boss.position.y + ASIDE_DOWN)
+	spells.position = Vector2(maxf(BAR_GAP, roundf((room - spells.size.x) * 0.5) + BAR_GAP), BOSS_TOP + ASIDE_DOWN)
 	calls.size.x = room
 	calls.position = Vector2(BAR_GAP, spells.position.y + (spells.size.y + BAR_GAP if spells.visible else 0.0))
 
@@ -270,6 +271,15 @@ func _place_aside() -> void:
 ## Góra zdania zapowiedzi umiejętności (boss_fx/<id>.gd), tuż pod paskiem bossa.
 func told_y() -> float:
 	return BOSS_TOP + PhaseBossBar.FULL.y + BAR_GAP
+
+
+## Pole zaklęć i ich nazw na lewo od paska bossa (puste – nic nie wisi): zdanie zapowiedzi staje pod nim.
+func aside_box() -> Rect2:
+	var out := Rect2()
+	for c: Control in [spells, calls]:
+		if c.visible and c.size.y > 0.0:
+			out = out.merge(Rect2(c.position, c.size)) if out.has_area() else Rect2(c.position, c.size)
+	return out
 
 
 ## Wjazd z góry: przesunięcie po `t` od pokazania.

@@ -37,6 +37,20 @@ func test_sentence_steps_aside_from_the_head() -> void:
 		assert_eq(" ".join(told.lines()), LONG, "całe zdanie")
 
 
+## Zaklęcia automatu wiszą na lewo od paska bossa: zdanie po tej stronie głowy staje pod nimi.
+func test_sentence_steps_below_the_spells() -> void:
+	var told: Control = _hub.told
+	var hud: PhaseHud = _hub.hud
+	hud.set_process(false)
+	hud.spells.visible = true
+	hud.spells.position = Vector2(28, 16)
+	hud.spells.size = PhaseSpellRow.CHIP * Vector2(3, 2)
+	told.say(LONG, Pal.ALARM)
+	told.place(Rect2(Vector2(900, 90), HEAD))
+	assert_false(told._box.intersects(hud.aside_box()))
+	assert_eq(" ".join(told.lines()), LONG, "całe zdanie")
+
+
 func test_sentence_stays_centered_over_a_low_boss() -> void:
 	var told: Control = _hub.told
 	told.say(LONG, Pal.ALARM)

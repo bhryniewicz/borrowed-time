@@ -66,24 +66,15 @@ func test_counter_reads_the_snapshot() -> void:
 	assert_eq(_hud.plaque.cells(), [0, 4, 2, 5] as Array[int])
 
 
-func test_panel_clock_counts_the_break_and_returns() -> void:
+func test_panel_clock_is_always_the_floor_clock() -> void:
 	await _start()
 	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
-	assert_false(niche.break_shown())
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	FLOW.act(PhaseSystem.ACTION_STAY)
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
-	assert_true(niche.break_shown())
-	assert_eq(niche._timer.text, Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
-	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
-	var sand := Run.sand_ticks
-	GameAPI.advance(DB.balance.s_to_ticks(3.0))
-	niche._process(0.0)
-	assert_eq(niche._timer.text, Hourglass.format_seconds(ceili(Run.phase.to_json()["left_s"])))
-	assert_lt(Run.sand_ticks, sand, "zegar piętra leci w tle")
-	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE), "pominięta przerwa")
-	assert_eq(niche._timer.text, Hourglass.format_mmss(Run.sand_ticks))
-	assert_ne(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
+	for s: float in [0.0, 3.0]:
+		GameAPI.advance(DB.balance.s_to_ticks(s))
+		assert_eq(niche._timer.text, Hourglass.format_mmss(Run.sand_ticks))
 
 
 func _seconds_left(s: float) -> void:
@@ -121,17 +112,17 @@ func test_low_time_is_red_and_ticks_every_second() -> void:
 	assert_eq(niche._timer.position.y, y, "„Ogranicz ruch” – sam kolor i dźwięk")
 
 
-func test_no_low_time_alarm_during_the_break() -> void:
+func test_low_time_looks_the_same_between_waves() -> void:
 	await _start()
 	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	FLOW.act(PhaseSystem.ACTION_STAY)
 	_seconds_left(10.0)
 	niche.refresh()
-	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.BONE)
-	assert_false(niche.low_time())
+	assert_true(niche.low_time())
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM)
 	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
-	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM, "po przerwie wraca zegar piętra")
+	assert_eq(niche._timer.get_theme_color(&"font_color"), Pal.ALARM)
 
 
 func test_horde_payment_shows_before_the_reward_and_never_at_the_start() -> void:
@@ -183,7 +174,7 @@ func test_boss_bar_shows_the_last_hit() -> void:
 	assert_almost_eq(_hud.boss.streak(), PhaseBossBar.IN.size.x * 0.5, 1.0)
 
 
-## Podziałka i dolna rynienka z `phase.boss.bar_ticks_hp`; życie co 1 px, bez nazwy bossa.
+## Podziałka z `phase.boss.bar_ticks_hp`; życie co 1 px, bez nazwy bossa.
 func test_boss_bar_scale_comes_from_the_data() -> void:
 	var bar := _hud.boss
 	bar.sync({"kind": "main", "hp": 4871, "hp_max": 5500, "bar_ticks_hp": [250, 1000]})
@@ -191,12 +182,8 @@ func test_boss_bar_scale_comes_from_the_data() -> void:
 	assert_eq(bar.ticks(0).size(), 21)
 	assert_eq(bar.ticks(1).size(), 5)
 	assert_almost_eq(bar.ticks(1)[0], PhaseBossBar.IN.size.x * 1000.0 / 5500.0, 1.0)
-	assert_eq(bar.segment(4871.0), [871.0, 1000.0] as Array[float])
-	assert_eq(bar.segment(4000.0), [1000.0, 1000.0] as Array[float], "równy próg – pełny odcinek")
-	assert_eq(bar.segment(0.0), [0.0, 1000.0] as Array[float])
 	bar.sync({"kind": "mini", "hp": 3, "hp_max": 5, "bar_ticks_hp": [50, 250]})
 	assert_eq(bar.ticks(0), [] as Array[float])
-	assert_eq(bar.segment(3.0), [3.0, 5.0] as Array[float], "życie krótsze niż odcinek")
 	bar.sync({"kind": "main", "hp": 90000, "hp_max": 90000, "bar_ticks_hp": [250, 1000]})
 	assert_eq(bar.ticks(0), [] as Array[float], "za gęsta podziałka znika")
 

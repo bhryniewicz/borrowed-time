@@ -4,9 +4,10 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --fixed-fps 12 --path . \
 #   res://tests/scenes/tutorial_probe.tscn -- --step=lever,build --shots=<katalog> [--lang=en] [--motion=reduced]
 #   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu] [--tick – odhaczenie kroku]
-#   [--film – klatki lotu i rysowania flamastra]
+#   [--film – klatki rysowania zakreślacza]
 #   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
 #   [--clicks – TAK, ODBIERZ, DALEJ i wskazane elementy klika prawdziwa mysz; wypisuje KLIK OK / KLIK NIC]
+#   [--answer=yes|no – klik w pole pytania, zrzut z odciskiem i koniec (do filmu z --write-movie)]
 #   krok `bye` – pożegnanie po szkoleniu
 #   [--force=life_end – od razu koniec zlecenia i raport]
 #   [--replay – start z Ustawień („Powtórz szkolenie”), bez pytania]
@@ -22,7 +23,7 @@ const DO := {
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
 }
 const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline",
-	&"leave_shop", &"descend_floor", &"close_order"]
+	&"choice_pick", &"leave_shop", &"descend_floor", &"close_order"]
 const LIMIT := 60000
 
 var _args := {"step": "lever", "shots": "", "lang": "pl", "seed": "11", "open": "0", "menu": ""}
@@ -66,6 +67,9 @@ func _run() -> void:
 	await _wait(1.0)
 	if _wants("ask"):
 		await _shot("ask")
+	if _args.has("answer"):
+		await _answer(str(_args["answer"]))
+		return
 	if _args.has("replay"):
 		print("POWTORKA pytanie=%s" % (_hub().call_screen.view == VIEWS.ASK))
 	elif _args.has("clicks"):
@@ -89,6 +93,17 @@ func _run() -> void:
 		await _wait(1.5)
 		await _shot("bye")
 	print("ZROBIONE ", _done)
+	get_tree().quit()
+
+
+func _answer(what: String) -> void:
+	var ask: Control = _hub().call_screen.ask
+	await _click(ask.choices[0 if what == "yes" else 1].get_global_rect().get_center())
+	while is_instance_valid(ask) and ask._stamp_t < ask.UP_S + SurvivorForm.LIFT_S + 0.1:
+		await get_tree().process_frame
+	await _shot("ask_" + what)
+	await _wait(1.2)
+	print("ODPOWIEDZ %s ekran=%s" % [what, GameAPI.between_screen])
 	get_tree().quit()
 
 
@@ -143,7 +158,7 @@ func _show(id: String, t: Dictionary) -> void:
 	if _args["menu"] == "pause":
 		_act([&"open_menu"])
 		await _wait(0.8)
-	if hub_forms(t):  # druki wjeżdżają, potem flamaster obrysowuje każdy
+	if hub_forms(t):  # druki wjeżdżają, potem zakreślacz obwodzi każdy
 		await _wait(2.5)
 		await _settle(id)
 	await _shot(tag)
@@ -184,7 +199,7 @@ func _settle(id: String) -> bool:
 	var film := 0
 	for i in 400:
 		await get_tree().process_frame
-		if _args.has("film") and _hub().mark.visible and i % 2 == 0 and film < 16:
+		if _args.has("film") and _hub().mark.visible and film < 16:
 			await _shot("%s_film%02d" % [id, film])
 			film += 1
 		var t := Run.tutorial.to_json()
@@ -198,7 +213,7 @@ func _settle(id: String) -> bool:
 				or not hub._sig.begins_with("%s|%s|" % [t["step"], t["aside"]]) and hub.call_screen.bubble == null:
 			continue
 		if hub.mark.visible and not hub.mark.settled():
-			if not (_args.has("half") and hub.mark._t > 0.55):
+			if not (_args.has("half") and hub.mark.progress() > 0.45):
 				continue
 		return true
 	var h := _hub()
@@ -241,9 +256,13 @@ func _press(id: String, t: Dictionary) -> void:
 	else:
 		print("KLIK BEZ CELU ", id)
 		return
+	var part := str(hub._part)
 	await _click(at)
 	for i in 40:
 		await get_tree().process_frame
+		if str(hub._part) != part:
+			print("KLIK OK %s %s → %s" % [id, part, hub._part])
+			return
 		var n := Run.tutorial.to_json()
 		if not n["active"] or str(n["step"]) != str(t["step"]) or str(n["aside"]) != str(t["aside"]):
 			print("KLIK OK %s (%s %s)" % [id, what, at.round()])
@@ -274,7 +293,6 @@ func _act(ids: Array) -> bool:
 func _shot(n: String) -> void:
 	await RenderingServer.frame_post_draw
 	var hub := _hub()
-	print("ZRZUT %s okno=%s cele=%s flamaster=%s" % [n, hub.live.rects() if hub.live.visible else [], hub.mark.rects,
-		hub.mark.pen.tip])
+	print("ZRZUT %s okno=%s cele=%s" % [n, hub.live.rects() if hub.live.visible else [], hub.mark.rects])
 	if _args["shots"] != "":
 		get_viewport().get_texture().get_image().save_png("%s/krok_%s.png" % [_args["shots"], n])

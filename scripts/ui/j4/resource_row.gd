@@ -10,6 +10,8 @@
 # odstępem od góry i dołu ramki (kolumna = slot poszerzony w górę o ikonę).
 # 24.12.2026 (autor): limit Gniazd wyłączony – trzecią przegródkę zajmuje ZŁOM; z limitem (SchemBits.slots_shown)
 # wracają w niej Gniazda, a Złom nie ma wtedy miejsca w panelu.
+# `solo(waluta)` (29.12.2026, autor: „w walce tylko duch i jego wartość”) – jedna waluta na środku kieszeni, ikona obok
+# liczby; reszta schowana. „” – zwykłe trzy kolumny.
 # `anchor(waluta)` – cel lecących kwot (cellar.gd, PhasePaySlip).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -25,6 +27,11 @@ const ICON_GAP_V6 := 3  # dół ikony → góra slotu liczby (ikony rysowane prz
 ## liczba o tyle px wyżej niż środek slotu (18.12.2026: 3; 24.12.2026: 6 – równy oddech nad ikoną i pod liczbą)
 const NUM_LIFT := 6
 const REFRESH_S := 0.5
+const SOLO := Rect2(94, 700, 330, 62)  # układ panelu
+const SOLO_SIZE := 32
+const SOLO_DROP := 17.0  # do środka kieszeni
+const SOLO_ICON_H := 50.0
+const SOLO_GAP := 12.0
 ## [klucz, id ikony, klucz nazwy w podpowiedzi, slot ramy]
 const COLS := [
 	[&"blood", &"side_cur_v6_blood", CurrencySkin.NAME_KEY, "cur_blood"],
@@ -42,6 +49,9 @@ var _t := 0.0
 var _held: Dictionary = {&"blood": 0, &"souls": 0}
 var _bump: Dictionary = {}  # klucz → s od doliczenia
 const BUMP_S := 0.12
+var _solo: StringName = &""
+var _drop := 0.0
+var _poor := false  # wartość na czerwono
 
 
 func _init() -> void:
@@ -59,6 +69,8 @@ func _init() -> void:
 		_cols[c[0]] = _make_col(c[0], c[1], c[2], Rect2(r.position - box.position - Vector2(0, top),
 			r.size + Vector2(0, top)))
 		_cols[c[0]]["num_h"] = r.size.y
+		_cols[c[0]]["home"] = Rect2((_cols[c[0]]["box"] as Control).position, (_cols[c[0]]["box"] as Control).size)
+		_cols[c[0]]["id"] = c[1]
 
 
 ## Kolumna: obszar slotu (podpowiedź, najechanie), ikona o wysokości ICON_H wyśrodkowana nad liczbą.
@@ -182,6 +194,37 @@ func _process(delta: float) -> void:
 		refresh()
 
 
+## `room` 0…1 – ile miejsca pod spodem zajmują płytki stawek; bez nich waluta stoi na środku kieszeni.
+func solo(key: StringName, poor := false, room := 1.0) -> void:
+	if key != &"":
+		_drop = roundf(SOLO_DROP * (1.0 - room))
+		if key == _solo:
+			(_cols[key]["box"] as Control).position = _solo_at()
+	if key == _solo and poor == _poor:
+		return
+	_dirty = true
+	_poor = poor
+	if key == _solo:
+		return
+	var old := _solo
+	_solo = key
+	for k: StringName in [old, key]:
+		if k == &"":
+			continue
+		var c: Dictionary = _cols[k]
+		var on: bool = k == key
+		var home: Rect2 = c["home"]
+		(c["box"] as Control).position = _solo_at() if on else home.position
+		(c["box"] as Control).size = SOLO.size if on else home.size
+		(c["label"] as Label).add_theme_font_size_override(&"font_size", SOLO_SIZE if on else NUM_SIZE)
+		fit_icon(c["icon"], CurrencySkin.icon(c["id"]), SOLO_ICON_H if on else ICON_H)
+	refresh()
+
+
+func _solo_at() -> Vector2:
+	return SOLO.position - position + Vector2(0, _drop)
+
+
 ## Środek ikony waluty (globalnie) – cel lecących kwot.
 func anchor(cur: String) -> Vector2:
 	var key := StringName(cur) if _cols.has(StringName(cur)) else &"blood"
@@ -197,6 +240,12 @@ func refresh() -> void:
 	_set_col(&"scrap", UiBits.short_num(shown(&"scrap")))
 	(_cols[&"slots"]["box"] as Control).visible = SchemBits.slots_shown()
 	(_cols[&"scrap"]["box"] as Control).visible = not SchemBits.slots_shown()
+	if _solo != &"":
+		for k: StringName in _cols:
+			(_cols[k]["box"] as Control).visible = k == _solo
+	else:
+		for k: StringName in [&"blood", &"souls"]:
+			(_cols[k]["box"] as Control).visible = true
 	_place()
 	(_cols[&"blood"]["box"] as Control).tooltip_text = "%s %d" % [tr(CurrencySkin.NAME_KEY), blood]
 	(_cols[&"souls"]["box"] as Control).tooltip_text = "%s %d" % [tr("HUD_SOULS"), souls]
@@ -223,6 +272,13 @@ func _place() -> void:
 		var ny := box.size.y - num_h + roundf((num_h - l.size.y) / 2.0) - NUM_LIFT
 		ic.position = Vector2(roundf((box.size.x - ic.size.x) / 2.0), box.size.y - num_h - ICON_GAP_V6 - ic.size.y)
 		l.position = Vector2(roundf((box.size.x - l.size.x) / 2.0), ny - (2.0 if _bump.has(k) else 0.0))
+		if k == _solo:
+			var x := roundf((box.size.x - ic.size.x - SOLO_GAP - l.size.x) * 0.5)
+			ic.position = Vector2(x, roundf((box.size.y - ic.size.y) * 0.5))
+			l.position = Vector2(x + ic.size.x + SOLO_GAP, roundf((box.size.y - l.size.y) * 0.5)
+				- (2.0 if _bump.has(k) else 0.0))
+			l.add_theme_color_override(&"font_color", Pal.ALARM if _poor else Pal.BONE)
+			continue
 		if _bump.has(k):
 			l.add_theme_color_override(&"font_color", Pal.BONE)
 		elif not (_cols[k]["box"] as Control).get_global_rect().has_point(get_global_mouse_position()):

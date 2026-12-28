@@ -11,6 +11,7 @@ const DIR := "res://scripts/ui/boss_fx/%s.gd"
 const TOLD := preload("res://scripts/ui/boss_fx/_told.gd")
 const PREVIEW := "res://scripts/ui/boss_fx/_preview.gd"
 const BOSS_NEAR := 24.0
+const HOLD := preload("res://scripts/ui/boss_fx/_hold.gd")
 const AFTER_S := 2.0  # po walce resztki efektów jeszcze dogrywają
 
 var floor_view: FloorView
@@ -49,6 +50,7 @@ func _init() -> void:
 func _ready() -> void:
 	told.hub = self
 	hud.add_child(told)
+	hud.add_child(HOLD.make(told))
 	if ResourceLoader.exists(PREVIEW):
 		_preview = (load(PREVIEW) as GDScript).new()
 		hud.add_child(_preview)

@@ -1,6 +1,6 @@
 # ShopItemNote – druczek opisu towaru w sklepie: mały druk UNDEVIL INC. w stylu druków poziomów (22.12.2026; papier
 # `shop_note_wide` / `shop_note_tall`, gen: art/v3/gen_shop_note.py). Na bordowym pasku firma i stały numer
-# `KWIT S-<miejsce towaru w data/counter_items.json>` (reset sklepu S-00), pod nim nazwa krojem tytułu (z prawej powód
+# `S-<miejsce towaru w data/counter_items.json>` (reset sklepu S-00), pod nim nazwa krojem tytułu (z prawej powód
 # blokady) i opis. Bez pieczątek, pól i ceny (cena stoi na kamieniu).
 # Miejsce (`place`): `&"stone"` – szeroki druczek tuż pod najechanym kamieniem; `&"wall"` – wyższy, zawsze w tym
 # samym miejscu na ścianie z lewej. Wejście: wysuwa się skokami spod kamienia; „Ogranicz ruch” – od razu.

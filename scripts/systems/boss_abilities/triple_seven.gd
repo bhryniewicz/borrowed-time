@@ -2,6 +2,8 @@
 # skutkiem: coins – zabiera czesc monet, hammer – zatrzymuje najdrozsza (cel staly od pokazania), jackpot – boss
 # sam obrywa mocniej. Przebicie: Dusze wydane w tym czasie na automat bojowy (battle_reels_spun) uniewazniaja zly
 # wynik; kazde przebicie podnosi cene nastepnego. Jackpotu przebic sie nie da (jest na korzysc gracza).
+# pause_to_raise: przy zlym wyniku, na ktory gracza stac, walka i zegar stoja (ctx.hold), az przebije albo odpusci
+# (boss_pass); dopiero potem leci lead_s.
 extends RefCounted
 
 const Clock := preload("res://scripts/systems/boss_abilities/_clock.gd")
@@ -121,6 +123,8 @@ func _spin() -> void:
 	ctx.emit.call("spin", {"result": result, "machine": target, "lead_s": left_s, "raise_need": raise_need()})
 	ctx.announce.call(cfg[result + "_soon_text_key"], {"ability": result, "s": int(cfg["lead_s"]),
 		"n": raise_need(), "coins": _coins_at_stake(), "duration": int(cfg["hammer_s"]), "pct": _bonus_pct()}, left_s)
+	if bool(cfg["pause_to_raise"]) and _worth_raising() and _can_pay():
+		ctx.hold.call()
 
 
 func _resolve() -> void:
@@ -154,9 +158,26 @@ func on_reels_spun(p: Dictionary) -> void:
 	ctx.cancel_announce.call(result)
 	last = {"result": result, "outcome": CANCELED}
 	raises += 1
+	ctx.unhold.call()
 	_clear()
 	ctx.emit.call("raised", data.merged({"next_need": raise_need()}))
 	ctx.announce.call(cfg["canceled_text_key"], {"ability": "raised", "n": raise_need()}, float(cfg["canceled_show_s"]))
+
+
+## Wynik cos zabierze (monety sa, Maszyna jest).
+func _worth_raising() -> bool:
+	return result == HAMMER and target != NO_TARGET or result == COINS and _coins_at_stake() > 0
+
+
+## Gracza stac na cale przebicie.
+func _can_pay() -> bool:
+	var need: int = ctx.spins_cost.call(raise_need() - paid)
+	return need > 0 and int(ctx.souls.call()) >= need
+
+
+## Postoj bez ekranu (hub): nastepne krecenie; {} = odpuszcza.
+func hold_action() -> Dictionary:
+	return {"id": "battle_pull"} if _can_raise() and _can_pay() else {}
 
 
 func _can_raise() -> bool:

@@ -159,7 +159,7 @@ func _texts(n: Node) -> String:
 	return " | ".join(out)
 
 
-func test_gamble_field_shows_word_and_chance() -> void:
+func test_gamble_field_shows_only_the_word() -> void:
 	Run.earn(&"blood", 1000, &"test")
 	var s := _screen()
 	assert_false(s.form._gamble.available(), "bez kary nie ma zakładu")
@@ -170,7 +170,7 @@ func test_gamble_field_shows_word_and_chance() -> void:
 	for i in s.form.terms.size():
 		s.form.pick_at(i)
 		if s.form._gamble.available():
-			assert_eq(s.form._gamble.rule.text, "%d%%" % roundi(float(_credit()["waiver"]["chance"]) * 100.0), "szansa z danych")
+			assert_eq(s.form._gamble.rule.text, "", "bez szansy (autor 28.12.2026)")
 	assert_eq(s.form._gamble.word.text.replace("\n", " "), tr("UI_ALL_OR_NOTHING"))
 	assert_lte(s.form._gamble.word.get_minimum_size().x, CreditHourForm.GAMBLE.size.x - 8.0, "napis w ramce")
 	assert_eq(CreditHourForm.GAMBLE.size, CreditHourForm.SEAL.size, "równe pola")
@@ -194,7 +194,7 @@ func test_won_waives_penalty() -> void:
 	var s := _picked(1.0)
 	s.form.gamble_here()
 	assert_eq(_states(), ["open", "won"], "wynik zna logika, zanim moneta poleci")
-	assert_true(s.coin.front_won(), "moneta staje na ×2")
+	assert_true(s.coin.front_won(), "moneta staje na koronie")
 	assert_eq(Run.sand_ticks, sand)
 	await _drawn(s)
 	assert_eq(_states(), ["taken", "won"])
@@ -226,7 +226,7 @@ func _uncovered(win: float) -> CreditHourScreen:
 func test_warning_before_bet_without_cover() -> void:
 	var s := _uncovered(1.0)
 	assert_true(s.form._gamble.available(), "zakład dostępny także bez pokrycia")
-	assert_eq(s.form._gamble.rule.text, "100%")
+	assert_eq(s.form._gamble.rule.text, "")
 	s.form.gamble_here()
 	assert_not_null(s.warning)
 	assert_eq(_states(), ["open", "available"], "najpierw pytanie, zakład jeszcze nie ruszył")
@@ -287,17 +287,16 @@ func test_seal_keeps_one_imprint_on_the_right() -> void:
 func test_coin_flies_bounces_and_lands_on_the_given_side() -> void:
 	Settings.set_value(&"reduce_motion", false)
 	for won: bool in [true, false]:
-		var c := CreditHourScreen.CoinTossView.new(Vector2(900, 540))
+		var c := CreditHourScreen.CoinTossView.new()
 		add_child_autofree(c)
 		watch_signals(c)
-		c.run(won, "X")
+		c.run(won)
 		assert_false(c.landed(), "najpierw lot")
-		assert_false(c._caption.visible, "skutek dopiero po upadku")
 		await wait_until(func() -> bool: return c.landed(), 4.0)
 		assert_eq(c.front_won(), won)
-		assert_eq(c.face(), 0 if won else 8, "demon albo kontroler na wierzchu")
-		assert_eq(c._coin.position, Vector2(900, 540))
-		assert_true(c._caption.visible)
+		assert_eq(c.face(), 0 if won else 8, "korona albo demon na wierzchu")
+		assert_eq(c._coin.position, (c.get_viewport_rect().size * 0.5).round(), "środek ekranu")
+		assert_eq(c.find_children("*", "Label", true, false), [], "bez napisów i liczb")
 		await wait_for_signal(c.finished, 3.0)
 		assert_signal_emitted(c, "finished")
 
@@ -310,7 +309,7 @@ func test_coin_flight_is_short() -> void:
 func test_coin_skip_and_reduced_motion_give_result_at_once() -> void:
 	for reduced: bool in [false, true]:
 		Settings.set_value(&"reduce_motion", reduced)
-		var c := CreditHourScreen.CoinTossView.new(Vector2(900, 540))
+		var c := CreditHourScreen.CoinTossView.new()
 		add_child_autofree(c)
 		c.run(false)
 		assert_eq(c.landed(), reduced)

@@ -1,8 +1,8 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
 # pasie raportu, obok RAZEM, dwa równe pola: BIORĘ (premia bez zmian) i WSZYSTKO ALBO NIC – same napisy, bez szans
 # i kwot (decyzja autora, jak w Alembiku). Na czas wyboru druk nie ma pola pieczątki (`SummarySheet.show_field`);
-# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC rzuca na raport monetą firmy (CoinTossView:
-# strona „×2” albo demon), a na pole spada jedna pieczątka: worek (premia razy win_mult), pęknięta moneta (premia
+# po wyborze pola znikają, wraca pole pieczątki. WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu
+# (CoinTossView: korona albo demon), a na pole spada jedna pieczątka: worek (premia razy win_mult), demon (premia
 # przepadła) albo – po BIORĘ – zwykła pieczątka raportu. „Ogranicz ruch” – moneta od razu leży, pieczątka bez spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble
@@ -75,10 +75,10 @@ func choose(stake: bool) -> void:
 	if not accepted:
 		_drop(_plain, closed.emit)
 		return
-	coin = CoinTossView.new(land_at())
+	coin = CoinTossView.new()
 	coin.finished.connect(_verdict)
 	_host.add_child(coin)
-	coin.run(_won, "+%d" % int(_offer["win"]) if _won else "0")
+	coin.run(_won)
 
 
 func skip() -> bool:
@@ -88,12 +88,6 @@ func skip() -> bool:
 func focus_first() -> void:
 	if _state == &"open" and not _stake.has_focus():
 		_take.grab_focus()
-
-
-## Środek druku na ekranie – tu spada moneta.
-func land_at() -> Vector2:
-	var to_host := _host.get_global_transform().affine_inverse() * _sheet.get_global_transform()
-	return to_host * (SummarySheet.SIZE * 0.5)
 
 
 func verdict_mid() -> Vector2:

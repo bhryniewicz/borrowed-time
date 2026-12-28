@@ -71,11 +71,13 @@ func _setup() -> void:
 	if not "--real" in _flags:
 		DB.floors = DB.floors.merged({"plans": [FILM_PLAN if film else PLAN], "generator": false}, true)
 		over["phase.boss.mini_hp"] = 7 if film else 5
+		over["phase.boss.random_hp"] = 7 if film else 5
 		over["battle_reels.symbols"] = SYMBOLS
 	if float(_arg["limit"]) > 0.0:
 		over["phase.boss.limit_s.main"] = float(_arg["limit"])
 	if "--horda" in _flags:
 		over["phase.boss.mini_hp"] = 12
+		over["phase.boss.random_hp"] = 12
 		over["battle_reels.charge_every_s"] = 3
 	if _arg["boss"] != "":
 		_boss_setup(over)
@@ -147,7 +149,7 @@ func _boss_setup(over: Dictionary) -> void:
 	DB.floors = DB.floors.merged({"plans": [BOSS_PLAN], "generator": false}, true)
 	over["phase.floors.base"] = 1 if main else 2
 	var lose := "--lose" in _flags
-	for k: String in ["phase.boss.mini_hp", "phase.boss.main_hp"]:
+	for k: String in ["phase.boss.mini_hp", "phase.boss.random_hp", "phase.boss.main_hp"]:
 		over[k] = 99 if lose else int(_arg["boss-hp"])
 	var s := 0.0
 	if _arg["boss-clock"] == "limit":
@@ -182,6 +184,8 @@ func _skip_to(phase: StringName, wave: int, depth: int) -> void:
 				GameAPI.decide({"id": PhaseSystem.ACTION_STAY if stay else PhaseSystem.ACTION_DESCEND})
 			PhaseSystem.EVENT:
 				GameAPI.decide({"id": "side_deal_decline"})
+			PhaseSystem.CHOICE:
+				GameAPI.decide({"id": "choice_pick", "params": {"index": 0}})
 			PhaseSystem.SHOP:
 				GameAPI.decide({"id": PhaseSystem.ACTION_LEAVE_SHOP})
 			_:

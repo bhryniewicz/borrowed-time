@@ -22,7 +22,8 @@
 #   --mem=1   – po każdej zmianie wypisuje pamięć tekstur
 #   --done=<0|1|2> – poziom ukończenia postaci --char (odznaka)
 #   --marks=<clean,nimbus,sulphur> – zdobyte znaki klasy postaci --char; --hover-mark=<id> – kursor nad znakiem
-#   --hover-done=1 – kursor nad odznaką ukończenia (dymek)
+#   --hover-done=1 – kursor nad odznaką ukończenia; --tone=1 – znaki i odznaka w kolorze
+#   --banner=a|b|c – układ sztandaru (ui.hero_banner.variant)
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -100,6 +101,10 @@ func _ready() -> void:
 			_hover_begin = true
 		elif a.begins_with("--no-begin="):
 			_no_begin = v != "0"
+		elif a.begins_with("--tone="):
+			DB.balance.override("ui.char_marks.tone", int(v))
+		elif a.begins_with("--banner="):
+			DB.balance.override("ui.hero_banner.variant", v)
 		elif a.begins_with("--style="):
 			CharEnter3D.style = v
 		elif a == "--mem=1":

@@ -148,10 +148,10 @@ func test_kill_bounty_pops_over_the_creature() -> void:
 		GameAPI.advance(1)
 	await wait_seconds(POLL)
 	var v: Dictionary = (Run.snapshot()["chute"]["rings"] as Array).filter(func(r: Variant) -> bool: return r != null)[0]
-	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "cause": "trap", "bounty": 0})
+	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "weight": str(v["weight"]), "cause": "trap", "bounty": 0})
 	await wait_process_frames(2)
 	assert_eq(_panel.owner.find_children("BountyPop*", "", true, false).size(), 0)
-	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "cause": "trap", "bounty": 7})
+	EventBus.emit(&"enemy_killed", {"victim": int(v["id"]), "weight": str(v["weight"]), "cause": "trap", "bounty": 7})
 	await wait_process_frames(2)
 	var pops := _panel.owner.find_children("BountyPop*", "", true, false)
 	assert_eq(pops.size(), 1)

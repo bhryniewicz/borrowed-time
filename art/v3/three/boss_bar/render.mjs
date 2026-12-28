@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => {
 await new Promise((ok) => srv.on('listening', ok));
 const br = await pw.chromium.launch(), page = await br.newPage();
 page.on('console', (m) => console.log('[page]', m.text())); page.on('pageerror', (e) => console.log('[err]', e.message));
-for (const k of (process.argv[3] || 'frame,medal_mini,medal_main').split(',')) {
+for (const k of (process.argv[3] || 'frame,medal').split(',')) {
   await page.goto(`http://127.0.0.1:${srv.address().port}/?kind=${k}`);
   await page.waitForFunction('window.ready || window.failed', null, { timeout: 300000 });
   const bad = await page.evaluate('window.failed'); if (bad) { console.error(k, bad); process.exitCode = 1; break; }

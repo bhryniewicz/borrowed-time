@@ -21,6 +21,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	DB.reset_overrides()
 	GameAPI.end_life(&"test")
 	Meta.reset()
 	CharEnterFx.confirm_fx = true
@@ -75,21 +76,8 @@ func test_click_stone_selects_character() -> void:
 	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 2, "zaznaczony kamień")
 	await wait_seconds(CharArtStage.FADE_S + 0.1)  # treść podmienia się w połowie przejścia
 	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "sztandar z nazwą postaci")
-	assert_eq(s._role.text, tr("CHAR_PENITENT_ROLE"), "stanowisko pod sztandarem")
-
-
-func test_role_fits_between_banner_and_card() -> void:
-	var s := _screen("condemned")
-	var before := TranslationServer.get_locale()
-	for locale: String in ["en", "pl"]:
-		TranslationServer.set_locale(locale)
-		for c: Dictionary in GameAPI.snapshot()["characters"]:
-			s._role.show_role(str(c["id"]))
-			assert_ne(s._role.text, "", "%s: brak stanowiska (%s)" % [c["id"], locale])
-			var need := s._role.get_minimum_size()
-			assert_lte(need.x, s._role.BOX.x, "%s: szerokość (%s)" % [c["id"], locale])
-			assert_lte(s._role.AT.y + s._role.BOX.y, CharacterSelectScreen.INFO_POS.y, "nad kartą")
-	TranslationServer.set_locale(before)
+	assert_eq(s._banner.role_text(), tr("CHAR_PENITENT_ROLE"), "stanowisko w tłumaczeniach")
+	assert_eq("".join(s._banner._chars), s._banner._label.text, "na sztandarze sama nazwa")
 
 
 func test_keys_change_selection_with_wrap() -> void:
@@ -148,9 +136,6 @@ func test_begin_starts_life_with_character() -> void:
 	assert_false(b.disabled)
 	var rec := EventRecorder.new(["character_selected"])
 	b.pressed.emit()
-	assert_false(Run.is_alive, "najpierw okno poziomów")
-	await _levels_in(s)
-	s._levels.confirm.pressed.emit()
 	rec.stop()
 	assert_true(Run.is_alive, "od razu życie, bez teczek po drodze")
 	assert_eq(Run.character, &"butcher")
@@ -193,7 +178,7 @@ func test_begin_on_stone_axis() -> void:
 
 func test_one_light_colour_per_character() -> void:
 	var want := {"condemned": Pal.BONE, "butcher": Pal.ALARM, "penitent": Pal.GRACE, "gambler": Pal.BONE,
-		"clockmaker": Pal.GRACE}
+		"clockmaker": Pal.VOLT}
 	for id: String in want:
 		assert_eq(CharEnterFx.colors(id)["glow"], want[id], id)
 
@@ -210,19 +195,32 @@ func test_banner_title_case_and_fit() -> void:
 	assert_lt(b._label.position.x + b._label.size.x, b._mid_w * ScreenBanner.SCALE, "napis na pasie tkaniny")
 
 
-func test_big_banner_fits_names() -> void:
+func test_hero_banner_fits_name_and_role() -> void:
 	var s := _screen("condemned")
-	for locale: String in ["pl", "en"]:
-		TranslationServer.set_locale(locale)
-		for c: Dictionary in GameAPI.snapshot()["characters"]:
-			s._banner.set_title(str(c["name_key"]))
-			var b := s._banner
-			var cloth := b._mid_w * ScreenBannerBig.SC
-			var want := maxf(ScreenBannerBig.MIN_CLOTH, b._char_x[-1] + b._char_w[-1] + ScreenBannerBig.BIG_PAD_R)
-			assert_almost_eq(cloth, want, ScreenBannerBig.SC, "tkanina na miarę imienia: %s" % b._label.text)
-			assert_true(b._char_x[-1] + b._char_w[-1] <= cloth, "imię na tkaninie: %s" % b._label.text)
-			assert_eq(b._fs, ScreenBannerBig.BIG_FONT, "bez zmniejszania: %s" % b._label.text)
-			assert_true(b.position.y + b.size.y <= s._info.position.y, "nie zachodzi na dokument")
+	var was: Variant = DB.balance.get_value("ui.hero_banner.variant")
+	assert_eq(was, "c", "domyślnie sama nazwa")
+	var cap := CharInfoBody.ink_box(BannerCloth.font(), 100, "H").size.y / 100.0
+	for variant: String in ["a", "b", "c"]:
+		DB.balance.override("ui.hero_banner.variant", variant)
+		for locale: String in ["pl", "en"]:
+			TranslationServer.set_locale(locale)
+			for c: Dictionary in GameAPI.snapshot()["characters"]:
+				var b: ScreenBannerBig = s._banner
+				b.set_title(str(c["name_key"]))
+				var what := "%s %s: %s" % [variant, locale, "".join(b._chars)]
+				assert_ne(b.role_text(), "", what)
+				if variant == "c":
+					assert_eq("".join(b._chars), b._label.text, "sama nazwa: " + what)
+				else:
+					assert_string_contains("".join(b._chars).to_lower(), b.role_text().to_lower())
+				var ys := {}
+				for i in b._chars.size():
+					ys[b._char_y[i]] = true
+					assert_true(b._char_x[i] + b._char_w[i] <= b._mid_w * b.sc, "na tkaninie: " + what)
+					assert_true(b._char_y[i] - cap * b._char_fs[i] > 0.0 and b._char_y[i] < b._big_h(), what)
+				assert_eq(ys.size(), 2 if variant == "a" else 1, "liczba linijek: " + what)
+				assert_true(b.position.y + b.size.y <= s._info.position.y, "nie zachodzi na dokument")
+	DB.balance.override("ui.hero_banner.variant", was)
 	assert_lt(s._info.position.y + CharInfoBody.H, s._stones.position.y, "dokument nad kamieniami")
 	TranslationServer.set_locale("en")
 
@@ -297,7 +295,8 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 			assert_eq(icon.texture, UiAssets.texture(&"icon_charge_hood"), "jeden czarny kaptur dla każdej klasy")
 			var kind := PanelCrest.kind_of(StringName(str(c["id"])))
 			var stone: Color = CharEnterFx.colors(str(c["id"]))["glow"]
-			assert_eq(kind, {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green"}[stone], "barwa jak kamień")
+			var by_stone := {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green", Pal.VOLT: &"blue"}
+			assert_eq(kind, by_stone[stone], "barwa jak kamień")
 			var title := labels[tr("UI_CREST_%s_NAME" % str(c["id"]).to_upper())] as Label
 			var num := labels[str(int((c["class_power"] as Dictionary)["max"]))] as Label
 			assert_eq(num.get_theme_color(&"font_color"), title.get_theme_color(&"font_color"), "liczba tuszem jak nazwa")
@@ -364,7 +363,7 @@ func test_banner_caps_in_the_middle_of_cloth() -> void:
 func test_info_panel_without_start_machine() -> void:
 	var s := _screen("butcher")
 	var texts := s._body.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-	assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 2}))
+	assert_has(texts, "P-002")
 	assert_does_not_have(texts, tr(str(DB.machine(StringName(str(s._cur()["start_machine"]))).get("name_key"))))
 
 
@@ -403,7 +402,7 @@ func test_unlock_paints_then_continue_skips_first() -> void:
 	assert_true(u._info.visible, "karta pracownika po namalowaniu")
 	var texts := u._info.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	assert_has(texts, tr("UI_CREST_GAMBLER_NAME"))
-	assert_has(texts, tr("UI_CHAR_WORKER_FMT").format({"n": 4}))
+	assert_has(texts, "P-004")
 
 
 func test_paint_map_and_track_exist() -> void:
@@ -446,6 +445,51 @@ func test_card_shows_character_trait() -> void:
 
 # --- poziom trudności (LevelTag, LevelModal) ---
 
+## Jeden otwarty poziom = nie ma czego wybierać: bez paska i okna.
+func test_single_level_begin_starts_at_once() -> void:
+	assert_true(CharBits.levels_visible(), "domyślnie włączone")
+	var s := _screen("condemned")
+	assert_false(s._tag.visible, "bez paska poziomu")
+	s._begin_btn.pressed.emit()
+	assert_null(s.get_node_or_null("LevelModal"), "bez okna poziomów")
+	assert_true(Run.is_alive, "strzałka od razu zaczyna")
+	assert_eq(Run.difficulty, &"full_time")
+
+
+func test_switch_off_hides_levels_even_when_open() -> void:
+	_open_all_levels()
+	DB.balance.override("ui.difficulty.visible", false)
+	var s := _screen("condemned")
+	assert_null(s.get_node_or_null("LevelTag"))
+	s.open_levels()
+	assert_null(s.get_node_or_null("LevelModal"))
+	assert_true(Run.is_alive)
+
+
+## Wybór należy do postaci: pasek pojawia się i znika przy zmianie.
+func test_tag_follows_character_unlocks() -> void:
+	_open_all_levels()  # tylko Skazaniec
+	var s := _screen("condemned")
+	assert_true(s._tag.visible)
+	_key(s, KEY_RIGHT)
+	assert_eq(_id(s), "butcher")
+	assert_false(s._tag.visible)
+	_key(s, KEY_LEFT)
+	assert_true(s._tag.visible)
+
+
+## Tytuł jak na wspólnym ekranie wyboru: krój dokumentów, bez sztandaru.
+func test_level_title_uses_choice_head() -> void:
+	_open_all_levels()
+	var s := _screen("condemned")
+	s.open_levels()
+	var title := s._levels.find_child("Title", true, false) as Label
+	assert_eq(title.text, tr("UI_LEVEL_TITLE"))
+	assert_eq(title.get_theme_font(&"font"), DocFont.REGULAR)
+	assert_eq(title.get_theme_font_size(&"font_size"), ChoiceFullscreen.TITLE_PX)
+	assert_null(s._levels.find_child("ScreenBanner", true, false))
+
+
 ## Skazaniec pokonał wszystkich bossów – wyższe poziomy otwarte.
 func _open_all_levels() -> void:
 	Meta.boss_stamps = {"condemned": {}}
@@ -460,6 +504,7 @@ func _levels_in(s: CharacterSelectScreen) -> void:
 
 
 func test_level_tag_shows_current_and_stays_clear() -> void:
+	_open_all_levels()
 	var s := _screen("condemned")
 	assert_eq(s._tag.text(), tr("DIFFICULTY_FULL_TIME_NAME"))
 	var r := s._tag.get_rect()
@@ -486,20 +531,23 @@ func test_level_pick_stamps_and_starts_on_it() -> void:
 
 
 func test_locked_levels_show_reason_and_refuse() -> void:
-	_open_all_levels()  # tylko Skazaniec
+	var levels: Array = (DB.balance.get_value("difficulty.levels") as Array).duplicate(true)
+	levels[1]["needs_all_bosses"] = false  # dwa z trzech otwarte – jest wybór, ostatni zamknięty
+	DB.balance.override("difficulty.levels", levels)
 	var s := _screen("butcher")
-	Meta.last_difficulty = &"overtime"
+	Meta.last_difficulty = &"special_order"
+	s._tag.refresh(&"butcher")
 	s._tag.pressed.emit()
 	await _levels_in(s)
 	var m := s._levels
-	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.locked), [false, true, true])
+	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.locked), [false, false, true])
 	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [true, false, false])
 	var of := PhaseSystem.Depth.boss_floors().size()
-	assert_eq((m.sheets[1].find_child("Why", true, false) as Label).text,
+	assert_eq((m.sheets[2].find_child("Why", true, false) as Label).text,
 		tr("DIFFICULTY_LOCKED_FMT").format({"n": 0, "of": of}))
 	m.sheets[2].picked.emit()
 	assert_eq(m.sheets.map(func(l: Control) -> bool: return l.stamped()), [true, false, false], "odmowa")
-	assert_eq(Meta.last_difficulty, &"overtime")
+	assert_eq(Meta.last_difficulty, &"special_order")
 	assert_eq(s._tag.text(), tr("DIFFICULTY_FULL_TIME_NAME"), "pasek: poziom dostępny dla tej postaci")
 
 
@@ -524,6 +572,9 @@ func test_level_modal_closes_back_to_characters() -> void:
 
 
 func test_level_texts_fit() -> void:
+	var levels: Array = (DB.balance.get_value("difficulty.levels") as Array).duplicate(true)
+	levels[1]["needs_all_bosses"] = false  # druki otwarte i zamknięty z powodem
+	DB.balance.override("difficulty.levels", levels)
 	var before := TranslationServer.get_locale()
 	for locale: String in ["en", "pl"]:
 		TranslationServer.set_locale(locale)

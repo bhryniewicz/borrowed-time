@@ -95,6 +95,13 @@ func place(head: Rect2) -> void:
 	var px := _measure()
 	var from := EDGE if on_left else head.end.x
 	_box = Rect2(Vector2(roundf(from + (room - px.x) * 0.5), y + SIDE_DOWN), px)
+	if _on_spells():
+		_box.position.y = hub.hud.aside_box().end.y + SIDE_DOWN
+
+
+## Płytka weszłaby na zaklęcia automatu albo ich nazwy na lewo od paska.
+func _on_spells() -> bool:
+	return _box.grow(U).intersects(hub.hud.aside_box())
 
 
 ## Płytka obok głowy zostaje na miejscu, dopóki boss na nią nie wejdzie; sekundy w zdaniu dalej biegną.
@@ -104,7 +111,7 @@ func _fits(head: Rect2, at: Vector2) -> bool:
 	_box = Rect2(at, Vector2(_box.size.x, _measure().y))
 	if _sign.is_finite() and _box.grow(SIGN_R).has_point(get_global_transform().affine_inverse() * _sign):
 		return false
-	return not (head.has_area() and _box.intersects(head))
+	return not (head.has_area() and _box.intersects(head)) and not _on_spells()
 
 
 ## Głowa i ramiona bossa w układzie HUD-u.

@@ -1,7 +1,7 @@
 # Kto stoi na koncu pietra (28.12.2026; pole PhaseSystem.bosses). Lista: data/bosses.json (DB.bosses). Pietro
 # phase.floors.base ma zawsze bossa z puli main (lore, znaki postaci), kazde inne – takze glebia – losowego z puli
 # random, bez powtorzen w przebiegu; po wyczerpaniu puli od nowa. Losuje przy wejsciu na pietro strumieniem `bosses`.
-# To tylko tozsamosc: zycie, czas i atak zaleza dalej od rodzaju (mini | main) i pietra.
+# Czas i atak zaleza od rodzaju (mini | main) i pietra; zycie tez, tylko losowy rodzaju mini ma phase.boss.random_hp.
 extends RefCounted
 
 const STREAM: StringName = &"bosses"

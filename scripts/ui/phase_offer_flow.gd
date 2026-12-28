@@ -4,6 +4,7 @@
 # po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor` / `close_order`. Zegar stoi, dopóki nakładka
 # jest otwarta (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
 # Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
+# Wybór drzwi do następnej sali: nakładka `phase_choice` → RoomChoiceScreen (tak samo).
 # Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
 extends CanvasLayer
@@ -14,11 +15,14 @@ const ACTIONS := {&"stay": PhaseSystem.ACTION_STAY, &"descend": PhaseSystem.ACTI
 const PHOTO_FMT := "level_photo_%d_%d"
 const SIDE_DEAL := preload("res://scenes/screens/side_deal/side_deal_screen.tscn")
 const DEAL_SCREEN := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
+const ROOM_CHOICE := preload("res://scenes/screens/room_choice/room_choice_screen.tscn")
+const ROOM_SCREEN := preload("res://scripts/ui/room_choice/room_choice_screen.gd")
 const PHOTOS := 3  # zdjęcia na Krąg
 
 var screen := StayScreen.new()
 var reward := ChoiceFullscreen.new()
 var deals: DEAL_SCREEN = SIDE_DEAL.instantiate()
+var rooms: ROOM_SCREEN = ROOM_CHOICE.instantiate()
 var _perks: Array = []  # id druków nagrody
 var _perk := ""
 var _option := &""
@@ -37,6 +41,7 @@ func _ready() -> void:
 	reward.picked.connect(func(i: int) -> void: _perk = str(_perks[i]))
 	reward.closed.connect(_decide_reward)
 	add_child(deals)
+	add_child(rooms)
 	for s: Signal in [EventBus.life_started, EventBus.run_loaded, EventBus.life_ended]:
 		s.connect(func(_p: Dictionary) -> void: drop())
 
@@ -47,11 +52,13 @@ func drop() -> void:
 	screen.drop()
 	reward.drop()
 	deals.drop()
+	rooms.drop()
 
 
 ## Co klatkę z Piwnicy: snapshot `run`.
 func sync(snap: Dictionary) -> void:
 	deals.sync(snap)
+	rooms.sync(snap, _photo(int(snap.get("circle", 1)), int((snap.get("phase", {}) as Dictionary).get("depth", 1))))
 	var over := GameAPI.overlay() if not GameAPI.menu_open else &""
 	if over == Hourglass.PAUSE_PHASE_REWARD and reward.state == ChoiceFullscreen.St.HIDDEN:
 		_open_reward((snap["phase"] as Dictionary).get("reward", {}))

@@ -8,6 +8,7 @@ extends Control
 
 signal pressed
 
+const ROUTE_TIP := preload("res://scripts/ui/route/route_tip.gd")
 const MARKS := &"phase_marks"
 const SC := 1.0  # autor 25.12.2026: większy (było 0,75); px ekranu na px grafiki tkaniny
 const MARK_PX := 3.0  # px ekranu na piksel znacznika (całkowite – ostre piksele)
@@ -57,6 +58,11 @@ func _init() -> void:
 	add_child(_axis)
 	mouse_entered.connect(_set_hover.bind(true))
 	mouse_exited.connect(_set_hover.bind(false))
+
+
+## Na pasku trasy dymek jest ten sam co na sąsiednich węzłach; przy dawnym sztandarze zwykły.
+func _make_custom_tooltip(text: String) -> Object:
+	return ROUTE_TIP.new(text) if over.has_area() else null
 
 
 static func width_of(n: int) -> float:

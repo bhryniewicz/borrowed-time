@@ -19,6 +19,8 @@ uniform vec4 old_fig = vec4(0.62, 0.55, 0.28, 0.6);
 uniform vec2 shake = vec2(0.0);
 uniform float push = 1.0;
 uniform float alpha = 1.0;
+// Taśma nad interfejsem: tam, gdzie widać już nową ilustrację, jest przezroczysta (ilustracja i karta leżą pod spodem).
+uniform bool over_ui = false;
 
 const int BLUR = 6;
 
@@ -68,7 +70,9 @@ void fragment() {
 	vec2 m = texture(mask, at).rg;  // stara × światło, nowa × cień
 	vec3 c = texture(sheet, at).rgb;
 	c *= c;  // taśma ma pierwiastek jasności – kompresja karty graficznej nie zjada cieni
-	c += texture(new_tex, frame_uv((p - 0.5) / push + 0.5)).rgb * m.g;
+	if (!over_ui) {
+		c += texture(new_tex, frame_uv((p - 0.5) / push + 0.5)).rgb * m.g;
+	}
 	if (m.r > 0.002 && !has_ids) {
 		c += old_art(p) * m.r;
 	} else if (m.r > 0.002) {
@@ -89,5 +93,10 @@ void fragment() {
 		}
 		c += o * m.r;
 	}
-	COLOR = vec4(c, alpha);
+	float cover = 1.0;
+	if (over_ui) {
+		cover = clamp(max(1.0 - m.g, max(c.r, max(c.g, c.b))), 0.0, 1.0);
+		c /= max(cover, 0.004);
+	}
+	COLOR = vec4(c, alpha * cover);
 }

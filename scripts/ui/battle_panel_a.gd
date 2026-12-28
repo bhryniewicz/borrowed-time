@@ -1,12 +1,13 @@
-# Panel bojowy, wariant a „zegar i ektoplazma” (27.12.2026, `ui.battle_panel.variant` = "a"; gospodarz: BattleSkin,
-# grafika `battle_a_*` z art/v3/three/panel_bojowy_a/). Dusze to ektoplazma, która napędza automat:
-# * TARCZA wokół bębnów: wskazówka piętra (reszta czasu piętra, przy bossie głównym – jego czasu; koniec = XII)
-#   i sekundowa, obie cofają się razem z licznikiem. Lampki między godzinami (dawny krąg run) – życie bossa albo
+# Panel bojowy, wariant a „zegar i ektoplazma” (27.12.2026, prostsza bryła 28.12.2026; `ui.battle_panel.variant` = "a";
+# gospodarz: BattleSkin, grafika `battle_a_*` z art/v3/three/panel_bojowy_a2/). Dusze to ektoplazma, napęd automatu:
+# * PIERŚCIEŃ wokół bębnów: wskazówka piętra (reszta czasu piętra, przy bossie głównym – jego czasu; koniec = XII)
+#   i sekundowa, obie cofają się razem z licznikiem. Lampki na cegłach (dawny krąg run) – życie bossa albo
 #   reszta fali; gasną od XII zgodnie z zegarem. Zębatki za szkłem chodzą, dopóki jest ładunek.
-# * ZBIORNIKI po bokach i manometry na dole: ładunek (`battle_reels.fuel.charge`); kolektor nad komorami zaklęć.
-# * CEWKI: w spoczynku co jakiś czas łuk do iskiernika, w czasie kręcenia i po rzuconym zaklęciu – ciągły, do tego
+# * BAŃKI po bokach, podłączone tylko do pierścienia: poziom = ładunek (`battle_reels.fuel.charge`), w środku pływają
+#   duchy – im pełniej, tym więcej (do GHOSTS w bańce).
+# * IZOLATORY: w spoczynku co jakiś czas łuk do szczytu, w czasie kręcenia i po rzuconym zaklęciu – ciągły, do tego
 #   iskry w szczelinie okna. Nie starcza na kręcenie: łuki milkną, zębatki stoją, światło tylko się tli.
-# Tylko czyta stan ze skóry. „Ogranicz ruch”: taśmy na klatce 0, bez łuków, wskazówki od razu na miejscu.
+# Tylko czyta stan ze skóry. „Ogranicz ruch”: taśmy na klatce 0, duchy wiszą, bez łuków, wskazówki od razu na miejscu.
 extends Control
 
 const ID := "battle_a_%s"
@@ -21,8 +22,10 @@ const ARC_S := 0.5
 const CAST_S := 0.7
 const HUM := Vector3(0.8, 0.07, 1.7)  # światło prądu: średnia, amplituda, okres (s)
 const EMBER := 0.22  # światło bez ładunku
-const GAUGE := Vector2(-120, 120)  # wychylenie manometru (stopnie): pusto, pełno
-const GAUGE_SHAKE := 2.5
+const GHOSTS := 2  # w pełnej bańce
+const GHOST_S := 7.0  # pełny obieg ducha
+const GHOST_BACK := 0.6  # krycie, gdy płynie z tyłu bańki
+const GHOST_FADE_S := 0.6
 const PULSE_S := 0.5  # rozbłysk zbiorników, gdy przybywa Dusz
 ## Krąg odsłaniający ramę (BattleSkin) minął już: zębatki, tarczę, całą górę.
 const R_GEARS := 224.0
@@ -38,6 +41,7 @@ var _gear := 0.0
 var _level := 0.0
 var _goal := 0.0
 var _live := false  # starcza na kręcenie
+var _ghosts := 0.0  # ile duchów widać (ułamek = kolejny się wyłania)
 var _hands := 0.0  # 0 – wskazówki na XII, 1 – na swoim czasie
 var _cast_t := CAST_S
 var _pulse_t := PULSE_S
@@ -67,6 +71,11 @@ func ring_count() -> int:
 ## Pokazywany ładunek 0…1 (sonda, testy).
 func charge() -> float:
 	return _level
+
+
+## Ile duchów pływa w bańce przy obecnym ładunku (testy).
+func ghost_goal() -> int:
+	return ceili(_goal * GHOSTS)
 
 
 ## Kąty wskazówek w obrotach [piętro, sekundy] (testy).
@@ -100,10 +109,13 @@ func _process(delta: float) -> void:
 		_was = true
 		_level = 0.0
 		_hands = 0.0
+		_ghosts = 0.0
 	_read()
 	var calm := Settings.reduce_motion
 	_level = _goal if calm else move_toward(_level, _goal * _power(), LEVEL_RATE * delta)
 	_hands = 1.0 if calm else move_toward(_hands, _power(), HAND_RATE * delta)
+	var souls := float(ghost_goal())
+	_ghosts = souls if calm else move_toward(_ghosts, souls * _power(), delta / GHOST_FADE_S)
 	_cast_t += delta
 	_pulse_t += delta
 	if calm:
@@ -159,6 +171,7 @@ func _draw() -> void:
 		_spin(self, "hand_sec", BattleSkin.CENTER, turns.y * TAU)
 	if r > R_ALL:
 		_draw_tanks()
+		_draw_ghosts()
 		draw_texture(_tex("cover"), Vector2.ZERO)
 	if power >= 1.0 and _live and not Settings.reduce_motion:
 		_draw_sparks()
@@ -206,31 +219,39 @@ func _draw_tanks() -> void:
 		_strip(self, "surface", k, Vector2(at.x, y - top.y * 0.5))
 
 
+## Duchy krążą w bańkach po owalu, po przeciwnych stronach; z tyłu bledną i odwracają się tam, dokąd płyną.
+func _draw_ghosts() -> void:
+	var e := _entry("ghost")
+	var cell := _v2(e["cell_size"])
+	var span: Array = e["span"]
+	var xs: Array = e["center_x"]
+	var deep: Array = _entry("tank")["level_y"]  # duch nie wystaje nad ciecz
+	var top := minf(maxf(float(span[0]), lerpf(float(deep[0]), float(deep[1]), _level) + cell.y * 0.5 + 4.0),
+		float(span[1]))
+	for i in xs.size():
+		for g in ceili(_ghosts):
+			var phase := TAU * (_flow / GHOST_S + float(g) / GHOSTS + 0.18 + 0.37 * i)
+			var y := lerpf(top, float(span[1]), 0.5 + 0.5 * sin(phase))
+			var at := Vector2(float(xs[i]) + float(e["sway"]) * cos(phase), y) - cell * 0.5
+			var k := (int(_flow * float(e["fps"])) + g * 2 + i) % int(e["frames"])
+			var src := Rect2(Vector2(cell.x * k, 0), cell)
+			if sin(phase) > 0.0:
+				src.size.x = -cell.x
+			var alpha := clampf(_ghosts - g, 0.0, 1.0) * lerpf(GHOST_BACK, 1.0, 0.5 + 0.5 * cos(phase))
+			draw_texture_rect_region(_tex("ghost"), Rect2(at, cell), src, Color(Color.WHITE, alpha))
+
+
 func _draw_sparks() -> void:
 	var hot := _hot > 0.0
-	var k := int(_t * float(_entry("corona")["fps"]))
-	var spots := _points("corona")
-	for i in spots.size():
-		if hot or (k / 8 + i) % 3 != 0:
-			_strip(self, "corona", k + i * 3, _v2(spots[i]))
 	if hot or fmod(_t, ARC_EVERY_S) < ARC_S:
 		_strip(self, "arc", int(_t * float(_entry("arc")["fps"])), _at("arc"))
 	if hot:
 		_strip(self, "slot", int(_t * float(_entry("slot")["fps"])), _at("slot"), Color(Color.WHITE, _hot))
 
 
-## Dół panelu (jedzie razem z ołtarzem): kolektor i manometry.
+## Dół panelu (jedzie razem z ołtarzem): poświata baniek na ścianie.
 func _draw_altar() -> void:
 	_altar.draw_texture(_tex("altar_ecto"), Vector2.ZERO, Color(Color.WHITE, _glow()))
-	var e := _entry("pipe")
-	var cell := _v2(e["cell_size"])
-	var k := int(_flow * float(e["fps"])) % int(e["frames"])
-	_altar.draw_texture_rect_region(_tex("pipe"), Rect2(_at("pipe"), cell), Rect2(Vector2(0, k * cell.y), cell),
-		Color(Color.WHITE, minf(1.0, _level * 10.0)))
-	var pts := _points("needle")
-	for i in pts.size():
-		var deg := lerpf(GAUGE.x, GAUGE.y, _level) + _hot * GAUGE_SHAKE * sin(_t * 41.0 + i)
-		_spin(_altar, "needle", _v2(pts[i]), deg_to_rad(deg))
 
 
 func _strip(ci: CanvasItem, id: String, frame: int, at: Vector2, tint := Color.WHITE) -> void:

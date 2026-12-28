@@ -42,9 +42,9 @@ func test_closes_when_stop_ends_elsewhere() -> void:
 	assert_eq(tabs.open_tab, &"")
 
 
-func test_shop_outside_stop_closes_plainly() -> void:
+func test_no_shop_outside_the_stop() -> void:
+	assert_eq(PanelTabs.TABS.map(func(t: Array) -> StringName: return t[0]), [&"machines", &"alembic", &"journal"])
+	assert_null(tabs.button(&"shop"), "Sklep nie ma zakladki")
 	tabs.open(&"shop")
-	assert_eq(tabs.open_tab, &"shop")
-	tabs._leave()
 	assert_eq(tabs.open_tab, &"")
 	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)

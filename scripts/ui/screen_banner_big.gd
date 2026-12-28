@@ -1,6 +1,7 @@
 # ScreenBannerBig – duży sztandar z imieniem postaci (wybór i odblokowanie postaci; decyzje autora 23–24.12.2026): ta
 # sama malowana tkanina co ScreenBanner, w skali ×3 (plik 1:1), pas dopasowany długością do imienia (najmniej
-# MIN_CLOTH), wielki napis Grenze Gotisch rysowany literami. Inne ekrany używają zwykłego ScreenBanner.
+# MIN_CLOTH), wielki napis Grenze Gotisch rysowany literami. Postacie (nazwa + stanowisko) – ScreenBannerHero.
+# Inne ekrany używają zwykłego ScreenBanner.
 # Wejście `play_in()`: wjeżdża z lewej z przeciągnięciem i falą materiału, napis litera po literze; zejście
 # `play_out()`: wyjeżdża w lewo. Zmiana imienia na wiszącym sztandarze – `swap_title(key, dir)`: stare litery
 # zdmuchuje w stronę ruchu, nowe wpadają z drugiej strony, tkanina naciąga się do nowej długości.
@@ -38,6 +39,7 @@ const CLOTH_AT := 0.05  # tkanina zaczyna zmieniać długość
 const CLOTH_S := 0.36
 const BLOW_S := 0.15  # odlot litery
 const BLOW_STEP := 0.011
+const BLOW_SPAN := 0.2  # najdłuższa kolejka odlotu (długi napis ze stanowiskiem)
 const BLOW_DX := 70.0
 const DROP_AT := 0.14  # pierwsza nowa litera
 const DROP_S := 0.19
@@ -53,8 +55,12 @@ var _from := 1.0  # ile tkaniny było widać, gdy ruszyło zejście (przerwane w
 var _chars: PackedStringArray = []
 var _char_x: PackedFloat32Array = []  # lewa krawędź liter (px ekranu)
 var _char_w: PackedFloat32Array = []
+var _char_y: PackedFloat32Array = []  # linia bazowa litery
+var _char_fs: PackedInt32Array = []  # rozmiar litery (sztandar może mieć dwa: ScreenBannerHero)
 var _old_chars: PackedStringArray = []  # litery poprzedniego imienia (w trakcie `swap_title`)
 var _old_x: PackedFloat32Array = []
+var _old_y: PackedFloat32Array = []
+var _old_fs: PackedInt32Array = []
 var _old_cloth := 0
 var _dir := 1
 var _fs := BIG_FONT
@@ -101,6 +107,8 @@ func swap_title(key: String, dir: int) -> void:
 	var cloth := _cloth_w()
 	_old_chars = _chars.duplicate()
 	_old_x = _char_x.duplicate()
+	_old_y = _char_y.duplicate()
+	_old_fs = _char_fs.duplicate()
 	set_title(key)
 	_old_cloth = cloth
 	_dir = dir
@@ -142,20 +150,48 @@ func _relayout() -> void:
 	_fs = roundi(BIG_FONT * _k())
 	while _fs > BIG_FONT_MIN * _k() and _width(font, text) > room:
 		_fs -= 2
+	_base_y = baseline(_big_h(), _fs)
+	_clear_letters()
+	_add_text(text, BIG_PAD_L * _k(), _base_y, _fs)
+	_fit_cloth(_width(font, text) + (BIG_PAD_L + BIG_PAD_R) * _k())
+
+
+func _clear_letters() -> void:
 	_chars.clear()
 	_char_x.clear()
 	_char_w.clear()
+	_char_y.clear()
+	_char_fs.clear()
+
+
+## Dokłada litery `text` od `x0` na linii `y`; oddaje prawą krawędź napisu.
+func _add_text(text: String, x0: float, y: float, fs: int) -> float:
+	var font := BannerCloth.font()
 	for i in text.length():
-		var w := _width(font, text[i])
+		var w := font.get_string_size(text[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		_chars.append(text[i])
 		_char_w.append(w)
-		_char_x.append(BIG_PAD_L * _k() + _width(font, text.left(i + 1)) - w)  # z kerningiem
-	_mid_w = ceili(maxf(MIN_CLOTH * _k(), _width(font, text) + (BIG_PAD_L + BIG_PAD_R) * _k()) / sc)
-	_mid_w = mini(_mid_w, BannerCloth.MID_MAX)
-	_base_y = baseline(_big_h(), _fs)
+		_char_x.append(x0 + font.get_string_size(text.left(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x - w)  # z kerningiem
+		_char_y.append(y)
+		_char_fs.append(fs)
+	return x0 + font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+
+
+## Pas tkaniny na `want` px ekranu (najmniej MIN_CLOTH) i rozmiar węzła.
+func _fit_cloth(want: float) -> void:
+	_mid_w = mini(ceili(maxf(MIN_CLOTH * _k(), want) / sc), BannerCloth.MID_MAX)
 	size = Vector2(_len() * sc, _big_h() + CLOTH_SHADOW.y * _k())
 	custom_minimum_size = size
 	queue_redraw()
+
+
+func _letter_color(_px: int) -> Color:
+	return Pal.FLESH
+
+
+## Skala obrysu i cienia litery o rozmiarze `_px`.
+func _letter_k(_px: int) -> float:
+	return _k()
 
 
 ## Skala względem pełnego sztandaru.
@@ -249,7 +285,8 @@ func _drop_k(i: int) -> float:
 ## Postęp odlotu starej litery `i` 0…1.
 func _blow_k(i: int) -> float:
 	var order := i if _dir > 0 else _old_chars.size() - 1 - i
-	return clampf((_at - order * BLOW_STEP) / BLOW_S, 0.0, 1.0)
+	var step := minf(BLOW_STEP, BLOW_SPAN / float(maxi(1, _old_chars.size())))
+	return clampf((_at - order * step) / BLOW_S, 0.0, 1.0)
 
 
 # --- rysunek ---
@@ -273,34 +310,38 @@ func _draw_text() -> void:
 		var fade := PackedFloat32Array()
 		for i in _old_chars.size():
 			var k := _blow_k(i)
-			gone.append(Vector2(_old_x[i] - _dir * BLOW_DX * k * k, _base_y) + _shift(_old_x[i] / sc))
+			gone.append(Vector2(_old_x[i] - _dir * BLOW_DX * k * k, _old_y[i]) + _shift(_old_x[i] / sc))
 			fade.append(1.0 - k)
-		_draw_letters(_old_chars, gone, fade)
+		_draw_letters(_old_chars, _old_fs, gone, fade)
 	var at := PackedVector2Array()
 	var alpha := PackedFloat32Array()
 	for i in _chars.size():
-		var p := Vector2(_char_x[i], _base_y) + _shift((_char_x[i] + _char_w[i] * 0.5) / sc)
+		var p := Vector2(_char_x[i], _char_y[i]) + _shift((_char_x[i] + _char_w[i] * 0.5) / sc)
 		if _mode == Mode.SWAP:
 			p.x += _dir * DROP_DX * (1.0 - _ease_back(_drop_k(i)))
 		at.append(p)
 		alpha.append(_letter_alpha(i))
-	_draw_letters(_chars, at, alpha)
+	_draw_letters(_chars, _char_fs, at, alpha)
 
 
 ## Litery warstwami (cień, obrys, litera), żeby obrys nie wchodził na sąsiada.
-func _draw_letters(chars: PackedStringArray, at: PackedVector2Array, alpha: PackedFloat32Array) -> void:
+func _draw_letters(chars: PackedStringArray, sizes: PackedInt32Array, at: PackedVector2Array,
+		alpha: PackedFloat32Array) -> void:
 	var font := BannerCloth.font()
 	for pass_i in 3:
 		for i in chars.size():
 			var a := alpha[i]
 			if a <= 0.0:
 				continue
+			var fs := sizes[i]
+			var k := _letter_k(fs)
+			var line := roundi(OUTLINE * k)
 			match pass_i:
 				0:
-					draw_string_outline(font, at[i] + TEXT_SHADOW * _k(), chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs,
-						roundi(OUTLINE * _k()), Color(Pal.INK, a))
+					draw_string_outline(font, at[i] + TEXT_SHADOW * k, chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line,
+						Color(Pal.INK, a))
 				1:
-					draw_string_outline(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, roundi(OUTLINE * _k()),
+					draw_string_outline(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line,
 						Color(Pal.VOID_DEEP, a))
 				2:
-					draw_string(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, _fs, Color(Pal.FLESH, a))
+					draw_string(font, at[i], chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(_letter_color(fs), a))

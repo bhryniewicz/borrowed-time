@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """done_ink_a – odznaka ukończenia klasy: rogata czaszka w pierścieniu stempla (25.12.2026).
 _1 = płaski odcisk tuszem (jeden kolor), _2 = ten sam tusz + płaskie plamy farby, _empty = blady zarys.
+_empty_s i czarne wersje _1_ink_s, _2_ink_s robi potem art/v3/three/char_marks/ink.py.
 Uruchom: python3 gen_done_ink_a.py [podglad.png]"""
 import json, sys
 from pathlib import Path

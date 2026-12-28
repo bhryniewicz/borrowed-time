@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Zmiana bohatera, klasa `butcher` (26.12.2026): postać rozpyla gaz – klatki bez three.js, objętość liczona w numpy.
+"""Zmiana bohatera, klasa `butcher` (28.12.2026): od pierwszej klatki gaz zasłania cały kadr, potem rzednie i odsłania
+postać. Klatki bez three.js, objętość liczona w numpy.
 
     python3 butcher_gaz.py DIR [--frames=0,8,20] [--bg=stara.png,nowa.png]   → DIR/f_00.npz … (i podgląd DIR/pv_00.png)
     python3 butcher_gaz.py DIR --pack                                       → taśmy w assets/anim/char_enter_3d/
 
-Kłęby lecą z lufy w lewo, odbijają się i zalewają kadr, potem rzedną. Gęstość = kłęby × szum 3D, światło z góry z lewej
-i od wylotu lufy. Barwy zmierzone na gazie z ilustracji autora. Układ danych jak w pack.py (taśma, maska R/G, _path);
-ilustracja się nie rozpada, więc bez `_id`. Wersja B – pędzle z malowanie.py. MUZZLE pasuje do kadru
-char_screen_butcher.png; po zmianie kadru policz klatki od nowa."""
+Gęstość = szum 3D wygięty zawirowaniami, światło z góry z lewej. Do HOLD krycie jest pełne, potem gaz znika najpierw na
+postaci, najdłużej w lewym dole, gdzie leci z działa na ilustracji. Barwy zmierzone na gazie z ilustracji autora. Układ
+danych jak w pack.py (taśma, maska R/G, _path); ilustracja się nie rozpada, więc bez `_id`. Klatki malowane
+(malowanie.py), jedna taśma – bez wersji A/B. FIG i `keep` pasują do kadru char_screen_butcher.png; po zmianie kadru policz klatki od nowa."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -19,9 +20,11 @@ from scipy import ndimage as nd
 
 N, COLS, W, H = 49, 7, 960, 540
 GW, GH, GZ, DZ = 480, 270, 36, 6.0        # siatka objętości; DZ – grubość plastra w pikselach siatki
-MUZZLE = np.array([190.0, 160.0, 0.0])    # wylot lufy w siatce GW × GH
-FIG = np.array([335.0, 150.0])            # środek postaci – stąd odsłania się nowa ilustracja
-HIT = 18                                  # hit_frame we wpisie manifestu
+FIG = np.array([335.0, 150.0])            # środek postaci – tu gaz rzednie najpierw
+HOLD = 15                                 # do tej klatki gaz zasłania cały kadr; hit_frame we wpisie manifestu
+FLOW = (4.2, 1.6)                         # ruch kłębów w lewo i w górę (piksele siatki na klatkę)
+RELIEF = 6.0                              # siła bryły kłębów
+DARK, LIGHT = 26, 88                      # jasność cienia i zakres światła gazu
 RAMP = np.array([(0, 22, 26, 28), (56, 50, 58, 56), (74, 64, 78, 70), (92, 78, 99, 84), (109, 93, 118, 97),
                  (125, 111, 136, 110), (160, 146, 174, 138)], np.float32)  # jasność → RGB gazu
 
@@ -44,116 +47,67 @@ def noise3(seed, n=96):
     return ((v - v.min()) / (v.max() - v.min())).astype(np.float32)
 
 
-def puffs():
-    """Kłęby: chwila wylotu, punkty krzywej (lufa → w lewo → cel), promień końcowy, czas życia, siła."""
-    r, out = np.random.default_rng(7), []
-    for i in range(150):                   # chmura zalewająca kadr; cele równo po kadrze (ciąg Haltona)
-        u, v = ((i + 0.5) * 0.7548776662) % 1, ((i + 0.5) * 0.5698402910) % 1
-        dst = np.array([-20 + u * 520, -15 + v * 300, r.uniform(-60, 70)])
-        far = max(0.0, (dst[0] - 120) / 360)
-        turn = np.array([r.uniform(-30, 90), 165 + r.uniform(-55, 75), r.uniform(-30, 60)])
-        out.append((1 + 8 * (0.5 * r.random() + 0.5 * far), turn, dst, r.uniform(44, 66), r.uniform(12, 16), 1.0, 0))
-    for i in range(130):                   # strumień z lufy – leci do końca, coraz słabszy
-        t0 = 0.5 + 32 * (i / 130) ** 1.15
-        dst = np.array([r.uniform(-60, 60), 172 + r.normal(0, 38), r.uniform(-40, 40)])
-        turn = MUZZLE * 0.45 + dst * 0.55
-        turn[1] = 164 + (dst[1] - 164) * 0.3
-        out.append((t0, turn, dst, r.uniform(20, 34), r.uniform(9, 12), 1.25, 1))
-    return out
-
-
-def field(f):
-    """Gęstość kłębów w chwili f na siatce co 4 piksele (Z, Y, X)."""
-    z = (np.arange(GZ) - GZ / 2) * DZ
-    y, x = np.arange(0, GH + 4, 4.0), np.arange(0, GW + 4, 4.0)
-    d = np.zeros((GZ, len(y), len(x)), np.float32)
-    for t0, turn, dst, rad, dur, power, jet in puffs():
-        a = (f - t0) / dur
-        if a <= 0:
-            continue
-        s = 1 - (1 - min(a, 1)) ** 2.2
-        p = (1 - s) ** 2 * MUZZLE + 2 * s * (1 - s) * turn + s * s * dst
-        late = max(0.0, a - 1)
-        p = p + np.array([-2.0, -5.0, 0]) * late                      # po dolocie dryf w górę
-        rr = 7 + (rad - 7) * min(a, 1) ** (0.8 if jet else 1.0) + late * 9
-        fade = power * (1 - ss(0.75, 1.9, a) if jet else 1)
-        if fade <= 0.01:
-            continue
-        gx = np.exp(-((x - p[0]) / rr) ** 2)
-        gy = np.exp(-((y - p[1]) / rr) ** 2)
-        gz = np.exp(-((z - p[2]) / rr) ** 2)
-        d += (fade * gz[:, None, None] * gy[None, :, None] * gx[None, None, :]).astype(np.float32)
-    return d
-
-
 _n = {}
 
 
 def gas(f):
     """Barwa gazu (premultiplied, 0–255) i krycie w GW × GH."""
     if not _n:
-        _n.update(a=noise3(1), b=noise3(2))
-    d = field(f)
+        _n.update(a=noise3(1), b=noise3(2), c=noise3(3))
     zz, yy, xx = np.mgrid[0:GZ, 0:GH, 0:GW].astype(np.float32)
-    dens = nd.map_coordinates(d, [zz, yy / 4, xx / 4], order=1)
-    # szum rozchodzi się od lufy razem z gazem
-    e = 0.5 + 1.2 * (1 - np.exp(-f / 11))
-    px, py, pz = (xx - MUZZLE[0]) / e, (yy - MUZZLE[1]) / e, (zz - GZ / 2) * DZ / e
-    big = nd.map_coordinates(_n["a"], [pz * 0.42 + f * 0.35, py * 0.42 + f * 0.5, px * 0.42 + f * 0.7], order=1, mode="grid-wrap")
-    fine = nd.map_coordinates(_n["b"], [pz * 1.15 + 11, py * 1.15 + f * 0.8, px * 1.15 + f * 1.1], order=1, mode="grid-wrap")
-    thin = ss(HIT - 5, N - 1, f)                                      # rzednie: próg rośnie, zostają strzępy
-    k = 0.4 - 0.22 * thin                                             # rzadki gaz ma duże, miękkie strzępy
+    px, py, pz = xx + f * FLOW[0], yy + f * FLOW[1], (zz - GZ / 2) * DZ
+    look = lambda k, s, dx, dy, dz: nd.map_coordinates(
+        _n[k], [pz * s + dz, py * s + dy, px * s + dx], order=1, mode="grid-wrap")
+    bend = (look("c", 0.12, 5, 9, f * 0.25) - 0.55) * 90               # zawirowania: szum wygina szum
+    px, py = px + bend, py + (look("c", 0.12, 53, 41, 30 + f * 0.25) - 0.55) * 90
+    big = look("a", 0.26, 0, 0, f * 0.35)
+    fine = look("b", 0.75, 0, 0, 11 + f * 0.6)
+    thin = np.clip((f - HOLD) / (N - 3 - HOLD), 0, 1) ** 1.1          # rzednie: próg rośnie, zostają strzępy
+    k = 0.34 - 0.24 * thin                                            # rzadki gaz ma duże, miękkie strzępy
     n = (big * (1 - k) + fine * k - 0.55) / 0.13                      # ok. −2…2
-    dm = np.sqrt((xx - MUZZLE[0]) ** 2 + (yy - MUZZLE[1]) ** 2 + ((zz - GZ / 2) * DZ) ** 2)
-    n = n * (1 - np.exp(-dm / 28))                                    # przy lufie gaz zbity, bez dziur
-    # rzednie najpierw na postaci, najdłużej w lewym dole, gdzie gaz jest na ilustracji
-    keep = np.exp(-((xx - 70) / 130) ** 2 - ((yy - 170) / 75) ** 2)
-    body = np.minimum(np.log(np.maximum(dens, 1e-4) / 0.5) * 0.8, 0.12)   # nasycenie: szum rzeźbi kłęby także w środku chmury
-    level = body + n * (1.15 - 0.35 * thin) - thin * (3.6 - 1.8 * keep)
-    rho = ss(-0.25 - 1.1 * thin, 1.7 + 0.6 * thin, level) * (0.034 - 0.018 * thin) * DZ
-    rho *= 1 - ss(N - 9, N - 1, f)
+    # odsłania się od postaci (z prawej), najdłużej zostaje w lewym dole, gdzie gaz jest na ilustracji
+    keep = np.exp(-((xx - 60) / 140) ** 2 - ((yy - 165) / 70) ** 2)
+    first = np.exp(-((xx - FIG[0]) / 150) ** 2 - ((yy - FIG[1]) / 150) ** 2)
+    level = 0.5 * thin - 0.35 + n * (1.25 - 0.7 * thin) - thin * (3.5 - 1.6 * keep + 0.9 * first)
+    rho = ss(-0.5 - 1.0 * thin, 1.7 + 0.7 * thin, level) * (0.034 - 0.018 * thin) * DZ
+    rho *= 1 - ss(N - 10, N - 1, f)
     # światło: z góry z lewej (przesunięcie warstw po ukosie) i od przodu
     sh = np.zeros_like(rho)
     acc = rho[:, :14].sum(1)                                          # nad kadrem też jest gaz
     for j in range(GH):
-        acc = nd.shift(acc, (0, 0.55), order=1, mode="nearest") * 0.985 + rho[:, j]
+        acc = nd.shift(acc, (0, 0.55), order=1, mode="nearest") * 0.955 + rho[:, j]
         sh[:, j] = acc
     front = np.cumsum(rho, 0) - rho                                   # z = 0 najbliżej widza
-    lit = np.exp(-sh * 0.30) * 0.95 + np.exp(-front * 0.9) * 0.14
-    burst = np.exp(-((f - 5) / 9) ** 2) * 0.8 + 0.35 * (1 - ss(26, 44, f))
-    lit = lit + burst * np.exp(-dm / 48)
+    lit = np.exp(-sh * 0.30) * 0.95 + np.exp(-front * 0.9) * 0.22
     a = 1 - np.exp(-rho)
     tr = np.exp(-front)
     cover = (a * tr).sum(0)
     lum = (a * tr * lit).sum(0) / np.maximum(cover, 1e-3)
-    l = 34 + lum * 118
-    col = np.stack([np.interp(l, RAMP[:, 0], RAMP[:, k]) for k in (1, 2, 3)], -1)
-    return (col * cover[..., None]).astype(np.float32), cover.astype(np.float32)
-
-
-def reveal(f):
-    """Ile nowej ilustracji widać (0…1) w GW × GH: dymny front od postaci na cały kadr, pod gazem."""
-    y, x = np.mgrid[0:GH, 0:GW].astype(np.float32)
-    n = _n["a"][20][(y * 0.35).astype(int) % 96, (x * 0.35).astype(int) % 96]
-    n = cv2.GaussianBlur(n, (0, 0), 3)
-    r = np.hypot((x - FIG[0]) / 1.35, y - FIG[1]) + (n - 0.55) * 170
-    front = 45 + 375 * (f / 17) ** 0.85
-    return 1 - ss(front - 55, front + 12, r)
+    # kłęby jako miękkie bryły: światło z lewej-góry na powierzchni gazu (głębokość, do której sięga wzrok)
+    deep_z = cv2.GaussianBlur(tr.sum(0), (0, 0), 7.0)
+    gy, gx = np.gradient(cv2.GaussianBlur(tr.sum(0), (0, 0), 18.0) * 0.7 + deep_z * 0.3)
+    relief = np.tanh((gx * 0.5 + gy * 0.85) * RELIEF)
+    lum = np.clip(lum + 0.2 * (1 - 0.6 * thin) * relief, 0, 1)
+    col = np.stack([np.interp(DARK + lum * LIGHT, RAMP[:, 0], RAMP[:, c]) for c in (1, 2, 3)], -1)
+    # do HOLD kadr jest szczelny: prześwity w objętości zamyka ciemny gaz z głębi
+    back = (1 - cover) * (1 - ss(HOLD, HOLD + 9, f))
+    deep = np.array([np.interp(DARK, RAMP[:, 0], RAMP[:, c]) for c in (1, 2, 3)])
+    rgb = col * cover[..., None] + deep * back[..., None]
+    return rgb.astype(np.float32), (cover + back).astype(np.float32)
 
 
 def frame(job):
     f, out, bg = job
     rgb, cover = gas(f)
-    w = reveal(f) if f < 21 else np.ones((GH, GW), np.float32)
     up = lambda a: cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
-    rgb, cover, w = up(rgb), np.clip(up(cover), 0, 1), np.clip(up(w), 0, 1)
-    if f == 0:
-        w[:] = rgb[:] = cover[:] = 0
+    rgb, cover = up(rgb), np.clip(up(cover), 0, 1)
+    if f <= HOLD:
+        cover[:] = 1
     if f == N - 1:
         rgb[:] = cover[:] = 0
     shade = 1 - 0.35 * cv2.GaussianBlur(cover, (0, 0), 14)            # chmura rzuca cień
     tr = (1 - cover) * shade
-    mask = np.dstack([tr * (1 - w), tr * w, 0 * w]) * 255 + 0.5
+    mask = np.dstack([0 * tr, tr, 0 * tr]) * 255 + 0.5                # stara ilustracja znika od razu
     rgb = np.clip(rgb + 0.5, 0, 255).astype(np.uint8)
     mask = np.clip(mask, 0, 255).astype(np.uint8)
     np.savez_compressed(out / f"f_{f:02d}.npz", rgb=rgb, mask=mask)
@@ -166,27 +120,20 @@ def frame(job):
     return f
 
 
-def sheet(src, soft):
+def pack(src):
     from malowanie import paint
+    from pack import save
     a, b = (np.zeros((COLS * H, COLS * W, 3), np.uint8) for _ in range(2))
     for i in range(N):
         d = np.load(src / f"f_{i:02d}.npz")
         rgb, mask = d["rgb"], d["mask"]
-        if soft and 0 < i < N - 1:                                    # skrajne klatki muszą być czyste ilustracje
+        if i < N - 1:                                                 # ostatnia klatka musi być czystą ilustracją
             rgb, mask = paint(rgb, mask)
         y, x = i // COLS * H, i % COLS * W
         a[y:y + H, x:x + W] = np.sqrt(rgb / 255.0) * 255 + 0.5
         b[y:y + H, x:x + W] = mask
-    return a, b
-
-
-def pack(src):
-    from pack import save
-    for soft in (False, True):
-        a, b = sheet(src, soft)
-        name = "char_enter_3d_butcher" + ("_b" if soft else "")
-        save(Image.fromarray(a), name + ".webp", quality=92, method=6)
-        save(Image.fromarray(b), name + "_mask.webp", lossless=True, quality=60, method=4, exact=True)
+    save(Image.fromarray(a), "char_enter_3d_butcher.webp", quality=92, method=6)
+    save(Image.fromarray(b), "char_enter_3d_butcher_mask.webp", lossless=True, quality=60, method=4, exact=True)
     h = np.zeros((N * 2, 1, 12), "<f4")
     h[..., :9] = np.eye(3).ravel()
     save(Image.fromarray(np.frombuffer(h.tobytes(), np.uint8).reshape(N * 2, -1, 4), "RGBA"), "char_enter_3d_butcher_path.png")

@@ -207,7 +207,7 @@ func _add_sheet(k: int) -> void:
 	sh.modulate = Color(Pal.INK, SHADOW_A)
 	s.add_child(sh)
 	s.add_child(LevelPaper.art(tex, Rect2(Vector2.ZERO, SHEET)))
-	StaffFileBits.band(s, SHEET.x, tr("UI_SHARES_SHEET_FMT").format({"n": k + 1, "max": sheet_count()}), SCALE_X)
+	StaffFileBits.band(s, SHEET.x, tr("UI_SHARES_QUOTE_NO"), SCALE_X)
 	for y in SCALE_Y:
 		var x := (BASE_Y - (s.position.y + y)) * STEP_X / RISE
 		if x > START_X and x < mile_x(thresholds.size() - 1):

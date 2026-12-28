@@ -50,6 +50,7 @@ func _horda() -> void:
 	DB.balance.override("battle_reels.symbols", _with_all(spells, id))
 	DB.balance.override("battle_reels.spells.%s.charge_need" % id, maxi(1, 9 / maxi(1, int(_arg["count"]))))
 	DB.balance.override("phase.boss.mini_hp", 60)
+	DB.balance.override("phase.boss.random_hp", 60)
 	DB.balance.override("phase.traps.abilities", _arg.has("abilities"))  # zwykle na zrzutach same zaklęcia
 	DB.balance.override("phase.traps.abilities_only", Array(str(_arg.get("abilities", "")).split(",", false)))
 	if "--overload" in _flags:

@@ -70,6 +70,12 @@ export const ICONS = {
     for (const e of [ell(825, 306, 23, 34, 32, 0.2), ell(911, 312, 24, 34, 32, -0.12)]) k.plate(G(e), { ramp: 'ink', part: 1, h: 0.1, bevel: 0, pos: [0, 0, 0.42] });
     k.plate(smooth(G([[862, 344], [890, 372], [891, 412], [874, 416], [861, 404], [848, 412], [834, 404], [838, 366]])),
       { ramp: 'ink', part: 1, h: 0.1, bevel: 0, pos: [0, 0, 0.42] });
+    // białe elementy (29.12.2026): blik na głowie, źrenice, krawędź lewej ręki i ogona
+    const white = (pts, r, z = 0.5) => k.tube(G(pts).map((p) => [...p, z]), r, { ramp: 'paper', part: 1 });
+    white([[786, 272], [797, 247], [822, 228], [858, 219]], 0.043);
+    white([[705, 478], [716, 452], [742, 428]], 0.034);
+    white([[1044, 650], [1040, 676], [1034, 700]].map(([x, y]) => [x - 14, y]), 0.030);
+    for (const [x, y] of [[824, 294], [906, 299]]) k.plate(G(ell(x, y, 11, 12, 24)), { ramp: 'paper', part: 1, h: 0.02, bevel: 0, pos: [0, 0, 0.55] });
   },
   skull(k) {
     puff(k, smooth(S([[1459, 194], [1560, 214], [1630, 280], [1650, 368], [1636, 455], [1640, 490], [1612, 535], [1560, 545], [1530, 580],
@@ -93,34 +99,36 @@ export const ICONS = {
       { ramp: 'ink', part: 13, h: 0.1, bevel: 0, pos: [0, 0, 0.7] });
   },
   key(k) {
+    k.root.scale.setScalar(0.88);  // gruby klucz mieści się w kadrze
     const g = group(k, [0, 0, -0.74]), b = { ramp: 'bone', to: g };
-    k.ring(0.32, 0.115, { ...b, part: 1, pos: [0, 0.92, 0], scale: [1, 1.12, 1] });
-    rod(k, [0, 0.52, 0], [0, -1.18, 0], 0.115, 0.115, { ...b, part: 2 });
-    k.ball(0.13, { ...b, part: 2, pos: [0, -1.18, 0] });
-    for (const [y, r] of [[0.46, 0.21], [0.29, 0.18]]) k.add(new THREE.TorusGeometry(r - 0.07, 0.085, 24, 64), { ...b, part: y > 0.4 ? 3 : 4, pos: [0, y, 0], rot: [Math.PI / 2, 0, 0] });
-    k.plate([[-0.08, -0.60], [-0.60, -0.60], [-0.60, -0.78], [-0.28, -0.78], [-0.28, -0.93], [-0.60, -0.93], [-0.60, -1.10], [-0.08, -1.10]],
+    k.ring(0.345, 0.165, { ...b, part: 1, pos: [0, 0.90, 0], scale: [1, 1.10, 1] });
+    rod(k, [0, 0.52, 0], [0, -1.18, 0], 0.165, 0.165, { ...b, part: 2 });
+    k.ball(0.18, { ...b, part: 2, pos: [0, -1.18, 0] });
+    for (const [y, r] of [[0.44, 0.29], [0.22, 0.25]]) k.add(new THREE.TorusGeometry(r - 0.09, 0.11, 24, 64), { ...b, part: y > 0.4 ? 3 : 4, pos: [0, y, 0], rot: [Math.PI / 2, 0, 0] });
+    k.plate([[-0.08, -0.44], [-0.72, -0.44], [-0.72, -0.72], [-0.36, -0.72], [-0.36, -0.90], [-0.72, -0.90], [-0.72, -1.18], [-0.08, -1.18]],
       { ...b, part: 5, h: 0.09, bevel: 0.03, pos: [0, 0, -0.06] });
   },
   crown(k) {
+    k.root.scale.setScalar(0.92);
     const bow = (x) => 0.34 * Math.sqrt(Math.max(0, 1 - (x / 1.12) ** 2));
     const top = [[-0.98, -0.34], [-1.02, 0.22], [-0.76, 0.02], [-0.64, 0.50], [-0.38, 0.10], [-0.16, 0.24], [0, 0.88], [0.16, 0.24], [0.38, 0.10], [0.64, 0.50], [0.76, 0.02], [1.02, 0.22], [0.98, -0.34]];
     puff(k, [...top, [0.94, -0.40], [-0.94, -0.40]], { ramp: 'grey', part: 1, h: 0.04, r: 0.2, f: (x) => bow(x) - 0.12 });
     k.plate([[-0.012, -0.3], [0.012, -0.3], [0.012, 0.7], [-0.012, 0.7]], { ramp: 'ink', part: 1, h: 0.01, bevel: 0, pos: [0, 0, 0.28] });
     for (let i = 0; i < top.length - 1; i++) {
       const [a, b] = [top[i], top[i + 1]].map(([x, y]) => [x, y, bow(x) - 0.05]);
-      rod(k, a, b, 0.056, 0.056, { ramp: 'bone', part: 2 });
+      rod(k, a, b, 0.088, 0.088, { ramp: 'bone', part: 2 });
     }
-    for (const [x, y] of top) k.ball([0.88, 0.5, 0.22].includes(y) && x ? 0.09 : y === 0.88 ? 0.10 : 0.056, { ramp: 'bone', part: 2, pos: [x, y, bow(x) - 0.05] });
+    for (const [x, y] of top) k.ball([0.88, 0.5, 0.22].includes(y) && x ? 0.125 : y === 0.88 ? 0.14 : 0.088, { ramp: 'bone', part: 2, pos: [x, y, bow(x) - 0.05] });
     // obręcz: wgłębiony pas między dwoma wałkami
     puff(k, box(-0.94, -0.78, 0.94, -0.40), { ramp: 'grey', part: 3, h: 0.02, r: 0.1, tone: 0.8, f: (x) => bow(x) + 0.02 });
-    for (const [y, r] of [[-0.40, 0.075], [-0.80, 0.09]]) {
+    for (const [y, r] of [[-0.38, 0.105], [-0.82, 0.125]]) {
       const n = 24, pts = Array.from({ length: n + 1 }, (_, i) => { const x = -0.96 + 1.92 * i / n; return [x, y, bow(x) + 0.04]; });
       k.tube(pts, r, { ramp: 'bone', part: y > -0.5 ? 4 : 5 });
       for (const x of [-0.96, 0.96]) k.ball(r, { ramp: 'bone', part: y > -0.5 ? 4 : 5, pos: [x, y, bow(x) + 0.04] });
     }
-    for (const x of [-0.62, -0.32, 0.32, 0.62]) k.ball(0.062, { ramp: 'bone', part: 6, pos: [x, -0.60, bow(x) + 0.06] });
-    k.add(new THREE.OctahedronGeometry(0.2, 0), { ramp: 'red', part: 7, pos: [0, -0.16, 0.44], scale: [0.95, 1.3, 0.7], rot: [0, 0.35, 0] });
-    k.add(new THREE.OctahedronGeometry(0.1, 0), { ramp: 'red', part: 8, pos: [0, -0.60, 0.44], scale: [1.1, 1.1, 0.7], rot: [0, 0.35, 0] });
+    for (const x of [-0.62, -0.32, 0.32, 0.62]) k.ball(0.075, { ramp: 'bone', part: 6, pos: [x, -0.60, bow(x) + 0.06] });
+    k.add(new THREE.OctahedronGeometry(0.23, 0), { ramp: 'red', part: 7, pos: [0, -0.16, 0.44], scale: [0.95, 1.3, 0.7], rot: [0, 0.35, 0] });
+    k.add(new THREE.OctahedronGeometry(0.12, 0), { ramp: 'red', part: 8, pos: [0, -0.60, 0.44], scale: [1.1, 1.1, 0.7], rot: [0, 0.35, 0] });
   },
   // zegarek BEZ wskazówek i kresek – kreski, wskazówki i sekundnik dorysowuje watch.py (tarcza musi mieć ruchome taśmy)
   hourglass(k) {

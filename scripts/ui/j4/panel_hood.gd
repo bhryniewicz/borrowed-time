@@ -1,9 +1,9 @@
 # PanelHood – głowa w kapturze w łuku nad bębnami (24.12.2026, autor: zamiast czaszki). Grafika z three.js
 # (art/v3/three/panel_hood/) zakrywa czaszkę wpieczoną w ramę; światło z pustki twarzy: `panel_hood_fx` + shader
-# panel_hood_glow. Poziom i barwę podaje PanelCrest (`level`, `kind`). Barwy są trzy, jak kamienie na wyborze postaci,
+# panel_hood_glow. Poziom i barwę podaje PanelCrest (`level`, `kind`). Barwy są cztery, jak kamienie na wyborze postaci,
 # każda z innym efektem w środku: biała – równe światło z bladymi promieniami, czerwona – ogień, zielona – wijące się
-# opary. Chwilowe błyski maszyny (kręcenie, wygrana, „prawie trafione”) świecą w barwie klasy – `feed_class()`,
-# start bonusu zawsze czerwony – `feed_alarm()`. „Ogranicz ruch”: efekt stoi.
+# opary, niebieska – te same opary. Chwilowe błyski maszyny (kręcenie, wygrana, „prawie trafione”) świecą w barwie
+# klasy – `feed_class()`, start bonusu zawsze czerwony – `feed_alarm()`. „Ogranicz ruch”: efekt stoi.
 class_name PanelHood
 extends Control
 
@@ -15,12 +15,13 @@ const FADE_S := 0.12  # wygładzenie zmian poziomu i barwy
 const CELL_B := 2.0
 ## „prawie trafione”: żar zostaje w głębi pustki (shader wylewa światło na kaptur dopiero powyżej ~0.55)
 const NEAR_LVL := 0.5
-## barwy klasy: [głębia, barwa, żar]; kolejność = `style` shadera: red, white, green
-const STYLES: Array[StringName] = [&"red", &"white", &"green"]
+## barwy klasy: [głębia, barwa, żar]; kolejność = `style` shadera: red, white, green, blue
+const STYLES: Array[StringName] = [&"red", &"white", &"green", &"blue"]
 const RAMPS := {
 	&"red": [Pal.BLOOD, Pal.ALARM, Pal.BONE],
 	&"white": [Pal.FLESH_DARK, Pal.BONE_SHADE, Pal.BONE],
 	&"green": [Pal.GRACE_DARK, Pal.GRACE, Pal.BONE],
+	&"blue": [Pal.VOLT_DARK, Pal.VOLT, Pal.BONE],
 }
 
 ## wygląd: a – gładki render, b – piksele panelu

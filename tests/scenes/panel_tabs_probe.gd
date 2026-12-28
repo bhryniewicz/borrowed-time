@@ -1,5 +1,5 @@
 # Sonda zakładek prawego panelu (PanelTabs, 17.12.2026): prawdziwa gra (main.tscn), klik myszą (zdarzenia wejścia)
-# w MACHINES → Warsztat → Esc, ALEMBIC → BACK, SHOP (jeśli scena istnieje) → Esc. Bez zapisu Meta, bez samouczka.
+# w MACHINES → Warsztat → Esc, ALEMBIC → BACK, JOURNAL → Esc. Bez zapisu Meta, bez samouczka.
 # Użycie: godot --path . res://tests/scenes/panel_tabs_probe.tscn --write-movie <out>.avi --fixed-fps 60
 extends Node
 
@@ -18,7 +18,7 @@ func _ready() -> void:
 	_steps = [
 		[1.0, "hover", &"machines"], [1.6, "click", &"machines"], [4.6, "esc"],
 		[6.4, "hover", &"alembic"], [7.0, "click", &"alembic"], [9.6, "back"],
-		[11.4, "hover", &"shop"], [12.0, "click", &"shop"], [15.0, "esc"],
+		[11.4, "hover", &"journal"], [12.0, "click", &"journal"], [15.0, "esc"],
 		[17.0, "quit"],
 	]
 

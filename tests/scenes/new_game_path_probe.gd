@@ -218,7 +218,8 @@ func _pick_character() -> bool:
 				_shot("3_postac_wybrana_%d" % i)
 	await _press(cs.get_node(^"BeginLife") as Control)
 	await _wait(0.6)
-	await _press(cs.get_node(^"LevelModal/Plate/Confirm") as Control)
+	if is_instance_valid(cs) and cs.has_node(^"LevelModal"):  # jeden otwarty poziom – już ruszyło
+		await _press(cs.get_node(^"LevelModal/Plate/Confirm") as Control)
 	_log("klik ROZPOCZNIJ")
 	return true
 
@@ -368,7 +369,8 @@ func _confirm_character() -> bool:
 	_shot("2_postac")
 	await _press(cs.get_node(^"BeginLife") as Control)
 	await _wait(0.6)
-	await _press(cs.get_node(^"LevelModal/Plate/Confirm") as Control)
+	if is_instance_valid(cs) and cs.has_node(^"LevelModal"):  # jeden otwarty poziom – już ruszyło
+		await _press(cs.get_node(^"LevelModal/Plate/Confirm") as Control)
 	return true
 
 

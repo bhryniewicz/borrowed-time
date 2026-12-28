@@ -1,6 +1,6 @@
 # CharInfoBody – karta postaci na wyborze postaci i planszy odblokowania, w stylu druku firmy:
 # papier `form_worker` (art/v3/gen_char_forms.py) z oderwaną górą i dołem, bordowy pasek z oznaczeniem
-# `P-0<kolejność postaci>` (sam kod, 27.12.2026), pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
+# `P-001` (litera i trzy cyfry kolejności), pismo maszynowe (DocFont). Układ wybrany przez autora 24.12.2026:
 # nazwa mocy, a w tym samym wierszu po prawej liczba ładunków i zakapturzona postać z automatu
 # (`icon_charge_hood` – zawsze czarny kaptur, bez barw klas);
 # opis mocy; pod linią cecha postaci (np. Gorąca seria) albo pochylona notka. Etykiet „moc klasy” i „ładunki” nie ma
@@ -104,7 +104,7 @@ static func body_of(info: Control) -> Control:
 static func fill(body: Control, c: Dictionary) -> void:
 	var head := _row(body)
 	_band(head, body.tr("UI_FORM_COMPANY"), HORIZONTAL_ALIGNMENT_LEFT)
-	_band(head, body.tr("UI_CHAR_WORKER_FMT").format({"n": int(c.get("order", 0))}), HORIZONTAL_ALIGNMENT_RIGHT)
+	_band(head, body.tr("UI_CHAR_WORKER_FMT") % int(c.get("order", 0)), HORIZONTAL_ALIGNMENT_RIGHT)
 	var power := _row(body)
 	_power(power, c)
 	_para(power, _power_desc(c), DESC_PX, Pal.INK, DESC)

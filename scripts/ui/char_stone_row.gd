@@ -24,6 +24,7 @@ const SOFT_ID := &"char_stone_glow_soft"
 const GLOW_PAD := 56.0  # px poświaty wokół kamienia (gen_char_begin.py)
 const GLOW := 0.75  # siła poświaty (autor 23.12.2026: lekko słabsza)
 const GLOW_HOVER := 0.45  # siła przy najechaniu (wybrany = 1)
+const RIM_DIM := 0.25  # światło postaci przygaszone domieszką `void` (autor 28.12.2026: mniej jaskrawa obramówka)
 const SOFT_MIX := 0.35  # domieszka ciemniejszego koloru postaci w szerokiej poświacie
 const PULSE_S := 2.2
 const PULSE := 0.22  # o tyle przygasa w pulsie
@@ -187,7 +188,7 @@ func _draw() -> void:
 		if lit <= 0.0:
 			continue
 		var c := CharEnterFx.colors(str((_items[i] as Dictionary).get("id", "")))
-		var rim: Color = c["glow"]
+		var rim := Color(c["glow"]).lerp(Pal.VOID, RIM_DIM)
 		var at := _tiles[i].position - Vector2.ONE * GLOW_PAD
 		draw_texture(UiAssets.texture(SOFT_ID), at, Color(rim.lerp(c["main"], SOFT_MIX), lit * pulse * GLOW))
 		draw_texture(UiAssets.texture(RIM_ID), at, Color(rim, lit * lerpf(1.0, pulse, 0.4) * GLOW))

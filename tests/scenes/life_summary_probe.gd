@@ -4,13 +4,15 @@
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--abandoned=1]
 #   [--done=1] [--quit=<s>] [--unlock=1] – druga kartka: wpis o bossie, odblokowane piętra, pieczątka
+#   [--news=1] – razem z --unlock: pierwsze odblokowanie w całej grze (punkt nad RAZEM i telefon z Kadr)
+#   [--unfinished=1] – śmierć na piętrach 6–8 po bossie 5. (razem z --won=1)
 #   [--center=1]
 #   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --abandoned=1 –
 #   porzucone (bez wierszy i Udziałów)
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
-#   [--gamble=1 --pick=take|stake --result=win|lose --look=drum|annex] – „wszystko albo nic” za premię
-#   (oferta z danych gry, wynik z `--result`; wygląd: przyciski na raporcie i moneta albo osobny dokument).
+#   [--gamble=1 --pick=take|stake --result=win|lose] – „wszystko albo nic” za premię
+#   (oferta z danych gry, wynik z `--result`): przyciski na raporcie i rzut monetą.
 #   Bez `--pick` oferta czeka na klik.
 #   --center=1 – wariant do porównania: druk na środku ekranu (tylko w sondzie)
 extends Node
@@ -33,6 +35,8 @@ func _ready() -> void:
 	var n := ROWS.size()
 	var abandoned := false
 	var done := false
+	var news := false
+	var outcome := ""
 	var won := false
 	var center := false
 	var quit_s := 0.0
@@ -49,8 +53,13 @@ func _ready() -> void:
 		elif a == "--unlock=1":
 			unlock = {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep(), "character": "butcher",
 				"lore_key": PhaseSystem.Depth.LORE_KEY_FMT % PhaseSystem.Depth.base()}
+		elif a == "--news=1":
+			news = true
+		elif a == "--unfinished=1":
+			outcome = LevelSystem.OUTCOME_UNFINISHED
 		elif a == "--abandoned=1":
 			abandoned = true
+			outcome = LevelSystem.OUTCOME_ABANDONED
 			n = 0
 		elif a == "--done=1":
 			done = true
@@ -63,9 +72,6 @@ func _ready() -> void:
 			pick = v
 		elif a.begins_with("--result="):
 			result = v
-		elif a.begins_with("--look="):
-			assert(LifeSummaryScreen.GAMBLE_LOOKS.has(StringName(v)), "--look: drum | annex")
-			LifeSummaryScreen.gamble_look = StringName(v)
 		elif a == "--center=1":
 			center = true
 		elif a.begins_with("--quit="):
@@ -73,6 +79,10 @@ func _ready() -> void:
 	Settings.persist = false
 	Save.enabled = false
 	var rows := ROWS.slice(0, n)
+	if won and rows.size() > 1:  # prawdziwy raport po bossie 5. ma premię za zlecenie
+		rows[1] = {"id": "finished", "label_key": "SCARS_BONUS_FINISHED", "args": {}, "scars": 15}
+		if outcome == LevelSystem.OUTCOME_UNFINISHED:
+			rows[1].merge({"label_key": "SCARS_BONUS_MAIN_BOSS_FMT", "args": {"n": PhaseSystem.Depth.base()}}, true)
 	var total := 0
 	for r: Dictionary in rows:
 		total += int(r["scars"])
@@ -84,9 +94,9 @@ func _ready() -> void:
 			return {"accepted": stake, "won": result == "win"}
 	var s := SCREEN.instantiate() as LifeSummaryScreen
 	var reason := "level_closed" if won else ("abandoned" if abandoned else "sand_out")
-	s.setup({"reason": reason, "outcome": LevelSystem.OUTCOME_ABANDONED if abandoned else "", "won": won, "circle": 1,
+	s.setup({"reason": reason, "outcome": outcome, "won": won, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
-		"machines_built": 5, "gamble": offer, "unlocked_floors": unlock})
+		"machines_built": 5, "gamble": offer, "unlocked_floors": unlock, "floors_news": news})
 	add_child(AudioHub.new())  # w grze stoi w main.tscn
 	add_child(s)
 	if center:

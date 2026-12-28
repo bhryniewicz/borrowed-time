@@ -1,7 +1,8 @@
 # Trasa i wynik zlecenia. Jedna trasa (decyzja autora 25.12.2026: wybor Kregu i 3 poziomow usuniety) – Krag z danych
 # (balance.json → run.circle; daje nazwy i zdjecia pieter oraz pola data/circles.json).
 # Wygrana = boss ostatniego pietra (PhaseSystem.won → LifeSystem → end_life(REASON_CLOSED)) albo smierc w glebi, gdy
-# boss pietra phase.floors.base juz padl (is_win; ROBOCZE). Pieczatki i odblokowanie glebi: run_depth.gd.
+# boss pietra phase.floors.base juz padl (is_win) – wtedy wszystko za wygrana zostaje, ale outcome = unfinished
+# (29.12.2026: raport mowi „zlecenie niezakonczone”). Pieczatki i odblokowanie glebi: run_depth.gd.
 # System bez wlasnego stanu i ticku (jak CharacterSystem).
 class_name LevelSystem
 extends RefCounted
@@ -10,8 +11,10 @@ extends RefCounted
 const REASON_CLOSED: StringName = &"level_closed"
 ## Porzucenie zlecenia (akcja abandon_run).
 const REASON_ABANDONED: StringName = &"abandoned"
-## summary.outcome – wynik zlecenia dla raportu: ukonczone, przegrane do konca, zerwane.
+## summary.outcome – wynik zlecenia dla raportu: ukonczone, niezakonczone (boss base padl, smierc w glebi;
+## `won` zostaje), przegrane do konca, zerwane.
 const OUTCOME_COMPLETED := "completed"
+const OUTCOME_UNFINISHED := "unfinished"
 const OUTCOME_FAILED := "failed"
 const OUTCOME_ABANDONED := "abandoned"
 const CIRCLE_PATH := "run.circle"
@@ -31,7 +34,7 @@ static func is_win(reason: StringName) -> bool:
 ## Wynik zlecenia z powodu konca zycia; tylko zerwane nie daje Udzialow (LifeSystem.settle).
 static func outcome(reason: StringName) -> String:
 	if is_win(reason):
-		return OUTCOME_COMPLETED
+		return OUTCOME_COMPLETED if reason == REASON_CLOSED else OUTCOME_UNFINISHED
 	return OUTCOME_ABANDONED if reason == REASON_ABANDONED else OUTCOME_FAILED
 
 

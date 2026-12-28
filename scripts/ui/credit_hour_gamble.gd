@@ -1,22 +1,17 @@
-# CreditHourGamble – pole WSZYSTKO ALBO NIC obok pola stempla na druku „Przedłużenie terminu”: napis i pod nim szansa
-# liczbą (`credit.waiver.chance`, decyzja autora 27.12.2026). Bez zaznaczonej kary i gdy logika nie
-# przyjmie zakładu (`terms[].waiver.ok`), pole jest szare; w drugim przypadku zamiast szansy stoi powód odmowy.
+# CreditHourGamble – pole WSZYSTKO ALBO NIC obok pola stempla na druku „Przedłużenie terminu”: sam napis, bez szansy
+# (świadoma decyzja autora 28.12.2026). Bez zaznaczonej kary i gdy logika nie przyjmie zakładu (`terms[].waiver.ok`),
+# pole jest szare; w drugim przypadku pod napisem stoi powód odmowy.
 class_name CreditHourGamble
 extends PaperChoice
 
 const WORD_PX := 40
 const WORD_DY := 6.0  # wielkie litery optycznie na środku pola
-const WORD_H := 138.0
-const WHY := Rect2(0, 132, 0, 40)  # pod napisem: szansa albo powód odmowy
-const ODDS_PX := 34
-
-var _odds := ""
+const WHY := Rect2(0, 132, 0, 40)  # powód odmowy pod napisem
+const WHY_PX := 34
 
 
-## `chance` – szansa wygranej 0–1.
-func _init(r: Rect2, chance: float) -> void:
-	super(r, Rect2(0, WORD_DY, r.size.x, WORD_H), WORD_PX, WHY, ODDS_PX)
-	_odds = "%d%%" % roundi(chance * 100.0)
+func _init(r: Rect2) -> void:
+	super(r, Rect2(0, WORD_DY, r.size.x, r.size.y), WORD_PX, WHY, WHY_PX)
 	name = "Gamble"
 	word.text = two_lines(String(TranslationServer.translate("UI_ALL_OR_NOTHING")))
 	word.add_theme_constant_override(&"line_spacing", 1)
@@ -27,4 +22,6 @@ func _init(r: Rect2, chance: float) -> void:
 func show_term(term: Dictionary) -> void:
 	var waiver: Dictionary = term.get("waiver", {})
 	enabled = bool(waiver.get("ok", false))
-	say(_odds if enabled or term.is_empty() else LevelPaper.why(waiver.get("why", {})))
+	var refused := not enabled and not term.is_empty()
+	say(LevelPaper.why(waiver.get("why", {})) if refused else "")
+	word.size.y = WHY.position.y if refused else size.y  # napis na środku tego, co nad powodem

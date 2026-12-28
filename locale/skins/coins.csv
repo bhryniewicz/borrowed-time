@@ -13,7 +13,6 @@ CRYSTAL_GARNET_TRIAL_DESC,"Trial: a death also pays {other}% in Souls, a surviva
 CRYSTAL_AMETHYST_VERDICT_DESC,"Verdict: +{loot}% Coins, work time {cyc}.","Wyrok: +{loot}% monet, czas pracy {cyc}."
 CRYSTAL_AMETHYST_TRIAL_DESC,"Trial: +{loot}% Coins or Souls, work time {cyc}.","Próba: +{loot}% monet albo Dusz, czas pracy {cyc}."
 COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your coins (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twoich monet (min. {min}); +{step}% za każdym razem.
-COUNTER_FLOOR_SLOT_DESC,"One more spot for a machine on the floor. {cost} coins, each next one {mult}; up to {max} spots.","Jeszcze jedno miejsce na Maszynę na posadzce. {cost} monet, każde kolejne {mult}; do {max} miejsc."
 COUNTER_BLOODLETTING_NAME,BRIBE,ŁAPÓWKA
 COUNTER_BLOODLETTING_DESC,"Your watch runs {pct}% slower until you die. {cost} coins, each next {mult}; up to {max} times.","Zegarek chodzi {pct}% wolniej do śmierci. {cost} monet, każde kolejne {mult}; do {max} razy."
 COUNTER_BLOODLETTING_SAY,A few coins buy a little time.,Trochę monet kupuje trochę czasu.
@@ -39,6 +38,8 @@ UI_BUILD_FAM_SUB_VERDICT,KILLS -> COINS,ZABIJA -> MONETY
 COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} coins, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} monet, każda kolejna {mult}; do {max} na zlecenie."
 COUNTER_PRESS_NAME,COIN PRESS,PRASA MENNICZA
 COUNTER_PRESS_DESC,"Press coins into {souls} souls. {cost} coins, each next {mult}.","Wyciśnij z monet {souls} Dusz. {cost} monet, każda kolejna {mult}."
+COUNTER_COIN_FEED_NAME,COIN FEED,WRZUTNIK MONET
+COUNTER_COIN_FEED_DESC,"The battle machine runs on coins, not Souls, until the job ends. One spin at the lowest stake: {cost} coins.","Automat bojowy chodzi na monety, nie na Dusze, do końca zlecenia. Kręcenie na najniższej stawce: {cost} monet."
 UI_CREDIT_TERM_BLOOD,{n} COINS,{n} MONET
 HUD_REEL_WIN_BLOOD_FMT,+{n} COINS,+{n} MONET
 HUD_REEL_FX_UNIT_BLOOD,COINS,MONET

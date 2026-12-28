@@ -1,5 +1,5 @@
 # Film sygnału zakładki MASZYNY (Grafik, 24.12.2026): od razu tryb bonusu (stan ustawiony wprost), spin ze schematem,
-# lot żetonu → podskok ikony, klik w zakładkę, powrót – ikona zgaszona. Sklep oznaczony jako obejrzany.
+# lot żetonu → podskok ikony, klik w zakładkę, powrót – ikona zgaszona.
 # Użycie: godot --rendering-driver opengl3 --path . res://tests/scenes/tab_signals_film.tscn --write-movie <out>.avi \
 #   --fixed-fps 60 -- --resume --machines --only=schematic --lang=pl
 extends "res://tests/scenes/schem_new_probe.gd"
@@ -11,8 +11,6 @@ func _skip_to_bonus() -> void:
 	Run.reels.mode = ReelSystem.MODE_BONUS
 	Run.reels.bonus_spins_left = 1
 	_bonus.reset_from_snapshot()
-	for item in Run.counter.shelf:
-		PanelTabs._seen_shop[item] = true
 
 
 func _process(delta: float) -> void:

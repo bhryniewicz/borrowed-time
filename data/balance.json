@@ -153,12 +153,16 @@
     "auto_assign_single": true
   },
   "counter": {
-    "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (Godzina na kredyt od 22.12.2026 osobno – sekcja credit) (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); +1 SLOT 120 × 1,5^n Krwi do floor.max_slots; Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
-    "_note_reset": "Reset sklepu (akcja counter_reset, decyzje autora 21–22.12.2026): waluta reset_currency (blood|souls), cena do 5(reset_cost × reset_growth^n), n = resety w życiu; losuje nowe shelf_size towarów z puli data/counter_items.json (najpierw te, których nie było na półce), uzupełnia kryształy i zeruje licznik restock_s · ROBOCZE",
-    "shelf_size": 5,
-    "_note_parts": "shelf_size 5 (było 6): odkąd części spustu są rzadkie, zwykłych towarów w puli jest 6 i przy półce 6 płatny reset nic by nie zmieniał. Części ręcznego spustu (autor 27.12.2026: pierwsza losowo i trudno, po jej kupnie druga dużo częściej) · ROBOCZE. part_chance_first: szansa każdej części na nowej półce, gdy gracz nie ma żadnej; part_chance_next: szansa brakującej, gdy ma już jakąś. Osobny rzut zamiast wagi, bo przy tak małej puli waga nie daje stałej szansy. new_shelf_at_stop: każdy przystanek Sklepu na trasie losuje nową półkę za darmo (false = półka zmienia się tylko przy płatnym resecie)",
+    "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (Godzina na kredyt od 22.12.2026 osobno – sekcja credit) (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
+    "_note_reset": "Reset sklepu (akcja counter_reset, decyzje autora 21–22.12.2026): waluta reset_currency (blood|souls), cena do 5(reset_cost × reset_growth^n), n = resety w życiu; losuje nową półkę z puli data/counter_items.json (najpierw te, których nie było na półce), uzupełnia kryształy i zeruje licznik restock_s · ROBOCZE",
+    "_note_shelf": "Ile towarów na półce (autor 28.12.2026: zależnie od piętra, najwyżej 7) · ROBOCZE. shelf_by_floor: piętro 1, 2, 3…, głębiej obowiązuje ostatnia liczba; żadna nie może przekroczyć shelf_max. Gdy w puli jest mniej towarów, półka jest krótsza",
+    "shelf_by_floor": [3, 4, 5, 6, 7],
+    "shelf_max": 7,
+    "_note_reset_chance": "Reset nie w każdym sklepie i najwyżej raz na piętro (autor 28.12.2026) · ROBOCZE. reset_chance: szansa, że nowy sklep ma reset (strumień Rng shop)",
+    "reset_chance": 0.5,
+    "_note_parts": "Części ręcznego spustu (autor 28.12.2026: pierwsza trudniejsza niż druga, ale druga też nie przychodzi sama; jedna część nic nie daje) · ROBOCZE. part_chance_first: szansa każdej części na nowej półce, gdy gracz nie ma żadnej (któraś z dwóch: 15,4%); part_chance_next: szansa brakującej, gdy ma już jedną (było 0,75). Osobny rzut zamiast wagi, bo przy tak małej puli waga nie daje stałej szansy. new_shelf_at_stop: każdy przystanek Sklepu na trasie losuje nową półkę za darmo (false = półka i reset zmieniają się tylko przy płatnym resecie)",
     "part_chance_first": 0.08,
-    "part_chance_next": 0.75,
+    "part_chance_next": 0.2,
     "new_shelf_at_stop": true,
     "reset_currency": "blood",
     "reset_cost": 50,
@@ -170,8 +174,6 @@
     "discount_step_pp": 0.2,
     "discount_sand_s": 15,
     "quartz_cost": 75,
-    "floor_slot_cost": 120,
-    "floor_slot_growth": 1.5,
     "bloodletting_cost": 200,
     "bloodletting_growth": 1.8,
     "bloodletting_limit": 5,
@@ -197,6 +199,7 @@
     "seal_kit_cost": 250,
     "trigger_coil_cost": 150,
     "release_key_cost": 60,
+    "coin_feed_cost": 150,
     "offer_garnet": 2,
     "hour_vial_limit": 6
   },
@@ -258,7 +261,7 @@
     "win_mult": 2
   },
   "life": {
-    "_note": "M3 · mechaniki/00 §10 · D6 (Lata usunięte 22.12.2026). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. finished (24.12.2026, autor: za ukończone zlecenie dużo więcej Udziałów) 15 – ROBOCZE, kwota do wyboru. scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
+    "_note": "M3 · mechaniki/00 §10 · D6 (Lata usunięte 22.12.2026). Wzór Blizn dobiera Analityk po M3 – wszystko ROBOCZE. scars = floor(minuty × scars_per_minute) + Σ first_bonuses + Blizny znalezione. first_bonuses: premia, gdy pola summary mieszczą się w zakresach when {pole: [min|null, max|null]}. finished (24.12.2026, autor: za ukończone zlecenie dużo więcej Udziałów) 15 – ROBOCZE, kwota do wyboru; raz na przebieg, boss 8. piętra nic nie dokłada (29.12.2026), label_key_unfinished = opis wiersza po śmierci na piętrach 6–8 (kwota ta sama). scar_sources (Blizny w trakcie życia): M6 – Alembik Onyks/Opal z szansą 0.5 (D6, D6b · ROBOCZE); wpis {id, amount, event, where?, nth?, chance?}; --override pola elementu: life.scar_sources.<id albo indeks>.chance (Q-139 d). death_lines = liczba kwestii DEMON_DEATH_n (strumień flavor)",
     "scars_per_minute": 1.0,
     "first_bonuses": [
       {
@@ -276,6 +279,7 @@
         "id": "finished",
         "scars": 15,
         "label_key": "SCARS_BONUS_FINISHED",
+        "label_key_unfinished": "SCARS_BONUS_MAIN_BOSS_FMT",
         "when": {
           "finished": [
             1,
@@ -344,23 +348,31 @@
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
     "creature_look": {
-      "_note": "Czytelność stworów i bossów na posadzce (27.12.2026, scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: gain / gamma – jasność ciała i podbicie półcieni (gamma < 1 jaśniej), boss_* to samo dla bossów, boss_flash – siła błysku trafionego bossa (1 = biała plama); rim_px / rim_alpha – kontur światła (px, krycie), rim_low – część jego siły od dołu; halo_px / halo_alpha – miękka poświata za konturem; shadow_w – połowa szerokości cienia (część wzrostu; boss_shadow_w – część szerokości), shadow_flat – spłaszczenie, shadow_alpha – krycie; window_alpha – krycie bossa tam, gdzie zasłania stwora, window_fade_px – od ilu px za bossem okno jest pełne",
+      "_note": "Czytelność stworów i bossów na posadzce (27.12.2026, scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: gain / gamma – jasność ciała i podbicie półcieni (gamma < 1 jaśniej), boss_* to samo dla bossów, boss_flash – siła błysku trafionego bossa (1 = biała plama); kontur osobno: ui.creature_outline; shadow_w – połowa szerokości cienia (część wzrostu; boss_shadow_w – część szerokości), shadow_flat – spłaszczenie, shadow_alpha – krycie; window_alpha – krycie bossa tam, gdzie zasłania stwora, window_fade_px – od ilu px za bossem okno jest pełne",
       "gain": 1.35,
       "gamma": 0.82,
       "boss_gain": 1.05,
       "boss_gamma": 0.92,
       "boss_flash": 0.3,
-      "rim_px": 2.5,
-      "rim_alpha": 0.62,
-      "rim_low": 0.45,
-      "halo_px": 9.0,
-      "halo_alpha": 0.4,
       "shadow_w": 0.4,
       "boss_shadow_w": 0.34,
       "shadow_flat": 0.3,
       "shadow_alpha": 0.8,
       "window_alpha": 0.3,
       "window_fade_px": 24
+    },
+    "creature_outline": {
+      "_note": "Kontur stworów i bossów na sali (29.12.2026, prośba autora; scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: enabled false = bez konturu; line_px / line_color / line_alpha – ciemna linia przy sylwetce (px ekranu, token palety, krycie); edge_px / edge_color / edge_alpha – cienka jasna krawędź za nią, edge_low – część jej siły od dołu; halo_px / halo_alpha – słaba poświata w kolorze krawędzi. Jeden dla wszystkich figur",
+      "enabled": true,
+      "line_px": 2.0,
+      "line_color": "VOID",
+      "line_alpha": 1.0,
+      "edge_px": 1.0,
+      "edge_color": "BONE",
+      "edge_alpha": 0.5,
+      "edge_low": 0.4,
+      "halo_px": 7.0,
+      "halo_alpha": 0.2
     },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",
@@ -383,7 +395,19 @@
       "hold_seconds": 0.95,
       "pop_seconds": 0.15,
       "flash_seconds": 0.12,
-      "guard_seconds": 1.0
+      "guard_seconds": 10.0
+    },
+    "hero_banner": {
+      "_note": "Sztandar postaci (28.12.2026, scripts/ui/screen_banner_hero.gd) · variant \"c\" = sama nazwa klasy (decyzja autora, na razie), \"a\" = dwie linijki (nazwa, pod nią stanowisko), \"b\" = jedna linijka „Nazwa – stanowisko”",
+      "variant": "c"
+    },
+    "char_marks": {
+      "_note": "Znaki i odznaka ukończenia na karcie postaci (28.12.2026, scripts/ui/char_done_badge.gd, char_class_marks.gd): tone 0 = czarny tusz z białym (podstawa), 1 = w kolorze (na przyszły wyższy poziom)",
+      "tone": 0
+    },
+    "difficulty": {
+      "_note": "Poziom trudności w UI (autor 28.12.2026). visible true = pasek i okno poziomów na wyborze postaci, ale tylko gdy ta postać ma otwarty więcej niż jeden poziom; z samym pierwszym strzałka od razu zaczyna zlecenie. visible false = nigdy, także bez wiersza w raporcie; logika, dane i zapis (difficulty.levels, Meta.last_difficulty) bez zmian",
+      "visible": true
     },
     "menu_intro": {
       "_note": "Wejście menu po planszy studia (26.12.2026, scripts/ui/main_menu_screen.gd) · ROBOCZE: lead_s – ile ciemnego biura z końcówką sygnału startu przed lotem znaku (było 1 s czerni + 1,9 s)",
@@ -395,6 +419,8 @@
     "route_bar": true,
     "route_slide_s": 0.6,
     "route_next_light": 0.72,
+    "_note_route_max": "Pasek trasy: najwyżej tyle przystanków widać naraz (autor 28.12.2026); dłuższa trasa przesuwa się razem z wózkiem, a brzeg z dalszym ciągiem blaknie",
+    "route_max_visible": 10,
     "_note_tutorial": "Samouczek (26.12.2026, scripts/ui/tutorial) · ROBOCZE: tutorial_char_s – pisanie jednej litery, tutorial_idle_s – po tylu sekundach bezczynności HR dorzuca zdanie, tutorial_line_s – jak długo ono wisi",
     "tutorial_char_s": 0.022,
     "tutorial_idle_s": 25,
@@ -407,8 +433,9 @@
       "fade_s": 0.3
     },
     "battle_panel": {
-      "_note": "Prawy panel w walce (27.12.2026, scripts/ui/j4/battle_skin.gd + scripts/ui/battle_panel_<wariant>.gd) · ROBOCZE: variant – old = ołtarz z runami i świecami, a = zegar i ektoplazma, b = drugi wariant; souls_full – tyle Dusz = pełny ładunek zbiorników (tylko obraz, dopóki ładunek nie przyjdzie z logiki)",
-      "variant": "old",
+      "_note": "Prawy panel w walce (27.12.2026, scripts/ui/j4/battle_skin.gd + scripts/ui/battle_panel_<wariant>.gd) · ROBOCZE: variant – old = ołtarz z runami i świecami, a = zegar i ektoplazma (domyślny od 28.12.2026), b = drugi wariant; souls_full – tyle Dusz = pełny ładunek zbiorników (tylko obraz, dopóki ładunek nie przyjdzie z logiki); lever – dźwignia w wariancie a (scripts/ui/j4/battle_lever.gd): a = korba-zawór, b = pompa z tłokiem, old = wajcha z gałką",
+      "variant": "a",
+      "lever": "a",
       "souls_full": 100
     },
     "skill_fx": {
@@ -472,7 +499,8 @@
     "scars_step": 50
   },
   "side_deals": {
-    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). shown: ile druków kładzie firma. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów",
+    "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). shown: ile druków kładzie firma. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów. one_firm_per_run (autor 28.12.2026): po pierwszym podpisie do końca przebiegu stoi już tylko ta firma; false = druga może wrócić, a szansę przechyla phase.route.firms.step",
+    "one_firm_per_run": true,
     "doors": {
       "_note": "Drzwi na przystanku eventowym · ROBOCZE. enabled: najpierw drzwi firmy piętra (choose_event_door), potem jej druki; false = od razu druki. Która firma: phase.route.firms",
       "enabled": true
@@ -485,18 +513,19 @@
     "risk_cap_pct": 150
   },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), break_seconds_min i break_seconds_max: przerwa po zwykłej fali losowana za każdym razem (pełne sekundy), zegar piętra leci (autor 25.12: 15–30), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases – przerwa służy tylko do budowy, ulepszeń i wyjęcia kryształu z Alembiku. time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "_note_floors": "Długość przebiegu (autor 27.12.2026: minimum 5, na razie do 8). base: piętra każdego przebiegu, na ostatnim pierwszy boss główny; deep: dno po odblokowaniu (pierwsze pokonanie tego bossa). Jedyne miejsce z liczbą pięter; plany, nazwy i pule pięter: data/floors.json",
     "floors": {"base": 5, "deep": 8},
     "floor_time_s": {
       "min": 660,
       "max": 840
     },
-    "_note_play": "Autor 27.12.2026: wait_for_play true = przed każdą falą gra czeka na PLAY bez limitu, a zegar piętra stoi w fazach wait_phases; break_locks wtedy nie obowiązują w przerwie. false = zegar leci w przygotowaniach, a przerwa trwa break_seconds_min–max i sama puszcza falę",
-    "wait_for_play": true,
-    "wait_phases": ["prep_start", "break", "horde_ready", "shop"],
-    "break_seconds_min": 15,
-    "break_seconds_max": 30,
+    "clock": {
+      "_note": "Autor 28.12.2026: czas startowy piętra (po losowaniu i stacie floor_time_mult) zaokrąglany w górę do pełnych round_start_to_s sekund (9:53 → 10:00); 0 = bez zaokrąglenia",
+      "round_start_to_s": 10,
+      "_note_prep": "Autor 28.12.2026: jeden licznik (czas piętra), przygotowanie bez limitu i bez własnego odliczania, falę puszcza tylko PLAY. runs_in_prep: czy zegar piętra leci w przygotowaniu (przed falą, hordą, bossem i w Sklepie) – false = stoi do PLAY (jak od 27.12.2026), true = leci, więc długie przygotowanie skraca czas na walkę, a zero kończy życie · ROBOCZE, do decyzji autora",
+      "runs_in_prep": true
+    },
     "_note_reel": "Autor 25.12.2026: battle_reel_every_wave true = automat bitewny w każdej fali (zwykła, mini-boss, boss), w przygotowaniach i przerwie zwykły; false = tylko w fazach battle_phases (horda). Nie zmienia blokad zakupów: battle_locks dalej idą za battle_phases",
     "battle_reel_every_wave": true,
     "spawn_batch": 2,
@@ -506,7 +535,7 @@
     ],
     "battle_locks": ["counter", "build", "crystal", "survivor", "distill"],
     "break_locks": ["counter", "alembic_buy_cauldron", "distill"],
-    "break_lock_phases": ["break", "wave"],
+    "break_lock_phases": ["wave"],
     "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability"],
     "reels_sand_mult": 0.1,
     "descend_offers_max": 2,
@@ -536,7 +565,7 @@
     }
    },
    "firms": {
-    "_note": "Obca firma na piętrze (FloorFirm; autor 27.12.2026: na 1. piętrze żadnej, od from_floor na każdym dokładnie jedna) · ROBOCZE step i min_chance, niezmierzone. good, evil: firmy na osi dobra–zła; good_chance: szansa dobrej bez umów (na 2. piętrze zawsze ta); step: o tyle każda podpisana umowa przesuwa szansę w stronę swojej firmy; min_chance: żadna firma nie spada niżej. Umowa to pakt, nie zmienia sal ani cen",
+    "_note": "Obca firma na piętrze (FloorFirm; autor 27.12.2026: na 1. piętrze żadnej, od from_floor na każdym dokładnie jedna) · ROBOCZE step i min_chance, niezmierzone. good, evil: firmy na osi dobra–zła; good_chance: szansa dobrej bez umów (na 2. piętrze zawsze ta); step: o tyle każda podpisana umowa przesuwa szansę w stronę swojej firmy (tylko gdy side_deals.one_firm_per_run = false); min_chance: żadna firma nie spada niżej. Umowa to pakt, nie zmienia sal ani cen",
     "from_floor": 2,
     "good": "nimbus",
     "evil": "sulphur",
@@ -547,6 +576,24 @@
    "shop_every_floors": 1,
    "shop_before": ["last"],
    "shop_only_on_route": true,
+   "choice": {
+    "_note": "„Co dalej?” – przystanek z wyborem drzwi (RoomChoice; autor 28.12.2026: 2–3 drzwi) · ROBOCZE, niezmierzone. enabled: przełącznik; per_floor: ile takich przystanków na piętrze; first_wave: w miarę możliwości najwcześniej przed tą falą; gap: odstęp w falach. Drzwi zastępują małą salę, przed którą stoją: battle = ta sama sala z szablonem template (phase.route.gen.templates), shop i event = bez walki (sala wypada). Sklepu nie ma, gdy stoi już przed następną salą; oferty – tak samo i gdy na piętrze nie ma firmy albo skończyły się jej druki. auto_pick_on_screen: false = w grze z ekranem wybiera gracz (RoomChoiceScreen); true = logika sama bierze pierwsze drzwi (pokazy bez ekranu)",
+    "enabled": true,
+    "per_floor": 1,
+    "first_wave": 3,
+    "gap": 2,
+    "doors_min": 2,
+    "doors_max": 3,
+    "auto_pick_on_screen": false,
+    "pool": {
+     "standard": {"kind": "battle", "template": "standard", "weight": 2, "name_key": "UI_CHOICE_STANDARD", "desc_key": "UI_CHOICE_STANDARD_DESC"},
+     "swarm": {"kind": "battle", "template": "swarm", "weight": 2, "name_key": "UI_CHOICE_SWARM", "desc_key": "UI_CHOICE_SWARM_DESC"},
+     "trickle": {"kind": "battle", "template": "trickle", "weight": 2, "name_key": "UI_CHOICE_TRICKLE", "desc_key": "UI_CHOICE_TRICKLE_DESC"},
+     "elite": {"kind": "battle", "template": "elite", "weight": 2, "name_key": "UI_CHOICE_ELITE", "desc_key": "UI_CHOICE_ELITE_DESC"},
+     "shop": {"kind": "shop", "weight": 3, "name_key": "UI_CHOICE_SHOP", "desc_key": "UI_CHOICE_SHOP_DESC"},
+     "event": {"kind": "event", "weight": 2, "name_key": "UI_CHOICE_EVENT", "desc_key": "UI_CHOICE_EVENT_DESC"}
+    }
+   },
    "event": {
     "_note": "Oferta obcej korporacji (SideDealSystem) jako przystanek na trasie · ROBOCZE. enabled: przełącznik (false = nie ma firm), before: miejsce w stałym układzie, dokładnie jedno: last albo numer fali (3 = przed trzecią falą, czyli przed pierwszym mini-bossem). Druki: data/side_deals/deals.json",
     "enabled": true,
@@ -606,7 +653,10 @@
       "steal_time": {"every_s": 4, "steal_s": 2, "calm": true}
     },
     "boss": {
+      "_note_mini_hp": "mini_hp: życie mini-bossa w środku piętra, na każdym piętrze takie samo (tylko × poziom trudności) · ROBOCZE",
       "mini_hp": 900,
+      "_note_random_hp": "random_hp: życie bossów losowych (pula random w data/bosses.json) na końcu piętra, na każdym piętrze takie samo (tylko × poziom trudności); losowy na dnie głębi walczy jako boss główny (main_hp × deep_hp_mult) · ROBOCZE. 28.12.2026, autor: 900 → 2500, bo losowi ginęli, zanim zadziałały umiejętności",
+      "random_hp": 2500,
       "main_hp": 5500,
       "_note_deep": "deep_hp_mult: życie bossa głównego na dnie (phase.floors.deep) razy tyle · ROBOCZE, niezmierzone",
       "deep_hp_mult": 1.5,
@@ -900,7 +950,7 @@
       ]
     },
     "visit": {
-      "_note": "Wizyta kontrolera (ControllerVisit): delay_s – ile mija między controller_visit a otwarciem wyboru rozporządzenia, gdy UI nie gra własnej animacji; piasek w tym czasie leci (decyzja autora 23.12.2026) · ROBOCZE. Decyzja autora 25.12.2026: choices = liczba druków dla 1, 2, 3+ kontrolerów na siatce. extra_chance: gdy jeden wypadł, każda kolumna bez kontrolera dostaje go z tą szansą (przy tak niskiej wadze dwóch naraz inaczej prawie nie ma; 0 = wyłączone). debuff_chance: szansa, że pozycja oferty to dawne Kajdany (data/shackles) zamiast kary z data/decrees; w pętli piętra dawnych nie ma. Bezpieczniki pętli piętra: min_spins_between kręceń między wizytami, max_per_floor na piętro, na piętrze 1 najwcześniej w kręceniu nr first_floor_min_spins, w walce wcale",
+      "_note": "Wizyta kontrolera (ControllerVisit): delay_s – ile mija między controller_visit a otwarciem wyboru rozporządzenia, gdy UI nie gra własnej animacji; piasek w tym czasie leci (decyzja autora 23.12.2026) · ROBOCZE. Decyzja autora 25.12.2026: choices = liczba druków dla 1, 2, 3+ kontrolerów na siatce. extra_chance: gdy jeden wypadł, każda kolumna bez kontrolera dostaje go z tą szansą (przy tak niskiej wadze dwóch naraz inaczej prawie nie ma; 0 = wyłączone). debuff_chance: szansa, że pozycja oferty to dawne Kajdany (data/shackles) zamiast kary z data/decrees; w pętli piętra dawnych nie ma. Bezpieczniki pętli piętra: min_spins_between kręceń między wizytami, max_per_floor na piętro (autor 28.12.2026: 2, było 1; częstość niezmierzona), na piętrze 1 najwcześniej w kręceniu nr first_floor_min_spins, w walce wcale",
       "delay_s": 3.0,
       "choices": [3, 2, 1],
       "extra_chance": 0.25,

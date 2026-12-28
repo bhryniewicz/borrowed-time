@@ -5,7 +5,7 @@
 #   wlewa się do walców, potem do szkła zamka, cewki się ładują → skrzydła się rozchodzą, a między elektrodami ciągną
 #   się łuki, aż pękną (cewki nowego panelu odpala wtedy BattleSkin).
 # * POWRÓT (krótszy): zatrzask, koło w drugą stronę, szkło się opróżnia, rozejście bez łuków.
-# Sama nic nie wie o grze: BattleSkin podaje czas, wygląd i to, czy tabliczka trybu ma wisieć (dziś nie wisi).
+# Sama nic nie wie o grze: BattleSkin podaje czas i wygląd.
 # Grafika: art/v3/three/przejscie_panelu/ (px panelu 519×1080). Wyższe okno: cokół skrzydeł powtarza się w dół.
 class_name ReelModeSwap
 extends Control
@@ -14,8 +14,6 @@ const PATH := "ui.reel_mode_swap.%s"
 const DOORS: Array[StringName] = [&"battle_swap_door_l", &"battle_swap_door_r"]
 const GEAR := &"battle_swap_gear"
 const STEAM := &"reel_mode_swap_steam"
-const BADGE_BATTLE := &"reel_mode_swap_badge_battle"
-const BADGE_CALM := &"reel_mode_swap_badge_calm"
 enum Cell { BASE, VOLT, GLOW, ECTO }  # klatki arkusza skrzydła
 
 const PANEL := Vector2(519, 1080)
@@ -47,7 +45,6 @@ const STEAM_FPS := 11.0
 var _t := -1.0
 var _enter := true
 var _battle := false
-var _badge := false
 var _time := {}
 
 
@@ -73,16 +70,15 @@ static func fade_s() -> float:
 	return float(DB.balance.get_value(PATH % "fade_s", 0.0))
 
 
-## `t` – s od początku przemiany (−1 – nie trwa), `enter` – kierunek, `battle` – wygląd, `badge` – czy tabliczka wisi.
-func pose(t: float, enter: bool, battle: bool, badge: bool) -> void:
-	if t == _t and battle == _battle and badge == _badge:
+## `t` – s od początku przemiany (−1 – nie trwa), `enter` – kierunek, `battle` – wygląd.
+func pose(t: float, enter: bool, battle: bool) -> void:
+	if t == _t and battle == _battle:
 		return
 	if t >= 0.0 and (_t < 0.0 or enter != _enter):
 		_time = DB.balance.get_value(PATH % ("enter" if enter else "leave"), {})
 	_t = t
 	_enter = enter
 	_battle = battle
-	_badge = badge
 	size = Vector2(PANEL.x, maxf(PANEL.y, (get_parent() as Control).size.y))
 	queue_redraw()
 
@@ -107,21 +103,8 @@ func charge() -> float:
 	return u if _enter else 1.0 - u
 
 
-func battle_badge() -> bool:
+func battle_look() -> bool:
 	return _battle
-
-
-func badge_shown() -> bool:
-	return _badge
-
-
-func badge_text() -> String:
-	return tr("UI_REEL_MODE_BATTLE" if _battle else "UI_REEL_MODE_CALM")
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		queue_redraw()
 
 
 func _s(what: String) -> float:
@@ -136,8 +119,6 @@ func _hold_part() -> float:
 # --- rysowanie -------------------------------------------------------------------------------------------------
 
 func _draw() -> void:
-	if _badge:
-		_draw_badge()
 	if _t < 0.0 or gap() >= AWAY:
 		return
 	var g := roundf(gap())
@@ -266,15 +247,6 @@ func _draw_sparks(since: float) -> void:
 		var p := from + way * u + Vector2(0, 90.0 * u * u)
 		var hue := Pal.BONE if u < 0.35 else Pal.GOLD
 		draw_line(p, p - (way + Vector2(0, 180.0 * u)) * 0.07, Color(hue, 1.0 - u * u), 2.0)
-
-
-func _draw_badge() -> void:
-	var id := BADGE_BATTLE if _battle else BADGE_CALM
-	var e := UiAssets.entry(id)
-	var to := _v2(e["at"])
-	draw_texture(UiAssets.texture(id), to)
-	PhaseBossBar.say(self, get_theme_font(&"font", &"LabelLabel"), get_theme_font_size(&"font_size", &"LabelLabel"),
-		badge_text().to_upper(), to + _v2(e["text"]), Pal.BONE if _battle else Pal.BONE_SHADE)
 
 
 func _strip(id: StringName, f: int) -> void:

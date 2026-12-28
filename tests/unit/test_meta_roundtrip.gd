@@ -19,6 +19,7 @@ func test_to_dict_load_from_dict_identity() -> void:
 	Meta.totals["kills"] = 10
 	Meta.best_life_s = 245.5
 	Meta.last_life_top_family = &"penance"
+	Meta.floors_announced = true
 	var d1 := Meta.to_dict()
 	Meta.reset()
 	Meta.load_from_dict(d1)

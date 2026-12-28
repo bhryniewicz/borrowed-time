@@ -1,9 +1,9 @@
-"""Moneta firmy do rzutu (CoinToss), wersja prosta w kolorach ikony monety (uwaga autora 27.12.2026).
-python3 moneta.py <katalog wyjsciowy> -> coin_toss.png: 17 klatek 340x340 w rzedzie. 0-15 = pelny obrot wokol osi poziomej
-co 22,5 st. (0 = strona x2, 8 = strona demona), 16 = cien na druku. Lico: plaskie plamy tonow jak na icon_coin – rant,
+"""Moneta firmy do rzutu (CoinToss), wersja prosta w kolorach ikony monety (uwagi autora 27-28.12.2026: bez liczb i liter).
+python3 moneta.py <katalog wyjsciowy> -> coin_toss.png: 17 klatek 480x480 w rzedzie. 0-15 = pelny obrot wokol osi poziomej
+co 22,5 st. (0 = korona, wygrana; 8 = demon, przegrana), 16 = cien. Lico: plaskie plamy tonow jak na icon_coin – rant,
 rowek, lico z jasna plama od lewej-gory, ciemny wybity znak z jasna krawedzia od dolu; bok skladany z warstw."""
 import sys, numpy as np, cv2
-OUT = sys.argv[1].rstrip('/')+'/'; N = 900; CELL = 340; FR = 16; SS = 2; R = N*.49
+OUT = sys.argv[1].rstrip('/')+'/'; N = 900; CELL = 480; FR = 16; SS = 2; R = N*.49
 INK = (27, 26, 29)
 MARK = (45, 20, 26)  # znak na ikonie
 RAMP = np.array([[27, 26, 29], [82, 62, 36], [124, 98, 48], [160, 126, 62], [196, 160, 80], [222, 186, 148], [240, 216, 208]], np.float32)
@@ -38,12 +38,12 @@ def face(mark):
     put(im, mark, MARK); put(im, mark*np.clip(1-np.roll(mark, (-10, -10), (0, 1)), 0, 1)*.8, (78, 40, 40))
     put(im, soft(D-.975), INK); return im
 
-def times_two():
-    a, b = .115, .30  # znak razy
-    x = [(-b, -b+a), (-b+a, -b), (0, -a), (b-a, -b), (b, -b+a), (a, 0), (b, b-a), (b-a, b), (0, a), (-b+a, b), (-b, b-a), (-a, 0)]
-    m = poly(rounded([(p[0]*.86-.36, p[1]*.86+.10) for p in x], r=.2))
-    two = [(-.29, -.20), (-.28, -.36), (-.17, -.48), (.02, -.52), (.20, -.47), (.30, -.34), (.30, -.17), (.20, -.01), (-.03, .22), (.31, .22), (.31, .42), (-.31, .42), (-.31, .24), (.02, -.08), (.10, -.19), (.10, -.28), (.02, -.33), (-.07, -.29), (-.09, -.20)]
-    return np.maximum(m, poly(rounded([(p[0]*1.02+.27, p[1]*1.02+.03) for p in two], r=.45)))
+def crown():  # wygrana: korona – trzy zeby z kulami, pusta szpara nad obrecza
+    k = lambda p: [(x*1.02, y*1.02+.02) for x, y in p]
+    body = [(-.40, .20), (-.52, -.26), (-.25, -.04), (0, -.44), (.25, -.04), (.52, -.26), (.40, .20)]; band = [(-.40, .28), (.40, .28), (.38, .44), (-.38, .44)]
+    m = np.maximum(poly(rounded(k(body), r=.25)), poly(rounded(k(band), r=.2)))
+    for x, y, r in ((-.53, -.33, .075), (0, -.53, .085), (.53, -.33, .075)): m = np.maximum(m, blur(soft(r-np.hypot(X-x*1.02, Y-y*1.02-.02)), 1))
+    gem = [(0, -.16), (.08, -.02), (0, .12), (-.08, -.02)]; return m*(1-poly(k(gem)))
 
 def demon():  # ta sama rogata czaszka co na ikonie monety (icons_painted/coin.js)
     h = [(0, .22), (.22, .23), (.35, .29), (.40, .44), (.41, .64), (.52, .56), (.58, .36), (.54, .14), (.43, .02), (.42, -.18), (.34, -.29), (.27, -.33), (.26, -.58), (.16, -.60), (.16, -.42), (.07, -.42), (.07, -.60)]
@@ -51,9 +51,9 @@ def demon():  # ta sama rogata czaszka co na ikonie monety (icons_painted/coin.j
     k = lambda p, s=1: [(x*s*1.06, -y*1.06) for x, y in p]
     return poly(rounded(k(h)[1:]+k(h, -1)[:0:-1], r=.3), [rounded(k(eye), r=.3), rounded(k(eye, -1), r=.3), k(nose)])
 
-faces = face(times_two()), face(demon())
+faces = face(crown()), face(demon())
 if len(sys.argv) > 2: cv2.imwrite(OUT+'faces.png', np.hstack(faces)[..., ::-1])
-S = CELL*SS; Rc = 148*SS; TH = 26*SS; u, w = np.mgrid[0:S, 0:S].astype(np.float32)[::-1]; cx = S/2
+S = CELL*SS; Rc = 210*SS; TH = 36*SS; u, w = np.mgrid[0:S, 0:S].astype(np.float32)[::-1]; cx = S/2
 def frame(i):
     a = 2*np.pi*i/FR; ca, sa = np.cos(a), np.sin(a); im = np.zeros((S, S, 4), np.float32); front = ca >= 0; k = max(abs(ca), .02)
     if abs(ca) < 1e-6: ca = 0.
@@ -61,7 +61,7 @@ def frame(i):
     # widoczna tarcza wysuwa sie przeciwnie do boku; bok: warstwy elips
     q = np.clip((u-cx)/Rc, -1, 1); phi = np.arcsin(q); reed = np.sin(phi*62)
     for z in np.linspace(-.5, .5, 60):
-        oy = cx+z*TH*abs(sa)*(1 if ((sa > 0) == front) else -1); m = np.clip((1-np.hypot((u-cx)/Rc, (w-oy)/(Rc*k)))*Rc*k/1.5 if k > .05 else (1-np.abs(u-cx)/Rc)*Rc*(np.abs(w-oy) < 3)/1.5, 0, 1)
+        oy = cx+z*TH*abs(sa)*(1 if ((sa > 0) == front) else -1); m = np.clip((1-np.hypot((u-cx)/Rc, (w-oy)/(Rc*k)))*Rc*k/1.5 if k > .05 else (1-np.abs(u-cx)/Rc)*Rc*(np.abs(w-oy) < 4)/1.5, 0, 1)
         v = .46+.26*np.cos(phi+.55)*(.6 if oy > cx else 1)+.08*reed-.20*(abs(z) > .44)-.1*z; c = np.dstack([ramp(np.clip(v, .03, .9)), np.full((S, S), 255, np.float32)])
         im = im*(1-m[..., None])+c*m[..., None]
     if k > .05:

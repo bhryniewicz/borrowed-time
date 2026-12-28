@@ -16,6 +16,7 @@
 # Ruch: w dół PULL_S (ease-out), chwila na dole HOLD_S, powrót sprężysty RETURN_S (overshoot). Najechanie: gałka
 # jaśnieje i drga. Klik (obszar `lever`) albo Spacja: akcja `pull_lever` dostępna i bębny stoją → animacja, a na dole
 # `GameAPI.decide`; inaczej krótkie szarpnięcie i nic. „Ogranicz ruch”: bez animacji (decyzja od razu).
+# W walce wygląd bierze BattleLever (`ui.battle_panel.lever`); klik, akcja i czasy zostają tutaj.
 class_name ReelLever
 extends Control
 
@@ -65,6 +66,7 @@ var _cost_icon: TextureRect
 var _cost_coins := false
 var _state_t := 0.0
 var _enabled := true
+var _battle: BattleLever
 
 
 func _init() -> void:
@@ -108,6 +110,7 @@ func _ready() -> void:
 	# najechanie: tylko drgnięcie drążka (HOVER_DEG) – bez rozjaśniania gałki poza paletę (17.12.2026)
 	mouse_entered.connect(func() -> void: _hover_t = 0.0)
 	_make_cost()
+	_battle = BattleLever.attach(self)
 	_pose(1.0, 0.0)
 	_refresh_state()
 
@@ -164,6 +167,16 @@ func _refresh_state() -> void:
 	if not a.is_empty() and not bool(a.get("enabled", false)) and not busy:
 		tip += "\n" + tr("WHY_%s" % str(a.get("why_disabled", "")).to_upper())
 	tooltip_text = tip
+
+
+## Drążek z gałką schowany, gdy w walce rysuje BattleLever.
+func show_classic(on: bool) -> void:
+	_arm.visible = on
+	_knob.visible = on
+
+
+func _has_point(at: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, size).has_point(at) or _battle != null and _battle.hits(at)
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -265,6 +278,9 @@ func _process(delta: float) -> void:
 		if _hover_t >= HOVER_S:
 			_hover_t = -1.0
 	_pose(sy, rot)
+	var span: float = [1.0, ReelPlay.LEVER_DOWN_S, ReelPlay.LEVER_HOLD_S, ReelPlay.LEVER_UP_S][_anim]
+	var shake := sin(_deny_t / DENY_S * TAU * 2.0) * (1.0 - _deny_t / DENY_S) if _deny_t >= 0.0 else 0.0
+	_battle.pose(delta, _anim, clampf(_t / span, 0.0, 1.0), shake, _enabled or busy or _anim != 0)
 
 
 ## Drążek: skala osi `sy` wzdłuż własnej osi, obrót o `rot`; gałka na końcu drążka, większa bliżej widza.

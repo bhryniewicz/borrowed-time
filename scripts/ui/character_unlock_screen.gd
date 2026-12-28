@@ -1,7 +1,7 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock) – układ z 21.12.2026 (życzenie autora): ilustracja nowej
 # postaci na cały ekran (`char_screen_<id>`), malowana na oczach gracza przez niewidzialną rękę pędzlem
 # (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się: w lewym górnym rogu
-# duży sztandar z imieniem (ScreenBannerBig, długość wg imienia, wejście z animacją; bez opisu – 22.12.2026); na dole
+# duży sztandar z nazwą klasy (ScreenBannerHero, długość wg napisu, wejście z animacją); na dole
 # na środku sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu
 # tylko jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
 # gotowy; dopiero następne naciśnięcie przechodzi dalej.
@@ -48,10 +48,7 @@ func _ready() -> void:
 	_art = CharPaintStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	_banner = ScreenBannerBig.attach_big(self, str(_c.get("name_key", "")))
-	var role := CharacterSelectScreen.CharRoleLine.new()
-	add_child(role)
-	role.show_role(str(_c.get("id", "")))
+	_banner = CharacterSelectScreen.ScreenBannerHero.attach_hero(self, str(_c.get("name_key", "")))
 	_info = CharInfoBody.card()
 	_info.position = CharacterSelectScreen.INFO_POS
 	_info.visible = false
@@ -70,7 +67,7 @@ func _ready() -> void:
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
 	b.position = Vector2(1920 - CharacterSelectScreen.BEGIN_RIGHT, 1080 - MARGIN) - b.size
-	_ui = [_banner, role, caption, b]
+	_ui = [_banner, caption, b]
 	for c in _ui:
 		c.visible = false
 	_art.ui_cue.connect(_show_ui)

@@ -25,9 +25,10 @@ func _setup() -> void:
 	GameAPI.start_life({"seed": 7, "overrides": {"phase.enabled": true, "phase.transitions.start_title": false,
 		"phase.paths.enabled": true, "phase.paths.first_wave_paths": 2, "phase.floors.base": 1 if main else 2,
 		"phase.paths.active.wave": {"2": 1}, "phase.paths.home_share": 0.5, "phase.boss.mini_hp": 260,
+		"phase.boss.random_hp": 260,
 		"phase.boss.main_hp": 260,
 		"phase.boss_card.enabled": false, "phase.machine_hp.base": 400, "phase.spawn_every_s": 1,
-		"phase.wait_for_play": false}})
+		"phase.clock.runs_in_prep": true}})
 	Run.slots_total = 99
 	for m in Run.machines.instances.duplicate():
 		Run.machines.dismantle(m.id, &"debug")

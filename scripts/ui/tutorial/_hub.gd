@@ -1,12 +1,12 @@
 # Samouczek „Szkolenie wstępne” – ekran (26.12.2026). main.gd dokłada ten węzeł i włącza logikę (GameAPI.tutorial_ui).
 # Czyta run.tutorial (Run.tutorial.to_json) i GameAPI.between_screen, a decyzje woła tylko przez GameAPI.decide:
-#   tutorial_ask  → druk pytania (TAK / NIE); TAK = pieczątka jak przy wyborze postaci, pod nią
+#   tutorial_ask  → druk pytania (TAK / NIE, odcisk w polu); po TAK pieczątka jak przy wyborze postaci, pod nią
 #   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące (tylko ODBIERZ), `call` → duże okno,
 #   prowadząca od razu mówi pierwszą kwestię,
-#   `live` → małe okienko z drukiem w rogu + flamaster i czerwona pętla (pointer.gd), `hold` → samo małe okienko.
+#   `live` → kamerka w lewym górnym rogu z drukiem + zakreślacz (pointer.gd), `hold` → sama kamerka.
 # Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
 # i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Krok budowy ma trzy etapy (zakładka, druk,
-# gniazdo; targets.part): własna kwestia `<klucz>_PERMIT` / `_NEST` i małe okno, które nic nie zasłania.
+# gniazdo; targets.part): własna kwestia `<klucz>_PERMIT` / `_NEST`, a druk staje tak, by nic nie zasłaniać.
 # Zrobione zadanie najpierw dostaje ptaszek (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka,
 # aż skończą się bębny, sztandar i przejścia (targets.game_busy, najwyżej WAIT_MAX).
 # W menu pauzy i na raporcie z kolejką plansz okno znika.
@@ -29,7 +29,7 @@ const BYE_S := 5.0
 const CHEER_S := 0.65  # ptaszek przed następną kwestią
 const CHEER_SFX := "papyrus_line"
 const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy i teczki
-const PEN_ROOM := 240.0  # tyle wolnego miejsca okno zostawia flamastrowi przy celu
+const NEST_ROOM := 24.0
 ## Czynności, które nie są pomyłką w kroku.
 const NEUTRAL: Array[String] = ["open_menu", "resume", "main_menu", "quit", "schematics_mark_seen", "noop",
 	"reels_survivor_pick", "crest_power"]
@@ -41,7 +41,6 @@ var targets := TARGETS.new()
 var _poll := 0.0
 var _sig := ""  # pokazana kwestia
 var _spot := ""  # co decydowało o miejscu okna
-var _keep: Array[Rect2] = []  # krok budowy i ekrany wyboru: na tym flamaster nie leży
 var _part := ""  # etap kroku (targets.part)
 var _wait := 0.0
 var _wait_id := ""
@@ -136,7 +135,6 @@ func _start_covered() -> bool:
 
 func _process(delta: float) -> void:
 	_poll -= delta
-	mark.home = live.pen_home()
 	_bye_t -= delta
 	_cheer = maxf(0.0, _cheer - delta)
 	_idle_t += delta
@@ -197,7 +195,6 @@ func _take_keys() -> void:
 
 func _say_call(d: Dictionary) -> void:
 	var text := _text(d, "")
-	call_screen.portrait.mood = str(d["face"])
 	call_screen.bubble.set_next(bool(d["next_enabled"]), str(d["next_key"]))
 	if text != _sig:
 		_sig = text
@@ -251,13 +248,9 @@ func _sync_live(d: Dictionary) -> void:
 		spots.append(m["rect"])
 	if _on_form(names):
 		spots.clear()  # druki omija już `_soft`
-	live.tight(names.has("nests"))
-	if id != _sig or _spot_key(names, spots) != _spot:
-		_keep.assign(_soft(names) if names.has("nests") or _on_form(names) else [])
 	if id != _sig:
 		_sig = id
 		_spot = _spot_key(names, spots)
-		live.on_screen(_on_form(names))
 		live.say(text, d, _task(d), _area(names), spots, _soft(names, spots))
 		_restart_idle()
 	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot:
@@ -267,14 +260,9 @@ func _sync_live(d: Dictionary) -> void:
 	live.set_task(_task(d))
 	if _on_form(names):
 		_dodge(names)
-	mark.home = live.pen_home()
-	mark.avoid = live.rects() + _keep
 	var dim: float = MARK.DIM_STOP if bool(d["pauses"]) and not _on_form(names) else MARK.DIM_RUN
-	if _on_form(names) and not marks.is_empty() \
-			and live.rects()[-1].get_center().x < (marks[0]["rect"] as Rect2).position.x:
-		marks.reverse()  # druk stoi z lewej: flamaster kończy przy ostatniej karcie, na wolnym brzegu
 	mark.show_on(marks, dim, not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
-		and not names.has("floor"), _area(names))
+		and not names.has("floor"))
 	_idle(d, live.bubble)
 
 
@@ -320,7 +308,7 @@ func _soft(names: Array, spots: Array[Rect2] = []) -> Array[Rect2]:
 	var room: Array[Rect2] = []
 	if names.has("nests"):
 		for r in spots:
-			room.append(r.grow(PEN_ROOM))
+			room.append(r.grow(NEST_ROOM))
 		if not PanelTabs.is_open():
 			for i in NESTS_WEIGHT:
 				room.append_array(targets.nests_keep())
@@ -334,6 +322,7 @@ func _soft(names: Array, spots: Array[Rect2] = []) -> Array[Rect2]:
 	if Run.is_alive and targets.panel != null and GameAPI.overlay() == &"" and not PanelTabs.is_open():
 		out.append_array(targets.rects(["floor", "wall", "plaque"].filter(
 			func(n: String) -> bool: return not names.has(n))))
+		out.append_array(targets.top_bar())
 	return out
 
 
@@ -430,7 +419,7 @@ func _sync_bye() -> void:
 			_bye = ""
 			return
 		targets.bind(get_parent())
-		live.farewell(tr(_bye), "smile", _area([]), _soft([]))
+		live.farewell(tr(_bye), _area([]), _soft([]))
 		_bye = ""
 		_bye_t = BYE_S
 		_ended = true
@@ -476,7 +465,7 @@ func _full_input(e: InputEvent) -> void:
 	var k := e as InputEventKey
 	if k != null and k.keycode >= KEY_F1 and k.keycode <= KEY_F12:
 		return
-	if e.is_action_pressed(&"ui_cancel") and call_screen.view == VIEWS.ASK:
+	if e.is_action_pressed(&"ui_cancel") and call_screen.view == VIEWS.ASK and not call_screen.ask.stamped():
 		return
 	get_viewport().set_input_as_handled()
 	if e.is_action_pressed(&"ui_accept"):

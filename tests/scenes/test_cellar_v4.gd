@@ -268,7 +268,7 @@ func test_panel_tabs_three_stone_buttons() -> void:
 	assert_true(ms.slot(locked).costs.is_empty(), "bez ceny")
 	assert_eq(tabs.open_tab, &"machines", "żadnego przejścia do sklepu")
 	tabs.close()
-	assert_not_null(tabs.button(&"alembic"), "trzecia zakładka = ALEMBIK")
+	assert_not_null(tabs.button(&"alembic"), "druga zakładka = ALEMBIK")
 	tabs.open(&"alembic")
 	assert_eq(tabs.open_tab, &"alembic", "ALEMBIC otwiera ekran zakładki")
 	var al := tabs.find_child("AlembicTabScreen", true, false) as AlembicTabScreen
@@ -299,15 +299,14 @@ func test_panel_tabs_blocked_by_reel_choice() -> void:
 	assert_eq(PanelTabs.blocked(), "", "w zwykłej grze zakładki dostępne")
 	Run.reels.survivor_pending = 1
 	assert_eq(PanelTabs.blocked(), "reels", "wybór Ocalonego w automacie blokuje zakładki")
-	tabs.open(&"shop")
-	assert_eq(tabs.open_tab, &"", "SKLEP nie otwiera się pod wyborem")
+	tabs.open(&"alembic")
+	assert_eq(tabs.open_tab, &"", "ALEMBIK nie otwiera się pod wyborem")
 	Run.reels.survivor_pending = 0
 	tabs.open(&"shop")
-	assert_eq(tabs.open_tab, &"shop", "po wyborze – otwiera się")
-	var shop := tabs.find_child("ShopScreen", true, false) as ShopScreen
-	assert_not_null(shop, "ShopScreen w warstwie zakładek")
-	assert_false(shop.has_signal(&"closed"), "jeden kontrakt zamykania: close_requested")
-	shop.close()
+	assert_eq(tabs.open_tab, &"", "Sklep tylko na przystanku trasy (28.12.2026)")
+	tabs.open(&"alembic")
+	assert_eq(tabs.open_tab, &"alembic", "po wyborze – otwiera się")
+	(tabs.find_child("AlembicTabScreen", true, false) as AlembicTabScreen).close_requested.emit()
 	assert_eq(tabs.open_tab, &"", "close_requested zamyka zakładkę w hoście")
 	GameAPI.decide({"id": "debug_end_life"})
 
@@ -613,32 +612,32 @@ func test_panel_tabs_active_state() -> void:
 		assert_false(b.active, "bez otwartej zakładki nic nie jest aktywne (%s)" % t[0])
 		assert_false(b.dimmed, "bez otwartej zakładki nic nie jest przygaszone (%s)" % t[0])
 		assert_eq(b.tooltip_text, "", "bez podpowiedzi na zakładce (autor 19.12.2026) – %s" % t[0])
-	tabs.button(&"shop").pressed.emit()
-	assert_eq(tabs.open_tab, &"shop")
-	assert_true(tabs.button(&"shop").active, "otwarta zakładka – stan aktywny")
-	assert_false(tabs.button(&"shop").dimmed)
-	assert_eq(tabs.button(&"shop").icon_id(true), &"panel_tab_shop", "aktywna – zwykła ikona, koloruje ją TabSignal")
+	tabs.button(&"journal").pressed.emit()
+	assert_eq(tabs.open_tab, &"journal")
+	assert_true(tabs.button(&"journal").active, "otwarta zakładka – stan aktywny")
+	assert_false(tabs.button(&"journal").dimmed)
+	assert_eq(tabs.button(&"journal").icon_id(true), &"panel_tab_journal", "aktywna – zwykła ikona, koloruje ją TabSignal")
 	for id: StringName in [&"machines", &"alembic"]:
 		assert_false(tabs.button(id).active, "%s nieaktywna" % id)
 		assert_true(tabs.button(id).dimmed, "%s przygaszona, gdy inna zakładka otwarta" % id)
 	tabs.button(&"machines").pressed.emit()  # przełączenie
 	assert_eq(tabs.open_tab, &"machines")
 	assert_true(tabs.button(&"machines").active)
-	assert_false(tabs.button(&"shop").active, "poprzednia zakładka traci stan aktywny")
-	assert_true(tabs.button(&"shop").dimmed)
+	assert_false(tabs.button(&"journal").active, "poprzednia zakładka traci stan aktywny")
+	assert_true(tabs.button(&"journal").dimmed)
 	# 24.12.2026 (autor): „czeka coś nowego” = świecąca ikona (bez czerwonego kamienia w rogu), otwarta – stały kolor
 	tabs.set_process(false)
-	for id: StringName in [&"machines", &"shop"]:
+	for id: StringName in [&"machines", &"journal"]:
 		tabs.button(id).fresh = true
 	await get_tree().process_frame
 	await get_tree().process_frame
-	for id: StringName in [&"machines", &"shop"]:
+	for id: StringName in [&"machines", &"journal"]:
 		var sig := tabs.button(id)._signal
 		assert_null(tabs.button(id).get_node_or_null(^"Stud"), "bez znacznika w rogu (%s)" % id)
 		assert_true(sig.visible, "ikonę rysuje TabSignal (%s)" % id)
 		assert_eq(float(sig._mat.get_shader_parameter(&"amount")), 1.0, "ikona w kolorze (%s)" % id)
 		assert_eq(sig._tex, UiAssets.texture(StringName("panel_tab_%s" % id)), "zwykła ikona, nie szara (%s)" % id)
-	assert_false(tabs.button(&"shop")._signal._open, "czeka – ruch i puls")
+	assert_false(tabs.button(&"journal")._signal._open, "czeka – ruch i puls")
 	assert_true(tabs.button(&"machines")._signal._open, "otwarta wygrywa – bez ruchu i pulsu")
 	assert_false(tabs.button(&"alembic")._signal.visible, "nic nie czeka – szara ikona spoczynku")
 	tabs.set_process(true)
@@ -650,8 +649,8 @@ func test_panel_tabs_active_state() -> void:
 	Settings.set_value(&"reduce_motion", true)
 	tabs.open(&"alembic")
 	tabs.close()
-	tabs.button(&"shop").disabled = true
-	assert_eq(tabs.button(&"shop").icon_id(true), &"panel_tab_shop_off", "zablokowany – `_off`")
+	tabs.button(&"journal").disabled = true
+	assert_eq(tabs.button(&"journal").icon_id(true), &"panel_tab_journal_off", "zablokowany – `_off`")
 	GameAPI.decide({"id": "debug_end_life"})
 
 
@@ -743,17 +742,19 @@ func test_new_schematic_highlight_and_mark_seen() -> void:
 	GameAPI.decide({"id": "debug_end_life"})
 
 
-## 24.12.2026: sygnał zakładki = ikona. SKLEP świeci od początku życia, ALEMBIK przy gotowym naczyniu; otwarcie gasi,
-## po wyjściu zostaje zgaszone; nowe życie = nowy sklep.
-func test_tab_signals_shop_and_alembic() -> void:
+## Sygnał zakładki = ikona. DZIENNIK świeci po odkryciu stwora, ALEMBIK przy gotowym naczyniu; otwarcie gasi, po
+## wyjściu zostaje zgaszone.
+func test_tab_signals_journal_and_alembic() -> void:
 	Save.enabled = false
+	Meta.bestiary_new.clear()
 	GameAPI.start_life({"seed": 3})
 	var p := SidePanelJ4.new()
 	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(p)
 	var tabs := p.tabs()
 	tabs.refresh()
-	assert_true(tabs.button(&"shop").fresh, "nowe piętro – sklep nieodwiedzony")
+	assert_false(tabs.button(&"journal").fresh, "nic nowego w Dzienniku")
+	Meta.bestiary_new.append("light")
 	assert_false(tabs.button(&"alembic").fresh, "puste naczynie – bez sygnału")
 	var sv := Run.survivors
 	sv.brew(sv.spawn(15))
@@ -761,35 +762,31 @@ func test_tab_signals_shop_and_alembic() -> void:
 	sv.tick(1)
 	tabs.refresh()
 	assert_true(tabs.button(&"alembic").fresh, "gotowe naczynie")
-	for id: StringName in [&"shop", &"alembic"]:
+	assert_true(tabs.button(&"journal").fresh, "odkryty stwór")
+	for id: StringName in [&"journal", &"alembic"]:
 		tabs.open(id)
 		assert_false(tabs.button(id).fresh, "otwarcie gasi (%s)" % id)
 		tabs.close()
 		assert_false(tabs.button(id).fresh, "po wyjściu zgaszone (%s)" % id)
-	GameAPI.start_life({"seed": 4})
-	tabs.refresh()
-	assert_true(tabs.button(&"shop").fresh, "nowe życie – znów nowy sklep")
 	GameAPI.decide({"id": "debug_end_life"})
 
 
 ## 24.12.2026: sygnał rusza ikoną (każda zakładka inaczej i nie naraz), „Ogranicz ruch” zostawia sam kolor;
 ## otwarta zakładka = ten sam kolor, nieruchomo.
 func test_tab_signal_motion_and_active_look() -> void:
-	var both := 0
 	var moved := {}
 	for i in 600:
 		var t := i / 60.0
 		var a := TabSignal.motion(&"alembic", t)
-		var s := TabSignal.motion(&"shop", t)
-		if a != Vector4.ZERO:
+		var g := TabSignal.motion(&"machines", t)
+		if a != 0.0:
 			moved[&"alembic"] = true
-		if s != Vector4.ZERO:
-			moved[&"shop"] = true
-		if TabSignal.motion(&"machines", t).x > 0.0:
+		if g > 0.0:
 			moved[&"machines"] = true
-		both += int(a != Vector4.ZERO and s != Vector4.ZERO)
-	assert_eq(moved.size(), 3, "każda ikona ma ruch")
-	assert_eq(both, 0, "butelka i worek nie ruszają się naraz")
+		if TabSignal.motion(&"journal", t) != 0.0:
+			moved[&"journal"] = true
+	assert_eq(moved.keys().size(), 2, "butelka i zębatka mają ruch")
+	assert_false(moved.has(&"journal"), "Dziennik tylko świeci (autor 28.12.2026)")
 	var b := PanelTabButton.new()
 	add_child_autofree(b)
 	b.setup(&"alembic", "UI_PANEL_TAB_ALEMBIC", Rect2(0, 0, 70, 156))

@@ -2,14 +2,9 @@
 # 9-patch. Ilustracje z filtrem liniowym, 1:1. Tylko wygląd.
 extends RefCounted
 
-const FACE := "tut_hr_%s"
-const TALK := &"tut_hr_talk"
-const TALK_FRAMES := 4
-const HEAD_X := 344  # środek głowy w pliku portretu
-
 const LINE_GAP := 3
 
-static var _faces := {}
+static var _shots := {}
 
 
 ## Pole z wpisu manifestu (`rects`).
@@ -45,27 +40,22 @@ static func cell(id: StringName, i: int) -> AtlasTexture:
 	return a
 
 
-## Portret miny `name` (klatka `i` taśmy mówienia, gdy ≥ 0) pomniejszony do `px`; `head` – sama postać, w proporcjach
-## `px`.
-static func face(name: String, px: Vector2i, i := -1, head := false) -> Texture2D:
-	var key := "%s|%d|%s|%s" % [name, i, px, head]
-	if _faces.has(key):
-		return _faces[key]
-	var id := TALK if i >= 0 else StringName(FACE % name)
-	var img := UiAssets.texture(id, Vector2i(640, 480)).get_image()
-	if img.is_compressed():
-		img.decompress()
-	img.convert(Image.FORMAT_RGBA8)
-	if i >= 0:
-		var w := img.get_width() / TALK_FRAMES
-		img = img.get_region(Rect2i(w * i, 0, w, img.get_height()))
-	if head:
-		var hw := mini(img.get_width(), roundi(float(img.get_height()) * px.x / px.y))
-		img = img.get_region(Rect2i(clampi(int(HEAD_X - hw * 0.5), 0, img.get_width() - hw), 0, hw, img.get_height()))
-	if img.get_size() != px:
-		img.resize(px.x, px.y, Image.INTERPOLATE_LANCZOS)
-	_faces[key] = ImageTexture.create_from_image(img)
-	return _faces[key]
+## Klatka `i` taśmy pomniejszona do `px` (raz, potem z pamięci); `alone` – osobna tekstura także
+## w pełnym rozmiarze (maska liczy UV całego obrazka).
+static func shot(id: StringName, i: int, px: Vector2i, alone := false) -> Texture2D:
+	var cut := cell(id, i)
+	if Vector2i(cut.region.size) == px and not alone:
+		return cut
+	var key := "%s|%d|%s" % [id, i, px]
+	if not _shots.has(key):
+		var img := cut.atlas.get_image()
+		if img.is_compressed():
+			img.decompress()
+		img = img.get_region(Rect2i(cut.region))
+		if img.get_size() != px:
+			img.resize(px.x, px.y, Image.INTERPOLATE_LANCZOS)
+		_shots[key] = ImageTexture.create_from_image(img)
+	return _shots[key]
 
 
 ## Tło dymka; rozmiar ustawia dymek.

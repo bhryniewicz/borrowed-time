@@ -265,6 +265,7 @@ func _actions_base() -> Array[Dictionary]:
 		out.append_array(Run.credit.actions())
 		# Automat pull_lever; automat bitewny battle_pull.
 		out.append_array(Run.reels.actions() + Run.battle.actions())
+		out.append(Run.journal.action())
 		Run.phase.lock_actions(out)
 	if not alive:
 		_between_actions(out)
@@ -348,10 +349,11 @@ func _m4_actions(out: Array[Dictionary]) -> void:
 			ca["preview"] = {"path": String(path), "level": Run.chute.level_of(path),
 				"max": DB.chute_max_level(path), "next": Run.chute.next_level(path)}
 		out.append(ca)
-	# Reset sklepu (21.12.2026): nowe towary na polce i pelne krysztaly; why nothing_to_reset | no_currency.
-	var rs := Run.counter.can_reset()
-	out.append(_action(&"counter_reset", KIND_COUNTER, {}, {
-		String(Run.counter.reset_currency()): Run.counter.reset_price()}, bool(rs["ok"]), rs["why"], "ACTION_COUNTER_RESET"))
+	# Reset sklepu: akcja jest tylko w sklepie, ktory go ma; why reset_used | nothing_to_reset | no_currency.
+	if Run.counter.reset_here:
+		var rs := Run.counter.can_reset()
+		out.append(_action(&"counter_reset", KIND_COUNTER, {}, {String(Run.counter.reset_currency()):
+			Run.counter.reset_price()}, bool(rs["ok"]), rs["why"], "ACTION_COUNTER_RESET"))
 	var stock: Array[StringName] = []
 	for res2: Resource in DB.all(&"crystals"):
 		if Run.crystal_count(res2.get(&"id")) > 0:
@@ -499,6 +501,8 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = {"bought": Run.schematics.bought.size()}
 		&"schematics_mark_seen":
 			result = Run.schematics.mark_seen(params.get("ids", null))
+		&"journal_seen":
+			result = Run.journal.mark_seen()
 		&"build_machine":
 			var m := Run.machines.build(StringName(str(listed["params"]["machine"])), false, int(params.get("slot", -1)))
 			result = {"machine": m.id if m != null else -1, "slot": m.cells[0] if m != null else -1}
@@ -527,7 +531,7 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"boss_card_done", \
-				&"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"close_order":
+				&"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"close_order", &"choice_pick":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -679,6 +683,7 @@ func _settle() -> Dictionary:
 		Run.helpers.settle(summary)
 	_settle_m7(summary)
 	Run.phase.settle(summary)
+	Run.journal.settle()
 	# M3: Blizny, liczniki, premie, Meta (scars, lives_played, totals, best_life_s, machines_known) – LifeSystem.
 	if Run.life != null:
 		summary = Run.life.settle(summary)

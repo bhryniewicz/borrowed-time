@@ -39,8 +39,7 @@ const PAY_GAP := 18.0
 const PAY_PX := 26
 const DONE_A := 0.45  # przygaszona stopka
 const VERDICT_WON := &"stamp_waived"  # zerwane kajdany: kara umorzona
-const VERDICT_LOST := &"stamp_double"  # rogata czaszka ×2
-const VERDICT_END := &"stamp_abandoned"  # rozdarty druk: przegrana bez pokrycia kończy zlecenie
+const VERDICT_LOST := &"stamp_demon"  # demon z przegranej strony monety; skutek stoi w wierszu kary
 # Pismo o stopień mniejsze niż na druku poziomu, żeby zmieściła się stopka: tytuł, liczba, etykieta, opis.
 const TITLE_PX := 42
 const VALUE_PX := 50
@@ -108,7 +107,7 @@ func setup(run: Dictionary) -> void:
 		row.chosen.connect(pick)
 		terms.append(row)
 		_body.add_child(row)
-	_gamble = CreditHourGamble.new(GAMBLE, float((credit.get("waiver", {}) as Dictionary).get("chance", 0.0)))
+	_gamble = CreditHourGamble.new(GAMBLE)
 	_gamble.pressed.connect(gamble_here)
 	_body.add_child(_gamble)
 	_seal = CreditHourSeal.new(SEAL)
@@ -248,11 +247,11 @@ func gamble_here() -> void:
 ## (`ends_run`) KONIEC ZLECENIA.
 func stamp_verdict(won: bool, ends_run := false) -> void:
 	_verdict = verdict_text(won, ends_run)
-	_seal.use(VERDICT_END if ends_run else (VERDICT_WON if won else VERDICT_LOST))
+	_seal.use(VERDICT_WON if won else VERDICT_LOST)
 	_drop()
 
 
-## Skutek zakładu słownie – pod monetą i w wierszu kary.
+## Skutek zakładu słownie – w wierszu kary.
 func verdict_text(won: bool, ends_run := false) -> String:
 	if ends_run:
 		return tr("UI_CREDIT_WAIVER_END")

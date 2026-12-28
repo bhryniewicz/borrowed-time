@@ -42,10 +42,10 @@ func _run() -> void:
 	_move(_panel.get_global_transform_with_canvas() * _panel.reels().grid_rect().get_center())
 	await _wait(1.5)
 	_shot("reels_hover")
-	_move(_center(&"shop"))
+	_move(_center(&"journal"))
 	await _wait(0.4)
 	_shot("st_hover")
-	for id: StringName in [&"machines", &"shop", &"alembic"]:
+	for id: StringName in [&"machines", &"journal", &"alembic"]:
 		_click(_center(id))
 		_move(Vector2(700, 600))
 		await _wait(1.6)
@@ -62,7 +62,7 @@ func _run() -> void:
 	_shot("closed_by_click")
 	print("PROBE open_tab after click on active: '%s'" % tabs.open_tab)
 	tabs.button(&"alembic").marked = true
-	tabs.button(&"shop").disabled = true
+	tabs.button(&"journal").disabled = true
 	tabs.set_process(false)
 	await _wait(0.3)
 	_shot("st_marked_disabled")

@@ -2,7 +2,7 @@
 # urzędnika (`credit_hour_bg`, TYMCZASOWA) jest od razu cała (krótkie przenikanie, bez malowania pędzlem), a druk
 # wniosku N-1 (CreditHourForm) zjeżdża z góry: trzy kary, jedna spełnia się od razu. Jeden dokument (autor 24.12.2026):
 #   PŁACĘ (strzałka w stopce) – pieczątka działu i `credit_take`;
-#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), na druk leci i odbija się moneta firmy
+#   WSZYSTKO ALBO NIC    – `credit_waiver_bet` (wynik od razu), na środek ekranu spada moneta firmy
 #                          (CoinTossView), potem na druk spada odcisk wyniku i `credit_take` – karę 0 albo ×2
 #                          pobiera logika. Gdy gracza nie stać na przegraną (`lose_ends_run`), najpierw pyta
 #                          CreditHourWarning, a przegrana kończy zlecenie (osobny odcisk, potem raport).
@@ -165,13 +165,13 @@ func _gamble(term: String) -> void:
 	_gambled = true
 	var won := bool(res.get("won", false))
 	_ends_run = bool(res.get("ends_run", false))
-	coin = CoinTossView.new(FORM_POS + CreditHourForm.SIZE * 0.5)
+	coin = CoinTossView.new()
 	coin.finished.connect(func() -> void:
 		coin.queue_free()
 		coin = null
 		form.stamp_verdict(won, _ends_run))
 	add_child(coin)
-	coin.run(won, form.verdict_text(won, _ends_run))
+	coin.run(won)
 
 
 ## Klik, zanim druk zjedzie na miejsce, tylko pomija wejście – nie może przepuścić oferty.

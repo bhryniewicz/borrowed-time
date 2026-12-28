@@ -133,6 +133,53 @@ func test_save_keeps_fuel() -> void:
 	assert_eq(_fuel(), before)
 
 
+func _coin_feed() -> Dictionary:
+	return GameAPI.decide({"id": "buy_counter", "params": {"item": "coin_feed"}})
+
+
+## Towar coin_feed: do konca zlecenia automat bojowy bierze monety, Dusze zostaja; zapis to trzyma.
+func test_coin_feed_switches_to_coins_for_the_job() -> void:
+	Flow.start({"phase.boss.mini_hp": 100000, "battle_reels.fuel": "souls", "battle_reels.cost_souls": COST,
+		"counter.shelf_by_floor": [99]}, PLANS)
+	var changed := Recorder.new(["battle_fuel_changed"])
+	var price := int(DB.balance.get_value("counter.coin_feed_cost"))
+	var coins := int(DB.balance.get_value("battle_reels.cost.blood"))
+	Run.blood = price + coins
+	Run.souls = 50
+	assert_eq(_fuel()["mode"], "souls")
+	assert_true(bool(_coin_feed()["ok"]))
+	assert_eq(Run.blood, coins)
+	assert_eq(changed.of("battle_fuel_changed"), [{"mode": "currency", "prev": "souls", "source": "counter:coin_feed"}])
+	assert_eq([_fuel()["mode"], _fuel()["currency"], int(_fuel()["cost"])], ["currency", "blood", coins])
+	assert_false(Run.counter.pool().has(&"coin_feed"), "drugi raz nic by nie dal")
+	assert_false(bool(_coin_feed()["ok"]))
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
+	assert_eq(_fuel()["mode"], "currency", "zapis")
+	assert_true(Flow.until(PhaseSystem.HORDE))
+	Run.blood = coins
+	Run.souls = 50
+	assert_eq(Flow.action(&"battle_pull")["cost"], {"blood": coins})
+	assert_true(Flow.act(&"battle_pull"))
+	assert_eq([Run.blood, Run.souls], [0, 50])
+	assert_eq(Flow.action(&"battle_pull")["why_disabled"], CounterSystem.WHY_NO_CURRENCY)
+	changed.stop()
+	GameAPI.end_life(&"test")
+	GameAPI.start_life({"seed": 5})
+	assert_eq(BattleReelSystem.BattleFuel.mode(), "souls", "nowe zlecenie znow na Duszach")
+
+
+func test_removed_source_restores_fuel() -> void:
+	_horde()
+	assert_true(Run.effects.apply_effect({"type": "battle_fuel_set", "fuel": "currency"}, &"counter:coin_feed"))
+	assert_eq(_fuel()["mode"], "currency")
+	assert_eq(BattleReelSystem.BattleFuel.data_mode(), "souls")
+	Run.effects.remove_source(&"counter:coin_feed")
+	assert_eq(_fuel()["mode"], "souls")
+	assert_eq(BattleReelSystem.BattleFuel.validate_effect({"fuel": "steam"}).size(), 1)
+	assert_eq(BattleReelSystem.BattleFuel.validate_effect({"fuel": "currency"}).size(), 0)
+
+
 func test_validate_catches_bad_fuel() -> void:
 	DB.balance.override("battle_reels.fuel", "steam")
 	DB.balance.override("battle_reels.fuel_full_pulls", 0)

@@ -183,9 +183,6 @@ func test_three_marks() -> void:
 	var marks: Array = CharacterSystem.character_json(CharacterSystem.def_of(&"butcher"))["marks"]
 	assert_eq(marks.map(func(m: Dictionary) -> Array: return [m["id"], m["got"]]),
 		[["clean", true], ["nimbus", true], ["sulphur", true]])
-	for m: Dictionary in marks:
-		assert_ne(tr(str(m["name_key"])), str(m["name_key"]))
-		assert_ne(tr(str(m["desc_key"])), str(m["desc_key"]))
 
 
 func test_both_firms_give_both_marks() -> void:

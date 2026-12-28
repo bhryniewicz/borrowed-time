@@ -10,6 +10,8 @@
 # Przystanek: faza PhaseSystem.SHOP przed wpisem planu, bez odliczania (zegar pietra leci, jak w przygotowaniach);
 # konczy ja akcja leave_shop. Przystanek EVENT (oferta obcej korporacji, SideDealSystem; phase.route.event): zegar
 # stoi, koncza go side_deal_accept i side_deal_decline. Oba przed tym samym wpisem: najpierw event, potem shop.
+# Przystanek CHOICE (kind choice, „Co dalej?”, RoomChoice; tylko z pola stops): sala za nim nie ma wezla, dopoki gracz
+# nie wybierze drzwi (wpis bez pola choice), a na samym wyborze zaden wezel nie jest next.
 extends RefCounted
 
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
@@ -18,6 +20,9 @@ const BATTLE := "battle"
 const MINI_BOSS := "mini_boss"
 const SHOP := "shop"
 const EVENT := "event"
+const CHOICE := "choice"
+## Strumien Rng przystankow choice: miejsce na trasie (FloorGen) i drzwi (RoomChoice).
+const CHOICE_STREAM: StringName = &"choice"
 const BOSS := "boss"
 const DONE := "done"
 const CURRENT := "current"
@@ -82,7 +87,7 @@ static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 
 
 ## `entries` = PhaseSystem.Readout.entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
-## teraz stoi (SHOP, EVENT albo ""); `firm` – firma pietra.
+## teraz stoi (SHOP, EVENT, CHOICE albo ""); `firm` – firma pietra.
 static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String, firm: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in entries.size():
@@ -90,7 +95,10 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 		var now: bool = e["state"] == PhaseSystem.ENTRY_CURRENT
 		var state: String = {PhaseSystem.ENTRY_DONE: DONE, PhaseSystem.ENTRY_CURRENT: CURRENT}.get(e["state"], LOCKED)
 		var reached := false
-		for kind: String in stops_before(plan, i, depth):
+		var stops := stops_before(plan, i, depth)
+		for kind: String in stops:
+			if kind == EVENT and firm == "":  # firma przebiegu nie ma juz drukow
+				continue
 			var stop_state := state
 			if now:
 				reached = reached or kind == stop
@@ -98,11 +106,15 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0,
 				"firm": firm if kind == EVENT else "", "door": str(plan[i].get("door", "")) if kind == EVENT else "",
 				"template": ""})
+		if stops.has(CHOICE) and not (plan[i] as Dictionary).has("choice"):
+			continue
 		if now and stop != "":
 			state = LOCKED
 		out.append({"index": out.size(), "kind": KINDS[e["kind"]], "state": state, "wave": e["wave"],
 			"count": e["count"], "firm": "", "door": "", "template": str(plan[i].get("template", ""))})
 	for n in out:
+		if stop == CHOICE:
+			break
 		if n["state"] == LOCKED:
 			n["state"] = NEXT
 			break

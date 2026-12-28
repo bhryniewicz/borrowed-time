@@ -43,14 +43,14 @@ const PIP_MIN := 6
 const MAX_PIPS := 10
 const DENY_SHAKE := 2.0  # drżenie kaptura przy odmowie (px)
 const CHARS: Array[StringName] = [&"condemned", &"butcher", &"clockmaker", &"gambler", &"penitent"]
-## barwa klasy: white / red / green – jak światło kamienia na wyborze postaci (CharEnterFx.COL `glow`)
+## barwa klasy: white / red / green / blue – jak światło kamienia na wyborze postaci (CharEnterFx.COL `glow`)
 const KIND := {
-	&"condemned": &"white", &"butcher": &"red", &"penitent": &"green", &"gambler": &"white", &"clockmaker": &"green",
+	&"condemned": &"white", &"butcher": &"red", &"penitent": &"green", &"gambler": &"white", &"clockmaker": &"blue",
 }
 ## ta sama barwa jako token palety (rozbłysk przy użyciu, snopy ReelPowerFx)
 const CLASS_COL := {
 	&"condemned": Pal.BONE, &"butcher": Pal.BLOOD, &"penitent": Pal.GRACE, &"gambler": Pal.BONE,
-	&"clockmaker": Pal.GRACE,
+	&"clockmaker": Pal.VOLT,
 }
 
 ## postać i stan mocy z Run (false – ustawia je wołający, np. sonda bez logiki)
@@ -152,7 +152,7 @@ func class_color() -> Color:
 	return CLASS_COL.get(character, Pal.BONE)
 
 
-## Barwa klasy postaci `id`: white / red / green (nieznana – biała).
+## Barwa klasy postaci `id`: white / red / green / blue (nieznana – biała).
 static func kind_of(id: StringName) -> StringName:
 	return KIND.get(id, &"white")
 

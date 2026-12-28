@@ -405,7 +405,7 @@ Druki: `data/side_deals/deals.json`, lista `offers[]`, wpis o danym `id`. Teksty
 | Dodatkowe biurko (`extra_desk`) | 250 Krwi, +1 Gniazdo (nic nie dawało) | **usunięty** razem z tekstami `SIDE_EXTRA_DESK_*` | – |
 | Premia uznaniowa (`merit_bonus`) | +5 Dusz po fali | **+25 Krwi** po fali (koszt 120 Krwi bez zmian) | `effects[0].effect.type` = `add_blood`, `effects[0].effect.value` |
 | Gwarancja serwisowa (`warranty`) | 100 Krwi | **40 Krwi** | `cost` |
-| Świetlista procedura (`procedure`) | 8 Zaworów, +15% na bossa | **4 Zawory, +30%** | `cost`, `effects[0].value` (1.3 = +30%) |
+| Świetlista procedura (`procedure`) | 8 Zaworów, +15% na bossa | **4 Zawory, +10% obrażeń pułapek** (28.12: było +30% na bossa, za blisko „Zlecenia na szefa”) · ROBOCZE | `cost`, `effects[0].value` (1.1 = +10%) |
 | Zaliczka bez pytań (`advance`) | +300 Krwi | **+150 Krwi** (haczyk bez zmian: po 180 s −45 s) | `effects[0].value` |
 | Rabat pracowniczy (`staff_rate`) | −15% cen | **−30% cen** (koszt 50 Dusz bez zmian) | `effects[0].value` (0.7 = −30%) |
 

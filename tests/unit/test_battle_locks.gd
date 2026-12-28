@@ -1,5 +1,5 @@
 extends GutTest
-# Bez zakupow w walce (phase.battle_locks) i miedzy falami (phase.break_locks: Sklep); w przygotowaniu wszystko wraca.
+# Bez zakupow w walce (phase.battle_locks) i w malej fali (phase.break_locks: Sklep); w przygotowaniu wszystko wraca.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const PLANS := [[{"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}, {"kind": "wave", "count": 1},
@@ -50,21 +50,24 @@ func test_prep_open_battle_locked_break_builds() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	_rich()
 	assert_true(_enabled(&"build_machine"), "przerwa")
-	assert_false(_enabled(&"buy_counter"))
+	assert_true(_enabled(&"buy_counter"))
 	assert_true(Flow.until(PhaseSystem.HORDE_READY))
 	_rich()
 	assert_true(_enabled(&"buy_counter"), "przygotowanie przed horda")
 
 
-func test_wave_and_break_lock_shop_only() -> void:
+func test_wave_locks_shop_only() -> void:
 	Flow.start({}, [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]])
-	for phase: StringName in [PhaseSystem.WAVE, PhaseSystem.BREAK]:
-		assert_true(Flow.until(phase))
-		_rich()
-		for id: StringName in [&"buy_counter", &"counter_reset", &"alembic_buy_cauldron"]:
-			assert_eq(_of(id)[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES, "%s %s" % [phase, id])
-		assert_true(_enabled(&"build_machine"), String(phase))
-		assert_ne(_of(&"alembic_collect")[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES)
+	assert_true(Flow.until(PhaseSystem.WAVE))
+	_rich()
+	for id: StringName in [&"buy_counter", &"counter_reset", &"alembic_buy_cauldron"]:
+		assert_eq(_of(id)[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES, String(id))
+	assert_true(_enabled(&"build_machine"))
+	assert_ne(_of(&"alembic_collect")[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES)
+	assert_true(Flow.until(PhaseSystem.BREAK))
+	_rich()
+	for a in GameAPI.available_actions():
+		assert_ne(a["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES, String(a["id"]))
 
 
 func test_decide_rejects_and_spends_nothing() -> void:

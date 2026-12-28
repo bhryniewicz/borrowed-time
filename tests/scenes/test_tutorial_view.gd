@@ -1,4 +1,4 @@
-# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu flamastrem i pętlą, ptaszek po
+# Samouczek na ekranie (scripts/ui/tutorial): pytanie, odebranie rozmowy, wskazanie celu zakreślaczem, ptaszek po
 # czynności, brak pominięcia. Prawdziwa gra (main.tscn); decyzje klikane przyciskami okna albo przez GameAPI.
 extends GutTest
 
@@ -87,6 +87,29 @@ func test_question_only_first_time() -> void:
 	assert_eq(GameAPI.between_screen, GameAPI.SCREEN_CHARACTER_SELECT)
 
 
+## Klik i Enter: najpierw odcisk w kreskowanym polu, dopiero potem odpowiedź – raz.
+func test_answer_is_stamped_first(p: Array = use_parameters([[0, false], [1, false], [0, true], [1, true]])) -> void:
+	Settings.reduce_motion = p[1]
+	_act(&"next_life")
+	await wait_process_frames(2)
+	var ask: Control = _hub.call_screen.ask
+	var got: Array = []
+	_hub.call_screen.answered.disconnect(_hub.call_screen.answered.get_connections()[0]["callable"])
+	ask.answered.connect(func(yes: bool) -> void: got.append(yes))
+	ask.pick(0)
+	ask.pick(p[0])
+	ask.accept()
+	assert_true(ask.stamped())
+	ask.choices[1 - int(p[0])].press()
+	ask.accept()
+	assert_eq(got, [], "najpierw pieczątka")
+	assert_true(await _until(func() -> bool: return ask.choices[p[0]].imprint.visible))
+	assert_eq(got, [])
+	assert_false(ask.choices[1 - int(p[0])].imprint.visible, "jeden odcisk")
+	await wait_seconds(1.2)
+	assert_eq(got, [p[0] == 0])
+
+
 func test_answering_the_call() -> void:
 	_act(&"next_life")
 	await wait_process_frames(2)
@@ -152,21 +175,24 @@ func test_training_only_from_settings_replay() -> void:
 	assert_true(await _until(func() -> bool: return _hub.call_screen.view == VIEWS.RING))
 
 
-func test_marker_points_at_lever_and_action_ticks() -> void:
+func test_highlighter_covers_lever_and_action_ticks() -> void:
 	await _to_job()
 	assert_true(_hub.live.bubble.next.visible, "krok do przeczytania ma DALEJ")
 	_hub.live.bubble.next.press()
 	assert_true(await _until(_shows.bind("lever")))
 	var lever: Rect2 = _hub.targets.panel.lever().get_global_rect()
 	assert_eq(_hub.mark.rects.size(), 1)
-	assert_true(_hub.mark.rects[0].intersects(lever), "obrys na wajsze")
+	assert_true(_hub.mark.rects[0].intersects(lever), "pas na wajsze")
 	await wait_process_frames(2)
-	assert_true(_hub.mark.pen.out > 0.0)
-	assert_eq(_hub.live.find_children("Tray*", "", true, false), [], "bez pustej rynienki")
-	assert_true(lever.grow(60.0).has_point(_hub.mark.pen.tip), "flamaster przy wajsze")
-	assert_false(lever.grow(-10.0).has_point(_hub.mark.pen.tip), "flamaster nie zaslania wajchy")
-	assert_eq(_hub.mark.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_eq(_hub.mark.pen.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_true(_hub.mark.settled(), "ogranicz ruch: pas od razu gotowy")
+	for s: Dictionary in _hub.mark.strokes(_hub.mark.rects[0]):
+		for p: Vector2 in s["points"]:
+			assert_true(_hub.mark.rects[0].grow(12.0).has_point(p), "pas idzie po wajsze")
+	for c: Control in [_hub.mark] + _hub.mark.get_children():
+		assert_eq(c.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	var cam: Rect2 = _hub.live.rects()[0]
+	assert_true(cam.position.x < 40.0 and cam.position.y < 40.0, "kamerka w lewym gornym rogu: %s" % cam)
+	assert_lt(cam.size.x, 130.0)
 	assert_false(_hub.live.bubble.next.visible)
 	assert_true(_hub.live.bubble.has_task())
 	assert_true(_act(&"pull_lever"))
@@ -216,7 +242,7 @@ func _clear_of(keep: Array) -> void:
 			assert_false(r.intersects(k), "okno %s na %s" % [r, k])
 
 
-## Ekran wyboru: flamaster zakresla kazdy druk, ktory mozna wziac, dopiero gdy druki stana.
+## Ekran wyboru: zakreslacz obwodzi kazdy druk, ktory mozna wziac, dopiero gdy druki stana.
 func test_choice_sheets_are_circled() -> void:
 	await _to_job()
 	var view := ChoiceFullscreen.new()
@@ -228,8 +254,8 @@ func test_choice_sheets_are_circled() -> void:
 	assert_eq(spots.map(func(s: Dictionary) -> Rect2: return s["rect"]),
 		[view.forms()[0].get_global_rect(), view.forms()[2].get_global_rect()], "niedostepnego nie zakresla")
 	for r: Rect2 in spots.map(func(s: Dictionary) -> Rect2: return s["rect"]):
-		for p: Vector2 in _hub.MARK._loop(r):
-			assert_true(r.grow(12.0).has_point(p) and not r.grow(-60.0).has_point(p), "kreska idzie brzegiem druku")
+		for p: Vector2 in _hub.MARK.strokes(r)[0]["points"]:
+			assert_true(r.grow(14.0).has_point(p) and not r.grow(-60.0).has_point(p), "kreska idzie brzegiem druku")
 	assert_eq(_hub.targets.spots(["report"]), [], "na raporcie nic")
 	view.state = ChoiceFullscreen.St.PICK
 	assert_eq(_hub.targets.spots(["reward"]), [], "po pieczatce petle znikaja")
@@ -245,11 +271,11 @@ func test_every_highlight_has_a_place() -> void:
 ## 27.12.2026: szkolenia nie da się pominąć – ani w oknie, ani w menu pauzy.
 func test_no_skip_anywhere() -> void:
 	await _to_job()
-	for w: Control in [_hub.live, _hub.live._tall, _hub.live._mini]:
+	for w: Control in [_hub.live, _hub.live._wide, _hub.live._slim]:
 		assert_eq(w.find_children("Skip*", "", true, false), [])
-	assert_eq(_buttons(_hub.live._tall), [_hub.live._tall.next], "na kartce tylko DALEJ")
+	assert_eq(_buttons(_hub.live._wide), [_hub.live._wide.next], "na kartce tylko DALEJ")
 	_hub.live.mini(Rect2(0, 0, 1400, 1080), [])
-	assert_eq(_buttons(_hub.live._mini), [], "małe okienko bez przycisków")
+	assert_eq(_buttons(_hub.live._win), [], "kamerka bez przycisków")
 	_act(&"open_menu")
 	await wait_process_frames(2)
 	var menu := _main.find_children("*", "PauseMenuScreen", true, false)
@@ -263,7 +289,7 @@ func test_last_step_hangs_up_with_icon() -> void:
 	await _to_job()
 	GameAPI.end_life(&"level_closed")
 	assert_true(await _until(_shows.bind("life_end")))
-	for b: Control in [_hub.live._tall, _hub.live._wide, _hub.live._slim]:
+	for b: Control in [_hub.live._wide, _hub.live._slim]:
 		assert_eq([b.next.kind, b.next.text], [BUTTON.Kind.ART_STRIP, ""])
 		assert_ne(b.next.tooltip_text, "")
 		assert_true(Rect2(Vector2.ZERO, b.size).encloses(b.next.get_rect()), "słuchawka w druku")
@@ -301,8 +327,7 @@ func test_window_leaves_both_doors_visible() -> void:
 	assert_eq(clear.size(), 4)
 	for loc: String in ["en", "pl"]:
 		TranslationServer.set_locale(loc)
-		_hub.live.on_screen(true)
-		_hub.live.say(tr("TUT_A_EVENT"), {"next_enabled": false, "next_key": "", "face": "scared", "index": 1,
+		_hub.live.say(tr("TUT_A_EVENT"), {"next_enabled": false, "next_key": "", "index": 1,
 			"total": 9, "aside": "a_event"}, tr("TUT_A_EVENT_DO"), Rect2(0, 0, 1920, 1080), [], soft)
 		for r: Rect2 in _hub.live.rects():
 			for d in clear:

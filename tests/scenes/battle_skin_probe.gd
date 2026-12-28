@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func _horda() -> void:
 	DB.balance.override("phase.boss.mini_hp", 14)
+	DB.balance.override("phase.boss.random_hp", 14)
 	DB.balance.override("phase.descend_offers_max", 0)  # po nagrodzie od razu powrót panelu
 	DB.balance.override("battle_reels.symbols", _symbols)
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)

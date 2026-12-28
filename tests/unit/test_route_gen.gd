@@ -191,7 +191,8 @@ func test_route_and_events_match_plan() -> void:
 	var want: Array = []
 	for e: Dictionary in Run.phase.plan:
 		want.append_array(e["stops"])
-		want.append("battle" if e["kind"] == "wave" else "mini_boss")
+		if not (e["stops"] as Array).has(Route.CHOICE):  # sala za drzwiami do wyboru jest ukryta
+			want.append("battle" if e["kind"] == "wave" else "mini_boss")
 	var route: Array = GameAPI.snapshot()["run"]["phase"]["route"]
 	assert_eq(route.map(func(n: Dictionary) -> String: return n["kind"]), want)
 	assert_eq(route[0]["template"], Gen.STANDARD)

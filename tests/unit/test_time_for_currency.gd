@@ -9,7 +9,7 @@ var rec: RefCounted = null
 
 
 func before_each() -> void:
-	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
+	DB.balance.override("counter.shelf_by_floor", [99])  # cala pula na polce
 	Calm.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0

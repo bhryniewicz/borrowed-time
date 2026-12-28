@@ -10,7 +10,8 @@ var rec: RefCounted = null
 
 func before_each() -> void:
 	Calm.apply()
-	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
+	DB.balance.override("counter.shelf_by_floor", [99])  # cala pula na polce
+	DB.balance.override("counter.reset_chance", 1.0)  # losowany reset: test_shop_floors
 	_parts_always()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -186,6 +187,7 @@ func _real_shelf(seed_value: int = 31) -> Array[StringName]:
 	DB.reset_overrides()
 	Calm.apply()
 	DB.balance.override("counter.part_chance_first", 0.0)
+	DB.balance.override("counter.reset_chance", 1.0)
 	GameAPI.start_life({"seed": seed_value})
 	return Run.counter.shelf.duplicate()
 
@@ -200,7 +202,7 @@ func _listed_items() -> Array:
 
 func test_shelf_drawn_from_bigger_pool() -> void:
 	var a := _real_shelf(5)
-	assert_eq(a.size(), int(_b("counter.shelf_size")))
+	assert_eq(a.size(), CounterSystem.shelf_size())
 	assert_gt(DB.counter_items.size(), a.size(), "pula wieksza niz polka")
 	assert_eq(_real_shelf(5), a, "ten sam seed = ta sama polka")
 	var ids := a.map(func(id: StringName) -> String: return String(id))
@@ -263,6 +265,7 @@ func test_reset_refills_offer_with_growing_price() -> void:
 	var paid: Array[int] = []
 	for i in 3:
 		assert_true(bool(_buy("quartz")["ok"]))
+		Run.counter.reset_floor = 0  # jak na nastepnym pietrze
 		var a := _reset_action()
 		assert_true(bool(a["enabled"]))
 		var b0 := Run.blood

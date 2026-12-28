@@ -161,24 +161,18 @@ def skull(a, x, y):
     a.poly([(x, y + 66), (x + 28, y + 122), (x - 28, y + 122)], 0)
 
 
-def double():  # mniejsza rogata czaszka i obok duże ×2 (tak samo na bębnie; autor 24.12.2026)
-    a, b = Art(), Art()
-    skull(b, 700, 400)
-    im = b.done()
-    h = 440 * S
-    im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
-    a.im.paste(im, (70 * S, 180 * S))
-    a.d = ImageDraw.Draw(a.im)
-    a.text("×2", (70 + im.width // S + 60, 80, 1240, 720), track=30)
-    return a
+def demon():  # przegrany rzut monetą: ta sama rogata czaszka co na przegranej stronie monety (runda27_moneta/moneta.py)
+    head = [(0.22, 0.23), (0.35, 0.29), (0.40, 0.44), (0.41, 0.64), (0.52, 0.56), (0.58, 0.36), (0.54, 0.14), (0.43, 0.02),
+            (0.42, -0.18), (0.34, -0.29), (0.27, -0.33), (0.26, -0.58), (0.16, -0.60), (0.16, -0.42), (0.07, -0.42), (0.07, -0.60)]
+    eye = [(0.09, -0.03), (0.14, 0.07), (0.31, 0.12), (0.32, -0.04), (0.24, -0.14), (0.12, -0.12)]
+    a, k = Art(), 500
 
-
-def double_round():  # to samo w pionie: same rogi i liczba
-    a = Art()
-    a.text("×2", (360, 260, 1040, 690), track=30)
+    def at(pts, s=1):
+        return [(700 + s * x * k * 1.06, 362 - y * k * 1.06) for x, y in pts]
+    a.poly(at(head) + at(head, -1)[::-1])
     for s in (-1, 1):
-        a.poly(curve((700 + s * 40, 150), (700 + s * 230, 170), (700 + s * 300, 100), (700 + s * 270, 10)) +
-               curve((700 + s * 270, 10), (700 + s * 410, 90), (700 + s * 370, 225), (700 + s * 40, 215)))
+        a.poly(at(eye, s), 0)
+    a.poly(at([(0, -0.11), (0.08, -0.29), (0, -0.25), (-0.08, -0.29)]), 0)
     return a
 
 
@@ -202,20 +196,6 @@ def abandoned():  # druk rozdarty na dwie części
         half.rect(0, 0, UW, 60, 0)
         half.rect(0, 640, UW, UH, 0)
         a.paste(half, s * 66, 0, -s * 6, (700, 350))
-    return a
-
-
-def forfeit():  # moneta pęknięta na pół
-    c = Art()
-    c.disc(700, 350, 310)
-    c.ring(700, 350, 256, 24, v=0)
-    a = Art()
-    cut = [(740, -10), (660, 150), (760, 270), (640, 400), (740, 520), (690, 710)]
-    for s in (-1, 1):
-        half = Art()
-        half.im.paste(c.im)
-        half.poly([(0 if s > 0 else UW, 0)] + cut + [(0 if s > 0 else UW, UH)], 0)
-        a.paste(half, s * 30, 0, -s * 7, (700, 640))
     return a
 
 
@@ -405,9 +385,8 @@ SIGNS = [
     ("control", "3. KONTROLA", "KONTROLA / AUDIT", control, c_eye),
     ("waived", "4. UMORZONO", "UMORZONO / WAIVED (kara)", waived, c_cuff),
     ("paid", "5. WYPŁACONO", "WYPŁACONO / PAID OUT", paid, sack_only),
-    ("double", "6. PODWÓJNA KARA", "KARA X2 / FEE X2", double, lambda: c_text("×2", 620)),
+    ("demon", "6. PRZEGRANY RZUT", "przegrana: kara podwójna / premia przepadła", demon, demon),
     ("abandoned", "8. PORZUCONE", "PORZUCONE / ABANDONED", abandoned, c_exit),
-    ("forfeit", "9. PREMIA PRZEPADŁA", "UMORZONO / WRITTEN OFF (premia)", forfeit, forfeit),
     ("overtime", "10. NADGODZINY", "ZMIANA PRZEDŁUŻONA", overtime, watch_round),
     ("staff_seal", "11. DZIAŁ UMÓW 1", "spinacz i pieczęć", staff_seal, staff_seal),
     ("staff_folder", "11. DZIAŁ UMÓW 2", "teczka", staff_folder, staff_folder),
@@ -415,7 +394,7 @@ SIGNS = [
 ]
 
 
-ROUND = {"waived": c_cuff, "paid": sack_only, "double": double_round, "overtime": watch_round}  # B: znaki o zwartym obrysie
+ROUND = {"waived": c_cuff, "paid": sack_only, "overtime": watch_round}  # B: znaki o zwartym obrysie
 
 
 # ------------------------------------------------------------------ układy
@@ -500,7 +479,7 @@ def mask_c(code, W, H, box):
 SIGN = g.sign_mask
 DARK = ("control", "overtime")
 PAPER = ("control",)  # z ciemnego tła, ale używane też na papierze – drugi plik `_paper`
-SEEDS = {"double": 85, "forfeit": 85, "abandoned": 180, "overtime": 218}  # układ przetarć, który nie zjada znaku
+SEEDS = {"demon": 85, "abandoned": 180, "overtime": 218, "staff_seal": 218, "staff_folder": 237, "staff_sign": 256}  # układ przetarć, który nie zjada znaku
 
 
 def render(kind, sign, h=474, ink=g.INK, w=0):

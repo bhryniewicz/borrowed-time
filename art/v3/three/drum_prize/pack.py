@@ -1,6 +1,6 @@
 """Pokaz wygranej bębna: numery barw z render.mjs → taśmy gry.
 python3 pack.py DIR [--arkusz=plik.png [--co=3]] | [--manifest] ; potem godot --headless --import.
-Wyjście: assets/anim/reels_drum_prize/<nagroda>.png (klatka 220×160 komórek, tokeny, alfa 0/255) + .tres,
+Wyjście: assets/anim/reels_drum_prize/<nagroda>.png (płótno klatki 440×320 komórek, tokeny i półtony ikon, alfa 0/255) + .tres,
 wpisy `reel_drum_prize_<nagroda>` w data/assets.json (tylko one się zmieniają)."""
 import json
 import re
@@ -12,16 +12,18 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "assets/anim/reels_drum_prize"
-W, H, FPS, COLS, PX = 220, 160, 30, 8, 6
+W, H, FPS, PX = 440, 320, 30, 3
+WIDE = 2048  # szerokość atlasu: klatki przycięte i ułożone półkami (AtlasTexture.margin odtwarza płótno)
 NAMES = ["void", "void-deep", "wall-seam", "panel", "ash-light", "flesh-dark", "flesh", "bone-shade", "bone", "alarm",
-         "blood", "scab", "scab-dark", "grace", "grace-dark", "iron-shadow"]
+         "blood", "scab", "scab-dark", "grace", "grace-dark", "iron-shadow",
+         "scab-deep", "gold-dark", "gold-dark+gold", "gold", "gold+bone", "grace-dark+grace"]  # = TOK w kit.js; „a+b” = półton jak w ikonach
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 HOLE = len(NAMES)  # komórka pusta
 LUT = np.zeros((HOLE + 1, 4), np.uint8)
 for i, n in enumerate(NAMES):
-    LUT[i] = [int(TOK[n][k:k + 2], 16) for k in (1, 3, 5)] + [255]
-WHAT = {"big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, zielone wyciągi",
-        "big_sand": "zegarek na łańcuchu: wahadło, wskazówki wstecz, błysk koperty",
+    LUT[i] = [round(np.mean([int(TOK[q][k:k + 2], 16) for q in n.split("+")])) for k in (1, 3, 5)] + [255]
+WHAT = {"big_coin": "moneta wyskakuje ze stosu, wiruje i wbija się w niego – fontanna monet", "big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, wylatują duszki",
+        "big_sand": "złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, błysk koperty",
         "schematic": "nóż przybija zwój, arkusz się rozwija (rysunek Maszyny dokłada gra)",
         "jackpot": "Szef wyjeżdża, oczy zapalają się, wybuch i deszcz krwi"}
 GORE = {"big_blood": "full", "jackpot": "full", "schematic": "full"}
@@ -32,12 +34,27 @@ def load(d, k):
     return info, np.minimum(np.fromfile(d / f"{k}.idx", np.uint8), HOLE).reshape(-1, H, W)
 
 
-def tres(k, n, png):
+def layout(a):
+    """Klatki przycięte do rysunku, ułożone półkami: [(x, y w atlasie, x0, y0 w płótnie, szer., wys.)], wysokość atlasu."""
+    out, x, y, row = [], 0, 0, 0
+    for f in a:
+        on = f < HOLE
+        xs, ys = np.where(on.any(0))[0], np.where(on.any(1))[0]
+        x0, y0, w, h = (int(xs[0]), int(ys[0]), int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1) if len(xs) else (0, 0, 1, 1)
+        if x + w > WIDE:
+            x, y, row = 0, y + row + 1, 0
+        out.append((x, y, x0, y0, w, h))
+        x, row = x + w + 1, max(row, h)
+    return out, y + row
+
+
+def tres(k, regs, png):
+    n = len(regs)
     s = [f'[gd_resource type="SpriteFrames" load_steps={n + 2} format=3]\n',
          f'[ext_resource type="Texture2D" path="res://{png}" id="1"]\n']
-    for i in range(n):
+    for i, (x, y, x0, y0, w, h) in enumerate(regs):
         s.append(f'[sub_resource type="AtlasTexture" id="A{i}"]\natlas = ExtResource("1")\n'
-                 f"region = Rect2({i % COLS * W}, {i // COLS * H}, {W}, {H})\nfilter_clip = true\n")
+                 f"region = Rect2({x}, {y}, {w}, {h})\nmargin = Rect2({x0}, {y0}, {W - w}, {H - h})\nfilter_clip = true\n")
     fr = ", ".join(f'{{\n"duration": 1.0,\n"texture": SubResource("A{i}")\n}}' for i in range(n))
     s.append(f'[resource]\nanimations = [{{\n"frames": [{fr}],\n"loop": false,\n"name": &"{k}",\n"speed": {FPS}.0\n}}]\n')
     (OUT / f"{k}.tres").write_text("\n".join(s))
@@ -78,15 +95,16 @@ def main():
     for k in keys:
         info, a = load(raw, k)
         n, T = len(a), info["T"]
-        sheet = np.full((H * -(-n // COLS), W * COLS), HOLE, np.uint8)
-        for i, f in enumerate(a):
-            sheet[i // COLS * H:(i // COLS + 1) * H, i % COLS * W:(i % COLS + 1) * W] = f
+        regs, high = layout(a)
+        sheet = np.full((high, WIDE), HOLE, np.uint8)
+        for f, (x, y, x0, y0, w, h) in zip(a, regs):
+            sheet[y:y + h, x:x + w] = f[y0:y0 + h, x0:x0 + w]
         png = f"assets/anim/reels_drum_prize/{k}.png"
         im = Image.fromarray(sheet, "P")
         im.putpalette(LUT[:, :3].tobytes())
         im.save(ROOT / png, optimize=True, transparency=HOLE)
         assert (np.asarray(Image.open(ROOT / png).convert("RGBA"))[sheet < HOLE] == LUT[sheet[sheet < HOLE]]).all()
-        tres(k, n, png)
+        tres(k, regs, png)
         ev = {e: round(v * FPS) for e, v in T.items() if e != "end"}
         still = {"jackpot": ev["out"] - 8, "schematic": ev.get("hold", 0), "big_souls": 0}.get(k, 0)
         rows.append({"id": f"reel_drum_prize_{k}", "file": png, "category": "Animacje", "size": [W, H],
@@ -94,7 +112,7 @@ def main():
                      "hit_frame": ev["hit"], "gore": GORE.get(k, "none"), "events": {**ev, "still": still},
                      "spriteframes": f"assets/anim/reels_drum_prize/{k}.tres", "animations": [k],
                      "layer": "prize_icon", "status": "placeholder", "source": "three.js: art/v3/three/drum_prize/",
-                     "note": f"pokaz wygranej wielkiego bębna: {WHAT[k]}. Komórka {PX} px, Nearest, tylko tokeny"})
+                     "note": f"pokaz wygranej wielkiego bębna: {WHAT[k]}. Te same bryły co symbole bębna (ikony/G3). Komórka {PX} px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"})
         print(png, sheet.shape[1::-1], n, "kl.", f"{(ROOT / png).stat().st_size / 1024:.0f} KB,",
               f"VRAM {sheet.size * 4 / 1e6:.1f} MB", ev)
     if "manifest" in opt:

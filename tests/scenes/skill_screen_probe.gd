@@ -32,6 +32,7 @@ func _horda() -> void:
 	_cursor = null
 	_hub = get_tree().root.find_child("SpellFxHub", true, false) as Control
 	DB.balance.override("phase.boss.mini_hp", 60)
+	DB.balance.override("phase.boss.random_hp", 60)
 	DB.balance.override("phase.traps.abilities", false)
 	_skip_to(PhaseSystem.HORDE_READY, START_FLOOR, 1)
 	_hud.sign_view.clear()

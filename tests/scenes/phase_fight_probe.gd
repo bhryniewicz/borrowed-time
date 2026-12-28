@@ -16,7 +16,6 @@ const FIGHT_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 5, "attack": 5}
 	{"kind": "horde", "count": 6}]
 const LOOP_PLAN: Array[Dictionary] = [{"kind": "wave", "count": 4}, {"kind": "wave", "count": 4},
 	{"kind": "horde", "count": 4}, {"kind": "wave", "count": 4}]  # bez ataku: obite są tylko te z _hurt
-const LOOP_BREAK_S := 6
 const HP := 100
 const FILM_REPAIRS := 3
 
@@ -45,7 +44,8 @@ func _setup() -> void:
 			w["boss_attack"] = 1
 	DB.floors = DB.floors.merged({"plans": [LOOP_PLAN if loop else plan], "generator": false}, true)
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "phase.descend_offers_max": 0,
-		"phase.boss.mini_hp": 40, "phase.boss.main_hp": 12, "phase.floors.base": 2 if main else 3,
+		"phase.boss.mini_hp": 40,
+		"phase.boss.random_hp": 40, "phase.boss.main_hp": 12, "phase.floors.base": 2 if main else 3,
 		"phase.machine_hp.base": HP, "phase.spawn_every_s": 1}})
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"scrap", int(_arg["scrap"]) - Run.scrap, &"probe")
@@ -119,8 +119,6 @@ func _mark(what: String) -> void:
 
 
 func _petla() -> void:
-	DB.balance.override("phase.break_seconds_min", LOOP_BREAK_S)
-	DB.balance.override("phase.break_seconds_max", LOOP_BREAK_S)
 	_skip_to(PhaseSystem.PREP_START, 1, int(_arg["depth"]))
 	await _calm()
 	await _wait(0.4)
@@ -138,6 +136,8 @@ func _petla() -> void:
 	_mark("zaplata")
 	await _wait(2.8)
 	_mark("przerwa")
+	await _wait(3.0)
+	GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
 	await _phase(PhaseSystem.WAVE)
 	await _wait(0.4)
 	_mark("po_przerwie")

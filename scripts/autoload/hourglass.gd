@@ -11,6 +11,7 @@ extends Node
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
 	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card", &"clock_start", &"wave_ready",
+	&"phase_choice", &"boss_hold",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -24,14 +25,18 @@ const PAUSE_PHASE_OFFER: StringName = &"phase_offer"
 const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
 ## Petla pietra: oferta obcej korporacji (SideDealSystem).
 const PAUSE_SIDE_DEAL: StringName = &"side_deal"
+## Petla pietra: „Co dalej?” – wybor drzwi do nastepnej sali (RoomChoice).
+const PAUSE_PHASE_CHOICE: StringName = &"phase_choice"
+## Walka z bossem czeka na decyzje gracza (boss_abilities/_ctx.gd hold): krecenie automatem albo akcja boss_pass.
+const PAUSE_BOSS_HOLD: StringName = &"boss_hold"
 ## Przejscie na nizsze pietro (FloorMoves): zdejmuje ja sama logika po phase.transitions.floor.seconds.
 const PAUSE_TRANSITION: StringName = &"transition"
 ## Karta bossa pietra (BossCard): zdejmuje ja sama logika po phase.boss_card.seconds albo boss_card_done.
 const PAUSE_BOSS_CARD: StringName = &"boss_card"
 ## Start zegara pietra (FloorClock): od wejscia na pietro do konca animacji czasu; tylko z ekranem.
 const PAUSE_CLOCK_START: StringName = &"clock_start"
-## Przed kazda fala gra czeka na PLAY (PlayWait, phase.wait_for_play). Jedyna pauza, w ktorej gracz normalnie dziala
-## (zakupy, budowa, automat) – patrz is_blocked().
+## Przed kazda fala gra czeka na PLAY, a zegar stoi (PlayWait; bez tej pauzy, gdy phase.clock.runs_in_prep). Jedyna
+## pauza, w ktorej gracz normalnie dziala (zakupy, budowa, automat) – patrz is_blocked().
 const PAUSE_WAVE_READY: StringName = &"wave_ready"
 ## Samouczek (TutorialSystem): HR tlumaczy krok; wklada i zdejmuje ja tylko logika samouczka.
 const PAUSE_TUTORIAL: StringName = &"tutorial"

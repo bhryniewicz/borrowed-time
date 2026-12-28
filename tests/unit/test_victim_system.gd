@@ -6,7 +6,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
-	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
+	DB.balance.override("phase.clock.runs_in_prep", true)  # zegar leci przed fala (stojacy zegar: test_play_wait)
 	GameAPI.start_life({"seed": 31})
 
 

@@ -33,13 +33,15 @@ func test_prep_ends_only_by_action() -> void:
 	assert_gt(Run.phase.to_spawn + Run.phase.queue + Run.chute.waiting().size(), 0)
 
 
-func test_break_counts_down_and_clock_flows() -> void:
+func test_break_never_ends_by_itself() -> void:
 	Flow.start({}, [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.BREAK))
 	var sand := Run.sand_ticks
-	GameAPI.advance(Run.phase.phase_left_ticks)
-	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
+	GameAPI.advance(DB.balance.s_to_ticks(120.0))
+	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_lt(Run.sand_ticks, sand)
+	assert_true(Flow.act(&"start_wave"))
+	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
 
 
 func test_full_run_order_and_win() -> void:

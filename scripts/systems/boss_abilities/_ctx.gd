@@ -7,6 +7,7 @@ extends RefCounted
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const Reach := preload("res://scripts/systems/reach_effects.gd")
 const AbilityRng := preload("res://scripts/systems/boss_abilities/_rng.gd")
+const Hold := preload("res://scripts/systems/boss_abilities/_hold.gd")
 const Creatures := preload("res://scripts/systems/boss_abilities/_creatures.gd")
 const SAVE_SKIP: Array[StringName] = [&"rng"]
 ## sand_removed.source, currency_changed.source i wpis w phase.time_sources.
@@ -47,6 +48,8 @@ func to_dict() -> Dictionary:
 		"time_left": Hourglass.sand_s, "souls": func() -> int: return Run.souls, "coins": func() -> int: return Run.blood,
 		"take_souls": take_souls, "take_coins": take_coins, "drain_chamber": drain_chamber, "chambers": chambers,
 		"set_boss_shield": set_boss_shield, "set_damage_taken_mult": set_damage_taken_mult, "rng": rng,
+		"hold": func() -> bool: return _can("hold") and Hold.start(), "unhold": Hold.stop, "held": Hold.on,
+		"spins_cost": Hold.spins_cost, "can_spin": Hold.can_spin,
 		"emit": emit_event, "announce": announce, "cancel_announce": cancel_announce,
 	}
 
@@ -382,6 +385,7 @@ func tick() -> void:
 
 ## Koniec walki: znika wszystko, co zostawila umiejetnosc.
 func clear() -> void:
+	Hold.stop()
 	_shield(false)
 	live = false
 	speed_mult = 1.0
@@ -405,7 +409,7 @@ func to_json() -> Dictionary:
 	var all := told.map(func(a: Dictionary) -> Dictionary:
 		return {"ability": a["ability"], "text_key": a["text_key"], "args": (a["args"] as Dictionary).duplicate(true),
 			"left_s": _left_s(int(a["until"]))})
-	return {"active": live, "announced": all.back() if not all.is_empty() else {}, "announced_all": all,
+	return {"active": live, "held": Hold.on(), "announced": all.back() if not all.is_empty() else {}, "announced_all": all,
 		"shield": shield, "speed_mult": speed_mult, "creatures_speed_mult": creatures_mult,
 		"damage_taken_mult": taken_mult, "blocked_nests": nests.keys().filter(is_nest_blocked).map(
 			func(i: int) -> Dictionary: return {"index": i, "left_s": _left_s(int(nests[i]))})}

@@ -12,11 +12,11 @@
 # wyśrodkowane w pionie i poziomie po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru).
 # 24.12.2026 (autor): w tabliczce jest zawsze tylko czas – linia kosztu pociągnięcia (zegarek + 0:05) usunięta;
 # koszt podaje dymek wajchy (ReelLever).
-# 25.12.2026 (autor): w przerwie między falami (pętla piętra) tabliczka odlicza przerwę – cyfry `bone` i znak pauzy;
-# po przerwie wraca zegar piętra, który cały czas leciał w tle. Mało czasu (`ui.low_time_seconds`): cyfry `alarm`,
-# co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
-# 27.12.2026: gdy gra czeka na PLAY, cyfry są białe ze znakiem pauzy, a tabliczka zwęża się w lewo i robi miejsce
-# przyciskowi (PlayButton woła `fit`; `timer_rect` idzie razem z nią).
+# 28.12.2026 (autor): jeden licznik – tabliczka pokazuje w każdej fazie czas piętra, żadnego odliczania przerwy.
+# Mało czasu (`ui.low_time_seconds`): cyfry `alarm`, co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
+# Gdy zegar stoi (czekanie na PLAY, menu, decyzja), te same cyfry są tylko przygaszone – bez znaku i bez napisu.
+# 27.12.2026: gdy gra czeka na PLAY, tabliczka zwęża się i robi miejsce przyciskowi (PlayButton woła `fit`;
+# `timer_rect` idzie razem z nią).
 # 27.12.2026: na starcie piętra tabliczka jest pusta, aż ClockStart przyniesie czas ze środka ekranu (`land` – błysk).
 class_name HourglassNiche
 extends Control
@@ -64,13 +64,9 @@ const DROP_STEPS := 12
 const DROP_BLINK_S := 0.9
 const LOSS_RED_S := 0.3  # zabrany czas: tyle ciągłej czerwieni przed mruganiem
 const BLINK_S := 0.15
-const BREAK_BAR := Vector2(6, 21)  # znak pauzy przed cyframi: dwie belki
-const BREAK_ICON_W := 18.0
-const BREAK_ICON_GAP := 10.0
 const TICK_SOUND := "alarm_enter"  # jedno tyknięcie starego zegara (szyna Clock)
 const TICK_S := 0.1
 const TICK_UP := 2.0  # px drgnięcia cyfr
-var _on_break := false
 var _low_s := -1  # ostatnia odtyknięta sekunda (-1 – czasu jest dość)
 var _tick_t := -1.0
 var _land_t := -1.0  # błysk po przylocie czasu (ClockStart)
@@ -190,15 +186,9 @@ func fit(left: float, right: float) -> void:
 	refresh()
 
 
-## Gra czeka na PLAY: czas stoi, więc przy cyfrach jest znak pauzy.
-func waits() -> bool:
-	return Run.is_alive and Run.phase.play.held
-
-
-## Pauza startu zegara i czekanie na PLAY nie przygaszaja licznika.
+## Zegar stoi, więc cyfry są przygaszone. Sam przylot czasu na starcie piętra ich nie gasi (błysk lądowania).
 func _dimmed() -> bool:
-	return Hourglass.pause_reasons().any(func(r: StringName) -> bool:
-		return r != Hourglass.PAUSE_CLOCK_START and r != Hourglass.PAUSE_WAVE_READY)
+	return Hourglass.pause_reasons().any(func(r: StringName) -> bool: return r != Hourglass.PAUSE_CLOCK_START)
 
 
 ## Ile czasu dolicza jeszcze pokaz przycięcia.
@@ -245,8 +235,6 @@ func _process(delta: float) -> void:
 		if _land_t >= float(DB.balance.get_value("ui.clock_start.flash_seconds", 0.0)):
 			_land_t = -1.0
 	if _bump_t < 0.0 and _drop_t < 0.0 and _tick_t < 0.0 and _land_t < 0.0:
-		if break_shown() or _on_break:
-			refresh()
 		return
 	if _bump_t >= 0.0:
 		_bump_t += delta
@@ -261,11 +249,8 @@ func _process(delta: float) -> void:
 	refresh()
 
 
-## Mało czasu piętra (`ui.low_time_seconds`), liczone z czasu POKAZANEGO (bez wstrzymanej wygranej). W przerwie nie ma
-## alarmu – tabliczka liczy wtedy co innego.
+## Mało czasu piętra (`ui.low_time_seconds`), liczone z czasu POKAZANEGO (bez wstrzymanej wygranej).
 func low_time() -> bool:
-	if break_shown():
-		return false
 	return DB.balance.ticks_to_s(_shown_ticks()) <= float(DB.balance.get_value("ui.low_time_seconds", 0.0))
 
 
@@ -286,11 +271,6 @@ func _tick_low() -> void:
 		_tick_t = 0.0
 
 
-## Tabliczka odlicza przerwę między falami (nie, gdy przerwa czeka na PLAY).
-func break_shown() -> bool:
-	return Run.is_alive and Run.phase.phase == PhaseSystem.BREAK and not Run.phase.play.held
-
-
 func refresh() -> void:
 	_tick_low()
 	var st := &"alarm" if low_time() else (&"paused" if _dimmed() else &"normal")
@@ -299,16 +279,14 @@ func refresh() -> void:
 		_show_glass(st == &"alarm")
 	_anim.paused = st == &"paused"
 	_glass.material = _mono_mat() if st == &"paused" else null  # pauza: klepsydra w szarości
-	_on_break = break_shown()
-	_timer.text = Hourglass.format_seconds(ceili(Run.phase.break_left_s())) if _on_break \
-		else Hourglass.format_mmss(_shown_ticks() + _drop_left())
+	_timer.text = Hourglass.format_mmss(_shown_ticks() + _drop_left())
 	var bump := _bump_t >= 0.0
 	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
-	_timer.add_theme_color_override(&"font_color", Pal.BONE if _on_break or waits() and ink != Pal.ALARM else ink)
+	_timer.add_theme_color_override(&"font_color", ink)
 	var up := TICK_UP if bump and _bump_t < 0.16 or _tick_t >= 0.0 else 0.0
 	_timer.position = _timer_pos() - Vector2(0, up)
-	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if st == &"paused" and _land_t < 0.0 else Color.WHITE
-	_timer.tooltip_text = tr("HUD_BREAK" if _on_break else "HUD_SAND")
+	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if _dimmed() and _land_t < 0.0 else Color.WHITE
+	_timer.tooltip_text = tr("HUD_SAND")
 	_timer.self_modulate.a = 0.0 if typewriter or awaits_time() else 1.0
 	_type.visible = typewriter and not awaits_time()
 	_type.queue_redraw()
@@ -324,14 +302,6 @@ func _draw_type() -> void:
 		_type.draw_rect(Rect2(timer_rect.position - _timer_pos(), timer_rect.size), Pal.BONE_SHADE)
 		paint_time(_type, _timer.text, mid, 1.0, Pal.INK, Pal.BONE_SHADE)
 		return
-	if _on_break or waits():
-		mid.x += roundf((BREAK_ICON_W + BREAK_ICON_GAP) * 0.5)
-		var left := roundf(mid.x - time_width(_timer.text) * 0.5)
-		var at := Vector2(left - BREAK_ICON_GAP - BREAK_ICON_W, roundf(mid.y - BREAK_BAR.y * 0.5))
-		for x: float in [0.0, BREAK_ICON_W - BREAK_BAR.x]:
-			var bar := Rect2(at + Vector2(x, 0), BREAK_BAR)
-			_type.draw_rect(bar.grow(2.0), Pal.INK)
-			_type.draw_rect(bar, col)
 	paint_time(_type, _timer.text, mid, 1.0, col)
 
 

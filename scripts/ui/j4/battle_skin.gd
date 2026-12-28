@@ -27,6 +27,9 @@
 # * WARIANTY (27.12.2026, `ui.battle_panel.variant`): "old" – ołtarz jak wyżej; inne z VARIANTS – własny skrypt rysuje
 #   tarczę, zbiorniki i światła zamiast run i świec, a warstwy bierze z wpisów `battle_<wariant>_*` (czego tam nie ma –
 #   z `panel_battle_*`). Skrypt: Control z `setup(skin)`, `ring_count()`, `pose()`. Wariant czyta się przy budowie.
+# * TABLICZKI (29.12.2026, autor): wariant z wpisem `battle_<wariant>_spell_stone` ma zaklęcia na kamieniach na całą
+#   szerokość (battle_spell_stones.gd) zamiast wnęk i tabliczki firmy; pod zegarem tylko duch z wartością (czerwona –
+#   nie starcza na kręcenie) i trzy małe płytki stawek. Cena i mnożnik stawki – w dymku płytki.
 # „Ogranicz ruch”: zamiast wrót zwykłe przenikanie, płomienie stoją, bez mrugania.
 class_name BattleSkin
 extends Control
@@ -66,13 +69,13 @@ const FLASH_S := 0.42
 const FLASH_BLINK_S := 0.07
 const LIT_S := 1.4  # wnęka zaklęcia natychmiastowego
 const SKILL_SLOTS := preload("res://scripts/ui/battle_skill_slots.gd")
+const STONES := preload("res://scripts/ui/battle_spell_stones.gd")
 const LANE := preload("res://scripts/ui/j4/spell_fx/_lane.gd")  # tor obok zegara i zasobów
+const NICHE_BOX := Rect2(-30, -52, 60, 112)  # wnęka wokół środka ikony
 const FLY_S := 0.32  # lot jednego symbolu
 const FLY_STEP_S := 0.015
 const FLY_GRID := 3.0  # kratka symbolu
 const COUNT_S := 0.26  # „+N” zwija się, pasek rośnie
-## Tabliczka „PRZERWA” / „BOJOWY” nad bębnami: usunięta z ekranu (autor 25.12.2026 – znak trybu do wymyślenia).
-const SHOW_MODE_BADGE := false
 const GATHER_S := FLY_S + FLY_STEP_S * 8.0 + COUNT_S  # całe zbieranie 9 symboli (PhaseSpellHold czeka tyle samo)
 const GAIN_DY := 34.0  # linia pisma „+N” od góry poświaty wnęki
 const COST_ICON_H := 18.0
@@ -80,6 +83,7 @@ const COST_GAP := 6.0
 const COST_ICONS := {"blood": &"icon_blood", "souls": &"side_cur_v6_soul"}
 const PAY_CHARGES := "charges"
 const STAKES_Y := 675.0  # płytki stawek: od dołu zegara do ikon zasobów
+const STAKES_Y_PLAIN := 764.0  # małe płytki pod duchem
 const STAKE_NOTE_S := 2.4
 const OVER_S := 0.75  # przeładowana komora rozbłyska dłużej
 const RAYS := 12
@@ -132,6 +136,7 @@ var _tiles: Control  # odwracane kamienie
 var _altar: Control
 var _slab: Control
 var _niches: Control
+var _stones: Control  # kamienne tabliczki (null – wnęki ołtarza)
 var _icons: Control  # ikony komór nad wnękami – osobna warstwa z filtrem liniowym (rysunek 1 px)
 var _plaque: Label
 var _fly: Control
@@ -240,8 +245,34 @@ func niche_center(id: String) -> Vector2:
 	var e := UiAssets.entry(_id("altar"))
 	var pts: Array = e["niches"]
 	var n := BattleReelSystem.meter_ids().find(id)
-	var at := (_v2(pts[0]) + _v2(pts[pts.size() - 1])) * 0.5 if n < 0 or n >= pts.size() else _v2(pts[n])
+	if _stones != null:
+		n = _spells.find_custom(func(s: Dictionary) -> bool: return s["id"] == id)
+	var known := n >= 0 and n < (pts.size() if _stones == null else _spells.size())
+	var at := spot(n) if known else (spot(0) + spot(mini(pts.size(), _spells.size()) - 1)) * 0.5
 	return at + Vector2(0, float(e["cut"]))
+
+
+## Obrys komory zaklęcia (układ skóry): tabliczka albo wnęka z paskiem.
+func niche_box(id: String) -> Rect2:
+	var c := niche_center(id)
+	if _stones == null:
+		return Rect2(c + NICHE_BOX.position, NICHE_BOX.size)
+	var b := STONES.box(maxi(0, _spells.find_custom(func(s: Dictionary) -> bool: return s["id"] == id)), _spells.size())
+	return Rect2(c + b.position - STONES.icon_center(b), b.size)
+
+
+## Środek ikony `i`-tego zaklęcia (układ ołtarza).
+func spot(i: int) -> Vector2:
+	if _stones != null:
+		return STONES.icon_center(STONES.box(i, _spells.size()))
+	return _v2(UiAssets.entry(_id("altar"))["niches"][i])
+
+
+## Komora właśnie odpaliła – mruga.
+func flashing(id: String) -> bool:
+	var u := float(_lit.get(id, INF))
+	return not Settings.reduce_motion and u < (OVER_S if _over.get(id, false) else FLASH_S) \
+		and int(u / FLASH_BLINK_S) % 2 == 0
 
 
 # --- stan ------------------------------------------------------------------------------------------------------
@@ -332,7 +363,7 @@ func _step_swap() -> void:
 		panel.lever().busy = true
 	else:
 		_free_lever()
-	_swap.pose(_t if morphing() else -1.0, enter, _look, SHOW_MODE_BADGE and Run.is_alive and _free())
+	_swap.pose(_t if morphing() else -1.0, enter, _look)
 
 
 ## Osie skóry pod wrota: rama i ołtarz cięciem w chwili `swap`, światła przy rozejściu (powrót: gasną przy wjeździe).
@@ -456,6 +487,8 @@ func _snap(on: bool) -> void:
 	else:
 		_free_lever()
 		_state = State.OFF
+		if _stones != null:
+			_only_souls(false)
 		_show_tabs(true)
 
 
@@ -590,11 +623,10 @@ func _begin_gain() -> void:
 		_end_gain()
 		return
 	_gain_t = 0.0
-	var pts: Array = UiAssets.entry(_id("altar"))["niches"]
 	for i in ReelGrid.COLS * ReelGrid.ROWS:
 		var n := _spells.find_custom(func(s: Dictionary) -> bool: return s["sym"] == grid.symbol_at(i))
-		if n >= 0 and n < pts.size() and _gain.has(_spells[n]["id"]):
-			var to := _v2(pts[n]) + _altar.position
+		if n >= 0 and _gain.has(_spells[n]["id"]):
+			var to := spot(n) + _altar.position
 			_flights.append({"path": LANE.path(grid.cell_center(i), to, CENTER), "id": _spells[n]["id"],
 				"sym": _spells[n]["sym"], "at": FLY_STEP_S * _flights.size()})
 
@@ -709,7 +741,9 @@ func _pose() -> void:
 		_variant_view.call(&"pose")
 	var bridge := _state == State.ON or _swap != null and _look
 	_stakes.visible = bridge and _stakes.any() and not _hold
-	_cost.visible = bridge and _cost_key != "" and not _stakes.any()
+	_cost.visible = bridge and _cost_key != "" and not _stakes.any() and _stones == null
+	if _stones != null:
+		_only_souls(bridge)
 	_plaque.text = _plaque_text()
 	var calm := _lit.is_empty() and not _stake_note()
 	_plaque.add_theme_color_override(&"font_color", Pal.ASH_LIGHT if calm else Pal.BONE)
@@ -717,6 +751,20 @@ func _pose() -> void:
 	var fits := _plaque.get_theme_font(&"font").get_string_size(_plaque.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1,
 		big).x <= _plaque.size.x
 	_plaque.theme_type_variation = &"LabelTitle" if fits else &"LabelLabel"
+
+
+## Pod zegarem sam duch z wartością.
+func _only_souls(on: bool) -> void:
+	var row := panel.get_node_or_null(^"Resources") as ResourceRowJ4
+	if row != null:
+		row.solo(&"souls" if on else &"", on and not _can_pull(), _stakes.shown())
+
+
+## Stać na kręcenie za wybraną stawkę.
+func _can_pull() -> bool:
+	if _stakes.any():
+		return _stakes.can_pay(clampi(_stakes.level - 1, 0, _stakes.count() - 1))
+	return _cost_key == "" or Run.currency_value(StringName(_cost_key)) >= int(_data["cost"][_cost_key])
 
 
 func _pose_altar(k: int, moving: bool) -> void:
@@ -948,6 +996,8 @@ func _build() -> void:
 	for s: Dictionary in DB.balance.get_value("battle_reels.symbols", []):
 		_spells.append({"id": str(s["spell"]), "sym": str(s["id"]), "on": float(s["weight"]) > 0.0})
 	var room := (UiAssets.entry(_id("altar"))["niches"] as Array).size()
+	var plain := STONES.wanted()
+	_stakes.plain = plain
 	var live := _spells.filter(func(s: Dictionary) -> bool: return s["on"])
 	_spells = (live + _spells.filter(func(s: Dictionary) -> bool: return not s["on"])).slice(0, room)
 	_frame = _piece("Frame", "frame", self)
@@ -979,7 +1029,7 @@ func _build() -> void:
 	_stakes.reparent(panel, false)
 	panel.move_child(_stakes, _altar.get_index())
 	_stakes.sync(Run.battle.to_json())
-	_stakes.position = Vector2(roundf(CENTER.x - _stakes.size.x * 0.5), STAKES_Y)
+	_stakes.position = Vector2(roundf(CENTER.x - _stakes.size.x * 0.5), STAKES_Y_PLAIN if plain else STAKES_Y)
 	_slab = Control.new()
 	_slab.name = "Slab"
 	_slab.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -992,9 +1042,15 @@ func _build() -> void:
 	_niches = _layer("Niches", _draw_niches, _slab)
 	_icons = _layer("Icons", _draw_icons, _niches)
 	UiAssets.linear(_icons)
-	SKILL_SLOTS.attach(self)
+	if plain:
+		_stones = STONES.attach(self)
+		_niches.visible = false
+	var slots: Control = SKILL_SLOTS.attach(self)
+	if plain:
+		_stones.slots = slots
 	_plaque = UiBits.label("", &"LabelTitle", Pal.ASH_LIGHT)
 	_plaque.name = "Plaque"
+	_plaque.visible = not plain
 	_plaque.uppercase = true
 	_plaque.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_plaque.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

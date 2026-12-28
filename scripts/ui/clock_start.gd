@@ -18,7 +18,7 @@ const MAX_STEP := 1.0 / 15.0
 const POP_FROM := 1.3  # wbija się z większego
 const BOW := Vector2(0.6, -280.0)  # punkt łuku: część drogi w bok, px od wysokości startu
 const FONT_STEP := 2.0  # rozmiary fontu co 1/2 kroju licznika – resztę robi skala
-const SOUND := "alarm_enter"  # tyknięcie starego zegara (szyna Clock)
+const SOUND := "alarm_enter"  # tyknięcie starego zegara (szyna Clock); tylko na środku, lot i lądowanie są ciche
 
 ## Ekran jeszcze zasłonięty (plansza piętra).
 var busy := func() -> bool: return false
@@ -110,7 +110,6 @@ func _land() -> void:
 	drop()
 	GameAPI.decide({"id": ACTION})
 	if not Settings.reduce_motion:
-		AudioHub.play(SOUND)
 		_niche.land()
 
 

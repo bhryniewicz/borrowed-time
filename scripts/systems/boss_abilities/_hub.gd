@@ -9,6 +9,8 @@ extends RefCounted
 const Ctx := preload("res://scripts/systems/boss_abilities/_ctx.gd")
 const DIR := "res://scripts/systems/boss_abilities/%s.gd"
 const HIDDEN := "_"
+## Gracz nie reaguje na zapowiedz: koniec postoju (ctx.hold), umiejetnosc idzie dalej.
+const ACTION_PASS: StringName = &"boss_pass"
 const SAVE_SKIP: Array[StringName] = [&"script_obj", &"_loaded"]
 
 ## Id bossa z umiejetnoscia ("" = nie ma).
@@ -80,6 +82,28 @@ func on_spell_cast(payload: Dictionary) -> void:
 func on_reels_spun(payload: Dictionary) -> void:
 	if ctx.live:
 		_call(&"on_reels_spun", [payload])
+
+
+## Walka stoi i czeka na decyzje gracza.
+func held() -> bool:
+	return script_obj != null and Ctx.Hold.on()
+
+
+## Bez ekranu nikt nie kliknie: postoj rozstrzyga od razu logika, tymi samymi akcjami co gracz.
+func decides_alone() -> bool:
+	return held() and not GameAPI.clock_ui and not GameAPI.menu_open
+
+
+## Tick postoju bez ekranu: akcja z hold_action() umiejetnosci, a gdy jej nie ma albo nie przeszla – boss_pass.
+func decide_alone() -> void:
+	var a := _dict(&"hold_action")
+	if a.is_empty() or not bool(GameAPI.decide(a)["ok"]):
+		GameAPI.decide({"id": ACTION_PASS})
+
+
+## Akcja boss_pass.
+func pass_up() -> Dictionary:
+	return {"boss": id, "released": Ctx.Hold.stop()}
 
 
 ## Koniec walki. Wygrana: on_fight_end moze jeszcze dzialac na sale (np. stwory po smierci); inaczej juz nie.

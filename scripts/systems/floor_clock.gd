@@ -29,6 +29,12 @@ static func guard_s() -> float:
 	return float(DB.balance.get_value("ui.clock_start.guard_seconds", 0.0))
 
 
+## Czas startowy pietra w gore do pelnych phase.clock.round_start_to_s (autor 28.12.2026: 9:53 -> 10:00; 0 = bez).
+static func round_start(ticks: int) -> int:
+	var step := DB.balance.s_to_ticks(float(DB.balance.get_value("phase.clock.round_start_to_s", 0.0)))
+	return ceili(float(ticks) / step) * step if step > 0 else ticks
+
+
 func holds() -> bool:
 	return held
 
@@ -92,4 +98,6 @@ static func validate() -> Array[String]:
 		out.append("balance.json ui.clock_start.seconds musi byc > 0")
 	if guard_s() <= 0.0:
 		out.append("balance.json ui.clock_start.guard_seconds musi byc > 0")
+	if float(DB.balance.get_value("phase.clock.round_start_to_s", 0.0)) < 0.0:
+		out.append("balance.json phase.clock.round_start_to_s musi byc >= 0")
 	return out

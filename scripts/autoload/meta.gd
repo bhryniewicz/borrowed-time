@@ -15,6 +15,7 @@
 # Schemat 13 (27.12.2026): boss_stamps osobno dla kazdej postaci (z nich glebia, trudnosc i ukonczenie klasy; pole
 # deep_unlocked znika), character_goals.marks_by_character zamiast done_by_character.
 # shares_pending (24.12.2026, bez zmiany schematu – brak = 0): premia czekajaca na decyzje ShareGambleSystem.
+# bestiary, bestiary_new (28.12.2026, bez zmiany schematu – brak = nikt jeszcze nie spotkany): Dziennik.
 # Starszy slownik -> migrate() przy load_from_dict().
 extends Node
 
@@ -52,6 +53,13 @@ var carried_helper: StringName = &""
 var wins: int = 0
 ## Pieczatki bossow glownych: {id postaci: {pietro (tekst): ile razy pokonany}} (odczyt: run_depth.gd).
 var boss_stamps: Dictionary = {}
+## Dziennik (journal_system.gd): spotkane stwory {id stwora albo "boss:<id>": ile zabitych} i te, ktorych gracz jeszcze
+## nie obejrzal.
+var bestiary: Dictionary = {}
+var bestiary_new: Array[String] = []
+## Odblokowanie glebi ogloszone raz w calej grze (raport: punkt i telefon z Kadr – Depth.settle). Bez zmiany schematu:
+## brak w zapisie = true, gdy ktoras postac ma juz pieczatke bossa.
+var floors_announced: bool = false
 ## Samouczek: pytanie przy pierwszej nowej grze juz padlo / szkolenie przerobione (brak w zapisie = false).
 var tutorial_asked: bool = false
 var tutorial_seen: bool = false
@@ -78,6 +86,9 @@ func reset() -> void:
 	carried_helper = &""
 	wins = 0
 	boss_stamps = {}
+	bestiary = {}
+	bestiary_new = []
+	floors_announced = false
 	tutorial_asked = false
 	tutorial_seen = false
 	tutorial_replay = false
@@ -105,6 +116,9 @@ func to_dict() -> Dictionary:
 		"carried_helper": String(carried_helper),
 		"wins": wins,
 		"boss_stamps": boss_stamps.duplicate(true),
+		"bestiary": bestiary.duplicate(),
+		"bestiary_new": bestiary_new.duplicate(),
+		"floors_announced": floors_announced,
 		"tutorial_asked": tutorial_asked,
 		"tutorial_seen": tutorial_seen,
 		"tutorial_replay": tutorial_replay,
@@ -144,9 +158,24 @@ func load_from_dict(src: Dictionary) -> void:
 	wins = maxi(0, int(d.get("wins", 0)))
 	var stamps: Variant = d.get("boss_stamps", {})
 	boss_stamps = _json_ints((stamps as Dictionary).duplicate(true)) if stamps is Dictionary else {}
+	_load_bestiary(d)
+	floors_announced = bool(d.get("floors_announced", not boss_stamps.is_empty()))
 	tutorial_asked = bool(d.get("tutorial_asked", false))
 	tutorial_seen = bool(d.get("tutorial_seen", false))
 	tutorial_replay = bool(d.get("tutorial_replay", false))
+
+
+## „Nowe” moze byc tylko to, co juz spotkane.
+func _load_bestiary(d: Dictionary) -> void:
+	var met: Variant = d.get("bestiary", {})
+	if met is Dictionary:
+		for key: Variant in met:
+			bestiary[str(key)] = maxi(0, int(met[key]))
+	var fresh: Variant = d.get("bestiary_new", [])
+	if fresh is Array:
+		for key: Variant in fresh:
+			if bestiary.has(str(key)) and not bestiary_new.has(str(key)):
+				bestiary_new.append(str(key))
 
 
 ## Migracja slownika Meta do SCHEMA_VERSION (brak pola schema = 1).

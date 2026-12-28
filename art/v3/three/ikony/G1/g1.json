@@ -1,10 +1,10 @@
 [
   {"icon": "coin", "file": "assets/ui/reels/sym_coin.png", "canvas": [84, 84], "box": [57, 57], "at": [-1, -1]},
   {"icon": "blood", "file": "assets/ui/reels/sym_blood.png", "canvas": [84, 84], "box": [39, 54], "at": [-1, 0]},
-  {"icon": "soul", "file": "assets/ui/reels/sym_soul.png", "canvas": [84, 84], "box": [48, 60], "ramps": {"green": "g1_green"}},
+  {"icon": "soul", "file": "assets/ui/reels/sym_soul.png", "canvas": [84, 84], "box": [48, 60], "edge": 2, "ramps": {"green": "g1_green", "paper": "g1_face"}},
   {"icon": "skull", "file": "assets/ui/reels/sym_skull.png", "canvas": [82, 82], "box": [45, 60]},
-  {"icon": "key", "file": "assets/ui/reels/sym_key.png", "canvas": [84, 84], "box": [57, 60], "at": [1, -1], "ramps": {"bone": "g1_key"}},
-  {"icon": "crown", "file": "assets/ui/reels/sym_crown.png", "canvas": [84, 84], "box": [69, 57], "at": [-1, -1]},
+  {"icon": "key", "file": "assets/ui/reels/sym_key.png", "canvas": [84, 84], "box": [63, 66], "at": [1, -1], "edge": 2, "ramps": {"bone": "g1_key"}},
+  {"icon": "crown", "file": "assets/ui/reels/sym_crown.png", "canvas": [84, 84], "box": [71, 62], "at": [-1, -1], "edge": 2},
   {"icon": "hourglass", "file": "assets/ui/reels/sym_hourglass.png", "canvas": [84, 84], "box": [57, 72], "at": [1, 0], "gain": 1.0, "ramps": {"paper": "g1_face"}},
   {"icon": "seal", "file": "assets/ui/reels/sym_seal.png", "canvas": [84, 84], "box": [69, 69], "at": [0, 0], "gain": 0.98},
   {"icon": "survivor", "file": "assets/ui/reels/sym_survivor.png", "canvas": [84, 84], "box": [46, 70], "at": [1, -1], "ramps": {"green": "g1_green", "cloth": "g1_robe"}},

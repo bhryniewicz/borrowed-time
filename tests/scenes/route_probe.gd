@@ -4,6 +4,8 @@
 #     [--lang=pl|en] [--machines=<n>] [--seed=<n>] [--depth=<n>] (piętro zrzutu shop)
 # start – początek piętra; ride – wózek w drodze; mid – środek piętra 2; shop – otwarty Sklep; mini / boss – walka
 # z zaklęciami; tip – kursor nad węzłem. --old – dawny sztandar i pasek fal (`ui.route_bar` = false).
+# len9, len10, len14 – zmyślona trasa tej długości (z wyborem drzwi) na miejscu paska: początek, środek, koniec;
+# slide14 – okno w połowie przesuwania.
 # Bez --shots gra zostaje otwarta.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
@@ -86,3 +88,51 @@ func _shot(file: String, after: float) -> void:
 	await _wait(after)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(str(_arg["shots"]).path_join(file + ".png"))
+
+
+func _step_len9() -> void:
+	await _length(9, [0])
+
+
+func _step_len10() -> void:
+	await _length(10, [0])
+
+
+func _step_len14() -> void:
+	await _length(14, [0, 6, 13])
+
+
+func _step_slide14() -> void:
+	await _length(14, [7], true)
+
+
+func _length(n: int, at: Array, slide := false) -> void:
+	await _wait(1.2)
+	_hud.route.self_modulate.a = 0.0
+	var bar: PhaseHud.ROUTE = PhaseHud.ROUTE_BAR.instantiate()
+	_hud.add_child(bar)
+	bar.visible = true
+	for here: int in at:
+		bar.max_w = _hud.route.max_w
+		if slide:
+			bar.arrive({"depth": 1, "route": fake(n, here)})
+			bar.sync({"depth": 1, "route": fake(n, here)}, 0.0, 0.0)
+			bar.sync({"depth": 1, "route": fake(n, here)}, 0.0, bar.WAIT_S)
+			bar.sync({"depth": 1, "route": fake(n, here)}, 0.0, float(DB.balance.get_value("ui.route_slide_s")) * 0.5)
+		else:
+			bar._at = -1
+			bar.sync({"depth": 1, "route": fake(n, here)}, 0.0, 0.0)
+		bar.position = Vector2(roundf((_hud.size.x - bar.size.x * bar.scale.x) * 0.5), PhaseHud.ROUTE_TOP)
+		await _shot("%s%d_%d" % ["slide" if slide else "len", n, here], 0.3)
+	bar.queue_free()
+	_hud.route.self_modulate.a = 1.0
+
+
+## Trasa z `n` węzłów, wózek przy `here`: walki, a między nimi mini-boss, wybór drzwi, Sklep i oferta; na końcu boss.
+static func fake(n: int, here: int) -> Array:
+	var kinds := ["battle", "battle", "choice", "battle", "mini_boss", "choice", "shop", "battle", "event", "choice"]
+	var out: Array = []
+	for i in n:
+		var st := "done" if i < here else ("current" if i == here else ("next" if i == here + 1 else "locked"))
+		out.append({"index": i, "kind": "boss" if i == n - 1 else kinds[i % kinds.size()], "state": st})
+	return out

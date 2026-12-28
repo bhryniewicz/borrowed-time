@@ -1436,6 +1436,38 @@
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – jackpot: dzwony, organy, deszcz monet"
     },
+    "coin_toss_up": {
+      "file": "res://assets/sfx/ui/coin_toss_up.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "28.12.2026 (tools/audio/gen_coin_sfx.py) – rzut monetą (CoinTossView): podrzut: pstryknięcie, wirowanie przez cały lot (1 s)"
+    },
+    "coin_toss_land": {
+      "file": "res://assets/sfx/ui/coin_toss_land.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "28.12.2026 (tools/audio/gen_coin_sfx.py) – rzut monetą (CoinTossView): upadek, drugie uderzenie po odbiciu, brzęk dosiadającego rantu"
+    },
+    "coin_toss_win": {
+      "file": "res://assets/sfx/ui/coin_toss_win.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "28.12.2026 (tools/audio/gen_coin_sfx.py) – rzut monetą (CoinTossView): akcent wygranej: trzy dzwonki w górę"
+    },
+    "coin_toss_lose": {
+      "file": "res://assets/sfx/ui/coin_toss_lose.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "28.12.2026 (tools/audio/gen_coin_sfx.py) – rzut monetą (CoinTossView): akcent przegranej: niskie dzwony w dół i tąpnięcie"
+    },
     "stamp_hit": {
       "file": "res://assets/sfx/ui/stamp_hit_1.wav",
       "bus": "SFX",

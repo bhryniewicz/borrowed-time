@@ -2,6 +2,9 @@
 # Ktora – losuje waga dobra–zla przy wejsciu na pietro (PhaseSystem._enter_floor -> floor_firm): dobra to `good`, zla
 # `evil`; bez umow szansa dobrej = good_chance, kazda podpisana umowa (uniewazniona tez) przesuwa ja o `step` w strone
 # swojej firmy, w granicach min_chance … 1 − min_chance. Firma bez drukow nie wchodzi w gre.
+# Jedna firma na przebieg (autor 28.12.2026; side_deals.one_firm_per_run): po pierwszym podpisie nizej stoi juz tylko
+# ta firma (bound(), snapshot run.side_deals.bound), takze gdy kontroler uniewaznil umowe; gdy skoncza sie jej druki,
+# nie ma zadnej. Przechyl `step` dziala wtedy tylko przy wylaczonym przelaczniku.
 # Umowa to tylko pakt: nie zmienia sal ani cen. Z kim gracz trzyma: ally() – firma OSTATNIEJ waznej umowy (snapshot
 # run.side_deals.ally, pieczec run.phase.offer.firm); zaczep pod pozniejsze sciezki, przedmioty i perki.
 # Liczby: balance.json phase.route.firms.
@@ -26,6 +29,17 @@ static func stands_on(depth: int) -> bool:
 	return bool(DB.balance.get_value("phase.route.event.enabled", false)) and depth >= int(_num("from_floor"))
 
 
+## Firma, z ktora gracz zwiazal sie w tym przebiegu; "" = nic nie podpisal albo przelacznik wylaczony.
+## Wynika z podpisanych umow, wiec nie ma osobnego pola w zapisie.
+static func bound() -> String:
+	if not bool(DB.balance.get_value("side_deals.one_firm_per_run", false)):
+		return ""
+	var deals := Run.side_deals
+	if not deals.signed.is_empty():
+		return str(deals.signed[0]["firm"])
+	return "" if deals.voided.is_empty() else str(deals.offer_def(deals.voided[0]).get("firm", ""))
+
+
 ## {firm, signatures (ile waznych umow z nia), because (id ostatniej)}; {} = brak waznych umow.
 static func ally() -> Dictionary:
 	var signed: Array[Dictionary] = Run.side_deals.signed
@@ -41,8 +55,9 @@ static func ally() -> Dictionary:
 static func chances() -> Dictionary:
 	var good := firm_of("good")
 	var evil := firm_of("evil")
-	var good_left: bool = Run.side_deals.has_papers(good)
-	var evil_left: bool = Run.side_deals.has_papers(evil)
+	var only := bound()
+	var good_left: bool = only != evil and Run.side_deals.has_papers(good)
+	var evil_left: bool = only != good and Run.side_deals.has_papers(evil)
 	if not good_left and not evil_left:
 		return {}
 	var p := 1.0 if good_left else 0.0

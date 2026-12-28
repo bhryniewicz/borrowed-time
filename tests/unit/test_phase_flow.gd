@@ -1,7 +1,7 @@
 extends GutTest
-# Przebieg pietra (autor 25.12.2026): przygotowania bez limitu przed pierwsza fala, mini-bossem i bossem, przerwa
-# losowana z phase.break_seconds_min–max po zwyklej fali, zegar pietra leci w kazdej z tych faz; snapshot untimed /
-# left_s / break_total_s / entries, zdarzenia i boty.
+# Przebieg pietra: kazde przygotowanie bez limitu i bez wlasnego odliczania (autor 28.12.2026), tu z zegarem lecacym
+# w przygotowaniu (phase.clock.runs_in_prep = true; stojacy: test_play_wait); snapshot untimed / clock / entries,
+# zdarzenia i boty.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -37,17 +37,18 @@ func _names() -> Array:
 	return (rec.get(&"events") as Array).map(func(e: Dictionary) -> String: return String(e["e"]))
 
 
-## Faza czeka dluzej niz przerwa, zegar pietra w tym czasie spada o tyle, ile minelo.
+## Faza czeka na gracza, zegar pietra w tym czasie spada o tyle, ile minelo.
 func _waits(what: StringName) -> void:
 	assert_eq(Run.phase.phase, what)
 	var p := _snap()
 	assert_true(bool(p["untimed"]))
-	assert_eq(float(p["left_s"]), 0.0)
+	assert_eq(p["clock"], {"left_s": Hourglass.sand_s(), "running": true, "runs_in_prep": true})
 	var sand := Run.sand_ticks
 	var n := DB.balance.s_to_ticks(LONG_WAIT_S)
 	GameAPI.advance(n)
 	assert_eq(Run.phase.phase, what, "sama nie rusza")
 	assert_eq(sand - Run.sand_ticks, n, "zegar pietra leci")
+	assert_eq(float(_snap()["clock"]["left_s"]), Hourglass.sand_s())
 
 
 func test_first_wave_waits_for_player() -> void:
@@ -58,74 +59,12 @@ func test_first_wave_waits_for_player() -> void:
 	assert_false(bool(_snap()["untimed"]))
 
 
-func test_break_length_from_data_and_auto_start() -> void:
-	for s: float in [15.0, 30.0]:
-		Flow.start({"phase.break_seconds_min": s, "phase.break_seconds_max": s}, PLANS)
-		assert_true(Flow.until(PhaseSystem.BREAK))
-		var p := _snap()
-		assert_false(bool(p["untimed"]))
-		assert_almost_eq(float(p["left_s"]), s, 0.001)
-		var n := DB.balance.s_to_ticks(s)
-		var sand := Run.sand_ticks
-		GameAPI.advance(n - 1)
-		assert_eq(Run.phase.phase, PhaseSystem.BREAK)
-		assert_almost_eq(float(_snap()["left_s"]), DB.balance.tick_seconds, 0.001)
-		assert_almost_eq(float(_snap()["break_total_s"]), s, 0.001, "cala dlugosc stoi")
-		GameAPI.advance(1)
-		assert_eq(Run.phase.phase, PhaseSystem.WAVE, "nastepna fala rusza sama")
-		assert_eq(float(_snap()["break_total_s"]), 0.0)
-		assert_eq(sand - Run.sand_ticks, n, "przerwa odjeta od zegara pietra")
-		Flow.stop()
-
-
-## Dlugosci kolejnych przerw pietra z samych malych fal (total_s ze zdarzen).
-func _break_lengths(life_seed: int) -> Array:
-	var rows: Array = []
-	for i in 7:
-		rows.append({"kind": "wave", "count": 1})
-	rows.append({"kind": "horde", "count": 1})
-	rec.call(&"clear")
-	Flow.start({}, [rows], life_seed)
-	while Run.is_alive and Run.phase.phase != PhaseSystem.HORDE_READY:  # bez Flow.until: pyta o akcje co tick (wolne)
-		if Run.phase.phase == PhaseSystem.WAVE:
-			GameAPI.advance(1)
-			continue
-		if Run.phase.phase == PhaseSystem.SHOP:
-			Flow.act(&"leave_shop")
-			continue
-		if Run.phase.phase == PhaseSystem.BREAK:
-			var started: Dictionary = rec.call(&"of", "break_started").back()
-			assert_eq(PhaseSystem.Readout.break_total_s(Run.phase), float(started["total_s"]))
-		Flow.act(&"start_wave")
-	var out: Array = rec.call(&"of", "break_started").map(func(p: Dictionary) -> float: return float(p["total_s"]))
-	Flow.stop()
-	return out
-
-
-func test_break_rolled_in_range_and_repeatable() -> void:
-	var lo := float(DB.balance.get_value("phase.break_seconds_min"))
-	var hi := float(DB.balance.get_value("phase.break_seconds_max"))
-	var a := _break_lengths(5)
-	assert_eq(a.size(), 6)
-	for s: float in a:
-		assert_between(s, lo, hi)
-	assert_gt(float(a.max()), float(a.min()), "losowana za kazdym razem")
-	assert_eq(_break_lengths(5), a, "ten sam seed = te same przerwy")
-	assert_ne(_break_lengths(6), a)
-
-
-func test_break_can_be_cut_short() -> void:
+func test_break_waits_for_player() -> void:
 	Flow.start({}, PLANS)
 	assert_true(Flow.until(PhaseSystem.BREAK))
-	GameAPI.advance(DB.balance.s_to_ticks(1.0))
-	var left := float(_snap()["left_s"])
-	assert_gt(left, 0.0)
-	assert_true(bool(Flow.action(&"start_wave")["enabled"]), "pominiecie przerwy jest na liscie akcji")
+	_waits(PhaseSystem.BREAK)
 	assert_true(Flow.act(&"start_wave"))
 	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
-	var ended: Dictionary = (rec.call(&"of", "break_ended") as Array).back()
-	assert_true(bool(ended["early"]))
-	assert_almost_eq(float(ended["left_s"]), left, 0.001)
 
 
 func test_mini_boss_and_boss_wait_for_player() -> void:
@@ -167,15 +106,15 @@ func test_events_order() -> void:
 	Flow.start({}, PLANS)
 	assert_true(Flow.act(&"start_wave"))
 	while Run.phase.phase != PhaseSystem.HORDE_READY and Run.is_alive:
+		if Run.phase.phase == PhaseSystem.BREAK:
+			Flow.act(&"start_wave")
 		GameAPI.advance(1)
 	assert_true(Flow.act(&"start_horde"))
 	assert_eq(_names(), ["prep_started", "wave_started", "break_started", "break_ended", "wave_started",
 		"prep_started", "wave_started"])
 	assert_eq(rec.call(&"of", "prep_started")[0], {"depth": 1, "wave": 1, "waves": 5, "kind": "wave", "untimed": true})
-	var total := DB.balance.ticks_to_s(Run.phase.break_total_ticks)
-	assert_eq(rec.call(&"of", "break_started")[0], {"depth": 1, "wave": 2, "waves": 5, "left_s": total,
-		"total_s": total})
-	assert_eq(rec.call(&"of", "break_ended")[0], {"depth": 1, "wave": 2, "left_s": 0.0, "early": false})
+	assert_eq(rec.call(&"of", "break_started")[0], {"depth": 1, "wave": 2, "waves": 5})
+	assert_eq(rec.call(&"of", "break_ended")[0], {"depth": 1, "wave": 2})
 	assert_eq(rec.call(&"of", "wave_started")[2], {"depth": 1, "wave": 3, "kind": "horde", "boss": "mini",
 		"count": 1, "template": ""})
 
@@ -233,34 +172,9 @@ func test_save_mid_break() -> void:
 	Flow.start({}, PLANS)
 	assert_true(Flow.until(PhaseSystem.BREAK))
 	GameAPI.advance(DB.balance.s_to_ticks(2.0))
-	assert_gt(float(_snap()["break_total_s"]), float(_snap()["left_s"]))
 	var before := JSON.stringify(_snap())
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
 	var next := Rng.randi_range(PhaseSystem.STREAM, 0, 1000000)
 	assert_true(bool(GameAPI.resume_from_save(d)["ok"]))
 	assert_eq(JSON.stringify(_snap()), before)
 	assert_eq(Rng.randi_range(PhaseSystem.STREAM, 0, 1000000), next, "nastepne losowania takie same po wczytaniu")
-
-
-## Bot, ktory czeka przez przerwy, i tak konczy przygotowania bez limitu.
-func test_waiting_bot_does_not_stall() -> void:
-	Flow.start({}, PLANS)
-	var bot := BotBase.new(3)
-	bot.wait_phases = true
-	bot.phase_step()
-	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
-	while Run.phase.phase != PhaseSystem.BREAK and Run.is_alive:
-		GameAPI.advance(1)
-	bot.phase_step()
-	assert_eq(Run.phase.phase, PhaseSystem.BREAK, "przerwy nie skraca")
-	while Run.phase.phase != PhaseSystem.HORDE_READY and Run.is_alive:
-		GameAPI.advance(1)
-	bot.phase_step()
-	assert_eq(Run.phase.phase, PhaseSystem.HORDE)
-
-
-func test_break_seconds_validated() -> void:
-	for bad: Array in [[0, 30], [30, 15]]:
-		DB.balance.override("phase.break_seconds_min", bad[0])
-		DB.balance.override("phase.break_seconds_max", bad[1])
-		assert_true(PhaseSystem.Checks.validate().any(func(e: String) -> bool: return e.contains("break_seconds")))

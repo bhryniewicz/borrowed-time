@@ -1,5 +1,5 @@
-# Odznaka ukończenia na karcie postaci (CharDoneBadge): komplet tekstur pary, poziom z Meta, dymek, jednorazowa
-# animacja nowego poziomu i „Ogranicz ruch”, miejsce na druku.
+# Odznaka ukończenia na karcie postaci (CharDoneBadge): komplet tekstur pary, poziom z Meta, ton, brak dymków,
+# jednorazowa animacja nowego poziomu i „Ogranicz ruch”, miejsce na druku.
 extends GutTest
 
 
@@ -26,8 +26,9 @@ func _badge(id: StringName) -> CharDoneBadge:
 
 func test_pair_has_all_textures() -> void:
 	for lvl in CharDoneBadge.MAX_LEVEL + 1:
-		for small: bool in [true, false]:
-			var id := CharDoneBadge.tex_id(lvl, small)
+		for tone in [1, 0]:
+			DB.balance.override("ui.char_marks.tone", tone)
+			var id := CharDoneBadge.tex_id(lvl)
 			assert_true(UiAssets.has_file(id), String(id))
 	if CharDoneBadge.has_gain():  # taśma zdobycia nieobowiązkowa
 		assert_true(UiAssets.has_file(CharDoneBadge.gain_id()))
@@ -78,17 +79,28 @@ func test_lower_level_resets_seen() -> void:
 	assert_eq(CharDoneBadge.seen_level(&"butcher"), 1, "nowe konto – niższy poziom zapamiętany")
 
 
-func test_tooltip_explains_level() -> void:
-	for id: StringName in [&"condemned", &"butcher", &"penitent"]:
-		var b := _badge(id)
-		var key := "UI_CHAR_DONE_%d" % b.level
-		assert_ne(tr(key), key)
-		assert_ne(tr(key + "_DESC"), key + "_DESC")
-		assert_eq(b.tooltip_text, tr(key))
-		var tip := b._make_custom_tooltip(b.tooltip_text) as Control
-		autofree(tip)
-		var texts := tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-		assert_has(texts, tr(key + "_DESC"))
+## Osiągnięć nic nie tłumaczy: bez dymków i reakcji na kursor.
+func test_no_tooltips() -> void:
+	var chars := CharBits.characters(GameAPI.snapshot())
+	var body := Control.new()
+	add_child_autofree(body)
+	CharInfoBody.fill(body, chars[CharBits.find(chars, "butcher")])
+	for n: Control in [body.get_node("Done"), body.get_node("ClassMarks")] + body.get_node("ClassMarks").get_children():
+		assert_eq(n.tooltip_text, "", String(n.name))
+		assert_eq(n.mouse_filter, Control.MOUSE_FILTER_IGNORE, String(n.name))
+
+
+func test_ink_by_default_color_by_tone() -> void:
+	assert_eq(CharDoneBadge.tone(), 0)
+	assert_eq(CharDoneBadge.tex_id(2), &"done_ink_a_2_ink_s")
+	var got := {"id": "nimbus", "got": true}
+	assert_eq(CharInfoBody.ClassMarks.tex_id(got), &"mark_nimbus_ink")
+	assert_eq(CharInfoBody.ClassMarks.tex_id({"id": "nimbus", "got": true, "tone": 1}), &"mark_nimbus")
+	DB.balance.override("ui.char_marks.tone", 1)
+	assert_eq(CharDoneBadge.tex_id(2), &"done_ink_a_2_s")
+	assert_eq(CharDoneBadge.tex_id(0), &"done_ink_a_empty_s")
+	assert_eq(CharInfoBody.ClassMarks.tex_id(got), &"mark_nimbus")
+	DB.balance.override("ui.char_marks.tone", 0)
 
 
 func test_class_marks_beside_badge() -> void:
@@ -100,14 +112,11 @@ func test_class_marks_beside_badge() -> void:
 	var marks := body.get_node("ClassMarks") as Control
 	assert_eq(marks.get_child_count(), 3)
 	for id: String in ["clean", "nimbus", "sulphur"]:
-		for off: String in ["", "_off"]:
-			assert_true(UiAssets.has_file(StringName("mark_%s%s" % [id, off])))
-		var m := marks.get_node("Mark_" + id) as TextureRect
-		assert_eq(m.get(&"art"), StringName("mark_%s%s" % [id, "" if id == "nimbus" else "_off"]))
-		var tip := m._make_custom_tooltip("") as Control
-		autofree(tip)
-		var texts := tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-		assert_has(texts, tr("CHAR_MARK_%s_DESC" % id.to_upper()))
+		for state: String in ["", "_ink", "_off"]:
+			assert_true(UiAssets.has_file(StringName("mark_%s%s" % [id, state])))
+		var want := StringName("mark_%s%s" % [id, "_ink" if id == "nimbus" else "_off"])
+		assert_eq((marks.get_node("Mark_" + id) as TextureRect).texture,
+			LevelPaper.scaled(want, Vector2i(CharInfoBody.ClassMarks.CELL)))
 	var badge := body.get_node("Done") as Control
 	assert_almost_eq((badge.position.x + marks.position.x + marks.size.x) * 0.5, CharInfoBody.HEAD.get_center().x, 1.0)
 	assert_lte(marks.position.y + marks.size.y, CharInfoBody.H - 28.0)

@@ -1,11 +1,11 @@
 # TabSignal – sygnał „coś tu czeka” na IKONIE zakładki prawego panelu (24.12.2026, decyzja autora: tła na zakładkach
 # wypadają – sygnałem jest wyłącznie ikona: kolor, poświata przy sylwetce i RUCH). Kolor (KIND): ALEMBIK – zieleń
-# łaski (naczynie gotowe), MASZYNY – kość (nowy schemat), SKLEP – piasek / brąz (nowy towar).
-# Ruch (autor: „lekko potrząsa się butelka, kółko się kręci, z workiem też coś”): butelka kołysze się wokół dna,
-# zębatka przeskakuje o ząb, worek przysiada i podrzuca błyskającą monetę. Liczy go shader na siatce pikseli ikony
-# (próbkowanie Nearest, kąty skokowe) – bez rozmycia i bez nowych tekstur. Wspólny zegar i fazy – zakładki nie ruszają
-# razem. Kiedy świeci – PanelTabs (`PanelTabButton.fresh`); OTWARTA zakładka (`open` w `place`): ten sam
-# kolor, ale bez ruchu i pulsu, poświata stale słaba (OPEN_GLOW).
+# łaski (naczynie gotowe), MASZYNY – kość (nowy schemat), DZIENNIK – złoto (odkryty stwór).
+# Ruch (autor: „lekko potrząsa się butelka, kółko się kręci”): butelka kołysze się wokół dna, zębatka przeskakuje
+# o ząb, księga tylko świeci (autor 28.12.2026). Liczy go shader na siatce pikseli ikony (próbkowanie Nearest, kąty
+# skokowe) – bez rozmycia i bez nowych tekstur. Wspólny zegar i fazy – zakładki nie ruszają razem.
+# Kiedy świeci – PanelTabs (`PanelTabButton.fresh`); OTWARTA zakładka (`open` w `place`): ten sam kolor, ale bez ruchu
+# i pulsu, poświata stale słaba (OPEN_GLOW).
 # 24.12.2026 (autor: otwarta i „czeka coś nowego” były identyczne) sygnałem był przez chwilę czerwony kamień w rogu
 # tabliczki, a ikona była szara. Autor: czerwone „do wyrzucenia… coś nowego powinno się świecić” – dziś ikona ma pełny
 # kolor i wyraźny puls poświaty (PULSE_LOW … 1) z ruchem, a otwartą odróżnia bezruch, słaba stała poświata, wciśnięta
@@ -21,7 +21,7 @@ const PULSE_LOW := 0.2  # najciemniejszy punkt pulsu poświaty (część siły)
 const OPEN_GLOW := 0.3  # stała poświata otwartej zakładki (część siły sygnału)
 const STEPS := 0.1  # skok siły – bez płynnego rozmywania koloru
 ## okres pulsu poświaty (s) – różny, żeby zakładki nie pulsowały razem
-const PULSE_S := {&"alembic": 2.4, &"machines": 2.9, &"shop": 3.3}
+const PULSE_S := {&"alembic": 2.4, &"machines": 2.9, &"journal": 3.3}
 
 # --- ruch ikony: parametry wyglądu (s, stopnie, px, części wysokości ikony) ---
 ## ALEMBIK: co SHAKE_EVERY butelka robi SHAKE_SWINGS wahnięcia w SHAKE_S, gasnące od SHAKE_DEG, kąt co SHAKE_SNAP
@@ -36,30 +36,19 @@ const GEAR_EVERY := 1.1
 const GEAR_TOOTH := 30.0
 const GEAR_S := 0.36
 const GEAR_SNAP := 5.0
-## SKLEP: co SACK_EVERY worek zmienia wysokość wg SACK_BEATS [czas, zmiana], moneta leci w COIN_AT na COIN_PX
-const SACK_EVERY := 2.8
-const SACK_PHASE := 1.8  # między potrząśnięciami butelki
-const SACK_BEATS := [[0.2, -0.08], [0.28, 0.07], [0.2, -0.04]]
-const COIN_AT := 0.2
-const COIN_S := 0.42
-const COIN_PX := 9.0
-const COIN_FLASH_S := 0.65
 
 ## podskok: [czas (s), wysokość (px)] – dwa łuki, błysk gaśnie przez FLASH_S
 const HOPS := [[0.28, 18.0], [0.18, 6.0]]
 const FLASH_S := 0.4
-## oś obrotu na płótnie ikony 64×72 (px): środek zębatki, dno butelki, dno worka
+## oś obrotu na płótnie ikony 64×72 (px): środek zębatki, dno butelki
 const GEAR_PIVOT := Vector2(32, 36)
 const BASE_PIVOT := Vector2(32, 68)
-const SACK_PIVOT := Vector2(32, 63)
 ## rampa: ciemny kontur, cień, światło, blik, poświata
 const KIND := {
 	&"alembic": [Pal.VOID, Pal.GRACE_DARK, Pal.GRACE, Pal.BONE, Pal.GRACE],
 	&"machines": [Pal.VOID, Pal.BONE_SHADE, Pal.BONE, Pal.BONE, Pal.BONE],
-	&"shop": [Pal.VOID, Pal.FLESH_DARK, Pal.FLESH, Pal.BONE_SHADE, Pal.FLESH],
+	&"journal": [Pal.VOID, Pal.GOLD_DARK, Pal.GOLD, Pal.BONE, Pal.GOLD],
 }
-## jaśniejsza poświata, gdy czeka coś nowego (brąz worka na kamieniu ledwie świeci); ikona zostaje w swoim kolorze
-const NEWS_HALO := {&"shop": Pal.BONE_SHADE}
 
 ## wspólny zegar ruchu wszystkich zakładek (fazy trzymają się razem) i klatka, w której go posunięto
 static var _clock := 0.0
@@ -132,49 +121,28 @@ func _apply() -> void:
 	var ramp: Array = KIND.get(tab, KIND[&"machines"])
 	for i in 5:
 		_mat.set_shader_parameter([&"low", &"mid", &"high", &"top", &"halo"][i], ramp[i])
-	if not _open and NEWS_HALO.has(tab):
-		_mat.set_shader_parameter(&"halo", NEWS_HALO[tab])
 	var k := snappedf(_power(), STEPS)
 	_mat.set_shader_parameter(&"amount", 1.0)  # kolor stale pełny – pulsuje sama poświata
 	_mat.set_shader_parameter(&"glow", k)
 	_mat.set_shader_parameter(&"flash", snappedf(clampf(1.0 - _hop / FLASH_S, 0.0, 1.0), STEPS) if hopping() else 0.0)
-	var m := Vector4.ZERO if _open or Settings.reduce_motion or hopping() else motion(tab, _clock)
-	_mat.set_shader_parameter(&"angle", deg_to_rad(m.x))
-	_mat.set_shader_parameter(&"pivot", {&"machines": GEAR_PIVOT, &"shop": SACK_PIVOT}.get(tab, BASE_PIVOT))
-	_mat.set_shader_parameter(&"stretch", m.y)
-	_mat.set_shader_parameter(&"has_coin", tab == &"shop")
-	_mat.set_shader_parameter(&"coin_lift", m.z)
-	_mat.set_shader_parameter(&"coin_flash", m.w)
-	_mat.set_shader_parameter(&"coin_color", Pal.BONE)
+	var m := 0.0 if _open or Settings.reduce_motion or hopping() else motion(tab, _clock)
+	_mat.set_shader_parameter(&"angle", deg_to_rad(m))
+	_mat.set_shader_parameter(&"pivot", GEAR_PIVOT if tab == &"machines" else BASE_PIVOT)
 	position = (_at - Vector2(PAD, PAD) - Vector2(0, _lift())).round()
 
 
-## Ruch ikony zakładki `id` w chwili `t`: x – kąt (stopnie), y – zmiana wysokości (część), z – uniesienie monety (px),
-## w – błysk monety 0…1.
-static func motion(id: StringName, t: float) -> Vector4:
+## Kąt ikony zakładki `id` w chwili `t` (stopnie).
+static func motion(id: StringName, t: float) -> float:
 	match id:
 		&"alembic":
 			var u := fposmod(t - SHAKE_PHASE, SHAKE_EVERY) / SHAKE_S
 			if u < 1.0:
-				return Vector4(snappedf(SHAKE_DEG * (1.0 - u) * sin(u * SHAKE_SWINGS * TAU), SHAKE_SNAP), 0, 0, 0)
+				return snappedf(SHAKE_DEG * (1.0 - u) * sin(u * SHAKE_SWINGS * TAU), SHAKE_SNAP)
 		&"machines":
 			var tooth := floorf(t / GEAR_EVERY)
 			var part := smoothstep(0.0, GEAR_S, t - tooth * GEAR_EVERY)
-			return Vector4(snappedf(fposmod((tooth + part) * GEAR_TOOTH, 360.0), GEAR_SNAP), 0, 0, 0)
-		&"shop":
-			var s := fposmod(t - SACK_PHASE, SACK_EVERY)
-			var c := s - COIN_AT
-			var m := Vector4.ZERO
-			if c >= 0.0:
-				m.z = roundf(COIN_PX * sin(minf(c / COIN_S, 1.0) * PI))
-				m.w = snappedf(clampf(1.0 - c / COIN_FLASH_S, 0.0, 1.0), STEPS)
-			for b: Array in SACK_BEATS:
-				if s < float(b[0]):
-					m.y = float(b[1]) * sin(s / float(b[0]) * PI)
-					break
-				s -= float(b[0])
-			return m
-	return Vector4.ZERO
+			return snappedf(fposmod((tooth + part) * GEAR_TOOTH, 360.0), GEAR_SNAP)
+	return 0.0
 
 
 ## Siła sygnału 0…1 (poświata).

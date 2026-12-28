@@ -116,8 +116,8 @@ func test_counter_shows_up_for_the_prize_and_everything_returns() -> void:
 	assert_eq(b.lower.counter(), &"souls", "licznik stoi, aż zabierze go kurtyna")
 	_until(ReelBonus.St.IDLE)
 	_assert_all_back()
-	_panel.tabs().button(&"shop").pressed.emit()
-	assert_eq(_panel.tabs().open_tab, &"shop", "zakładka znów się otwiera")
+	_panel.tabs().button(&"alembic").pressed.emit()
+	assert_eq(_panel.tabs().open_tab, &"alembic", "zakładka znów się otwiera")
 	_panel.tabs().close()
 
 

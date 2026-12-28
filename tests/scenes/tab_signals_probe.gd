@@ -1,15 +1,15 @@
 # Sonda zakładek prawego panelu (Grafik, 24.12.2026): prawdziwa gra (main.tscn) i PRAWDZIWY stan (naczynie gotowe,
-# schemat z `grant`, sklep nieodwiedzony) – kadry 1920×1080 albo film.
+# schemat z `grant`, odkryty stwór) – kadry 1920×1080 albo film.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/tab_signals_probe.tscn -- --shots=<katalog> [--rm] [--motion]
 # Kadry: `zwykle`, `sygnal`, z `--motion` `sygnal_0…23` (trzy sygnały, co FRAME_S), `akt_<id>` (otwarta <id>, pozostałe
 # dwie czekają), `akt_gotowe` (jestem w Alembiku i tam dochodzi naczynie), `po_wyjsciu` (z niego), `zablokowane`.
-# Film (z --write-movie): `--film` – kolejno Alembik, Maszyny, Sklep, wszystkie trzy (po SEGMENT_S);
-# `--film-open` – czeka tylko Alembik, otwierane kolejno Maszyny, Sklep, Alembik, potem zamknięcie.
+# Film (z --write-movie): `--film` – kolejno Alembik, Maszyny, Dziennik, wszystkie trzy (po SEGMENT_S);
+# `--film-open` – czeka tylko Alembik, otwierane kolejno Maszyny, Dziennik, Alembik, potem zamknięcie.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const IDS: Array[StringName] = [&"alembic", &"machines", &"shop"]
+const IDS: Array[StringName] = [&"alembic", &"machines", &"journal"]
 const SEGMENT_S := 3.0
 const FRAMES := 24
 const FRAME_S := 0.12
@@ -56,7 +56,7 @@ func _run_film_open() -> void:
 	await _life([&"alembic"])
 	print("PROBE film_from %d" % Engine.get_process_frames())
 	await _wait(1.5)
-	for id: StringName in [&"machines", &"shop", &"alembic"]:
+	for id: StringName in [&"machines", &"journal", &"alembic"]:
 		_tabs.open(id)
 		await _wait(SEGMENT_S)
 	_tabs.close()
@@ -126,10 +126,7 @@ func _want(ids: Array[StringName]) -> void:
 	else:
 		for s: StringName in Run.schematics.new_ids:
 			PanelTabs._seen_schem[s] = true
-	PanelTabs._seen_shop = {}
-	if not ids.has(&"shop"):
-		for item in Run.counter.shelf:
-			PanelTabs._seen_shop[item] = true
+	Meta.bestiary_new.assign(["light"] if ids.has(&"journal") else [])
 	_tabs.refresh()
 	for id in IDS:
 		print("PROBE %s fresh=%s active=%s" % [id, _tabs.button(id).fresh, _tabs.button(id).active])

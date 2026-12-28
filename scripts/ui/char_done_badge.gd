@@ -1,23 +1,26 @@
 # CharDoneBadge – odznaka ukończenia gry daną postacią, na dole karty pracownika (CharInfoBody). Trzy stany:
-# 0 – puste miejsce (blady odcisk), 1 – pierwszy boss główny (tusz), 2 – wszyscy bossowie główni (pomalowana).
+# 0 – puste miejsce (blady odcisk), 1 – pierwszy boss główny, 2 – wszyscy bossowie główni. Ton (`ui.char_marks.tone`):
+# 0 – czarny tusz z białym (`_ink`; na poziomie 2 z pełną czarną tarczą), 1 – farba (poziom 2 w kolorze).
+# Bez dymka – gracz sam odkrywa, co znaczy (autor 28.12.2026).
 # Poziom = ilu bossów głównych pokonała postać (run_depth.gd, done_level). Tylko odczyt.
-# Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 dogrywa taśmę `_2_gain` (para bez
-# taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH (sprawa samego widoku, poza zapisem gry).
+# Nowy poziom przy pierwszym pokazaniu przybija się jak stempel, a poziom 2 w kolorze dogrywa taśmę `_2_gain`
+# (ton 0 i para bez taśmy: drugie przybicie). Co gracz już widział, pamięta SEEN_PATH
+# (sprawa samego widoku, poza zapisem gry).
 # „Ogranicz ruch” – od razu stan końcowy.
-# Grafiki `<PAIR>_empty|_1|_2` w data/assets.json: `_s` 48×52 na karcie, duże 96×104 w dymku.
+# Grafiki `<PAIR>_empty|_1[_ink]|_2[_ink]` + `_s` (48×52) w data/assets.json.
 class_name CharDoneBadge
 extends Control
 
-## Para ikon: 1 – sam tusz, 2 – ten sam rysunek pomalowany. Czaszka (wybór autora, 26.12.2026).
+## Para ikon: 1 – sam tusz, 2 – ten sam rysunek wypełniony. Czaszka (wybór autora, 26.12.2026).
 const PAIR := "done_ink_a"
 
 const MAX_LEVEL := 2
 const LEVEL_TEX: Array[String] = ["_empty", "_1", "_2"]
 const GAIN_TEX := "_2_gain"
 const SMALL := "_s"
+const TONE_COLOR := 1
+const INK_TEX := "_ink"
 const CELL := Vector2(48, 52)
-const BIG := Vector2(96, 104)
-const TIP_W := 300.0
 
 const PRESS_AT := 0.75  # kartka leży, liczby dobite
 const PRESS_S := 0.13
@@ -43,12 +46,21 @@ static func level_of(id: StringName) -> int:
 	return mini(PhaseSystem.Depth.done_level(id), MAX_LEVEL)
 
 
-static func tex_id(lvl: int, small := true) -> StringName:
-	return StringName(PAIR + LEVEL_TEX[lvl] + (SMALL if small else ""))
+## Ton zdobytych znaków i odznaki: 0 – czarny tusz z białym, 1 – kolor.
+static func tone() -> int:
+	return int(DB.balance.get_value("ui.char_marks.tone", 0))
+
+
+static func tone_suffix(t: int) -> String:
+	return "" if t >= TONE_COLOR else INK_TEX
+
+
+static func tex_id(lvl: int) -> StringName:
+	return StringName(PAIR + LEVEL_TEX[lvl] + (tone_suffix(tone()) if lvl > 0 else "") + SMALL)
 
 
 static func has_gain() -> bool:
-	return UiAssets.has(gain_id())
+	return tone() >= TONE_COLOR and UiAssets.has(gain_id())
 
 
 ## Taśma zdobycia; para bez małej taśmy bierze dużą.
@@ -61,7 +73,7 @@ func _init() -> void:
 	name = "Done"
 	size = CELL
 	pivot_offset = CELL * 0.5
-	mouse_filter = Control.MOUSE_FILTER_PASS
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = UiAssets.texture_filter(tex_id(0))
 
 
@@ -69,7 +81,6 @@ func _init() -> void:
 func show_for(id: StringName) -> void:
 	_who = id
 	level = level_of(id)
-	tooltip_text = tr("UI_CHAR_DONE_%d" % level)  # niepuste, by dymek ruszył; treść – _make_custom_tooltip
 	var before := seen_level(id)
 	_shown = level
 	_frame = -1
@@ -132,32 +143,6 @@ func _draw() -> void:
 	var tex := UiAssets.texture(gain_id())
 	var cell := Vector2(tex.get_width() / float(frames()), tex.get_height())
 	draw_texture_rect_region(tex, box, Rect2(Vector2(cell.x * _frame, 0), cell))
-
-
-## Dymek: duża odznaka, nazwa poziomu i co oznacza.
-func _make_custom_tooltip(_text: String) -> Object:
-	return tip(tex_id(level, false), BIG, tr("UI_CHAR_DONE_%d" % level), tr("UI_CHAR_DONE_%d_DESC" % level))
-
-
-## Dymek z rysunkiem `art`, nagłówkiem i opisem – też dla znaków klasy (char_class_marks.gd).
-static func tip(art: StringName, px: Vector2, title: String, about: String) -> Control:
-	var row := UiBits.hbox(16)
-	var icon := LevelPaper.art(UiAssets.texture(art), Rect2(Vector2.ZERO, px))
-	icon.custom_minimum_size = px
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon.texture_filter = UiAssets.texture_filter(art)
-	row.add_child(icon)
-	var col := UiBits.vbox(6)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	var head := CharInfoBody.silk(title, 16, Pal.SCAB)
-	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	head.custom_minimum_size.x = TIP_W
-	var desc := CharInfoBody.text(about, Pal.INK, TIP_W)
-	for l: Label in [head, desc]:
-		CharBits.text_shadow(l, Color(Pal.INK, 0.0), 0)
-		col.add_child(l)
-	row.add_child(col)
-	return row
 
 
 # --- co gracz już widział ---

@@ -14,6 +14,8 @@ var cfg: Dictionary = {}
 var hp: float = HP
 var souls: int = 0
 var speed: float = 1.0
+var spins: bool = false
+var held: bool = false
 var rooms: Array = []
 var fired: Array = []
 var told: Array = []
@@ -25,6 +27,8 @@ func before_each() -> void:
 	hp = HP
 	souls = 100
 	speed = 1.0
+	spins = false
+	held = false
 	fired = []
 	told = []
 	canceled = []
@@ -47,10 +51,17 @@ func _make() -> RefCounted:
 		"heal_boss": _heal, "set_boss_speed_mult": _speed, "take_souls": _take, "drain_chamber": _drain,
 		"chambers": func() -> Array: return rooms, "souls": func() -> int: return souls,
 		"cancel_announce": func(what: String) -> void: canceled.append(what),
+		"can_spin": func() -> bool: return spins, "hold": _hold.bind(true), "unhold": _hold.bind(false),
 		"emit": func(e: String, d: Dictionary) -> void: fired.append({"e": e}.merged(d)),
 		"announce": func(k: String, a: Dictionary, s: float) -> void: told.append({"k": k, "a": a, "s": s}),
 	}, cfg)
 	return out
+
+
+func _hold(on: bool) -> bool:
+	var was := held
+	held = on
+	return was != on
 
 
 func _heal(n: float) -> float:
@@ -161,6 +172,42 @@ func test_casting_the_target_makes_him_choke() -> void:
 	_run(float(cfg["lead_s"]) + DT)
 	assert_eq(_state()["flask"], 0)
 	assert_eq(rooms[1]["have"], 5, "reszta w komorze zostaje")
+
+
+func test_fight_stands_while_the_player_can_answer() -> void:
+	ab.call(&"on_fight_start")
+	assert_true(_until("aim"))
+	assert_false(held, "bez Dusz i gotowej komory nie ma na co czekac")
+	ab.call(&"on_fight_start")
+	spins = true
+	assert_true(_until("aim"))
+	assert_true(held)
+	assert_eq(ab.call(&"hold_action"), {}, "komora niegotowa: bez ekranu odpuszcza")
+	rooms[1]["ready"] = true
+	assert_eq(ab.call(&"hold_action"), {"id": "battle_cast", "params": {"spell": "mark"}})
+	ab.call(&"on_spell_cast", {"id": "mark"})
+	assert_false(held)
+	assert_eq(_names(), ["choke"])
+
+
+func test_out_of_souls_ends_the_wait() -> void:
+	spins = true
+	ab.call(&"on_fight_start")
+	_until("aim")
+	ab.call(&"on_reels_spun", {})
+	assert_true(held)
+	spins = false
+	ab.call(&"on_reels_spun", {})
+	assert_false(held)
+
+
+func test_no_wait_when_he_drinks_souls() -> void:
+	for r: Dictionary in rooms:
+		r["have"] = 0
+	spins = true
+	ab.call(&"on_fight_start")
+	_until("aim")
+	assert_false(held)
 
 
 func test_empty_chambers_mean_souls() -> void:

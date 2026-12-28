@@ -1,7 +1,6 @@
-# SummaryGamble – wspólny kontrakt oferty „wszystko albo nic” za premię na raporcie (LifeSummaryScreen). Dwa wyglądy
-# (LifeSummaryScreen.GAMBLE_LOOK): SummaryGambleDrum – przyciski na raporcie i rzut monetą, SummaryGambleAnnex – osobny
-# dokument z notowaniem. Oferta: {stake, win, chance [0…1]}. Wynik daje `decide(stake: bool) -> {accepted, won}` (ekran:
-# GameAPI gamble_shares) w chwili wyboru – tu nic się nie losuje.
+# SummaryGamble – wspólny kontrakt oferty „wszystko albo nic” za premię na raporcie (LifeSummaryScreen); wygląd:
+# SummaryGambleDrum – przyciski na raporcie i rzut monetą. Oferta: {stake, win, chance [0…1]}. Wynik daje
+# `decide(stake: bool) -> {accepted, won}` (ekran: GameAPI gamble_shares) w chwili wyboru – tu nic się nie losuje.
 class_name SummaryGamble
 extends Control
 
@@ -10,9 +9,8 @@ signal settled(value: int, won: bool)  # pieczątka wyniku uderzyła
 signal closed  # premia bez zmian
 
 const VERDICT_WON := &"stamp_paid"
-const VERDICT_LOST := &"stamp_forfeit"  # premia przepadła – co innego niż umorzona kara (`stamp_waived`)
+const VERDICT_LOST := &"stamp_demon"  # demon z przegranej strony monety: premia przepadła
 
-var note := ""  # dopisek przy RAZEM po rozstrzygnięciu
 var _offer: Dictionary = {}
 var _decide: Callable
 var _won := false

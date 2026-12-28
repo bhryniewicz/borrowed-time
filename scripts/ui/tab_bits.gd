@@ -17,7 +17,7 @@ const EVENTS: Array[StringName] = [
 	&"crystal_inserted", &"crystal_destroyed", &"counter_bought", &"counter_restocked", &"counter_reset",
 	&"effect_added", &"effect_removed", &"alembic_started", &"alembic_inserted",
 	&"alembic_ready", &"alembic_collected", &"cauldron_bought", &"survivor_appeared", &"survivor_decided",
-	&"reels_survivor_picked", &"settings_changed", &"schematics_seen",
+	&"reels_survivor_picked", &"settings_changed", &"schematics_seen", &"journal_discovered", &"journal_seen",
 ]
 
 

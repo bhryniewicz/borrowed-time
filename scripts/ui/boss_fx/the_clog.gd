@@ -51,7 +51,7 @@ const GOO_IN := 6.0  # 1/s
 const TRAP_FOOT := Vector2(48, 88)
 const TRAP_SIGN := Vector2(48, -34)
 const BAR_ICON := 30.0
-const BAR_ICON_Y := 36.0  # pod rynną, od jej góry (nad paskiem nie ma miejsca)
+const BAR_ICON_Y := 31.0  # pod rynną, od jej góry (nad paskiem nie ma miejsca)
 const TINT := Color(0.88, 0.83, 0.94)  # bliżej tonów bossa
 const HUD_GAP := 14.0
 const TOLD_DOWN := 10.0  # zdanie zapowiedzi pod maskami paska
@@ -454,8 +454,7 @@ func _draw_hud() -> void:
 		var state := str(f["state"])
 		var x := roundf(at.x + PhaseBossBar.IN.size.x * float(f["at_pct"]) / 100.0)
 		var used := state != ATTACHED and state != TEARING
-		_status.draw_rect(Rect2(x - 2.0, at.y, 4.0, PhaseBossBar.IN.size.y), Pal.VOID)
-		_status.draw_rect(Rect2(x - 1.0, at.y, 2.0, PhaseBossBar.IN.size.y), Pal.FLESH_DARK if used else Pal.BONE)
+		PhaseBossBar.mark(_status, x, at.y, Pal.FLESH_DARK if used else Pal.BONE)
 		var px := BAR_ICON * (1.25 if state == TEARING else 1.0)
 		_status.draw_texture_rect(UiAssets.texture(ICON_DEAD if state == DEAD else ICON),
 			Rect2(roundf(x - px * 0.5), at.y + BAR_ICON_Y, px, px), false, DIM if state in [OUT, RETURNED] else Color.WHITE)

@@ -1,10 +1,10 @@
 # Sonda stanów zakładek (22.12.2026): najechania, aktywne, inna otwarta, zablokowane + przejazd kursora do filmu.
 # Użycie: godot … res://tests/scenes/panel_tab_hover_probe.tscn [--write-movie X.avi --fixed-fps 60] -- [--shots=<kat>]
-# `--news` – film: na wszystkich trzech czeka coś nowego (puls i ruch ikon), pod koniec kursor najeżdża na sklep.
+# `--news` – film: na wszystkich trzech czeka coś nowego (puls i ruch ikon), pod koniec kursor najeżdża na Dziennik.
 # `--clock` – zamiast zakładek kadry zegara panelu (zwykły, mało czasu, dopisany czas, pauza) w obu krojach.
 extends "res://tests/scenes/panel_tab_active_probe.gd"
 
-const IDS: Array[StringName] = [&"machines", &"shop", &"alembic"]
+const IDS: Array[StringName] = [&"machines", &"journal", &"alembic"]
 
 
 func _run() -> void:
@@ -25,7 +25,7 @@ func _run() -> void:
 		get_tree().quit()
 		return
 	var tabs := _panel.tabs()
-	tabs.set_process(false)  # w nowym życiu sklep świeci naprawdę – spoczynek bez sygnału
+	tabs.set_process(false)  # spoczynek bez sygnału
 	for id in IDS:
 		tabs.button(id).fresh = false
 	_move(Vector2(700, 600))
@@ -35,9 +35,9 @@ func _run() -> void:
 		_move(_center(id))
 		await _wait(0.4)
 		_shot("hover_%s" % id)
-	_press(_center(&"shop"), true)
+	_press(_center(&"journal"), true)
 	await _wait(0.2)
-	_shot("press_shop")
+	_shot("press_journal")
 	_move(Vector2(700, 600))  # puszczenie poza tabliczką – bez kliku
 	await _wait(0.1)
 	_press(Vector2(700, 600), false)
@@ -65,12 +65,12 @@ func _run() -> void:
 		_move(Vector2(700, 600))
 		await _wait(1.6)
 		_shot("active_%s" % id)
-	tabs.set_process(false)  # cały panel: otwarty Alembik, w sklepie czeka nowy towar
-	tabs.button(&"shop").fresh = true
+	tabs.set_process(false)  # cały panel: otwarty Alembik, w Dzienniku czeka nowy stwór
+	tabs.button(&"journal").fresh = true
 	await _wait(0.1)
 	await _pulse_at(0.0)
 	_shot("panel_new_open")
-	tabs.button(&"shop").fresh = false
+	tabs.button(&"journal").fresh = false
 	tabs.set_process(true)
 	tabs.close()
 	await _wait(1.4)
@@ -96,7 +96,7 @@ func _news_film() -> void:
 	for id in IDS:
 		_panel.tabs().button(id).fresh = true
 	await _frames(270)
-	_move(_center(&"shop"))
+	_move(_center(&"journal"))
 	await _frames(90)
 
 

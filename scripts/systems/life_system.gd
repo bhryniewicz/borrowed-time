@@ -144,6 +144,9 @@ func settle(summary: Dictionary) -> Dictionary:
 				bonus_total += n
 				var row := {"id": str(b.get("id", "")), "label_key": str(b.get("label_key", "")), "args": {},
 					"scars": n}
+				if str(s.get("outcome", "")) == LevelSystem.OUTCOME_UNFINISHED and b.has("label_key_unfinished"):
+					row["label_key"] = str(b["label_key_unfinished"])  # ta sama kwota, bez slowa „wykonane”
+					row["args"] = {"n": PhaseSystem.Depth.base()}
 				bonuses.append({"id": row["id"], "scars": n})
 				rows.append(row)
 	if found > 0:

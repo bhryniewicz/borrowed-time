@@ -134,7 +134,7 @@ func test_shop_before_small_wave_then_break() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.SHOP)
 	assert_true(Flow.act(&"leave_shop"))
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
-	assert_gt(Run.phase.break_left_s(), 0.0)
+	assert_true(Run.phase.is_untimed())
 
 
 func _counter_why() -> Array:

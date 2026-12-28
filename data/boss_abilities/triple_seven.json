@@ -1,5 +1,6 @@
 {
-  "note": "Potrójna Siódemka: własny automat bossa · ROBOCZE całość, niezmierzone. first_s: pierwsze kręcenie po starcie walki, every_s: od kręcenia do kręcenia, lead_s: ile wynik widać przed skutkiem (musi być krócej niż every_s). odds: szanse 0–1, razem 1. coins_pct: część posiadanych monet, najwyżej coins_max. raise_cost: tyle Dusz wydanych w lead_s na automat bojowy unieważnia zły wynik; każde przebicie podnosi cenę o raise_step, najwyżej do raise_max",
+  "note": "Potrójna Siódemka: własny automat bossa · ROBOCZE całość, niezmierzone. first_s: pierwsze kręcenie po starcie walki, every_s: od kręcenia do kręcenia, lead_s: ile wynik widać przed skutkiem (musi być krócej niż every_s). odds: szanse 0–1, razem 1. coins_pct: część posiadanych monet, najwyżej coins_max. raise_cost: tyle Dusz wydanych w lead_s na automat bojowy unieważnia zły wynik; każde przebicie podnosi cenę o raise_step, najwyżej do raise_max. pause_to_raise (autor 28.12.2026: gra bez zręczności): przy złym wyniku walka i zegar stoją, aż gracz przebije albo odpuści, a lead_s leci dopiero po odpuszczeniu; bez Dusz na całe przebicie postoju nie ma",
+  "pause_to_raise": true,
   "first_s": 8,
   "every_s": 16,
   "lead_s": 5,

@@ -480,7 +480,7 @@ func _coins_at() -> Vector2:
 func _draw_hud() -> void:
 	var bar: Control = _hub.hud.boss
 	var x := bar.position.x + PhaseBossBar.FULL.x + HUD_GAP
-	var y := bar.position.y + 2.0
+	var y := bar.position.y + PhaseHud.ASIDE_DOWN
 	if _result() == "":
 		_row_at(Vector2(x, y), tr("BOSS_TRIPLE_SEVEN_HUD_NEXT").format({"s": ceili(float(_s["next_in_s"]))}), SPIN_ICON,
 			Pal.PANEL)

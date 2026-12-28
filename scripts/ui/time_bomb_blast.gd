@@ -34,7 +34,7 @@ func _start(frames: SpriteFrames, anim: StringName, fig: Damned) -> void:
 	UiAssets.apply_filter(self, ANIM)
 	z_index = 1
 	material = LOOK.material()
-	LOOK.no_rim(material)
+	LOOK.no_outline(material)
 	var e := UiAssets.entry(ANIM)
 	var k := fig.fig_h() / float(e["figure_h"])
 	var feet := Vector2(float(e["anchor"][0]), float(e["anchor"][1]))

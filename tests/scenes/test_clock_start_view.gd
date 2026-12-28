@@ -68,6 +68,21 @@ func test_shows_flies_and_starts_the_clock() -> void:
 	assert_lt(_niche._land_t, 0.0)
 
 
+## 28.12.2026: dźwięk tylko, gdy czas staje na środku – lot i lądowanie w panelu są ciche.
+func test_sounds_only_in_the_middle() -> void:
+	var hub := AudioHub.new()
+	add_child_autofree(hub)
+	_begin()
+	_run(STEP * 2.0)
+	assert_eq(hub.last_ids.count(VIEW.SOUND), 1)
+	hub._last_ms.clear()  # bez throttlingu – drugi dźwięk byłby policzony
+	var before := hub.played
+	_run(_seconds() + STEP)
+	assert_false(_view.active())
+	assert_gte(_niche._land_t, 0.0)
+	assert_eq(hub.played, before)
+
+
 func test_path_ends_on_the_plate_below_the_route() -> void:
 	_begin()
 	var plate := _view._target()

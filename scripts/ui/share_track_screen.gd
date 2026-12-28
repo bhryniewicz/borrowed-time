@@ -303,7 +303,7 @@ func _layout_head(w: float) -> void:
 	for c in _head.get_children():
 		c.queue_free()
 	_head.position = Vector2(0, BAND_DY)
-	StaffFileBits.band(_head, w, tr("UI_SHARES_TITLE" if _variant == VARIANT_B else "UI_SHARES_QUOTE_NO"), BAND_X)
+	StaffFileBits.band(_head, w, tr("UI_SHARES_QUOTE_NO"), BAND_X)
 	if _variant == VARIANT_B:
 		return
 	var t := UiBits.label(ScreenBanner.title_case(tr("UI_SHARES_TITLE")), &"LabelPlaque", Pal.VOID)

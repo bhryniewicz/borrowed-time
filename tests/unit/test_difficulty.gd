@@ -116,6 +116,7 @@ func test_default_level_changes_nothing() -> void:
 
 
 func test_multipliers_on_creatures_boss_and_floor_time() -> void:
+	DB.balance.override("phase.clock.round_start_to_s", 0)  # sam mnoznik, bez zaokraglenia czasu startowego
 	_begin()
 	var time := Run.phase.floor_time_ticks
 	Run.chute.spawn_batch(1, false)

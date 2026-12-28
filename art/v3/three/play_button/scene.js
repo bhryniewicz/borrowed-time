@@ -1,6 +1,6 @@
 // Przycisk PLAY obok tabliczki czasu: kamienny blok, żelazny pierścień na śrubach, wciskany czerwony klawisz ze znakiem play.
 // Jednostka = px panelu, komórka 84x70 (y w dół -> -y), kamera na wprost. Przebiegi x4 bez AA: n – normalne,
-// i – materiał/obiekt, z – głębokość. Kolor, światło i farba: pack.py. Ujęcia: s0 – klawisz wysunięty, s1 – wciśnięty.
+// i – materiał/obiekt, z – głębokość. Kolor, światło i farba: pack.py. Ujęcia: s0 – klawisz wysunięty, s1 – wciśnięty; a0, a1 – to samo ze strzałką.
 import * as T from 'three';
 const W = 84, H = 70, S = 4, PI = Math.PI;
 const M = { STONE: 1, IRON: 2, RED: 3, BONE: 4, RECESS: 5 };
@@ -30,11 +30,15 @@ for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
 const key = new T.Group(); scene.add(key);
 mesh(lathe([[21, 0], [21, 3.5], [20, 5.6], [17.4, 7], [16, 7.2], [15, 6.6], [0, 7.4]]), M.RED, CX, CY, 0, key);
 const tri = [[-7, -9.6], [-5, -10], [9.6, -1.2], [9.6, 1.2], [-5, 10], [-7, 9.6]];
-mesh(plate(tri, 2, 1.6, 2), M.BONE, CX + .5, CY, 6.8, key);
+const play = mesh(plate(tri, 2, 1.6, 2), M.BONE, CX + .5, CY, 6.8, key);
+// strzałka „do następnej sali” (28.12.2026): grot z trzonem
+const arrow = [[-11, -3], [-.6, -3], [-.6, -9.2], [1.2, -10], [11.6, -1], [11.6, 1], [1.2, 10], [-.6, 9.2], [-.6, 3], [-11, 3]];
+const next = mesh(plate(arrow, 2, 1.4, 2), M.BONE, CX - .3, CY, 6.8, key);
 const shot = () => r.domElement.toDataURL();
 window.api = {
-  shots: () => ['s0', 's1'],
-  render: (n) => { key.position.set(0, n === 's1' ? -1.5 : 0, n === 's1' ? 1 : 10);
+  shots: () => ['s0', 's1', 'a0', 'a1'],
+  render: (n) => { const down = n[1] === '1'; play.visible = n[0] === 's'; next.visible = !play.visible;
+    key.position.set(0, down ? -1.5 : 0, down ? 1 : 10);
     return Object.fromEntries(['n', 'i', 'z'].map((k) => { scene.traverse((q) => { if (q.isMesh) q.material = k === 'n' ? matN : k === 'z' ? matZ : q.userData.i; }); r.render(scene, cam); return [k, shot()]; })); },
   data: () => ({ M }),
 };

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Trzy znaki klasy na karcie postaci (27.12.2026, ROBOCZE): malarstwo znaków kamieni (../char_glyphs/pack.py) na bryłach
-z marks.js. Zdobyty – w kolorach, `_off` – niezdobyty: blady odcisk w odcieniu papieru.
+z marks.js. To wersja kolorowa (ton 1); podstawową czarną i niezdobytą robi ink.py.
 
     THREE_DIR=<…>/node_modules/three node ../char_glyphs/render.mjs /tmp/raw char_marks
-    python3 pack.py /tmp/raw            # assets/ui/char_select/mark_{clean,nimbus,sulphur}[_off].png, 84×84
+    python3 pack.py /tmp/raw            # assets/ui/char_select/mark_{clean,nimbus,sulphur}.png, 84×84
 """
 import sys
 from pathlib import Path
 
-import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "char_glyphs"))
@@ -29,17 +28,8 @@ G.MATERIALY.update({
 G.KREW.update({"clean": [], "nimbus": [], "sulphur": [(20, 24, 4, 5)]})
 G.KREW_TON.update({k: (K.KREW, K.KREW_BLIK) for k in ("clean", "nimbus", "sulphur")})
 G.RYSY.update({"clean": [], "nimbus": [(30, 40, 33, 38), (52, 66, 55, 63)], "sulphur": [(28, 44, 31, 42), (52, 68, 55, 65)]})
-CIEMNE, PAPIER = np.array([128, 104, 106], np.float32), np.array([214, 196, 194], np.float32)  # blady odcisk na papierze
-
-
-def zgaszony(im: Image.Image) -> Image.Image:
-    a = np.asarray(im, np.float32)
-    t = (a[..., :3] @ [0.3, 0.59, 0.11] / 255)[..., None] ** 0.8
-    return Image.fromarray(np.dstack([CIEMNE + (PAPIER - CIEMNE) * t, a[..., 3] * 0.85]).astype(np.uint8))
-
 
 for kind, seed in (("clean", 21), ("nimbus", 22), ("sulphur", 23)):
     im = G.maluj(kind, seed)
     im.save(G.OUT / f"mark_{kind}.png")
-    zgaszony(im).save(G.OUT / f"mark_{kind}_off.png")
     print("mark", kind, im.getbbox())

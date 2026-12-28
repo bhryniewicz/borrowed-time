@@ -15,7 +15,7 @@ const COL := {
 	&"butcher": {"main": Pal.BLOOD, "dark": Pal.SCAB_DARK, "glow": Pal.ALARM},
 	&"penitent": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
 	&"gambler": {"main": Pal.ASH_LIGHT, "dark": Pal.PANEL, "glow": Pal.BONE},
-	&"clockmaker": {"main": Pal.GRACE_DARK, "dark": Pal.VOID_2, "glow": Pal.GRACE},
+	&"clockmaker": {"main": Pal.VOLT_DARK, "dark": Pal.VOID_2, "glow": Pal.VOLT},
 }
 ## Elipsa postaci na ilustracji (środek x, y, promień x, y w UV) – paralaksa postać / tło.
 const FIGURE := {
@@ -24,6 +24,10 @@ const FIGURE := {
 	&"penitent": Vector4(0.6, 0.56, 0.19, 0.5),
 	&"gambler": Vector4(0.62, 0.6, 0.19, 0.5),
 	&"clockmaker": Vector4(0.6, 0.62, 0.27, 0.55),
+}
+## Gaz płynący z lufy w spoczynku (char_enter_alive): wylot x, y, długość smugi, droga kłębu – wszystko w UV.
+const GAS := {
+	&"butcher": Vector4(0.396, 0.592, 0.42, 0.07),
 }
 
 static var alive := true

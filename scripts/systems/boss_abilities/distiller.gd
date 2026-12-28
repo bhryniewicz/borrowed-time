@@ -2,6 +2,8 @@
 # komora automatu bojowego (najwiecej have / need, remis = pierwsza; gotowa tez), a gdy wszystkie sa puste – Dusze.
 # Ladunki ida do kolby. Zaklecie rzucone z zapowiedzianej komory przed czasem = zakrztuszenie, lyk przepada.
 # Pelna kolba: przez brew_s warzy; break_pct zycia obrazen w tym oknie ja rozbija, inaczej leczy sie o heal_pct.
+# pause_to_choke: gdy wskaze komore, a gracz ma czym zareagowac, walka i zegar stoja (ctx.hold), az zaklecie z niej
+# poleci albo gracz odpusci (boss_pass); dopiero potem leci lead_s.
 # Tak czy tak kolba jest potem pusta. Drobna cecha: im pelniejsza kolba, tym wolniej idzie (do slow_full_pct).
 extends RefCounted
 
@@ -128,6 +130,31 @@ func _aim() -> void:
 	else:
 		ctx.announce.call(cfg["sip_key"], {"ability": "sip", "index": target["index"], "spell": target["id"],
 			"chamber": _name(target["id"])}, left_s)
+		if bool(cfg["pause_to_choke"]) and _can_choke():
+			ctx.hold.call()
+
+
+## Wskazana komora jest gotowa do rzutu albo gracza stac na krecenie.
+func _can_choke() -> bool:
+	return _target_ready() or bool(ctx.can_spin.call())
+
+
+func _target_ready() -> bool:
+	return ctx.chambers.call().any(func(c: Dictionary) -> bool:
+		return int(c["index"]) == int(target["index"]) and bool(c["ready"]))
+
+
+## Postoj bez ekranu (hub): rzuca gotowa komore; {} = odpuszcza.
+func hold_action() -> Dictionary:
+	if phase != AIM or not _target_ready():
+		return {}
+	return {"id": "battle_cast", "params": {"spell": target["id"]}}
+
+
+## Skonczyly sie Dusze i nie ma czym zareagowac: walka rusza sama.
+func on_reels_spun(_p: Dictionary) -> void:
+	if phase == AIM and not _can_choke():
+		ctx.unhold.call()
 
 
 func _sip() -> void:
@@ -153,6 +180,7 @@ func _sip() -> void:
 func on_spell_cast(p: Dictionary) -> void:
 	if phase != AIM or target.get("kind", "") != CHAMBER or str(p["id"]) != str(target["id"]):
 		return
+	ctx.unhold.call()
 	ctx.cancel_announce.call("sip")
 	ctx.emit.call("choke", {"index": target["index"], "spell": target["id"], "flask": flask})
 	_notice("choke_key", {"ability": "choke", "chamber": _name(target["id"])})

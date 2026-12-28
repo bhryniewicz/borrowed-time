@@ -7,7 +7,7 @@ render_mode blend_add, unshaded;
 uniform vec3 deep : source_color;
 uniform vec3 mid : source_color;
 uniform vec3 hot : source_color;
-uniform int style = 0;  // 0 czerwona – ogień, 1 biała – równe światło i blade promienie, 2 zielona – wijące się opary
+uniform int style = 0;  // 0 czerwona – ogień, 1 biała – równe światło i blade promienie, 2 zielona i 3 niebieska – wijące się opary
 uniform float level = 0.0;
 uniform float time_s = 0.0;
 uniform float cell = 0.0;  // > 0: siatka tylu px panelu i skokowe stopnie (wariant B)
@@ -63,7 +63,7 @@ void fragment() {
 	float halo = m.b * 0.42;
 	if (style == 1) {
 		body = pow(m.r, mix(2.6, 0.70, l)) * rays(p) * mix(1.25, 1.0, l);  // słaba biel ginie w szarości – mocniej
-	} else if (style == 2) {
+	} else if (style >= 2) {
 		float f = fumes(p);
 		body *= f * 1.12;
 		rim *= 0.45 + 0.75 * f;  // dym liże rąbek i snuje się po barkach

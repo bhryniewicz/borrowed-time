@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 pack.py <raw> – rendery ×8 -> malarskie cieniowanie w tonach tokenów, kontur, stany -> PNG ×2 (Lanczos)."""
+"""python3 pack.py <raw> [rzecz,rzecz] – rendery ×8 -> malarskie cieniowanie w tonach tokenów, kontur, stany -> PNG ×2 (Lanczos)."""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
-KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "event_nimbus", "event_sulphur")
+KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur")
 WIDE = ("boss", "floor_boss")
 DOORS = ("event_nimbus", "event_sulphur")  # drzwi firmy znane dopiero na węźle: bez next i locked
 STATES = ("done", "current", "next", "locked")
@@ -28,22 +28,25 @@ STEEL = [C["ash-light"], C["steel-dark"], mid("steel-dark", "steel"), C["steel"]
 RAMP = {1: IRON, 2: RAIL, 3: [C["void-deep"], C["iron-shadow"], C["void"]], 6: STEEL, 7: BONE, 8: [C["void-deep"], C["iron-shadow"]], 9: [C["alarm"]] * 2,
         10: [mid("scab-dark", "flesh-dark", .4), C["flesh-dark"], mid("flesh-dark", "flesh"), C["flesh"], mid("flesh", "bone-shade")],
         11: [C["gold-dark"], mid("gold-dark", "gold"), C["gold"], C["gold"], mid("gold", "bone", .45)],
+        12: [mid("void", "gold-dark", .3), mid("void-2", "gold-dark", .5), mid("scab-dark", "gold-dark", .7), mid("panel", "gold-dark", .85), mid("gold-dark", "gold", .25)],
         14: RED, 15: [C["scab-deep"], C["scab-dark"], C["scab"], mid("scab", "flesh-dark", .4), mid("scab", "flesh", .5)], 16: IRON[1:], 17: HORN,
         18: [C["void"], C["void-2"], C["panel"], C["ash-light"]], 19: [C["flesh"], C["bone-shade"], C["bone"]],
         20: [C["volt-dark"], C["volt-dark"], mid("volt-dark", "volt")], 21: [C["void-2"], C["panel"], C["ash-light"], C["steel-dark"], C["steel"]],
         22: [C["scab-deep"], C["scab-dark"], C["scab"], mid("scab", "blood", .75), mid("blood", "flesh-dark", .45), mid("blood", "flesh", .6)],
         23: [mid("gold", "bone", .7)] * 2}
-SEEN = [mid("void", "grace-dark", .35), mid("panel", "grace-dark", .6), mid("grace-dark", "steel-dark", .3), mid("grace", "steel-dark", .35), mid("grace", "bone-shade", .5)]
-SEEN_PLATE = [mid("void", "grace-dark", .14), mid("void", "grace-dark", .28), mid("void", "grace-dark", .4), mid("void", "grace-dark", .52)]
+SEEN = [C["grace-dark"], C["grace"], C["grace"], C["grace"]]  # zieleń gry bez domieszek: znak grace, pole grace-dark
+SEEN_PLATE = [mid("void", "grace-dark", .7), C["grace-dark"], C["grace-dark"], C["grace-dark"]]
 FAR_SYM = [C["ash-light"], mid("ash-light", "steel-dark", .3), mid("ash-light", "steel-dark", .6)]  # dalszy węzeł: sama sylwetka
 ENAMEL = {"battle": [C["void-2"], C["panel"], mid("panel", "ash-light", .5), C["ash-light"]],
           "mini_boss": [C["void"], C["void-2"], mid("panel", "ash-light", .2), mid("ash-light", "flesh-dark", .25)],
           "boss": [C["scab-dark"], mid("scab-dark", "scab", .6), C["scab"], mid("scab", "blood", .35)],
           "shop": [C["void-2"], mid("void-2", "flesh-dark", .15), mid("panel", "flesh-dark", .24), mid("panel", "flesh-dark", .42)],
           "event": [mid("void", "volt-dark", .2), mid("void-2", "volt-dark", .28), mid("panel", "volt-dark", .34), mid("panel", "volt-dark", .5)]}
+ENAMEL["choice"] = ENAMEL["battle"]
 ENAMEL["floor_boss"] = ENAMEL["mini_boss"]
 ENAMEL["event_nimbus"] = ENAMEL["event"]
 ENAMEL["event_sulphur"] = ENAMEL["boss"]
+GAP, MY = .82, 47.75  # skala okienka względem listwy i jego środek (te same co w scene.js)
 LUM = np.array([.3, .59, .11])
 
 
@@ -153,11 +156,11 @@ def paint(d, state):
     rgb = blend(rgb, C["void-deep"], nd.gaussian_filter(thin.astype(float), 1.5) * .92)
     rgb[ring_s] = C["void-deep"]
     if name in KINDS and state == "current":                              # jasna otoczka okienka
-        fr = (m == 1) & ~nd.binary_dilation(d["sym"], structure=disk(1.4)) & (y > 17.5) & (y < 74.5)
+        fr = (m == 1) & ~nd.binary_dilation(d["sym"], structure=disk(1.4)) & (y > MY - 28.5 * GAP) & (y < MY + 28.5 * GAP)
         ins = nd.binary_dilation(plate, structure=disk(1.4)) & fr & ~d["sym"]
         rgb = blend(rgb, C["bone"], nd.gaussian_filter(ins.astype(float), 2.5) * .8)
         win, rest = window(d), ~nd.binary_dilation(d["sym"], structure=disk(1.4))
-        near = np.clip(1 - nd.distance_transform_edt(~win) / (2.6 * S), 0, 1) ** 1.3 * ~win * (y > 14.6) * (y < 80.9)
+        near = np.clip(1 - nd.distance_transform_edt(~win) / (2.6 * S), 0, 1) ** 1.3 * ~win * (y > 20) * (y < 75.5)
         rgb = blend(rgb, C["bone-shade"], near * .6 * on * rest)              # poświata na listwie wokół okienka
         rgb = np.where((win & fr)[..., None], np.minimum(rgb * 1.25 + 8, 255), rgb)
         band = win & ~nd.binary_erosion(win, structure=disk(1.5)) & rest
@@ -185,7 +188,8 @@ def paint(d, state):
 
 def window(d):
     """Obrys okienka: ośmiokąt ościeżnicy z scene.js."""
-    x0, y0, x1, y1, c = 4 * S, 18 * S, d["w"] - 4 * S, 73.5 * S, 8 * S
+    cx, k = d["w"] / 2, GAP * S
+    x0, y0, x1, y1, c = cx * (1 - GAP), MY * S - 27.75 * k, cx * (1 + GAP), MY * S + 27.75 * k, 8 * k
     im = Image.new("1", (d["w"], d["h"]))
     ImageDraw.Draw(im).polygon([(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)], fill=1)
     return np.asarray(im)
@@ -213,22 +217,23 @@ def seam(out):
 
 
 def main():
-    raw, made = Path(sys.argv[1]), {}
+    raw, only = Path(sys.argv[1]), sys.argv[2].split(",") if len(sys.argv) > 2 else None
+    made = json.loads((HERE / "fragment.json").read_text())["sprites"] if only else {}  # część: reszta bez zmian
 
     def save(im, n):
         im.save(OUT / f"route_nodes_c_{n}.png", optimize=True)
         w, h = im.size
         made[n] = {"file": f"assets/sprites/v3/roj/route_nodes_c_{n}.png", "size": [w, h], "game_size": [w // 2, h // 2], "display_scale": 0.5,
                    "filter": "linear", "pivot": [w // 2, 8] if n == "here" else [w // 2, h // 2]}
-    for k in KINDS:
+    for k in [k for k in KINDS if not only or k in only]:
         d = build(raw, k)
         for s in STATES[:2] if k in DOORS else STATES:
             save(paint(d, s), f"{k}_{s}")
-    for k in ("link", "cap_l", "cap_r", "here"):
+    for k in [k for k in ("link", "cap_l", "cap_r", "here") if not only or k in only]:
         save(paint(build(raw, k), "locked"), k)
     seam(OUT)
     doc = {"id": "route_nodes_c", "units": "px pliku (×2); w grze skala SC z route_bar.gd", "sprites": made, "layout": {
-        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 168, "node_width": {"boss": 176, "floor_boss": 176, "inne": 144},
+        "order": "cap_l, węzeł, link, węzeł, …, cap_r – styk w styk, wszystko do y = 0", "bar_height": 168, "node_width": {"boss": 160, "floor_boss": 160, "inne": 128},
         "link_width": 24, "cap_width": 48,
         "here": "czubek na środku węzła current; w grze większy o HERE_K (route_bar.gd) i zachodzi na dolną ramę okienka",
         "symbol_center_y": 92}}

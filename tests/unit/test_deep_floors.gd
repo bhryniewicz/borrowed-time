@@ -67,6 +67,7 @@ func test_first_win_closes_and_unlocks() -> void:
 	assert_eq([s["reason"], s["outcome"], s["won"]], ["level_closed", "completed", true])
 	assert_eq(s["unlocked_floors"], {"from": BASE + 1, "to": DEEP, "lore_key": "LORE_BOSS_%d" % BASE,
 		"character": WHO})
+	assert_eq([s["floors_news"], Meta.floors_announced], [true, true], "pierwszy raz w calej grze")
 	assert_eq(s["unlocked_difficulties"], [], "zostal jeszcze boss na dnie")
 	assert_true(PhaseSystem.Depth.is_open(&"condemned"))
 	assert_false(PhaseSystem.Depth.is_open(&"butcher"), "kazda postac osobno")
@@ -122,7 +123,29 @@ func test_deeper_to_the_last_boss() -> void:
 	assert_eq(GameAPI.last_summary["unlocked_difficulties"], ["overtime", "special_order"])
 
 
-## Boss pietra base pokonany, smierc nizej: przebieg zostaje wygrany; zerwany – nie, ale pieczatka zostaje.
+## Boss na dnie nic nie doklada: ten sam wiersz premii i ta sama kwota co po zamknieciu na pietrze base.
+func test_last_boss_pays_no_extra_shares() -> void:
+	var paid := []
+	for deeper: bool in [false, true]:
+		_start(true, {"share_gamble.offer_chance_finished": 0.0, "life.scars_per_minute": 0.0})
+		_beat_base()
+		if deeper:
+			Flow.act(PhaseSystem.ACTION_DESCEND)
+			Flow.until(PhaseSystem.OFFER)
+			Flow.act(PhaseSystem.ACTION_DESCEND)
+			Flow.until(PhaseSystem.OFFER)
+		else:
+			Flow.act(PhaseSystem.ACTION_CLOSE)
+			GameAPI.advance(1)
+		var s := GameAPI.last_summary
+		assert_eq([s["outcome"], (Run.phase.main_bosses as Array).size()], ["completed", 1 + int(deeper)])
+		paid.append([s["scars_total"], s["scars_bonus"], s["first_bonuses"]])
+	assert_gt(int(paid[0][1]), 0)
+	assert_eq(paid[1], paid[0])
+
+
+## Boss pietra base pokonany, smierc nizej: wygrana i premia zostaja, wynik „niezakonczone”; zerwany – bez wygranej,
+## ale pieczatka zostaje.
 func test_loss_below_keeps_the_win() -> void:
 	for reason: StringName in [&"sand_out", LevelSystem.REASON_ABANDONED]:
 		_start(true)
@@ -130,7 +153,11 @@ func test_loss_below_keeps_the_win() -> void:
 		Flow.act(PhaseSystem.ACTION_DESCEND)
 		var s := GameAPI.end_life(reason)
 		var kept := reason == &"sand_out"
-		assert_eq([s["won"], s["outcome"]], [kept, "completed" if kept else "abandoned"])
+		assert_eq([s["won"], s["outcome"]], [kept, "unfinished" if kept else "abandoned"])
+		if kept:
+			var row: Dictionary = s["scar_rows"].filter(func(r: Dictionary) -> bool: return r["id"] == "finished")[0]
+			assert_eq([row["label_key"], row["args"]], ["SCARS_BONUS_MAIN_BOSS_FMT", {"n": BASE}])
+			assert_gt(int(row["scars"]), 0)
 		assert_eq([Meta.wins, _stamps()], [int(kept), {str(BASE): 2}])
 
 
@@ -149,10 +176,33 @@ func test_deep_is_per_character() -> void:
 	_beat_base()
 	assert_eq([Run.is_alive, Run.end_reason], [false, LevelSystem.REASON_CLOSED])
 	assert_eq(GameAPI.last_summary["unlocked_floors"]["character"], "butcher")
+	assert_true(bool(GameAPI.last_summary["floors_news"]), "nic jeszcze nie bylo ogloszone")
 	var open := {}
 	for c: Dictionary in GameAPI.snapshot()["characters"]:
 		open[c["id"]] = [c["deep_open"], c["done_level"], c["done_max"]]
 	assert_eq([open["condemned"], open["butcher"], open["penitent"]], [[true, 1, 2], [true, 1, 2], [false, 0, 2]])
+
+
+## Punkt i telefon z Kadr raz w calej grze: druga postac otwiera glebie po cichu.
+func test_unlock_is_news_only_once() -> void:
+	_start(false)
+	_beat_base()
+	assert_true(bool(GameAPI.last_summary["floors_news"]))
+	Meta.load_from_dict(JSON.parse_string(JSON.stringify(Meta.to_dict())))
+	assert_true(Meta.floors_announced, "przetrwalo zapis")
+	GameAPI.start_life({"seed": Flow.SEED, "character": "butcher"})
+	_beat_base()
+	var s := GameAPI.last_summary
+	assert_eq([s["unlocked_floors"]["character"], s["floors_news"]], ["butcher", false])
+
+
+func test_old_save_with_open_depth_is_already_announced() -> void:
+	var d := Meta.to_dict()
+	d.erase("floors_announced")
+	for stamps: Dictionary in [{}, {WHO: {"5": 1}}]:
+		d["boss_stamps"] = stamps
+		Meta.load_from_dict(d)
+		assert_eq(Meta.floors_announced, not stamps.is_empty())
 
 
 func test_stamps_survive_save() -> void:

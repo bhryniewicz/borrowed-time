@@ -2,7 +2,7 @@
 # prawdziwych węzłów (px ekranu). Tylko czyta drzewo Piwnicy; czego nie widać, tego na liście nie ma.
 extends RefCounted
 
-## Ekrany wyboru i raport: okno rozmowy je omija, a flamaster zakreśla druki do wyboru (na raporcie nic).
+## Ekrany wyboru i raport: okno rozmowy je omija, a zakreślacz obwodzi druki do wyboru (na raporcie nic).
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
 const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
@@ -160,7 +160,10 @@ func _currencies() -> Array[Rect2]:
 
 func _stakes() -> Array[Rect2]:
 	var all := panel.find_children("Stakes", "", true, false)
-	return _node(all[0] as Control if not all.is_empty() else null)
+	if all.is_empty():
+		return _node(null)
+	(all[0] as BattleStakes).wake()
+	return _node(all[0] as Control)
 
 
 func _plaque() -> Array[Rect2]:
@@ -172,10 +175,10 @@ func _play() -> Array[Rect2]:
 	return _node(b.button() if b.shown() else null)
 
 
-## Sklep na przystanku zamyka się klikiem w jego zakładkę.
+## Ze Sklepu na przystanku wychodzi się strzałką przy zegarze.
 func _shop_exit() -> Array[Rect2]:
-	var open := panel.tabs() != null and panel.tabs().open_tab == &"shop"
-	return _tab(&"shop") if open else _one(Rect2())
+	var open := panel.tabs() != null and panel.tabs().open_tab == PanelTabs.SHOP
+	return _play() if open else _one(Rect2())
 
 
 static func _one(r: Rect2) -> Array[Rect2]:
@@ -221,10 +224,10 @@ func _chambers() -> Array[Rect2]:
 	var ids: Array = BattleReelSystem.meter_ids()
 	if skin == null or not skin.shown() or ids.is_empty():
 		return []
-	var box := Rect2(skin.niche_center(str(ids[0])), Vector2.ZERO)
+	var box := skin.niche_box(str(ids[0]))
 	for id: Variant in ids:
-		box = box.expand(skin.niche_center(str(id)))
-	return _one(_at(skin, box.grow_individual(38, 60, 38, 62)))
+		box = box.merge(skin.niche_box(str(id)))
+	return _one(_at(skin, box.grow(3)))
 
 
 ## Najbliższa horda na trasie piętra; bez paska trasy – sztandar.
@@ -321,7 +324,9 @@ static func clickable(root: Node, skip: Node, forms := false, only_forms := fals
 			out.append_array((c as DOORS).keep_clear())
 		elif only_forms and not c is ChoiceSheet:
 			pass
-		elif forms and (c is ChoiceSheet or c is SummarySheet or l != null and l.text != ""):
+		elif forms and l != null and l.text != "":
+			out.append(_words(l))
+		elif forms and (c is ChoiceSheet or c is SummarySheet):
 			out.append(c.get_global_rect())
 		elif c != null and c.mouse_filter == Control.MOUSE_FILTER_STOP and (c.focus_mode != Control.FOCUS_NONE \
 				or c is BaseButton or c.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND):
@@ -330,3 +335,18 @@ static func clickable(root: Node, skip: Node, forms := false, only_forms := fals
 				out.append(r)
 		todo.append_array(n.get_children())
 	return out
+
+
+## Same litery napisu, bez pustego pola po bokach (tytuły ekranów mają pole na całą szerokość).
+static func _words(l: Label) -> Rect2:
+	var r := l.get_global_rect()
+	var w := minf(r.size.x, l.get_minimum_size().x * r.size.x / maxf(l.size.x, 1.0))
+	if l.autowrap_mode != TextServer.AUTOWRAP_OFF or l.clip_text:
+		return r
+	match l.horizontal_alignment:
+		HORIZONTAL_ALIGNMENT_CENTER:
+			r.position.x += (r.size.x - w) * 0.5
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			r.position.x += r.size.x - w
+	r.size.x = w
+	return r

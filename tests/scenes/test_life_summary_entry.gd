@@ -16,7 +16,6 @@ func after_each() -> void:
 	GameAPI.pending_unlocks.clear()
 	GameAPI.between_screen = &""
 	LifeSummaryScreen.mock_gamble = Callable()
-	LifeSummaryScreen.gamble_look = LifeSummaryScreen.GAMBLE_LOOK
 	Meta.shares_pending = 0
 
 
@@ -115,13 +114,55 @@ func test_boss_note_only_when_depth_opens() -> void:
 	TranslationServer.set_locale("en")
 
 
+## Pierwsze odblokowanie w całej grze: punkt nad RAZEM i telefon z Kadr; bez `floors_news` – ani jednego.
+func test_floors_news_point_and_call() -> void:
+	var floors := {"from": 6, "to": 8, "lore_key": "LORE_BOSS_5", "character": "butcher"}
+	var quiet := _screen({"won": true, "unlocked_floors": floors, "floors_news": false})
+	assert_not_null(quiet._note, "kartka o bossie zostaje")
+	assert_null(quiet._call)
+	assert_null(quiet.find_child("FloorsNews", true, false))
+	var s := _screen({"won": true, "unlocked_floors": floors, "floors_news": true})
+	s._finish_all()
+	var point := s.find_child("FloorsNews", true, false) as Label
+	assert_eq(point.text, tr("UI_SUMMARY_FLOORS_OPEN_FMT").format({"from": 6, "to": 8}))
+	assert_lt(point.get_rect().end.y, s._total_num.position.y, "nad udziałami")
+	assert_true(s._call.active())
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "strzałka czeka na koniec rozmowy")
+	watch_signals(s._next_btn)
+	s._unhandled_input(_action(&"ui_accept"))
+	assert_eq(s._call.live.bubble._text, tr("UI_HR_FLOORS_OPEN"))
+	assert_true(s._call.live.bubble.next.visible, "ROZŁĄCZ")
+	for r: Rect2 in s._call.live.rects():
+		assert_lte(r.end.x, LifeSummaryScreen.NOTE_POS.x, "obok kartki o bossie")
+	s._unhandled_input(_action(&"ui_accept"))
+	s._unhandled_input(_action(&"ui_accept"))
+	assert_true(s._call.done())
+	assert_signal_not_emitted(s._next_btn, "pressed")
+	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
+	s._unhandled_input(_action(&"ui_accept"))
+	assert_signal_emitted(s._next_btn, "pressed")
+
+
+func test_call_rings_by_itself() -> void:
+	var s := _screen({"won": true, "floors_news": true, "unlocked_floors": {"from": 6, "to": 8,
+		"lore_key": "LORE_BOSS_5", "character": "butcher"}})
+	s._finish_all()
+	assert_false(s._call.live.visible)
+	s._call._process(s._call.RING_AFTER_S)
+	s._call._process(s._call.TALK_AFTER_S)
+	assert_true(s._call.live.visible)
+	s._call.live.bubble.next.press()
+	assert_true(s._call.done())
+
+
 func test_single_button() -> void:
 	var s := _screen()
 	assert_eq(s.find_children("*", "BaseButton", true, false).size(), 1, "tylko „dalej”")
 	assert_eq(s._next_btn.tip_text(), tr("UI_NEXT_STEP"), "napis w dymku")
 	assert_true(s._sheet.is_ancestor_of(s._next_btn), "strzałka stoi na druku")
 	assert_true(Rect2(Vector2.ZERO, SummarySheet.SIZE).encloses(s._next_btn.get_rect()))
-	assert_has(_typed(s).map(func(l: Label) -> String: return l.text), tr("UI_SUMMARY_NEXT"))
+	assert_eq(s._next_btn.get_parent().find_children("*", "Label", true, false).filter(func(l: Label) -> bool:
+		return absf(l.get_rect().get_center().y - s._next_btn.get_rect().get_center().y) < 20.0), [], "sama strzałka")
 	var big := autofree(ArrowButton.forward()) as ArrowButton
 	assert_lt(s._next_btn.size.x, big.size.x * 0.7, "wyraźnie mniejsza od zwykłej „naprzód”")
 	var below := 1080.0 - LifeSummaryScreen.SHEET_POS.y - SummarySheet.SIZE.y
@@ -130,16 +171,19 @@ func test_single_button() -> void:
 
 func test_banner_by_result() -> void:
 	assert_eq(_screen({"won": true})._banner.title_key, "UI_SUMMARY_WON")
+	var deep := _screen({"won": true, "outcome": LevelSystem.OUTCOME_UNFINISHED})
+	assert_eq(deep._banner.title_key, "UI_SUMMARY_UNFINISHED")
+	assert_null(deep.find_child("TornStamp", true, false), "wygrana z 5. piętra zostaje")
 	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_FAILED})._banner.title_key, "UI_SUMMARY_LOST")
 	assert_eq(_screen({"outcome": LevelSystem.OUTCOME_ABANDONED})._banner.title_key, "UI_SUMMARY_ABANDONED")
 	for lang: String in ["en", "pl"]:
 		var prev := TranslationServer.get_locale()
 		TranslationServer.set_locale(lang)
 		var seen := {}
-		for key: String in ["UI_SUMMARY_WON", "UI_SUMMARY_LOST", "UI_SUMMARY_ABANDONED"]:
+		for key: String in ["UI_SUMMARY_WON", "UI_SUMMARY_UNFINISHED", "UI_SUMMARY_LOST", "UI_SUMMARY_ABANDONED"]:
 			seen[tr(key)] = true
 		TranslationServer.set_locale(prev)
-		assert_eq(seen.size(), 3, "trzy wyniki – trzy różne napisy (%s)" % lang)
+		assert_eq(seen.size(), 4, "cztery wyniki – cztery różne napisy (%s)" % lang)
 
 
 func _stamps(s: LifeSummaryScreen) -> Array:
@@ -207,6 +251,23 @@ func test_typing_is_fast_and_skippable() -> void:
 	assert_false(s.busy())
 
 
+## Wiersz wyższego poziomu trudności stoi na raporcie; z wyłączonym `ui.difficulty.visible` znika.
+func test_difficulty_row_follows_switch() -> void:
+	for on: bool in [true, false]:
+		DB.balance.override("ui.difficulty.visible", on)
+		_check_difficulty_row(on)
+	DB.reset_overrides()
+
+
+func _check_difficulty_row(on: bool) -> void:
+	var s := _screen({"won": true, "scar_rows": [
+		{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 7},
+		{"id": "difficulty", "label_key": "SCARS_DIFFICULTY_FMT", "args": {"k": 1.5}, "scars": 4}]})
+	var texts := _typed(s).map(func(l: Label) -> String: return l.text)
+	assert_has(texts, tr("SCARS_FOUND"))
+	assert_eq(texts.has(tr("SCARS_DIFFICULTY_FMT").format({"k": 1.5})), on)
+
+
 func test_time_counts_from_zero() -> void:
 	var s := _screen({"time_s": 872.0})
 	s._sheet.play()
@@ -226,7 +287,7 @@ func test_report_waits_for_background() -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-# --- wszystko albo nic za premię: oba wyglądy ---
+# --- wszystko albo nic za premię: pola na raporcie i moneta ---
 
 func test_no_offer_no_gamble() -> void:
 	var s := _screen({"won": true})
@@ -235,7 +296,7 @@ func test_no_offer_no_gamble() -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-## Rozstrzygnięta oferta: moneta potrzebuje chwili także przy „Ogranicz ruch”, aneks – nie.
+## Rozstrzygnięta oferta: moneta potrzebuje chwili także przy „Ogranicz ruch”.
 func _choose(s: LifeSummaryScreen, stake: bool) -> void:
 	s._gamble.choose(stake)
 	await wait_until(func() -> bool: return not s._gamble.pending(), 4.0)
@@ -243,31 +304,27 @@ func _choose(s: LifeSummaryScreen, stake: bool) -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-func _play(look: StringName, stake: bool, won: bool) -> LifeSummaryScreen:
+func _play(stake: bool, won: bool) -> LifeSummaryScreen:
 	Settings.set_value(&"reduce_motion", true)
-	LifeSummaryScreen.gamble_look = look
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": won}
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
-	assert_eq(s._gamble is SummaryGambleAnnex, look == &"annex")
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "„dalej” czeka na decyzję")
 	await _choose(s, stake)
 	return s
 
 
-func test_gamble_outcomes_in_both_looks() -> void:
-	for look in LifeSummaryScreen.GAMBLE_LOOKS:
-		var kept := await _play(look, false, true)
-		assert_eq(kept._total_num.text, "+22", "BIORĘ – bez zmian")
-		var win := await _play(look, true, true)
-		assert_eq(win._total_num.text, "+44")
-		assert_null(win._sheet.body().find_child("Strike", true, false))
-		var lost := await _play(look, true, false)
-		assert_eq(lost._total_num.text, "+22")
-		assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")
+func test_gamble_outcomes() -> void:
+	var kept := await _play(false, true)
+	assert_eq(kept._total_num.text, "+22", "BIORĘ – bez zmian")
+	var win := await _play(true, true)
+	assert_eq(win._total_num.text, "+44")
+	assert_null(win._sheet.body().find_child("Strike", true, false))
+	var lost := await _play(true, false)
+	assert_eq(lost._total_num.text, "+22")
+	assert_not_null(lost._sheet.body().find_child("Strike", true, false), "stara kwota skreślona")
 
 
-func test_drum_look_is_default_and_lives_on_the_report() -> void:
-	assert_eq(LifeSummaryScreen.gamble_look, &"drum")
+func test_gamble_lives_on_the_report() -> void:
 	Settings.set_value(&"reduce_motion", true)
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": true}
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
@@ -284,22 +341,21 @@ func test_drum_look_is_default_and_lives_on_the_report() -> void:
 	assert_gt(g._take.position.x, total, "pola nie zachodzą na RAZEM")
 
 
-func test_coin_lands_in_the_middle_of_the_report() -> void:
+func test_coin_lands_in_the_middle_of_the_screen() -> void:
 	Settings.set_value(&"reduce_motion", true)
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": true}
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
 	s._gamble.choose(true)
 	var g := s._gamble as SummaryGambleDrum
-	assert_eq(g.coin._coin.global_position, g.land_at().round())
-	assert_eq(g.land_at(), LifeSummaryScreen.SHEET_POS + SummarySheet.SIZE * 0.5)
-	assert_eq(g.coin.face(), 0, "leży demon")
-	assert_eq(g.coin._caption.text, "+%d" % int(OFFER["win"]))
+	assert_eq(g.coin._coin.global_position, (s.size * 0.5).round())
+	assert_eq(g.coin.face(), 0, "leży korona")
+	assert_eq(g.coin.find_children("*", "Label", true, false), [], "bez napisów i liczb")
 
 
 func test_one_stamp_after_every_decision() -> void:
 	for stake: bool in [false, true]:
 		for won: bool in [true, false]:
-			var s := await _play(&"drum", stake, won)
+			var s := await _play(stake, won)
 			assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
 			assert_eq(_stamps(s), [], "bez zwykłej pieczątki raportu")
 			assert_false(s._gamble.is_visible_in_tree(), "pola zniknęły")
@@ -327,7 +383,3 @@ func test_gamble_without_offer_in_logic_keeps_bonus() -> void:
 	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
 	await _choose(s, true)
 	assert_eq(s._total_num.text, "+22", "odrzucona akcja = premia bez zmian")
-
-
-func test_annex_draw_is_short() -> void:
-	assert_almost_eq(SummaryGambleChart.duration(), 1.5, 0.01)

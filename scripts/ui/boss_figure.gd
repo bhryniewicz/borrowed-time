@@ -7,8 +7,8 @@
 # art/v3/three/bossy/), potem `boss_<id>`, zapasowo `boss_mini` / `boss_main` – ZASTĘPCZE wycięte stwory
 # (art/v3/gen_boss_figures.py). Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez
 # drgania, błysku i rozpadu.
-# Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej kontur i
-# jasność zamiast wspólnych (ciemne postacie; klucze jak ui.creature_look: gain, gamma, rim_*, halo_*).
+# Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej jasność
+# zamiast wspólnej (ciemne postacie; gain, gamma). Kontur jest jeden dla wszystkich: ui.creature_outline.
 class_name BossFigure
 extends Control
 
@@ -207,7 +207,7 @@ func die() -> void:
 		clear()
 		return
 	_die_t = 0.0
-	LOOK.no_rim(_mat)
+	LOOK.no_outline(_mat)
 	see_through([])
 	_tape.play(&"die", 0, true)
 

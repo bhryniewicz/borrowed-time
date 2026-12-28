@@ -38,7 +38,6 @@ const CUP_PX := 62.0
 const CUP_TIP := 0.24  # otwór ssawki od góry kadru
 const CUP_END := 0.93  # wylot na wąż
 const LANE_Y := 826.0  # wąż w panelu: między licznikami a komorami
-const NICHE := Rect2(-30, -52, 60, 112)  # komora wokół środka wnęki
 const SOULS_BOX := Rect2(1614, 712, 94, 84)  # licznik Dusz w panelu bojowym
 const CORNER := 16.0
 const BLOB := 26.0
@@ -305,8 +304,7 @@ func _box(target: Dictionary) -> Rect2:
 		return Rect2()
 	if str(target["kind"]) != CHAMBER:
 		return SOULS_BOX
-	var at := skin.niche_center(str(target["id"]))
-	var box := skin.get_global_transform() * Rect2(at + NICHE.position, NICHE.size)
+	var box := skin.get_global_transform() * skin.niche_box(str(target["id"]))
 	return _top.get_global_transform().affine_inverse() * box
 
 

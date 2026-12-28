@@ -16,7 +16,8 @@ func _run() -> void:
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
 	GameAPI.start_life({"seed": 11, "overrides": {"phase.paths.layout": "ring", "phase.route.random": false,
 		"phase.route.shop_every_floors": 0, "phase.route.event.enabled": false, "phase.boss_card.enabled": not old,
-		"phase.boss.mini_hp": int(_o["hp"])}})
+		"phase.boss.mini_hp": int(_o["hp"]),
+		"phase.boss.random_hp": int(_o["hp"])}})
 	Run.phase.bosses.floor_id = str(_o["boss"])
 	if _o["boss"] == "main":  # rodzaj main ma tylko ostatnie piętro
 		Run.phase.depths_total = 1

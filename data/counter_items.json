@@ -1,5 +1,5 @@
 {
-  "_howto": "Pula towarów sklepu (decyzja autora 22.12.2026: reset zmienia przedmioty). Półka = counter.shelf_size towarów wylosowanych z puli (strumień Rng shop) na starcie życia i przy counter_reset; tylko one są w akcjach i snapshocie, w kolejności tego pliku. Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s albo płatny reset – akcja counter_reset, counter.reset_*); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Puszczanie Krwi); efekt add_floor_slot – floor_full przy limicie floor.max_slots (wspólny z Kluczem). Teksty COUNTER_<ID>_NAME/DESC/SAY w strings.csv; desc_args: {nazwa: [źródło, format]} (TextFmt).",
+  "_howto": "Pula towarów sklepu (decyzja autora 22.12.2026: reset zmienia przedmioty). Półka = counter.shelf_by_floor[piętro] towarów (najwyżej shelf_max) wylosowanych z puli (strumień Rng shop) na starcie życia, na każdym przystanku Sklepu i przy counter_reset; tylko one są w akcjach i snapshocie, w kolejności tego pliku. Logika: CounterSystem. Liczby: liczba albo ścieżka w data/balance.json → counter (tekst; --override działa). price.mode: percent_of_blood {pct, min, step_pp} = max(min, do 5(Krew × (pct + step_pp × zakupy))); fixed {value}; growth {base, mult} = do 5(base × mult^zakupy); chute_level {path} = koszt następnego poziomu Zsypu z data/chute_upgrades.json (max = limit). limit = max zakupów na życie (0/brak = bez limitu); offer = id kryształu z oferty (sold_out przy 0, odnowienie counter.restock_s albo płatny reset – akcja counter_reset, counter.reset_*); target: machine = akcja per Maszyna (params.machine). effect = efekt z data/effects_catalog.json (typ planned → pozycja NOT YET). chip = żeton EffectChip. requires_unlock: true = zablokowane do efektu counter_item_unlock. stack_per_use: true – każdy zakup osobnym źródłem counter:<id>:<n> (mody się sumują – Puszczanie Krwi); efekt battle_fuel_set – poza pulą, gdy automat bojowy już chodzi na to paliwo. Teksty COUNTER_<ID>_NAME/DESC/SAY w strings.csv; desc_args: {nazwa: [źródło, format]} (TextFmt).",
   "_schema": {
     "id": "string",
     "section": "blood|souls",
@@ -109,40 +109,6 @@
           "mmss"
         ]
       }
-    },
-    {
-      "id": "floor_slot",
-      "section": "blood",
-      "currency": "blood",
-      "price": {
-        "mode": "growth",
-        "base": "counter.floor_slot_cost",
-        "mult": "counter.floor_slot_growth"
-      },
-      "effect": {
-        "type": "add_floor_slot"
-      },
-      "milestone": "M4",
-      "name_key": "COUNTER_FLOOR_SLOT_NAME",
-      "desc_key": "COUNTER_FLOOR_SLOT_DESC",
-      "say_key": "COUNTER_FLOOR_SLOT_SAY",
-      "icon_id": "counter_floor_slot",
-      "requires_unlock": true,
-      "desc_args": {
-        "cost": [
-          "counter.floor_slot_cost",
-          "int"
-        ],
-        "mult": [
-          "counter.floor_slot_growth",
-          "mult"
-        ],
-        "max": [
-          "floor.max_slots",
-          "int"
-        ]
-      },
-      "note": "Feedback 14.11.2026 (decyzja autora, pkt C): +1 miejsce na Maszynę za Krew, cena 120 × 1,5^n, do 15 miejsc łącznie z Kluczem · ROBOCZE · WYŁĄCZONY Z PÓŁKI 24.12.2026 (autor: limit Gniazd wyłączony, floor.slots_block false) – przywrócenie razem z limitem: usuń pole requires_unlock"
     },
     {
       "id": "bloodletting",
@@ -499,6 +465,32 @@
         ]
       },
       "note": "Autor 27.12.2026: komplet trigger_coil + release_key = reczne odpalanie automatu bojowego (battle_trigger.gd) · cena ROBOCZA"
+    },
+    {
+      "id": "coin_feed",
+      "section": "blood",
+      "currency": "blood",
+      "price": {
+        "mode": "fixed",
+        "value": "counter.coin_feed_cost"
+      },
+      "limit": 1,
+      "effect": {
+        "type": "battle_fuel_set",
+        "fuel": "currency"
+      },
+      "milestone": "M4",
+      "name_key": "COUNTER_COIN_FEED_NAME",
+      "desc_key": "COUNTER_COIN_FEED_DESC",
+      "say_key": "COUNTER_COIN_FEED_SAY",
+      "icon_id": "reel_sym_coin",
+      "desc_args": {
+        "cost": [
+          "battle_reels.cost.blood",
+          "int"
+        ]
+      },
+      "note": "Autor 28.12.2026: do końca zlecenia automat bojowy kręci się za monety (battle_reels.cost), nie za Dusze (battle_fuel.gd) · cena, nazwa i ikona ROBOCZE"
     }
   ]
 }

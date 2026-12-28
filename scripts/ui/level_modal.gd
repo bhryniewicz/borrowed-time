@@ -1,5 +1,6 @@
-# LevelModal – okno wyboru poziomu trudności po „dalej” na wyborze postaci (życzenie autora 26.12.2026): sztandar, trzy
-# druki (LevelSheet) i strzałka startu w tym samym miejscu co na ekranie postaci. Klik w druk = stempel i od razu
+# LevelModal – okno wyboru poziomu trudności po „dalej” na wyborze postaci (życzenie autora 26.12.2026): tytuł jak na
+# wspólnym ekranie wyboru (ChoiceFullscreen: krój dokumentów, bez sztandaru; autor 28.12.2026), trzy druki
+# (LevelSheet) i strzałka startu w tym samym miejscu co na ekranie postaci. Klik w druk = stempel i od razu
 # `set_difficulty` (wybór pamięta Meta); strzałka = `confirmed`, dopiero wtedy ekran postaci zaczyna zlecenie.
 # Powrót: strzałka w rogu, klik w tło albo Esc – wybrany poziom zostaje. Klawiatura: strzałki chodzą po drukach
 # i przyciskach, Enter wybiera; fokus startuje na strzałce startu. „Ogranicz ruch” – sam zanik, odcisk od razu.
@@ -12,8 +13,8 @@ signal changed(id: String)
 signal closed
 
 const LevelSheet := preload("res://scripts/ui/level_sheet.gd")
-const BANNER_Y := 92.0
 const SHEETS_Y := 262.0
+const TITLE_Y := SHEETS_Y - (ChoiceFullscreen.TOP - ChoiceFullscreen.HEAD_Y)  # odstęp od druków jak przy wyborach
 const GAP := 56.0
 const DIM_A := 0.9
 const OVER_Z := 21  # nad sztandarem z imieniem (ScreenBanner: 20)
@@ -46,7 +47,9 @@ func _ready() -> void:
 
 func _build() -> void:
 	sheets.clear()
-	_banner("UI_LEVEL_TITLE", BANNER_Y)
+	var title := ChoiceFullscreen.head_label(tr("UI_LEVEL_TITLE"), ChoiceFullscreen.TITLE_PX, Pal.BONE)
+	title.name = "Title"
+	_center(title, TITLE_Y, DESIGN.x)
 	var levels := StartFlow.difficulties(who)
 	var x := (DESIGN.x - levels.size() * LevelSheet.SIZE.x - (levels.size() - 1) * GAP) * 0.5
 	var stops: Array[Control] = []

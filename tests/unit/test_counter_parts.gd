@@ -1,6 +1,6 @@
 extends GutTest
-# Czesci recznego spustu w Sklepie (autor 27.12.2026): pierwsza trafia sie rzadko, po jej kupnie druga duzo czesciej,
-# kazda w innym sklepie; komplet = przelacznik. Szanse: counter.part_chance_first / part_chance_next.
+# Czesci recznego spustu w Sklepie (autor 28.12.2026): pierwsza trafia sie trudniej niz druga, ale druga tez jest
+# rzadka; sama jedna nic nie daje; komplet = przelacznik. Szanse: counter.part_chance_first / part_chance_next.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -29,12 +29,12 @@ func _rates() -> Dictionary:
 	return {COIL: n[COIL] / float(DRAWS), KEY: n[KEY] / float(DRAWS)}
 
 
-func test_first_part_is_rare_second_likely() -> void:
+func test_first_part_is_harder_second_still_rare() -> void:
 	Flow.start()
 	var first := float(DB.balance.get_value("counter.part_chance_first"))
 	var next := float(DB.balance.get_value("counter.part_chance_next"))
-	assert_between(next, 0.7, 0.8)
-	assert_gt(next, first * 5.0, "o wiele wieksza szansa")
+	assert_gt(next, 1.0 - pow(1.0 - first, 2.0), "druga latwiej niz ktorakolwiek pierwsza")
+	assert_lt(next, 0.35, "druga nie przychodzi sama")
 	var none := _rates()
 	assert_almost_eq(none[COIL], first, TOLERANCE)
 	assert_almost_eq(none[KEY], first, TOLERANCE)
@@ -42,6 +42,19 @@ func test_first_part_is_rare_second_likely() -> void:
 	var one := _rates()
 	assert_eq(one[COIL], 0.0, "kupiona czesc nie wraca")
 	assert_almost_eq(one[KEY], next, TOLERANCE)
+
+
+func test_one_part_gives_no_bonus() -> void:
+	Flow.start({"counter.part_chance_first": 1.0})
+	Run.blood = 1000
+	var state := func() -> String:
+		var s: Dictionary = Run.battle.to_json()
+		s.erase("trigger")  # lista posiadanych czesci
+		return str([s, Run.effects.mods_json(), Run.effects.flags, Run.effects.hooks, Run.effects.machine_boosts])
+	var before: String = state.call()
+	assert_true(_buy(COIL))
+	Run.blood = 1000
+	assert_eq(state.call(), before)
 
 
 func test_same_seed_same_shelves() -> void:
@@ -94,7 +107,7 @@ func test_route_stop_has_new_shelf() -> void:
 
 func test_shelf_size_kept() -> void:
 	Flow.start({"counter.part_chance_first": 1.0})
-	var size := int(DB.balance.get_value("counter.shelf_size"))
+	var size := CounterSystem.shelf_size()
 	assert_eq(Run.counter.shelf.size(), size, "czesci mieszcza sie w polce")
 	var goods := Run.counter.pool().filter(func(id: StringName) -> bool: return not CounterSystem.is_part(id))
 	assert_gt(goods.size(), size, "zwyklych towarow wiecej niz miejsc – platny reset ma co wymienic")

@@ -11,9 +11,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[2]), str(HERE)]
+sys.path[:0] = [str(HERE.parents[2]), str(HERE.parent), str(HERE)]
 import gen_icons_painted as G  # noqa: E402
 import watch  # noqa: E402
+from obwodka import edge  # noqa: E402
 
 # rampy tylko tej grupy (same tokeny – taśmy reels_symbole.py nie znają półtonów)
 G.RAMPS.update({
@@ -39,7 +40,7 @@ def main():
     plain = G.finish
 
     def finish(raw, job):
-        im = plain(raw, job)
+        im = edge(plain(raw, job), job)
         if job["icon"] == "hourglass":
             im.save(out / "zegarek_bez_wskazowek.png")
             if "--gra" in sys.argv:

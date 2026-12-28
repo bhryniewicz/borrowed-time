@@ -3,6 +3,7 @@
 cienie jak ../panel_bojowy_b/pack.py). Tabliczka i mur pod nią: piksele ramy v6 (side-panel-top-wall.png).
 python3 pack.py <surowe> <katalog wyników>
 play_button.png – komórki 84x70: zwykły, najechany, wciśnięty, niedostępny, rozświetlony (szczyt pulsu)
+play_next.png   – te same komórki ze strzałką: przejście do następnej sali (28.12.2026)
 play_plate.png  – tabliczka wycięta z ramy; play_wall.png – mur bez tabliczki"""
 import sys
 from pathlib import Path
@@ -104,9 +105,9 @@ def paint(n, look):
     return Image.fromarray(u8(out), "RGBA")
 
 
-def strip():
+def strip(k):
     o = Image.new("RGBA", (W * 5, H))
-    for i, (n, look) in enumerate((("s0", ""), ("s0", "hover"), ("s1", "down"), ("s0", "off"), ("s0", "lit"))):
+    for i, (n, look) in enumerate(((k + "0", ""), (k + "0", "hover"), (k + "1", "down"), (k + "0", "off"), (k + "0", "lit"))):
         o.paste(paint(n, look), (i * W, 0))
     return o
 
@@ -130,6 +131,6 @@ def plate_and_wall():
 
 OUT.mkdir(parents=True, exist_ok=True)
 pl, wa = plate_and_wall()
-for name, im in (("play_button", strip()), ("play_plate", pl), ("play_wall", wa)):
+for name, im in (("play_button", strip("s")), ("play_next", strip("a")), ("play_plate", pl), ("play_wall", wa)):
     im.save(OUT / f"{name}.png", optimize=True)
     print(name, im.size)

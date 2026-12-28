@@ -1,18 +1,20 @@
 # Ekran końca życia (podsumowanie) – raport ze zlecenia Undevil Inc. (poprawki wg uwag autora z 23.12.2026).
 # Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar wyniku (`_banner_key`)
-# – ZLECENIE ZAKOŃCZONE / NIEUDANE (przegrane do końca) / ZERWANE (porzucone), pod nim pusto. Prawa: druk raportu
-# (SummarySheet) – pasek firmy `RAPORT R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
+# – ZLECENIE ZAKOŃCZONE / NIEZAKOŃCZONE (boss 5. piętra padł, śmierć niżej; premia i pieczątka jak po wygranej) /
+# NIEUDANE (przegrane do końca) / ZERWANE (porzucone), pod nim pusto. Prawa: druk raportu
+# (SummarySheet) – pasek firmy `R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
 # czas zlecenia nabijany od zera, liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
 # po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie i liczniki, ale bez Udziałów i bez
 # oferty premii (autor 24.12.2026). Gdy oferta trwa, pieczątka czeka na jej koniec (SummaryGambleDrum). Druk ma całą
-# wysokość ekranu, a w jego stopce stoi jedyny przycisk z dopiskiem, dokąd prowadzi (ArrowButton →
+# wysokość ekranu, a w jego stopce stoi jedyny przycisk, sama strzałka (ArrowButton →
 # `open_share_track`: Udziały, potem wybór Kręgu); do końca oferty przygaszony i nieczynny. Dane tylko z payloadu
 # `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
 # podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
 # trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 # Po pierwszym bossie głównym daną postacią obok raportu kładzie się druga kartka (summary_boss_note.gd): wpis,
-# odblokowane piętra i pieczątka.
+# odblokowane piętra i pieczątka. Tylko za pierwszym razem w całej grze (`summary.floors_news`) nad RAZEM staje punkt
+# o odblokowanych piętrach, a gdy raport jest gotowy, dzwoni pani z Kadr (summary_hr_call.gd).
 class_name LifeSummaryScreen
 extends Control
 
@@ -39,16 +41,17 @@ const BONUS_Y := 286.0  # tytuł PREMIA nad kreską druku
 const RULE_Y := 340.0  # wiersze premii: pierwszy i co RULE_H
 const RULE_H := 32.0
 const ROWS_MAX := 6  # tyle wierszy co drugą linijkę; więcej – co linijkę
+const NEWS_Y := 696.0  # odblokowane piętra: nad kreską, pod którą stoi RAZEM
 const TOTAL_CAP_Y := 758.0
 const TOTAL_Y := 834.0
 const NEXT_MID := Vector2(738, 946)  # środek przycisku „dalej” w stopce
-const NEXT_GAP := 18.0  # od dopisku
 const NEXT_WAIT_A := 0.35  # przycisk, gdy premia czeka na decyzję
 ## Pismo: rozmiar, gruby odcisk
 const T_TITLE := [44, false]
 const T_LABEL := [26, true]
 const T_CAP := [22, false]
 const T_ROW := [26, false]
+const T_NEWS := [30, true]
 const T_NOTE := [20, false]
 const T_AMOUNT := [28, true]
 const T_STAT := [36, true]
@@ -63,6 +66,7 @@ const SLOT_ROW_MAX_S := 0.2
 const SLOT_TOTAL_S := 0.16
 const STAMP_WAIT_S := 0.06
 const BossNote := preload("res://scripts/ui/summary_boss_note.gd")
+const HrCall := preload("res://scripts/ui/summary_hr_call.gd")
 const NOTE_POS := Vector2(404, 300)  # na lewo od raportu, pod sztandarem
 const SHARES := &"icon_shares"  # waluta Akt przy RAZEM
 const SHARES_BIG := Vector2(66, 66)
@@ -73,11 +77,7 @@ const STATS := [["UI_STAT_KILLED", "kills", &"icon_kill"],
 	["UI_STAT_MACHINES", "machines_built", &"cog_gear_normal_installed"]]
 
 ## Oferta „wszystko albo nic” za premię – gdy trwa (`summary.gamble.state` = open, ShareGambleSystem); wybór i wynik
-## przez akcję `gamble_shares`. JEDYNE miejsce wyboru wyglądu: `drum` – pola na raporcie i rzut monetą, `annex` – osobny
-## dokument z notowaniem (autor 24.12.2026 jeszcze się zastanawia).
-const GAMBLE_LOOKS: Array[StringName] = [&"drum", &"annex"]
-const GAMBLE_LOOK := &"drum"
-const ANNEX_POS := Vector2(500, 346)
+## przez akcję `gamble_shares`: pola na raporcie i rzut monetą (SummaryGambleDrum).
 const COINS := 9  # udziały lecące z pieczątki do RAZEM
 const COIN_PX := Vector2(40, 40)
 const COIN_S := 0.42
@@ -85,7 +85,6 @@ const COIN_GAP_S := 0.045
 const STRIKE_S := 0.16
 
 static var fail_stamp := &"torn"
-static var gamble_look := GAMBLE_LOOK  # inny wygląd tylko z sondy i testów
 static var mock_gamble := Callable()  # (stake) -> {accepted, won} – sonda rozstrzyga zamiast logiki
 
 var summary: Dictionary = {}
@@ -95,6 +94,7 @@ var _banner: ScreenBanner
 var _sheet: SummarySheet
 var _gamble: SummaryGamble
 var _note: BossNote  # tylko po odblokowaniu głębi
+var _call: HrCall  # tylko przy pierwszym odblokowaniu w całej grze
 var _total_num: Label
 var _total_icon: Control
 var _next_btn: ArrowButton
@@ -148,8 +148,14 @@ func _abandoned() -> bool:
 	return str(summary.get("outcome", "")) == LevelSystem.OUTCOME_ABANDONED
 
 
-## Trzy wyniki – trzy sztandary (`summary.outcome`).
+func _unfinished() -> bool:
+	return str(summary.get("outcome", "")) == LevelSystem.OUTCOME_UNFINISHED
+
+
+## Cztery wyniki – cztery sztandary (`summary.outcome`).
 func _banner_key() -> String:
+	if _unfinished():
+		return "UI_SUMMARY_UNFINISHED"
 	if _won():
 		return "UI_SUMMARY_WON"
 	return "UI_SUMMARY_ABANDONED" if _abandoned() else "UI_SUMMARY_LOST"
@@ -190,7 +196,12 @@ func _on_report_done() -> void:
 	_show_next()
 
 
+## Przy telefonie z Kadr strzałka czeka, aż gracz odłoży słuchawkę.
 func _show_next() -> void:
+	if _call != null and not _call.done():
+		create_tween().tween_property(_next_btn, "modulate:a", NEXT_WAIT_A, UI_FADE_S)
+		_call.ring()
+		return
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	create_tween().tween_property(_next_btn, "modulate:a", 1.0, UI_FADE_S)
 
@@ -201,7 +212,7 @@ func _finish_all() -> void:
 		_art_tw.kill()
 	_art.modulate.a = 1.0
 	_banner.modulate.a = 1.0
-	if _gamble == null:
+	if _gamble == null and _call == null:
 		_next_btn.modulate.a = 1.0
 	_sheet.finish()
 
@@ -220,16 +231,13 @@ func _build_sheet(page: Control) -> void:
 	holder.size = SummarySheet.SIZE
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScreenFit.mark(holder, &"end", &"center")
-	var drum := false
-	if str(_offer().get("state", "")) == ShareGambleSystem.STATE_OPEN:
-		if gamble_look == &"annex":
-			_build_annex(page)  # pod raportem
-		else:
-			drum = true
+	var drum := str(_offer().get("state", "")) == ShareGambleSystem.STATE_OPEN
 	page.add_child(holder)
 	_build_note(page)
-	if _gamble is SummaryGambleAnnex:
-		page.add_child((_gamble as SummaryGambleAnnex).pins)
+	if bool(summary.get("floors_news", false)):
+		_call = HrCall.new()
+		_call.hung_up.connect(_show_next)
+		page.add_child(_call)
 	_sheet = SummarySheet.new(_won())
 	_sheet.finished.connect(_on_report_done)
 	holder.add_child(_sheet)
@@ -238,7 +246,8 @@ func _build_sheet(page: Control) -> void:
 	var no := tr("UI_REPORT_NO_FMT").format({"circle": int(summary.get("circle", 1)),
 		"level": int(summary.get("level", 1))})
 	_put(paper, _ink(no, &"LabelLabel", Pal.BONE), HEAD_ROW, HORIZONTAL_ALIGNMENT_RIGHT)
-	var rows: Array = summary.get("scar_rows", [])
+	var rows: Array = (summary.get("scar_rows", []) as Array).filter(func(r: Dictionary) -> bool:
+		return str(r.get("id", "")) != "difficulty" or CharBits.levels_visible())
 	_typed(tr("UI_SUMMARY_BONUS"), T_TITLE, SummarySheet.TEXT_X, BONUS_Y)
 	_typed(tr("UI_SOURCES_FMT").format({"n": rows.size()}), T_CAP, SummarySheet.TEXT_X + SummarySheet.TEXT_W, BONUS_Y,
 		Pal.SCAB, true)
@@ -248,6 +257,7 @@ func _build_sheet(page: Control) -> void:
 	var first := 1 if rows.size() < ROWS_MAX else 0
 	for i in rows.size():
 		_row(RULE_Y + RULE_H * (first + i * step), rows[i], minf(SLOT_ROW_MAX_S, SLOT_ROWS_S / rows.size()))
+	_news()
 	_total()
 	_build_next()
 	if drum:
@@ -318,10 +328,20 @@ func _build_note(page: Control) -> void:
 	page.add_child(_note)
 
 
+## Jeden punkt nad Udziałami: pierwsze w całej grze odblokowanie niższych pięter.
+func _news() -> void:
+	if not bool(summary.get("floors_news", false)):
+		return
+	var l := _typed(tr("UI_SUMMARY_FLOORS_OPEN_FMT").format(summary["unlocked_floors"]), T_NEWS, SummarySheet.TEXT_X,
+		NEWS_Y, Pal.SCAB)
+	l.name = "FloorsNews"
+	_sheet.type([l], SLOT_TOTAL_S)
+
+
 ## Powód przegranej z prawej strony czasu – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”).
 func _reason() -> void:
 	var key := "WHY_%s" % str(summary.get("reason", "")).to_upper()
-	if _won() or _abandoned() or tr(key) == key:
+	if _won() and not _unfinished() or _abandoned() or tr(key) == key:
 		return
 	var x := SummarySheet.TEXT_X + SummarySheet.TEXT_W
 	_sheet.type([_typed(tr("UI_SUMMARY_REASON"), T_LABEL, x, TIME_CAP_Y, Pal.INK, true),
@@ -403,15 +423,6 @@ func _offer() -> Dictionary:
 	return {} if _abandoned() else summary.get("gamble", {})
 
 
-func _build_annex(page: Control) -> void:
-	var annex := SummaryGambleAnnex.new(_offer(), _annex_no(), _decider())
-	_use_gamble(annex)
-	for n: Control in [annex, annex.pins]:
-		n.position = ANNEX_POS
-		ScreenFit.mark(n, &"end", &"center")
-	page.add_child(annex)
-
-
 func _decider() -> Callable:
 	return mock_gamble if mock_gamble.is_valid() else _decide_gamble
 
@@ -432,17 +443,9 @@ func _decide_gamble(stake: bool) -> Dictionary:
 		"won": str(r["result"].get("state", "")) == ShareGambleSystem.STATE_WON}
 
 
-func _annex_no() -> String:
-	return tr("UI_SUMMARY_GAMBLE_NO_FMT").format({"circle": int(summary.get("circle", 1)),
-		"level": int(summary.get("level", 1))})
-
-
 ## Pieczątka wyniku uderzyła: RAZEM dostaje nową kwotę (wygrana) albo skreślenie i zero.
 func _settle(value: int, won: bool) -> void:
 	_total_num.modulate.a = 1.0
-	if _gamble.note != "":
-		var cap_w := DocFont.BOLD.get_string_size(tr("UI_TOTAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(T_LABEL[0])).x
-		_typed(_gamble.note, T_NOTE, SummarySheet.TEXT_X + cap_w + 14.0, TOTAL_CAP_Y, Pal.SCAB)
 	if won:
 		_pay_out(value)
 	else:
@@ -515,7 +518,7 @@ func _write_off() -> void:
 
 # --- przycisk „dalej” ---
 
-## W stopce druku, po lewej dopisek pismem maszynowym.
+## W stopce druku, sama strzałka (29.12.2026: bez dopisku).
 func _build_next() -> void:
 	_next_btn = ArrowButton.forward_small()
 	_next_btn.focus_mode = Control.FOCUS_NONE  # jedyny przycisk – `ui_accept` obsługuje ekran
@@ -524,8 +527,6 @@ func _build_next() -> void:
 	_next_btn.modulate.a = 0.0  # niewidoczny, ale na miejscu
 	_next_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sheet.body().add_child(_next_btn)
-	_sheet.type([_typed(tr("UI_SUMMARY_NEXT"), T_ROW, _next_btn.position.x - NEXT_GAP, NEXT_MID.y + 9.0, Pal.SCAB_DEEP,
-		true)], SLOT_CAP_S)
 
 
 # --- wejście: pominięcie animacji; gotowy ekran: dalej ---
@@ -539,6 +540,9 @@ func _gui_input(e: InputEvent) -> void:
 		_finish_all()
 	elif _gamble != null and _gamble.skip():
 		accept_event()
+	elif _call != null and _call.active():
+		accept_event()
+		_call.finish()
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -557,5 +561,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if busy():
 		_finish_all()
+	elif _call != null and _call.active():
+		_call.accept()
 	elif accept:
 		_next_btn.activate()

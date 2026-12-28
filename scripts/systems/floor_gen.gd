@@ -56,6 +56,7 @@ static func make_floor(depth: int) -> Array:
 		plan[_event(mini_at, shops)]["stops"].append(Route.EVENT)
 	for i in shops:
 		plan[i]["stops"].append(Route.SHOP)
+	_put_choices(plan)
 	return plan
 
 
@@ -95,6 +96,17 @@ static func _room(base: Dictionary, id: String, count: float, depth: int) -> Dic
 	if t.has("elite_share"):
 		e["elite"] = roundi(int(e["count"]) * float(t["elite_share"]))
 		e["elite_weight"] = Pool.elite(depth, str(t["elite_weight"]))
+	return e
+
+
+## Ta sama sala z innym szablonem (drzwi `choice`): liczba stworow liczona od nowa, przystanki i ataki zostaja.
+static func retemplate(entry: Dictionary, id: String, depth: int) -> Dictionary:
+	var base := entry.duplicate(true)
+	for field: String in SPAWN_FIELDS + ["elite", "elite_weight"]:
+		base.erase(field)
+	var was: Dictionary = templates().get(str(entry.get("template", "")), {})
+	var e := _room(base, id, float(entry["count"]) / float(was.get("count_mult", 1.0)), depth)
+	e["stops"] = base.get("stops", [])
 	return e
 
 
@@ -138,6 +150,27 @@ static func _event(mini_at: int, shops: Array[int]) -> int:
 	return int(free[Rng.randi_range(STREAM, 0, free.size() - 1)])
 
 
+## Drzwi do wyboru (phase.route.choice; RoomChoice): przed mala sala bez innych przystankow, nigdy przed pierwsza ani
+## przed boss-sala, w miare mozliwosci od first_wave. Osobny strumien – reszta trasy sie od nich nie zmienia.
+static func _put_choices(plan: Array) -> void:
+	var rules: Dictionary = DB.balance.get_value("phase.route.choice", {})
+	if not bool(rules.get("enabled", false)):
+		return
+	var rooms := range(1, plan.size()).filter(func(i: int) -> bool:
+		return plan[i]["kind"] == PhaseSystem.KIND_WAVE and (plan[i]["stops"] as Array).is_empty())
+	var taken: Array[int] = []
+	for _i in int(rules["per_floor"]):
+		var free := _free(rooms, taken, int(rules["gap"]))
+		var later := free.filter(func(i: int) -> bool: return i + 1 >= int(rules["first_wave"]))
+		if not later.is_empty():
+			free = later
+		if free.is_empty():
+			break
+		taken.append(int(free[Rng.randi_range(Route.CHOICE_STREAM, 0, free.size() - 1)]))
+	for i in taken:
+		plan[i]["stops"].append(Route.CHOICE)
+
+
 static func _free(span: Array, taken: Array[int], gap: int) -> Array:
 	return span.filter(func(i: int) -> bool:
 		return taken.all(func(t: int) -> bool: return absi(i - t) >= gap))
@@ -168,7 +201,7 @@ static func _summary(depth: int, plan: Array) -> Dictionary:
 	var rooms := plan.filter(func(e: Dictionary) -> bool: return e["kind"] == PhaseSystem.KIND_WAVE)
 	var hordes := range(plan.size()).filter(func(i: int) -> bool: return plan[i]["kind"] == PhaseSystem.KIND_HORDE)
 	return {"depth": depth, "waves": plan.size(), "battles": rooms.size(), "mini": int(hordes[0]) + 1,
-		"shops": with.call(Route.SHOP), "events": with.call(Route.EVENT),
+		"shops": with.call(Route.SHOP), "events": with.call(Route.EVENT), "choices": with.call(Route.CHOICE),
 		"templates": plan.map(func(e: Dictionary) -> String: return e["template"]),
 		"counts": plan.map(func(e: Dictionary) -> int: return int(e["count"]))}
 

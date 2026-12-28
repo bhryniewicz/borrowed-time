@@ -1,22 +1,21 @@
 # PhaseBossBar – pasek życia bossa u góry pola (PhaseHud, 27.12.2026): na czas walki z bossem zastępuje pasek trasy.
 # Kamienna belka w żelaznych okuciach (`boss_bar_*`, art/v3/three/boss_bar/), z lewej medalion z samą głową bossa
-# (losowy ma własną, po id: medals.py) – bez nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z
-# `phase.boss.bar_ticks_hp` ([drobna, gruba] w punktach życia) i liczba „4871 / 5500”. Wąska rynienka pod spodem to
-# bieżący gruby odcinek – widać na niej każdy cios.
+# (każdy ma własną, po id: medals.py) – bez nazwy i rodzaju (autor 27.12.2026). Rynna: życie co 1 px, podziałka z
+# `phase.boss.bar_ticks_hp` ([drobna, gruba] w punktach życia) i liczba „4871 / 5500”.
+# Autor 28.12.2026: pasek o 12% mniejszy, mniejsza liczba, bez rynienki odcinka pod spodem, prawy koniec osobno od ramy.
 # Cios (`boss_hit`): krew szybko spływa, utracona część zostaje na chwilę jasna i znika płynnie z opóźnieniem; ciosy
 # zaklęcia czekają na zatrzymanie bębnów (PhaseSpellHold). „Ogranicz ruch”: krew od razu na miejscu, smuga znika naraz.
 class_name PhaseBossBar
 extends Control
 
-const FULL := Vector2(760, 84)
-const IN := Rect2(84, 26, 644, 29)  # rynna na życie (jak IN w pack.py)
-const BELT := Rect2(89, 63, 636, 7)  # rynienka bieżącego odcinka
+const FULL := Vector2(668, 82)
+const IN := Rect2(82, 28, 550, 26)  # rynna na życie (jak IN w pack.py)
 const SC := 0.5  # px ekranu na px pliku
 const FRAME := &"boss_bar_frame"
 const LIFE := &"boss_bar_life"
 const LAG := &"boss_bar_lag"
 const MEDAL_FMT := "boss_bar_medal_%s"  # <id bossa>, a bez grafiki rodzaj (mini, main)
-const MEDAL_AT := Vector2(-4, -8)  # medalion ma margines na rogi
+const MEDAL_AT := Vector2(-3.5, -7)  # medalion ma margines na cień
 const DEAD := Color(0.5, 0.5, 0.55)  # boss padł, horda jeszcze trwa
 const U := 3.0  # piksel płytek HUD-u bitwy (`plate`)
 const FINE_H := 8.0
@@ -24,7 +23,8 @@ const FINE_W := 1.0
 const THICK_W := 2.0
 const EDGE_W := 2.0  # jasny brzeg krwi
 const MIN_STEP := 5.0  # gęstszej podziałki nie rysuje (px)
-const OUTLINE := 10
+const OUTLINE := 8
+const MARK_H := 6.0  # znak na życiu: kreska u góry i u dołu rynny, środek zostaje dla liczby
 const FALL_K := 16.0  # krew dogania stan (1/s)
 const HOLD_S := 0.45
 const LAG_K := 3.5  # smuga: im dłuższa, tym szybciej (1/s)
@@ -110,15 +110,6 @@ func ticks(i: int) -> Array[float]:
 	return out
 
 
-## Bieżący gruby odcinek: [punkty w odcinku, pełny odcinek]; po równym progu znów pełny.
-func segment(hp: float) -> Array[float]:
-	var every := float(_tick(1))
-	if every <= 0.0 or every >= _max:
-		return [hp, float(_max)]
-	var left := fmod(hp, every)
-	return [every if left <= 0.0 and hp > 0.0 else left, every]
-
-
 func _tick(i: int) -> int:
 	return int(_ticks[i]) if i < _ticks.size() else 0
 
@@ -179,7 +170,6 @@ func _draw() -> void:
 	var w := _px(_shown)
 	_fill(LAG, w, maxf(w, _lag_px))
 	_fill(LIFE, 0.0, w)
-	_draw_belt()
 	_sprite(_medal, MEDAL_AT, Color.WHITE if _hp > 0 else DEAD)
 
 
@@ -196,16 +186,6 @@ func _sprite(id: StringName, at: Vector2, col := Color.WHITE) -> void:
 	draw_texture_rect(tex, Rect2(at, tex.get_size() * SC), false, col)
 
 
-func _draw_belt() -> void:
-	var s := segment(_shown)
-	var w := roundf(BELT.size.x * clampf(s[0] / maxf(1.0, s[1]), 0.0, 1.0))
-	if w <= 0.0:
-		return
-	draw_rect(Rect2(BELT.position, Vector2(w, BELT.size.y)), Pal.FLESH_DARK)
-	draw_rect(Rect2(BELT.position, Vector2(w, FINE_W)), Pal.FLESH)
-	draw_rect(Rect2(BELT.position + Vector2(0, BELT.size.y - THICK_W), Vector2(w, THICK_W)), Pal.SCAB)
-
-
 func _draw_scale() -> void:
 	var w := _px(_shown)
 	for x in ticks(0):
@@ -216,13 +196,20 @@ func _draw_scale() -> void:
 		_over.draw_rect(Rect2(IN.position + Vector2(x - THICK_W * 0.5, 0), Vector2(THICK_W, IN.size.y)), col)
 	if w > EDGE_W and w < IN.size.x:
 		_over.draw_rect(Rect2(IN.position + Vector2(w - EDGE_W, 0), Vector2(EDGE_W, IN.size.y)), Pal.BONE)
-	var f := get_theme_font(&"font", &"LabelTitle")
-	var px := get_theme_font_size(&"font_size", &"LabelTitle")
+	var f := get_theme_font(&"font", &"LabelLabel")
+	var px := get_theme_font_size(&"font_size", &"LabelLabel")
 	var s := hp_text()
 	var half := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5
 	var at := (IN.get_center() + Vector2(-half, (f.get_ascent(px) - f.get_descent(px)) * 0.5)).round()
 	_over.draw_string_outline(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, OUTLINE, Pal.VOID)
 	_over.draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Pal.BONE)
+
+
+## Znak na życiu w `x` (układ `c`), `top` – góra rynny: przerwana kreska, która nie wchodzi na liczbę.
+static func mark(c: CanvasItem, x: float, top: float, col: Color) -> void:
+	for y: float in [top, top + IN.size.y - MARK_H]:
+		c.draw_rect(Rect2(x - 2.0, y, 4.0, MARK_H), Pal.VOID)
+		c.draw_rect(Rect2(x - 1.0, y, 2.0, MARK_H), col)
 
 
 ## Żelazna płytka HUD-u bitwy (także PhaseSpellRow): twardy cień, obrys, lico `void-2`, jasna górna krawędź.

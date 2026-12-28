@@ -2,12 +2,18 @@
 # ołtarza spływa zielony dym, a z osi wajchy lecą iskry. Bębny zostają odsłonięte; bez wstrząsu ekranu, bo gracz
 # klika często. Kolejne pociągnięcia biorą na zmianę warianty a/b. Taśmy i przesunięcia: data/spell_fx/_pull.json
 # (liczone od środka rzędu wnęk). „Ogranicz ruch”: sam błysk obręczy, bez pary, dymu i iskier.
+# Panel z zaklęciami na kamieniach (29.12.2026) ma własny pokaz – łuki, zieleń, dźwignię; te taśmy są malowane pod
+# dawny ołtarz (obręcz, gzyms) i nie grają.
 extends RefCounted
 
+const STONES := preload("res://scripts/ui/battle_spell_stones.gd")
 const TURN := &"pull_fx_turn"  # licznik na dyspozytorze: skrypt pokazu powstaje od nowa przy każdym pociągnięciu
 
 
 func play(ctx: RefCounted) -> void:
+	if STONES.wanted():
+		ctx.impact()
+		return
 	var turn := int(ctx.hub.get_meta(TURN, 0))
 	ctx.hub.set_meta(TURN, 1 - turn)
 	var near := "a" if turn == 0 else "b"

@@ -1,6 +1,6 @@
 extends GutTest
 # Feedback autora 14.11.2026 (decyzja autora 14.11.2026 (feedback)): B – pomocnicy bez limitu miejsc (no_free_machine);
-# C – Lada +1 SLOT; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
+# C – efekt add_floor_slot; F – staty Z3–Z13, Z14 (Upust Krwi), Z15.
 
 const Calm := preload("res://tests/fixtures/calm.gd")
 const LegacyBalance := preload("res://tests/fixtures/legacy_balance.gd")
@@ -12,7 +12,7 @@ var rec: RefCounted = null
 func before_each() -> void:
 	Calm.apply()
 	DB.balance.override("helpers.enabled", true)
-	DB.balance.override("counter.shelf_size", 99)  # cala pula na polce
+	DB.balance.override("counter.shelf_by_floor", [99])  # cala pula na polce
 	LegacyBalance.apply()
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
@@ -41,13 +41,6 @@ func _buy(item: String, extra: Dictionary = {}) -> Dictionary:
 	return GameAPI.decide({"id": "buy_counter", "params": params})
 
 
-func _counter_action(item: String) -> Dictionary:
-	for a in GameAPI.available_actions():
-		if a["id"] == &"buy_counter" and str(a["params"].get("item", "")) == item:
-			return a
-	return {}
-
-
 # --- B: pomocnicy bez limitu ----------------------------------------------------------------------------------
 
 func test_slots_block_restores_limit() -> void:
@@ -59,26 +52,16 @@ func test_slots_block_restores_limit() -> void:
 	assert_true(Run.helpers.can_add())
 
 
-# --- C: +1 SLOT ------------------------------------------------------------------------------------------------
+# --- C: add_floor_slot (towar +1 SLOT usuniety 28.12.2026) -----------------------------------------------------
 
-## Towar zdjety z puli na czas wylaczenia limitu Gniazd (requires_unlock) – test sprawdza stare zachowanie.
-func test_floor_slot_price_growth_and_limit() -> void:
-	DB.balance.override("floor.slots_block", true)
-	Run.effects.unlocked_items[&"floor_slot"] = &"test"
-	if not Run.counter.shelf.has(&"floor_slot"):
-		Run.counter.shelf.append(&"floor_slot")
+func test_floor_slot_effect_and_limit() -> void:
 	rec = Recorder.new(["floor_slot_added"])
-	Run.blood = 100000
 	var before := Run.slots_total
-	var p0 := Run.counter.price(&"floor_slot")
-	assert_eq(p0, int(_b("counter.floor_slot_cost")))
-	assert_true(bool(_buy("floor_slot")["ok"]))
+	assert_true(Run.effects.apply_effect({"type": "add_floor_slot"}, &"test"))
 	assert_eq(Run.slots_total, before + 1)
-	assert_eq(Run.counter.price(&"floor_slot"),
-		ResolveSystem.round_currency(float(_b("counter.floor_slot_cost")) * float(_b("counter.floor_slot_growth"))))
 	assert_eq(rec.call(&"count", "floor_slot_added"), 1)
 	Run.slots_total = Run.floor_sys.max_slots()
-	assert_eq(_counter_action("floor_slot")["why_disabled"], CounterSystem.WHY_FLOOR_FULL)
+	assert_false(Run.effects.apply_effect({"type": "add_floor_slot"}, &"test"))
 
 
 # --- D: faza demona --------------------------------------------------------------------------------------------

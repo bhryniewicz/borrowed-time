@@ -1,36 +1,30 @@
-# Prowadząca z Kadr w oknie rozmowy: czarny kaptur bez twarzy, minę niesie poza i rekwizyt, mówienie to ruch kaptura
-# i dłoni. Taśma mówienia ma pozę spokojną, więc przy pozach `impatient` i `scared` porusza się cały kadr (o 1–2 px).
-# `tape` – duży obraz z własną taśmą (okno na cały ekran), bez min. „Ogranicz ruch”: sama poza.
+# Prowadząca z Kadr w oknie rozmowy: malowana postać w kapturze (art/v3/tut_hr3), taśma 4 klatek – mówienie to
+# przechył kaptura. Ten sam obraz w kafelku dzwonka i w kamerce w rogu (`tut_hr_cam`), większy w oknie rozmowy
+# (`tut_hr_call`). „Ogranicz ruch”: klatka 0.
 extends Control
 
 const ART := preload("res://scripts/ui/tutorial/tut_art.gd")
 const MASK := preload("res://shaders/tutorial_mask.gdshader")
-const FPS := 9.0
-const ORDER: Array[int] = [0, 1, 2, 1, 3, 1, 2, 3]
-const TALKERS: Array[String] = ["neutral", "smile"]
-const BOB: Array[float] = [0.0, -1.0, -2.0, -1.0]
+const CAM := &"tut_hr_cam"
+const FPS := 7.0
+const ORDER: Array[int] = [0, 1, 3, 1, 0, 2, 0, 1, 2]
 
-var mood := "neutral":
-	set(v):
-		mood = v
-		queue_redraw()
 var talking := false:
 	set(v):
 		if v != talking:
 			talking = v
 			_t = 0.0
 			queue_redraw()
-var tape := &""
-var head := false  # sama postać (kwadratowe pole)
+var _tape := CAM
 var _t := 0.0
 
 
 ## `mask` – kształt okienka (alfa grafiki), "" = prostokąt pod ramą.
-func _init(r := Rect2(0, 0, 640, 480), only_head := false, mask := &"") -> void:
+func _init(r: Rect2, tape := CAM, mask := &"") -> void:
 	name = "Portrait"
 	position = r.position
 	size = r.size
-	head = only_head
+	_tape = tape
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -50,15 +44,6 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var px := Vector2i(size)
 	var move := talking and not Settings.reduce_motion
-	var i := int(_t * FPS)
-	if tape != &"":
-		draw_texture_rect(ART.cell(tape, ORDER[i % ORDER.size()] if move else 0), Rect2(Vector2.ZERO, size), false)
-		return
-	if move and mood in TALKERS:
-		draw_texture(ART.face(mood, px, ORDER[i % ORDER.size()], head), Vector2.ZERO)
-		return
-	var dy := BOB[i % BOB.size()] if move else 0.0
-	var tex := ART.face(mood, px, -1, head)
-	draw_texture_rect(tex, Rect2(0, dy, size.x, size.y + 2.0), false)
+	var i := ORDER[int(_t * FPS) % ORDER.size()] if move else 0
+	draw_texture_rect(ART.shot(_tape, i, Vector2i(size), material != null), Rect2(Vector2.ZERO, size), false)

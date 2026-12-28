@@ -1,6 +1,6 @@
 # Okno komunikatora Undevil (samouczek, 27.12.2026): tlo aplikacji (rozmyte), kafel dzwoniacej, okrag portretu, zielona
 # sluchawka, duze okno rozmowy, maly kafel do rogu. Malowane: szum pedzla, krawedz swiatla z lewej-gory, drzacy tusz.
-import sys, numpy as np, cv2
+import pathlib, sys, numpy as np, cv2
 OUT=sys.argv[1]
 def rgb(h): return np.array([int(h[i:i+2],16) for i in (1,3,5)],np.float32)/255
 def blur(a,s): return cv2.GaussianBlur(np.asarray(a,np.float32),(0,0),s)
@@ -45,26 +45,13 @@ def bg():
     p=P(1920,1080,10); p.paint(p.rect(-20,-20,1960,1120),rgb('#1c1823'),2,.14,0)
     p.paint(p.rect(0,0,1920,74),rgb('#4d1520'),4,.14); p.paint(p.rect(560,16,700,42),rgb('#2a141b'),3,sink=True)
     p.paint(p.rect(0,74,104,1006,0),rgb('#120f17'),4)
-    for i in range(6): p.paint(p.rect(26,110+i*108,52,52,10),(RED if i==1 else rgb('#4b4256'))*1.0,4)
     p.paint(p.rect(104,74,430,1006,0),rgb('#25202e'),4)
-    cols=['#6d2530','#3b5a43','#57476a','#6b5a50','#443a58','#6d2530','#3f5b47','#57476a']
-    for i in range(8):
-        y=112+i*116
-        if i==2: p.paint(p.rect(112,y-10,414,108,8),rgb('#43364f'),4)
-        p.paint(p.circ(172,y+44,38),rgb(cols[i]),4,ink=2)
-        for m,c in p.hood(172,y+48,27,rgb('#17131c')): p.put(m*p.circ(172,y+44,37),c)
-        for j,w in enumerate((190,250-(i*37)%90)): p.paint(p.rect(236,y+22+j*30,w,14,4),BONE*(.62 if j==0 else .36),2,ink=0)
-        if i%3==0: p.paint(p.circ(492,y+44,13),rgb('#c02a36'),2,ink=0)
-    p.paint(p.rect(534,74,1386,92,0),rgb('#2d2637'),4); p.paint(p.rect(570,104,330,28,6),BONE*.66,2,ink=0)
-    y=206
-    for i,(r,w,h) in enumerate(((0,620,110),(0,430,74),(1,560,128),(0,720,150),(1,400,78),(1,640,104))):
-        x=1880-w if r else 640; p.paint(p.rect(x,y,w,h,12),rgb('#5a1a25') if r else rgb('#443b50'),5)
-        for j in range(max(1,h//38)): p.paint(p.rect(x+26,y+20+j*34,w-60-(j*83)%170,13,4),BONE*.6,2,ink=0)
-        if not r: p.paint(p.circ(590,y+34,30),rgb(cols[(i+2)%8]),3)
-        y+=h+24
-    p.paint(p.rect(570,980,1310,70,10),rgb('#16131b'),4,sink=True); p.paint(p.rect(1800,992,64,46,8),rgb('#2f6b3d'),4)
+    cols=['#6d2530','#57476a','#3b5a43','#57476a']
+    for i in range(4):  # 29.12: tylko kilka duzych plam, bez drobnych pozycji
+        y=130+i*230; p.paint(p.circ(190,y+70,58),rgb(cols[i]),4,ink=2); p.paint(p.rect(280,y+48,210-(i*47)%80,40,8),BONE*.4,2,ink=0)
+    for r,x,y,w,h in ((0,640,170,640,170),(1,1220,430,640,170),(0,640,690,520,170)): p.paint(p.rect(x,y,w,h,14),rgb('#5a1a25') if r else rgb('#443b50'),5)
     yy,xx=np.mgrid[0:1080,0:1920].astype(np.float32); d=np.hypot((xx-960)/1200,(yy-540)/760)
-    c=blur(p.c,13)
+    c=blur(p.c,26)
     c+=np.exp(-((xx-960)/620)**2-((yy-520)/420)**2)[...,None]*rgb('#5d3f70')*.16      # fioletowa poswiata jak przy klasach
     p.c=np.clip(c*.80*(1-.55*np.clip(d,0,1.2)**2)[...,None]+noise(5,1.2,1.2,(1080,1920))[...,None]*.004,0,1); p.a[:]=1; cv2.imwrite(f'{OUT}/tut_app_bg.png',(p.c[...,::-1]*255+.5).astype(np.uint8))
 def frame(p,x,y,w,h,b,col=SLATE):
@@ -107,21 +94,18 @@ def window():
     lamp(p,50,46,15)
     # kafel nowego pracownika: kamera wylaczona, sama sylwetka
     p.paint(p.rect(1316,132,556,312,10),rgb('#2b2434'),6,.16,2)
-    q=p.rect(1326,142,536,292,8); yy,xx=np.mgrid[0:1080,0:1920].astype(np.float32)
-    p.c+=(np.exp(-((xx-1594)/170)**2-((yy-270)/130)**2)*q)[...,None]*rgb('#5f4470')*.45
-    for h,c in p.hood(1594,310,118,rgb('#17131d')): p.put(p.warp(h,1.2)*q,c)
+    q=p.rect(1326,142,536,292,8)
+    im=cv2.imread(str(pathlib.Path(__file__).resolve().parents[5]/'assets/sprites/characters/screen/char_screen_condemned.png'))[180:180+457,756:756+840,::-1]
+    cam=np.zeros((1080,1920,3),np.float32); cam[142:434,1326:1862]=cv2.resize(im,(536,292),interpolation=cv2.INTER_AREA)/np.float32(255)
+    p.put(p.warp(q,1.),np.clip(cam*1.25,0,1))  # nowy pracownik = ta sama malowana postac co na ekranie bohatera
     p.save('tut_call_window')
-# ---------- KAFEL W ROGU 232x268 x2, maska 188x232 ----------
+# ---------- KAMERKA W ROGU 108x108 x2 (29.12.2026) ----------
 def small():
     F=[]
     for on in(False,True):
-        p=P(232,268,120); m=p.rect(12,8,208,248,10); p.shadow(m,5,2,5,.7); p.paint(m,SLATE*.80,4,.14,2)
-        for y in(70,140,205): p.put(p.rect(12,y,11,2,0)+p.rect(209,y+18,11,2,0),INK,.6)
-        p.paint(p.rect(14,10,204,26,7),rgb('#4a141e'),3,.12,1.5)
-        v=p.rect(23,38,186,207,6); s=1-blur(v,6); p.hole(v); k=p.a.copy(); p.put(np.clip(s*1.4,0,1)*v,INK*.5,.8); p.a=np.maximum(k*(1-v),p.a*v); lamp(p,32,23,8,on)
-        for x in(150,172,194): p.put(p.circ(x,23,3.4),BONE*.55,.8)
-        F.append(np.dstack([p.c[...,::-1],p.a]))
+        p=P(216,216,120); m=p.rect(8,8,200,200,10); p.shadow(m,6,3,6,.7); p.paint(m,SLATE*.8,5,.14,3)
+        v=p.rect(22,22,172,172,6); s=1-blur(v,7); p.hole(v); k=p.a.copy(); p.put(np.clip(s*1.4,0,1)*v,INK*.5,.8); p.a=np.maximum(k*(1-v),p.a*v); lamp(p,40,40,11,on)
+        a=cv2.resize(np.dstack([p.c[...,::-1]*p.a[...,None],p.a]),(108,108),interpolation=cv2.INTER_AREA); a[...,:3]/=np.maximum(a[...,3:],1e-4); F.append(a)
     cv2.imwrite(f'{OUT}/tut_frame_small.png',(np.clip(np.hstack(F),0,1)*255+.5).astype(np.uint8))
-    q=P(188,232); q.a=q.rect(0,18,188,211,4); q.c[:]=1; q.save('tut_frame_mask')
 for f in(bg,tile,ring,answer,window,small):
     if len(sys.argv)<3 or f.__name__ in sys.argv[2:]: f()

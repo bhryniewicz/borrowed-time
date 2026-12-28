@@ -13,7 +13,7 @@ static func apply(floor_s: float = FLOOR_S) -> void:
 	DB.balance.override("phase.floor_time_s.min", floor_s)
 	DB.balance.override("phase.floor_time_s.max", floor_s)
 	DB.balance.override("phase.time_sources", SOURCES)
-	DB.balance.override("phase.wait_for_play", false)
+	DB.balance.override("phase.clock.runs_in_prep", true)
 	DB.balance.override("phase.route.shop_only_on_route", false)  # zakupy bez przystanku; blokada: test_phase_route
 	DB.balance.override("reels.fuel", "time")  # bez monet na start; monety: test_reel_fuel
 

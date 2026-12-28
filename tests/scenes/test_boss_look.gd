@@ -1,5 +1,5 @@
 # Wspólny wygląd losowych bossów (28.12.2026): własny medalion na pasku życia, postać z cyframi bez odbijania,
-# mocniejszy kontur ciemnych postaci i zwinięta tabliczka zapowiedzi, która rozwija się po kliknięciu.
+# jaśniejsze ciemne postacie i zwinięta tabliczka zapowiedzi, która rozwija się po kliknięciu.
 extends GutTest
 
 const PREVIEW := preload("res://scripts/ui/boss_fx/_preview.gd")
@@ -29,15 +29,16 @@ func test_figure_with_digits_never_flips() -> void:
 		assert_eq(fig.face, float(row[1]), "efekty umiejętności patrzą tak samo")
 
 
-func test_dark_figures_get_a_stronger_rim() -> void:
+func test_dark_figures_are_brighter_and_die_without_outline() -> void:
 	for id in DARK:
 		var fig := BossFigure.new()
 		add_child_autofree(fig)
 		fig.enter({"figure": String(id), "kind": "mini"})
-		var common := float(DB.balance.get_value("ui.creature_look.rim_alpha", 0.0))
-		assert_gt(float(fig._mat.get_shader_parameter(&"rim_alpha")), common, String(id))
+		var common := float(DB.balance.get_value("ui.creature_look.boss_gain", 0.0))
+		assert_gt(float(fig._mat.get_shader_parameter(&"gain")), common, String(id))
+		assert_true(fig._mat.get_shader_parameter(&"outline"), String(id))
 		fig.die()
-		assert_eq(float(fig._mat.get_shader_parameter(&"rim_alpha")), 0.0, "rozpad bez konturu")
+		assert_false(fig._mat.get_shader_parameter(&"outline"), "rozpad bez konturu")
 
 
 func test_preview_is_one_line_until_clicked() -> void:

@@ -100,11 +100,14 @@ static func to_json(deep_open: bool) -> Dictionary:
 ## Rozliczenie zycia (LevelSystem.settle): pieczatki za bossow glownych tej postaci ->
 ## summary.unlocked_floors {from, to, lore_key, character} ({} = nic nowego; depth_unlocked) i
 ## summary.unlocked_difficulties [id] (poziomy trudnosci otwarte dla niej wlasnie teraz).
+## summary.floors_news = pierwsze takie odblokowanie w calej grze (Meta.floors_announced): punkt na raporcie
+## i telefon z Kadr.
 static func settle(summary: Dictionary, main_bosses: Array[int]) -> void:
 	var who := Run.character
 	var was_open := is_open(who)
 	var locked := Difficulty.locked_ids(who)
 	summary["unlocked_floors"] = {}
+	summary["floors_news"] = false
 	var by: Dictionary = Meta.boss_stamps.get(String(who), {})
 	for at in main_bosses:
 		by[str(at)] = int(by.get(str(at), 0)) + 1
@@ -115,6 +118,8 @@ static func settle(summary: Dictionary, main_bosses: Array[int]) -> void:
 		return
 	summary["unlocked_floors"] = {"from": base() + 1, "to": deep(), "lore_key": LORE_KEY_FMT % base(),
 		"character": String(who)}
+	summary["floors_news"] = not Meta.floors_announced
+	Meta.floors_announced = true
 	EventBus.emit(&"depth_unlocked", (summary["unlocked_floors"] as Dictionary).merged({"boss_floor": base()}))
 
 

@@ -1,10 +1,13 @@
-# Czytelność stworów na posadzce (27.12.2026): wspólny materiał stwora i bossa (shaders/creature.gdshader) i miękki cień
-# pod nogami. Liczby: data/balance.json → ui.creature_look. Nic się tu nie rusza, więc „Ogranicz ruch” nie ma wpływu.
+# Czytelność stworów na posadzce: wspólny materiał stwora i bossa (shaders/creature.gdshader) i miękki cień pod nogami.
+# Jasność i cień: data/balance.json → ui.creature_look; kontur (jeden dla wszystkich) → ui.creature_outline.
+# Nic się tu nie rusza, więc „Ogranicz ruch” nie ma wpływu.
 extends RefCounted
 
 const SHADER := preload("res://shaders/creature.gdshader")
 const KEY := "ui.creature_look"
-const RIM: Array[StringName] = [&"rim_px", &"rim_alpha", &"rim_low", &"halo_px", &"halo_alpha"]
+const OUTLINE := "ui.creature_outline"
+const LINE: Array[StringName] = [&"line_px", &"line_alpha", &"edge_px", &"edge_alpha", &"edge_low", &"halo_px",
+	&"halo_alpha"]
 const WINDOWS := 4  # tyle okien ma shader
 
 static var _shadow: GradientTexture2D
@@ -14,13 +17,11 @@ static func number(key: StringName) -> float:
 	return float(DB.balance.get_value("%s.%s" % [KEY, key], 0.0))
 
 
-## `look` – poprawki jednej figury z jej wpisu w data/assets.json (pole `look`: gain, gamma i klucze RIM).
+## `look` – jasność jednej figury z jej wpisu w data/assets.json (pole `look`: gain, gamma).
 static func material(boss := false, look: Dictionary = {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
-	m.set_shader_parameter(&"rim_color", Pal.BONE)
-	for k in RIM:
-		m.set_shader_parameter(k, number(k))
+	_outline(m)
 	m.set_shader_parameter(&"gain", number(&"boss_gain" if boss else &"gain"))
 	m.set_shader_parameter(&"gamma", number(&"boss_gamma" if boss else &"gamma"))
 	m.set_shader_parameter(&"window_alpha", number(&"window_alpha"))
@@ -29,10 +30,18 @@ static func material(boss := false, look: Dictionary = {}) -> ShaderMaterial:
 	return m
 
 
+static func _outline(m: ShaderMaterial) -> void:
+	var o: Dictionary = DB.balance.get_value(OUTLINE, {})
+	m.set_shader_parameter(&"outline", bool(o.get("enabled", false)))
+	m.set_shader_parameter(&"line_color", TabBackdrop.tok(o.get("line_color", "VOID")))
+	m.set_shader_parameter(&"edge_color", TabBackdrop.tok(o.get("edge_color", "BONE")))
+	for k in LINE:
+		m.set_shader_parameter(k, float(o.get(String(k), 0.0)))
+
+
 ## Bez konturu: rozpad w popiół i kałuża krwi nie dostają obwódki.
-static func no_rim(m: ShaderMaterial) -> void:
-	m.set_shader_parameter(&"rim_alpha", 0.0)
-	m.set_shader_parameter(&"halo_alpha", 0.0)
+static func no_outline(m: ShaderMaterial) -> void:
+	m.set_shader_parameter(&"outline", false)
 
 
 ## Okna w figurze: środek i promienie w px węzła, puste = pełna figura.

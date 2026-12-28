@@ -24,7 +24,8 @@ func _run() -> void:
 	DB.bosses = DB.bosses.filter(func(b: Dictionary) -> bool: return b["pool"] != "random" or b["id"] == _o["boss"])
 	GameAPI.start_life({"seed": int(_o["seed"]), "overrides": {"phase.paths.layout": str(_o["layout"]),
 		"phase.route.shop_every_floors": 0, "phase.route.event.enabled": false, "phase.boss_card.enabled": false,
-		"phase.boss.mini_hp": 90000, "phase.floor_time_s.min": 600, "phase.floor_time_s.max": 600}})
+		"phase.boss.mini_hp": 90000,
+		"phase.boss.random_hp": 90000, "phase.floor_time_s.min": 600, "phase.floor_time_s.max": 600}})
 	_panel = get_tree().root.find_children("*", "SidePanelJ4", true, false)[0]
 	_nests = get_tree().root.find_child("Cellar", true, false).get_node(^"Nests")
 	for at: int in TRAP_AT:

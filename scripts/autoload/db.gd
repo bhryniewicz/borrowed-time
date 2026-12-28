@@ -26,6 +26,7 @@ const TRAP_ABILITIES_DIR := "res://data/trap_abilities"
 const BOSS_ABILITIES_DIR := "res://data/boss_abilities"
 const FLOORS_PATH := "res://data/floors.json"
 const BOSSES_PATH := "res://data/bosses.json"
+const BESTIARY_PATH := "res://data/bestiary.json"
 ## Uklad sal: gniazda, obchod, wejscia (RoomLayout).
 const ROOMS_PATH := "res://data/rooms.json"
 const RoomLayoutRules := preload("res://scripts/systems/room_layout_rules.gd")
@@ -69,6 +70,8 @@ var circles: Array = []
 var floors: Dictionary = {}
 ## data/bosses.json -> "bosses" (pula bossow) – czyta PhaseSystem.BossPool.
 var bosses: Array = []
+## data/bestiary.json -> "groups" (grupy stworow w Dzienniku) – czyta Run.Journal.
+var bestiary: Array = []
 ## data/rooms.json (layouts, rooms, by_floor_name) – czyta RoomLayout.
 var rooms: Dictionary = {}
 ## data/side_deals/deals.json (firms, offers) – czyta SideDealSystem.
@@ -100,6 +103,7 @@ func reload() -> void:
 	alembic_tables = _load_dict(ALEMBIC_TABLE_PATH, "tables")
 	floors = _load_whole(FLOORS_PATH)
 	bosses = _load_list(BOSSES_PATH, "bosses")
+	bestiary = _load_list(BESTIARY_PATH, "groups")
 	rooms = _load_whole(ROOMS_PATH)
 	side_deals = _load_whole(SIDE_DEALS_PATH)
 	share_track = _load_whole(SHARE_TRACK_PATH)
@@ -418,6 +422,7 @@ func validate() -> Array[String]:
 	out.append_array(Run.Difficulty.validate(_string_keys()))
 	out.append_array(PhaseSystem.Checks.validate())
 	out.append_array(PhaseSystem.BossPool.validate(_string_keys()))
+	out.append_array(Run.Journal.validate(_string_keys()))
 	out.append_array(RoomLayoutRules.validate())
 	out.append_array(BattleReelSystem.validate())
 	out.append_array(TrapSystem.Field.validate(_string_keys()))
@@ -563,6 +568,8 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 				out.append_array(_validate_effect(inner2, catalog, stat_kinds))
 		"battle_manual_part":
 			out.append_array(BattleReelSystem.BattleTrigger.validate_effect(d))
+		"battle_fuel_set":
+			out.append_array(BattleReelSystem.BattleFuel.validate_effect(d))
 		"flag_set":
 			if stat_kinds.get(str(d.get("flag", "")), "") != "flag":
 				out.append("flag_set: '%s' nie jest flaga w stats.json" % d.get("flag"))
@@ -580,7 +587,7 @@ func _validate_effect(e: Variant, catalog: Dictionary, stat_kinds: Dictionary) -
 ## M4: pozycje Lady (unikalne id, efekt z katalogu, sciezki balance.json istnieja, klucze tekstow), klucze tekstow
 ## krysztalow i czesci.
 func _validate_m4() -> Array[String]:
-	var out: Array[String] = []
+	var out: Array[String] = CounterSystem.validate()
 	var keys := _string_keys()
 	var catalog := {}
 	for e: Variant in effects:
@@ -605,6 +612,8 @@ func _validate_m4() -> Array[String]:
 			out.append("%s: efekt spoza effects_catalog.json" % where)
 		elif str((eff as Dictionary)["type"]) == String(BattleReelSystem.BattleTrigger.EFFECT):
 			out.append_array(BattleReelSystem.BattleTrigger.validate_effect(eff))
+		elif str((eff as Dictionary)["type"]) == String(BattleReelSystem.BattleFuel.EFFECT):
+			out.append_array(BattleReelSystem.BattleFuel.validate_effect(eff))
 		out.append_array(_validate_paths(where, it))
 		for field: String in ["name_key", "desc_key", "say_key"]:
 			var key := str(it.get(field, ""))

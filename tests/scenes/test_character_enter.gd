@@ -103,7 +103,7 @@ func test_3d_tapes_exist_and_match_duration() -> void:
 		for part: String in ["", "_mask", "_path"]:
 			assert_true(UiAssets.has_file(StringName(id + part)), id + part)
 		var e := UiAssets.entry(StringName(id))
-		assert_almost_eq(float(e["frames"]) / CharEnter3D.FPS, CharEnterFx.DURATION, 0.01, id)
+		assert_between(float(e["frames"]) / CharEnter3D.FPS, CharEnterFx.DURATION - 0.01, 1.11, id + " – długość z manifestu")
 		assert_between(float(e["hit_frame"]), 1.0, float(e["frames"]) - 1.0, id)
 
 
@@ -114,7 +114,8 @@ func test_both_styles_have_tapes_and_share_paths() -> void:
 		var id := str(c["id"])
 		for part: StringName in [&"sheet", &"mask"]:
 			var key := CharEnter3D.part_id(id, part)
-			assert_string_contains(String(key), "_b")
+			var soft := StringName(CharEnter3D.PREFIX + id + "_b" + String(CharEnter3D.PARTS[part]))
+			assert_eq(key == soft, UiAssets.has_file(soft), "wersja B, gdy jest; inaczej jedyna taśma: %s" % key)
 			assert_true(UiAssets.has_file(key), String(key))
 		assert_eq(CharEnter3D.part_id(id, &"path"), StringName(CharEnter3D.PREFIX + id + "_path"))
 

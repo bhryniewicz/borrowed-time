@@ -12,5 +12,6 @@ python3 pack.py /tmp/raw && godot --headless --import
   w `side_panel_v6_top` ciemną wnęką i rzucają cień na kamień.
 - `hood_fx.png` – mapa światła (R pustka, G podszewka i rąbek, B krawędź z aureolą); barwi ją i rusza mgłą
   `shaders/panel_hood_glow.gdshader`.
-- `lamp_off.png` (ciemne szkło) i `lamp_<white|red|green>_on.png` – lampki w barwie klasy (`pack.py RAW --lampki`).
+- `lamp_off.png` (ciemne szkło) i `lamp_<white|red|green>_on.png` – lampki w barwie klasy (`pack.py RAW --lampki`);
+  `lamp_blue_on.png` (Zegarmistrz) = zielona przebarwiona: `art/v3/char_screen_clockmaker_blue.py --lampka`.
 - Ikona ładunku na karcie postaci: `art/v3/gen_icon_charge_hood.py`.

@@ -254,11 +254,11 @@ func _draw_notches(at: Vector2) -> void:
 		if hp <= 0.0:
 			return
 		var x := roundf(at.x + PhaseBossBar.IN.size.x * hp)
+		PhaseBossBar.mark(_status, x, at.y, Pal.ALARM)
 		_status.draw_colored_polygon(PackedVector2Array([Vector2(x - NOTCH - 2, at.y - 6), Vector2(x + NOTCH + 2, at.y - 6),
 			Vector2(x, at.y + NOTCH + 5)]), Pal.VOID)
 		_status.draw_colored_polygon(PackedVector2Array([Vector2(x - NOTCH, at.y - 5), Vector2(x + NOTCH, at.y - 5),
 			Vector2(x, at.y + NOTCH + 2)]), Pal.ALARM)
-		_status.draw_line(Vector2(x, at.y), Vector2(x, at.y + PhaseBossBar.IN.size.y), Pal.ALARM, 2.0)
 
 
 func _draw_status(at: Vector2) -> void:

@@ -17,7 +17,8 @@ func _run() -> void:
 		"generator": false}, true)
 	GameAPI.start_life({"seed": 11, "overrides": {"phase.paths.layout": "ring", "phase.route.shop_every_floors": 0,
 		"phase.route.event.enabled": false, "phase.boss_card.enabled": false, "phase.boss.main_hp": int(_o["hp"]),
-		"phase.boss.mini_hp": int(_o["hp"])}})
+		"phase.boss.mini_hp": int(_o["hp"]),
+		"phase.boss.random_hp": int(_o["hp"])}})
 	_panel = get_tree().root.find_children("*", "SidePanelJ4", true, false)[0]
 	_nests = get_tree().root.find_child("Cellar", true, false).get_node(^"Nests")
 	for t: String in str(_o["traps"]).split(","):

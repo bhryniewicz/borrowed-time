@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _horda() -> void:
 	DB.balance.override("phase.boss.mini_hp", 5000)
+	DB.balance.override("phase.boss.random_hp", 5000)
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
 	_hud.sign_view.clear()
 	while not _hud.visible or SceneTransition3D.covering(get_tree()) \

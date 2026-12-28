@@ -8,6 +8,7 @@ const Firm := preload("res://scripts/systems/floor_firm.gd")
 const NAMES := ["descend_offered", "event_doors_offered"]
 const DEALS := {"nimbus": ["merit_bonus", "staff_rate"], "sulphur": ["overpressure", "head_contract"]}
 const ROLLS := 10000
+const TWO_FIRMS := {"side_deals.one_firm_per_run": false}
 
 var rec: RefCounted
 
@@ -89,12 +90,67 @@ func test_second_floor_is_even() -> void:
 	assert_eq(Run.phase.to_json()["floor_firm"]["chance"], 0.5)
 
 
-## Losowanie zgadza sie z szansa pokazana w snapshocie; kazda umowa przechyla o krok, uniewazniona tez.
+func _bound() -> String:
+	return GameAPI.snapshot()["run"]["side_deals"]["bound"]
+
+
+## Pierwszy podpis wiaze do konca przebiegu: nizej stoi tylko ta firma, takze po uniewaznieniu umowy.
+func test_first_signature_binds_the_run() -> void:
+	for firm: String in DEALS:
+		var id: String = {"nimbus": "staff_rate", "sulphur": "head_contract"}[firm]
+		for life_seed in 4:
+			_offer(life_seed)
+			assert_eq(_bound(), "")
+			Run.phase._enter_floor(2)
+			assert_true(Run.side_deals.open(2, firm))
+			Run.side_deals.accept(id)
+			assert_eq(_bound(), firm)
+			assert_eq(Run.phase.to_json()["ahead"]["firms"][firm], 1.0)
+			for d in range(3, Run.phase.depths_total + 1):
+				if d == 4:
+					assert_eq(Run.side_deals.on_controller(), id)
+					assert_eq([_ally(), _bound()], [{}, firm])
+				Run.phase._enter_floor(d)
+				assert_eq(Run.phase.floor_firm, {"firm": firm, "chance": 1.0})
+
+
+## Bez podpisu (odmowa, ominiecie) kolejne pietro losuje dalej 50/50.
+func test_refusal_does_not_bind() -> void:
+	_offer(4)
+	Run.phase._enter_floor(2)
+	assert_true(Run.side_deals.open(2, "sulphur"))
+	Run.side_deals.decline()
+	assert_eq(_bound(), "")
+	assert_eq(Firm.chances_on(3), {"nimbus": 0.5, "sulphur": 0.5})
+
+
+## Firma przebiegu bez drukow: nie ma przystanku ani wezla na trasie, druga nie zajmuje jej miejsca.
+func test_bound_firm_out_of_papers_leaves_no_stop() -> void:
+	_offer(2, ["merit_bonus", "quartz", "staff_rate", "procedure"])
+	assert_eq(Firm.chances(), {})
+	Run.phase._enter_floor(2)
+	assert_eq(Run.phase.floor_firm, {})
+	assert_false(Run.phase.route_nodes().any(func(n: Dictionary) -> bool: return n["kind"] == "event"))
+
+
+## Zapis trzyma firme przebiegu (takze po samym uniewaznieniu); w starym zapisie druga firma znika z pietra.
+func test_save_keeps_bound_firm() -> void:
+	_offer(6, ["overpressure"])
+	assert_eq(Run.side_deals.on_controller(), "overpressure")
+	Run.phase._enter_floor(3)
+	Run.phase.floor_firm = {"firm": "nimbus", "chance": 0.4}
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(Save.run_to_dict()))), "")
+	assert_eq(_bound(), "sulphur")
+	assert_eq(Run.phase.floor_firm, {"firm": "sulphur", "chance": 1.0})
+
+
+## Bez przelacznika: losowanie zgadza sie z szansa pokazana w snapshocie; umowa przechyla o krok, uniewazniona tez.
 func test_contracts_tilt_the_draw() -> void:
 	var cases := [[[], [], 0], [["overpressure"], [], -1], [["overpressure", "onyx"], ["advance"], -3],
 		[["staff_rate", "quartz"], [], 2], [["staff_rate", "onyx"], [], 0]]
 	for c: Array in cases:
-		_offer(2, c[0])
+		_offer(2, c[0], TWO_FIRMS)
+		assert_eq(_bound(), "")
 		Run.side_deals.voided.assign(c[1])
 		var p := _num("good_chance") + _num("step") * int(c[2])
 		assert_almost_eq(float(Run.phase.to_json()["ahead"]["firms"]["nimbus"]), p, 0.0001)
@@ -105,13 +161,13 @@ func test_contracts_tilt_the_draw() -> void:
 
 
 func test_tilt_has_a_floor() -> void:
-	_offer(2, DEALS["sulphur"], {"phase.route.firms.step": 0.4})
+	_offer(2, DEALS["sulphur"], {"phase.route.firms.step": 0.4}.merged(TWO_FIRMS))
 	assert_almost_eq(float(Firm.chances()["nimbus"]), _num("min_chance"), 0.0001)
 
 
 ## Firma, ktorej zostaly tylko druki z warunkiem, nie wchodzi w gre; bez drukow obu firm nie ma przystanku.
 func test_firm_without_papers_never_comes() -> void:
-	_offer(2, ["merit_bonus", "quartz", "staff_rate", "procedure"])
+	_offer(2, ["merit_bonus", "quartz", "staff_rate", "procedure"], TWO_FIRMS)
 	assert_eq(Firm.chances(), {"nimbus": 0.0, "sulphur": 1.0})
 	for o: Dictionary in DB.side_deals["offers"]:
 		Run.side_deals.voided.append(str(o["id"]))
@@ -174,3 +230,6 @@ func test_validate() -> void:
 		DB.balance.override("phase.route.firms." + str(bad[0]), bad[1])
 		assert_eq(DB._validate_side_deals().size(), 1, str(bad[0]))
 		DB.reset_overrides()
+	DB.balance.override("side_deals.one_firm_per_run", 1)
+	assert_eq(DB._validate_side_deals().size(), 1)
+	DB.reset_overrides()

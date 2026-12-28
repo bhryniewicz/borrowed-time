@@ -116,10 +116,18 @@ signal boss_card_ended(payload: Dictionary)
 ## nodes (ile), route (wezly jak snapshot run.phase.route)}.
 @warning_ignore("unused_signal")
 signal route_changed(payload: Dictionary)
-## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|boss), wave,
-## count}.
+## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|event|
+## choice|boss), wave, count}.
 @warning_ignore("unused_signal")
 signal route_node_entered(payload: Dictionary)
+## „Co dalej?” (RoomChoice; po phase_changed choice i route_node_entered, zegar stoi): {depth, wave (sala, w ktorej
+## miejsce wejdzie wybrany pokoj), options [jak snapshot run.phase.choice.options]}.
+@warning_ignore("unused_signal")
+signal choice_offered(payload: Dictionary)
+## Gracz wybral drzwi (przed route_changed i room_transition): pola wybranych drzwi (index, id, kind, template, firm,
+## count, name_key, desc_key) + {depth, wave, waves (po zmianie planu), offered [id wszystkich drzwi]}.
+@warning_ignore("unused_signal")
+signal choice_picked(payload: Dictionary)
 ## Zjazd nizej, miedzy floor_descended a floor_entered: {from_depth, to_depth, name (klucz tekstu), seconds, pauses}.
 @warning_ignore("unused_signal")
 signal floor_transition(payload: Dictionary)
@@ -134,7 +142,7 @@ signal floor_clock_ready(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal floor_clock_started(payload: Dictionary)
 ## Przygotowania bez limitu, koniec tylko akcja start_wave / start_horde: {depth, wave, waves, kind (wave|mini|main –
-## co czeka), untimed (true)}. Zegar pietra stoi, gdy phase.wait_for_play.
+## co czeka), untimed (true)}. Czy zegar pietra leci: phase.clock.runs_in_prep.
 @warning_ignore("unused_signal")
 signal prep_started(payload: Dictionary)
 ## Gra zaczela albo przestala czekac na PLAY (takze zmiana fazy w trakcie czekania; po phase_changed): {waiting, action
@@ -142,11 +150,10 @@ signal prep_started(payload: Dictionary)
 ## main, wave, waves, count}), phase, depth}. To samo co snapshot run.phase.play.
 @warning_ignore("unused_signal")
 signal play_wait_changed(payload: Dictionary)
-## Przerwa po zwyklej fali albo po „zostaje”: {depth, wave (nastepna), waves, left_s,
-## total_s (wylosowana dlugosc)}; przy phase.wait_for_play oba 0 (bez limitu).
+## Przygotowanie po zwyklej fali albo po „zostaje”, bez limitu: {depth, wave (nastepna), waves}.
 @warning_ignore("unused_signal")
 signal break_started(payload: Dictionary)
-## {depth, wave (ktora rusza), left_s (niewykorzystane), early (true = gracz ruszyl sam)} – przed wave_started.
+## Koniec tego przygotowania (start_wave): {depth, wave (ktora rusza)} – przed wave_started.
 @warning_ignore("unused_signal")
 signal break_ended(payload: Dictionary)
 ## {depth, wave, kind (wave|horde), boss (""|mini|main), count (bez bossa), template ("" | szablon FloorGen)}.
@@ -161,7 +168,8 @@ signal wave_planned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
 ## Wylosowany uklad pietra (FloorGen; na starcie zycia, raz na pietro): {depth, waves, battles, mini (numer fali), shops
-## [numer fali, przed ktora stoja], events [tak samo], templates [na wpis, "" = horda], counts [stwory na wpis]}.
+## [numer fali, przed ktora stoja], events i choices [tak samo], templates [na wpis, "" = horda], counts [stwory na
+## wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
 ## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.
@@ -353,6 +361,9 @@ signal spell_cast(payload: Dictionary)
 ## need}.
 @warning_ignore("unused_signal")
 signal battle_trigger_changed(payload: Dictionary)
+## Efekt battle_fuel_set zmienil paliwo automatu bitewnego (battle_fuel.gd): {mode, prev (souls|currency|both), source}.
+@warning_ignore("unused_signal")
+signal battle_fuel_changed(payload: Dictionary)
 ## Dym na sali (hall_smoke.gd; Czyszczenie ogolne). Start albo ponowne rzucenie: {duration_s (ile jeszcze potrwa), dps,
 ## slow_pct (0–1), extended, source}; przed spell_cast.
 @warning_ignore("unused_signal")
@@ -636,6 +647,15 @@ signal run_cleared(payload: Dictionary)
 signal run_suspended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal quit_requested(payload: Dictionary)
+
+# Dziennik (Run.journal, journal_system.gd, 28.12.2026)
+## Pierwsze w zyciu spotkanie stwora albo bossa (wszedl na sale): {id, kind (creature|boss), group (id grupy z
+## data/bestiary.json), name_key, new_count (ile nieobejrzanych)}.
+@warning_ignore("unused_signal")
+signal journal_discovered(payload: Dictionary)
+## Dziennik obejrzany (akcja journal_seen): {count (ile bylo nowych)}.
+@warning_ignore("unused_signal")
+signal journal_seen(payload: Dictionary)
 
 # Samouczek (TutorialSystem, 26.12.2026); nieaktywny nie wysyla nic.
 ## Pytanie „uruchomic szkolenie?” na ekranie tutorial_ask: {}.

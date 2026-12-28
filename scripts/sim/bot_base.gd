@@ -33,10 +33,8 @@ var allow_tutorial: bool = false
 var cache_reads: bool = true
 ## Oferta „postaw premie” na raporcie: false = bot zawsze odmawia, true = zawsze stawia (runner: --gamble).
 var gamble: bool = false
-## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac; wait_phases = nie skracaj przerw
-## (przygotowania bez limitu bot konczy zawsze, inaczej bieg stanalby do konca zegara).
+## Petla pietra: szansa zejscia przy ofercie, ktora pozwala zostac.
 var descend_chance: float = 0.5  # ROBOCZE
-var wait_phases: bool = false
 ## Oferta obcej korporacji na trasie: szansa, ze bot podpisze losowy druk, na ktory go stac (inaczej odmawia).
 var side_deal_chance: float = 0.0
 ## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
@@ -167,14 +165,22 @@ func phase_step() -> void:
 	if not legal_of(PhaseSystem.ACTION_DESCEND).is_empty():
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])
+	choice_step()
 	side_deal_step()
 	for a in legal_of(PhaseSystem.ACTION_LEAVE_SHOP):
 		decide(a)
 	var start := legal_of(PhaseSystem.ACTION_START_HORDE)
-	if start.is_empty() and (not wait_phases or bool(state()["phase"]["untimed"])):
+	if start.is_empty():
 		start = legal_of(PhaseSystem.ACTION_START_WAVE)
 	if not start.is_empty():
 		decide(start[0])
+
+
+## „Co dalej?”: losowe drzwi.
+func choice_step() -> void:
+	var doors := legal_of(PhaseSystem.RoomChoice.ACTION_PICK)
+	if not doors.is_empty():
+		decide(doors[rng.randi_range(0, doors.size() - 1)])
 
 
 ## Oferta obcej korporacji: przy side_deal_chance > 0 losowe otwarte drzwi i podpis z ta szansa, inaczej odmowa.

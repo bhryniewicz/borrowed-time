@@ -43,7 +43,7 @@ func test_snapshot_shape() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	var p: Dictionary = GameAPI.snapshot()["run"]["phase"]
-	for k: String in ["phase", "mode", "depth", "depths", "wave", "waves", "left_s", "plan", "boss", "offer"]:
+	for k: String in ["phase", "mode", "depth", "depths", "wave", "waves", "clock", "plan", "boss", "offer"]:
 		assert_true(p.has(k), k)
 	assert_eq(p["plan"], ["wave", "horde", "wave", "horde"])
 	assert_true(bool(p["offer"]["can_stay"]))

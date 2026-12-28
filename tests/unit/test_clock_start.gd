@@ -53,6 +53,20 @@ func test_ui_hook_starts_the_clock() -> void:
 	assert_eq(Run.sand_ticks, full - 1)
 
 
+## Z czekaniem na PLAY (domyslne dane): po pokazie licznik stoi na pelnym czasie az do startu fali.
+func test_show_then_play_loses_no_time() -> void:
+	Flow.start({"phase.clock.runs_in_prep": false})
+	var full := Run.phase.floor_time_ticks
+	GameAPI.advance(DB.balance.s_to_ticks(FloorClock.seconds()))
+	assert_true(Flow.act(FloorClock.ACTION_START))
+	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_WAVE_READY))
+	GameAPI.advance(200)
+	assert_eq(Run.sand_ticks, full)
+	assert_true(Flow.act(PhaseSystem.ACTION_START_WAVE))
+	GameAPI.advance(1)
+	assert_eq(Run.sand_ticks, full - 1)
+
+
 func test_guard_starts_without_the_ui() -> void:
 	Flow.start()
 	GameAPI.advance(_guard_ticks())

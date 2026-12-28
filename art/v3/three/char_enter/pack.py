@@ -26,8 +26,8 @@ from malowanie import paint
 
 W, H, COLS = 960, 540, 7
 OUT = Path(__file__).resolve().parents[4] / "assets/anim/char_enter_3d"
-GAIN = {"clockmaker": 1.4}  # wyrównanie jasności; reszta 1,15
-IDS = ("condemned", "penitent", "gambler", "clockmaker")
+GAIN = {}  # wyrównanie jasności; reszta 1,15
+IDS = ()  # wszystkie postacie mają już własne skrypty numpy
 
 
 def load(path):

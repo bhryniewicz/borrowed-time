@@ -113,7 +113,7 @@ func _run_shots() -> void:
 	await _shot("wykaz_x_najechany" + tag)
 	_folder.sheet.close()
 	await _wait(0.2)
-	(_first("PanelTabs") as PanelTabs).open(&"shop")
+	Run.phase.phase = PhaseSystem.SHOP  # Sklep otwiera się sam na przystanku
 	await _wait(1.6)
 	await _shot("sklep" + tag)
 	var shelf := _first("GearShelf") as GearShelf

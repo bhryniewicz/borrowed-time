@@ -1,6 +1,6 @@
 extends GutTest
 # Pula losowych bossow (BossPool, pole PhaseSystem.bosses): bez powtorzen, pietro base = main, glebia z puli, zapis,
-# snapshot i zdarzenia. Zycie i czas bossa zostaja przy rodzaju (mini | main).
+# snapshot i zdarzenia. Czas bossa zostaje przy rodzaju (mini | main); zycie losowego: phase.boss.random_hp.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -91,6 +91,26 @@ func test_snapshot_and_events() -> void:
 	assert_eq(started.map(func(e: Dictionary) -> String: return e["id"]), ["mini", id])
 	assert_eq([started[1]["figure"], started[1]["victim"]], [p["boss"]["figure"], Run.phase.boss_id])
 	assert_eq(rec.call(&"of", "boss_spawned")[1]["id"], id)
+
+
+## Mini-boss w srodku pietra i losowy z konca pietra maja osobne zycie; poziom trudnosci mnozy oba.
+func test_random_and_mini_have_own_hp() -> void:
+	var h := {"kind": "horde", "count": 1}
+	var hp := {"phase.boss.mini_hp": 900, "phase.boss.random_hp": 2500, "phase.boss.main_hp": 5500}
+	for row: Array in [[[[h, h], [h]], "mini", 900], [[[h], [h]], "random", 2500], [[[h]], "main", 5500]]:
+		for mult: float in [1.0, 1.5]:
+			Flow.start(hp, row[0])
+			Run.effects.add_mod(&"creature_hp_mult", &"mult", mult, &"test")
+			assert_true(Flow.until(PhaseSystem.HORDE))
+			var boss: Dictionary = _phase()["boss"]
+			assert_eq([boss["pool"], boss["hp_max"]], [row[1], roundi(row[2] * mult)])
+			Flow.stop()
+
+
+func test_random_hp_is_validated() -> void:
+	DB.balance.override("phase.boss.random_hp", 0)
+	assert_true(DB.validate().any(func(m: String) -> bool: return m.contains("phase.boss.random_hp")))
+	DB.reset_overrides()
 
 
 func test_base_floor_is_main_in_game() -> void:

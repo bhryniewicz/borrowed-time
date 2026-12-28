@@ -126,10 +126,10 @@ func test_accept_pays_and_raises_suspicion() -> void:
 	assert_false(bool(_sign("procedure")["ok"]))
 	assert_false(bool(_sign("onyx")["ok"]), "druku spoza oferty nie da sie podpisac")
 	Run.scrap = 6
-	var base := Run.effects.stat(&"boss_damage_mult")
+	var base := Run.effects.stat(&"trap_damage_mult")
 	assert_true(bool(_sign("procedure")["ok"]))
 	assert_eq(Run.scrap, 2)
-	assert_almost_eq(Run.effects.stat(&"boss_damage_mult"), base * 1.3, 0.001)
+	assert_almost_eq(Run.effects.stat(&"trap_damage_mult"), base * 1.1, 0.001)
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
 	var d := _deals()
 	assert_eq(float(d["suspicion"]), 50.0)
@@ -286,6 +286,7 @@ func _reload() -> void:
 func test_save_after_signing_keeps_contract() -> void:
 	_go()
 	assert_eq(GameAPI.run_save_block(), GameAPI.WHY_DECISION_OPEN, "w trakcie oferty jak przy innych decyzjach")
+	Run.phase.floor_firm["firm"] = "sulphur"  # druk podlozony recznie: firma pietra musi sie z nim zgadzac
 	_put(["overpressure"])
 	assert_true(bool(_sign("overpressure")["ok"]))
 	assert_eq(GameAPI.run_save_block(), &"")

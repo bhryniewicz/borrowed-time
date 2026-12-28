@@ -7,7 +7,7 @@ const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const STATES: Array[String] = ["done", "current", "next", "locked"]
-const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "boss"]
+const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "boss"]
 const PLAN := [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
 const LONG_S := 10.0
 
@@ -49,7 +49,6 @@ func test_every_node_has_its_picture() -> void:
 	for k in KINDS:
 		for s in STATES:
 			assert_true(UiAssets.has(StringName(ROUTE.FMT % [k, s])), "%s %s" % [k, s])
-			assert_ne(tr("UI_ROUTE_" + s.to_upper()), "UI_ROUTE_" + s.to_upper())
 		assert_ne(tr("UI_ROUTE_" + k.to_upper()), "UI_ROUTE_" + k.to_upper())
 
 
@@ -87,7 +86,7 @@ func test_reduced_motion_jumps() -> void:
 func test_tooltip_names_the_node() -> void:
 	await _start()
 	var bar := _hud.route
-	assert_eq(bar._get_tooltip(bar.node_rect(0).get_center()), "Walka\nJesteś tutaj")
+	assert_eq(bar._get_tooltip(bar.node_rect(0).get_center()), "Walka", "sama nazwa")
 	assert_eq(bar._get_tooltip(Vector2.ZERO), "", "rama bez dymka")
 
 
@@ -108,6 +107,18 @@ func test_tooltip_hangs_below_the_bar() -> void:
 	assert_eq(bar.tip_rect().end.y, ROUTE.HEIGHT)
 
 
+func test_tooltip_is_a_small_papyrus() -> void:
+	await _start()
+	assert_eq(_hud.plaque.tooltip_text, "Walka", "bieżący węzeł: ta sama nazwa")
+	for c: Control in [_hud.route, _hud.plaque]:
+		var tip: Control = c.call(&"_make_custom_tooltip", "Oferta na boku")
+		add_child_autofree(tip)
+		var l := tip.get_child(0) as Label
+		assert_eq(l.horizontal_alignment, HORIZONTAL_ALIGNMENT_CENTER)
+		assert_lt(l.get_theme_font_size(&"font_size"), UiTip.text("").get_theme_font_size(&"font_size"))
+		assert_lt(tip.get_combined_minimum_size().y, 34.0)
+
+
 func test_mini_boss_at_the_end_has_the_wide_window() -> void:
 	for s in STATES:
 		var n := {"kind": ROUTE.MINI, "state": s}
@@ -121,7 +132,7 @@ func test_tooltip_names_the_chosen_door() -> void:
 	await _start()
 	var bar := _hud.route
 	bar.sync({"depth": 1, "route": [{"index": 0, "kind": "event", "state": "done", "door": "nimbus"}]}, 0.0, 0.0)
-	assert_eq(bar.node_text(0), "Oferta na boku · NIMB\nZaliczone")
+	assert_eq(bar.node_text(0), "Oferta na boku · NIMB")
 
 
 func test_click_starts_the_wave() -> void:
@@ -163,16 +174,60 @@ func test_open_shop_shows_the_stop() -> void:
 	assert_eq(bar.marker_x(), bar.node_rect(ROUTE.spot(Run.phase.route_nodes())).get_center().x)
 
 
+func _long(n: int, here: int) -> Dictionary:
+	var out: Array = []
+	for i in n:
+		var st := "done" if i < here else ("current" if i == here else "locked")
+		out.append({"index": i, "kind": "boss" if i == n - 1 else "battle", "state": st})
+	return {"depth": 1, "route": out}
+
+
 func test_long_route_fits_its_place() -> void:
 	await _start()
-	var long: Array = []
-	for i in 13:
-		long.append({"index": i, "kind": "battle", "state": "current" if i == 0 else "locked"})
 	var bar := _hud.route
-	bar.max_w = 900.0
-	bar.sync({"depth": 1, "route": long}, 0.0, 0.0)
+	bar.max_w = 500.0
+	bar.sync(_long(13, 0), 0.0, 0.0)
 	assert_lt(bar.scale.x, 1.0)
 	assert_almost_eq(bar.size.x * bar.scale.x, bar.max_w, 0.1)
+
+
+func test_window_shows_ten_nodes_and_follows_the_marker() -> void:
+	await _start()
+	var bar := _hud.route
+	var top := ROUTE.max_visible()
+	assert_eq(top, int(DB.balance.get_value("ui.route_max_visible")))
+	bar.sync(_long(top, 0), 0.0, 0.0)
+	var w := bar.size.x
+	for here in top + 4:
+		bar.sync(_long(top + 4, here), 0.0, 0.0)
+		assert_almost_eq(bar.size.x, w, 0.1, "szerokość jak przy %d węzłach" % top)
+		var whole := 0
+		for i in top + 4:
+			var r := bar.node_rect(i)
+			whole += int(r.position.x > -0.1 and r.end.x < bar.size.x + 0.1)
+		assert_eq(whole, top, "całe węzły w oknie, wózek przy %d" % here)
+		assert_between(bar.marker_x(), 0.0, bar.size.x)
+		assert_almost_eq(bar.marker_x(), bar.node_rect(here).get_center().x, 0.1)
+		var more: Vector2 = (bar.material as ShaderMaterial).get_shader_parameter(&"more")
+		assert_eq(more.x > 0.0, bar.first_visible(here) > 0, "blaknie z lewej")
+		assert_eq(more.y > 0.0, bar.first_visible(here) < 4, "blaknie z prawej")
+
+
+func test_window_slides_smoothly() -> void:
+	await _start()
+	Settings.reduce_motion = false
+	var bar := _hud.route
+	var here := ROUTE.max_visible() / 2
+	bar.sync(_long(14, here), 0.0, 0.0)
+	bar.sync(_long(14, here), 0.0, LONG_S)
+	var from := bar._scroll
+	bar.sync(_long(14, here + 1), 0.0, 0.0)
+	assert_eq(bar._scroll, from, "najpierw stoi")
+	bar.sync(_long(14, here + 1), 0.0, ROUTE.WAIT_S + float(DB.balance.get_value("ui.route_slide_s")) * 0.5)
+	assert_gt(bar._scroll, from)
+	assert_lt(bar._scroll, bar._scroll_for(here + 1))
+	bar.sync(_long(14, here + 1), 0.0, LONG_S)
+	assert_eq(bar._scroll, bar._scroll_for(here + 1))
 
 
 func test_next_node_is_darker_than_the_current() -> void:

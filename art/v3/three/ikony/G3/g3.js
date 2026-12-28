@@ -9,7 +9,7 @@ import { sculpt, sm, ell, rbox, tube as taper } from '/prizekit.js';
 const TAU = Math.PI * 2;
 
 /** Scena w komórkach: środek rysunku (cx, cy), `half` – pół szerokości kadru w komórkach. */
-class Cells {
+export class Cells {
   constructor(k, cx, cy, half) {
     this.k = k; this.cx = cx; this.cy = cy;
     this.g = new THREE.Group();
@@ -39,7 +39,7 @@ const round = (x0, y0, x1, y1, r) => [[x0 + r, y0], [x1 - r, y0], [x1 - r * 0.3,
   [x1 - r * 0.3, y1 - r * 0.3], [x1 - r, y1], [x0 + r, y1], [x0 + r * 0.3, y1 - r * 0.3], [x0, y1 - r], [x0, y0 + r], [x0 + r * 0.3, y0 + r * 0.3]];
 
 /** Czaszka firmy: środek (x, y), szerokość w komórkach; `brow` – ściągnięte brwi Szefa. */
-function skull(c, x, y, z, w, brow = false) {
+export function skull(c, x, y, z, w, brow = false) {
   const s = w / 40, bone = { ramp: 'bone', part: 20, scale: s };
   const f = (X, Y, Z) => {
     X = Math.abs(X);
@@ -72,6 +72,57 @@ const HEART = (x, y, z) => {
   d = sm(d, ell(x, y, z, [0, -16, 0], [12, 9, 7.5]), 7);
   return sm(d, ell(x, y, z, [0, -24, 0], [6, 4.5, 4]), 6);
 };
+
+/** Zegarek bonusu (29.12.2026): złoty, z otwartą kopertą na czerwonym aksamicie, cyframi rzymskimi i złotym łańcuchem –
+ *  żeby nie mylił się ze stalowym zegarkiem z automatu podstawowego. `show` – pokaz wygranej: bez wskazówek i łańcucha. */
+export const WATCH = [23.4, 18.2];
+export function goldWatch(c, show = false) {
+  const [X, Y] = WATCH, gold = (o) => ({ ramp: 'gold', ...o });
+  if (!show) {
+    const path = new THREE.CatmullRomCurve3([[26.4, 2.9], [31, 2.2], [35.4, 4.8], [37.6, 9.6], [37.4, 15], [39, 20.6], [37.6, 26.4]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+    for (let i = 0, n = 13; i < n; i++) {
+      const p = path.getPointAt(i / (n - 1)), t = path.getTangentAt(i / (n - 1));
+      const m = c.geo(new THREE.TorusGeometry(1.35, 0.55, 20, 48), p.x, p.y, 0, gold({ part: 10 + (i % 4), scale: [1.4, 1, 1], tone: 0.85 }));
+      m.rotation.set(0, 0, Math.atan2(-t.y, t.x));
+      if (i % 2) m.rotateX(1.2);
+    }
+  }
+  // otwarta koperta na zawiasie z lewej: aksamit w złotej obręczy
+  const lid = new THREE.Group();
+  lid.position.set(...c.at(12.2, Y, 1.5));
+  lid.rotation.set(0, 1.02, 0.05);
+  c.g.add(lid);
+  const L = (prof, o) => c.k.turn(prof, { ...o, to: lid, pos: [-10.6, 0, 0] });
+  L([[8.4, 0.5], [8.9, 1.5], [9.9, 1.7], [10.6, 0.9], [10.8, 0]], gold({ part: 5, tone: 1.5 }));
+  L([[0, -0.6], [5, -0.4], [8.6, 0.5]], { ramp: 'red', part: 6, tone: 1.5 });
+  L([[4.3, 0.1], [4.6, 0.35], [5.1, 0.35], [5.4, 0.1]], gold({ part: 6, tone: 1.6 }));
+  c.box(11.4, Y - 2.6, 13, Y + 2.6, 1.6, gold({ part: 7, h: 1.4, bevel: 0.5, tone: 1.1 }));
+  // ucho, koronka
+  c.ring(X, 3.4, 0, 2.5, 0.8, gold({ part: 1 }));
+  c.box(X - 2.3, 5.4, X + 2.3, 8.2, 0.4, gold({ part: 2, h: 1.4, bevel: 0.6 }));
+  for (const x of [-1.2, 0, 1.2]) c.box(X + x - 0.16, 5.8, X + x + 0.16, 7.8, 2.2, { ramp: 'ink', part: 2, h: 0.1, bevel: 0 });
+  // koperta z karbowanym rantem i tarcza
+  c.turn(X, Y, 0, [[8, 1.6], [8.3, 2.7], [8.9, 3.3], [9.7, 3.3], [10.4, 2.6], [11, 1.4], [11.2, 0]], gold({ part: 3, tone: 1.45 }));
+  for (let i = 0; i < 40; i++) {
+    const a = i / 40 * TAU;
+    c.line(X + Math.sin(a) * 10.1, Y - Math.cos(a) * 10.1, X + Math.sin(a) * 10.9, Y - Math.cos(a) * 10.9, 0.34, 3.1, gold({ part: 3, tone: 0.25 }));
+  }
+  c.turn(X, Y, 0, [[0, 1.9], [7.7, 1.4], [8.1, 1.6]], { ramp: 'paper', part: 4 });
+  const q = { part: 4, h: 0.05, bevel: 0, ramp: 'ink' };
+  for (let i = 0; i < 12; i++) {  // cyfry jak rzymskie: podwójne kreski na 12, 3, 6, 9
+    const a = i / 12 * TAU, ux = Math.sin(a), uy = -Math.cos(a);
+    for (const s of i % 3 ? [0] : [-0.62, 0.62])
+      c.line(X + ux * (i % 3 ? 6.3 : 5.1) - uy * s, Y + uy * (i % 3 ? 6.3 : 5.1) + ux * s, X + ux * 7.4 - uy * s, Y + uy * 7.4 + ux * s, i % 3 ? 0.42 : 0.62, 2.1, q);
+  }
+  if (show) return;
+  const hand = (deg, l, w, ramp) => {
+    const a = deg * Math.PI / 180, u = [Math.sin(a), -Math.cos(a)], P = (d, s) => [X + u[0] * d - u[1] * s * w / 2, Y + u[1] * d + u[0] * s * w / 2];
+    c.poly([P(-1.4, 0.7), P(l * 0.6, 0.8), P(l * 0.72, 1.7), P(l, 0.2), P(l, -0.2), P(l * 0.72, -1.7), P(l * 0.6, -0.8), P(-1.4, -0.7)], 2.6, { ramp, part: 4, h: 0.1, bevel: 0 });
+  };
+  hand(60, 6.6, 0.85, 'ink');
+  hand(-55, 4.7, 1.1, 'ink');
+  c.turn(X, Y, 2.8, [[0, 0], [1.0, 0]], { ramp: 'red', part: 4 });
+}
 
 export const ICONS = {
   big_coin(k) {
@@ -165,38 +216,7 @@ export const ICONS = {
   },
 
   big_sand(k) {
-    const c = new Cells(k, 20.8, 15, 21);
-    const path = new THREE.CatmullRomCurve3([[18.6, 3], [24, 2], [30, 3], [34, 7], [35.8, 12], [34.4, 17], [36.8, 22], [40, 26.4]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
-    const n = 17;
-    for (let i = 0; i < n; i++) {
-      const p = path.getPointAt(i / (n - 1)), t = path.getTangentAt(i / (n - 1)), a = Math.atan2(-t.y, t.x);
-      const m = c.geo(new THREE.TorusGeometry(1.15, 0.42, 20, 48), p.x, p.y, 0, { ramp: 'steel', part: 10 + (i % 4), scale: [1.35, 1, 1] });
-      m.rotation.set(0, 0, a);
-      if (i % 2) m.rotateX(1.25);
-    }
-    c.ring(15.5, 3.6, 0, 2.5, 0.75, { ramp: 'steel', part: 1 });
-    c.box(13.3, 5.6, 17.7, 8.2, 0.4, { ramp: 'steel', part: 2, h: 1.4, bevel: 0.6 });
-    for (const x of [14.3, 15.5, 16.7]) c.box(x - 0.14, 5.9, x + 0.14, 7.8, 2.2, { ramp: 'ink', part: 2, h: 0.1, bevel: 0 });
-    c.turn(15.5, 18, 0, [[8.6, 1.6], [8.9, 2.6], [9.4, 3.2], [9.9, 3.2], [10.5, 2.6], [11, 1.6], [11.4, 0]], { ramp: 'steel', part: 3, tone: 2.5 });
-    c.ring(15.5, 18, 2.9, 10.3, 0.16, { ramp: 'steel', part: 3, tone: 0.6 });
-    c.turn(15.5, 18, 0, [[0, 1.9], [8.4, 1.4], [8.7, 1.6]], { ramp: 'paper', part: 4 });
-    const q = { part: 4, h: 0.05, bevel: 0 };
-    for (let i = 0; i < 60; i++) {
-      const a = i / 60 * TAU, h = i % 5 === 0, b = i % 15 === 0, r = b ? 5.9 : h ? 6.7 : 7.5;
-      if (!h && i % 5 !== 0) continue;
-      c.line(15.5 + Math.sin(a) * r, 18 - Math.cos(a) * r, 15.5 + Math.sin(a) * 7.9, 18 - Math.cos(a) * 7.9, b ? 0.62 : 0.36, 2.1, { ...q, ramp: b ? 'red' : 'ink', tone: 0.4 });
-    }
-    const hand = (x, y, w, z, ramp) => {
-      const l = Math.hypot(x, y), u = [x / l, y / l], v = [-u[1] * w / 2, u[0] * w / 2], P = (d, s) => [15.5 + u[0] * d + v[0] * s, 18 + u[1] * d + v[1] * s];
-      c.poly([P(-1.4, 0.7), P(l * 0.62, 1.15), P(l, 0.25), P(l, -0.25), P(l * 0.62, -1.15), P(-1.4, -0.7)], z, { ramp, part: 4, h: 0.1, bevel: 0, tone: 0.9 });
-    };
-    hand(-5.4, -4.4, 0.36, 2.5, 'red');
-    hand(0, -6.4, 0.95, 2.6, 'ink');
-    hand(4.7, 3.6, 1.15, 2.6, 'ink');
-    c.turn(15.5, 18, 2.8, [[0, 0], [0.95, 0]], { ramp: 'ink', part: 4 });
-    c.turn(15.5, 18, 2.9, [[0, 0], [0.34, 0]], { ramp: 'steel', part: 4 });
-    for (const l of [[21.8, 12.6, 20.4, 14, 19.9, 15.6], [20.4, 14, 21.6, 15.2, 21.3, 16.6]])  // pęknięte szkło
-      for (let i = 0; i < 4; i += 2) c.line(l[i], l[i + 1], l[i + 2], l[i + 3], 0.36, 2.4, { ...q, ramp: 'cloth' });
+    goldWatch(new Cells(k, 20.8, 15, 21));
   },
 
   schematic(k) {

@@ -1,0 +1,10 @@
+{
+  "_howto": "Grupy stworów w Dzienniku (autor 28.12.2026). Kolejność wpisów = kolejność na ekranie. creatures: id z data/victims; boss_pools: pule z data/bosses.json (main, random, mini). Każdy stwór i każda pula musi być w dokładnie jednej grupie. Nowa grupa (np. niebiańskie, piekielne, klasowe) = nowy wpis tutaj + tekst JOURNAL_GROUP_<ID> w locale/strings.csv, bez zmian w kodzie.",
+  "_note": "Podział na grupy ROBOCZY: elitą jest na razie tylko Zatwardziały (floors.json creatures.elite większości pięter)",
+  "groups": [
+    {"id": "common", "name_key": "JOURNAL_GROUP_COMMON", "creatures": ["light", "medium", "heavy", "contrite", "timebomb"]},
+    {"id": "elite", "name_key": "JOURNAL_GROUP_ELITE", "creatures": ["hardened"]},
+    {"id": "miniboss", "name_key": "JOURNAL_GROUP_MINIBOSS", "boss_pools": ["mini"]},
+    {"id": "boss", "name_key": "JOURNAL_GROUP_BOSS", "boss_pools": ["random", "main"]}
+  ]
+}

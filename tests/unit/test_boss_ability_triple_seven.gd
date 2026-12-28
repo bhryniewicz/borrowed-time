@@ -20,6 +20,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	rec.call(&"stop")
+	GameAPI.clock_ui = false
 	Flow.stop()
 
 
@@ -152,6 +153,7 @@ func test_jackpot_hurts_boss_and_cannot_be_raised() -> void:
 
 func test_raise_cancels_and_gets_dearer() -> void:
 	_fight("hammer")
+	GameAPI.clock_ui = true
 	Run.souls = SOULS
 	_pull(3)
 	_to_result()
@@ -176,8 +178,79 @@ func test_raise_cancels_and_gets_dearer() -> void:
 	assert_eq(_state()["raise"]["need"], int(cfg["raise_max"]))
 
 
+## Z ekranem: zly wynik zatrzymuje zegar, bossa i Maszyny, dopoki gracz nie przebije.
+func test_fight_stands_until_raised() -> void:
+	_fight("hammer")
+	GameAPI.clock_ui = true
+	Run.souls = SOULS
+	_to_result()
+	assert_true(_held())
+	var before := [Run.sand_ticks, Run.life_time_ticks, Run.phase.boss_hp, _state()["effect_in_s"]]
+	_wait(120.0)
+	assert_eq([Run.sand_ticks, Run.life_time_ticks, Run.phase.boss_hp, _state()["effect_in_s"]], before)
+	_pull()
+	assert_true(_held(), "polowa przebicia")
+	_pull()
+	assert_false(_held())
+	assert_eq(_state()["last"], {"result": "hammer", "outcome": "canceled"})
+	_wait(1.0)
+	assert_lt(Run.sand_ticks, before[0])
+
+
+func test_pass_lets_the_result_happen() -> void:
+	_fight("hammer")
+	GameAPI.clock_ui = true
+	Run.souls = SOULS
+	assert_false(Flow.act(&"boss_pass"), "poza postojem nie ma takiej akcji")
+	_to_result()
+	assert_true(Flow.act(&"boss_pass"))
+	assert_false(_held())
+	assert_almost_eq(float(_state()["effect_in_s"]), float(cfg["lead_s"]), 0.11)
+	_to_effect()
+	assert_eq(_fired("hammer").size(), 1)
+	assert_eq(Run.souls, SOULS)
+
+
+func test_no_wait_without_a_choice() -> void:
+	_fight("hammer")
+	GameAPI.clock_ui = true
+	Run.souls = int(cfg["raise_cost"]) - 1
+	_to_result()
+	assert_false(_held(), "nie stac na przebicie")
+	_fight("jackpot")
+	Run.souls = SOULS
+	_to_result()
+	assert_false(_held(), "trzy siodemki sa na korzysc gracza")
+
+
+func test_kill_in_the_wait_ends_it() -> void:
+	_fight("hammer")
+	GameAPI.clock_ui = true
+	Run.souls = SOULS
+	_to_result()
+	assert_true(_held())
+	Run.traps.hurt(Run.phase.ability.ctx.victim(), HP * 2.0, Run.machines.instances[0], &"single")
+	assert_false(_held())
+
+
+## Bez ekranu (boty): przebija od razu tymi samymi akcjami, gra nie wisi.
+func test_headless_raises_by_itself() -> void:
+	_fight("hammer")
+	Run.souls = SOULS
+	_to_result()
+	_wait(0.5)
+	assert_false(_held())
+	assert_eq(_fired("raised").size(), 1)
+	assert_eq(Run.souls, SOULS - int(cfg["raise_cost"]))
+
+
+func _held() -> bool:
+	return bool(GameAPI.snapshot()["run"]["phase"]["boss"]["ability"]["held"])
+
+
 func test_save_keeps_shown_result() -> void:
 	_fight("hammer")
+	GameAPI.clock_ui = true
 	Run.souls = SOULS
 	_to_result()
 	_pull()

@@ -12,7 +12,7 @@ func before_each() -> void:
 	GameAPI.sim_mode = true
 	Meta.reset()
 	_events = []
-	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
+	DB.balance.override("phase.clock.runs_in_prep", true)  # zegar leci przed fala (stojacy zegar: test_play_wait)
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 

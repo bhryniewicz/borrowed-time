@@ -17,6 +17,7 @@ Bez skryptu boss działa bez umiejętności; `phase.boss.abilities: false` w `ba
 | `on_fight_end(won: bool) -> void` | `true` = boss padł (ctx jeszcze działa), `false` = koniec życia albo pominięcie (ctx już nie działa) |
 | `on_spell_cast(payload: Dictionary) -> void` | w walce: gracz albo komora rzuciła zaklęcie; ładunek jak `spell_cast` (`id`, `count`…) |
 | `on_reels_spun(payload: Dictionary) -> void` | w walce: gracz zakręcił automatem bojowym; ładunek jak `battle_reels_spun` (`cost`…) |
+| `hold_action() -> Dictionary` | postój bez ekranu (`ctx.hold`): akcja `GameAPI`, którą logika wykona co tick; `{}` = odpuszcza (`boss_pass`) |
 | `snapshot() -> Dictionary` | stan dla UI, tylko typy JSON |
 | `to_dict() -> Dictionary`, `from_dict(d: Dictionary) -> void` | zapis życia; `from_dict` po `setup` |
 
@@ -55,6 +56,8 @@ walki. Umiejętność nie sięga do `Run`, `Hourglass` ani `EventBus` – brakuj
 | `drain_chamber(i)` | ile symboli przepadło; `battle_chamber_drained` |
 | `set_boss_shield(on)` | `bool`; niewrażliwość do `false` albo końca walki; `boss_shield_changed` |
 | `set_damage_taken_mult(m, s)` | `bool`; boss dostaje × m obrażeń przez s sekund |
+| `hold()`, `unhold()`, `held()` | `bool`; walka, stwory, Maszyny i zegar stoją (pauza `boss_hold`), aż umiejętność zawoła `unhold` albo gracz wybierze akcję `boss_pass`; koniec walki zdejmuje sam |
+| `spins_cost(n)`, `can_spin()` | ile Dusz trzeba mieć, żeby kręceniami wydać co najmniej n (-1 = kręcenie ich nie bierze); czy stać na kręcenie |
 | `rng` | obiekt, nie `Callable`: `ctx.rng.randf()`, `randf_range(a, b)`, `randi_range(a, b)`, `roll(p)`, `pick(list)`, `pick_weighted(list, weights)`, `shuffle(list)` |
 | `emit(event, data)` | nazwa własna → `boss_ability_fired {boss, ability: event, ...data}`; nazwa sygnału `EventBus` → ten sygnał z dopisanym `boss` |
 | `announce(text_key, args, s)` | `boss_ability_announced {boss, ability, text_key, args, lead_s}`; skutek po `s` odpala sama umiejętność; `args.ability` = jej nazwa; ta sama nazwa zastępuje poprzednią zapowiedź |
@@ -63,7 +66,7 @@ walki. Umiejętność nie sięga do `Run`, `Hourglass` ani `EventBus` – brakuj
 ## Dane i stan
 
 - `cfg` = cały plik JSON. Każde pole z końcówką `_key` musi być w `locale/strings.csv` (sprawdza `DB.validate`).
-- `run.phase.boss.ability`: `{id, preview, state, active, announced {ability, text_key, args, left_s}, announced_all [jak announced],
+- `run.phase.boss.ability`: `{id, preview, state, active, held, announced {ability, text_key, args, left_s}, announced_all [jak announced],
   shield, speed_mult, creatures_speed_mult, damage_taken_mult, blocked_nests [{index, left_s}]}`; `{}` = boss bez umiejętności.
 - `announced_all` = wszystkie trwające zapowiedzi od najstarszej, `announced` = ostatnia z nich (`{}` = żadna).
 - `run.machines[i].disabled_held` / `slowed_held`: trzyma ją boss i koniec nie jest znany – `disabled_s` / `slowed_s` są

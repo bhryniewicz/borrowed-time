@@ -357,7 +357,7 @@
       "status": "implemented",
       "owner": "floor",
       "milestone": "Z-feedback",
-      "note": "+1 Gniazdo posadzki (Sklep +1 SLOT) – FloorSystem.add_slot, limit floor.max_slots; false przy pełnej → floor_slot_added"
+      "note": "+1 Gniazdo posadzki (bez użycia od 28.12.2026: towar +1 SLOT usunięty) – FloorSystem.add_slot, limit floor.max_slots; false przy pełnej → floor_slot_added"
     },
     {
       "id": "cond_stat_mod",
@@ -507,6 +507,15 @@
       "owner": "battle",
       "milestone": "27.12.2026",
       "note": "Część wyzwalacza automatu bitewnego (battle_trigger.gd). part = id z balance.json battle_reels.manual.parts. Sama nie robi nic; komplet wszystkich części = pełna komora czeka gotowa na akcję battle_cast {spell} zamiast rzucać się sama. Działa do końca życia; ta sama część z dwóch źródeł liczy się raz, a Sklep nie wystawia części, którą gracz już ma. Test: test_battle_trigger.gd"
+    },
+    {
+      "id": "battle_fuel_set",
+      "kind": "flag",
+      "params": ["fuel"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "28.12.2026",
+      "note": "Paliwo automatu bitewnego do końca zlecenia (battle_fuel.gd). fuel = souls | currency | both, znaczenie jak battle_reels.fuel; currency = monety (battle_reels.cost). Obowiązuje ostatni nałożony efekt, zdjęcie źródła przywraca poprzednie paliwo. Zdarzenie battle_fuel_changed. Test: test_battle_fuel.gd"
     }
   ]
 }

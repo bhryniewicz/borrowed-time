@@ -1,7 +1,8 @@
 # ReelLeftPipes – skrzynia rozdzielcza z rurami po lewej stronie automatu (autor 26.12.2026: wariant B). Dziecko górnej
 # ramy panelu (`Frame`), więc leży na murze pod bębnami, licznikiem, walutami i wajchą, a rama bonusowa i bitewna
-# zasłaniają ją razem ze zwykłą. Spoczynek = klatka 0; gdy jadą bębny – pętla `_spin` (po zatrzymaniu dochodzi do końca
-# obiegu), każdy pokaz wygranej – raz `_win`. Tempo i miejsce z data/assets.json. „Ogranicz ruch”: stoi.
+# zasłaniają ją razem ze zwykłą. Autor 28.12.2026: bez rury i dźwigni przy zegarze.
+# Spoczynek = klatka 0; gdy jadą bębny – pętla `_spin` (po zatrzymaniu dochodzi do końca obiegu), każdy pokaz
+# wygranej – raz `_win`. Tempo i miejsce z data/assets.json. „Ogranicz ruch”: stoi.
 extends Control
 
 const REST := &"reel_left_pipes_b"

@@ -1,5 +1,5 @@
 // Pokaz wygranej wielkiego bębna: THREE_DIR=<pakiet three> node render.mjs --out=DIR [--only=big_blood,jackpot] [--step=3]
-// Zapisuje <nagroda>.idx (numery barw 220×160 na klatkę) i <nagroda>.json; potem pack.py DIR.
+// Zapisuje <nagroda>.idx (numery barw 440×320 na klatkę) i <nagroda>.json; potem pack.py DIR.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,9 +16,12 @@ const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || `--$
 const out = arg('out', path.join(here, 'out')), step = Number(arg('step', 1));
 fs.mkdirSync(out, { recursive: true });
 const mime = { '.js': 'text/javascript', '.html': 'text/html' };
+// kit pokazu jest pod /prizekit.js, bo ikony (g3.js, g1.js, coin.js) importują swoje klocki spod /kit.js
+const ALIAS = { '/prizekit.js': 'kit.js', '/kit.js': '../icons_painted/kit.js', '/coin.js': '../icons_painted/coin.js', '/g1.js': '../ikony/G1/g1.js',
+  '/g3.js': '../ikony/G3/g3.js' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
-  const f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(here, u);
+  const f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(here, ALIAS[u] ?? u);
   if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(r);

@@ -1,6 +1,6 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
-# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu duży sztandar z imieniem postaci (ScreenBannerBig,
-# długość wg imienia), pod nim stanowisko w firmie (CharRoleLine) i karta pracownika na druku UNDEVIL INC.
+# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu duży sztandar z nazwą klasy i stanowiskiem
+# (ScreenBannerHero, układ `ui.hero_banner.variant`, długość wg napisu), pod nim karta pracownika na druku UNDEVIL INC.
 # (CharInfoBody: moc klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
 # (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
@@ -15,6 +15,8 @@
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # Poziom trudności (26.12.2026): między kamieniami a strzałką pasek z wybranym poziomem (LevelTag); strzałka, Enter
 # albo klik w pasek otwiera okno z drukami poziomów (LevelModal), a dopiero jego strzałka zaczyna zlecenie (`_begin`).
+# Tylko gdy wybrana postać ma otwarty więcej niż jeden poziom (autor 28.12.2026, CharBits.levels_choice); z samym
+# pierwszym nie ma paska ani okna, strzałka i Enter od razu zaczynają.
 # UI tylko czyta snapshot (`characters[]`, `class_power` {effect, max, chance, mult}) i woła
 # `choose_character {character}` → od razu życie (enabled / why_disabled z available_actions). Zatwierdzenie zakrywa
 # przejście SceneTransition3D – zawsze stempel (brama – między piętrami): decyzja pada pod zakrytym ekranem, a
@@ -25,7 +27,7 @@ extends Control
 signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwięk postaci
 signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
-const CharRoleLine := preload("res://scripts/ui/char_role_line.gd")
+const ScreenBannerHero := preload("res://scripts/ui/screen_banner_hero.gd")
 const LevelTag := preload("res://scripts/ui/level_tag.gd")
 const LevelModal := preload("res://scripts/ui/level_modal.gd")
 const MARGIN := 32
@@ -35,7 +37,6 @@ const TAG_GAP := 40.0  # pasek poziomu od przycisku startu
 const STONES_BOTTOM := 24
 const TIP_W := 420
 const TIP_PAD := 20
-const ROLE_AT := 0.2  # pierwsze wejście: stanowisko tuż po sztandarze
 const BEGIN_AT := 0.7  # pierwsze wejście: przycisk startu pojawia się po obrazie
 const BEGIN_S := 0.2
 const TIP_GAP := 12.0  # od górnej krawędzi kamienia
@@ -46,13 +47,12 @@ var _sel := 0
 var _snap: Dictionary = {}
 var _art: CharArtStage
 var _banner: ScreenBannerBig
-var _role: CharRoleLine
 var _info: Control  # papier karty + treść
 var _body: Control
 var _stones: CharStoneRow
 var _tip: PanelContainer  # podpowiedź zablokowanej postaci
 var _begin_btn: ArrowButton
-var _tag: LevelTag  # pasek z wybranym poziomem
+var _tag: LevelTag  # pasek z wybranym poziomem (null – poziomy ukryte)
 var _levels: LevelModal  # otwarte okno poziomów
 var _panel_fx: CharEnterPanel
 var _passage: SceneTransition3D
@@ -81,13 +81,12 @@ func _ready() -> void:
 	_art = CharArtStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	_banner = ScreenBannerBig.attach_big(self, "")
-	_role = CharRoleLine.new()
-	add_child(_role)
+	_banner = ScreenBannerHero.attach_hero(self, "")
 	_build_info()
 	_build_stones()
 	_build_begin()
-	_build_tag()
+	if CharBits.levels_visible():
+		_build_tag()
 	_panel_fx = CharEnterPanel.new(_info)
 	_fill()
 	_enter()
@@ -119,11 +118,10 @@ func _enter() -> void:
 	_art.show_character(str(_cur().get("id", "")), not Settings.reduce_motion)
 	_art.swapped.connect(_on_swapped)
 	_banner.play_in()
-	_role.enter(ROLE_AT)
 	_panel_fx.enter()
 	_stones.enter()
 	if not Settings.reduce_motion:
-		for n: Control in [_begin_btn, _tag]:
+		for n: Control in ([_begin_btn, _tag] if _tag != null else [_begin_btn]):
 			n.modulate.a = 0.0
 			n.create_tween().tween_property(n, "modulate:a", 1.0, BEGIN_S).set_delay(BEGIN_AT)
 
@@ -163,7 +161,6 @@ func pick(i: int, dir := 0) -> void:
 	var c := _cur()
 	if CharEnterFx.cuts():
 		_banner.swap_title(str(c.get("name_key", "")), dir)
-		_role.swap(str(c.get("id", "")))
 	else:
 		_banner.play_out()
 	_panel_fx.swap(dir, c)
@@ -178,7 +175,6 @@ func pick(i: int, dir := 0) -> void:
 func _on_swapped() -> void:
 	if not CharEnterFx.cuts():
 		_banner.set_title(str(_cur().get("name_key", "")))
-		_role.show_role(str(_cur().get("id", "")))
 		_banner.play_in()
 
 
@@ -282,8 +278,11 @@ func _build_tag() -> void:
 	add_child(_tag)
 
 
-## Okno poziomów; strzałka startu stoi w nim tam, gdzie na tym ekranie.
+## „Dalej”: okno poziomów (strzałka startu stoi w nim tam, gdzie na tym ekranie), a gdy nie ma wyboru – od razu start.
 func open_levels() -> void:
+	if not CharBits.levels_choice(StringName(str(_cur().get("id", "")))):
+		_begin()
+		return
 	if is_instance_valid(_levels) or _passage.active() or not _can_begin(str(_cur().get("id", ""))):
 		return
 	_show_tip(-1)
@@ -302,7 +301,9 @@ func _fill_begin(c: Dictionary) -> void:
 	var why := tr("WHY_%s" % str(a.get("why_disabled", "locked")).to_upper())
 	_begin_btn.caption = "" if on else why
 	_begin_btn.disabled = not on
-	_tag.refresh(StringName(str(c.get("id", ""))))
+	if _tag != null:
+		_tag.visible = CharBits.levels_choice(StringName(str(c.get("id", ""))))
+		_tag.refresh(StringName(str(c.get("id", ""))))
 	_begin_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 
 
@@ -387,7 +388,6 @@ func _build_info() -> void:
 func _fill() -> void:
 	var c := _cur()
 	_banner.set_title(str(c.get("name_key", "")))
-	_role.show_role(str(c.get("id", "")))
 	UiBits.clear(_body)
 	CharInfoBody.fill(_body, c)
 	_fill_begin(c)

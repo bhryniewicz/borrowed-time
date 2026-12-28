@@ -7,16 +7,20 @@
 # - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) na całe pole;
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
 # - JEDEN rząd kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json) na osi
-#   lady – półka z `Run.snapshot().counter.items` (`counter.shelf_size` towarów losowanych z puli
+#   lady – półka z `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli
 #   `data/counter_items.json`; reset i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez
 #   stronicowania, bez schematów (schematy – tylko z bonusu automatu).
 #   W oknie ikona towaru, na plakietce cena ikoną waluty i liczbą (F9; brak środków – liczba `alarm`); zablokowany /
 #   wyprzedany / limit – ikona przygaszona (`DIM`) i kłódka przy cenie;
 # - najechanie: aureola `shop_slot_halo` ZA ramką (przygaszona, wersja c) + lekko rozjaśniona ramka i druczek firmowy
 #   ShopItemNote (numer przedmiotu, nazwa, powód blokady, opis – bez ceny); miejsce druczka: `note_place`;
-# - SIÓDMY KAMIEŃ rzędu = reset sklepu (akcja `counter_reset`; 23.12.2026, autor: zamiast przycisku RESTOCK): ta sama
-#   ramka i plakietka z ceną, ikona odświeżenia `shop_reset*`. Logika odmawia (brak środków, półka pełna) – ikona
-#   wyszarzona, kamień lekko przygaszony (OFF_TINT), powód na druczku. Klik: ikona robi pełny obrót, stare ramki
+# - rząd (towary i kamień resetu) zawsze wyśrodkowany: odstęp rośnie, gdy kamieni jest mało (PITCH_LOOSE), a gdy nie
+#   mieszczą się w skali rysunku (osiem) – kamienie wracają do rozmiaru pliku (28.12.2026);
+# - OSTATNI KAMIEŃ rzędu = reset sklepu (akcja `counter_reset`; 23.12.2026, autor: zamiast przycisku RESTOCK): ta sama
+#   ramka i plakietka z ceną, ikona odświeżenia `shop_reset*`. Tylko w sklepie, który ma reset (akcja na liście).
+#   Zużyty na tym piętrze – przygaszony kamień z samą kłódką, bez najechania i druczka. Inna odmowa (brak środków,
+#   półka pełna) – ikona wyszarzona, kamień lekko przygaszony (OFF_TINT), powód na druczku. Klik: ikona robi
+#   pełny obrót, stare ramki
 #   opadają, nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
 # - posiadane przedmioty: rząd kafelków GearShelf w prawym górnym rogu (wyłącznik: GearShelf.ENABLED);
 # - klawiatura / pad: `ui_left` / `ui_right` – następna ramka, `ui_accept` (bez spacji – to wajcha automatu) – klik.
@@ -32,6 +36,8 @@ signal close_requested
 
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
 const MARGIN := 24.0
+const PITCH_LOOSE := 1.15  # najluźniejszy odstęp ramek (× odstęp z rysunku)
+const GAP_MIN := 24.0  # ciaśniej kamienie nie stoją – wtedy maleją do rozmiaru pliku
 ## Poświata najechania (wersja c, 21.12.2026 – autor: „biała, chamska” → przygaszona): alfa aureoli, rozjaśnienie ramki.
 const HALO_A := 0.7
 const FRAME_LIT := 1.03
@@ -52,6 +58,9 @@ const RESET_ICON := Vector2i(40, 40)  # klatka taśmy `shop_reset*`
 const RESET_FRAMES := 6  # pół obrotu (kształt symetryczny)
 const RESET_SPIN_S := 0.6  # pełny obrót po kliknięciu
 const OFF_TINT := 0.88  # przygaszenie kamienia niedostępnego resetu (mnożnik jasności)
+const WHY_USED := "reset_used"  # reset zużyty na tym piętrze
+const USED_TINT := 0.6
+const USED_LOCK := Vector2(24, 28)
 ## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`).
 const DIM := Pal.FLESH_DARK
 ## Ikony walut ceny (klucz `cost` akcji → id grafiki); `sand_s` – piasek `m:ss`.
@@ -65,11 +74,12 @@ static var note_place := &"stone"
 var _field: Control
 var _row: Control
 var _old_row: Control  # ramki schodzące z półki po resecie
-var _reset: Dictionary = {}  # siódmy kamień: {key, ctrl, frame, halo, tint}; stały – reset go nie przebudowuje
+var _reset: Dictionary = {}  # ostatni kamień: {key, ctrl, frame, halo, tint}; stały – reset go nie przebudowuje
 var _reset_art: AtlasTexture
 var _reset_tw: Tween
 var _reset_act: Dictionary = {}
 var _geo: Dictionary = {}
+var _k := 1.0  # skala kamieni rzędu (px pliku → px ekranu)
 var _target: ShopTarget  # wybór Maszyny dla towaru z celem (Szał)
 var _items: Array[Dictionary] = []  # wystawione towary: {key, name, desc, art, cost, act, why}
 var _slots: Array[Dictionary] = []  # {key, ctrl, frame, halo}
@@ -202,9 +212,10 @@ func refresh() -> void:
 		return
 	_sig = sig
 	_close_target()
+	_k = _stone_scale(_count())
 	_fill_row()
 	_fill_reset()
-	if _hover_key == RESET_KEY or (_hover_key != "" and _slot_index(_hover_key) >= 0):
+	if (_hover_key == RESET_KEY and _reset_usable()) or (_hover_key != "" and _slot_index(_hover_key) >= 0):
 		_apply_hover(_hover_key, true)  # przebudowa pod kursorem – stan najechania zostaje
 	else:
 		_hover_key = ""
@@ -268,20 +279,44 @@ static func _closed(it: Dictionary) -> bool:
 
 # --- geometria rzędu ----------------------------------------------------------------------------------------------
 
-## Skala px pliku ramki → px ekranu i rozmiar ramki (odstęp z obrazu autora: pitch × display_scale).
-func _frame_scale() -> float:
-	return UiAssets.display_scale(&"shop_slot_frame")
+## Ile kamieni stoi w rzędzie: towary (pusta półka – jej pełna długość) i reset, jeśli ten sklep go ma.
+func _count() -> int:
+	return _shelf_count() + (0 if _reset_act.is_empty() else 1)
 
 
+func _shelf_count() -> int:
+	return _items.size() if not _items.is_empty() else CounterSystem.shelf_size()
+
+
+## Skala kamieni dla `n` w rzędzie: z manifestu, a gdy stałyby ciaśniej niż GAP_MIN – rozmiar pliku 1:1.
+func _stone_scale(n: int) -> float:
+	var k := UiAssets.display_scale(&"shop_slot_frame")
+	return k if n * (_file_size().x * k + GAP_MIN) - GAP_MIN <= _room() else 1.0
+
+
+func _file_size() -> Vector2:
+	return Vector2(_geo["size"][0], _geo["size"][1])
+
+
+## Rozmiar kamienia na ekranie.
+func _stone() -> Vector2:
+	return (_file_size() * _k).round()
+
+
+## Szerokość pola na rząd.
+func _room() -> float:
+	return (_axis() - MARGIN) * 2.0
+
+
+## Odstęp ramek: luźny, ściśnięty tylko tyle, żeby rząd zmieścił się w polu.
 func _pitch() -> float:
-	return float(_geo["pitch"]) * _frame_scale()
+	var loose := float(_geo["pitch"]) * _k * PITCH_LOOSE
+	return floorf(minf(loose, (_room() - _stone().x) / maxf(1.0, _count() - 1.0)))
 
 
-## Lewa krawędź rzędu `n` ramek – wyśrodkowany w polu sklepu (siedem kamieni wypełnia je prawie całe).
-func _row_x(n: int) -> float:
-	var w := UiAssets.screen_size(&"shop_slot_frame").x
-	var total := _pitch() * (n - 1) + w
-	return maxf(MARGIN, roundf(_axis() - total * 0.5))
+## Lewa krawędź rzędu – wyśrodkowany w polu sklepu.
+func _row_x() -> float:
+	return roundf(_axis() - (_pitch() * (_count() - 1) + _stone().x) * 0.5)
 
 
 ## Oś pola sklepu (rząd, okienko wyboru Maszyny).
@@ -307,13 +342,12 @@ func _fill_row() -> void:
 		e.add_theme_color_override(&"font_shadow_color", Pal.INK)
 		e.add_theme_constant_override(&"shadow_offset_x", 2)
 		e.add_theme_constant_override(&"shadow_offset_y", 2)
-		var n := int(DB.balance.get_value("counter.shelf_size"))
-		var w := _pitch() * (n - 1) + UiAssets.screen_size(&"shop_slot_frame").x
-		e.position = Vector2(_row_x(n + 1), _row_y() + 60.0)
+		var w := _pitch() * (_shelf_count() - 1) + _stone().x
+		e.position = Vector2(_row_x(), _row_y() + 60.0)
 		e.size = Vector2(w, 48)
 		_row.add_child(e)
 		return
-	var x0 := _row_x(page.size() + 1)  # + kamień resetu
+	var x0 := _row_x()
 	var wr := _window()
 	for i in page.size():
 		var it := page[i]
@@ -334,37 +368,51 @@ func _fill_row() -> void:
 ## Okno ramki (px ekranu, względem ramki).
 func _window() -> Rect2:
 	var win: Array = _geo["window"]
-	return Rect2(Vector2(win[0], win[1]) * _frame_scale(), Vector2(win[2], win[3]) * _frame_scale())
+	return Rect2(Vector2(win[0], win[1]) * _k, Vector2(win[2], win[3]) * _k)
 
 
 ## Pusty kamień półki: przycisk z aureolą i ramką; `tint` – barwa ramki w spoczynku (wyszarzenie).
 func _make_slot(key: String, n: String) -> Dictionary:
-	var fsz := UiAssets.screen_size(&"shop_slot_frame")
 	var slot := Button.new()
 	slot.name = n
 	slot.flat = true
 	slot.focus_mode = Control.FOCUS_NONE
 	for st: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
 		slot.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	slot.size = fsz
 	slot.mouse_entered.connect(hover.bind(key))
 	slot.mouse_exited.connect(func() -> void:
 		if _hover_key == key:
 			hover(""))
 	slot.pressed.connect(press.bind(key))
 	# aureola ZA ramką (pierwsze dziecko – pod kamieniem), zgaszona
-	var halo := UiAssets.sprite(&"shop_slot_halo")
+	# (kadry od razu w skali rzędu: poza drzewem Control nie zmaleje poniżej pierwszego minimum)
+	var halo := UiAssets.boxed(&"shop_slot_halo", _halo_size(), false)
 	halo.name = "Halo"
-	var hp := roundf(HALO_PAD * _frame_scale())
-	halo.position = -Vector2(hp, hp)
-	halo.size = fsz + Vector2(hp, hp) * 2.0
-	halo.custom_minimum_size = halo.size
 	halo.modulate.a = 0.0
 	slot.add_child(halo)
-	var fr := UiAssets.sprite(&"shop_slot_frame")
+	var fr := UiAssets.boxed(&"shop_slot_frame", _stone(), false)
 	fr.name = "Frame"
 	slot.add_child(fr)
-	return {"key": key, "ctrl": slot, "frame": fr, "halo": halo, "tint": Color.WHITE}
+	var s := {"key": key, "ctrl": slot, "frame": fr, "halo": halo, "tint": Color.WHITE}
+	_fit_slot(s)
+	return s
+
+
+func _halo_size() -> Vector2:
+	return _stone() + Vector2.ONE * roundf(HALO_PAD * _k) * 2.0
+
+
+## Kamień, ramka i aureola w skali rzędu.
+func _fit_slot(s: Dictionary) -> void:
+	var hp := roundf(HALO_PAD * _k)
+	var halo := s["halo"] as Control
+	var fr := s["frame"] as Control
+	halo.position = -Vector2(hp, hp)
+	halo.custom_minimum_size = _halo_size()
+	halo.size = halo.custom_minimum_size
+	fr.custom_minimum_size = _stone()
+	fr.size = _stone()
+	(s["ctrl"] as Control).size = _stone()
 
 
 ## Towar w oknie ramki: rysunek 1:1 (ostre, równe piksele), a gdy się nie mieści – wpasowany z marginesem.
@@ -385,8 +433,8 @@ func _art(it: Dictionary, wr: Rect2) -> Control:
 func _add_price(slot: Control, it: Dictionary) -> void:
 	var pq: Array = _geo["plaque"]
 	var price := _plaque(it)
-	price.position = (Vector2(pq[0], pq[1]) * _frame_scale()).round()
-	price.size = (Vector2(pq[2], pq[3]) * _frame_scale()).round()
+	price.position = (Vector2(pq[0], pq[1]) * _k).round()
+	price.size = (Vector2(pq[2], pq[3]) * _k).round()
 	slot.add_child(price)
 
 
@@ -398,6 +446,9 @@ func _plaque(it: Dictionary) -> Control:
 	box.add_theme_constant_override(&"separation", 6)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var why := str(it["why"])
+	if why == WHY_USED:  # zużyty reset – sama kłódka
+		box.add_child(_lock(USED_LOCK))
+		return box
 	var pairs: Array[Array] = []
 	for ci: Array in COST_ICONS:
 		var k := str(ci[0])
@@ -492,7 +543,6 @@ func _build_reset() -> void:
 	icon.texture = _reset_art
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.size = Vector2(RESET_ICON * UiAssets.scale_of(&"shop_reset"))
-	icon.position = (_window().get_center() - icon.size * 0.5).round()
 	slot.add_child(icon)
 	_field.add_child(slot)
 
@@ -501,14 +551,29 @@ func _reset_ok() -> bool:
 	return bool(_reset_act.get("enabled", false))
 
 
-## Miejsce za ostatnim towarem i wygląd: dostępny / wyszarzony kamień.
+func _reset_used() -> bool:
+	return str(_reset_act.get("why_disabled", "")) == WHY_USED
+
+
+## Kamień resetu reaguje na najechanie i klawiaturę: jest w tym sklepie i nie został zużyty.
+func _reset_usable() -> bool:
+	return not _reset_act.is_empty() and not _reset_used()
+
+
+## Miejsce za ostatnim towarem i wygląd: dostępny / wyszarzony / zużyty (zablokowany) kamień.
 func _fill_reset() -> void:
 	var slot := _reset["ctrl"] as Button
 	slot.visible = not _reset_act.is_empty()
-	var n := _items.size() if not _items.is_empty() else int(DB.balance.get_value("counter.shelf_size"))
-	slot.position = Vector2(roundf(_row_x(n + 1) + _pitch() * n), _row_y())
-	_reset["tint"] = Color.WHITE if _reset_ok() else Color(OFF_TINT, OFF_TINT, OFF_TINT)
-	if _hover_key != RESET_KEY:
+	_fit_slot(_reset)
+	slot.position = Vector2(roundf(_row_x() + _pitch() * _shelf_count()), _row_y())
+	slot.disabled = _reset_used()
+	(_reset["halo"] as Control).visible = not _reset_used()
+	var art := slot.get_node(^"Art") as Control
+	art.position = (_window().get_center() - art.size * 0.5).round()
+	var dark := USED_TINT if _reset_used() else OFF_TINT
+	_reset["tint"] = Color.WHITE if _reset_ok() else Color(dark, dark, dark)
+	art.modulate = _reset["tint"] if _reset_used() else Color.WHITE
+	if _hover_key != RESET_KEY or _reset_used():
 		(_reset["frame"] as Control).modulate = _reset["tint"]
 	var old := slot.find_child("Price", false, false)
 	if old != null:
@@ -526,14 +591,16 @@ func _reset_look() -> void:
 	_reset_art.atlas = UiAssets.texture(id, RESET_ICON)
 
 
-## Pełny obrót ikony skokami klatek.
+## Pełny obrót ikony skokami klatek; dopiero po nim ikona gaśnie (reset zużyty).
 func _spin_reset() -> void:
 	if _reset_tw != null and _reset_tw.is_valid():
 		_reset_tw.kill()
+	_reset_art.atlas = UiAssets.texture(&"shop_reset_lit", RESET_ICON)
 	_reset_tw = create_tween()
 	_reset_tw.tween_method(func(f: float) -> void:
 		_reset_art.region.position.x = float((int(f) % RESET_FRAMES) * RESET_ICON.x),
 		0.0, float(RESET_FRAMES * 2), RESET_SPIN_S)
+	_reset_tw.tween_callback(_reset_look)
 
 
 func _on_reset() -> void:
@@ -544,10 +611,10 @@ func _on_reset() -> void:
 	var swap := ok and not Settings.reduce_motion
 	if swap:
 		_drop_old()
-		_spin_reset()
 	_sig = ""
 	refresh()
 	if swap:
+		_spin_reset()
 		_slide_new()
 
 
@@ -584,6 +651,8 @@ func _slide_new() -> void:
 
 ## Najechanie na pozycję `key` ("" – nic): aureola za ramką, rozjaśniona ramka, druczek opisu.
 func hover(key: String) -> void:
+	if key == RESET_KEY and not _reset_usable():
+		key = ""
 	if key == _hover_key:
 		return
 	_hover_key = key
@@ -610,10 +679,10 @@ func _apply_hover(key: String, instant: bool) -> void:
 	_show_note(key, quick)
 
 
-## Towary i na końcu kamień resetu (gdy jest w akcjach).
+## Towary i na końcu kamień resetu (gdy da się na niego najechać).
 func _all_slots() -> Array[Dictionary]:
 	var out := _slots.duplicate()
-	if not _reset_act.is_empty():
+	if _reset_usable():
 		out.append(_reset)
 	return out
 

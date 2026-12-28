@@ -30,9 +30,8 @@ const AVATAR_MASK := &"tut_call_avatar_mask"
 const VIDEO := &"tut_hr_call"
 const DESIGN := Vector2(1920, 1080)
 const CARD_AT := Vector2(600, 70)
-const CARD_TEXT: Array[Array] = [["title", "UI_TUT_CALL_INCOMING", 24], ["role", "UI_TUT_CALLER_ROLE", 25],
-	["desc", "UI_TUT_CALL_DESC", 20]]
-const VOICE_AT := Vector2(26, -74)  # od lewego dolnego rogu obrazu
+const CARD_TEXT: Array[Array] = [["title", "UI_TUT_CALL_INCOMING", 24], ["role", "UI_TUT_CALLER_ROLE", 26]]
+const VOICE_AT := Vector2(26, -98)  # od lewego dolnego rogu obrazu
 const QUIET_S := 0.9  # cisza, zanim zadzwoni
 const CARD_IN_S := 0.35
 const CARD_DROP := 60.0
@@ -163,19 +162,20 @@ func _build_ring() -> void:
 	var at := ART.field(CARD, "avatar")
 	_waves = WAVES.new(at.get_center(), at.size.x * 0.5)
 	_body.add_child(_waves)
-	_body.add_child(PORTRAIT.new(at, true, AVATAR_MASK))
+	_body.add_child(PORTRAIT.new(at, PORTRAIT.CAM, AVATAR_MASK))
 	_body.add_child(ART.pic(AVATAR, at.position))
 	for it in CARD_TEXT:
 		var box := ART.field(CARD, it[0])
 		var s := tr(it[1])
-		var l := ART.typed(s, ART.fit(DocFont.REGULAR, s, it[2], box.size.x), Pal.BONE if it[0] != "desc" else Pal.FLESH, box)
+		var l := ART.typed(s, ART.fit(DocFont.REGULAR, s, it[2], box.size.x), Pal.BONE, box)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		if it[0] != "title":
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_body.add_child(l)
 	var who := ART.field(CARD, "name")
 	var n := tr("UI_TUT_CALLER_NAME")
-	var big := ART.title(n, ART.fit(ScreenBanner.title_font(), n, 48, who.size.x), who)
+	var big := ART.typed(n, ART.fit(DocFont.BOLD, n, 44, who.size.x), Pal.BONE, who, true)
+	big.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_body.add_child(big)
 	var yes := BUTTON.strip(&"tut_btn_answer", ART.field(CARD, "answer").position, tr("UI_TUT_ANSWER"))
@@ -187,17 +187,15 @@ func _build_ring() -> void:
 
 func _build_call() -> void:
 	var video := ART.field(WIN, "portrait")
-	portrait = PORTRAIT.new(video)
-	portrait.tape = VIDEO
+	portrait = PORTRAIT.new(video, VIDEO)
 	_body.add_child(portrait)
 	_body.add_child(ART.pic(WIN, Vector2.ZERO))
-	var head := "%s · %s" % [ScreenBanner.title_case(tr("UI_TUT_APP_TITLE")), tr("UI_TUT_CALLER_NAME")]
-	_body.add_child(ART.title(head, 32, ART.field(WIN, "title")))
+	_body.add_child(ART.title(ScreenBanner.title_case(tr("UI_TUT_APP_TITLE")), 32, ART.field(WIN, "title")))
 	_timer = ART.typed("0:00", 24, Pal.BONE, ART.field(WIN, "timer"))
 	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_timer.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_body.add_child(_timer)
-	_voice = VOICE.new(tr("UI_TUT_CALLER_NAME"))
+	_voice = VOICE.new(tr("UI_TUT_CALLER_NAME"), tr("UI_TUT_CALLER_ROLE"))
 	_voice.position = Vector2(video.position.x, video.end.y) + VOICE_AT
 	_body.add_child(_voice)
 	var text := ART.field(WIN, "text")

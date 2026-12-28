@@ -1,8 +1,10 @@
-# PLAY obok tabliczki czasu (autor 27.12.2026: przed każdą falą gracz sam klika start). Dziecko górnej ramy panelu
-# (`Frame`), więc skóra bojowa i bonusowa zakrywają go razem z ramą. Gdy jest co zacząć (`run.phase.play.action`),
-# kamienna tabliczka czasu zwęża się w lewo (połówki zachodzą na siebie), a zza prawego filara wysuwa się przycisk;
-# po starcie wracają i zostaje zwykła rama. Położenie: wpisy `side_panel_play_*` w data/assets.json, czasy:
-# `ui.play_button`.
+# Przycisk obok tabliczki czasu (autor 27.12.2026: przed każdą falą gracz sam klika start). Znak na klawiszu mówi, co
+# będzie: PLAY – rusza fala, horda albo boss, strzałka – przejście do następnej sali (`next.kind` = room; dziś wyjście
+# ze Sklepu).
+# Dziecko górnej ramy panelu (`Frame`), więc skóra bojowa i bonusowa zakrywają go razem z ramą. Gdy jest co zacząć
+# (`run.phase.play.action`), kamienna tabliczka czasu zwęża się (połówki zachodzą na siebie), a zza prawego filara
+# wysuwa się przycisk; po starcie wracają i zostaje zwykła rama. Położenie: wpisy
+# `side_panel_play_*` w data/assets.json, czasy: `ui.play_button`.
 # Klik = `GameAPI.decide` z akcją z `play.action`; aktywność z `available_actions()`. Gdy gra czeka – łagodne żarzenie,
 # przy „Ogranicz ruch” stoi bez żarzenia i bez jazdy.
 extends Control
@@ -10,6 +12,8 @@ extends Control
 enum Cell { REST, HOVER, DOWN, OFF, LIT }
 
 const BUTTON := &"side_panel_play_button"
+const NEXT := &"side_panel_play_next"  # te same komórki ze strzałką
+const KIND_ROOM := "room"
 const PLATE := &"side_panel_play_plate"
 const WALL := &"side_panel_play_wall"
 const TIPS := {"wave": "UI_PLAY_WAVE", "horde": "UI_PLAY_HORDE", "boss": "UI_PLAY_BOSS", "room": "UI_PLAY_ROOM"}
@@ -28,6 +32,7 @@ var _down := false
 var _poll := 0.0
 var _t := 0.0
 var _seen := []  # co narysowane
+var _face := BUTTON
 var _hit := Control.new()  # sam przycisk: klik i dymek
 
 
@@ -83,6 +88,11 @@ func read() -> void:
 
 func action() -> StringName:
 	return StringName(str(_play.get("action", "")))
+
+
+## Rysunek klawisza: strzałka przed przejściem do sali, inaczej PLAY.
+func face() -> StringName:
+	return NEXT if (_play.get("next", {}) as Dictionary).get("kind", "") == KIND_ROOM else BUTTON
 
 
 ## Jest co zacząć, a panel pokazuje zwykłą ramę.
@@ -167,7 +177,9 @@ func _pose() -> void:
 		_hover = false
 		_down = false
 	_hit.tooltip_text = tip() if slide >= 1.0 else ""
-	var now := [off, _hit.position.x, cell(), snappedf(glow(), 0.02)]
+	if action() != &"":  # chowany przycisk zostaje z ostatnim znakiem
+		_face = face()
+	var now := [off, _hit.position.x, cell(), snappedf(glow(), 0.02), _face]
 	if now != _seen:
 		_seen = now
 		queue_redraw()
@@ -192,7 +204,7 @@ func _draw() -> void:
 
 func _draw_cell(c: Cell, a: float) -> void:
 	var s := _cell()
-	draw_texture_rect_region(UiAssets.texture(BUTTON), Rect2(_hit.position, s), Rect2(Vector2(s.x * c, 0), s),
+	draw_texture_rect_region(UiAssets.texture(_face), Rect2(_hit.position, s), Rect2(Vector2(s.x * c, 0), s),
 		Color(Color.WHITE, a))
 
 

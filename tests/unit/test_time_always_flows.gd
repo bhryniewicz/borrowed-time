@@ -7,7 +7,7 @@ func before_each() -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
-	DB.balance.override("phase.wait_for_play", false)  # zegar leci przed fala (czekanie na PLAY: test_play_wait)
+	DB.balance.override("phase.clock.runs_in_prep", true)  # zegar leci przed fala (stojacy zegar: test_play_wait)
 	GameAPI.start_life({"seed": 21})
 	Run.blood = 5000
 	Run.souls = 5000
@@ -54,7 +54,7 @@ func test_pause_reasons_only_overlays_menu_debug() -> void:
 	# reels_survivor_anim = otwarte druki losu Ocalonego (decyzja), shackles = takze oferta kontrolera
 	var expected: Array[StringName] = [&"shackles", &"menu", &"debug", &"credit", &"reels_survivor_anim",
 		&"floor_sign", &"phase_offer", &"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card",
-		&"clock_start", &"wave_ready"]
+		&"clock_start", &"wave_ready", &"phase_choice", &"boss_hold"]
 	expected.sort()
 	var got := Hourglass.PAUSE_REASONS.duplicate()
 	got.sort()

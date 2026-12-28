@@ -1,9 +1,11 @@
 # Lada Demona (M4, Z6, C6, M8): pozycje z data/counter_items.json, ceny z formul w danych (sciezki balance.json →
 # counter), zakupy na zycie, oferta krysztalow odnawiana co counter.restock_s czasu zycia (stoi w pauzie) albo platnym
-# resetem (reset_offer, akcja counter_reset). Polka (22.12.2026, decyzja autora): counter.shelf_size towarow z puli
-# counter_items.json, losowanych strumieniem Rng "shop" na starcie zycia i przy resecie – kupic mozna tylko z polki.
+# resetem (reset_offer, akcja counter_reset). Polka (22.12.2026, decyzja autora): towary z puli counter_items.json,
+# losowane strumieniem Rng "shop" na starcie zycia i przy resecie – kupic mozna tylko z polki. Ile ich jest, zalezy od
+# pietra (28.12.2026): counter.shelf_by_floor, najwyzej counter.shelf_max.
 # Kazdy przystanek Sklepu na trasie ma nowa polke (new_stop, counter.new_shelf_at_stop). Czesci recznego spustu
 # (battle_trigger.gd) wchodza na polke osobnym rzutem: part_chance_first, a gdy gracz ma juz jakas – part_chance_next.
+# Reset (28.12.2026): jest w sklepie z szansa counter.reset_chance (rzut przy nowym sklepie) i dziala raz na pietro.
 # Efekt pozycji wykonuje EffectSystem.apply_effect (zrodlo counter:<id>); pozycja z typem planned = NOT YET.
 # Bez UI – ekran Lady czyta to_json() i woła
 # GameAPI.decide(buy_counter).
@@ -35,8 +37,12 @@ const TIME_EFFECTS: Array[String] = ["add_sand_instant", "stop_sand_timed"]
 const TIME_STATS: Array[String] = ["sand_rate_mult", "quiet_sand_pct"]
 ## Reset sklepu: krysztaly pelne i w puli nie ma nic spoza polki.
 const WHY_NOTHING_TO_RESET: StringName = &"nothing_to_reset"
-## Feedback 14.11.2026 (C): +1 SLOT przy pelnej posadzce (limit floor.max_slots).
-const WHY_FLOOR_FULL: StringName = &"floor_full"
+const WHY_NO_RESET_HERE: StringName = &"no_reset_here"
+const WHY_RESET_USED: StringName = &"reset_used"
+## Stan resetu (snapshot counter.reset_state): jest, nie ma go w tym sklepie, zuzyty na tym pietrze.
+const RESET_AVAILABLE := "available"
+const RESET_NONE := "none"
+const RESET_USED := "used"
 ## Pola efektu z liczbami (moga byc sciezkami balance.json).
 const NUMERIC_FIELDS: Array[String] = ["value", "duration_s", "count"]
 
@@ -51,6 +57,10 @@ var restock_left_ticks: int = 0
 var restocks: int = 0
 ## Platne resety w zyciu (cena rosnie: counter.reset_growth^resets).
 var resets: int = 0
+## Ten sklep ma reset (rzut counter.reset_chance przy nowym sklepie).
+var reset_here: bool = false
+## Pietro ostatniego resetu (0 = jeszcze zadnego).
+var reset_floor: int = 0
 ## Wydane na Ladzie w zyciu: waluta -> suma (metryka counter_spend_by_item: zdarzenia counter_bought).
 var spent: Dictionary = {}
 ## Piasek kupiony na Ladzie (Upust) w tickach – metryka sand_bought_s.
@@ -76,9 +86,10 @@ func start_life() -> void:
 	sand_bought_ticks = 0
 	restocks = 0
 	resets = 0
+	reset_floor = 0
 	offer = offer_max()
 	restock_left_ticks = _restock_ticks()
-	_draw_shelf()
+	_open_shop()
 
 
 ## Towary z puli, ktore da sie wystawic (efekt gotowy, odblokowane, bez wyczerpanego limitu zyciowego).
@@ -86,7 +97,7 @@ func pool() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for it: Variant in DB.counter_items:
 		var id := StringName(str((it as Dictionary).get("id", "")))
-		if not [WHY_NOT_YET, WHY_LOCKED, WHY_LIMIT, WHY_FLOOR_FULL].has(_item_block(id)):
+		if not [WHY_NOT_YET, WHY_LOCKED, WHY_LIMIT].has(_item_block(id)):
 			out.append(id)
 	return out
 
@@ -103,7 +114,39 @@ static func part_chance() -> float:
 	return clampf(float(DB.balance.get_value("counter." + key, 1.0)), 0.0, 1.0)
 
 
-## Losuje polke: czesci spustu wg part_chance, potem towary spoza obecnej, potem – gdy brakuje do shelf_size – obecne.
+## Pietro Sklepu od 1 (start zycia losuje polke, zanim petla pietra wejdzie na pierwsze).
+static func floor_no() -> int:
+	return maxi(1, Run.phase.depth) if Run.phase != null else 1
+
+
+## Ile towarow lezy na polce na tym pietrze; glebiej niz tabela = jej ostatnia liczba.
+static func shelf_size() -> int:
+	var table: Array = DB.balance.get_value("counter.shelf_by_floor", [])
+	return maxi(0, int(table[mini(floor_no(), table.size()) - 1])) if not table.is_empty() else 0
+
+
+## Bledy polki i resetu w balance.json (DB.validate).
+static func validate() -> Array[String]:
+	var out: Array[String] = []
+	var table: Variant = DB.balance.get_value("counter.shelf_by_floor", [])
+	var top := int(DB.balance.get_value("counter.shelf_max", 0))
+	if not table is Array or (table as Array).is_empty() \
+			or (table as Array).any(func(n: Variant) -> bool: return int(n) < 1 or int(n) > top):
+		out.append("balance.json counter.shelf_by_floor: liczby od 1 do shelf_max (%d)" % top)
+	for key: String in ["reset_chance", "part_chance_first", "part_chance_next"]:
+		var p := float(DB.balance.get_value("counter." + key, -1.0))
+		if p < 0.0 or p > 1.0:
+			out.append("balance.json counter.%s: 0–1" % key)
+	return out
+
+
+## Nowy sklep: polka i rzut, czy ma reset.
+func _open_shop() -> void:
+	_draw_shelf()
+	reset_here = Rng.roll(STREAM, clampf(float(DB.balance.get_value("counter.reset_chance", 0.0)), 0.0, 1.0))
+
+
+## Losuje polke: czesci spustu wg part_chance, potem towary spoza obecnej, potem – gdy brakuje do shelf_size() – obecne.
 func _draw_shelf() -> void:
 	var fresh: Array[StringName] = []
 	var rest: Array[StringName] = []
@@ -116,18 +159,18 @@ func _draw_shelf() -> void:
 		(rest if shelf.has(id) else fresh).append(id)
 	Rng.shuffle(STREAM, fresh)
 	Rng.shuffle(STREAM, rest)
-	var picked := (parts + fresh + rest).slice(0, maxi(0, int(DB.balance.get_value("counter.shelf_size", 0))))
+	var picked := (parts + fresh + rest).slice(0, shelf_size())
 	shelf.clear()
 	for it: Variant in shelf_order(picked):
 		shelf.append(StringName(str((it as Dictionary)["id"])))
 
 
-## Przystanek Sklepu na trasie = inny sklep: nowa polka (zapas krysztalow i cena resetu bez zmian) ->
-## counter_restocked z polem items.
+## Przystanek Sklepu na trasie = inny sklep: nowa polka i nowy rzut na reset (zapas krysztalow i cena resetu
+## bez zmian) -> counter_restocked z polem items.
 func new_stop() -> void:
 	if not bool(DB.balance.get_value("counter.new_shelf_at_stop", false)):
 		return
-	_draw_shelf()
+	_open_shop()
 	EventBus.emit(&"counter_restocked", {"offer": offer.duplicate(), "restocks": restocks,
 		"items": shelf.map(func(id: StringName) -> String: return String(id))})
 
@@ -212,7 +255,7 @@ func limit_of(id: StringName) -> int:
 	return roundi(DB.balance.resolve_num(DB.counter_item(id).get("limit", 0)))
 
 
-## Blokada towaru niezalezna od polki, celu i waluty ("" = brak): unknown / not_yet / locked / limit / floor_full.
+## Blokada towaru niezalezna od polki, celu i waluty ("" = brak): unknown / not_yet / locked / limit.
 func _item_block(id: StringName) -> StringName:
 	var it := DB.counter_item(id)
 	if it.is_empty():
@@ -231,8 +274,9 @@ func _item_block(id: StringName) -> StringName:
 	if type == BattleReelSystem.BattleTrigger.EFFECT \
 			and BattleReelSystem.BattleTrigger.has_part(str((it["effect"] as Dictionary).get("part", ""))):
 		return WHY_LIMIT
-	if type == &"add_floor_slot" and (Run.floor_sys == null or Run.slots_total >= Run.floor_sys.max_slots()):
-		return WHY_FLOOR_FULL
+	if type == BattleReelSystem.BattleFuel.EFFECT \
+			and BattleReelSystem.BattleFuel.mode() == str((it["effect"] as Dictionary).get("fuel", "")):
+		return WHY_LIMIT
 	return &""
 
 
@@ -306,7 +350,14 @@ func resolved_effect(it: Dictionary, params: Dictionary = {}) -> Dictionary:
 	return effect
 
 
-# --- reset sklepu (decyzja autora 21.12.2026, ROBOCZE) ---------------------------------------------------------
+# --- reset sklepu (decyzje autora 21 i 28.12.2026, ROBOCZE) ----------------------------------------------------
+
+## available | none (ten sklep nie ma resetu) | used (juz byl na tym pietrze, takze w innym sklepie).
+func reset_state() -> String:
+	if not reset_here:
+		return RESET_NONE
+	return RESET_USED if reset_floor == floor_no() else RESET_AVAILABLE
+
 
 func reset_currency() -> StringName:
 	return StringName(str(DB.balance.get_value("counter.reset_currency", "blood")))
@@ -319,8 +370,11 @@ func reset_price() -> int:
 	return ResolveSystem.round_currency(p * (effects.stat(&"price_mult_all") if effects != null else 1.0))
 
 
-## {ok, why}: nothing_to_reset (krysztaly pelne, w puli nic spoza polki) / no_currency.
+## {ok, why}: no_reset_here / reset_used / nothing_to_reset (krysztaly pelne, w puli nic spoza polki) / no_currency.
 func can_reset() -> Dictionary:
+	var state := reset_state()
+	if state != RESET_AVAILABLE:
+		return _no(WHY_NO_RESET_HERE if state == RESET_NONE else WHY_RESET_USED)
 	if offer == offer_max() and not pool().any(func(id: StringName) -> bool: return not shelf.has(id)):
 		return _no(WHY_NOTHING_TO_RESET)
 	if Run.currency_value(reset_currency()) < reset_price():
@@ -336,6 +390,7 @@ func reset_offer() -> Dictionary:
 	Run.spend(cur, p, SOURCE_RESET)
 	spent[String(cur)] = int(spent.get(String(cur), 0)) + p
 	resets += 1
+	reset_floor = floor_no()
 	offer = offer_max()
 	restock_left_ticks = _restock_ticks()
 	_draw_shelf()
@@ -370,7 +425,9 @@ func to_json() -> Dictionary:
 		"items": items, "offer": offer.duplicate(), "offer_max": offer_max(),
 		"restock_left_s": DB.balance.ticks_to_s(maxi(0, restock_left_ticks)),
 		"restock_s": float(DB.balance.get_value("counter.restock_s", 0.0)), "restocks": restocks,
-		"resets": resets, "reset_price": reset_price(), "reset_currency": String(reset_currency()),
+		"shelf_size": shelf_size(), "shelf_max": int(DB.balance.get_value("counter.shelf_max", 0)),
+		"reset_state": reset_state(), "resets": resets,
+		"reset_price": reset_price(), "reset_currency": String(reset_currency()),
 		"part_chances": part_chances(),
 		"spent": spent.duplicate(), "sand_bought_s": DB.balance.ticks_to_s(sand_bought_ticks),
 	}

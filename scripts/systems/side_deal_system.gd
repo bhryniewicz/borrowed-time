@@ -331,7 +331,7 @@ func door_json(d: Dictionary) -> Dictionary:
 	return out
 
 
-## Snapshot run.side_deals. ally = z kim gracz trzyma (FloorFirm).
+## Snapshot run.side_deals. ally = z kim gracz trzyma, bound = firma tego przebiegu ("" = jeszcze zadna) – FloorFirm.
 ## offer {} i doors [] = nic nie czeka na decyzje; doors [jedne] = najpierw wejscie w drzwi.
 func to_json() -> Dictionary:
 	var offer := {}
@@ -344,7 +344,7 @@ func to_json() -> Dictionary:
 		"doors": doors.map(door_json), "offer": offer, "signed": list, "voided": voided.duplicate(), "suspicion": suspicion(),
 		"suspicion_cap": _num("risk_cap_pct"), "controller_chance": controller_chance(suspicion()),
 		"controller_allowed": Run.years_sys.visit.allowed(), "at_risk": at_risk(),
-		"ally": FloorFirm.ally(),
+		"ally": FloorFirm.ally(), "bound": FloorFirm.bound(),
 	}
 
 
@@ -382,6 +382,8 @@ static func validate(keys: Dictionary, effect_errors: Callable) -> Array[String]
 				out.append("%s: efekt '%s' nie dziala w obecnej grze" % [where, e.get("type", "")])
 	if _num("shown") < 1.0:
 		out.append("balance.json side_deals.shown musi byc >= 1")
+	if not DB.balance.get_value("side_deals.one_firm_per_run", null) is bool:
+		out.append("balance.json side_deals.one_firm_per_run: true albo false")
 	if _num("risk_cap_pct") <= 0.0:
 		out.append("balance.json side_deals.risk_cap_pct musi byc > 0")
 	out.append_array(FloorFirm.validate(DB.side_deals["firms"].map(func(f: Dictionary) -> String: return str(f["id"]))))

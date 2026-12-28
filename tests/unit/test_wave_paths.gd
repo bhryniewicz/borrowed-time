@@ -107,11 +107,19 @@ func test_shuffle_keeps_the_list() -> void:
 func test_save_in_the_middle_of_a_wave() -> void:
 	Flow.act(&"start_wave")
 	GameAPI.advance(30)
-	var before := JSON.stringify(GameAPI.snapshot()["run"])
+	var before := _run_json()
 	var d: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
 	GameAPI.advance(200)
 	assert_eq(Save.apply_run_dict(d), "")
-	assert_eq(JSON.stringify(GameAPI.snapshot()["run"]), before)
+	assert_eq(_run_json(), before)
+
+
+## Snapshot zycia bez bestiariusza: spotkane stwory sa w Meta, wiec wczytanie zapisu zycia ich nie cofa.
+func _run_json() -> String:
+	var run: Dictionary = GameAPI.snapshot()["run"]
+	var journal: Dictionary = run["journal"]
+	run["journal"] = {"stats": journal["stats"]}
+	return JSON.stringify(run)
 
 
 func test_switched_off_keeps_old_shape() -> void:

@@ -1,8 +1,10 @@
 # ReelBonusPrize – pokaz wygranej wielkiego bębna (ReelBonusDrum) na środku pola gry, po jednym na każdą nagrodę
 # (autor 24.12.2026: „animacje na środku ekranu tego, co wygraliśmy – do każdej rzeczy nowa”): symbol wylatuje
-# z bębna, ląduje na środku i gra taśmę z three.js (`reel_drum_prize_<nagroda>`, art/v3/three/drum_prize/ – gruby
-# piksel, tokeny, Nearest; czasy `hit`/`out`/`hold`/`still` we wpisie manifestu w klatkach):
-#   Krew – serce pęka w imadle; Dusze – teczka się otwiera; Czas – zegarek na łańcuchu; najwyższa – Szef;
+# z bębna, ląduje na środku i gra taśmę z three.js (`reel_drum_prize_<nagroda>`, art/v3/three/drum_prize/ – te same
+# bryły co symbole bębna, Nearest, px na komórkę = `scale` wpisu; czasy `hit`/`out`/`hold`/`still` we wpisie manifestu
+# w klatkach):
+#   Krew – moneta wbija się w stos (skórka `blood`: serce pęka w imadle); Dusze – teczka się otwiera;
+#   Czas – zegarek na łańcuchu; najwyższa – Szef;
 #   schemat – nóż przybija zwój, arkusz się rozwija, na nim rysuje się Maszyna (`schem_ink_<id>`; bez wielkiego
 #   napisu – autor 24.12.2026), potem symbol LECI do ikony MASZYN na murze pod zegarem (ReelBonusLower).
 # Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
@@ -28,7 +30,7 @@ const VIG_STEPS := 6
 const VIG_W := 56.0
 const VIG_A := 0.30
 const TAPE := "reel_drum_prize_%s"
-const CELL := 6.0  # px na komórkę taśmy
+const CELL := 3.0  # px na komórkę taśmy (domyślnie; właściwe: `scale` wpisu taśmy)
 const FPS := 30.0
 ## symbol z bębna: lot (s), unoszenie łuku (px), skala od–do (komórka 3 px → 12 px, jak pierwsza klatka taśmy)
 const FLY_IN_S := 0.28
@@ -173,7 +175,7 @@ static func is_fallback(p: Dictionary) -> bool:
 static func pick(p: Dictionary) -> Dictionary:
 	var ids: Array = p.get("ids", [])
 	var sym := ReelBonusDrum.sym_of(p.merged({"fallback": is_fallback(p)}, true))
-	if str(p.get("res", "")) == SCHEMATIC and ids.is_empty() or not UiAssets.has_file(StringName(TAPE % sym)):
+	if str(p.get("res", "")) == SCHEMATIC and ids.is_empty() or not UiAssets.has_file(tape_of(sym)):
 		return {}
 	return {"sym": sym, "ids": ids.duplicate(), "spun": p}
 
@@ -239,7 +241,13 @@ func _accent() -> Color:
 
 
 func _tape() -> StringName:
-	return StringName(TAPE % _sym)
+	return tape_of(_sym)
+
+
+## Taśma pokazu nagrody w bieżącej skórce waluty (Krew → monety: `reel_drum_prize_big_coin`).
+static func tape_of(sym: String) -> StringName:
+	var icon_id := String(CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % sym)))
+	return StringName(TAPE % icon_id.trim_prefix(ReelBonusDrum.ICON_ID % ""))
 
 
 ## Chwila taśmy (s) dla czasu pokazu `t`: ostatnia klatka przed `out` stoi o `_stay` dłużej.
@@ -501,11 +509,7 @@ func _draw_tape(sil: bool) -> void:
 	var tex := _frames.frame_n(_tape(), i) if i >= 0 else null
 	if tex == null:
 		return
-	var sz := tex.get_size() * CELL
-	var pic := StringName(ReelBonusDrum.ICON_ID % _sym)
-	if CurrencySkin.icon(pic) != pic:  # taśma pokazuje serce w imadle – monety to na razie rysunek z bębna
-		tex = UiAssets.texture(CurrencySkin.icon(pic))
-		sz = tex.get_size() * CELL / float(ReelBonusDrum.ICON_PX)
+	var sz := tex.get_size() * float(UiAssets.entry(_tape()).get("scale", CELL))
 	var ci: CanvasItem = _flash if sil else _under
 	var col := Pal.BONE if sil else Color(Color.WHITE, _fade() if Settings.reduce_motion else 1.0)
 	ci.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, col)
@@ -573,7 +577,7 @@ func _draw_fly() -> void:
 
 ## Symbol pola po łuku `a` → `b` ze smugą sylwetek; `scale_at(u)` – skala na drodze.
 func _draw_symbol(a: Vector2, b: Vector2, arc: float, scale_at: Callable, u: float) -> void:
-	var tex := UiAssets.texture(StringName(ReelBonusDrum.ICON_ID % _sym))
+	var tex := UiAssets.texture(CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % _sym)))
 	if tex == null:
 		return
 	var ctrl := Vector2((a.x + b.x) * 0.5, minf(a.y, b.y) - arc)
