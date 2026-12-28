@@ -28,6 +28,14 @@ func release() -> void:
 	_asked = false
 
 
+## Zwolnienie z `_exit_tree`: dopiero po zamknięciu sceny. Czekający load_threaded_get opróżnia kolejkę wywołań
+## odroczonych, a te (np. ReelBonusPrize._attach) dokładałyby węzły do sceny w trakcie jej rozbierania.
+## Wyjście z gry: kolejka już nie ruszy, dlatego właściciel woła release() wcześniej, na `quit_requested`.
+func release_later() -> void:
+	var me := self  # wywołanie odroczone musi trzymać obiekt – właściciel zaraz znika
+	(func() -> void: me.release()).call_deferred()
+
+
 ## Wszystkie tekstury gotowe (czeka na resztę wczytywania).
 func take() -> void:
 	if not _asked:

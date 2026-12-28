@@ -206,3 +206,26 @@ func test_skip_silences_the_ride() -> void:
 	assert_eq(audio.voices("id", HUB.LIFT.SOUND_RIDE), 1)
 	_click(_hub.lift)
 	assert_eq(audio.voices("id", HUB.LIFT.SOUND_RIDE), 0)
+
+
+## Zdjęcie sceny w trakcie wczytywania taśm nie czeka na wątek: czekanie opróżnia kolejkę wywołań odroczonych i cudze
+## `_attach` dokładało węzły do rozbieranej Piwnicy.
+func test_leaving_the_scene_does_not_flush_deferred_calls() -> void:
+	var tapes := _hub.room.tapes
+	tapes.release()
+	tapes.prepare()
+	var ran: Array[bool] = []
+	(func() -> void: ran.append(true)).call_deferred()
+	_hub.room.get_parent().remove_child(_hub.room)
+	autofree(_hub.room)
+	assert_eq(ran.size(), 0, "kolejka ruszyła w środku _exit_tree")
+	assert_true(tapes._asked, "taśmy czekają na odbiór po klatce")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(tapes._asked, "taśmy oddane")
+
+
+func test_quit_returns_the_tapes_at_once() -> void:
+	_hub.room.tapes.prepare()
+	EventBus.quit_requested.emit({})
+	assert_false(_hub.room.tapes._asked)

@@ -5,7 +5,8 @@
 # Czytelność: gęste jest tylko przy krawędziach i na posadzce POD pułapkami; nad salą krycie w środku ≤ cap,
 # a przy pułapkach i stworach rzednie (shaders/skill_screen.gdshader).
 # Nowa umiejętność wygasza poprzednią, więc się nie sumują.
-# Prawy panel dostaje sam odblask. „Ogranicz ruch”: jeden łagodny błysk w barwie umiejętności i jej ikona.
+# Nic nie wchodzi na prawy panel (autor 28.12.2026).
+# „Ogranicz ruch”: jeden łagodny błysk w barwie umiejętności i jej ikona.
 # Bez losowania: rozrzut z haszu numeru drobiny i chwili rzutu. Niczego nie liczy i nie zmienia w grze.
 extends Node
 
@@ -15,7 +16,6 @@ const ARC: StringName = &"skill_bolt_arc"
 const N := 16  # = N w shaderze
 const FLOOR := 0
 const VEIL := 1
-const PANEL := 2
 const STILL_T := 3.0  # klatka szumu przy „Ogranicz ruch”
 const LOOK_S := 0.2  # co tyle sprawdza, gdzie stoją stwory
 const TARGET_TOP := 0.35  # łuk trafia w pierś, nie w stopy
@@ -172,17 +172,17 @@ func _color(s: Dictionary, key: String) -> Color:
 
 func _build(s: Dictionary) -> void:
 	var c: RefCounted = s["ctx"]
-	for layer: int in [FLOOR, VEIL, PANEL]:
-		var to: Control = [hub._low, hub._board, hub._panel][layer]
+	for layer: int in [FLOOR, VEIL]:
+		var to: Control = [hub._low, hub._board][layer]
 		var r := ColorRect.new()
-		r.name = "Skill%s" % ["Floor", "Veil", "Glint"][layer]
+		r.name = "Skill%s" % ["Floor", "Veil"][layer]
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var box: Rect2 = c.panel_rect if layer == PANEL else c.field
+		var box: Rect2 = c.field
 		r.position = box.position
 		r.size = box.size
 		r.material = _material(s, layer, box)
 		_put(s, r, to, 0)
-		if layer != PANEL and not s["still"]:
+		if not s["still"]:
 			_canvas(s, to, layer, false)
 			_canvas(s, to, layer, true)
 	if s["still"]:

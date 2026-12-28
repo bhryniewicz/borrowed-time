@@ -143,8 +143,10 @@ func _counter_why() -> Array:
 
 
 func test_shop_only_on_route_switch() -> void:
-	assert_false(_counter_why().has(Route.WHY_ON_ROUTE), "domyslnie Sklep jak dotad")
-	DB.balance.override("phase.route.shop_only_on_route", true)
+	assert_false(_counter_why().has(Route.WHY_ON_ROUTE), "wylaczone: zakupy takze poza przystankiem")
+	Flow.stop()
+	assert_true(Route.only_on_route(), "dane gry: decyzja autora z 26.12.2026")
+	Flow.start({"phase.route.shop_only_on_route": true})
 	var whys := _counter_why()
 	assert_gt(whys.size(), 0)
 	assert_eq(whys.count(Route.WHY_ON_ROUTE), whys.size())

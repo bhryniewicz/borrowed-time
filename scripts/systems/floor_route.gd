@@ -27,7 +27,7 @@ const LOCKED := "locked"
 const BEFORE_LAST := "last"
 const BEFORE_HORDE := "every_horde"
 const WHY_ON_ROUTE: StringName = &"shop_on_route"
-## Rodzaj wpisu planu (PhaseSystem.floor_entries) -> rodzaj wezla.
+## Rodzaj wpisu planu (PhaseSystem.Readout.entries) -> rodzaj wezla.
 const KINDS := {"wave": BATTLE, "mini": MINI_BOSS, "main": BOSS}
 
 ## Ostatnio ogloszona trasa i wezel (-1 = zaden).
@@ -81,7 +81,7 @@ static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	return out
 
 
-## `entries` = PhaseSystem.floor_entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
+## `entries` = PhaseSystem.Readout.entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
 ## teraz stoi (SHOP, EVENT albo ""); `firm` – firma pietra.
 static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String, firm: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []

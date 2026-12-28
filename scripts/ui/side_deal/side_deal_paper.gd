@@ -10,11 +10,9 @@ signal stamped
 
 const Bits := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const SIZE := Vector2(420, 560)
-const HEAD_PX := 16
-const HEAD_H := 20.0
-const TEXT_PX := 21
 const RISK_PX := 23
-const NOTE_PX := 17
+const NOTE_PX := 19
+const FOOT_PX := 16
 const BUTTON := Vector2(218, 64)
 const SEAL_PX := 158.0
 const SEAL_SCALE := {"nimbus": 1.0, "sulphur": 1.3}  # klatka Siarki ma szerszy margines (tłok, para)
@@ -24,14 +22,15 @@ const SHADOW_A := 0.6
 const STAMP_STEP_S := 0.18  # klatka pieczęci
 const SHAKE: Array[Vector2] = [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 2), Vector2.ZERO]
 const SHAKE_S := 0.034
-## Pola na papierach (px pliku) – układ linii jest inny u każdej firmy.
+## Pola na papierach (px pliku) – układ linii jest inny u każdej firmy, ale kolejność i pismo te same: ryzyko nad
+## kreską, przycisk i pieczęć, pod kreską jeden wiersz stopki.
 const AREAS := {
 	"nimbus": {"title": Rect2(92, 40, 300, 50), "gain": Rect2(36, 104, 350, 130), "pay": Rect2(36, 246, 350, 100),
-		"risk": Rect2(36, 362, 350, 66), "sign": Vector2(30, 444), "seal": Vector2(326, 481),
-		"foot": Rect2(36, 518, 220, 22)},
-	"sulphur": {"title": Rect2(26, 46, 368, 56), "gain": Rect2(26, 109, 368, 66), "pay": Rect2(26, 181, 368, 66),
-		"risk": Rect2(26, 255, 368, 134), "sign": Vector2(24, 404), "seal": Vector2(351, 418),
-		"foot": Rect2(26, 510, 340, 22)},
+		"risk": Rect2(36, 362, 350, 66), "sign": Vector2(30, 438), "seal": Vector2(326, 481),
+		"foot": Rect2(36, 514, 222, 20)},
+	"sulphur": {"title": Rect2(26, 46, 368, 56), "gain": Rect2(26, 109, 368, 66), "pay": Rect2(26, 181, 368, 100),
+		"risk": Rect2(26, 326, 368, 66), "sign": Vector2(24, 404), "seal": Vector2(351, 418),
+		"foot": Rect2(26, 506, 340, 20)},
 }
 
 var deal: Dictionary = {}
@@ -61,11 +60,12 @@ func setup(d: Dictionary) -> void:
 	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
 	_body.add_child(shade)
 	_body.add_child(LevelPaper.art(tex, Rect2(Vector2.ZERO, SIZE)))
+	Bits.paper_head(_body, _firm, _number())
 	var at: Dictionary = AREAS[_firm]
 	var title := Bits.typed(Bits.text(str(d["name_key"])), 32, Pal.INK, at["title"], true, 20)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_body.add_child(title)
-	_field(at["gain"], "SIDE_UI_GET", Bits.text(str(d["gain_key"]), d["gain_args"]))
+	Bits.field(_body, at["gain"], "SIDE_UI_GET", Bits.text(str(d["gain_key"]), d["gain_args"]), _firm)
 	_pay(at["pay"])
 	_risk(at["risk"])
 	_foot(at["foot"])
@@ -85,15 +85,14 @@ func setup(d: Dictionary) -> void:
 		s.connect(func() -> void: _heat.call_deferred(false))
 
 
-func _field(r: Rect2, key: String, value: String) -> void:
-	_body.add_child(LevelPaper.ink(tr(key), HEAD_PX, Bits.accent(_firm), Rect2(r.position, Vector2(r.size.x, HEAD_H))))
-	_body.add_child(Bits.typed(value, TEXT_PX, Pal.INK, Rect2(r.position + Vector2(0, HEAD_H + 1),
-		r.size - Vector2(0, HEAD_H + 1))))
+## Numer druku na pasku: miejsce umowy w danych.
+func _number() -> int:
+	return (DB.side_deals["offers"] as Array).find_custom(func(o: Dictionary) -> bool: return o["id"] == deal["id"]) + 1
 
 
 ## Cena; pod nią, ile gracz ma tej waluty – pełny ekran zasłania liczniki.
 func _pay(r: Rect2) -> void:
-	_field(r, "SIDE_UI_PAY", Bits.text(str(deal["price_key"]), deal["price_args"]))
+	Bits.field(_body, r, "SIDE_UI_PAY", Bits.text(str(deal["price_key"]), deal["price_args"]), _firm)
 	var cost: Dictionary = deal["cost"]
 	if cost.is_empty():
 		return
@@ -112,17 +111,13 @@ func _risk(r: Rect2) -> void:
 		true)
 	l.name = "Risk"
 	_body.add_child(l)
-	var tall := r.size.y > 100.0
-	_body.add_child(Bits.typed(Bits.chance_change(deal), NOTE_PX if not tall else TEXT_PX, Pal.INK,
-		Rect2(r.position + Vector2(0, 32), Vector2(r.size.x, 32))))
-	if tall:
-		_body.add_child(Bits.typed(tr("SIDE_UI_CHANCE_NOTE"), NOTE_PX, Pal.INK,
-			Rect2(r.position + Vector2(0, 72), Vector2(r.size.x, 24))))
+	_body.add_child(Bits.typed(Bits.chance_change(deal), NOTE_PX, Pal.INK,
+		Rect2(r.position + Vector2(0, 33), Vector2(r.size.x, 28))))
 
 
 func _foot(r: Rect2) -> void:
 	var key := "SIDE_UI_VOIDABLE" if bool(deal["annullable"]) else "SIDE_UI_NOT_VOIDABLE"
-	_body.add_child(Bits.typed(tr(key), 16, Bits.accent(_firm), r))
+	_body.add_child(Bits.typed(tr(key), FOOT_PX, Bits.accent(_firm), r))
 
 
 # --- stany ---

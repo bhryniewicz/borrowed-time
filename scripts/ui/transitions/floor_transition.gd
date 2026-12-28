@@ -88,6 +88,11 @@ func _ready() -> void:
 	_black.color = Pal.VOID_DEEP
 	_walls.draw.connect(_draw_walls)
 	_cabin.draw.connect(_draw_cabin)
+	EventBus.quit_requested.connect(func(_p: Dictionary) -> void: tapes.release())
+
+
+func _exit_tree() -> void:
+	tapes.release_later()
 
 
 func active() -> bool:

@@ -1,0 +1,96 @@
+# Odczyt petli pietra dla UI, botow i zdarzen: run.phase (to_json), wpisy planu, oferta zejscia, podsumowanie zycia.
+# Same funkcje czytajace – nic nie zmieniaja, nie losuja i nie emituja; `p` = PhaseSystem (Run.phase).
+extends RefCounted
+
+const Depth := preload("res://scripts/systems/run_depth.gd")
+const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
+
+
+static func to_json(p: PhaseSystem) -> Dictionary:
+	var b := DB.balance
+	return {
+		"enabled": true, "phase": String(p.phase), "mode": String(p.mode()), "depth": p.depth, "depths": p.depths_total,
+		"floors": Depth.to_json(p.deep_open), "ahead": _ahead(p),
+		"wave": p.wave_idx + 1, "waves": p.plan.size(), "left_s": p.break_left_s(), "untimed": p.is_untimed(),
+		"break_total_s": break_total_s(p),
+		"room": p.wave_idx + 1, "rooms_on_floor": p.plan.size(), "transition": p.moves.to_json(),
+		"boss_card": p.card.to_json(), "clock_start": p.clock.to_json(), "play": p.play.to_json(),
+		"reel_mode": String(BattleReelSystem.reel_mode()),
+		"plan": p.plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": entries(p),
+		"route": p.route_nodes(), "floor_firm": p.floor_firm.duplicate(),
+		"to_spawn": p.to_spawn, "queue": p.queue,
+		"floor_boss": p.bosses.floor_info(),
+		"boss": p.boss_info().merged({"victim": p.boss_id, "kind": String(p.boss_kind), "hp": p.boss_hp,
+			"hp_max": p.boss_hp_max, "limit_s": p.boss_limit_s, "bar_ticks_hp": _bar_ticks(p),
+			"path_id": String(p.boss_path), "ability": p.ability.to_json()}),
+		"incoming": PhaseSystem.WavePaths.incoming_json(),
+		"last_pay": p.last_pay.duplicate(true), "attackers": MachineHealth.attacks(),
+		"offer": offer(p), "reward": p.reward.to_json(), "floor_time_s": b.ticks_to_s(p.floor_time_ticks),
+		"floor_elapsed_s": b.ticks_to_s(Run.life_time_ticks - p.floor_started_tick),
+	}
+
+
+## Caly uklad pietra dla UI: [{wave (od 1), kind: wave|mini|main, state: done|current|next, count}]. current = wpis,
+## ktory trwa albo na ktory czekamy (przygotowania, przerwa); na REWARD i OFFER wygrana horda jest juz done.
+static func entries(p: PhaseSystem) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var cleared := p.phase == PhaseSystem.REWARD or p.phase == PhaseSystem.OFFER or p.won
+	for i in p.plan.size():
+		var state := PhaseSystem.ENTRY_NEXT
+		if i < p.wave_idx or (i == p.wave_idx and cleared):
+			state = PhaseSystem.ENTRY_DONE
+		elif i == p.wave_idx:
+			state = PhaseSystem.ENTRY_CURRENT
+		out.append({"wave": i + 1, "kind": p.entry_kind(i), "state": state, "count": int(p.plan[i].get("count", 0))})
+	return out
+
+
+## Oferta zejscia teraz: {} poza OFFER.
+static func offer(p: PhaseSystem) -> Dictionary:
+	if p.phase != PhaseSystem.OFFER or p.won:
+		return {}
+	var last := p.is_last_entry()
+	var next: Dictionary = {} if last else p.plan[p.wave_idx + 1]
+	var ahead := Depth.ahead(p.depth, p.deep_open)
+	return {
+		"can_close": p.depth >= p.depths_total, "next_name": str(ahead.get("name", "")),
+		"next_boss": str(ahead.get("boss", "")), "goal": ahead.get("goal", {}),
+		"chance": p.descend_offers_used, "chances": roundi(_num("descend_offers_max")), "final": last, "can_stay": not last,
+		"next_depth": p.depth + 1, "next_time_min_s": _time_s("min"), "next_time_max_s": _time_s("max"),
+		"next_wave": {"kind": str(next.get("kind", "")), "count": int(next.get("count", 0))},
+		"firm": str(FloorFirm.ally().get("firm", "")),
+	}
+
+
+## Cala dlugosc trwajacej przerwy (0 poza BREAK); zapis sprzed losowania nie ma dlugosci – wtedy reszta.
+static func break_total_s(p: PhaseSystem) -> float:
+	if p.phase != PhaseSystem.BREAK:
+		return 0.0
+	return DB.balance.ticks_to_s(maxi(p.break_total_ticks, p.phase_left_ticks))
+
+
+## Pole phase podsumowania zycia (life_settled).
+static func summary(p: PhaseSystem) -> Dictionary:
+	return {"depth": p.depth, "depths": p.depths_total, "phase": String(p.phase), "wave": p.wave_idx + 1,
+		"waves": p.plan.size(), "bosses": p.bosses_killed, "sand_left_s": Hourglass.sand_s(),
+		"main_bosses": p.main_bosses.duplicate()}
+
+
+## Co czeka pietro nizej (Depth.ahead) + firms {firma: szansa 0–1} ({} = tam nie ma firmy); {} = to juz dno.
+static func _ahead(p: PhaseSystem) -> Dictionary:
+	var out := Depth.ahead(p.depth, p.deep_open)
+	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(p.depth + 1)})
+
+
+## Podzialka paska bossa w punktach zycia: [drobna, gruba] ([] = nie ma bossa).
+static func _bar_ticks(p: PhaseSystem) -> Array:
+	return DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % p.boss_kind, []) if p.boss_kind != &"" else []
+
+
+## Granica losowanego czasu pietra (po stacie floor_time_mult).
+static func _time_s(edge: String) -> float:
+	return _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
+
+
+static func _num(key: String) -> float:
+	return float(DB.balance.get_value("phase.%s" % key, 0.0))

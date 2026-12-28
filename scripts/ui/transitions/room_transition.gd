@@ -57,6 +57,11 @@ func _ready() -> void:
 	_fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_fx.draw.connect(_draw_fx)
 	hide()
+	EventBus.quit_requested.connect(func(_p: Dictionary) -> void: tapes.release())
+
+
+func _exit_tree() -> void:
+	tapes.release_later()
 
 
 ## Zdarzenie `room_transition`.

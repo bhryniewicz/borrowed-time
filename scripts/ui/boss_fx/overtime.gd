@@ -318,8 +318,7 @@ func _draw_hud() -> void:
 		line = tr("BOSS_OVERTIME_SPEED").format({"pct": roundi(_mult * 100.0)})
 	if line == "":
 		return
-	var y: float = _hub.hud.told_y()
-	_plate(_status, line, Vector2(_hub.hud.size.x * 0.5, y), Pal.ALARM if not _told.is_empty() else Pal.PANEL)
+	_hub.told.say(line, Pal.ALARM if not _told.is_empty() else Pal.PANEL, &"", 0.0, get_global_transform() * _shown)
 
 
 static func _minus(s: float) -> String:

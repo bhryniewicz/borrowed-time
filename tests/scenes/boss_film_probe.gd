@@ -56,7 +56,7 @@ func _run() -> void:
 	await _until(func() -> bool: return Run.phase.boss_hp_max == 0, float(_o["limit"]))
 	_mark("koniec", {})
 	await _wait(2.4)
-	get_tree().quit()
+	EventBus.emit(&"quit_requested", {})
 
 
 func _ready_to_play() -> void:

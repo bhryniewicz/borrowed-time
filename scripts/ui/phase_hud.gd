@@ -29,8 +29,10 @@ const PULSE_S := 2.4
 const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wejdzie wybór nagrody
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
 const ROUTE_TOP := 6.0
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
+const SIGNS_GAP := 12.0  # między paskiem trasy (albo bossa) a znakami firm
 const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER]  # decyzja na cały ekran
 const START := {PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE}  # pozostałe fazy: start_wave
@@ -40,6 +42,7 @@ var late := false  # obraz czeka na bębny – logika jest już po hordzie
 var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
 var route: ROUTE = ROUTE_BAR.instantiate()
+var deal_signs := DEAL_SIGNS.new()  # znaki firm, z którymi gracz ma umowę
 var boss := PhaseBossBar.new()
 var offer := PhaseOfferFlow.new()
 var calls := PhaseCalls.new()  # nazwy zaklęć automatu bitewnego, Krew za zapas czasu
@@ -77,6 +80,7 @@ func _ready() -> void:
 	add_child(_glow)
 	add_child(route)
 	route.pressed.connect(start)
+	add_child(deal_signs)
 	add_child(plaque)
 	boss.hold = hold
 	spells.hold = hold
@@ -148,10 +152,12 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_t += delta
 	_boss_on = int((p.get("boss", {}) as Dictionary).get("hp_max", 0)) > 0
 	route.visible = ROUTE.enabled() and not _boss_on
+	deal_signs.sync(snap.get("side_deals", {}))
 	if route.visible:
 		route.ready_to_start = plaque.ready_to_start
 		route.hot = plaque.hovered
-		route.max_w = size.x - ROUTE_SIDE
+		var aside := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
+		route.max_w = size.x - ROUTE_SIDE - aside * 2.0
 		route.sync(p, _t, delta)
 		var here := route.current_rect()
 		plaque.over = Rect2(here.position * route.scale, here.size * route.scale)
@@ -162,6 +168,8 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_boss_t = 0.0 if not boss.visible or intro.busy() else _boss_t + delta
 	plaque.visible = not boss.visible  # w walce z bossem zostaje sam jego pasek (autor 25.12.2026)
 	var reels: Dictionary = snap.get("battle_reels", {})
+	spells.per_row = maxi(1, int((_aside_w() + PhaseSpellRow.GAP) / (PhaseSpellRow.CHIP.x + PhaseSpellRow.GAP))) \
+		if _boss_on else 0
 	spells.sync(reels.get("active", []), reels.get("bounty", {}), delta)
 	_sync_start(StringName(str(p.get("phase", ""))), delta)
 	_sync_glow(str(p.get("mode", "")) == String(PhaseSystem.MODE_BATTLE), delta)
@@ -231,6 +239,9 @@ func _place() -> void:
 		route.position = Vector2(roundf((size.x - route.size.x * route.scale.x) * 0.5), ROUTE_TOP + dy)
 		plaque.position = route.position + plaque.over.position
 	boss.position = Vector2(roundf((size.x - PhaseBossBar.FULL.x) * 0.5), BOSS_TOP + _drop(minf(_t, _boss_t)))
+	var bar: Control = route if route.visible else boss
+	var bar_w := route.size.x * route.scale.x if route.visible else PhaseBossBar.FULL.x
+	deal_signs.position = Vector2(bar.position.x + bar_w + SIGNS_GAP, bar.position.y)
 	calls.size = Vector2(size.x, 0.0)
 	var y := BAR_GAP + (route_keep() if route.visible else TOP + PhasePlaque.HEIGHT)
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)
@@ -239,15 +250,21 @@ func _place() -> void:
 		_place_aside()
 
 
+## Miejsce na zaklęcia między brzegiem pola a paskiem bossa; znaki firm stoją przy samym pasku.
+func _aside_w() -> float:
+	var signs := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
+	return roundf((size.x - PhaseBossBar.FULL.x) * 0.5) - BAR_GAP * 2.0 - signs
+
+
 ## Walka z bossem: pod jego paskiem jest tylko zdanie zapowiedzi (`told_y`), a zaklęcia automatu i ich nazwy stoją
-## na lewo od paska, bo na środku zasłaniałyby bossa przy górnej ścianie i znaki nad jego głową.
+## na lewo od paska, bo na środku zasłaniałyby bossa przy górnej ścianie i znaki nad jego głową. Znaki
+## firm też są z lewej: na prawo od paska stoją tabliczki umiejętności bossa (boss_fx).
 func _place_aside() -> void:
-	var room := boss.position.x - BAR_GAP * 2.0
+	var room := _aside_w()
+	deal_signs.position = Vector2(boss.position.x - SIGNS_GAP - deal_signs.size.x, boss.position.y)
 	spells.position = Vector2(maxf(BAR_GAP, roundf((room - spells.size.x) * 0.5) + BAR_GAP), BOSS_TOP)
-	if spells.size.x > room:  # za dużo zaklęć naraz: rząd pod paskiem
-		spells.position = Vector2(BAR_GAP, told_y())
 	calls.size.x = room
-	calls.position = Vector2(BAR_GAP, spells.position.y + (PhaseSpellRow.CHIP.y + BAR_GAP if spells.visible else 0.0))
+	calls.position = Vector2(BAR_GAP, spells.position.y + (spells.size.y + BAR_GAP if spells.visible else 0.0))
 
 
 ## Góra zdania zapowiedzi umiejętności (boss_fx/<id>.gd), tuż pod paskiem bossa.

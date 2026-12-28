@@ -95,7 +95,7 @@ func _break_lengths(life_seed: int) -> Array:
 			continue
 		if Run.phase.phase == PhaseSystem.BREAK:
 			var started: Dictionary = rec.call(&"of", "break_started").back()
-			assert_eq(Run.phase.break_total_s(), float(started["total_s"]))
+			assert_eq(PhaseSystem.Readout.break_total_s(Run.phase), float(started["total_s"]))
 		Flow.act(&"start_wave")
 	var out: Array = rec.call(&"of", "break_started").map(func(p: Dictionary) -> float: return float(p["total_s"]))
 	Flow.stop()
@@ -263,4 +263,4 @@ func test_break_seconds_validated() -> void:
 	for bad: Array in [[0, 30], [30, 15]]:
 		DB.balance.override("phase.break_seconds_min", bad[0])
 		DB.balance.override("phase.break_seconds_max", bad[1])
-		assert_true(PhaseSystem.validate().any(func(e: String) -> bool: return e.contains("break_seconds")))
+		assert_true(PhaseSystem.Checks.validate().any(func(e: String) -> bool: return e.contains("break_seconds")))

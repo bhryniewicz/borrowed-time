@@ -46,7 +46,7 @@ func _run() -> void:
 	await _fight()
 	_note("koniec", {})
 	await _wait(3.0)
-	get_tree().quit()
+	EventBus.emit(&"quit_requested", {})
 
 
 func _fight() -> void:

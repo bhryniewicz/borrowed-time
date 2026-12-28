@@ -8,6 +8,8 @@ const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 const MODES := preload("res://scripts/ui/tutorial/live_window.gd").Mode
 const BUTTON := preload("res://scripts/ui/tutorial/tut_button.gd")
 const WAIT := 400
+## Stale losowanie: po duzej wygranej albo bonusie z wajchy HR slusznie czeka z nastepnym krokiem dluzej niz WAIT.
+const SEED := 7
 const LAYOUTS: Array[String] = ["ring", "eight", "horseshoe", "core", "diamond", "stairs"]
 
 var _main: Node
@@ -20,6 +22,7 @@ func before_each() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = true
 	Meta.reset()
+	EventBus.life_started.connect(_fix_seed)
 	MainMenuScreen.skip_intro = true
 	_main = MAIN.instantiate()
 	add_child_autofree(_main)
@@ -28,6 +31,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	EventBus.life_started.disconnect(_fix_seed)
 	GameAPI.end_life(&"test")
 	Run.tutorial.reset()
 	GameAPI.main_menu_open = false
@@ -37,6 +41,11 @@ func after_each() -> void:
 	Settings.reduce_motion = false
 	Meta.reset()
 	DB.reset_overrides()
+
+
+## Szkolenie zaczyna zycie z seedem z zegara; life_started leci przed wylosowaniem pietra.
+func _fix_seed(_p: Dictionary) -> void:
+	Rng.set_seed(SEED)
 
 
 func _act(id: StringName) -> bool:

@@ -52,6 +52,12 @@ func test_slowed_machine_shows_percent_and_works_slower() -> void:
 	assert_false(v.state_tag.visible, "zepsuta ma swój znak")
 
 
+func test_machine_held_by_the_boss_shows_no_seconds() -> void:
+	var v := _view({"disabled_s": 0.1, "disabled_held": true, "slowed_s": 0.1, "slowed_held": true, "slow_pct": 0.3})
+	assert_eq(v.state_tag.texts(), ["", tr("UI_MACHINE_SLOW_FMT").format({"n": 30})], "bez „1 s”")
+	assert_true(v.state_tag._rows.all(func(r: Dictionary) -> bool: return r["held"] and r["left"] == 0.0))
+
+
 func test_every_effect_has_its_own_gesture() -> void:
 	for effect: StringName in VictimDef.REACH_EFFECTS:
 		if effect == &"break":

@@ -405,13 +405,13 @@ func _last_near(door: Vector2) -> bool:
 		return str(_faces[j]["state"]) == OUT and (_last.get(j, Vector2.INF) as Vector2).distance_to(door) < SIGN_NEAR)
 
 
-## Tabliczka zapowiedzi przed PLAY zasłania róg pola – maska schodzi pod nią.
+## Tabliczka przed PLAY i zdanie zapowiedzi zasłaniają kawałek pola – maska schodzi pod nie.
 func _clear_of_sheet(at: Vector2) -> Vector2:
-	var sheet := _hub.hud.get_node_or_null(^"BossPreview") as Control
-	if sheet == null or not sheet.visible:
-		return at
-	var box := (get_global_transform().affine_inverse() * (sheet.call(&"slim_rect") as Rect2)).grow(SIGN)
-	return Vector2(at.x, box.end.y + PAD.y) if box.has_point(at) else at
+	for board: Rect2 in _hub.boards():
+		var box := board.grow(SIGN)
+		if box.has_point(at):
+			at.y = box.end.y + PAD.y
+	return at
 
 
 func _ball(at: Vector2, k: float, turn: float) -> void:
@@ -466,5 +466,4 @@ func _draw_hud() -> void:
 	if _told.is_empty():
 		return
 	var args := (_told["args"] as Dictionary).merged({"s": ceili(float(_told["left_s"]))}, true)
-	var y: float = _hub.hud.told_y()
-	_plate(_status, tr(str(_told["text_key"])).format(args), Vector2(_hub.hud.size.x * 0.5, y + TOLD_DOWN), Pal.ALARM)
+	_hub.told.say(tr(str(_told["text_key"])).format(args), Pal.ALARM, &"", TOLD_DOWN)

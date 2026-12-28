@@ -118,7 +118,7 @@ static func settle(summary: Dictionary, main_bosses: Array[int]) -> void:
 	EventBus.emit(&"depth_unlocked", (summary["unlocked_floors"] as Dictionary).merged({"boss_floor": base()}))
 
 
-## Bledy phase.floors (PhaseSystem.validate).
+## Bledy phase.floors (PhaseSystem.Checks).
 static func validate() -> Array[String]:
 	var out: Array[String] = []
 	var from := int(DB.balance.get_value("phase.floors.base", 0))

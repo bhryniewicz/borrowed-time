@@ -99,7 +99,7 @@ func test_boss_can_take_time() -> void:
 
 func test_default_data() -> void:
 	DB.reload()
-	assert_eq(PhaseSystem.validate(), [] as Array[String])
+	assert_eq(PhaseSystem.Checks.validate(), [] as Array[String])
 	assert_eq(float(DB.balance.get_value("phase.boss.surplus_blood_per_s")), 0.0)
 	DB.balance.override("phase.boss.limit_s", {"mini": 60, "main": 1})
-	assert_eq(PhaseSystem.validate().size(), 1, "mini-boss nie ma limitu")
+	assert_eq(PhaseSystem.Checks.validate().size(), 1, "mini-boss nie ma limitu")

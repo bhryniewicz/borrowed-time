@@ -66,12 +66,18 @@ func _fill() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2(6, 6), SIZE), Pal.INK)
-	draw_rect(Rect2(Vector2.ZERO, SIZE), Pal.VOID)
-	draw_rect(Rect2(Vector2.ONE * 3, SIZE - Vector2.ONE * 6), Pal.PANEL)
-	draw_rect(Rect2(Vector2.ONE * 6, SIZE - Vector2.ONE * 12), Pal.VOID_2)
+	draw_board(self)
 	if not _deals.is_empty():
 		draw_bar(self, BAR, _deals, float(_next.get("suspicion_after", 0.0)))
+
+
+## Ciemna tablica stopki (też lista umów na ekranie drzwi).
+static func draw_board(c: Control) -> void:
+	var r := Rect2(Vector2.ZERO, c.size)
+	c.draw_rect(Rect2(Vector2(6, 6), c.size), Pal.INK)
+	c.draw_rect(r, Pal.VOID)
+	c.draw_rect(r.grow(-3), Pal.PANEL)
+	c.draw_rect(r.grow(-6), Pal.VOID_2)
 
 
 ## Pasek 0…sufit; część do `after` kreskowana.

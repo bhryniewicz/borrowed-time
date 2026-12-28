@@ -53,7 +53,7 @@ func to_json() -> Dictionary:
 	var action := String(ACTIONS.get(p.phase, &""))
 	if action == "" or p.wave_idx >= p.plan.size():
 		return {"waiting": held, "action": "", "next": {}}
-	var row: Dictionary = p.floor_entries()[p.wave_idx]
+	var row: Dictionary = PhaseSystem.Readout.entries(p)[p.wave_idx]
 	var entry := str(row["kind"])
 	var kind := KIND_WAVE
 	if p.phase == PhaseSystem.SHOP:

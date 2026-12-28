@@ -205,7 +205,7 @@ func _on_loaded(_p: Dictionary) -> void:
 func _on_phase(_p: Dictionary) -> void:
 	if active() or Run.phase == null:
 		return
-	var list := Run.phase.floor_entries()
+	var list := PhaseSystem.Readout.entries(Run.phase)
 	if list.is_empty() or Run.phase.wave_idx != list.size() - 2:
 		return
 	var kind := str(list.back()["kind"])

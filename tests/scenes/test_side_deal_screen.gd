@@ -9,6 +9,7 @@ const Screen := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
 const Bits := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const Paper := preload("res://scripts/ui/side_deal/side_deal_paper.gd")
 const Hud := preload("res://scripts/ui/side_deal/side_deal_hud.gd")
+const Signs := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
 const PLAN := [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]]
 
 
@@ -159,3 +160,28 @@ func test_hud_only_with_contracts() -> void:
 	h.sync(Run.side_deals.to_json(), 0.0)
 	assert_false(h.shown())
 	assert_not_null(h._note, "stempel unieważnienia")
+
+
+## Znak firmy przy pasku trasy: jeden na firmę, w dymku zysk i haczyk z liczbami z danych; unieważniona umowa znika.
+func test_firm_sign_only_with_contracts() -> void:
+	var h := Signs.new()
+	add_child_autofree(h)
+	h.sync(Run.side_deals.to_json())
+	assert_eq(h.get_child_count(), 0)
+	assert_true(Flow.until(PhaseSystem.EVENT))
+	for id: String in ["overpressure", "head_contract", "merit_bonus"]:
+		Run.earn(&"blood", 5000, &"test")
+		Run.side_deals.offered.assign([id])
+		Run.side_deals.accept(id)
+	h.sync(Run.side_deals.to_json())
+	assert_eq(h.get_child_count(), 2)
+	for id: String in ["overpressure", "head_contract"]:
+		var d: Dictionary = Run.side_deals.offer_json(id)
+		var t := (h.get_node("Sign_sulphur") as Control).tooltip_text
+		assert_string_contains(t, Bits.text(d["gain_key"], d["gain_args"]))
+		assert_string_contains(t, tr("SIDE_UI_CATCH") + ": " + Bits.text(d["price_key"], d["price_args"]))
+	assert_string_contains((h.get_node("Sign_nimbus") as Control).tooltip_text, tr("SIDE_UI_PAID"))
+	Run.side_deals.on_controller()
+	Run.side_deals.on_controller()
+	h.sync(Run.side_deals.to_json())
+	assert_null(h.get_node_or_null("Sign_sulphur"))

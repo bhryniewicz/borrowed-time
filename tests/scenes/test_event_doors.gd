@@ -60,13 +60,27 @@ func test_shown_at_once_with_numbers_from_data() -> void:
 		assert_true(s.visible and s.at_doors())
 		assert_eq(s.doors.buttons.size(), 1)
 		var d: Dictionary = Run.snapshot()["side_deals"]["doors"][0]
-		var t := _texts(s.doors.find_child("Room_" + FIRMS[i], true, false))
+		var t := _texts(s.doors)  # tabliczka na drzwiach i dwa druki po bokach
 		assert_string_contains(t, tr(str(d["name_key"])))
 		assert_string_contains(t, tr("SIDE_DOOR_%s_HINT" % FIRMS[i].to_upper()))
 		assert_string_contains(t, Bits.risk(float(d["risk_pct"])))
 		assert_string_contains(t, Bits.chance(float(d["chance_before"])) + "%")
 		assert_string_contains(t, Bits.chance(float(d["chance_after"])) + "%")
 		assert_false("{" in t)
+		assert_not_null(s.doors.find_child("Leaflet", true, false), "ulotka firmy z lewej")
+		assert_string_contains(_texts(s.doors.find_child("Notice", true, false)), tr("UI_FORM_COMPANY"))
+
+
+## Stopka drzwi i druków to te same elementy w tych samych miejscach.
+func test_foot_is_the_same_in_both_steps() -> void:
+	for firm in FIRMS:
+		_start(firm)
+		var s := _screen()
+		var was := [s.meter.position, s.decline.position]
+		s._enter(firm)
+		s.sync(Run.snapshot())
+		assert_false(s.at_doors())
+		assert_eq([s.meter.position, s.decline.position], was)
 
 
 func test_pointed_door_opens_and_shuts_again() -> void:

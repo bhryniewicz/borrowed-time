@@ -137,9 +137,7 @@ func _hang(b: Dictionary) -> Vector2:
 	var gate := Vector2(float(b["x"]), float(b["y"]))
 	var side := gate.x < FIELD.position.x or gate.x > FIELD.end.x
 	var at := (gate + Vector2(0, SIDE_DOWN if side else -UP)).clamp(FIELD.position, FIELD.end)
-	var sheet := _hub.hud.get_node_or_null(^"BossPreview") as Control  # tabliczka przed PLAY zasłania róg pola
-	if sheet != null and sheet.visible:
-		var box := get_global_transform().affine_inverse() * (sheet.call(&"slim_rect") as Rect2)
+	for box: Rect2 in _hub.boards():  # tabliczka przed PLAY i zdanie zapowiedzi zasłaniają kawałek pola
 		if box.grow(HANG.x * K_REST).has_point(at) or box.grow(HANG.x * K_REST).has_point(at + Vector2(0, UP * K)):
 			at.y = box.end.y + PAD.y
 	return at.round()
@@ -296,5 +294,4 @@ func _draw_hud() -> void:
 	if _told.is_empty():
 		return
 	var args := (_told["args"] as Dictionary).merged({"s": ceili(maxf(_next_s, 0.0))}, true)
-	var y: float = _hub.hud.told_y()
-	_plate(_status, tr(str(_told["text_key"])).format(args), Vector2(_hub.hud.size.x * 0.5, y), Pal.ALARM)
+	_hub.told.say(tr(str(_told["text_key"])).format(args), Pal.ALARM)

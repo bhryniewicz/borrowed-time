@@ -56,7 +56,7 @@ func _run() -> void:
 	await _until(func() -> bool: return Run.phase.phase != PhaseSystem.HORDE, float(_o["boss_s"]))
 	_mark("koniec")
 	await _wait(1.0)
-	get_tree().quit()
+	EventBus.emit(&"quit_requested", {})
 
 
 func _move(from: int, to: int) -> void:

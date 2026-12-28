@@ -8,6 +8,7 @@ extends Control
 const U := 3.0
 const CHIP := Vector2(87, 48)
 const GAP := 9.0
+const ROW_GAP := 6.0
 const ICON_CROP := 6.0  # pusty margines pliku symbolu (2 komórki z 28)
 const ICON := 48.0  # 24 komórki × 2 px
 const ICON_AT := Vector2(4, 0)
@@ -15,6 +16,7 @@ const TEXT_X := 66.0  # środek liczby
 const SYM_FMT := "reel_sym_%s"
 
 var hold: PhaseSpellHold
+var per_row := 0  # najwięcej płytek w rzędzie (0 – bez łamania; w walce z bossem rząd stoi obok jego paska)
 var _shown: Dictionary = {}  # id → pokazywane sekundy, w kolejności z danych
 var _bounty: Dictionary = {}  # {id, mult} – pokazywana premia za zabicia; {} – nie działa
 var _sig := ""
@@ -51,10 +53,13 @@ func sync(active: Array, bounty: Dictionary, delta: float) -> void:
 		_bounty = {"id": id, "mult": float(bounty["mult"])}
 	var n := _shown.size() + (0 if _bounty.is_empty() else 1)
 	visible = n > 0
-	var sig := str(labels())
+	var sig := "%s%d" % [labels(), per_row]
 	if sig != _sig:
 		_sig = sig
-		size.x = CHIP.x * n + GAP * maxi(0, n - 1)
+		var cols := n if per_row <= 0 else mini(n, per_row)
+		size = Vector2(CHIP.x * cols + GAP * maxi(0, cols - 1), CHIP.y)
+		if n > cols:
+			size.y += (CHIP.y + ROW_GAP) * ceilf(float(n - cols) / cols)
 		queue_redraw()
 		_icons.queue_redraw()
 
@@ -82,18 +87,22 @@ func labels() -> Dictionary:
 func _draw() -> void:
 	var f := get_theme_font(&"font", &"LabelLabel")
 	var px := get_theme_font_size(&"font_size", &"LabelLabel")
-	var x := 0.0
 	var list := labels()
-	for id: String in list:
-		PhaseBossBar.plate(self, Rect2(Vector2(x, 0), CHIP))
-		PhaseBossBar.say(self, f, px, str(list[id]), Vector2(x + TEXT_X, CHIP.y * 0.5), Pal.BONE)
-		x += CHIP.x + GAP
+	for i in list.size():
+		var at := _chip_at(i)
+		PhaseBossBar.plate(self, Rect2(at, CHIP))
+		PhaseBossBar.say(self, f, px, str(list.values()[i]), at + Vector2(TEXT_X, CHIP.y * 0.5), Pal.BONE)
+
+
+func _chip_at(i: int) -> Vector2:
+	if per_row <= 0:
+		return Vector2((CHIP.x + GAP) * i, 0)
+	return Vector2((CHIP.x + GAP) * (i % per_row), (CHIP.y + ROW_GAP) * (i / per_row))
 
 
 func _draw_icons() -> void:
-	var at := ICON_AT
-	for id: String in labels():
-		var tex := UiAssets.texture(StringName(SYM_FMT % id))
-		_icons.draw_texture_rect_region(tex, Rect2(at, Vector2.ONE * ICON),
+	var ids := labels().keys()
+	for i in ids.size():
+		var tex := UiAssets.texture(StringName(SYM_FMT % str(ids[i])))
+		_icons.draw_texture_rect_region(tex, Rect2(_chip_at(i) + ICON_AT, Vector2.ONE * ICON),
 			Rect2(Vector2.ZERO, tex.get_size()).grow(-ICON_CROP))
-		at.x += CHIP.x + GAP

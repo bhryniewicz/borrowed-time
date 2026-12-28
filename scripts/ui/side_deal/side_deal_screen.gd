@@ -21,9 +21,9 @@ const PAPER_GAP := 18.0
 const SPEECH := Rect2(626, 138, 1262, 146)
 const METER_AT := Vector2(626, 892)
 const DECLINE := Vector2(360, 75)
-const DECLINE_AT := Vector2(1522, 892)
-const RULE := Rect2(1522, 984, 366, 72)
-const SKIP_AT := Vector2(780, 988)
+const DECLINE_AT := Vector2(1500, 892)  # najdłuższy napis (EN) poszerza tabliczkę do ok. 386
+const RULE := Rect2(1500, 984, 388, 72)
+const SIGNED := Rect2(32, 892, 578, 166)  # stopka drzwi: podpisane umowy (przy drukach stoi tu przedstawiciel)
 const ROUTE_LEFT := 470.0  # za sztandarem
 const ROUTE_TOP := 6.0
 const EDGE := 16.0
@@ -156,16 +156,44 @@ func _build(phase: Dictionary) -> void:
 
 
 func _build_doors(list: Array) -> void:
+	for t in Doors.backdrop(str(list[0]["firm"])):
+		_stage.add_child(t)
 	doors = Doors.new()
 	doors.setup(list)
 	doors.entered.connect(_enter)
 	_stage.add_child(doors)
-	decline = PlaqueButton.make(tr("SIDE_DOOR_SKIP"), DECLINE)
+	_build_signed()
+	_build_foot("SIDE_DOOR_SKIP")
+
+
+## Stopka obu kroków, w tych samych miejscach: wskaźnik Podejrzenia, wyjście i zasada jednego podpisu.
+func _build_foot(out_key: String) -> void:
+	meter = SuspicionMeter.new()
+	meter.position = METER_AT
+	_stage.add_child(meter)
+	meter.show_deals(_deals)
+	decline = PlaqueButton.make(tr(out_key), DECLINE)
 	decline.name = "Decline"
-	decline.position = SKIP_AT
+	decline.position = DECLINE_AT
 	decline.pressed.connect(refuse)
 	_stage.add_child(decline)
-	decline.position.x = roundf((1920.0 - decline.size.x) * 0.5)  # napis mógł poszerzyć tabliczkę
+	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
+
+
+## Tabliczka jak wskaźnik obok: umowy, które już obowiązują.
+func _build_signed() -> void:
+	var box := Control.new()
+	box.name = "Signed"
+	box.position = SIGNED.position
+	box.size = SIGNED.size
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.draw.connect(func() -> void: SuspicionMeter.draw_board(box))
+	_stage.add_child(box)
+	box.add_child(LevelPaper.ink(tr("SIDE_UI_SIGNED_LIST"), 24, Pal.BONE, Rect2(20, 14, SIGNED.size.x - 40, 32)))
+	var names: Array = (_deals.get("signed", []) as Array).map(func(s: Dictionary) -> String:
+		return tr(str(s["name_key"])))
+	box.add_child(Bits.typed(tr("SIDE_UI_SIGNED_NONE") if names.is_empty() else ", ".join(names), 22, Pal.BONE_SHADE,
+		Rect2(20, 54, SIGNED.size.x - 40, 96)))
 
 
 func _build_offer(offer: Dictionary) -> void:
@@ -193,16 +221,7 @@ func _build_offer(offer: Dictionary) -> void:
 		p.hovered.connect(func(_on: bool) -> void: _preview())
 		_stage.add_child(p)
 		papers.append(p)
-	meter = SuspicionMeter.new()
-	meter.position = METER_AT
-	_stage.add_child(meter)
-	meter.show_deals(_deals)
-	decline = PlaqueButton.make(tr("SIDE_UI_DECLINE"), DECLINE)
-	decline.name = "Decline"
-	decline.position = DECLINE_AT
-	decline.pressed.connect(refuse)
-	_stage.add_child(decline)
-	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
+	_build_foot("SIDE_UI_DECLINE")
 
 
 ## Karteczka z kwestią; klin wskazuje mówiącego.

@@ -416,7 +416,7 @@ func validate() -> Array[String]:
 	out.append_array(_validate_m11())
 	out.append_array(LevelSystem.validate())
 	out.append_array(Run.Difficulty.validate(_string_keys()))
-	out.append_array(PhaseSystem.validate())
+	out.append_array(PhaseSystem.Checks.validate())
 	out.append_array(PhaseSystem.BossPool.validate(_string_keys()))
 	out.append_array(RoomLayoutRules.validate())
 	out.append_array(BattleReelSystem.validate())

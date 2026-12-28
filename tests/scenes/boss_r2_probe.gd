@@ -58,7 +58,7 @@ func _run() -> void:
 	_mark("koniec", {})
 	await _wait(2.6)
 	await _shot("99_koniec")
-	get_tree().quit()
+	EventBus.emit(&"quit_requested", {})
 
 
 func _until(done: Callable, limit: float) -> void:

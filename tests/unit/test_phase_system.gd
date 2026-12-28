@@ -139,7 +139,7 @@ func test_shackles_helpers_off() -> void:
 
 func test_data_valid() -> void:
 	DB.reload()
-	assert_eq(PhaseSystem.validate(), [] as Array[String])
+	assert_eq(PhaseSystem.Checks.validate(), [] as Array[String])
 
 
 func test_last_machine_stays() -> void:

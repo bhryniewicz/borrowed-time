@@ -220,7 +220,7 @@ func test_templates_drive_spawns() -> void:
 
 func test_validate() -> void:
 	assert_eq(Gen.validate(), [] as Array[String])
-	assert_eq(PhaseSystem.validate(), [] as Array[String])
+	assert_eq(PhaseSystem.Checks.validate(), [] as Array[String])
 	DB.balance.override("phase.route.gen.shop.gap", 0)
 	DB.balance.override("phase.route.gen.battles", [[5, 4]])
 	assert_eq(Gen.validate().size(), 2)

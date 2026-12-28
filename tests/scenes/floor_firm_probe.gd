@@ -27,7 +27,7 @@ func _setup() -> void:
 	var s := _hud.offer.screen
 	while s.state != ChoiceFullscreen.St.OPEN:
 		await get_tree().process_frame
-	print(JSON.stringify([Run.phase.offer_json()["firm"], Run.side_deals.to_json()["ally"]]))
+	print(JSON.stringify([PhaseSystem.Readout.offer(Run.phase)["firm"], Run.side_deals.to_json()["ally"]]))
 	await _wait(1.0)
 	RenderingServer.render_loop_enabled = true
 	var seal := s.forms()[-1].find_child("FirmSeal", true, false) as Control

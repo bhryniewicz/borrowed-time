@@ -27,7 +27,9 @@ const WHY_S := 1.6
 const SLIP_GAP := 12.0
 const SLIP_SEP := -2  # nisko: pod instrukcją wiszą tabliczki górnych wejść
 const TIP_GAP := 8.0
-const UNDER := 40.0  # karteczka pod gniazdem, gdy nad nim zakryłaby tabliczkę
+const UNDER := 34.0  # karteczka pod gniazdem
+const BESIDE := 82.0  # i obok bryły (Maszyny mają do 157 px)
+const HARD := 1000.0  # tabliczka i instrukcja ważą tyle razy więcej niż Maszyna
 const ICON := Vector2(26, 26)
 
 static var _current: Control  # czynne wskazywanie
@@ -457,23 +459,44 @@ func _sync_tip(free: bool) -> void:
 			box.add_child(t)
 		_tip.add_child(box)
 		_tip.reset_size()
-	var head := _at if _over < 0 else _nests.base(_over)
-	var at := _ground.get_global_transform() * (head - Vector2(0, BODY_H + TIP_GAP))
 	var room := Vector2(get_viewport_rect().size.x - SidePanelJ4.frame_width(), get_viewport_rect().size.y)
 	_tip.modulate.a = _power
-	var spot := Rect2(at - Vector2(_tip.size.x * 0.5, _tip.size.y), _tip.size)
-	if not _is_clear(spot):
-		var low := Rect2(spot.position, spot.size)
-		low.position.y = (_ground.get_global_transform() * (head + Vector2(0, UNDER))).y
-		if _is_clear(low):
-			spot = low
-	_tip.position = spot.position.clamp(Vector2.ONE * TIP_GAP,
-		room - _tip.size - Vector2.ONE * TIP_GAP).round()
+	_tip.position = _tip_spot(Rect2(Vector2.ONE * TIP_GAP, room - Vector2.ONE * TIP_GAP * 2.0 - _tip.size))
 
 
-func _is_clear(spot: Rect2) -> bool:
-	return not spot.intersects(Rect2(_slip.position, _slip.size)) \
-		and not keep_clear.any(func(r: Rect2) -> bool: return spot.intersects(r))
+## Miejsce karteczki: nad gniazdem, pod nim, z boku albo na skos – pierwsze, na którym nic nie zakrywa, a gdy takiego
+## nie ma, to, na którym zakrywa najmniej (tabliczki zapowiedzi i instrukcja przed Maszynami i gniazdami).
+func _tip_spot(field: Rect2) -> Vector2:
+	var t := _ground.get_global_transform()
+	var head := t * (_at if _over < 0 else _nests.base(_over))
+	var s := _tip.size
+	var up := -BODY_H - TIP_GAP - s.y
+	var mid := -(BODY_H + s.y) * 0.5
+	var hard: Array[Rect2] = keep_clear.duplicate()
+	hard.append(Rect2(_slip.position, _slip.size))
+	var best := head
+	var least := INF
+	for at: Vector2 in [Vector2(-s.x * 0.5, up), Vector2(-s.x * 0.5, UNDER), Vector2(BESIDE, mid),
+			Vector2(-BESIDE - s.x, mid), Vector2(-s.x, up), Vector2(0, up), Vector2(-s.x, UNDER), Vector2(0, UNDER)]:
+		var spot := Rect2((head + at).clamp(field.position, field.end).round(), s)
+		var cost := 0.0
+		for r in hard:
+			cost += spot.intersection(r).get_area() * HARD
+		if _over >= 0:  # nad pustą posadzką karteczka idzie za myszą i nie skacze po Maszynach
+			cost += _covered(spot)
+		if cost < least:
+			least = cost
+			best = spot.position
+	return best
+
+
+## Ile Maszyn (cała bryła) i wolnych gniazd (obręcz) zakrywa `spot`; wskazane gniazdo liczy się jak zajęte.
+func _covered(spot: Rect2) -> float:
+	var out := 0.0
+	for i in _nests.cells.size():
+		var body := i == _over or not _nests.is_free(i)
+		out += spot.intersection(nest_rect(i) if body else pad_rect(i)).get_area()
+	return out
 
 
 func _price(cost: Dictionary) -> Control:

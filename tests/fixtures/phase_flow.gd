@@ -24,6 +24,7 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 		"phase.paths.layout": "ring",  # losowanie ukladu: test_floor_layouts
 		"phase.reach.enabled": false,  # wszystkie stwory bija Maszyny; reszta dzialan: test_reach_effects
 		"phase.traps.abilities": false,  # umiejetnosci pulapek: ability_flow.gd
+		"phase.route.shop_only_on_route": false,  # zakupy bez przystanku; blokada: test_phase_route
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals
 		"phase.boss_card.enabled": false,  # karta bossa: test_boss_card
 		"phase.transitions.floor.pauses_sand": false}  # pauza zjazdu: test_transitions

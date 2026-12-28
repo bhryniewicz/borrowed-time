@@ -330,7 +330,7 @@ func _sync_bomb(d: Damned, v: Dictionary) -> void:
 		tag = TIME_BOMB_TAG.new()
 		tag.name = "BombTag"
 		d.add_child(tag)
-	tag.sync(v, d.fig_h())
+	tag.sync(v)
 
 
 func _on_bomb(p: Dictionary) -> void:

@@ -54,6 +54,8 @@ const BossPool := preload("res://scripts/systems/boss_pool.gd")
 const BossAbility := preload("res://scripts/systems/boss_abilities/_hub.gd")
 const FloorClock := preload("res://scripts/systems/floor_clock.gd")
 const PlayWait := preload("res://scripts/systems/play_wait.gd")
+const Readout := preload("res://scripts/systems/phase_readout.gd")
+const Checks := preload("res://scripts/systems/phase_checks.gd")
 const Pool := preload("res://scripts/systems/creature_pool.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const WavePaths := preload("res://scripts/systems/wave_paths.gd")
@@ -76,7 +78,7 @@ const KIND_HORDE := "horde"
 const UNTIMED: Array[StringName] = [PREP_START, HORDE_READY, SHOP, EVENT]
 ## Fazy, w ktorych czeka juz konkretna fala: jej sklad i wejscia sa wylosowane i zapowiedziane.
 const PLANNED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP]
-## Stan wpisu planu dla UI (floor_entries).
+## Stan wpisu planu dla UI (Readout.entries).
 const ENTRY_DONE := "done"
 const ENTRY_CURRENT := "current"
 const ENTRY_NEXT := "next"
@@ -261,26 +263,6 @@ func break_left_s() -> float:
 	return DB.balance.ticks_to_s(phase_left_ticks) if phase == BREAK else 0.0
 
 
-## Cala dlugosc trwajacej przerwy (0 poza BREAK); zapis sprzed losowania nie ma dlugosci – wtedy reszta.
-func break_total_s() -> float:
-	return DB.balance.ticks_to_s(maxi(break_total_ticks, phase_left_ticks)) if phase == BREAK else 0.0
-
-
-## Caly uklad pietra dla UI: [{wave (od 1), kind: wave|mini|main, state: done|current|next, count}]. current = wpis,
-## ktory trwa albo na ktory czekamy (przygotowania, przerwa); na REWARD i OFFER wygrana horda jest juz done.
-func floor_entries() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var cleared := phase == REWARD or phase == OFFER or won
-	for i in plan.size():
-		var state := ENTRY_NEXT
-		if i < wave_idx or (i == wave_idx and cleared):
-			state = ENTRY_DONE
-		elif i == wave_idx:
-			state = ENTRY_CURRENT
-		out.append({"wave": i + 1, "kind": _entry_kind(i), "state": state, "count": int(plan[i].get("count", 0))})
-	return out
-
-
 ## Tozsamosc bossa (BossPool.info): walczacego teraz, a poza walka tego z konca pietra.
 func boss_info() -> Dictionary:
 	return bosses.floor_info() if boss_kind == &"" else _info_of(boss_kind)
@@ -293,7 +275,7 @@ func _info_of(kind: StringName) -> Dictionary:
 
 ## Trasa pietra dla UI i botow (opis wezla: floor_route.gd).
 func route_nodes() -> Array[Dictionary]:
-	return Route.nodes(plan, floor_entries(), depth, String(phase) if phase == SHOP or phase == EVENT else "",
+	return Route.nodes(plan, Readout.entries(self), depth, String(phase) if phase == SHOP or phase == EVENT else "",
 		str(floor_firm.get("firm", "")))
 
 
@@ -346,66 +328,25 @@ func entry() -> Dictionary:
 	return plan[wave_idx] if wave_idx < plan.size() else {}
 
 
-## Jego rodzaj: wave | mini | main.
-func entry_kind() -> String:
-	return _entry_kind(wave_idx)
+## Rodzaj wpisu dla UI: wave | mini | main (bez `idx` – biezacego).
+func entry_kind(idx: int = wave_idx) -> String:
+	var boss := String(_boss_at(plan[idx], idx))
+	return KIND_WAVE if boss == "" else boss
 
 
 func is_last_entry() -> bool:
 	return wave_idx >= plan.size() - 1
 
 
-## Co czeka pietro nizej (Depth.ahead) + firms {firma: szansa 0–1} ({} = tam nie ma firmy); {} = to juz dno.
-func _ahead_json() -> Dictionary:
-	var out := Depth.ahead(depth, deep_open)
-	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(depth + 1)})
-
-
-## Oferta teraz: {} poza OFFER.
-func offer_json() -> Dictionary:
-	if phase != OFFER or won:
-		return {}
-	var next: Dictionary = {} if is_last_entry() else plan[wave_idx + 1]
-	var ahead := Depth.ahead(depth, deep_open)
-	return {
-		"can_close": depth >= depths_total, "next_name": str(ahead.get("name", "")), "next_boss": str(ahead.get("boss", "")),
-		"goal": ahead.get("goal", {}),
-		"chance": descend_offers_used, "chances": _offers_max(), "final": is_last_entry(), "can_stay": not is_last_entry(),
-		"next_depth": depth + 1, "next_time_min_s": _time_s("min"), "next_time_max_s": _time_s("max"),
-		"next_wave": {"kind": str(next.get("kind", "")), "count": int(next.get("count", 0))},
-		"firm": str(FloorFirm.ally().get("firm", "")),
-	}
-
-
+## run.phase
 func to_json() -> Dictionary:
-	return {
-		"enabled": true, "phase": String(phase), "mode": String(mode()), "depth": depth, "depths": depths_total,
-		"floors": Depth.to_json(deep_open), "ahead": _ahead_json(),
-		"wave": wave_idx + 1, "waves": plan.size(), "left_s": break_left_s(), "untimed": is_untimed(),
-		"break_total_s": break_total_s(),
-		"room": wave_idx + 1, "rooms_on_floor": plan.size(), "transition": moves.to_json(),
-		"boss_card": card.to_json(), "clock_start": clock.to_json(), "play": play.to_json(),
-		"reel_mode": String(BattleReelSystem.reel_mode()),
-		"plan": plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": floor_entries(),
-		"route": route_nodes(), "floor_firm": floor_firm.duplicate(),
-		"to_spawn": to_spawn, "queue": queue,
-		"floor_boss": bosses.floor_info(),
-		"boss": boss_info().merged({"victim": boss_id, "kind": String(boss_kind), "hp": boss_hp, "hp_max": boss_hp_max,
-			"limit_s": boss_limit_s, "bar_ticks_hp": _bar_ticks(), "path_id": String(boss_path),
-			"ability": ability.to_json()}),
-		"incoming": WavePaths.incoming_json(),
-		"last_pay": last_pay.duplicate(true), "attackers": MachineHealth.attacks(),
-		"offer": offer_json(), "reward": reward.to_json(), "floor_time_s": DB.balance.ticks_to_s(floor_time_ticks),
-		"floor_elapsed_s": DB.balance.ticks_to_s(Run.life_time_ticks - floor_started_tick),
-	}
+	return Readout.to_json(self)
 
 
 ## Pole podsumowania zycia (life_settled.phase).
 func settle(summary: Dictionary) -> void:
 	ability.finish(false)
-	summary["phase"] = {"depth": depth, "depths": depths_total, "phase": String(phase), "wave": wave_idx + 1,
-		"waves": plan.size(), "bosses": bosses_killed, "sand_left_s": Hourglass.sand_s(),
-		"main_bosses": main_bosses.duplicate()}
+	summary["phase"] = Readout.summary(self)
 
 
 # --- akcje -----------------------------------------------------------------------------------------------------
@@ -649,7 +590,7 @@ func after_load() -> void:
 ## Start przygotowan bez limitu (PREP_START, HORDE_READY).
 func _announce_prep() -> void:
 	EventBus.emit(&"prep_started", {"depth": depth, "wave": wave_idx + 1, "waves": plan.size(),
-		"kind": _entry_kind(wave_idx), "untimed": is_untimed()})
+		"kind": entry_kind(), "untimed": is_untimed()})
 
 
 ## Biezacy wpis planu rusza; horda najpierw staje w HORDE_READY i czeka na gracza.
@@ -800,7 +741,7 @@ func _enter_entry_room() -> void:
 		break_total_ticks = DB.balance.s_to_ticks(s)
 		_set_phase(BREAK, s)
 		EventBus.emit(&"break_started", {"depth": depth, "wave": wave_idx + 1, "waves": plan.size(),
-			"left_s": break_left_s(), "total_s": break_total_s()})
+			"left_s": break_left_s(), "total_s": Readout.break_total_s(self)})
 
 
 func _open_decision(to: StringName) -> void:
@@ -811,7 +752,7 @@ func _open_decision(to: StringName) -> void:
 
 func _open_offer() -> void:
 	_open_decision(OFFER)
-	EventBus.emit(&"descend_offered", offer_json().merged({"depth": depth, "left_s": Hourglass.sand_s()}))
+	EventBus.emit(&"descend_offered", Readout.offer(self).merged({"depth": depth, "left_s": Hourglass.sand_s()}))
 
 
 ## Debug: przygotowania i przerwa – start; fala i horda – stwory znikaja, wpis sie konczy.
@@ -865,12 +806,6 @@ func _is_clear() -> bool:
 	return is_only_jailed_left() and boss_hp <= 0 and not Run.traps.field.has_jailed()
 
 
-## Rodzaj wpisu dla UI: wave | mini | main.
-func _entry_kind(idx: int) -> String:
-	var boss := String(_boss_at(plan[idx], idx))
-	return KIND_WAVE if boss == "" else boss
-
-
 ## Boss glowny = ostatni wpis ostatniego pietra; inaczej pole boss wpisu albo mini.
 func _boss_of(e: Dictionary) -> StringName:
 	return _boss_at(e, wave_idx)
@@ -910,20 +845,10 @@ func _clear_boss() -> void:
 	boss_limit_s = 0.0
 
 
-## Podzialka paska bossa w punktach zycia: [drobna, gruba] ([] = nie ma bossa).
-func _bar_ticks() -> Array:
-	return DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % boss_kind, []) if boss_kind != &"" else []
-
-
 # --- pomocnicze ------------------------------------------------------------------------------------------------
 
 func _offers_max() -> int:
 	return int(_num("descend_offers_max"))
-
-
-## Granica losowanego czasu pietra (po stacie floor_time_mult).
-func _time_s(edge: String) -> float:
-	return _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
 
 
 static func _num(key: String) -> float:
@@ -933,66 +858,3 @@ static func _num(key: String) -> float:
 func _action(id: StringName, ok: bool, why: StringName) -> Dictionary:
 	return {"id": id, "kind": KIND, "params": {}, "cost": {}, "enabled": ok, "why_disabled": &"" if ok else why,
 		"label_key": "ACTION_%s" % String(id).to_upper()}
-
-
-## Bledy data/floors.json i phase.* (DB.validate).
-static func validate() -> Array[String]:
-	var out: Array[String] = []
-	var plans: Variant = DB.floors.get("plans", null)
-	if not plans is Array or (plans as Array).is_empty():
-		return ["floors.json: brak planow pieter (plans)"]
-	for i in (plans as Array).size():
-		var rows: Variant = plans[i]
-		var where := "floors.json pietro %d" % (i + 1)
-		if not rows is Array or (rows as Array).is_empty():
-			out.append("%s: pusty plan" % where)
-			continue
-		for e: Variant in rows:
-			if not e is Dictionary or not [KIND_WAVE, KIND_HORDE].has(str((e as Dictionary).get("kind", ""))):
-				out.append("%s: wpis bez kind wave|horde" % where)
-			elif float((e as Dictionary).get("time_drain_s", 0.0)) < 0.0:
-				out.append("%s: time_drain_s musi byc >= 0" % where)
-			elif float((e as Dictionary).get("attack", 0.0)) < 0.0 or float((e as Dictionary).get("boss_attack", 0.0)) < 0.0:
-				out.append("%s: attack i boss_attack musza byc >= 0" % where)
-			elif int((e as Dictionary).get("count", 0)) <= 0:
-				out.append("%s: count musi byc > 0" % where)
-			elif not [String(BOSS_MINI), String(BOSS_MAIN)].has(str((e as Dictionary).get("boss", BOSS_MINI))):
-				out.append("%s: boss = mini | main" % where)
-		var last: Variant = (rows as Array).back()
-		if last is Dictionary and str((last as Dictionary).get("kind", "")) != KIND_HORDE:
-			out.append("%s: ostatni wpis musi byc horda" % where)
-	if _num("floor_time_s.min") <= 0.0 or _num("floor_time_s.max") < _num("floor_time_s.min"):
-		out.append("balance.json phase.floor_time_s: 0 < min <= max")
-	if _num("break_seconds_min") < 1.0 or _num("break_seconds_max") < _num("break_seconds_min"):
-		out.append("balance.json phase.break_seconds_min/max: 1 <= min <= max")
-	out.append_array(PhaseReward.validate())
-	out.append_array(MachineHealth.validate())
-	out.append_array(Moves.validate())
-	out.append_array(BossCard.validate())
-	out.append_array(FloorClock.validate())
-	out.append_array(PlayWait.validate())
-	out.append_array(Route.validate())
-	out.append_array(FloorGen.validate())
-	out.append_array(TrapSystem.validate())
-	out.append_array(Pool.validate())
-	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
-	for key: String in [KIND_WAVE, KIND_HORDE, String(BOSS_MINI), String(BOSS_MAIN)]:
-		if not pays.get(key, null) is Dictionary:
-			out.append("balance.json phase.wave_pay: brak '%s'" % key)
-			continue
-		for cur: String in pays[key]:
-			if not BattleReelSystem.CURRENCIES.has(cur) or int(pays[key][cur]) < 0:
-				out.append("balance.json phase.wave_pay.%s: '%s' – znana waluta i kwota >= 0" % [key, cur])
-	var limits: Dictionary = DB.balance.get_value("phase.boss.limit_s", {})
-	for k: String in limits:
-		if k != String(BOSS_MAIN) or float(limits[k]) < 0.0:
-			out.append("balance.json phase.boss.limit_s: tylko klucz main, wartosc >= 0 (jest '%s')" % k)
-	for k: String in [String(BOSS_MINI), String(BOSS_MAIN)]:
-		var bar: Array = DB.balance.get_value("phase.boss.bar_ticks_hp.%s" % k, [])
-		if bar.size() != BAR_TICKS or float(bar.min()) <= 0.0:
-			out.append("balance.json phase.boss.bar_ticks_hp.%s: [drobna, gruba], obie > 0" % k)
-	out.append_array(Depth.validate())
-	for k: String in ["boss.mini_hp", "boss.main_hp", "boss.deep_hp_mult", "spawn_batch"]:
-		if _num(k) < 1.0:
-			out.append("balance.json phase.%s musi byc >= 1" % k)
-	return out

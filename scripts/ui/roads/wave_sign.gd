@@ -7,21 +7,21 @@ const ICON := 48.0
 const ICON_SMALL := 32.0
 const PAD := Vector4(8, 5, 8, 5)
 const CELL_GAP := 4
-const COL_GAP := 12
+const COL_GAP := 9
 const LINE := 3.0
 const DOT := 7.0
 const LINE_IN := 14.0  # koniec kreski od brzegu pola
 const ROW := 3  # komórek w rzędzie
 const EDGE := Vector2(20, 16)  # od brzegów pola
-const FIGHT_UP := Vector2(0, -50)  # w walce nad głowami idących z boku
+const FIGHT_UP := Vector2(0, -16)  # w walce nad głowami idących z boku
 ## Miejsca w px pola 1401×1080: róg tabliczki i w którą stronę rośnie. Na ścianie obok wejścia, nad drogą albo obok
-## wyrwy, nigdy na gnieździe (cztery komórki z boku zachodzą na róg obchodu).
+## wyrwy; z boku nad rogiem obchodu i obok gniazda pod ścianą we wszystkich układach (geometria: test_nests_view.gd).
 const SPOTS := {
 	"nw": [Vector2(247, 222), Vector2(1, -1)], "n": [Vector2(800, 222), Vector2(1, -1)],
 	"n1": [Vector2(292, 222), Vector2(-1, -1)], "n2": [Vector2(1152, 222), Vector2(1, -1)],
-	"ne": [Vector2(1152, 222), Vector2(-1, -1)], "e": [Vector2(1385, 432), Vector2(-1, -1)],
-	"w": [Vector2(20, 432), Vector2(1, -1)], "w_edge": [Vector2(20, 448), Vector2(1, -1)],
-	"s1": [Vector2(650, 893), Vector2(1, 1)], "s2": [Vector2(930, 893), Vector2(1, 1)]}
+	"ne": [Vector2(1152, 222), Vector2(-1, -1)], "e": [Vector2(1385, 398), Vector2(-1, -1)],
+	"w": [Vector2(20, 398), Vector2(1, -1)], "w_edge": [Vector2(20, 398), Vector2(1, -1)],
+	"s1": [Vector2(650, 906), Vector2(1, 1)], "s2": [Vector2(930, 906), Vector2(1, 1)]}
 const SIDES: Array[String] = ["e", "w", "w_edge"]
 
 var path_id := ""
@@ -89,11 +89,13 @@ func _build(kinds: Array, boss: String) -> void:
 	queue_redraw()
 
 
-## Cztery mieszczą się w jednym rzędzie; na dole miejsca jest na wszystkie.
+## Cztery mieszczą się w jednym rzędzie (z boku dwa na dwa); na dole miejsca jest na wszystkie.
 func _in_row(n: int) -> int:
 	if path_id.begins_with("s"):
 		return maxi(1, n)
-	return ROW + 1 if n == ROW + 1 or (n > 2 * ROW and not path_id in SIDES) else ROW
+	if path_id in SIDES:
+		return 2 if n == ROW + 1 else ROW
+	return ROW + 1 if n == ROW + 1 or n > 2 * ROW else ROW
 
 
 ## Komórka: ikona i liczba; `n` = 0 – sama ikona (boss).

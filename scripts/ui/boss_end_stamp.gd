@@ -6,6 +6,8 @@
 # wtedy pod stemplem zostaje ostatni obraz Piwnicy, a ekran raportu wyłania się dopiero po nim.
 # Boss z taśmą śmierci (`<art>_die`) najpierw pada do końca, bez przygaszenia; stempel spada AFTER_S później
 # (28.12.2026, dotąd zasłaniał śmierć). Ekrany czekają już od zabicia.
+# Gdy zabicie kończy całe zlecenie, Piwnica gaśnie w tej samej chwili: śmierć gra wtedy na zamrożonym obrazie pola
+# zdjętym bez figury i paska (`_plate`), z tą samą taśmą w tym samym miejscu, a pasek życia spada obok do zera.
 # Cios zadany zaklęciem: stempel czeka na bębny (PhaseSpellHold). Klik w obraz po końcu zlecenia pomija.
 # „Ogranicz ruch”: odcisk od razu, bez spadania i wstrząsu.
 class_name BossEndStamp
@@ -26,6 +28,7 @@ const HOLD_S := 1.3
 const OUT_S := 0.3
 const OUT_STEPS := 5
 const SOUND := SummarySheet.STAMP_SOUND
+const TAPE := preload("res://scripts/ui/figure_tape.gd")
 
 static var playing: BossEndStamp  # stempel na ekranie (jeden na raz) – czekają na niego ekrany
 
@@ -36,6 +39,8 @@ var _due := false  # boss padł od zaklęcia, bębny jeszcze jadą
 var _wait := 0.0  # do końca taśmy śmierci bossa
 var _shot: Texture2D  # ostatni obraz gry pod stemplem, gdy zlecenie się skończyło
 var _kill_shot: Texture2D
+var _ghost := {}  # figura z chwili zabicia: {art, at, rest, s, plate}, a gdy śmierć gra – {tape, body}
+var _stage := Control.new()  # śmierć na zamrożonym obrazie
 var _over := false  # zlecenie skończone
 var _root := Control.new()
 var _mark := TextureRect.new()
@@ -54,6 +59,10 @@ func _ready() -> void:
 	_root.draw.connect(_draw_back)
 	_root.gui_input.connect(_on_input)
 	add_child(_root)
+	_stage.name = "Death"
+	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.clip_contents = true
+	_root.add_child(_stage)
 	var tex := UiAssets.texture(ART, Vector2i(960, 474))
 	_mark.texture = tex
 	_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -84,6 +93,7 @@ func play() -> void:
 	_t = 0.0
 	playing = self
 	visible = true
+	_mark.visible = true
 	AudioHub.play(SOUND)
 	_apply()
 
@@ -99,6 +109,9 @@ func clear() -> void:
 	_over = false
 	_shot = null
 	_kill_shot = null
+	_ghost = {}
+	for c in _stage.get_children():
+		c.queue_free()
 	_t = -1.0
 	visible = false
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -110,6 +123,7 @@ func _on_killed(p: Dictionary) -> void:
 	if not closes_floor(p):
 		return
 	clear()
+	_keep_figure()
 	_kill_shot = _screen()
 	_due = true
 	if hold == null or not hold.defer(_play_due):
@@ -128,17 +142,104 @@ func _play_due() -> void:
 		play()
 
 
-## Zabicie zamknęło zlecenie: ekran raportu już wchodzi, więc pod stemplem zostaje obraz pola.
+## Zabicie zamknęło zlecenie: ekran raportu już wchodzi, więc pod stemplem zostaje obraz pola. Śmierci jeszcze nie było
+## widać (całej) – gra teraz do końca, stempel i raport dopiero po niej.
 func _on_life_ended(_p: Dictionary) -> void:
-	if not busy():
+	if not busy() and _wait <= 0.0:
+		return
+	_over = true
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	if _t < 0.0 and not _ghost.is_empty() and not Settings.reduce_motion:
+		_play_death()
 		return
 	var falling := _due or _t < FALL_S
 	_shot = _kill_shot if falling else _screen()
-	_over = true
 	_mark.visible = falling  # późniejszy obraz ma już odcisk na sobie
-	if _due:
+	if _t < 0.0:
 		play()
-	_root.mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+## Figura znika z końcem życia, więc jej wygląd i miejsce trzeba zapamiętać w chwili zabicia.
+func _keep_figure() -> void:
+	var figure := get_tree().get_first_node_in_group(BossFigure.GROUP) as BossFigure
+	if figure == null or figure.die_s() <= 0.0:
+		return
+	var px := figure._px
+	_ghost = {"art": figure._art, "at": figure._body.get_global_transform(), "s": figure.die_s(),
+		"rest": Rect2(Vector2(-roundf(px.x * 0.5), -px.y), px), "plate": _plate(figure)}
+
+
+## Obraz pola bez bossa i bez tabliczek jego walki; bez okna null.
+func _plate(figure: BossFigure) -> Texture2D:
+	if DisplayServer.get_name() == "headless":
+		return null
+	var hide: Array[CanvasItem] = [figure]
+	var hud := get_parent() as PhaseHud
+	if hud != null:
+		for c in hud.get_children():
+			if c is CanvasItem and c != hud._glow and (c as CanvasItem).visible:
+				hide.append(c)
+	for c in hide:
+		c.visible = false
+	RenderingServer.force_draw(false)
+	var shot := _screen()
+	for c in hide:
+		c.visible = true
+	return shot
+
+
+func _play_death() -> void:
+	_due = false
+	var whole := float(_ghost["s"]) + AFTER_S
+	var seen := whole - _wait if _wait > 0.0 else 0.0  # tyle już zagrała figura w Piwnicy
+	_shot = _ghost["plate"]
+	_mark.visible = false
+	_wait = whole - seen
+	playing = self
+	visible = true
+	_root.modulate.a = 1.0
+	var hud := get_parent() as Control
+	_stage.size = hud.get_global_rect().size if hud != null else _root.size  # panel zostaje nad bossem
+	var body := Control.new()
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(body)
+	var at: Transform2D = _ghost["at"]
+	body.position = at.origin
+	body.scale = Vector2(at.x.x, at.y.y)  # x ujemne – boss patrzył w lewo
+	var sprite := TextureRect.new()
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sprite.texture = UiAssets.texture(_ghost["art"])
+	sprite.texture_filter = UiAssets.texture_filter(_ghost["art"])
+	var mat := BossFigure.LOOK.material(true, UiAssets.entry(_ghost["art"]).get("look", {}))
+	BossFigure.LOOK.no_rim(mat)
+	sprite.material = mat
+	var rest: Rect2 = _ghost["rest"]
+	sprite.position = rest.position
+	sprite.size = rest.size
+	body.add_child(sprite)
+	_ghost["tape"] = TAPE.new()
+	_ghost["tape"].setup(sprite, _ghost["art"])
+	_ghost["tape"].play(&"die", 0, true)
+	_ghost["tape"].step(seen, false)
+	_ghost["body"] = body
+	_drain_bar()
+	_root.queue_redraw()
+
+
+## Pasek życia nad martwym bossem: krew spływa do zera i tak zostaje.
+func _drain_bar() -> void:
+	var hud := get_parent() as PhaseHud
+	if hud == null or hud.boss._max <= 0:
+		return
+	var bar := PhaseBossBar.new()
+	_stage.add_child(bar)
+	bar.position = hud.boss.position
+	bar._max = hud.boss._max
+	bar._ticks = hud.boss._ticks
+	bar._medal = hud.boss._medal
+	bar._shown = hud.boss._shown
+	bar.visible = true
 
 
 func _screen() -> Texture2D:
@@ -150,6 +251,9 @@ func _screen() -> Texture2D:
 func _process(delta: float) -> void:
 	if _wait > 0.0:
 		_wait -= delta
+		if _ghost.has("tape"):
+			_ghost["tape"].step(delta, false)
+			(_ghost["body"] as Control).visible = not _ghost["tape"].done
 		if _wait <= 0.0:
 			play()
 		return

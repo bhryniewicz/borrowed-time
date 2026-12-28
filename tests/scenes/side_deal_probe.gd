@@ -4,7 +4,7 @@
 #   --firm=heaven|hell – czyje drzwi stoją (domyślnie jak --corp, bez niej NIMB)
 #   --step=doors|offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
 #   --deals=<id,id> – konkretne druki zamiast wylosowanych; --signed=<id,id> – umowy podpisane wcześniej
-#   --coins=<n>; --lang=pl|en; --rm
+#   --coins=<n>; --lang=pl|en; --rm; --tip – przy hud: mysz na znaku firmy obok paska trasy
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -57,7 +57,24 @@ func _setup() -> void:
 			flow.deals.sign_deal(str(flow.deals.papers[0].deal["id"]))
 		"decline":
 			flow.deals.refuse()
+	if "--tip" in OS.get_cmdline_user_args():
+		await _point_at_sign()
 	if _arg["step"] == "void":
 		while Run.phase.phase == PhaseSystem.EVENT:
 			await get_tree().process_frame
 		Run.side_deals.on_controller()
+
+
+func _point_at_sign() -> void:
+	while Run.phase.phase == PhaseSystem.EVENT:
+		await get_tree().process_frame
+	var signs := get_tree().root.find_child("DealSigns", true, false) as Control
+	while not signs.is_visible_in_tree() or signs.get_child_count() == 0:
+		await get_tree().process_frame
+	await get_tree().create_timer(1.0).timeout
+	for i in 3:
+		var m := InputEventMouseMotion.new()
+		m.position = (signs.get_child(0) as Control).get_global_rect().get_center() + Vector2(i, 0)
+		m.global_position = m.position
+		Input.parse_input_event(m)
+		await get_tree().process_frame

@@ -34,7 +34,6 @@ const ROW := Vector2(28, 44)  # komórka kolca obok paska
 const PAD := 10.0
 const ICON := 28.0
 const NOTCH := 7.0
-const SAY_PAD := Vector2(18, 8)
 
 var _hub: Control
 var _marks: Dictionary = {}  # n → {nest, ring, mat, crack, spike, target}
@@ -311,12 +310,5 @@ func _draw_pip(at: Vector2, i: int) -> void:
 
 ## Zapowiedź pod paskiem: co, w które miejsce i za ile sekund.
 func _draw_told() -> void:
-	var f := get_theme_font(&"font", &"LabelTitle")
-	var px := get_theme_font_size(&"font_size", &"LabelTitle")
 	var args := (_told["args"] as Dictionary).merged({"s": ceili(float(_told["left_s"]))}, true)
-	var text := tr(str(_told["text_key"])).format(args)
-	var s := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + SAY_PAD.x * 2.0
-	var y: float = _hub.hud.told_y()
-	var box := Rect2(roundf((_hub.hud.size.x - s) * 0.5), y, roundf(s), 24.0 + SAY_PAD.y * 2.0)
-	_plate(_status, box, Pal.ALARM)
-	PhaseBossBar.say(_status, f, px, text, box.get_center() - Vector2(0, 1), Pal.BONE)
+	_hub.told.say(tr(str(_told["text_key"])).format(args), Pal.ALARM)

@@ -499,9 +499,9 @@ func _draw_hud() -> void:
 	for k: String in args:
 		if args[k] is float:
 			args[k] = int(args[k])
-	var under: float = _hub.hud.told_y()
-	_plate(_status, tr(str(_told["text_key"])).format(args), Vector2(_hub.hud.size.x * 0.5, maxf(under, y + 92.0)),
-		Pal.GOLD if _result() == "jackpot" else Pal.ALARM if _result() != "" else Pal.PANEL)
+	_hub.told.say(tr(str(_told["text_key"])).format(args),
+		Pal.GOLD if _result() == "jackpot" else Pal.ALARM if _result() != "" else Pal.PANEL, &"", 0.0,
+		get_global_transform() * _shown if _cab.visible else Vector2.INF)
 
 
 ## Szansa: ciasna płytka, trzy mieszczą się między paskiem a panelem; zwraca szerokość.

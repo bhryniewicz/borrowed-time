@@ -79,7 +79,7 @@ func test_break_has_no_limit() -> void:
 	_to_next_wait()
 	var started: Dictionary = rec.call(&"of", "break_started")[0]
 	assert_eq([started["left_s"], started["total_s"]], [0.0, 0.0])
-	assert_eq([Run.phase.break_left_s(), Run.phase.break_total_s()], [0.0, 0.0])
+	assert_eq([Run.phase.break_left_s(), PhaseSystem.Readout.break_total_s(Run.phase)], [0.0, 0.0])
 	Flow.act(&"start_wave")
 	assert_true(bool(rec.call(&"of", "break_ended")[0]["early"]))
 
@@ -214,4 +214,4 @@ func _floor_bot() -> BotBase:
 func test_wait_phases_validated() -> void:
 	assert_true(bool(DB.balance.get_value("phase.wait_for_play")), "domyslnie wlaczone")
 	DB.balance.override("phase.wait_phases", ["wave"])
-	assert_true(PhaseSystem.validate().any(func(e: String) -> bool: return e.contains("wait_phases")))
+	assert_true(PhaseSystem.Checks.validate().any(func(e: String) -> bool: return e.contains("wait_phases")))

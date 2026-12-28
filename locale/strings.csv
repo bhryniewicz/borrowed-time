@@ -1242,7 +1242,7 @@ TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fig
 TUT_START_HORDE,"When everything is set, press PLAY next to your watch.","Gdy wszystko stoi, wciśnij PLAY obok zegarka."
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
-TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own clock.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegar.
+TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
 TUT_A_BONUS,"Three skulls, a bonus. This spin is free.","Trzy czaszki, czyli bonus. To kręcenie jest darmowe."
 TUT_A_SURVIVOR,"A Survivor. No helpers are being hired, so he goes to the Alembic, where crystals for traps are made.","Ocalony. Pomocników teraz nie przyjmujemy, więc idzie do Alembiku, a tam powstają kryształy do pułapek."
 TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza dusz."
@@ -1310,6 +1310,13 @@ ACTION_CHOOSE_EVENT_DOOR,Open the door,Otwórz drzwi
 SIDE_DOOR_TITLE,A side door,Boczne drzwi
 SIDE_DOOR_SKIP,Walk past,Omiń
 SIDE_DOOR_DEALS_FMT,Contracts: {n},Umowy: {n}
+SIDE_DOOR_TERMS,TERMS,WARUNKI
+SIDE_DOOR_REP,SEEING YOU TODAY,PRZYJMUJE
+SIDE_DOOR_NOTICE_CODE,Z-7,Z-7
+SIDE_DOOR_NOTICE_TITLE,Work for rivals,Praca u konkurencji
+SIDE_DOOR_NOTICE_BODY,"An inspector may void a side contract. The perk goes, the fee stays gone.","Kontroler może unieważnić umowę na boku. Korzyść przepada, opłata nie wraca."
+SIDE_NIMBUS_CODE_FMT,L-{n},Ł-{n}
+SIDE_SULPHUR_CODE_FMT,S-{n},S-{n}
 SIDE_DOOR_NIMBUS_HINT,You pay up front. The perks are mild and come without a catch.,Płacisz z góry. Korzyści są spokojne i bez haczyków.
 SIDE_DOOR_SULPHUR_HINT,"Nothing up front. You get more, but every contract has a catch.","Z góry nie płacisz nic. Dostajesz więcej, ale każda umowa ma haczyk."
 SIDE_DOOR_CHANCE_FMT,after one signature: {a}% -> {b}% per spin,po jednym podpisie: {a}% -> {b}% na zakręcenie
@@ -1349,6 +1356,9 @@ SIDE_UI_TITLE,SIDE CONTRACT,UMOWA NA BOKU
 SIDE_UI_RULE,Sign one at most. Declining is free.,Podpisz najwyżej jedną. Odmowa nic nie kosztuje.
 SIDE_UI_GET,YOU GET,DOSTAJESZ
 SIDE_UI_PAY,YOU PAY,PŁACISZ
+SIDE_UI_PAID,PAID,ZAPŁACONO
+SIDE_UI_CATCH,THE CATCH,HACZYK
+SIDE_UI_SIGNED_NONE,None yet.,Jeszcze żadnej.
 SIDE_UI_SIGN,SIGN,PODPISZ
 SIDE_UI_DECLINE,DECLINE,ODMÓW
 SIDE_UI_RISK_FMT,INSPECTION RISK: +{pct}%,RYZYKO KONTROLI: +{pct}%
@@ -1379,7 +1389,6 @@ UI_TUT_CALLER_ROLE,"HR, the Living and Formerly Living","Kadry, Ludzie i Byli Lu
 UI_TUT_CALL_DESC,"Induction, attendance mandatory in spirit.","Szkolenie wstępne, obecność duchowo obowiązkowa."
 UI_TUT_BYE,"That ends the induction. Do write if anything haunts you, during office hours.","To koniec szkolenia. Gdyby coś straszyło, proszę pisać w godzinach pracy."
 UI_TUT_ASIDE,By the way,Przy okazji
-UI_TUT_CLOSE_TAB,Close the tab,Zamknij zakładkę
 UI_TUT_PROGRESS_FMT,{i}/{n},{i}/{n}
 TUT_HELLO_IDLE,"No rush, this call is being recorded. So is the silence.","Bez pośpiechu, rozmowa jest nagrywana. Cisza też."
 TUT_CLOCK_IDLE,"Please mind the watch. Overtime is not paid, nor refunded.","Proszę pamiętać o zegarku, nadgodziny nie są płatne ani zwrotne."
@@ -1396,7 +1405,7 @@ TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",N
 TUT_BREAK_IDLE,Enjoying the break? Your watch is too. It has stopped.,"Miła przerwa? Zegarek też odpoczywa, stoi."
 TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
 TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
-TUT_SPELLS_IDLE,The stakes are under the clock. So is most of our risk policy.,Stawki są pod zegarem. Nasza polityka ryzyka też.
+TUT_SPELLS_IDLE,The stakes are under your watch. So is most of our risk policy.,Stawki są pod zegarkiem. Nasza polityka ryzyka też.
 TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
 TUT_TABS_IDLE,Browsing is free between waves. Do enjoy it while it lasts.,"Między falami oglądanie jest darmowe. Proszę korzystać, póki można."
 TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.

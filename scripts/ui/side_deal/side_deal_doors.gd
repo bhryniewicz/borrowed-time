@@ -1,13 +1,16 @@
 # Pierwszy krok przystanku: malowane drzwi firmy piętra (NIMB albo Siarka, zawsze jedne) na środku ekranu. Wskazane
-# uchylają się i widać za nimi kantorek z przedstawicielem. Na tabliczce: firma, czego się spodziewać, ile umów,
-# ryzyko kontroli liczbą i przycisk; klik w same drzwi robi to samo.
+# uchylają się i widać za nimi kantorek z przedstawicielem. Na tabliczce: firma, ryzyko kontroli liczbą i przycisk;
+# klik w same drzwi robi to samo. Po bokach dwa druki (SideDealLeaflet): ulotka firmy z jej pieczęcią i okólnik
+# UNDEVIL INC. z szansą kontroli; w tle przygaszony kantorek tej samej firmy.
 # Wybór → `entered(firma)`. Dane: run.side_deals.doors; nic nie liczy.
 extends Control
 
 signal entered(firm: String)
 
 const Bits := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
-const DOOR := Vector2(924, 850)
+const Leaflet := preload("res://scripts/ui/side_deal/side_deal_leaflet.gd")
+const DOOR := Vector2(924, 762)  # próg obrazka (850) zasłania tabliczka, niżej jest stopka ekranu
+const DOOR_ART := Vector2(924, 850)
 const AT := Vector2(498, 118)
 const FRAME := 8.0
 const BOOTH_AT := {"nimbus": Vector2(230, 20), "sulphur": Vector2(-63, 20)}
@@ -16,10 +19,14 @@ const REP := Rect2(254, 126, 416, 512)
 const LEAF := Rect2(246, 40, 432, 600)
 const OPEN_FRAMES := 5
 const FRAME_S := 0.05
-const PLATE := Rect2(24, 646, 876, 190)
+const PLATE := Rect2(24, 628, 876, 118)
 const BUTTON := Vector2(300, 64)
 const TEXT_W := 520.0
 const CALM := Color(0.82, 0.82, 0.86)
+const LEAFLET_AT := Vector2(35, 200)
+const NOTICE_AT := Vector2(1461, 236)
+const BACK := Vector2(1400, 1080)
+const BACK_LIGHT := Color(0.4, 0.4, 0.44)
 
 var buttons: Array[PlaqueButton] = []
 var _doors: Array[Dictionary] = []  # {firm, room, view, rim, leaf, button, at, t}
@@ -31,6 +38,31 @@ func setup(doors: Array) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for d: Dictionary in doors:
 		_door(d, AT)
+		var leaflet := Leaflet.new()
+		leaflet.setup_firm(d)
+		leaflet.position = LEAFLET_AT
+		add_child(leaflet)
+		var notice := Leaflet.new()
+		notice.setup_notice(d)
+		notice.position = NOTICE_AT
+		add_child(notice)
+
+
+## Tło ekranu: kantorek firmy i jego odbicie, przygaszone – drzwi zostają najjaśniejsze. Kładzie je ekran pod spodem.
+static func backdrop(firm: String) -> Array[TextureRect]:
+	var out: Array[TextureRect] = []
+	for flip: bool in [true, false]:
+		var t := LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")),
+			Rect2(Vector2(1920.0 - BACK.x if flip else 0.0, 0), BACK if flip else Vector2(960, BACK.y)))
+		if not flip:  # lewa połowa kończy się na środku, za drzwiami
+			var half := AtlasTexture.new()
+			half.atlas = t.texture
+			half.region = Rect2(0, 0, 960, BACK.y)
+			t.texture = half
+		t.flip_h = flip
+		t.modulate = BACK_LIGHT
+		out.append(t)
+	return out
 
 
 ## Klatka skrzydła: 0 – zamknięte, ostatnia – otwarte na oścież (testy, sonda).
@@ -105,7 +137,7 @@ func _door(d: Dictionary, at: Vector2) -> void:
 	var leaf := LevelPaper.art(Bits.frame(Bits.art(firm, "door_leaf"), 0), LEAF)
 	leaf.name = "Leaf"
 	view.add_child(leaf)
-	view.add_child(LevelPaper.art(UiAssets.texture(Bits.art(firm, "door_frame")), Rect2(Vector2.ZERO, DOOR)))
+	view.add_child(LevelPaper.art(UiAssets.texture(Bits.art(firm, "door_frame")), Rect2(Vector2.ZERO, DOOR_ART)))
 	var b := _plate(room, d, firm)
 	_doors.append({"firm": firm, "room": room, "view": view, "rim": rim, "leaf": leaf, "button": b,
 		"at": 0, "t": 0.0})
@@ -131,17 +163,12 @@ func _plate(room: Control, d: Dictionary, firm: String) -> PlaqueButton:
 	plate.add_child(LevelPaper.rect(Rect2(Vector2.ZERO, PLATE.size), Pal.VOID))
 	plate.add_child(LevelPaper.rect(Rect2(3, 3, PLATE.size.x - 6, PLATE.size.y - 6), Pal.BONE))
 	plate.add_child(LevelPaper.rect(Rect2(3, 3, PLATE.size.x - 6, 12), Bits.accent(firm)))
-	plate.add_child(Bits.typed(tr(str(d["name_key"])), 30, Pal.INK, Rect2(22, 26, PLATE.size.x - 44, 38), true, 20))
-	plate.add_child(Bits.typed(tr("SIDE_DOOR_%s_HINT" % firm.to_upper()), 22, Pal.INK,
-		Rect2(22, 66, PLATE.size.x - 44, 28)))
+	plate.add_child(Bits.typed(tr(str(d["name_key"])), 30, Pal.INK, Rect2(22, 28, TEXT_W, 38), true, 20))
 	var b := PlaqueButton.make_plain(tr("ACTION_CHOOSE_EVENT_DOOR"), BUTTON)
 	b.name = "Open"
-	b.position = Vector2(PLATE.size.x - 22 - BUTTON.x, 108)
+	b.position = Vector2(PLATE.size.x - 22 - BUTTON.x, 34)
 	b.pressed.connect(func() -> void: entered.emit(firm))
-	plate.add_child(Bits.typed("%s   %s" % [Bits.risk(float(d["risk_pct"])),
-		Bits.text("SIDE_DOOR_DEALS_FMT", {"n": int(d["deals"])})], 22, Pal.BLOOD, Rect2(22, 108, TEXT_W, 32), true))
-	plate.add_child(Bits.typed(Bits.text("SIDE_DOOR_CHANCE_FMT", {"a": Bits.chance(float(d["chance_before"])),
-		"b": Bits.chance(float(d["chance_after"]))}), 20, Pal.INK, Rect2(22, 142, TEXT_W, 28)))
+	plate.add_child(Bits.typed(Bits.risk(float(d["risk_pct"])), 24, Pal.BLOOD, Rect2(22, 70, TEXT_W, 32), true))
 	plate.add_child(b)
 	buttons.append(b)
 	return b

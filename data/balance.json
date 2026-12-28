@@ -546,7 +546,7 @@
    },
    "shop_every_floors": 1,
    "shop_before": ["last"],
-   "shop_only_on_route": false,
+   "shop_only_on_route": true,
    "event": {
     "_note": "Oferta obcej korporacji (SideDealSystem) jako przystanek na trasie · ROBOCZE. enabled: przełącznik (false = nie ma firm), before: miejsce w stałym układzie, dokładnie jedno: last albo numer fali (3 = przed trzecią falą, czyli przed pierwszym mini-bossem). Druki: data/side_deals/deals.json",
     "enabled": true,

@@ -355,9 +355,7 @@ func _draw_hud() -> void:
 	elif _hot_t < HOT_S:
 		line = tr("BOSS_IRON_STOKER_HUD_HOT").format({"every": ceili(float(DB.boss_ability("iron_stoker")["hot_closed_s"]))})
 	if line != "":
-		var w := _width(line) + PAD * 3.0 + ICON
-		var left := minf((_hub.hud.size.x - w) * 0.5, x - HUD_GAP - w)  # obok wierszy, a nie pod nimi na głowie bossa
-		_row(Vector2(maxf(left, HUD_GAP), _hub.hud.told_y()), SLOW_ICON, line, Pal.ALARM)
+		_hub.told.say(line, Pal.ALARM, SLOW_ICON)
 
 
 ## Wiersz rusztu (testy).

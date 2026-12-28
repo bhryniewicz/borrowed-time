@@ -183,7 +183,7 @@ func sync(m: Dictionary) -> void:
 
 ## Skutek ciosu stwora: taśma stoi albo zwalnia.
 func _sync_reach(m: Dictionary) -> void:
-	state_tag.sync(m)
+	state_tag.sync(m, health.bar_rect())
 	var off := float(m.get("disabled_s", 0.0)) > 0.0
 	if _strike_t < 0.0:
 		_anim.paused = off

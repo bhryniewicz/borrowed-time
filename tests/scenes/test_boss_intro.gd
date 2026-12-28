@@ -128,6 +128,12 @@ func test_report_waits_for_the_stamp() -> void:
 	s.setup({"won": true, "reason": "level_closed", "scar_rows": []})
 	add_child_autofree(s)
 	assert_true(s._waiting)
+	assert_true(_stamp.visible, "śmierć na obrazie pola, nad raportem")
+	assert_false(_stamp._mark.visible, "stempel jeszcze nie spadł")
+	assert_false(_stamp._ghost.is_empty())
+	_stamp._process(float(_stamp._ghost["s"]) + BossEndStamp.AFTER_S + 0.01)
+	assert_true(_stamp._mark.visible)
+	assert_true(s._waiting)
 	_stamp._process(BossEndStamp.FALL_S + BossEndStamp.HOLD_S + BossEndStamp.OUT_S)
 	assert_false(s._waiting)
 

@@ -407,7 +407,7 @@ func _place_sign(delta: float) -> void:
 	if not _alive:
 		return
 	var field := FIELD
-	var line := Vector2(0, _line_y() + LINE_H + SIGN_UP)  # nie wchodzi pod zdanie zapowiedzi
+	var line := Vector2(0, _hub.hud.told_y() + LINE_H + SIGN_UP)  # nie wchodzi pod zdanie zapowiedzi
 	line = get_global_transform().affine_inverse() * (_hub.hud.get_global_transform() * line)
 	field = field.grow_side(SIDE_TOP, minf(0.0, field.position.y - line.y))
 	var top := _feet + Vector2(0, HEAD - 62.0)
@@ -533,12 +533,7 @@ func _draw_hud() -> void:
 		line = "%s · %d s" % [line, _left()]
 	elif _phase() == BREW:
 		line = tr(str(_told["text_key"])).format((_told["args"] as Dictionary).merged({"s": _left()}, true))
-	_plate(_status, line, Vector2(_hub.hud.size.x * 0.5, _line_y()), Pal.ALARM if _phase() in [AIM, BREW] else Pal.PANEL)
-
-
-## Góra zdania zapowiedzi pod paskiem bossa (układ PhaseHud).
-func _line_y() -> float:
-	return _hub.hud.told_y()
+	_hub.told.say(line, Pal.ALARM if _phase() in [AIM, BREW] else Pal.PANEL, &"", 0.0, get_global_transform() * _shown)
 
 
 ## Kawałek paska, który wróci, jeśli nikt nie rozbije kolby.

@@ -3,6 +3,8 @@
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 30 res://tests/scenes/boss_view_probe.tscn -- --shots=<kat> --boss=<id z data/bosses.json>
 #     [--layout=ring|eight|…] [--at=703,479;960,479] [--n=3] [--hp_pct=0.74] [--die] [--prep] [--seed=11]
+#     [--end] [--cast=bolt,frenzy,overtime] [--deal=<id umowy>]
+#   --end: zabicie kończy całe zlecenie (śmierć, stempel, raport); --cast: zaklęcia automatu tuż przed zapowiedzią.
 #   --at: miejsca (px świata) po kolei dla kolejnych zapowiedzi, --n: ile zapowiedzi, --prep: tylko tabliczka.
 extends "res://tests/scenes/boss_r1_probe.gd"
 
@@ -50,7 +52,9 @@ func _run() -> void:
 	get_tree().process_frame.connect(_hold)
 	await _until(func() -> bool: return _boss() != null, 5.0)
 	await _fight()
-	if _o.has("die"):
+	if _o.has("end"):
+		EventBus.boss_killed.connect(func(_p: Dictionary) -> void: GameAPI.end_life(&"level_closed"))
+	if _o.has("die") or _o.has("end"):
 		await _die()
 	get_tree().quit()
 
@@ -86,6 +90,9 @@ func _dist_of(path_id: StringName, at: Vector2) -> float:
 
 func _fight() -> void:
 	await _wait(2.0)
+	for id in str(_o.get("deal", "")).split(",", false):  # znak firmy w HUD
+		var firm := str(Run.side_deals.offer_def(id)["firm"])
+		Run.side_deals.signed.append({"id": id, "firm": firm, "risk_pct": 10, "annullable": false, "depth": 1})
 	var top := float(Run.phase.boss_hp_max)
 	_boss().hp = roundf(top * float(_o["hp_pct"]))
 	Run.phase.boss_hp = int(_boss().hp)
@@ -97,6 +104,8 @@ func _fight() -> void:
 		while t < LIMIT_S and _told().is_empty():
 			await get_tree().process_frame
 			t += get_process_delta_time()
+		for id in str(_o.get("cast", "")).split(",", false):
+			Run.battle._cast(id, 1)
 		await _wait(1.2)
 		var name_of := str(_told().get("ability", "brak"))
 		await _snap("walka_%d_%s" % [i + 1, name_of])
@@ -115,9 +124,9 @@ func _told() -> Dictionary:
 
 func _die() -> void:
 	_boss().hp = 1.0
-	await _until(func() -> bool: return Run.phase.boss_hp_max == 0, 20.0)
-	for i in 8:
-		await _snap("smierc_%d" % i)
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 20.0)
+	for i in int(_o.get("dead_shots", "8")):
+		await _snap("smierc_%02d" % i)
 		await _wait(0.33)
 
 

@@ -8,6 +8,7 @@
 extends Control
 
 const DIR := "res://scripts/ui/boss_fx/%s.gd"
+const TOLD := preload("res://scripts/ui/boss_fx/_told.gd")
 const PREVIEW := "res://scripts/ui/boss_fx/_preview.gd"
 const BOSS_NEAR := 24.0
 const AFTER_S := 2.0  # po walce resztki efektów jeszcze dogrywają
@@ -17,6 +18,7 @@ var wall: WallView
 var hud: PhaseHud
 var under := Control.new()
 var figures: Control
+var told := TOLD.new()  # zdanie zapowiedzi: `told.say(…)` co klatkę, gdy trwa
 
 var _id := ""
 var _fx: Node
@@ -45,6 +47,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	told.hub = self
+	hud.add_child(told)
 	if ResourceLoader.exists(PREVIEW):
 		_preview = (load(PREVIEW) as GDScript).new()
 		hud.add_child(_preview)
@@ -61,6 +65,18 @@ func boss() -> BossFigure:
 func on_boss(at: Vector2) -> bool:
 	var fig := boss()
 	return fig != null and fig.visible and fig.box().grow(BOSS_NEAR).has_point(at)
+
+
+## Tabliczki u góry pola (układ świata), którym znaki przy wejściach schodzą z drogi: zdanie zapowiedzi w walce i pasek
+## zapowiedzi przed PLAY.
+func boards() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var back := get_global_transform().affine_inverse()
+	if _preview != null and _preview.visible:
+		out.append(back * (_preview.call(&"slim_rect") as Rect2))
+	if told.global_box().has_area():
+		out.append(back * told.global_box())
+	return out
 
 
 func clear() -> void:
@@ -103,3 +119,4 @@ func _open(id: String) -> void:
 		(_fx as Control).size = TrapFx.AREA
 	add_child(_fx)
 	_fx.call(&"setup", self)
+	told.move_to_front()

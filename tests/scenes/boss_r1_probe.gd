@@ -58,7 +58,7 @@ func _run() -> void:
 	_mark("koniec", {})
 	await _wait(2.4)
 	await _shot("9_koniec")
-	get_tree().quit()
+	EventBus.emit(&"quit_requested", {})
 
 
 ## Prawdziwe zaklęcie z automatu, tyle razy, żeby starczyło na zgaszenie latarni.
