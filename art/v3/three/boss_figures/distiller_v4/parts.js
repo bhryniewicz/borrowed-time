@@ -51,6 +51,5 @@ export function make() {
   /** kałuża: płaska plama o nierównym brzegu */
   function pool(mat, c, rx, ry, seed = 0) { const pos = [], a = [], idx = [], n = 72; for (let i = 0; i <= 6; i++) for (let j = 0; j <= n; j++) { const h = j / n * 6.28319, e = i / 6 * (1 + .10 * Math.sin(h * 3 + seed) + .07 * Math.sin(h * 7 + seed * 2) + .04 * Math.sin(h * 13)); pos.push(c[0] + Math.cos(h) * rx * e, c[1] + Math.sin(h) * ry * e, c[2]); a.push(i / 6, 0, Math.cos(h) * i / 6 * 4, Math.sin(h) * i / 6 * 4); }
     for (let i = 0; i < 6; i++) for (let j = 0; j < n; j++) { const k = i * (n + 1) + j; idx.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1); } push(pos, idx, a, mat, { seed }); }
-  const sphere = () => { const g = new THREE.SphereGeometry(1, 40, 28); return { p: g.attributes.position.array, i: [...g.index.array] }; };   // jednostkowa kula do własnych przekształceń
-  return { L, ctl, push, sphere, blob, pool, ribbon, bone, plate, gear, arc, ringp, poly, ball };
+  return { L, ctl, blob, pool, ribbon, bone, plate, gear, arc, ringp, poly, ball };
 }

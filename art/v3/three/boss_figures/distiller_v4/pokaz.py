@@ -6,7 +6,7 @@ from podglad import ekran, C, Image, ImageDraw, ImageFont
 from podglad import A
 O, SALA = A[1:3]
 M = json.load(open(f'{O}/tasmy.json')); F = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s); T = (230, 215, 205)
-NAZ = {'idle': 'SPOCZYNEK – leży nisko i dyszy, palce skubią posadzkę, wywar bulgocze', 'walk': 'PEŁZNIĘCIE – ręce na przemian chwytają posadzkę i podciągają, garb dojeżdża', 'attack': 'ATAK – cofa się, zadziera łeb, grzmoci łapą i chlusta wywarem', 'hit': 'TRAFIENIE – łeb w górę, pazury ryją posadzkę, wywar pryska', 'die': 'ŚMIERĆ – wywar kipi, kolba pęka, pusty płaszcz opada w kałużę'}
+NAZ = {'idle': 'SPOCZYNEK – ciężki oddech, wywar kapie i bulgocze, wąż pompuje', 'walk': 'PEŁZNIĘCIE – podstawa: przód się wysuwa, środek garbi, tył dociąga; góra dojeżdża', 'attack': 'ATAK – nabiera wężem, odchyla się i chlusta wywarem z dzioba', 'hit': 'TRAFIENIE – odrzut, płyn staje dęba, wywar pryska z kołnierza', 'die': 'ŚMIERĆ – wywar kipi, kolba pęka, pusty płaszcz opada w kałużę'}
 def klatka(n, i): w, h, ax, ay = M[n]['box']; f = Image.new('RGBA', (544, 460)); f.paste(Image.open(f'{O}/boss_fig_distiller_{n}.png').crop((i * w, 0, i * w + w, h)), (272 - ax, 424 - ay)); return f
 kl = {n: [klatka(n, i) for i in range(m['frames'])] for n, m in M.items()}
 k = .7552; W, H, KOL = int(544 * k), int(460 * k), 8; rows = {n: -(-len(v) // KOL) for n, v in kl.items()}   # klatka w wielkości z ekranu gry

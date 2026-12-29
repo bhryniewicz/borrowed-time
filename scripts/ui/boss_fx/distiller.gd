@@ -27,7 +27,7 @@ const BREW := "brew"
 const CHAMBER := "chamber"
 const AREA := Vector2(1920, 1080)  # węzeł bez rozmiaru wypada z rysowania
 const BALL := 0.586  # średnica kuli w kadrze oprawy
-const HEAD := -190.0  # postać pełznie nisko
+const HEAD := -300.0
 const FIELD := Rect2(110, 206, 1240, 604)  # tu mieści się środek znaku
 const LINE_H := 44.0  # zdanie zapowiedzi z odstępem
 const SIGN_UP := 66.0  # od środka znaku do jego góry
@@ -251,7 +251,7 @@ func _flask_at(i: int) -> Vector2:
 	var fig: BossFigure = _hub.boss()
 	var at := _spot(fig) if fig != null and fig.active() else []
 	if at.is_empty():
-		return _feet + Vector2(-45.0 * _facing(fig), -62.0)
+		return _feet + Vector2(0, -140)
 	return _feet + Vector2(float(at[i]) * _facing(fig), float(at[i + 1])) * _tape_k(fig)
 
 
