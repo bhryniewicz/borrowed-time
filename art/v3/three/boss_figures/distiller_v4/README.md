@@ -1,6 +1,7 @@
 # Główny destylator v4 – figura z ilustracji autora (29.12.2026, w grze)
-Dół PEŁZNIE jak u Zatora (decyzja autora 29.12.2026): poza góry bez zmian, płaszcz rozlany po posadzce. `skirt()` rozkłada szatę, `lay()` na końcu `build` dokłada podstawę (na końcu, bo farba zależy od numeru części), `crawl()`/`hump()` puszczają falę: przód, garb, tył.
-Po zmianie `walk_px_s` albo skali przelicz `STEP` w `ruch.js` (droga na pętlę, dwa skoki). Leżąca wersja była pomyłką – nie wracać.
+PEŁZNIE CAŁYM CIAŁEM (decyzja autora 29.12.2026), wciąż stojąc: poza i pozostałe taśmy bez zmian, tylko `walk`. `skirt()` rozkłada szatę, `lay()` na końcu `build` dokłada podstawę (na końcu, bo farba zależy od numeru części), `crawl()`/`hump()` puszczają falę przez dół.
+Falę przez całą sylwetkę daje `worm()` w `ruch.js` (rozciągnięcie, skurcz, pochylenie, garb; działa na każdy gotowy wierzchołek, kolba najmniej, dłonie sztywne), ręce na posadzce: `hold()` (kiedy i gdzie) i `limb()` (kąty i wyciągnięcie).
+Po zmianie `walk_px_s` albo skali przelicz `STEP` w `ruch.js` (droga na pętlę, jeden skok). Leżąca wersja była pomyłką – nie wracać.
 Postać i barwy: `boss_splash_distiller`; z małych demonów tylko kreska i cieniowanie. Siatki three.js, własny raster (bez przeglądarki), farba w Pythonie.
 ```
 export THREE_DIR=<pakiet three>

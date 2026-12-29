@@ -2,6 +2,7 @@
 // szata (pozy sprzed `lag` klatek), wąż, kolba i płyn doganiają. Pętle są funkcją fazy (całkowite krotności), jednorazowe – kluczami.
 // Ciało: dx, lift (oddech samej góry), lean (przechył góry), sway (kołysanie szaty w pasie), ph/amp (fala materii),
 // Podstawa leży na posadzce: crawl/cv (skok pełznięcia i jego faza), hump (garb fali), front/rear (wysunięcie przodu i tyłu), heave (garb pośrodku), slime/slu (ślad śluzu i jego faza),
+//   worm (chód: fala przez całe ciało), holdL/holdR (dłoń chwyta posadzkę),
 //   tear (postrzępienie), nod (kaptur z dziobem, rad, + w tył), burst/rip (trafienie), dis (rozpad materii od dołu).
 // Ręce (rad, + w lewo): armL/armR bark, foreL/foreR łokieć, wristL/wristR dłoń, curl zaciśnięcie palców.
 // Aparatura: fx/fy (kolba), fr (obrót kolby), hose (bujnięcie węża), pulse (0…1 zgrubienie wędruje wężem, <0 brak),
@@ -12,10 +13,10 @@
 const TAU = 6.28319, S = Math.sin, sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 export const POSE = { a: { ph: .6, amp: .05, dx: 0, lift: 0, lean: 0, sway: 0, crawl: 0, cv: 0, hump: 0, front: 0, rear: 0, heave: 0, slime: 0, slu: 0, tear: 1, nod: 0, rip: 0, dis: 0, burst: 0, thin: 0, dim: 1,
   armL: 0, foreL: 0, wristL: 0, armR: 0, foreR: 0, wristR: 0, curl: 0, fx: 0, fy: 0, fr: 0, hose: 0, pulse: -1, flow: 1, level: .30, slosh: .0, boil: .35, stir: .5, light: 1, crack: 0,
-  steam: 0, vap: 0, wind: 0, jetv: 1, jet: 0, jetT: 0, jx: 6.9, pudR: 0, brk: 0, pour: 0, pourL: 1, pud: 0, fall: 0, tumble: 0, hop: 0, eat: 0, drops: [], shard: [] } };
+  steam: 0, vap: 0, wind: 0, jetv: 1, jet: 0, jetT: 0, jx: 6.9, pudR: 0, brk: 0, pour: 0, pourL: 1, pud: 0, fall: 0, tumble: 0, hop: 0, eat: 0, drops: [], shard: [], worm: 0, holdL: null, holdR: null } };
 // n klatek, fps, pętla, klatka zdarzenia, opóźnienie materii w klatkach, kadr w grze [szer., wys., stopy x, stopy y]
 export const TAPES = [
-  { name: 'idle', frames: 24, fps: 10, loop: true, hit: null, lag: 3, box: [448, 412, 224, 392] }, { name: 'walk', frames: 24, fps: 12, loop: true, hit: null, lag: 4, box: [488, 412, 228, 392] },
+  { name: 'idle', frames: 24, fps: 10, loop: true, hit: null, lag: 3, box: [448, 412, 224, 392] }, { name: 'walk', frames: 24, fps: 12, loop: true, hit: null, lag: 4, box: [544, 448, 272, 424] },
   { name: 'attack', frames: 16, fps: 14, loop: true, hit: 9, lag: 2, box: [544, 460, 272, 424] }, { name: 'hit', frames: 8, fps: 24, loop: false, hit: 0, lag: 1.4, box: [544, 460, 272, 424] }, { name: 'die', frames: 24, fps: 14, loop: false, hit: 9, lag: 1.5, box: [544, 460, 272, 424] }];
 export const REST = ['a', 0]; export const tape = (n) => TAPES.find((t) => t.name === n);
 /** klucze [[klatka, pola…]]: pola przechodzą gładko do następnego klucza, w którym występują */
@@ -25,16 +26,33 @@ const rnd = (k, a) => { const x = S(k * 127.1 + a * 311.7) * 43758.5453; return 
 const spray = (n, t, seed, f) => Array.from({ length: n }, (_, k) => { const [x0, y0, vx, vy, r, g = .055] = f(k, (a) => rnd(k + seed, a)); if (t < 0) return null; const x = x0 + vx * t, y = y0 + vy * t - g * t * t;
   if (y > .15) { const w = vy - 2 * g * t, sp = Math.min(.45, Math.hypot(vx, w) * .7); return Math.abs(w) > Math.abs(vx) ? [x, y, r, 1 - sp * .4, 1 + sp * 1.4] : [x, y, r, 1 + sp * 1.4, 1 - sp * .4]; }
   const tl = (vy + Math.sqrt(vy * vy + 4 * g * (y0 - .15))) / (2 * g), a = t - tl; return a > 2.5 ? null : [x0 + vx * tl, .12, r * (1 - a / 3), 1.9, .45]; });
-/** droga na pętlę chodu: walk_px_s 35 × 2 s / (0,7552 px ekranu na px taśmy × 32); dwa skoki na pętlę, przyklejone miejsce podstawy stoi na posadzce */
+/** droga na pętlę chodu: walk_px_s 35 × 2 s / (0,7552 px ekranu na px taśmy × 32); jeden skok na pętlę, przyklejone miejsce podstawy stoi na posadzce */
 export const STEP = 2.897;
 export const haul = (v) => { v -= Math.floor(v); return sm((v - .12) / .36) - v; };
+/** cos z fazy (szczyt w 0) */
+const C = (v) => Math.cos(v * TAU);
+/** dłoń trzyma posadzkę od a do b (faza skoku): cel nadgarstka jedzie w kadrze wstecz razem z podłogą; w = ile ręka słucha posadzki, turn = obrót dłoni */
+const hold = (v, a, b, x, y, turn, about) => { const m = (a + b) / 2, d = v - m - Math.round(v - m), k = (b - a) / 2, w = 1 - sm((Math.abs(d) - k) / (.5 - k)); return { x: x - STEP * (d + k), y, w, turn, about }; };
+/** fala pełznięcia przez całą sylwetkę (chód): rozciągnięcie i skurcz z zachowaniem objętości, pochylenie, garb idący od tyłu ku głowie; kolba odkształca się najmniej */
+export const worm = (q, x, y) => { if (y < -10) return [x, y]; const v = q.cv, Y = Math.max(0, y), r = Math.max(0, Math.min(1, (5 - x) / 10));
+  const e = -.055 + .105 * C(v - .97 + .17 * r), I = 1.5 * Math.min(Y, 3.2) + .5 * Math.max(0, Math.min(Y, 8.1) - 3.2) + 1.25 * Math.max(0, Y - 8.1);
+  const U = (h) => STEP * haul(v - .20 + .09 * sm((h - 5) / 6)) * sm((h - .5) / 5.2) + (.75 + .95 * C(v - .42)) * (Math.max(0, h) / 12) ** 1.4;
+  const w = sm(Y / 4), k = (U(Y + .4) - U(Y - .4)) / .8 * w * .8, X = (x - .3) * (1 - .8 * e * w); let o = y + e * I - k * X;
+  if (o < -.3) o = -.3 - .03 * Math.min(1, -.3 - o); return [.3 + X + U(Y), o]; };
+/** ręka A–E–H z dłonią na posadzce: szuka celu sprzed fali, kąty dwóch kości (łokieć na zewnątrz) i wyciągnięcie, zmieszane ze swobodną pozą */
+export const limb = (W, A, E, H, free, side, g) => { let p = [g.x, g.y]; for (let n = 0; n < 40; n++) { const o = W(p[0], p[1]); p = [p[0] + (g.x - o[0]) * .7, p[1] + (g.y - o[1]) * .7]; }
+  const an = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), near = (a) => a - TAU * Math.round((a - g.about) / TAU), l1 = len(A, E), l2 = len(E, H), d = len(A, p), k = Math.min(1.75, Math.max(.74, d / ((l1 + l2) * .965))), a = l1 * k, b = l2 * k;
+  const c = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d)))), t = an(A, p) - side * c, M = [A[0] + Math.cos(t) * a, A[1] + S(t) * a], u = near(t - an(A, E)), f = near(an(M, p) - an(E, H) - u), s = [u, f, g.turn - u - f];
+  return { a: free.map((z, i) => z + (s[i] - z) * g.w), k: (1 + (k - 1) * g.w) * (1 - .24 * S(g.w * 3.1416)) }; };
 const loop = (name, t) => { const h = (((t % 24) + 24) % 24) / 24 * TAU, u = h / TAU, q = { ...POSE.a }; q.ph = .6 + h; q.vap = u; q.steam = 1;
   if (name === 'idle') return Object.assign(q, { amp: .07, crawl: .14, cv: u, hump: .30, lift: .05 * S(h), lean: .07 * S(h - .4), sway: .10 * S(h - 1), nod: .035 * S(h - .9), armL: .05 * S(h - 1.1), foreL: .06 * S(h - 1.6), wristL: .10 * S(h - 2.1), armR: -.05 * S(h - 1), foreR: .06 * S(h - 1.5), wristR: .09 * S(h - 2.2), curl: .16 * S(h * 2 - 1),
     fy: .03 * S(h - .5), fr: .015 * S(h - 1.4), hose: .10 * S(h - 1.3), pulse: u, flow: .92 + .16 * S(h * 2), slosh: .07 * S(h - 1.8) + .02 * S(h * 2), stir: .5 + .3 * S(h - .6), light: 1 + .14 * S(h - .2), boil: .45, wind: .1 });
-  // pełznięcie: podstawa ciągnie, góra w tej samej pozie dojeżdża za nią i lekko się kołysze; płyn i wąż spóźniają się
-  const v = (u * 2) % 1;
-  return Object.assign(q, { amp: .06, crawl: STEP / 2, cv: v, hump: 1.05, slime: 1, slu: u, front: .72, rear: .72, dx: .72 + .75 * STEP / 2 * haul(v - .16), lift: 0, lean: .30 + .22 * S(h * 2 - 2.6), sway: .12 * S(h * 2 - 1), nod: -.05 + .055 * S(h * 2 - 1.2) + .03 * S(h - .8), armL: -.05 + .15 * S(h - .7), foreL: .12 * S(h - 1.4), wristL: .14 * S(h - 2), armR: .08 - .15 * S(h - .7), foreR: .04 - .10 * S(h - 1.4), wristR: -.14 * S(h - 2), curl: .12 * S(h - 1.5),
-    fx: .08 * S(h - .9), fy: .05 * S(h * 2 - .5), fr: .045 * S(h - 1.2), hose: .26 * S(h * 2 - 1.4) + .10 * S(h - 1), pulse: (u * 2) % 1, flow: .95 + .15 * S(h * 2 - 1), slosh: .17 * S(h - 2.0) + .10 * S(h * 2 - 2.2), stir: .6 + .3 * S(h * 2), light: 1 + .12 * S(h * 2 - .4), boil: .5, wind: 1.1 }); };
+  // pełznięcie całym ciałem, jeden długi skok na pętlę (v): 0,12–0,48 wyciąga się i pochyla, przód podstawy i dłonie chwytają posadzkę;
+  // 0,5–0,95 ciało kurczy się i garbi, kolba dojeżdża, tył płaszcza dociąga i się rozpłaszcza
+  const v = u;
+  return Object.assign(q, { worm: 1, amp: .10, crawl: STEP, cv: v, hump: .95, slime: 1, slu: u, front: -.75, rear: -.35, dx: -.55, lean: .10, sway: .16 * S(h - 1), nod: -.02 + .15 * C(v - .98), armL: .10 * S(h - 1), foreL: -.14 * S(h - 1.4), wristL: .2 * S(h - 2), armR: .10, foreR: .10, wristR: .1, curl: .30 * C(v - .70),
+    holdL: hold(v, .36, .70, -4.7, 1.45, 2.9, .9), holdR: hold(v, .44, .88, 6.7, 1.15, -.05, 0),
+    fx: .10 * C(v - .30), fy: .09 * C(v * 2 - .1), fr: -.075 * C(v - .62), hose: .42 * C(v - .72) + .12 * C(v * 2), pulse: (u * 2) % 1, flow: .95 + .15 * S(h * 2 - 1), slosh: .26 * C(v - .40) + .12 * C(v * 2 - .2), stir: .6 + .3 * S(h * 2), light: 1 + .14 * C(v - .8), boil: .6, wind: 1.1 }); };
 const L0 = ['dx', 'lift', 'lean', 'sway', 'front', 'rear', 'heave', 'hump', 'crawl', 'nod', 'armL', 'foreL', 'armR', 'foreR', 'wristL', 'wristR', 'curl', 'fx', 'fy', 'fr', 'hose', 'slosh', 'flow', 'level', 'boil', 'light', 'stir', 'burst', 'rip', 'tear', 'steam'];
 export function pose(name, t) {
   if (POSE[name]) return { ...POSE[name] };

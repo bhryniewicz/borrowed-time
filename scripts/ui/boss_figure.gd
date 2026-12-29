@@ -15,6 +15,7 @@ const GROUP := &"boss_figure"
 const ART_FMT := "boss_%s"
 const FEET := Vector2(700, 560)  # układ świata Piwnicy; tylko bez drogi
 const TAPE := preload("res://scripts/ui/figure_tape.gd")
+const MIST := preload("res://scripts/ui/boss_mist.gd")
 const ZOOM := 2.5  # px ekranu na px sprite'a
 const STRIDE := 52.0  # px na krok
 const SWAY_DEG := 1.8
@@ -44,6 +45,7 @@ var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 
 var act := &""  # poza umiejętności (taśma) i jej klatka – ustawia boss_fx/<id>.gd; przed ciosem i marszem
 var act_frame := 0
+var mist: MIST  # mgiełka wokół postaci; null = boss bez sekcji `mist` w data/boss_fx/<id>.json
 var on_road := false
 var face := 1.0
 
@@ -120,6 +122,11 @@ func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	_sprite.position = Vector2(-roundf(_px.x * 0.5), -_px.y)
 	_tape.setup(_sprite, _art)
 	_tape.play(&"idle")
+	var fog := MIST.config(str(boss.get("id", "")))
+	if not fog.is_empty():
+		mist = MIST.new()
+		add_child(mist)
+		mist.setup(fog, _px)
 	_wait = wait_s
 	_in_t = 0.0
 	queue_redraw()
@@ -128,6 +135,10 @@ func enter(boss: Dictionary, wait_s := 0.0) -> void:
 
 func clear() -> void:
 	_art = &""
+	if mist != null:
+		mist.drop_layers()
+		mist.free()
+	mist = null
 	_die_t = -1.0
 	_hit_t = INF
 	_flinch_t = INF
@@ -215,6 +226,8 @@ func die() -> void:
 	LOOK.no_outline(_mat)
 	see_through([])
 	_tape.play(&"die", 0, true)
+	if mist != null:
+		mist.scatter()
 
 
 ## Ile trwa malowana śmierć; 0 = bez taśmy, bez bossa albo „Ogranicz ruch” (stempel nie czeka).
@@ -245,6 +258,8 @@ func _process(delta: float) -> void:
 	_rest_t += delta
 	_step_swing()
 	_step_tape(delta)
+	if mist != null:
+		mist.step(delta, position)
 	if _die_t >= 0.0:
 		_die_t += delta
 		if _die_t >= (_tape.length_s(&"die") if _tape.state == &"die" else DIE_S):

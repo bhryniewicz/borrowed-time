@@ -1,7 +1,7 @@
 // Główny destylator v4 – postać z ilustracji autora (boss_splash_distiller). Wszystkie punkty w px ilustracji (1 px = 0,013 jednostki,
 // środek x = 880, podłoga y = 938). build(taśma, klatka) składa figurę z POZY (ruch.js).
 import { make, M, at } from './parts.js';
-import { pose, tape, haul, STEP, TAPES, REST, POSE } from './ruch.js'; export { TAPES, REST, POSE, pose };
+import { pose, tape, haul, worm, limb, STEP, TAPES, REST, POSE } from './ruch.js'; export { TAPES, REST, POSE, pose };
 const TAU2 = 12.56637, K = .013, X = (x) => (x - 880) * K, Y = (y) => (938 - y) * K, S = Math.sin;
 export function build(name, i) {
   const q = pose(name, i), LAG = tape(name)?.lag ?? 0, G = make(), { ribbon, bone, ball, poly } = G; G.tear = q.tear; G.q = q;
@@ -20,6 +20,11 @@ export function build(name, i) {
   const hump = (x) => { const d = wrap(q.cv - .30 - late(x) + .5) - .5; return q.hump * Math.exp(-((d / .13) ** 2)) + q.heave * Math.exp(-(((x - .4) / 3.2) ** 2)); };
   const bend = (x, y) => { const up = clamp(y / 6), g = past(up), low = 1 - sm((y - .5) / 5.2);
     return [x + (g.dx + g.lean * Math.max(0, y / 11) ** 1.5) * (1 - low) + crawl(x) * low + g.sway * low * (1 - low) * 2 + q.burst * .3 * S(y * 1.9 + x) * (1 - low), y + g.lift * up + hump(x) * sm(y / 1.2) * (1 - sm((y - 1.8) / 2.6))]; };
+  // w chodzie pełznie CAŁE ciało: worm (ruch.js) wygina każdy gotowy wierzchołek; dłonie sięgają posadzki (limb liczy kąty i wyciągnięcie ręki)
+  const W = q.worm ? (x, y) => worm(q, x, y) : null; G.ctl.worm = W;
+  const arm = (A, E, H, a, f, h, side, hold) => { const o = W && hold ? limb(W, A, E, H, [a, f, h], side, hold) : { a: [a, f, h], k: 1 }, [p, e, w] = o.a, ax = (c, d) => { const l = Math.hypot(d[0] - c[0], d[1] - c[1]); return [(d[0] - c[0]) / l, (d[1] - c[1]) / l]; };
+    const turn = (c, to, b, u) => (r) => { let x = r[0] - c[0], y = r[1] - c[1]; if (u) { const s = (x * u[0] + y * u[1]) * (o.k - 1); x += s * u[0]; y += s * u[1]; } const C = Math.cos(b), s = S(b); return [to[0] + x * C - y * s, to[1] + x * s + y * C, ...r.slice(2)]; };
+    const j1 = turn(A, A, p, ax(A, E)), j2 = turn(E, j1(E), p + e, ax(E, H)); return [j1, j2, turn(H, j2(H), p + e + w, null)]; };
   // szata dochodzi do posadzki i rozkłada się po niej szerzej (elipsa widziana lekko z góry)
   const skirt = (x, y) => { const f = clamp((3 - y) / 3) ** 2, X1 = x * (1 + .30 * f); return bend(X1, y * (1 - .1 * f) - .26 * f * Math.max(0, 1 - (X1 / 6) ** 2) + .06 * f); };
   let raw = false;   // szata: płaty budowane prosto, a wygina się każdy wierzchołek (szeroki dół nie przekręca się na ukos)
@@ -37,14 +42,15 @@ export function build(name, i) {
   robe(true); cl(M.back, R(-2.2, [880, 230, 50], [872, 340, 190], [872, 520, 225], [870, 720, 270], [878, 860, 318], [880, 952, 352]), { bulge: .2, folds: 9, fold: .14, tear: .42, nu: 120, nv: 90 }); robe(false);
   const hang = (T, L) => { const c = L[0], n = T(c); return L.map((p) => [p[0] + n[0] - c[0], p[1] + n[1] - c[1], ...p.slice(2)]); };   // nasada jedzie z ręką, reszta zwisa pionowo
   // ================= lewa ręka (uniesiona) =================
-  const SL = P(690, 330), EL = P(585, 400), WL = P(503, 292), t1 = rot(SL, q.armL), t2 = (p) => t1(rot(EL, q.foreL)(p)), t3 = (p) => t2(rot(WL, q.wristL)(p));
+  const SL = P(690, 330), EL = P(585, 400), WL = P(503, 292), [t1, t2, t3] = arm(SL, EL, WL, q.armL, q.foreL, q.wristL, 1, q.holdL);
   // zwisający, podarty rękaw
   [[M.back, -.9, [560, 385, 26], [548, 450, 26], [540, 520, 20], [534, 590, 4]], [M.back, -.8, [610, 400, 30], [606, 480, 28], [612, 560, 14], [606, 610, 3]], [M.cloth, -.7, [580, 385, 38], [574, 470, 40], [575, 570, 27], [570, 676, 4]], [M.cloth, -.55, [556, 395, 13], [545, 455, 14], [540, 510, 10], [545, 552, 2]], [M.cape, -.5, [604, 400, 14], [598, 470, 14], [592, 545, 10], [586, 610, 2]]]
     .forEach(([m, z, ...r]) => cl(m, hang(t2, R(z, ...r)), { bulge: .22, tear: 1.05, wave: wv(sd, 1.6) }));
-  const hand = (T, C, pal, F, side) => { cl(M.hand, pal.map(T), { bulge: .22, fold: .05, folds: 2, tear: -1, nu: 40, nv: 20 });
+  const hand = (T, C, pal, F, side) => { if (W) { const c = T(pal[0][0] < 0 ? WL : WR), o = W(c[0], c[1]); G.ctl.worm = (x, y) => [x + o[0] - c[0], y + o[1] - c[1]]; }   // dłoń jest sztywna: fala tylko ją niesie
+    cl(M.hand, pal.map(T), { bulge: .22, fold: .05, folds: 2, tear: -1, nu: 40, nv: 20 });
     F.forEach((f, k) => { const c0 = P(f[0][0], f[0][1]); bone(M.hand, f.map(([x, y, r], j) => T(rot(c0, side * q.curl * j * .5)([...P(x, y, C + .16 * (k % 2) + .05 * k), r * K]))), { knuckle: .30, seed: 60 + ++sd, tear: -1 });
       const n = f.length, e = f[n - 1], d = f[n - 2], l = Math.hypot(e[0] - d[0], e[1] - d[1]), ux = (e[0] - d[0]) / l, uy = (e[1] - d[1]) / l, cu = rot(c0, side * q.curl * (n - 1) * .5), tw = side * .5;   // pazur
-      bone(M.claw, [[0, 5.5], [8, 4.4], [15, .8]].map(([t, r]) => { const bx = e[0] + ux * t - uy * tw * t * t * .045, by = e[1] + uy * t + ux * tw * t * t * .045; return T(cu([...P(bx, by, C + .2 + .16 * (k % 2) + .05 * k), r * K])); }), { seed: 80 + sd, tear: -1, nu: 14 }); }); };
+      bone(M.claw, [[0, 5.5], [8, 4.4], [15, .8]].map(([t, r]) => { const bx = e[0] + ux * t - uy * tw * t * t * .045, by = e[1] + uy * t + ux * tw * t * t * .045; return T(cu([...P(bx, by, C + .2 + .16 * (k % 2) + .05 * k), r * K])); }), { seed: 80 + sd, tear: -1, nu: 14 }); }); G.ctl.worm = W; };
   rigid([...t3(P(500, 280)).slice(0, 2), .9], () => hand(t3, .1, R(.1, [512, 304, 14], [500, 284, 17], [488, 262, 22], [476, 240, 23], [470, 226, 18]),
     [[[460, 236, 9], [448, 212, 8], [447, 190, 7.5], [455, 172, 6]], [[468, 226, 10], [464, 196, 9], [474, 172, 8], [494, 157, 6]], [[484, 226, 9.5], [488, 204, 8.5], [504, 192, 7.5], [520, 189, 6]], [[494, 262, 11], [518, 254, 9.5], [536, 240, 8.5], [543, 221, 6]]], -1));
   cl(M.cloth, R(-.1, [622, 432, 6], [606, 416, 27], [585, 396, 36], [556, 360, 33], [530, 325, 26], [514, 303, 20], [505, 290, 8]).map(t2), { bulge: .42, fold: .19, folds: 3.6, tear: .5, wave: undefined });
@@ -52,7 +58,7 @@ export function build(name, i) {
   cl(M.cape, R(.1, [590, 396, 5], [566, 366, 14], [538, 330, 13], [516, 300, 5]).map(t2), { bulge: .2, tear: .4, wave: undefined });
   cl(M.cloth, R(-.2, [720, 330, 40], [670, 352, 46], [625, 376, 42], [580, 402, 34]).map(t1), { bulge: .5, tear: .4, wave: undefined });
   // ================= prawa ręka (opuszczona) =================
-  const SR = P(1050, 380), ER = P(1135, 510), WR = P(1232, 592), r1 = rot(SR, q.armR), r2 = (p) => r1(rot(ER, q.foreR)(p)), r3 = (p) => r2(rot(WR, q.wristR)(p));
+  const SR = P(1050, 380), ER = P(1135, 510), WR = P(1232, 592), [r1, r2, r3] = arm(SR, ER, WR, q.armR, q.foreR, q.wristR, 1, q.holdR);
   [[M.back, -.9, [1120, 540, 34], [1140, 640, 32], [1152, 730, 20], [1160, 800, 3]], [M.cloth, -.8, [1160, 560, 24], [1178, 630, 22], [1172, 700, 13], [1182, 752, 2]], [M.back, -.7, [1195, 588, 14], [1204, 630, 13], [1200, 668, 8], [1206, 694, 2]]]
     .forEach(([m, z, ...r]) => cl(m, hang(r2, R(z, ...r)), { bulge: .2, tear: 1.05, wave: wv(sd, 1.6) }));
   rigid([...r3(P(1240, 590)).slice(0, 2), -.5], () => hand(r3, .15, R(.1, [1218, 580, 14], [1238, 594, 17], [1262, 602, 21], [1284, 606, 17]),
@@ -136,7 +142,7 @@ export function build(name, i) {
   // wałki zebranej materii na samym brzegu: przylegają do posadzki
   for (let k = 0; k < 9; k++) { const x = -4.9 + k * 1.28, c = Math.max(0, 1 - ((x - .3) / 6.2) ** 2), y = .10 - .34 * c, w = .85 + .25 * S(k * 2.3); lay(k % 2 ? M.back : M.cloth, 250 + k, [[x - w, y + .02, .05, .5 - .8 * (1 - c)], [x - w * .5, y + .05, .19, .55 - .8 * (1 - c)], [x + w * .3, y + .03, .21, .55 - .8 * (1 - c)], [x + w, y + .03, .05, .5 - .8 * (1 - c)]], { bulge: .22, tear: .12 }); }
   // mokry ślad: łaty śluzu przyklejone do posadzki, zostają w tyle i wysychają
-  G.ctl.bend = null; G.ctl.post = null; for (let k = 0; k < 5; k++) { const u = wrap(q.slu + k / 5), r = q.slime * Math.min(1, (1 - u) * 1.5) * (.62 + .2 * S(k * 2.2)); G.pool(M.pool, r > .05 ? [-4.3 - STEP * u, -.02 - .10 * (k % 2), -2.4] : OFF, r, .13 * r + .02, k); }
+  G.ctl.bend = null; G.ctl.post = null; G.ctl.worm = null; for (let k = 0; k < 5; k++) { const u = wrap(q.slu + k / 5), r = q.slime * Math.min(1, (1 - u) * 1.5) * (.62 + .2 * S(k * 2.2)); G.pool(M.pool, r > .05 ? [-4.3 - STEP * u, -.02 - .10 * (k % 2), -2.4] : OFF, r, .13 * r + .02, k); }
   return G;
 }
 /** oprawa kolby przy pasku życia (kula r = 75 px w środku) i ssawka węża – z tych samych klocków; środek (0, 7) */

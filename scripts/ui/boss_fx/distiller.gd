@@ -167,6 +167,8 @@ func _process(delta: float) -> void:
 	if fig != null and fig.active():
 		_feet = fig.position
 		_seat_belly(fig)
+		if fig.mist != null:
+			fig.mist.thicken(1.0 if _brewing() else 0.0)
 	_place_sign(delta)
 	_lay_hose()
 	_status.visible = _fight and _hub.hud.boss.visible

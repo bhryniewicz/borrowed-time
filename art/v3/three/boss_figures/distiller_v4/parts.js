@@ -7,9 +7,10 @@ const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c
 /** punkt gładkiej krzywej; P = [[...]], u 0..1 */
 export function at(P, u) { const f = Math.min(u, .99999) * (P.length - 1), i = Math.floor(f), t = f - i, g = (k) => P[Math.max(0, Math.min(P.length - 1, k))]; return P[i].map((_, j) => cr(g(i - 1)[j], g(i)[j], g(i + 1)[j], g(i + 2)[j], t)); }
 export function make() {
-  const L = [], ctl = { bend: null, post: null, piv: null }; let part = 0;   // post(x, y, z, mat, pivot): osiadanie całego ciała (śmierć)
+  // worm(x, y): fala pełznięcia przez całe ciało, na samym końcu
+  const L = [], ctl = { bend: null, post: null, piv: null, worm: null }; let part = 0;   // post(x, y, z, mat, pivot): osiadanie całego ciała (śmierć)
   const soft = (x) => x;
-  const push = (pos, idx, a, mat, { seed = 0, tear = 0 } = {}) => { part++; const n = pos.length / 3; if (ctl.bend) for (let i = 0; i < n * 3; i += 3) { const p = ctl.bend(pos[i], pos[i + 1]); pos[i] = p[0]; pos[i + 1] = p[1]; } if (ctl.post) for (let i = 0; i < n * 3; i += 3) { const p = ctl.post(pos[i], pos[i + 1], pos[i + 2], mat, ctl.piv); pos[i] = p[0]; pos[i + 1] = p[1]; pos[i + 2] = p[2]; } const b = new Float32Array(n * 4); for (let i = 0; i < n; i++) b.set([mat, part, seed, tear], i * 4); L.push({ pos: new Float32Array(pos), idx, a: new Float32Array(a), b }); };
+  const push = (pos, idx, a, mat, { seed = 0, tear = 0 } = {}) => { part++; const n = pos.length / 3; if (ctl.bend) for (let i = 0; i < n * 3; i += 3) { const p = ctl.bend(pos[i], pos[i + 1]); pos[i] = p[0]; pos[i + 1] = p[1]; } if (ctl.post) for (let i = 0; i < n * 3; i += 3) { const p = ctl.post(pos[i], pos[i + 1], pos[i + 2], mat, ctl.piv); pos[i] = p[0]; pos[i + 1] = p[1]; pos[i + 2] = p[2]; } if (ctl.worm) for (let i = 0; i < n * 3; i += 3) { const p = ctl.worm(pos[i], pos[i + 1]); pos[i] = p[0]; pos[i + 1] = p[1]; } const b = new Float32Array(n * 4); for (let i = 0; i < n; i++) b.set([mat, part, seed, tear], i * 4); L.push({ pos: new Float32Array(pos), idx, a: new Float32Array(a), b }); };
   /** płat materii: P = [x, y, z, szer. lewa, szer. prawa]; bulge – wypukłość, folds/fold – fałdy, wave(u,v)->[dx,dy,dz] – ruch */
   function ribbon(mat, P, { bulge = .35, folds = 3, fold = .08, seed = 0, tear = 0, wave, nu = 90, nv = 40 } = {}) {
     const pos = [], a = [], idx = []; let s = 0, pr = null, wm = Math.max(...P.map((p) => p[3] + p[4])) / 2;
