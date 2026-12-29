@@ -1,5 +1,5 @@
 {
-  "note": "Wygląd umiejętności Głównego destylatora (scripts/ui/boss_fx/distiller.gd, 28.12.2026) · ROBOCZE. out_s, back_s: wysuwanie i chowanie węża; flow_s: ile płyn z komory płynie do kolby; level_s: jak szybko rośnie poziom; puff_s, burst_s: opar i rozprysk kolby; crack_s: jak długo widać pęknięcia po rozbiciu; drink_s: wypijanie wywaru. mouth: usta na postaci, px ekranu od stóp. map: miejsca kolby na taśmach postaci (pisze art/v3/three/boss_figures/distiller_v4/fx.py) – spots: [x, y wycinka, x, y szyjki, x, y środka], px taśmy od stóp; w taśmie śmierci kolbę maluje sama taśma",
+  "note": "Wygląd umiejętności Głównego destylatora (scripts/ui/boss_fx/distiller.gd, 28.12.2026) · ROBOCZE. out_s, back_s: wysuwanie i chowanie węża; flow_s: ile płyn z komory płynie do kolby; level_s: jak szybko rośnie poziom; puff_s, burst_s: opar i rozprysk kolby; crack_s: jak długo widać pęknięcia po rozbiciu; drink_s: wypijanie wywaru. color: wywar w neonie ektoplazmy z panelu bojowego (rampa ECT, art/v3/three/panel_bojowy_a2/pack.py): pale – lustro i bąble, murk – cień pęknięć, light – blask. mouth: usta na postaci, px ekranu od stóp. map: miejsca kolby na taśmach postaci (pisze art/v3/three/boss_figures/distiller_v4/fx.py) – spots: [x, y wycinka, x, y szyjki, x, y środka], px taśmy od stóp; śmierć tylko do pęknięcia kolby",
   "out_s": 0.5,
   "back_s": 0.35,
   "flow_s": 1.1,
@@ -8,6 +8,11 @@
   "burst_s": 0.8,
   "crack_s": 1.6,
   "drink_s": 1.2,
+  "color": {
+    "pale": "#cff8c2",
+    "murk": "#0d1a0e",
+    "light": "#5fb85c"
+  },
   "mouth": [2, -243],
   "map": {
     "cell": 176,
@@ -16,7 +21,8 @@
       "idle",
       "walk",
       "attack",
-      "hit"
+      "hit",
+      "die"
     ],
     "spots": {
       "idle": [
@@ -98,6 +104,17 @@
         [-81.0, -271.0, -5.7, -262.5, 5.6, -184.0],
         [-74.0, -272.0, 1.6, -264.5, 12.9, -184.9],
         [-69.0, -272.0, 6.8, -266.9, 18.1, -185.5]
+      ],
+      "die": [
+        [-93.0, -273.0, -17.2, -262.0, -5.9, -185.6],
+        [-96.0, -273.0, -20.6, -264.0, -9.3, -185.7],
+        [-90.0, -273.0, -14.0, -267.7, -2.7, -185.8],
+        [-82.0, -272.0, -6.8, -269.8, 4.5, -185.9],
+        [-83.0, -273.0, -7.2, -269.5, 4.1, -186.1],
+        [-82.0, -273.0, -6.4, -268.5, 4.9, -186.3],
+        [-85.0, -273.0, -9.4, -267.4, 1.9, -186.4],
+        [-86.0, -273.0, -10.8, -266.4, 0.6, -186.5],
+        [-85.0, -273.0, -10.5, -265.9, 0.8, -186.6]
       ]
     }
   }

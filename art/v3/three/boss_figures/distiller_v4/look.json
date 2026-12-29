@@ -1,5 +1,5 @@
 {
- "_note": "Barwy NA EKRANIE (po creature.gdshader z boss_gain / boss_gamma). Bakłażan, brudny róż i szarozielone szkło zebrane k-średnimi z boss_splash_distiller, podniesione ok. 1,6x jak w overtime_v4. 5 tonów: cień → światło.",
+ "_note": "Barwy NA EKRANIE (po creature.gdshader z boss_gain / boss_gamma). Bakłażan, brudny róż i szarozielone szkło zebrane k-średnimi z boss_splash_distiller, podniesione ok. 1,6x jak w overtime_v4. 5 tonów: cień → światło. Wywar (10, 13, 15, 16, glass, glow): rampa ECT z panel_bojowy_a2/pack.py = neon ektoplazmy (29.12.2026, uwaga autora).",
  "ink": "#0d0a10",
  "soft": "#17111b",
  "ramp": {
@@ -67,11 +67,11 @@
    "#6d7060"
   ],
   "10": [
-   "#6b4253",
-   "#8a5968",
-   "#a97a83",
-   "#c8a0a1",
-   "#e6cbc3"
+   "#3f8a40",
+   "#5fb85c",
+   "#72c76c",
+   "#84d67c",
+   "#cff8c2"
   ],
   "11": [
    "#120e16",
@@ -80,10 +80,34 @@
    "#322635",
    "#423344"
   ],
-  "13": ["#4a3d4e", "#5b4c5e", "#6e5d6d", "#83717d", "#9a8a90"],
-  "14": ["#3a3c37", "#5a5d50", "#80836f", "#abac97", "#dcd8c6"],
-  "15": ["#4a4d3f", "#6b6f58", "#8f9275", "#b4b591", "#dcd8b4"],
-  "16": ["#2b2b27", "#3c3e35", "#53564a", "#787b63", "#b4b591"],
+  "13": [
+   "#84d67c",
+   "#aaeb9e",
+   "#cff8c2",
+   "#e2fdd6",
+   "#f0ffe8"
+  ],
+  "14": [
+   "#3a3c37",
+   "#5a5d50",
+   "#80836f",
+   "#abac97",
+   "#dcd8c6"
+  ],
+  "15": [
+   "#3f8a40",
+   "#5fb85c",
+   "#72c76c",
+   "#84d67c",
+   "#cff8c2"
+  ],
+  "16": [
+   "#173318",
+   "#27592a",
+   "#337135",
+   "#5fb85c",
+   "#aaeb9e"
+  ],
   "12": [
    "#31272e",
    "#473a3f",
@@ -94,34 +118,34 @@
  },
  "glass": {
   "up": [
-   "#2e2830",
-   "#3f383d",
-   "#524a4c",
-   "#6b6260"
+   "#1a2a1f",
+   "#27402c",
+   "#3a5f3d",
+   "#5d8a59"
   ],
   "band": [
-   "#17141a",
-   "#221e24"
+   "#0d1a0e",
+   "#173318"
   ],
   "in": [
-   "#242428",
-   "#2f302f",
-   "#3d3f39",
-   "#4f5246",
-   "#646854"
+   "#173318",
+   "#1f4621",
+   "#27592a",
+   "#337135",
+   "#3f8a40"
   ],
   "liq": [
-   "#5f6350",
-   "#80836a",
-   "#a3a584",
-   "#c9c8a2",
-   "#ebe6ca"
+   "#3f8a40",
+   "#4fa14e",
+   "#5fb85c",
+   "#84d67c",
+   "#cff8c2"
   ],
   "dreg": [
-   "#33242c",
-   "#463037",
-   "#5c4144",
-   "#745654"
+   "#173318",
+   "#1f4621",
+   "#27592a",
+   "#337135"
   ],
   "rim": "#9c9b8b",
   "shine": "#e9ddd6"
@@ -135,7 +159,11 @@
   "7": 0.02,
   "8": -0.02,
   "10": 0.05,
-  "12": 0.0, "13": 0.02, "14": 0.08, "15": 0.05, "16": 0.0
+  "12": 0.0,
+  "13": 0.02,
+  "14": 0.08,
+  "15": 0.05,
+  "16": 0.0
  },
  "cloth": [
   1,
@@ -147,5 +175,6 @@
   "#8a5b73",
   "#6a4560",
   "#4c3448"
- ]
+ ],
+ "glow": "#3f9a3c"
 }

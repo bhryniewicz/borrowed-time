@@ -7,7 +7,8 @@ from PIL import Image
 import paint
 from paint import hx, vn
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(HERE + '/../../../../..'); O = os.path.abspath(sys.argv[1]); L = json.load(open(HERE + '/look.json')); R, ID = L['ramp'], 'boss_fx_distiller'
-CELL, COLS, USED = 176, 8, ['idle', 'walk', 'attack', 'hit']
+WHOLE = 9  # tyle klatek śmierci ma całą kolbę
+CELL, COLS, USED = 176, 8, ['idle', 'walk', 'attack', 'hit', 'die']
 INK = hx('#0d0a10'); pick = lambda ramp, v: np.stack([hx(x) for x in ramp])[np.clip((v * len(ramp)).astype(int), 0, len(ramp) - 1)]
 
 
@@ -21,7 +22,7 @@ def mapa(boxes):
     cells, spots = [], {}
     for t in USED:
         spots[t] = []
-        for i in range(boxes[t]):
+        for i in range(WHOLE if t == 'die' else boxes[t]):
             z = np.load(f'{O}/kl/{t}_{i:02d}.npz'); a, gx, gy = z['on'], z['gx'], z['gy']; y, x = np.where(a); x0, y0 = int(x.min() + x.max() + 1) // 2 - CELL // 2, int(y.min() + y.max() + 1) // 2 - CELL // 2
             c = np.zeros((CELL, CELL, 4), np.float32); c[..., 2] = 1; c[y - y0, x - x0] = np.stack([gx[y, x] * .5 + .5, gy[y, x] * .5 + .5, np.ones(len(x)), np.ones(len(x))], 1)
             A = np.stack([x, y, np.ones(len(x))], 1); f = [np.linalg.lstsq(A, g[y, x], rcond=None)[0] for g in (gx, gy)]; at = lambda u, v: np.linalg.solve([f[0][:2], f[1][:2]], [u - f[0][2], v - f[1][2]]) - (272, 424)
@@ -74,5 +75,5 @@ if __name__ == '__main__':
     B = {t: m['frames'] for t, m in json.load(open(O + '/tasmy.json')).items()}; M, spots = mapa(B); mount, cup = bryly(); game = '--gra' in sys.argv; out = ROOT + '/assets/sprites/v3/boss_fx' if game else O
     for n, a in dict(glass=np.concatenate([glass(0), glass(1)], 1), map=M, mount=mount, cup=cup, hose=waz(), puff=np.concatenate([opar(i) for i in range(8)], 1), burst=np.concatenate([rozprysk(i) for i in range(8)], 1)).items(): Image.fromarray(a.astype(np.uint8)).save(f'{out}/{ID}_{n}.png'); print(n, a.shape)
     if game:
-        f = ROOT + '/data/boss_fx/distiller.json'; d = json.load(open(f)); d['map'] = {'cell': CELL, 'cols': COLS, 'order': USED, 'spots': spots}; d['mouth'] = [2, -243]; d['note'] = d['note'].split(' map:')[0] + ' map: miejsca kolby na taśmach postaci (pisze art/v3/three/boss_figures/distiller_v4/fx.py) – spots: [x, y wycinka, x, y szyjki, x, y środka], px taśmy od stóp; w taśmie śmierci kolbę maluje sama taśma'
+        f = ROOT + '/data/boss_fx/distiller.json'; d = json.load(open(f)); d['map'] = {'cell': CELL, 'cols': COLS, 'order': USED, 'spots': spots}; d['mouth'] = [2, -243]; d['note'] = d['note'].split(' map:')[0] + ' map: miejsca kolby na taśmach postaci (pisze art/v3/three/boss_figures/distiller_v4/fx.py) – spots: [x, y wycinka, x, y szyjki, x, y środka], px taśmy od stóp; śmierć tylko do pęknięcia kolby'
         open(f, 'w').write(re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + re.sub(r'\s+', ' ', m[1]) + ']', json.dumps(d, ensure_ascii=False, indent=2)) + '\n')

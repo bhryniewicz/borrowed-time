@@ -20,9 +20,11 @@ func test_map_covers_every_frame_with_a_flask() -> void:
 	for s: String in map["order"]:
 		var spots: Array = map["spots"][s]
 		var frames := int(UiAssets.entry(StringName(FIG % s))["frames"])
+		if s == "die":  # tylko do pęknięcia kolby
+			frames = int(UiAssets.entry(&"boss_fig_distiller_die")["hit_frame"])
 		assert_eq(spots.size(), frames, s)
 		n += spots.size()
-	assert_false((map["order"] as Array).has("die"), "w śmierci kolbę maluje sama taśma")
+	assert_eq((map["order"] as Array).back(), "die")
 	var px := UiAssets.texture(Fx.MAP).get_size()
 	assert_gte(int(px.x * px.y / pow(float(map["cell"]), 2.0)), n)
 

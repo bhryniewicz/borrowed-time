@@ -6,9 +6,11 @@ python3 paint.py <raw>/a_0 <ekran.png> <gra.png>   # 486×405, stopy (227, 380),
 python3 plansza.py <robocze> <chwila sali>         # sala: sala_probe.gd.txt (--dir --shots --order=a,p,stara)
 ```
 `parts.js` klocki siatek, `figure.js` budowa, `ruch.js` POZA i taśmy, `render.mjs` bufory (własny rasteryzator w node, bez przeglądarki), `paint.py` farba, `look.json` barwy, `fx_steam.py` para umiejętności (`boss_fx_iron_stoker_steam`).
+## Barwa (29.12.2026, uwaga autora: „kolorami zbyt realistycznie”)
+Rodzina bossów: cienie w śliwkę, duże płaskie plamy, bez rdzawego szumu, zacieków i wżerów; kocioł i komin wino, koła karmin, skorupa rąk i nóg śliwka, okucia chłodna śliwka, rogi popielate; gorący tylko żar i oczy. `look.json` → `farba`: `plama` px plamy (duża, mała) · `kadlub`/`okucia` udział dużej plamy, małej i światła · `wytarcia` · `rozgrzane`, `luna [próg, krok]` zasięg łuny · `odblask`, `odpryski` próg (wyżej = mniej) · `ziarno` · `blachy` numery części w barwie kotła (reszta łusek = rampa 18). `LOOK=<plik>` maluje próbę barw.
 ## Ruch
 ```
-THREE_DIR=… PX=128 [N=3 procesy] [DALEJ=1 pomija gotowe] python3 tasmy.py <wynik> [idle walk:0,6 …]   # klatki, taśmy PNG, tasmy.json; PX=64 = próba
+THREE_DIR=… PX=128 [N=3 procesy] [DALEJ=1 pomija gotowe] python3 tasmy.py <wynik> [idle walk:0,6 …]   # klatki, taśmy PNG, tasmy.json; PX=64 = próba; BUF=<katalog> zachowuje bufory – zmiana samej farby trwa minutę
 python3 podglad.py <wynik> <plik.png> <skala> <kolumny> idle:0,12 …   # klatki z konturem gry
 python3 pokaz.py <wynik> <kadr sali>                                  # klatki.png, ruch.mp4
 ```

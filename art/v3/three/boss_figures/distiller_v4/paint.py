@@ -84,13 +84,13 @@ def paint(pre, glass=None):
     t = np.where(m == 10, t * .5 + .30 + .12 * np.sin(s * .5 - Q['ph'] * 6 + 5 * vn(q / 2, s / 30, 31)), t); t = np.where(m == 7, t * .8 + .12 + (vn(rx / 5, ry / 3, 19) - .5) * .3, t); t = np.where(cloth, t + (vn(rx / 26, ry / 40, 61) - .5) * .22, t)
     t = np.where(m == 13, .36 + .30 * (vn(rx / 7, ry / 7, 77) - .5) - .012 * q, t); t = np.where(m == 16, .40 + .5 * (vn(rx / 26, ry / 9, 78) - .5) - .22 * (u > .86) + .42 * ((vn(rx / 30, ry / 5, 79) > .66) & (u < .8)), t)
     big = dabs(t, rx, ry, part, ok, 14, 11); sm = dabs(t, rx, ry, part, ok, 6, 23); d = np.where(cloth, .50 * big + .36 * sm + .14 * t, .25 * big + .30 * sm + .45 * t) + (vn(rx / 9, ry / 9, 6) - .5) * .09
-    # chore światło z kolby na brzegach szaty
+    # zielone światło z kolby na brzegach szaty
     gl = (m == 9) * np.clip((-c[..., 1] / 2.34 - .1) * 1.6, 0, 1) * Q['light']; H8 = cv2.GaussianBlur(gl.astype(np.float32), (0, 0), 10) * 1.5; H8 = dabs(H8 * (.35 + .9 * lam) * (1 - .4 * ao), rx, ry, part, ok, 6, 41)
     img = np.zeros((h, w, 3), np.float32)
     for k, ramp in L['ramp'].items():
         g = m == int(k)
         if g.any(): img[g] = np.stack([hx(x) for x in ramp])[np.clip(((d + L['bias'].get(k, 0) - .16) / .66 * 5).astype(int), 0, 4)][g]
-    lit = np.isin(m, (1, 2, 3)) & (H8 > .16); lv = np.clip((H8 - .12) / .45, 0, 1)[..., None]; img[lit] = (img * (1 - .34 * np.round(lv * 3) / 3) + hx('#857a66') * .34 * np.round(lv * 3) / 3)[lit]
+    lit = np.isin(m, (1, 2, 3)) & (H8 > .16); lv = np.clip((H8 - .12) / .45, 0, 1)[..., None]; img[lit] = (img * (1 - .60 * np.round(lv * 3) / 3) + hx(L['glow']) * .60 * np.round(lv * 3) / 3)[lit]
     g = m == 9
     if g.any(): img[g] = flask(c[..., 0] / 1.768, c[..., 1] / 2.34, Q, L['glass'])[g]
     # brudnoróżowy brzeg (poświata za plecami z ilustracji), przerywany

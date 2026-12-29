@@ -15,8 +15,8 @@ uniform float crack : hint_range(0.0, 1.0) = 0.0;
 uniform float glow : hint_range(0.0, 1.0) = 0.0;
 uniform float time_s = 0.0;
 uniform bool still = false;
-uniform vec4 pale : source_color = vec4(0.92, 0.90, 0.79, 1.0);
-uniform vec4 murk : source_color = vec4(0.09, 0.08, 0.10, 1.0);
+uniform vec4 pale : source_color = vec4(0.81, 0.97, 0.76, 1.0);  // barwy wywaru: data/boss_fx/distiller.json (color)
+uniform vec4 murk : source_color = vec4(0.05, 0.10, 0.05, 1.0);
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));

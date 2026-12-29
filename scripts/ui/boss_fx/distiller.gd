@@ -46,10 +46,11 @@ const BAR_FLASK := 92.0
 const BAR_GAP := 6.0
 const PAD := Vector2(12, 7)
 const U := 3.0
-const LIGHT := Color(0.79, 0.78, 0.6)  # światło płynu z ilustracji
+const DIE_CRACK := 0.1  # od tylu pęka kolba na taśmie śmierci
 
 var _hub: Control
 var _cfg: Dictionary = {}
+var _light := Color.WHITE  # blask wywaru
 var _boss: Dictionary = {}
 var _s: Dictionary = {}
 var _told: Dictionary = {}
@@ -109,6 +110,8 @@ func _init() -> void:
 func setup(layer: Control) -> void:
 	_hub = layer
 	_cfg = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	var col: Dictionary = _cfg["color"]
+	_light = Color(str(col["light"]))
 	for c: Control in [self, _status, _top]:
 		c.texture_filter = UiAssets.texture_filter(GLASS)
 	_hose.texture = UiAssets.texture(HOSE)
@@ -117,6 +120,8 @@ func setup(layer: Control) -> void:
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter(&"glass", UiAssets.texture(GLASS))
+		for k: String in ["pale", "murk"]:
+			m.set_shader_parameter(StringName(k), Color(str(col[k])))
 		c.material = m
 	(_belly.material as ShaderMaterial).set_shader_parameter(&"map", UiAssets.texture(MAP))
 	_hub.hud.add_child(_status)
@@ -166,6 +171,7 @@ func _process(delta: float) -> void:
 	_lay_hose()
 	_status.visible = _fight and _hub.hud.boss.visible
 	_paint_flasks()
+	_boil_over()
 	for c: Control in [self, _status, _top]:
 		c.queue_redraw()
 
@@ -200,7 +206,7 @@ func _step_level(delta: float) -> void:
 		_level = move_toward(_level, want, delta / _s_of("level_s"))
 
 
-## Wywar na malowanym szkle: wycinek mapy klatki, którą właśnie pokazuje taśma (śmierć maluje kolbę sama).
+## Wywar na malowanym szkle: wycinek mapy klatki, którą właśnie pokazuje taśma; po pęknięciu w śmierci kolby nie ma.
 func _seat_belly(fig: BossFigure) -> void:
 	var body := fig.get_child(0) as Control
 	if _belly.get_parent() != body:
@@ -263,6 +269,18 @@ func _paint_flasks() -> void:
 		_sit(_sign_flask, _shown, UiAssets.texture(MOUNT).get_width() * SIGN_K)
 	var bar: Control = _hub.hud.boss
 	_sit(_bar_flask, bar.position + Vector2(PhaseBossBar.FULL.x + BAR_GAP, 0) + Vector2.ONE * BAR_FLASK * 0.5, BAR_FLASK)
+
+
+## Śmierć: wywar kipi od poziomu z walki aż po szyjkę i kolba pęka razem z taśmą, bez skoku na jej własny poziom.
+func _boil_over() -> void:
+	var fig: BossFigure = _hub.boss()
+	if fig == null or fig._tape.state != &"die":
+		return
+	var u := fig._tape.frame / maxf(1.0, (_cfg["map"]["spots"]["die"] as Array).size() - 1.0)
+	var m := _belly.material as ShaderMaterial
+	m.set_shader_parameter(&"level", lerpf(_level, 1.0, _ease(u)))
+	m.set_shader_parameter(&"boil", 1.0)
+	m.set_shader_parameter(&"crack", lerpf(DIE_CRACK, 1.0, _ease(u)))
 
 
 ## Kula w środku oprawy o szerokości `px`.
@@ -387,7 +405,7 @@ func _draw_blobs() -> void:
 			continue
 		var at := _curve.sample_baked(len_px * (1.0 - _ease(u)))
 		var r := BLOB * (1.0 + 0.16 * sin(i * 2.4))
-		_top.draw_texture_rect(_glow, Rect2(at - Vector2(r, r) * 1.3, Vector2(r, r) * 2.6), false, Color(LIGHT, 0.5))
+		_top.draw_texture_rect(_glow, Rect2(at - Vector2(r, r) * 1.3, Vector2(r, r) * 2.6), false, Color(_light, 0.5))
 		var box := Rect2(at - Vector2(r, r) * 0.5, Vector2(r, r))
 		if souls:
 			_top.draw_texture_rect(orb, box, false)
@@ -443,7 +461,7 @@ func _draw_light() -> void:
 		k = 0.6 * (1.0 - _drink_t / _s_of("drink_s"))
 		r = 210.0
 	var at := _flask_at(4)
-	draw_texture_rect(_glow, Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(LIGHT, k))
+	draw_texture_rect(_glow, Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(_light, k))
 
 
 func _draw_strip(f: Dictionary) -> void:
