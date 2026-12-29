@@ -1,0 +1,115 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki: taśmy figury i aura podmienione TYLKO W PAMIĘCI u istniejącego bossa. Pliki z --dir (gra.py: *.png, wpisy.json); wgrane już do gry: --dir pominąć.
+# Boss leci sam, bije Maszyny i obrywa wg zasad gry; na koniec ginie. Kadry: --shots=<kat>/f_#####.jpg.
+const ART := "boss_fig_angel_nimbus"
+const TAPE := preload("res://scripts/ui/figure_tape.gd")
+const KOL := 6
+var _fig: BossFigure
+var _glow := TextureRect.new()
+var _aura := {}  # taśma → {frames, anim, rect}
+var _rec := false
+var _k := 0
+
+
+func _run() -> void:
+	process_priority = 1000
+	DB.balance.override("phase.boss.abilities", false)
+	for b: Dictionary in DB.bosses:
+		if b["id"] == _o["boss"]:
+			b["name_key"] = "Anioł NIMB-u"
+	await super._run()
+
+
+func _process(_d: float) -> void:
+	if _fig != null and not _aura.is_empty():
+		_follow()
+
+
+func _hold() -> void:
+	if _o.has("hold"):
+		super._hold()
+
+
+func _load() -> Dictionary:
+	var out := {}
+	var e: Dictionary = {}
+	for w: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(str(_o["dir"]) + "/wpisy.json")):
+		e[w["id"]] = w
+	var still := Image.load_from_file("%s/%s.png" % [_o["dir"], ART])
+	var k := 2.5 * float(still.get_used_rect().size.y)
+	for kind: String in ["", "_aura"]:
+		for s: String in ["idle", "walk", "attack", "hit", "die"]:
+			var id := "%s%s_%s" % [ART, kind, s]
+			var w: Dictionary = e[id]
+			var tex := ImageTexture.create_from_image(Image.load_from_file("%s/%s.png" % [_o["dir"], id]))
+			var fr := SpriteFrames.new()
+			fr.add_animation(&"x")
+			fr.set_animation_speed(&"x", float(w["fps"]))
+			var px := Vector2(w["size"][0], w["size"][1])
+			for i in int(w["frames"]):
+				var a := AtlasTexture.new()
+				a.atlas = tex
+				a.region = Rect2(Vector2(i % KOL, i / KOL) * px, px)
+				fr.add_frame(&"x", a)
+			var z := k / float(w["figure_h"])
+			out[kind + s] = {"frames": fr, "anim": &"x", "rect": Rect2(-Vector2(w["anchor"][0], w["anchor"][1]) * z, px * z), "filter": CanvasItem.TEXTURE_FILTER_LINEAR, "px_s": 35.0}
+	out["still"] = ImageTexture.create_from_image(still)
+	return out
+
+
+func _swap(all: Dictionary) -> void:
+	_fig = get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	_fig._px = Vector2(all["still"].get_size()) * 2.5
+	_fig._sprite.texture = all["still"]
+	_fig._sprite.size = _fig._px
+	_fig._sprite.position = Vector2(-roundf(_fig._px.x * 0.5), -_fig._px.y)
+	_fig._turns = true
+	_fig._tape.setup(_fig._sprite, &"boss_nie_ma")
+	for s: StringName in TAPE.STATES:
+		_fig._tape._sets[s] = all[String(s)]
+		_aura[s] = all["_aura" + String(s)]
+	_fig._tape.play(&"idle")
+	_fig.queue_redraw()
+	_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fig._body.add_child(_glow)
+	_fig._body.move_child(_glow, 0)
+
+
+## Aura pod figurą: ta sama taśma i klatka.
+func _follow() -> void:
+	var s := _fig._tape.state
+	_glow.visible = _aura.has(s) and _fig.active()
+	if _glow.visible:
+		var a: Dictionary = _aura[s]
+		_glow.texture = a["frames"].get_frame_texture(a["anim"], _fig._tape.frame)
+		_glow.size = a["rect"].size
+		_glow.position = a["rect"].position
+
+
+func _grab() -> void:
+	if _rec:
+		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+		if _k % 15 == 0:
+			print("K ", _k, " ", _fig._tape.state, " ", _fig.position.round(), " zycie ", Run.phase.boss_hp, " bije ", _fig.attack_to)
+		_k += 1
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))
+	_swap(_load())
+	for c: Node in get_tree().root.find_children("*", "Control", true, false):  # efekty umiejętności podmienionego bossa nie pasują do tej postaci
+		if c.get_script() != null and str(c.get_script().resource_path).get_file() == "overtime.gd":
+			(c as CanvasItem).visible = false
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "0.1")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(float(_o.get("film", "18")))
+	if _boss() != null:
+		_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(3.0)
+	get_tree().quit()

@@ -1,0 +1,51 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Prawdziwa sala, boss podmieniony tylko w pamięci na anioła NIMB: gra_<x>.png i aura_<y>.png z --dir (kadr 928×672, stopy 448, 624), --k = px ekranu na px pliku.
+# Kopia w katalogu roboczym + .tscn z tym skryptem; --order=a_0,a_A,a_B (figura_aura, 0 = bez aury).
+const FOOT := Vector2(448, 624)
+const PX := Vector2(928, 672)
+
+
+func _fight() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var spr := fig._sprite
+	var k := float(_o.get("k", "0.76"))
+	var glow := TextureRect.new()
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	spr.get_parent().add_child(glow)
+	spr.get_parent().move_child(glow, 0)
+	_mouse(Vector2(1240, 1000))
+	var hold := {"t": null, "g": null}  # gra podmienia taśmę także w trakcie zrzutu – trzymamy podgląd do samego rysowania
+	RenderingServer.frame_pre_draw.connect(func() -> void:
+		if hold["t"] != null:
+			spr.texture = hold["t"]
+			spr.size = PX * k
+			spr.position = -FOOT * k
+			glow.texture = hold["g"]
+			glow.size = PX * k
+			glow.position = -FOOT * k)
+	var order: PackedStringArray = str(_o.get("order", "a_0,a_A,a_B")).split(",")
+	for n in order.size():  # każda chwila zaczyna od następnego kadru: pierwszy nie ma błysków trafień
+		await _wait(1.4)
+		_mouse(Vector2(1240, 1000))
+		fig.process_mode = Node.PROCESS_MODE_DISABLED
+		for c: Node in get_tree().root.find_children("*", "Control", true, false):
+			if c.get_script() != null and "boss_fx/" in str(c.get_script().resource_path):
+				c.process_mode = Node.PROCESS_MODE_DISABLED
+				(c as CanvasItem).visible = false
+				for p in ["_trail", "_floor", "_status", "_ground", "_light", "_hud"]:
+					if p in c and c.get(p) is CanvasItem:
+						c.get(p).visible = false
+		print("CHWILA ", n, " boss ", fig.position, " ", spr.size, " ", spr.position)
+		for f: String in [order[n]]:
+			hold["g"] = null if f.ends_with("_0") else _tex("aura_" + f.get_slice("_", 1))
+			hold["t"] = _tex("gra_" + f.get_slice("_", 0))
+			await _snap("%d_%s" % [n, f])
+		hold["t"] = null
+		fig.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().quit()
+
+
+func _tex(n: String) -> ImageTexture:
+	return ImageTexture.create_from_image(Image.load_from_file("%s/%s.png" % [_o["dir"], n]))

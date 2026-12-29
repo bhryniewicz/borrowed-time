@@ -1,0 +1,7 @@
+// THREE_DIR=… node punkty.mjs <data/boss_fx/angel_nimbus.json> – miejsca na każdej klatce taśm: px taśmy od stóp, figura zwrócona w prawo.
+import fs from 'node:fs'; import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url';
+registerHooks({ resolve: (s, c, next) => s === 'three' ? { url: pathToFileURL(process.env.THREE_DIR + '/build/three.module.js').href, shortCircuit: true } : next(s, c) });
+const { build, TAPES } = await import('./figure.js'), K = ['chest', 'head', 'staff'], T = TAPES.filter((t) => t.name !== 'die'), px = (p) => [Math.round(p[0] * 32), Math.round(-p[1] * 32)], pts = {}, at = TAPES.find((t) => t.name === 'attack');
+for (const t of T) pts[t.name] = Array.from({ length: t.frames }, (_, i) => build(t.name, i).pts);
+const row = (k) => `  "${k}": {\n` + T.map((t) => `    "${t.name}": ${JSON.stringify(pts[t.name].map((p) => px(p[k]))).replaceAll('],[', '], [').replaceAll(',', ', ').replaceAll(',  ', ', ')}`).join(',\n') + '\n  }';
+fs.writeFileSync(process.argv[2], `{\n  "note": "Anioł NIMB-u (figura boss_fig_angel_nimbus; umiejętności i skryptu efektów jeszcze nie ma) · ROBOCZE. chest: kryształ na piersi, head: twarz, staff: zębatka laski (skąd bije piorun) na każdej klatce taśm; strike: gdzie piorun trafia w posadzkę w klatce ciosu ${at.hit}. Px taśmy od stóp, figura zwrócona w prawo; punkty.mjs w katalogu źródła",\n${K.map(row).join(',\n')},\n  "strike": ${JSON.stringify(px(pts.attack[at.hit].strike)).replace(',', ', ')}\n}\n`);

@@ -1,0 +1,35 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Prawdziwa sala: figura Żelaznego palacza podmieniona TYLKO W PAMIĘCI na Anioła Siarki (gra_<order>.png z --dir; klatka 672×456, stopy (352, 440), skala --ds).
+# godot … --path <repo> <sonda.tscn z tym skryptem> --fixed-fps 30 -- --boss=iron_stoker --dir=<robocze> --shots=<robocze>/sala --order=A,B [--ds=0.8]
+func _fight() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var spr := fig._sprite
+	var ds := float(str(_o.get("ds", "0.8")))
+	var hold := {"t": null}  # gra podmienia taśmę także w trakcie zrzutu – trzymamy podgląd do samego rysowania
+	RenderingServer.frame_pre_draw.connect(func() -> void:
+		if hold["t"] != null:
+			spr.texture = hold["t"]
+			spr.size = Vector2(672, 456) * ds
+			spr.position = Vector2(-352, -440) * ds)
+	_mouse(Vector2(1240, 1000))
+	for k in 3:
+		await _wait(1.4)
+		fig.process_mode = Node.PROCESS_MODE_DISABLED
+		for c: Node in get_tree().root.find_children("*", "Control", true, false):
+			if c.get_script() != null and str(c.get_script().resource_path).ends_with("boss_fx/iron_stoker.gd"):
+				c.process_mode = Node.PROCESS_MODE_DISABLED
+				(c as CanvasItem).visible = false
+				for k2: CanvasItem in [c._ground, c._light, c._hud]:
+					k2.visible = false
+		print("CHWILA ", k, " boss ", fig.position, " ", spr.size, " ", spr.position)
+		var old := [spr.texture, spr.size, spr.position]
+		for f: String in str(_o.get("order", "A,B")).split(","):
+			hold["t"] = ImageTexture.create_from_image(Image.load_from_file("%s/gra_%s.png" % [_o["dir"], f]))
+			await _snap("%d_%s" % [k, f])
+		hold["t"] = null
+		spr.texture = old[0]
+		spr.size = old[1]
+		spr.position = old[2]
+		fig.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().quit()
