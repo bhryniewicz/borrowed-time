@@ -140,6 +140,14 @@ function doors() {
   one(-16.8, 8.8, -11, 0, 2); one(16.8, 8.8, -11, 0, 2); one(0, 11.4, -20, 6, 3);
   ext([[-27, 19.6], [27, 19.6], [27, 22.6], [-27, 22.6]], 9, .7, 'crown', 0, 0, 0);
 }
+/** Pokój „?” (30.12.2026): sam wielki mosiężny znak zapytania z nitem w kropce; nic nie zdradza, co jest w środku. */
+function mystery() {
+  const c = new T.CatmullRomCurve3([[-9.4, -8.6], [-8, -14.6], [-.4, -18.2], [7.8, -15], [9.6, -8.4], [5.4, -2], [1, 2.4], [.2, 9]].map(([x, y]) => new T.Vector3(x, y, 0)), false, 'centripetal');
+  const L = [], R = [];
+  for (let i = 0; i <= 60; i++) { const t = i / 60, p = c.getPoint(t), d = c.getTangent(t), w = 3.5 + .7 * Math.sin(Math.PI * Math.min(1, t * 1.25)); L.push([p.x + d.y * w, p.y - d.x * w]); R.push([p.x - d.y * w, p.y + d.x * w]); }
+  ext([...L, ...R.reverse()], 3, 1.8, 'gold', 0, 0, 0, { t: 2.4 });
+  ball(4.7, 'gold', .2, 17, 2, { s: [1, 1, .8] });
+}
 // ---------------------------------------------------------------- złożenie
 const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
 function windowed(w, boss) {
@@ -175,6 +183,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
   if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
+  if (kind === 'mystery') at(W / 2, mid + 1.2, .92, mystery);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

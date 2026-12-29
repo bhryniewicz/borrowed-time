@@ -15,6 +15,7 @@ uniform float t = 0.0;
 uniform float blend : hint_range(0.0, 1.0) = 0.0;  // droga do następnej klatki taśmy
 uniform float grain = 2.0;  // px węzła na ziarno dymu
 uniform float steps = 6.0;  // progi krycia
+uniform float dense = 1.0;  // mnożnik krycia dymu
 uniform float tones = 12.0;  // progi jasności
 uniform float warp_px = 3.0;  // falowanie brzegów między klatkami
 uniform float warp_speed = 0.9;
@@ -80,7 +81,7 @@ void fragment() {
 		vec4 next = SMOKE_AT(uv + shift, REGION_RECT + vec4(shift, 0.0, 0.0), UV + shift);
 		s = mix(s, next.a > 0.0 || s.a < 0.3 ? next : s, blend);
 	}
-	float a = floor(s.a * steps + bayer(cell)) / steps;
+	float a = floor(min(s.a * dense, 0.97) * steps + bayer(cell)) / steps;
 	vec3 c = pow(s.rgb / max(s.a, 0.004), vec3(gamma)) * gain;
 	float lum = max(max(c.r, c.g), c.b);
 	c *= max(floor(lum * tones + bayer(cell + vec2(2.0, 1.0))) / tones, 0.04) / max(lum, 0.02);
@@ -93,5 +94,6 @@ void fragment() {
 			alpha *= mix(window_alpha, 1.0, smoothstep(0.55, 1.0, length((at - w.xy) / w.zw)));
 		}
 	}
-	COLOR = vec4(mix(body, flash_color.rgb, amount), alpha * COLOR.a);
+	vec3 flash = mix(flash_color.rgb * clamp(lum * 2.4, 0.0, 1.0), flash_color.rgb, hard);  // dym rozjaśnia się od błysku, ale zostaje dymem
+	COLOR = vec4(mix(body, flash, amount * mix(0.6, 1.0, hard)), alpha * COLOR.a);
 }

@@ -1,61 +1,20 @@
 #!/usr/bin/env python3
-"""Plansza: ilustracja autora i małe demony (wzory), obecna figura, nowe A i B (skala ekranu ×4), na dole kadry z sali.
-python3 plansza.py <robocze: gra_a|b.png, sala/> <chwila sali>  -> plansza.png, wariant_a|b.png (kontur gry)"""
-import json, os, sys
-import cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{HERE}/../../../../..'); O, SH = sys.argv[1], sys.argv[2]
-D = {x['id']: x for x in json.load(open(f'{ROOT}/data/assets.json'))['assets']}; UI = json.load(open(f'{ROOT}/data/balance.json'))['ui']; C, K = UI['creature_look'], UI['creature_outline']
-tok = lambda n: next(np.array([int(t["value"][i:i + 2], 16) for i in (1, 3, 5)]) / 255 for t in json.load(open(f"{ROOT}/assets/palette/tokens.json"))["color"]["tokens"] if t["name"] == n)
-VOID, BONE = tok("void"), tok("bone")
-
-
-def ekran(im, k, z, gain, gamma, pad=10):
-    """Odpowiednik shaders/creature.gdshader: im w skali k px ekranu na px pliku, powiększenie z."""
-    a = np.asarray(im.convert('RGBA'), np.float32) / 255; a[..., :3] *= a[..., 3:]; s = k * z
-    a = cv2.resize(a, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR if s > 1 else cv2.INTER_AREA); p = pad * z; a = np.pad(a, ((p, p), (p, p), (0, 0)))
-    al = a[..., 3]; rgb = np.clip(a[..., :3] / np.maximum(al, 1e-3)[..., None], 0, 1) ** gamma * gain
-    def at(dx, dy): return cv2.warpAffine(al, np.float32([[1, 0, -dx], [0, 1, -dy]]), al.shape[::-1])
-    line = edge = far = below = 0
-    for i in range(8):
-        c, q = np.cos(np.pi * i / 4), np.sin(np.pi * i / 4); f = lambda r: at(-c * r * z, -q * r * z)
-        line = line + f(K['line_px']); n = f(K['line_px'] + K['edge_px']); edge = edge + n; below = below + n * q; far = far + f(K['halo_px'])
-    u = np.clip((below + 1.2) / 2.4, 0, 1); up = K['edge_low'] + (1 - K['edge_low']) * u * u * (3 - 2 * u)
-    li = np.maximum(np.minimum(edge * .5, 1) * K['edge_alpha'], (edge + far) / 16 * K['halo_alpha']) * up; ink = np.minimum(line * .5, 1) * K['line_alpha']
-    ba = ink + li * (1 - ink); bc = VOID * ink[..., None] + BONE * (li * (1 - ink))[..., None]; A = al + ba * (1 - al)
-    c = (rgb * al[..., None] + bc * (1 - al)[..., None]) / np.maximum(A, 1e-3)[..., None]
-    return Image.fromarray(np.uint8(np.clip(np.dstack([c, A]), 0, 1) * 255))
-
-
-def paski(ims, n=16):
-    P = np.concatenate([np.asarray(i)[np.asarray(i)[..., 3] > 200][:, :3] for i in ims]).astype(np.float32) / 255
-    P = P[np.random.default_rng(1).permutation(len(P))[:40000]]; lab = cv2.cvtColor(P[None], cv2.COLOR_RGB2LAB)[0]; cv2.setRNGSeed(2)
-    _, l, c = cv2.kmeans(lab, n, None, (3, 50, .1), 3, cv2.KMEANS_PP_CENTERS); w = np.bincount(l[:, 0], minlength=n) / len(l); o = np.argsort(c[:, 0])
-    return [(tuple(int(v * 255) for v in cv2.cvtColor(c[i][None, None], cv2.COLOR_LAB2RGB)[0, 0]), w[i]) for i in o]
-
-
-Z = 4; BG = (46, 43, 56, 255); W = 4000; T = (230, 215, 205); crop = lambda im: im.crop(im.getbbox()); KS = D['boss_fig_boiler_warden_idle']['display_scale']; BK = (KS, Z, C['boss_gain'], C['boss_gamma'])
-F = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s); spl = Image.open(f"{ROOT}/{D['boss_splash_boiler_warden']['file']}").convert('RGBA'); wyc = spl.crop((400, 20, 1380, 860))
-V = {'stara': Image.open(f"{ROOT}/{D['boss_fig_boiler_warden_idle']['file']}").convert('RGBA').crop((0, 0, 428, 449)), 'a': Image.open(f'{O}/gra_a.png'), 'b': Image.open(f'{O}/gra_b.png')}
-opis = {'stara': 'OBECNA figura w grze', 'a': 'NOWY A – ZWARTY: poza z ilustracji', 'b': 'NOWY B – ROZWIANY (polecany): płynie, dół rwie się na smugi'}
-big = {k: crop(ekran(im, *BK)) for k, im in V.items()}
-for v in 'ab': i = ekran(V[v], 1, 3, C['boss_gain'], C['boss_gamma']); t = Image.new('RGBA', i.size, (58, 56, 72, 255)); t.alpha_composite(i); t.convert('RGB').save(f'{O}/wariant_{v}.png')
-small = [(n, crop(ekran(Image.open(f"{ROOT}/{D['victim_' + i]['file']}"), D['victim_' + i]['display_scale'] * 1.39, Z, C['gain'], C['gamma']))) for i, n in (('hardened', 'Zatwardziały'), ('heavy', 'Ciężki'), ('timebomb', 'Tykacz'))]
-P = Image.new('RGBA', (W, 9000), BG); d = ImageDraw.Draw(P)
-
-
-def pasek(x, y, w, ims, h=54, n=16):
-    cur = x; cols = paski(ims, n)
-    for c, s in cols: k = w / len(cols); d.rectangle([cur, y, cur + k, y + h], fill=c); cur += k
-
-
-kw = (W - 120) // 2; kh = round(kw * wyc.height / wyc.width); a = np.asarray(wyc.convert('RGB'), np.float32) / 255; j = Image.fromarray(np.uint8(np.clip(a * 2.0, 0, 1) ** .88 * 255)).convert('RGBA')
-for x, im, t in ((40, wyc, 'WZÓR POSTACI I BARW: ilustracja autora (wycinek)'), (80 + kw, j, 'ta sama ilustracja, tylko rozjaśniona')): d.text((x, 24), t, font=F(38), fill=T); P.alpha_composite(im.resize((kw, kh), Image.LANCZOS), (x, 84)); pasek(x, 84 + kh + 14, kw, [im], n=20)
-y = 84 + kh + 110; hb = max(i.height for i in big.values())
-def fig(k, x0, y): im = big[k]; P.alpha_composite(im, (x0 + (kw - im.width) // 2, y + 70 + hb - im.height)); d.text((x0, y), opis[k], font=F(38), fill=T); pasek(x0, y + hb + 86, kw, [im])
-d.text((40, y), 'WZÓR KRESKI (nie barw): małe demony autora', font=F(38), fill=T); cx = 40
-for n, im in small: P.alpha_composite(im, (cx + (kw // 3 - im.width) // 2, y + 70 + (hb - im.height) // 2)); cx += kw // 3
-fig('stara', 80 + kw, y); y += hb + 190; fig('a', 40, y); fig('b', 80 + kw, y); y += hb + 190
-d.text((40, y), 'W SALI: prawdziwy render gry (×2); po lewej A, po prawej B', font=F(38), fill=T); y += 60; bx = [int(q) for q in os.environ.get('KADR', '300,130,1280,640').split(',')]
-for i, k in enumerate('ab'): s = Image.open(f'{O}/sala/boiler_warden_ring_{SH}_{k}.png').convert('RGBA').crop(bx); s = s.resize((s.width * 2, s.height * 2), 0); P.alpha_composite(s, (40 + i * 1970, y))
-P = P.crop((0, 0, W, y + (bx[3] - bx[1]) * 2 + 40)).convert('RGB'); P.save(f'{O}/plansza.png'); print(P.size)
+"""Plansza do pokazania autorowi. python3 plansza.py <wynik> <stara taśma idle.png> <kadr sali.png> <kadr=opis …>  (kadry 1920×1080 z prawdziwej gry; kadr@x,y – środek wycinka) -> <wynik>/plansza.png"""
+import sys
+from podglad import EKR, Image, ImageDraw, ekran, tlo
+from PIL import ImageFont
+O, STARA, SALA, *KADRY = sys.argv[1:]; F = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s); T = (230, 215, 205); BG = (58, 56, 72); W = 4000
+kl = lambda n, i: Image.open(f'{O}/kl/{n}_{i:02d}.png')
+P = Image.new('RGB', (W, 7600), BG); d = ImageDraw.Draw(P); pis = lambda x, y, t: d.text((x, y), t, font=F(36), fill=T)
+def daj(im, x, y, s, bg=None, crop=None):
+    w, h = int(616 * s), int(449 * s); b = tlo(bg, w, h, s) if bg else Image.new('RGB', (w, h), BG); e = ekran(im, s); b.paste(e, (0, 0), e); P.paste(b if not crop else b.crop(crop), (x, y))
+import os
+il = Image.open(os.path.dirname(os.path.abspath(__file__)) + '/../../../../../assets/sprites/v3/boss_splash/boss_splash_boiler_warden.png').convert('RGB').crop((420, 20, 1360, 860)).resize((1007, 900)); pis(40, 20, 'ILUSTRACJA AUTORA'); P.paste(il, (40, 80))
+pis(1130, 20, 'PRZED – płaszcz'); daj(Image.open(STARA).crop((0, 0, 616, 449)), 1130, 80, 2.0); pis(2560, 20, 'PO – istota z dymu, ta sama skala'); daj(kl('idle', 2), 2560, 80, 2.0)
+y = 1040; pis(40, y, 'NOWA ×4 na ciemnym tle'); pis(2030, y, 'NOWA ×4 na posadzce sali – tło przeświecuje'); s = 4 * EKR; daj(kl('idle', 2), 40, y + 60, s, '#17151d'); daj(kl('walk', 3), 2030, y + 60, s, SALA); y += 60 + int(449 * s) + 40
+pis(40, y, 'SPOCZYNEK ×3 – 6 kolejnych klatek (co 0,1 s)'); s = 3 * EKR; w, h = 1300, int(449 * s)
+for i in range(6): daj(kl('idle', i), 40 + i % 3 * (w + 10), y + 60 + i // 3 * (h - 90), s, SALA, (90, 0, 90 + w, h - 100))
+y += 60 + 2 * (h - 90) + 30; pis(40, y, 'PRAWDZIWA GRA'); w = 970
+for i, k in enumerate(KADRY):
+    f, op = k.split('='); f, at = f.split('@'); cx, cy = map(int, at.split(',')); im = Image.open(f).convert('RGB').crop((cx - 242, cy - 230, cx + 243, cy + 230)).resize((w, 920), Image.NEAREST); x = 40 + i % 4 * (w + 12); yy = y + 110 + i // 4 * 990; P.paste(im, (x, yy)); d.text((x, yy - 46), op, font=F(32), fill=T)
+y += 110 + -(-len(KADRY) // 4) * 990; P.crop((0, 0, W, y)).save(f'{O}/plansza.png')

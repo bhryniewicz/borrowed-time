@@ -7,7 +7,7 @@ const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const STATES: Array[String] = ["done", "current", "next", "locked"]
-const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "boss"]
+const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "mystery", "boss"]
 const PLAN := [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
 const LONG_S := 10.0
 
@@ -120,6 +120,69 @@ func test_picked_choice_stays_on_the_bar() -> void:
 	_tick_until(PhaseSystem.HORDE_READY)
 	assert_eq(bar._node_id(1), &"route_choice_done")
 	assert_eq(bar.states().size(), n, "trasa bez zmian")
+
+
+## Pokój „?”: przed wejściem pasek pokazuje same drzwi, po wejściu „?”, które przewija się na wylosowany pokój –
+## raz; po zaliczeniu znak pokoju zostaje.
+func test_mystery_turns_into_the_room() -> void:
+	Settings.reduce_motion = false
+	for room: String in ["elite", "mini_boss"]:
+		_enter_mystery(room)
+		var bar := _hud.route
+		var sign_id := "route_%s_" % ("battle" if room == "elite" else room)
+		assert_eq(bar._node_id(1), &"route_mystery_current", room)
+		_sync(LONG_S)
+		assert_eq(bar._node_id(1), StringName(sign_id + "current"), room)
+		_sync()
+		assert_eq(bar._node_id(1), StringName(sign_id + "current"), "odsłania się raz")
+		var stop := ROUTE.new()  # drugi pasek (Sklep) też już wie
+		stop.arrive(Run.phase.to_json())
+		stop.sync(Run.phase.to_json(), 0.0, 0.0)
+		assert_eq(stop._node_id(1), StringName(sign_id + "current"))
+		stop.free()
+		var done: Dictionary = (Run.phase.route_nodes()[1] as Dictionary).merged({"state": "done"}, true)
+		assert_eq(ROUTE.node_id(done), StringName(sign_id + "done"))
+		FLOW.stop()
+
+
+func test_mystery_rolls_halfway_after_the_marker_stops() -> void:
+	Settings.reduce_motion = false
+	_enter_mystery("elite")
+	var bar := _hud.route
+	bar._riding = false
+	_sync(ROUTE.WAIT_S)
+	assert_eq(bar._open, 0.0, "najpierw stoi samo „?”")
+	_sync(float(DB.balance.get_value("ui.route_reveal_s")) * 0.5)
+	assert_almost_eq(bar._open, 0.5, 0.01)
+
+
+func test_reduced_motion_shows_the_room_at_once() -> void:
+	_enter_mystery("elite")
+	assert_eq(_hud.route._node_id(1), &"route_battle_current")
+
+
+func test_mystery_offer_has_the_sign_of_the_firm() -> void:
+	var n := {"kind": "choice", "state": "current", "mystery": true, "room": "event", "firm": "", "door": ""}
+	assert_eq(ROUTE.node_id(n, false, "nimbus"), &"route_event_nimbus_current")
+	assert_eq(ROUTE.node_id(n.merged({"room": "shop"}, true), false, "nimbus"), &"route_shop_current")
+
+
+## Wchodzi w drzwi „?”, za którymi na pewno jest `room`.
+func _enter_mystery(room: String) -> void:
+	var plan: Array = PLAN.duplicate(true)
+	for e: Dictionary in plan:
+		e["stops"] = []
+	plan[1]["stops"] = ["choice"]
+	var path := "phase.route.choice.mystery."
+	FLOW.start({"ui.route_bar": true, path + "chance": 1.0, path + "weights": {room: 1}}, [plan])
+	_sync()
+	assert_true(FLOW.until(PhaseSystem.CHOICE))
+	_sync()
+	assert_eq(_hud.route._node_id(1), &"route_choice_current", "przed wejściem nic nie zdradza „?”")
+	for o: Dictionary in Run.phase.choice.options:
+		if o["kind"] == "mystery":
+			assert_true(bool(GameAPI.decide({"id": "choice_pick", "params": {"index": o["index"]}})["ok"]))
+	_sync()
 
 
 ## Autor: po najechaniu na trasę nie dzieje się nic, także gdy da się zacząć falę.

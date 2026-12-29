@@ -1,10 +1,12 @@
 # Sonda „Co dalej?” (wspólny ekran druków ChoiceFullscreen + ChoiceOffers.room) w prawdziwej grze: zrzuty na raz.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 10
 #     --path . res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
-#     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek] [--lang=pl|en] [--rm]
+#     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek,znak] [--lang=pl|en] [--rm]
 # trzy – sala, Sklep, oferta; dwoje – dwie sale; siarka – oferta drugiej firmy; najechanie – wskazany Sklep;
-# wybor – pieczątka na Sklepie; premia – premia uznaniowa do porównania; samouczek – wtrącenie a_choice.
-# Film (--write-movie zamiast --shots): --film-door=swarm|shop|event [--film-floor=<n>] – fala przed „Co dalej?” →
+# wybor – pieczątka na Sklepie; premia – premia uznaniowa do porównania; samouczek – wtrącenie a_choice;
+# znak – jedne drzwi „?”.
+# Film (--write-movie zamiast --shots): --film-door=swarm|shop|event|mystery [--film-floor=<n>]
+# [--room=<co za „?”>] – fala przed „Co dalej?” →
 # wybór drzwi kursorem → pokój w miejscu klocka z drzwiami, kursor na pasku trasy → następny przystanek.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
@@ -36,7 +38,9 @@ func _start(step: String) -> void:
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.enabled": true, "phase.transitions.start_title": false,
 		PATH + "pool": mine, PATH + "doors_min": ids.size(), PATH + "doors_max": ids.size(),
 		"phase.route.firms.good_chance": float(step != "siarka"), "phase.route.firms.min_chance": 0.0,
-		"phase.route.gen.shop.count": [[1, 0, 0]]}})  # bez innego Sklepu, żeby drzwi do niego zawsze były w puli
+		"phase.route.gen.shop.count": [[1, 0, 0]],  # bez innego Sklepu, żeby drzwi do niego zawsze były w puli
+		PATH + "mystery.chance": float(step == "znak"),
+		PATH + "mystery.weights": {str(_arg.get("room", "mini_boss")): 1}}})
 	Run.earn(&"blood", 4000, &"probe")
 	_build_traps()
 
@@ -84,7 +88,7 @@ func _shot(file: String, after: float) -> void:
 
 
 func _film_door(id: String) -> void:
-	_start("trzy")
+	_start("znak" if id == "mystery" else "trzy")
 	_cursor = ProbeCursor.add_to(self, REST)
 	var flow := get_tree().root.find_child("PhaseOfferFlow", true, false) as PhaseOfferFlow
 	var floor_no := int(_arg.get("film-floor", "2"))
@@ -104,13 +108,14 @@ func _film_door(id: String) -> void:
 			_target = flow.rooms.forms()[int(o["index"])].get_global_rect().get_center()
 	await _wait(1.8)
 	_click()
-	await _phase({"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT}.get(id, PhaseSystem.BREAK))
+	await _phase({"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT}.get(
+		_room(id), PhaseSystem.HORDE_READY if _room(id) == "mini_boss" else PhaseSystem.BREAK))
 	_target = REST
 	_mark("pokoj")
 	await _wait(3.0)
 	await _hover_route()
 	_mark("koniec")
-	match id:
+	match _room(id):
 		"shop":
 			await _press_play()
 		"event":
@@ -119,6 +124,11 @@ func _film_door(id: String) -> void:
 			await _play_room()
 	_mark("dalej")
 	await _wait(4.0)
+
+
+## Co jest za drzwiami `id`.
+func _room(id: String) -> String:
+	return str(_arg.get("room", "mini_boss")) if id == "mystery" else id
 
 
 ## Start fali klawiszem w panelu, chwila walki i koniec akcją debug.

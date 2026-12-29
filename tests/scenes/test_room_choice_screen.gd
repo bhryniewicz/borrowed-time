@@ -27,13 +27,14 @@ func after_each() -> void:
 	TranslationServer.set_locale("en")
 
 
-func _open(ids: Array) -> ChoiceFullscreen:
+func _open(ids: Array, over := {}) -> ChoiceFullscreen:
 	DB.reset_overrides()
 	var pool: Dictionary = DB.balance.get_value(PATH + "pool")
 	var mine := {}
 	for id: String in ids:
 		mine[id] = pool[id]
-	Flow.start({PATH + "pool": mine, PATH + "doors_min": ids.size(), PATH + "doors_max": ids.size()}, [PLAN, PLAN])
+	Flow.start({PATH + "pool": mine, PATH + "doors_min": ids.size(), PATH + "doors_max": ids.size()}.merged(over, true),
+		[PLAN, PLAN])
 	assert_true(Flow.until(PhaseSystem.CHOICE))
 	_flow = PhaseOfferFlow.new()
 	add_child_autofree(_flow)
@@ -120,6 +121,26 @@ func test_every_room_has_its_picture_and_fits_in_both_languages() -> void:
 				var o: Dictionary = (pool[id] as Dictionary).merged({"index": 0, "id": id, "firm": firm,
 					"count": 88 if pool[id]["kind"] == "battle" else 0})
 				_check_sheet(ChoiceOffers.room(o, HALL), "%s %s %s" % [loc, id, firm])
+
+
+## Drzwi „?”: znak na zamkniętym skrzydle i podpowiedź, bez pokoju za drzwiami, liczby stworów i nagrody.
+func test_mystery_door_shows_the_sign_and_hides_the_room() -> void:
+	for loc: String in ["en", "pl"]:
+		TranslationServer.set_locale(loc)
+		var s := _open(["swarm", "elite"], {PATH + "mystery.chance": 1.0})
+		var o: Dictionary = _options().filter(func(d: Dictionary) -> bool: return d["kind"] == "mystery")[0]
+		var form := s.forms()[int(o["index"])]
+		var t := _texts(form)
+		assert_string_contains(t, tr("UI_CHOICE_MYSTERY").to_upper())
+		assert_string_contains(t, tr("UI_CHOICE_MYSTERY_DESC"))
+		assert_string_contains(t, tr("UI_CHOICE_COUNT_FMT").format({"n": "?"}).to_upper())
+		assert_false(t.contains(tr("UI_CHOICE_NO_CREATURES").to_upper()), "nie obiecuje pustego pokoju")
+		var offer := ChoiceOffers.room(o, HALL)
+		var files: Array = offer["layers"].map(func(l: Array) -> String:
+			var a := l[0] as AtlasTexture
+			return ((l[0] if a == null else a.atlas) as Texture2D).resource_path.get_file())
+		assert_eq(files, ["choice_mystery_door_leaf.png", "choice_mystery_door_frame.png"], "nic za drzwiami")
+		_check_sheet(offer, "%s mystery" % loc)
 
 
 func _check_sheet(offer: Dictionary, what: String) -> void:

@@ -132,6 +132,7 @@
   "steps": 6,
   "tones": 12,
   "warp_px": 3,
-  "rise": 26
+  "rise": 26,
+  "dense": 1.2
  }
 }

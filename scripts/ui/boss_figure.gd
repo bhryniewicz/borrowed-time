@@ -7,8 +7,8 @@
 # zapasowo `boss_mini` / `boss_main` (źródła wszystkich: art/v3/three/boss_figures/).
 # Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez drgania, błysku i rozpadu.
 # Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej jasność
-# zamiast wspólnej (ciemne postacie; gain, gamma), `smoke` – postać z dymu: shaders/boss_smoke.gdshader (pola = parametry),
-# bez konturu. Kontur jest jeden dla wszystkich: ui.creature_outline.
+# zamiast wspólnej (ciemne postacie; gain, gamma), `smoke` – postać z dymu: shaders/boss_smoke.gdshader (pola =
+# parametry), bez konturu. Kontur jest jeden dla wszystkich: ui.creature_outline.
 class_name BossFigure
 extends Control
 

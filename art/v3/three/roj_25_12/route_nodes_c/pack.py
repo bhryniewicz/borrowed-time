@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
-KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur")
+KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery")
 WIDE = ("boss", "floor_boss")
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
@@ -41,7 +41,7 @@ ENAMEL = {"battle": [C["void-2"], C["panel"], mid("panel", "ash-light", .5), C["
           "boss": [C["scab-dark"], mid("scab-dark", "scab", .6), C["scab"], mid("scab", "blood", .35)],
           "shop": [C["void-2"], mid("void-2", "flesh-dark", .15), mid("panel", "flesh-dark", .24), mid("panel", "flesh-dark", .42)],
           "event": [mid("void", "volt-dark", .2), mid("void-2", "volt-dark", .28), mid("panel", "volt-dark", .34), mid("panel", "volt-dark", .5)]}
-ENAMEL["choice"] = ENAMEL["battle"]
+ENAMEL["choice"] = ENAMEL["mystery"] = ENAMEL["battle"]
 ENAMEL["floor_boss"] = ENAMEL["mini_boss"]
 ENAMEL["event_nimbus"] = ENAMEL["event"]
 ENAMEL["event_sulphur"] = ENAMEL["boss"]

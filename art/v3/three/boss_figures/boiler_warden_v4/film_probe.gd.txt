@@ -1,48 +1,32 @@
-extends "res://tests/scenes/boss_view_probe.gd"
-# Prawdziwa walka z wgraną figurą, kadry JPG co klatkę; sonda ustawia tylko plan, życie i atak bossa.
-var _n := 0
-var _k := 0
+extends "res://tests/scenes/boss_r1_probe.gd"
+# Prawdziwa walka; sonda tylko zadaje jeden mocny cios (gaśnie latarnia) i na końcu zostawia bossowi 1 życia.
 var _was := ""
-var _rec := false
+var _s0 := -1.0
+var _step := 0
 
 
-func _hold() -> void:  # boss nie drepcze w miejscu
-	pass
-
-
-func _tick() -> void:
-	_n += 1
+func _process(delta: float) -> void:
 	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
-	if fig == null:
+	if fig == null or not fig.active():
 		return
-	var now := "%s aktywny=%s stempel=%s swiatlo=%s" % [fig._tape.state, fig.active(), BossEndStamp.playing != null and BossEndStamp.playing._t >= 0.0, str((Run.phase.ability.to_json() as Dictionary).get("state", {}).get("phase", "")) if Run.phase != null and Run.phase.ability != null else ""]
+	_s0 = maxf(_s0, 0.0) + delta
+	var now := "%s" % fig._tape.state
 	if now != _was:
 		_was = now
-		print("K ", _k, " ", now, " ", fig.position.round())
-
-
-func _grab() -> void:
-	if _rec:
-		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
-		_k += 1
-
-
-func _fight() -> void:
-	RenderingServer.render_loop_enabled = true
-	get_tree().process_frame.connect(_tick)
-	RenderingServer.frame_post_draw.connect(_grab)
-	_boss().attack = float(_o.get("attack", "3"))
-	for s: StringName in [&"boss_ability_announced", &"boss_ability_fired", &"boss_killed"]:
-		EventBus.connect(s, func(p: Dictionary) -> void: print("K ", _k, " ZDARZENIE ", s, " ", p.get("ability", "")))
-	await _wait(float(_o.get("skip", "0.5")))
-	_rec = true
-	await _wait(float(_o.get("film1", "9")))
-	_boss().hp = roundf(float(Run.phase.boss_hp_max) * 0.72)  # mocny cios: gaśnie latarnia
-	Run.phase.boss_hp = int(_boss().hp)
-	Run.phase.ability.on_hurt()
-	print("K ", _k, " MOCNY CIOS")
-	await _wait(float(_o.get("film2", "13")))
-	_boss().hp = 1.0
-	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
-	await _wait(4.0)
-	get_tree().quit()
+		print("STAN %s klatka_filmu=%d s=%.1f %s" % [now, Engine.get_frames_drawn(), _s0, fig.position.round()])
+	var boss: VictimSystem.VictimInst = null
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		if v.boss != &"":
+			boss = v
+	if boss != null:
+		boss.attack = 3.0
+	if boss == null:
+		return
+	if _step == 0 and _s0 > 11.0:
+		_step = 1
+		boss.hp = roundf(float(Run.phase.boss_hp_max) * 0.7)
+		Run.phase.boss_hp = int(boss.hp)
+		Run.phase.ability.on_hurt()
+	elif _step == 1 and _s0 > 20.0:
+		_step = 2
+		boss.hp = 1.0

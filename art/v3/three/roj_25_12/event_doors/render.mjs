@@ -1,11 +1,11 @@
-// THREE_DIR=<.../node_modules/three> node render.mjs --m=heaven|hell --out=<katalog roboczy> [--q=16] [--layers=amb,green,...]
+// THREE_DIR=<.../node_modules/three> node render.mjs --m=heaven|hell|mystery --out=<katalog roboczy> [--q=16] [--layers=amb,green,...]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { execSync } from 'node:child_process';
 const here = path.dirname(fileURLToPath(import.meta.url)), req = createRequire(import.meta.url);
 let pw; try { pw = req('playwright'); } catch { pw = req(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
 const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || `--${n}=${d}`).slice(n.length + 3);
 const out = arg('out', '/tmp/event_doors'), q = +arg('q', 16), three = process.env.THREE_DIR; fs.mkdirSync(out, { recursive: true });
 const font = path.join(here, '../../../../../assets/fonts/GrenzeGotisch-Variable.ttf');
-const mod = arg('m', 'heaven'), GR = ['f', 'd0', 'd1', 'd2', 'd3', 'd4', ...(mod === 'hell' ? ['k'] : [])], LS = 'amb,key,a,emit,normal,depth';
+const mod = arg('m', 'heaven'), GR = mod === 'mystery' ? ['f', 'd0'] : ['f', 'd0', 'd1', 'd2', 'd3', 'd4', ...(mod === 'hell' ? ['k'] : [])], LS = 'amb,key,a,emit,normal,depth';
 const DEF = GR.flatMap((g) => LS.split(',').map((l) => `${g}_${l}`)).join(',');
 const srv = http.createServer((r, s) => {
   const u = r.url.split('?')[0];

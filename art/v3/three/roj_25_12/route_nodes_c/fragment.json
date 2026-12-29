@@ -681,6 +681,74 @@
     64,
     84
    ]
+  },
+  "mystery_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mystery_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mystery_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mystery_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
   }
  },
  "layout": {

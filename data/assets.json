@@ -18862,7 +18862,7 @@
     {"id": "boss_fig_angel_sulphur_attack", "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_attack.png", "category": "Animacje", "size": [672, 500], "scale": 1, "display_scale": 0.8, "filter": "linear", "frames": 18, "fps": 15.0, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 10, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres", "animations": ["boss_fig_angel_sulphur_attack"], "anchor": [352, 484], "figure_h": 428.1, "status": "placeholder", "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)", "note": "cios: klapy szeroko na sztorc, palenisko się otwiera, potem klapy zatrzaskują się jak miech, prawa ręka uderza, z brzucha bucha żar; hit_frame = uderzenie"},
     {"id": "boss_fig_angel_sulphur_hit", "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_hit.png", "category": "Animacje", "size": [672, 500], "scale": 1, "display_scale": 0.8, "filter": "linear", "frames": 8, "fps": 24.0, "loop": false, "durations": [1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 0, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres", "animations": ["boss_fig_angel_sulphur_hit"], "anchor": [352, 484], "figure_h": 428.1, "status": "placeholder", "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)", "note": "trafienie: odrzut, klapy zatrzaskują się i dzwonią, iskry z klatki"},
     {"id": "boss_fig_angel_sulphur_die", "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_die.png", "category": "Animacje", "size": [672, 500], "scale": 1, "display_scale": 0.8, "filter": "linear", "frames": 28, "fps": 14.0, "loop": false, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 17, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres", "animations": ["boss_fig_angel_sulphur_die"], "anchor": [352, 484], "figure_h": 428.1, "cols": 14, "status": "placeholder", "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)", "note": "śmierć: kraty pękają, klapy odpadają po kolei, osiada w szacie i wali się na bok (hit_frame), aureola odtacza się i kładzie, żar gaśnie, stos się kruszy"},
-    {"id": "boss_fig_overtime", "file": "assets/sprites/v3/cellar/boss_fig_overtime.png", "size": [177, 119], "scale": 1, "display_scale": 1, "frames": 1, "category": "Postacie", "status": "placeholder", "filter": "linear", "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)", "note": "Boss losowy 3 na polu (BossFigure): istota z dymu z litym zegarem w piersi (shaders/boss_smoke.gdshader); taśmy _idle, _walk, _attack, _hit, _die.", "smoke": {"grain": 2, "steps": 6, "tones": 12, "warp_px": 3, "rise": 26}},
+    {"id": "boss_fig_overtime", "file": "assets/sprites/v3/cellar/boss_fig_overtime.png", "size": [177, 119], "scale": 1, "display_scale": 1, "frames": 1, "category": "Postacie", "status": "placeholder", "filter": "linear", "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)", "note": "Boss losowy 3 na polu (BossFigure): istota z dymu z litym zegarem w piersi (shaders/boss_smoke.gdshader); taśmy _idle, _walk, _attack, _hit, _die.", "smoke": {"grain": 2, "steps": 6, "tones": 12, "warp_px": 3, "rise": 26, "dense": 1.2}},
     {"id": "boss_fig_overtime_idle", "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_idle.png", "category": "Animacje", "size": [544, 366], "scale": 1, "display_scale": 0.8881, "filter": "linear", "frames": 24, "fps": 10, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": null, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres", "animations": ["boss_fig_overtime_idle"], "anchor": [272, 340], "figure_h": 335, "status": "placeholder", "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)", "note": "zawis: dym unosi się i wolno wiruje, postać gęstnieje i rzednie, wahadło chodzi, wskazówki idą"},
     {"id": "boss_fig_overtime_walk", "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_walk.png", "category": "Animacje", "size": [544, 366], "scale": 1, "display_scale": 0.8881, "filter": "linear", "frames": 24, "fps": 12, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": null, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres", "animations": ["boss_fig_overtime_walk"], "anchor": [272, 340], "figure_h": 335, "walk_px_s": 35, "status": "placeholder", "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)", "note": "lot w prawo: przód zwarty, dym ciągnie się długim ogonem za postacią"},
     {"id": "boss_fig_overtime_attack", "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_attack.png", "category": "Animacje", "size": [544, 366], "scale": 1, "display_scale": 0.8881, "filter": "linear", "frames": 16, "fps": 14, "loop": true, "durations": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "hit_frame": 9, "gore": "none", "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres", "animations": ["boss_fig_overtime_attack"], "anchor": [272, 340], "figure_h": 335, "status": "placeholder", "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)", "note": "cios: dym zbiera się i wyrzuca pasmo za wskazówką wysuniętą z tarczy; hit_frame = cięcie"},
@@ -26179,6 +26179,70 @@
       "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
+      "id": "route_mystery_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mystery_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mystery_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mystery_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
       "id": "route_boss_done",
       "file": "assets/sprites/v3/roj/route_nodes_c_boss_done.png",
       "size": [
@@ -26908,6 +26972,38 @@
       "status": "placeholder",
       "source": "przemalowane deal_hell_door_leaf: art/v3/three/roj_25_12/choice_doors/repaint.py",
       "note": "skrzydło drzwi Sklepu (brązowe): 0 zamknięte … 4 otwarte; pod futryną w (246, 40); druki „Co dalej?” (ChoiceOffers.room)"
+    },
+    {
+      "id": "choice_mystery_door_frame",
+      "file": "assets/sprites/v3/roj/choice_mystery_door_frame.png",
+      "size": [
+        924,
+        850
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "przemalowane deal_hell_door_frame: art/v3/three/roj_25_12/choice_doors/repaint.py",
+      "note": "futryna drzwi „?” (śliwkowe), otwór przezroczysty; druki „Co dalej?” (ChoiceOffers.room)"
+    },
+    {
+      "id": "choice_mystery_door_leaf",
+      "file": "assets/sprites/v3/roj/choice_mystery_door_leaf.png",
+      "size": [
+        432,
+        600
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/event_doors/ (m=mystery) + art/v3/three/roj_25_12/choice_doors/repaint.py",
+      "note": "zamknięte skrzydło ze świecącym „?”, jedna klatka (nic za nim nie widać); pod futryną w (246, 40); druki „Co dalej?” (ChoiceOffers.room)"
     },
     {
       "id": "deal_heaven_booth",

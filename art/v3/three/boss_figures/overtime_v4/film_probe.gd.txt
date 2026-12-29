@@ -1,63 +1,58 @@
 extends "res://tests/scenes/boss_view_probe.gd"
-# Film z prawdziwej walki: taśmy figury podmienione TYLKO W PAMIĘCI na pliki z --dir (boss_fig_overtime_<stan>.png + tasmy.json).
-# Boss idzie sam, bije Maszyny i obrywa od pułapek wg zasad gry; na koniec ginie. Kadry: --shots=<kat>/f_#####.jpg co klatkę.
-const W := 544
-var _new := {}
-var _fig: BossFigure
-var _rec := false
+# Film z prawdziwej walki: wejście, lot, umiejętność, trafienia, śmierć. Kadry: _o.shots/klatki.
 var _k := 0
 
 
-func _hold() -> void:  # boss nie drepcze w miejscu
+func _hold() -> void:
 	pass
 
 
-func _load() -> void:
-	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(_o["dir"]) + "/tasmy.json"))
-	for s: String in meta:
-		var tex := ImageTexture.create_from_image(Image.load_from_file("%s/boss_fig_overtime_%s.png" % [_o["dir"], s]))
-		var fr := SpriteFrames.new()
-		fr.add_animation(&"x")
-		fr.set_animation_speed(&"x", float(meta[s]["fps"]))
-		for i in int(meta[s]["frames"]):
-			var a := AtlasTexture.new()
-			a.atlas = tex
-			a.region = Rect2(i * W, 0, W, 366)
-			fr.add_frame(&"x", a)
-		_new[StringName(s)] = fr
+func _fig() -> BossFigure:
+	return get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
 
 
-func _swap() -> void:
-	_fig = get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
-	if _fig == null or not _fig._tape.has(&"walk") or _fig._tape._sets[&"walk"]["frames"] == _new[&"walk"]:
-		return
-	for s: StringName in _new:
-		_fig._tape._sets[s]["frames"] = _new[s]
-		_fig._tape._sets[s]["anim"] = &"x"
-	_fig._tape._show(0)
-	print("PODMIANA ", _fig._tape._sets.keys())
+func _log(n: String) -> void:
+	print("K ", _k, " ", n, " ", _fig()._tape.state, ":", _fig()._tape.frame, " ", _fig().position.round())
 
 
 func _grab() -> void:
-	if _rec:
-		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
-		if _k % 15 == 0:
-			print("K ", _k, " ", _fig._tape.state, " ", _fig.position.round(), " zycie ", Run.phase.boss_hp, " bije ", _fig.attack_to)
-		_k += 1
+	get_viewport().get_texture().get_image().save_jpg("%s/f/f_%05d.jpg" % [_o["shots"], _k], 0.95)
+	if _k % 10 == 0:
+		_log("")
+	_k += 1
 
 
 func _fight() -> void:
-	_load()
-	_boss().attack = float(_o.get("attack", "3"))  # jak w planach pięter (data/floors.json: boss_attack)
-	_swap()
-	get_tree().process_frame.connect(_swap)
+	DirAccess.make_dir_recursive_absolute("%s/f" % _o["shots"])
+	_boss().attack = 3.0
 	RenderingServer.frame_post_draw.connect(_grab)
-	await _wait(float(_o.get("skip", "1")))
-	_rec = true
 	RenderingServer.render_loop_enabled = true
-	await _wait(float(_o.get("film", "16")))
+	await _wait(4.0)
+	RenderingServer.render_loop_enabled = false
+	for i in 900:
+		await get_tree().process_frame
+		_boss().hp = maxf(_boss().hp, 60000.0)
+		if absf(_fig().position.x - 620.0) < 14.0 and _fig().position.y > 600.0:
+			break
+		_boss().dist += 3.0
+	_log("sala")
+	for v: VictimSystem.VictimInst in Run.chute.waiting():
+		if v.boss == &"":
+			v.hp = 1.0
+	RenderingServer.render_loop_enabled = true
+	var t := 0.0
+	while t < 11.0 and (t < 5.0 or _told().is_empty()):
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	_log("UMIEJETNOSC %s" % str(_told().get("ability", "")))
+	await _wait(3.5)
+	for i in 3:
+		_fig().strike(120)
+		_log("CIOS")
+		await _wait(1.5)
 	_boss().hp = 1.0
 	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
-	print("SMIERC ", _k)
+	_log("SMIERC")
 	await _wait(3.0)
+	print("KONIEC ", _k)
 	get_tree().quit()

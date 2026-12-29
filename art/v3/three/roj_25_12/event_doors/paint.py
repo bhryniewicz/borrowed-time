@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Rendery świateł (*.f32) -> malowane drzwi. python3 paint.py <raw_heaven> <raw_hell> <katalog wyniku> [heaven hell]
+Drzwi „?”: python3 paint.py - <raw_mystery> <katalog roboczy> mystery – samo zamknięte skrzydło, potem ../choice_doors/repaint.py.
 Pędzel, kontur i wycięcie jak w deal_heaven/paint.py; nastrój obu firm = słownik MIX."""
 import sys
 import cv2, numpy as np
 from numba import njit
 from PIL import Image
-RAWS, OUT = {'heaven': sys.argv[1], 'hell': sys.argv[2]}, sys.argv[3]; WHAT = sys.argv[4:] or ['heaven', 'hell']; RAW = ''
+RAWS, OUT = {'heaven': sys.argv[1], 'hell': sys.argv[2], 'mystery': sys.argv[2]}, sys.argv[3]; WHAT = sys.argv[4:] or ['heaven', 'hell']; RAW = ''
 A3 = lambda *c: np.array(c, np.float32)
 HEX = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
 VOID = HEX('#1b1a1d')
@@ -91,6 +92,7 @@ BOX = (246, 40, 678, 640)      # skrzydło wycięte do otworu (x0, y0, x1, y1) �
 MIX = {  # amb, key, a (świetlówki / latarnie), emit
     'heaven': (A3(.112, .106, .142), A3(.70, .63, .61), A3(.20, .44, .92) * .40, A3(.80, .92, 1.0)),
     'hell': (A3(.115, .072, .088), A3(.62, .42, .36), A3(1.0, .26, .10) * .80, A3(1.0, .62, .42))}
+MIX['mystery'] = MIX['hell']
 
 def tone(r, m, k=1.0):
     a, b, c, e = MIX[m]; s = r['amb'] * a + r['key'] * b * k + r['a_'] * c + r['emit'] * e
@@ -114,10 +116,10 @@ def door(m):
     p = glowing(brush(s, 4, FINE, .6, relief=.08), f, m)
     fog = step(560, 850, Y + 120 * (fbm(W, H, 240, 110, 4, 7) - .5)) * (.2 + .8 * fbm(W, H, 260, 90, 4, 12)) * .5; col = A3(.17, .21, .34) if m == 'heaven' else A3(.25, .11, .12)
     p = p * (1 - fog)[..., None] + col * fog[..., None]
-    a = step(.15, .85, f['a']); save(np.dstack([p, a]), f'deal_{m}_door_frame.png')
+    a = step(.15, .85, f['a']); m == 'mystery' or save(np.dstack([p, a]), f'deal_{m}_door_frame.png')
     x0, y0, x1, y1 = BOX; fr = []
     sh = blur(1 - hole, 16)                                                    # cień futryny na skrzydle
-    for i in range(5):
+    for i in range(1 if m == 'mystery' else 5):
         r = get(f'd{i}'); d = tone(r, m, (1, .86, .62, .40, .30)[i]) * (1 - .75 * np.clip(sh, 0, 1) ** 1.3)[..., None]
         d = glowing(brush(d, 3, FINE, .75, relief=.07), r, m, .8); fr.append(cut(d, r['a'], 9)[y0:y1, x0:x1])
     save(np.concatenate(fr, 1), f'deal_{m}_door_leaf.png')

@@ -1,17 +1,14 @@
-# Pan Nadgodzina v4 – widmo z ilustracji (28.12.2026, w grze: `boss_fig_overtime*`)
-Postać i barwy: `boss_splash_overtime`; z małych demonów tylko kreska i cieniowanie. `a` zwarty, `b` rozwiany.
+# Pan Nadgodzina v4 – istota z dymu (29.12.2026, w grze: `boss_fig_overtime*`)
+Ciało = kłębiący się dym, lite są tylko zegar, wahadło, zębatki i końce szponów. Poza i barwy: `boss_splash_overtime`. Wersja w litym płaszczu: git `ce9010e`.
 ```
-THREE_DIR=<pakiet three> ./render.sh <raw> [a:0 b:0]
-python3 paint.py <raw>/a_0 <ekran.png> <gra.png>   # 544×366, stopy (272, 340), bez konturu, jasność pod shader
-python3 plansza.py <robocze> <chwila sali>         # sala: sala_probe.gd.txt (--dir --shots --order=a,b)
+THREE_DIR=<pakiet three> PX=64 N=3 python3 bufory.py <wynik> [idle walk:0,6 …]   # bryła → źródło dymu + pomalowane atrybuty (powtórka tylko po zmianie bryły lub ruchu)
+python3 dym.py <wynik> [idle walk …]                                             # dym → kl/*.png i taśmy 544×366, stopy (272, 340)
+python3 wgraj.py <wynik>                                                         # taśmy, sprite, manifest; potem import Godota
+python3 pokaz.py <wynik> <kadr sali> <katalog>                                   # klatki.png, ruch.mp4
 ```
-`parts.js` klocki siatek, `figure.js` budowa i POZA, `stage.js` bufory i strzępienie, `paint.py` farba, `look.json` barwy.
-## Ruch (taśmy: `ruch.js`)
-```
-THREE_DIR=… PX=128 python3 tasmy.py <wynik> [idle walk:0,6 …]   # bufory → farba → taśmy PNG 544×366; PX=64 = szybka próba
-python3 podglad.py <wynik> <plik.png> <skala> <kolumny> idle:0,12 …  # klatki z konturem gry
-python3 pokaz.py <wynik> <kadr sali>                              # klatki.png, ruch.mp4 (czyta tasmy.json: klatki, fps)
-```
-`film_probe.gd.txt` – film z prawdziwej walki, taśmy podmienione tylko w pamięci. idle 24 · walk 24 · attack 16 (cios 9) · hit 8 · die 24.
-Pola pozy: `ph` faza fali, `amp`, `lift`, `lean`, `trail` odpływ dołu, `dx`, `tear` rozwianie, `thin` wędrujące przerzedzenia, `armL/R`, `curl` palce, `pend`, `hour/min/sec`, `minLen` + `smear` (cięcie wskazówką), `spin`, `spread`, `life` (płatki i smugi), `rip` + `burst` (trafienie), `dis` (rozwianie od dołu), `cx cy cr` zegar, `fx fy fr` wahadło, `gfall` zębatki, `dim` światło.
-Dół ciała czyta pozę sprzed `lag` klatek (opóźnienie materii). Strzępy, dziury, plamy farby i połowa światła są liczone z pozy `REST` (b), więc idą z ciałem. Liczba i siatka części musi być w każdej pozie ta sama.
+`parts.js`, `figure.js`, `ruch.js` bryła, budowa i POZA · `stage.js` dwa przebiegi (materia = źródło dymu, atrybuty) · `paint.py` farba atrybutów · `look.json` barwy (`dym`, `swiatlo`) i parametry shadera (`smoke`) · `shader_py.py` shader gry w Pythonie · `film_probe.gd.txt` film z walki.
+## Dym (`dym.py`)
+Sylwetka płaszcza rodzi gęstość; pole prędkości (`WIATR` + wiry z szumu bezźródłowego) ją niesie, gęstość gaśnie z wiekiem (`zycie`). Pole i źródło są okresowe, a rozbieg trwa 2 pętle, więc pętla zamyka się bez skoku. Szum kłębów płynie tym samym wiatrem i wygryza dziury (`gryz`), światło idzie z góry-lewej przez dym, rdzeń ciemny i gęsty. Cios, trafienie i śmierć: `EX` (podmuch `v`, siła źródła `src`).
+Krycie w taśmie: 1 = lite, < 1 = gęstość dymu. Progi, kratkę 2 px, falowanie i przenikanie klatek robi `shaders/boss_smoke.gdshader` (pole `smoke` wpisu figury; bez konturu gry).
+## Ruch (`ruch.js`)
+idle 24 · walk 24 · attack 16 (cios 9) · hit 8 · die 24. Pola pozy: `ph` faza fali, `amp`, `lift`, `lean`, `trail` odpływ dołu, `dx`, `tear`, `thin`, `armL/R`, `curl` palce, `pend`, `hour/min/sec`, `minLen` + `smear` (cięcie), `spin`, `spread`, `life`, `rip` + `burst`, `dis`, `cx cy cr` zegar, `fx fy fr` wahadło, `gfall` zębatki, `dim` światło. Dół ciała czyta pozę sprzed `lag` klatek. Liczba i siatka części musi być w każdej pozie ta sama. Ruch zegara zmieniony = nowe punkty `chest` w `data/boss_fx/overtime.json`.

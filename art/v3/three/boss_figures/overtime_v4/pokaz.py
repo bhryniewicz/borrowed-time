@@ -1,33 +1,32 @@
 #!/usr/bin/env python3
-"""Arkusz wszystkich klatek i film na tle sali. python3 pokaz.py <wynik z tasmy.json i taśmami> <kadr sali.png 1920×1080> -> klatki.png, ruch.mp4"""
-import json, subprocess, sys
-import numpy as np
-from podglad import ekran, C, Image, ImageDraw, ImageFont
-from podglad import A
-O, SALA = A[1:3]
-M = json.load(open(f'{O}/tasmy.json')); F = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s); T = (230, 215, 205)
-NAZ = {'idle': 'SPOCZYNEK – zawis, oddech widma', 'walk': 'RUCH – sunie pochylony, smuga za nim', 'attack': 'ATAK – cofnięcie, cięcie wydłużoną wskazówką', 'hit': 'TRAFIENIE – rwie się na strzępy i zrasta', 'die': 'ŚMIERĆ – zegar staje, rozwianie od dołu, spada zegar'}
-kl = {n: [Image.open(f'{O}/boss_fig_overtime_{n}.png').crop((i * 544, 0, i * 544 + 544, 366)) for i in range(m['frames'])] for n, m in M.items()}
-k = .8143; W, H, KOL = int(544 * k), int(366 * k), 8; rows = {n: -(-len(v) // KOL) for n, v in kl.items()}   # klatka w wielkości z ekranu gry
-P = Image.new('RGB', (W * KOL + 40, 20 + sum(70 + r * (H + 8) for r in rows.values())), (58, 56, 72)); d = ImageDraw.Draw(P); y = 20
-for n, v in kl.items():
-    m = M[n]; d.text((20, y), f"{NAZ[n]}  ·  {n}  ·  {len(v)} klatek, {m['fps']} kl./s" + (f"  ·  cios w klatce {m['hit_frame']}" if n == 'attack' else ''), font=F(34), fill=T); y += 60
-    for i, im in enumerate(v): e = ekran(im, k, 1, C['boss_gain'], C['boss_gamma'], 0); x = 20 + i % KOL * W; yy = y + i // KOL * (H + 8); P.paste(e, (x, yy), e); d.text((x + 6, yy + 4), str(i), font=F(18), fill=(160, 155, 175))
-    y += rows[n] * (H + 8) + 10
-P.save(f'{O}/klatki.png'); print(P.size)
-# film ×3: tło = wycinek sali powiększony tak samo jak postać (px ekranu gry × 3/k)
-z = 3; vw, vh = 544 * z, 366 * z; cw, ch = round(vw / (z / k)), round(vh / (z / k)); bg = Image.open(SALA).convert('RGB').crop((330, 200, 330 + cw, 200 + ch)).resize((vw, vh), Image.LANCZOS)
-FPS = 60; ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {vw}x{vh} -r {FPS} -i - -c:v libx264 -crf 17 -pix_fmt yuv420p {O}/ruch.mp4'.split(), stdin=subprocess.PIPE)
-def rama(im, txt): f = bg.copy(); e = ekran(im, z, 1, C['boss_gain'], C['boss_gamma'], 0); f.paste(e, (0, 0), e); ImageDraw.Draw(f).text((24, vh - 60), txt, font=F(34), fill=T, stroke_width=3, stroke_fill=(20, 18, 26)); return f.tobytes()
-R = {n: [rama(im, NAZ[n]) for im in v] for n, v in kl.items()}; t = 0.; done = 0
-def gra(b, s):
-    global t, done
-    t += s; m = round(t * FPS) - done; done += m
-    for _ in range(m): ff.stdin.write(b)
-for n, ile in (('idle', 3), ('walk', 3), ('attack', 3), ('hit', 3), ('die', 2)):
-    for _ in range(ile):
-        for b in R[n]: gra(b, 1 / M[n]['fps'])
-        if n == 'hit':
-            for b in R['walk'][:6]: gra(b, 1 / M['walk']['fps'])
-        if n == 'die': gra(R[n][-1], .5)
-ff.stdin.close(); ff.wait(); print('film', t, 's')
+"""Pokaz: python3 pokaz.py <wynik z kl/> <kadr sali 1920×1080> <katalog> [<stara taśma idle.png>] -> klatki.png, ruch.mp4, figury.png (części planszy)."""
+import subprocess, sys
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+import shader_py as sp
+O, SALA, OUT = sys.argv[1:4]; K = .8143; F = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s); T = (230, 215, 205)
+M = {'idle': (24, 10, 'SPOCZYNEK – dym unosi się i wiruje'), 'walk': (24, 12, 'LOT – ogon dymu ciągnie się z tyłu'), 'attack': (16, 14, 'ATAK – dym zbiera się i wyrzuca pasmo (cios w klatce 9)'), 'hit': (8, 24, 'TRAFIENIE – dym rozerwany na boki i zbiera się z powrotem'), 'die': (24, 14, 'ŚMIERĆ – dym się rozwiewa, atrybuty spadają')}
+kl = {n: [np.asarray(Image.open(f'{O}/kl/{n}_{i:02d}.png')) for i in range(m[0])] for n, m in M.items()}; sala = np.asarray(Image.open(SALA).convert('RGB')); w, h = int(544 * K), int(366 * K)
+# arkusz na kratce
+KOL = 8; H = 20 + sum(56 + -(-m[0] // KOL) * (h + 6) for m in M.values()); P = np.full((H, w * KOL + 20, 3), (58, 56, 72), np.uint8); yy, xx = np.mgrid[0:h, 0:w]; krata = np.where(((yy // 12 + xx // 12) % 2)[..., None], 78, 52).astype(np.uint8).repeat(3, 2); y = 20; nap = []
+for n, m in M.items():
+    nap.append((y, f'{m[2]}  ·  {n}, {m[0]} klatek, {m[1]} kl./s')); y += 50
+    for i, f in enumerate(kl[n]): o = sp.ekran(f, K, 1); P[y + i // KOL * (h + 6):, 10 + i % KOL * w:][:h, :w] = sp.na(krata.copy(), o[:h, :w])
+    y += -(-m[0] // KOL) * (h + 6) + 6
+P = Image.fromarray(P); d = ImageDraw.Draw(P); [d.text((14, a), b, font=F(30), fill=T) for a, b in nap]; P.save(f'{OUT}/klatki.png')
+# film ×3 w 30 kl./s z przenikaniem klatek jak w shaderze
+z = 3; vw, vh = w * z // 2 * 2, h * z // 2 * 2; bg = cv2.resize(sala[560:560 + h, 330:330 + w], None, fx=z, fy=z, interpolation=cv2.INTER_NEAREST)[:vh, :vw]
+p = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {vw}x{vh} -r 30 -i - -c:v libx264 -crf 19 -pix_fmt yuv420p {OUT}/ruch.mp4'.split(), stdin=subprocess.PIPE)
+
+
+def mix(a, b, u):
+    lit = (a[..., 3] > 250) | (b[..., 3] > 250); al = a[..., 3:] * (1 - u) + b[..., 3:] * u; c = (a[..., :3] * (a[..., 3:] * (1 - u)) + b[..., :3] * (b[..., 3:] * u)) / np.maximum(al, 1); o = np.dstack([c, al]); o[lit] = a[lit]; return np.uint8(o)
+
+
+for n, ile in (('idle', 3), ('walk', 3), ('attack', 2), ('hit', 3), ('die', 2)):
+    k, fps, txt = kl[n], M[n][1], M[n][2]
+    for r in range(ile):
+        for j in range(round(len(k) / fps * 30)):
+            t = j / 30 * fps; i = int(t); b = k[(i + 1) % len(k)] if n in ('idle', 'walk') or i + 1 < len(k) else k[i]; f = Image.fromarray(sp.na(bg.copy(), sp.ekran(mix(k[i], b, t - i), K, z)[:vh, :vw])); ImageDraw.Draw(f).text((20, vh - 54), txt, font=F(30), fill=T, stroke_width=3, stroke_fill=(20, 18, 26)); p.stdin.write(f.tobytes())
+        if n in ('hit', 'die'): [p.stdin.write(f.tobytes()) for _ in range(12)]
+p.stdin.close(); p.wait()

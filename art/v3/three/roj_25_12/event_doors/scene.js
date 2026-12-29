@@ -1,4 +1,4 @@
-// Dwoje drzwi obcych firm w tym samym murze lochu. Warstwy: f = futryna (otwór pusty), d0…d4 = skrzydło na lewym
+// Dwoje drzwi obcych firm w tym samym murze lochu (m=mystery: skrzydło Siarki ze świecącym „?” zamiast okna i wideł). Warstwy: f = futryna (otwór pusty), d0…d4 = skrzydło na lewym
 // zawiasie, otwierane do środka, k = łańcuch z kłódką (dziś zamknięte). Próg y = 2.25, otwór: łuk 2×2, szczyt y = 7.55.
 import { THREE, M, mat, glow, mesh, group, box, cyl, rnd, pick, vary, G } from './kit.js';
 import { V, tube, slab, emblem } from './shapes.js';
@@ -63,9 +63,20 @@ if (HEAVEN) {
 }
 
 // ---------- skrzydło ----------
+/** „?” wycięte w skrzydle: żar za szybą w nitowanej żelaznej ramie; ten sam kształt co węzeł trasy (route_nodes_c/scene.js, mystery). */
+function question(X) {
+  const K = .092, CY = 4.93, c = new THREE.CatmullRomCurve3([[-9.4, -8.6], [-8, -14.6], [-.4, -18.2], [7.8, -15], [9.6, -8.4], [5.4, -2], [1, 2.4], [.2, 9]].map(([x, y]) => V([X + x * K, CY - y * K, 0])), false, 'centripetal');
+  const band = (w, e) => { const L = [], R = []; for (let i = 0; i <= 80; i++) { const p = c.getPoint(i / 80), d = c.getTangent(i / 80), o = i === 0 ? -e : i === 80 ? e : 0; L.push([p.x + d.x * o - d.y * w, p.y + d.y * o + d.x * w]); R.push([p.x + d.x * o + d.y * w, p.y + d.y * o - d.x * w]); }
+    const s = new THREE.Shape(); [...L, ...R.reverse()].forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return s; };
+  const put = (s, m, d, z, b) => mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: 12 }), m, [0, 0, z]);
+  put(band(.43, .14), iron, .14, 0, .05); put(band(.235, 0), glow('#ff5a1c', 1), .02, .20, 0); put(band(.13, -.02), glow('#ffb060', 1), .02, .23, 0);
+  const at = [X + .2 * K, CY - 17 * K];
+  mesh(new THREE.CylinderGeometry(.40, .43, .2, 40), iron, [...at, .08], [1.57, 0, 0]); mesh(new THREE.CircleGeometry(.235, 40), glow('#ff5a1c', 1), [...at, .21]); mesh(new THREE.CircleGeometry(.14, 40), glow('#ffb060', 1), [...at, .23]);
+  for (let i = 0; i < 9; i++) { const t = .03 + i * .115, p = c.getPoint(t), d = c.getTangent(t); for (const s of [-1, 1]) rivet(steel, p.x + d.y * .335 * s, p.y - d.x * .335 * s, .2, .045); }
+}
 function door(n, a) {
   group(n); const g = G[n]; const X = HW; // zawias w x = -HW: geometria przesunięta o +HW, grupa obrócona
-  const w = HW - .02, sh = arc(w, YS, YT - .03, Y0 + .04, THREE.Shape, X), hy = 5.5, hr = HEAVEN ? .78 : .86;
+  const w = HW - .02, sh = arc(w, YS, YT - .03, Y0 + .04, THREE.Shape, X), hy = 5.5, hr = HEAVEN ? .78 : M === 'mystery' ? .01 : .86;
   const hole = new THREE.Path(); hole.absarc(X, hy, hr, 0, 6.2832, true); sh.holes.push(hole);
   mesh(new THREE.ExtrudeGeometry(sh, { depth: .22, bevelThickness: .03, bevelSize: .03, bevelOffset: -.03, bevelSegments: 2, curveSegments: 40 }), HEAVEN ? paint : wood, [0, 0, -.22]);
   if (HEAVEN) {
@@ -77,14 +88,16 @@ function door(n, a) {
     mesh(slab(.20, .80, .08, .06), steel, [X + 1.62, 4.95, .06]); tube(steel, [[X + 1.62, 5.05, .08], [X + 1.62, 5.05, .28], [X + 1.30, 5.03, .30], [X + 1.12, 4.99, .28]], .05); mesh(new THREE.SphereGeometry(.05, 12, 10), iron, [X + 1.62, 4.72, .12]);
   } else {
     for (let i = -2; i <= 2; i++) box(woodD, [X + i * .72 + .36, 4.0, .005], [.05, 3.4, .06], '#ffffff');
+    if (M === 'mystery') question(X); else {
     mesh(new THREE.CircleGeometry(hr, 48), glow('#ff5a1c', 1), [X, hy, -.12]); mesh(new THREE.CircleGeometry(hr * .62, 48), glow('#ffb060', 1), [X, hy - .22, -.11]);
     mesh(new THREE.TorusGeometry(hr + .04, .17, 16, 72), iron, [X, hy, .05]); mesh(new THREE.TorusGeometry(hr + .24, .05, 12, 72), copper, [X, hy, .04]);
     for (let i = 0; i < 10; i++) { const b = i * .6283; rivet(steel, X + Math.cos(b) * (hr + .04), hy + Math.sin(b) * (hr + .04), .22, .065); }
     for (let i = -2; i <= 2; i++) { const L = Math.sqrt(hr * hr - (i * .30) ** 2); cyl(iron, [X + i * .30, hy - L, .04], [X + i * .30, hy + L, .04], .045, '#ffffff'); }
-    for (const y of [2.72, 4.45]) { mesh(slab(3.8, .34, .12, .04), iron, [X, y, .05]); for (let i = 0; i < 7; i++) rivet(steel, X - 1.65 + i * .55, y, .13, .07); }
+    fork(steel, [X - .75, 3.65, .10], .62);
+    }
+    for (const y of M === 'mystery' ? [2.72] : [2.72, 4.45]) { mesh(slab(3.8, .34, .12, .04), iron, [X, y, .05]); for (let i = 0; i < 7; i++) rivet(steel, X - 1.65 + i * .55, y, .13, .07); }
     // zawór zamiast klamki
     cyl(steel, [X + 1.18, 3.6, .02], [X + 1.18, 3.6, .34], .09, '#ffffff'); mesh(new THREE.TorusGeometry(.42, .07, 12, 40), lac, [X + 1.18, 3.6, .34]); for (let i = 0; i < 3; i++) { const b = i * Math.PI / 3 + .3; cyl(lac, [X + 1.18 - Math.cos(b) * .4, 3.6 - Math.sin(b) * .4, .34], [X + 1.18 + Math.cos(b) * .4, 3.6 + Math.sin(b) * .4, .34], .04, '#ffffff'); } mesh(new THREE.SphereGeometry(.11, 16, 12), steel, [X + 1.18, 3.6, .38]);
-    fork(steel, [X - .75, 3.65, .10], .62);
   }
   g.position.set(-HW, 0, ZD); g.rotation.y = a;
 }

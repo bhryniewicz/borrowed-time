@@ -64,7 +64,7 @@ class Dym:
     def zrodlo(s, b, faza):
         """Gęstość rodzona w tej klatce: ciało gęstnieje i rzednie wędrującymi chmurami, końce płatów są rzadkie."""
         body = b['cloth'] * .85 + b['cape'] + b['void'] + b['bone'] + b['claw'] * .9; u = blur(b['u'] * body, 6) / np.maximum(blur(body, 6), .02)
-        c = niesiony(MGL, 1.3, *s.krok, faza); gl = sm(420, 300, YY); d = np.maximum(np.minimum(blur(body, 10) * (1.25 + .5 * (1 - gl)), 1.05) * (1 - .6 * gl) + blur(body, 4) * .6 * gl, blur(b['bone'] + b['claw'], 5) * 1.6) * (1 - .35 * sm(.5, 1., u)) * (.38 + 1.0 * c); return np.clip(d, 0, 1.2), blur(b['void'], 3), blur(b['smear'], 2.5)
+        c = niesiony(MGL, 1.3, *s.krok, faza); gl = sm(420, 300, YY); d = np.maximum(np.minimum(blur(body, 10) * (1.25 + .5 * (1 - gl)), 1.05) * (1 - .6 * gl) + blur(body, 4) * .6 * gl, blur(b['bone'] + b['claw'], 5) * 1.6) * (1 - .35 * sm(.5, 1., u)) * (.38 + .34 * gl + (1 - .4 * gl) * c); return np.clip(d, 0, 1.2), blur(b['void'], 3), blur(b['smear'], 2.5)
 
     def start(s): s.D = np.zeros((GH, GW), np.float32); s.K = s.D.copy(); s.B = s.D.copy()
 
@@ -79,16 +79,16 @@ class Dym:
             r = np.clip(ex.get('doplyw', 5.) * dt, 0, 1) * np.minimum(src * 1.5, 1); s.K += (dk * src - s.K) * r; s.D += np.maximum(src - s.D, 0) * r; s.B = np.maximum(s.B, sb)
 
     def rysuj(s, b, faza, ex):
-        L = LOOK; D = s.D + s.B * .5; ux, uy = wir(TAU * faza / s.obieg, 8 * Z, 0); f = lambda t, k, j: niesiony(t, k, *s.krok, faza + j, ux, uy); k1, k2, m = f(KLB, .62, 0), f(KLB2, .8, .27), f(MGL, 1.8, .4)
-        dk0 = sm(.12, .5, np.clip(s.K, 0, 1)); gz = .64 * k1 + .16 * k2 + .20 * m; rz = sm(.0, 1., D); ro = np.clip(D * 1.45 - (1 - gz) * (1.42 - .62 * rz) * (1 - .3 * sm(330, 230, YY)) * ex.get('gryz', 1), 0, None)
+        L = LOOK; D = s.D + s.B * .5; ux, uy = wir(TAU * faza / s.obieg, 5 * Z, 0); f = lambda t, k, j: niesiony(t, k, *s.krok, faza + j, ux, uy); k1, k2, m = f(KLB, .62, 0), f(KLB2, .8, .27), f(MGL, 1.8, .4)
+        dk0 = sm(.12, .5, np.clip(s.K, 0, 1)); gz = .64 * k1 + .16 * k2 + .20 * m; rz = sm(.0, 1., D); gest = sm(.35, .85, blur(D, 7)); ro = np.clip(D * 1.45 - (1 - gz) * (1.62 - .66 * rz) * (1 - .52 * sm(310, 190, YY) * gest) * ex.get('gryz', 1), 0, None)
         ro = ro * sm(0, 46, np.minimum(np.minimum(XX, GW - 1 - XX), np.minimum(YY, GH - 1 - YY)))                    # krawędź kadru niczego nie ucina
-        rdz = np.clip(blur(b['lit'], 44) * 9 + dk0 * .9, 0, 1); al = np.clip(1 - np.exp(-ro * 2.3), 0, .93) * (.82 + .18 * rdz)      # gęsto tylko przy zegarze i w kapturze
+        rdz = np.clip(blur(b['lit'], 44) * 9 + dk0 * .9 + gest * .9 * sm(330, 200, YY), 0, 1); al = np.clip(1 - np.exp(-ro * 2.3), 0, .93) * (.62 + .38 * rdz)      # gęsto tylko przy zegarze i w kapturze
         cien = np.zeros_like(ro); rr = blur(ro, 1.5)
         for j in range(1, 9): cien += cv2.warpAffine(rr, np.float32([[1, 0, j * 5], [0, 1, j * 8]]), (GW, GH)) / 8            # ile dymu leży od strony światła
-        h = blur(np.minimum(ro, 1) * .5 + .34 * k1 * rz + .05 * k2 * rz, 4.4); gx, gy = np.gradient(h, axis=1), np.gradient(h, axis=0); nz = 1 / np.sqrt(1 + (gx * gx + gy * gy) * 900); lam = np.clip((gx * .55 + gy * .72) * 42 * nz + .38 * nz, 0, 1)
-        form = np.clip((b['nx'] - .5) * -1.1 + (b['ny'] - .5) * 1.3, -.6, .8) * blur(b['cape'] * .8 + b['cloth'] * .15, 5)            # ślad ramion i kaptura pod dymem
+        h = blur(np.minimum(ro, 1) * .5 + .34 * k1 * rz + .08 * k2 * rz, 5.2); gx, gy = np.gradient(h, axis=1), np.gradient(h, axis=0); nz = 1 / np.sqrt(1 + (gx * gx + gy * gy) * 900); lam = np.clip((1.15 * gx * .55 + gy * .72) * 32 * nz + .38 * nz, 0, 1)
+        form = np.clip((b['nx'] - .5) * -1.1 + (b['ny'] - .5) * 1.3, -.6, .8) * blur(b['cape'] * .8 + b['cloth'] * .15, 5); form = blur(np.float32(form), 13)            # ślad ramion i kaptura pod dymem
         dk = np.clip(s.K / np.maximum(s.D, .05), 0, 1) * sm(.1, .5, D)
-        t = .10 + .78 * lam * np.exp(-cien * .9) + .20 * np.exp(-cien * 2.2) + .60 * (gz - .45) + .16 * form - .50 * dk
+        t = .10 + .78 * lam * np.exp(-cien * .9) + .20 * np.exp(-cien * 2.2) + .80 * (gz - .45) + .22 * form - .50 * dk - .20 * gest * (1 - lam)
         lit = b['lit']; bl = np.clip(blur(lit, 60) * 11 + blur(lit, 18) * 2.2, 0, 1.4) * (.35 + .9 * gz) * (1 - .45 * dk) * b['dim'] + s.B * 1.3
         ramp = lambda R, v: np.stack([np.interp(np.clip(v, 0, 1) * (len(R) - 1), range(len(R)), np.stack([paint.hx(c) for c in R])[:, i]) for i in range(3)], -1)
         c = ramp(L['dym'], t); w = np.clip(bl - .16, 0, 1)[..., None]; c = c * (1 - .8 * w) + ramp(L['swiatlo'], bl * .75 + (t - .35) * .5) * .8 * w; return al, c

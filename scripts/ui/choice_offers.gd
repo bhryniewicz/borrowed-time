@@ -13,6 +13,8 @@ const DEAL := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const DEAL_DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const ROOM_SHOP := "shop"
 const ROOM_EVENT := "event"
+const ROOM_MYSTERY := "mystery"
+const UNKNOWN := "?"
 const DOOR_AJAR := 3  # klatka skrzydła: widać i drzwi, i pokój za nimi
 const SHOP_VIEW := Rect2(61, -30, 1000, 771)  # lada z kupcem w świetle drzwi
 const REP_VIEW := Rect2(314, 126, 416, 512)  # przedstawiciel firmy obok uchylonego skrzydła
@@ -122,7 +124,9 @@ static func room(o: Dictionary, hall: StringName) -> Dictionary:
 	var out := {"key": str(o["id"]), "doc": _t("UI_CHOICE_DOC_FMT"), "name": _t(str(o["name_key"])),
 		"desc": _t(str(o["desc_key"])), "layers": room_layers(o, hall), "layers_w": DEAL_DOORS.DOOR_ART.x}
 	var note := _t("UI_CHOICE_NO_CREATURES")
-	if int(o["count"]) > 0:
+	if str(o["kind"]) == ROOM_MYSTERY:  # nie wiadomo nawet, czy w środku są stwory
+		note = _t("UI_CHOICE_COUNT_FMT").format({"n": UNKNOWN})
+	elif int(o["count"]) > 0:
 		note = _t("UI_CHOICE_COUNT_FMT").format({"n": int(o["count"])})
 	elif str(o["firm"]) != "":
 		note = _t("UI_ROUTE_EVENT_" + str(o["firm"]).to_upper())
@@ -131,6 +135,7 @@ static func room(o: Dictionary, hall: StringName) -> Dictionary:
 
 
 ## Uchylone malowane drzwi, a za nimi pokój: sala piętra, lada Sklepu albo kantorek firmy z przedstawicielem.
+## Drzwi „?” są zamknięte: znak na całym skrzydle i nic za nim.
 static func room_layers(o: Dictionary, hall: StringName) -> Array:
 	var kind := str(o["kind"])
 	var firm := str(o["firm"])
@@ -140,10 +145,12 @@ static func room_layers(o: Dictionary, hall: StringName) -> Array:
 		ROOM_EVENT:
 			out = [[UiAssets.texture(DEAL.art(firm, "booth")), Rect2(DEAL_DOORS.BOOTH_AT[firm], DEAL_DOORS.BOOTH)],
 				[DEAL.frame(DEAL.art(firm, "rep"), DEAL.POLITE), REP_VIEW]]
+		ROOM_MYSTERY:
+			out = []
 		ROOM_SHOP:
 			out = [[UiAssets.texture(&"shop_bg"), SHOP_VIEW]]
 		_:
 			out = [[UiAssets.texture(hall), HALL_VIEW]]
-	out.append([DEAL.frame(StringName(door + "leaf"), DOOR_AJAR), DEAL_DOORS.LEAF])
+	out.append([DEAL.frame(StringName(door + "leaf"), 0 if kind == ROOM_MYSTERY else DOOR_AJAR), DEAL_DOORS.LEAF])
 	out.append([UiAssets.texture(StringName(door + "frame")), Rect2(Vector2.ZERO, DEAL_DOORS.DOOR_ART)])
 	return out
