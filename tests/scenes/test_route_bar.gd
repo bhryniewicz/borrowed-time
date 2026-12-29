@@ -150,7 +150,7 @@ func test_mystery_rolls_halfway_after_the_marker_stops() -> void:
 	_enter_mystery("elite")
 	var bar := _hud.route
 	bar._riding = false
-	_sync(ROUTE.WAIT_S)
+	_sync(float(DB.balance.get_value("ui.route_reveal_wait_s")))
 	assert_eq(bar._open, 0.0, "najpierw stoi samo „?”")
 	_sync(float(DB.balance.get_value("ui.route_reveal_s")) * 0.5)
 	assert_almost_eq(bar._open, 0.5, 0.01)

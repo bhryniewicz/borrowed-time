@@ -10,9 +10,10 @@
 # Najechanie na pasek nic nie robi: bez dymków, rozjaśnienia i zmiany kursora (autor). Gdy da się zacząć
 # falę, pasek jest klikalny (`pressed`).
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
-# Pokój „?” (30.12.2026): gdy wózek dojedzie do drzwi, w które gracz wszedł w ciemno, w okienku stoi „?”, a po chwili
-# przewija się jak tarcza windy na znak wylosowanego pokoju (`ui.route_reveal_s`) i ten znak już zostaje, także po
-# zaliczeniu. Zwykłe drzwi zostają drzwiami. Każdy pokój odsłania się raz; „Ogranicz ruch” i wczytany zapis: od razu.
+# Pokój „?” (30.12.2026): przy drzwiach, w które gracz wszedł w ciemno, w okienku stoi „?”, a po chwili przewija się
+# jak tarcza windy na znak wylosowanego pokoju (`ui.route_reveal_wait_s`, `ui.route_reveal_s`) i ten znak już zostaje,
+# także po zaliczeniu. Zwykłe drzwi zostają drzwiami. Każdy pokój odsłania się raz; „Ogranicz ruch” i wczytany zapis:
+# od razu.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
@@ -35,7 +36,7 @@ const FMT := "route_%s_%s"
 const MINI := "mini_boss"
 const MYSTERY := "mystery"
 const EVENT := "event"
-const REEL := Rect2(27, 64, 74, 62)  # px pliku: wnętrze okienka, w którym przewija się znak
+const REEL := Rect2(27, 63, 74, 64)  # px pliku: wnętrze okienka, w którym przewija się znak
 const FLOOR_BOSS := "floor_boss"  # mini-boss na końcu trasy: okienko szerokie jak u bossa
 const DONE := "done"
 const CURRENT := "current"
@@ -175,7 +176,8 @@ func _reveal(delta: float) -> void:
 		return
 	if not _riding:
 		_wait += delta
-	var k := clampf((_wait - WAIT_S) / maxf(0.01, float(DB.balance.get_value("ui.route_reveal_s", 0.0))), 0.0, 1.0)
+	var hold := float(DB.balance.get_value("ui.route_reveal_wait_s", 0.0))
+	var k := clampf((_wait - hold) / maxf(0.01, float(DB.balance.get_value("ui.route_reveal_s", 0.0))), 0.0, 1.0)
 	_open = k * k * (3.0 - 2.0 * k)
 	if k >= 1.0:
 		_revealed = key

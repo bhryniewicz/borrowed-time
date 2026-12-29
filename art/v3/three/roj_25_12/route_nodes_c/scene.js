@@ -183,7 +183,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
   if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
-  if (kind === 'mystery') at(W / 2, mid + 1.2, .92, mystery);
+  if (kind === 'mystery') at(W / 2, mid + 2.2, .77, mystery);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);
