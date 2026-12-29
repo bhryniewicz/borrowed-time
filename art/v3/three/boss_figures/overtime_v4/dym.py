@@ -79,13 +79,13 @@ class Dym:
             r = np.clip(ex.get('doplyw', 5.) * dt, 0, 1) * np.minimum(src * 1.5, 1); s.K += (dk * src - s.K) * r; s.D += np.maximum(src - s.D, 0) * r; s.B = np.maximum(s.B, sb)
 
     def rysuj(s, b, faza, ex):
-        L = LOOK; D = s.D + s.B * .5; ux, uy = wir(TAU * faza / s.obieg, 8 * Z, 0); f = lambda t, k, j: niesiony(t, k, *s.krok, faza + j, ux, uy); k1, k2, m = f(KLB, .8, 0), f(KLB2, .95, .27), f(MGL, 1.8, .4)
-        dk0 = sm(.12, .5, np.clip(s.K, 0, 1)); gz = .60 * k1 + .24 * k2 + .16 * m; rz = sm(.0, 1., D); ro = np.clip(D * 1.45 - (1 - gz) * (1.42 - .62 * rz) * (1 - .3 * sm(330, 230, YY)) * ex.get('gryz', 1), 0, None)
+        L = LOOK; D = s.D + s.B * .5; ux, uy = wir(TAU * faza / s.obieg, 8 * Z, 0); f = lambda t, k, j: niesiony(t, k, *s.krok, faza + j, ux, uy); k1, k2, m = f(KLB, .62, 0), f(KLB2, .8, .27), f(MGL, 1.8, .4)
+        dk0 = sm(.12, .5, np.clip(s.K, 0, 1)); gz = .64 * k1 + .16 * k2 + .20 * m; rz = sm(.0, 1., D); ro = np.clip(D * 1.45 - (1 - gz) * (1.42 - .62 * rz) * (1 - .3 * sm(330, 230, YY)) * ex.get('gryz', 1), 0, None)
         ro = ro * sm(0, 46, np.minimum(np.minimum(XX, GW - 1 - XX), np.minimum(YY, GH - 1 - YY)))                    # krawędź kadru niczego nie ucina
         rdz = np.clip(blur(b['lit'], 44) * 9 + dk0 * .9, 0, 1); al = np.clip(1 - np.exp(-ro * 2.3), 0, .93) * (.82 + .18 * rdz)      # gęsto tylko przy zegarze i w kapturze
         cien = np.zeros_like(ro); rr = blur(ro, 1.5)
         for j in range(1, 9): cien += cv2.warpAffine(rr, np.float32([[1, 0, j * 5], [0, 1, j * 8]]), (GW, GH)) / 8            # ile dymu leży od strony światła
-        h = blur(np.minimum(ro, 1) * .5 + .34 * k1 * rz + .12 * k2 * rz, 3.6); gx, gy = np.gradient(h, axis=1), np.gradient(h, axis=0); nz = 1 / np.sqrt(1 + (gx * gx + gy * gy) * 900); lam = np.clip((gx * .55 + gy * .72) * 42 * nz + .38 * nz, 0, 1)
+        h = blur(np.minimum(ro, 1) * .5 + .34 * k1 * rz + .05 * k2 * rz, 4.4); gx, gy = np.gradient(h, axis=1), np.gradient(h, axis=0); nz = 1 / np.sqrt(1 + (gx * gx + gy * gy) * 900); lam = np.clip((gx * .55 + gy * .72) * 42 * nz + .38 * nz, 0, 1)
         form = np.clip((b['nx'] - .5) * -1.1 + (b['ny'] - .5) * 1.3, -.6, .8) * blur(b['cape'] * .8 + b['cloth'] * .15, 5)            # ślad ramion i kaptura pod dymem
         dk = np.clip(s.K / np.maximum(s.D, .05), 0, 1) * sm(.1, .5, D)
         t = .10 + .78 * lam * np.exp(-cien * .9) + .20 * np.exp(-cien * 2.2) + .60 * (gz - .45) + .16 * form - .50 * dk
@@ -131,11 +131,11 @@ def _atak(i, s):
 
 def _cios(i, s):
     if i < 0: return {}
-    k = [1500, 1100, 500, 60, -330, -520, -420, -150][i]; return {'v': od(285 * Z, 150 * Z, k, 330), 'src': [.25, .1, .12, .3, .55, .8, 1, 1][i], 'zycie': [.35, .3, .3, .4, .6, .7, .7, .7][i], 'gryz': [1.2, 1.35, 1.35, 1.25, 1.1, 1, 1, 1][i], 'wir': 80}
+    k = [1500, 1100, 500, 60, -330, -520, -420, -150][i]; return {'v': od(285 * Z, 150 * Z, k, 330), 'src': [.25, .1, .12, .3, .55, .8, 1, 1][i], 'zycie': [.35, .3, .3, .4, .6, .7, .7, .7][i], 'gryz': [1.2, 1.35, 1.35, 1.25, 1.1, 1, 1, 1][i], 'wir': 80, 'doplyw': 5. if i < 4 else 16.}
 
 
 def _smierc(i, s):
-    u = max(0, i) / 23; k = 500 * max(0, 1 - i / 3); return {'v': od(285 * Z, 190 * Z, k + 90 * u, 420), 'src': float(1 - sm(.1, .72, u)), 'zycie': .75 - .35 * u, 'gryz': 1 + .55 * u, 'wir': 46 + 40 * u}
+    u = max(0, i) / 23; k = 500 * max(0, 1 - i / 3); return {'v': od(285 * Z, 190 * Z, k + 50 * u, 420), 'src': float(1 - sm(.2, .8, u)), 'zycie': 1.15 - .45 * u, 'gryz': 1 + .25 * u, 'wir': 46 + 40 * u}
 
 
 EX = {'attack': _atak, 'hit': _cios, 'die': _smierc}; LOOK = json.load(open(HERE + '/look.json'))

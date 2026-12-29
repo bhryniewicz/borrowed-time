@@ -40,6 +40,20 @@ func test_all_tapes_play_on_one_figure() -> void:
 	assert_between(int(hit["hit_frame"]), 1, int(hit["frames"]) - 1)
 
 
+func test_only_smoke_figures_use_the_smoke_shader() -> void:
+	_fig.enter({"kind": "main"})
+	assert_eq(_fig._mat.shader, LOOK.SHADER, "zwykły boss ma czytelność jak stwory")
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	var smoke: Dictionary = UiAssets.entry(ART)["smoke"]
+	assert_almost_eq(float(_fig._mat.get_shader_parameter(&"steps")), float(smoke["steps"]), 0.01)
+	_fig._process(BossFigure.REST_S + 0.01)
+	_fig._process(0.05)
+	assert_between(float(_fig._mat.get_shader_parameter(&"blend")), 0.01, 0.99, "dym płynie między klatkami")
+	Settings.reduce_motion = true
+	_fig._process(0.05)
+	assert_eq(float(_fig._mat.get_shader_parameter(&"blend")), 0.0)
+
+
 func test_size_is_like_main_boss() -> void:
 	_fig.enter({"kind": "main"})
 	var main := _fig._px
@@ -51,7 +65,7 @@ func test_size_is_like_main_boss() -> void:
 func test_walk_attack_hit_die() -> void:
 	_fig.enter({"figure": String(ART), "kind": "mini"})
 	assert_eq(_fig._tape.state, &"idle")
-	assert_eq((_fig._sprite.material as ShaderMaterial).shader, LOOK.SHADER, "czytelność jak stwory")
+	assert_eq((_fig._sprite.material as ShaderMaterial).shader, BossFigure.SMOKE, "widmo z dymu: bez konturu")
 	_fig.walk_to(Vector2(600, 500), 5.0, -1.0)
 	_fig._process(0.1)
 	assert_eq(_fig._tape.state, &"walk")

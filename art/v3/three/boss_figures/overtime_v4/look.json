@@ -126,5 +126,12 @@
   "#4a6cbc",
   "#7ba4ec",
   "#b4d2ff"
- ]
+ ],
+ "smoke": {
+  "grain": 2,
+  "steps": 6,
+  "tones": 12,
+  "warp_px": 3,
+  "rise": 26
+ }
 }

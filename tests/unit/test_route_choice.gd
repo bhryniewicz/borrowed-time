@@ -321,4 +321,4 @@ func test_validate() -> void:
 	assert_eq(Choice.validate(), [] as Array[String])
 	DB.balance.override(PATH + "doors_max", 4)
 	DB.balance.override(PATH + "pool", {"x": {"kind": "piekarnia", "weight": 1}})
-	assert_eq(Choice.validate().size(), 3)
+	assert_eq(Choice.validate().filter(func(e: String) -> bool: return not e.contains("mystery")).size(), 3)

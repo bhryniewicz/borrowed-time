@@ -49,12 +49,13 @@ float solid(float a) {
 	return smoothstep(0.95, 0.99, a);
 }
 
-// Próbka dymu w klatce atlasu; lite piksele i sąsiednie klatki się nie liczą.
-vec4 smoke_at(sampler2D tex, vec2 uv, vec4 region, vec2 own) {
-	vec2 half_px = 0.5 / vec2(textureSize(tex, 0));
-	vec4 c = textureLod(tex, clamp(uv, region.xy + half_px, region.xy + region.zw - half_px), 0.0);
+// Próbka dymu w klatce atlasu; lite piksele i sąsiednie klatki się nie liczą. Makro, bo TEXTURE nie może być argumentem.
+#define SMOKE_AT(uv, region, own) smoke_of(textureLod(TEXTURE, clamp(uv, (region).xy + half_px, \
+	(region).xy + (region).zw - half_px), 0.0), textureLod(TEXTURE, own, 0.0))
+
+vec4 smoke_of(vec4 c, vec4 own) {
 	if (solid(c.a) > 0.0) {  // zafalowało w atrybut: zostaje własne miejsce
-		c = textureLod(tex, own, 0.0);
+		c = own;
 	}
 	c.a *= 1.0 - solid(c.a);
 	return vec4(c.rgb * c.a, c.a);
@@ -69,13 +70,14 @@ void fragment() {
 	vec2 wave = vec2(vn(q + vec2(t * warp_speed * 0.3, 3.7)), vn(q + vec2(17.1, t * warp_speed * 0.2))) - 0.5;
 	wave += 0.5 * (vec2(vn(q * 2.3 + 5.0), vn(q * 2.3 + 31.0)) - 0.5);
 	vec2 uv = UV + (mid - at + wave * 2.0 * warp_px) * px;
-	vec4 s = smoke_at(TEXTURE, uv, REGION_RECT, UV);
+	vec2 half_px = 0.5 * TEXTURE_PIXEL_SIZE;
+	vec4 s = SMOKE_AT(uv, REGION_RECT, UV);
 	if (blend > 0.0) {
 		vec2 shift = vec2(REGION_RECT.z, 0.0);  // taśma = klatki obok siebie; po ostatniej pierwsza
 		if (REGION_RECT.x + REGION_RECT.z * 1.5 > 1.0) {
 			shift.x = -REGION_RECT.x;
 		}
-		vec4 next = smoke_at(TEXTURE, uv + shift, REGION_RECT + vec4(shift, 0.0, 0.0), UV + shift);
+		vec4 next = SMOKE_AT(uv + shift, REGION_RECT + vec4(shift, 0.0, 0.0), UV + shift);
 		s = mix(s, next.a > 0.0 || s.a < 0.3 ? next : s, blend);
 	}
 	float a = floor(s.a * steps + bayer(cell)) / steps;
