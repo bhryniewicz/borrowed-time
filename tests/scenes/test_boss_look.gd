@@ -3,7 +3,7 @@
 extends GutTest
 
 const PREVIEW := preload("res://scripts/ui/boss_fx/_preview.gd")
-const DARK: Array[StringName] = [&"boss_fig_distiller", &"boss_fig_the_clog", &"boss_fig_turned_back"]
+const DARK: Array[StringName] = [&"boss_fig_turned_back"]
 
 
 func before_each() -> void:
@@ -27,6 +27,22 @@ func test_figure_with_digits_never_flips() -> void:
 		fig._process(0.1)
 		assert_eq(fig._body.scale.x, float(row[1]), row[0])
 		assert_eq(fig.face, float(row[1]), "efekty umiejętności patrzą tak samo")
+
+
+func test_chest_has_a_spot_on_every_frame() -> void:
+	for id: String in ["overtime", "triple_seven"]:
+		var spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/boss_fx/%s.json" % id))["chest"]
+		for s: String in ["idle", "walk", "attack", "hit"]:
+			var e := UiAssets.entry(StringName("boss_fig_%s_%s" % [id, s]))
+			assert_eq((spots[s] as Array).size(), int(e["frames"]), "%s %s" % [id, s])
+
+
+func test_clog_effects_have_a_spot_on_every_frame() -> void:
+	var spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/boss_fx/the_clog.json"))
+	for key: String in ["shoulder", "belly"]:
+		for s: String in ["idle", "walk", "attack", "hit"]:
+			assert_eq((spots[key][s] as Array).size(),
+				int(UiAssets.entry(StringName("boss_fig_the_clog_%s" % s))["frames"]), "%s %s" % [key, s])
 
 
 func test_dark_figures_are_brighter_and_die_without_outline() -> void:

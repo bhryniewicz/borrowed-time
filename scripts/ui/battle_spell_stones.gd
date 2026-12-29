@@ -2,15 +2,19 @@
 # gotowe świecą na zielono”). Wariant panelu z wpisem `battle_<wariant>_spell_stone` dostaje je zamiast wnęk ołtarza.
 # Zawsze osiem jednakowych kamieni 4 + 4 od brzegu do brzegu (autor 29.12.2026), miejsca wg `battle_reels.slots`:
 # zaklęcia po kolei, otwarty slot bez zaklęcia – pusty kamień, zablokowany – ciemny kamień z kłódką bez paska
-# (dymek „przedmiot albo perk” daje battle_skill_slots.gd).
-# Na kamieniu ikona i pasek ładowania. Świeci (jeden kolor, `grace`): zaklęcie rzucone albo trwające, a przy ręcznym
-# wyzwalaniu – pełna komora czekająca na klik (puls; najechana pełnym światłem; zablokowana – szary brzeg).
+# i bez dymka. Na kamieniu ikona i pasek ładowania w świecącej zieleni.
+# OBWÓDKA (autor 31.12.2026) tylko przy ręcznym rzucaniu (`by_hand`): pełna komora czekająca na klik pulsuje zielenią,
+# najechana świeci pełnym światłem, zablokowana ma szary brzeg. Gdy zaklęcia rzucają się same – żadnej obwódki.
 # Stan i klikanie jak dotąd: BattleSkin i battle_skill_slots.gd. Grafika: art/v3/gen_battle_spell_stones.py.
+# TRWAJĄCE zaklęcie (Deszcz monet i inne) nie zmienia kamienia: bez świecenia i bez mnożnika, efekt widać tylko
+# na sali (autor 31.12.2026). Ikona jest jasna, gdy komora czeka na klik, i przez chwilę po rzucie.
 # „Ogranicz ruch”: światło stoi.
 extends Control
 
 const STONE := "spell_stone"
 const GLOW := "spell_glow"
+const READY := "spell_ready"
+const BAR := "spell_bar"
 const AREA := Rect2(6, 5, 507, 257)  # układ ołtarza
 const GAP := 5.0
 const COLS := 4
@@ -25,8 +29,8 @@ const TAG_AT := Vector2(-24, 23)  # „+N” od prawego górnego rogu (linia pis
 const IDLE_ICON := 0.45  # przygaszenie ikony, gdy komora się ładuje
 const FLASH_A := 0.45
 const BLOCKED_A := 0.7
-const LOCK := &"icon_lock_closed"
-const LOCK_PX := Vector2(56, 64)
+const LOCK := &"level_glyph_locked"  # ozdobna kłódka z teczek poziomów i Alembiku
+const LOCK_PX := 84.0
 
 var skin: BattleSkin
 var slots: Control  # battle_skill_slots – kto jest klikalny i pod kursorem
@@ -43,7 +47,7 @@ static func wanted() -> bool:
 static func attach(to: BattleSkin) -> Control:
 	var s: Control = (load("res://scripts/ui/battle_spell_stones.gd") as GDScript).new()
 	s.skin = to
-	for part: String in [STONE, GLOW]:
+	for part: String in [STONE, GLOW, READY, BAR]:
 		s._load(part)
 	to._slab.add_child(s)
 	return s
@@ -89,11 +93,14 @@ static func bar(b: Rect2) -> Rect2:
 	return Rect2(b.position.x + BAR_IN, b.end.y - BAR_UP, b.size.x - BAR_IN * 2.0, BAR_H)
 
 
-## Siła zielonego światła kamienia 0…1 (0 – ładuje się).
+## Gracz rzuca zaklęcia sam (ma obie części wyzwalacza) – tylko wtedy kamienie mają obwódki.
+static func by_hand() -> bool:
+	return BattleReelSystem.BattleTrigger.manual()
+
+
+## Siła zielonej obwódki kamienia 0…1 (0 – klik nic nie zrobi).
 func light(id: String) -> float:
-	if skin.niche_lit(id):
-		return 1.0
-	return float(slots.call(&"shine", id)) if slots != null else 0.0
+	return float(slots.call(&"shine", id)) if slots != null and by_hand() else 0.0
 
 
 func _draw() -> void:
@@ -102,27 +109,31 @@ func _draw() -> void:
 		var stone: StyleBoxTexture = _box[STONE]
 		stone.modulate_color = Color.WHITE if why(i) == "" else Pal.STEEL_DARK
 		draw_style_box(stone, _outer(STONE, box(i)))
-	for i in n:  # światło nad wszystkimi kamieniami – poświata wchodzi na sąsiadów
+	for i in (n if by_hand() else 0):  # światło nad wszystkimi kamieniami – poświata wchodzi na sąsiadów
 		var id: String = skin._spells[i]["id"]
 		var a := light(id)
 		if a > 0.0:
-			_glow(box(i), Color(Pal.GRACE, a))
+			_nine(READY, box(i), Color(Color.WHITE, a))
 		elif skin.is_charged(id):
-			_glow(box(i), Color(Pal.ASH_LIGHT, BLOCKED_A))
+			_nine(GLOW, box(i), Color(Pal.ASH_LIGHT, BLOCKED_A))
 	for i in COUNT:
-		if i < n:
+		if i < n and why(i) == "":
 			_draw_face(skin._spells[i], box(i))
 		elif why(i) == "":
 			_draw_track(bar(box(i)))
 		else:
-			draw_texture_rect(UiAssets.texture(LOCK), Rect2((box(i).get_center() - LOCK_PX * 0.5).round(), LOCK_PX),
-				false, Pal.FLESH)
+			draw_texture_rect(UiAssets.texture(LOCK), Rect2((box(i).get_center() - Vector2.ONE * LOCK_PX * 0.5).round(),
+				Vector2.ONE * LOCK_PX), false, Pal.BONE_SHADE)
+
+
+## Jasna ikona: komora czeka na klik albo zaklęcie poszło przed chwilą.
+func bright(id: String) -> bool:
+	return skin.is_charged(id) or skin.just_cast(id)
 
 
 func _draw_face(s: Dictionary, b: Rect2) -> void:
 	var id: String = s["id"]
-	var ready := skin.niche_lit(id) or skin.is_charged(id)
-	var tint := Color.WHITE if ready else Color.WHITE.lerp(Pal.PANEL, IDLE_ICON)
+	var tint := Color.WHITE if bright(id) else Color.WHITE.lerp(Pal.PANEL, IDLE_ICON)
 	draw_texture_rect(UiAssets.texture(StringName(BattleSkin.SYM % s["sym"])),
 		Rect2((icon_center(b) - Vector2.ONE * ICON * 0.5).round(), Vector2.ONE * ICON), false, tint)
 	var r := bar(b)
@@ -131,10 +142,9 @@ func _draw_face(s: Dictionary, b: Rect2) -> void:
 	if skin.flashing(id):
 		draw_rect(r, Pal.BONE)
 	elif w > 0.0:
-		draw_rect(Rect2(r.position, Vector2(w, r.size.y)), Pal.GRACE_DARK)
-		draw_rect(Rect2(r.position, Vector2(w, 3.0)), Pal.GRACE)
-	if skin.flashing(id):
-		_glow(b, Color(Pal.BONE, FLASH_A))
+		_nine(BAR, Rect2(r.position, Vector2(w, r.size.y)), Color.WHITE)
+	if skin.flashing(id) and by_hand():
+		_nine(GLOW, b, Color(Pal.BONE, FLASH_A))
 
 
 ## Pusty tor paska ładowania.
@@ -152,10 +162,10 @@ func _draw_top() -> void:
 			skin._say(_top, "+%d" % got, Vector2(b.end.x, b.position.y) + TAG_AT)
 
 
-func _glow(b: Rect2, tint: Color) -> void:
-	var s: StyleBoxTexture = _box[GLOW]
+func _nine(part: String, b: Rect2, tint: Color) -> void:
+	var s: StyleBoxTexture = _box[part]
 	s.modulate_color = tint
-	draw_style_box(s, _outer(GLOW, b))
+	draw_style_box(s, _outer(part, b))
 
 
 func _outer(part: String, b: Rect2) -> Rect2:

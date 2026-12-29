@@ -308,6 +308,8 @@ func _after_hit(v: VictimSystem.VictimInst, before: int, m: MachineSystem.Machin
 		Run.phase.on_boss_hit(v, before - now, int(who["machine"]))
 	if now <= 0:
 		_die(v, who, cause)
+	if cause != CAUSE_SPELL:
+		Run.battle.blame.on_hit(v, before - now)
 
 
 func _die(v: VictimSystem.VictimInst, who: Dictionary, cause: StringName) -> void:

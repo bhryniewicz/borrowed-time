@@ -1,6 +1,6 @@
 # Skórka elektryczna automatu w bonusie (autor 26.12.2026: „maszyna w bonusie w naszym stylu, elektryczna, z fajną
-# przemianą”) – obudowa „kondensator” (three.js poza grą: art/v3/three/roj_25_12/bonus_volt_c). Przełącznik
-# `reels.bonus_skin` ("volt" / "old" – dawny krwawy ołtarz) i czasy `reels.bonus_volt` w data/balance.json.
+# przemianą”) – obudowa „kondensator” (three.js poza grą: art/v3/three/roj_25_12/bonus_volt_c). Czasy
+# `reels.bonus_volt` w data/balance.json.
 # Przemiana: czoło łuku schodzi z góry na dół, nad nim montują się i ładują kondensatory; powrót – ta sama taśma od
 # końca (łuk idzie w górę, za nim wraca zwykły automat). Rama, bęben, mur, wajcha i kaptur trzymają się `band()`.
 # Spoczynek: łuk w szklanej bańce i w ośmiu bankach. Tylko obraz – stany i dźwięki prowadzi ReelBonus.
@@ -31,10 +31,6 @@ const SHAKE_IN := Vector2(3.0, 0.25)  # [px, s] zapłon
 const SHAKE_HIT := Vector2(4.0, 0.22)  # czoło łuku uderza w cokół
 
 var frames: ReelBonusFrames
-
-
-static func enabled() -> bool:
-	return str(DB.balance.get_value("reels.bonus_skin", "volt")) == "volt"
 
 
 static func in_s() -> float:

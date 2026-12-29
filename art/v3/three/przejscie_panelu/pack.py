@@ -38,7 +38,7 @@ def fluid(q):
     """Ektoplazma: szerokie smugi jak w bańkach panelu, pełne napełnienie (gra odcina poziom)."""
     v = P.noise((13, 6), 20) * .7 + P.noise((26, 9), 22) * .5
     s = np.clip(q["side"], -1, 1)
-    t = 3.1 + .75 * v - 1.5 * s ** 2 - .5 * s
+    t = 4.4 + 1.1 * v - 1.3 * s ** 2 - .3 * s
     col = P.ramp(P.ECT, np.rint(t * 1.6) / 1.6)
     g = np.clip(q["glass"] / 11, 0, 1)[..., None]
     return col * (1 - g * .6) + P.ECT[7] * g * .6, np.clip(q["ecto"] * 1.05, 0, 1)
@@ -77,7 +77,7 @@ def main():
     k = slot[..., None]
     volt = P.over(img, P.light(img, None, E, P.GLO[4], 1.2) * (1 - k) + P.ramp(P.GLO, 4 + P.GRAIN * 1.2) * k)
     col, em = fluid(q)
-    B = P.light(img, None, em * .5, P.ECT[5], .85, (6, 22))
+    B = P.light(img, None, em * .8, P.GLO[3], 1.0, (6, 22))
     glow = P.over(img, B * (1 - em[..., None]) + img * em[..., None])
     liquid = rgba(col, em)
     for n, m, x0 in (("l", left, 0), ("r", 1 - left, W - CELL)):

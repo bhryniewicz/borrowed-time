@@ -17,7 +17,8 @@ const KIND_BOSS := "boss"
 const BOSS_PREFIX := "boss:"
 const SPELL_NAME_FMT := "UI_SPELL_%s_NAME"
 ## Efekty zaklec, ktore zadaja obrazenia (reszta wspiera: w statystykach licza sie tylko rzucenia).
-const DAMAGE_EFFECTS: Array[String] = ["enemies_damage_all", "enemies_smoke_timed"]
+const DAMAGE_EFFECTS: Array[String] = ["enemies_damage_all", "enemies_smoke_timed", "enemies_brawl_timed",
+	"trap_damage_shared_timed", "enemies_bomb_delayed"]
 
 ## id egzemplarza -> {def, damage, kills}; zostaje po rozbiorce i zniszczeniu.
 var machines: Dictionary = {}

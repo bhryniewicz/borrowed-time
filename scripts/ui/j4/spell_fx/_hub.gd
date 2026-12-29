@@ -18,6 +18,8 @@ signal never
 
 const CTX := preload("res://scripts/ui/j4/spell_fx/_ctx.gd")
 const HALL_SMOKE := preload("res://scripts/ui/j4/spell_fx/_hall_smoke.gd")
+const HALL_BONDS := preload("res://scripts/ui/j4/spell_fx/_hall_bonds.gd")
+const HALL_BOMB := preload("res://scripts/ui/j4/spell_fx/_hall_bomb.gd")
 const SKILL_SCREEN := preload("res://scripts/ui/skill_screen_fx.gd")
 const PULL := "_pull"
 const SCREEN := "_screen"
@@ -35,6 +37,8 @@ var floor_view: FloorView
 var wall: WallView
 var skin: BattleSkin
 var smoke := HALL_SMOKE.new()  # zielony dym na sali (trwa dłużej niż pokaz)
+var bonds := HALL_BONDS.new()  # szarpaniny i łańcuchy przez cały czas zaklęcia
+var bomb := HALL_BOMB.new()  # bomba zegarowa od lądowania do osmalonej posadzki
 var screen := SKILL_SCREEN.new()  # efekt umiejętności na całą salę
 ## Katalogi (sonda i testy podstawiają własne).
 var script_dir := "res://scripts/ui/j4/spell_fx/"
@@ -79,6 +83,10 @@ func _init() -> void:
 	_syms.draw.connect(_draw_symbols)
 	smoke.hub = self
 	add_child(smoke)
+	bonds.hub = self
+	add_child(bonds)
+	bomb.hub = self
+	add_child(bomb)
 	screen.hub = self
 	add_child(screen)
 
@@ -200,7 +208,7 @@ func _process(delta: float) -> void:
 	for r in _runs.duplicate():
 		r["t"] = float(r["t"]) + delta
 		var ctx: CTX = r["ctx"]
-		if bool(r["done"]) and ctx.live <= 0 or float(r["t"]) > MAX_S:
+		if bool(r["done"]) and ctx.live <= 0 or float(r["t"]) > MAX_S and not ctx.endless:
 			_finish(r)
 
 

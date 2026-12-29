@@ -24,16 +24,16 @@ const rod = (x0, y0, x1, y1, z, rr, m, par) => { const L = Math.hypot(x1 - x0, y
 const shots = {}, add = (n) => shots[n] = new T.Scene();
 
 // ===== a: korba – ciężkie koło zaworu z uchwytem, w piaście wizjer na ektoplazmę =====
-const AX = 468, AY = 522;
+// Koło (z gałką w obrocie: promień 52·K) mieści się w obudowie – nie zachodzi na pierścień tarczy (31.12.2026).
+const AX = 463, AY = 534, K = .88;
 {
   const s = add('a_base');
-  box(415, 487, 501, 600, 0, 12, M.STEEL, s, 12, 4);
-  box(421, 566, 495, 594, 14, 4, M.DARK, s, 6, 2);
-  for (const x of [429, 487]) rivet(x, 580, 21, 4.6, s);
-  disc([[0, 12], [37, 12], [37, 17], [33, 21], [27, 21], [25, 17], [0, 17]], M.DARK, AX, AY, 0, s);
-  rod(500, 508, 512, 508, 8, 6, M.DARK, s); rod(500, 536, 512, 536, 8, 6, M.DARK, s);
+  box(415, 487, 511, 606, 0, 12, M.STEEL, s, 12, 4);
+  box(421, 580, 505, 601, 14, 4, M.DARK, s, 5, 2);
+  for (const x of [430, 496]) rivet(x, 591, 21, 4, s);
+  disc([[0, 12], [37, 12], [37, 17], [33, 21], [27, 21], [25, 17], [0, 17]].map(([a, b]) => [a * K, b]), M.DARK, AX, AY, 0, s);
 }
-const wheel = new T.Group(); wheel.position.set(AX, -AY, 40);
+const wheel = new T.Group(); wheel.position.set(AX, -AY, 40); wheel.scale.setScalar(K);
 {
   const s = add('a_wheel'); s.add(wheel);
   mesh(new T.TorusGeometry(39, 6.6, 24, 96), M.RED, 0, 0, 0, wheel);

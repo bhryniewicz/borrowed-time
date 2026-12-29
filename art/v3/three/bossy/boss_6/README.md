@@ -1,6 +1,6 @@
 # Boss 6 – `the_clog`: efekty umiejętności
 
-Figura na sali jest w `../../boss_figures/the_clog/` (29.12.2026). Tu zostają źródła efektów (`fx/`): twarz oderwana od
+Figura na sali jest w `../../boss_figures/the_clog_v4/` (29.12.2026). Tu zostają źródła efektów (`fx/`): twarz oderwana od
 bossa (`face.js`, `shader.js`), ikona i kałuża szlamu (`fx.py`, korzysta z `paint.py`).
 
 ```

@@ -13,7 +13,11 @@
     "travel_overtime": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_overtime.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
     "travel_repair": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_repair.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
     "travel_cleanup": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_cleanup.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
-    "travel_blast": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_blast.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"}
+    "travel_blast": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_blast.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
+    "travel_rat_race": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_rat_race.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
+    "travel_shared_blame": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_shared_blame.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
+    "travel_brainstorm": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_brainstorm.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"},
+    "travel_time_bomb": {"file": "res://assets/sprites/v3/roj/spellfx__screen_travel_time_bomb.png", "frame_w": 144, "frame_h": 176, "frames": 8, "cols": 8, "fps": 20, "anchor": [72, 88], "hit_frame": 0, "still": 0, "scale": 1, "layer": "panel", "blend": "mix"}
   },
   "params": {
     "cast_speed": 1.8,
@@ -21,8 +25,19 @@
     "travel_at": 0.02,
     "travel_spread_s": 0.08,
     "travel_s": 0.22,
-    "own_cells": ["bolt"],
+    "own_cells": [
+      "bolt"
+    ],
     "hue_default": "ghost",
-    "hue": {"bolt": "ghost", "mark": "red", "frenzy": "ghost", "blood_rain": "red", "overtime": "ghost", "repair": "ghost", "blast": "red", "cleanup": "ghost"}
+    "hue": {
+      "bolt": "ghost",
+      "mark": "red",
+      "frenzy": "ghost",
+      "blood_rain": "red",
+      "overtime": "ghost",
+      "repair": "ghost",
+      "blast": "red",
+      "cleanup": "ghost"
+    }
   }
 }

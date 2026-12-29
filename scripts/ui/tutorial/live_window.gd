@@ -1,7 +1,7 @@
 # Kamerka pani z Kadr w trakcie zlecenia (29.12.2026): kafelek w lewym górnym rogu, odsunięty od krawędzi jak pasek
 # trasy, a przy nim, z odstępem, druk z tekstem
 # punktu. Kamerka stoi w rogu przez całe szkolenie; schodzi niżej tylko, gdy róg zajmuje napis ekranu (raport)
-# albo wskazany element. Druk staje z prawej kamerki albo pod nią, a gdy tam zasłaniałby wskazane elementy (`avoid`)
+# albo wskazany element. Druk staje pod kamerką albo z jej prawej, a gdy tam zasłaniałby wskazane elementy (`avoid`)
 # lub klikalne rzeczy (`soft`) – w najbliższym wolnym miejscu. Między kwestiami zostaje sama kamerka.
 # Zielona lampka mruga, gdy pani mówi. Nic nie decyduje.
 extends Control
@@ -24,7 +24,10 @@ const GAP := 14.0  # między kamerką a drukiem (z cieniem ramki ok. 20 px)
 const GRID := 32.0  # siatka szukania wolnego miejsca
 const FAR := 12.0  # koszt oddalenia druku od kamerki za px
 const APART := 4000.0  # druk odklejony od kamerki
-const HARD := 12.0  # waga zasłonięcia wskazanego elementu
+const NEAR := 20.0  # tyle miejsca na kółko
+const TOUCH := 8.0  # bliżej już zasłania
+const COVERED := 1e6  # zasłonięty cel przegrywa z każdym innym miejscem
+const OUTSIDE := 1e8
 const IN_S := 0.18
 const IN_DY := 14.0
 const NOTE_S := 0.2  # nowy druk wsuwa się
@@ -85,15 +88,10 @@ func hide_all() -> void:
 	visible = false
 
 
-## Nowa kwestia. `d` – run.tutorial, `task` – co ma zrobić gracz ("" = nic), `area` – gdzie wolno stanąć.
-func say(text: String, d: Dictionary, task: String, area: Rect2, avoid: Array, soft: Array) -> void:
-	var head := ""  # pożegnanie: bez napisu w rogu
-	if str(d.get("aside", "")) != "":
-		head = tr("UI_TUT_ASIDE")
-	elif int(d["total"]) > 0:
-		head = tr("UI_TUT_PROGRESS_FMT").format({"i": int(d["index"]), "n": int(d["total"])})
+## Nowa kwestia. `d` – run.tutorial (numer kroku i DALEJ), `area` – gdzie wolno stanąć.
+func say(text: String, d: Dictionary, area: Rect2, avoid: Array, soft: Array) -> void:
 	for b in _notes():
-		b.set_plan(head, task)
+		b.set_code(NOTE.code(d), tr("UI_TUT_ASIDE") if str(d.get("aside", "")) != "" else "")
 		b.set_next(bool(d["next_enabled"]), str(d["next_key"]))
 		b.say(text)
 	if mode == Mode.NONE:
@@ -111,23 +109,12 @@ func say(text: String, d: Dictionary, task: String, area: Rect2, avoid: Array, s
 func farewell(text: String, area: Rect2, soft: Array) -> void:
 	for b in _notes():
 		b.no_buttons()
-	say(text, {"next_enabled": false, "next_key": "", "index": 0, "total": 0}, "", area, [], soft)
+	say(text, {"next_enabled": false, "next_key": ""}, area, [], soft)
 
 
 func set_next(on: bool, key: String) -> void:
 	for b in _notes():
 		b.set_next(on, key)
-
-
-func set_task(task: String) -> void:
-	for b in _notes():
-		b.set_task(task)
-
-
-## Czynność zrobiona – ptaszek w kratce.
-func tick() -> void:
-	for b in _notes():
-		b.tick()
 
 
 ## Sama kamerka.
@@ -154,6 +141,13 @@ func rects() -> Array[Rect2]:
 	return out
 
 
+## Kamerka albo druk (tam, gdzie staną po wjeździe) zasłania któreś z miejsc.
+func covers(spots: Array[Rect2]) -> bool:
+	var cam := Rect2(_home, WIN_SIZE)
+	var note := Rect2(_note_at, bubble.size) if mode == Mode.FULL else cam
+	return spots.any(func(r: Rect2) -> bool: return r.intersects(note) or r.intersects(cam))
+
+
 func place(area: Rect2, avoid: Array, soft: Array) -> void:
 	if mode != Mode.FULL:
 		return
@@ -173,9 +167,9 @@ func place(area: Rect2, avoid: Array, soft: Array) -> void:
 	_apply()
 
 
-## Z prawej kamerki albo pod nią.
+## Pod kamerką (tak stoi zawsze, gdy może), a gdy tam zasłania – z jej prawej.
 func _beside() -> Array[Vector2]:
-	return [_home + Vector2(WIN_SIZE.x + GAP, 0), _home + Vector2(0, WIN_SIZE.y + GAP)]
+	return [_home + Vector2(0, WIN_SIZE.y + GAP), _home + Vector2(WIN_SIZE.x + GAP, 0)]
 
 
 ## Róg pola; niżej tylko, gdy coś ważnego by zasłaniał.
@@ -192,9 +186,11 @@ func _corner(area: Rect2, avoid: Array, soft: Array) -> Vector2:
 
 
 func _cost(r: Rect2, area: Rect2, avoid: Array, soft: Array) -> float:
-	var cost := 0.0 if area.encloses(r) else 1e6
+	var cost := 0.0 if area.encloses(r) else OUTSIDE
 	for a: Rect2 in avoid:
-		cost += r.intersection(a.grow(20.0)).get_area() * HARD
+		cost += r.intersection(a.grow(NEAR)).get_area()
+		if r.intersects(a.grow(TOUCH)):
+			cost += COVERED
 	for a: Rect2 in soft:
 		cost += r.intersection(a).get_area()
 	return cost

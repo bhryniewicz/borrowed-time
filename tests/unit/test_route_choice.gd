@@ -21,6 +21,9 @@ const PLAN := [
 	{"kind": "horde", "count": 1, "stops": [], "template": ""},
 ]
 
+## Trasa PLAN, gdy w miejscu „Co dalej?” trwa wybrany pokoj.
+const PICKED := ["battle:done", "choice:current", "battle:next", "mini_boss:locked"]
+
 var rec: RefCounted
 var _floors: Dictionary
 
@@ -105,7 +108,8 @@ func test_route_keeps_the_secret() -> void:
 	Flow.start({}, [PLAN, PLAN])
 	assert_eq(_kinds(), ["battle:current", "choice:next", "battle:locked", "mini_boss:locked"])
 	assert_true(Flow.until(PhaseSystem.CHOICE))
-	assert_eq(_kinds(), ["battle:done", "choice:current", "battle:locked", "mini_boss:locked"])
+	assert_eq(_kinds(), ["battle:done", "choice:current", "battle:next", "mini_boss:locked"])
+	assert_eq([_snap()["route"][1]["room"], _snap()["route"][1]["count"]], ["", 0], "bez podpowiedzi")
 	assert_eq(_of("route_node_entered").back()["kind"], "choice")
 	assert_eq(_snap()["choice"]["picked"], -1)
 
@@ -141,7 +145,7 @@ func test_battle_door_changes_the_room() -> void:
 	assert_true(bool(_pick("elite")["ok"]))
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_false(Hourglass.is_paused())
-	assert_eq(_kinds(), ["battle:done", "choice:done", "battle:current", "battle:next", "mini_boss:locked"])
+	assert_eq(_kinds(), PICKED)
 	var e := Run.phase.entry()
 	assert_eq([e["template"], int(e["count"]), int(e["elite"])], ["elite", 8, 3])
 	assert_false(e.has("spawn_batch"), "tempo roju nie zostaje")
@@ -157,8 +161,7 @@ func test_shop_door_replaces_the_room() -> void:
 	var total: int = Run.phase.waves_in_run()
 	assert_true(bool(_pick("shop")["ok"]))
 	assert_eq(Run.phase.phase, PhaseSystem.SHOP)
-	assert_eq(_kinds(), ["battle:done", "choice:done", "shop:current", "battle:next", "mini_boss:locked"])
-	assert_eq(_of("route_node_entered").back()["kind"], "shop")
+	assert_eq(_kinds(), PICKED)
 	assert_eq(Run.phase.plan.size(), 3)
 	assert_eq(Run.phase.waves_in_run(), total - 1)
 	assert_true(Flow.act(&"leave_shop"))
@@ -172,10 +175,52 @@ func test_event_door() -> void:
 	assert_true(bool(_pick("event")["ok"]))
 	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_SIDE_DEAL))
-	assert_eq(_kinds(), ["battle:done", "choice:done", "event:current", "battle:next", "mini_boss:locked"])
+	assert_eq(_kinds(), PICKED)
 	assert_true(Flow.act(&"side_deal_decline"))
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_false(Hourglass.is_paused())
+
+
+## Decyzja autora 29.12.2026: przystanek zamienia sie w wybrany pokoj, trasa zostaje, jaka byla.
+func test_every_door_plays_in_place_of_the_stop() -> void:
+	var pool: Dictionary = DB.balance.get_value(PATH + "pool")
+	for id: String in pool:
+		_open(id, {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1})
+		var kind := str(pool[id]["kind"])
+		var before: Array = _snap()["route"]
+		var entered := _of("route_node_entered").size()
+		assert_true(bool(_pick(id)["ok"]), id)
+		_check_in_place(before, kind, id)
+		if kind == "battle":
+			assert_eq(_snap()["route"][1]["count"], int(Run.phase.entry()["count"]), id)
+			assert_true(Flow.act(&"start_wave"))
+			_check_in_place(before, kind, id + " w walce")
+		var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+		assert_true(bool(GameAPI.resume_from_save(copy)["ok"]), id)
+		_check_in_place(before, kind, id + " po wczytaniu")
+		assert_eq(_of("route_node_entered").size(), entered, "%s: ten sam wezel" % id)
+		assert_eq(_of("route_changed").back()["route"][1]["room"], kind, id)
+		assert_true(Flow.until(PhaseSystem.BREAK), id)
+		assert_eq(_kinds(), ["battle:done", "choice:done", "battle:current", "mini_boss:next"], id)
+		assert_eq(_snap()["route"][1]["room"], kind, id)
+		assert_eq(_of("route_node_entered").back()["index"], 2, id)
+		assert_true(Flow.until(PhaseSystem.HORDE_READY), id)
+		assert_eq(_kinds(), ["battle:done", "choice:done", "battle:done", "mini_boss:current"], id)
+		Flow.stop()
+
+
+func _check_in_place(before: Array, room: String, what: String) -> void:
+	var now: Array = _snap()["route"]
+	assert_eq(now.size(), before.size(), what + ": dlugosc trasy")
+	assert_eq(_kinds(), PICKED, what)
+	assert_eq([now[1]["index"], now[1]["room"], now[1]["firm"]], [1, room, ""], what)
+
+
+func test_no_shop_door_before_another_choice() -> void:
+	var plan := PLAN.duplicate(true)
+	plan[2]["stops"] = ["choice"]
+	_open("", {}, plan)
+	assert_false(Choice._doors(Run.phase).has("shop"))
 
 
 func test_shop_and_event_only_when_they_make_sense() -> void:
@@ -203,7 +248,7 @@ func test_too_few_doors_skip_the_stop() -> void:
 	Flow.start({PATH + "pool": {"shop": DB.balance.get_value(PATH + "pool.shop")}}, [PLAN, PLAN])
 	assert_true(Flow.until(PhaseSystem.BREAK))
 	assert_eq(_of("choice_offered").size(), 0)
-	assert_eq(_kinds(), ["battle:done", "choice:done", "battle:current", "battle:next", "mini_boss:locked"])
+	assert_eq(_kinds(), PICKED, "zwykla sala w miejscu drzwi")
 
 
 func test_same_seed_same_doors() -> void:

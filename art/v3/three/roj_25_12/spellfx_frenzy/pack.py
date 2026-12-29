@@ -57,13 +57,11 @@ def frame(name, i, w, h):
     return Image.fromarray(out).resize((w * 2, h * 2), Image.NEAREST)
 
 
+# cały Rozruch – na panelu i na sali – jest niebieski jak strzałki ikony (autor 29.12.2026)
+RAMP.update({HOT: [(.50, "volt-dark"), (.80, "volt"), (9, "bone")], HEAT: [(.75, "volt-dark"), (9, "volt")]})
 FR = {}
 for name, (w, h, n, cols) in TAPES.items():
-    if name == "cast":  # na panelu bojowym światło jest zielone (autor 29.12.2026), na sali niebieskie
-        KEEP, TOK = TOK, {**TOK, "volt": TOK["grace"], "volt-dark": TOK["grace-dark"]}
     FR[name] = [frame(name, i, w, h) for i in range(n)]
-    if name == "cast":
-        TOK = KEEP
     rows = -(-n // cols)
     sheet = Image.new("RGBA", (w * 2 * cols, h * 2 * rows))
     for i, f in enumerate(FR[name]):

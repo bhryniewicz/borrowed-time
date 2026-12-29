@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports": {"three": "/three/build/three.module.js"}}</script>
+<script type="module">
+import('/scenes.js').then((m) => { window.shot = m.shot; window.kinds = m.kinds; window.ready = true; })
+  .catch((e) => { window.failed = String(e.stack || e); });
+</script>

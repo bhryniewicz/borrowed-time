@@ -359,15 +359,9 @@ func test_hood_follows_bonus_curtain() -> void:
 	assert_eq(c.open_band(), Vector2(0, h), "zwykła maszyna – cały kaptur")
 	b.state = ReelBonus.St.BACK
 	b.morph.t_out = 0.0
-	assert_true(b.volt(), "domyślna skórka bonusu – elektryczna (powrót od dołu)")
 	while b.morph.band().y >= h:
 		b.morph.t_out += 0.02
-	assert_eq(c.open_band(), Vector2(b.morph.band().y, h), "powrót elektryczny: kaptur pod czołem łuku")
-	b.morph.volt = null  # dawna krwawa skórka: kurtyna zabiera ramę od góry
-	b.morph.t_out = 0.0
-	while b.morph.band().x <= 0.0:
-		b.morph.t_out += 0.02
-	assert_eq(c.open_band(), Vector2(0, b.morph.band().x), "powrót: kaptur od pierwszego odsłoniętego piksela ramy")
+	assert_eq(c.open_band(), Vector2(b.morph.band().y, h), "powrót: kaptur pod czołem łuku")
 	b.morph.t_out = -1.0
 	b.state = ReelBonus.St.WAIT
 	assert_eq(c.open_band().y - c.open_band().x, 0.0, "bonus stoi – kaptur zakryty")
@@ -490,9 +484,9 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	w["line"] = 0
 	var p := {"grid": [], "wins": [w, w2], "total": {"blood": 20.0}, "tier": 3, "mode": "normal",
 		"shout_tier": 0, "bonus_triggered": false}
-	assert_false(ReelBigShot._wants(p), "pełnoekranowy Wielki Strzał wyłączony")
+	assert_false(ReelBigShot._wants(p), "bez wejścia w bonus")
 	var r := ReelPlay.from_payload(p)
-	assert_false(r.big_shot, "bez pokazu Wielkiego Strzału")
+	assert_false(r.big_shot, "zwykłe linie")
 	assert_false(r.board_big, "bez mocnego wariantu w polu wygranych")
 	assert_eq(r.shows.size(), 2, "dwie linie – dwa pokazy po kolei")
 	assert_lt(r.end_s, 4.8, "blokada wajchy krótsza niż z mocnym wariantem 2 linii (4,8 s)")
@@ -500,11 +494,10 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 		assert_true(ReelWinFx.strong_show(p, k), "wielka wygrana – mocny pokaz linii %d" % k)
 	p["bonus_triggered"] = true
 	assert_false(ReelWinFx.strong_show(p, 0), "wejście w bonus – bez mocnego pokazu linii")
-	# autor 18.12.2026: „jest wygrany bonus” – spin wyzwalający bonus dostaje pełny dawny pokaz (także przy 2 liniach)
-	assert_true(ReelBigShot._wants(p), "pokaz Wielkiego Strzału startuje tylko przy bonus_triggered")
+	assert_true(ReelBigShot._wants(p), "wejście w bonus tylko przy bonus_triggered")
 	var rb := ReelPlay.from_payload(p)
-	assert_true(rb.big_shot, "wejście w bonus – pokaz Wielkiego Strzału")
-	assert_false(ReelWinFx.owns(rb), "bez pokazów linii v2 (kwota w polu) – kwota na tabliczce")
+	assert_true(rb.big_shot, "wejście w bonus")
+	assert_false(ReelWinFx.owns(rb), "wejście w bonus – bez kwoty w polu wygranych")
 	# autor 19.12.2026 („nie animuje każdej wygranej linii”): pola linii grają pokaz symbolu także przy wejściu w bonus
 	assert_true(ReelWinFx.animates(rb), "wejście w bonus – trafione pola grają pokaz symbolu")
 	for li: Variant in DB.balance.get_value("reels.lines", []):
@@ -677,7 +670,7 @@ func test_bonus_trigger_starts_banner() -> void:
 		p.reels().skip_play()
 	Run.reels.survivor_pending = 0
 	assert_false(hit.is_empty(), "bonus wyzwolony")
-	assert_true(ReelBigShot._wants(hit), "wejście w bonus – pełny pokaz Wielkiego Strzału")
+	assert_true(ReelBigShot._wants(hit), "wejście w bonus")
 	assert_true(p.reels().play().big_shot, "pociągnięcie z bonusem gra pokaz")
 	assert_eq(bonus.state, ReelBonus.St.PENDING, "po trafieniu: pokaz linii, potem przemiana")
 	assert_false(p.reels().skippable(), "pokaz trafienia bonusu niepomijalny wajchą")
@@ -694,7 +687,7 @@ func test_bonus_trigger_starts_banner() -> void:
 	assert_true(bonus.banner.active(), "odcisk od razu w uderzeniu")
 	assert_false(bonus.banner.ready_for_pull())
 	var t := 0.0
-	while t < (ReelBonusTime.MORPH_S - ReelBonusTime.ENTRY_MORPH_FROM) + 0.2:
+	while t < bonus.morph.in_s() + 0.2:
 		bonus._process(1.0 / 30.0)
 		t += 1.0 / 30.0
 	assert_eq(bonus.state, ReelBonus.St.WAIT)
@@ -868,7 +861,7 @@ func test_crystal_glint() -> void:
 	var g := UiAssets.boxed(&"icon_crystal_garnet", Vector2(96, 96))
 	var a := CrystalGlint.new(g, false)
 	g.add_child(a)
-	assert_true(a.start(&"garnet", 96.0), "taśma dużego kadru")
+	assert_true(a.start(&"garnet"), "taśma")
 	a._process(20.0)
 	assert_eq(a.frame(), 0, "bez flash() stoi")
 	a.flash()
@@ -880,7 +873,7 @@ func test_crystal_glint() -> void:
 	a.flash()
 	assert_eq(a.frame(), 0, "Ogranicz ruch")
 	Settings.reduce_motion = was
-	assert_false(a.start(&"no_such_crystal", 30.0), "brak taśmy")
+	assert_false(a.start(&"no_such_crystal"), "brak taśmy")
 	g.free()
 
 

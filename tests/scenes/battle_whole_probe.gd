@@ -5,6 +5,11 @@
 #   właśnie rzuciło się samo; --slot8 = ósmy slot odblokowany; --hover8 = kursor na ósmym; --hover = kursor na stawkach,
 #   --loot = Deszcz monet przed zaklęciami i dobicia (dymki premii, kartka zapłaty z łupem); --deny = bez Dusz
 #   --stakes = ze stawkami I / II / III pod zegarem (ukryte od 29.12.2026)
+#   --spell=<id> – zaklęcie do odblokowania (rat_race, shared_blame, brainstorm, time_bomb; działa też każde inne):
+#   trafia na bębny i kamień (ósmy slot otwarty), a w walce dwa pociągnięcia rzucają je same; film kończy się po drugim.
+#   Z --still zrzut w chwili, gdy kamień świeci po rzucie; [--spell-s=<s>] – ile czekać po rzucie (domyślnie 6)
+#   [--prep=<plik.png>] – z --still: przed startem fali zrzut przygotowania (zwykły panel, do porównania);
+#   [--after=<s>] – z --still: ile jeszcze odczekać przed zrzutem (np. trwający Deszcz monet)
 # Na stdout `MARK <nazwa> <klatka>`.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
@@ -18,7 +23,8 @@ var _symbols: Array
 
 func _ready() -> void:
 	_symbols = DB.balance.get_value("battle_reels.symbols", []).duplicate(true)
-	_arg.merge({"variant": "a", "lever": "a", "souls": "46", "out": ""}, true)
+	_arg.merge({"variant": "a", "lever": "a", "souls": "46", "out": "", "spell": "", "spell-s": "6",
+		"prep": "", "after": "0"}, true)
 	_flags.append("--horda")
 	super._ready()
 
@@ -29,6 +35,8 @@ func _horda() -> void:
 	DB.balance.override(BattleStakes.VISIBLE_KEY, "--stakes" in _flags)
 	DB.balance.override("battle_reels.symbols", _symbols)
 	DB.balance.override(BattleLever.KEY, str(_arg["lever"]))
+	if _arg["spell"] != "":
+		_unlock_spell(str(_arg["spell"]))
 	_skip_to(PhaseSystem.HORDE_READY, 4, 1)
 	_hud.sign_view.clear()
 	while not _hud.visible or SceneTransition3D.covering(get_tree()) \
@@ -38,23 +46,28 @@ func _horda() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(525.0)
 	if "--still" in _flags:
 		await _still()
+	elif _arg["spell"] != "":
+		await _spell_movie(str(_arg["spell"]))
 	else:
 		await _movie()
 	get_tree().quit()
 
 
 func _still() -> void:
-	var auto := "--auto" in _flags
+	var auto: bool = "--auto" in _flags or _arg["spell"] != ""
 	if not auto:
 		_parts()
 	if "--slot8" in _flags:
 		Run.effects.apply_effect({"type": "battle_slot_unlock"}, &"counter:probe")
+	if _arg["prep"] != "":
+		await _wait(2.0)
+		await _shot(str(_arg["prep"]))
 	GameAPI.decide({"id": PhaseSystem.ACTION_START_HORDE})
 	await _wait(2.5)
 	Run.battle.meters["mark"] = 4
 	Run.battle.meters["cleanup"] = 3
 	if auto:
-		await _auto_cast()
+		await _auto_cast("bolt" if _arg["spell"] == "" else str(_arg["spell"]))
 	else:
 		Run.battle.trigger.hold("bolt", 1, false)
 		Run.battle.trigger.hold("frenzy", 1, false)
@@ -62,21 +75,58 @@ func _still() -> void:
 		_target = (get_tree().root.find_child("Stakes", true, false) as Control).get_global_rect().get_center()
 		get_viewport().warp_mouse(_target)
 	if "--hover8" in _flags:
-		_target = (get_tree().root.find_child("Seat_7", true, false) as Control).get_global_rect().get_center()
+		var stones := get_tree().root.find_child("SpellStones", true, false) as Control
+		_target = stones.get_global_transform() * (stones.call(&"box", 7) as Rect2).get_center()
 	if not auto:
 		await _wait(3.0)
+	await _wait(float(_arg["after"]))
+	await _shot(str(_arg["out"]))
+
+
+func _shot(file: String) -> void:
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(str(_arg["out"]))
+	get_viewport().get_texture().get_image().save_png(file)
 
 
-## Prawdziwe pociągnięcie dobija komorę Pioruna; zrzut, gdy kamień świeci po rzucie.
-func _auto_cast() -> void:
+## Zaklęcie z puli battle_reels.unlock na bębny i ósmy kamień.
+func _unlock_spell(id: String) -> void:
+	assert((DB.balance.get_value("battle_reels.spells", {}) as Dictionary).has(id), "--spell: nieznane zaklęcie " + id)
+	DB.balance.override("battle_reels.unlock.active", [id])
+	Run.effects.apply_effect({"type": "battle_slot_unlock"}, &"counter:probe")
+
+
+func _spell_movie(id: String) -> void:
+	_mark("start")
+	await _wait(0.8)
+	await _click_start()
+	await _wait(2.5)
+	for i in 2:
+		_crowd(5 if i == 0 else 3)
+		await _wait(0.5)
+		_mark("rzut")
+		await _auto_cast(id)
+		_mark("zaklecie %s trwa %.1f" % [id, BattleReelSystem.spell_left_s(id)])
+		await _wait(float(_arg["spell-s"]))
+	_mark("stop")
+
+
+## `n` twardych stworów rozstawionych na swoich drogach – żeby było na kim oglądać zaklęcie.
+func _crowd(n: int) -> void:
+	for i in n:
+		var v := Run.victims.make_victim([&"medium", &"light", &"heavy"][i % 3], &"plain")
+		TrapSystem.set_hp(v, 700.0)
+		if Run.chute.land_victim(v):
+			v.dist = 160.0 + 130.0 * i
+
+
+## Prawdziwe pociągnięcie dobija komorę `id`; koniec, gdy kamień świeci po rzucie.
+func _auto_cast(id: String) -> void:
 	var skin := get_tree().root.find_child("BattleSkin", true, false) as BattleSkin
-	Run.battle.meters["bolt"] = skin.charge_of("bolt").y - 1
+	Run.battle.meters[id] = skin.charge_of(id).y - 1
 	DB.balance.override("battle_reels.symbols", _symbols.map(func(s: Dictionary) -> Dictionary:
-		return s.merged({"weight": 0 if int(s["weight"]) == 0 else (60 if s["id"] == "bolt" else 1)}, true)))
+		return s.merged({"weight": 0 if int(s["weight"]) == 0 else (60 if s["spell"] == id else 1)}, true)))
 	GameAPI.decide({"id": BattleReelSystem.ACTION_PULL})
-	while not skin.niche_lit("bolt"):
+	while not skin.niche_lit(id):
 		await get_tree().process_frame
 	await _wait(0.6)
 

@@ -19,10 +19,7 @@ RAMP = {1: [(.30, "panel"), (.46, "ash-light"), (.60, "steel-dark"), (.86, "stee
         3: [(.30, "iron-shadow"), (.46, "void-2"), (.62, "panel"), (.85, "ash-light"), (9, "steel-dark")],
         4: [(.20, "blood"), (.45, "alarm"), (.62, "gold"), (9, "bone")],
         5: [(9, "bone")], 6: [(.62, "volt-dark"), (9, "volt")]}
-SMOKE = {"wisp": [(.26, "ash-light"), (.60, "steel-dark"), (9, "steel")],
-         "smoke": [(.20, "void-2"), (.33, "panel"), (.56, "ash-light"), (9, "steel-dark")],
-         "wreck": [(.20, "iron-shadow"), (.34, "void-2"), (.56, "panel"), (9, "ash-light")],
-         "repair": [(.24, "ash-light"), (.42, "steel-dark"), (9, "steel")]}
+SMOKE = [(.20, "iron-shadow"), (.34, "void-2"), (.56, "panel"), (9, "ash-light")]
 EMBER = [(.46, "scab-dark"), (.66, "scab"), (9, "blood")]
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16 - .5
 
@@ -52,7 +49,7 @@ def frame(tape, i):
         if a < .16:
             continue
         v = lum[y, x] + d * .05
-        ramp = EMBER if em[y, x] + d * .5 > .5 else SMOKE[tape]
+        ramp = EMBER if em[y, x] + d * .5 > .5 else SMOKE
         out[y, x] = (*tone(ramp, v), 225 if a > .80 else 180 if a > .56 else 128 if a > .34 else 72)
     # poświata łuku
     g = cells(RAW / f"{tape}_glow_{i}.png")[..., 0].mean(-1)

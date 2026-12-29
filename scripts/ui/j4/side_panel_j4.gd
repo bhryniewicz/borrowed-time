@@ -165,9 +165,8 @@ func _make_reels() -> void:
 	_power_fx.sfx = sfx
 	_power_fx.shake_target = self
 	add_child(_power_fx)
-	var big_shot := ReelBigShot.new()  # WIELKI STRZAŁ (tier 3) – warstwy nad bębnami i w Piwnicy wokół panelu
+	var big_shot := ReelBigShot.new()  # uderzenie wejścia w bonus – warstwy nad bębnami
 	big_shot.grid = _reels
-	big_shot.sfx = sfx
 	big_shot.panel = self
 	add_child(big_shot)
 	if LAYOUT_C:  # koszt pociągnięcia tylko w dymku wajchy – pod wajchą puste (węzeł zostaje, ReelLever bez zmian)
@@ -185,7 +184,7 @@ func _make_reels() -> void:
 	_lever.pull_started.connect(func() -> void:
 		if _reels.skippable():
 			_reels.skip_play())
-	# maszyna bonusowa – po sygnałach; jej komunikat przejmuje przyciemnienie Wielkiego Strzału
+	# maszyna bonusowa – po sygnałach
 	big_shot.bonus = ReelBonus.attach(self, _reels, _lever, _reel_hud, sfx, _res, _niche)
 	_hot.bonus = big_shot.bonus
 	# wybór losu Ocalonego (linia symboli `survivor`) – papirusy na środku pola gry, po pokazie i po bonusie

@@ -52,6 +52,9 @@ RAMPS = {
     # czarna tkanina z chłodnym światłem i głęboka czerń (kaptur ładunku) – przez "ramps": {"grey": "cloak", "ink": "pit"}
     "cloak": [(0, "void-deep"), (.12, "void"), (.28, "void-2"), (.46, "wall-seam"), (.60, "panel"), (.72, "ash-light")],
     "pit": [(0, "ink")],
+    # skóra demona i mózg (zaklęcia do odblokowania) – przez "ramps": {"cloth": "hide"} / {"cloth": "brain"}
+    "hide": [(0, "scab-deep"), (.24, "scab-dark"), (.50, "scab"), (.84, "blood"), (.97, "flesh")],
+    "brain": [(0, "scab-deep"), (.16, "scab"), (.34, "scab+flesh"), (.62, "flesh"), (.88, "bone-shade")],
     "glass": [(0, "void-2"), (.30, "panel"), (.60, "ash-light"), (.88, "bone-shade")],
 }
 SS = 12  # podpikseli na piksel ikony

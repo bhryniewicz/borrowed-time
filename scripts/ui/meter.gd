@@ -1,17 +1,16 @@
 # Meter (system designu, Fundamenty): pasek z twardą krawędzią. `kind` → wariant Theme
-# (sand / blood / grace / thin / cycle). Wartość 0–1 ustawia rodzic.
+# (dziś tylko `cycle`; dawne paski z klepsydrą usunięte 28.12.2026). Wartość 0–1 ustawia rodzic.
 class_name Meter
 extends ProgressBar
 
 const VARIANTS := {
-	&"sand": &"MeterSand", &"blood": &"MeterBlood", &"grace": &"MeterGrace",
-	&"thin": &"MeterThin", &"cycle": &"MeterCycle",
+	&"cycle": &"MeterCycle",
 }
 
-@export var kind: StringName = &"sand":
+@export var kind: StringName = &"cycle":
 	set(v):
 		kind = v
-		theme_type_variation = VARIANTS.get(v, &"MeterSand")
+		theme_type_variation = VARIANTS.get(v, &"MeterCycle")
 
 
 # D239: `show_percentage` wyłączone już w konstruktorze – inaczej minimalna wysokość ProgressBara liczona
@@ -21,5 +20,5 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	theme_type_variation = VARIANTS.get(kind, &"MeterSand")
+	theme_type_variation = VARIANTS.get(kind, &"MeterCycle")
 	show_percentage = false

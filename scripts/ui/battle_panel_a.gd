@@ -1,18 +1,18 @@
 # Panel bojowy, wariant a „zegar i ektoplazma” (27.12.2026, prostsza bryła 28.12.2026; `ui.battle_panel.variant` = "a";
 # gospodarz: BattleSkin, grafika `battle_a_*` z art/v3/three/panel_bojowy_a2/). Dusze to ektoplazma, napęd automatu:
-# * PIERŚCIEŃ wokół bębnów: wskazówka piętra (reszta czasu piętra, przy bossie głównym – jego czasu; koniec = XII)
-#   i sekundowa, obie cofają się razem z licznikiem. Lampki na cegłach (dawny krąg run) – życie bossa albo
-#   reszta fali; gasną od XII zgodnie z zegarem. Zębatki za szkłem chodzą, dopóki jest ładunek.
+# * PIERŚCIEŃ wokół bębnów (autor 31.12.2026: tylko kamień, godziny i mechanizm): jedna wskazówka – sekundy, cofa się
+#   razem z licznikiem. Bez wskazówki piętra i lampek (życie bossa i fali pokazuje pasek nad salą). Zębatki za
+#   szkłem chodzą, dopóki jest ładunek. Kaptur w niszy nad tarczą: `battle_a_hood` (podmienia BattleSkin).
 # * BAŃKI po bokach, podłączone tylko do pierścienia: poziom = ładunek (`battle_reels.fuel.charge`), w środku pływają
 #   duchy – im pełniej, tym więcej (do GHOSTS w bańce).
 # * IZOLATORY: w spoczynku co jakiś czas łuk do szczytu, w czasie kręcenia i po rzuconym zaklęciu – ciągły, do tego
 #   iskry w szczelinie okna. Nie starcza na kręcenie: łuki milkną, zębatki stoją, światło tylko się tli.
-# Tylko czyta stan ze skóry. „Ogranicz ruch”: taśmy na klatce 0, duchy wiszą, bez łuków, wskazówki od razu na miejscu.
+# Tylko czyta stan ze skóry. „Ogranicz ruch”: taśmy na klatce 0, duchy wiszą, bez łuków, wskazówka od razu na miejscu.
 extends Control
 
 const ID := "battle_a_%s"
 const LEVEL_RATE := 0.9  # ciecz dochodzi do nowego poziomu (na s)
-const HAND_RATE := 1.6  # wskazówki po wejściu dojeżdżają od XII (na s)
+const HAND_RATE := 1.6  # wskazówka po wejściu dojeżdża od XII (na s)
 const TICK_S := 0.13  # skok wskazówki sekundowej
 const TICK_OVER := 0.35  # o tyle kreski przelatuje cel
 const GEAR_FPS := Vector2(5, 20)  # spoczynek, kręcenie
@@ -42,7 +42,7 @@ var _level := 0.0
 var _goal := 0.0
 var _live := false  # starcza na kręcenie
 var _ghosts := 0.0  # ile duchów widać (ułamek = kolejny się wyłania)
-var _hands := 0.0  # 0 – wskazówki na XII, 1 – na swoim czasie
+var _hands := 0.0  # 0 – wskazówka na XII, 1 – na swoim czasie
 var _cast_t := CAST_S
 var _pulse_t := PULSE_S
 var _hot := 0.0  # 0…1: jadą bębny albo strzeliło zaklęcie
@@ -64,8 +64,9 @@ func strike() -> void:
 		_cast_t = 0.0
 
 
+## Tarcza nie ma lampek życia fali (skóra pyta każdy wariant).
 func ring_count() -> int:
-	return _points("lamp").size()
+	return 0
 
 
 ## Pokazywany ładunek 0…1 (sonda, testy).
@@ -78,12 +79,9 @@ func ghost_goal() -> int:
 	return ceili(_goal * GHOSTS)
 
 
-## Kąty wskazówek w obrotach [piętro, sekundy] (testy).
-func hand_turns() -> Vector2:
-	var p := Run.phase
-	var full := p.boss_limit_s if p.boss_limit_s > 0.0 else DB.balance.ticks_to_s(p.floor_time_ticks)
-	var left := DB.balance.ticks_to_s(Run.sand_ticks)
-	return Vector2(clampf(left / maxf(full, 1.0), 0.0, 1.0), _second(left) / 60.0)
+## Kąt wskazówki w obrotach (testy).
+func hand_turn() -> float:
+	return _second(DB.balance.ticks_to_s(Run.sand_ticks)) / 60.0
 
 
 ## Światła i warstwę ołtarza prowadzi skóra – wołane co klatkę z BattleSkin._pose().
@@ -105,7 +103,7 @@ func _process(delta: float) -> void:
 	if skin == null or not is_visible_in_tree():
 		_was = false
 		return
-	if not _was:  # wejście: zbiorniki napełniają się od zera, wskazówki ruszają z XII
+	if not _was:  # wejście: zbiorniki napełniają się od zera, wskazówka rusza z XII
 		_was = true
 		_level = 0.0
 		_hands = 0.0
@@ -165,10 +163,7 @@ func _draw() -> void:
 	if power > 0.0:
 		_lights(power)
 	if r > R_DIAL:
-		_draw_lamps()
-		var turns := hand_turns() * _hands
-		_spin(self, "hand_floor", BattleSkin.CENTER, turns.x * TAU)
-		_spin(self, "hand_sec", BattleSkin.CENTER, turns.y * TAU)
+		_spin(self, "hand_sec", BattleSkin.CENTER, hand_turn() * _hands * TAU)
 	if r > R_ALL:
 		_draw_tanks()
 		_draw_ghosts()
@@ -190,15 +185,6 @@ func _lights(power: float) -> void:
 func _glow() -> float:
 	var pulse := 0.0 if Settings.reduce_motion else maxf(0.0, 1.0 - _pulse_t / PULSE_S)
 	return clampf(sqrt(_level) * 0.8 + 0.4 * pulse * minf(1.0, _level * 8.0), 0.0, 1.0)
-
-
-func _draw_lamps() -> void:
-	var tex := _tex("lamp")
-	var pts := _points("lamp")
-	var gone := skin.runes().y
-	for i in skin._runes_on():
-		if i >= gone:
-			draw_texture(tex, _v2(pts[i]) - tex.get_size() * 0.5)
 
 
 func _draw_tanks() -> void:

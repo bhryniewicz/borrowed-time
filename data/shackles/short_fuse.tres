@@ -12,5 +12,5 @@ tag = &"time"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "alarm_threshold_s", "op": "add", "value": "shackles.short_fuse.alarm_add_s"}, {"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": 1.05}])
-icon = &"icon_shackle_short_fuse"
+icon = &"counter_item_shackles"
 note = "22.12: Ostatnia Szansa usunięta – alarm 30 s wcześniej i piasek 5% szybciej · tag time · ROBOCZE"

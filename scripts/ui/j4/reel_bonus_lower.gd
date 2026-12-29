@@ -1,10 +1,10 @@
 # ReelBonusLower – dół prawego panelu na czas bonusu (autor 24.12.2026: „napis BONUS wyrzucony, zębatki też, wstaw po
-# prostu zwykłą ścianę”): mur zasłania kieszeń liczników i łuki zakładek (`lower_wall.png`,
-# art/v3/gen_bonus_lower_wall.py). Pusty – zostają bęben z wajchą, zegar i przycisk menu.
+# prostu zwykłą ścianę”): mur zasłania kieszeń liczników i łuki zakładek (`bonus_volt_wall`).
+# Pusty – zostają bęben z wajchą, zegar i przycisk menu.
 # Tylko na dolot nagrody na murze pod zegarem pojawia się JEDEN element – cel lotu (`counter_point()`): licznik zdobytej
-# waluty (ikona nad liczbą, jak w ResourceRowJ4) albo ikona MASZYN (schemat). Czas leci do zegara.
-# Leży w paśmie odsłanianym przez tę samą kurtynę co rama bonusowa (ReelBonus), nad licznikami i zakładkami – dlatego
-# znikają i wracają dokładnie z krwią. Czas podaje ReelBonus (advance). „Ogranicz ruch”: samo przenikanie, bez wjazdu.
+# waluty (ikona nad liczbą, jak w ResourceRowJ4). Czas leci do zegara, schemat nigdzie (autor 29.12.2026).
+# Leży w paśmie odsłanianym razem z ramą bonusową (ReelBonus), nad licznikami i zakładkami – dlatego
+# znikają i wracają dokładnie z łukiem. Czas podaje ReelBonus (advance). „Ogranicz ruch”: samo przenikanie, bez wjazdu.
 # UI tylko czyta (Run, ResourceRowJ4.shown).
 class_name ReelBonusLower
 extends Control
@@ -14,17 +14,15 @@ const WALL_Y := 694.0  # góra grafiki muru (px panelu)
 const EXTRA_Y := 700.0  # wyższy panel (inne proporcje ekranu): stąd powtarzane są dwa rzędy cegieł …
 const EXTRA_H := 120.0
 const FOOT_Y := 941.0  # … a wszystko od tej spoiny w dół trzyma się posadzki
-const WALL := &"side_panel_bonus_wall"
+const WALL := &"bonus_volt_wall"
 const CENTER := Vector2(261, 772)  # środek elementu na murze
 const SHOW_S := 0.30
-const HATCH_S := SHOW_S  # wyprzedzenie zejścia ikony MASZYN (ReelBonusDrum.tab_due)
 const RISE := 14.0
 const ICON_H := 64.0
 const ICON_GAP := 6.0
 const NUM_SIZE := 40
 const BUMP_S := 0.12
 const ICONS := {&"blood": &"side_cur_v6_blood", &"souls": &"side_cur_v6_soul"}
-const MACHINES := &"machines"
 
 var res_row: ResourceRowJ4
 var panel_h := DESIGN_H:
@@ -34,11 +32,9 @@ var panel_h := DESIGN_H:
 			queue_redraw()
 
 var _wall: Texture2D
-var _rest := Pal.BONE_SHADE  # liczba w spoczynku
-var _box: Control  # licznik albo ikona MASZYN
+var _box: Control  # licznik
 var _icon: TextureRect
 var _num: Label
-var _gear: TabSignal
 var _key := &""  # co stoi na murze (&"" – nic)
 var _want := &""
 var _k := 0.0
@@ -53,8 +49,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if _wall == null:
-		set_skin(WALL, false)
+	_wall = UiAssets.texture(WALL, Vector2i(519, 356))
+	UiAssets.apply_filter(self, WALL)
 	_box = Control.new()
 	_box.name = "Counter"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,21 +65,10 @@ func _ready() -> void:
 	_num.add_theme_constant_override(&"shadow_offset_y", 3)
 	_num.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_box.add_child(_num)
-	_gear = TabSignal.new()
-	_gear.tab = MACHINES
-	_box.add_child(_gear)
 	reset()
 
 
 # --- sterowanie (ReelBonus) ---
-
-## Mur skórki bonusu i barwa licznika (elektryczna – `volt`).
-func set_skin(wall: StringName, volt: bool) -> void:
-	_wall = UiAssets.texture(wall, Vector2i(519, 356))
-	UiAssets.apply_filter(self, wall)
-	_rest = Pal.VOLT if volt else Pal.BONE_SHADE
-	queue_redraw()
-
 
 ## Początek bonusu / powrót maszyny: pusty mur – bez ruchu.
 func reset() -> void:
@@ -94,9 +79,9 @@ func reset() -> void:
 	_apply()
 
 
-## Element na murze: &"blood" / &"souls" – licznik, &"machines" – ikona MASZYN, &"" – pusty mur.
+## Element na murze: &"blood" / &"souls" – licznik, &"" – pusty mur.
 func show_item(key: StringName) -> void:
-	_want = key if key == MACHINES or ICONS.has(key) else &""
+	_want = key if ICONS.has(key) else &""
 
 
 ## Co stoi na murze (&"" – nic).
@@ -106,12 +91,7 @@ func counter() -> StringName:
 
 ## Cel lotu nagrody (px panelu) – środek ikony.
 func counter_point() -> Vector2:
-	return CENTER if _key == MACHINES else CENTER + _icon.position + _icon.size * 0.5
-
-
-## Schemat doleciał – ikona MASZYN podskakuje.
-func land() -> void:
-	_gear.hop()
+	return CENTER + _icon.position + _icon.size * 0.5
 
 
 func advance(delta: float) -> void:
@@ -141,14 +121,6 @@ func _read() -> void:
 
 ## Ikona nad liczbą, grupa na środku; ikona stoi w miejscu, gdy liczba rośnie.
 func _fit() -> void:
-	var gear := _key == MACHINES
-	_icon.visible = not gear
-	_num.visible = not gear
-	_gear.visible = false
-	if gear:
-		var tex := UiAssets.texture(&"panel_tab_machines", PanelTabButton.ICON_SIZE)
-		_gear.place(tex, -tex.get_size() * 0.5, true)
-		return
 	_shown = res_row.shown(_key) if res_row != null else 0
 	ResourceRowJ4.fit_icon(_icon, CurrencySkin.icon(ICONS[_key]), ICON_H)
 	_num.text = UiBits.short_num(_shown)
@@ -163,7 +135,7 @@ func _apply() -> void:
 	_box.visible = _key != &"" and _k > 0.0
 	_box.modulate.a = u
 	_box.position = CENTER + Vector2(0, 0.0 if Settings.reduce_motion else roundf(RISE * (1.0 - u)))
-	_num.add_theme_color_override(&"font_color", Pal.BONE if _bump > 0.0 else _rest)
+	_num.add_theme_color_override(&"font_color", Pal.BONE if _bump > 0.0 else Pal.VOLT)
 
 
 func _draw() -> void:

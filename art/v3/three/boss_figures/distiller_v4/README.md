@@ -1,0 +1,15 @@
+# Główny destylator v4 – figura z ilustracji autora (29.12.2026, w grze)
+Postać i barwy: `boss_splash_distiller`; z małych demonów tylko kreska i cieniowanie. Siatki three.js, własny raster (bez przeglądarki), farba w Pythonie.
+```
+export THREE_DIR=<pakiet three>
+PX=128 JOBS=3 python3 tasmy.py <wynik> [idle walk:0,6 …]    # siatki → bufory → farba → taśmy PNG + tasmy.json; PX=64 = szybka próba
+python3 podglad.py <wynik> <plik.png> <skala> <kolumny> idle:0,12 …   # klatki z konturem gry
+python3 pokaz.py <wynik> <kadr sali.png>                     # klatki.png, ruch.mp4
+python3 fx.py <wynik> --gra                                  # szkło, mapa kolby, oprawa, ssawka, wąż, opar, rozprysk + data/boss_fx/distiller.json
+```
+Po każdej zmianie póz: taśmy do `assets/anim/boss/boss_fig_distiller/`, potem `fx.py --gra` (mapa musi pasować do klatek).
+`parts.js` klocki · `figure.js` budowa (punkty w px ilustracji) i `gadget()` · `ruch.js` POZA, opis pól, taśmy i kadry · `siatki.mjs` → `raster.c` bufory i strzępienie ·
+`paint.py` + `farba.c` farba, `flask()` wnętrze kolby · `look.json` barwy · `film_probe.gd.txt` film z prawdziwej walki.
+idle 24 · walk 24 · attack 16 (cios 9) · hit 8 · die 24 (kolba pęka w 9). Kadr rysowany 544×460, stopy (272, 424); `box` w `ruch.js` tnie go do kadru gry.
+Dół szaty czyta pozę sprzed `lag` klatek; plamy farby i strzępy są liczone z pozy `REST`. Liczba części i siatka muszą być w każdej pozie te same (ukryte leżą pod kadrem).
+Szkło, strugę, bąble i osad maluje taśma; shader kolby dokłada tylko wywar do poziomu umiejętności, pęknięcia i blask. Mapa niesie przechył płynu z klatki.

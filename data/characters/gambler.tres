@@ -22,7 +22,4 @@ trait_name_key = "CHAR_GAMBLER_TRAIT_NAME"
 trait_key = "CHAR_GAMBLER_TRAIT"
 trait_args = {"n": ["reels.hot_streak.wins_to_start", "int"], "start": ["reels.hot_streak.mult_start", "mult"], "max": ["reels.hot_streak.mult_max", "mult"]}
 unlock = {"mode": "all", "goals": [{"kind": "shares", "text_key": "CHAR_UNLOCK_SHARES"}]}
-thumb_id = &"thumb_char_gambler"
-boon_icon = &"icon_boon_gambler"
-bane_icon = &"icon_bane_gambler"
 note = "H2, H3 · plus: +characters.gambler_survivor_pts pkt szansy przeżycia Próby (22.12; pkt, nie mnożnik; cap 0,95 bez zmian), minus: Klepsydra ×characters.gambler_sand_rate (przyspiesza – D151 bezpieczne) · odblokowanie: jedno życie poprzednią postacią (penitent; autor 21.12.2026) · styl: hazard/Próby · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

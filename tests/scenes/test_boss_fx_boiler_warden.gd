@@ -84,3 +84,10 @@ func test_wheels_grow_only_when_shutting_and_reduced_motion_is_instant() -> void
 	assert_eq(_fx._wheels[7]["k"], 0.0)
 	_show(_state("idle"))
 	assert_true(_fx._wheels.is_empty(), "po walce znika")
+
+
+func test_lantern_has_a_spot_on_every_frame() -> void:
+	for s: String in ["idle", "walk", "attack", "hit"]:
+		assert_eq((_fx._spots["lantern"][s] as Array).size(),
+			int(UiAssets.entry(StringName("boss_fig_boiler_warden_%s" % s))["frames"]), s)
+	assert_true(UiAssets.has_file(FX.LANTERN_DARK), "zgaszona latarnia")

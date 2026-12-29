@@ -46,7 +46,6 @@ const RM_FADE_S := 0.30
 const SOUNDS := {
 	"bonus_entry_rise": [-LEAD_S, 0.0, 0.0], "bonus_entry_slam": [0.0, 0.0, 0.0], "bonus_entry_win": [0.0, 0.0, 0.0],
 }
-const MORPH_DB := -9.0  # wrota i zębatki przemiany panelu – pod frazą, nie na niej
 
 var sfx: ReelSfx
 var field_right := DESIGN_FIELD_W  # px (lokalnie) prawej krawędzi pola gry – ustawia ReelBonus co klatkę

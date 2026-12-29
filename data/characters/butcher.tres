@@ -18,7 +18,4 @@ start_machine = &"horn_crusher"
 boon = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_mech", "op": "mult", "value": "characters.butcher_verdict_cost"}])
 bane = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_ecto", "op": "mult", "value": "characters.butcher_penance_cost"}])
 unlock = {"mode": "all", "goals": [{"kind": "shares", "text_key": "CHAR_UNLOCK_SHARES"}]}
-thumb_id = &"thumb_char_butcher"
-boon_icon = &"icon_boon_butcher"
-bane_icon = &"icon_bane_butcher"
 note = "H2, H3 · plus: Wyroki ×characters.butcher_verdict_cost, minus: Pokuta ×characters.butcher_penance_cost – ceny budowy sztuk Maszyn, nie schematy · odblokowanie: jedno życie poprzednią postacią (condemned; autor 21.12.2026) · styl: krwawy · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

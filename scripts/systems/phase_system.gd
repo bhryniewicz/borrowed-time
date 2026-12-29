@@ -34,7 +34,7 @@
 #   nakladka i pauza side_deal; najpierw drzwi (choose_event_door), potem side_deal_accept
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
-#   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali.
+#   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.

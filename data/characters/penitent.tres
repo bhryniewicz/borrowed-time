@@ -18,7 +18,4 @@ start_machine = &"salt_pump"
 boon = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_ecto", "op": "mult", "value": "characters.penitent_penance_cost"}])
 bane = Array[Dictionary]([{"type": "stat_mod", "stat": "build_cost_mult_mech", "op": "mult", "value": "characters.penitent_verdict_cost"}])
 unlock = {"mode": "all", "goals": [{"kind": "shares", "text_key": "CHAR_UNLOCK_SHARES"}]}
-thumb_id = &"thumb_char_penitent"
-boon_icon = &"icon_boon_penitent"
-bane_icon = &"icon_bane_penitent"
 note = "H2, H3 · plus: Pokuta ×characters.penitent_penance_cost, minus: Wyroki ×characters.penitent_verdict_cost – ceny budowy sztuk Maszyn, nie schematy · odblokowanie: jedno życie poprzednią postacią (butcher; autor 21.12.2026) · styl: duszny · teksty i ikony: Projektant (M11, docs/perki/postacie.md) · ROBOCZE (Analityk H4 ±10%)"

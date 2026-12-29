@@ -4,6 +4,8 @@ ROBOCZE. Kształt i barwy jak kamienie zakładek Sklepu / Alembiku (gen_side_pan
 jaśniejszy brzeg od światła), ale malowane miękko, z antyaliasingiem. Do assets/sprites/v3/roj/:
 * battle_a_spell_stone.png – kamień z cieniem na murze; 9-patch, brzeg MARGIN px (z cieniem PAD px);
 * battle_a_spell_glow.png – białe światło brzegu i poświata (kolor daje gra), ten sam 9-patch;
+* battle_a_spell_ready.png – to samo światło w świecącej zieleni (kamień, który można kliknąć; 31.12.2026);
+* battle_a_spell_bar.png – pełny pasek ładowania: jasny rdzeń i poświata, 9-patch;
 * battle_a_stake.png – płytka stawki: spoczynek, najechana, wybrana (3 komórki).
 
   python3 art/v3/gen_battle_spell_stones.py ; potem godot --headless --import
@@ -114,6 +116,29 @@ inner = 0.42 * np.exp(-np.maximum(d, 0) / 9.0) * (d > 0)
 outer = 0.62 * np.exp(-np.maximum(-d, 0) / 4.0) * (d <= 0) * smooth(-PAD, -PAD + 5, d)
 g = gaussian_filter(np.maximum(np.maximum(rim, inner), outer), 0.5 * S).clip(0, 1)
 save(down(np.full((*g.shape, 3), 255.0), g), "battle_a_spell_glow.png")
+
+# świecąca zieleń jak w rurach Alembiku i w ektoplazmie panelu (GLO w three/panel_bojowy_a2/pack.py)
+NEON = [np.array([int(x[i:i + 2], 16) for i in (0, 2, 4)], float) for x in ("4fc247", "9ae88e", "e2fdd8")]
+
+
+def neon(k):
+    """Barwa światła o sile k: poświata → ciało → rdzeń."""
+    return mix(mix(np.broadcast_to(NEON[0], (*k.shape, 3)), NEON[1], smooth(0.35, 0.75, k)), NEON[2], smooth(0.8, 1.0, k))
+
+
+core = np.exp(-((d - 2.6) / 1.5) ** 2)
+halo = 0.55 * np.exp(-np.maximum(d, 0) / 11.0) * (d > 0) + 0.8 * np.exp(-np.maximum(-d, 0) / 4.6) * (d <= 0) * smooth(-PAD, -PAD + 5, d)
+g = gaussian_filter(np.maximum(core, halo), 0.5 * S).clip(0, 1)
+save(down(neon(gaussian_filter(core, 0.4 * S)), g), "battle_a_spell_ready.png")
+
+bw, bh, bp = 28, 10, 9                                      # pasek: szkło 10 px wysokie, poświata bp px
+yy, xx = (np.mgrid[0:(bh + 2 * bp) * S, 0:(bw + 2 * bp) * S] + 0.5) / S - bp
+bd = np.minimum(np.minimum(xx, bw - xx), np.minimum(yy, bh - yy))
+out = np.hypot(np.maximum(np.maximum(-xx, xx - bw), 0), np.maximum(np.maximum(-yy, yy - bh), 0))
+body = smooth(-0.3, 0.3, bd)
+k = 0.62 + 0.42 * np.exp(-((yy - 3.8) / 1.9) ** 2) * smooth(0.5, 2.5, bd) - 0.16 * smooth(6.5, 9.5, yy)
+al = body + (1 - body) * 0.62 * np.exp(-out / 3.0) * smooth(bp, bp - 5, out)
+save(down(mix(np.broadcast_to(NEON[0], (*k.shape, 3)), neon(k), body), al), "battle_a_spell_bar.png")
 
 cells = []
 for light in (0.0, 0.45, 0.45):

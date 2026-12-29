@@ -8,8 +8,7 @@ Tusz, przetarcia, brzeg i ramka: `gen_undevil_stamp.imprint` (ten sam odcisk co 
 B i C – odrzucone, zostają do porównania. Zatwierdzone = `undevil_stamp` (gen_undevil_stamp.py).
 Użycie: python3 art/v3/gen_stamp_signs.py game [znaczenie …]    → assets/ui/stamp/stamp_<znaczenie>.png
         python3 art/v3/gen_stamp_signs.py <katalog wyjściowy>  → odciski A, B i C
-`stamp_control` na papierze (kartka z karą): osobny plik `stamp_control_paper`. Dział umów (przedłużenie terminu) ma
-trzy propozycje: `staff_seal`, `staff_folder`, `staff_sign` – w grze ta z CreditHourSeal.STAMP.
+`stamp_control` na papierze (kartka z karą): osobny plik `stamp_control_paper`.
 """
 import math
 import sys
@@ -150,17 +149,6 @@ def paid():  # worek i dwa słupki monet
     return a
 
 
-def skull(a, x, y):
-    a.poly(curve((x - 200, y - 10), (x - 230, y - 300), (x + 230, y - 300), (x + 200, y - 10), n=40) +
-           [(x + 176, y + 90), (x + 116, y + 110), (x + 108, y + 250), (x - 108, y + 250), (x - 116, y + 110), (x - 176, y + 90)])
-    for s in (-1, 1):
-        a.poly([(x + s * 34, y + 10), (x + s * 150, y - 42), (x + s * 142, y + 50), (x + s * 60, y + 66)], 0)
-        a.poly(curve((x + s * 118, y - 208), (x + s * 230, y - 210), (x + s * 250, y - 290), (x + s * 214, y - 372)) +
-               curve((x + s * 214, y - 372), (x + s * 320, y - 270), (x + s * 290, y - 140), (x + s * 186, y - 110)))
-        a.rect(x + s * 40 - 9, y + 160, x + s * 40 + 9, y + 250, 0)
-    a.poly([(x, y + 66), (x + 28, y + 122), (x - 28, y + 122)], 0)
-
-
 def demon():  # przegrany rzut monetą: ta sama rogata czaszka co na przegranej stronie monety (runda27_moneta/moneta.py)
     head = [(0.22, 0.23), (0.35, 0.29), (0.40, 0.44), (0.41, 0.64), (0.52, 0.56), (0.58, 0.36), (0.54, 0.14), (0.43, 0.02),
             (0.42, -0.18), (0.34, -0.29), (0.27, -0.33), (0.26, -0.58), (0.16, -0.60), (0.16, -0.42), (0.07, -0.42), (0.07, -0.60)]
@@ -256,92 +244,6 @@ def watch_round():
     return a
 
 
-# --- dział umów: podbija urząd, nie firma-gracz (przedłużenie terminu)
-
-def stroke(a, pts, w, v=255):
-    """Linia o stałej grubości i okrągłych końcach."""
-    for p, q in zip(pts, pts[1:]):
-        if math.hypot(q[0] - p[0], q[1] - p[1]) > 0.5:
-            a.line(p, q, w, v)
-        a.disc(q[0], q[1], w / 2, v)
-    a.disc(pts[0][0], pts[0][1], w / 2, v)
-
-
-def arc(x, y, r, a0, a1, n=30):
-    return [(x + r * math.cos(t), y + r * math.sin(t)) for t in np.radians(np.linspace(a0, a1, n))]
-
-
-def clip(a, x, y, h, w, v=255):
-    """Spinacz biurowy, pionowy: trzy łuki jednego drutu; (x, y) – środek, h – wysokość."""
-    r1, r2, r3 = h * 0.19, h * 0.155, h * 0.12
-    top, bot = y - h / 2, y + h / 2
-    stroke(a, [(x - r1, y + h * 0.18), (x - r1, top + r1)] + arc(x, top + r1, r1, 180, 360) +
-           [(x + r1, bot - r2)] + arc(x + r1 - r2, bot - r2, r2, 0, 180) +
-           [(x + r1 - 2 * r2, top + h * 0.30)] + arc(x + r1 - 2 * r2 + r3 * 0.72, top + h * 0.30, r3 * 0.72, 180, 360) +
-           [(x + r1 - 2 * r2 + r3 * 1.44, bot - h * 0.30)], w, v)
-
-
-def seal(a, x, y, r, tails=True):
-    """Pieczęć urzędowa: ząbkowany brzeg, wycięty pierścień, w środku rogata czaszka, pod spodem wstęgi."""
-    if tails:
-        for s in (-1, 1):
-            a.poly([(x + s * r * 0.10, y + r * 0.5), (x + s * r * 0.78, y + r * 0.5), (x + s * r * 1.02, y + r * 1.72),
-                    (x + s * r * 0.66, y + r * 1.50), (x + s * r * 0.42, y + r * 1.80)])
-        a.disc(x, y, r * 1.16, 0)
-    n = 16
-    a.poly([(x + r * k * math.cos(t), y + r * k * math.sin(t))
-            for i in range(n) for t, k in ((2 * math.pi * i / n, 1.06), (2 * math.pi * (i + 0.5) / n, 0.90))])
-    a.ring(x, y, r * 0.74, r * 0.09, v=0)
-    m = Art()
-    skull(m, 700, 400)
-    im = m.done()
-    k = r * 0.98 / im.height
-    im = im.resize((round(im.width * k * S), round(im.height * k * S)), Image.LANCZOS)
-    a.im.paste(0, (round(x * S - im.width / 2), round(y * S - im.height / 2)), im)
-    a.d = ImageDraw.Draw(a.im)
-
-
-def staff_seal():  # spinacz i pieczęć ze wstęgami
-    a = Art()
-    seal(a, 830, 270, 240)
-    c = Art()
-    clip(c, 700, 350, 620, 42)
-    a.paste(c, -330, -10, 14, (700, 350))
-    return a
-
-
-def staff_folder():  # sama teczka: wystające kartki, pełna przednia okładka z wierszami (autor: bez drugiej pieczęci)
-    a = Art()
-    a.poly([(180, 150), (210, 90), (500, 90), (540, 150), (540, 660), (180, 660)])  # grzbiet z zakładką
-    for x0, y0, x1 in ((330, 40, 1010), (290, 104, 1050)):  # kartki
-        a.rect(x0 - 16, y0 - 16, x1 + 16, 660, 0)
-        a.rect(x0, y0, x1, 660)
-        a.rect(x0 + 24, y0 + 24, x1 - 24, 660, 0)
-    a.poly([(150, 190), (1100, 190), (1160, 660), (210, 660)], 0)
-    a.poly([(168, 208), (1086, 208), (1140, 660), (222, 660)])
-    for y, x1 in ((330, 800), (420, 670), (510, 730)):  # wiersze na okładce
-        a.rect(300, y, x1, y + 34, 0)
-    return a
-
-
-def staff_sign():  # data z datownika i zawijas podpisu przez nią
-    a = Art()
-    a.rect(560, 40, 1330, 330)
-    a.rect(596, 76, 1294, 294, 0)
-    for i in range(3):
-        a.text("13", (636 + i * 222, 108, 636 + i * 222 + 174, 262), track=20)
-        if i:
-            a.rect(636 + i * 222 - 36, 172, 636 + i * 222 - 12, 198)
-    path = (curve((130, 520), (200, 60), (420, -60), (400, 220)) + curve((400, 220), (380, 480), (180, 700), (170, 560)) +
-            curve((170, 560), (170, 420), (430, 330), (500, 420)) + curve((500, 420), (560, 520), (420, 640), (470, 560)) +
-            curve((470, 560), (560, 400), (640, 400), (630, 500)) + curve((630, 500), (620, 610), (740, 580), (800, 500)) +
-            curve((800, 500), (860, 430), (850, 620), (960, 560)) + curve((960, 560), (1060, 500), (1140, 520), (1290, 440)))
-    stroke(a, path, 78, 0)
-    stroke(a, path, 40)
-    stroke(a, curve((250, 670), (560, 610), (900, 640), (1180, 640)), 20)
-    return a
-
-
 # ------------------------------------------------------------------ kody do kratki C (krótkie, na pełnym polu)
 
 def c_text(t, w, h=520):
@@ -388,9 +290,6 @@ SIGNS = [
     ("demon", "6. PRZEGRANY RZUT", "przegrana: kara podwójna / premia przepadła", demon, demon),
     ("abandoned", "8. PORZUCONE", "PORZUCONE / ABANDONED", abandoned, c_exit),
     ("overtime", "10. NADGODZINY", "ZMIANA PRZEDŁUŻONA", overtime, watch_round),
-    ("staff_seal", "11. DZIAŁ UMÓW 1", "spinacz i pieczęć", staff_seal, staff_seal),
-    ("staff_folder", "11. DZIAŁ UMÓW 2", "teczka", staff_folder, staff_folder),
-    ("staff_sign", "11. DZIAŁ UMÓW 3", "podpis i datownik", staff_sign, staff_sign),
 ]
 
 
@@ -479,7 +378,7 @@ def mask_c(code, W, H, box):
 SIGN = g.sign_mask
 DARK = ("control", "overtime")
 PAPER = ("control",)  # z ciemnego tła, ale używane też na papierze – drugi plik `_paper`
-SEEDS = {"demon": 85, "abandoned": 180, "overtime": 218, "staff_seal": 218, "staff_folder": 237, "staff_sign": 256}  # układ przetarć, który nie zjada znaku
+SEEDS = {"demon": 85, "abandoned": 180, "overtime": 218}  # układ przetarć, który nie zjada znaku
 
 
 def render(kind, sign, h=474, ink=g.INK, w=0):

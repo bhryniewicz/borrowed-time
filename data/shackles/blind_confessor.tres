@@ -12,5 +12,5 @@ tag = &"automation"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_upkeep_mult_confessor", "op": "mult", "value": "shackles.blind_confessor.upkeep_mult"}])
-icon = &"icon_shackle_blind_confessor"
+icon = &"counter_item_shackles"
 note = "L4 · mechaniki/11 §2.7 · P-059 A (D83, Q-182): utrzymanie ×2 zamiast tempa ×0,7 · osobny wpis (Q-166 p. 6) · tag automation · ROBOCZE"

@@ -18,7 +18,7 @@ const MID := Vector2(192, 192)  # oś wskazówki w kadrze
 const HOOK := Vector2(192, 8)  # zawieszenie wahadła
 const PEND_LEN := 366.0
 const FLOOR := Vector2(780, 390)  # kadr zegara na posadzce
-const CHEST := Vector2(9, -157)  # zegar w piersi, px od stóp
+const DATA := "res://data/boss_fx/overtime.json"  # zegar w piersi na każdej klatce taśm
 const HEAD := -304.0  # czubek kaptura
 const FIELD := Rect2(110, 268, 1230, 560)  # tu mieści się środek znaku, pod zdaniem przy pasku bossa
 const ASIDE := Vector2(245, 145)  # brak miejsca nad głową: znak obok niej, dalej niż „−N”
@@ -59,6 +59,8 @@ var _shown := Vector2.ZERO
 var _bite_t := INF
 var _ghost_t := 0.0
 var _feet := Vector2.INF
+var _spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))["chest"]
+var _chest_px := Vector2.ZERO  # ostatnie miejsce zegara, px ekranu od stóp (ze zwrotem)
 var _ghosts: Array[Dictionary] = []  # {tex, at, box, face, t}
 var _floor := ColorRect.new()
 var _mat := ShaderMaterial.new()
@@ -262,8 +264,16 @@ func _draw_flash() -> void:
 	draw_texture_rect(_glow, Rect2(_chest() - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(COLD, 0.8 * (1.0 - u)))
 
 
+## Zegar kołysze się z postacią, więc miejsce jest z klatki taśmy (czytane przy rysowaniu, już po ruchu figury);
+## poza taśmami z danych zostaje ostatnie.
 func _chest() -> Vector2:
-	return _feet + CHEST * Vector2((_hub.boss() as BossFigure).face, 1.0)
+	var fig: BossFigure = _hub.boss()
+	var list: Array = _spots.get(String(fig._tape.state), []) if fig != null and fig.active() else []
+	if fig != null and fig._tape.frame < list.size():
+		var at: Array = list[fig._tape.frame]
+		var k := fig._sprite.size.y / maxf(1.0, fig._sprite.texture.get_height())
+		_chest_px = Vector2(float(at[0]) * fig._body.scale.x, float(at[1])) * k
+	return _feet + _chest_px
 
 
 # --- bicie -------------------------------------------------------------------------------------------------------

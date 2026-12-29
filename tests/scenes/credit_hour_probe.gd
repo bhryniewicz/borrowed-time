@@ -10,7 +10,6 @@
 #   --result=win|lose – wynik zakładu wymuszony ziarnem strumienia `credit` (_seed_credit), reszta to zwykła gra
 #   --blood=<n> – zapas Krwi (np. 300 – stać na karę, nie na przegraną)
 #   --warn=go – przy zapasie jak wyżej: w ostrzeżeniu klik w GRAM (bez tego ostrzeżenie czeka)
-#   --seal=stamp_staff_seal|stamp_staff_sign|undevil_stamp – inny odcisk działu w polu stempla (CreditHourSeal.STAMPS)
 #   --slow=1 – film zaznaczania: najazd, kryształ, zmiana na Krew, stempel
 #   --light=1 – chowa Piwnicę pod drukiem (szybszy render filmu); --slow=1 – tempo filmu od gotowego druku
 #   --poor=1 – bez Krwi i kryształów (warunki zablokowane)
@@ -30,8 +29,6 @@ func _ready() -> void:
 	if _opt.has("locale"):
 		Settings.set_value(&"locale", str(_opt["locale"]))
 	Settings.reduce_motion = str(_opt.get("motion", "")) == "reduced"
-	if _opt.has("seal"):
-		CreditHourSeal.stamp_id = StringName(str(_opt["seal"]))
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
 

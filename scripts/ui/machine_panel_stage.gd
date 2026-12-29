@@ -1,6 +1,6 @@
 # MachinePanelStage – duża Maszyna w panelu Maszyny: ta sama bryła co w Piwnicy ×4, na plamie cienia. Ruch: spoczynek
 # IDLE_S, potem taśma `work` (WORK_LOOPS obiegów) i znowu spoczynek.
-# Uszkodzona nosi tę samą nakładkę co na sali (`damage`, `repair()`; 29.12.2026).
+# Zniszczona nosi tę samą nakładkę i znak co na sali (30.12.2026).
 # „Ogranicz ruch” – stoi. Pozycja węzła = punkt podstawy Maszyny. Tylko wygląd.
 class_name MachinePanelStage
 extends Control
@@ -31,7 +31,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-## `inst` – wpis `machines` snapshotu (stopień uszkodzenia).
+## `inst` – wpis `machines` snapshotu (`broken`).
 func setup(def: MachineDef, inst: Dictionary = {}) -> void:
 	if _tw != null:
 		_tw.kill()
@@ -60,8 +60,8 @@ func setup(def: MachineDef, inst: Dictionary = {}) -> void:
 
 
 func sync(inst: Dictionary) -> void:
-	fx.set_level(StringName(str(inst.get("damage_stage", MachineHealth.DAMAGE_NONE))))
 	_broken = bool(inst.get("broken", false))
+	fx.set_broken(_broken)
 	if _broken and _working:
 		_working = false
 		_anim.play(_id, &"idle")

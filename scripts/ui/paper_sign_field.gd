@@ -2,6 +2,8 @@
 # (biorę / płacę). Znak (`form_sign_*`, art/v3/three/paper_signs/) i kreski są wyblakłym czarnym nadrukiem;
 # najechanie i fokus przyciemniają je do pełnej czerni – to cała reakcja, bez karteczek (nazwę akcji ma `word`
 # i czytnik ekranu). Po wyborze pole gaśnie (bez myszy i fokusu) i czeka na odcisk (`use` + `imprint`).
+# Dłoń (zwykła decyzja) podbija wszędzie firmową pieczątkę UNDEVIL; własny odcisk, zależny od wyniku rzutu, ma tylko
+# moneta (autor 28.12.2026).
 # Używają: Dział Umów (CreditHourGamble, CreditHourSeal) i premia na raporcie (SummaryGambleDrum).
 extends "res://scripts/ui/paper_stamp_field.gd"
 
@@ -13,6 +15,7 @@ const BLOCKED_A := 0.2  # nie wolno (np. bez zaznaczonej kary)
 const GONE_A := 0.24  # znak pod odciskiem (razy FADED_A / BLOCKED_A)
 const COIN := &"form_sign_all_or_nothing"
 const HAND := &"form_sign_take"
+const FIRM := &"undevil_stamp"
 
 ## Wskazane skądinąd (strzałka w stopce prowadzi do tej samej decyzji).
 var hint := false:
@@ -51,7 +54,8 @@ func stamp_room() -> Rect2:
 	return Rect2(Vector2.ZERO, size).grow(-STAMP_PAD)
 
 
-func use(id: StringName) -> void:
+## Odcisk na to pole; domyślnie zwykła pieczątka firmy.
+func use(id := FIRM) -> void:
 	set_imprint(LevelPaper.stamp(stamp_room(), TILT, id))
 
 

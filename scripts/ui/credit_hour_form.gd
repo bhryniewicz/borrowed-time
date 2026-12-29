@@ -4,7 +4,7 @@
 # dwa równe pola na pieczątkę ze znakami (autor 29.12.2026): z lewej moneta – WSZYSTKO ALBO NIC (CreditHourGamble),
 # z prawej dłoń – PŁACĘ (CreditHourSeal), a w stopce – jak na raporcie – mała strzałka z dopiskiem „Płacę”
 # (autor 24.12.2026).
-# Na druku zostaje najwyżej jeden odcisk, w polu wybranej decyzji: teczka działu albo wynik rzutu (`stamp_verdict`).
+# Na druku zostaje najwyżej jeden odcisk, w polu wybranej decyzji: pieczątka firmy albo wynik rzutu (`stamp_verdict`).
 # Przebieg: zaznaczona kara → „Płacę” → stempel spada (te same czasy co SurvivorForm) → w chwili uderzenia
 # sygnał `stamped`; klik w grę → sygnał `gambled`, rzut monetą prowadzi ekran (CoinTossView). „Ogranicz ruch”:
 # druk od razu gotowy, bez stempla i drgań. Nic nie liczy – dane ze snapshotu.

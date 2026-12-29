@@ -12,5 +12,5 @@ tag = &"automation"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_machine_speed_mult", "op": "mult", "value": 0.75}])
-icon = &"icon_shackle_rusted_gears"
+icon = &"counter_item_shackles"
 note = "22.12: Lata usunięte – Maszyny obsługiwane przez pomocników 25% wolniej · tag automation · ROBOCZE"

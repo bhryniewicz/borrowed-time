@@ -3,7 +3,8 @@
 # Przystanek stoi przed mala sala i ZASTEPUJE ja wybranym pokojem:
 #   battle – ta sama sala z innym szablonem fali (FloorGen.retemplate);
 #   shop, event – bez walki: sala wypada z planu, a przystanek staje przed nastepnym wpisem.
-# Do wyboru trasa nie pokazuje tej sali (FloorRoute.nodes). Wpis planu dostaje pole `choice` = id drzwi.
+# Na trasie to wciaz jeden wezel z drzwiami, w ktorym rozgrywa sie wybrany pokoj (FloorRoute.nodes, pole room).
+# Wpis planu dostaje pole `choice` = id drzwi.
 # Zegar stoi (nakladka i pauza phase_choice). Bez ekranu wyboru: auto_pick_on_screen (patrz auto()).
 # Liczby: balance.json phase.route.choice.
 extends RefCounted
@@ -62,15 +63,17 @@ func announce(p: PhaseSystem) -> void:
 	EventBus.emit(&"choice_offered", {"depth": p.depth, "wave": p.wave_idx + 1, "options": options.duplicate(true)})
 
 
-## Drzwi, ktore maja teraz sens. Sklepu i oferty nie ma, gdy stoja juz przed nastepnym wpisem.
+## Drzwi, ktore maja teraz sens. Sklepu i oferty nie ma, gdy stoja juz przed nastepnym wpisem albo stoi tam nastepne
+## „Co dalej?” (jeden wpis pamieta jeden wybor).
 static func _doors(p: PhaseSystem) -> Array:
 	if p.is_last_entry() or p.entry_kind() != PhaseSystem.KIND_WAVE:
 		return []
 	var after := Route.stops_before(p.plan, p.wave_idx + 1, p.depth)
+	var free := not after.has(Route.CHOICE)
 	var usable := {
 		Route.BATTLE: true,
-		Route.SHOP: Route.on_floor("phase.route.shop_every_floors", p.depth) and not after.has(Route.SHOP),
-		Route.EVENT: FloorFirm.stands_on(p.depth) and not after.has(Route.EVENT)
+		Route.SHOP: free and Route.on_floor("phase.route.shop_every_floors", p.depth) and not after.has(Route.SHOP),
+		Route.EVENT: free and FloorFirm.stands_on(p.depth) and not after.has(Route.EVENT)
 			and Run.side_deals.has_papers(str(p.floor_firm.get("firm", ""))),
 	}
 	return (_value("pool", {}) as Dictionary).keys().filter(func(id: String) -> bool:
@@ -97,7 +100,7 @@ func actions() -> Array[Dictionary]:
 	return out
 
 
-## Wybrany pokoj staje sie nastepnym przystankiem; wejscie do niego robi PhaseSystem.
+## Przystanek zamienia sie w wybrany pokoj; wejscie do niego robi PhaseSystem.
 func pick(p: PhaseSystem, index: int) -> Dictionary:
 	picked = index
 	var o := options[index]

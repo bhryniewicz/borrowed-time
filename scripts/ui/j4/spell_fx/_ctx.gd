@@ -32,6 +32,8 @@ var cells: Array[Rect2] = []  # 9 pól bębnów
 var hit_cells: Array[int] = []  # pola z symbolem tego zaklęcia
 var chamber := Vector2.ZERO  # środek wnęki zaklęcia na ołtarzu (w _pull: środek rzędu wnęk)
 var lever := Vector2.ZERO
+var center := Vector2.INF  # środek fali na całą salę (skill_screen_fx.gd); INF = między stworami
+var endless := false  # pokaz czeka na zdarzenie gry (lont bomby) – hub nie ucina go po MAX_S
 var targets: Array[Dictionary] = []  # stwory z chwili pociągnięcia: {id, rect, chest, feet, boss, dies}
 var traps: Array[Dictionary] = []  # pułapki: {id, def, rect, center, feet, muzzle}
 

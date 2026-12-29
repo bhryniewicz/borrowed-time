@@ -20,7 +20,6 @@ const STRIDE := 52.0  # px na krok
 const SWAY_DEG := 1.8
 const BOB := 6.0
 const REST_S := 0.15
-const HIT_GAP_S := 0.5  # taśma `hit` nie częściej
 const LUNGE_ROAD_S := 2.2  # w marszu: zamach, potem kilka kroków
 const LOOK := preload("res://scripts/ui/creature_look.gd")
 const FLASH_S := 0.1
@@ -32,7 +31,7 @@ const POP_RISE := 36.0
 const RISE_A: Array[float] = [0.25, 0.5, 0.75, 1.0]  # wejście: krycie kolejnych kroków
 const RISE_STEP_S := 0.09
 const DIE_S := 0.6
-const LUNGE_S := 1.2  # zamach bossa
+const LUNGE_S := 1.2  # zamach bossa; zaczęty idzie do końca, trafienie go nie przerywa
 ## Klatki zamachu: do kiedy (część LUNGE_S), przechył (°).
 const LUNGE: Array[Vector2] = [Vector2(0.6, 0), Vector2(0.74, -3), Vector2(0.82, 7), Vector2(0.92, 4), Vector2(1.0, 0)]
 const BODY_W := 0.45  # tułów – środkowa część szerokości, bez skrzydeł (kotwica efektów)
@@ -61,6 +60,9 @@ var _mat := LOOK.material(true)
 var _wait := 0.0  # do wejścia figury
 var _in_t := 0.0
 var _hit_t := INF
+var _flinch_t := INF  # od ostatniej taśmy `hit` (nie częściej niż ui.creature_look.boss_hit_gap_s)
+var _swing_at := -INF  # `_in_t` z początku zamachu
+var _swing_to := 0.0  # jego strona
 var _die_t := -1.0
 
 
@@ -128,6 +130,8 @@ func clear() -> void:
 	_art = &""
 	_die_t = -1.0
 	_hit_t = INF
+	_flinch_t = INF
+	_swing_at = -INF
 	attack_to = 0.0
 	act = &""
 	last_id = -1
@@ -191,8 +195,10 @@ func strike(damage: int) -> void:
 	if not active() or _die_t >= 0.0:
 		return
 	_wait = 0.0  # pierwszy cios nie trafia w pustkę
-	if _hit_t > HIT_GAP_S and _tape.has(&"hit") and act == &"" and not Settings.reduce_motion:
+	if _flinch_t >= LOOK.number(&"boss_hit_gap_s") and _lunge_u() >= 1.0 and _tape.has(&"hit") and act == &"" \
+			and not Settings.reduce_motion:
 		_tape.play(&"hit", 0, true)
+		_flinch_t = 0.0
 	_hit_t = 0.0
 	_pop(damage)
 
@@ -235,7 +241,9 @@ func _process(delta: float) -> void:
 	else:
 		_in_t += delta
 	_hit_t += delta
+	_flinch_t += delta
 	_rest_t += delta
+	_step_swing()
 	_step_tape(delta)
 	if _die_t >= 0.0:
 		_die_t += delta
@@ -245,13 +253,25 @@ func _process(delta: float) -> void:
 	_apply()
 
 
+## Nowy zamach: jest kogo bić, poprzedni skończony, a trafienie dograło. Poza umiejętności go kasuje.
+func _step_swing() -> void:
+	if act != &"":
+		_swing_at = -INF
+	elif attack_to != 0.0 and _in_t - _swing_at >= (LUNGE_ROAD_S if on_road else LUNGE_S) \
+			and (_tape.state != &"hit" or _tape.done):
+		_swing_at = _in_t
+		_swing_to = attack_to
+		if _tape.has(&"attack") and _die_t < 0.0:
+			_tape.play(&"attack", 0, true)
+
+
 ## Śmierć i trafienie dogrywają do końca, potem zamach, chód albo stanie.
 func _step_tape(delta: float) -> void:
 	if _tape.state == &"die" or _tape.state == &"hit" and not _tape.done:
 		_tape.step(delta, false)
 	elif act != &"" and _tape.has(act):
 		_tape.pose(act, act_frame)
-	elif attack_to != 0.0 and _lunge_u() < 1.0 and _tape.has(&"attack"):
+	elif _lunge_u() < 1.0 and _tape.has(&"attack"):
 		_tape.play(&"attack")
 		_tape.step(delta * _tape.length_s(&"attack") / LUNGE_S, false)
 	elif _rest_t <= REST_S and _tape.has(&"walk"):
@@ -264,7 +284,7 @@ func _step_tape(delta: float) -> void:
 
 ## Miejsce w zamachu 0–1; 1 = między zamachami.
 func _lunge_u() -> float:
-	return minf(fposmod(_in_t, LUNGE_ROAD_S if on_road else LUNGE_S) / LUNGE_S, 1.0)
+	return minf((_in_t - _swing_at) / LUNGE_S, 1.0)
 
 
 func _apply() -> void:
@@ -284,14 +304,14 @@ func _apply() -> void:
 		_body.position.y = -absf(step) * BOB
 	var to := face
 	var tilt := 0.0
-	if attack_to != 0.0 and act == &"" and not calm and _die_t < 0.0:
-		var u := _lunge_u()
+	var u := _lunge_u()
+	if u < 1.0 and act == &"" and not calm and _die_t < 0.0:
 		var k := 0
 		while u >= LUNGE[k].x and k < LUNGE.size() - 1:
 			k += 1
-		tilt = LUNGE[k].y * attack_to
-		if u < 1.0 and _turns:
-			to = attack_to  # na czas ciosu zwraca się do Maszyny
+		tilt = LUNGE[k].y * _swing_to
+		if _turns:
+			to = _swing_to  # na czas ciosu zwraca się do Maszyny
 		if _tape.state == &"attack":
 			tilt = 0.0
 	_body.rotation_degrees = tilt + step * SWAY_DEG

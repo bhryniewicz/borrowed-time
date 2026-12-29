@@ -1,6 +1,6 @@
-# Pozycja STAN na KARCIE MASZYNY, nad miejscem (autor 29.12.2026): życie liczbami, stopień uszkodzenia, a gdy pułapka
-# jest nadniszczona – pole na pieczątkę NAPRAW z ceną w Zaworach (`machine_sheet_repair_field.gd`). Nie wolno albo nie
-# stać: pole gaśnie, cena zostaje, powód stoi pod życiem. `asked` – klik; `stamp()` – naprawione, spada odcisk firmy.
+# Pozycja STAN na KARCIE MASZYNY, nad miejscem: życie liczbami, sprawna albo zniszczona (30.12.2026), a gdy ubyło
+# życia – przycisk NAPRAW z ceną w Zaworach (`machine_sheet_repair_field.gd`). Nie wolno albo nie stać: przycisk
+# gaśnie, cena zostaje, powód stoi pod życiem. `asked` – klik. Po naprawie przycisk po prostu znika.
 # Dane (wpis snapshotu i akcja `repair_machine`) dostaje gotowe – nic nie liczy.
 extends Control
 
@@ -11,11 +11,6 @@ const ROW := Vector2(474, 52)
 const FIELD := Rect2(288, 6, 186, 42)
 const HEAD := Rect2(0, 6, 280, 24)
 const LINE := Rect2(0, 28, 280, 20)
-const STAGES := {
-	&"none": "UI_REPAIR_STAGE_NONE", &"light": "UI_REPAIR_STAGE_LIGHT", &"heavy": "UI_REPAIR_STAGE_HEAVY",
-	&"broken": "UI_REPAIR_STAGE_BROKEN",
-}
-const RED: Array[StringName] = [&"heavy", &"broken"]
 
 var field: FIELD_NODE
 var _inst: Dictionary = {}
@@ -52,17 +47,17 @@ func setup(inst: Dictionary, act: Dictionary) -> void:
 	visible = int(inst.get("hp_max", 0)) > 0
 	if not visible:
 		return
-	var stage := StringName(str(inst.get("damage_stage", "none")))
+	var broken := bool(inst.get("broken", false))
 	var hurt := bool(inst.get("damaged", false))
 	_say(_head, tr("UI_REPAIR_LIFE_FMT").format({"hp": int(inst["hp"]), "max": int(inst["hp_max"])}),
-		MachineSheetDismantle.HEAD_PX, true, Pal.BLOOD if RED.has(stage) else Pal.INK)
-	var text := tr(STAGES[stage])
+		MachineSheetDismantle.HEAD_PX, true, Pal.BLOOD if broken else Pal.INK)
+	var text := tr("UI_REPAIR_BROKEN" if broken else "UI_REPAIR_WORKS")
 	if hurt and not enabled() and not act.is_empty():
 		text += " · " + tr("WHY_%s" % str(act.get("why_disabled", "")).to_upper())
-	_say(_line, text, MachineSheetDismantle.LINE_PX, false, Pal.BLOOD if RED.has(stage) else Pal.SCAB_DEEP)
+	_say(_line, text, MachineSheetDismantle.LINE_PX, false, Pal.BLOOD if broken else Pal.SCAB_DEEP)
 	if hurt:
 		field.offer(int((act.get("cost", {}) as Dictionary).get("scrap", 0)), enabled())
-	field.visible = not act.is_empty() and (hurt or field.stamped())
+	field.visible = not act.is_empty() and hurt
 
 
 func enabled() -> bool:
@@ -71,11 +66,6 @@ func enabled() -> bool:
 
 func params() -> Dictionary:
 	return _act.get("params", {})
-
-
-## Naprawione: odcisk zostaje na polu do zamknięcia karty.
-func stamp() -> void:
-	field.stamp()
 
 
 func retire() -> void:

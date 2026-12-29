@@ -1,0 +1,38 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki z wgraną figurą (bez podmian): boss idzie sam, bije Maszyny, wbija kolce, obrywa i ginie.
+# --shots=<kat>/f_#####.jpg co klatkę; --skip, --film (s), --attack. Punkty drogi, życie i atak bossa ustawia sonda, reszta z gry.
+var _rec := false
+var _k := 0
+var _was := ""
+
+
+func _hold() -> void:
+	pass
+
+
+func _grab() -> void:
+	if not _rec:
+		return
+	get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var now := "%s %s umiejetnosc=%s" % [fig._tape.state, fig.active(), _told().get("ability", "")]
+	if now != _was:
+		_was = now
+		print("K ", _k, " ", now, " ", fig.position.round())
+	_k += 1
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))
+	RenderingServer.frame_post_draw.connect(_grab)
+	for s: StringName in [&"boss_ability_announced", &"boss_ability_fired", &"boss_killed"]:
+		EventBus.connect(s, func(p: Dictionary) -> void: print("K ", _k, " ZDARZENIE ", s, " ", p.get("ability", "")))
+	await _wait(float(_o.get("skip", "1")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(float(_o.get("film", "16")))
+	_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(5.0)
+	get_tree().quit()

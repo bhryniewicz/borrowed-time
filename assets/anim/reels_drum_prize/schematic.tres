@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=47 format=3]
+[gd_resource type="SpriteFrames" load_steps=36 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/reels_drum_prize/schematic.png" id="1"]
 
@@ -206,72 +206,6 @@ region = Rect2(203, 476, 202, 154)
 margin = Rect2(119, 83, 238, 166)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="A34"]
-atlas = ExtResource("1")
-region = Rect2(406, 476, 202, 154)
-margin = Rect2(119, 83, 238, 166)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A35"]
-atlas = ExtResource("1")
-region = Rect2(609, 476, 202, 154)
-margin = Rect2(119, 83, 238, 166)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A36"]
-atlas = ExtResource("1")
-region = Rect2(812, 476, 202, 154)
-margin = Rect2(119, 83, 238, 166)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A37"]
-atlas = ExtResource("1")
-region = Rect2(1015, 476, 219, 161)
-margin = Rect2(111, 83, 221, 159)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A38"]
-atlas = ExtResource("1")
-region = Rect2(1235, 476, 220, 157)
-margin = Rect2(110, 86, 220, 163)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A39"]
-atlas = ExtResource("1")
-region = Rect2(1456, 476, 220, 146)
-margin = Rect2(110, 92, 220, 174)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A40"]
-atlas = ExtResource("1")
-region = Rect2(1677, 476, 226, 127)
-margin = Rect2(107, 101, 214, 193)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A41"]
-atlas = ExtResource("1")
-region = Rect2(0, 638, 242, 91)
-margin = Rect2(99, 116, 198, 229)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A42"]
-atlas = ExtResource("1")
-region = Rect2(243, 638, 236, 45)
-margin = Rect2(102, 132, 204, 275)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A43"]
-atlas = ExtResource("1")
-region = Rect2(480, 638, 192, 37)
-margin = Rect2(124, 150, 248, 283)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A44"]
-atlas = ExtResource("1")
-region = Rect2(673, 638, 112, 23)
-margin = Rect2(164, 182, 328, 297)
-filter_clip = true
-
 [resource]
 animations = [{
 "frames": [{
@@ -376,39 +310,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("A33")
-}, {
-"duration": 1.0,
-"texture": SubResource("A34")
-}, {
-"duration": 1.0,
-"texture": SubResource("A35")
-}, {
-"duration": 1.0,
-"texture": SubResource("A36")
-}, {
-"duration": 1.0,
-"texture": SubResource("A37")
-}, {
-"duration": 1.0,
-"texture": SubResource("A38")
-}, {
-"duration": 1.0,
-"texture": SubResource("A39")
-}, {
-"duration": 1.0,
-"texture": SubResource("A40")
-}, {
-"duration": 1.0,
-"texture": SubResource("A41")
-}, {
-"duration": 1.0,
-"texture": SubResource("A42")
-}, {
-"duration": 1.0,
-"texture": SubResource("A43")
-}, {
-"duration": 1.0,
-"texture": SubResource("A44")
 }],
 "loop": false,
 "name": &"schematic",

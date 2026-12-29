@@ -23,16 +23,16 @@ const ROWS: Array[String] = ["coins", "hammer", "jackpot"]  # symbole na pasku o
 const K := 0.36
 const MID := Vector2(256, 256)
 const GLASS := Rect2(92, 156, 328, 200)  # okna w kadrze ramy
-const CHEST := Vector2(5, -153)  # automat w piersi, px od stóp
-const HEAD := -272.0  # kapelusz
+const DATA := "res://data/boss_fx/triple_seven.json"  # okno bębnów w skrzyni na każdej klatce taśm
+const HEAD := -280.0  # kapelusz
 const FIELD := Rect2(110, 270, 1230, 500)  # tu mieści się środek znaku
 const LOW := 50.0  # o tyle znak może zejść na głowę, zanim odsunie się na bok
 const ASIDE := Vector2(250, 150)
 const EDGE_X := 400.0
 const FOLLOW := 10.0
 const SPIN_S: Array[float] = [0.55, 0.75, 0.95]  # kiedy staje bęben
-const PULL_S := 1.2  # taśma dźwigni
-const PULL_FRAMES := 12
+const PULL_S := 1.5  # taśma dźwigni; jej klatka ciosu wypada, gdy staje ostatni bęben
+const PULL := &"boss_fig_triple_seven_attack"
 const KH := 0.42  # młot
 const PIVOT := Vector2(364, 192)  # koniec trzonka w kadrze
 const FACE_AT := Vector2(102, 298)  # bijąca strona obucha w kadrze
@@ -67,6 +67,8 @@ var _spin_t := INF
 var _shown := Vector2.ZERO
 var _side := 0.0
 var _feet := Vector2.ZERO
+var _spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))["chest"]
+var _chest_px := Vector2(7, -147)  # okno bębnów, px ekranu od stóp
 var _from := [0.0, 0.0, 0.0]  # skąd ruszają bębny
 var _row := 0  # wynik na bębnach
 var _dead_t := INF
@@ -191,7 +193,7 @@ func _settled() -> bool:
 func _place_sign(delta: float) -> void:
 	if not _alive:
 		return
-	var above := _feet + Vector2(0, HEAD - MID.y * K - 70.0)
+	var above := _feet + Vector2(0, HEAD - MID.y * K - 92.0)
 	var want := 0.0
 	if above.y < FIELD.position.y - LOW:
 		want = 1.0 if _feet.x < EDGE_X else -1.0
@@ -240,7 +242,11 @@ func _pose_boss(fig: BossFigure) -> void:
 		return
 	if _spin_t < PULL_S:
 		fig.act = &"attack"
-		fig.act_frame = mini(int(_spin_t / PULL_S * PULL_FRAMES), PULL_FRAMES - 1)
+		var e := UiAssets.entry(PULL)
+		var hit := float(e["hit_frame"])
+		var last := float(e["frames"]) - 1.0
+		fig.act_frame = int(remap(_spin_t, 0.0, SPIN_S[2], 0.0, hit) if _spin_t < SPIN_S[2] \
+				else remap(_spin_t, SPIN_S[2], PULL_S, hit, last))
 	elif fig.act == &"attack":
 		fig.act = &""
 
@@ -319,9 +325,15 @@ func _burst(at: Vector2, power: float, cols: Array) -> void:
 			"col": cols[i % cols.size()], "px": roundf(4.0 + h * 5.0)})
 
 
+## Skrzynia podskakuje i siada, więc miejsce jest z klatki taśmy (czytane przy rysowaniu, już po ruchu figury).
 func _chest() -> Vector2:
 	var fig: BossFigure = _hub.boss()
-	return _feet + CHEST * Vector2(fig.face if fig != null and fig.on_road else 1.0, 1.0)
+	var list: Array = _spots.get(String(fig._tape.state), []) if fig != null and fig.active() else []
+	if fig != null and fig._tape.frame < list.size():
+		var at: Array = list[fig._tape.frame]
+		var k := fig._sprite.size.y / maxf(1.0, fig._sprite.texture.get_height())
+		_chest_px = Vector2(float(at[0]) * fig._body.scale.x, float(at[1])) * k
+	return _feet + _chest_px
 
 
 func _trap(id: int) -> Vector2:

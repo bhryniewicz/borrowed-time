@@ -1,0 +1,29 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Prawdziwa sala, Zator podmieniony tylko w pamięci (gra_rest.png z --dir); potem ta sama chwila z obecną figurą.
+func _fight() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var spr := fig._sprite
+	var hold := {"t": null}  # gra podmienia taśmę także w trakcie zrzutu
+	RenderingServer.frame_pre_draw.connect(func() -> void:
+		if hold["t"] != null:
+			spr.texture = hold["t"])
+	for k in 2:
+		await _wait(1.4)
+		fig.process_mode = Node.PROCESS_MODE_DISABLED
+		print("CHWILA ", k, " boss ", fig.position, " ", spr.size, " ", spr.position)
+		var old := spr.texture
+		for f: String in ["rest", "stara"]:
+			spr.texture = old if f == "stara" else ImageTexture.create_from_image(Image.load_from_file("%s/gra_%s.png" % [_o["dir"], f]))
+			hold["t"] = spr.texture
+			if f == "rest":  # nowa figura idzie na wspólnym ui.creature_look (jak Pan Nadgodzina), bez dawnego `look` z manifestu
+				fig._mat.set_shader_parameter(&"gain", DB.balance.get_value("ui.creature_look.boss_gain", 1.0))
+				fig._mat.set_shader_parameter(&"gamma", DB.balance.get_value("ui.creature_look.boss_gamma", 1.0))
+			else:
+				fig._mat.set_shader_parameter(&"gain", 1.35)
+				fig._mat.set_shader_parameter(&"gamma", 0.78)
+			await _snap("%d_%s" % [k, f])
+		hold["t"] = null
+		spr.texture = old
+		fig.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().quit()

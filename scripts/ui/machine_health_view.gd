@@ -1,14 +1,18 @@
 # MachineHealthView – życie Maszyny w pętli piętra (25.12.2026; dziecko MachineView, dane `hp`, `hp_max`, `broken`
-# ze snapshotu): pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`,
-# kolor paska ze stopnia uszkodzenia (29.12.2026), zepsuta – szara, przekrzywiona i ma znak klucza (dym, łuki,
-# osmalenie: machine_damage_fx.gd); w fazach naprawy nad paskiem kamienny przycisk: klucz i cena w Złomie (akcja
-# `repair_machine`, przekazuje ją FloorView). „Ogranicz ruch”: bez drgań i iskier. Nic nie liczy.
+# ze snapshotu): cienki pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`.
+# Zniszczona – bez paska, szara i przekrzywiona (sadza, dym, trójkątny znak: machine_damage_fx.gd). W fazach naprawy
+# nad bryłą kamienny przycisk: klucz i cena w Zaworach (akcja `repair_machine`, przekazuje ją FloorView). Naprawiona –
+# krótki błysk; gdy salę zasłania karta, błysk czeka na jej zamknięcie. „Ogranicz ruch”: bez drgań, iskier i błysku.
+# Nic nie liczy.
 class_name MachineHealthView
 extends Control
 
 const U := 3.0
 const SHADER := preload("res://shaders/machine_state.gdshader")
-const BAR := Vector2(102, 15)
+const BAR := Vector2(92, 8)  # z obrysem 1 px
+const BAR_CUT := 3  # ścięte rogi
+const BAR_TICKS := 4  # podziałka co ćwierć
+const TICK_A := 0.55
 const BAR_UP := 4.0  # od góry bryły (rząd wyżej stoi 64 px nad nią: pasek i przycisk naprawy się mieszczą)
 const LAG_MAX := 0.15  # najdłuższa smuga (część paska)
 const LAG_SPEED := 0.4  # część paska na sekundę
@@ -18,12 +22,12 @@ const HIT_GAP_S := 0.3  # częstsze ciosy nie zaczynają drgania od nowa
 const SHAKE: Array[float] = [3.0, -2.5, 2.0, -1.0]  # stopnie
 const FLASH_S := 0.07
 const HIT_FLASH := 0.14  # ledwo widoczny: pięć bitych Maszyn naraz nie może migać na biało
-const FIX_FLASH := 0.6
+const FIX_FLASH := 0.95
 const SPARKS := 11
 const DEAD_TILT := 5.0
-const FIX_S := 0.4
+const FIX_S := 0.35
+const FIX_WAIT_S := 0.25  # po zamknięciu karty: zasłona musi najpierw zjechać z sali
 const OFF_S := 0.18  # gaśnięcie i zapalanie wyłączonej
-const BADGE := Vector2(36, 36)
 const BUTTON_H := 36.0
 const GAP := 3.0  # przycisk naprawy nad paskiem
 const ICON := 24.0
@@ -33,8 +37,6 @@ const SCRAP := &"icon_scrap_s"
 var hp := 0
 var hp_max := 0
 var broken := false
-var stage := MachineHealth.DAMAGE_NONE  # stopień uszkodzenia ze snapshotu – kolor paska
-var shake := 0.0  # drżenie mocno uszkodzonej (stopnie; machine_damage_fx.gd przez MachineView)
 var off := 0.0  # 0…1 zgaszenie wyłączonej (`disabled_s`)
 
 var _art: TextureRect
@@ -89,15 +91,15 @@ func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 		_lag = minf(maxf(_lag, float(hp) / hp_max), float(now) / hp_max + LAG_MAX)
 	hp = now
 	broken = bool(m.get("broken", false))
-	stage = StringName(str(m.get("damage_stage", MachineHealth.DAMAGE_NONE)))
 	_dark = not broken and float(m.get("disabled_s", 0.0)) > 0.0
 	visible = hp_max > 0
 	_bar.position = Vector2((MachineView.SIZE.x - BAR.x) * 0.5, top - BAR_UP - BAR.y).round()
-	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5), _bar.position.y - GAP - BUTTON_H)
+	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5),
+		(_bar.end.y if broken else _bar.position.y - GAP) - BUTTON_H)
 
 
 func bar_visible() -> bool:
-	return hp_max > 0 and hp < hp_max
+	return hp_max > 0 and hp < hp_max and not broken
 
 
 ## Miejsce paska w układzie MachineView.
@@ -162,7 +164,10 @@ func _process(delta: float) -> void:
 	if not visible or _art == null:
 		return
 	_hit_t += delta
-	_fix_t += delta
+	if _fix_t <= 0.0 and PanelTabs.is_open():
+		_fix_t = -FIX_WAIT_S
+	else:
+		_fix_t += delta
 	_lag_t += delta
 	if broken or hp_max <= 0:
 		_lag = 0.0
@@ -175,7 +180,7 @@ func _process(delta: float) -> void:
 
 func _pose_art() -> void:
 	var calm := Settings.reduce_motion
-	var deg := DEAD_TILT if broken else shake
+	var deg := DEAD_TILT if broken else 0.0
 	var i := int(_hit_t / HIT_S * SHAKE.size()) if _hit_t < HIT_S else SHAKE.size()
 	if not calm and not broken and i < SHAKE.size():
 		deg = SHAKE[i] * (1.0 if _hits % 2 == 0 else -1.0)
@@ -185,8 +190,8 @@ func _pose_art() -> void:
 	if not calm:
 		if _hit_t < FLASH_S:
 			flash = HIT_FLASH
-		elif _fix_t < FIX_S:
-			flash = FIX_FLASH * (1.0 - floorf(_fix_t / FIX_S * 4.0) / 4.0)
+		elif _fix_t >= 0.0 and _fix_t < FIX_S:
+			flash = FIX_FLASH * (1.0 - _fix_t / FIX_S)
 	if broken or flash > 0.0 or off > 0.0:
 		_art.material = _mat
 		_mat.set_shader_parameter(&"dead", 1.0 if broken else 0.0)
@@ -202,32 +207,31 @@ func _draw() -> void:
 		_draw_sparks()
 	if bar_visible():
 		_draw_bar()
-	if broken and not _button.visible:
-		_draw_badge()
 
 
+## Gładki miernik: obrys void, koryto w ciemnej krwi, jasna kość z blikiem od góry, świeży ubytek czerwony, podziałka.
 func _draw_bar() -> void:
-	draw_rect(Rect2(_bar.position + Vector2(U, U), BAR), Color(Pal.INK, 0.6))
-	draw_rect(_bar, Pal.VOID)
-	draw_rect(_bar.grow_individual(-U, 0, -U, 0), Pal.BLOOD if broken else Pal.FLESH_DARK)
-	draw_rect(_bar.grow_individual(0, -U, 0, -U), Pal.BLOOD if broken else Pal.FLESH_DARK)
-	var box := _bar.grow(-U)
-	draw_rect(box, Pal.VOID_DEEP)
+	draw_style_box(_box(Color(Pal.INK, 0.5), BAR_CUT), Rect2(_bar.position + Vector2(0, 2), BAR))
+	draw_style_box(_box(Pal.VOID, BAR_CUT), _bar)
+	var box := _bar.grow(-1.0)
+	draw_style_box(_box(Pal.SCAB_DARK, BAR_CUT - 1), box)
 	var k := float(hp) / hp_max
 	if _lag > k:
-		draw_rect(Rect2(box.position, Vector2(_w(_lag), box.size.y)), Pal.ASH_LIGHT)
-	if hp <= 0:
-		return
-	var low := stage == MachineHealth.DAMAGE_HEAVY
-	var w := maxf(U, _w(k))
-	if hp < hp_max:  # choć jedna kratka ubytku, inaczej pasek wygląda na pełny
-		w = minf(w, box.size.x - U)
-	draw_rect(Rect2(box.position, Vector2(w, box.size.y)), Pal.BLOOD if low else Pal.BONE_SHADE)
-	draw_rect(Rect2(box.position, Vector2(w, U)), Pal.ALARM if low else Pal.BONE)
+		draw_style_box(_box(Pal.ALARM, BAR_CUT - 1), Rect2(box.position, Vector2(box.size.x * _lag, box.size.y)))
+	var w := clampf(box.size.x * k, BAR_CUT, box.size.x - 1.0)  # choć px ubytku, inaczej wygląda na pełny
+	draw_style_box(_box(Pal.BONE_SHADE, BAR_CUT - 1), Rect2(box.position, Vector2(w, box.size.y)))
+	draw_rect(Rect2(box.position + Vector2(1, 1), Vector2(w - 2.0, 2)), Pal.BONE)
+	for i in range(1, BAR_TICKS):
+		draw_rect(Rect2(box.position.x + roundf(box.size.x * i / BAR_TICKS), box.position.y, 1, box.size.y),
+			Color(Pal.VOID, TICK_A))
 
 
-func _w(k: float) -> float:
-	return snappedf((BAR.x - U * 2.0) * clampf(k, 0.0, 1.0), U)
+static func _box(col: Color, cut: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = col
+	s.set_corner_radius_all(cut)
+	s.corner_detail = 1
+	return s
 
 
 ## Iskry spod uderzenia: krótkie kreski na boki i w górę, w kratce 3 px.
@@ -241,16 +245,6 @@ func _draw_sparks() -> void:
 		var big := U * (3.0 if u < 0.3 else (2.0 if u < 0.7 else 1.0))
 		draw_rect(Rect2((from + v).snapped(Vector2(U, U)), Vector2(big, big)),
 			Pal.BONE if i % 3 == 0 else (Pal.ALARM if u < 0.6 else Pal.BLOOD))
-
-
-func _draw_badge() -> void:
-	var r := Rect2(Vector2(roundf((MachineView.SIZE.x - BADGE.x) * 0.5), 34.0), BADGE)
-	draw_rect(Rect2(r.position + Vector2(U, U), r.size), Pal.INK)
-	draw_rect(r, Pal.VOID)
-	draw_rect(r.grow(-U), Pal.ALARM)
-	draw_rect(r.grow(-U * 2.0), Pal.SCAB_DARK)
-	draw_texture_rect(UiAssets.texture(WRENCH), Rect2(r.position + (BADGE - Vector2(ICON, ICON)) * 0.5,
-		Vector2(ICON, ICON)), false)
 
 
 func _draw_button() -> void:

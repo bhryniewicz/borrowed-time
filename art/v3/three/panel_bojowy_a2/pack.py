@@ -24,8 +24,9 @@ REDS = np.array([(20, 12, 15), (43, 18, 24), (70, 20, 26), (110, 23, 25), (140, 
 BRONZE = C("100d0f", "1b1618", "282022", "352b2b", "443734", "57463f", "6d5849", "866d59", "a2866d", "bfa58a", "dcc9b0")
 COPP = C("110c0e", "20161a", "331f22", "4a2a2a", "633833", "7f4a3e", "9c604e", "b87a64", "d09a84", "e4bda9", "f0d6c6")
 BONE = C("1b1a1d", "35302f", "524947", "71655f", "93857a", "b3a596", "cbbfae", "ddd2c2", "eae2d4", "f3ece0", "f8f3ea")
-ECT = C("0d1712", "12261b", "1a3d29", "25593a", "357a4d", "4d9b62", "72bd7f", "a3dba6", "d8f4d2")
-GLO = C("0d1712", "14321f", "25593a", "3f8f58", "72bd7f", "a8e0aa", "e6fae0")  # światło szczeliny i łuków = ektoplazma
+# świecąca zieleń Alembiku (jasny rdzeń, nasycona poświata; 31.12.2026)
+ECT = C("0d1a0e", "173318", "27592a", "3f8a40", "5fb85c", "84d67c", "aaeb9e", "cff8c2", "f0ffe8")
+GLO = C("0d1a0e", "1c4a1e", "3f8a40", "6ccf66", "9ae88e", "c9f8bb", "f4ffec")  # światło szczeliny i łuków = ektoplazma
 LADDER = {STEEL: STONE, DARK: STONE, CABLE: STONE, CERAM: STONE, CORE: STONE, RECESS: STONE, GLOW: STONE, ECTO: STONE, 0: STONE,
           BLOCK: STONE, BRICK: STONE, RED: REDS, COPPER: COPP, BRASS: BRONZE, ENAMEL: BONE}
 TONES = {STEEL: (2.3, 5.9, 2.8), DARK: (1.4, 4.2, .8), CABLE: (.6, 5.4, 2.4), CERAM: (2.4, 6.4, 2.6), RED: (.5, 4.8, 1.6),

@@ -1,0 +1,47 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Prawdziwa walka z figurą wgraną do gry (bez podmian). Sonda ustala tylko plan, życie i atak bossa, brak Dusz (bez postoju
+# na przebicie), kolejność wyników i gęstsze kręcenia na pokaz. Kadry: --shots=<kat>/f_#####.jpg co klatkę.
+var _fig: BossFigure
+var _rec := false
+var _k := 0
+
+
+class Order:
+	extends RefCounted
+	var left: Array = ["jackpot", "hammer"]
+
+	func pick_weighted(list: Array, _w: Array) -> Variant:
+		return left.pop_front() if not left.is_empty() else list[0]
+
+
+func _hold() -> void:
+	pass
+
+
+func _grab() -> void:
+	if _rec:
+		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+		_fig = get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+		if _k % 15 == 0 and _fig != null:
+			print("K ", _k, " ", _fig._tape.state, " ", _fig._tape.frame, " ", _fig.position.round(), " zycie ", Run.phase.boss_hp, " ", _fig._sprite.texture.get_size())
+		_k += 1
+
+
+func _fight() -> void:
+	_boss().attack = 3.0
+	Run.phase.ability.script_obj.ctx["rng"] = Order.new()
+	Run.spend(&"souls", Run.currency_value(&"souls"), &"probe")
+	Run.phase.ability.script_obj.next_s = 2.6
+	Run.phase.ability.script_obj.cfg["every_s"] = 9
+	for s: StringName in [&"boss_ability_announced", &"boss_ability_fired", &"boss_killed"]:
+		EventBus.connect(s, func(p: Dictionary) -> void: print("K ", _k, " ZDARZENIE ", s, " ", p.get("ability", "")))
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "0.6")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(float(_o.get("film", "18")))
+	_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(3.4)
+	get_tree().quit()

@@ -39,6 +39,10 @@ const CARD_DROP := 60.0
 const RING_ON_S := 1.0  # dzwoni / milczy
 const BLINK_S := 0.25  # słuchawka miga, gdy dzwoni
 const RING_OFF_S := 1.1
+const SHAKES := 2  # drgania słuchawki w jednym dzwonku
+const SHAKE_REST := 0.2  # przerwa między nimi (część drgania)
+const SHAKE_HZ := 11.0
+const SHAKE_DEG := 15.0
 const RING_SFX := "trans_lift_bell"
 const LEAVE_S := 0.45
 const CLEAR_S := 0.35  # druk pytania zjeżdża z ekranu
@@ -313,7 +317,8 @@ func _process(delta: float) -> void:
 	_pose()
 
 
-## Kafel wjeżdża po chwili ciszy, dzwonek dzwoni seriami: fale od portretu, słuchawka miga.
+## Kafel wjeżdża po chwili ciszy, dzwonek dzwoni seriami: fale od portretu, zielona słuchawka trzęsie się i miga
+## aż do odebrania.
 func _pose() -> void:
 	if view != View.RING:
 		return
@@ -332,3 +337,12 @@ func _pose() -> void:
 	var ph := fmod(t, RING_ON_S + RING_OFF_S)
 	_waves.pose(-1.0 if still else ph / (RING_ON_S + RING_OFF_S))
 	buttons[0].picked = _pick == 0 or not still and ph < RING_ON_S and int(ph / BLINK_S) % 2 == 0
+	buttons[0].tilt = 0.0 if still else _shake(ph)
+
+
+## Obrót słuchawki w chwili `ph` dzwonka: serie drgań, które narastają i gasną, potem cisza.
+static func _shake(ph: float) -> float:
+	if ph >= RING_ON_S:
+		return 0.0
+	var u := fmod(ph / RING_ON_S * SHAKES, 1.0) / (1.0 - SHAKE_REST)
+	return deg_to_rad(SHAKE_DEG) * sin(minf(u, 1.0) * PI) * sin(ph * SHAKE_HZ * TAU)

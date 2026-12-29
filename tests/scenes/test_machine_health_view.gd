@@ -113,14 +113,35 @@ func test_broken_machine_looks_dead_until_repaired() -> void:
 	await wait_seconds(POLL)
 	var art: TextureRect = _cellar._floor.view(_inst().id).art_node()
 	assert_true(_health().broken)
-	assert_eq(_cellar._floor.view(_inst().id).damage_fx.level, &"broken", "nakładka uszkodzeń")
+	var fx: Control = _cellar._floor.view(_inst().id).damage_fx
+	assert_true(fx._sign.visible, "trójkątny znak")
+	assert_false(_health().bar_visible(), "zniszczona bez paska")
 	assert_eq(art.material, _health()._mat)
 	assert_ne(art.rotation_degrees, 0.0)
 	Run.phase.health.repair_all()
 	await wait_seconds(POLL)
 	assert_false(_health().broken)
+	assert_false(fx._sign.visible, "znak znika")
 	assert_null(art.material)
 	assert_eq(art.rotation_degrees, 0.0)
+
+
+## Naprawa z karty: karta zasłania salę, więc błysk rusza dopiero po jej zamknięciu.
+func test_repair_flash_waits_for_the_closed_card() -> void:
+	Settings.reduce_motion = false
+	await _start()
+	Run.phase.health._hurt(_inst(), _inst().hp_max)
+	var tabs := (_cellar.find_child("SidePanel", true, false) as SidePanelJ4).tabs()
+	await wait_until(func() -> bool: return PanelTabs.blocked() == "", 5.0)
+	_cellar._open_detail(_inst().id)
+	await wait_process_frames(2)
+	assert_true(PanelTabs.is_open(), "karta")
+	Run.phase.health.repair_all()
+	await wait_seconds(MachineHealthView.FIX_S)
+	assert_eq(_health()._fix_t, -MachineHealthView.FIX_WAIT_S, "czeka")
+	tabs.close()
+	await wait_until(func() -> bool: return _health()._fix_t > MachineHealthView.FIX_S, 3.0)
+	assert_gt(_health()._fix_t, MachineHealthView.FIX_S)
 
 
 func test_three_stakes_switch_by_click_and_key() -> void:

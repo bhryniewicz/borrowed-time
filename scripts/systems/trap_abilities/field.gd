@@ -146,9 +146,11 @@ func machine_of(v: VictimSystem.VictimInst) -> MachineSystem.MachineInst:
 	return null
 
 
-## Tempo stwora 0–1 (base = tempo z aur sali); ogluszony stoi.
+## Tempo stwora 0–1 (base = tempo z aur sali); ogluszony i bijacy sie z kolegami (hall_brawl.gd) stoi.
 func pace(v: VictimSystem.VictimInst, base: float) -> float:
-	return 0.0 if v.has_status(&"stun") else minf(base, 1.0 - _capped(creature_mod(v, &"slow")))
+	if v.has_status(&"stun") or Run.battle.brawl.holds(v):
+		return 0.0
+	return minf(base, 1.0 - _capped(creature_mod(v, &"slow")))
 
 
 ## Tempo dojscia do pulapki: takze 0 przed bariera ze stop_walk.
@@ -186,6 +188,32 @@ func reflect(m: MachineSystem.MachineInst, victim: int, amount: float) -> void:
 		return
 	var row: Dictionary = _thorns.get_or_add(victim, {"amount": 0.0, "machine": m.id})
 	row["amount"] = float(row["amount"]) + amount * part
+
+
+## Zaklecie Burza mozgow (efekt trap_abilities_charge): kazda sprawna pulapka od razu dostaje `part` ladowania swojej
+## umiejetnosci, a stygnaca – o tyle krotsza przerwe. Dzialajace i gotowe nic nie zyskuja. false = nie bylo komu.
+func precharge(part: float, source: StringName) -> bool:
+	_sync()
+	var got: Array = []
+	for id: int in abilities:
+		if not MachineHealth.is_broken(Run.machines.get_inst(id)) and _boost(abilities[id], part):
+			got.append(id)
+	if not got.is_empty():
+		EventBus.emit(&"trap_abilities_charged", {"machines": got, "part": part, "source": String(source)})
+	return not got.is_empty()
+
+
+## Dodatkowe ladowanie jednej umiejetnosci. false = nic do dodania.
+static func _boost(a: Ability, part: float) -> bool:
+	if a.ready or a.is_active():
+		return false
+	var wait := a.cooldown_until - Run.life_time_ticks
+	if wait > 0:
+		a.cooldown_until -= ceili(wait * part)
+		return true
+	var before := a.progress
+	a.progress = minf(before + a.need() * part, a.need())
+	return a.progress > before
 
 
 # --- klocki (base.gd) --------------------------------------------------------------------------------------------

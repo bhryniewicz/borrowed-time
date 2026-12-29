@@ -18,12 +18,15 @@ const SINK := 66.0  # tyle ostrza siedzi w posadzce
 const LOOSE := 34.0  # o tyle wychodzi, zanim wypadnie
 const TRAP_AT := Vector2(4, -34)  # w pułapce ostrze siedzi w bryle
 const TILT := 0.13
+const BACK_TILT := PI - 0.15  # tak siedzi w plecach: ostrzem w górę
+const BACK_K := 0.37  # i taki jest tam mały; w locie rośnie
 const RIP_RISE := 190.0
 const RIP_TURN := 3.6
 const LIGHT := Color(1.35, 1.3, 1.35)  # rozjaśnienie na ciemnej posadzce
 
 var trap := false
 var hp := 1.0
+var side := 1.0  # zwrot bossa, gdy kolec wylatuje
 
 var _state := ""
 var _t := 0.0
@@ -76,6 +79,7 @@ func _draw() -> void:
 	var at := Vector2.ZERO
 	var tilt := TILT if trap else -TILT * 0.6
 	var keep := SINK - LOOSE * (1.0 - hp)
+	var grow := 1.0
 	match _state:
 		"aimed":
 			keep = 0.0
@@ -83,7 +87,8 @@ func _draw() -> void:
 			if not still:
 				var u := smoothstep(0.0, 1.0, clampf(_t / FLY_S, 0.0, 1.0))
 				at = _from.lerp(at, u) - Vector2(0, sin(u * PI) * FLY_ARC)
-				tilt = lerpf(PI - 0.6, 0.0, u) + sin(_t * 31.0) * 0.012 * u
+				tilt = lerpf(BACK_TILT * side, 0.0, u) + sin(_t * 31.0) * 0.012 * u
+				grow = lerpf(BACK_K, 1.0, u)
 				at.y -= LIFT * smoothstep(0.0, 1.0, 1.0 - clampf(_left / LIFT_S, 0.0, 1.0))
 		"spiked":
 			var base := TRAP_AT if trap else Vector2.ZERO
@@ -104,7 +109,7 @@ func _draw() -> void:
 			self_modulate.a = 1.0 - smoothstep(0.6, 1.0, u)
 	if _state != "ripped":
 		self_modulate.a = 1.0
-	_blade(at, tilt, keep)
+	_blade(at, tilt, keep, grow)
 	if _state == "spiked" and not trap and (still or _t >= FALL_S):
 		var tex := UiAssets.texture(RUBBLE)
 		var s := tex.get_size() * UiAssets.display_scale(RUBBLE)
@@ -115,12 +120,12 @@ func _hover() -> float:
 	return HOVER_TRAP if trap else HOVER
 
 
-## Kolec ostrzem w `at`, bez dolnych `cut` px (siedzą w posadzce).
-func _blade(at: Vector2, tilt: float, cut: float) -> void:
+## Kolec ostrzem w `at`, bez dolnych `cut` px (siedzą w posadzce); `grow` – skala.
+func _blade(at: Vector2, tilt: float, cut: float, grow: float) -> void:
 	var tex := UiAssets.texture(SPIKE)
 	var k := UiAssets.display_scale(SPIKE)
 	var s := tex.get_size() * k
-	draw_set_transform(at, tilt)
+	draw_set_transform(at, tilt, Vector2(grow, grow))
 	draw_texture_rect_region(tex, Rect2(-s.x * 0.5, -s.y + cut, s.x, s.y - cut),
 		Rect2(0, 0, tex.get_width(), tex.get_height() - cut / k), LIGHT)
 	draw_set_transform(Vector2.ZERO)

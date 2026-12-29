@@ -197,7 +197,6 @@
  "_note": "wygenerowane przez art/v3/gen_side_panel_v6.py – [x, y, w, h] względem lewego górnego rogu panelu",
  "_width": 519,
  "_baked_cur_icons": false,
- "_no_hourglass": true,
  "_pieces": {
   "top_h": 956,
   "fill_h": 24,

@@ -1,5 +1,5 @@
-# Sonda startu zegara piętra (scripts/ui/clock_start.gd) w prawdziwej grze: menu → życie → plansza → czas na środku →
-# licznik, a po zjeździe to samo na piętrze 2. Zrzut co klatkę od `floor_clock_ready`.
+# Sonda startu zegara piętra (scripts/ui/clock_start.gd) w prawdziwej grze: menu → życie → czas na środku → licznik,
+# a po zjeździe (plansza piętra) to samo na piętrze 2. Zrzut co klatkę od `floor_clock_ready`.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 30 res://tests/scenes/clock_start_probe.tscn -- --shots=<kat>
 #     [--floors=2] [--from=1] [--every=3] [--rm] [--tail=s po lądowaniu]

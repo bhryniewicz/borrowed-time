@@ -81,9 +81,9 @@ func test_one_sheet_per_door_and_no_route_bar() -> void:
 		assert_eq(s.find_children("*Route*", "", true, false), [], "bez paska trasy")
 
 
-func test_stamp_picks_the_door_and_bar_shows_the_room() -> void:
+func test_stamp_picks_the_door_and_the_stop_becomes_the_room() -> void:
 	var s := _open(["swarm", "shop"])
-	assert_false(_kinds().has("shop"), "przed wyborem pasek milczy")
+	var before := _kinds()
 	var shop := -1
 	for o: Dictionary in _options():
 		if o["kind"] == "shop":
@@ -94,7 +94,8 @@ func test_stamp_picks_the_door_and_bar_shows_the_room() -> void:
 	s._process(ChoiceFullscreen.REST_S)
 	s._process(ChoiceFullscreen.OUT_S)
 	assert_eq(Run.phase.phase, PhaseSystem.SHOP)
-	assert_true(_kinds().has("shop"))
+	assert_eq(_kinds(), before, "na pasku dalej drzwi")
+	assert_eq(Run.phase.route_nodes()[1]["room"], "shop")
 	_flow.sync(Run.snapshot())
 	assert_false(s.visible)
 

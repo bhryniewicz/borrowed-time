@@ -4,8 +4,8 @@
 # (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
 # (`SummarySheet.show_field`). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
 # a jedyna pieczątka spada na wybrane pole: worek (premia razy win_mult), demon (premia przepadła) albo – po BIORĘ –
-# zwykła pieczątka raportu; oba pola zostają na druku wygaszone. „Ogranicz ruch” – moneta od razu leży, pieczątka bez
-# spadania.
+# zwykła pieczątka firmy, także po przegranej; oba pola zostają na druku wygaszone. „Ogranicz ruch” –
+# moneta od razu leży, pieczątka bez spadania.
 class_name SummaryGambleDrum
 extends SummaryGamble
 
@@ -20,19 +20,17 @@ const CoinTossView := preload("res://scripts/ui/coin_toss_view.gd")
 var coin: CoinTossView  # moneta – tylko na czas rzutu
 var _host: Control
 var _sheet: SummarySheet
-var _plain := &""
 var _take: SignField
 var _stake: SignField
 var _picked: SignField  # tu spada pieczątka
 
 
-## `host` – cały ekran (nad nim leci moneta), `plain` – pieczątka raportu bez losowania.
-func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummarySheet, plain: StringName) -> void:
+## `host` – cały ekran (nad nim leci moneta).
+func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummarySheet) -> void:
 	_offer = offer
 	_decide = decide
 	_host = host
 	_sheet = sheet
-	_plain = plain
 	name = "GambleDrum"
 	size = SummarySheet.SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -67,7 +65,7 @@ func choose(stake: bool) -> void:
 	for f: SignField in [_take, _stake]:
 		f.close(f == _picked)
 	if not accepted:
-		_drop(_plain, closed.emit)
+		_drop(SignField.FIRM, closed.emit)
 		return
 	coin = CoinTossView.new()
 	coin.finished.connect(_verdict)

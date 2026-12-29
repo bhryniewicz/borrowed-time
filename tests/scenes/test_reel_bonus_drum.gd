@@ -17,6 +17,7 @@ func before_each() -> void:
 	_panel = SidePanelJ4.new()
 	_panel.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(_panel)
+	await get_tree().process_frame  # warstwy pokazu nagrody dochodza odroczone (ReelBonusPrize._attach)
 
 
 func after_each() -> void:

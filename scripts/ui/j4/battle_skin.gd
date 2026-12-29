@@ -221,6 +221,11 @@ func niche_lit(id: String) -> bool:
 	return _lit.has(id) or _mult.has(id) or float(_left.get(id, 0.0)) > 0.0
 
 
+## Zaklęcie rzucone przed chwilą (bez trwających).
+func just_cast(id: String) -> bool:
+	return _lit.has(id)
+
+
 ## Komora pełna i czeka na kliknięcie (tak, jak ją widać: po zebraniu symboli).
 func is_charged(id: String) -> bool:
 	return _charged.has(id)
@@ -292,6 +297,7 @@ func _process(delta: float) -> void:
 	if _poll <= 0.0:
 		_poll = POLL_S
 		_sync()
+	_dress_hood(_look if _swap != null else _state != State.OFF)
 	match _state:
 		State.OFF:
 			return
@@ -408,6 +414,15 @@ func _set_look(on: bool) -> void:
 			_show_tabs(not on)
 
 
+## Kaptur w niszy tarczy – wariant z wpisem `battle_<wariant>_hood`; reszta nosi zwykły.
+func _dress_hood(on: bool) -> void:
+	var crest := panel.get_node_or_null(^"Crest") as PanelCrest
+	if crest == null:
+		return
+	var ids: Array[StringName] = [_id("hood"), _id("hood_fx")]
+	crest.hood().dress(ids if on and UiAssets.has(ids[0]) else ([] as Array[StringName]))
+
+
 ## Maszyna bonusowa zajmuje cały panel – przemiana po niej.
 func _free() -> bool:
 	return Run.reels.mode == ReelSystem.MODE_NORMAL and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM)
@@ -487,6 +502,7 @@ func _snap(on: bool) -> void:
 		_pose()
 	else:
 		_free_lever()
+		_dress_hood(false)
 		_state = State.OFF
 		if _stones != null:
 			_only_souls(false)
@@ -994,8 +1010,9 @@ func _build() -> void:
 		return
 	_built = true
 	_pick_variant()
-	for s: Dictionary in DB.balance.get_value("battle_reels.symbols", []):
-		_spells.append({"id": str(s["spell"]), "sym": str(s["id"]), "on": float(s["weight"]) > 0.0})
+	for s: Dictionary in BattleReelSystem.symbols():
+		var id := str(s["spell"])  # zaklęcie do odblokowania (jeszcze bez komory) nie ma kamienia
+		_spells.append({"id": id, "sym": str(s["id"]), "on": id in BattleReelSystem.meter_ids()})
 	var room := (UiAssets.entry(_id("altar"))["niches"] as Array).size()
 	var plain := STONES.wanted()
 	_stakes.plain = plain

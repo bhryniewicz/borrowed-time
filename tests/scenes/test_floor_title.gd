@@ -1,10 +1,12 @@
-# Plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): zamiast windy przy zejściu i na starcie życia.
+# Plansza tytułowa piętra (scripts/ui/transitions/floor_title.gd): zamiast windy przy zejściu. Przed 1. piętrem
+# planszy nie ma (`start_title` false); testy `start_title` pilnują przełącznika, który ją przywraca.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const HUB := preload("res://scripts/ui/transitions/_hub.gd")
 const HOLD := {"phase.transitions.floor.pauses_sand": true}
+const SWITCH := "phase.transitions.start_title"
 const STEP := 0.05
 
 var _hud: PhaseHud
@@ -25,6 +27,7 @@ func after_each() -> void:
 	FLOW.stop()
 	Settings.reduce_motion = false
 	TranslationServer.set_locale("en")
+	DB.reset_overrides()
 
 
 func _seconds() -> float:
@@ -37,9 +40,9 @@ func _descend(over: Dictionary = {}) -> void:
 	assert_true(FLOW.act(PhaseSystem.ACTION_DESCEND))
 
 
-func _start_life() -> void:
+func _start_life(with_title := true) -> void:
 	_hub.start_cards = true
-	FLOW.start({})
+	FLOW.start({SWITCH: true} if with_title else {})
 
 
 func _click() -> void:
@@ -99,6 +102,33 @@ func test_lift_switch() -> void:
 	assert_eq(_hub.lift._s, float(DB.balance.get_value("phase.transitions.floor.seconds")))
 
 
+## Autor 28.12.2026: 1. piętro jest zawsze to samo – po podbiciu zlecenia od razu gra; plansza dopiero od 2. piętra.
+func test_first_floor_has_no_title_second_has() -> void:
+	_start_life(false)
+	assert_eq(Run.phase.depth, 1)
+	assert_false(_hub.title.active() or _hub.title.visible)
+	assert_false(_hud.sign_view.busy(), "sztandar też nie wraca")
+	assert_false(Hourglass.is_paused(), "nic nie trzyma piasku")
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_false(_hub.title.active() or Hourglass.is_paused(), "wczytanie na 1. piętrze też od razu do gry")
+	DB.balance.override("phase.transitions.floor.pauses_sand", true)
+	assert_true(FLOW.until(PhaseSystem.OFFER))
+	assert_true(FLOW.act(PhaseSystem.ACTION_DESCEND))
+	assert_eq(Run.phase.depth, 2)
+	assert_true(_hub.title.active() and _hub.title.visible)
+	assert_eq(_hub.title._number.text, "Piętro 2")
+	assert_true(_paused())
+
+
+## Szkolenie bez planszy: stoi już tylko pauza rozmowy.
+func test_tutorial_start_has_no_title() -> void:
+	_start_tutorial()
+	assert_false(_hub.title.active())
+	assert_eq(Hourglass.pause_reasons(), [Hourglass.PAUSE_TUTORIAL] as Array[StringName])
+	_stop_tutorial()
+
+
 func test_life_start_holds_the_sand() -> void:
 	_start_life()
 	var t := _hub.title
@@ -119,18 +149,28 @@ func test_life_start_holds_the_sand() -> void:
 
 ## Szkolenie dzwoni od razu po starcie, ale plansza i tak dogrywa do końca, a piasek stoi dalej dla rozmowy.
 func test_life_start_with_the_tutorial() -> void:
-	_hub.start_cards = true
-	FLOW.stop()
-	GameAPI.tutorial_ui = true
-	GameAPI.enter_main_menu()
-	assert_true(FLOW.act(&"next_life"))
-	assert_true(FLOW.act(&"tutorial_start"))
+	_start_tutorial(true)
 	assert_true(_hub.title.active())
 	assert_eq(_hub.title._number.text, "Piętro 1")
 	_run(_seconds() + STEP)
 	assert_false(_hub.title.active())
 	assert_false(_paused())
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_TUTORIAL))
+	_stop_tutorial()
+
+
+func _start_tutorial(with_title := false) -> void:
+	_hub.start_cards = true
+	FLOW.stop()
+	if with_title:
+		DB.balance.override(SWITCH, true)
+	GameAPI.tutorial_ui = true
+	GameAPI.enter_main_menu()
+	assert_true(FLOW.act(&"next_life"))
+	assert_true(FLOW.act(&"tutorial_start"))
+
+
+func _stop_tutorial() -> void:
 	Run.tutorial._finish(Run.TutorialSystem.DONE_ABANDONED)  # koniec rozmowy
 	assert_false(Hourglass.is_blocked())
 	GameAPI.tutorial_ui = false
@@ -169,7 +209,7 @@ func test_save_under_the_start_title() -> void:
 
 
 func test_no_title_without_a_screen() -> void:
-	FLOW.start({})
+	FLOW.start({SWITCH: true})
 	assert_false(_hub.title.active(), "headless: start jak dotąd")
 	assert_false(Hourglass.is_paused())
 

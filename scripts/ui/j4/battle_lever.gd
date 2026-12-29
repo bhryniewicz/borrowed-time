@@ -27,7 +27,7 @@ const GLOW := Vector3(0.5, 1.15, 0.12)  # poświata: spoczynek, najechanie, falo
 const GLOW_HZ := 0.45
 const GHOST_HZ := 0.35
 # korba
-const WHEEL_AT := Vector2(468, 522)
+const WHEEL_AT := Vector2(463, 534)  # koło z gałką mieści się w obudowie, nie zachodzi na pierścień tarczy
 const WHEEL_FRAMES := 24
 const WHEEL_COLS := 6
 const TURN := Vector2(130, 185)  # kąt przy decyzji i na końcu przytrzymania

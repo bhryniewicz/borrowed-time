@@ -12,5 +12,5 @@ tag = &"kill"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "machine_cycle_mult_verdict", "op": "mult", "value": "shackles.dull_blades.value"}])
-icon = &"icon_shackle_dull_blades"
+icon = &"counter_item_shackles"
 note = "L4 · mechaniki/11 §2.7 · tag kill · ROBOCZE"

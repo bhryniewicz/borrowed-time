@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 
 func _talk() -> void:
 	_st = St.TALK
-	live.say(tr(LINE), {"next_enabled": true, "next_key": HANG_UP, "index": 0, "total": 0}, "", AREA, [], [])
+	live.say(tr(LINE), {"next_enabled": true, "next_key": HANG_UP, "index": 0, "total": 0}, AREA, [], [])
 
 
 func _tutorial_talks() -> bool:

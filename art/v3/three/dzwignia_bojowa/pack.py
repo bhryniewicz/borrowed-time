@@ -10,14 +10,14 @@ from scipy import ndimage as nd
 
 RAW, OUT = map(Path, sys.argv[1:3])
 X0, Y0, W, H, S, FR = 400, 360, 119, 250, 4, 24
-AX, AY, BX = 468 - X0, 522 - Y0, 450 - X0
+AX, AY, BX, K = 463 - X0, 534 - Y0, 450 - X0, .88  # K – skala koła, jak w scene.js
 STEEL, DARK, RED, RECESS, BONE = range(1, 6)
 C = lambda *h: np.array([[int(x[i:i + 2], 16) for i in (0, 2, 4)] for x in h], float)
 STONE = np.array([(13, 12, 15), (20, 19, 23), (27, 26, 29), (32, 31, 36), (36, 35, 42), (44, 43, 55), (53, 52, 65), (75, 74, 90),
                   (92, 94, 115), (116, 119, 138), (169, 173, 184)], float)
 REDS = np.array([(20, 12, 15), (43, 18, 24), (70, 20, 26), (98, 24, 27), (126, 27, 28), (156, 33, 31), (190, 62, 54), (216, 112, 96)], float)
 BONES = C("1b1a1d", "35302f", "524947", "71655f", "93857a", "b3a596", "cbbfae", "ddd2c2", "eae2d4")
-ECT = C("0d1712", "12261b", "1a3d29", "25593a", "357a4d", "4d9b62", "72bd7f", "a3dba6", "d8f4d2")
+ECT = C("0d1a0e", "173318", "27592a", "3f8a40", "5fb85c", "84d67c", "aaeb9e", "cff8c2", "f0ffe8")  # jak panel_bojowy_a2/pack.py
 TONES = {STEEL: (2.4, 5.2, 2.4), DARK: (1.2, 3.6, .8), RED: (.9, 4.9, 1.4), BONE: (1.6, 5.2, 1.0), RECESS: (.4, .2, 0)}
 LADDER = {RED: REDS, BONE: BONES}
 
@@ -108,7 +108,7 @@ yy, xx = np.mgrid[0:H, 0:W].astype(float)
 # ---- a: korba
 base = paint("a_base")
 r = np.hypot(xx - AX - 3, yy - AY - 6)
-ring = np.exp(-((r - 39) / 7.) ** 2) * .62 * (base[..., 3] / 255)  # cień koła na obudowie
+ring = np.exp(-((r - 39 * K) / 7.) ** 2) * .62 * (base[..., 3] / 255)  # cień koła na obudowie
 base[..., :3] = base[..., :3] * (1 - ring[..., None]) + STONE[0] * .6 * ring[..., None]
 save("a_base", base)
 R = 56
@@ -130,14 +130,14 @@ def lens(rad, on):
     d = np.hypot(x, y)
     m = np.clip(rad + .5 - d, 0, 1)
     sw = noise(3, 9, (n, n))
-    t = (4.6 - (d / rad) ** 2 * 2.6 + sw * .7 - (x + y) / rad * .5) if on else 1.1 + (x + y) / rad * .7 + sw * .15
+    t = (5.6 - (d / rad) ** 2 * 2.6 + sw * .7 - (x + y) / rad * .5) if on else 1.1 + (x + y) / rad * .7 + sw * .15
     col = ramp(ECT if on else STONE, np.rint(t * 2) / 2)
     hl = np.exp(-(((x + 5) / 4.) ** 2 + ((y + 6.5) / 2.2) ** 2) ** 2) * (.75 if on else .3)
     col = col * (1 - hl[..., None]) + np.array([225, 244, 226]) * hl[..., None]
     return np.dstack([col, m * 255])
 
 
-save("a_lens", np.hstack([lens(14, False), lens(14, True)]))
+save("a_lens", np.hstack([lens(14 * K, False), lens(14 * K, True)]))
 # ---- b: pompa
 save("b_back", paint("b_back"))
 save("b_move", paint("b_move"))
@@ -152,7 +152,7 @@ rg = np.random.default_rng(5)
 v = nd.gaussian_filter(rg.standard_normal((n, 32)), (9, 3.4), mode=("wrap", "reflect"))
 v /= v.std()
 x = (np.arange(32) - 15.5) / 16
-t = 3.3 + v * .95 - np.abs(x) ** 3 * 1.7
+t = 4.3 + v * 1.1 - np.abs(x) ** 3 * 1.7
 save("b_ecto", np.dstack([ramp(ECT, np.rint(t * 2) / 2), np.full((n, 32), 246.)]))
 # poświata (biała alfa ×zieleń): okrągła do wizjera, podłużna do cylindra
 for nm, w, h, ex, ey in (("a_glow", 104, 104, 1, 1), ("b_glow", 96, 160, 1, 1.75)):
@@ -160,4 +160,4 @@ for nm, w, h, ex, ey in (("a_glow", 104, 104, 1, 1), ("b_glow", 96, 160, 1, 1.75
     d = np.hypot((x - w / 2 + .5) / ex, (y - h / 2 + .5) / ey) / (w / 2)
     a = np.clip(1 - d, 0, 1) ** 2.2
     a = np.rint(a * 14) / 14
-    save(nm, np.dstack([np.full((h, w), 92.), np.full((h, w), 196.), np.full((h, w), 122.), a * 150]))
+    save(nm, np.dstack([np.full((h, w), 108.), np.full((h, w), 207.), np.full((h, w), 102.), a * 185]))

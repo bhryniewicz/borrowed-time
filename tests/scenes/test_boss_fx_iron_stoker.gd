@@ -10,7 +10,13 @@ func test_vent_frames() -> void:
 	assert_eq(FX.vent_frame(0.0, 6.0), 0, "otwarcie od pierwszej klatki")
 	assert_eq(FX.vent_frame(0.45, 5.55), FX.OPENING, "po otwarciu pętla")
 	assert_eq(FX.vent_frame(0.45 + FX.LOOP_N / FX.FPS, 4.75), FX.OPENING, "pętla wraca na początek")
-	assert_eq(FX.vent_frame(5.95, 0.05), FX.OPENING + FX.LOOP_N + 1, "na końcu ruszt się zamyka")
+	assert_eq(FX.vent_frame(5.95, 0.05), FX.OPENING + FX.LOOP_N + FX.CLOSING - 1, "na końcu ruszt się zamyka")
+
+
+func test_vent_and_charge_match_tapes() -> void:
+	assert_eq(FX.OPENING + FX.LOOP_N + FX.CLOSING, int(UiAssets.entry("%s_vent" % ART)["frames"]))
+	assert_eq(FX.CHARGE_N, int(UiAssets.entry("%s_charge" % ART)["frames"]))
+	assert_eq(FX.FPS, float(UiAssets.entry("%s_vent" % ART)["fps"]))
 
 
 func test_figure_plays_ability_pose() -> void:

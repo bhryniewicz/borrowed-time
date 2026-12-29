@@ -22,11 +22,6 @@ const WHY_FULL_HP: StringName = &"full_hp"
 const REASON_DESTROYED: StringName = &"machines_destroyed"
 const BY_PLAYER: StringName = &"player"
 const BY_SPELL: StringName = &"spell"
-## Stopnie uszkodzenia (pole damage_stage w snapshot; damage to obrazenia pulapki z TrapSystem.json).
-const DAMAGE_NONE: StringName = &"none"
-const DAMAGE_LIGHT: StringName = &"light"
-const DAMAGE_HEAVY: StringName = &"heavy"
-const DAMAGE_BROKEN: StringName = &"broken"
 const CURRENCIES: Array[String] = ["scrap", "blood", "souls"]  # dozwolone skladniki ceny naprawy
 
 
@@ -115,21 +110,11 @@ static func exposure(m: MachineSystem.MachineInst) -> float:
 	return (1.0 - TrapSystem.shield(m)) * (1.0 - Run.traps.field.armor(m)) / _toughness(m)
 
 
-## Stopien uszkodzenia: none | light | heavy (zycie <= phase.machine_hp.heavy_at) | broken.
-static func damage_level(m: MachineSystem.MachineInst) -> StringName:
-	if is_broken(m):
-		return DAMAGE_BROKEN
-	if points(m) >= m.hp_max:
-		return DAMAGE_NONE
-	return DAMAGE_HEAVY if points(m) <= m.hp_max * _num("machine_hp.heavy_at") else DAMAGE_LIGHT
-
-
 ## Zycie Maszyny (podglad akcji i snapshot).
 static func json(m: MachineSystem.MachineInst) -> Dictionary:
 	if m.hp_max <= 0:
 		return {}
-	return {"hp": points(m), "hp_max": m.hp_max, "broken": is_broken(m), "damaged": points(m) < m.hp_max,
-		"damage_stage": String(damage_level(m))}
+	return {"hp": points(m), "hp_max": m.hp_max, "broken": is_broken(m), "damaged": points(m) < m.hp_max}
 
 
 ## Pola Maszyny w snapshot: zycie + naprawa {cost, enabled, why, slot (parametr akcji repair_machine)}.
@@ -295,8 +280,6 @@ static func validate() -> Array[String]:
 	var out: Array[String] = []
 	if _num("machine_hp.base") < 1.0 or _num("machine_hp.per_tier") < 0.0:
 		out.append("balance.json phase.machine_hp: base >= 1, per_tier >= 0")
-	if _num("machine_hp.heavy_at") <= 0.0 or _num("machine_hp.heavy_at") >= 1.0:
-		out.append("balance.json phase.machine_hp.heavy_at musi byc miedzy 0 a 1")
 	var parts: Dictionary = DB.balance.get_value("phase.repair.cost", {})
 	if parts.is_empty():
 		out.append("balance.json phase.repair.cost: brak skladnikow ceny")

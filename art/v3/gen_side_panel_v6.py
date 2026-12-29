@@ -89,7 +89,7 @@ CUR_TEX_H = 24  # pas faktury wnętrza pod ikoną (px źródła)
 
 # Sloty w pikselach źródła [x, y, w, h]; skalowane do panelu.
 SLOTS_SRC = {
-    "hourglass": [330, 120, 210, 190],  # łuk z czaszką – bez klepsydry (_no_hourglass), podpowiedź czasu
+    "hourglass": [330, 120, 210, 190],  # łuk z czaszką – bez klepsydry, podpowiedź czasu
     "timer": [282, 1032, 307, 87],  # 18.12 v4: = ciemne wnętrze tabliczki (168, 616, 183×52 px ramy) – wyśrodkowanie
     "cur_blood": [190, 1278, 158, 62],
     "cur_souls": [358, 1278, 158, 62],
@@ -346,7 +346,6 @@ def main() -> None:
     slots["_note"] = "wygenerowane przez art/v3/gen_side_panel_v6.py – [x, y, w, h] względem lewego górnego rogu panelu"
     slots["_width"] = w
     slots["_baked_cur_icons"] = CUR_BAKE
-    slots["_no_hourglass"] = True
     slots["_pieces"] = {"top_h": TOP_H, "fill_h": FILL_H, "bottom_h": H - TOP_H}
     (OUT / "side-panel-slots.json").write_text(json.dumps(slots, indent=1, ensure_ascii=False) + "\n")
     print(f"{w}×{H} → {OUT}")

@@ -12,5 +12,5 @@ tag = &"automation"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "helper_upkeep_mult_confessor", "op": "mult", "value": "shackles.blind_confessor.upkeep_mult"}])
-icon = &"icon_shackle_blind_confessor"
+icon = &"counter_item_shackles"
 note = "fixture testow M9 (mechaniki/11 §2.7–2.8, Q-166) – nie dane gry; wzor formatu dla data/shackles/"

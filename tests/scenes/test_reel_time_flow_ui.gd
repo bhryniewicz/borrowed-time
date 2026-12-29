@@ -20,6 +20,7 @@ func before_each() -> void:
 	_panel.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(_panel)
 	_panel.process_mode = Node.PROCESS_MODE_DISABLED  # klatki tylko z _frame()
+	await get_tree().process_frame  # warstwy pokazu nagrody dochodza odroczone (ReelBonusPrize._attach)
 
 
 func after_each() -> void:

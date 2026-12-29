@@ -348,12 +348,13 @@
     "falling_label_s": 1.0,
     "walk_step_s": 0.25,
     "creature_look": {
-      "_note": "Czytelność stworów i bossów na posadzce (27.12.2026, scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: gain / gamma – jasność ciała i podbicie półcieni (gamma < 1 jaśniej), boss_* to samo dla bossów, boss_flash – siła błysku trafionego bossa (1 = biała plama); kontur osobno: ui.creature_outline; shadow_w – połowa szerokości cienia (część wzrostu; boss_shadow_w – część szerokości), shadow_flat – spłaszczenie, shadow_alpha – krycie; window_alpha – krycie bossa tam, gdzie zasłania stwora, window_fade_px – od ilu px za bossem okno jest pełne",
+      "_note": "Czytelność stworów i bossów na posadzce (27.12.2026, scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: gain / gamma – jasność ciała i podbicie półcieni (gamma < 1 jaśniej), boss_* to samo dla bossów, boss_flash – siła błysku trafionego bossa (1 = biała plama); boss_hit_gap_s – animacja trafienia bossa nie częściej (błysk i liczba są przy każdym ciosie); kontur osobno: ui.creature_outline; shadow_w – połowa szerokości cienia (część wzrostu; boss_shadow_w – część szerokości), shadow_flat – spłaszczenie, shadow_alpha – krycie; window_alpha – krycie bossa tam, gdzie zasłania stwora, window_fade_px – od ilu px za bossem okno jest pełne",
       "gain": 1.35,
       "gamma": 0.82,
       "boss_gain": 1.05,
       "boss_gamma": 0.92,
       "boss_flash": 0.3,
+      "boss_hit_gap_s": 1.4,
       "shadow_w": 0.4,
       "boss_shadow_w": 0.34,
       "shadow_flat": 0.3,
@@ -447,10 +448,26 @@
       "blast": {"c_dark": "scab_deep", "c_main": "alarm", "c_light": "gold", "flash_a": 0.9, "main_s": 1.6, "out_s": 0.9, "edge": 0.85, "edge_px": 250, "edge_lit": 0.45, "tempo": 1.3, "ring": 0.95, "ring_s": 0.85, "ring_w": 95, "veins": 0.5, "glint": 0.45, "motes": [{"layer": "board", "kind": "rise", "n": 46, "life_s": 1.3, "size": [4, 10], "len": 1.8, "dist": 340, "color": "c_light", "a": 0.8, "sway": 14}, {"layer": "ground", "kind": "rise", "n": 18, "life_s": 1.5, "size": [60, 130], "len": 1.0, "dist": 160, "color": "c_main", "a": 0.14}]},
       "blood_rain": {"c_dark": "scab_dark", "c_main": "gold", "c_light": "gold", "flash_a": 0.4, "main_s": 2.1, "out_s": 0.9, "edge": 0.8, "edge_px": 220, "edge_side": [0.8, 1.4, 0.7, 0.6], "edge_lit": 0.3, "ring": 0.35, "ring_s": 1.0, "rain": 0.85, "glint": 0.45, "motes": [{"layer": "board", "kind": "fall", "n": 60, "life_s": 0.75, "size": [20, 32], "len": 1.0, "dist": 620, "color": "gold", "a": 0.95, "tumble": true}, {"layer": "ground", "kind": "fall", "n": 44, "life_s": 0.7, "size": [18, 27], "len": 1.0, "dist": 520, "color": "gold", "a": 0.8, "tumble": true}]},
       "overtime": {"c_dark": "void_deep", "c_main": "gold_dark", "c_light": "gold", "flash_a": 0.35, "main_s": 1.8, "edge": 0.6, "edge_px": 190, "edge_lit": 0.45, "sweep": 0.8, "sweep_s": 1.35, "sweep_w": 170, "sweep_dir": -1, "halo": 0.8, "halo_r": 1.0, "glint": 0.7, "motes": [{"layer": "ground", "kind": "fall", "n": 60, "life_s": 1.1, "size": [3, 6], "len": 3.0, "dist": 420, "color": "gold", "a": 0.75}, {"layer": "board", "kind": "fall", "n": 26, "life_s": 1.2, "size": [3, 5], "len": 3.0, "dist": 420, "color": "bone", "a": 0.5}]},
-      "frenzy": {"c_dark": "scab_deep", "c_main": "alarm", "c_light": "bone", "flash_a": 0.45, "main_s": 1.9, "edge": 0.7, "edge_px": 180, "edge_side": [0.9, 0.7, 0.9, 1.0], "edge_lit": 0.5, "tempo": 2.2, "veins": 0.8, "halo": 0.85, "halo_r": 1.05, "halo_hz": 3.2, "glint": 0.45, "motes": [{"layer": "board", "kind": "spark", "n": 36, "life_s": 0.55, "size": [4, 7], "len": 3.2, "dist": 110, "color": "c_light", "a": 0.8}, {"layer": "ground", "kind": "rise", "n": 18, "life_s": 1.0, "size": [70, 140], "len": 1.0, "dist": 220, "color": "bone_shade", "a": 0.1}]},
+      "frenzy": {"c_dark": "void_deep", "c_main": "volt", "c_light": "bone", "flash_a": 0.45, "main_s": 1.9, "edge": 0.7, "edge_px": 180, "edge_side": [0.9, 0.7, 0.9, 1.0], "edge_lit": 0.5, "tempo": 2.2, "veins": 0.8, "halo": 0.85, "halo_r": 1.05, "halo_hz": 3.2, "glint": 0.45, "motes": [{"layer": "board", "kind": "spark", "n": 36, "life_s": 0.55, "size": [4, 7], "len": 3.2, "dist": 110, "color": "c_light", "a": 0.8}, {"layer": "ground", "kind": "rise", "n": 18, "life_s": 1.0, "size": [70, 140], "len": 1.0, "dist": 220, "color": "bone_shade", "a": 0.1}]},
       "mark": {"c_dark": "void_deep", "c_main": "blood", "c_light": "alarm", "flash_a": 0.5, "main_s": 1.5, "edge": 0.8, "edge_px": 240, "edge_lit": 0.35, "cap": 0.35, "focus": 0.62, "focus_r": 240, "ring": 0.6, "ring_s": 0.9, "ring_r": 620, "glint": 0.4, "motes": [{"layer": "board", "kind": "converge", "n": 44, "life_s": 0.7, "size": [4, 8], "len": 5.0, "dist": 620, "color": "c_light", "a": 0.75}]},
       "repair": {"c_dark": "void_deep", "c_main": "steel_dark", "c_light": "steel", "flash_a": 0.3, "main_s": 1.8, "edge": 0.55, "edge_px": 180, "edge_lit": 0.4, "sweep": 0.5, "sweep_s": 1.1, "sweep_w": 130, "sweep_dir": 1, "halo": 0.6, "halo_r": 0.95, "glint": 0.4, "motes": [{"layer": "board", "kind": "spark", "n": 64, "life_s": 0.7, "size": [3, 6], "len": 3.0, "dist": 130, "color": "gold", "a": 0.95}, {"layer": "ground", "kind": "rise", "n": 30, "life_s": 1.4, "size": [4, 8], "len": 1.0, "dist": 200, "color": "grace", "a": 0.7, "sway": 10}]},
-      "cleanup": {"c_dark": "void_deep", "c_main": "grace_dark", "c_light": "grace", "flash_a": 0.3, "main_s": 2.2, "out_s": 1.1, "edge": 0.7, "edge_px": 210, "edge_side": [1.0, 0.45, 0.9, 1.3], "edge_lit": 0.75, "ring": 0.35, "ring_s": 1.3, "ring_w": 140, "glint": 0.5, "motes": [{"layer": "board", "kind": "rise", "n": 34, "life_s": 1.7, "size": [5, 12], "len": 1.6, "dist": 240, "color": "c_light", "a": 0.6, "sway": 18}]}
+      "cleanup": {"c_dark": "void_deep", "c_main": "grace_dark", "c_light": "grace", "flash_a": 0.3, "main_s": 2.2, "out_s": 1.1, "edge": 0.7, "edge_px": 210, "edge_side": [1.0, 0.45, 0.9, 1.3], "edge_lit": 0.75, "ring": 0.35, "ring_s": 1.3, "ring_w": 140, "glint": 0.5, "motes": [{"layer": "board", "kind": "rise", "n": 34, "life_s": 1.7, "size": [5, 12], "len": 1.6, "dist": 240, "color": "c_light", "a": 0.6, "sway": 18}]},
+      "rat_race": {"c_dark": "scab_deep", "c_main": "blood", "c_light": "alarm", "flash_a": 0.55, "main_s": 2.4, "out_s": 0.9,
+        "edge": 0.85, "edge_px": 215, "edge_side": [1.0, 0.9, 0.9, 0.9], "edge_lit": 0.4, "tempo": 1.5, "veins": 0.4,
+        "ring": 0.55, "ring_s": 0.7, "motes": [{"layer": "ground", "kind": "rise", "n": 30, "life_s": 0.9,
+        "size": [4, 9], "len": 1.8, "dist": 150, "color": "c_light", "a": 0.7}]},
+      "shared_blame": {"c_dark": "void_deep", "c_main": "scab", "c_light": "alarm", "flash_a": 0.6, "main_s": 2.2, "out_s": 1.0,
+        "edge": 0.85, "edge_px": 230, "edge_side": [1.0, 1.1, 0.9, 0.9], "edge_lit": 0.4, "veins": 0.95,
+        "ring": 0.95, "ring_s": 0.9, "ring_w": 85, "motes": [{"layer": "board", "kind": "rise", "n": 26, "life_s": 1.3,
+        "size": [3, 7], "len": 2.0, "dist": 220, "color": "c_light", "a": 0.6}]},
+      "brainstorm": {"c_dark": "void_deep", "c_main": "volt", "c_light": "flesh", "flash_a": 0.6, "main_s": 2.1, "out_s": 0.8,
+        "edge": 0.85, "edge_px": 210, "edge_side": [0.8, 1.7, 0.8, 0.6], "edge_lit": 0.4, "tempo": 1.4, "veins": 0.35,
+        "halo": 1.0, "halo_r": 1.15, "halo_hz": 2.4, "motes": [{"layer": "board", "kind": "spark", "n": 40,
+        "life_s": 0.6, "size": [4, 7], "len": 3.0, "dist": 110, "color": "c_main", "a": 0.9}]},
+      "time_bomb": {"c_dark": "scab_deep", "c_main": "alarm", "c_light": "gold", "enter_s": 30, "lead": 0.5, "rise_s": 0.4, "flash_a": 0.95,
+        "main_s": 1.9, "out_s": 1.0, "edge": 0.85, "edge_px": 235, "edge_lit": 0.45, "tempo": 1.3, "veins": 0.45,
+        "ring": 1.0, "ring_s": 1.0, "ring_w": 105, "motes": [{"layer": "board", "kind": "rise", "n": 44, "life_s": 1.4,
+        "size": [4, 9], "len": 1.8, "dist": 320, "color": "c_light", "a": 0.8, "sway": 14}]}
     },
     "_note_victims_v4": "Ofiary v4 (14.11, paczka borrowed-time-ofiary-v4 §4): ofiary bez taśm – ruch tweenami. ROBOCZE: victim_fall_s 0.35 (spadek z Zsypu, ease-in), victim_squash_y 0.92 / victim_squash_s 0.12 (lądowanie), victim_breath_y 0.015 / victim_breath_s 2.4 (oddech, sinus), victim_walk_s 0.4 (droga do Maszyny, ease-in-out), victim_sway_deg 2 (kołysanie), victim_fade_s 0.2 (znikanie)",
     "victim_fall_s": 0.35,
@@ -610,7 +627,7 @@
    "hides_intro": true
   },
   "transitions": {
-   "_note": "Przejścia (FloorMoves) · ROBOCZE. room: następna sala tego samego piętra (sala = wpis planu), floor: niższe piętro. floor_style: title = plansza tytułowa przez floor_title_seconds, lift = zjazd windą przez floor.seconds. start_title: ta sama plansza na starcie życia, po pieczątce (tylko UI). seconds: długość animacji, pauses_sand: czy zegar stoi przez ten czas. room_dirs: drzwi do kolejnych sal, po kolei (left | right | up | down)",
+   "_note": "Przejścia (FloorMoves) · ROBOCZE. room: następna sala tego samego piętra (sala = wpis planu), floor: niższe piętro. floor_style: title = plansza tytułowa przez floor_title_seconds, lift = zjazd windą przez floor.seconds. start_title: ta sama plansza także przed 1. piętrem, po pieczątce (tylko UI); false = po podbiciu zlecenia od razu gra (autor 28.12.2026: 1. piętro jest zawsze to samo). seconds: długość animacji, pauses_sand: czy zegar stoi przez ten czas. room_dirs: drzwi do kolejnych sal, po kolei (left | right | up | down)",
    "room": {
     "seconds": 0.5,
     "pauses_sand": false
@@ -621,7 +638,7 @@
    },
    "floor_style": "title",
    "floor_title_seconds": 1.8,
-   "start_title": true,
+   "start_title": false,
    "room_dirs": [
     "right",
     "up",
@@ -702,8 +719,8 @@
       "abilities_only": [],
       "pulse_s": 1.0
     },
-    "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. heavy_at: od tej części życia w dół uszkodzenie jest mocne (wyżej lekkie, 0 = zniszczona; tylko widok). repair: naprawa do pełna, tylko w fazach phases; cost: składnik (scrap = Zawory, blood, souls) → {hp_per_unit, min}, cena = max(min, ceil(brakujące życie / hp_per_unit)); 25 = ta sama cena co dawne 0,04 Złomu za punkt. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
-    "machine_hp": {"base": 100, "per_tier": 50, "heavy_at": 0.5},
+    "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna, tylko w fazach phases; cost: składnik (scrap = Zawory, blood, souls) → {hp_per_unit, min}, cena = max(min, ceil(brakujące życie / hp_per_unit)); 25 = ta sama cena co dawne 0,04 Złomu za punkt. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
+    "machine_hp": {"base": 100, "per_tier": 50},
     "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "break", "horde_ready"]},
     "reward": {
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
@@ -753,8 +770,14 @@
       {"id": "overtime", "weight": 1, "spell": "overtime"},
       {"id": "repair", "weight": 1, "spell": "repair"},
       {"id": "cleanup", "weight": 1, "spell": "cleanup"},
-      {"id": "blast", "weight": 0, "spell": "blast"}
+      {"id": "blast", "weight": 0, "spell": "blast"},
+      {"id": "rat_race", "weight": 1, "spell": "rat_race"},
+      {"id": "shared_blame", "weight": 1, "spell": "shared_blame"},
+      {"id": "brainstorm", "weight": 1, "spell": "brainstorm"},
+      {"id": "time_bomb", "weight": 1, "spell": "time_bomb"}
     ],
+    "_note_unlock": "Zaklęcia do odblokowania (28.12.2026) · ROBOCZE całość, do oceny autora. pool: czekają na odblokowanie i nie wypadają na bębnach, dopóki nie ma ich w active (jedyny przełącznik); każde włączone potrzebuje wolnego slotu (slots.open). rat_race (Wyścig szczurów): value = obrażenia ciosu, który co every_s każdy zwykły stwór zadaje najbliższemu koledze (razy piętro), stojąc w miejscu; bez bossów. shared_blame (Wspólna wina): value = część obrażeń od pułapek, która dzieli się po równo na resztę sali, porcjami co every_s. brainstorm (Burza mózgów): value = część ładowania umiejętności, którą od razu dostaje każda pułapka. time_bomb (Bomba zegarowa, autor 28.12.2026): bomba ląduje w największym tłumie, tyka fuse_s (tyknięcie co every_s) i wybucha: value = obrażenia do radius_px od niej (razy piętro), outside = jaka część tego trafia resztę sali (0 = nic); boss zostaje z 1 punktem",
+    "unlock": {"pool": ["rat_race", "shared_blame", "brainstorm", "time_bomb"], "active": []},
     "spells": {
       "bolt": {"charge_need": 5, "effect": {"type": "enemies_damage_all", "value": 60}},
       "mark": {"charge_need": 6, "effect": {"type": "mark_timed", "value": 2.0, "duration_s": 10}},
@@ -765,7 +788,15 @@
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
       "blast": {"charge_need": 8, "effect": {"type": "enemies_damage_all", "value": 160}},
       "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}},
-      "cleanup": {"charge_need": 8, "effect": {"type": "enemies_smoke_timed", "value": 25, "slow": 0.4, "every_s": 0.5, "duration_s": 4}}
+      "cleanup": {"charge_need": 8, "effect": {"type": "enemies_smoke_timed", "value": 25, "slow": 0.4, "every_s": 0.5, "duration_s": 4}},
+      "rat_race": {"charge_need": 9, "effect": {"type": "enemies_brawl_timed", "value": 15, "every_s": 1, "duration_s": 6},
+        "desc_key": "UI_SPELL_RAT_RACE_DESC", "desc_args": {"d": ["@effect.value", "int"], "e": ["@effect.every_s", "num"], "t": ["@effect.duration_s", "num"]}},
+      "shared_blame": {"charge_need": 7, "effect": {"type": "trap_damage_shared_timed", "value": 0.75, "every_s": 0.5, "duration_s": 10},
+        "desc_key": "UI_SPELL_SHARED_BLAME_DESC", "desc_args": {"p": ["@effect.value", "pct"], "t": ["@effect.duration_s", "num"]}},
+      "brainstorm": {"charge_need": 8, "effect": {"type": "trap_abilities_charge", "value": 0.5},
+        "desc_key": "UI_SPELL_BRAINSTORM_DESC", "desc_args": {"p": ["@effect.value", "pct"]}},
+      "time_bomb": {"charge_need": 9, "effect": {"type": "enemies_bomb_delayed", "value": 180, "fuse_s": 3, "every_s": 1, "radius_px": 240, "outside": 0.4},
+        "desc_key": "UI_SPELL_TIME_BOMB_DESC", "desc_args": {"t": ["@effect.fuse_s", "num"], "d": ["@effect.value", "int"], "p": ["@effect.outside", "pct"]}}
     }
   },
   "tutorial": {
@@ -906,8 +937,7 @@
       [1, 4, 7],
       [2, 5, 8]
     ],
-    "_note_bonus_skin": "Wygląd automatu w bonusie (autor 26.12.2026): volt = elektryczny (wpisy bonus_volt_*), old = dawny krwawy (side_panel_bonus_*, reel_morph_*). Tylko widok. bonus_volt: czas przemiany w bonus i powrotu (s; piasek leci) · ROBOCZE",
-    "bonus_skin": "volt",
+    "_note_bonus_volt": "Obudowa elektryczna automatu w bonusie (autor 26.12.2026; wpisy bonus_volt_*). Tylko widok: czas przemiany w bonus i powrotu (s; piasek leci) · ROBOCZE",
     "bonus_volt": {
       "morph_in_s": 1.2,
       "morph_out_s": 1.0

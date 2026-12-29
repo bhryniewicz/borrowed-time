@@ -24,12 +24,12 @@ func test_floor_tiles_full_no_decals() -> void:
 
 
 func test_anim_loop_frozen_on_reduce_motion() -> void:
-	var r := UiAssets.sprite(&"ui_hourglass")
+	var r := UiAssets.sprite(&"machine_salt_pump_idle")
 	add_child_autofree(r)
 	var a := UiAnim.new(r)
 	r.add_child(a)
-	if not a.play(&"hourglass_flow", &"flow"):
-		pending("brak taśmy hourglass_flow")
+	if not a.play(&"machine_salt_pump_idle", &"idle"):
+		pending("brak taśmy machine_salt_pump_idle")
 		return
 	a._process(0.3)
 	assert_ne(int(a.get(&"_frame")), 0, "bez ograniczenia ruchu pętla idzie")
@@ -39,8 +39,8 @@ func test_anim_loop_frozen_on_reduce_motion() -> void:
 	assert_eq(int(a.get(&"_frame")), 0, "reduce_motion: pętla stoi na klatce 0")
 
 
-## Pomocnicy v5 (19.11): HelperView – pojedyncza klatka ze stopami w środku dolnej krawędzi; „Ogranicz ruch” →
-## bez oddechu.
+## Pomocnicy (wyłączeni, bez grafik od 30.12.2026 – zastępnik): HelperView – klatka ze stopami
+## w środku dolnej krawędzi; „Ogranicz ruch” → bez oddechu.
 func _helper(cls: String) -> HelperView:
 	var hv := (load("res://scenes/ui/components/helper_view.tscn") as PackedScene).instantiate() as HelperView
 	hv.helper = {"id": 1, "class": cls, "machine": -1, "state": "idle", "families": []}
@@ -52,13 +52,12 @@ func _sprite_of(hv: HelperView) -> TextureRect:
 	return hv.get(&"_sprite") as TextureRect
 
 
-func test_helper_sprite_hd_feet() -> void:
+func test_helper_placeholder_feet() -> void:
 	for cls: String in ["executioner", "confessor"]:
 		var hv := _helper(cls)
 		var r := _sprite_of(hv)
-		assert_eq(hv.sprite_id(), StringName("helper_%s_small" % cls), "%s: przód w spoczynku (nowy styl)" % cls)
+		assert_eq(hv.sprite_id(), StringName("helper_%s_small" % cls), "%s: przód w spoczynku" % cls)
 		assert_eq(r.size.y, hv.fig_h(), "%s: wysokość postaci = FIG_H" % cls)
-		assert_eq(r.texture_filter, CanvasItem.TEXTURE_FILTER_LINEAR, "%s: liniowo (nowy styl)" % cls)
 		assert_eq(r.position + r.pivot_offset, Vector2(HelperView.SIZE.x * 0.5, HelperView.SIZE.y),
 			"%s: stopy w środku dolnej krawędzi" % cls)
 	assert_gt(_helper("executioner").fig_h(), _helper("confessor").fig_h(), "Kat wyższy od Spowiednika")

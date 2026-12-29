@@ -77,47 +77,20 @@ def pipe(horizontal: bool) -> list:
     return g
 
 
-def fill(w, h, tok, top=None, bottom=None):
-    g = [[tok] * w for _ in range(h)]
-    if top:
-        for y in range(top[1]):
-            g[y] = [top[0]] * w
-    if bottom:
-        for y in range(h - bottom[1], h):
-            g[y] = [bottom[0]] * w
-    return g
-
-
 # Uwaga: przy cieniu lewy i górny margines ≥ SH (6) – przezroczysty róg cienia musi leżeć w nierozciąganym rogu.
 # id → (siatka, marginesy NinePatch (l, t, r, b), expand (r, b), opis)
 INK4 = [("ink", 4)]
 NINE = {
     "panel": (boxed(18, 18, INK4 + [("panel", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
               "PanelContainer: ink 4, ramka panel 3, środek void-2, cień 6"),
-    "meter_thin": (boxed(6, 6, [("ink", 2)], "void", False), (2, 2, 2, 2), (0, 0),
-                   "Cienki pasek (.cl-cap .bar, .cl-streak): ink 2, tło void"),
     "button_primary": (boxed(20, 20, INK4, "blood", True, ("alarm", 4), ("scab", 4)), (6, 8, 10, 14), (SH, SH),
                        "Button: ink 4, blik alarm 4 / scab 4, środek blood, cień 6"),
     "button_primary_hover": (boxed(20, 20, INK4, "alarm", True, None, ("scab", 4)), (6, 8, 10, 14), (SH, SH),
                              "Button hover: środek alarm"),
     "button_primary_pressed": (boxed(12, 12, INK4, "scab", False), (4, 4, 4, 4), (0, 0),
                                "Button pressed: scab, bez cienia"),
-    "button_secondary": (boxed(20, 20, INK4, "panel", True, ("ash-light", 4)), (6, 8, 10, 10), (SH, SH),
-                         "ButtonSecondary: środek panel, blik ash-light 4, cień 6"),
-    "button_secondary_hover": (boxed(20, 20, INK4 + [("bone", 2)], "panel", True, ("ash-light", 2)), (6, 8, 12, 12),
-                               (SH, SH), "ButtonSecondary hover: ramka bone 2"),
     "button_disabled": (boxed(12, 12, INK4, "void-2", False), (4, 4, 4, 4), (0, 0),
                         "Button disabled: ink 4, środek void-2"),
-    "meter": (boxed(10, 10, [("ink", 3)], "void", False), (3, 3, 3, 3), (0, 0), "Meter: ink 3, tło void"),
-    "meter_fill_sand": (fill(4, 6, "flesh", top=("bone", 2)), (0, 2, 0, 0), (0, 0), "fill flesh + 2 px bone u góry"),
-    "meter_fill_blood": (fill(4, 6, "blood", top=("alarm", 2)), (0, 2, 0, 0), (0, 0), "fill blood + 2 px alarm"),
-    "meter_fill_grace": (fill(4, 6, "grace", bottom=("grace-dark", 2)), (0, 0, 0, 2), (0, 0),
-                         "fill grace + 2 px grace-dark u dołu"),
-    # ---- M2: Piwnica (ściana, posadzka, Maszyny) – CSS makiety ScreenCellar / bundle.css systemu
-    "wave": (boxed(12, 12, [("ink", 3), ("panel", 2)], "void", 3), (5, 5, 8, 8), (3, 3),
-             "Pasek fali NEXT WAVE (.cl-wave) i plakietka wyceny (.cl-val): void, ink 3, ramka panel 2, cień 3"),
-    "meter_thin_dark": (boxed(6, 6, [("ink", 2)], "void-2", False), (2, 2, 2, 2), (0, 0),
-                        "Pasek fali (.cl-wave .bar): ink 2, tło void-2"),
     # ---- M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree) – CSS makiet systemu
     "tip": (boxed(18, 18, [("void", 3)], "bone", 3, bevel_top=("scab", 3), bevel_bottom=("bone-shade", 3)),
             (3, 6, 6, 9), (3, 3),
@@ -128,62 +101,7 @@ NINE = {
     # M4 faza B – sceny Lady, Zaplecza i Kaplicy (CSS makiet: .rm-ptag, .rm-offer, .rm-part.given, .stamp, .ov-badge--run)
     "offer": (boxed(24, 24, INK4 + [("scab", 3)], "void-2", True), (7, 7, 13, 13), (SH, SH),
               "Karta towaru Lady / okno Klucza (.rm-offer): void-2, ink 4, wewn. scab 3, cień 6"),
-    # M6 – Ocaleni, Chór, Alembik, pomocnicy (karta SURVIVOR .cl-surv, nagłówek grace .rm-wall--grace)
-    # M11 – Postacie i wybór Paktu (bundle.css .bt-ch*, makiety ScreenCharacterSelect/Unlock/PactChoice)
-    "chip_scab": (boxed(10, 10, [("ink", 3), ("scab", 2)], "void", False), (5, 5, 5, 5), (0, 0),
-                  "Żeton górnego paska (.cs-chip, .pc-chip): void, ink 3, scab 2"),
-    "chip_panel": (boxed(10, 10, [("ink", 3), ("panel", 2)], "void", False), (5, 5, 5, 5), (0, 0),
-                   "Tag postaci / warunek / żeton neutralny (.bt-chtag, .bt-chgoal, .pc-chip.neutral): void, ink 3, panel 2"),
 }
-
-# ---------------------------------------------------------------- M12: kontrolki ustawień
-def check_icon(on: bool) -> list:
-    """CheckBox 28×28 (makieta Ustawień: kwadrat ink 3 + ramka flesh-dark 2, środek void; zaznaczony – środek bone
-    i schodkowy „ptaszek” void 3 px)."""
-    g = boxed(28, 28, [("ink", 3), ("flesh-dark" if not on else "bone", 2)], "void" if not on else "bone", False)
-    if on:
-        # ptaszek schodkami (łuki/ukosy tylko schodkami – bez AA)
-        pts = [(7, 13), (8, 14), (9, 15), (10, 16), (11, 17), (12, 18), (13, 17), (14, 16), (15, 15), (16, 14),
-               (17, 13), (18, 12), (19, 11), (20, 10)]
-        for x, y in pts:
-            for dy in range(3):
-                g[y + dy - 1][x] = "void"
-    return g
-
-
-def grabber(hot: bool) -> list:
-    """Uchwyt suwaka 16×32: ink 3, środek bone; hover/fokus – dodatkowa ramka scab 2."""
-    return boxed(16, 32, [("ink", 3)] + ([("scab", 2)] if hot else []), "bone", False)
-
-
-def arrow_down() -> list:
-    """Strzałka OptionButton 14×8 bone z obrysem void (schodki)."""
-    g = [[None] * 14 for _ in range(8)]
-    for y in range(8):
-        for x in range(14):
-            if y <= x <= 13 - y:
-                g[y][x] = "void" if (y == 0 or x in (y, 13 - y)) else "bone"
-    g[7] = [None] * 14
-    g[6][6] = g[6][7] = "void"
-    return g
-
-
-NINE.update({
-    "check_box": (check_icon(False), (0, 0, 0, 0), (0, 0), "CheckBox wyłączony 28×28 (Ustawienia M12)"),
-    "check_box_on": (check_icon(True), (0, 0, 0, 0), (0, 0), "CheckBox włączony 28×28: bone + ptaszek void"),
-    "slider_grabber": (grabber(False), (0, 0, 0, 0), (0, 0), "Uchwyt HSlider 16×32: ink 3, bone"),
-    "slider_grabber_hot": (grabber(True), (0, 0, 0, 0), (0, 0), "Uchwyt HSlider (hover/fokus): ink 3, scab 2, bone"),
-    "slider_track": (boxed(10, 24, [("ink", 3)], "void", False), (3, 3, 3, 3), (0, 0),
-                     "Tor HSlider: ink 3, środek void (wys. 24)"),
-    "slider_fill": (fill(4, 24, "bone-shade", top=("ink", 3), bottom=("ink", 3)), (0, 3, 0, 3), (0, 0),
-                    "Wypełnienie HSlider: bone-shade (celowo nie piasek), krawędzie ink 3"),
-    "option_arrow": (arrow_down(), (0, 0, 0, 0), (0, 0), "Strzałka OptionButton 14×8 bone"),
-    "popup": (boxed(16, 16, INK4 + [("panel", 3)], "void-2", 6), (7, 7, 13, 13), (6, 6),
-              "PopupMenu OptionButton: ink 4, ramka panel 3, void-2, cień 6"),
-    "popup_hover": (boxed(8, 8, [("bone", 3)], "panel", False), (3, 3, 3, 3), (0, 0),
-                    "Wiersz PopupMenu pod kursorem: panel z ramką bone 3"),
-})
-
 
 LETTERS = json.loads((ROOT / "assets/palette/palette.json").read_text(encoding="utf-8"))["letters"]
 TOK2L = {v: k for k, v in LETTERS.items()}
@@ -316,40 +234,22 @@ def write_theme() -> None:
     BTN = (16, 12, 16, 12)
     BTN_P = (18, 14, 14, 10)  # wciśnięty: treść +2,+2
     sbt("sb_panel", "panel", P16)
-    sbt("sb_meter_thin", "meter_thin")
     sbt("sb_btn", "button_primary", BTN)
     sbt("sb_btn_hover", "button_primary_hover", BTN)
     sbt("sb_btn_pressed", "button_primary_pressed", BTN_P)
     sbt("sb_btn_disabled", "button_disabled", BTN)
-    sbt("sb_meter_bg", "meter")
-    sbt("sb_fill_sand", "meter_fill_sand")
-    sbt("sb_fill_blood", "meter_fill_blood")
-    sbt("sb_fill_grace", "meter_fill_grace")
     # M2: Piwnica (ściana, posadzka, Maszyny, ekran Budowy)
     sbt("sb_pull", "tip", (9, 7, 9, 6))
-    sbt("sb_wave", "wave", (8, 4, 8, 6))
-    sbt("sb_meter_dark", "meter_thin_dark")
     # M3: Koniec życia i Drzewo Blizn (content = padding CSS makiet + krawędzie)
     sbt("sb_tooltip", "tip", (14, 13, 14, 12))  # jeden styl wszystkich dymków
     # M4: Lada, Zaplecze, Kaplica, kryształy, żetony, kary
     sbt("sb_penalty", "penalty", (6, 4, 6, 4))
     sbt("sb_offer", "offer", (23, 21, 23, 21))
-    # M11 – Postacie, wybór Paktu
-    sbt("sb_chip_scab", "chip_scab", (14, 6, 14, 6))
-    sbt("sb_chip_panel", "chip_panel", (10, 4, 10, 4))
     sbflat("sb_focus", border="bone", bw=3)
-    sbflat("sb_empty")
     # D239 (14.11): pasek cyklu Maszyny 64×3 – tor `panel` / wypełnienie `flesh`, 1 px cienia `void` u dołu,
     # bez ramki 9-patch (ta wymuszała min. 6 px, a ProgressBar rósł do wysokości fontu)
     sbflat("sb_cycle_bg", bg="panel", border="void", widths=(0, 0, 0, 1))
     sbflat("sb_cycle_fill", bg="flesh", border="void", widths=(0, 0, 0, 1))
-    # M12 – menu, ustawienia, intro, pauza, ostrzeżenie
-    sbt("sb_slider_track", "slider_track", (0, 12, 0, 12))  # wys. widżetu = content top+bottom (24)
-    sbt("sb_slider_fill", "slider_fill", (0, 12, 0, 12))
-    sbt("sb_popup", "popup", (8, 8, 8, 8))
-    sbt("sb_popup_hover", "popup_hover", (12, 4, 12, 4))
-    sbt("sb_opt", "button_secondary", (16, 10, 16, 10))
-    sbt("sb_opt_hover", "button_secondary_hover", (16, 10, 16, 10))
 
     props = [
         "default_font = ExtResource(\"f_silk\")",
@@ -389,25 +289,11 @@ def write_theme() -> None:
         'Button/styles/pressed = SubResource("sb_btn_pressed")',
         'Button/styles/hover_pressed = SubResource("sb_btn_pressed")',
         'Button/styles/disabled = SubResource("sb_btn_disabled")', 'Button/styles/focus = SubResource("sb_focus")',
-        # Paski
-        'ProgressBar/styles/background = SubResource("sb_meter_bg")',
-        'ProgressBar/styles/fill = SubResource("sb_fill_sand")',
-        f"ProgressBar/colors/font_color = {col('bone')}", "ProgressBar/font_sizes/font_size = 16",
-        'MeterSand/base_type = &"ProgressBar"', 'MeterSand/styles/fill = SubResource("sb_fill_sand")',
-        'MeterBlood/base_type = &"ProgressBar"', 'MeterBlood/styles/fill = SubResource("sb_fill_blood")',
-        'MeterGrace/base_type = &"ProgressBar"', 'MeterGrace/styles/fill = SubResource("sb_fill_grace")',
-        'MeterThin/base_type = &"ProgressBar"', 'MeterThin/styles/background = SubResource("sb_meter_thin")',
-        'MeterThin/styles/fill = SubResource("sb_fill_sand")',
-        'MeterStreak/base_type = &"ProgressBar"', 'MeterStreak/styles/background = SubResource("sb_meter_thin")',
-        'MeterStreak/styles/fill = SubResource("sb_fill_blood")',
-        # M2: pasek fali (.cl-wave .bar) i pasek cyklu Maszyny (.cl-cyc)
-        'MeterWave/base_type = &"ProgressBar"', 'MeterWave/styles/background = SubResource("sb_meter_dark")',
-        'MeterWave/styles/fill = SubResource("sb_fill_sand")',
+        # Pasek cyklu Maszyny (.cl-cyc)
         'MeterCycle/base_type = &"ProgressBar"', 'MeterCycle/styles/background = SubResource("sb_cycle_bg")',
         'MeterCycle/styles/fill = SubResource("sb_cycle_fill")',
         # M2: plakietki i panele Piwnicy
         'PanelPull/base_type = &"PanelContainer"', 'PanelPull/styles/panel = SubResource("sb_pull")',
-        'PanelWave/base_type = &"PanelContainer"', 'PanelWave/styles/panel = SubResource("sb_wave")',
         # M3: Koniec życia (ScreenLifeSummary) i Drzewo Blizn (ScreenScarTree)
         'PanelTooltip/base_type = &"PanelContainer"', 'PanelTooltip/styles/panel = SubResource("sb_tooltip")',
         # dymki silnika (`tooltip_text`) – ta sama karteczka
@@ -417,55 +303,8 @@ def write_theme() -> None:
         # tekstowe to PlaqueButton z tekstur assets/ui/buttons, scripts/ui/plaque_button.gd)
         'PanelPenalty/base_type = &"PanelContainer"', 'PanelPenalty/styles/panel = SubResource("sb_penalty")',
         'PanelOffer/base_type = &"PanelContainer"', 'PanelOffer/styles/panel = SubResource("sb_offer")',
-        # M11 – Postacie, wybór Paktu
-        'PanelChipScab/base_type = &"PanelContainer"', 'PanelChipScab/styles/panel = SubResource("sb_chip_scab")',
-        'PanelChipPanel/base_type = &"PanelContainer"', 'PanelChipPanel/styles/panel = SubResource("sb_chip_panel")',
         # tekst ciemny na jasnych plakietkach (PULL!, rodzina Pokuta/Próba)
         'LabelDark/base_type = &"Label"', f"LabelDark/colors/font_color = {col('void')}",
-        # M12 – OptionButton, PopupMenu, HSlider, CheckBox, okna menu
-        f"OptionButton/colors/font_color = {col('bone')}", f"OptionButton/colors/font_hover_color = {col('bone')}",
-        f"OptionButton/colors/font_pressed_color = {col('bone')}", f"OptionButton/colors/font_focus_color = {col('bone')}",
-        f"OptionButton/colors/font_disabled_color = {col('flesh-dark')}",
-        "OptionButton/constants/arrow_margin = 16", "OptionButton/constants/h_separation = 12",
-        "OptionButton/font_sizes/font_size = 24", 'OptionButton/fonts/font = ExtResource("f_s24")',
-        'OptionButton/icons/arrow = ExtResource("t_option_arrow")',
-        'OptionButton/styles/normal = SubResource("sb_opt")', 'OptionButton/styles/hover = SubResource("sb_opt_hover")',
-        'OptionButton/styles/pressed = SubResource("sb_opt_hover")',
-        'OptionButton/styles/hover_pressed = SubResource("sb_opt_hover")',
-        'OptionButton/styles/disabled = SubResource("sb_btn_disabled")',
-        'OptionButton/styles/focus = SubResource("sb_focus")',
-        f"PopupMenu/colors/font_color = {col('bone-shade')}", f"PopupMenu/colors/font_hover_color = {col('bone')}",
-        f"PopupMenu/colors/font_disabled_color = {col('flesh-dark')}",
-        f"PopupMenu/colors/font_separator_color = {col('flesh')}",
-        "PopupMenu/constants/v_separation = 12", "PopupMenu/constants/item_start_padding = 12",
-        "PopupMenu/constants/item_end_padding = 12",
-        "PopupMenu/font_sizes/font_size = 24", 'PopupMenu/fonts/font = ExtResource("f_s24")',
-        'PopupMenu/styles/panel = SubResource("sb_popup")', 'PopupMenu/styles/hover = SubResource("sb_popup_hover")',
-        'PopupMenu/icons/radio_checked = ExtResource("t_check_box_on")',
-        'PopupMenu/icons/radio_unchecked = ExtResource("t_check_box")',
-        'PopupMenu/icons/checked = ExtResource("t_check_box_on")',
-        'PopupMenu/icons/unchecked = ExtResource("t_check_box")',
-        "HSlider/constants/center_grabber = 0", "HSlider/constants/grabber_offset = 0",
-        'HSlider/icons/grabber = ExtResource("t_slider_grabber")',
-        'HSlider/icons/grabber_highlight = ExtResource("t_slider_grabber_hot")',
-        'HSlider/icons/grabber_disabled = ExtResource("t_slider_grabber")',
-        'HSlider/styles/slider = SubResource("sb_slider_track")',
-        'HSlider/styles/grabber_area = SubResource("sb_slider_fill")',
-        'HSlider/styles/grabber_area_highlight = SubResource("sb_slider_fill")',
-        'HSlider/styles/focus = SubResource("sb_focus")',
-        f"CheckBox/colors/font_color = {col('bone')}", f"CheckBox/colors/font_hover_color = {col('bone')}",
-        f"CheckBox/colors/font_pressed_color = {col('bone')}", f"CheckBox/colors/font_focus_color = {col('bone')}",
-        f"CheckBox/colors/font_hover_pressed_color = {col('bone')}",
-        f"CheckBox/colors/font_disabled_color = {col('flesh-dark')}",
-        "CheckBox/constants/h_separation = 16",
-        "CheckBox/font_sizes/font_size = 24", 'CheckBox/fonts/font = ExtResource("f_s24")',
-        'CheckBox/icons/checked = ExtResource("t_check_box_on")',
-        'CheckBox/icons/unchecked = ExtResource("t_check_box")',
-        'CheckBox/icons/checked_disabled = ExtResource("t_check_box_on")',
-        'CheckBox/icons/unchecked_disabled = ExtResource("t_check_box")',
-        'CheckBox/styles/normal = SubResource("sb_empty")', 'CheckBox/styles/hover = SubResource("sb_empty")',
-        'CheckBox/styles/pressed = SubResource("sb_empty")', 'CheckBox/styles/hover_pressed = SubResource("sb_empty")',
-        'CheckBox/styles/disabled = SubResource("sb_empty")', 'CheckBox/styles/focus = SubResource("sb_focus")',
         "LabelDark/font_sizes/font_size = 16", 'LabelDark/fonts/font = ExtResource("f_s16")',
     ]
     n = len(ext) + len(subs) + 1

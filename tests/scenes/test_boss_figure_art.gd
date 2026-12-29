@@ -36,7 +36,8 @@ func test_all_tapes_play_on_one_figure() -> void:
 		var rect: Rect2 = _fig._tape._sets[s]["rect"]
 		var shown := rect.size.y * float(e["figure_h"]) / float(e["size"][1])
 		assert_almost_eq(shown, _fig._px.y, 2.0, "ta sama skala w taśmie %s" % s)
-	assert_between(int(UiAssets.entry("%s_attack" % ART)["hit_frame"]), 1, 7)
+	var hit := UiAssets.entry("%s_attack" % ART)
+	assert_between(int(hit["hit_frame"]), 1, int(hit["frames"]) - 1)
 
 
 func test_size_is_like_main_boss() -> void:
@@ -59,11 +60,45 @@ func test_walk_attack_hit_die() -> void:
 	_fig._process(0.1)
 	assert_eq(_fig._tape.state, &"attack")
 	_fig.strike(10)
-	assert_eq(_fig._tape.state, &"hit")
+	assert_eq(_fig._tape.state, &"attack", "trafienie nie przerywa zamachu")
+	assert_eq(_fig._hit_t, 0.0, "ale błyska")
 	_fig.die()
 	assert_eq(_fig._tape.state, &"die")
 	_fig._process(_fig._tape.length_s(&"die") + 0.1)
 	assert_false(_fig.active(), "po rozpadzie znika")
+
+
+func test_dense_hits_do_not_chop_the_walk() -> void:
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	for i in 5:
+		_fig.walk_to(Vector2(600, 500), 5.0, 1.0)
+		_fig._process(0.1)
+	var at := _fig._tape.frame
+	_fig.strike(10)
+	assert_eq(_fig._tape.state, &"hit")
+	_fig._process(_fig._tape.length_s(&"hit") + 0.01)
+	_fig.walk_to(Vector2(600, 500), 0.01, 1.0)
+	_fig._process(0.01)
+	assert_eq(_fig._tape.state, &"walk")
+	assert_eq(_fig._tape.frame, at, "chód wraca do swojej klatki")
+	_fig.strike(10)
+	assert_eq(_fig._tape.state, &"walk", "następna animacja trafienia dopiero po przerwie z danych")
+	_fig._process(float(DB.balance.get_value("ui.creature_look.boss_hit_gap_s", 0.0)))
+	_fig.strike(10)
+	assert_eq(_fig._tape.state, &"hit")
+
+
+func test_started_swing_goes_to_the_end() -> void:
+	_fig.enter({"figure": String(ART), "kind": "mini"})
+	_fig.walk_to(Vector2(600, 500), 0.0, 1.0)
+	_fig.attack_to = -1.0
+	_fig._process(0.1)
+	_fig.attack_to = 0.0  # Maszyna już padła
+	_fig._process(0.5)
+	assert_eq(_fig._tape.state, &"attack")
+	assert_eq(_fig._body.scale.x, -1.0, "patrzy na Maszynę do końca ciosu")
+	_fig._process(BossFigure.LUNGE_S)
+	assert_ne(_fig._tape.state, &"attack")
 
 
 func test_reduced_motion_keeps_first_frame() -> void:

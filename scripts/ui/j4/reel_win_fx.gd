@@ -4,7 +4,7 @@
 # uderzenie i puls trafionych symboli bez odbić, własny pokaz każdego symbolu (ReelWinFxSym), poświata pól, krew,
 # żar i iskry (ReelWinFxParts); mocna wygrana – grubsze cięcie, pęknięcia z żarem, rozbłysk linii, dym, fontanna
 # krwi z pól i wstrząs panelu (sygnał `impact` → ReelHud). Bez okrzyków (autor 27.12.2026); kwota –
-# ReelWinBoard (pole u góry ekranu). WIELKI STRZAŁ wyłączony (ReelBigShot.BIG_SHOT_ON) – kilka linii = pokazy po kolei.
+# ReelWinBoard (pole u góry ekranu). Kilka linii = pokazy po kolei.
 # Przygaszenie pozostałych pól robi ReelGrid. Stare taśmy symboli, ramki, obwódki i plakietki – za WIN_FX_V2.
 # Czasy z osi ReelPlay (blokada wajchy bez zmian). UI tylko czyta payload `reels_spun` (przez ReelGrid.play()).
 # „Ogranicz ruch”: stany końcowe z zanikiem, bez ostrza, błysków, wstrząsu i cząstek.
@@ -14,10 +14,8 @@ extends Control
 ## wstrząs panelu (ReelHud): czas osi pociągnięcia, amplituda px makiety, czas s
 signal impact(at_t: float, amp: float, dur: float)
 
-## przełącznik wyglądu wygranych v2 (false – stare pikselowe taśmy symboli i WIELKIEGO STRZAŁU)
+## przełącznik wyglądu wygranych v2 (false – stare pikselowe taśmy symboli)
 const WIN_FX_V2 := true
-## pełnoekranowy WIELKI STRZAŁ (ReelBigShot, tylko przy BIG_SHOT_ON) dopiero od tylu linii naraz
-const FULLSCREEN_MIN_LINES := 3
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
 const EXT: Array[float] = [62.0, 80.0]
 const DRAW_S: Array[float] = [0.13, 0.10]
@@ -60,15 +58,6 @@ const CELL_LAYERS: Array[String] = ["back_mix", "back_add", "sym", "sil", "front
 const OVERFLOW_SYMS: Array[String] = ["survivor"]
 
 
-## Liczba wygranych linii w payloadzie `reels_spun` (wpisy `wins` z `line` ≥ 0; pieczęcie bez linii nie liczą się).
-static func line_count(p: Dictionary) -> int:
-	var n := 0
-	for w: Variant in p.get("wins", []):
-		if int((w as Dictionary).get("line", -1)) >= 0:
-			n += 1
-	return n
-
-
 ## Mocny pokaz (grubsze cięcie, pęknięcia, dłuższe nabijanie) wpisu `k` z `wins` payloadu `reels_spun`: stopień 3+
 ## z `grade` / `tier` / Ocalonego; ostatni pokaz niesie stopień spinu z ReelSystem (`shout_tier`). Tryb bonusowy
 ## i wejście w bonus – bez mocnego pokazu.
@@ -78,8 +67,8 @@ static func strong_show(p: Dictionary, k: int) -> bool:
 		return false
 	var st := int(p.get("shout_tier", -1))  # -1 – payload bez tego pola (starszy zapis)
 	var tier := int(p.get("tier", 0))
-	# 0 = wielka wygrana / wejście w bonus; bez pełnoekranowego pokazu wielka wygrana to mocne linie po kolei
-	var huge := st == 0 and not ReelBigShot.BIG_SHOT_ON and tier >= ReelSystem.TIER_HUGE \
+	# 0 = wielka wygrana / wejście w bonus; wielka wygrana to mocne linie po kolei
+	var huge := st == 0 and tier >= ReelSystem.TIER_HUGE \
 		and not bool(p.get("bonus_triggered", false))
 	if (st == 0 and not huge) or (st < 0 and ReelBigShot._wants(p)):
 		return false
@@ -91,7 +80,7 @@ static func strong_show(p: Dictionary, k: int) -> bool:
 	return tier >= 2 or str(w["res"]) == "survivor" or int(w.get("grade", 1)) >= 3
 
 
-## Pociągnięcie pokazywane przez wygrane v2 (zwykła maszyna, z wygraną, bez pełnoekranowego WIELKIEGO STRZAŁU).
+## Pociągnięcie pokazywane przez wygrane v2 (zwykła maszyna, z wygraną, bez wejścia w bonus).
 static func owns(p: ReelPlay) -> bool:
 	return WIN_FX_V2 and p != null and p.has_wins() and not p.big_shot \
 		and str(p.payload.get("mode", "normal")) != "bonus"
@@ -99,8 +88,8 @@ static func owns(p: ReelPlay) -> bool:
 
 ## Pociągnięcie, którego trafione pola grają pokaz symboli: jak `owns` oraz wejście w bonus (ReelPlay.bonus_entry –
 ## każdy spin z 2+ liniami; autor 19.12.2026: „nie animuje każdej wygranej linii”). Przy wejściu w bonus pola grają
-## od zatrzymania bębnów (big_s) linia po linii co ENTRY_STEP_S, aż do wybuchu – resztę (kwotę) robi
-## ReelBigShot, dlatego `owns` (pole kwoty, ReelGrid) zostaje bez zmian.
+## od zatrzymania bębnów (big_s) linia po linii co ENTRY_STEP_S, aż do wybuchu; kwoty nie ma,
+## dlatego `owns` (pole kwoty, ReelGrid) zostaje bez zmian.
 static func animates(p: ReelPlay) -> bool:
 	return owns(p) or (WIN_FX_V2 and p != null and p.has_wins() and p.bonus_entry
 		and str(p.payload.get("mode", "normal")) != "bonus")

@@ -3,15 +3,18 @@
 #   wezel: {index (od 0), kind: battle|mini_boss|shop|event|boss, state: done|current|next|locked, wave (od 1; shop
 #   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0), firm (event: firma tego pietra –
 #   FloorFirm, znana od wejscia; inne ""), door (event: ta sama firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo
-#   ominal; inne ""), template (battle: szablon sali z FloorGen; inne "")}.
+#   ominal; inne ""), template (szablon sali z FloorGen; inne ""), room (choice: pokoj, ktory gracz tu wybral –
+#   battle|shop|event, "" = jeszcze nie; inne "")}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
 # Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
 # Przystanek: faza PhaseSystem.SHOP przed wpisem planu, bez odliczania (zegar pietra leci, jak w przygotowaniach);
 # konczy ja akcja leave_shop. Przystanek EVENT (oferta obcej korporacji, SideDealSystem; phase.route.event): zegar
 # stoi, koncza go side_deal_accept i side_deal_decline. Oba przed tym samym wpisem: najpierw event, potem shop.
-# Przystanek CHOICE (kind choice, „Co dalej?”, RoomChoice; tylko z pola stops): sala za nim nie ma wezla, dopoki gracz
-# nie wybierze drzwi (wpis bez pola choice), a na samym wyborze zaden wezel nie jest next.
+# Przystanek CHOICE (kind choice, „Co dalej?”, RoomChoice; tylko z pola stops, zawsze ostatni przed swoja sala) to
+# jeden wezel razem z pokojem za drzwiami: po wyborze ten sam wezel (index, kind choice) zostaje current, az gracz
+# skonczy pokoj, a pole room (przy walce tez count i template) mowi, co sie w nim rozgrywa. Dlugosc trasy sie nie
+# zmienia (autor 29.12.2026).
 extends RefCounted
 
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
@@ -86,6 +89,12 @@ static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	return out
 
 
+## Pokoj, w ktory zamienil sie przystanek choice przed tym wpisem: battle|shop|event; "" = drzwi jeszcze nie wybrane.
+static func room_of(e: Dictionary) -> String:
+	var id := str(e.get("choice", ""))
+	return "" if id == "" else str(DB.balance.get_value("phase.route.choice.pool.%s.kind" % id, BATTLE))
+
+
 ## `entries` = PhaseSystem.Readout.entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
 ## teraz stoi (SHOP, EVENT, CHOICE albo ""); `firm` – firma pietra.
 static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String, firm: String) -> Array[Dictionary]:
@@ -94,31 +103,44 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 		var e := entries[i]
 		var now: bool = e["state"] == PhaseSystem.ENTRY_CURRENT
 		var state: String = {PhaseSystem.ENTRY_DONE: DONE, PhaseSystem.ENTRY_CURRENT: CURRENT}.get(e["state"], LOCKED)
-		var reached := false
 		var stops := stops_before(plan, i, depth)
-		for kind: String in stops:
-			if kind == EVENT and firm == "":  # firma przebiegu nie ma juz drukow
-				continue
+		var room := room_of(plan[i]) if stops.has(CHOICE) else ""
+		var here := stops.find(stop) if now else -1
+		for k in stops.size():
+			var kind := stops[k]
+			if (kind == EVENT and firm == "") or (kind == CHOICE and room != ""):
+				continue  # firma nie ma juz drukow albo wezel drzwi rysuje pokoj, ktory w nie wszedl
+			var doors := k > 0 and stops[k - 1] == CHOICE and kind == room
 			var stop_state := state
-			if now:
-				reached = reached or kind == stop
-				stop_state = CURRENT if kind == stop else (LOCKED if reached else DONE)
-			out.append({"index": out.size(), "kind": kind, "state": stop_state, "wave": e["wave"], "count": 0,
-				"firm": firm if kind == EVENT else "", "door": str(plan[i].get("door", "")) if kind == EVENT else "",
-				"template": ""})
-		if stops.has(CHOICE) and not (plan[i] as Dictionary).has("choice"):
+			if here >= 0:
+				stop_state = CURRENT if k == here or (doors and k - 1 == here) else (LOCKED if k > here else DONE)
+			elif now:
+				stop_state = DONE
+			var stand := _node(out.size(), CHOICE if doors else kind, stop_state, e["wave"])
+			if doors:
+				stand["room"] = room
+			elif kind == EVENT:
+				stand.merge({"firm": firm, "door": str(plan[i].get("door", ""))}, true)
+			out.append(stand)
+		if stops.has(CHOICE) and room == "":
 			continue
-		if now and stop != "":
+		var in_doors := room == BATTLE
+		if here >= 0 and not (in_doors and stop == CHOICE):
 			state = LOCKED
-		out.append({"index": out.size(), "kind": KINDS[e["kind"]], "state": state, "wave": e["wave"],
-			"count": e["count"], "firm": "", "door": "", "template": str(plan[i].get("template", ""))})
+		var node := _node(out.size(), CHOICE if in_doors else str(KINDS[e["kind"]]), state, e["wave"])
+		node.merge({"count": e["count"], "template": str(plan[i].get("template", "")), "room": room if in_doors else ""},
+			true)
+		out.append(node)
 	for n in out:
-		if stop == CHOICE:
-			break
 		if n["state"] == LOCKED:
 			n["state"] = NEXT
 			break
 	return out
+
+
+static func _node(index: int, kind: String, state: String, wave: int) -> Dictionary:
+	return {"index": index, "kind": kind, "state": state, "wave": wave, "count": 0, "firm": "", "door": "",
+		"template": "", "room": ""}
 
 
 ## Oglasza zmiane trasy: route_changed, a gdy zmienil sie biezacy wezel – potem route_node_entered.
@@ -126,7 +148,7 @@ func sync(list: Array[Dictionary], depth: int) -> void:
 	var now := -1
 	var sig := str(depth)
 	for n in list:
-		sig += "|%s:%s%s" % [n["kind"], n["state"], n["door"]]
+		sig += "|%s:%s%s%s" % [n["kind"], n["state"], n["door"], n["room"]]
 		if n["state"] == CURRENT:
 			now = n["index"]
 	if sig == key:

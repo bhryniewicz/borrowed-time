@@ -7,7 +7,8 @@
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
 # Widać najwyżej `ui.route_max_visible` węzłów (28.12.2026): dłuższa trasa przesuwa się pod oknem razem z wózkiem,
 # a brzeg, za którym jest dalszy ciąg, blaknie. Okno nie zmienia szerokości przez całe piętro.
-# Najechanie na węzeł: mały dymek z samą nazwą (RouteTip). Gdy da się zacząć falę, pasek jest klikalny (`pressed`).
+# Najechanie na pasek nic nie robi: bez dymków, rozjaśnienia i zmiany kursora (autor). Gdy da się zacząć
+# falę, pasek jest klikalny (`pressed`).
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
@@ -20,12 +21,10 @@ const HEIGHT := 86.0  # razem z wózkiem wystającym pod ramę
 const BOARD_H := 75.6
 const BOARD_ROWS := Vector2(25, 166)  # rzędy ramy w pliku (nad nią pusto)
 const HERE_TOP := 57.0  # czubek wózka zachodzi na dolną ramę okienka
-const TIP_Y := 77.0  # tu kończy się „element” dla UiTip: dymek tuż pod kamieniem (29.12.2026: o połowę bliżej)
 const HERE_K := 1.3  # wózek większy od reszty paska
 const CHECK_AT := Vector2(19, 54)  # środek pieczątki od środka węzła i góry paska
 const CHECK_K := 0.9
 const FAR := Color(0.62, 0.62, 0.68)  # dalsza trasa bez światła
-const HOT := 1.18
 const WAIT_S := 0.35  # najpierw wjeżdża pasek, potem rusza wózek
 const BLINK_S := 0.6
 const DIM := 0.86  # gdy czeka na start, bieżący węzeł lekko mruga
@@ -40,19 +39,12 @@ const LOCKED := "locked"
 ## w sali walki, na Sklepie i na przystankach firm.
 const NO_BAR_TABS: Array[StringName] = [&"machines", &"alembic", &"journal"]
 const NO_BAR_PHASES: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER, PhaseSystem.CHOICE]
-const TIP := preload("res://scripts/ui/route/route_tip.gd")
 const EDGE_SHADER := preload("res://shaders/route_edge.gdshader")
 
 var ready_to_start := false:
 	set(v):
 		if v != ready_to_start:
 			ready_to_start = v
-			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if v else Control.CURSOR_ARROW
-			queue_redraw()
-var hot := false:  # kursor nad bieżącym węzłem
-	set(v):
-		if v != hot:
-			hot = v
 			queue_redraw()
 
 ## Miejsce na pasek (px); długa trasa zmniejsza cały pasek.
@@ -69,7 +61,6 @@ var _slide := 0.0  # od ruszenia wózka; < 0 – jeszcze czeka
 var _riding := false
 var _dim := false
 var _sig := ""
-var _tip_at := Vector2.ZERO  # miejsce, o które silnik pytał dymkiem
 
 
 func _init() -> void:
@@ -118,7 +109,7 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 		_at = here
 		_depth = depth
 	_ride(delta)
-	_dim = ready_to_start and not hot and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
+	_dim = ready_to_start and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
 	var sig := "%s|%s|%s|%s" % [states(), _x, _scroll, _dim]
 	if sig != _sig:
 		_sig = sig
@@ -245,40 +236,6 @@ func current_rect() -> Rect2:
 	return Rect2(Vector2.ZERO, size)
 
 
-func node_text(i: int) -> String:
-	var n: Dictionary = _route[i]
-	var title := tr("UI_ROUTE_" + str(n["kind"]).to_upper())
-	var firm := firm_of(n)
-	if firm != "":
-		title += " · " + tr("UI_ROUTE_EVENT_" + firm.to_upper())
-	return title
-
-
-## Nazwa bieżącego węzła.
-func here_text() -> String:
-	return node_text(_at) if _at >= 0 else ""
-
-
-func _make_custom_tooltip(text: String) -> Object:
-	return TIP.new(text)
-
-
-func _get_tooltip(at: Vector2) -> String:
-	_tip_at = at
-	for i in _route.size():
-		if node_rect(i).has_point(at):
-			return node_text(i)
-	return ""
-
-
-## Element pod kursorem (px paska) – UiTip kładzie dymek pod nim.
-func tip_rect() -> Rect2:
-	for i in _route.size():
-		if node_rect(i).has_point(_tip_at):
-			return Rect2(node_rect(i).position, Vector2(node_rect(i).size.x, TIP_Y))
-	return Rect2(Vector2.ZERO, size)
-
-
 func _gui_input(e: InputEvent) -> void:
 	var b := e as InputEventMouseButton
 	if b != null and b.pressed and b.button_index == MOUSE_BUTTON_LEFT and ready_to_start:
@@ -356,7 +313,7 @@ func _light(state: String) -> Color:
 		LOCKED:
 			return FAR
 		CURRENT:
-			var k := HOT if hot and ready_to_start else (DIM if _dim else 1.0)
+			var k := DIM if _dim else 1.0
 			return Color(k, k, k)
 		NEXT:
 			return next_light()

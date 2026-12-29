@@ -22,7 +22,7 @@ static func rect(id: String) -> Rect2:
 	return Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
 
 
-## Wartość pomocnicza z JSON (`_width`, `_baked_cur_icons`, `_baked_cat_icons`, `_no_hourglass`…); brak → `default`.
+## Wartość pomocnicza z JSON (`_width`, `_baked_cur_icons`, `_baked_cat_icons`…); brak → `default`.
 static func meta(key: String, default: Variant) -> Variant:
 	_load()
 	return _slots.get(key, default)

@@ -282,8 +282,6 @@ static func character_json(def: CharacterDef) -> Dictionary:
 		"mode": def.mode() if not def.is_starter() else "", "goals": progress(def.id),
 		"unlock_hint": unlock_hint(def.id),
 		"met": goals_met(def.id),
-		"thumb_id": String(def.thumb_id),
-		"boon_icon": String(def.boon_icon), "bane_icon": String(def.bane_icon),
 		"deep_open": PhaseSystem.Depth.is_open(def.id), "bosses": PhaseSystem.Depth.bosses_json(def.id),
 		"done_level": PhaseSystem.Depth.done_level(def.id), "done_max": PhaseSystem.Depth.boss_floors().size(),
 		"marks": _marks_json(def.id), "difficulties": StartFlow.difficulties(def.id),

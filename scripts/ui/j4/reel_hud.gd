@@ -2,10 +2,10 @@
 # 16.12.2026). Czyta oś czasu z ReelGrid (`play()`, `play_time()`, sygnał `cue`) i rysuje w układzie panelu:
 # * plakietka wypłaty (jedna linia: wyskakuje z linii na nadproże nad bębnami; kilka linii: żetony „+N” na nadprożu,
 #   w fazie sumy scalone w jedną plakietkę); bez okrzyków („CIACH!” itp. usunięte – autor 27.12.2026); tier 2 –
-#   migająca ramka okna i iskry; tier 3 – WIELKI STRZAŁ (ReelBigShot, tu tylko nagrody i oczy);
+#   migająca ramka okna i iskry; wejście w bonus – ReelBigShot (tu tylko nagrody i oczy);
 # * nagrody lecą z pól do liczników (Krew, Dusze, timer) – licznik dolicza w chwili przylotu (hold/release w
 #   ResourceRowJ4 / HourglassNiche; stan gry jest już po decyzji – opóźniamy tylko wyświetlanie);
-# * dźwięki pokazu (reel_win_<sym> na starcie pokazu; tier 3 – ReelBigShot) – ReelSfx;
+# * dźwięki pokazu (reel_win_<sym> na starcie pokazu) – ReelSfx;
 # * reakcja maszyny: kaptur nad bębnami (PanelHood.feed) i poświata w barwie pokazywanego symbolu, wstrząs panelu.
 # UI (plakietki, ramki, fale) – tylko tokeny Pal; iskry, poświata i żetony – efekty ilustracji w barwie symbolu
 # (`accent` z data/assets.json). „Ogranicz ruch”: bez wstrząsu, lotów i iskier – liczniki od razu, napisy stoją.
@@ -23,7 +23,7 @@ const TOKEN_SCALE := 0.34
 const TOKEN_TRAIL := 6
 ## faza sumy: [start lotu nagród, koniec przed końcem fazy] wg tier (tier 3 bez Wielkiego Strzału – jak tier 2)
 const ARRIVE := [[0.0, 0.0], [0.26, 0.05], [0.45, 0.08], [0.45, 0.08]]
-## WIELKI STRZAŁ (ReelPlay.big_shot): nagrody lecą w finale; napis, kwota, efekty i dźwięk – ReelBigShot
+## wejście w bonus (ReelPlay.big_shot): nagrody lecą w finale
 const ARRIVE_BIG := [0.25, 0.35]
 const TEXT_FONT := 24
 const SHAKE_SCALE := 0.6  # px makiety → px gry
@@ -143,7 +143,7 @@ func _on_cue(n: StringName, d: Dictionary) -> void:
 		&"show":
 			var sh: Dictionary = d["show"]
 			if p != null and p.bonus_entry:
-				return  # wejście w bonus: dźwięk ma wybuch 2 (ReelBigShot), bez dźwięków linii
+				return  # wejście w bonus: dźwięk ma stempel (BonusStampEntry), bez dźwięków linii
 			sfx.play(win_sound(str(sh["sym"])), ReelPlay.SND_PREROLL_S)
 			if not (sh.get("wild_cells", []) as Array).is_empty():
 				sfx.play("reel_wild")  # Pieczęć (wild) na linii (dźwięk v2, 21.12.2026)
@@ -239,7 +239,7 @@ func _texts(p: ReelPlay, t: float) -> void:
 	if ReelWinFx.owns(p):
 		return  # wygrane v2: kwota w polu wygranych (ReelWinBoard)
 	if p.big_shot:
-		return  # kwota w tabliczce napisu WIELKIEGO STRZAŁU (ReelBigShot)
+		return  # wejście w bonus – bez kwoty
 	if not p.has_wins():
 		return
 	var rm := Settings.reduce_motion
@@ -361,7 +361,7 @@ func _build_tokens(p: ReelPlay) -> void:
 
 
 func _fly(t: float) -> void:
-	var loud := grid.play() == null or not grid.play().bonus_entry  # wejście w bonus: gra tylko Wielki Strzał
+	var loud := grid.play() == null or not grid.play().bonus_entry  # wejście w bonus: gra tylko stempel
 	for tk in _tokens:
 		if not bool(tk["done"]) and t >= float(tk["ta"]):
 			tk["done"] = true

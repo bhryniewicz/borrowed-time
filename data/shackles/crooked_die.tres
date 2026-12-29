@@ -12,5 +12,5 @@ tag = &"gamble"
 is_final = false
 targets_profile = &""
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "trial_loot_mult", "op": "mult", "value": "shackles.crooked_die.value"}])
-icon = &"icon_shackle_crooked_die"
+icon = &"counter_item_shackles"
 note = "L4 · mechaniki/11 §2.7 · trial_loot_mult ×0,8 (Q-166 p. 8): 1,15 → 0,92 · tag gamble · ROBOCZE"

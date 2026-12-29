@@ -16,7 +16,7 @@ page.on('console', (m) => console.log('[page]', m.text())); page.on('pageerror',
 await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 await page.waitForFunction('window.ready', null, { timeout: 60000 });
 const T = await page.evaluate('api.tapes');
-const only = process.env.ONLY?.split(','); // np. ONLY=wisp,smoke przy poprawkach
+const only = process.env.ONLY?.split(','); // np. ONLY=wreck,spark przy poprawkach
 for (const t in T) if (!only || only.includes(t)) for (let i = 0; i < T[t]; i++) for (const l of ['solid', 'glow', 'smoke'])
   fs.writeFileSync(path.join(out, `${t}_${l}_${i}.png`), Buffer.from((await page.evaluate(([a, n, b]) => api.render(a, n, b), [t, i, l])).split(',')[1], 'base64'));
 fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify(await page.evaluate('api.meta')));

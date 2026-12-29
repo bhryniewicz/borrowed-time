@@ -39,24 +39,18 @@ const TOTAL_S: Array[float] = [0.0, 0.7, 1.1, 3.2]
 const FADE_S := 0.22
 ## taśmy animatora trwają SHOW_SINGLE_S – przy kilku liniach przyspieszone
 const STRIP_S := 2.0
-## WIELKI STRZAŁ v2 (tier ≥ 3, zwykły spin; ReelBigShot; oś: art/anim_v3/reels_bonus_src/strzal_v2/README.md):
-## pokaz zaczyna się big_s = zatrzymanie + WIN_DELAY_S (zalążek, klatki uderzeniowe, wbicie napisu), linie od
-## big_s + BIG_SHOT_LEAD_S co BIG_LINE_S, finał (tw0) po ostatniej linii, koniec pociągnięcia (end_s) = przekazanie:
-## dolot strug krwi do czaszki w łuku (start przemiany w bonus) / koniec topnienia napisu. Reszta osi – reel_bigshot.gd.
-const BIG_SHOT_LEAD_S := 1.75
+## krótka linia: mocny wariant pola wygranych (BOARD_BIG_ON) i pola przy wejściu w bonus
 const BIG_LINE_S := 0.65
-const BIG_SHOT_TOTAL_S := 1.20
 ## wejście w bonus: koniec pociągnięcia tuż po fazie sumy (kolejność punktów reżyserii „total” → „end”)
 const ENTRY_END_EPS_S := 0.001
 ## Wygrane v2 (ReelWinFx.WIN_FX_V2): 2 linie naraz bez pełnego ekranu (autor 18.12.2026: „to już za dużo”) – mocny
 ## wariant w polu wygranych u góry (ReelWinBoard): linie co BIG_LINE_S od BOARD_BIG_LEAD_S, suma BOARD_BIG_TOTAL_S
-## (całość krótsza od pełnego WIELKIEGO STRZAŁU – blokada wajchy nie rośnie)
 const BOARD_BIG_LEAD_S := 0.35
 const BOARD_BIG_TOTAL_S := 1.60
 ## przełącznik mocnego wariantu „WIELKI STRZAŁ! / N LINIE NARAZ” w polu wygranych (autor 18.12.2026: „usuńmy
 ## animację wielkiego strzału”) – false: wielka wygrana (tier ≥ 3) = linie po kolei jak każda inna; kod zostaje
 const BOARD_BIG_ON := false
-## wielka wygrana bez WIELKIEGO STRZAŁU (tier ≥ 3, ReelBigShot.BIG_SHOT_ON = false): kilka linii po HUGE_LINE_S
+## wielka wygrana (tier ≥ 3): kilka linii po HUGE_LINE_S
 ## (jedna – SHOW_SINGLE_S), faza sumy HUGE_TOTAL_S – blokada wajchy krótsza niż z pokazem (1 linia 4,15 s jak
 ## dotąd; 2 linie 4,35 s zamiast 4,80; 3 linie 5,45 s zamiast 6,45; od HUGE_MANY pokazów po HUGE_LINE_MANY_S –
 ## 4 pokazy 5,75 s zamiast 7,10, 6 pokazów 7,55 s zamiast 8,40)
@@ -76,8 +70,8 @@ var show_s := SHOW_SINGLE_S
 var tw0 := 0.0  # faza sumy
 var tw1 := 0.0
 var end_s := 0.0  # koniec całego pociągnięcia (wajcha odblokowana)
-var big_shot := false  # pokaz WIELKIEGO STRZAŁU
-var big_s := 0.0  # start WIELKIEGO STRZAŁU
+var big_shot := false  # wejście w bonus (ReelBigShot._wants) – bez pokazów linii i kwoty
+var big_s := 0.0  # start pokazu wygranej (po zatrzymaniu bębnów)
 var board_big := false  # 2 linie naraz w polu wygranych (wygrane v2) – bez pełnego ekranu
 ## wejście w bonus: skrócony pokaz bez linii i podliczania – na polu gry opada stempel (BonusStampEntry), koniec
 ## pociągnięcia = uderzenie
@@ -97,9 +91,9 @@ static func from_payload(p: Dictionary) -> ReelPlay:
 	r.wins = (p.get("wins", []) as Array).duplicate(true)
 	r.tier = int(p.get("tier", 0))
 	r.total = (p.get("total", {}) as Dictionary).duplicate()
-	r.big_shot = ReelBigShot._wants(p)  # wygrane v2: pełny ekran od ReelWinFx.FULLSCREEN_MIN_LINES linii
+	r.big_shot = ReelBigShot._wants(p)
 	r.board_big = BOARD_BIG_ON and not r.big_shot and r.tier >= 3 and str(p.get("mode", "normal")) != "bonus"
-	r.bonus_entry = r.big_shot and bool(p.get("bonus_triggered", false))
+	r.bonus_entry = r.big_shot
 	r.near = ReelNearMiss.from_payload(p)
 	r.near_slow = not r.near.is_empty() and not Settings.reduce_motion
 	if r.near_slow:
@@ -125,9 +119,7 @@ func _build() -> void:
 	if bonus_entry:
 		_build_entry(t + ReelBigShot.IMPACT_AT)
 		return
-	if big_shot:
-		t += BIG_SHOT_LEAD_S
-	elif board_big:
+	if board_big:
 		t += BOARD_BIG_LEAD_S
 	for k in wins.size():
 		var w: Dictionary = wins[k]
@@ -139,8 +131,8 @@ func _build() -> void:
 			"wild_cells": (w.get("wild_cells", []) as Array).duplicate(), "t0": t, "t1": t + show_s, "k": k})
 		t += show_s
 	tw0 = t
-	tw1 = t + (BIG_SHOT_TOTAL_S if big_shot else (BOARD_BIG_TOTAL_S if board_big
-		else (HUGE_TOTAL_S if huge else TOTAL_S[clampi(tier, 0, TOTAL_S.size() - 1)])))
+	tw1 = t + (BOARD_BIG_TOTAL_S if board_big
+		else (HUGE_TOTAL_S if huge else TOTAL_S[clampi(tier, 0, TOTAL_S.size() - 1)]))
 	end_s = tw1
 
 
@@ -170,7 +162,7 @@ func rest_s() -> float:
 	return last_stop() + settle_s
 
 
-## Wielka wygrana zwykłego spinu pokazywana bez WIELKIEGO STRZAŁU (linie po kolei, krótsza oś).
+## Wielka wygrana zwykłego spinu: linie po kolei, krótsza oś.
 func _huge() -> bool:
 	return tier >= 3 and not big_shot and not board_big and str(payload.get("mode", "normal")) != "bonus"
 

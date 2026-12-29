@@ -160,7 +160,6 @@ func sync(snap: Dictionary, delta: float) -> void:
 	deal_signs.sync(snap.get("side_deals", {}))
 	if _route_on:
 		route.ready_to_start = plaque.ready_to_start
-		route.hot = plaque.hovered
 		var aside := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
 		route.max_w = size.x - ROUTE_SIDE - aside * 2.0
 		route.sync(p, _t, delta)
@@ -212,9 +211,7 @@ func _sync_start(phase: StringName, delta: float) -> void:
 			ok = bool(a.get("enabled", false))
 	plaque.ready_to_start = ok
 	plaque.tooltip_text = tr("UI_PHASE_START_HORDE" if phase == PhaseSystem.HORDE_READY else "UI_PHASE_START_WAVE") \
-		if ok else ""
-	if ok and _route_on:
-		plaque.tooltip_text = route.here_text()
+		if ok and not _route_on else ""
 
 
 func _sync_glow(battle: bool, delta: float) -> void:

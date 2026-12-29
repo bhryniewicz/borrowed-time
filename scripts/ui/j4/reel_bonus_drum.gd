@@ -4,11 +4,11 @@
 # liczb, znaków i słów, także po zatrzymaniu; co wypadło, widać po żetonach, liczniku i „zdobyto schemat”.
 # Sam bęben – bryła, rama, zapadka i przebieg obrotu – to StoneDrum, wspólny z Alembikiem; symbole pól
 # (art/v3/gen_drum_symbols.py) z danych logiki (`fields` zdarzeń / snapshot `reels.bonus_drum`).
-# Wejście i wyjście: bęben leży w paśmie odsłanianym przez krwawą kurtynę (ReelBonus / ReelBonusMorph) – kurtyna
+# Wejście i wyjście: bęben leży w paśmie odsłanianym przez łuk przemiany (ReelBonus / ReelBonusMorph) – kurtyna
 # zmywa pola 3×3 i zostawia bęben, przy powrocie odwrotnie. Własnej animacji otwarcia nie ma.
 # Przebieg: reset() (spoczynek) → start(payload `reels_bonus_spun`) → obrót, zawahanie na ostatnim kołku, stop →
 #   pokaz wygranej na środku pola gry (ReelBonusPrize – taśma three.js osobna dla każdej nagrody), z niego
-#   żetony lecą do licznika (to samo doliczanie co wygrane linii – ReelHud), a schemat do zakładki MASZYNY
+#   żetony lecą do licznika (to samo doliczanie co wygrane linii – ReelHud); schemat nigdzie nie leci
 #   (Krew i Dusze: na czas dolotu licznik pojawia się na tabliczce pod zegarem – ReelBonusLower, `counter_due`)
 # → `play_finished`. Czas podaje ReelBonus (advance). UI nic nie liczy – pole i kwoty są z payloadu.
 # „Ogranicz ruch”: bez obrotu, lotów i iskier – bęben od razu stoi na wylosowanym polu, pokaz = jedna klatka.
@@ -30,7 +30,6 @@ const SHOW_RARE_S := 1.25
 const HOLD_S := 0.60
 const RM_HOLD_S := 1.4
 const COUNTER_LEAD_S := 0.35  # licznik nagrody gotowy, zanim żetony ruszą
-const TAB_LEAD_S := 0.25
 const TOKENS := 8
 const TOKEN_FLY_S := 0.55  # ze środka pola gry (z bębna – ReelBonusTime.FLY_S)
 const TOKEN_STEP_S := 0.07
@@ -39,7 +38,7 @@ const TOKEN_TRAIL := 6
 const LAND_S := 0.16
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_*
 const PX := 3.0
-## grafika pola: serce w imadle, teczka z klamrą-czaszką, zegarek na łańcuchu, rysunek przybity nożem, rogaty Szef
+## grafika pola: serce w imadle, teczka z klamrą-czaszką, zegarek na łańcuchu, rysunek maszyny, rogaty Szef
 const ICON_ID := "reel_drum_%s"
 const ICON_PX := 3  # px grafiki na kratkę bębna
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
@@ -66,7 +65,6 @@ var _p: Dictionary = {}
 var _slots: Array = []  # 8 ścianek → wpis `fields`
 var _slot := 0
 var _tokens: Array[Dictionary] = []
-var volt := false  # skórka elektryczna bonusu: iskry w barwie prądu
 var _fly_s := ReelBonusTime.FLY_S
 var _pz := -1.0  # s pokazu wygranej (< 0 – nie gra)
 var _sparks: Array[Dictionary] = []
@@ -141,15 +139,6 @@ func counter_due() -> StringName:
 		St.PAY, St.HOLD:
 			return res
 	return &""
-
-
-## Schemat zaraz poleci do zakładki MASZYNY (i dopóki jej ikona reaguje).
-func tab_due() -> bool:
-	if _res() != SCHEMATIC or _pz < 0.0 or Settings.reduce_motion:
-		return false
-	if _st == St.HOLD:
-		return _t < HOLD_S - ReelBonusLower.HATCH_S
-	return _st == St.PRIZE and _pz >= prize.length_s() - ReelBonusPrize.ARRIVE_S - ReelBonusPrize.TAB_FLY_S - TAB_LEAD_S
 
 
 ## Ścianka na wprost (0…7).
@@ -345,7 +334,7 @@ func spin_s() -> float:
 func _lock() -> void:
 	_next(St.SHOW)
 	var rare := is_rare(_won())
-	_drum.strike(Pal.VOLT if volt else Pal.BONE, 0.6, 10.0 if rare else 6.0)
+	_drum.strike(Pal.VOLT, 0.6, 10.0 if rare else 6.0)
 	if not Settings.reduce_motion:
 		_burst(CENTER, 34 if rare else 18)
 	sfx.play("reel_drum_stop")
@@ -433,7 +422,7 @@ func _burst(at: Vector2, n: int) -> void:
 
 func _draw_add() -> void:
 	if _drum.flash > 0.0:
-		var col := _color() if is_rare(_won()) else (Pal.VOLT if volt else Pal.BONE)
+		var col := _color() if is_rare(_won()) else Pal.VOLT
 		SoftLight.disc(_add, CENTER, 357.0, Color(col, 0.5 * _drum.flash))
 
 
@@ -454,8 +443,7 @@ func _draw_rays() -> void:
 func _draw_hud() -> void:
 	for s in _sparks:
 		var u: float = s["age"] / s["life"]
-		var mid := Pal.VOLT if volt else Pal.FLESH
-		var col: Color = Pal.BONE if u < 0.35 else (mid if u < 0.7 else (Pal.VOLT_DARK if volt else Pal.SCAB))
+		var col: Color = Pal.BONE if u < 0.35 else (Pal.VOLT if u < 0.7 else Pal.VOLT_DARK)
 		hud.draw_rect(Rect2((s["p"] as Vector2).snappedf(PX), Vector2.ONE * PX * (2.0 if u < 0.3 else 1.0)), col)
 	if _st != St.PAY:
 		return

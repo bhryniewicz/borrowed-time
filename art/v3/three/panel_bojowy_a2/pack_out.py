@@ -11,7 +11,6 @@ GEAR = [(34, 250, 98, 560), (421, 250, 485, 560)]
 TF, GF = 8, 6
 GHOST = (40, 50)
 ROOT = Path(__file__).resolve().parents[4]
-LAMP = 30
 
 
 def sheet(fs):
@@ -43,31 +42,40 @@ def arcs(P, n):
 
 
 def fx(P, a):
-    glow = np.clip(nd.gaussian_filter(a, 4) * 1.5 + nd.gaussian_filter(a, 13) * 1.5, 0, .5)
+    glow = np.clip(nd.gaussian_filter(a, 4) * 1.5 + nd.gaussian_filter(a, 13) * 2.0, 0, .62)
     glow = np.rint(glow * 10) / 10
     k = np.clip(a * 1.6, 0, 1)
     al = k + glow * (1 - k)
-    rgb = P.ramp(P.GLO, 3.6 + a * 3.2) * k[..., None] + P.GLO[3] * (glow * (1 - k))[..., None]
+    rgb = P.ramp(P.GLO, 3.4 + a * 2.8) * k[..., None] + P.GLO[3] * (glow * (1 - k))[..., None]
     out = np.dstack([rgb / np.maximum(al, .001)[..., None], al * 255])
     out[al < .04] = 0
     return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
 
 
 def tank_frames(P, q):
-    """Ektoplazma w bańce: ciemna toń, jaśniejsza przy szkle z lewej, kilka szerokich smug idących w górę."""
+    """Ektoplazma w bańce: rzadki, świecący płyn jak w rurach Alembiku – jasne smugi i bąbelki idą w górę, przez
+    ciemniejsze miejsca prześwituje wnętrze."""
     x0, y0, x1, y1 = TANK
     c = (slice(y0, y1), slice(x0, x1))
     h, w = y1 - y0, x1 - x0
     side = np.clip((np.arange(x0, x1) + .5 - TX) / 28, -1, 1)[None]
     mask = np.clip(q["ecto"][c] * 1.05, 0, 1)
     fog = P.noise((13, 6), 31, (h, w), True) * .7 + P.noise((26, 9), 32, (h, w), True) * .5
+    Y, X = np.mgrid[0:h, 0:w]
+    rg = np.random.default_rng(8)
+    bub = [(rg.uniform(12, 48), rg.uniform(0, h), rg.uniform(1.3, 3.1), rg.integers(1, 3)) for _ in range(9)]
     out = []
     for k in range(TF):
         v = nd.shift(fog, (-h * k / TF, 0), order=1, mode="grid-wrap")
-        t = 2.5 + .75 * v - 1.5 * side ** 2 - .5 * side
+        t = 4.0 + 1.15 * v - 1.3 * side ** 2 - .3 * side
+        for bx, by, br, n in bub:
+            y = (by - h * n * k / TF) % h
+            d = np.hypot(X - bx, Y - y) / br
+            t = t + 1.5 * np.clip(1.25 - np.abs(d - .8) * 2.4, 0, 1) + 1.6 * np.exp(-(np.hypot(X - bx + br * .3, Y - y + br * .3) / (br * .4)) ** 2)
         g = np.clip(q["glass"][c] / 11, 0, 1)[..., None]
         col = P.ramp(P.ECT, np.rint(t * 1.6) / 1.6)
-        out.append(rgba(col * (1 - g * .6) + P.ECT[7] * g * .6, mask))
+        thin = np.clip(.56 + .11 * (t - 2.6), .5, .97)
+        out.append(rgba(col * (1 - g * .6) + P.ECT[7] * g * .6, mask * np.maximum(thin, g[..., 0])))
     return out
 
 
@@ -85,12 +93,14 @@ def surface(P):
     return o
 
 
-def ghosts():
-    """Duch w bańce = ikona Dusz (icon_soul): ten sam kształt, zmniejszony; w pętli leniwie faluje ogon i kiwa się głowa."""
+def ghosts(P):
+    """Duch w bańce = ikona Dusz (icon_soul) w świecącej zieleni: ten sam kształt, zmniejszony; w pętli leniwie faluje ogon i kiwa się głowa."""
     src = Image.open(ROOT / "assets/sprites/v3/cellar/icon_soul.png").convert("RGBA")
     k, big = 8, 5  # nadpróbkowanie; px źródła → k·skala px roboczych
     w, h = GHOST
     src = np.asarray(src.crop(src.getbbox()).resize([v * big for v in src.crop(src.getbbox()).size], Image.NEAREST)).astype(float)
+    lum = src[..., :3].mean(-1)
+    src[..., :3] = np.where(lum[..., None] < 45, P.ECT[1], P.ramp(P.ECT, 2.6 + lum / 255 * 6.4, .3))
     src[..., :3] *= src[..., 3:] / 255
     sh, sw = src.shape[:2]
     z = sh / ((h - 5) * k)
@@ -107,18 +117,6 @@ def ghosts():
     return out
 
 
-def lamp(P):
-    c = LAMP / 2 - .5
-    Y, X = np.mgrid[0:LAMP, 0:LAMP]
-    d = np.hypot(X - c, Y - c)
-    glow = np.rint(np.clip(1 - d / (LAMP / 2), 0, 1) ** 1.6 * .6 * 10) / 10
-    b = np.clip(5.7 - d, 0, 1)
-    t = np.rint((7.6 - np.hypot(X - c + 1.5, Y - c + 1.5) * .62) * 2) / 2
-    al = b + glow * (1 - b)
-    rgb = (P.ramp(P.ECT, t) * b[..., None] + P.ECT[5] * (glow * (1 - b))[..., None]) / np.maximum(al, .01)[..., None]
-    return rgba(rgb, al)
-
-
 def comp(base, *lay):
     o = base.convert("RGBA")
     for im, at in lay:
@@ -132,7 +130,7 @@ def run(P, q, img):
     base = P.u8(img)
     P.save(base.crop((0, 0, W, CUT)), "frame")
     P.save(base.crop((0, CUT, W, H)), "altar")
-    # nad wskazówkami i lampkami: okienko czasu i obudowa wajchy
+    # nad wskazówką: okienko czasu i obudowa wajchy
     m = ((np.abs(X - 259) < 101) & (np.abs(Y - 643) < 39) & (np.abs(X - 259) + np.abs(Y - 643) < 128)).astype(float)
     m = np.maximum(nd.gaussian_filter(m, .45), nd.gaussian_filter(P.LEVER.astype(float), .5))
     cov = np.dstack([img, m * 255])[:CUT]
@@ -143,22 +141,21 @@ def run(P, q, img):
     ball = sum(np.exp(-(((X - cx) / 9.) ** 2 + ((Y - 60) / 9.) ** 2)) for cx in (84, W - 84)) * .5
 
     def lit(k0, k1, wide=1.0):
-        B = P.light(img, None, slot * k0 * .8 + ball * k1, P.GLO[4], wide)
+        B = P.light(img, None, slot * k0 * 1.5 + ball * k1 * 1.3, P.GLO[3], wide)
         k = np.clip(slot * (.35 + k0), 0, 1)[..., None]
-        return B * (1 - k) + P.ramp(P.GLO, np.full((H, W), 1.2 + 3.4 * k0)) * k
+        return B * (1 - k) + P.ramp(P.GLO, np.full((H, W), 2.6 + 2.6 * k0)) * k
     P.save(P.over(img, lit(.55, .7)).crop((0, 0, W, CUT)), "light")
     P.save(P.over(img, lit(1.0, 1.4, 1.7)).crop((0, 0, W, CUT)), "win")
     ec = np.clip(q["ecto"], 0, 1)
-    B = P.light(img, None, ec * .5, P.ECT[5], .8, (6, 20))
+    B = P.light(img, None, ec * .8, P.GLO[3], 1.0, (6, 22))
     B = B * (1 - ec[..., None]) + img * ec[..., None]
     glow = P.over(img, B)
     P.save(glow.crop((0, 0, W, CUT)), "ecto_light")
     P.save(glow.crop((0, CUT, W, H)), "altar_ecto")
-    tank, surf, gh, la = tank_frames(P, q), surface(P), ghosts(), lamp(P)
+    tank, surf, gh = tank_frames(P, q), surface(P), ghosts(P)
     P.save(sheet(tank), "tank")
     P.save(sheet(surf), "surface")
     P.save(sheet(gh), "ghost")
-    P.save(la, "lamp")
     for s, box in zip("lr", GEAR):
         fr = [base.crop(box)]
         pad = (max(0, box[0] - 24), box[1] - 24, min(W, box[2] + 24), box[3] + 24)
@@ -175,10 +172,8 @@ def run(P, q, img):
     big = [fx(P, arcs(P, f"a{k}")).crop(AB) for k in range(P.D["ARC"])]
     P.save(sheet(big), "arc", 160)
     P.save(sheet([fx(P, arcs(P, f"s{k}")).crop(SB) for k in range(P.D["ARC"])]), "slot", 160)
-    h0, h1 = sprite(P, "h0", (239, 146, 279, 202)), sprite(P, "h1", (239, 144, 279, 206))
-    P.save(h0, "hand_floor")
-    P.save(h1, "hand_sec")
+    h0 = sprite(P, "h0", (239, 144, 279, 206))
+    P.save(h0, "hand_sec")
     prev = comp(base, (Image.open(P.OUT / "battle_a_light.png"), (0, 0)), (glow, (0, 0)), (tank[0].crop((0, 30, 60, 140)), (17, 663)),
-                (surf[0], (17, 654)), (tank[4], (442, 633)), (gh[0], (27, 690)), (gh[2], (24, 650)), (gh[3], (450, 700)), (big[0], AB[:2]), (h0, (239, 146)),
-                *[(la, (round(259 + np.sin(a) * 233 - LAMP / 2 + .5), round(405 - np.cos(a) * 233 - LAMP / 2 + .5))) for a in np.radians([71.3, 78.7, 101.3, 251.3, 258.7])])
+                (surf[0], (17, 654)), (tank[4], (442, 633)), (gh[0], (27, 690)), (gh[2], (24, 650)), (gh[3], (450, 700)), (big[0], AB[:2]), (h0, (239, 144)))
     prev.save(P.WORK / "prev.png")

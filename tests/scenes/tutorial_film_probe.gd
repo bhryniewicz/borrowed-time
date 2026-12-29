@@ -42,7 +42,7 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	_mark("STEP ring")
-	await _wait(2.8)
+	await _wait(4.6)
 	await _click(_hub().call_screen.buttons[0].get_global_rect().get_center())
 	print("KLIK %s ODBIERZ" % ("OK" if Run.tutorial.to_json()["call_state"] == "call" else "NIC"))
 	Rng.set_seed(int(_args["seed"]))

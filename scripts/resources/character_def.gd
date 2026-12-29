@@ -39,10 +39,6 @@ const GOAL_KINDS: Array[String] = ["lives_played", "recruited_total", "best_life
 ## Odblokowanie: {} = od startu (Skazaniec). Inaczej {mode: "any"|"all", goals: [{kind, target}]};
 ## target = liczba albo sciezka balance.json (characters.unlock.*). Sprawdzane tylko na life_settled (H3).
 @export var unlock: Dictionary = {}
-## Grafika po id z data/assets.json (Grafik): miniatura glowy, ikony kart.
-@export var thumb_id: StringName = &""
-@export var boon_icon: StringName = &""
-@export var bane_icon: StringName = &""
 @export var note: String = ""
 
 

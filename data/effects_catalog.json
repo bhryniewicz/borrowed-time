@@ -516,6 +516,42 @@
       "owner": "battle",
       "milestone": "28.12.2026",
       "note": "Paliwo automatu bitewnego do końca zlecenia (battle_fuel.gd). fuel = souls | currency | both, znaczenie jak battle_reels.fuel; currency = monety (battle_reels.cost). Obowiązuje ostatni nałożony efekt, zdjęcie źródła przywraca poprzednie paliwo. Zdarzenie battle_fuel_changed. Test: test_battle_fuel.gd"
+    },
+    {
+      "id": "enemies_brawl_timed",
+      "kind": "stat_mod",
+      "params": ["value", "every_s", "duration_s"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "28.12.2026",
+      "note": "ROBOCZE. Automat bitewny (Wyścig szczurów, hall_brawl.gd): przez duration_s zwykłe stwory na sali, także te, które wejdą w trakcie, stoją i nie ruszają Maszyn, a co every_s każdy zadaje value (razy phase.creature.depth_hp_mult i stan ofiary) najbliższemu innemu. Boss nie bierze udziału. Nic, gdy nie ma zwykłych stworów. Test: test_unlock_spells.gd"
+    },
+    {
+      "id": "trap_damage_shared_timed",
+      "kind": "stat_mod",
+      "params": ["value", "every_s", "duration_s"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "28.12.2026",
+      "note": "ROBOCZE. Automat bitewny (Wspólna wina, shared_blame.gd): przez duration_s część value (0.75 = 75%) każdej straty życia od pułapki i jej umiejętności dzieli się po równo na pozostałe stwory na sali, porcjami co every_s. Rozłożone obrażenia dalej się nie dzielą, bossa zostawiają z 1 punktem. Test: test_unlock_spells.gd"
+    },
+    {
+      "id": "trap_abilities_charge",
+      "kind": "instant",
+      "params": ["value"],
+      "status": "implemented",
+      "owner": "phase",
+      "milestone": "28.12.2026",
+      "note": "ROBOCZE. Automat bitewny (Burza mózgów): każda sprawna pułapka od razu dostaje value (0–1) ładowania swojej umiejętności; w przerwie po działaniu – o tyle krótszą resztę przerwy. Nic, gdy wszystkie są gotowe albo działają. Test: test_unlock_spells.gd"
+    },
+    {
+      "id": "enemies_bomb_delayed",
+      "kind": "instant",
+      "params": ["value", "fuse_s", "every_s", "radius_px", "outside"],
+      "status": "implemented",
+      "owner": "battle",
+      "milestone": "28.12.2026",
+      "note": "ROBOCZE. Automat bitewny (Bomba zegarowa, hall_bomb.gd): bomba ląduje tam, gdzie za fuse_s będzie najwięcej stworów, tyka co every_s i wybucha: value (razy phase.creature.depth_hp_mult i stan stwora) każdemu do radius_px, reszcie sali value × outside (0–1, 0 = nic). Bossa zostawia z 1 punktem. Lont stoi w pauzie, koniec walki zabiera bombę bez wybuchu. Nic przy pustej sali. Test: test_unlock_spells.gd"
     }
   ]
 }

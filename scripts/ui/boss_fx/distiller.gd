@@ -1,6 +1,6 @@
 # Główny destylator (boss losowy 5) – wygląd kolby i łyku (28.12.2026, ROBOCZE; logika:
 # scripts/systems/boss_abilities/distiller.gd).
-# Kolba w brzuchu postaci pokazuje prawdziwe napełnienie: na każdą klatkę taśmy nakłada się szkło z poziomem płynu.
+# Kolba w brzuchu postaci pokazuje prawdziwe napełnienie: na szkło każdej klatki taśmy nakłada się wywar do poziomu.
 # Zapowiedź łyku: z szyjki kolby wysuwa się wąż ze ssawką i przywiera do wskazanej komory w prawym panelu (albo do
 # licznika Dusz), komora dostaje czerwone naroża i sekundy, nad głową stoi znak zaklęcia z tym samym odliczaniem. Łyk:
 # ładunki płyną wężem do kolby. Zakrztuszenie: wąż odpada, z ust bucha opar. Pełna kolba wrze: nad głową kolba pęka
@@ -46,8 +46,7 @@ const BAR_FLASK := 92.0
 const BAR_GAP := 6.0
 const PAD := Vector2(12, 7)
 const U := 3.0
-const LIGHT := Color(0.52, 0.86, 0.5)  # światło płynu z ilustracji
-const DIE_CRACK: Array[float] = [0.3, 0.55, 0.8, 0.95]
+const LIGHT := Color(0.79, 0.78, 0.6)  # światło płynu z ilustracji
 
 var _hub: Control
 var _cfg: Dictionary = {}
@@ -201,7 +200,7 @@ func _step_level(delta: float) -> void:
 		_level = move_toward(_level, want, delta / _s_of("level_s"))
 
 
-## Szkło na brzuchu: wycinek mapy klatki, którą właśnie pokazuje taśma.
+## Wywar na malowanym szkle: wycinek mapy klatki, którą właśnie pokazuje taśma (śmierć maluje kolbę sama).
 func _seat_belly(fig: BossFigure) -> void:
 	var body := fig.get_child(0) as Control
 	if _belly.get_parent() != body:
@@ -250,9 +249,6 @@ func _paint_flasks() -> void:
 	var hurt := clampf(float(_s.get("break_done_hp", 0.0)) / maxf(1.0, float(_s.get("break_need_hp", 1.0))), 0.0, 1.0)
 	var broken := clampf(1.0 - _crack_t / _s_of("crack_s"), 0.0, 1.0)
 	var crack := maxf(hurt if brew else 0.0, broken)
-	var fig: BossFigure = _hub.boss()
-	if fig != null and fig._tape.state == &"die":
-		crack = DIE_CRACK[mini(fig._tape.frame, DIE_CRACK.size() - 1)]
 	var glow := clampf(1.0 - _drink_t / _s_of("drink_s"), 0.0, 1.0)
 	for c: ColorRect in [_belly, _bar_flask, _sign_flask]:
 		var m := c.material as ShaderMaterial

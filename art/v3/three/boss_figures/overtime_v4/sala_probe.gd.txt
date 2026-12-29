@@ -1,0 +1,39 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Prawdziwa sala, boss podmieniony tylko w pamięci na propozycje (pliki z --dir), kilka chwil walki.
+func _fight() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var spr := fig._sprite
+	var hold := {"t": null}  # gra podmienia taśmę także w trakcie zrzutu – trzymamy podgląd do samego rysowania
+	RenderingServer.frame_pre_draw.connect(func() -> void:
+		if hold["t"] != null:
+			spr.texture = hold["t"])
+	for k in 3:
+		await _wait(1.4)
+		fig.process_mode = Node.PROCESS_MODE_DISABLED
+		for c: Node in get_tree().root.find_children("*", "CanvasItem", true, false):
+			if c.get_script() != null and "boss_fx/" in str(c.get_script().resource_path):
+				(c as CanvasItem).visible = false
+				if c.get_script() != null and str(c.get_script().resource_path).ends_with("boss_fx/overtime.gd"):
+					c._ghosts.clear()
+					c._trail.visible = false
+					c._floor.visible = false
+		var n := 0
+		for v: VictimSystem.VictimInst in Run.chute.waiting():
+			n += int(v.boss == &"")
+		print("CHWILA ", k, " stworów ", n, " boss ", fig.position, " ", spr.size, " ", spr.position)
+		var old := spr.texture
+		for f: String in str(_o.get("order", "a,b,stara")).split(","):  # pierwszy w kolejce ma kadr bez błysków trafień
+			spr.texture = old if f == "stara" else ImageTexture.create_from_image(Image.load_from_file("%s/gra_%s.png" % [_o["dir"], f]))
+			hold["t"] = spr.texture
+			for c: Node in get_tree().root.find_children("*", "Control", true, false):
+				if c.get_script() != null and str(c.get_script().resource_path).ends_with("boss_fx/overtime.gd"):
+					c.process_mode = Node.PROCESS_MODE_DISABLED
+					c._trail.visible = false
+					c._floor.visible = false
+					c._status.visible = false
+			await _snap("%d_%s" % [k, f])
+		hold["t"] = null
+		spr.texture = old
+		fig.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().quit()

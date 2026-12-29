@@ -1,0 +1,45 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki z figurą wgraną do gry: boss idzie sam, bije Maszyny, obrywa od pułapek, trzy progi życia = trzy dzwony, na koniec ginie.
+# Kadry: --shots=<kat>/f_#####.jpg co klatkę. Uruchomienie jak boss_view_probe.tscn (scena z tym skryptem), --fixed-fps 30 --boss=bell_bailiff --film=17
+var _rec := false
+var _k := 0
+
+
+func _hold() -> void:  # boss nie drepcze w miejscu
+	pass
+
+
+func _grab() -> void:
+	if _rec:
+		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+		if _k % 15 == 0:
+			var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+			print("K ", _k, " ", fig._tape.state, " ", fig.position.round(), " zycie ", Run.phase.boss_hp, " bije ", fig.attack_to, " ", _told())
+		_k += 1
+
+
+func _cut(pct: float) -> void:
+	if _boss() == null:
+		return
+	_boss().hp = roundf(float(Run.phase.boss_hp_max) * pct)
+	Run.phase.boss_hp = int(_boss().hp)
+	Run.phase.ability.on_hurt()
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))  # jak w planach pięter (data/floors.json: boss_attack)
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "1")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	var part := float(_o.get("film", "17")) / 6.0
+	await _wait(part)
+	for pct: float in [0.74, 0.49, 0.24]:
+		_cut(pct)
+		await _wait(part * 1.65)
+	if _boss() != null:
+		_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(3.5)
+	get_tree().quit()

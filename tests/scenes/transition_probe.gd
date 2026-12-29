@@ -2,7 +2,7 @@
 #   GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . --fixed-fps 60 res://tests/scenes/transition_probe.tscn -- --floor --shots=<kat>
 # Opcje: --room (domyślnie; koniec fali) | --title (zejście, plansza tytułowa) | --floor (zejście windą) | --start
-#   (plansza na starcie życia); --dir=left|right|up|down – drzwi sali; --rm – „Ogranicz
+#   (start zlecenia: wybór postaci → pieczątka → gra); --dir=left|right|up|down – drzwi sali; --rm – „Ogranicz
 #   ruch”; --skip=<s> – klik po tylu s; --at=0,0.33,0.67,1 – chwile zrzutów (części czasu) albo --every=<n> – co n
 #   klatek; --shots=<katalog>; --lang=pl|en; --depth=<n> – z którego piętra. Bez --shots gra zostaje otwarta.
 extends "res://tests/scenes/phase_hud_probe.gd"
@@ -55,7 +55,7 @@ func _setup() -> void:
 		get_tree().quit()
 
 
-## Prawdziwa droga: wybór postaci → pieczątka → plansza piętra 1 → gra. Zrzuty pieczątki co PASSAGE_S.
+## Prawdziwa droga: wybór postaci → pieczątka → gra (plansza tylko przy `start_title`). Zrzuty pieczątki co PASSAGE_S.
 func _start() -> void:
 	GameAPI.decide({"id": "next_life"})
 	if GameAPI.between_screen != GameAPI.SCREEN_CHARACTER_SELECT:  # pytanie o szkolenie
@@ -64,7 +64,7 @@ func _start() -> void:
 	await _wait(1.0)
 	var screens := get_tree().root.find_children("*", "CharacterSelectScreen", true, false)
 	(screens.back() as CharacterSelectScreen)._begin()
-	RenderingServer.render_loop_enabled = false
+	RenderingServer.render_loop_enabled = _arg["shots"] == ""
 	var t := 0.0
 	var next := PASSAGE_S
 	while SceneTransition3D.covering(get_tree()):

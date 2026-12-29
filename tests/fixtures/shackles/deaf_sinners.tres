@@ -12,5 +12,5 @@ tag = &"spare"
 is_final = true
 targets_profile = &"spare"
 effects = Array[Dictionary]([{"type": "set", "stat": "trial_survive_floor", "value": "shackles.deaf_sinners.value"}])
-icon = &"icon_final_deaf_sinners"
+icon = &"counter_item_shackles"
 note = "fixture testow M9 (mechaniki/11 §2.7–2.8, Q-166) – nie dane gry; wzor formatu dla data/shackles/"

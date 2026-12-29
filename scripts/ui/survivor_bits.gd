@@ -5,7 +5,6 @@
 class_name SurvivorBits
 extends RefCounted
 
-const ICON := {&"executioner": &"icon_executioner_32", &"confessor": &"icon_confessor_32"}
 const NAME_KEY := {&"executioner": "HELPER_EXECUTIONER_NAME", &"confessor": "HELPER_CONFESSOR_NAME"}
 
 
@@ -70,9 +69,10 @@ static func class_name_text(cls: StringName) -> String:
 	return TranslationServer.translate(NAME_KEY.get(cls, "UI_EXECUTIONER"))
 
 
-## Ikona klasy pomocnika ×`scale` (16×16).
+## Ikona klasy pomocnika ×`scale` (16×16) – id `icon_<klasa>`; grafik na razie nie ma (Kat i Spowiednik będą zrobieni
+## od nowa), więc rysuje się zastępnik.
 static func class_icon(cls: StringName, scale := 2) -> TextureRect:
-	return UiAssets.sprite(ICON.get(cls, &"icon_executioner_32"), scale)
+	return UiAssets.sprite(StringName("icon_%s" % cls), scale)
 
 
 static func mmss(s: float) -> String:

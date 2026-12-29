@@ -1,8 +1,9 @@
 # Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`, nazwa Kręgu (bez numeru) i numer
 # piętra. Stoi od pierwszej klatki, tytuł dobija się jak stempel, na końcu plansza przenika w grę.
 #   play(p)  – zdarzenie `floor_transition`: pauzę piasku trzyma i zdejmuje logika, klik = `skip_transition`;
-#   start(p) – pierwsze piętro życia: logika nie ma tu przejścia, więc pauzę „transition” trzyma plansza. Pod pieczątką
-#              (SceneTransition3D) stoi samo tło, czas i tytuł ruszają, gdy pieczątka się skończy.
+#   start(p) – pierwsze piętro życia (tylko przy `start_title`): logika nie ma tu przejścia, więc pauzę
+#              „transition” trzyma plansza. Pod pieczątką (SceneTransition3D) stoi samo tło, czas i tytuł ruszają, gdy
+#              pieczątka się skończy.
 # Klik, Enter, spacja – pominięcie. „Ogranicz ruch”: bez ruchu i przenikania. Czas z pola `seconds`.
 extends Control
 

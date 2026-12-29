@@ -1,4 +1,4 @@
-// Uszkodzone pułapki: przeskoki prądu, iskry, dym, szczątki, osmalenie, naprawa. Jednostka = 1 piksel sztuki pułapki
+// Zniszczona pułapka: iskra, dym, szczątki, osmalenie i pęknięcia. Jednostka = 1 piksel sztuki pułapki
 // (trap_v3_*: 120×120, w pliku ×2). Układ: x w prawo, y w górę, (0,0) = kotwica taśmy.
 // solid: R jasność, G rodzaj/8 (1 stal, 2 czerwień zaworu, 3 żelazo, 4 iskra, 5 rdzeń łuku, 6 kanał łuku);
 // glow: poświata łuku (addytywnie); smoke: R światło, G żar od spodu, A krycie; `mask`: R osmalenie, G pęknięcia.
@@ -6,15 +6,9 @@ import * as THREE from 'three';
 const SS = 8, D = Math.PI / 180, TAU = Math.PI * 2;
 const TAPES = {
   spark: { n: 8, fps: 16, w: 56, h: 64, ax: 28, ay: 36 },
-  arc_a: { n: 9, fps: 16, w: 88, h: 72, ax: 44, ay: 30 },
-  arc_b: { n: 9, fps: 16, w: 72, h: 96, ax: 36, ay: 48 },
-  arc_c: { n: 9, fps: 16, w: 112, h: 88, ax: 56, ay: 44 },
-  wisp: { n: 16, fps: 10, w: 48, h: 88, ax: 20, ay: 8 },
-  smoke: { n: 16, fps: 10, w: 88, h: 112, ax: 38, ay: 12 },
   wreck: { n: 20, fps: 10, w: 128, h: 128, ax: 56, ay: 16 },
   debris: { n: 1, fps: 1, w: 136, h: 44, ax: 68, ay: 14 },
   mask: { n: 1, fps: 1, w: 120, h: 120, ax: 60, ay: 2 },
-  repair: { n: 18, fps: 18, w: 136, h: 144, ax: 68, ay: 14 },
 };
 let s = 1;
 const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -31,7 +25,6 @@ const flat = (kind) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, unifor
   fragmentShader: `uniform float l; void main(){ gl_FragColor = vec4(l, ${(kind / 8).toFixed(3)}, 0., 1.); }` });
 const boxG = new THREE.BoxGeometry(1, 1, 1), octG = new THREE.OctahedronGeometry(1, 0), planeG = new THREE.PlaneGeometry(2, 2);
 const add = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
-const heat = (o, h) => o.traverse((m) => { if (m.material?.uniforms?.heat) m.material.uniforms.heat.value = h; });
 
 // ------------------------------------------------------------------ iskry
 function sheaf(sc, list, o) {
@@ -131,17 +124,6 @@ function smoke(sc, T, o) {
 }
 
 // ------------------------------------------------------------------ części
-function wrench() {
-  const g = new THREE.Group(), sh = new THREE.Shape(), r = 7.4, hw = 1.9, sw = 4.3, pts = [];
-  const a0 = -Math.acos(hw / r), a1 = Math.acos(sw / r);
-  for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
-  const right = [[hw, -19], ...pts, [sw, -1.2], [2, -3.6]];
-  right.forEach((p, i) => (i ? sh.lineTo(...p) : sh.moveTo(...p))); [...right].reverse().forEach((p) => sh.lineTo(-p[0], p[1]));
-  const ex = { depth: 2.4, bevelEnabled: true, bevelThickness: 1.1, bevelSize: 1.05, bevelSegments: 1, curveSegments: 10 };
-  add(g, new THREE.ExtrudeGeometry(sh, ex), mat(1));
-  const ring = new THREE.Shape().absarc(0, -21.5, 4.3, 0, TAU); ring.holes.push(new THREE.Path().absarc(0, -21.5, 1.7, 0, TAU));
-  add(g, new THREE.ExtrudeGeometry(ring, ex), mat(1)); add(g, new THREE.BoxGeometry(1.3, 8, 1), mat(3, .1), .4, -12.5, 3.4); return g;
-}
 function valve(k = 1) { // koło zaworu: wieniec z karbami, pięć szprych, nakrętka
   const g = new THREE.Group(); add(g, new THREE.TorusGeometry(15, 2.7, 8, 40), mat(2));
   for (let i = 0; i < 10; i++) add(g, new THREE.SphereGeometry(2.5, 8, 6), mat(2, .12), Math.cos(i * 36 * D) * 16.6, Math.sin(i * 36 * D) * 16.6, 1);
@@ -164,11 +146,6 @@ function build(name) {
     sheaf(solid, sp, { t: 1 / T.fps, x: 0, y: 0, n: 24, a0: 0, a1: 180, v0: 50, v1: 170, l0: .18, l1: .42 });
     sheaf(solid, sp, { t: 3 / T.fps, x: 5, y: 3, n: 8, a0: 20, a1: 120, v0: 50, v1: 110, l0: .15, l1: .3 });
     const S = [4, 13, 9, 4, 7, 0, 0, 0]; pose = (i) => { go(i < 5 ? i : 8); st.visible = g.visible = S[i] > 0; st.scale.setScalar(S[i] || 1); st.rotation.z = i * .4; g.scale.setScalar(S[i] * 1.7 || 1); sparks(i); };
-  } else if (name === 'arc_a') { const go = arcs(solid, glow, sp, T, [-29, -6], [28, -2], .24, .34, 12); pose = (i) => { go(i); sparks(i); };
-  } else if (name === 'arc_b') { const go = arcs(solid, glow, sp, T, [-13, 34], [15, -30], .3, .14, 33); pose = (i) => { go(i); sparks(i); };
-  } else if (name === 'arc_c') { const go = arcs(solid, glow, sp, T, [-42, 18], [40, -14], .28, .16, 58); pose = (i) => { go(i); sparks(i); };
-  } else if (name === 'wisp') { pose = smoke(smk, T, { seed: 3, n: 8, src: 1, h: 72, r0: 2.6, r1: 9, lean: 9, sway: 5, spread: 3, loops: 2, fade: .7 });
-  } else if (name === 'smoke') { pose = smoke(smk, T, { seed: 8, n: 9, src: 5, h: 86, r0: 5, r1: 17, lean: 14, sway: 6, spread: 9, loops: 2, fade: .7, glow: 16, embers: 7, solid });
   } else if (name === 'wreck') { pose = smoke(smk, T, { seed: 14, n: 7, src: 13, srcY: 6, h: 96, r0: 6, r1: 22, lean: 24, sway: 7, spread: 13, loops: 3, fade: .72, glow: 18, embers: 9, solid });
   } else if (name === 'debris') { s = 4;
     const iron = () => mat(3, rr(-.16, .02)), steel = () => mat(1, -.3), put = (o, x, y, z, rx, ry, rz) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); solid.add(o); return o; };
@@ -191,20 +168,6 @@ function build(name) {
         float cr = e < 1.7 - hub*.55 ? clamp(hub*.55+.1,0.,1.) : 1.;
         gl_FragColor=vec4(clamp(so,0.,1.), cr, 0., 1.); }` });
     const pl = add(solid, new THREE.PlaneGeometry(T.w, T.h), m); pl.geometry.translate(0, T.h / 2 - T.ay, 0);
-  } else { // naprawa: zawór dokręcony dwoma skokami klucza, spaw, para
-    s = 21; const X = 0, Y = 56, F = 1 / T.fps, g = new THREE.Group(), v = valve(1.12), w = wrench(), st = star(solid), gl = add(glow, planeG, glowMat(1), X, Y); g.position.set(X, Y, 0); w.position.z = 12; w.scale.setScalar(1.75); g.add(v, w); solid.add(g); st.position.set(X, Y, 40);
-    sheaf(solid, sp, { t: 3 * F, x: X, y: Y, n: 44, a0: 5, a1: 175, v0: 120, v1: 340, l0: .2, l1: .42 });
-    sheaf(solid, sp, { t: 7 * F, x: X, y: Y, n: 74, a0: -20, a1: 200, v0: 130, v1: 400, l0: .24, l1: .55 });
-    const PH = [78, 104, 112, 36, 44, 62, 70, -14, -18, -14, -12, -4, 0], OUT = [16, 4, 0, 0, 0, 0, 0, 0, 0, 2, 9, 20, 0], VT = [0, 0, 0, -72, -72, -72, -72, -156, -156, -156, -156, -156, -156];
-    const VS2 = [.55, .95, 1, 1.06, 1, 1, 1, 1.1, 1.03, 1, .96, .86, .55], ST = [0, 0, 0, 30, 17, 6, 0, 42, 27, 13, 0, 0, 0];
-    const P = Array.from({ length: 22 }, (_, i) => ({ a: i / 22 * TAU + rr(-.1, .1), sp: rr(.8, 1.2), r: rr(.8, 1.25), sd: rr(0, 90) }));
-    const steam = smoke(smk, T, { seed: 1, n: 1, src: 0, h: 0, r0: 1, r1: 1, lean: 0, sway: 0, spread: 0 }), U = smk.children[0].material.uniforms;
-    pose = (i) => {
-      const j = Math.min(i, 12); g.visible = i < 13; v.rotation.z = VT[j] * D; v.scale.setScalar(1.12 * VS2[j]); w.visible = i < 12; w.rotation.z = (PH[j] + 90) * D; w.position.x = Math.cos((PH[j]) * D) * OUT[j]; w.position.y = Math.sin(PH[j] * D) * OUT[j];
-      heat(v, ST[j] > 15 && i < 13 ? .5 : 0); st.visible = gl.visible = i < 13 && ST[j] > 0; st.scale.setScalar(ST[j] || 1); st.rotation.z = i * .3; gl.scale.setScalar(ST[j] * 1.25 || 1); sparks(i);
-      steam(0); U.P.value.forEach((q) => q.set(0, 0, 1, 0)); const u = (i - 6.4) / 11; // para ucieka przy podstawie, trochę spod zaworu
-      if (u > 0) P.forEach((p, k) => { const e = 1 - (1 - u) ** 2.4, low = k % 5; U.P.value[k].set(low ? Math.cos(p.a) * 58 * e : Math.cos(p.a) * (14 + 40 * e * p.sp), low ? 3 + (k % 3) * 4 * p.r + 20 * u * p.sp : Y + Math.sin(p.a) * (12 + 34 * e * p.sp) + u * 14, p.r * (low ? 4 + 13 * u : 6 + 10 * u), Math.min(1, u * 8) * Math.max(0, 1 - u * 1.12) ** 1.25); U.Q.value[k].set(p.sd, u, 0, 0); });
-    };
   }
   const cam = new THREE.OrthographicCamera(-T.ax, T.w - T.ax, T.h - T.ay, -T.ay, -200, 200);
   return { solid, glow, smoke: smk, pose, cam, T };

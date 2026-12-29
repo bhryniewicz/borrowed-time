@@ -58,18 +58,6 @@ static func roman(n: int) -> String:
 	return to_roman(n)
 
 
-## Żeton górnego paska (`.cs-chip` / `.pc-chip`): ikona + tekst Silkscreen 24; `scab` = ramka scab, inaczej panel.
-static func chip(text: String, icon_id: StringName = &"", icon_scale := 2, scab := true) -> PanelContainer:
-	var p := UiBits.panel(&"PanelChipScab" if scab else &"PanelChipPanel")
-	p.custom_minimum_size = Vector2(0, 48)
-	var row := UiBits.hbox(10)
-	if icon_id != &"":
-		row.add_child(UiBits.icon(icon_id, icon_scale))
-	row.add_child(UiBits.label(text, &"LabelTitle", Pal.BONE if scab else Pal.BONE_SHADE))
-	p.add_child(row)
-	return p
-
-
 ## Kropka rodziny / gałęzi 12×12 z obrysem ink 2 (`.bt-famdot`, `.c-br i`).
 static func dot(color: Color, size := 12) -> Control:
 	var outer := ColorRect.new()

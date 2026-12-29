@@ -1,7 +1,8 @@
-# ReelScroll – jeden papirus wyboru Ocalonego (ReelSurvivorChoice): rola (Kat / Spowiednik / Alembik).
+# ReelScroll – papirus (dziś używa go tylko PerkScroll – karta perka; dawniej wybór losu Ocalonego).
 # Taśmy animatora: assets/anim/reels_scrolls/reels_scrolls.tres, wpisy `reel_scroll_<nazwa>` (kontrakt
 # art/anim_v3/reels_bonus_src/papirusy/README.md): płótno 148×256 lp, ×2 NEAREST (`display_scale`), zaczep (74, 0) –
-# środek górnej krawędzi. Jeden zestaw dla wszystkich ról – ilustrację (id z `illustration_ids`, filtr z manifestu),
+# środek górnej krawędzi. Jeden zestaw dla wszystkich ról – ilustrację (zastępnik, dopóki ekran nie wstawi
+# własnej treści),
 # tytuł i opis (`tr()`) wstawia kod w prostokąty `rects` przesunięte o `content_offset[klatka]` i przycięte do pasa
 # `content_clip[klatka]` (null – treść ukryta). Kolory liter z `text_colors` (tokeny palety).
 # Stany: `scroll_in` → `scroll_loop` (każdy papirus od innej klatki) ↔ `scroll_hover_in` / `scroll_hover` /
@@ -51,9 +52,6 @@ const ROLE_TEXT := {
 ## tokeny dopuszczone jako litery na pergaminie (`text_colors` wpisu)
 const TEXT_TOKENS := {"void": Pal.VOID, "ink": Pal.INK, "void-deep": Pal.VOID_DEEP, "scab-deep": Pal.SCAB_DEEP,
 	"scab-dark": Pal.SCAB_DARK, "scab": Pal.SCAB, "iron-shadow": Pal.IRON_SHADOW}
-## zapas, gdy wpis nie podaje `illustration_ids`
-const ART_FALLBACK := {"executioner": &"helper_executioner_hd", "confessor": &"helper_confessor_hd",
-	"alembic": &"alembic_idle"}
 
 static var _sf: SpriteFrames
 static var _sf_tried := false
@@ -124,21 +122,13 @@ func _ready() -> void:
 	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_content.size = size
 	_clip.add_child(_content)
-	var ids: Dictionary = e.get("illustration_ids", {})
-	var art_id := StringName(str(ids.get(role, ART_FALLBACK.get(role, ""))))
 	_art = TextureRect.new()
 	_art.name = "Art"
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT  # contain, wyrównanie do dołu i środka – _fit_art
 	_place(_art, rects.get("illustration", [26, 26, 96, 104]))
-	if art_id != &"" and UiAssets.has(art_id):
-		_art.texture = UiAssets.texture(art_id)
-		UiAssets.apply_filter(_art, art_id)
-		if UiAssets.texture_filter(art_id) == CanvasItem.TEXTURE_FILTER_PARENT_NODE:
-			_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # skala dowolna – wygładzona
-	else:
-		_art.texture = UiAssets.missing(art_id, Vector2i(int(_art.size.x), int(_art.size.y)))
+	_art.texture = UiAssets.missing(&"", Vector2i(int(_art.size.x), int(_art.size.y)))
 	_fit_art()
 	_content.add_child(_art)
 	var txt: Array = ROLE_TEXT.get(role, ["", ""])

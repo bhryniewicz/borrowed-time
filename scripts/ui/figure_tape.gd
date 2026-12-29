@@ -20,6 +20,7 @@ var _still: Texture2D
 var _still_filter := CanvasItem.TEXTURE_FILTER_PARENT_NODE
 var _rest := Rect2()  # położenie sprite'a statycznego
 var _k := 1.0  # px ekranu na px sprite'a
+var _walk_at := 0  # klatka chodu, na której przerwało go trafienie albo cios
 var _sets: Dictionary = {}  # stan → {frames, anim, rect}
 
 
@@ -32,6 +33,7 @@ func setup(sprite: TextureRect, art: StringName) -> void:
 	_rest = Rect2(sprite.position, sprite.size)
 	_k = sprite.size.y / maxf(1.0, _still.get_height())
 	_sets.clear()
+	_walk_at = 0
 	state = &""
 	for s: StringName in STATES + ACTS:
 		var id := StringName("%s_%s" % [art, s])
@@ -61,6 +63,8 @@ func length_s(s: StringName) -> float:
 func play(s: StringName, start := 0, again := false) -> void:
 	if s == state and not again:
 		return
+	if state == &"walk":
+		_walk_at = frame
 	state = s if has(s) else &""
 	t = 0.0
 	done = false
@@ -111,10 +115,10 @@ func pose(s: StringName, f: int) -> void:
 		_show(mini(f, _count() - 1))
 
 
-## Chód idzie w tempie przebytych px, więc stopy nie jadą po posadzce.
+## Chód idzie w tempie przebytych px, więc stopy nie jadą po posadzce; po przerwie wraca do swojej klatki.
 func walk(px: float) -> void:
 	if has(&"walk"):
-		play(&"walk")
+		play(&"walk", _walk_at)
 		step(px / maxf(1.0, _sets[&"walk"]["px_s"]))
 
 

@@ -1,6 +1,6 @@
 # Boss 8 „Odwrócony” – grafiki umiejętności (`fx/`)
 
-Figura w sali: `../../boss_figures/turned_back/`. Tu zostaje źródło kolca, obręczy, pęknięć i gruzu.
+Figura w sali: `../../boss_figures/turned_back_v4/`. Tu zostaje źródło kolca, obręczy, pęknięć i gruzu.
 
 ```
 THREE_DIR=<…>/node_modules/three node fx/fx.mjs <raw>   # kolec i obręcz w three.js

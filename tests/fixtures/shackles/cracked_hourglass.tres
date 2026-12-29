@@ -12,5 +12,5 @@ tag = &"time"
 is_final = true
 targets_profile = &"default"
 effects = Array[Dictionary]([{"type": "stat_mod", "stat": "sand_rate_mult", "op": "mult", "value": "shackles.cracked_hourglass.value"}])
-icon = &"icon_final_cracked_glass"
+icon = &"counter_item_shackles"
 note = "fixture testow M9 (mechaniki/11 §2.7–2.8, Q-166) – nie dane gry; wzor formatu dla data/shackles/"

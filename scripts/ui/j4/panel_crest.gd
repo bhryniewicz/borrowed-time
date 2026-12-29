@@ -251,7 +251,7 @@ func _apply_mouse() -> void:
 
 
 ## Pas wysokości (px panelu), w którym widać kaptur: rama bonusowa (ReelBonus – rodzeństwo w panelu) odsłania się i
-## znika za kurtyną krwi – kaptur jest przycięty dokładnie do części zajętej przez zwykłą ramę, więc ani nie wystaje
+## znika za łukiem przemiany – kaptur jest przycięty dokładnie do części zajętej przez zwykłą ramę, więc ani nie wystaje
 ## nad kielich przy wejściu, ani nie zostawia pustego łuku przy powrocie. (0, 0) = cały zakryty. „Ogranicz ruch” –
 ## widać cały, przenika się z ramą (krycie ustawia ReelBonus).
 func open_band() -> Vector2:
@@ -263,9 +263,7 @@ func open_band() -> Vector2:
 		return all
 	if Settings.reduce_motion:
 		return Vector2.ZERO if b.morph.fade() >= 1.0 else all
-	var band := b.morph.band()
-	# skórka elektryczna wraca od dołu (pasmo zwija się ku górze), krwawa – od góry
-	return Vector2(band.y, all.y) if b.morph.entering() or b.volt() else Vector2(0, band.x)
+	return Vector2(b.morph.band().y, all.y)  # obudowa schodzi z góry i zwija się ku górze
 
 
 func _apply_open(o: Vector2) -> void:

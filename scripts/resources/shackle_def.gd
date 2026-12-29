@@ -23,8 +23,8 @@ const TARGET_DEFAULT: StringName = &"default"
 ## Ostatnie: top tag profilu, ktory trafiaja (TAGS albo "default"). Zwykle: puste.
 @export var targets_profile: StringName = &""
 @export var effects: Array[Dictionary] = []
-## Ikona w data/assets.json (Grafik, Q-170): icon_shackle_<nazwa_en> / Ostatnie icon_final_<nazwa_en>
-## (lista: docs/grafika/ekrany/shackles.md). UI szuka ikony po tym polu, nie po id.
+## Ikona w data/assets.json (dawne Kajdany są poza grą – wspólne kajdanki `counter_item_shackles`).
+## UI szuka ikony po tym polu, nie po id.
 @export var icon: StringName = &""
 @export_multiline var note: String = ""
 

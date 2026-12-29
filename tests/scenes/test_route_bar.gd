@@ -1,6 +1,6 @@
 # Pasek trasy piętra (RouteBar w PhaseHud i na Sklepie-przystanku): węzły i stany ze snapshotu, wózek „tu jesteś”
-# jedzie przy wejściu do następnego węzła, podpowiedzi, klik startuje falę, pasek bossa zastępuje trasę w walce,
-# przełącznik `ui.route_bar` przywraca dawny sztandar.
+# jedzie przy wejściu do następnego węzła, najechanie nic nie robi, klik startuje falę, pasek bossa zastępuje trasę
+# w walce, przełącznik `ui.route_bar` przywraca dawny sztandar.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -49,7 +49,6 @@ func test_every_node_has_its_picture() -> void:
 	for k in KINDS:
 		for s in STATES:
 			assert_true(UiAssets.has(StringName(ROUTE.FMT % [k, s])), "%s %s" % [k, s])
-		assert_ne(tr("UI_ROUTE_" + k.to_upper()), "UI_ROUTE_" + k.to_upper())
 
 
 func test_bar_replaces_the_sign_and_reads_the_route() -> void:
@@ -83,13 +82,6 @@ func test_reduced_motion_jumps() -> void:
 	assert_eq(_hud.route.marker_x(), _hud.route.node_rect(ROUTE.spot(Run.phase.route_nodes())).get_center().x)
 
 
-func test_tooltip_names_the_node() -> void:
-	await _start()
-	var bar := _hud.route
-	assert_eq(bar._get_tooltip(bar.node_rect(0).get_center()), "Walka", "sama nazwa")
-	assert_eq(bar._get_tooltip(Vector2.ZERO), "", "rama bez dymka")
-
-
 func test_bar_has_no_floor_name() -> void:
 	await _start()
 	var bar := _hud.route
@@ -97,27 +89,6 @@ func test_bar_has_no_floor_name() -> void:
 	var cap := UiAssets.texture(&"route_cap_l").get_width() * ROUTE.SC
 	assert_almost_eq(bar.node_rect(0).position.x, cap + link, 0.01, "pierwszy węzeł zaraz za końcem ramy")
 	assert_almost_eq(bar.position.x + bar.size.x * bar.scale.x * 0.5, _hud.size.x * 0.5, 1.0, "pasek na środku pola")
-
-
-func test_tooltip_hangs_below_the_bar() -> void:
-	await _start()
-	var bar := _hud.route
-	bar._get_tooltip(bar.node_rect(1).get_center())
-	assert_eq(bar.tip_rect().get_center().x, bar.node_rect(1).get_center().x)
-	assert_between(bar.tip_rect().end.y, ROUTE.BOARD_H, ROUTE.HEIGHT, "tuż pod kamieniem")
-	assert_gte(bar.tip_rect().end.y + UiTip.GAP, ROUTE.HEIGHT - 2.0, "nie na wózku")
-
-
-func test_tooltip_is_a_small_papyrus() -> void:
-	await _start()
-	assert_eq(_hud.plaque.tooltip_text, "Walka", "bieżący węzeł: ta sama nazwa")
-	for c: Control in [_hud.route, _hud.plaque]:
-		var tip: Control = c.call(&"_make_custom_tooltip", "Oferta na boku")
-		add_child_autofree(tip)
-		var l := tip.get_child(0) as Label
-		assert_eq(l.horizontal_alignment, HORIZONTAL_ALIGNMENT_CENTER)
-		assert_lt(l.get_theme_font_size(&"font_size"), UiTip.text("").get_theme_font_size(&"font_size"))
-		assert_lt(tip.get_combined_minimum_size().y, 34.0)
 
 
 func test_mini_boss_at_the_end_has_the_wide_window() -> void:
@@ -129,14 +100,7 @@ func test_mini_boss_at_the_end_has_the_wide_window() -> void:
 		assert_eq(UiAssets.texture(last).get_size(), UiAssets.texture(StringName(ROUTE.FMT % ["boss", s])).get_size())
 
 
-func test_tooltip_names_the_chosen_door() -> void:
-	await _start()
-	var bar := _hud.route
-	bar.sync({"depth": 1, "route": [{"index": 0, "kind": "event", "state": "done", "door": "nimbus"}]}, 0.0, 0.0)
-	assert_eq(bar.node_text(0), "Oferta na boku · NIMB")
-
-
-## Po wyborze drzwi troje drzwi zostaje na trasie jako ślad, a za nimi dochodzi wybrany pokój (autor 29.12.2026).
+## Wybrany pokój rozgrywa się w miejscu „Co dalej?”: klocek z drzwiami zostaje, trasa się nie wydłuża (autor).
 func test_picked_choice_stays_on_the_bar() -> void:
 	var plan: Array = PLAN.duplicate(true)
 	for e: Dictionary in plan:
@@ -150,9 +114,29 @@ func test_picked_choice_stays_on_the_bar() -> void:
 	var n := bar.states().size()
 	assert_true(bool(GameAPI.decide({"id": "choice_pick", "params": {"index": 0}})["ok"]))
 	_sync()
+	assert_eq(bar._node_id(1), &"route_choice_current")
+	assert_eq(ROUTE.spot(Run.phase.route_nodes()), 1, "wózek zostaje przy drzwiach")
+	assert_eq(bar.states().size(), n, "trasa bez zmian")
+	_tick_until(PhaseSystem.HORDE_READY)
 	assert_eq(bar._node_id(1), &"route_choice_done")
-	assert_true(bar.states()[2].ends_with(":current"), bar.states()[2])
-	assert_eq(bar.states().size(), n + 1, "za drzwiami dochodzi wybrany pokój")
+	assert_eq(bar.states().size(), n, "trasa bez zmian")
+
+
+## Autor: po najechaniu na trasę nie dzieje się nic, także gdy da się zacząć falę.
+func test_hover_does_nothing() -> void:
+	await _start()
+	var bar := _hud.route
+	assert_true(bar.ready_to_start)
+	assert_eq(_hud.plaque.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(_hud.plaque.tooltip_text, "")
+	var light := bar._light(ROUTE.CURRENT)
+	for i in bar.states().size():
+		var at := bar.node_rect(i).get_center()
+		bar.notification(Control.NOTIFICATION_MOUSE_ENTER)
+		assert_eq(bar.get_tooltip(at), "", "klocek %d" % i)
+		assert_eq(bar.get_cursor_shape(at), Control.CURSOR_ARROW, "klocek %d" % i)
+	_sync()
+	assert_eq(bar._light(ROUTE.CURRENT), light)
 
 
 func test_click_starts_the_wave() -> void:

@@ -13,7 +13,7 @@
 # na stałe (logika nie zna wyjęcia ani zamiany) – klik w zajętą oprawę tylko to mówi.
 # Klawisze (przed MachinesScreen): Esc przy otwartym zasobniku albo pytaniu o rozbiórkę, strzałki – sąsiednia stojąca.
 #
-# NAPRAW na druku (29.12.2026): `repair_machine`, potem odcisk na polu.
+# NAPRAW na druku: `repair_machine`, bez animacji na karcie (30.12.2026); błysk pokazuje sala.
 # Dane w słowniku od MachinesScreen (`panel_data`): def, sheet_no, inst, inserts, dismantle, move, repair, stock.
 # `step_requested(n)` – o n miejsc w kolejce stojących (kolejność snapshotu).
 # Wejście: tło i sztandar od razu, druk wsuwa się z prawej, Maszyna spada; wyjście – przejście zakładki do
@@ -349,15 +349,12 @@ func _on_move() -> void:
 		LevelPaper.jolt(_sheet.move)
 
 
-## NAPRAW: płaci i naprawia od razu, pieczątka spada na pole; nowe życie przychodzi z `sync()`.
+## NAPRAW: płaci i naprawia od razu; nowe życie przychodzi z `sync()`.
 func _on_repair() -> void:
 	if leaving or _busy():
 		return
 	var r := GameAPI.decide({"id": MachineHealth.ACTION_REPAIR, "params": _sheet.repair.params()})
-	if bool(r.get("ok", false)):
-		_sheet.repair.stamp()
-		_stage.fx.repair()
-	else:
+	if not bool(r.get("ok", false)):
 		LevelPaper.jolt(_sheet.repair)
 
 

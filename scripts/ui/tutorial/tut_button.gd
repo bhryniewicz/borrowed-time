@@ -17,6 +17,11 @@ var picked := false:  # wskazany klawiaturą
 	set(v):
 		picked = v
 		queue_redraw()
+var tilt := 0.0:  # dzwoniąca słuchawka: obrót obrazka (rad), napis pod nim stoi
+	set(v):
+		if tilt != v:
+			tilt = v
+			queue_redraw()
 var text := ""
 var kind := Kind.PAPER
 var px := 20
@@ -116,7 +121,10 @@ func _gui_input(e: InputEvent) -> void:
 func _draw() -> void:
 	var lit := _hover or picked
 	if kind == Kind.ART_STRIP:
-		draw_texture(ART.cell(_id, 2 if _down else (1 if lit else 0)), Vector2.ZERO)
+		var mid := Vector2(size.x, size.y if text == "" else ART.field(_id, "label").position.y) * 0.5
+		draw_set_transform(mid, tilt)
+		draw_texture(ART.cell(_id, 2 if _down else (1 if lit else 0)), -mid)
+		draw_set_transform(Vector2.ZERO)
 		if text != "":
 			var r := ART.field(_id, "label")
 			_text(Rect2(r.position + Vector2(0, 3.0 if _down else 0.0), r.size), 24, Pal.BONE)

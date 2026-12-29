@@ -3,7 +3,7 @@
 # `hello` – pierwsza kwestia w dużym oknie, `clock` i dalej – punkty w rogu, `all`).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --fixed-fps 12 --path . \
 #   res://tests/scenes/tutorial_probe.tscn -- --step=lever,build --shots=<katalog> [--lang=en] [--motion=reduced]
-#   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu] [--tick – odhaczenie kroku]
+#   [--open=1 – w kroku build otwarta zakładka MASZYNY] [--half – w połowie obrysu]
 #   [--film – klatki rysowania kółek]
 #   [--menu=main|pause] [--seed=N] [--spin – między krokami kręci automatem: wtrącenia a_*]
 #   [--clicks – TAK, ODBIERZ, DALEJ i wskazane elementy klika prawdziwa mysz; wypisuje KLIK OK / KLIK NIC]
@@ -30,6 +30,7 @@ const LIMIT := 60000
 var _args := {"step": "lever", "shots": "", "lang": "pl", "seed": "11", "open": "0", "menu": ""}
 var _want: Array = []
 var _done: Array[String] = []
+var _over := {}
 
 
 func _ready() -> void:
@@ -45,6 +46,20 @@ func _ready() -> void:
 	DB.balance.override("ui.tutorial_char_s", 0.002)
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
+
+
+## Wypisuje raz na krok i element, że druk albo kamerka stoi na wskazanym miejscu (po wjeździe).
+func _process(_delta: float) -> void:
+	var hub := _hub()
+	if hub == null or not hub.mark.visible or not hub.live.visible or hub.live._note_t < 1.0:
+		return
+	var r: Array[Rect2] = hub.live.rects()
+	for m: Rect2 in hub.mark.rects:
+		for i in r.size():
+			var key := "%s %s %s %d" % [Run.tutorial.to_json()["step"], Run.tutorial.aside, hub._part, i]
+			if r[i].intersects(m) and not _over.has(key):
+				_over[key] = true
+				print("NACHODZI %s okno=%s cel=%s" % [key, r[i], m])
 
 
 func _hub() -> Node:
@@ -189,10 +204,6 @@ func _show(id: String, t: Dictionary) -> void:
 	if id == "a_bonus":
 		await _pull()
 		return
-	if _args.has("tick") and DO.has(id):
-		_act(DO[id])
-		await _wait(0.4)
-		await _shot(tag + "_ptaszek")
 
 
 ## Czeka, aż okno rozmowy stanie z całym tekstem, a obrys i ręka będą gotowe.
@@ -210,7 +221,7 @@ func _settle(id: String) -> bool:
 		var b: Control = hub.call_screen.bubble if hub.call_screen.bubble != null else hub.live.bubble
 		if id != "hello" and hub.call_screen.bubble != null:
 			continue
-		if not b.is_visible_in_tree() or b.typing() or hub._cheer > 0.0 or hub.call_screen.leaving() \
+		if not b.is_visible_in_tree() or b.typing() or hub.call_screen.leaving() \
 				or not hub._sig.begins_with("%s|%s|" % [t["step"], t["aside"]]) and hub.call_screen.bubble == null:
 			continue
 		if hub.mark.visible and not hub.mark.settled():

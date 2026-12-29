@@ -1,14 +1,14 @@
 # Samouczek „Szkolenie wstępne” – ekran (26.12.2026). main.gd dokłada ten węzeł i włącza logikę (GameAPI.tutorial_ui).
 # Czyta run.tutorial (Run.tutorial.to_json) i GameAPI.between_screen, a decyzje woła tylko przez GameAPI.decide:
 #   tutorial_ask  → druk pytania (TAK / NIE, odcisk w polu); po TAK pieczątka jak przy wyborze postaci, pod nią
-#   rusza zlecenie; `ringing` → po planszy piętra połączenie przychodzące (tylko ODBIERZ), `call` → duże okno,
+#   rusza zlecenie; `ringing` → po starcie zegara piętra połączenie przychodzące (tylko ODBIERZ), `call` → duże okno,
 #   prowadząca od razu mówi pierwszą kwestię,
 #   `live` → kamerka w lewym górnym rogu z drukiem + czerwone kółka (pointer.gd), `hold` → sama kamerka.
-# Teksty pisze logika (`text_key`), tu dochodzą tylko: zadanie (`<klucz>_DO`), linie na bezczynność (`<klucz>_IDLE`)
+# Teksty pisze logika (`text_key`), tu dochodzą: numer kroku na druku (T001…), linie na bezczynność (`<klucz>_IDLE`)
 # i na inną czynność niż trzeba (`<klucz>_WRONG`), jeśli są w strings.csv. Krok budowy ma trzy etapy (zakładka, druk,
 # gniazdo; targets.part): własna kwestia `<klucz>_PERMIT` / `_NEST`, a druk staje tak, by nic nie zasłaniać.
-# Zrobione zadanie najpierw dostaje ptaszek (CHEER_S), dopiero potem idzie następna kwestia. Nowa kwestia czeka,
-# aż skończą się bębny, sztandar i przejścia (targets.game_busy, najwyżej WAIT_MAX).
+# Po zrobionym kroku nie ma potwierdzenia: kółko gaśnie i idzie następna kwestia. Nowa kwestia czeka, aż skończą się
+# bębny, sztandar i przejścia (targets.game_busy, najwyżej WAIT_MAX).
 # W menu pauzy i na raporcie z kolejką plansz okno znika.
 # Enter: gdy DALEJ jest czynne, bierze go rozmowa (PhaseHud startuje nim falę); spacja zostaje dla wajchy.
 # Pytanie pada tylko przy pierwszej nowej grze; powtórka z Ustawień rusza od razu, sama pieczątka (27.12.2026).
@@ -19,6 +19,7 @@ const CALL := preload("res://scenes/ui/tutorial/call_screen.tscn")
 const LIVE := preload("res://scenes/ui/tutorial/live_window.tscn")
 const MARK := preload("res://scripts/ui/tutorial/pointer.gd")
 const TARGETS := preload("res://scripts/ui/tutorial/targets.gd")
+const NOTE := preload("res://scripts/ui/tutorial/tut_note.gd")
 const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 const LIVE_MODE := preload("res://scripts/ui/tutorial/live_window.gd").Mode
 const LAYER := 49  # nad drukami wyboru (48), pod przejściami (50)
@@ -26,9 +27,7 @@ const LAYER_VISIT := ControllerVisitFx.TOP_LAYER + 1  # kartki kontrolera leżą
 const POLL_S := 0.1
 const WAIT_MAX := 9.0
 const BYE_S := 5.0
-const CHEER_S := 0.65  # ptaszek przed następną kwestią
 const ASIDE_S := 1.0
-const CHEER_SFX := "papyrus_line"
 const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy i teczki
 const NEST_ROOM := 24.0
 ## Czynności, które nie są pomyłką w kroku.
@@ -50,7 +49,6 @@ var _idle_said := false
 var _wrong_said := false
 var _bye := ""  # pożegnanie czekające na wolny ekran
 var _bye_t := 0.0
-var _cheer := 0.0
 var _aside_t := 0.0
 var _forms := ""  # gdzie leżą druki na ekranie
 var _dodged := ""
@@ -107,8 +105,7 @@ func _decide(id: StringName) -> void:
 
 
 ## Druk pytania schodzi i zostaje samo biuro (teczka pieczątki pokazuje jako zdjęcie to, co jest na ekranie).
-## Dalej ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie, potem
-## plansza piętra.
+## Dalej ta sama kolejność co przy zwykłej nowej grze: pieczątka zakrywa ekran, pod nią rusza zlecenie.
 func start_training() -> void:
 	if _passage != null and is_instance_valid(_passage) and _passage.active():
 		return
@@ -129,7 +126,7 @@ func _disarm() -> void:
 		_passage = null
 
 
-## Dzwonek czeka, aż zejdzie pieczątka i plansza piętra.
+## Dzwonek czeka, aż zejdzie pieczątka (i plansza piętra, gdy jest) i ruszy zegar piętra.
 func _start_covered() -> bool:
 	return GameAPI.menu_open or SceneTransition3D.covering(get_tree()) \
 		or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
@@ -141,7 +138,6 @@ func _start_covered() -> bool:
 func _process(delta: float) -> void:
 	_poll -= delta
 	_bye_t -= delta
-	_cheer = maxf(0.0, _cheer - delta)
 	_idle_t += delta
 	_aside_t -= delta
 	var fresh := _poll <= 0.0
@@ -205,7 +201,7 @@ func _say_call(d: Dictionary) -> void:
 	call_screen.bubble.set_next(bool(d["next_enabled"]), str(d["next_key"]))
 	if text != _sig:
 		_sig = text
-		call_screen.bubble.set_plan(tr("UI_TUT_PROGRESS_FMT").format({"i": int(d["index"]), "n": int(d["total"])}), "")
+		call_screen.bubble.set_code(NOTE.code(d))
 		call_screen.bubble.say(text)
 		_restart_idle()
 	_idle(d, call_screen.bubble)
@@ -226,8 +222,6 @@ func _sync_live(d: Dictionary) -> void:
 		_spot = ""
 		if GameAPI.menu_open:
 			_sig = ""
-		return
-	if _cheer > 0.0:
 		return
 	layer = LAYER_VISIT if str(d["aside"]) == "a_decree" else LAYER
 	var names: Array = d["highlight"]
@@ -253,23 +247,24 @@ func _sync_live(d: Dictionary) -> void:
 	var spots: Array[Rect2] = []
 	for m in marks:
 		spots.append(m["rect"])
-	if _on_form(names):
-		spots.clear()  # druki omija już `_soft`
 	if id != _sig:
 		_sig = id
 		_spot = _spot_key(names, spots)
-		live.say(text, d, _task(d), _area(names), spots, _soft(names, spots))
+		_aside_t = 0.0
+		live.say(text, d, _area(names), spots, _soft(names, spots))
 		_restart_idle()
-	elif live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot or _step_aside(spots):
-		_spot = _spot_key(names, spots)
-		live.place(_area(names), spots, _soft(names, spots))
-	live.set_next(bool(d["next_enabled"]), str(d["next_key"]))
-	live.set_task(_task(d))
+	else:
+		live.set_next(bool(d["next_enabled"]), str(d["next_key"]))
+		if live.mode != LIVE_MODE.FULL or _spot_key(names, spots) != _spot:
+			_aside_t = 0.0
+			_spot = _spot_key(names, spots)
+			live.place(_area(names), spots, _soft(names, spots))
+		elif _step_aside(spots):
+			live.place(_area(names), spots, _soft(names, spots))
 	if _on_form(names) or names.has("permits") and PanelTabs.is_open():
 		_dodge(names, spots)
 	var dim: float = MARK.DIM_STOP if bool(d["pauses"]) and not _on_form(names) else MARK.DIM_RUN
-	mark.show_on(marks, dim, not bool(d["next_enabled"]) and _text(d, "_DO") != "" \
-		and not names.has("floor"))
+	mark.show_on(marks, dim, not bool(d["next_enabled"]) and _to_do(d) and not names.has("floor"))
 	_idle(d, live.bubble)
 
 
@@ -277,9 +272,15 @@ static func _on_form(names: Array) -> bool:
 	return names.any(func(n: String) -> bool: return n in TARGETS.SCREENS)
 
 
-## Wskazany demon wszedł pod druk – druk się odsuwa, nie częściej niż co ASIDE_S.
+## Krok kończy czynność gracza (nie DALEJ ani sam czas).
+static func _to_do(d: Dictionary) -> bool:
+	var i := NOTE.number(d) - 1
+	return i >= 0 and (Run.TutorialSystem.steps() + Run.TutorialSystem.asides())[i].has("done_on")
+
+
+## Druk zasłania wskazane miejsce (demon wszedł pod druk, druk urósł) – odsuwa się, nie częściej niż co ASIDE_S.
 func _step_aside(spots: Array[Rect2]) -> bool:
-	if _aside_t > 0.0 or not spots.any(func(r: Rect2) -> bool: return r.intersects(live.rects()[-1])):
+	if _aside_t > 0.0 or not live.covers(spots):
 		return false
 	_aside_t = ASIDE_S
 	return true
@@ -289,6 +290,7 @@ func _step_aside(spots: Array[Rect2]) -> bool:
 func _dodge(names: Array, spots: Array[Rect2] = []) -> void:
 	var soft := _soft(names, spots)
 	var key := str(soft.map(func(r: Rect2) -> Vector2i: return Vector2i(r.position.snapped(Vector2.ONE * 8.0))))
+	key += str(live.bubble.size)
 	if key != _forms:
 		_dodged = ""
 	elif key != _dodged:
@@ -366,11 +368,6 @@ func _text(d: Dictionary, suffix: String) -> String:
 	return ""
 
 
-## Zadanie na druku.
-func _task(d: Dictionary) -> String:
-	return _text(d, "_DO")
-
-
 func _restart_idle() -> void:
 	_idle_t = 0.0
 	_idle_said = false
@@ -385,6 +382,7 @@ func _idle(d: Dictionary, bubble: Control) -> void:
 	var line := _text(d, "_IDLE")
 	if line != "":
 		bubble.aside(line, _cfg("tutorial_line_s"))
+		_poll = 0.0
 
 
 static func _cfg(key: String) -> float:
@@ -400,7 +398,7 @@ func _on_action(p: Dictionary) -> void:
 
 
 func _check_wrong(sig: String) -> void:
-	if sig == "" or _wrong_said or _cheer > 0.0 or live.mode != LIVE_MODE.FULL:
+	if sig == "" or _wrong_said or live.mode != LIVE_MODE.FULL:
 		return
 	var d := data()
 	if "%s|%s|%s" % [d["step"], d["aside"], _text(d, "")] != sig:
@@ -410,6 +408,7 @@ func _check_wrong(sig: String) -> void:
 		_wrong_said = true
 		mark.nudge()
 		live.bubble.aside(line, _cfg("tutorial_line_s"))
+		_poll = 0.0
 
 
 # --- koniec --------------------------------------------------------------------------------------------------------
@@ -418,20 +417,15 @@ func _on_call(_p: Dictionary) -> void:
 	_poll = 0.0
 
 
-## Zadanie kroku zrobione: ptaszek na druku, obrys wsiąka, chwila przerwy.
+## Krok zrobiony: kółko wsiąka, a następna kwestia przychodzi sama.
 func _on_step_done(p: Dictionary) -> void:
 	if live.mode != LIVE_MODE.FULL or not _sig.begins_with("%s|" % p["step"]) \
 			and not _sig.contains("|%s|" % p["step"]):
 		return
 	mark.finish()
-	if str(p["by"]) == Run.TutorialSystem.BY_EVENT and live.bubble.has_task():
-		live.tick()
-		AudioHub.play(CHEER_SFX)
-		_cheer = CHEER_S
 
 
 func _on_done(p: Dictionary) -> void:
-	_cheer = 0.0
 	_poll = 0.0
 	_bye = "UI_TUT_BYE" if str(p["reason"]) in ["completed", "life_ended"] else ""
 	_sig = ""

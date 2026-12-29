@@ -9,7 +9,7 @@
 # Przebieg (s od zdarzenia; ReelPlay.stops): po zatrzymaniu przedostatniego bębna ostatni kręci się EXTRA_S dłużej
 # i hamuje przez DEC_S (ReelMotion – coraz wolniej); stojące symbole bonusu pulsują, panel wokół bębnów i pozostałe
 # pola przygasają, światło w kapturze (PanelHood) bije coraz mocniej, zwykły szum bębnów cichnie, a każdy wiersz taśmy
-# = tyknięcie. Trafienie: mocny błysk linii i okna → fanfara bonusu (ReelBigShot). Pudło: szarpnięcie bębna
+# = tyknięcie. Trafienie: mocny błysk linii i okna → fanfara bonusu (BonusStampEntry). Pudło: szarpnięcie bębna
 # (ReelMotion.jerk; gdy symbol bonusu NAPRAWDĘ stoi pole obok – wychyla się w stronę linii) i poświata gaśnie w SIGH_S.
 # Widać tylko prawdziwy wynik; dociągnięte pola taśmy tuż obok wyniku nigdy nie udają symbolu bonusu (ReelGrid).
 # Panel nie zdradza wyniku (`secret`, decyzja autora 23.12.2026): od pociągnięcia do końca pokazu KAŻDEGO spinu koszt

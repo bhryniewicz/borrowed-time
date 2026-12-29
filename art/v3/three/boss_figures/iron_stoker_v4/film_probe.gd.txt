@@ -1,0 +1,36 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki z figurą wgraną do gry. Boss idzie sam, bije Maszyny, otwiera ruszt i obrywa wg zasad gry;
+# sonda ustawia tylko plan, siłę ciosu bossa, a na koniec jego życie. Klatki: --shots=<kat>/f_#####.jpg.
+var _rec := false
+var _k := 0
+var _was := ""
+
+
+func _hold() -> void:  # boss nie drepcze w miejscu
+	pass
+
+
+func _grab() -> void:
+	if not _rec:
+		return
+	get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+	var fig := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	var now := "%s stempel=%s" % [fig._tape.state, BossEndStamp.playing != null and BossEndStamp.playing._t >= 0.0]
+	if now != _was:
+		_was = now
+		print("K ", _k, " ", now, " ", fig.position.round(), " zycie ", Run.phase.boss_hp)
+	_k += 1
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))  # jak w planach pięter (data/floors.json: boss_attack)
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "1")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(float(_o.get("film", "29")))
+	_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(4.0)
+	get_tree().quit()

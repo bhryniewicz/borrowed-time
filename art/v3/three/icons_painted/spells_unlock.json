@@ -1,0 +1,6 @@
+[
+  {"icon": "rat_race", "file": "assets/ui/reels/sym_rat_race.png", "canvas": [84, 84], "box": [72, 68], "at": [0, 0], "ramps": {"cloth": "hide"}},
+  {"icon": "shared_blame", "file": "assets/ui/reels/sym_shared_blame.png", "canvas": [84, 84], "box": [68, 68], "at": [0, 0]},
+  {"icon": "brainstorm", "file": "assets/ui/reels/sym_brainstorm.png", "canvas": [84, 84], "box": [68, 68], "at": [0, 0], "ramps": {"red": "volt", "cloth": "brain"}},
+  {"icon": "time_bomb", "file": "assets/ui/reels/sym_time_bomb.png", "canvas": [84, 84], "box": [66, 70], "at": [0, 0]}
+]

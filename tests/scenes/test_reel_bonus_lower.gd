@@ -1,6 +1,6 @@
 extends GutTest
 # Prawy panel w bonusie (ReelBonusLower, autor 24.12.2026): zostają bęben z wajchą, zegar i przycisk menu – liczniki
-# i zakładki są ukryte (nieklikalne); licznik nagrody i ikona MASZYN pokazują się tylko na chwilę dolotu; po powrocie
+# i zakładki są ukryte (nieklikalne); licznik nagrody pokazuje się tylko na chwilę dolotu; po powrocie
 # (także po końcu życia w trakcie) wszystko widoczne i klikalne.
 
 const STEP := 1.0 / 60.0
@@ -121,28 +121,32 @@ func test_counter_shows_up_for_the_prize_and_everything_returns() -> void:
 	_panel.tabs().close()
 
 
-func test_schematic_gets_the_machines_icon_only_for_landing() -> void:
+## Autor 29.12.2026: wygrany schemat pokazuje się i gaśnie w miejscu – nic nie leci na mur ani do kółka zakładki.
+func test_schematic_stays_in_place() -> void:
 	Meta.scars = 100000
 	_enter()
 	_until(ReelBonus.St.WAIT)
 	assert_eq(_throw("schematic")["res"], "schematic")
 	var b := _bonus()
+	var pz := b.drum.prize
 	var tabs := _panel.tabs()
-	var shown := 0
+	var last := 2.0
 	var n := 0
 	while b.state == ReelBonus.St.SPIN and n < LIMIT:
 		b._process(STEP)
 		if b.state != ReelBonus.St.SPIN:
 			break
-		assert_false(tabs.visible, "zakładki dalej ukryte – na murze sama ikona MASZYN")
-		if b.lower.counter() == ReelBonusLower.MACHINES:
-			shown += 1
+		assert_false(tabs.visible, "zakładki dalej ukryte")
+		assert_eq(b.lower.counter(), &"", "mur pusty")
+		if pz._active and pz._a > pz.skip_to():
+			assert_eq(pz._frame_i(), roundi(float(pz._ev["hold"]) * ReelBonusPrize.FPS), "arkusz stoi rozwinięty")
+			assert_lt(pz._fade(), last, "i gaśnie")
+			last = pz._fade()
 		n += 1
-	assert_gt(shown * STEP, ReelBonusPrize.TAB_FLY_S + ReelBonusPrize.ARRIVE_S, "widać lot i lądowanie")
-	assert_lt(shown * STEP, 2.0)
+	assert_lt(last, 0.2)
 	_until(ReelBonus.St.IDLE)
-	assert_true(tabs.button(&"machines").fresh, "zakładka świeci po powrocie")
 	_assert_all_back()
+	assert_true(tabs.button(&"machines").fresh, "zakładka świeci po powrocie")
 
 
 func test_skip_click_keeps_order() -> void:

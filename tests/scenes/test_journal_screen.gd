@@ -69,14 +69,15 @@ func test_no_tooltips_and_escape() -> void:
 	assert_signal_emitted(screen, "close_requested")
 
 
-## Autor 29.12.2026: kamienie na dole, arkusze i karty od linii treści pod sztandarem.
+## Autor 29.12.2026: kamienie na dole, treść trochę niżej niż na innych ekranach – bliżej kamieni niż dotąd.
 func test_stones_below_content_below_banner() -> void:
 	await _open()
 	var stones := screen._stones
 	assert_almost_eq(stones.position.x + stones.size.x * 0.5, screen._field.size.x * 0.5, 1.0)
 	assert_almost_eq(stones.position.y + stones.row_height(), screen._field.size.y - screen.STONES_BOTTOM, 1.0)
 	for c: Control in [screen._machines, screen._spells, screen._wall]:
-		assert_eq(c.position.y, ScreenBanner.CONTENT_Y)
+		assert_eq(c.position.y, JOURNAL.CONTENT_Y)
+		assert_gt(c.position.y, ScreenBanner.CONTENT_Y)
 		assert_lte(c.position.y + c.size.y, stones.position.y)
 
 

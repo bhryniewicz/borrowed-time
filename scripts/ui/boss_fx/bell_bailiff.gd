@@ -12,24 +12,23 @@ const SHADER := preload("res://shaders/boss_fx_bell_bailiff_wave.gdshader")
 const DATA := "res://data/boss_fx/bell_bailiff.json"
 const ID := "bell_bailiff"
 const ART := &"boss_fx_bell_bailiff_bell"
+const OWN := &"boss_fig_bell_bailiff_bell"  # dzwon z piersi figury: klatka 0 – bije, 1 – pęknięty
 const PLANNED: Array[String] = ["prep_start", "break", "horde_ready"]
 const RINGING := "ringing"
 const BROKEN: Array[String] = ["rung", "silenced"]
 const MID := 4  # klatka pionu; 0…8 = wychył
 const CRACKED := 9
 const HANG := Vector2(160, 28)  # zawieszenie w klatce
-const CROWN := Vector2(160, 52)  # czub dzwonu bez ogniwa (nakładka na dzwon postaci)
+const CROWN := Vector2(24, 6)  # czub dzwonu w klatce OWN
 const UP := 196.0  # zawieszenie nad punktem wejścia
 const FIELD := Rect2(130, 128, 1130, 690)  # tu mieści się zawieszenie razem z tabliczką
 const SIDE_DOWN := 34.0  # wejście z boku: dzwon wisi pod drogą, nad nią jest tabliczka hordy
 const K := 0.7
 const K_REST := 0.5
 const PLATE_AT := 194.0  # tabliczka pod zawieszeniem, × skala
-const ON_CHEST := 0.23
-const CHEST_LOUD := 1.3
+const CHEST_LOUD := 1.25
+const CHEST_SWING := 0.4  # rad, wychył bijącego dzwonu na piersi
 const BAR_K := 0.23
-const COVERED := {"attack": [5, 6, 7]}  # klatki, w których ręka zasłania pierwszy dzwon postaci
-const ASH := 7  # od tej klatki śmierci postać sypie się w popiół razem z dzwonami
 const DIM := Color(1, 1, 1, 0.72)
 const AREA := Vector2(1700, 1200)  # świat Piwnicy z zapasem: węzeł bez rozmiaru wypada z rysowania
 const U := 3.0
@@ -103,18 +102,21 @@ func update(snap: Dictionary) -> void:
 
 # --- dzwon -----------------------------------------------------------------------------------------------------
 
-## Klatka dzwonu `i`: ostrzega – kołysze się coraz mocniej, bije – pełny rozmach, potem pęknięty.
-func _frame(i: int, state: String) -> int:
+## Wychył dzwonu `i` −1…1: ostrzega – kołysze się coraz mocniej, bije – pełny rozmach.
+func _swing(i: int, state: String) -> float:
 	var amp := 0.0
 	if state == RINGING:
 		amp = lerpf(1.0, float(_cfg["swing_from"]), clampf(_next_s / _lead_s(), 0.0, 1.0))
 	elif _tolling(i):
 		amp = 1.0
-	elif state in BROKEN:
+	return 0.0 if Settings.reduce_motion else amp * sin(_t / float(_cfg["swing_s"]) * TAU)
+
+
+## Klatka dzwonu `i`: wychył, a po uderzeniu pęknięty.
+func _frame(i: int, state: String) -> int:
+	if state in BROKEN and not _tolling(i):
 		return CRACKED
-	if Settings.reduce_motion:
-		return MID
-	return MID + roundi(MID * amp * sin(_t / float(_cfg["swing_s"]) * TAU))
+	return MID + roundi(MID * _swing(i, state))
 
 
 func _tolling(i: int) -> bool:
@@ -126,9 +128,9 @@ func _lead_s() -> float:
 
 
 ## Dzwon w `c` z punktem `pin` klatki w (0,0) bieżącego układu rysowania.
-static func _bell(c: CanvasItem, frame: int, pin: Vector2, k: float, col := Color.WHITE) -> void:
-	var px := Vector2(UiAssets.frame_size(ART))
-	c.draw_texture_rect_region(UiAssets.texture(ART), Rect2(-pin * k, px * k), Rect2(Vector2(px.x * frame, 0), px), col)
+static func _bell(c: CanvasItem, frame: int, pin: Vector2, k: float, col := Color.WHITE, art := ART) -> void:
+	var px := Vector2(UiAssets.frame_size(art))
+	c.draw_texture_rect_region(UiAssets.texture(art), Rect2(-pin * k, px * k), Rect2(Vector2(px.x * frame, 0), px), col)
 
 
 # --- przy wejściach ----------------------------------------------------------------------------------------------
@@ -203,18 +205,18 @@ func _draw_chest() -> void:
 		return
 	var tape := String(fig._tape.state)
 	var frames: Array = (_cfg["bells"] as Dictionary).get(tape, [])
-	if frames.is_empty() or fig._tape.frame >= (ASH if tape == "die" else frames.size()):
+	if fig._tape.frame >= frames.size():
 		return
 	var spots: Array = frames[fig._tape.frame]
 	for b: Dictionary in _bells:
 		var i := int(b["index"])
 		var state := str(b["state"])
 		var loud := state == RINGING or _tolling(i)
-		if not loud and not state in BROKEN or i == 0 and fig._tape.frame in COVERED.get(tape, []):
+		if not loud and not state in BROKEN:
 			continue
 		var at := Vector2(float(spots[i * 3]), float(spots[i * 3 + 1]))
-		_chest.draw_set_transform(at, -float(spots[i * 3 + 2]))
-		_bell(_chest, _frame(i, state), CROWN, ON_CHEST * (CHEST_LOUD if loud else 1.0))
+		_chest.draw_set_transform(at, -float(spots[i * 3 + 2]) - CHEST_SWING * _swing(i, state))
+		_bell(_chest, 0 if loud else 1, CROWN, UiAssets.display_scale(OWN) * (CHEST_LOUD if loud else 1.0), Color.WHITE, OWN)
 	_chest.draw_set_transform(Vector2.ZERO)
 
 

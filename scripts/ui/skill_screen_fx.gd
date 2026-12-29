@@ -87,6 +87,13 @@ func clear() -> void:
 	_shows.clear()
 
 
+## Uderzenia nie będzie (koniec walki przed wybuchem bomby): pokaz gaśnie bez błysku.
+func drop(id: String) -> void:
+	for s in _shows:
+		if str(s["id"]) == id:
+			s["cut"] = true
+
+
 func play(ctx: RefCounted) -> void:
 	var cfg := config(str(ctx.id))
 	if cfg.is_empty():
@@ -343,6 +350,8 @@ func _apply(s: Dictionary) -> void:
 
 ## Środek uderzenia: między stworami, a bez nich – środek ich pasa.
 func _middle(s: Dictionary) -> Vector2:
+	if (s["ctx"].center as Vector2).is_finite():
+		return s["ctx"].center
 	var list: Array[Rect2] = s["targets"]
 	if list.is_empty():
 		return s["ctx"].ground.get_center()

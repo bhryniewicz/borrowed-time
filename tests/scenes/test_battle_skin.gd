@@ -137,8 +137,9 @@ func test_kill_bounty_lights_its_chamber() -> void:
 
 
 ## Zabity stwór płaci: nad nim wyskakuje „+N” z monetą; bez premii – nic.
+## Dymek zyje dluzej niz caly test: na obciazonej maszynie znikal przed ostatnim sprawdzeniem.
 func test_kill_bounty_pops_over_the_creature() -> void:
-	FLOW.start({"phase.boss.mini_hp": 40})
+	FLOW.start({"phase.boss.mini_hp": 40, "ui.loot_pop_s": 600.0})
 	(_panel.get_tree().root.find_child("PhaseHud", true, false) as PhaseHud).sign_view.clear()
 	assert_true(FLOW.until(PhaseSystem.HORDE))
 	await wait_seconds(POLL)

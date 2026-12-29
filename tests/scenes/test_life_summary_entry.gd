@@ -304,10 +304,10 @@ func _choose(s: LifeSummaryScreen, stake: bool) -> void:
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_STOP)
 
 
-func _play(stake: bool, won: bool) -> LifeSummaryScreen:
+func _play(stake: bool, won: bool, run_won := true) -> LifeSummaryScreen:
 	Settings.set_value(&"reduce_motion", true)
 	LifeSummaryScreen.mock_gamble = func(pick: bool) -> Dictionary: return {"accepted": pick, "won": won}
-	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER})
+	var s := _screen({"won": run_won, "scars_total": 22, "gamble": OFFER})
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "„dalej” czeka na decyzję")
 	await _choose(s, stake)
 	return s
@@ -370,6 +370,12 @@ func test_one_stamp_after_every_decision() -> void:
 			for f: SummaryGambleDrum.SignField in [g._take, g._stake]:
 				assert_false(f.available(), "pola wygaszone")
 				assert_eq(f.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+func test_take_always_gets_the_firm_stamp() -> void:
+	for run_won: bool in [true, false]:
+		var g := (await _play(false, true, run_won))._gamble as SummaryGambleDrum
+		assert_eq(g._take.imprint.texture, LevelPaper.stamp(g._take.stamp_room(), 0.0).texture, "znak firmy")
 
 
 func test_gamble_decides_in_logic() -> void:

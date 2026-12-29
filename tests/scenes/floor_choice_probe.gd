@@ -16,7 +16,7 @@ const MOCK := {
 		"hell": {"photo": "level_photo_3_2", "gain": "PERK", "n": "1", "icon": "perk_pick_icon_clockwork_heart"},
 		"purgatory": {"photo": "level_photo_2_2", "gain": "TIME", "n": "2:00", "icon": "perk_pick_icon_borrowed_minute"},
 		"crypt": {"photo": "level_photo_6_2", "gain": "CRYSTAL", "n": "1", "icon": "icon_crystal_garnet"},
-		"archive": {"photo": "level_photo_4_1", "gain": "SCHEMATIC", "n": "1", "icon": "reel_sym_schematic"},
+		"archive": {"photo": "level_photo_4_1", "gain": "SCHEMATIC", "n": "1", "icon": "reel_drum_schematic"},
 		"abyss": {"photo": "level_photo_8_2", "gain": "BLOOD", "n": "300", "icon": "side_cur_v6_blood"},
 	},
 	"rounds": [["hell", "purgatory", "crypt"], ["archive", "abyss"], ["abyss"]],

@@ -1,0 +1,91 @@
+{
+  "tapes": {
+    "claw_a": {"file": "res://assets/sprites/v3/roj/spellfx_rat_claw_a.png", "frame_w": 400, "frame_h": 144, "frames": 12, "cols": 4, "fps": 18, "anchor": [200, 72], "hit_frame": 1, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"},
+    "claw_b": {"file": "res://assets/sprites/v3/roj/spellfx_rat_claw_b.png", "frame_w": 352, "frame_h": 208, "frames": 12, "cols": 4, "fps": 18, "anchor": [176, 104], "hit_frame": 1, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"},
+    "brawl": {"file": "res://assets/sprites/v3/roj/spellfx_rat_brawl.png", "frame_w": 208, "frame_h": 176, "frames": 12, "cols": 6, "fps": 14, "anchor": [104, 100], "hit_frame": 0, "still": 2, "scale": 1, "layer": "board", "blend": "mix"},
+    "slash": {"file": "res://assets/sprites/v3/roj/spellfx_rat_slash.png", "frame_w": 144, "frame_h": 144, "frames": 9, "cols": 9, "fps": 18, "anchor": [72, 72], "hit_frame": 0, "still": 2, "scale": 1, "layer": "board", "blend": "mix"},
+    "folder": {"file": "res://assets/sprites/v3/roj/spellfx_rat_folder.png", "frame_w": 96, "frame_h": 96, "frames": 10, "cols": 10, "fps": 14, "anchor": [48, 48], "hit_frame": 0, "still": 6, "scale": 1, "layer": "board", "blend": "mix"},
+    "tie": {"file": "res://assets/sprites/v3/roj/spellfx_rat_tie.png", "frame_w": 96, "frame_h": 96, "frames": 10, "cols": 10, "fps": 12, "anchor": [48, 48], "hit_frame": 0, "still": 7, "scale": 1, "layer": "board", "blend": "mix"},
+    "card": {"file": "res://assets/sprites/v3/roj/spellfx_rat_card.png", "frame_w": 96, "frame_h": 96, "frames": 10, "cols": 10, "fps": 15, "anchor": [48, 48], "hit_frame": 0, "still": 7, "scale": 1, "layer": "board", "blend": "mix"},
+    "lie_folder": {"file": "res://assets/sprites/v3/roj/spellfx_rat_lie_folder.png", "frame_w": 96, "frame_h": 64, "frames": 9, "cols": 9, "fps": 4, "anchor": [48, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix"},
+    "lie_tie": {"file": "res://assets/sprites/v3/roj/spellfx_rat_lie_tie.png", "frame_w": 96, "frame_h": 64, "frames": 9, "cols": 9, "fps": 4, "anchor": [48, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix"},
+    "lie_card": {"file": "res://assets/sprites/v3/roj/spellfx_rat_lie_card.png", "frame_w": 96, "frame_h": 64, "frames": 9, "cols": 9, "fps": 4, "anchor": [48, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix"}
+  },
+  "params": {
+    "lead_s": 0.2,
+    "claws": [
+      [
+        "a",
+        0.5,
+        0.5,
+        1,
+        0.0
+      ],
+      [
+        "b",
+        0.68,
+        0.62,
+        1,
+        0.07
+      ],
+      [
+        "b",
+        0.31,
+        0.62,
+        -1,
+        0.1
+      ],
+      [
+        "a",
+        0.8,
+        0.8,
+        1,
+        0.17
+      ],
+      [
+        "b",
+        0.22,
+        0.84,
+        1,
+        0.2
+      ],
+      [
+        "a",
+        0.5,
+        0.86,
+        -1,
+        0.24
+      ],
+      [
+        "b",
+        0.87,
+        0.5,
+        -1,
+        0.28
+      ],
+      [
+        "a",
+        0.14,
+        0.56,
+        -1,
+        0.31
+      ]
+    ],
+    "papers": 26,
+    "paper_spread_s": 1.5,
+    "paper_s": [
+      1.1,
+      1.7
+    ],
+    "paper_drift": 170,
+    "paper_top": -60,
+    "floor_from": 0.42,
+    "floor_to": 0.95,
+    "sway": 70,
+    "shake_px": 2,
+    "shake_frames": 8,
+    "near_px": 190,
+    "clouds_max": 8,
+    "hold_max_s": 3.5
+  }
+}

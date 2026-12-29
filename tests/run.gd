@@ -8,6 +8,13 @@ extends SceneTree
 const TEST_DIRS: Array[String] = ["res://tests/unit", "res://tests/stats", "res://tests/sim", "res://tests/scenes"]
 ## Pliki testow w user://test_tmp/<pid>/ – dwa procesy Godota naraz nie nadpisuja sobie zapisow i dziennikow.
 const TMP := preload("res://tests/tmp_paths.gd")
+## Magazyn tekstur atrapy renderera (headless) nie jest bezpieczny dla watkow: wczytywanie tasm automatu w tle
+## (reel_grid.gd), gdy glowny watek tez laduje grafiki, daje losowo 'Parameter "t" is null'. Testy scen maja te tasmy
+## w pamieci od poczatku, wiec watek nie powstaje; bez nich zostaje test, ktory sprawdza samo wczytywanie w tle.
+const TAPES := "res://assets/anim/reels/reels.tres"
+const TAPE_LOAD_TEST := "res://tests/scenes/test_reel_grid_tape_load.gd"
+
+var _tapes: Resource = null
 
 
 func _initialize() -> void:
@@ -47,9 +54,19 @@ func _main() -> void:
 	root.add_child(runner)
 	# Wiele plikow wlacza GameAPI.sim_mode w before_each i nie zdejmuje – nastepny plik zaczyna od wartosci domyslnej.
 	var api := root.get_node(^"/root/GameAPI")
-	(runner.call(&"get_gut") as Object).connect(&"start_script", func(_s: Object) -> void: api.set(&"sim_mode", false))
+	(runner.call(&"get_gut") as Object).connect(&"start_script", func(s: Object) -> void:
+		api.set(&"sim_mode", false)
+		_hold_tapes(str(s.get(&"path"))))
 	runner.call(&"run_tests")
 
 
+func _hold_tapes(script_path: String) -> void:
+	if not script_path.begins_with("res://tests/scenes/") or script_path == TAPE_LOAD_TEST:
+		_tapes = null
+	elif _tapes == null:
+		_tapes = load(TAPES)
+
+
 func _finalize() -> void:
+	_tapes = null
 	TMP.clear()

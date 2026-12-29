@@ -19,7 +19,7 @@ const MARKED := "marked"
 const AIMED := "aimed"
 const SPIKED := "spiked"
 const SINK := 8.0  # środek obręczy gniazda nad punktem gniazda
-const BACK := Vector2(0, -190)  # plecy bossa nad stopami
+const BACK := Vector2(-16, -292)  # ostrze najdłuższego kolca w plecach, od stóp; figura zwrócona w prawo
 const PLATE_Y := 34.0  # tabliczka numeru pod gniazdem
 const PLATE_H := 34.0
 const U := 3.0
@@ -114,7 +114,8 @@ func _sync_mark(target: Dictionary, delta: float) -> void:
 	var from := spike.position + BACK
 	var fig: BossFigure = _hub.boss()
 	if fig != null and fig.active():
-		from = fig.position + BACK
+		from = fig.position + BACK * Vector2(fig.face, 1.0)
+		spike.side = fig.face
 	spike.pose(state, float(_snap["next_in_s"]), float(target["hp_pct"]), from, delta)
 	if state == SPIKED and not n in _order:
 		_order.append(n)

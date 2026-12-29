@@ -8,7 +8,7 @@
 class_name ReelSfx
 extends Node
 
-const POOL := 6
+const POOL := 8
 const SND_BONUS_LINE := "reel_bonus_tease_3"  # linia symbolu bonusu domknięta
 
 var _players: Array[AudioStreamPlayer] = []

@@ -29,10 +29,12 @@ const M8_TYPES: Array[StringName] = [&"sand_rate_mult_timed", &"machine_speed_ti
 const M9_TYPES: Array[StringName] = [&"periodic", &"once_per_life"]
 ## Typy zaklec automatu bitewnego (24.12.2026) – _apply_battle.
 const BATTLE_TYPES: Array[StringName] = [&"enemies_damage_all", &"machines_boost_timed", &"mark_timed",
-	&"machines_repair_all", &"enemies_smoke_timed", ReelCoinRain.EFFECT, KillBounty.EFFECT]
+	&"machines_repair_all", &"enemies_smoke_timed", ReelCoinRain.EFFECT, KillBounty.EFFECT,
+	BattleReelSystem.HallBrawl.EFFECT, BattleReelSystem.SharedBlame.EFFECT, BattleReelSystem.EFFECT_PRECHARGE,
+	BattleReelSystem.HallBomb.EFFECT]
 ## Pola efektu, ktore moga byc sciezka balance.json (resolve_numbers).
 const NUMERIC_KEYS: Array[String] = ["value", "duration_s", "n", "charges", "delay_s", "value_mult", "min_tier",
-	"count", "every_s", "uses", "mult", "spins", "cells", "slow"]
+	"count", "every_s", "uses", "mult", "spins", "cells", "slow", "fuse_s", "radius_px", "outside"]
 ## Zdarzenia zuzycia ladunkow (stat_mod charges + on) – kto woluje consume(): MachineSystem (crystal_insert).
 const ON_CRYSTAL_INSERT: StringName = &"crystal_insert"
 const CHARGE_EVENTS: Array[StringName] = [ON_CRYSTAL_INSERT]
@@ -512,6 +514,20 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 			return Run.reels.rain.start(effect, source)
 		KillBounty.EFFECT:
 			return Run.battle.bounty.start(effect, source)
+	return _apply_pool_spell(type, effect, source)
+
+
+## Zaklecia do odblokowania (battle_reels.unlock). false = brak celu.
+func _apply_pool_spell(type: StringName, effect: Dictionary, source: StringName) -> bool:
+	match type:
+		BattleReelSystem.HallBrawl.EFFECT:
+			return Run.battle.brawl.start(effect, source)
+		BattleReelSystem.SharedBlame.EFFECT:
+			return Run.battle.blame.start(effect, source)
+		BattleReelSystem.EFFECT_PRECHARGE:
+			return Run.traps.field.precharge(float(effect.get("value", 0.0)), source)
+		BattleReelSystem.HallBomb.EFFECT:
+			return Run.battle.bomb.start(effect, source)
 	return false
 
 

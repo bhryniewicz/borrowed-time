@@ -1,5 +1,5 @@
-# Panel bojowy, wariant a (`ui.battle_panel.variant`): grafika wariantu zamiast ołtarza, lampki tarczy = życie bossa,
-# zbiorniki = ładunek z Dusz, wskazówki = czas piętra; „old” zostaje dawnym ołtarzem.
+# Panel bojowy, wariant a (`ui.battle_panel.variant`): grafika wariantu zamiast ołtarza, tarcza z jedną wskazówką bez
+# lampek, zbiorniki = ładunek z Dusz, obwódka kamieni tylko przy ręcznym rzucaniu; „old” zostaje dawnym ołtarzem.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -39,17 +39,55 @@ func test_old_stays_the_altar() -> void:
 
 func test_variant_brings_its_art() -> void:
 	assert_not_null(await _fight("a"))
-	for part: String in ["frame", "altar", "fill", "light", "win", "niche"]:
+	for part: String in ["frame", "altar", "fill", "light", "win", "niche", "hood"]:
 		assert_eq(String(BattleSkin._id(part)), "battle_a_" + part)
 	assert_eq(BattleSkin._id("flame"), &"panel_battle_flame", "czego wariant nie ma – z dawnej skóry")
 
 
-func test_lamps_show_the_boss_life() -> void:
+## Autor 31.12.2026: na tarczy tylko kamień, godziny i mechanizm.
+func test_dial_has_no_lamps_nor_floor_arrow() -> void:
 	var p := await _fight("a")
-	assert_eq(_skin.runes(), Vector2i(p.ring_count(), 0))
-	Run.phase.boss_hp = 1
+	assert_eq(p.ring_count(), 0)
+	assert_eq(_skin.runes(), Vector2i.ZERO)
+	for gone: StringName in [&"battle_a_lamp", &"battle_a_hand_floor"]:
+		assert_false(UiAssets.has(gone), gone)
+
+
+## Kaptur z niszy tarczy tylko w walce; potem wraca zwykły.
+func test_hood_sits_in_the_dial_niche_only_in_battle() -> void:
+	await _fight("a")
+	var hood := (_skin.panel.get_node("Crest") as PanelCrest).hood()
+	assert_eq(hood._cloth.texture, UiAssets.texture(&"battle_a_hood"))
+	assert_eq(hood._light.texture, UiAssets.texture(&"battle_a_hood_fx"))
+	_skin._snap(false)
+	assert_eq(hood._cloth.texture, UiAssets.texture(&"panel_hood_a"))
+
+
+## Autor 31.12.2026: zaklęcia rzucane same – bez obwódki; obie części wyzwalacza – zielona, gdy klik zadziała.
+func test_ready_ring_only_when_cast_by_hand() -> void:
+	await _fight("a")
+	var id: String = _skin._spells[0]["id"]
+	_skin._lit[id] = 0.0
+	assert_false(STONES.by_hand())
+	assert_eq(_skin._stones.light(id), 0.0, "rzuciło się samo")
+	for part: String in BattleReelSystem.BattleTrigger.parts():
+		Run.effects.apply_effect({"type": "battle_manual_part", "part": part}, StringName("test:" + part))
+	assert_true(STONES.by_hand())
+	assert_eq(_skin._stones.light(id), 0.0, "komora jeszcze pusta")
+	Run.battle.trigger.hold(id, 1, false)
 	await wait_seconds(POLL)
-	assert_eq(_skin.runes().x, ceili(p.ring_count() / 4.0))
+	assert_eq(_skin._stones.light(id), 1.0)
+
+
+## Autor 31.12.2026: trwający Deszcz monet widać na sali – kamień po rzucie wraca do spoczynku, bez liczby.
+func test_lasting_spell_does_not_light_its_stone() -> void:
+	await _fight("a")
+	assert_true(Run.battle.bounty.start({"currency": "blood", "base": 5, "value": 3}, &"spell:blood_rain"))
+	await wait_seconds(POLL)
+	assert_true(_skin.niche_lit("blood_rain"), "premia trwa")
+	assert_false(_skin._stones.bright("blood_rain"))
+	assert_eq(_skin._stones.light("blood_rain"), 0.0)
+	assert_false(_skin._niches.visible, "mnożnik był tylko na dawnych wnękach")
 
 
 ## Autor 29.12.2026: licznik Dusz w walce bez dymka; w zwykłym panelu dymki zostają.
@@ -74,10 +112,10 @@ func test_tanks_follow_the_souls() -> void:
 	assert_almost_eq(p.charge(), 1.0, 0.001)
 
 
-func test_hands_follow_the_floor_clock() -> void:
+func test_hand_follows_the_seconds() -> void:
 	var p := await _fight("a")
-	Run.sand_ticks = roundi(Run.phase.floor_time_ticks * 0.5)
-	assert_almost_eq(p.hand_turns().x, 0.5, 0.01)
+	Run.sand_ticks = DB.balance.s_to_ticks(75.0)
+	assert_almost_eq(fposmod(p.hand_turn(), 1.0), 0.25, 0.01)
 
 
 func test_ghosts_swim_with_the_charge() -> void:
@@ -138,15 +176,16 @@ func test_eight_equal_stones_four_over_four() -> void:
 	assert_eq(all, STONES.AREA)
 
 
-## Ósmy kamień: zablokowany z dymkiem, po odblokowaniu pusty; lot, samouczek i boss celują w kamień zaklęcia.
+## Ósmy kamień: zablokowany i bez dymka, po odblokowaniu pusty; lot, samouczek i boss celują w kamień zaklęcia.
 func test_eighth_stone_is_locked_until_unlocked() -> void:
 	await _fight("a")
-	var seat := _skin.panel.find_child("Seat_7", true, false) as Control
 	assert_eq(_skin._spells.size(), STONES.COUNT - 1)
 	assert_eq(_skin._stones.why(7), "spell_slot_locked")
 	assert_eq(_skin._stones.why(6), "")
-	assert_eq(seat.mouse_filter, Control.MOUSE_FILTER_STOP)
-	assert_eq(seat.tooltip_text, tr("WHY_SPELL_SLOT_LOCKED"))
+	for c: Node in _skin._slab.find_children("*", "Control", true, false):
+		var over := (c as Control).get_global_rect().has_point(
+			_skin._slab.get_global_transform() * STONES.box(7).get_center())
+		assert_true(not over or (c as Control).tooltip_text == "", c.name)
 	for i in _skin._spells.size():
 		var id: String = _skin._spells[i]["id"]
 		var cut := Vector2(0, float(UiAssets.entry(BattleSkin._id("altar"))["cut"]))
@@ -154,5 +193,4 @@ func test_eighth_stone_is_locked_until_unlocked() -> void:
 	Run.effects.apply_effect({"type": "battle_slot_unlock"}, &"test:slot")
 	await wait_seconds(POLL)
 	assert_eq(_skin._stones.why(7), "")
-	assert_eq(seat.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_eq(seat.tooltip_text, "")
+	assert_null(_skin.panel.find_child("Seat_7", true, false))

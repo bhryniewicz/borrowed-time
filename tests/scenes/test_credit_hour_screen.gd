@@ -304,7 +304,8 @@ func test_click_on_pay_field_pays() -> void:
 	s.form._seal.press()
 	await wait_seconds(0.2)
 	assert_eq(_states(), ["taken", "declined"])
-	assert_eq(_prints(s.form), [false, true], "pieczątka działu w polu PŁACĘ")
+	assert_eq(_prints(s.form), [false, true], "pieczątka w polu PŁACĘ")
+	assert_eq(s.form._seal.imprint.texture, LevelPaper.stamp(s.form._seal.stamp_room(), 0.0).texture, "znak firmy")
 
 
 # --- moneta ---

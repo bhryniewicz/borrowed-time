@@ -6,8 +6,9 @@
 # czas zlecenia nabijany od zera, liczniki (zabici, Maszyny), tytuł PREMIA
 # i wiersze `summary.scar_rows` (bez ikon, z kropkami), suma i pole pieczątki – odcisk Undevil Inc.
 # po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie i liczniki, ale bez Udziałów i bez
-# oferty premii (autor 24.12.2026). Gdy oferta trwa, pieczątka czeka na jej koniec (SummaryGambleDrum). Druk ma całą
-# wysokość ekranu, a w jego stopce stoi jedyny przycisk, sama strzałka (ArrowButton →
+# oferty premii (autor 24.12.2026). Gdy oferta trwa, zamiast pola pieczątki są dwa: BIORĘ podbija znak firmy, także po
+# przegranej, a rzut monetą – swój wynik (SummaryGambleDrum). Druk ma całą wysokość ekranu, a w jego stopce stoi
+# jedyny przycisk, sama strzałka (ArrowButton →
 # `open_share_track`: Udziały, potem wybór Kręgu); do końca oferty przygaszony i nieczynny. Dane tylko z payloadu
 # `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
 # podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
@@ -261,8 +262,7 @@ func _build_sheet(page: Control) -> void:
 	_total()
 	_build_next()
 	if drum:
-		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet,
-			&"undevil_stamp" if _won() else &"stamp_denied"))
+		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet))
 		paper.add_child(_gamble)
 	elif _won():
 		_sheet.add_stamp(LevelPaper.stamp(SummarySheet.FIELD.grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)

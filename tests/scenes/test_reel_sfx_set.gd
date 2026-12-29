@@ -45,3 +45,18 @@ func test_win_line_set_v4_is_wired() -> void:
 		var file := str((e as Dictionary).get("file", ""))
 		assert_true(file.begins_with("res://assets/sfx/v4/"), "%s z zestawu v4" % id)
 		assert_true(ResourceLoader.exists(file), "plik %s" % file)
+
+
+## 29.12.2026: cały pokaz nagrody ma dźwięk – wejście, odsłonięcie, kulminacja, koniec; wpisy i pliki istnieją.
+func test_every_prize_show_has_sounds() -> void:
+	for d: Variant in DB.balance.get_value("reels.bonus.symbols", []):
+		var sym := str((d as Dictionary)["id"])
+		var ev: Dictionary = UiAssets.entry(ReelBonusPrize.tape_of(sym))["events"]
+		var kinds := {}
+		for c: Array in ReelBonusPrize.cues(sym):
+			var e: Variant = ReelSfx.entry(c[0])
+			assert_not_null(e, "%s: wpis %s" % [sym, c[0]])
+			assert_true(ResourceLoader.exists(str((e as Dictionary)["file"])), "%s: plik %s" % [sym, c[0]])
+			assert_true(c[1] == "fly" or ev.has(c[1]), "%s: zdarzenie %s" % [sym, c[1]])
+			kinds[c[1]] = true
+		assert_true(kinds.has_all(["fly", "out"]), "%s: wejście i koniec" % sym)

@@ -161,7 +161,7 @@ func _gem(id: StringName, i: int) -> TextureRect:
 	g.position = (PX - GEM) * 0.5
 	var anim := CrystalGlint.new(g)
 	g.add_child(anim)
-	anim.start(id, GEM.x, i)  # mieni się co kilka sekund; klatka = kadr ikony
+	anim.start(id, i)  # mieni się co kilka sekund
 	return g
 
 

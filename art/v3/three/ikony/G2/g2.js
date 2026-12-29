@@ -54,10 +54,11 @@ export const ICONS = {
     }
     k.plate(pts(out), { ramp: 'bone', part: 1, h: 0.16, bevel: 0.065, holes: [pts(disc(cx, cy, 7.4))] });
     k.ring(7.7 * U, 0.42 * U, { ramp: 'bone', part: 1, pos: P(cx, cy, 0.18) });
-    k.turn([[0, 0.06], [4 * U, 0.04], [7.4 * U, -0.06]], { ramp: 'grey', part: 2, pos: P(cx, cy, 0) });
+    k.turn([[0, 0.02], [7.4 * U, 0.0]], { ramp: 'ink', part: 2, pos: P(cx, cy, 0) });  // równe czarne koło (31.12.2026)
+    // strzałki: obrys obu razem dokładnie w środku koła
     const chev = (y, w, t) => [[cx, y], [cx + w, y + w], [cx + w, y + w + t], [cx, y + t], [cx - w, y + w + t], [cx - w, y + w]];
-    k.plate(pts(chev(8.3, 4.1, 2.3)), { ramp: 'red', part: 3, tone: 2.2, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
-    k.plate(pts(chev(12.5, 4.1, 2.3)), { ramp: 'red', part: 4, tone: 0.9, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
+    k.plate(pts(chev(cy - 5.2, 3.9, 2.3)), { ramp: 'red', part: 3, tone: 2.2, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
+    k.plate(pts(chev(cy - 1.0, 3.9, 2.3)), { ramp: 'red', part: 4, tone: 0.9, h: 0.1, bevel: 0.035, pos: [0, 0, 0.1] });
   },
 
   rain(k, THREE) {

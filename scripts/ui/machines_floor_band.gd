@@ -22,15 +22,11 @@ func fill(insts: Array) -> void:
 
 
 func _lintel(title: String, right: String) -> void:
-	var bar := NinePatchRect.new()  # belka 780 px z nitowanymi końcami, środek powtarzany
-	bar.texture = UiAssets.texture(&"slot_lintel", Vector2i(780, int(LINTEL_H)))
-	bar.patch_margin_left = 24
-	bar.patch_margin_right = 24
-	bar.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	var bar := ColorRect.new()  # płaska belka (grafika `slot_lintel` usunięta 30.12.2026)
+	bar.color = Pal.PANEL
 	bar.position = Vector2(X0, 0)
 	bar.size = Vector2(COL_W, LINTEL_H)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(bar)
 	var row := UiBits.hbox(10)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN

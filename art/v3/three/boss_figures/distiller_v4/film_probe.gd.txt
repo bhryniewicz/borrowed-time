@@ -1,0 +1,46 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki (figura z gry): boss idzie, bije Maszyny, pije z komór, warzy pełną kolbę, obrywa, ginie. Sonda skraca tylko
+# przerwy umiejętności, dosypuje ładunki komór i ustawia życie bossa. Klatki: --shots=<kat>/f_#####.jpg.
+var _rec := false
+var _k := 0
+var _n := 0
+
+
+func _hold() -> void:  # boss nie drepcze w miejscu
+	pass
+
+
+func _grab() -> void:
+	if _rec:
+		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+		if _k % 15 == 0:
+			var f := get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+			print("K ", _k, " ", f._tape.state, " ", f.position.round(), " zycie ", Run.phase.boss_hp, " ", _told().get("ability", ""))
+		_k += 1
+
+
+func _fill() -> void:
+	var list := Run.battle.meters_json()
+	var i := [0, 2, 4, 5][_n % 4] as int
+	Run.battle.meters[str(list[i]["id"])] = int(list[i]["need"]) - 1
+	_n += 1
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))  # jak w planach pięter (data/floors.json: boss_attack)
+	var ab := Run.phase.ability.script_obj
+	ab.cfg = (ab.cfg as Dictionary).merged({"every_s": 1.5, "pause_to_choke": false}, true)
+	ab.left_s = 3.0
+	ab.flask = 5
+	_fill()
+	EventBus.boss_ability_fired.connect(func(_p: Dictionary) -> void: _fill.call_deferred())
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "0.5")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(float(_o.get("film", "20")))
+	_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(3.0)
+	get_tree().quit()

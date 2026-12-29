@@ -6,8 +6,8 @@
 # * AUTO: komory jak zawsze, bez przycisków; przy tej, która rzuciła się sama, plakietka „AUTO”.
 # * JEDNA CZĘŚĆ: pod tabliczką mała blaszka z nazwą brakującej.
 # KAMIENNE TABLICZKI (battle_spell_stones.gd, 29.12.2026): przycisk = cały kamień, światło rysuje kamień (`shine`),
-# wszystko w jednej zieleni; bez ramek i plakietki AUTO. Kamień bez zaklęcia (`Seat_<i>`): zablokowany ma dymek, co go
-# otwiera; po odblokowaniu dymka nie ma.
+# wszystko w jednej zieleni; bez ramek i plakietki AUTO. Kamień bez zaklęcia (pusty albo zablokowany) nie reaguje na
+# kursor (autor 31.12.2026: bez dymka).
 # Barwy: `ui.skill_fx.<id>` (te same co efekt na salę). Tylko czyta stan ze skóry i woła GameAPI.
 # „Ogranicz ruch”: bez poświaty, pulsu i błysku – sama jasna ramka.
 extends Control
@@ -39,7 +39,6 @@ const SIGN_PAD := 10.0
 var skin: BattleSkin
 
 var _slots: Array[Control] = []
-var _seats := {}  # nr kamienia bez zaklęcia → pole dymka
 var _why := {}  # id → powód blokady („” – klik zadziała)
 var _how := {}  # id → kto rzucił ostatnio (spell_cast.trigger)
 var _burst := {}  # id → s od kliknięcia
@@ -80,9 +79,6 @@ func _init() -> void:
 func _ready() -> void:
 	for i in skin._spells.size() if skin._stones != null else mini(_points().size(), skin._spells.size()):
 		_slots.append(_slot(i))
-	if skin._stones != null:
-		for i in range(_slots.size(), STONES.COUNT):
-			_seats[i] = _seat(i)
 	_sign = Control.new()
 	_sign.name = "MissingPart"
 	_sign.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -112,10 +108,10 @@ func auto_tag(id: String) -> bool:
 	return skin._lit.has(id) and _how.get(id, "") in [TRIGGER.BY_AUTO]
 
 
-## Światło czekającego kamienia (0 – klik nic nie zrobi).
+## Światło czekającego kamienia (0 – klik nic nie zrobi); po kliknięciu szybko gaśnie.
 func shine(id: String) -> float:
 	if not clickable(id):
-		return 0.0
+		return 0.0 if Settings.reduce_motion or not _burst.has(id) else 1.0 - float(_burst[id]) / BURST_S
 	return 1.0 if _hot == id or Settings.reduce_motion else lerpf(STONE_LOW, 1.0, _pulse())
 
 
@@ -147,16 +143,6 @@ func _slot(i: int) -> Control:
 	s.gui_input.connect(_on_input.bind(id))
 	s.mouse_entered.connect(func() -> void: _hot = id)
 	s.mouse_exited.connect(func() -> void: _hot = "" if _hot == id else _hot)
-	add_child(s)
-	return s
-
-
-func _seat(i: int) -> Control:
-	var s := Control.new()
-	s.name = "Seat_%d" % i
-	s.position = STONES.box(i).position
-	s.size = STONES.box(i).size
-	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(s)
 	return s
 
@@ -195,10 +181,6 @@ func _sync() -> void:
 		var live := manual and bool(skin._spells[i]["on"])
 		_slots[i].mouse_filter = Control.MOUSE_FILTER_STOP if live else Control.MOUSE_FILTER_IGNORE
 		_slots[i].tooltip_text = _tip(id) if live else ""
-	for i: int in _seats:
-		var why := str(skin._stones.call(&"why", i))
-		_seats[i].mouse_filter = Control.MOUSE_FILTER_IGNORE if why == "" else Control.MOUSE_FILTER_STOP
-		_seats[i].tooltip_text = "" if why == "" else tr("WHY_" + why.to_upper())
 	_read_sign(manual)
 
 
@@ -269,23 +251,15 @@ func _draw_glow() -> void:
 
 
 func _draw() -> void:
-	for i in _slots.size():
+	for i in (_slots.size() if skin._stones == null else 0):
 		var id: String = skin._spells[i]["id"]
 		var at := skin.spot(i)
-		if skin._stones != null:
-			_draw_on_stone(id, STONES.box(i))
-			continue
 		if skin.is_charged(id):
 			_draw_ready(id, at)
 		if _burst.has(id) and not Settings.reduce_motion:
 			_draw_burst(id, at, float(_burst[id]) / BURST_S)
 		if auto_tag(id):
 			_draw_tag(at)
-
-
-func _draw_on_stone(id: String, box: Rect2) -> void:
-	if _burst.has(id) and not Settings.reduce_motion:
-		draw_rect(box.grow(-6.0), Color(Pal.GRACE, 0.6 * (1.0 - float(_burst[id]) / BURST_S)))
 
 
 func _draw_ready(id: String, at: Vector2) -> void:

@@ -1,0 +1,35 @@
+extends "res://tests/scenes/boss_view_probe.gd"
+# Film z prawdziwej walki z wgraną figurą: boss idzie sam, bije Maszyny, odrywa twarze (progi życia przyspiesza sonda), ginie.
+#   --shots=<kat> --boss=the_clog --film=<s>; kadry f_#####.jpg co klatkę.
+var _fig: BossFigure
+var _rec := false
+var _k := 0
+
+
+func _hold() -> void:  # boss nie drepcze w miejscu
+	pass
+
+
+func _grab() -> void:
+	if _rec:
+		get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [_o["shots"], _k], 0.93)
+		if _k % 15 == 0:
+			print("K ", _k, " ", _fig._tape.state, " ", _fig.position.round(), " zycie ", Run.phase.boss_hp, " bije ", _fig.attack_to, " ", _told().get("ability", ""))
+		_k += 1
+
+
+func _fight() -> void:
+	_boss().attack = float(_o.get("attack", "3"))  # jak w planach pięter (data/floors.json: boss_attack)
+	_fig = get_tree().get_first_node_in_group(&"boss_figure") as BossFigure
+	RenderingServer.frame_post_draw.connect(_grab)
+	await _wait(float(_o.get("skip", "1")))
+	_rec = true
+	RenderingServer.render_loop_enabled = true
+	await _wait(2.5)
+	_boss().hp = roundf(float(Run.phase.boss_hp_max) * 0.88)  # próg pierwszej twarzy
+	await _wait(float(_o.get("film", "20")))
+	_boss().hp = 1.0
+	await _until(func() -> bool: return Run.phase.boss_hp_max == 0 or not Run.is_alive, 8.0)
+	print("SMIERC ", _k)
+	await _wait(3.0)
+	get_tree().quit()

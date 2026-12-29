@@ -20,20 +20,9 @@ const OUT := "out"
 const LIGHT := "light"
 const NEXT := "valve_next"
 const CLOSED := "valve_closed"
-## Szkło latarni w ręku figury w każdej klatce taśm (px świata od stóp, zwrot w prawo; z = obrót), policzone z póz
-## art/v3/three/boss_figures/boiler_warden/figure.js. Tu wychodzi smuga i tu leży ciemna latarnia, gdy zgasła.
-const HAND := {
-	&"idle": [Vector3(77, -118, 0.08), Vector3(84, -123, -0.01), Vector3(91, -126, -0.10), Vector3(93, -125, -0.13),
-		Vector3(90, -120, -0.08), Vector3(83, -115, 0.01), Vector3(76, -113, 0.10), Vector3(74, -114, 0.13)],
-	&"walk": [Vector3(72, -119, 0.22), Vector3(83, -125, 0.09), Vector3(93, -126, -0.02), Vector3(99, -121, -0.11),
-		Vector3(101, -114, -0.14), Vector3(97, -112, -0.10), Vector3(88, -118, -0.02), Vector3(78, -125, 0.11),
-		Vector3(69, -128, 0.22), Vector3(62, -124, 0.31), Vector3(61, -117, 0.34), Vector3(64, -115, 0.30)],
-	&"attack": [Vector3(63, -144, 0.20), Vector3(37, -174, 0.43), Vector3(22, -184, 0.63), Vector3(112, -132, -0.32),
-		Vector3(163, -123, -0.95), Vector3(167, -132, -1.06), Vector3(97, -107, -0.07), Vector3(96, -116, -0.14)],
-	&"hit": [Vector3(110, -134, -0.55), Vector3(102, -127, -0.36), Vector3(91, -121, -0.14)],
-}
-const HAND_K := 0.5  # px ekranu na px pliku latarni
-const GLASS_Y := 0.58  # środek szkła w pliku (część wysokości)
+## Szkło latarni w ręku figury na każdej klatce taśm (z = obrót): tu wychodzi smuga i leży ciemna latarnia, gdy zgasła.
+const DATA := "res://data/boss_fx/boiler_warden.json"
+const LANTERN_DARK := &"boss_fx_boiler_warden_lantern_dark"
 const OVER_HEAD := 46.0
 const TOP_Y := 222.0  # układ świata; pod zdaniem zapowiedzi, gdy boss stoi przy górnej ścianie
 const POOL_A := 0.62
@@ -63,6 +52,7 @@ const U := 3.0
 const PLANNED: Array[String] = ["prep_start", "break", "horde_ready"]
 
 var _hub: Control
+var _spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var _s: Dictionary = {}  # stan umiejętności
 var _pool := TextureRect.new()
 var _beams := Control.new()
@@ -143,12 +133,17 @@ func _feet() -> Vector2:
 ## Szkło latarni w układzie figury (z = obrót); INF – ta taśma go nie ma (śmierć).
 func _lamp() -> Vector3:
 	var fig: BossFigure = _hub.boss()
-	var tape: RefCounted = fig.get(&"_tape")
-	var list: Array = HAND.get(tape.get(&"state"), [])
+	var list: Array = (_spots["lantern"] as Dictionary).get(String(fig._tape.state), [])
 	if list.is_empty():
 		return Vector3.INF
-	var at: Vector3 = list[mini(int(tape.get(&"frame")), list.size() - 1)]
-	return at * Vector3((fig.get(&"_body") as Control).scale.x, 1.0, 1.0) + Vector3(fig.position.x, fig.position.y, 0)
+	var at: Array = list[mini(fig._tape.frame, list.size() - 1)]
+	var spot := fig.position + fig._body.position + Vector2(float(at[0]) * fig._body.scale.x, float(at[1])) * _tape_k(fig)
+	return Vector3(spot.x, spot.y, float(at[2]))
+
+
+## Px ekranu na px taśmy.
+func _tape_k(fig: BossFigure) -> float:
+	return fig._sprite.size.y / maxf(1.0, fig._sprite.texture.get_height())
 
 
 func _sync_pool(delta: float) -> void:
@@ -319,11 +314,11 @@ func _draw_dark_lamp(fig: BossFigure) -> void:
 	var lamp := _lamp()
 	if not lamp.is_finite():
 		return
-	var turn := (fig.get(&"_body") as Control).scale.x
-	var px := UiAssets.texture(LANTERN_OUT).get_size() * HAND_K
-	draw_set_transform(Vector2(lamp.x, lamp.y), lamp.z * turn)
-	draw_texture_rect(UiAssets.texture(LANTERN_OUT), Rect2(-px * Vector2(0.5, GLASS_Y), px), false,
-		Color(1, 1, 1, fig.modulate.a))
+	var turn := fig._body.scale.x
+	var tex := UiAssets.texture(LANTERN_DARK)
+	var mid: Array = _spots["dark_mid"]
+	draw_set_transform(Vector2(lamp.x, lamp.y), lamp.z * turn, Vector2(turn, 1.0) * _tape_k(fig))
+	draw_texture(tex, -Vector2(float(mid[0]), float(mid[1])), Color(1, 1, 1, fig.modulate.a))
 	draw_set_transform(Vector2.ZERO)
 
 

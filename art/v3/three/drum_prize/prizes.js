@@ -223,7 +223,7 @@ function sand() {
 }
 
 function schematic() {
-  const scene = new THREE.Scene(), g = grp(scene, 0, 0), T = { hit: 0.3, open: 0.86, hold: 1.1, out: 1.2, end: 1.5 };
+  const scene = new THREE.Scene(), g = grp(scene, 0, 0), T = { hit: 0.3, open: 0.86, hold: 1.1, out: 1.1, end: 1.14 };
   const SW = 100, SH = 76, TOP = 38, r = rng(3);
   const tex = K.decal(SW, SH, (s) => {
     for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
@@ -249,9 +249,9 @@ function schematic() {
     v: [q * (12 + r() * 60), 8 + r() * 46, 0], t0: T.hit + r() * 0.05, r: 0.5 + r() * 0.8, life: 0.3 + r() * 0.35, m: mat('BbFb'[i % 4], K.FX, { flat: true }) }; }),
   { g: 120, geo: box(1.8, 1.8, 1.8, 0.1) });
   return { T, scene, update(t) {
-    const b = t - T.hit, wind = seg(t, T.out, T.out + 0.2);
+    const b = t - T.hit;
     let len = lerp(3, SH, smooth(seg(t, T.hit + 0.06, T.open - 0.1))) + wob(t - T.open + 0.1, 5, 10) * 2;
-    len = Math.max(3, Math.min(SH, len) * (1 - inC(wind)));
+    len = Math.max(3, Math.min(SH, len));
     const geo = sheet.geometry, p = geo.attributes.position, uv = geo.attributes.uv, y1 = TOP - len;
     [[-SW / 2, TOP, 0, 1], [SW / 2, TOP, 1, 1], [-SW / 2, y1, 0, 1 - len / SH], [SW / 2, y1, 1, 1 - len / SH]].forEach((q, i) => { p.setXYZ(i, q[0], q[1], 0); uv.setXY(i, q[2], q[3]); });
     p.needsUpdate = uv.needsUpdate = true;
@@ -260,14 +260,13 @@ function schematic() {
     roll.visible = !flat; caps.forEach((c, i) => { c.visible = !flat; c.position.set((i ? 1 : -1) * (SW / 2 + 1), y1, rad * 0.5); c.rotation.x = len * 0.14; c.scale.set(1, rad + 1.4, rad + 1.4); });
     roll.position.set(0, y1, rad * 0.5); roll.scale.set(rad, 1, rad);
     puff.at(t);
-    const u = out(g, t, T.out + 0.12, T.end);
+    g.scale.setScalar(1);
     if (t < 0.3) land(g, t);
     // zwój podskakuje i uderza (hit), potem wjeżdża na górę kompozycji i się rozwija
     const h = seg(t, 0.1, T.hit), hop = 20 * (h < 0.6 ? outC(h / 0.6) : 1 - ((h - 0.6) / 0.4) ** 2);
-    const mid = 1 - smooth(seg(t, T.hit + 0.06, T.open - 0.1)), rew = inC(wind);
-    g.position.set(0, -TOP * mid * 0.9 - TOP * rew * 0.9 + hop - wob(b, 8, 9) * 5, 0);
+    const mid = 1 - smooth(seg(t, T.hit + 0.06, T.open - 0.1));
+    g.position.set(0, -TOP * mid * 0.9 + hop - wob(b, 8, 9) * 5, 0);
     g.rotation.z = -0.07 * hop / 20 + wob(b, 6, 9) * 0.05;
-    void u;
   } };
 }
 
@@ -319,7 +318,7 @@ function jackpot() {
   } };
 }
 
-// Ocalony: skute dłonie szarpią łańcuch, łańcuch pęka, dłonie składają się do modlitwy – zielone światło łaski i iskierki w górę.
+// Ocalony: skute dłonie szarpią łańcuch, łańcuch pęka, dłonie składają się do modlitwy. Światło łaski (gładkie) – ../survivor_light/.
 function survivor() {
   const scene = new THREE.Scene(), T = { snap: 0.46, hit: 0.9, out: 2.28, end: 2.48 }, r = rng(31);
   const g = grp(scene, 0, 0), turn = grp(g, 0, 2);
@@ -335,24 +334,10 @@ function survivor() {
   const chip = new Drops(scene, null, [...Array(34)].map((_, i) => { const a = r() * 6.2832, s = 60 + r() * 130;
     return { p: [0, -22, 34], v: [Math.cos(a) * s, Math.sin(a) * s + 30, 0], t0: T.snap, r: 0.6 + r() * 0.8, life: 0.22 + r() * 0.3, m: mat('BbFB'[i % 4], K.FX, { flat: true }) }; }),
   { g: 260, geo: box(1.8, 1.8, 1.8, 0.1) });
-  const bm = [mat('g', K.FX, { flat: true, dither: 0.5 }), mat('g', K.FX, { flat: true, dither: 0.25 }), mat('G', K.FX, { flat: true, dither: 0.25 })];
-  const fan = grp(scene, 0, 6, -70), rays = [...Array(13)].map((_, i) => {
-    const s = new THREE.Shape(), a = (i - 6) * 0.235, L = Math.min(84 / Math.max(Math.cos(a), 0.01), 126), w = (i % 2 ? 5 : 9) * L / 100;
-    s.moveTo(-1.5, 0); s.lineTo(1.5, 0); s.lineTo(w, L); s.lineTo(-w, L);
-    const m = add(fan, new THREE.ShapeGeometry(s), bm[i % 3], 0, 0, -i * 0.1);
-    m.rotation.z = -a;
-    return { m, a };
-  });
-  // iskierki łaski: rodzą się przy dłoniach i powoli wznoszą
-  const motes = [...Array(84)].map((_, i) => {
-    const big = r() < 0.22, m = grp(scene), k = mat(['G', 'G', 'B', 'g'][i % 4], K.FX, { flat: true }), burst = i < 34, a = (0.5 + (r() - 0.5) * 1.3) * Math.PI;
-    if (big) { add(m, box(0.9, 5.2, 0.4, 0.05), k); add(m, box(5.2, 0.9, 0.4, 0.05), k); } else add(m, box(1.4, 1.4, 0.4, 0.05), k);
-    return { m, x: burst ? Math.cos(a) * 8 : (r() - 0.5) * 120, y: burst ? 16 : -40 + r() * 60, vx: burst ? Math.cos(a) * (40 + r() * 60) : 0, vy: burst ? Math.sin(a) * (30 + r() * 50) : 0,
-      up: 16 + r() * 22, z: r() < 0.7 ? -30 : 40, t0: burst ? T.hit + r() * 0.04 : T.hit + r() * 0.95, life: 0.7 + r() * 0.7, sway: r() * 6.28, big, k: big ? 0.8 + r() * 0.5 : 0.8 + r() * 0.9 };
-  });
-  const st = star(scene), st2 = star(scene);
+  const st = star(scene);
   return { T, scene, update(t) {
-    const b = t - T.hit, c = t - T.snap, u = out(g, t, T.out, T.end);
+    const b = t - T.hit, c = t - T.snap;
+    out(g, t, T.out, T.end);
     land(g, t);
     // dwa szarpnięcia łańcucha, przy drugim pęka; potem dłonie składają się z rozpędu
     const pull = Math.sin(seg(t, 0.12, 0.27) * Math.PI) * 0.6 + smooth(seg(t, 0.32, T.snap));
@@ -384,18 +369,6 @@ function survivor() {
     });
     chip.at(t);
     st.visible = c >= 0 && c < 0.2; st.position.set(0, -24, 60); st.scale.setScalar(1.1 * Math.sin(seg(c, -0.02, 0.2) * Math.PI) + 0.01); st.rotation.z = c * 4;
-    st2.visible = b >= 0 && b < 0.3; st2.position.set(-12, 34, 60); st2.scale.setScalar(1.1 * Math.sin(seg(b, -0.02, 0.3) * Math.PI) + 0.01); st2.rotation.z = b * 3;
-    fan.visible = b >= 0 && t < T.out + 0.05;
-    const on = backOut(seg(b, 0, 0.16)) * (1 - 0.18 * seg(b, 0.3, 0.8)) * (1 - inC(seg(t, T.out - 0.2, T.out + 0.05)));
-    rays.forEach(({ m, a }, i) => { m.scale.set(on * (0.8 + 0.25 * Math.sin(t * 5 + i * 1.9)) + 0.001, Math.min(1, on) * (0.86 + 0.14 * Math.sin(t * 4 + i * 1.3)) + 0.001, 1); m.rotation.z = -a - 0.03 * Math.sin(t * 2.4 + i); });
-    motes.forEach((d) => {
-      const a = t - d.t0, e = a / d.life;
-      d.m.visible = a >= 0 && e < 1;
-      if (!d.m.visible) return;
-      const dr = 1 - Math.exp(-a * 3.2);
-      d.m.position.set(d.x + d.vx * dr / 1.6 + Math.sin(a * 4 + d.sway) * 2, d.y + d.vy * dr / 1.6 + d.up * a, d.z);
-      d.m.scale.setScalar(d.k * (d.big ? 0.45 + 0.55 * Math.abs(Math.sin(a * 8 + d.sway)) : 1) * Math.min(1, e * 8, (1 - e) * 3) * (1 - u) + 0.001);
-    });
   } };
 }
 

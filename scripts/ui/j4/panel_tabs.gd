@@ -288,13 +288,6 @@ func _check_block() -> void:
 		close()
 
 
-## Schemat doleciał do zakładki MASZYNY (ReelBonusPrize) – ikona podskakuje i zaczyna świecić.
-func announce(id: StringName) -> void:
-	var b := button(id)
-	if b != null:
-		b.announce()
-
-
 ## Stan przycisków: nieaktywny, dopóki scena zakładki nie istnieje albo `blocked()`; `fresh` – świecąca ikona,
 ## `marked` (ALEMBIK) – ikona z płynem, dopóki naczynie czeka na odbiór.
 func refresh() -> void:
@@ -310,7 +303,7 @@ func refresh() -> void:
 		match t[0]:
 			&"machines":
 				b.disabled = block or not ResourceLoader.exists(SCREENS[&"machines"])
-				# nieobejrzany schemat – dopiero po pokazie, chyba że wcześniej doleciał (`announce`)
+				# nieobejrzany schemat – dopiero po pokazie wygranej
 				if not ReelNearMiss.secret and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
 					var got := alive and _new_in(&"machines")
 					if got and not b.fresh and not b.active:

@@ -38,6 +38,8 @@ var _style := 0
 var _cols: Array[Color] = []
 var _t := 0.0
 var _light: TextureRect
+var _cloth: TextureRect
+var _worn: Array[StringName] = []
 var _mat: ShaderMaterial
 
 
@@ -49,7 +51,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	var id := StringName("panel_hood_%s" % variant)
-	add_child(_rect(id))
+	_worn = [id, FX_ID]
+	_cloth = _rect(id)
+	add_child(_cloth)
 	_light = _rect(FX_ID)
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://shaders/panel_hood_glow.gdshader")
@@ -67,6 +71,18 @@ func _rect(id: StringName) -> TextureRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiAssets.apply_filter(r, id)
 	return r
+
+
+## Podmiana grafiki tej samej bryły (kaptur w niszy panelu bojowego); pusta lista – zwykły.
+func dress(ids: Array[StringName] = []) -> void:
+	var want := ids if not ids.is_empty() else ([StringName("panel_hood_%s" % variant), FX_ID] as Array[StringName])
+	if want == _worn:
+		return
+	_worn = want
+	for i in 2:
+		var r: TextureRect = [_cloth, _light][i]
+		r.texture = UiAssets.texture(want[i])
+		UiAssets.apply_filter(r, want[i])
 
 
 ## Światło maszyny na jedną klatkę w barwie klasy (najmocniejsze wygrywa); wołać co klatkę, dopóki trwa.

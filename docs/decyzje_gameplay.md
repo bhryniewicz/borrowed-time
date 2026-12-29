@@ -377,7 +377,7 @@ Stan na 24.12.2026. To samo co artefakt „Undevil Inc. – fale, walka i armia�
 - **Portret prowadzącej samouczek:** A (twarz w cieniu). **Nieaktualne od 27.12:** prowadząca to czarny kaptur bez twarzy (sekcja „Runda 27.12”).
 - **Nazwa studia:** „Cambodgan Studios” – pisownia potwierdzona.
 - **Piętra mają różne nazwy (robocze):** 1 Piwnica zakładowa, 2 Archiwum spraw, 3 Kotłownia, 4 Krypta założycieli, 5 Kaplica zakładowa; ostatnie piętro życia zawsze „Otchłań” (przy obecnych 3 piętrach: Piwnica zakładowa → Archiwum spraw → Otchłań). Nazwy w `data/floors.json` i `locale/strings.csv`.
-- **Start z samouczkiem** też ma pieczątkę i planszę piętra; prowadząca dzwoni dopiero po niej.
+- **Start z samouczkiem** też ma pieczątkę i planszę piętra; prowadząca dzwoni dopiero po niej. **Nieaktualne od 28.12:** planszy przed 1. piętrem nie ma (sekcja „Start zlecenia bez planszy”).
 - **Plansza bossa** tylko przed bossem kończącym piętro; mini-bossy wchodzą bez planszy.
 - **Pieczątka SCATTER BONUS** zostaje czerwona.
 - **Logo silnika Godot** wyłączone, czerń między intro a menu skrócona (zmiana `project.godot` za zgodą autora).
@@ -905,3 +905,7 @@ Wdrożone roboczo; liczby i grafiki do zmiany w danych.
 **Pytania do autora**
 1. Czy mini-boss w środku piętra też ma być losowy? Teraz to zawsze Młodszy audytor.
 2. Boss 8. piętra jest teraz losowy, ale nadal daje znak ukończenia i odblokowuje trudne poziomy. Zostawić go w puli, czy 8. piętro ma dostać własnego stałego bossa?
+
+### Start zlecenia bez planszy 1. piętra
+- **Decyzja autora (28.12):** 1. piętro jest zawsze to samo (Piwnica zakładowa), więc po podbiciu zlecenia od razu rusza gra. Plansza tytułowa zostaje przed 2. i każdym niższym piętrem. Tak samo w szkoleniu: pieczątka, start zegara, telefon.
+- **Gdzie zmienić:** `data/balance.json` → `phase.transitions.start_title` (`true` = plansza znów także przed 1. piętrem).

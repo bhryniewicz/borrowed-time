@@ -1,5 +1,5 @@
 # Pozycja STAN na karcie stojącej Maszyny (29.12.2026): życie liczbami, pole NAPRAW z ceną tylko przy uszkodzonej,
-# powód odmowy, klik = `repair_machine` i odcisk; kolor paska nad pułapką idzie ze stopnia uszkodzenia.
+# powód odmowy, klik = `repair_machine`; pasek nad pułapką tylko przy nadpsutej, zniszczona go nie ma.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -54,21 +54,18 @@ func test_full_life_has_no_field() -> void:
 	assert_false(r.field.visible)
 
 
-func test_field_shows_price_repairs_and_gets_stamped() -> void:
+func test_field_shows_price_and_repairs_without_animation() -> void:
 	var r := await _open(0.3, VALVES)
 	var price := int(MachineHealth.repair_cost(_inst())["scrap"])
 	assert_true(r.field.visible and r.field.enabled)
 	assert_eq(r.field.word.text, "NAPRAW %d" % price)
-	assert_eq(r._line.text, "Mocno uszkodzona")
+	assert_eq(r._line.text, "Sprawna", "nadpsuta działa – stany są dwa")
 	_click(r.field)
 	assert_eq(Run.scrap, VALVES - price)
 	assert_eq(MachineHealth.points(_inst()), _inst().hp_max)
-	assert_true(r.field.imprint.visible, "odcisk")
 	_ms.refresh()
-	assert_eq(r._line.text, "Sprawna", "karta odświeżona")
-	assert_true(r.field.visible, "odcisk zostaje na karcie")
-	_click(r.field)
-	assert_eq(Run.scrap, VALVES - price, "drugi klik nic nie bierze")
+	assert_eq(r._head.text, "ŻYCIE %d / %d" % [_inst().hp_max, _inst().hp_max], "karta odświeżona")
+	assert_false(r.field.visible, "nie ma czego naprawiać")
 
 
 func test_no_valves_says_why_and_keeps_price() -> void:
@@ -82,15 +79,14 @@ func test_no_valves_says_why_and_keeps_price() -> void:
 	assert_true(MachineHealth.is_broken(_inst()))
 
 
-func test_bar_colour_follows_stage() -> void:
+func test_bar_only_when_damaged_not_broken() -> void:
 	var v := MachineHealthView.new()
 	add_child_autofree(v)
 	var art := TextureRect.new()
 	add_child_autofree(art)
-	for s: StringName in [&"none", &"light", &"heavy", &"broken"]:
-		v.sync({"id": 1, "hp": 100 if s == &"none" else 40, "hp_max": 100, "damage_stage": String(s)}, art, 0.0)
-		assert_eq(v.stage, s)
-		assert_eq(v.bar_visible(), s != &"none")
+	for row: Array in [[100, false], [40, true], [0, false]]:
+		v.sync({"id": 1, "hp": row[0], "hp_max": 100, "broken": row[0] == 0}, art, 0.0)
+		assert_eq(v.bar_visible(), row[1], "życie %d" % row[0])
 
 
 func test_long_name_stays_on_paper() -> void:

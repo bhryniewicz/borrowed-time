@@ -1,7 +1,8 @@
 # Przejścia sal i pięter w Piwnicy (25.12.2026): słucha zdarzeń FloorMoves i puszcza widoki room_transition /
-# floor_title (albo floor_transition – winda, `phase.transitions.floor_style`); na starcie życia, po pieczątce, ta
-# sama plansza zapowiada piętro 1 (`start_title`, jedyna pauza trzymana tutaj, nie w logice). Trzyma też tło piętra
-# (płaska plansza `room_floor_<x>` / `room_wall_<x>` z data/assets.json, wg nazwy piętra – ROOMS). Czasy z pól zdarzeń.
+# floor_title (albo floor_transition – winda, `phase.transitions.floor_style`). Przed 1. piętrem planszy nie ma
+# (autor 28.12.2026): po pieczątce od razu gra; przełącznik `start_title` ją przywraca (jedyna pauza trzymana
+# tutaj, nie w logice). Trzyma też tło piętra (płaska plansza `room_floor_<x>` / `room_wall_<x>` z data/assets.json,
+# wg nazwy piętra – ROOMS). Czasy z pól zdarzeń.
 extends Node
 
 const ROOM := preload("res://scripts/ui/transitions/room_transition.gd")
@@ -121,7 +122,7 @@ func _on_floor(p: Dictionary) -> void:
 		lift.play(p)
 
 
-## Pierwsze piętro życia (logika nie ma tu przejścia).
+## Pierwsze piętro życia (logika nie ma tu przejścia); plansza tylko przy `start_title`.
 func _on_entered(p: Dictionary) -> void:
 	if int(p.get("depth", 0)) != 1 or not start_cards \
 			or not bool(DB.balance.get_value("phase.transitions.start_title", false)):

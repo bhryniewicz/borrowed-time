@@ -75,7 +75,7 @@ var _zoom := 1.0  # v6: `floor_scale` wpisu `art` (tylko Piwnica)
 var _lift := 0.0  # v6: o ile paski idą wyżej, żeby nie chowały się za powiększoną bryłą (autor 20.11)
 var _finishing := 0  # v6: 1 = dograj `work` do ostatniej klatki, 2 = ostatnia klatka widoczna, −1 = już idle
 var health: MachineHealthView
-var damage_fx := DAMAGE_FX.new()  # osmalenie, dym i łuki uszkodzonej (29.12.2026), za paskiem życia
+var damage_fx := DAMAGE_FX.new()  # zniszczona: sadza, dym i trójkątny znak, za paskiem życia
 var _ability := ABILITY_METER.new()  # gotowość umiejętności specjalnej, pod paskiem życia
 var state_tag := STATE_TAG.new()
 var _strike_t := -1.0  # czas taśmy uderzenia; < 0 – nie bije
@@ -130,9 +130,6 @@ func _ready() -> void:
 		_curse.position = Vector2(roundf((SIZE.x - _curse.size.x) * 0.5), SIZE.y + 4))
 	add_child(_curse)
 	EventBus.settings_changed.connect(func(_p: Dictionary) -> void: _apply_visual(true))
-	EventBus.machine_repaired.connect(func(p: Dictionary) -> void:
-		if int(p.get("machine", -1)) == machine_id:
-			damage_fx.repair())
 	EventBus.trap_effect.connect(func(p: Dictionary) -> void:
 		if int(p.get("machine", -1)) == machine_id:
 			strike())
@@ -176,7 +173,7 @@ func sync(m: Dictionary) -> void:
 	_sync_crystal(str(m.get("crystal", "")) if SHOW_CRYSTALS_ON_MACHINE else "")
 	_sync_curse(m)
 	var fell := state == String(MachineSystem.BROKEN) and not health.broken
-	set_damage_stage(StringName(str(m.get("damage_stage", MachineHealth.DAMAGE_NONE))))
+	damage_fx.set_broken(bool(m.get("broken", false)))
 	health.sync(m, _sprite, BAR_Y - _lift + BAR.y + BAR_GAP)
 	_ability.sync(m, health.bar_rect())
 	if fell and _finishing >= 0:
@@ -199,11 +196,6 @@ func _sync_reach(m: Dictionary) -> void:
 	if not is_equal_approx(pace, _pace):  # tylko przy zmianie: tempo ustawia też pokaz zaklęcia
 		_pace = pace
 		_anim.speed_scale = pace
-
-
-## Stopień uszkodzenia ze snapshotu (`damage_stage`: none | light | heavy | broken) → nakładka.
-func set_damage_stage(stage: StringName) -> void:
-	damage_fx.set_level(stage)
 
 
 func _show_outline() -> void:
@@ -368,7 +360,6 @@ func _place_v6(r: TextureRect, id: StringName) -> void:
 
 
 func _process(delta: float) -> void:
-	health.shake = damage_fx.tremble()
 	if _strike_t >= 0.0:
 		if Settings.reduce_motion:
 			_end_strike()

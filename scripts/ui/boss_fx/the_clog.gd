@@ -34,8 +34,7 @@ const HURT := 17
 const DIE := Vector2i(18, 6)
 const FLY := 24
 const TOP := 100.0  # głowa twarzy nad stopami
-const SHOULDER := Vector2(-84, -172)  # wybrzuszenie na bossie (od stóp, zwrot w prawo)
-const BELLY := Vector2(10, -110)
+const DATA := "res://data/boss_fx/the_clog.json"  # ujście na barku i okno w brzuchu na każdej klatce taśm
 const FLY_S := 0.6
 const FLY_ARC := 150.0
 const POP_S := 1.1
@@ -77,6 +76,7 @@ var _flights: Array[Dictionary] = []  # {from, to, t, heal, face}
 var _pops: Array[Dictionary] = []  # {text, t}
 var _drops: Array[Dictionary] = []  # {at, v, t, r, col}
 var _slowed: Dictionary = {}  # id Maszyny → tick końca szlamu
+var _spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var _status := Control.new()
 
 
@@ -259,12 +259,12 @@ func _on_fired(p: Dictionary) -> void:
 	var what := str(p.get("ability", ""))
 	var i := int(p.get("face", -1))
 	if what == "face_torn" and i < _faces.size() and _door(i).is_finite():
-		_burst(_boss_at(SHOULDER))
-		_fly(_boss_at(SHOULDER), _door(i) - Vector2(0, 30), 0, i)
+		_burst(_boss_at(&"shoulder"))
+		_fly(_boss_at(&"shoulder"), _door(i) - Vector2(0, 30), 0, i)
 	elif what == "face_killed":
 		_burst((_last.get(i, Vector2(-1000, 0)) as Vector2) - Vector2(0, 50))
 	elif what == "face_returned":
-		_fly((_last.get(i, _boss_at(BELLY)) as Vector2) - Vector2(0, 50), Vector2.INF, roundi(float(p["healed"])))
+		_fly((_last.get(i, _boss_at(&"belly")) as Vector2) - Vector2(0, 50), Vector2.INF, roundi(float(p["healed"])))
 	elif what == "faces_gone":
 		for vid: int in _skins:
 			if vid in (p["victims"] as Array) and is_instance_valid(_skins[vid]["d"]):
@@ -284,14 +284,21 @@ func _flying(i: int) -> bool:
 	return _flights.any(func(f: Dictionary) -> bool: return f["face"] == i)
 
 
-func _boss_at(off: Vector2) -> Vector2:
+## Miejsce na bossie (`shoulder`: tu odrywa się twarz, `belly`: tu wraca) z klatki jego taśmy – masa się przelewa.
+func _boss_at(spot: StringName) -> Vector2:
 	var fig: BossFigure = _hub.boss()
-	return fig.position + off * Vector2(fig.face, 1.0) if fig != null and fig.active() else Vector2(-1000, -1000)
+	if fig == null or not fig.active():
+		return Vector2(-1000, -1000)
+	var tapes: Dictionary = _spots[String(spot)]
+	var list: Array = tapes.get(String(fig._tape.state), tapes["idle"])
+	var at: Array = list[mini(fig._tape.frame, list.size() - 1)]
+	var k := fig._sprite.size.y / maxf(1.0, fig._sprite.texture.get_height())
+	return fig.position + Vector2(float(at[0]) * fig._body.scale.x, float(at[1])) * k
 
 
 func _target(f: Dictionary) -> Vector2:
 	var to: Vector2 = f["to"]
-	return to if to.is_finite() else _boss_at(BELLY)
+	return to if to.is_finite() else _boss_at(&"belly")
 
 
 func _step(delta: float) -> void:
@@ -339,7 +346,7 @@ func _draw() -> void:
 		draw_circle(p["at"], float(p["r"]) * (1.0 - 0.6 * float(p["t"]) / DROP_S), p["col"], true, -1.0, true)
 	for p in _pops:
 		var up := 0.0 if Settings.reduce_motion else roundf(POP_UP * float(p["t"]) / POP_S)
-		_say_big(str(p["text"]), _boss_at(BELLY) - Vector2(0, 150.0 + up))
+		_say_big(str(p["text"]), _boss_at(&"belly") - Vector2(0, 150.0 + up))
 
 
 func _draw_face(i: int) -> void:
@@ -352,7 +359,7 @@ func _draw_face(i: int) -> void:
 			_sign(i, secs, true)
 			var u := 1.0 - _left01(float(f["left_s"]), "tear_lead_s")
 			var shake := Vector2.ZERO if Settings.reduce_motion else Vector2(sin(_t * 31.0), cos(_t * 23.0)) * 3.0 * u
-			_ball(_boss_at(SHOULDER) + shake - Vector2(0, 14.0 * u), K * lerpf(0.45, 0.95, u), 0.0)
+			_ball(_boss_at(&"shoulder") + shake - Vector2(0, 14.0 * u), K * lerpf(0.45, 0.95, u), 0.0)
 		OUT:
 			if not _flying(i):
 				_draw_out(f, secs)
@@ -365,7 +372,7 @@ func _draw_out(f: Dictionary, secs: String) -> void:
 		return
 	var back := bool(f["returning"])
 	if back:
-		_strand(d.position - Vector2(0, 58), _boss_at(BELLY))
+		_strand(d.position - Vector2(0, 58), _boss_at(&"belly"))
 		secs += " · +%d%%" % int(DB.boss_ability(ID)["heal_pct"])
 	_plate(self, secs, d.position - Vector2(0, TOP + 52.0), Pal.ALARM if back else Pal.PANEL)
 

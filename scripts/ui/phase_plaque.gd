@@ -8,7 +8,6 @@ extends Control
 
 signal pressed
 
-const ROUTE_TIP := preload("res://scripts/ui/route/route_tip.gd")
 const MARKS := &"phase_marks"
 const SC := 1.0  # autor 25.12.2026: większy (było 0,75); px ekranu na px grafiki tkaniny
 const MARK_PX := 3.0  # px ekranu na piksel znacznika (całkowite – ostre piksele)
@@ -25,22 +24,22 @@ const NEXT := 2
 const HORDE_CELL := 3  # pierwsza klatka hordy
 const HEIGHT := BannerCloth.HEIGHT * SC
 
-## Pasek trasy (RouteBar) zastępuje sztandar: zostaje samo niewidoczne pole klikania na bieżącym węźle (px HUD-u).
-var over := Rect2()
+## Pasek trasy (RouteBar) zastępuje sztandar: zostaje samo miejsce bieżącego węzła (px HUD-u), bez reakcji na mysz.
+var over := Rect2():
+	set(v):
+		over = v
+		_sync_mouse()
 ## Można zacząć falę / hordę.
 var ready_to_start := false:
 	set(v):
 		if v != ready_to_start:
 			ready_to_start = v
-			mouse_filter = Control.MOUSE_FILTER_STOP if v else Control.MOUSE_FILTER_IGNORE
-			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if v else Control.CURSOR_ARROW
+			_sync_mouse()
 			_light()
 
 var _d: Dictionary = {}
 var _sig := ""
 var _axis := Control.new()
-var hovered: bool:
-	get: return _hover
 
 var _hover := false
 var _dim_now := false
@@ -58,11 +57,6 @@ func _init() -> void:
 	add_child(_axis)
 	mouse_entered.connect(_set_hover.bind(true))
 	mouse_exited.connect(_set_hover.bind(false))
-
-
-## Na pasku trasy dymek jest ten sam co na sąsiednich węzłach; przy dawnym sztandarze zwykły.
-func _make_custom_tooltip(text: String) -> Object:
-	return ROUTE_TIP.new(text) if over.has_area() else null
 
 
 static func width_of(n: int) -> float:
@@ -100,6 +94,12 @@ func _gui_input(e: InputEvent) -> void:
 	if b != null and b.pressed and b.button_index == MOUSE_BUTTON_LEFT and ready_to_start:
 		accept_event()
 		pressed.emit()
+
+
+func _sync_mouse() -> void:
+	var on := ready_to_start and not over.has_area()
+	mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if on else Control.CURSOR_ARROW
 
 
 func _set_hover(on: bool) -> void:

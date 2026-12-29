@@ -1,0 +1,86 @@
+{
+  "tapes": {
+    "brain_a": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_a.png", "frame_w": 336, "frame_h": 224, "frames": 8, "cols": 4, "fps": 9, "anchor": [168, 112], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
+    "brain_b": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_b.png", "frame_w": 288, "frame_h": 192, "frames": 8, "cols": 4, "fps": 9, "anchor": [144, 96], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
+    "brain_c": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_c.png", "frame_w": 224, "frame_h": 160, "frames": 8, "cols": 4, "fps": 9, "anchor": [112, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
+    "charge": {"file": "res://assets/sprites/v3/roj/spellfx_storm_charge.png", "frame_w": 240, "frame_h": 240, "frames": 14, "cols": 7, "fps": 15, "anchor": [120, 192], "hit_frame": 1, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"},
+    "drip": {"file": "res://assets/sprites/v3/roj/spellfx_storm_drip.png", "frame_w": 48, "frame_h": 64, "frames": 6, "cols": 6, "fps": 12, "anchor": [24, 40], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
+    "splat": {"file": "res://assets/sprites/v3/roj/spellfx_storm_splat.png", "frame_w": 112, "frame_h": 64, "frames": 9, "cols": 9, "fps": 12, "anchor": [56, 40], "hit_frame": 0, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"}
+  },
+  "params": {
+    "clouds": [
+      [
+        "b",
+        0.12,
+        96,
+        -0.25,
+        0.08
+      ],
+      [
+        "c",
+        0.33,
+        72,
+        -0.2,
+        0.0
+      ],
+      [
+        "a",
+        0.27,
+        118,
+        -0.4,
+        0.03
+      ],
+      [
+        "b",
+        0.72,
+        100,
+        1.4,
+        0.03
+      ],
+      [
+        "c",
+        0.58,
+        70,
+        1.2,
+        0.0
+      ],
+      [
+        "a",
+        0.89,
+        112,
+        1.35,
+        0.1
+      ],
+      [
+        "a",
+        0.5,
+        122,
+        0.5,
+        0.12
+      ]
+    ],
+    "gather_s": 0.55,
+    "stay_s": 1.7,
+    "leave_s": 0.5,
+    "above_y": -160,
+    "strike_at_s": 0.62,
+    "step_s": 0.07,
+    "strikes": 2,
+    "again_s": 0.42,
+    "arc_s": 0.34,
+    "arc_fat": 0.75,
+    "from_y": 150,
+    "trap_at": 0.35,
+    "drips": 16,
+    "drip_every_s": 0.11,
+    "drip_s": [
+      0.45,
+      0.75
+    ],
+    "drip_from_y": 190,
+    "floor_from": 0.45,
+    "floor_to": 0.93,
+    "shake_px": 2,
+    "shake_frames": 8
+  }
+}

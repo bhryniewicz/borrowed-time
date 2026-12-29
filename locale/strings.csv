@@ -493,8 +493,6 @@ HUD_REEL_WIN_SOULS_ONE,+{n} SOULS,+{n} DUSZA
 HUD_REEL_WIN_SOULS_FEW,+{n} SOULS,+{n} DUSZE
 HUD_REEL_WIN_SOULS_MANY,+{n} SOULS,+{n} DUSZ
 HUD_REEL_WIN_SAND_FMT,+{t},+{t}
-HUD_REEL_BIGSHOT,BIG SHOT!,WIELKI STRZAŁ!
-HUD_REEL_BIGSHOT_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
@@ -805,6 +803,14 @@ UI_SPELL_OVERTIME_NAME,Overtime,Nadgodziny
 UI_SPELL_BLAST_NAME,Blast,Wybuch
 UI_SPELL_REPAIR_NAME,Repair,Naprawa
 UI_SPELL_CLEANUP_NAME,General cleanup,Czyszczenie ogólne
+UI_SPELL_RAT_RACE_NAME,Rat race,Wyścig szczurów
+UI_SPELL_RAT_RACE_DESC,"For {t} s creatures drop the machines and go for each other: every {e} s each one deals {d} damage to its nearest colleague. Bosses stay out of it.","Przez {t} s stwory zostawiają Maszyny i rzucają się na siebie: co {e} s każdy zadaje {d} obrażeń najbliższemu koledze. Bossowie się nie mieszają."
+UI_SPELL_SHARED_BLAME_NAME,Shared blame,Wspólna wina
+UI_SPELL_SHARED_BLAME_DESC,"For {t} s, {p}% of all trap damage is also split evenly among everyone else in the room.","Przez {t} s {p}% obrażeń od pułapek dzieli się dodatkowo po równo na resztę sali."
+UI_SPELL_BRAINSTORM_NAME,Brainstorm,Burza mózgów
+UI_SPELL_BRAINSTORM_DESC,Every trap instantly gains {p}% of its special ability charge.,Każda pułapka od razu dostaje {p}% ładowania swojej umiejętności.
+UI_SPELL_TIME_BOMB_NAME,Time bomb,Bomba zegarowa
+UI_SPELL_TIME_BOMB_DESC,"A bomb lands in the thickest crowd, ticks for {t} s and goes off: {d} damage to everyone in range, {p}% of that to the rest of the room.","Bomba ląduje w największym tłumie, tyka {t} s i wybucha: {d} obrażeń każdemu w zasięgu, a reszcie sali {p}% tego."
 UI_STAKE_GAIN_FMT,×{n},×{n}
 UI_STAKE_OVERLOAD_FMT,×{n} + OVERLOAD,×{n} + PRZEŁADOWANIE
 UI_STAKE_TIP_FMT,"Stake {level}: {cost} per spin, symbols ×{gain}. Key {level}.","Stawka {level}: {cost} za kręcenie, symbole ×{gain}. Klawisz {level}."
@@ -817,10 +823,8 @@ UI_PAY_TOTAL,Total,Razem
 UI_REPAIR_TIP_FMT,Repair: {hp}/{max},Naprawa: {hp}/{max}
 UI_REPAIR_DO,REPAIR,NAPRAW
 UI_REPAIR_LIFE_FMT,LIFE {hp} / {max},ŻYCIE {hp} / {max}
-UI_REPAIR_STAGE_NONE,In working order,Sprawna
-UI_REPAIR_STAGE_LIGHT,Slightly damaged,Lekko uszkodzona
-UI_REPAIR_STAGE_HEAVY,Badly damaged,Mocno uszkodzona
-UI_REPAIR_STAGE_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
+UI_REPAIR_WORKS,In working order,Sprawna
+UI_REPAIR_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
 UI_SUMMARY_REASON,REASON,POWÓD
 UI_SUMMARY_UNLOCKED_FMT,Unlocked: floors {from}–{to},Odblokowano: piętra {from}–{to}
 UI_SUMMARY_FLOORS_OPEN_FMT,FLOORS {from}–{to} UNLOCKED,ODBLOKOWANO PIĘTRA {from}–{to}
@@ -1084,17 +1088,17 @@ TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. 
 TUT_START_WAVE,"Ready? Press the red PLAY button next to your watch and the demons will come in.","Gotowe? Proszę wcisnąć czerwony przycisk PLAY obok zegarka, a demony wejdą."
 TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
-TUT_BREAK,"Between waves, build and plan. The next wave waits for you, but your watch keeps running.","Między falami buduj i planuj. Następna fala poczeka na ciebie, ale zegarek idzie dalej."
-TUT_BATTLE_PULL,In a fight the machine turns into a battle machine. It runs on souls: {cost} per spin.,"W walce automat staje się bitewny. Napędzają go dusze, {cost} za kręcenie."
-TUT_SPELLS,"Symbols charge seven chambers, and a full one casts its spell by itself.","Symbole ładują siedem komór, a pełna sama rzuca zaklęcie."
+TUT_BREAK,"Between waves, build and plan. The next wave waits for you until you press PLAY, but the watch keeps running.","Między falami buduj i planuj. Następna fala czeka na PLAY, ale zegarek idzie dalej."
+TUT_BATTLE_PULL,"In a fight the machine turns into a battle machine. Pull the lever, one spin costs {cost} souls.","W walce automat staje się bitewny. Pociągnij wajchę, jedno kręcenie kosztuje {cost} dusz."
+TUT_SPELLS,"Symbols charge eight chambers, and a full one casts its spell by itself.","Symbole ładują osiem komór, a pełna sama rzuca zaklęcie."
 TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first: the horde will wait, the watch will not.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj: horda poczeka, zegarek nie."
 TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
 TUT_START_HORDE,"When everything is set, press PLAY next to your watch.","Gdy wszystko stoi, wciśnij PLAY obok zegarka."
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
-TUT_A_BONUS,"Three skulls, a bonus. This spin is free.","Trzy czaszki, czyli bonus. To kręcenie jest darmowe."
-TUT_A_SURVIVOR,"A Survivor. No helpers are being hired, so he goes to the Alembic, where crystals for traps are made.","Ocalony. Pomocników teraz nie przyjmujemy, więc idzie do Alembiku, a tam powstają kryształy do pułapek."
+TUT_A_BONUS,"Three skulls, a bonus. Pull the lever, this spin is free.","Trzy czaszki, czyli bonus. Pociągnij wajchę, to kręcenie jest darmowe."
+TUT_A_SURVIVOR,"A Survivor. No helpers are being hired, so send him to the Alembic, where crystals for traps are made.","Ocalony. Pomocników teraz nie przyjmujemy, więc wyślij go do Alembiku, tam powstają kryształy do pułapek."
 TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza dusz."
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
 TUT_A_ALARM,"{s} s of floor time left. The machine sometimes gives a little back.","Z czasu piętra zostało {s} s. Automat czasem oddaje trochę czasu."
@@ -1236,7 +1240,7 @@ UI_TUT_CALLER_NAME,HR DEPARTMENT,KADRY HR
 UI_TUT_CALLER_ROLE,Senior HR,Senior HR
 UI_TUT_BYE,"That ends the induction. Do write if anything haunts you, during office hours.","To koniec szkolenia. Gdyby coś straszyło, proszę pisać w godzinach pracy."
 UI_TUT_ASIDE,By the way,Przy okazji
-UI_TUT_PROGRESS_FMT,{i}/{n},{i}/{n}
+UI_TUT_STEP_NO_FMT,T{n},T{n}
 TUT_HELLO_IDLE,"No rush, this call is being recorded. So is the silence.","Bez pośpiechu, rozmowa jest nagrywana. Cisza też."
 TUT_CLOCK_IDLE,"Please mind the watch. Overtime is not paid, nor refunded.","Proszę pamiętać o zegarku, nadgodziny nie są płatne ani zwrotne."
 TUT_LEVER_IDLE,"The lever on the right. Finance is waiting, and it charges for that too.","Wajcha po prawej. Finanse czekają, a za czekanie też liczą."
@@ -1268,26 +1272,8 @@ TUT_A_EVENT,"A rival firm is poaching our staff. You can enter or walk past, but
 TUT_A_CHOICE,"Here you choose where to go next: a fight, the Shop or a company offer. It replaces the next room.","Tu wybiera się, dokąd dalej: sala walki, Sklep albo oferta firmy. Wybrany pokój zastępuje następną salę."
 TUT_A_CHOICE_IDLE,The doors will wait. The form has no deadline.,Drzwi poczekają. Druk nie ma terminu.
 TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.
-TUT_LEVER_DO,Pull the lever,Pociągnij wajchę
-TUT_BUILD_DO,Open MACHINES,Otwórz MASZYNY
-TUT_BUILD_PERMIT_DO,Stamp a permit,Podbij druk
-TUT_BUILD_NEST_DO,Click a nest,Kliknij gniazdo
-TUT_START_WAVE_DO,"Press PLAY next to the watch","Wciśnij PLAY obok zegarka"
-TUT_FIGHT_DO,Defeat a demon,Pokonaj demona
-TUT_BREAK_DO,Start the next wave,Zacznij następną falę
-TUT_BATTLE_PULL_DO,Pull the lever in battle,Pociągnij wajchę w walce
-TUT_START_HORDE_DO,Call the horde,Wezwij hordę
-TUT_REWARD_DO,Pick a bonus,Wybierz premię
-TUT_OFFER_DO,Stay or go down,Zostań albo zejdź
-TUT_A_BONUS_DO,Take the free spin,Zakręć za darmo
-TUT_A_SURVIVOR_DO,Send him to the Alembic,Wyślij go do Alembiku
-TUT_A_DECREE_DO,Pick a penalty,Wybierz karę
-TUT_A_CHOICE_DO,Pick a room,Wybierz pokój
-TUT_A_EVENT_DO,Open the door or walk past,Otwórz drzwi albo omiń
 UI_ROUTE_BATTLE,Fight,Walka
 UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
-UI_ROUTE_SHOP,Shop,Sklep
-UI_ROUTE_EVENT,Side offer,Oferta na boku
 UI_ROUTE_CHOICE,What next?,Co dalej?
 UI_ROUTE_BOSS,Boss,Boss
 ACTION_CHOICE_PICK,Take this door,Wybierz te drzwi

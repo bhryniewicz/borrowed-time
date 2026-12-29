@@ -117,7 +117,7 @@ signal boss_card_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal route_changed(payload: Dictionary)
 ## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|event|
-## choice|boss), wave, count}.
+## choice|boss), wave, count}. Pokoj wybrany na choice to ten sam wezel: samo route_changed (pole room), bez wejscia.
 @warning_ignore("unused_signal")
 signal route_node_entered(payload: Dictionary)
 ## „Co dalej?” (RoomChoice; po phase_changed choice i route_node_entered, zegar stoi): {depth, wave (sala, w ktorej
@@ -175,7 +175,8 @@ signal floor_generated(payload: Dictionary)
 ## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.
 @warning_ignore("unused_signal")
 signal event_doors_offered(payload: Dictionary)
-## Gracz wszedl w drzwi (potem route_changed i side_deal_offered): {depth, door (firma), wave}.
+## Gracz wszedl w drzwi (potem route_changed – poza drzwiami z „Co dalej?” – i side_deal_offered): {depth, door
+## (firma), wave}.
 @warning_ignore("unused_signal")
 signal event_door_chosen(payload: Dictionary)
 ## Druki obcej korporacji (SideDealSystem, przystanek event, po wejsciu w drzwi): {depth, firm,
@@ -375,6 +376,45 @@ signal hall_smoke_started(payload: Dictionary)
 ## Dym opadl: {reason (expired|wave_end), source}.
 @warning_ignore("unused_signal")
 signal hall_smoke_ended(payload: Dictionary)
+## Wyscig szczurow (hall_brawl.gd): stwory bija sie miedzy soba. Start albo ponowne rzucenie: {duration_s (ile jeszcze
+## potrwa), damage (jednego ciosu, bez pietra), every_s, victims [id], extended, source}; przed spell_cast.
+@warning_ignore("unused_signal")
+signal hall_brawl_started(payload: Dictionary)
+## Runda ciosow, tuz przed trap_hit: {pairs [[id bijacego, id bitego]], source}.
+@warning_ignore("unused_signal")
+signal hall_brawl_hit(payload: Dictionary)
+## Koniec bojki: {reason (expired|wave_end), source}.
+@warning_ignore("unused_signal")
+signal hall_brawl_ended(payload: Dictionary)
+## Wspolna wina (shared_blame.gd): obrazenia od pulapek dziela sie na sale. Start albo ponowne rzucenie: {duration_s
+## (ile jeszcze potrwa), share (0–1), victims [id], extended, source}; przed spell_cast.
+@warning_ignore("unused_signal")
+signal shared_blame_started(payload: Dictionary)
+## Zeszla porcja rozlozonych obrazen, tuz przed trap_hit: {victims [id placacych], source}.
+@warning_ignore("unused_signal")
+signal shared_blame_paid(payload: Dictionary)
+## Koniec wspolnej winy: {reason (expired|wave_end), source}.
+@warning_ignore("unused_signal")
+signal shared_blame_ended(payload: Dictionary)
+## Burza mozgow (efekt trap_abilities_charge): umiejetnosci pulapek dostaly ladowanie: {machines [id], part (0–1),
+## source}; przed spell_cast.
+@warning_ignore("unused_signal")
+signal trap_abilities_charged(payload: Dictionary)
+## Bomba zegarowa (zaklecie time_bomb, hall_bomb.gd; nie mylic z Tykaczem time_bomb_exploded) stanela na sali: {id,
+## left_s (do wybuchu), x, y (stopy bomby jak w trap_hit; bez drog 0, 0), radius_px, damage (w zasiegu, bez pietra),
+## outside_pct (0–1, czesc dla reszty sali), every_s (co ile tyka), source}; przed spell_cast.
+@warning_ignore("unused_signal")
+signal hall_bomb_placed(payload: Dictionary)
+## Tykniecie: {id, left_s (do wybuchu), x, y, source}.
+@warning_ignore("unused_signal")
+signal hall_bomb_ticked(payload: Dictionary)
+## Wybuch, tuz przed trap_hit trafionych: {id, x, y, radius_px, victims [id w zasiegu], outside [id reszty sali,
+## slabiej], source}.
+@warning_ignore("unused_signal")
+signal hall_bomb_exploded(payload: Dictionary)
+## Walka skonczyla sie przed wybuchem, bomba znika: {id, reason (wave_end), source}.
+@warning_ignore("unused_signal")
+signal hall_bomb_removed(payload: Dictionary)
 ## Premia za zabite stwory (KillBounty; Deszcz monet w trybie bounty). Start albo ponowne rzucenie: {mult, per_kill
 ## (monety za stwora), currency, extended, source}. Trwa do konca fali.
 @warning_ignore("unused_signal")

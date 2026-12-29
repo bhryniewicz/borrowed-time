@@ -1,9 +1,7 @@
 # HourglassNiche (Piwnica, prawy panel; v5 27.11 – cyfry 64 `flesh-dark` na kamieniu, pauza w szarości):
-# klepsydra + czas pozostały w slotach ramy panelu (rama 19.11.2026 –
-# `side-panel-frame.png`; wnęka pod łukiem i tabliczka czasu są częścią ramy, kod ich już nie rysuje).
-# Węzeł obejmuje sloty `hourglass` i `timer` (SidePanelSlots). Klepsydra: taśma `hourglass_flow` (alarm –
-# `hourglass_alarm_flow`, pauza – bieżąca klatka stoi; brak taśmy – statyka `ui_hourglass` / `ui_hourglass_alarm`),
-# filtr liniowy z manifestu, wpisana w slot bez rozciągania i wyśrodkowana. Timer: Silkscreen 40 `bone`, cień `ink` 3,
+# czas pozostały w tabliczce ramy panelu; klepsydry na ramie nie ma od v6 (grafiki usunięte 28.12.2026).
+# Węzeł obejmuje sloty `hourglass` (łuk z czaszką) i `timer` (SidePanelSlots).
+# Timer: Silkscreen 40 `bone`, cień `ink` 3,
 # wyśrodkowany w slocie `timer`; alarm – `alarm`, pauza – `flesh-dark`. Liczby usunięte z panelu (tempo, numer życia,
 # limit zabójstw, aktywne efekty) bez własnego miejsca – dymek ze statystykami wyrzucony (autor 23.12.2026).
 # UI tylko czyta (Run, Hourglass) – nic nie liczy.
@@ -37,14 +35,10 @@ const TIMER_SIZE := 40
 const TIMER_SHADOW := 3
 const DIGIT_CAP := 0.625  # wysokość cyfr Silkscreen / rozmiar fontu (5 z 8 pikseli kroju)
 const PAUSED_DIM := 0.3  # przyciemnienie cyfr w pauzie (maska Color.WHITE, nie kolor palety)
-const MONO := preload("res://shaders/mono_locked.gdshader")
 
-var _glass: TextureRect
-var _anim: UiAnim
 var _timer: Label
 var _type: Control  # cyfry kroju maszynowego (dziecko Labela: bierze jego tekst, kolor i przygaszenie)
 var _state := &""
-var _mono: ShaderMaterial
 ## Slot czasu w układzie węzła (dla Z24 `−0:20` nad tabliczką).
 var timer_rect := Rect2()
 ## Inna skóra panelu (destylacja) – tabliczka stoi na środku, bez PLAY.
@@ -80,18 +74,6 @@ func _init() -> void:
 	position = box.position
 	size = box.size
 	custom_minimum_size = box.size
-	var hg := SidePanelSlots.rect("hourglass")
-	_glass = TextureRect.new()
-	_glass.name = "Hourglass"
-	_glass.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_glass.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_glass.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_glass.position = hg.position - box.position
-	_glass.size = hg.size
-	add_child(_glass)
-	_glass.visible = not bool(SidePanelSlots.meta("_no_hourglass", false))  # v6: rama bez klepsydry
-	_anim = UiAnim.new(_glass)
-	_glass.add_child(_anim)
 	timer_rect = Rect2(SidePanelSlots.rect("timer").position - box.position, SidePanelSlots.rect("timer").size)
 	_home = timer_rect
 	_timer = UiBits.label("0:00", &"LabelTimer")
@@ -276,9 +258,6 @@ func refresh() -> void:
 	var st := &"alarm" if low_time() else (&"paused" if _dimmed() else &"normal")
 	if st != _state:
 		_state = st
-		_show_glass(st == &"alarm")
-	_anim.paused = st == &"paused"
-	_glass.material = _mono_mat() if st == &"paused" else null  # pauza: klepsydra w szarości
 	_timer.text = Hourglass.format_mmss(_shown_ticks() + _drop_left())
 	var bump := _bump_t >= 0.0
 	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
@@ -332,37 +311,3 @@ static func paint_time(ci: CanvasItem, txt: String, mid: Vector2, k: float, col:
 				2:
 					ci.draw_string(f, at, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 			x += cell
-
-
-## Przesypywanie (taśma Animatora); bez taśmy – statyczna klepsydra.
-## 30.11 (pakiet 2): klepsydra z referencji panelu (`side_hourglass_v5`, statyczna HD) zamiast taśmy v3 – wygląd jak
-## w referencji ma pierwszeństwo; taśmy zostają jako zapas, gdy brak pliku.
-const PANEL_GLASS := &"side_hourglass_v5"
-
-
-func _show_glass(alarm: bool) -> void:
-	if UiAssets.has(PANEL_GLASS):
-		_anim.stop()
-		_glass.texture = UiAssets.texture(PANEL_GLASS, Vector2i(112, 162))
-		_glass.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED  # rozmiar z pliku (jak w referencji), bez skalowania
-		UiAssets.apply_filter(_glass, PANEL_GLASS)
-		return
-	_glass.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var aid := &"hourglass_alarm_flow" if alarm else &"hourglass_flow"
-	if _anim.play(aid, &"alarm_flow" if alarm else &"flow"):
-		UiAssets.apply_filter(_glass, aid)
-		return
-	var sid := &"ui_hourglass_alarm" if alarm else &"ui_hourglass"
-	_glass.texture = UiAssets.texture(sid, Vector2i(112, 168))
-	UiAssets.apply_filter(_glass, sid)
-
-
-func _mono_mat() -> ShaderMaterial:
-	if _mono == null:
-		_mono = ShaderMaterial.new()
-		_mono.shader = MONO
-		_mono.set_shader_parameter(&"col_dark", Pal.VOID_2)
-		_mono.set_shader_parameter(&"col_mid", Pal.ASH_LIGHT)
-		_mono.set_shader_parameter(&"col_light", Pal.FLESH_DARK)
-		_mono.set_shader_parameter(&"soft", true)
-	return _mono

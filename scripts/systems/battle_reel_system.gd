@@ -12,6 +12,9 @@
 # (na czas: dluzsze o n; natychmiastowe: n razy). Sloty zaklec (8, ostatni zablokowany): battle_slots.gd.
 # Zaklecia to dane battle_reels.spells{id: {effect}} wykonywane przez EffectSystem (zrodlo spell:<id>);
 # wzmacniaja Maszyny, nie zastepuja ich. Koniec trybu battle zdejmuje trwajace zaklecia.
+# Zaklecia do odblokowania (battle_reels.unlock): pool = nie wypadaja, dopoki nie ma ich w active; tyle samo wolnych
+# slotow (slots.open) musi na nie czekac. Wyscig szczurow: hall_brawl.gd, Wspolna wina: shared_blame.gd, Burza mozgow:
+# trap_abilities/field.gd precharge, Bomba zegarowa: hall_bomb.gd.
 # Stawka (battle_reels.stakes, tylko collect i platnosc waluta; akcja battle_set_stake {level}, darmowa): cost_mult ×
 # koszt, gain_mult × symbole wpadajace do komor (ulamki zostaja w komorze), overload = komora, ktora w tym kreceniu
 # przekroczy prog, rzuca o battle_reels.overload_count razy mocniej (tylko przy limicie ladunkow > 1).
@@ -29,6 +32,10 @@ const HallSmoke := preload("res://scripts/systems/hall_smoke.gd")
 const BattleTrigger := preload("res://scripts/systems/battle_trigger.gd")
 const BattleFuel := preload("res://scripts/systems/battle_fuel.gd")
 const BattleSlots := preload("res://scripts/systems/battle_slots.gd")
+const HallBrawl := preload("res://scripts/systems/hall_brawl.gd")
+const SharedBlame := preload("res://scripts/systems/shared_blame.gd")
+const HallBomb := preload("res://scripts/systems/hall_bomb.gd")
+const EFFECT_PRECHARGE: StringName = &"trap_abilities_charge"
 const STREAM: StringName = &"battle_reels"
 const KIND: StringName = &"battle"
 const ACTION_PULL: StringName = &"battle_pull"
@@ -76,6 +83,11 @@ var in_battle: bool = false
 var bounty: KillBounty = KillBounty.new()
 ## Dym na sali (efekt enemies_smoke_timed; snapshot battle_reels.smoke).
 var smoke: HallSmoke = HallSmoke.new()
+## Bojka na sali i wspolna wina (snapshot battle_reels.brawl, battle_reels.blame).
+var brawl: HallBrawl = HallBrawl.new()
+var blame: SharedBlame = SharedBlame.new()
+## Tykajace bomby (snapshot battle_reels.bomb).
+var bomb: HallBomb = HallBomb.new()
 ## Tryb wyzwalania (snapshot battle_reels.trigger) i gotowe komory (meters[].ready).
 var trigger: BattleTrigger = BattleTrigger.new()
 ## Otwarte sloty zaklec przy ostatnim battle_slots_changed (0 = jeszcze nie bylo).
@@ -95,6 +107,9 @@ func tick(_ticks: int = 1) -> void:
 	sync_trigger()
 	sync_slots()
 	smoke.tick()
+	brawl.tick()
+	blame.tick()
+	bomb.tick()
 	if not in_battle or charges >= charges_max():
 		return
 	charge_left_ticks -= 1
@@ -196,10 +211,21 @@ func meters_json() -> Array:
 			"ready": full})
 
 
+## Zaklecie z puli do odblokowania, ktorego jeszcze nie wlaczono (battle_reels.unlock).
+static func is_locked(id: String) -> bool:
+	return (_cfg("unlock.pool", []) as Array).has(id) and not (_cfg("unlock.active", []) as Array).has(id)
+
+
+## battle_reels.symbols z waga 0 przy zakleciach czekajacych na odblokowanie.
+static func symbols() -> Array:
+	return (_cfg("symbols", []) as Array).map(func(s: Dictionary) -> Dictionary:
+		return s.merged({"weight": 0}, true) if is_locked(str(s.get("spell", ""))) else s)
+
+
 ## Symbole, ktore moga wypasc (waga > 0), w kolejnosci z danych.
 static func symbol_ids() -> Array[String]:
 	var out: Array[String] = []
-	for s: Dictionary in _cfg("symbols", []):
+	for s: Dictionary in symbols():
 		if float(s.get("weight", 0.0)) > 0.0:
 			out.append(str(s["id"]))
 	return out
@@ -227,15 +253,24 @@ static func spell_effect(id: String) -> Dictionary:
 	return spec.get("effect_" + ReelCoinRain.mode(), spec.get("effect", {}))
 
 
+## Opis zaklecia z liczbami z danych ("" = zaklecie bez opisu).
+static func spell_desc(id: String) -> String:
+	var spec: Dictionary = (_cfg("spells", {}) as Dictionary).get(id, {})
+	return TextFmt.text(spec) if spec.has("desc_key") else ""
+
+
 ## Pozostaly czas dzialania zaklecia (0 = nie trwa) – z modow i boostow EffectSystem o jego zrodle
-## albo z dymu.
+## albo z dymu, bojki, wspolnej winy i lontu bomby.
 static func spell_left_s(id: String) -> float:
 	var until := 0
 	for list: Array in [Run.effects.layer.mods, Run.effects.machine_boosts]:
 		for m: Dictionary in list:
 			if m["source"] == _source(id):
 				until = maxi(until, int(m["until_tick"]))
-	return DB.balance.ticks_to_s(maxi(Run.battle.smoke.left_of(_source(id)), until - Run.life_time_ticks))
+	var hall := 0
+	for o: RefCounted in [Run.battle.smoke, Run.battle.brawl, Run.battle.blame, Run.battle.bomb]:
+		hall = maxi(hall, int(o.call(&"left_of", _source(id))))
+	return DB.balance.ticks_to_s(maxi(hall, until - Run.life_time_ticks))
 
 
 func actions() -> Array[Dictionary]:
@@ -286,6 +321,7 @@ func to_json() -> Dictionary:
 		"next_charge_s": DB.balance.ticks_to_s(charge_left_ticks), "symbols": symbol_ids(), "spins": spins,
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
 		"bounty": bounty.to_json(), "smoke": smoke.to_json(),
+		"brawl": brawl.to_json(), "blame": blame.to_json(), "bomb": bomb.to_json(),
 		"trigger": trigger.to_json(),
 	}
 
@@ -305,6 +341,9 @@ func sync() -> void:
 		Run.effects.remove_all(SOURCE_PREFIX)
 		bounty.stop()
 		smoke.stop()
+		brawl.stop()
+		blame.stop()
+		bomb.stop()
 		if str(_cfg("meters_persist", PERSIST_FLOOR)) == PERSIST_BATTLE or Run.phase.is_last_entry():
 			reset_meters()
 	EventBus.emit(&"reel_mode_changed", {"mode": String(reel_mode()),
@@ -377,7 +416,7 @@ func pull() -> Dictionary:
 	spins += 1
 	var ids: Array = []
 	var weights: Array = []
-	for s: Dictionary in _cfg("symbols", []):
+	for s: Dictionary in symbols():
 		ids.append(str(s["id"]))
 		weights.append(float(s.get("weight", 0.0)))
 	grid = []
@@ -532,6 +571,18 @@ static func _spell_of(sym: String) -> String:
 	return ""
 
 
+static func _validate_unlock(spells: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var pool: Array = _cfg("unlock.pool", [])
+	for id: String in pool:
+		if not spells.has(id):
+			out.append("balance.json battle_reels.unlock.pool: nieznane zaklecie '%s'" % id)
+	for id: String in _cfg("unlock.active", []):
+		if not pool.has(id):
+			out.append("balance.json battle_reels.unlock.active: '%s' spoza pool" % id)
+	return out
+
+
 ## Bledy battle_reels.* (DB.validate).
 static func validate() -> Array[String]:
 	var out: Array[String] = BattleTrigger.validate()
@@ -561,6 +612,7 @@ static func validate() -> Array[String]:
 		total += float(s.get("weight", 0.0))
 		if str(s.get("id", "")) == "" or not spells.has(str(s.get("spell", ""))):
 			out.append("balance.json battle_reels.symbols: symbol '%s' bez id albo znanego spell" % s.get("id", ""))
+	out.append_array(_validate_unlock(spells))
 	if total <= 0.0:
 		out.append("balance.json battle_reels.symbols: suma wag musi byc > 0")
 	for id: String in spells:
@@ -577,6 +629,14 @@ static func validate() -> Array[String]:
 			elif type == KillBounty.EFFECT:
 				for msg in KillBounty.validate(effect):
 					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+			elif type == HallBrawl.EFFECT or type == SharedBlame.EFFECT:
+				for msg in HallBrawl.validate(effect):
+					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+			elif type == HallBomb.EFFECT:
+				for msg in HallBomb.validate(effect):
+					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])
+			elif type == EFFECT_PRECHARGE and (float(effect["value"]) <= 0.0 or float(effect["value"]) > 1.0):
+				out.append("balance.json battle_reels.spells.%s: value od 0 do 1" % id)
 			elif type == HallSmoke.EFFECT:
 				for msg in HallSmoke.validate(effect):
 					out.append("balance.json battle_reels.spells.%s: %s" % [id, msg])

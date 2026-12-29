@@ -221,8 +221,7 @@ export const ICONS = {
     goldWatch(new Cells(k, 20.8, 15, 21));
   },
 
-  schematic_sheet(k) { ICONS.schematic(k, false); },  // sam rysunek: lot i podpis pokazu wygranej
-  schematic(k, knife = true) {
+  schematic(k) {  // sam rysunek – bez noża i krwi (autor 29.12.2026)
     const c = new Cells(k, 22, 15, 22);
     const edge = [[3, 6.2], [9, 5.6], [9.6, 6], [16, 4.9], [22, 4.4], [22.7, 5], [30, 3.7], [36.5, 3.2], [37, 8], [38, 8.6], [38.4, 14], [39.2, 14.6], [40, 23.4],
       [36, 23.2], [33, 24], [32.4, 28.6], [24, 28.8], [23.4, 28.2], [16, 28.6], [6.4, 28], [6, 21], [5, 20.4], [4.6, 13], [3.8, 12.4]];
@@ -240,23 +239,6 @@ export const ICONS = {
     c.poly(ellipse(22, 17, 3), 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 1.3)] });
     for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.6; c.line(22 + 2.8 * Math.cos(a), 17 + 2.8 * Math.sin(a), 22 + 5.8 * Math.cos(a), 17 + 5.8 * Math.sin(a), 0.9, 0.9, { ramp: 'grey', part: 1 }); }
     c.ring(22, 17, 0.95, 6.5, 0.16, { ramp: 'cloth', part: 1 });
-    if (!knife) return;
-    // krew spod ostrza
-    c.poly(smooth([[19.4, 18.4], [21, 16.6], [24, 16.6], [26.6, 18.4], [26.4, 20], [25.8, 23.8], [25, 23.8], [24.7, 20.8], [23.4, 21], [22.7, 27.2], [21.2, 27.2], [21, 21], [19.8, 20.2]], 200),
-      1.05, { ramp: 'red', part: 3, h: 0.3, bevel: 0.35, lift: 0.5 });
-    // nóż wbity z prawej-góry: ostrze z granią, jelec, rękojeść z owijką, głowica
-    const B = [23, 20.4], E = [32.6, 8.6], l = Math.hypot(E[0] - B[0], E[1] - B[1]), u = [(E[0] - B[0]) / l, (E[1] - B[1]) / l], v = [u[1], -u[0]];
-    const P = (a, b) => [B[0] + u[0] * a + v[0] * b, B[1] + u[1] * a + v[1] * b];
-    const facet = (pts, tone) => c.poly(pts, 4, { ramp: 'steel', part: 4, h: 0.4, bevel: 0.05, tone });
-    facet([P(0, 0), P(5, -2.1), P(l, -2.1), P(l, 0)], 1.5);
-    facet([P(0, 0), P(l, 0), P(l, 2.1), P(5, 2.1)], 0.6);
-    c.line(...P(6.4, -0.5), ...P(l, -0.5), 0.4, 4.6, { ramp: 'steel', part: 4, tone: 0.75 });
-    c.tube([[...P(l, -4.6), 0], [...P(l + 0.4, 0), 0.4], [...P(l, 4.6), 0]], 1.15, 5, { ramp: 'steel', part: 5 });
-    for (const q of [-4.6, 4.6]) c.ball(...P(l, q), 5, 1.35, { ramp: 'steel', part: 6 });
-    const a0 = l + 1.2, a1 = l + 7.2;
-    c.tube([P(a0, 0), P((a0 + a1) / 2, 0), P(a1, 0)], 1.9, 5, { ramp: 'red', part: 7 });
-    for (let i = 0; i < 4; i++) { const a = a0 + 0.9 + i * 1.35; c.tube([[...P(a, -1.95), 0], [...P(a + 0.35, 0), 1.9], [...P(a + 0.7, 1.95), 0]], 0.2, 5, { ramp: 'red', part: 7, tone: 0.2 }); }
-    c.geo(new THREE.SphereGeometry(2.3, 40, 30), ...P(a1 + 1.4, 0), 5, { ramp: 'bone', part: 8 });
   },
 
   jackpot(k) {

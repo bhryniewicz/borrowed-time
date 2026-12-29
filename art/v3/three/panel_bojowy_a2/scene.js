@@ -64,7 +64,7 @@ function wheel(x, y, z, n, mod, dir, ph, m = M.BRASS, spokes = 5, d = 3) {
   rivet(0, 0, d + 4, Math.max(2, mod * n * .05), g); wheels.push([g, n, dir, ph]); return g;
 }
 
-// ================= PIERŚCIEŃ ZEGARA: 12 kamieni z cyfrą, między nimi 12 cegieł, cztery z lampkami =================
+// ================= PIERŚCIEŃ ZEGARA: 12 kamieni z cyfrą, między nimi 12 gładkich cegieł – nic więcej (31.12.2026) =================
 const J = rnd(77), jit = (k) => (J() - .5) * k;
 const HOUR = 9.6, GAP = .55;  // pół kąta kamienia z cyfrą, spoina (stopnie)
 function wedge(r0, r1, a0, a1, d, bev, m, z, o = 0) {  // klin muru: krzywe rogi, miękka faza
@@ -76,13 +76,10 @@ function wedge(r0, r1, a0, a1, d, bev, m, z, o = 0) {  // klin muru: krzywe rogi
 mesh(new T.CircleGeometry(222, 96), M.RECESS, CX, CY, .5);
 mesh(ringG(251, 212, 7, 1.5), M.RECESS, CX, CY, 3);                 // zaprawa
 mesh(new T.TorusGeometry(251.5, 3.4, 12, 200), M.DARK, CX, CY, 8);  // żelazna obręcz
-mesh(new T.TorusGeometry(214.5, 3.6, 12, 200), M.BRASS, CX, CY, 12);
+mesh(new T.TorusGeometry(214.5, 3.2, 12, 200), M.DARK, CX, CY, 10);
 for (let k = 0; k < 12; k++) {
   wedge(217, 249, k * 30 - HOUR + GAP, k * 30 + HOUR - GAP, 9, 3.6, M.BLOCK, 7, 7);
   wedge(218.5, 247, k * 30 + HOUR + GAP, k * 30 + 30 - HOUR - GAP, 6, 3.6, M.BRICK, 6);
-  if ([2, 3, 8, 9].includes(k)) for (const q of [-3.7, 3.7]) {  // lampki tylko tam, gdzie nic ich nie zasłania
-    const a = (k * 30 + 15 + q) * Math.PI / 180, x = CX + Math.sin(a) * 233, y = CY - Math.cos(a) * 233;
-    mesh(new T.TorusGeometry(6.8, 2.1, 10, 30), M.BRASS, x, y, 15); mesh(ball(6), M.CORE, x, y, 11, scene, 8); }
 }
 // za szkłem: jedna duża zębatka z każdej strony i druga, ciemna, pod nią
 for (const s of [-1, 1]) { wheel(CX + s * 163, 398, 5, 14, 8, s, 0, M.BRASS, 5, 4); wheel(CX + s * 150, 494, 3, 10, 8, -s, .25, M.DARK, 4, 3); }
@@ -96,14 +93,20 @@ for (const s of [-1, 1]) {
     mesh(plate([[s * -30, t * -17], [s * 12, t * -17], [s * 20, t * -9], [s * 20, t * 30], [s * 6, t * 30], [s * 6, t * 4], [s * -4, t * -4], [s * -30, t * -4]], 8, 3.4), M.STEEL, 0, 0, 0, g);
     rivet(s * 8, t * -5, 12, 4.6, g); }
 }
-// ================= SZCZYT: izolatory na filarach, pierścień za kapturem =================
+// ================= SZCZYT: izolatory na filarach, kamienna nisza kaptura z progiem (kaptur: kaptur.py) =================
 for (const s of [0, 1]) {
   const g = group(s ? 435 : 84, 0, 24);
   mesh(plate(cham(48, 12, 4), 20, 3), M.STEEL, 0, 127, -18, g);
   for (let k = 0; k < 4; k++) mesh(lathe([[0, -6], [5.4, -6], [13.5 + k * 2.4, 1], [13.5 + k * 2.4, 3.4], [5.4, 6], [0, 6]]), M.CERAM, 0, 80 + k * 12, 0, g);
   mesh(cyl(4, 5, 16, 14), M.STEEL, 0, 72, 0, g); mesh(ball(9), M.STEEL, 0, 60, 0, g);
 }
-{ const g = group(CX, 126, .2); mesh(new T.CircleGeometry(68, 60), M.RECESS, 0, 0, 0, g); mesh(ringG(78, 62, 2, 3.4), M.STEEL, 0, 0, 3.4, g); }
+{ mesh(new T.CircleGeometry(70, 60), M.RECESS, CX, 118, 14);
+  const at = (r, a) => [Math.sin(a) * r, -Math.cos(a) * r];
+  for (let k = -5; k <= 5; k++) { const a0 = (k - .5) * .52 + .012, a1 = (k + .5) * .52 - .012, P = [], r1 = 82 + jit(1.6);
+    for (let i = 0; i <= 6; i++) P.push(at(r1 - (i % 6 ? 0 : 2), a0 + (a1 - a0) * i / 6));
+    for (let i = 6; i >= 0; i--) P.push(at(63, a0 + (a1 - a0) * i / 6));
+    mesh(plate(P, 12, 3.4), M.BRICK, CX, 118, 20); }
+  mesh(plate([[-86, -9], [86, -9], [90, 0], [84, 12], [-84, 12], [-90, 0]], 18, 4), M.BRICK, CX, 184, 24); }  // próg z lampkami ładunku
 
 // ================= BAŃKI Z DUCHAMI =================
 const TX = 47, TY0 = 636, TY1 = 772;
@@ -117,7 +120,7 @@ for (const s of [0, 1]) {
   mesh(lathe([[0, -16], [11, -16], [15, -13], [19, -4], [26, 0], [27, 4], [27, 9], [23, 12], [0, 12]], 40), M.STEEL, 0, 630, 0, g);     // żelazna czapka
   mesh(lathe([[0, -11], [25, -11], [27, -8], [27, -3], [23, 0], [0, 0]], 40), M.STEEL, 0, 778, 0, g);
   mesh(plate(cham(74, 28, 5), 26, 4), M.BLOCK, 0, 792, -22, g);                    // kamienna stopa
-  const v = hose([[x, 622, 24], [x, 604, 24], [xx(44), 588, 22], [xx(52), 568, 20], [xx(74), 548, 16]], 9, M.CABLE, 7); clampOn(v, .03, 9, M.STEEL); clampOn(v, .93, 9, M.STEEL);
+  const v = hose([[x, 622, 24], [x, 604, 24], [xx(44), 588, 22], [xx(52), 568, 20], [xx(74), 548, 16]], 9, M.CABLE, 7); clampOn(v, .03, 9, M.STEEL);
 }
 // ================= OKIENKO CZASU I KIESZEŃ WALUTY =================
 mesh(holed(cham(202, 78, 13), cham(178, 52, 7), 12, 4), M.STEEL, CX, 643, 20, scene, 60); mesh(new T.PlaneGeometry(182, 56), M.RECESS, CX, 643, 27, scene);
@@ -125,9 +128,8 @@ mesh(holed(cham(330, 118, 15), cham(306, 94, 9), 12, 4), M.STEEL, CX, 748, 8, sc
 for (const a of [-1, 1]) for (const b of [-1, 1]) rivet(CX + a * 154, 748 + b * 48, 22, 4, scene);
 
 // --- wskazówki (osobno, pion w górę; środek obrotu = środek tarczy) ---
-const hands = [group(CX, CY, 60), group(CX, CY, 60)];
-{ const [h, m] = hands;
-  mesh(plate([[-9, -206], [9, -206], [6, -220], [15, -230], [0, -257], [-15, -230], [-6, -220]], 6, 2.4), M.ENAMEL, 0, 0, 0, h);
+const hands = [group(CX, CY, 60)];
+{ const [m] = hands;
   mesh(plate([[-6, -206], [6, -206], [3, -240], [0, -256], [-3, -240]], 5, 1.6), M.RED, 0, 0, 0, m); }
 
 // --- łuki ---
@@ -153,10 +155,10 @@ function pass(kind) {
 }
 const only = (list) => scene.children.forEach((c) => { c.visible = list ? list.includes(c) : !hands.includes(c); });
 window.api = {
-  shots: () => (new URLSearchParams(location.search).get('only') || ['f0', ...[...Array(GEARS).keys()].slice(1).map((i) => 'w' + i), ...[...Array(ARC).keys()].flatMap((i) => ['a' + i, 's' + i]), 'h0', 'h1'].join()).split(','),
+  shots: () => (new URLSearchParams(location.search).get('only') || ['f0', ...[...Array(GEARS).keys()].slice(1).map((i) => 'w' + i), ...[...Array(ARC).keys()].flatMap((i) => ['a' + i, 's' + i]), 'h0'].join()).split(','),
   render: (n) => { const f = +n.slice(1);
     if ('as'.includes(n[0])) { arcs.clear(); ({ a: bigArc, s: slotArc })[n[0]](f); return { a: pass('a') }; }
-    if (n[0] === 'h') only([[hands[0]], [hands[1]]][f]); else { only(null); gearsAt(n[0] === 'w' ? f / GEARS : 0); }
+    if (n[0] === 'h') only([hands[f]]); else { only(null); gearsAt(n[0] === 'w' ? f / GEARS : 0); }
     const o = { n: pass('n'), i: pass('i'), z: pass('z') }; if (n === 'f0') o.g = pass('g'); return o; },
   data: () => ({ GEARS, ARC, M }),
 };
