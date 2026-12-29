@@ -27,7 +27,7 @@ const BREW := "brew"
 const CHAMBER := "chamber"
 const AREA := Vector2(1920, 1080)  # węzeł bez rozmiaru wypada z rysowania
 const BALL := 0.586  # średnica kuli w kadrze oprawy
-const HEAD := -300.0
+const HEAD := -190.0  # postać pełznie nisko
 const FIELD := Rect2(110, 206, 1240, 604)  # tu mieści się środek znaku
 const LINE_H := 44.0  # zdanie zapowiedzi z odstępem
 const SIGN_UP := 66.0  # od środka znaku do jego góry
@@ -241,13 +241,18 @@ static func _tape_k(fig: BossFigure) -> float:
 	return sprite.size.x / maxf(1.0, sprite.texture.get_width())
 
 
+## W którą stronę zwrócona jest postać teraz: na czas ciosu odwraca się od kierunku marszu.
+static func _facing(fig: BossFigure) -> float:
+	return (fig.get_child(0) as Control).scale.x if fig != null else 1.0
+
+
 ## Punkt kolby w świecie: `i` 2 – szyjka, 4 – środek.
 func _flask_at(i: int) -> Vector2:
 	var fig: BossFigure = _hub.boss()
 	var at := _spot(fig) if fig != null and fig.active() else []
 	if at.is_empty():
-		return _feet + Vector2(0, -140)
-	return _feet + Vector2(float(at[i]) * fig.face, float(at[i + 1])) * _tape_k(fig)
+		return _feet + Vector2(-45.0 * _facing(fig), -62.0)
+	return _feet + Vector2(float(at[i]) * _facing(fig), float(at[i + 1])) * _tape_k(fig)
 
 
 func _paint_flasks() -> void:
@@ -480,12 +485,12 @@ func _spawn(id: StringName, at: Vector2, pin: Vector2, px: float, time: float) -
 		return
 	var fig: BossFigure = _hub.boss()
 	_fx.append({"id": id, "at": at, "box": Rect2(-pin * px, Vector2.ONE * px), "t": 0.0, "s": time,
-		"face": fig.face if fig != null else 1.0})
+		"face": _facing(fig)})
 
 
 func _mouth() -> Vector2:
 	var fig: BossFigure = _hub.boss()
-	return _feet + Vector2(float(_cfg["mouth"][0]) * (fig.face if fig != null else 1.0), float(_cfg["mouth"][1]))
+	return _feet + Vector2(float(_cfg["mouth"][0]) * _facing(fig), float(_cfg["mouth"][1]))
 
 
 func _on_fired(p: Dictionary) -> void:

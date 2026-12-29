@@ -13,6 +13,7 @@ export const POSE = { rest: {
   jetA: 0, jetB: 0, splash: 0, burst: 0, burstR: 3,   // wyrzut szlamu (czoło, ogon), jego rozbryzg, rozprysk masy i zasięg
   wheel: 0, wflat: .95, wrot: 0, wx: 0, wy: 0,        // obrót zaworu; okno: spłaszczenie (leży), przechył, przesunięcie
   armL: 0, armR: 0, foreL: 0, foreR: 0, curlL: 0, curlR: 0,   // barki, łokcie (L: − w górę, R: + w górę), zaciśnięcie palców
+  gripL: null, gripR: null, rock: 0, // chód: dłoń trzyma posadzkę [x, y, kąt dłoni, wysunięcie w głąb]; kołysanie twarzy (rad)
   pipe: 0, rattle: 0,                // przechył rur, ich drżenie
   spark: 1, sph: 0, dim: 1,          // wyładowania (0 = brak), ich kształt, światło szyby
   melt: 0, sink: 0, dis: 0, rip: 0 } };       // topnienie w kałużę, tonięcie rąk, rozpad od dołu, rozdarcie
@@ -21,12 +22,17 @@ export const TAPES = [
   { name: 'idle', frames: 24, fps: 10, loop: true, hit: null, lag: 3 }, { name: 'walk', frames: 24, fps: 12, loop: true, hit: null, lag: 3.5 },
   { name: 'attack', frames: 16, fps: 14, loop: false, hit: 10, lag: .9 }, { name: 'hit', frames: 8, fps: 24, loop: false, hit: 0, lag: .8 }, { name: 'die', frames: 24, fps: 14, loop: false, hit: 16, lag: 1.2 }];
 export const REST = ['rest', 0]; export const tape = (n) => TAPES.find((t) => t.name === n);
-const mix = (a, b, w) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + ((b[k] ?? a[k]) - a[k]) * w]));
+const mix = (a, b, w) => Object.fromEntries(Object.keys(a).map((k) => [k, typeof a[k] === 'number' ? a[k] + ((b[k] ?? a[k]) - a[k]) * w : a[k]]));
 /** klucze [[klatka, pola…]]: pola przechodzą gładko do następnego klucza, w którym występują */
 const keys = (base, K, t) => { const o = { ...base }, F = new Set(K.flatMap((k) => Object.keys(k[1]))); for (const f of F) { const L = K.filter((k) => f in k[1]); let p = [0, { [f]: base[f] }], v = null; for (const k of L) { if (t <= k[0]) { v = p[1][f] + (k[1][f] - p[1][f]) * (k[0] === p[0] ? 1 : sm((t - p[0]) / (k[0] - p[0]))); break; } p = k; } o[f] = v ?? p[1][f]; } return o; };
 const wrap = (u) => u - Math.floor(u), hump = (u, a, b, c) => { u = wrap(u - a); b -= a; c -= a; return u < b ? sm(u / b) : u < c ? 1 - sm((u - b) / (c - b)) : 0; };   // szczyt w b, zero w a i c
 /** skok pełznięcia: krótkie pchnięcie do przodu, potem masa zostaje w tyle za marszem */
 const haul = (u) => { u = wrap(u); return sm((u - .12) / .36) - u - .02; };
+/** droga na pętlę chodu: walk_px_s 45 × 2 s / (0,807 px ekranu na px taśmy × 32) – dłoń na posadzce się nie ślizga */
+const STEP = 3.485, HOLD = .60;
+/** ręka: u 0…HOLD trzyma posadzkę (względem masy jedzie w tył), potem odrywa się i sięga w przód -> [x, y, kąt, palce] */
+const grip = (u, xf, y0) => { u = wrap(u); if (u < HOLD) { const g = u / HOLD, hook = sm(g / .2), off = sm((g - .84) / .16); return [xf - STEP * u, y0 - .06 * hook * (1 - off) + .10 * off, -.10 * hook + .10 * off, .04 + .34 * hook - .14 * off]; }
+  const g = (u - HOLD) / (1 - HOLD), e = sm(g), up = S(Math.PI * g ** .85); return [xf - STEP * HOLD * (1 - e), y0 + .10 * (1 - g) + 1.35 * up, .22 * up, .24 * (1 - g) - .42 * up + .04 * g]; };
 const loop = (name, t) => { const u = wrap(t / 24), h = u * TAU, q = { ...POSE.rest }, walk = name === 'walk';
   q.ph = .6 + h; q.run = .25 + u; q.dropU = u; q.dropK = 1; q.bub = 1; q.sph = Math.floor(u * 12) * .31; q.spark = .55 + .45 * S(Math.floor(u * 12) * 2.4); q.boil = .10; q.amp = walk ? .035 : .06;
   if (!walk) {   // ciśnienie rośnie od dołu, dochodzi do kaptura i uchodzi ujściami
@@ -34,11 +40,15 @@ const loop = (name, t) => { const u = wrap(t / 24), h = u * TAU, q = { ...POSE.r
     q.hood = .05 + .28 * hump(u, .42, .68, .98); q.head = .05 * S(h - 2.4) - .07 * out; q.lean = .13 * S(h - 1); q.open = 1 - .16 * hump(u, .1, .5, .7) + .34 * out; q.m0 = .30 * out; [1, 2, 3, 4, 5, 6].forEach((k) => { q['m' + k] = .16 * S(h * 2 + k * 1.9) * .5 + .30 * hump(u - [0, .10, .08, .02, -.02, -.08, -.14][k], .5, .62, .8); });
     q.drip = 1 + .22 * out - .10 * p; q.swing = .16 * S(h - 1.6); q.wheel = .62 * sm((u - .1) / .5) * (1 - sm((u - .64) / .12)) + (u > .7 ? .14 * S((u - .7) * 42) * Math.exp(-(u - .7) * 14) : 0); q.dim = 1 + .22 * p - .22 * out;
     q.armL = .09 * S(h - 1.4) - .07 * p; q.armR = -.09 * S(h - 1.7) + .07 * p; q.foreL = .10 * S(h - 2.2); q.foreR = -.10 * S(h - 2.5); q.curlL = .16 * S(h - 2.8); q.curlR = .16 * S(h - 3.1); q.rattle = .5 * p; q.pipe = .025 * S(h - 2); return q; }
-  // pełznięcie: przód wylewa się i przywiera, brzuch dociąga, tył i kaptur doganiają, całość siada
-  const A = 2.0, land = hump(u, .40, .58, .92), pull = hump(u, .14, .40, .62); q.front = A * haul(u) + .25; q.dx = A * haul(u - .13) + .35; q.rear = A * .75 * haul(u - .24) + .15; q.lean = .42 + .34 * S(h - .9); q.sag = .06 + .55 * land - .10 * pull; q.press = .55 * pull + .22 * land; q.bulb = .18 + .45 * sm((u - .14) / .5);
-  q.hood = .10 * S(h - 2.2); q.head = -.06 + .07 * S(h - 2.5); q.open = 1 + .26 * land - .10 * pull; [1, 2, 3, 4, 5, 6, 0].forEach((k) => { q['m' + k] = .13 * S(h * 2 + k * 1.7); }); q.drip = 1 + .16 * land; q.swing = -.12 + .42 * S(h - 2.0);
-  q.wheel = .34 * S(h - .6) + .10 * S(h * 2 - 1.2); q.dim = 1 + .12 * pull; q.armR = .20 * S(h + .3) + .10; q.foreR = .22 * S(h - .5); q.curlR = -.05 + .30 * S(h - 1.5); q.armL = .16 * S(h - 2.2) + .10; q.foreL = .16 * S(h - 3.0) + .06; q.curlL = .10 + .20 * S(h - 3.4); q.pipe = .05 * S(h - 2.6); q.rattle = .4 * land; return q; };
-const MID = () => ({ ...mix(loop('idle', 0), loop('walk', 0), .5), ph: .6, run: .25, dropU: 0, sph: 0 });
+  // pełznięcie: ręce na przemian sięgają, wbijają palce w posadzkę i ciągną; po każdym zaczepieniu masa rusza, brzuch faluje, tył i kaptur doganiają
+  const v = wrap(u * 2), hv = v * TAU, A = 1.35, pull = hump(v, .06, .34, .66), land = hump(v, .46, .72, 1.04);
+  q.front = A * haul(v) + .30; q.dx = A * haul(v - .12) + .30; q.rear = A * 1.05 * haul(v - .30) + .05; q.lean = .34 + .36 * S(hv - 1.1) + .10 * S(h - .6); q.sag = .10 + .62 * land - .18 * pull; q.press = .70 * pull + .10 * land; q.bulb = .06 + .70 * sm((v - .06) / .62);
+  q.hood = .06 + .16 * S(hv - 2.2); q.head = -.05 + .10 * S(hv - 2.7) + .05 * S(h - 1); q.open = 1 + .24 * land - .12 * pull; [1, 2, 3, 4, 5, 6, 0].forEach((k) => { q['m' + k] = .15 * S(h * 2 + k * 1.7); }); q.rock = .13; q.drip = 1 + .16 * land; q.swing = -.18 + .50 * S(hv - 2.2);
+  q.wheel = .40 * S(h - .6) + .16 * S(hv - 1.2); q.dim = 1 + .14 * pull; q.pipe = .055 * S(hv - 2.6); q.rattle = .4 * land;
+  const R = grip(u, 8.45, 1.92), L = grip(u + .5, -3.55, 1.86); q.gripR = [R[0], R[1], -.12 + R[2], .5]; q.curlR = R[3]; q.gripL = [L[0], L[1], .52 + L[2], 1.9]; q.curlL = L[3]; return q; };
+/** poza między staniem a dawnym chodem (28.12.2026): od niej liczone są cios, trafienie i śmierć – zmiana chodu ich nie rusza */
+const WAS = {amp: 0.035, dx: 0.57, lean: 0.1537, sag: 0.06, front: 0.21, rear: 0.48, bulb: 0.18, head: -0.1019, hood: -0.0808, open: 1, m1: 0.1289, m2: -0.0332, m3: -0.1204, m4: 0.0642, m5: 0.1038, m6: -0.091, m0: 0, drip: 1, swing: -0.5019, wheel: -0.2852, armL: -0.0294, armR: 0.1591, foreL: 0.0374, foreR: -0.1055, curlL: 0.1511, curlR: -0.3492, pipe: -0.0258, dim: 1};
+const MID = () => ({ ...mix(loop('idle', 0), WAS, .5), ph: .6, run: .25, dropU: 0, sph: 0 });
 const back = (o, base) => Object.fromEntries(Object.keys(o).map((k) => [k, base[k]]));
 function raw(name, t) {
   if (POSE[name]) return POSE[name]; if (name === 'idle' || name === 'walk') return loop(name, t);

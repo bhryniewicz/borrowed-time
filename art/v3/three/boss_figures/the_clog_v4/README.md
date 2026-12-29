@@ -9,3 +9,4 @@ THREE_DIR=… node punkty.mjs > data/boss_fx/the_clog.json                      
 `parts.js` klocki, `figure.js` budowa, `ruch.js` pozy i taśmy (pola opisane w pliku), `siatki.mjs` + `raster.c` bufory (gcc), `paint.py` farba, `look.json` barwy, `plansza.py` porównanie, `film_probe.gd.txt` film z walki.
 idle 24 · walk 24 · attack 16 (cios 10) · hit 8 · die 24 (rozerwanie 8, zawór pada 16). Stopy (242, 384), plik liczony pod wspólne `ui.creature_look` (bez `look` we wpisie).
 Góra masy czyta pozę sprzed `lag` klatek (`q.late`). W śmierci masa się spłaszcza, a rury, okno, ujścia i ręce (`grp`) opadają sztywno. Liczba i siatka części musi być w każdej pozie ta sama.
+Chód (29.12.2026): dłonie trzymają posadzkę (`gripL/gripR`, układ figury), ramię obraca się i ciągnie jak smoła; `STEP` pasuje do `walk_px_s` 45. Cios, trafienie i śmierć liczą się od stałej `WAS` (dawny chód), więc zmiana chodu ich nie rusza.
