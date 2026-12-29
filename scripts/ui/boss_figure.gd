@@ -7,7 +7,8 @@
 # zapasowo `boss_mini` / `boss_main` (źródła wszystkich: art/v3/three/boss_figures/).
 # Sprite × ZOOM = rozmiar na ekranie, taśmy skaluje `figure_h`. „Ogranicz ruch”: bez drgania, błysku i rozpadu.
 # Pola wpisu figury w data/assets.json: `no_flip` – nie odbija się w lewo (napisy na postaci), `look` – jej jasność
-# zamiast wspólnej (ciemne postacie; gain, gamma). Kontur jest jeden dla wszystkich: ui.creature_outline.
+# zamiast wspólnej (ciemne postacie; gain, gamma), `smoke` – postać z dymu: shaders/boss_smoke.gdshader (pola = parametry),
+# bez konturu. Kontur jest jeden dla wszystkich: ui.creature_outline.
 class_name BossFigure
 extends Control
 
@@ -23,6 +24,7 @@ const BOB := 6.0
 const REST_S := 0.15
 const LUNGE_ROAD_S := 2.2  # w marszu: zamach, potem kilka kroków
 const LOOK := preload("res://scripts/ui/creature_look.gd")
+const SMOKE := preload("res://shaders/boss_smoke.gdshader")
 const FLASH_S := 0.1
 const SHAKE: Array[float] = [6.0, -5.0, 4.0, -2.0, 1.0]
 const SHAKE_STEP_S := 0.035
@@ -113,6 +115,11 @@ func enter(boss: Dictionary, wait_s := 0.0) -> void:
 	_art = art_of(boss)
 	_turns = not bool(UiAssets.entry(_art).get("no_flip", false))
 	_mat = LOOK.material(true, UiAssets.entry(_art).get("look", {}))
+	var smoke_look: Dictionary = UiAssets.entry(_art).get("smoke", {})
+	if not smoke_look.is_empty():
+		_mat.shader = SMOKE
+		for k: String in smoke_look:
+			_mat.set_shader_parameter(StringName(k), float(smoke_look[k]))
 	_sprite.material = _mat
 	var tex := UiAssets.texture(_art)
 	_px = tex.get_size() * ZOOM
@@ -305,6 +312,9 @@ func _lunge_u() -> float:
 func _apply() -> void:
 	visible = _wait <= 0.0
 	var calm := Settings.reduce_motion
+	if _mat.shader == SMOKE:
+		_mat.set_shader_parameter(&"t", 0.0 if calm else _in_t)
+		_mat.set_shader_parameter(&"blend", _tape.to_next())
 	var a := 1.0 if calm else RISE_A[mini(int(_in_t / RISE_STEP_S), RISE_A.size() - 1)]
 	if _die_t >= 0.0 and _tape.state != &"die":
 		a = 1.0 - floorf(_die_t / DIE_S * RISE_A.size()) / RISE_A.size()

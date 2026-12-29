@@ -1,7 +1,8 @@
 # MachineHealthView – życie Maszyny w pętli piętra (25.12.2026; dziecko MachineView, dane `hp`, `hp_max`, `broken`
 # ze snapshotu): cienki pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`.
 # Zniszczona – bez paska, szara i przekrzywiona (sadza, dym, trójkątny znak: machine_damage_fx.gd). W fazach naprawy
-# nad bryłą kamienny przycisk: klucz i cena w Zaworach (akcja `repair_machine`, przekazuje ją FloorView). Naprawiona –
+# (tylko przygotowanie, nigdy walka) nad bryłą tabliczka-przycisk: klucz na kole zaworu i cena w Zaworach (akcja
+# `repair_machine`, przekazuje ją FloorView); ramka jak w płytkach stanu (machine_state_tag.gd). Naprawiona –
 # krótki błysk; gdy salę zasłania karta, błysk czeka na jej zamknięcie. „Ogranicz ruch”: bez drgań, iskier i błysku.
 # Nic nie liczy.
 class_name MachineHealthView
@@ -28,11 +29,12 @@ const DEAD_TILT := 5.0
 const FIX_S := 0.35
 const FIX_WAIT_S := 0.25  # po zamknięciu karty: zasłona musi najpierw zjechać z sali
 const OFF_S := 0.18  # gaśnięcie i zapalanie wyłączonej
-const BUTTON_H := 36.0
-const GAP := 3.0  # przycisk naprawy nad paskiem
-const ICON := 24.0
-const WRENCH := &"icon_repair"
-const SCRAP := &"icon_scrap_s"
+const TAG_H := 44.0  # tabliczka naprawy
+const TAG_PAD := 12.0  # od brzegu do ikony i od liczby do brzegu
+const TAG_GAP := 10.0  # między ikoną a liczbą
+const TAG_UP := 8.0  # nad paskiem życia, a u zniszczonej (bez paska) nad bryłą
+const ICON := 32.0
+const REPAIR := &"icon_repair"
 
 var hp := 0
 var hp_max := 0
@@ -49,6 +51,7 @@ var _fix_t := INF
 var _bar := Rect2(Vector2.ZERO, BAR)  # w układzie MachineView
 var _id := -1
 var _button := Control.new()
+var _icon: TextureRect
 var _action: Dictionary = {}
 var _hot := false
 var _dark := false  # stwór ją wyłączył
@@ -65,6 +68,9 @@ func _init() -> void:
 	_button.gui_input.connect(_on_button)
 	_button.mouse_entered.connect(_set_hot.bind(true))
 	_button.mouse_exited.connect(_set_hot.bind(false))
+	_icon = UiAssets.boxed(REPAIR, Vector2(ICON, ICON))
+	_icon.position = Vector2(TAG_PAD, (TAG_H - ICON) * 0.5)
+	_button.add_child(_icon)
 	add_child(_button)
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"dead_tint", Pal.ASH_LIGHT)
@@ -94,8 +100,13 @@ func sync(m: Dictionary, art: TextureRect, top: float) -> void:
 	_dark = not broken and float(m.get("disabled_s", 0.0)) > 0.0
 	visible = hp_max > 0
 	_bar.position = Vector2((MachineView.SIZE.x - BAR.x) * 0.5, top - BAR_UP - BAR.y).round()
+	_place_button()
+
+
+## Na osi Maszyny, w stałym odstępie nad paskiem albo wrakiem.
+func _place_button() -> void:
 	_button.position = Vector2(roundf((MachineView.SIZE.x - _button.size.x) * 0.5),
-		(_bar.end.y if broken else _bar.position.y - GAP) - BUTTON_H)
+		(_bar.end.y if broken else _bar.position.y) - TAG_UP - TAG_H)
 
 
 func bar_visible() -> bool:
@@ -124,14 +135,17 @@ func set_repair(a: Dictionary) -> void:
 	if not bool(a.get("enabled", false)):
 		tip += "\n" + SurvivorBits.why(a)
 	_button.tooltip_text = tip
-	var f := get_theme_font(&"font", &"LabelTitle")
-	var w := f.get_string_size(_price(), HORIZONTAL_ALIGNMENT_LEFT, -1, _px()).x
-	_button.size = Vector2(snappedf(ICON * 2.0 + w + 30.0, U), BUTTON_H)
+	_button.size = Vector2(snappedf(TAG_PAD * 2.0 + ICON + TAG_GAP + _price_w(), 2.0), TAG_H)
+	_place_button()
 	_button.queue_redraw()
 
 
 func _price() -> String:
 	return str(int((_action.get("cost", {}) as Dictionary).get("scrap", 0)))
+
+
+func _price_w() -> float:
+	return get_theme_font(&"font", &"LabelTitle").get_string_size(_price(), HORIZONTAL_ALIGNMENT_LEFT, -1, _px()).x
 
 
 func _px() -> int:
@@ -250,16 +264,14 @@ func _draw_sparks() -> void:
 func _draw_button() -> void:
 	var ok := bool(_action.get("enabled", false))
 	var r := Rect2(Vector2.ZERO, _button.size)
+	var edge := (Pal.BONE if _hot else Pal.FLESH) if ok else Pal.ASH_LIGHT
 	_button.draw_rect(Rect2(Vector2(U, U), r.size), Pal.INK)
 	_button.draw_rect(r, Pal.VOID)
-	_button.draw_rect(r.grow(-U), (Pal.BONE if _hot else Pal.FLESH) if ok else Pal.PANEL)
-	_button.draw_rect(r.grow(-U * 2.0), (Pal.ASH_LIGHT if _hot else Pal.PANEL) if ok else Pal.VOID_2)
-	var dim := Color.WHITE if ok else Color.WHITE.darkened(0.45)
-	var y := (BUTTON_H - ICON) * 0.5
-	_button.draw_texture_rect(UiAssets.texture(WRENCH), Rect2(9, y, ICON, ICON), false, dim)
-	_button.draw_texture_rect(UiAssets.texture(SCRAP), Rect2(r.size.x - 9 - ICON, y, ICON, ICON), false, dim)
-	PhaseBossBar.say(_button, get_theme_font(&"font", &"LabelTitle"), _px(), _price(), r.get_center(),
-		Pal.BONE if ok else Pal.ALARM)
+	_button.draw_rect(r.grow(-1.0), edge)
+	_button.draw_rect(r.grow(-U), Pal.PANEL if _hot and ok else Pal.VOID_2)
+	_icon.modulate = Color.WHITE if ok else Color.WHITE.darkened(0.45)
+	PhaseBossBar.say(_button, get_theme_font(&"font", &"LabelTitle"), _px(), _price(),
+		Vector2(TAG_PAD + ICON + TAG_GAP + _price_w() * 0.5, TAG_H * 0.5), Pal.BONE if ok else Pal.ALARM)
 
 
 ## Stały „los” iskry / kłębu (bez Rng – tylko obraz).

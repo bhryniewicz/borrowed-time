@@ -4,7 +4,8 @@
 #   i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0), firm (event: firma tego pietra –
 #   FloorFirm, znana od wejscia; inne ""), door (event: ta sama firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo
 #   ominal; inne ""), template (szablon sali z FloorGen; inne ""), room (choice: pokoj, ktory gracz tu wybral –
-#   battle|shop|event, "" = jeszcze nie; inne "")}.
+#   battle|shop|event, a za drzwiami „?” takze mini_boss; "" = jeszcze nie; inne ""), mystery (choice: ten pokoj byl
+#   za drzwiami „?”; przed wyborem i u innych false)}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
 # Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
@@ -89,9 +90,12 @@ static func stops_before(plan: Array, idx: int, depth: int) -> Array[String]:
 	return out
 
 
-## Pokoj, w ktory zamienil sie przystanek choice przed tym wpisem: battle|shop|event; "" = drzwi jeszcze nie wybrane.
+## Pokoj, w ktory zamienil sie przystanek choice przed tym wpisem: battle|mini_boss|shop|event; "" = drzwi jeszcze nie
+## wybrane.
 static func room_of(e: Dictionary) -> String:
 	var id := str(e.get("choice", ""))
+	if id == MINI_BOSS:
+		return MINI_BOSS
 	return "" if id == "" else str(DB.balance.get_value("phase.route.choice.pool.%s.kind" % id, BATTLE))
 
 
@@ -118,18 +122,18 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 				stop_state = DONE
 			var stand := _node(out.size(), CHOICE if doors else kind, stop_state, e["wave"])
 			if doors:
-				stand["room"] = room
+				stand.merge({"room": room, "mystery": bool(plan[i].get("mystery", false))}, true)
 			elif kind == EVENT:
 				stand.merge({"firm": firm, "door": str(plan[i].get("door", ""))}, true)
 			out.append(stand)
 		if stops.has(CHOICE) and room == "":
 			continue
-		var in_doors := room == BATTLE
+		var in_doors := room == BATTLE or room == MINI_BOSS
 		if here >= 0 and not (in_doors and stop == CHOICE):
 			state = LOCKED
 		var node := _node(out.size(), CHOICE if in_doors else str(KINDS[e["kind"]]), state, e["wave"])
-		node.merge({"count": e["count"], "template": str(plan[i].get("template", "")), "room": room if in_doors else ""},
-			true)
+		node.merge({"count": e["count"], "template": str(plan[i].get("template", "")), "room": room if in_doors else "",
+			"mystery": in_doors and bool(plan[i].get("mystery", false))}, true)
 		out.append(node)
 	for n in out:
 		if n["state"] == LOCKED:
@@ -140,7 +144,7 @@ static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: Str
 
 static func _node(index: int, kind: String, state: String, wave: int) -> Dictionary:
 	return {"index": index, "kind": kind, "state": state, "wave": wave, "count": 0, "firm": "", "door": "",
-		"template": "", "room": ""}
+		"template": "", "room": "", "mystery": false}
 
 
 ## Oglasza zmiane trasy: route_changed, a gdy zmienil sie biezacy wezel – potem route_node_entered.

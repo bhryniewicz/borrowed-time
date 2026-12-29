@@ -4,10 +4,10 @@ import * as THREE from 'three'; import { build, TAPES, REST } from '/boss/figure
 const S = +(new URLSearchParams(location.search).get('px') || 128), VIEW = [-8.5, -26 / 32, 8.5, 340 / 32], W = 17 * S, H = Math.round((VIEW[3] - VIEW[1]) * S);
 const vs = `precision highp float; in vec3 position, normal, rest, nrest; in vec4 a, b; out vec3 n, r, p; out vec4 A; flat out vec4 B; uniform vec4 V;
 void main(){n=b.x<4.5?normalize(normal)*.5+normalize(nrest)*.5:normal;r=rest;p=position;A=a;B=b;gl_Position=vec4((position.x-V.x)/(V.z-V.x)*2.-1.,(position.y-V.y)/(V.w-V.y)*2.-1.,-position.z/8.,1.);}`;
-const fs = `precision highp float; in vec3 n, r, p; in vec4 A; flat in vec4 B; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; uniform float uTear, uThin, uPh, uRip, uDis, uDim;
+const fs = `precision highp float; in vec3 n, r, p; in vec4 A; flat in vec4 B; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; uniform float uTear, uThin, uPh, uRip, uDis, uDim; uniform int uPass;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){ float T=B.w*uTear;
+void main(){ bool dym=B.x<5.5||B.x>12.5; if(uPass==0&&!dym&&B.x<11.5||uPass==1&&dym) discard; float T=B.w*uTear;
  if(T>0.){ T*=1.+uThin*sin(A.x*6.5-uPh+B.z*1.7)*smoothstep(.1,.6,A.x); float u=A.x,v=A.y,s=A.z,q=A.w,sd=B.z*17.3; float g=smoothstep(.12,1.,u);
   float e=.55*vn(vec2(s*1.5+sd,sign(v)*7.+3.))+.45*vn(vec2(s*4.6+sd,sign(v)*9.+5.)); if(abs(v)>1.-e*(.10+.42*g)*T) discard;          // nierówny brzeg
   float qq=q+.22*(vn(vec2(s*1.1+sd,3.))-.5)*g; float k=.6*vn(vec2(qq*2.6+sd,1.5))+.4*vn(vec2(qq*7.5+sd,8.5)); if(u>1.02-k*.62*T) discard;    // języki na końcu
@@ -16,11 +16,14 @@ void main(){ float T=B.w*uTear;
   if(k>0.&&.62*vn(fb)+.38*vn(f2)<k*1.3) discard;            // śmierć: od dołu ku górze
   if(uRip>0.&&.68*vn(fb+11.)+.32*vn(f2+5.)<uRip*(B.x>4.5?.30:.47)*(r.y>7.6?.55:1.)) discard; }                             // trafienie: rwie się wzdłuż włókien na strzępy
  vec3 N=normalize(n); if(N.z<0.)N=-N; o0=vec4(N,B.x); o1=vec4(r.xy,p.z,B.y); o2=vec4(A.z,A.w,A.x,uDim); }`;
-const R = new THREE.WebGLRenderer(); R.setPixelRatio(1); const U = { V: { value: new THREE.Vector4(...VIEW) }, uTear: { value: 1 }, uThin: { value: 0 }, uPh: { value: 0 }, uRip: { value: 0 }, uDis: { value: 0 }, uDim: { value: 1 } };
+const R = new THREE.WebGLRenderer(); R.setPixelRatio(1); const U = { V: { value: new THREE.Vector4(...VIEW) }, uTear: { value: 1 }, uThin: { value: 0 }, uPh: { value: 0 }, uRip: { value: 0 }, uDis: { value: 0 }, uDim: { value: 1 }, uPass: { value: 0 } };
 const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, vertexShader: vs, fragmentShader: fs, side: THREE.DoubleSide, blending: THREE.NoBlending }), cam = new THREE.Camera();
 window.go = async (name, i) => { const t0 = performance.now(), sc = new THREE.Scene(), cur = build(name, i), rest = build(...REST); if (cur.L.length !== rest.L.length) throw new Error('części poza i spoczynek różne');
   U.uTear.value = cur.tear ?? 1; for (const [k, f] of [['uThin', 'thin'], ['uPh', 'ph'], ['uRip', 'rip'], ['uDis', 'dis'], ['uDim', 'dim']]) U[k].value = cur.q[f];
   cur.L.forEach((m, k) => { if (m.pos.length !== rest.L[k].pos.length) throw new Error('siatka ' + k); const g = new THREE.BufferGeometry(), F = (x, n) => new THREE.BufferAttribute(x, n); g.setAttribute('position', F(m.pos, 3)); g.setAttribute('rest', F(rest.L[k].pos, 3)); g.setAttribute('a', F(rest.L[k].a, 4)); g.setAttribute('b', F(m.b, 4)); if (m.idx) g.setIndex(m.idx); { const r = new THREE.BufferGeometry(); r.setAttribute('position', F(rest.L[k].pos, 3)); if (m.idx) r.setIndex(m.idx); r.computeVertexNormals(); g.setAttribute('nrest', r.getAttribute('normal')); } g.computeVertexNormals(); const q = new THREE.Mesh(g, mat); q.frustumCulled = false; sc.add(q); });
-  const T = new THREE.WebGLRenderTarget(W, H, { count: 3, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); R.setRenderTarget(T); R.setClearColor(0, 0); R.clear(); R.render(sc, cam);
-  for (let k = 0; k < 3; k++) { const b = new Float32Array(W * H * 4); R.readRenderTargetPixels(T, 0, 0, W, H, b, undefined, k); await fetch(`/save/${name}_${i}_${k}`, { method: 'POST', body: b.buffer }); } T.dispose(); return Math.round(performance.now() - t0); };
+  const T = new THREE.WebGLRenderTarget(W, H, { count: 3, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); R.setRenderTarget(T); R.setClearColor(0, 0); 
+  // przebieg 0: źródło dymu (materia, kości, szpony, smuga ciosu), 1: lite atrybuty (zegar, wahadło, zębatki, szpony)
+  for (const pass of [0, 1]) { U.uPass.value = pass; R.clear(); R.render(sc, cam);
+    for (const k of pass ? [0, 1, 2] : [0, 2]) { const b = new Float32Array(W * H * 4); R.readRenderTargetPixels(T, 0, 0, W, H, b, undefined, k); await fetch(`/save/${name}_${i}_${pass ? '' : 's'}${k}`, { method: 'POST', body: b.buffer }); } }
+  T.dispose(); return Math.round(performance.now() - t0); };
 console.warn=()=>{}; window.meta = { px: S, tapes: TAPES }; window.ready = true;

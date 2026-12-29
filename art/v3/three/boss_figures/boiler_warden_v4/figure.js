@@ -1,7 +1,7 @@
 // Dozorca kotłowni v4 – widmo z ilustracji autora (boss_splash_boiler_warden). Punkty mierzone na wycinku ilustracji (420,20)–(1360,860) ×1,6; 116 px = 1 jednostka.
 // build(taśma, klatka) składa figurę z POZY (ruch.js). Im niżej i dalej od barków, tym starszą pozę czyta ciało (lag) – stąd opóźnienie materii.
 import { make, M, at, lerp } from './parts.js';
-import { pose, tape, TAPES, REST, POSE, LAMP_OFF, WHEEL_OFF } from './ruch.js'; export { TAPES, REST, POSE, pose };
+import { pose, tape, TAPES, REST, POSE, LAMP_OFF, WHEEL_OFF, MACH_OFF, CRADLE_OFF } from './ruch.js'; export { TAPES, REST, POSE, pose };
 const TAU = 6.28319, U = 1 / 116, fract = (x) => x - Math.floor(x), S = Math.sin, C = Math.cos;
 /** ugięcie widma w chwili t; solid – metal: jedzie z ciałem, nie faluje */
 const mkbend = (name, t) => { const q = pose(name, t), LAG = tape(name)?.lag ?? 0, blow = Math.max(0, Math.min(1.3, q.trail / 1.25)), past = (d) => LAG ? pose(name, t - LAG * d) : q;
@@ -26,8 +26,12 @@ export const landing = () => { const h = lampAt('die', LAMP_OFF); let t = LAMP_O
 const along = ([hx, hy, a], x, y) => [hx + x * C(a) + y * S(a), hy + x * S(a) - y * C(a)];
 /** szkło latarni w każdej klatce taśmy: px taśmy od stóp i obrót (rad, jak w Godocie) – do punktów efektów w grze */
 export const glass = (name) => Array.from({ length: tape(name).frames }, (_, i) => { const l = lampAt(name, i), p = along(l, 0, 3.3); return [Math.round(p[0] * 32), Math.round(-p[1] * 32), +(-l[2]).toFixed(3)]; });
+/** maszyneria w śmierci: po MACH_OFF spada w całości, siada na posadzce i przechyla się na bok; [wysokość środka, kąt] */
+const MACH_LOW = [[-182, 133], [-150, 118], [-40, 112], [60, 60], [170, 60], [152, -290], [-105, -10]].map(([x, y]) => [x * U, -y * U]);
+const machAt = (h0, t) => { const need = (a) => Math.max(...MACH_LOW.map(([x, y]) => -(x * S(a) + y * C(a)))), s = t - MACH_OFF, T = Math.sqrt(2 * Math.max(.1, h0 - need(0)) / G_FALL), e = s - T;
+  if (e < 0) return [h0 - G_FALL * s * s / 2, 0]; const a = -.95 * Math.min(1, e / 5) ** 2 + .10 * (e > 5 && e < 7.5 ? S((e - 5) / 2.5 * 3.1416) : 0); return [need(a) + (e < 2 ? .16 * S(e / 2 * 3.1416) : 0), a]; };
 export function build(name, i) {
-  const q = pose(name, i), G = make(), { ribbon, bone, ringp, poly, ball, lathe, hoop } = G; G.tear = q.tear; G.q = q;
+  const q = pose(name, i), G = make(), { ribbon, bone, ringp, poly, ball, lathe, hoop } = G; G.tear = q.tear; G.q = q; G.solid = []; const solid = (kind, f) => { const a = G.L.length; f(); G.solid.push([kind, a, G.L.length]); };   // solid: części lite, reszta to dym (dym.py)
   const blow = Math.max(0, Math.min(1.3, q.trail / 1.25)), bend = mkbend(name, i);
   const P = (px, py, z = 0) => [...bend(...raw(px, py)), z], PS = (px, py, z = 0) => [...bend(...raw(px, py), 1), z];
   const R = (z, ...r) => r.map(([x, y, l, w = l, dz = 0]) => [...P(x, y, z + dz), l, w]);
@@ -35,14 +39,15 @@ export function build(name, i) {
   const wv = (k, a = 1) => (u, v) => { const s = (S(u * 5.2 - q.ph + k) + q.live * .45 * S(u * 9 - q.ph * 2 + k * 2.3)) * q.amp * a * u * u * 2.2, b = q.burst * u * (.55 * S(k * 2.4 + 1) + .35 * v); return [s + b, s * .3 + q.burst * u * .25 * S(k * 4.1), .06 * S(u * 7 + k - q.ph)]; };
 
   // --- MASZYNERIA NA PLECACH: koło zaworu, manometr na kominku, manometr boczny, kocioł, rury (za barkiem)
-  const MC = PS(600, 330), TM0 = turn(MC, q.mach), TM = (p) => { const o = TM0(p); o[0] = MC[0] + (o[0] - MC[0]) * q.spread; o[1] = MC[1] + (o[1] - MC[1]) * q.spread; return o; };
+  const MC = PS(600, 330), TM0 = turn(MC, q.mach), TM = (p) => { const o = TM0(p); o[0] = MC[0] + (o[0] - MC[0]) * q.spread; o[1] = MC[1] + (o[1] - MC[1]) * q.spread; if (name === 'die' && i > MACH_OFF) { const F0 = PS0(600, 330), [h, a] = machAt(F0[1], i), x = o[0] - MC[0], y = o[1] - MC[1]; o[0] = F0[0] - .06 * (i - MACH_OFF) + x * C(a) - y * S(a); o[1] = h + x * S(a) + y * C(a); } return o; };
+  const PS0 = (px, py) => mkbend(name, MACH_OFF)(...raw(px, py), 1);
   const mp = (x, y, z = -1.6) => TM(PS(x, y, z)), mb = (m, z, r, ...pts) => bone(m, pts.map(([x, y, k = 1]) => [...mp(x, y, z), r * k]), { knuckle: .28, tear: -1 });
   const wheelAt = () => { if (name !== 'die' || i <= WHEEL_OFF) return mp(478, 232, -1.9);          // w śmierci spada, odbija się i toczy w lewo
     const g = build.wheel0 ??= build('die', WHEEL_OFF).wheel, s = i - WHEEL_OFF, R0 = 1.06, H0 = g[1] - R0, T = Math.sqrt(2 * H0 / G_FALL), e = s - T, x = g[0] - .10 * s - (e > 0 ? 1.1 * (1 - Math.exp(-e / 3)) : 0); q.wheel = q.wheel + (g[0] - x) / 1.0; return [x, e < 0 ? g[1] - G_FALL * s * s / 2 : R0 + (e < 3.6 ? .75 * 4 * (e / 3.6) * (1 - e / 3.6) : 0), e > 0 ? 1.6 : -1.9]; };
-  G.keep(1); { const c = wheelAt(); G.wheel = c; const w = (a, r) => [c[0] + C(a + q.wheel) * r, c[1] + S(a + q.wheel) * r]; const el = Array.from({ length: 25 }, (_, k) => [...w(k / 24 * TAU, .93), c[2], .115 * (k % 3 ? .92 : 1.2)]); bone(M.steel, el, { nu: 144, tear: -1 });                      // wieniec z guzami
+  const m0 = G.L.length; G.keep(1); { const c = wheelAt(); G.wheel = c; const w = (a, r) => [c[0] + C(a + q.wheel) * r, c[1] + S(a + q.wheel) * r]; const el = Array.from({ length: 25 }, (_, k) => [...w(k / 24 * TAU, .93), c[2], .115 * (k % 3 ? .92 : 1.2)]); bone(M.steel, el, { nu: 144, tear: -1 });                      // wieniec z guzami
     [1.5708, 3.665, 5.76].forEach((a) => bone(M.steel, [[...w(a, .06), c[2] + .05, .085], [...w(a, .30), c[2] + .05, .10], [...w(a, .36), c[2] + .05, .14], [...w(a, .50), c[2] + .05, .075], [...w(a, .90), c[2] + .02, .095]], { tear: -1 })); ball(M.silver, [c[0], c[1], c[2] + .1], [.19, .19, .14]);
     [.4, 1.5708, 2.7, 3.9, 5.2].forEach((a) => ball(M.silver, [...w(a, .95), c[2] + .12], [.10, .10, .10])); }
-  G.keep(0); mb(M.steel, -2.0, .16, [470, 330], [455, 372], [490, 400], [560, 410]); mb(M.steel, -1.95, .11, [585, 235], [600, 205], [625, 198], [650, 215]);
+  mb(M.steel, -2.0, .16, [470, 330], [455, 372], [490, 400], [560, 410]); mb(M.steel, -1.95, .11, [585, 235], [600, 205], [625, 198], [650, 215]);
   { const xf = (x, y) => { const p = mp(705 + x * 116, 215 + y * 116); return [p[0], p[1]]; };                                                             // kociołek z kołnierzami i kominkiem manometru
     lathe(M.steel, [[-.62, .16], [-.52, .18], [-.50, .30], [-.42, .52], [-.40, .56], [-.27, .56], [-.25, .47], [.12, .47], [.14, .55], [.26, .55], [.28, .47], [.9, .47]], xf, -1.9, { look: .16 });
     [-.42, -.14, .14, .42].forEach((x) => { [-.335, .2].forEach((y) => ball(M.silver, [...xf(x, y + .07), -1.36], [.05, .05, .05])); }); }
@@ -53,6 +58,7 @@ export function build(name, i) {
   mb(M.steel, -1.75, .15, [735, 175], [742, 150], [748, 140]); gauge(752, 96, .57, -1.7, 1); gauge(537, 296, .43, -1.35, .7);
   mb(M.steel, -1.6, .085, [580, 290], [610, 280], [650, 300]);
   { const r = (x, y, R0, t) => { const c = mp(x, y); bone(M.steel, Array.from({ length: 17 }, (_, k) => [c[0] + C(k / 16 * TAU) * R0, c[1] + S(k / 16 * TAU) * R0, -1.7, t]), { nu: 60, tear: -1 }); }; r(622, 222, .27, .085); r(450, 408, .30, .09); r(418, 446, .17, .075); }
+  G.keep(0); G.solid.push(['tyl', m0, G.L.length]);
 
   // --- WNĘTRZE: pustka zamiast ciała
   ribbon(M.void, R(-1.1, [860, 440, .7], [850, 600, 1.05], [820, 740, .95], [770, 900, 1.3], [720, 1060, 1.15], [670, 1200, .6]), { bulge: .1, fold: .05, folds: 4, seed: 3, tear: .9, wave: wv(0, .8) });
@@ -96,13 +102,14 @@ export function build(name, i) {
   // --- TUŁÓW: ciemne płaty od barków do sukni, żeby cień był jedną masą
   [[[720, 480], [668, 600], [650, 720], [600, 850], .46, 91], [[770, 520], [720, 660], [705, 790], [670, 930], .44, 92], [[950, 500], [960, 640], [965, 790], [1000, 930], .46, 93], [[900, 660], [905, 760], [925, 860], [930, 980], .44, 94]].forEach(([a, b, c, d, w, s], k) => ribbon(k % 2 ? M.cloth : M.back, R(-.30 + k * .02, [...a, w * .9], [...b, w * 1.1], [...c, w], [...d, w * .3]), { bulge: .28, fold: .13, folds: 3, seed: s, tear: .75, wave: wv(k, .5) }));
   // --- PIERŚ: rozchylona szata, zielony ogień w haku-kołysce, łańcuch do węzła
-  const F0 = P(843, 600, .35), fire = (c, s, z, ph) => { const Q = (k, w) => Array.from({ length: 9 }, (_, j) => { const e = j / 8; return [c[0] + (.20 * S(e * 5.2 + ph) * e + .05 * S(e * 9 - ph)) * s * q.flame, c[1] + (e * 1.5 - .62) * s * q.flame * k - (1 - k) * .2 * s, z + .06 * (1 - k), w * s * Math.max(.012, S(3.1416 * Math.min(1, .10 + .92 * e ** .75))), w * s * Math.max(.012, S(3.1416 * Math.min(1, .10 + .92 * e ** .75)))]; });
+  const CB = name === 'die' ? (px, py, z) => { const [x, y] = mkbend(name, Math.min(i, CRADLE_OFF))(...raw(px, py), 1), s = Math.max(0, i - CRADLE_OFF), y0 = mkbend(name, CRADLE_OFF)(...raw(842, 720), 1)[1]; return [x, y - Math.min(y0 - .15, G_FALL * s * s / 2), z]; } : P;      // w śmierci kołyska ognia też spada
+  const F0 = CB(843, 600, .35), fire = (c, s, z, ph) => { const Q = (k, w) => Array.from({ length: 9 }, (_, j) => { const e = j / 8; return [c[0] + (.20 * S(e * 5.2 + ph) * e + .05 * S(e * 9 - ph)) * s * q.flame, c[1] + (e * 1.5 - .62) * s * q.flame * k - (1 - k) * .2 * s, z + .06 * (1 - k), w * s * Math.max(.012, S(3.1416 * Math.min(1, .10 + .92 * e ** .75))), w * s * Math.max(.012, S(3.1416 * Math.min(1, .10 + .92 * e ** .75)))]; });
     ribbon(M.glow, Q(1, .46), { bulge: .08, fold: 0, seed: 80, nu: 40, nv: 14 }); ribbon(M.core, Q(.66, .25), { bulge: .12, fold: 0, seed: 81, nu: 40, nv: 12 });
     [[-1, .62, .15, .3], [1, .50, .12, .1]].forEach(([d, L, w, y0], k) => ribbon(M.glow, Array.from({ length: 6 }, (_, j) => { const e = j / 5; return [c[0] + d * (.26 + .20 * e - .16 * e * e) * s + .06 * s * S(ph + e * 4 + k), c[1] + (-.35 + y0 + e * L) * s * q.flame, z - .03, w * s * (1 - e) + .008, w * s * (1 - e) + .008]; }), { bulge: .05, fold: 0, seed: 82 + k, nu: 24, nv: 8 })); };
   ribbon(M.void, R(.10, [850, 470, .22], [846, 540, .50], [838, 610, .56], [812, 680, .30], [798, 720, .10]), { bulge: .02, fold: 0, seed: 18, tear: .3 });
-  fire(q.cf > .04 ? F0 : [90, 90, 0], .62 * Math.max(.05, q.cf), .45, q.fl);
-  { const c = P(842, 604, .5); bone(M.steel, Array.from({ length: 13 }, (_, k) => { const a = 2.75 + k / 12 * 3.55; return [c[0] + C(a) * .55, c[1] + S(a) * .52, .5, .075 - .035 * Math.max(0, k / 12 - .6) / .4]; }), { knuckle: .15, tear: -1, nu: 70 });
-    [[806, 668], [797, 690], [790, 712]].forEach(([x, y], k) => { const p = P(x, y, .55); bone(M.steel, Array.from({ length: 9 }, (_, j) => [p[0] + C(j / 8 * TAU) * (k % 2 ? .05 : .10), p[1] + S(j / 8 * TAU) * .12, .55 + k * .02, .04]), { nu: 32, tear: -1 }); }); }
+  solid('przod', () => { fire(q.cf > .04 ? F0 : [90, 90, 0], .62 * Math.max(.05, q.cf), .45, q.fl);
+  { const c = CB(842, 604, .5); bone(M.steel, Array.from({ length: 13 }, (_, k) => { const a = 2.75 + k / 12 * 3.55; return [c[0] + C(a) * .55, c[1] + S(a) * .52, .5, .075 - .035 * Math.max(0, k / 12 - .6) / .4]; }), { knuckle: .15, tear: -1, nu: 70 });
+    [[806, 668], [797, 690], [790, 712]].forEach(([x, y], k) => { const p = CB(x, y, .55); bone(M.steel, Array.from({ length: 9 }, (_, j) => [p[0] + C(j / 8 * TAU) * (k % 2 ? .05 : .10), p[1] + S(j / 8 * TAU) * .12, .55 + k * .02, .04]), { nu: 32, tear: -1 }); }); } });
   // węzeł szaty
   [[738, 742, .25, .23], [770, 722, .21, .19], [800, 738, .17, .19], [772, 752, .15, .13]].forEach(([x, y, w, h], k) => ball(k % 2 ? M.cape : M.cloth, P(x, y, .62 + .06 * k), [w, h, .2], { seed: 2 + k }));
   // poły na piersi
@@ -124,9 +131,9 @@ export function build(name, i) {
   ribbon(M.mist, R(1.16, ...[[845, 440, .02], [880, 468, .07], [925, 452, .08], [962, 400, .06], [980, 340, .01]].map(thin)), { bulge: .03, fold: .01, folds: 1, seed: 37, tear: 1.05, nv: 12 });
 
   // --- LATARNIA: wisi na pałąku, własne wahnięcie (lamp); fx = przesunięcie po urwaniu (cx, cy)
-  [[2.7, 1.0, .13, M.orb], [3.6, 1.3, .20, M.glow], [4.5, 1.1, .15, M.orb], [5.5, .85, .09, M.glow]].forEach(([y, len, w, m], n) => ribbon(m, Array.from({ length: 10 }, (_, k) => { const e = k / 9, r = (.012 + w * S(3 * e ** 1.5)) * q.smear;      // smugi za latarnią w zamachu
+  const sm0 = G.L.length; [[2.7, 1.0, .13, M.orb], [3.6, 1.3, .20, M.glow], [4.5, 1.1, .15, M.orb], [5.5, .85, .09, M.glow]].forEach(([y, len, w, m], n) => ribbon(m, Array.from({ length: 10 }, (_, k) => { const e = k / 9, r = (.012 + w * S(3 * e ** 1.5)) * q.smear;      // smugi za latarnią w zamachu
     if (q.smear < .03) return [90 + e, 90, 0, .02, .02]; const p = along(lampAt(name, i - len * (1 - e)), 0, y); return [p[0], p[1] - .55 * S(3.1416 * e), .9 + .02 * n, r, r]; }), { bulge: .02, fold: 0, seed: 86 + n, nu: 60, nv: 10 }));
-  G.lamp0 = G.L.length; G.keep(1);
+  G.solid.push(['smuga', sm0, G.L.length]); G.lamp0 = G.L.length; G.keep(1);
   const LP = lampAt(name, i), Z = 1.35, xf = (x, y) => along(LP, x, y), xb = (m, r, pts, z = Z) => bone(m, pts.map(([x, y, dz = 0, k = 1]) => [...xf(x, y), z + dz, r * k]), { tear: -1 });
   xb(M.steel, .105, Array.from({ length: 17 }, (_, k) => { const a = k / 16 * TAU; return [S(a) * .50, .46 - C(a) * .50]; }));                                    // ucho
   lathe(M.steel, [[.74, .02], [.78, .11], [.88, .15], [.95, .10], [1.02, .16], [1.10, .18]], xf, Z, { look: .13 });
@@ -138,7 +145,7 @@ export function build(name, i) {
   [[4.50, 4.76, 1.10], [4.76, 4.92, .94], [4.92, 5.08, 1.00], [5.08, 5.22, .74], [5.22, 5.36, .56], [5.36, 5.48, .36], [5.48, 5.60, .44], [5.60, 5.72, .24]].forEach(([y0, y1, r]) => lathe(M.steel, [[y0 - .04, r * .8], [y0, r - .04], [y0 + .035, r], [y1 - .05, r * .99], [y1, r * .86], [y1 + .02, r * .6]], xf, Z, { look: .15 }));   // misa stopniami
   ball(M.steel, [...xf(0, 5.82), Z], [.17, .17, .17]);
   for (let k = 0; k < 7; k++) { const a = .35 + k * .41, x = C(a) * 1.12, d = S(a) * 1.12; ball(M.silver, [...xf(x, 4.60 + d * .13), Z + d + .05], [.055, .055, .05]); }
-  G.lamp1 = G.L.length; G.keep(0);
+  G.lamp1 = G.L.length; G.keep(0); G.solid.push(['przod', G.lamp0, G.lamp1]);
   // garść na pałąku (przed nim)
   [[1172, 348], [1168, 368], [1170, 390], [1178, 410]].forEach(([x, y], k) => bone(M.bone, [[x - 22, y + 10, .11], [x - 2, y - 4, .115], [x + 26, y - 6, .10], [x + 46, y + 8, .085], [x + 40, y + 20, .03]].map(([a, b, r], j) => [...H(a, b, .75 + j * .06 - (j === 4 ? .1 : 0)), r]), { knuckle: .30, seed: 90 + k, tear: -1 }));
 

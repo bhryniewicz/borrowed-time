@@ -1,5 +1,27 @@
 {
   "note": "Anioł Siarki (nazwa robocza) · ROBOCZE, jeszcze nic tego nie czyta. Punkty na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo: chest – palenisko, head – twarz, strike – prawa dłoń (cios: attack, klatka 10). Liczy je model: art/v3/three/boss_figures/angel_sulphur_v4/",
+  "mist": {
+    "shade": "#0a060c",
+    "body": "#756418",
+    "light": "#cc7a2c",
+    "tint": 0.65,
+    "shade_fill": 0.85,
+    "alpha": 0.56,
+    "front_alpha": 0.3,
+    "density": 0.9,
+    "base": 0.8,
+    "reach": [1.35, 1.25],
+    "puff_px": 280,
+    "rise": 36,
+    "spin": 0.12,
+    "trail": 0.5,
+    "lag_s": 1.0,
+    "lag_max": 50,
+    "grain": 2,
+    "steps": 5,
+    "thick_s": 1.2,
+    "fade_s": 1.8
+  },
   "chest": {
     "idle": [[0, -224], [1, -225], [2, -226], [2, -226], [3, -226], [4, -226], [4, -226], [4, -226], [5, -225], [4, -224], [4, -223], [4, -223], [3, -222], [2, -221], [2, -220], [1, -220], [0, -220], [0, -220], [-1, -220], [-1, -221], [-1, -221], [-1, -222], [-1, -223], [0, -223]],
     "walk": [[5, -223], [8, -225], [11, -220], [15, -213], [18, -211], [20, -211], [21, -212], [22, -213], [21, -214], [20, -216], [18, -218], [15, -221], [12, -223], [9, -225], [6, -220], [4, -213], [1, -211], [-1, -211], [-2, -212], [-3, -214], [-3, -215], [-2, -217], [0, -219], [2, -221]],

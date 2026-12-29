@@ -1,5 +1,5 @@
 {
-  "note": "Zator (scripts/ui/boss_fx/the_clog.gd) · ROBOCZE. Miejsca na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo; pisze art/v3/three/boss_figures/the_clog_v4/punkty.mjs. shoulder: ujście na lewym barku (stąd odrywa się twarz), belly: okno z zaworem (tu wraca)",
+  "note": "Zator (scripts/ui/boss_fx/the_clog.gd) · ROBOCZE. Miejsca na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo; pisze art/v3/three/boss_figures/the_clog_v4/punkty.mjs. shoulder: ujście na lewym barku (stąd odrywa się twarz), belly: okno z zaworem (tu wraca). mist: mgiełka wokół postaci – pola opisane w scripts/ui/boss_mist.gd",
   "shoulder": {
     "idle": [[-85,-221],[-85,-224],[-84,-226],[-84,-228],[-83,-229],[-82,-230],[-80,-231],[-79,-232],[-79,-232],[-80,-232],[-81,-232],[-83,-232],[-84,-232],[-84,-232],[-84,-231],[-83,-231],[-83,-230],[-82,-227],[-82,-224],[-81,-219],[-82,-216],[-83,-215],[-84,-216],[-84,-218]],
     "walk": [[-52,-208],[-58,-210],[-62,-218],[-64,-227],[-65,-232],[-66,-232],[-65,-232],[-60,-231],[-50,-231],[-40,-229],[-35,-223],[-39,-214],[-45,-208],[-52,-210],[-56,-218],[-59,-227],[-62,-231],[-64,-231],[-65,-231],[-61,-231],[-53,-230],[-45,-228],[-41,-222],[-45,-213]],
@@ -11,5 +11,27 @@
     "walk": [[69,-141],[65,-142],[61,-146],[61,-150],[65,-153],[70,-152],[70,-151],[69,-149],[72,-147],[76,-146],[78,-144],[75,-142],[71,-141],[66,-142],[63,-146],[62,-150],[67,-152],[71,-152],[70,-151],[69,-149],[71,-147],[76,-146],[77,-145],[74,-142]],
     "attack": [[54,-150],[53,-149],[48,-145],[42,-139],[39,-138],[37,-142],[35,-148],[31,-152],[34,-153],[55,-151],[93,-146],[114,-144],[115,-140],[111,-139],[95,-142],[74,-146]],
     "hit": [[44,-153],[43,-152],[41,-147],[47,-142],[55,-141],[60,-143],[60,-146],[57,-149]]
+  },
+  "mist": {
+    "shade": "#1c1420",
+    "body": "#3c4c70",
+    "light": "#8ba6cc",
+    "tint": 0.8,
+    "shade_fill": 0.55,
+    "alpha": 0.5,
+    "front_alpha": 0.36,
+    "density": 0.88,
+    "base": 1.35,
+    "reach": [1.7, 0.9],
+    "puff_px": 400,
+    "rise": 3,
+    "spin": 0.08,
+    "trail": 0.95,
+    "lag_s": 1.8,
+    "lag_max": 40,
+    "grain": 2,
+    "steps": 5,
+    "thick_s": 1.2,
+    "fade_s": 1.6
   }
 }

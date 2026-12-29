@@ -1,0 +1,25 @@
+{
+  "note": "Młodszy audytor · ROBOCZE. Sama mgiełka wokół postaci (pola: scripts/ui/boss_mist.gd): suchy kurz wzbijany stopami, nisko i drobno; umiejętności nie ma",
+  "mist": {
+    "shade": "#2f1d33",
+    "body": "#7a5a68",
+    "light": "#c49c90",
+    "tint": 0.9,
+    "shade_fill": 0.35,
+    "alpha": 0.56,
+    "front_alpha": 0.46,
+    "density": 0.95,
+    "base": 1.6,
+    "reach": [2.3, 0.78],
+    "puff_px": 190,
+    "rise": 9,
+    "spin": 0.45,
+    "trail": 0.95,
+    "lag_s": 0.7,
+    "lag_max": 55,
+    "grain": 2,
+    "steps": 5,
+    "thick_s": 1.2,
+    "fade_s": 1.5
+  }
+}

@@ -28,6 +28,9 @@ const COLS := 3
 const ROWS := 3
 const WIN_INSET := 5.0  # okno pola = slot ramy pomniejszony o tyle
 const CHAMFER := 7.0
+## Symbol na kamieniu wobec pliku `reel_sym_*` (autor 29.12.2026: „trochę mniejsze”); wspólne dla postoju, ruchu,
+## pokazów wygranej i startu lotu – wszyscy biorą symbol z `sym_texture` albo `draw_symbol`.
+const SYM_SCALE := 0.88
 const LAYER_SIZE := Vector2(1920, 1080)  # rozmiar warstw tylko dla prostokąta widoczności
 const SEAM_HI := 2.0  # jasna faza nad płytką taśmy
 const SHUTTER := 0.72  # część klatki (60 fps) „otwartej migawki” – długość rozmycia
@@ -205,7 +208,7 @@ func _load_sym(id: String) -> void:
 		return
 	var aid := CurrencySkin.icon(StringName("reel_sym_%s" % id))
 	if UiAssets.has(aid):
-		_tex[id] = UiAssets.texture(aid)
+		_tex[id] = LevelPaper.scaled(aid, Vector2i((UiAssets.texture(aid).get_size() * SYM_SCALE).round()))
 	else:
 		_tex[id] = UiAssets.missing(aid, Vector2i(int(SYM_FALLBACK), int(SYM_FALLBACK)))
 	_accent[id] = UiAssets.token_color(aid)
@@ -508,12 +511,18 @@ func draw_symbol(ci: CanvasItem, i: int, at: Vector2) -> void:
 		return
 	var idle := _idle_frame(id, i)
 	if idle != null:
-		ci.draw_texture(idle, (at - _anchor_of(StringName("reel_idle_%s" % id))).round())
+		_draw_idle(ci, idle, id, at)
 		return
 	var tex := _tex[id] as Texture2D
 	ci.draw_texture(tex, (at - tex.get_size() * 0.5).round())
 
 
+func _draw_idle(ci: CanvasItem, idle: Texture2D, id: String, at: Vector2) -> void:
+	var anchor := _anchor_of(StringName("reel_idle_%s" % id)) * SYM_SCALE
+	ci.draw_texture_rect(idle, Rect2((at - anchor).round(), idle.get_size() * SYM_SCALE), false)
+
+
+## Symbol w rozmiarze z kamienia (SYM_SCALE).
 func sym_texture(sym: String) -> Texture2D:
 	_load_sym(sym)
 	return _tex[sym]
@@ -692,8 +701,7 @@ func _draw_rest_cell(tape: Control, i: int) -> void:
 		scale += 0.15 * roundf(maxf(0.0, sin(TAU * ph)) * 5.0) / 5.0
 	var idle := _idle_frame(id, i) if mode == &"none" else null
 	if idle != null:
-		var anchor := _anchor_of(StringName("reel_idle_%s" % id))
-		tape.draw_texture(idle, (mid - anchor).round())
+		_draw_idle(tape, idle, id, mid)
 		return
 	var sz := tex.get_size() * scale
 	tape.draw_texture_rect(tex, Rect2((mid - sz * 0.5).round(), sz), false, mod)

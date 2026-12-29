@@ -1,5 +1,27 @@
 {
   "note": "Anioł NIMB-u (figura boss_fig_angel_nimbus; umiejętności i skryptu efektów jeszcze nie ma) · ROBOCZE. chest: kryształ na piersi, head: twarz, staff: zębatka laski (skąd bije piorun) na każdej klatce taśm; strike: gdzie piorun trafia w posadzkę w klatce ciosu 11. Px taśmy od stóp, figura zwrócona w prawo; punkty.mjs w katalogu źródła",
+  "mist": {
+    "shade": "#6d83a0",
+    "body": "#a9bac8",
+    "light": "#f2f8fc",
+    "tint": 1.0,
+    "shade_fill": 0.45,
+    "alpha": 0.46,
+    "front_alpha": 0.16,
+    "density": 0.9,
+    "base": 0.15,
+    "reach": [1.85, 1.3],
+    "puff_px": 340,
+    "rise": 20,
+    "spin": 0.16,
+    "trail": 0.4,
+    "lag_s": 1.4,
+    "lag_max": 60,
+    "grain": 2,
+    "steps": 6,
+    "thick_s": 1.2,
+    "fade_s": 2.2
+  },
   "chest": {
     "idle": [[9, -269], [10, -268], [11, -268], [12, -269], [13, -271], [14, -274], [15, -277], [15, -280], [15, -284], [15, -287], [15, -290], [15, -293], [14, -294], [13, -295], [12, -295], [12, -294], [11, -292], [10, -289], [9, -286], [8, -282], [8, -279], [8, -276], [8, -273], [9, -270]],
     "walk": [[25, -270], [28, -269], [31, -269], [34, -270], [37, -273], [40, -276], [42, -279], [43, -283], [44, -287], [44, -291], [42, -295], [40, -298], [38, -300], [35, -300], [31, -300], [28, -299], [25, -297], [22, -294], [20, -290], [19, -286], [18, -282], [19, -278], [20, -274], [22, -272]],

@@ -36,7 +36,6 @@ func test_only_a_boss_with_the_section_has_mist() -> void:
 		assert_eq(fig.mist != null, on, id)
 		assert_eq(fig.find_children("BossMist*", "", true, false).size(), 2 if on else 0, id)
 	assert_false(MIST.config("distiller").is_empty())
-	assert_true(MIST.config("the_clog").is_empty())
 	assert_true(MIST.config("nie_ma").is_empty())
 
 
@@ -44,7 +43,7 @@ func test_mist_is_behind_the_figure_and_goes_with_it() -> void:
 	var fig := _boss("distiller")
 	assert_eq(fig.get_child(0), fig._body, "efekty bossów biorą postać jako pierwsze dziecko")
 	assert_true(fig.mist.show_behind_parent)
-	fig.enter({"id": "the_clog", "figure": "boss_fig_the_clog", "kind": "mini"})
+	fig.enter({"id": "nie_ma", "figure": "boss_fig_the_clog", "kind": "mini"})
 	assert_null(fig.mist)
 	assert_eq(fig.find_children("BossMist*", "", true, false).size(), 0)
 

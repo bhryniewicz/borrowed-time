@@ -96,6 +96,32 @@ func test_repair_button_pays_scrap_and_heals() -> void:
 	assert_false(_health().button().visible)
 
 
+## Cena naprawy tylko w przygotowaniu; w walce i na nagrodzie zostaje sam znak na wraku.
+func test_repair_price_shows_only_in_prep() -> void:
+	await _start()
+	Run.machines.build(_inst().def_id, true)
+	Run.phase.health._hurt(_inst(), _inst().hp_max)
+	await wait_seconds(POLL)
+	var tag := _health().button()
+	var fx: Control = _cellar._floor.view(_inst().id).damage_fx
+	assert_true(tag.is_visible_in_tree(), "przygotowanie: cena")
+	assert_true(fx._sign.visible, "przygotowanie: znak")
+	assert_almost_eq(tag.position.x + tag.size.x * 0.5, MachineView.SIZE.x * 0.5, 0.51, "na osi Maszyny")
+	assert_true(FLOW.act(PhaseSystem.ACTION_START_WAVE))
+	await wait_process_frames(2)
+	assert_false(tag.visible, "fala: cena znika od razu, bez czekania na odświeżenie")
+	await wait_seconds(POLL)
+	assert_false(tag.visible, "fala")
+	assert_true(fx._sign.visible, "fala: znak zostaje")
+	assert_true(FLOW.until(PhaseSystem.HORDE))
+	await wait_seconds(POLL)
+	assert_false(_health().button().visible, "automat bojowy")
+	for phase: StringName in [PhaseSystem.REWARD, PhaseSystem.SHOP, PhaseSystem.CHOICE]:
+		Run.phase.phase = phase
+		_cellar._floor.sync_repairs()
+		assert_false(_health().button().visible, String(phase))
+
+
 func test_repair_button_says_why_not() -> void:
 	await _start()
 	Run.phase.health._hurt(_inst(), _inst().hp_max * 0.5)

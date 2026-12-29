@@ -576,7 +576,8 @@ func _draw_part(l: Control, cmd: Dictionary, c: Vector2, env: float) -> void:
 		return
 	var col: Color = cmd["col"]
 	col.a *= env
-	l.draw_set_transform(c + (cmd["off"] as Vector2), float(cmd["rot"]), cmd["sc"])
+	const K_SYM := ReelGrid.SYM_SCALE  # części symbolu w skali symbolu
+	l.draw_set_transform(c + (cmd["off"] as Vector2) * K_SYM, float(cmd["rot"]), (cmd["sc"] as Vector2) * K_SYM)
 	var src := Rect2(0, -float(cmd.get("scroll", 0.0)), ts.x, ts.y * rv)
 	l.draw_texture_rect_region(tex, Rect2(-anchor, Vector2(ts.x, ts.y * rv)), src, col)
 	l.draw_set_transform(Vector2.ZERO)

@@ -1,7 +1,7 @@
 // Klocki widma: płaty materii (ribbon), kości (bone), koła i łuki (gear, arc, ringp), bryłki. Każdy wierzchołek niesie układ własny płata
 // (u, v, s, q) – strzępienie i farba są do niego przyklejone, więc nie „pływają” w ruchu. Jednostka = 32 px taśmy, podłoga y = 0.
 import * as THREE from 'three';
-export const M = { cloth: 1, cape: 2, back: 3, void: 4, bone: 5, steel: 6, silver: 7, glow: 8, orb: 9, glass: 10, dark: 11 };
+export const M = { cloth: 1, cape: 2, back: 3, void: 4, bone: 5, steel: 6, silver: 7, glow: 8, orb: 9, glass: 10, dark: 11, claw: 12, smear: 13 };
 export const lerp = (a, b, t) => a + (b - a) * t;
 const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 /** punkt gładkiej krzywej; P = [[...]], u 0..1 */

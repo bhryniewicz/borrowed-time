@@ -37,7 +37,7 @@ export function build(name, i) {
   [[610, 520, 525, 770, 430, 930, 372, 1090, .56, 21], [520, 560, 430, 760, 300, 920, 120, 1055, .46, 22], [430, 590, 360, 760, 290, 900, 262, 1030, .34, 23], [670, 520, 605, 760, 545, 900, 492, 1050, .40, 24]].forEach(([a, b, c, d, e, f, g, h, w, s], k) =>
     ribbon(k % 2 ? M.cloth : M.back, l(-.45 + (k % 2) * .22, [a, b, w * .75], [c, d, w], [e, f, w * .75], [g, h, w * .22]), { bulge: .2, fold: .12, folds: 3, seed: s, tear: 1.05, wave: wv(k + 1, 1.5) }));
   const hand = (T, wr, F, side) => { bone(M.bone, wr.map(T), { knuckle: .25, seed: 1, tear: -1 });
-    F.forEach((f, k) => { const c0 = P(f[0][0], f[0][1]), cu = side * (q.curl + q.live * .07 * Math.sin(q.ph * 1 + k * .8)); bone(M.bone, f.map((p, j) => T(turn(c0, cu * j * .5)([...P(p[0], p[1], .1 + k * .07), [.12, .092, .082, .066, .015][j]]))), { knuckle: .42, seed: k + 2, tear: -1 }); }); };
+    F.forEach((f, k) => { const c0 = P(f[0][0], f[0][1]), cu = side * (q.curl + q.live * .07 * Math.sin(q.ph * 1 + k * .8)); bone(M.claw, f.map((p, j) => T(turn(c0, cu * j * .5)([...P(p[0], p[1], .1 + k * .07), [.12, .092, .082, .066, .015][j]]))), { knuckle: .42, seed: k + 2, tear: -1 }); }); };
   hand(TL, [[...P(500, 600, -.1), .16], [...P(400, 645, -.1), .13], [...P(330, 668, 0), .12], [...P(265, 690, .05), .15], [...P(215, 708, .05), .21], [...P(180, 722, .05), .12]],
     [[[205, 700], [140, 708], [85, 735], [55, 780], [36, 832]], [[195, 712], [140, 740], [100, 775], [88, 830], [98, 893]], [[205, 722], [165, 765], [140, 800], [140, 835], [165, 872]], [[235, 722], [222, 765], [205, 795], [205, 825], [214, 858]]], 1);
   ribbon(M.cloth, l(.12, [740, 420, .55], [640, 480, .66], [530, 560, .60], [430, 612, .50], [335, 655, .30]), { bulge: .42, fold: .10, folds: 2, seed: 5, tear: .75, wave: wv(2, .3) });
@@ -94,6 +94,6 @@ export function build(name, i) {
   const hnd = (deg, len, w, z) => poly(M.glow, [[-w, -.18], [w, -.18], [w * .8, len * .52], [w * 2.6, len * .66], [w * .7, len * .80], [0, len], [-w * .7, len * .80], [-w * 2.6, len * .66], [-w * .8, len * .52]], [C[0], C[1], z], { rz: q.cr - deg / 360 * TAU, th: .03, bev: 0 });
   hnd(q.hour, .98, .042, Z + .12); hnd(q.min, 1.10 * q.minLen, .036 * (1 + .75 * (q.minLen - 1)), Z + .16 + (q.minLen > 1.05 ? .5 : 0)); hnd(q.sec, .98, .034, Z + .20); ringp(M.glow, [C[0], C[1], Z + .24], .13, .055, { th: .02, bev: 0 });
   // --- ślad cięcia wskazówką (tylko w ciosie; poza nim poza kadrem)
-  const a1 = (90 - q.min) / 360 * TAU + .04, sp = Math.max(.05, 1.5 * q.smear); arc(M.glow, q.smear > .02 ? [C[0], C[1], Z + .55] : [90, 90, 0], 3.0, a1, a1 + sp, { w: .34 * Math.max(.2, q.smear), th: .02, bev: 0 }); arc(M.steel, q.smear > .02 ? [C[0], C[1], Z + .5] : [90, 90, 0], 2.55, a1, a1 + sp * .8, { w: .3 * Math.max(.2, q.smear), th: .02, bev: 0 });
+  const a1 = (90 - q.min) / 360 * TAU + .04, sp = Math.max(.05, 1.5 * q.smear); arc(M.smear, q.smear > .02 ? [C[0], C[1], Z + .55] : [90, 90, 0], 3.0, a1, a1 + sp, { w: .34 * Math.max(.2, q.smear), th: .02, bev: 0 }); arc(M.smear, q.smear > .02 ? [C[0], C[1], Z + .5] : [90, 90, 0], 2.55, a1, a1 + sp * .8, { w: .3 * Math.max(.2, q.smear), th: .02, bev: 0 });
   return G;
 }

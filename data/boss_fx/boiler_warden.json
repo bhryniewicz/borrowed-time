@@ -1,5 +1,6 @@
 {
   "note": "Dozorca kotłowni (scripts/ui/boss_fx/boiler_warden.gd) · ROBOCZE. lantern: szkło latarni na każdej klatce taśm figury – [x, y, obrót w radianach], px taśmy od stóp, figura zwrócona w prawo; dark_mid: to samo miejsce w pliku zgaszonej latarni (boss_fx_boiler_warden_lantern_dark), px pliku. Liczone z póz: glass() w art/v3/three/boss_figures/boiler_warden_v4/figure.js",
+  "mist": {"shade": "#161624", "body": "#5b6c7a", "light": "#b4ccc6", "tint": 1.0, "shade_fill": 0.45, "alpha": 0.62, "front_alpha": 0.3, "density": 0.95, "base": 0.45, "reach": [1.35, 1.15], "puff_px": 330, "rise": 30, "spin": 0.12, "trail": 0.4, "lag_s": 1.0, "lag_max": 60, "grain": 2, "steps": 5, "thick_s": 1.2, "fade_s": 1.8},
   "dark_mid": [46, 80],
   "lantern": {
     "idle": [[125, -165, 0.069], [126, -168, 0.061], [129, -171, 0.045], [132, -174, 0.021], [136, -177, -0.009], [141, -179, -0.043], [145, -181, -0.078], [150, -181, -0.112], [154, -181, -0.143], [158, -180, -0.169], [160, -179, -0.187], [162, -176, -0.198], [162, -173, -0.199], [161, -169, -0.191], [159, -166, -0.175], [156, -162, -0.151], [152, -159, -0.121], [147, -157, -0.087], [142, -155, -0.052], [137, -155, -0.018], [133, -155, 0.013], [129, -156, 0.039], [127, -159, 0.057], [125, -161, 0.068]],

@@ -34,12 +34,12 @@ def load(pre):
     K = json.load(open(os.path.join(os.path.dirname(pre), 'meta.json')))['px'] // 32
     H, W = 366 * K, 544 * K; b = [np.fromfile(f'{pre}_{k}.f32', np.float32).reshape(H, W, 4)[::-1] for k in range(3)]
     sp = lambda a: a.reshape(366, K, 544, K, -1).transpose(0, 2, 1, 3, 4).reshape(366, 544, K * K, -1); b = [sp(x) for x in b]; pt = np.round(b[1][..., 3]).astype(int)
-    fine = np.isin(np.round(b[0][..., 3]), (5, 7, 8)); cnt = np.stack([((pt == pt[..., i:i + 1]) & (pt > 0)).sum(-1) * np.where(fine[..., i], 1.35, 1.) * (pt[..., i] > 0) for i in range(K * K)], -1); win = np.take_along_axis(pt, cnt.argmax(-1)[..., None], -1)
+    fine = np.isin(np.round(b[0][..., 3]), (7, 8, 12)); cnt = np.stack([((pt == pt[..., i:i + 1]) & (pt > 0)).sum(-1) * np.where(fine[..., i], 1.35, 1.) * (pt[..., i] > 0) for i in range(K * K)], -1); win = np.take_along_axis(pt, cnt.argmax(-1)[..., None], -1)
     solid = ((pt > 0).sum(-1) >= K * K * .45); w = ((pt == win) & (pt > 0))[..., None].astype(np.float32); s = np.maximum(w.sum(2), 1); av = lambda a: (a * w).sum(2) / s
     return [av(b[0]), av(b[1]), av(b[2])], np.where(solid, win[..., 0], 0), solid
 
 
-def paint(pre):
+def paint(pre, warstwy=None):
     L = json.load(open(f'{HERE}/look.json')); (n, r, c), part, ok = load(pre); m = np.where(ok, np.round(n[..., 3]).astype(int), 0); z = np.where(ok, r[..., 2], -9.).astype(np.float32)
     rx, ry, s, q, u = r[..., 0] * 32, r[..., 1] * 32, c[..., 0] * 32, c[..., 1] * 32, c[..., 2]; h, w = ok.shape; yy, xx = np.mgrid[0:h, 0:w]; cloth = np.isin(m, L['cloth'])
     for i in range(3): n[..., i] = np.where(ok, n[..., i], 0)
@@ -72,6 +72,7 @@ def paint(pre):
     soft |= cloth & (m != 4) & (streak < .23) & (wob > .35) & (u > .12); soft &= ~ink
     dn = shift(out, -1, 0, True) | shift(out, 0, -1, True); ink |= ok & cloth & dn & (wob > .5)
     img[soft & (m != 4)] = hx(L['soft']); img[ink & (m != 4)] = hx(L['ink'])
+    if warstwy is not None: warstwy.update(m=m, z=z, u=u)
     img += ((G[(ry.astype(int)) % 512, rx.astype(int) % 512] - .5) * 7)[..., None] * (m != 4)[..., None]
     cn, lab, st, _ = cv2.connectedComponentsWithStats(ok.astype(np.uint8), connectivity=8); al = ok.copy()
     for i in range(1, cn):

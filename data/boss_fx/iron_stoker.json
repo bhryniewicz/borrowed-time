@@ -1,0 +1,4 @@
+{
+  "note": "Żelazny palacz · ROBOCZE. mist: mgiełka wokół postaci (scripts/ui/boss_mist.gd)",
+  "mist": {"shade": "#0f080f", "body": "#57414b", "light": "#94605a", "tint": 0.7, "shade_fill": 0.95, "alpha": 0.7, "front_alpha": 0.4, "density": 1.0, "base": 1.0, "reach": [1.4, 1.25], "puff_px": 190, "rise": 48, "spin": 0.06, "trail": 0.7, "lag_s": 0.8, "lag_max": 40, "grain": 2, "steps": 5, "thick_s": 1.2, "fade_s": 2.2}
+}

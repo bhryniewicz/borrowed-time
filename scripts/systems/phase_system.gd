@@ -120,7 +120,7 @@ var phase: StringName = &""
 var wave_idx: int = 0
 ## Wpisy pietra: {kind: wave|horde, count, boss? (mini|main), attack?, boss_attack?} + pola FloorGen
 ## (template, stops, spawn_batch?, spawn_every_s?, elite?), door (firma wybrana na przystanku event) i choice
-## (id drzwi wybranych na przystanku choice; Sklep i oferta skracaja plan o jedna sale).
+## (id pokoju wybranego na przystanku choice; Sklep i oferta skracaja plan o jedna sale), mystery (byl za „?”).
 var plan: Array = []
 ## Wylosowane plany wszystkich pieter tego zycia ([] = staly uklad).
 var floor_plans: Array = []

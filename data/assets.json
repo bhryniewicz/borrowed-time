@@ -18296,15 +18296,17 @@
       "id": "icon_repair",
       "file": "assets/ui/phase/icon_repair.png",
       "size": [
-        24,
-        24
+        128,
+        128
       ],
       "scale": 1,
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_battle_hud.py (25.12.2026 – ROBOCZE)",
-      "note": "mały klucz: przycisk naprawy i znak zepsutej Maszyny (MachineHealthView)"
+      "source": "three.js: art/v3/three/ikona_naprawy/ (31.12.2026, wariant a)",
+      "display_scale": 0.25,
+      "filter": "linear",
+      "note": "klucz na kole zaworu: koszt naprawy nad Maszyną (MachineHealthView), odzyskane życie, powrót twarzy Zatora"
     },
     {
       "id": "icon_state_off",

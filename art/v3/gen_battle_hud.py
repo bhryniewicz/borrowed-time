@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Drobne grafiki walki pętli piętra (25.12.2026, ROBOCZE):
 * `assets/ui/side_panel/battle/stake.png` – kamienna płytka stawki kręcenia (BattleStakes), klatki: zwykła, wskazana,
-  wybrana (rozżarzona); 35×13 komórek po 3 px, światło z góry;
-* `assets/ui/phase/icon_repair.png` – mały klucz (przycisk naprawy i znak zepsutej Maszyny), 12×12 komórek po 2 px.
+  wybrana (rozżarzona); 35×13 komórek po 3 px, światło z góry.
+Ikona naprawy (`icon_repair`): art/v3/three/ikona_naprawy/.
 Tylko tokeny palety. Użycie (z katalogu repo): python3 art/v3/gen_battle_hud.py ; potem godot --headless --import"""
 import random
 
@@ -11,18 +11,6 @@ from PIL import Image
 import gen_symbols_pixel as gs
 
 W, H, PX = 35, 13, 3
-WRENCH = """
-......Bb..
-.....Bb...
-.....Bb..b
-.....BBbbF
-....BBbbF.
-...BBb....
-..BBb.....
-.BBb......
-BBb.......
-Bb........
-"""
 
 
 def col(tok: str) -> tuple:
@@ -58,5 +46,3 @@ sheet = Image.new("RGBA", (W * 3, H), (0, 0, 0, 0))
 for i, k in enumerate(("off", "hot", "on")):
     sheet.paste(plate(k), (W * i, 0))
 sheet.resize((W * 3 * PX, H * PX), Image.NEAREST).save("assets/ui/side_panel/battle/stake.png")
-gs.FULL["_"] = WRENCH.strip("\n")
-gs.place(gs.art("_"), 12, 12, 2).save("assets/ui/phase/icon_repair.png")

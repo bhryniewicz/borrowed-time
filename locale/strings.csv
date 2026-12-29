@@ -1293,6 +1293,9 @@ UI_CHOICE_SHOP,Shop,Sklep
 UI_CHOICE_SHOP_DESC,"No fight and no pay, just shopping.","Bez walki i bez zapłaty, same zakupy."
 UI_CHOICE_EVENT,Side offer,Oferta na boku
 UI_CHOICE_EVENT_DESC,"No fight and no pay. Another company is waiting.","Bez walki i bez zapłaty. Czeka obca firma."
+UI_CHOICE_MYSTERY,Unknown,Nieznane
+UI_CHOICE_MYSTERY_DESC,"No one knows what's inside. It could be anything except the main boss.","Nie wiadomo, co jest w środku. Może być wszystko poza głównym bossem."
+UI_CHOICE_MINI_BOSS_DESC,A mini-boss and its creatures.,Mini-boss i jego stwory.
 COUNTER_TRIGGER_COIL_NAME,TRIGGER COIL,CEWKA SPUSTOWA
 COUNTER_TRIGGER_COIL_DESC,"Part {part} of {parts}. With the Release Key as well, a filled spell waits: click it to cast. Until then it takes no more symbols.","Część {part} z {parts}. Razem z Kluczem Zwalniającym naładowane zaklęcie czeka, aż je klikniesz. Do tego czasu nie zbiera symboli."
 COUNTER_TRIGGER_COIL_SAY,"Wound by hand. It waits for your word.","Nawinięta ręcznie. Czeka na twoje słowo."

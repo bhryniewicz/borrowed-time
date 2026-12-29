@@ -128,6 +128,10 @@ signal choice_offered(payload: Dictionary)
 ## count, name_key, desc_key) + {depth, wave, waves (po zmianie planu), offered [id wszystkich drzwi]}.
 @warning_ignore("unused_signal")
 signal choice_picked(payload: Dictionary)
+## Co bylo za drzwiami „?” (zaraz po choice_picked z kind mystery, przed route_changed): pola pokoju jak u drzwi (index,
+## id, kind: battle|mini_boss|shop|event, template, firm, count, name_key, desc_key) + {depth, wave, waves}.
+@warning_ignore("unused_signal")
+signal room_mystery_revealed(payload: Dictionary)
 ## Zjazd nizej, miedzy floor_descended a floor_entered: {from_depth, to_depth, name (klucz tekstu), seconds, pauses}.
 @warning_ignore("unused_signal")
 signal floor_transition(payload: Dictionary)

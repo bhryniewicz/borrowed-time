@@ -51,6 +51,7 @@ func _ready() -> void:
 	_helpers = _layer(&"Helpers")
 	_cell = Vector2(float(DB.balance.get_value("floor.cell_w_px", 0)), float(DB.balance.get_value("floor.cell_h_px", 0)))
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _reset())
+	EventBus.phase_changed.connect(func(_p: Dictionary) -> void: _repair_t = 0.0)  # walka: cena znika od razu
 
 
 func _layer(n: StringName) -> Control:
@@ -111,10 +112,11 @@ func sync(floor_d: Dictionary, machines: Array, delta: float) -> void:
 		sync_m6()
 
 
-## Pętla piętra: akcja `repair_machine` każdej Maszyny (klucz = pierwsze miejsce na posadzce); w walce bez przycisków.
+## Pętla piętra: akcja `repair_machine` każdej Maszyny (klucz = pierwsze miejsce na posadzce); poza
+## przygotowaniem (fazy naprawy) bez przycisków.
 func sync_repairs() -> void:
 	var by_slot := {}
-	if Run.phase != null and not Run.phase.is_fighting():
+	if Run.phase != null and MachineHealth.in_repair_phase():
 		for a: Dictionary in SurvivorBits.actions():
 			if a["id"] == MachineHealth.ACTION_REPAIR:
 				by_slot[int(a["params"]["slot"])] = a

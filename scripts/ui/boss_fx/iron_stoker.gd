@@ -37,6 +37,7 @@ const FADE_OUT := 1.6
 const FLAT := 0.94
 const UNDER_A := 0.7
 const OVER_A := 0.36
+const MIST_LEFT := 0.3  # tyle dymu wokół figury zostaje, gdy stoi w swojej parze
 const BODY_CLEAR := Vector2(130, 230)
 const EMBER := Color(1.0, 0.42, 0.2)  # żar z ilustracji bossa
 const HEAT_R := 190.0
@@ -133,6 +134,9 @@ func update(snap: Dictionary) -> void:
 	if fig != null:
 		_pose(fig)
 	_step_steam(delta)
+	if fig != null and fig.mist != null:
+		for c in fig.mist._layers:
+			c.modulate.a = lerpf(1.0, MIST_LEFT, _a)
 	_ghost_at = _ghost_step(delta) if _planned else Vector2.INF
 	_hud.visible = _alive and _hub.hud.boss.visible
 	for c: Control in [self, _ground, _light, _hud]:

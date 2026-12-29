@@ -1,0 +1,25 @@
+{
+  "note": "Odwrócony · ROBOCZE. mist: mgiełka wokół postaci – pola opisane w scripts/ui/boss_mist.gd; brak sekcji = brak mgiełki",
+  "mist": {
+    "shade": "#070509",
+    "body": "#2a0c14",
+    "light": "#82242c",
+    "tint": 0.5,
+    "shade_fill": 0.95,
+    "alpha": 0.72,
+    "front_alpha": 0.48,
+    "density": 0.9,
+    "base": 1.0,
+    "reach": [1.9, 1.1],
+    "puff_px": 330,
+    "rise": 9,
+    "spin": 0.16,
+    "trail": 0.85,
+    "lag_s": 2.2,
+    "lag_max": 95,
+    "grain": 2,
+    "steps": 5,
+    "thick_s": 1.2,
+    "fade_s": 1.6
+  }
+}

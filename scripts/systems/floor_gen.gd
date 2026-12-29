@@ -110,6 +110,16 @@ static func retemplate(entry: Dictionary, id: String, depth: int) -> Dictionary:
 	return e
 
 
+## Mini-boss w miejscu malej sali (drzwi „?”): horda taka jak w srodku tego pietra, przystanki sali zostaja. Nigdy boss
+## glowny.
+static func mini_room(entry: Dictionary, depth: int) -> Dictionary:
+	var hordes := PhaseSystem.plan_of(depth).filter(func(e: Dictionary) -> bool:
+		return e["kind"] == PhaseSystem.KIND_HORDE)
+	var e := _horde(hordes[0])
+	e.merge({"boss": String(PhaseSystem.BOSS_MINI), "stops": (entry.get("stops", []) as Array).duplicate()}, true)
+	return e
+
+
 ## Szablon z wag; ten sam dwa razy z rzedu tylko standard.
 static func _pick_template(before: String) -> String:
 	var ids: Array = templates().keys().filter(func(id: String) -> bool: return id == STANDARD or id != before)

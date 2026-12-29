@@ -27,6 +27,7 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 		"phase.route.shop_only_on_route": false,  # zakupy bez przystanku; blokada: test_phase_route
 		"counter.reset_chance": 1.0,  # reset w kazdym sklepie; losowanie: test_shop_floors
 		"phase.route.event.enabled": false,  # oferta obcej korporacji: test_side_deals
+		"phase.route.choice.mystery.chance": 0.0,  # drzwi „?”: test_route_mystery
 		"phase.boss_card.enabled": false,  # karta bossa: test_boss_card
 		"phase.transitions.floor.pauses_sand": false}  # pauza zjazdu: test_transitions
 	o.merge(overrides, true)

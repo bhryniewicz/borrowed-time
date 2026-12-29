@@ -9,7 +9,7 @@ export const POSE = {
 export const TAPES = [
   { name: 'idle', frames: 24, fps: 10, loop: true, hit: null, lag: 5 }, { name: 'walk', frames: 24, fps: 12, loop: true, hit: null, lag: 5 },
   { name: 'attack', frames: 16, fps: 14, loop: true, hit: 9, lag: 3 }, { name: 'hit', frames: 8, fps: 24, loop: false, hit: 0, lag: 1.6 }, { name: 'die', frames: 24, fps: 14, loop: false, hit: 15, lag: 3 }];
-export const LAMP_OFF = 10, WHEEL_OFF = 7;                                               // śmierć: garść puszcza latarnię, koło zaworu odpada z pleców
+export const LAMP_OFF = 10, WHEEL_OFF = 7, MACH_OFF = 9, CRADLE_OFF = 12;                                               // śmierć: garść puszcza latarnię, koło zaworu odpada z pleców, za nim cała maszyneria
 export const REST = ['b', 0]; export const tape = (n) => TAPES.find((t) => t.name === n);
 const EX = { live: 0, thin: 0, rip: 0, burst: 0, dis: 0, dim: 1, life: 0, flame: 1, cf: 1, lf: 1, smear: 0, spread: 1 };
 const mix = (a, b, w) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + ((b[k] ?? a[k]) - a[k]) * w]));

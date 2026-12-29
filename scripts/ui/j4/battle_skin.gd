@@ -904,7 +904,7 @@ func _draw_tile(i: int, sym: String, turn: float) -> void:
 	_tiles.draw_texture_rect(grid.tile(i), Rect2(box.position.x, y, box.size.x, h), false)
 	if not UiAssets.has(StringName(SYM % sym)):
 		return
-	var tex := UiAssets.texture(StringName(SYM % sym))
+	var tex := grid.sym_texture(sym)
 	var s := tex.get_size()
 	var sh := maxf(SQUASH_STEP, snappedf(s.y * turn, SQUASH_STEP))
 	var c := box.get_center()
@@ -994,7 +994,7 @@ func _draw_fly() -> void:
 			continue
 		u = u * u
 		var at := LANE.at(f["path"], u)
-		var tex := UiAssets.texture(StringName(SYM % f["sym"]))
+		var tex := UiAssets.texture(StringName(SYM % f["sym"])) if u > 0.35 else grid.sym_texture(f["sym"])
 		var side := ICON if u > 0.35 else tex.get_width() * 1.0  # dwa rozmiary w kratce, bez płynnego skalowania
 		var box := Vector2.ONE * side
 		_fly.draw_texture_rect(tex, Rect2((at - box * 0.5).snapped(Vector2.ONE * FLY_GRID), box), false)

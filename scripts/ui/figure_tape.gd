@@ -105,6 +105,15 @@ func step(delta: float, loop := true) -> void:
 		_show(f)
 
 
+## Droga do następnej klatki 0–1 (dym przenika między klatkami); 0 = nie ma dokąd: poza, koniec taśmy, „Ogranicz ruch”.
+func to_next() -> float:
+	if state == &"" or done or Settings.reduce_motion or state not in [&"idle", &"walk"] and frame >= _count() - 1:
+		return 0.0
+	var fr: SpriteFrames = _sets[state]["frames"]
+	var anim: StringName = _sets[state]["anim"]
+	return clampf(t * fr.get_animation_speed(anim) / maxf(0.01, fr.get_frame_duration(anim, frame)), 0.0, 1.0)
+
+
 ## Jedna klatka taśmy na stałe (gest prowadzony z zewnątrz).
 func pose(s: StringName, f: int) -> void:
 	if not has(s):
