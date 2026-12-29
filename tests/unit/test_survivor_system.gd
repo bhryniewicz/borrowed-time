@@ -38,11 +38,12 @@ func test_recruit_from_reels_free() -> void:
 
 
 func test_choices_counted_in_summary() -> void:
+	var want := {"alembic": 1, "coins": 0, "souls": 0, "recruit": 1}
 	Run.survivors.brew(Run.survivors.spawn(10))
 	assert_false(bool(Run.survivors.can_alembic()["ok"]))
 	Run.helpers.recruit(Run.survivors.spawn(10), &"executioner")
-	assert_eq(Run.snapshot()["survivors"], {"total": 2, "choices": {"alembic": 1, "recruit": 1}})
-	assert_eq(GameAPI.end_life(&"test")["survivor_choices"], {"alembic": 1, "recruit": 1})
+	assert_eq(Run.snapshot()["survivors"], {"total": 2, "choices": want})
+	assert_eq(GameAPI.end_life(&"test")["survivor_choices"], want)
 
 
 func test_old_actions_gone() -> void:

@@ -18,6 +18,7 @@ signal waiting  # klawisze zapalone
 signal emptied  # naczynie widocznie puste (odebrane albo pękło)
 signal finished(result: String)  # "taken" | "lost"
 
+const LOSE_LIGHT := 0.5  # światło bębna po porażce – X ma zostać czytelny
 const LAYER := PanelTabs.LAYER + 1  # nad zakładką i panelem, pod przejściami
 const START_S := 0.1
 const MOURN_S := 1.4  # cisza po porażce
@@ -160,7 +161,7 @@ func _show() -> void:
 func _lose() -> void:
 	AudioHub.play("folder_locked", {"pitch": 0.7})
 	_panel.flash(Pal.ALARM)
-	_drum.light(0.22)
+	_drum.light(LOSE_LIGHT)
 	await _wait(0.35)
 	AudioHub.play("alembic_glass", {"pitch": 0.6, "volume_db": 4.0})
 	_fx.shatter(_bulb())

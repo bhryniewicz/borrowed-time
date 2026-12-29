@@ -47,7 +47,7 @@ const BEAM_MIN_W := 420.0  # szerokość prostokąta kolumny (px świata); ×BEA
 const BEAM_K := 3.4
 ## Znak na posadzce – rzut perspektywiczny (zmierzony z płyt tła `cellar_floor_v4`: płyty przy ścianie ~1/4 węższe niż
 ## przy dolnej krawędzi, skrót głębi ~0,4): promień w osi X (px świata), horyzont nad środkiem znaku (px), skrót głębi
-## w środku. Styk ściany z posadzką w tle – wiersz FLOOR_TOP_BG pliku (podstawy filarów).
+## w środku. Styk ściany z posadzką w tle – wiersz FLOOR_TOP_BG pliku planszy v2 (plik 2×, więc 170 px kadru).
 const FLOOR_R := 190.0
 const FLOOR_HORIZON := 750.0
 const FLOOR_ASPECT := 0.44

@@ -117,7 +117,8 @@ signal boss_card_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal route_changed(payload: Dictionary)
 ## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|event|
-## choice|boss), wave, count}. Pokoj wybrany na choice to ten sam wezel: samo route_changed (pole room), bez wejscia.
+## choice|mystery|boss), wave, count}.
+## Pokoj wybrany na choice to ten sam wezel: samo route_changed (pole room), bez wejscia.
 @warning_ignore("unused_signal")
 signal route_node_entered(payload: Dictionary)
 ## „Co dalej?” (RoomChoice; po phase_changed choice i route_node_entered, zegar stoi): {depth, wave (sala, w ktorej
@@ -128,8 +129,9 @@ signal choice_offered(payload: Dictionary)
 ## count, name_key, desc_key) + {depth, wave, waves (po zmianie planu), offered [id wszystkich drzwi]}.
 @warning_ignore("unused_signal")
 signal choice_picked(payload: Dictionary)
-## Co bylo za drzwiami „?” (zaraz po choice_picked z kind mystery, przed route_changed): pola pokoju jak u drzwi (index,
-## id, kind: battle|mini_boss|shop|event, template, firm, count, name_key, desc_key) + {depth, wave, waves}.
+## Co jest w pokoju „?”, w chwili wejscia, przed route_changed (drzwi: zaraz po choice_picked z kind mystery): pola
+## pokoju jak u drzwi (index, -1 na trasie; id, kind: battle|mini_boss|shop|event, template, firm, count, name_key,
+## desc_key) + {depth, wave, waves, source: door („Co dalej?”) | route (przystanek trasy)}.
 @warning_ignore("unused_signal")
 signal room_mystery_revealed(payload: Dictionary)
 ## Zjazd nizej, miedzy floor_descended a floor_entered: {from_depth, to_depth, name (klucz tekstu), seconds, pauses}.
@@ -172,8 +174,8 @@ signal wave_planned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
 ## Wylosowany uklad pietra (FloorGen; na starcie zycia, raz na pietro): {depth, waves, battles, mini (numer fali), shops
-## [numer fali, przed ktora stoja], events i choices [tak samo], templates [na wpis, "" = horda], counts [stwory na
-## wpis]}.
+## [numer fali, przed ktora stoja], events, choices i mysteries [tak samo],
+## templates [na wpis, "" = horda], counts [stwory na wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
 ## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.
@@ -446,11 +448,12 @@ signal kill_bounty_ended(payload: Dictionary)
 ## 23.12.2026) – zadnej pauzy w chwili pociagniecia.
 @warning_ignore("unused_signal")
 signal reels_spun(payload: Dictionary)
-## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target executioner|
-## confessor|alembic, ok, survivor (id SurvivorInst), helper (id pomocnika albo -1), cauldron (indeks kotla albo -1),
-## pending (pozostali po wyborze)}. Przed nim w tym samym
-## wywolaniu: survivor_decided {from "reels"} + helper_added / helper_recruited {source "reels", free true} albo
-## alembic_started.
+## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target alembic|coins|
+## souls (|executioner|confessor, gdy sa w reels.survivor.targets), ok, survivor (id SurvivorInst), helper (id pomocnika
+## albo -1), cauldron (indeks kotla albo -1), currency blood|souls i amount (wyplata; "" i 0 bez niej), pending
+## (pozostali po wyborze)}. Przed nim w tym samym wywolaniu: survivor_decided {from "reels", choice alembic|coins|souls|
+## recruit} + alembic_started albo currency_changed {source "reels_survivor"} albo helper_added / helper_recruited
+## {source "reels", free true}.
 @warning_ignore("unused_signal")
 signal reels_survivor_picked(payload: Dictionary)
 ## Start bonusu (tuz po reels_spun z bonus_triggered): {spin_n, trigger_sym, spins (darmowe spiny), fields (pola

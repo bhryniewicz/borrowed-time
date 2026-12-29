@@ -187,6 +187,7 @@ func _ready() -> void:
 	EventBus.battle_reels_spun.connect(_on_spun)
 	EventBus.battle_stake_changed.connect(func(_p: Dictionary) -> void: _note_t = 0.0)
 	panel.lever().gui_input.connect(_on_lever_input)
+	panel.lever().denied.connect(_on_denied)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _snap(false))
 	battle.gate = shows
 
@@ -774,7 +775,14 @@ func _pose() -> void:
 func _only_souls(on: bool) -> void:
 	var row := panel.get_node_or_null(^"Resources") as ResourceRowJ4
 	if row != null:
-		row.solo(&"souls" if on else &"", on and not _can_pull(), _stakes.shown())
+		row.solo(&"souls" if on else &"", _stakes.shown())
+
+
+## Korba bez Dusz na koncie: duch w liczniku kręci się na boki.
+func _on_denied() -> void:
+	var row := panel.get_node_or_null(^"Resources") as ResourceRowJ4
+	if row != null and _built and _stones != null and shows(true) and not _can_pull():
+		row.shake(&"souls")
 
 
 ## Stać na kręcenie za wybraną stawkę.

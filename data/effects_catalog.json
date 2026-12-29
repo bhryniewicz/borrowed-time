@@ -466,11 +466,11 @@
     {
       "id": "machines_repair_all",
       "kind": "instant",
-      "params": [],
+      "params": ["revive?"],
       "status": "implemented",
       "owner": "phase",
       "milestone": "25.12.2026",
-      "note": "Automat bitewny (Naprawa): wszystkie Maszyny do pełnego życia, zepsute wracają do pracy (MachineHealth.repair_all). Nic, gdy żadna nie jest uszkodzona. Test: test_machine_health.gd"
+      "note": "Automat bitewny (Naprawa): uszkodzone Maszyny do pełnego życia, zepsute wracają do pracy z częścią revive pełnego życia (bez revive = do pełna) (MachineHealth.repair_all). Nic, gdy żadna nie jest uszkodzona. Test: test_machine_health.gd"
     },
     {
       "id": "reel_convert",

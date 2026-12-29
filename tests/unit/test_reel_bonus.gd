@@ -348,6 +348,7 @@ func _picks() -> Array:
 func _survivor_throw() -> Dictionary:
 	DB.balance.override("helpers.enabled", true)
 	DB.balance.override("helpers.require_free_machine", false)
+	DB.balance.override("reels.survivor.targets", ["executioner", "confessor", "alembic"])
 	_spin_until_bonus()
 	_only("survivor")
 	return _pull()["result"]
@@ -366,7 +367,7 @@ func test_bonus_survivor_same_as_line_of_three() -> void:
 	assert_eq(int(_events[-1]["survivor_pending"]), 1)
 	assert_eq(Run.reels.mode, "normal")
 	assert_eq(_lever()["why_disabled"], ReelSystem.WHY_SURVIVOR_PENDING)
-	assert_eq(_picks().map(func(a: Dictionary) -> String: return a["params"]["target"]), ReelSystem.SURVIVOR_TARGETS)
+	assert_eq(_picks().map(func(a: Dictionary) -> String: return a["params"]["target"]), ReelSystem.survivor_targets())
 	var n0: int = Run.helpers.list.size()
 	assert_true(bool(GameAPI.decide({"id": "reels_survivor_pick", "params": {"target": "executioner"}})["ok"]))
 	assert_eq(Run.helpers.list.size(), n0 + 1)
@@ -391,6 +392,7 @@ func test_bonus_survivor_adds_to_waiting_and_waits_for_last_spin() -> void:
 func test_bonus_survivor_without_options_becomes_souls() -> void:
 	DB.balance.override("helpers.enabled", true)
 	DB.balance.override("helpers.slots_block", true)
+	DB.balance.override("reels.survivor.targets", ["executioner", "confessor", "alembic"])
 	while Run.helpers.can_add():
 		Run.helpers.add(&"executioner", HelperSystem.ORIGIN_HIRE)
 	Run.survivors.cauldrons.clear()

@@ -6,7 +6,7 @@
 # `--panel=KATALOG` – sam prawy panel, klatki 519×1080 do KATALOGU (bez --write-movie, z `--fixed-fps 60`): obie
 # tabliczki pod kursorem, wygrana, porażka;
 # `--keys` – sama plansza stanów klawiszy ×3 (zwykły, wskazany, wciśnięty, zablokowany);
-# `--tip=take|more` – przy `--still` wskazuje ten klawisz i czeka na dymek; `--long` – film: drugie naczynie dochodzi
+# `--tip=take|more` – przy `--still` wskazuje ten klawisz i czeka; `--long` – film: drugie naczynie dochodzi
 # na oczach gracza;
 # `--want=opal` – taki kryształ wypada w pierwszej próbie (Opal sam leci do magazynu);
 # `--tour` – przy pierwszym wyborze kursor zatrzymuje się na obu tabliczkach;
@@ -160,7 +160,7 @@ func _choose() -> void:
 			await _go(_flow.keys().key(id).get_global_rect().get_center() + Vector2(22, 34), false)
 			await _wait(TIP_S)
 	var pad := _flow.keys().key("more" if _tries <= _script.size() else "take")
-	if _rush:  # najpierw chwila na dymek
+	if _rush:  # najpierw chwila na wskazanej
 		await _go(pad.get_global_rect().get_center() + Vector2(30, 12), false)
 		await _wait(TIP_S)
 	await _go(pad.get_global_rect().get_center() + Vector2(30, 12), true)
@@ -194,7 +194,7 @@ func _panel_only(dir: String) -> void:
 		await p.drum.landed
 		p.flash(Pal.GRACE if step != "" else Pal.ALARM)
 		if step == "":
-			p.drum.light(0.22)
+			p.drum.light(AlembicDistillFlow.LOSE_LIGHT)
 			break
 		await _wait(1.0)
 		p.keys.open()

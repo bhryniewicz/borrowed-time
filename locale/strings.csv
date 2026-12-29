@@ -413,6 +413,10 @@ UI_KEY_ARROWS,Choose (characters),Wybór (postacie)
 UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
+UI_SETTINGS_NEXT_ROOM,NEXT ROOM,PRZEJŚCIE DALEJ
+UI_SETTINGS_NEXT_ROOM_ROUTE,CLICK ROUTE BAR,KLIK W PASEK TRASY
+UI_SETTINGS_NEXT_ROOM_ARROW,ARROW BY CLOCK,STRZAŁKA PRZY ZEGARZE
+UI_SETTINGS_NEXT_ROOM_HINT,How you leave the Shop and side offers.,Jak wychodzi się ze Sklepu i z ofert na boku.
 UI_SETTINGS_TUTORIAL_REPLAY,REPEAT TRAINING,POWTÓRZ SZKOLENIE
 UI_SETTINGS_TUTORIAL_REPLAY_HINT,"When on, your next new job starts with the training right away.","Włączone: następne nowe zlecenie od razu zacznie się od szkolenia."
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
@@ -522,8 +526,8 @@ HUD_REEL_FX_UNIT_BLOOD,BLOOD,KRWI
 HUD_REEL_FX_UNIT_SOULS,SOULS,DUSZ
 HUD_REEL_FX_UNIT_SURVIVOR,SURVIVOR,OCALONY
 UI_REEL_SURVIVOR_TITLE,SURVIVOR!,OCALONY!
-UI_REEL_SURVIVOR_SUB,He lived through it. Choose his fate.,Przeżył. Wybierz jego los.
-UI_REEL_SURVIVOR_SUB_MANY_FMT,He lived through it. Choose his fate. Survivors to place: {n}.,Przeżył. Wybierz jego los. Do przydzielenia: {n}.
+UI_REEL_SURVIVOR_SUB,He lived through it. What do we do with him?,Przeżył. Co z nim zrobić?
+UI_REEL_SURVIVOR_SUB_MANY_FMT,He lived through it. What do we do with him? Survivors to place: {n}.,Przeżył. Co z nim zrobić? Do przydzielenia: {n}.
 UI_REEL_SURVIVOR_EXECUTIONER,EXECUTIONER,KAT
 UI_REEL_SURVIVOR_EXECUTIONER_DESC,He kills for you now. Drags the next Damned under the blade.,Odtąd zabija za ciebie. Wlecze kolejnych pod ostrze.
 UI_REEL_SURVIVOR_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -593,7 +597,12 @@ UI_ALEMBIC_STORE_QUARTZ_DESC,"Set in a Machine, it makes the work go faster.",Os
 UI_ALEMBIC_STORE_AMETHYST_DESC,"Set in a Machine, it yields more, but the work takes longer.","Osadzony w Maszynie daje większy łup, ale praca trwa dłużej."
 UI_FATE_NO_FMT,O-{n},O-{n}
 UI_FATE_ALEMBIC,ALEMBIC,ALEMBIK
-UI_FATE_ALEMBIC_DESC,Distil him. What is left of him is a crystal.,Przedestyluj go. Zostanie z niego kryształ.
+UI_FATE_ALEMBIC_DESC,The Survivor goes into the Alembic. What is left of him is a crystal.,Ocalony trafia do Alembiku. Zostanie z niego kryształ.
+UI_FATE_ALEMBIC_GAIN,CRYSTAL,KRYSZTAŁ
+UI_FATE_COINS,COINS,MONETY
+UI_FATE_COINS_DESC,Sell him. The coins are yours right away.,Sprzedaj go. Monety dostajesz od razu.
+UI_FATE_SOULS,SOULS,DUSZE
+UI_FATE_SOULS_DESC,"Take his Soul and a few spares, right away.","Weź jego Duszę i kilka zapasowych, od razu."
 UI_FATE_EXECUTIONER,EXECUTIONER,KAT
 UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the blade.,Odtąd pracuje dla ciebie i wlecze Potępionych pod ostrze.
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -699,8 +708,6 @@ UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam
 UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
-UI_DISTILL_KEY_TAKE_TIP,Take the crystal. It goes to your store.,Bierzesz kryształ. Trafia do magazynu.
-UI_DISTILL_KEY_MORE_TIP,You play for a better crystal. On an X you lose this one.,"Grasz o lepszy kryształ. Przy X tracisz ten, który masz."
 UI_FLOOR_TITLE,Next level,Następny poziom
 UI_FLOOR_LINE_FMT,Floor {n} is closed. Stamp one way down.,Piętro {n} zamknięte. Podbij jedno zejście.
 UI_FLOOR_LINE_ONE_FMT,"Floor {n} is closed. There is one way down, but it still needs a stamp.","Piętro {n} zamknięte. Droga jest jedna, ale podbić trzeba."
@@ -1098,12 +1105,12 @@ TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Prem
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
 TUT_A_BONUS,"Three skulls, a bonus. Pull the lever, this spin is free.","Trzy czaszki, czyli bonus. Pociągnij wajchę, to kręcenie jest darmowe."
-TUT_A_SURVIVOR,"A Survivor. No helpers are being hired, so send him to the Alembic, where crystals for traps are made.","Ocalony. Pomocników teraz nie przyjmujemy, więc wyślij go do Alembiku, tam powstają kryształy do pułapek."
+TUT_A_SURVIVOR,"A Survivor. Send him to the Alembic, where crystals for traps are made. You can also trade him for coins or Souls.","Ocalony. Wyślij go do Alembiku, tam powstają kryształy do pułapek. Możesz go też wymienić na monety albo Dusze."
 TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza dusz."
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
 TUT_A_ALARM,"{s} s of floor time left. The machine sometimes gives a little back.","Z czasu piętra zostało {s} s. Automat czasem oddaje trochę czasu."
 TUT_A_DECREE,"An inspection. Choose a decree, and please do not sign anything for me.",Kontrola. Proszę wybrać rozporządzenie i nic nie podpisywać za mnie.
-TUT_A_SHOP,"A Shop stop, nothing attacks here. Time still runs, so please leave by this arrow once done.","Przystanek Sklep, nic tu nie atakuje. Czas płynie, więc po zakupach proszę wyjść tą strzałką."
+TUT_A_SHOP,"A Shop stop, nothing attacks here. Time still runs, so once done, please move on right here.","Przystanek Sklep, nic tu nie atakuje. Czas płynie, więc po zakupach proszę przejść dalej tutaj."
 TUT_END_TIME,"Time is up, job closed. Minutes worked become Shares, and Shares unlock new things.","Czas minął, zlecenie zamknięte. Minuty pracy zamieniamy na Udziały, a te otwierają nowe rzeczy."
 TUT_END_TRAPS,"Every trap is broken. You still get Shares for the time worked, and they unlock new things.",Wszystkie pułapki zepsute. Udziały za przepracowany czas i tak się należą i otwierają nowe rzeczy.
 TUT_END_WON,"The whole building is clean, and during training. Your Shares are on the way, they unlock new things.","Cały budynek czysty, i to na szkoleniu. Udziały są w drodze, otworzą nowe rzeczy."
@@ -1212,6 +1219,7 @@ SIDE_UI_PAID,PAID,ZAPŁACONO
 SIDE_UI_CATCH,THE CATCH,HACZYK
 SIDE_UI_SIGNED_NONE,None yet.,Jeszcze żadnej.
 SIDE_UI_SIGN,SIGN,PODPISZ
+SIDE_UI_GO_ROUTE,"Not signing? Click the glowing stop on the route bar above.","Bez podpisu? Kliknij świecący przystanek na pasku trasy u góry."
 SIDE_UI_DECLINE,DECLINE,ODMÓW
 SIDE_UI_RISK_FMT,INSPECTION RISK: +{pct}%,RYZYKO KONTROLI: +{pct}%
 SIDE_UI_CHANCE_FMT,per spin: {a}% -> {b}%,na zakręcenie: {a}% -> {b}%

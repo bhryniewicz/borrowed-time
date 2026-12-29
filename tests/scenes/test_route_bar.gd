@@ -1,6 +1,6 @@
 # Pasek trasy piętra (RouteBar w PhaseHud i na Sklepie-przystanku): węzły i stany ze snapshotu, wózek „tu jesteś”
-# jedzie przy wejściu do następnego węzła, najechanie nic nie robi, klik startuje falę, pasek bossa zastępuje trasę
-# w walce, przełącznik `ui.route_bar` przywraca dawny sztandar.
+# jedzie przy wejściu do następnego węzła, przed falą nie reaguje na mysz (przejście dalej: test_next_room), pasek
+# bossa zastępuje trasę w walce, przełącznik `ui.route_bar` przywraca dawny sztandar.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -10,6 +10,10 @@ const STATES: Array[String] = ["done", "current", "next", "locked"]
 const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "mystery", "boss"]
 const PLAN := [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
 const LONG_S := 10.0
+const MAX_STEPS := 400
+const MYSTERY_PATH := "phase.route.choice.mystery."
+const ROOMS: Array[String] = ["elite", "mini_boss", "shop"]  # co wypada za „?”
+const KINDS_INSIDE := {"elite": "battle"}
 
 var _hud: PhaseHud
 var _cellar: Control
@@ -122,59 +126,77 @@ func test_picked_choice_stays_on_the_bar() -> void:
 	assert_eq(bar.states().size(), n, "trasa bez zmian")
 
 
-## Pokój „?”: przed wejściem pasek pokazuje same drzwi, po wejściu „?”, które przewija się na wylosowany pokój –
-## raz; po zaliczeniu znak pokoju zostaje.
-func test_mystery_turns_into_the_room() -> void:
+## Pokój „?” (autor 30.12.2026): po wejściu, w środku i po zaliczeniu wciąż „?”, bez względu na wylosowany pokój.
+func test_mystery_doors_stay_a_question_mark() -> void:
 	Settings.reduce_motion = false
-	for room: String in ["elite", "mini_boss"]:
+	for room: String in ROOMS:
 		_enter_mystery(room)
-		var bar := _hud.route
-		var sign_id := "route_%s_" % ("battle" if room == "elite" else room)
-		assert_eq(bar._node_id(1), &"route_mystery_current", room)
-		_sync(LONG_S)
-		assert_eq(bar._node_id(1), StringName(sign_id + "current"), room)
-		_sync()
-		assert_eq(bar._node_id(1), StringName(sign_id + "current"), "odsłania się raz")
-		var stop := ROUTE.new()  # drugi pasek (Sklep) też już wie
-		stop.arrive(Run.phase.to_json())
-		stop.sync(Run.phase.to_json(), 0.0, 0.0)
-		assert_eq(stop._node_id(1), StringName(sign_id + "current"))
-		stop.free()
-		var done: Dictionary = (Run.phase.route_nodes()[1] as Dictionary).merged({"state": "done"}, true)
-		assert_eq(ROUTE.node_id(done), StringName(sign_id + "done"))
+		_check_mystery(room, "choice?")
 		FLOW.stop()
 
 
-func test_mystery_rolls_halfway_after_the_marker_stops() -> void:
+## „?” jako zwykły przystanek trasy: ten sam znak od początku piętra do końca, w każdym stanie.
+func test_mystery_stop_stays_a_question_mark() -> void:
 	Settings.reduce_motion = false
-	_enter_mystery("elite")
+	for room: String in ROOMS:
+		FLOW.start({"ui.route_bar": true, MYSTERY_PATH + "weights": {room: 1}}, [_plan_with("mystery", 2)])
+		_sync()
+		assert_eq(_node(2), &"route_mystery_locked", room)
+		assert_true(FLOW.until(PhaseSystem.BREAK))
+		_sync()
+		assert_eq(_node(2), &"route_mystery_next", room)
+		_leave_room(1)
+		_sync()
+		_check_mystery(room, "mystery")
+		FLOW.stop()
+
+
+## Wózek stoi przy „?”, w którym jest `room`: znak nie zmienia się ani po chwili, ani po wyjściu dalej.
+func _check_mystery(room: String, kind: String) -> void:
 	var bar := _hud.route
-	bar._riding = false
-	_sync(float(DB.balance.get_value("ui.route_reveal_wait_s")))
-	assert_eq(bar._open, 0.0, "najpierw stoi samo „?”")
-	_sync(float(DB.balance.get_value("ui.route_reveal_s")) * 0.5)
-	assert_almost_eq(bar._open, 0.5, 0.01)
+	var at := ROUTE.spot(Run.phase.route_nodes())
+	var count := bar.states().size()
+	assert_eq(str(Run.phase.route_nodes()[at]["inside"]), KINDS_INSIDE.get(room, room), room)
+	assert_eq(bar.states()[at], kind + ":current", room)
+	for s: float in [0.0, LONG_S, LONG_S]:
+		_sync(s)
+		assert_eq(_node(at), &"route_mystery_current", room)
+	_leave_room(at)
+	_sync()
+	assert_eq(_node(at), &"route_mystery_done", room)
+	assert_eq(bar.states().size(), count, "trasa bez zmian")
 
 
-func test_reduced_motion_shows_the_room_at_once() -> void:
-	_enter_mystery("elite")
-	assert_eq(_hud.route._node_id(1), &"route_battle_current")
+## Kończy pokój, przy którym stoi wózek.
+func _leave_room(at: int) -> void:
+	for i in MAX_STEPS:
+		if str(Run.phase.route_nodes()[at]["state"]) == ROUTE.DONE:
+			return
+		if Run.phase.phase == PhaseSystem.SHOP:
+			FLOW.act(PhaseSystem.ACTION_LEAVE_SHOP)
+		elif Run.phase.phase == PhaseSystem.EVENT:
+			FLOW.act(&"side_deal_decline")
+		else:
+			GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+			GameAPI.advance(1)
 
 
-func test_mystery_offer_has_the_sign_of_the_firm() -> void:
-	var n := {"kind": "choice", "state": "current", "mystery": true, "room": "event", "firm": "", "door": ""}
-	assert_eq(ROUTE.node_id(n, false, "nimbus"), &"route_event_nimbus_current")
-	assert_eq(ROUTE.node_id(n.merged({"room": "shop"}, true), false, "nimbus"), &"route_shop_current")
+func _node(i: int) -> StringName:
+	return _hud.route._node_id(i)
+
+
+## Mały plan z jednym przystankiem `stop` przed wpisem `at`.
+func _plan_with(stop: String, at: int) -> Array:
+	var plan: Array = []
+	for i in at + 1:
+		plan.append({"kind": "wave", "count": 1, "stops": [stop] if i == at else []})
+	return plan + [{"kind": "horde", "count": 1, "stops": []}]
 
 
 ## Wchodzi w drzwi „?”, za którymi na pewno jest `room`.
 func _enter_mystery(room: String) -> void:
-	var plan: Array = PLAN.duplicate(true)
-	for e: Dictionary in plan:
-		e["stops"] = []
-	plan[1]["stops"] = ["choice"]
-	var path := "phase.route.choice.mystery."
-	FLOW.start({"ui.route_bar": true, path + "chance": 1.0, path + "weights": {room: 1}}, [plan])
+	FLOW.start({"ui.route_bar": true, MYSTERY_PATH + "chance": 1.0, MYSTERY_PATH + "weights": {room: 1}},
+		[_plan_with("choice", 1)])
 	_sync()
 	assert_true(FLOW.until(PhaseSystem.CHOICE))
 	_sync()
@@ -202,14 +224,16 @@ func test_hover_does_nothing() -> void:
 	assert_eq(bar._light(ROUTE.CURRENT), light)
 
 
-func test_click_starts_the_wave() -> void:
+## Falę startuje PLAY, nie pasek (autor 30.12.2026).
+func test_click_does_not_start_the_wave() -> void:
 	await _start()
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	assert_true(_hud.route.ready_to_start)
-	_hud.route._gui_input(click)
-	assert_eq(Run.phase.phase, PhaseSystem.WAVE)
+	assert_false(_hud.route.gate.visible)
+	_hud.route.gui_input.emit(click)
+	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)
 
 
 ## Walka z bossem (27.12.2026): pasek życia bossa zastępuje trasę, zaklęcia i ich nazwy stoją na lewo

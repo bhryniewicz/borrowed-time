@@ -113,6 +113,8 @@ func _ready() -> void:
 	_phase_hud.pay = _pay
 	_pay.res = %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
 	_overlay.add_child(_pay)
+	if %SidePanel.survivor_choice() != null:
+		%SidePanel.survivor_choice().pay = _pay  # monety i Dusze za Ocalonego lecą do liczników
 	_perk_strip = PerkStrip.new()
 	_perk_strip.layout = PERK_STRIP_LAYOUT
 	var bottom := $BottomLayer as Control

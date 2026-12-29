@@ -183,7 +183,7 @@ static func effect_of(id: StringName, family: StringName) -> String:
 	return TextFmt.desc(str(by_fam[String(family)]), d.get(&"desc_args"), d)
 
 
-## Zdanie Pixelify zmniejszane, aż zmieści się w polu `r`.
+## Zdanie BT Elite zmniejszane, aż zmieści się w polu `r`.
 static func fitted(text: String, col: Color, r: Rect2) -> Label:
 	var l := UiBits.label(text, &"LabelBody", col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

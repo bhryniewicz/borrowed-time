@@ -5,7 +5,7 @@
 # zlecenie” i „Schodzę głębiej”.
 # `ask(dane)` → `decided(&"stay" | &"descend" | &"close")` w chwili uderzenia stempla → `closed`.
 # Dane: {floor_no, photo, wave, waves, can_stay, can_close?, chance, chances (0 = bez wiersza),
-#   next_wave: {kind, count},
+#   next_wave: {kind, count} (kind mystery = pokój „?” na trasie: oba wiersze to „?”),
 #   next: {no, photo, time_min, time_max (s), firm (run.phase.offer.firm),
 #   name? (nazwa piętra), goal? {floor_no, boss}: na którym piętrze czeka boss i jak się nazywa}}
 # – ekran nic nie liczy i nie woła GameAPI.
@@ -20,6 +20,7 @@ const CLOSE := &"close"
 const INFO_PX := 32
 const INFO_GAP := 8
 const CARD_GAP := 72.0
+const UNKNOWN := "?"
 
 var _data: Dictionary = {}
 var _options: Array[StringName] = []
@@ -58,10 +59,11 @@ func _new_sheet() -> ChoiceSheet:
 
 func _stay() -> Dictionary:
 	var w: Dictionary = _data["next_wave"]
+	var blind := str(w["kind"]) == PhaseSystem.Route.MYSTERY
 	var horde := str(w["kind"]) == PhaseSystem.KIND_HORDE
 	return _card(_data["floor_no"], _data["photo"], "UI_STAY_STAY", [
-		_row("UI_STAY_NEXT_WAVE", tr("UI_STAY_KIND_HORDE" if horde else "UI_STAY_KIND_WAVE")),
-		_row("UI_STAY_DAMNED", str(w["count"]))])
+		_row("UI_STAY_NEXT_WAVE", UNKNOWN if blind else tr("UI_STAY_KIND_HORDE" if horde else "UI_STAY_KIND_WAVE")),
+		_row("UI_STAY_DAMNED", UNKNOWN if blind else str(w["count"]))])
 
 
 func _close() -> Dictionary:

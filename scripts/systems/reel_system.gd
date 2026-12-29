@@ -25,12 +25,13 @@
 # Zdarzenie reels_bonus_spun. Tryb przetrwa zapis zycia (pola skryptu -> SaveCodec).
 # Ocalony na bebnach (zyczenie autora 17.12.2026): linia 3× symbol z res "survivor" (reels.symbols, id survivor) =
 # wygrana {res survivor, amount = liczba Ocalonych} bez waluty; kazdy Ocalony czeka (survivor_pending) na wybor
-# gracza akcja reels_survivor_pick {target executioner|confessor|alembic}: Kat / Spowiednik = darmowa rekrutacja
-# istniejaca sciezka (SurvivorSystem.spawn + HelperSystem.recruit), Alembik = SurvivorSystem.brew
-# (pierwszy wolny kociol; wycena Dusz reels.survivor.souls_value). Dostepnosc:
-# (HelperSystem.can_add_class / wolny kociol). Dopoki pending > 0 w trybie normal, pull_lever wylaczone
+# gracza akcja reels_survivor_pick {target}. Opcje: reels.survivor.targets (decyzja autora 29.12.2026: alembic, coins,
+# souls): Alembik = SurvivorSystem.brew (pierwszy wolny kociol; wycena Dusz reels.survivor.souls_value), monety i Dusze
+# = stala kwota reels.survivor.payouts od razu (SurvivorSystem.cash). Poza lista, gotowe do wlaczenia: executioner i
+# confessor = darmowa rekrutacja (HelperSystem.recruit). Dostepnosc: wolny kociol / kwota > 0 /
+# HelperSystem.can_add_class. Dopoki pending > 0 w trybie normal, pull_lever wylaczone
 # (reels_survivor_pending); w trybie bonus najpierw bonus (wybor wylaczony – reels_bonus_first). Gdy przy spinie
-# zadna z 3 opcji nie jest dostepna, Ocalony zamienia sie w Dusze (reels.survivor.souls_value; reels_spun
+# zadna z opcji nie jest dostepna, Ocalony zamienia sie w Dusze (reels.survivor.souls_value; reels_spun
 # .survivor_routed "souls") – bez martwego punktu; to samo dla zaleglych, gdy opcje zgasly (pull_lever wtedy wlaczone).
 # Piasek (decyzja autora 23.12.2026): automat NIGDY nie zatrzymuje czasu – krecenie, pokaz wygranej, „prawie trafione”
 # i caly bonus kosztuja czas, zeby licznik nie zdradzal wyniku. Pauza jest tylko przy decyzji: druki losu Ocalonego
@@ -69,12 +70,12 @@ const RES_SAND := "sand"
 const RES_SURVIVOR := "survivor"
 ## reels_spun.survivor_routed: Ocalony bez dostepnej opcji zamieniony na Dusze.
 const ROUTE_SOULS := "souls"
-## Akcja wyboru losu Ocalonego z automatu i cele (params.target; snapshot reels.survivor_options[].id).
+## Akcja wyboru losu Ocalonego z automatu i znane cele poza payouts (params.target); wlaczone: survivor_targets().
 const ACTION_SURVIVOR_PICK: StringName = &"reels_survivor_pick"
 const TARGET_EXECUTIONER := "executioner"
 const TARGET_CONFESSOR := "confessor"
 const TARGET_ALEMBIC := "alembic"
-const SURVIVOR_TARGETS: Array[String] = [TARGET_EXECUTIONER, TARGET_CONFESSOR, TARGET_ALEMBIC]
+const FIXED_TARGETS: Array[String] = [TARGET_EXECUTIONER, TARGET_CONFESSOR, TARGET_ALEMBIC]
 const WHY_SURVIVOR_PENDING: StringName = &"reels_survivor_pending"
 const WHY_BONUS_FIRST: StringName = &"reels_bonus_first"
 ## Poziomy wygranej (reels_spun.tier).
@@ -480,8 +481,8 @@ func _pay(t: Dictionary) -> void:
 ## Akcje dla GameAPI.available_actions() (ksztalt GameAPI._action): pull_lever {}, cost {blood}
 ## albo {sand_s} (reels.fuel); why reels_disabled | no_blood | no_sand.
 ## Wolane tylko w trakcie zycia, poza nakladkami blokujacymi Piwnice.
-## Przy survivor_pending > 0 dochodza 3 akcje reels_survivor_pick {target} w kolejnosci SURVIVOR_TARGETS (koszt {};
-## why jak w survivor_options, w trybie bonus reels_bonus_first; preview {target, pending, souls_value (Alembik)}) –
+## Przy survivor_pending > 0 dochodza akcje reels_survivor_pick {target} w kolejnosci survivor_targets() (koszt {};
+## why jak w survivor_options, w trybie bonus reels_bonus_first; preview: _survivor_preview) –
 ## jedyne zrodlo opcji dla UI wyboru (papirusy), pomocnikow i botow.
 func actions() -> Array[Dictionary]:
 	var c := can_spin()
@@ -505,11 +506,15 @@ func actions() -> Array[Dictionary]:
 	return out
 
 
-## Podglad akcji reels_survivor_pick: {target, pending; Alembik + souls_value (wycena Dusz w kotle)}.
+## Podglad akcji reels_survivor_pick: {target, pending}; Alembik + souls_value (wycena Dusz w kotle), time_s (saczenie),
+## free (wolne kotly); monety i Dusze + currency (blood | souls), amount.
 func _survivor_preview(target: String) -> Dictionary:
 	var p := {"target": target, "pending": survivor_pending}
 	if target == TARGET_ALEMBIC:
 		p["souls_value"] = survivor_souls_value()
+		p["time_s"] = DB.balance.ticks_to_s(Run.survivors.alembic_ticks())
+		p["free"] = Run.survivors.free_cauldrons()
+	p.merge(survivor_payout(target))
 	return p
 
 
@@ -586,6 +591,38 @@ static func shout_for(wins: Array, tier: int, triggered: bool, run_streak: int) 
 
 # --- Ocalony z automatu (linia res survivor) ----------------------------------------------------------------------
 
+## Opcje wlaczone teraz (kolejnosc z danych).
+static func survivor_targets() -> Array[String]:
+	var out: Array[String] = []
+	for t: Variant in _arr("reels.survivor.targets"):
+		out.append(str(t))
+	return out
+
+
+## Stala wyplata celu {currency, amount}; {} = cel bez wyplaty (Alembik, pomocnicy).
+static func survivor_payout(target: String) -> Dictionary:
+	var all: Dictionary = DB.balance.get_value("reels.survivor.payouts", {})
+	if not all.has(target):
+		return {}
+	var row: Dictionary = all[target]
+	return {"currency": str(row.get("currency", "")), "amount": int(row.get("amount", 0))}
+
+
+## Bledy reels.survivor (DB.validate).
+static func _validate_survivor() -> Array[String]:
+	var out: Array[String] = []
+	var targets := survivor_targets()
+	if targets.is_empty():
+		out.append("balance.json reels.survivor.targets: pusta lista")
+	for t in targets:
+		var pay := survivor_payout(t)
+		if pay.is_empty() and not FIXED_TARGETS.has(t):
+			out.append("balance.json reels.survivor.targets: nieznany cel '%s'" % t)
+		elif not pay.is_empty() and (not [RES_BLOOD, RES_SOULS].has(pay["currency"]) or int(pay["amount"]) < 1):
+			out.append("balance.json reels.survivor.payouts.%s: currency blood | souls, amount >= 1" % t)
+	return out
+
+
 ## Cel -> klasa pomocnika ("" = Alembik).
 static func _helper_class(target: String) -> StringName:
 	match target:
@@ -598,24 +635,28 @@ static func _helper_class(target: String) -> StringName:
 
 ## {ok, why} wyboru celu (rekrutacja z automatu darmowa).
 static func survivor_option_check(target: String) -> Dictionary:
-	if not SURVIVOR_TARGETS.has(target) or Run.survivors == null or Run.helpers == null:
+	if not survivor_targets().has(target) or Run.survivors == null or Run.helpers == null:
 		return {"ok": false, "why": WHY_DISABLED}
+	var pay := survivor_payout(target)
+	if not pay.is_empty():
+		var ok := int(pay["amount"]) > 0
+		return {"ok": ok, "why": &"" if ok else WHY_DISABLED}
 	if target == TARGET_ALEMBIC:
 		return Run.survivors.can_alembic()
 	return Run.helpers.can_add_class(_helper_class(target))
 
 
-## [{id, available, why}] w kolejnosci SURVIVOR_TARGETS (snapshot reels.survivor_options).
+## [{id, available, why}] w kolejnosci survivor_targets().
 static func survivor_options() -> Array:
 	var out: Array = []
-	for t in SURVIVOR_TARGETS:
+	for t in survivor_targets():
 		var c := survivor_option_check(t)
 		out.append({"id": t, "available": bool(c["ok"]), "why": String(c["why"])})
 	return out
 
 
 static func _any_survivor_option() -> bool:
-	for t in SURVIVOR_TARGETS:
+	for t in survivor_targets():
 		if bool(survivor_option_check(t)["ok"]):
 			return true
 	return false
@@ -630,21 +671,27 @@ static func survivor_souls_value() -> int:
 	return maxi(0, int(DB.balance.get_value("reels.survivor.souls_value", 0)))
 
 
-## Wybor losu Ocalonego (sprawdz akcje wczesniej): Kat/Spowiednik – darmowa rekrutacja (helper_recruited
-## {source reels, free}), Alembik – pierwszy wolny kociol (alembic_started). survivor_pending -= 1,
+## Wybor losu Ocalonego (sprawdz akcje wczesniej): Alembik – pierwszy wolny kociol (alembic_started), monety / Dusze –
+## stala kwota od razu, Kat/Spowiednik – darmowa rekrutacja (helper_recruited {source reels, free}).
+## survivor_pending -= 1,
 ## zdarzenie reels_survivor_picked. Zwraca payload zdarzenia.
 func pick_survivor(target: String) -> Dictionary:
 	var check := survivor_option_check(target)
 	var ok := survivor_pending > 0 and bool(check["ok"])
-	var p := {"target": target, "ok": ok, "survivor": -1, "helper": -1, "cauldron": -1, "pending": survivor_pending}
+	var p := {"target": target, "ok": ok, "survivor": -1, "helper": -1, "cauldron": -1, "pending": survivor_pending,
+		"currency": "", "amount": 0}
 	if not ok:
 		p["why"] = String(check["why"]) if survivor_pending > 0 else "no_survivor"
 		return p
 	survivor_pending -= 1
 	var s := Run.survivors.spawn(survivor_souls_value())
+	var pay := survivor_payout(target)
 	p["survivor"] = s.id
 	if target == TARGET_ALEMBIC:
 		p["cauldron"] = Run.survivors.brew(s)
+	elif not pay.is_empty():
+		p.merge(pay, true)
+		Run.survivors.cash(s, StringName(target), StringName(str(pay["currency"])), int(pay["amount"]))
 	else:
 		var r := Run.helpers.recruit(s, _helper_class(target))
 		p["helper"] = int(r.get("helper", -1))
@@ -758,6 +805,7 @@ func bonus_drum_json() -> Dictionary:
 ## Bledy paliwa (ReelFuel) i danych bonusu (DB.validate): pola bebna i nagrody wskazuja na siebie nawzajem, znane res.
 static func validate_bonus() -> Array[String]:
 	var out: Array[String] = ReelFuel.validate()
+	out.append_array(_validate_survivor())
 	var drum := _arr("reels.bonus.drum").map(func(v: Variant) -> String: return str(v))
 	var ids := bonus_symbol_ids()
 	for v: String in drum:

@@ -1,6 +1,7 @@
 extends GutTest
 # Drzwi „?” na „Co dalej?” (RoomChoice, phase.route.choice.mystery): szansa, tajemnica do wejscia, pula bez bossa
 # glownego, dwa mini-bossy pod rzad, pokoj dziala jak wylosowany rodzaj, zapis, seed, boty, samouczek.
+# Potem pokoj „?” jako zwykly przystanek trasy (FloorGen, mystery.route): miejsca, limit, znak „?” do konca.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -106,6 +107,7 @@ func test_nothing_leaks_before_entry() -> void:
 		assert_eq(_snap()["choice"]["revealed"], {})
 		var node: Dictionary = _snap()["route"][1]
 		assert_eq([node["kind"], node["room"], node["count"], node["mystery"]], ["choice", "", 0, false])
+		assert_eq(node["inside"], "")
 		assert_eq(_of("room_mystery_revealed").size(), 0)
 		seen.append(JSON.stringify([_snap(), GameAPI.available_actions(), _of("choice_offered").back()]))
 		Flow.stop()
@@ -168,8 +170,8 @@ func test_room_plays_like_its_kind() -> void:
 		var r: Dictionary = _snap()["choice"]["revealed"]
 		assert_eq([r["id"], r["kind"]], [id, kind], id)
 		var node: Dictionary = _snap()["route"][1]
-		assert_eq([_snap()["route"].size(), node["kind"], node["state"], node["room"], node["mystery"]],
-			[4, "choice", "current", kind, true], id)
+		assert_eq([_snap()["route"].size(), node["kind"], node["state"], node["room"], node["mystery"],
+			node["inside"]], [4, "choice", "current", "mystery", true, kind], id)
 		if kind == "battle":
 			assert_eq(Run.phase.entry()["template"], id)
 			assert_eq(int(Run.phase.entry()["count"]), int(told["count"]), id)
@@ -252,3 +254,227 @@ func test_validate() -> void:
 	DB.balance.override(PATH + "mystery.max_doors", 2)
 	DB.balance.override(PATH + "mystery.weights", {"main": 1})
 	assert_eq(Choice.validate().size(), 4)
+	DB.balance.override(PATH + "mystery.route.gap", 0)
+	assert_eq(Choice.validate().size(), 5)
+
+
+# --- przystanek na trasie --------------------------------------------------------------------------------------
+
+func test_route_places_and_limit() -> void:
+	var bad: Array[String] = []
+	var most := 0
+	for chance: float in [1.0, 0.5]:
+		DB.balance.override(PATH + "mystery.route.chance", chance)
+		for s in 100:
+			Rng.set_seed(s)
+			for depth in range(1, 6):
+				var plan := Gen.make_floor(depth)
+				var at := _mysteries(plan)
+				most = maxi(most, at.size())
+				for i: int in at:
+					if i == 0 or plan[i]["kind"] != "wave" or plan[i]["stops"] != ["mystery"]:
+						bad.append("seed %d pietro %d wpis %d: %s" % [s, depth, i, plan[i]["stops"]])
+	assert_eq(bad, [] as Array[String])
+	assert_eq(most, int(DB.balance.get_value(PATH + "mystery.route.max_per_floor")))
+
+
+func test_route_gap_keeps_away_from_choice_and_mystery() -> void:
+	DB.balance.override(PATH + "mystery.route.chance", 1.0)
+	DB.balance.override(PATH + "mystery.route.gap", 2)
+	var close := 0
+	for s in 100:
+		Rng.set_seed(s)
+		var plan := Gen.make_floor(2)
+		for i in range(1, plan.size()):
+			close += int(_blind(plan[i]) and _blind(plan[i - 1]))
+	assert_eq(close, 0)
+
+
+func test_route_chance_from_data() -> void:
+	DB.balance.override(PATH + "mystery.route.chance", 0.3)
+	DB.balance.override(PATH + "mystery.route.max_per_floor", 99)
+	var hits := 0
+	var rooms := 0
+	for s in 2000:
+		Rng.set_seed(s)
+		var plan := Gen.make_floor(2)
+		hits += _mysteries(plan).size()
+		rooms += range(1, plan.size()).filter(func(i: int) -> bool:
+			return plan[i]["kind"] == "wave" and plan[i]["stops"] in [[], ["mystery"]]).size()
+	assert_almost_eq(hits / float(rooms), 0.3, 0.02)
+
+
+## Strumien „?” jest osobny: reszta trasy taka sama; ten sam seed = te same miejsca.
+func test_route_mystery_does_not_move_the_rest() -> void:
+	var made: Array = []
+	for chance: float in [0.0, 1.0, 1.0]:
+		DB.balance.override(PATH + "mystery.route.chance", chance)
+		Rng.set_seed(4)
+		made.append(Gen.make_run(5))
+	assert_eq(JSON.stringify(made[1]), JSON.stringify(made[2]))
+	assert_ne(JSON.stringify(made[0]), JSON.stringify(made[1]))
+	for plan: Array in made[1]:
+		for e: Dictionary in plan:
+			e["stops"].erase("mystery")
+	assert_eq(JSON.stringify(made[0]), JSON.stringify(made[1]))
+
+
+func test_no_route_mystery_in_tutorial_or_when_off() -> void:
+	DB.balance.override(PATH + "mystery.route.chance", 1.0)
+	Run.tutorial.active = true
+	var taught := Gen.make_run(5)
+	Run.tutorial.active = false
+	DB.balance.override(PATH + "mystery.route.max_per_floor", 0)
+	for plan: Array in taught + Gen.make_run(5):
+		assert_eq(_mysteries(plan), [])
+
+
+## Przed wejsciem stan jest ten sam bez wzgledu na to, co moze byc w srodku.
+func test_route_mystery_tells_nothing_before_entry() -> void:
+	var seen: Array[String] = []
+	for id: String in ROOMS:
+		_start_route(id)
+		var node: Dictionary = _snap()["route"][1]
+		assert_eq([node["kind"], node["room"], node["mystery"], node["inside"], node["count"], node["template"]],
+			["mystery", "mystery", true, "", 0, ""])
+		assert_true(Flow.act(&"start_wave"))
+		assert_eq(_of("room_mystery_revealed").size(), 0)
+		seen.append(JSON.stringify([_snap(), GameAPI.available_actions()]))
+		Flow.stop()
+	for s in seen:
+		assert_true(s == seen[0], "stan nie zalezy od zawartosci: %d znak" % _first_difference(s, seen[0]))
+
+
+## „?” przed wejsciem, w srodku i po nim; w srodku zwykly pokoj wylosowanego rodzaju, bez zadnej decyzji.
+func test_route_room_plays_like_its_kind_and_stays_a_question_mark() -> void:
+	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY}
+	for id: String in ROOMS:
+		rec.call(&"stop")
+		rec = Recorder.new(NAMES + ["route_node_entered"])
+		_start_route(id)
+		var kind := id if phases.has(id) else "battle"
+		_enter_route_room()
+		assert_eq(Run.phase.phase, phases.get(id, PhaseSystem.BREAK), id)
+		assert_eq(_of("choice_offered").size() + _of("choice_picked").size(), 0, id)
+		var told: Array = _of("room_mystery_revealed")
+		assert_eq(told.size(), 1, id)
+		assert_eq([told[0]["id"], told[0]["kind"], told[0]["index"], told[0]["wave"], told[0]["source"]],
+			[id, kind, -1, 2, "route"], id)
+		assert_eq(_of("route_node_entered").back()["kind"], "mystery", id)
+		_check_sign("current", kind, id)
+		if kind == "battle":
+			assert_eq(Run.phase.entry()["template"], id)
+		_check_save(id)
+		_check_sign("current", kind, id + " po wczytaniu")
+		if kind == "battle":
+			assert_true(Flow.act(&"start_wave"))
+			_check_sign("current", kind, id + " w walce")
+		assert_true(Flow.until(PhaseSystem.BREAK) if id != "mini_boss" else _beat_mini(), id)
+		_check_sign("done", kind, id)
+		assert_eq(_snap()["route"][2]["state"], "current", id)
+		assert_true(Flow.until(PhaseSystem.HORDE_READY), id)
+		assert_eq(Run.phase.wave_idx, Run.phase.plan.size() - 1, id)
+		Flow.stop()
+
+
+func _check_sign(state: String, inside: String, what: String) -> void:
+	var route: Array = _snap()["route"]
+	var n: Dictionary = route[1]
+	assert_eq([route.size(), n["kind"], n["state"], n["room"], n["mystery"], n["inside"]],
+		[4, "mystery", state, "mystery", true, inside], what)
+
+
+func test_route_mini_boss_next_to_mini_boss() -> void:
+	for at: int in [0, 2]:
+		var plan := _route_plan()
+		plan[at] = {"kind": "horde", "count": 1, "stops": [], "template": ""}
+		plan.insert(3, {"kind": "wave", "count": 1, "stops": [], "template": "standard"})
+		Flow.start({PATH + "mystery.weights": {"mini_boss": 1}}, [plan, plan])
+		if at == 0:
+			assert_true(Flow.until(PhaseSystem.OFFER))
+			assert_eq(_snap()["offer"]["next_wave"], {"kind": "mystery", "count": 0}, "oferta nie zdradza sali")
+			assert_true(Flow.act(&"stay_floor"))
+		else:
+			_enter_route_room()
+		assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
+		assert_eq(Run.phase.entry_kind(1), "mini")
+		assert_eq(Run.phase.entry_kind(at), "mini")
+		assert_true(_beat_mini() or Run.phase.phase == PhaseSystem.HORDE_READY)
+		Flow.stop()
+
+
+func test_two_mysteries_and_choice_in_a_row() -> void:
+	for first: String in ["mystery", "choice"]:
+		var plan := _route_plan()
+		plan[1]["stops"] = [first]
+		plan[2]["stops"] = ["mystery"]
+		Flow.start(FIRM, [plan, plan])
+		assert_true(Flow.until(PhaseSystem.HORDE_READY if first == "mystery" else PhaseSystem.CHOICE))
+		if first == "choice":
+			assert_false(Choice._doors(Run.phase).has("shop"), "jeden wpis pamieta jeden pokoj")
+			assert_true(Flow.until(PhaseSystem.HORDE_READY))
+		assert_eq(_snap()["route"].size(), 4)
+		assert_eq(_snap()["route"][2]["kind"], "mystery")
+		Flow.stop()
+
+
+func test_route_room_same_seed_and_save_before_entry() -> void:
+	var rooms: Array = []
+	for s: int in [5, 5, 6, 7, 8, 9]:
+		_start_route("", s)
+		var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+		_enter_route_room()
+		rooms.append(_snap()["choice"]["revealed"]["id"])
+		assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+		_enter_route_room()
+		assert_eq(_snap()["choice"]["revealed"]["id"], rooms.back(), "zapis nie zmienia zawartosci")
+		Flow.stop()
+	assert_eq(rooms[0], rooms[1])
+	assert_true(rooms.any(func(id: String) -> bool: return id != rooms[0]), "inny seed, inny pokoj")
+
+
+func test_bot_walks_through_route_mystery() -> void:
+	for id: String in ROOMS:
+		_start_route(id)
+		var bot := BotBase.new(3)
+		for _i in 4000:
+			if not Run.is_alive or Run.phase.wave_idx >= 2 or Run.phase.depth > 1 or Run.phase.plan.size() < 4:
+				break
+			if not Run.phase.is_fighting():
+				bot.phase_step()
+			GameAPI.advance(1)
+		assert_eq(_of("room_mystery_revealed").back()["id"], id)
+		assert_true(Run.phase.wave_idx >= 2 or Run.phase.plan.size() < 4 or Run.phase.depth > 1, id)
+		Flow.stop()
+
+
+static func _mysteries(plan: Array) -> Array:
+	return range(plan.size()).filter(func(i: int) -> bool: return plan[i]["stops"].has("mystery"))
+
+
+static func _blind(e: Dictionary) -> bool:
+	return e["stops"].has("mystery") or e["stops"].has("choice")
+
+
+static func _route_plan() -> Array:
+	var plan := PLAN.duplicate(true)
+	plan[1]["stops"] = ["mystery"]
+	return plan
+
+
+## Zycie z „?” zamiast drugiej sali; `only` – jedyny pokoj, ktory moze w nim byc.
+func _start_route(only: String, life_seed: int = Flow.SEED) -> void:
+	var o := FIRM.duplicate()
+	if only != "":
+		o[PATH + "mystery.weights"] = {only: 1}
+	Flow.start(o, [_route_plan(), _route_plan()], life_seed)
+
+
+## Konczy pierwsza sale; gra sama wchodzi na nastepny przystanek.
+func _enter_route_room() -> void:
+	assert_true(Flow.act(&"start_wave"))
+	for _i in DB.balance.s_to_ticks(200.0):
+		if Run.phase.phase != PhaseSystem.WAVE:
+			return
+		GameAPI.advance(1)
+	fail_test("pierwsza sala sie nie skonczyla")

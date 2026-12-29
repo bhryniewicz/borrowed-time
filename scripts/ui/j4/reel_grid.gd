@@ -31,6 +31,9 @@ const CHAMFER := 7.0
 ## Symbol na kamieniu wobec pliku `reel_sym_*` (autor 29.12.2026: „trochę mniejsze”); wspólne dla postoju, ruchu,
 ## pokazów wygranej i startu lotu – wszyscy biorą symbol z `sym_texture` albo `draw_symbol`.
 const SYM_SCALE := 0.88
+## Dopasowanie pojedynczych symboli (razy SYM_SCALE): korona i pieczęć są szersze i pełniejsze niż reszta
+## (autor 29.12.2026: „za duże”) – tu mniejsze, żeby na oko ważyły tyle samo. Skala symbolu: `sym_scale`.
+const SYM_FIT := {"crown": 0.85, "seal": 0.85}
 const LAYER_SIZE := Vector2(1920, 1080)  # rozmiar warstw tylko dla prostokąta widoczności
 const SEAM_HI := 2.0  # jasna faza nad płytką taśmy
 const SHUTTER := 0.72  # część klatki (60 fps) „otwartej migawki” – długość rozmycia
@@ -208,7 +211,7 @@ func _load_sym(id: String) -> void:
 		return
 	var aid := CurrencySkin.icon(StringName("reel_sym_%s" % id))
 	if UiAssets.has(aid):
-		_tex[id] = LevelPaper.scaled(aid, Vector2i((UiAssets.texture(aid).get_size() * SYM_SCALE).round()))
+		_tex[id] = LevelPaper.scaled(aid, Vector2i((UiAssets.texture(aid).get_size() * sym_scale(id)).round()))
 	else:
 		_tex[id] = UiAssets.missing(aid, Vector2i(int(SYM_FALLBACK), int(SYM_FALLBACK)))
 	_accent[id] = UiAssets.token_color(aid)
@@ -518,11 +521,17 @@ func draw_symbol(ci: CanvasItem, i: int, at: Vector2) -> void:
 
 
 func _draw_idle(ci: CanvasItem, idle: Texture2D, id: String, at: Vector2) -> void:
-	var anchor := _anchor_of(StringName("reel_idle_%s" % id)) * SYM_SCALE
-	ci.draw_texture_rect(idle, Rect2((at - anchor).round(), idle.get_size() * SYM_SCALE), false)
+	var k := sym_scale(id)
+	var anchor := _anchor_of(StringName("reel_idle_%s" % id)) * k
+	ci.draw_texture_rect(idle, Rect2((at - anchor).round(), idle.get_size() * k), false)
 
 
-## Symbol w rozmiarze z kamienia (SYM_SCALE).
+## Skala symbolu na kamieniu wobec pliku – jedna dla postoju, ruchu, pokazu wygranej i startu lotu.
+static func sym_scale(sym: String) -> float:
+	return SYM_SCALE * float(SYM_FIT.get(sym, 1.0))
+
+
+## Symbol w rozmiarze z kamienia (`sym_scale`).
 func sym_texture(sym: String) -> Texture2D:
 	_load_sym(sym)
 	return _tex[sym]
@@ -850,9 +859,10 @@ func _draw_body() -> void:
 	var tex := _frame_at(anim, (_t - float(sh["t0"])) * _play.strip_speed())
 	if tex == null:
 		return
-	var anchor := _anchor_of(StringName("reel_" + String(anim)))
+	var k := sym_scale(str(sh["sym"]))
+	var anchor := _anchor_of(StringName("reel_" + String(anim))) * k
 	for c: int in sh["cells"]:
-		_body.draw_texture(tex, (_rects[c].get_center() - anchor).round())
+		_body.draw_texture_rect(tex, Rect2((_rects[c].get_center() - anchor).round(), tex.get_size() * k), false)
 
 
 ## Nakładki `_over`, efekt łączący linię i cięcie (nad wszystkimi polami).
@@ -872,9 +882,10 @@ func _draw_over() -> void:
 		var anim := StringName("win_%s%s_over" % [CurrencySkin.look(str(sh["sym"])), "_big" if _big() else ""])
 		var tex := _frame_at(anim, tau * _play.strip_speed())
 		if tex != null:
-			var anchor := _anchor_of(StringName("reel_" + String(anim)))
+			var k := sym_scale(str(sh["sym"]))
+			var anchor := _anchor_of(StringName("reel_" + String(anim))) * k
 			for c: int in sh["cells"]:
-				_over.draw_texture(tex, (_rects[c].get_center() - anchor).round())
+				_over.draw_texture_rect(tex, Rect2((_rects[c].get_center() - anchor).round(), tex.get_size() * k), false)
 	if int(sh["line"]) >= 0:
 		ReelFx.draw_slash(_over, pts, tau, acc, _big())
 

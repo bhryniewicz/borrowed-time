@@ -109,22 +109,20 @@ const CLOCK := [
 
 func _clock() -> void:
 	var niche := _panel.get_node(^"HourglassNiche") as HourglassNiche
-	for tw: bool in [false, true]:
-		HourglassNiche.typewriter = tw
-		for c: Array in CLOCK:
-			var gain := str(c[2]) == "gain"
-			Run.sand_ticks = DB.balance.s_to_ticks(float(c[1]) + 0.5)
-			if str(c[2]) == "pause":
-				Hourglass.push_pause(&"probe")
-			await _wait(0.2)
-			niche.clear_held()
-			if gain:
-				niche.release_ticks(0)
-				await get_tree().process_frame
-			await RenderingServer.frame_post_draw
-			_shot("clock_%s_%s" % ["typ" if tw else "pix", c[0]])
-			if str(c[2]) == "pause":
-				Hourglass.pop_pause(&"probe")
+	for c: Array in CLOCK:
+		var gain := str(c[2]) == "gain"
+		Run.sand_ticks = DB.balance.s_to_ticks(float(c[1]) + 0.5)
+		if str(c[2]) == "pause":
+			Hourglass.push_pause(&"probe")
+		await _wait(0.2)
+		niche.clear_held()
+		if gain:
+			niche.release_ticks(0)
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		_shot("clock_%s" % c[0])
+		if str(c[2]) == "pause":
+			Hourglass.pop_pause(&"probe")
 
 
 func _press(at: Vector2, down: bool) -> void:

@@ -394,7 +394,7 @@ func say(id: int, text: String, edge: Color) -> void:
 		if int(s["id"]) == id:
 			(s["node"] as Node).queue_free()
 			_says.erase(s)
-	var box := SchemBits.box(Pal.VOID, 3, Vector4(8, 2, 8, 2), edge)
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(8, 4, 8, 4), edge)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := UiBits.label(text, &"LabelLabel", Pal.BONE)
 	l.uppercase = true

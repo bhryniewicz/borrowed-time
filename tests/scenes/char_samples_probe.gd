@@ -42,7 +42,7 @@ func _ready() -> void:
 
 
 func _cap(t: String, at: Vector2) -> void:
-	var l := CharInfoBody.silk(t, 16, Pal.FLESH)
+	var l := CharInfoBody.caps(t, 16, Pal.FLESH)
 	l.position = at
 	add_child(l)
 

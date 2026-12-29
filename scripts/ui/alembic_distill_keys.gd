@@ -4,8 +4,8 @@
 # (destyluj), three.js → art/v3/three/alembic_distill/pack_icons.py; arkusz: kolumny = klatki, wiersze = spoczynek
 # (szara), wskazana, niedostępna. Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku).
 # Wskazana ożywa: dłoń zaciska się, w alembiku bulgocze i kapie, w rowku zapala się
-# pasek. Bez napisów; co robi przycisk, mówi dymek (`tooltip_text`), także gdy jest niedostępny. W czasie losowania
-# niedostępne. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
+# pasek. Bez napisów i bez dymków (autor 30.12.2026). W czasie losowania niedostępne.
+# Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
 # AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień i kolor ikony.
 class_name AlembicDistillKeys
 extends Control
@@ -13,7 +13,6 @@ extends Control
 signal chosen(id: String)
 
 const IDS: Array[String] = ["take", "more"]
-const TEXTS: Array[String] = ["UI_DISTILL_KEY_TAKE_TIP", "UI_DISTILL_KEY_MORE_TIP"]
 const KEY_SIZE := Vector2(78, 120)  # lico tabliczki
 const KEY_AT: Array[Vector2] = [Vector2(216, 765), Vector2(302, 765)]  # środki; odstęp 86 px jak w zakładkach
 const ICONS: Array[StringName] = [&"distill_ico_take", &"distill_ico_go"]
@@ -137,7 +136,6 @@ class Pad:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_stones = UiAssets.texture(PanelTabButton.STONES)
 		_icon = UiAssets.texture(AlembicDistillKeys.ICONS[i])
-		tooltip_text = AlembicDistillKeys.TEXTS[i]
 		mouse_entered.connect(func() -> void:
 			if on:
 				AudioHub.play("ui_hover")

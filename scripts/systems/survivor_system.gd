@@ -1,6 +1,7 @@
 # Ocaleni i Alembik (M6 – P3, P7). Od 22.12.2026 (decyzja autora) Ocalony pochodzi TYLKO z automatu 3×3: linia
-# ocalonych -> wybor reels_survivor_pick (ReelSystem.pick_survivor): Kat / Spowiednik (HelperSystem.recruit) albo
-# Alembik (brew). Karta przy Maszynie, timer decyzji i Prog usuniete.
+# ocalonych -> wybor reels_survivor_pick (ReelSystem.pick_survivor): Alembik (brew), monety albo Dusze (cash; decyzja
+# autora 29.12.2026); Kat / Spowiednik (HelperSystem.recruit) czekaja poza lista reels.survivor.targets.
+# Karta przy Maszynie, timer decyzji i Prog usuniete.
 # Alembik: kotly alembic_cauldrons_start + kupione (alembic_cauldron_costs); saczenie alembic_time_s × stat
 # alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
 # czeka na alembic_collect: zawsze +1 krysztal (decyzja autora 24.12.2026 – destylacja nie daje Dusz; wynik souls_x3
@@ -16,10 +17,14 @@ const AT_ALEMBIC: StringName = &"alembic"
 ## Ocalony z automatu 3×3 – przed skierowaniem.
 const AT_REELS: StringName = &"reels"
 const RECRUITED: StringName = &"recruited"
+## Ocalony wymieniony na walute.
+const CASHED: StringName = &"cashed"
 const CHOICE_ALEMBIC: StringName = &"alembic"
 const CHOICE_RECRUIT: StringName = &"recruit"
 const STREAM: StringName = &"alembic"
 const SOURCE_ALEMBIC: StringName = &"alembic"
+## Zrodlo currency_changed wyplaty za Ocalonego.
+const SOURCE_CASH: StringName = &"reels_survivor"
 const WHY_NO_CAULDRON: StringName = &"no_cauldron"
 const WHY_MAX_CAULDRONS: StringName = &"max_cauldrons"
 const WHY_NO_SOULS: StringName = &"no_souls"
@@ -28,7 +33,7 @@ const WHY_NOT_READY: StringName = &"not_ready"
 const CAULDRON_EMPTY: StringName = &"empty"
 const CAULDRON_WORKING: StringName = &"working"
 const CAULDRON_READY: StringName = &"ready"
-const CHOICE_KEYS: Array[String] = ["alembic", "recruit"]
+const CHOICE_KEYS: Array[String] = ["alembic", "coins", "souls", "recruit"]
 
 
 ## Ocalony (z automatu, w kotle).
@@ -136,7 +141,7 @@ func tick(_ticks: int = 1) -> void:
 
 # --- Ocalony z automatu -------------------------------------------------------------------------------------------
 
-## Nowy Ocalony z linii automatu -> survivor_appeared (hooki efektow, metryki). Dalej recruited() albo brew().
+## Nowy Ocalony z linii automatu -> survivor_appeared (hooki efektow, metryki). Dalej brew(), cash() albo recruited().
 func spawn(souls_value: int) -> SurvivorInst:
 	survivors_total += 1
 	var s := SurvivorInst.new()
@@ -168,6 +173,13 @@ func brew(s: SurvivorInst) -> int:
 func recruited(s: SurvivorInst, helper_class: StringName) -> void:
 	s.state = RECRUITED
 	_decided(s, CHOICE_RECRUIT, helper_class)
+
+
+## Ocalony wymieniony od razu na stala kwote waluty (monety albo Dusze; choice = cel akcji).
+func cash(s: SurvivorInst, choice: StringName, currency: StringName, amount: int) -> void:
+	s.state = CASHED
+	_decided(s, choice, &"")
+	Run.earn(currency, amount, SOURCE_CASH)
 
 
 func _decided(s: SurvivorInst, choice: StringName, helper_class: StringName) -> void:
@@ -215,6 +227,10 @@ func free_cauldron() -> int:
 		if not cauldrons[i].occupied():
 			return i
 	return -1
+
+
+func free_cauldrons() -> int:
+	return cauldrons.filter(func(c: Cauldron) -> bool: return not c.occupied()).size()
 
 
 func alembic_ticks() -> int:

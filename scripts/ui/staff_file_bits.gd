@@ -8,7 +8,7 @@ const BODY_WEIGHT := 0.32  # opisy odbite mocniej niż w DocFont – czytelne z 
 static var _body_font: FontVariation
 
 
-static func silk(text: String, px: int, col: Color) -> Label:
+static func caps(text: String, px: int, col: Color) -> Label:
 	var l := UiBits.label(text, &"LabelPlaque", col)
 	l.add_theme_font_size_override(&"font_size", px)
 	l.uppercase = true
@@ -65,5 +65,5 @@ static func paper(id: StringName, px: Vector2, shadow := true) -> Control:
 ## Bordowy pasek druku o szerokości `w`: firma po lewej (od `x`), symbol dokumentu po prawej.
 static func band(parent: Control, w: float, form_no: String, x := WorkForm.TEXT_X) -> void:
 	var r := Rect2(x, 23, w - x - WorkForm.TEXT_PAD_R, 24)
-	put(parent, silk(TranslationServer.translate("UI_FORM_COMPANY"), 16, Pal.BONE), r)
-	put(parent, silk(form_no, 16, Pal.BONE), r, HORIZONTAL_ALIGNMENT_RIGHT).name = "FormNo"
+	put(parent, caps(TranslationServer.translate("UI_FORM_COMPANY"), 16, Pal.BONE), r)
+	put(parent, caps(form_no, 16, Pal.BONE), r, HORIZONTAL_ALIGNMENT_RIGHT).name = "FormNo"

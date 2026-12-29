@@ -5,6 +5,7 @@
 # Z łupem z zabójstw (`loot`, 29.12.2026: waluty z fali wchodzą dopiero po niej) kartka rozpisuje stawkę, łup i sumę.
 # Kwoty lecą dopiero na automat przygotowawczy: dopóki stoi panel bojowy (nagroda, „Co dalej?”, wrota), czekają.
 # Nic nie blokuje i nie łapie myszy. „Ogranicz ruch”: sama karteczka, liczniki od razu.
+# Tym samym lotem idzie wypłata za Ocalonego (ReelSurvivorChoice: `hold_gift` przy wyborze, `send_gift` po drukach).
 class_name PhasePaySlip
 extends Control
 
@@ -15,10 +16,14 @@ const POP: Array[float] = [-10.0, 3.0, 0.0]  # wejście: przesunięcie w pionie
 const POP_STEP_S := 0.05
 const FLY_STEPS := 9
 const FLY_STEP_S := 0.045
+const FLY_Z := 20  # nad prawym panelem, który leży nad polem gry
+const GIFT_K := 2.0  # kwota za Ocalonego jest dwa razy większa
+const GIFT_WAIT_S := 0.3  # kwota za Ocalonego chwilę stoi, zanim ruszy
 const SIZE_X := 1400.0  # szerokość pola bez HUD-u (testy)
 const GAP := 14.0  # od paska fal
 const ICON := Vector2(26, 26)
 const ICONS := {"blood": &"icon_blood", "souls": &"icon_soul", "scrap": &"icon_scrap"}
+const SND_LAND := "reel_count_tick"
 const TITLES := {"wave": "UI_PAY_WAVE", "horde": "UI_PAY_HORDE"}
 
 var hud: PhaseHud
@@ -30,7 +35,7 @@ var _items := {}  # waluta → wiersz „+n ikona” na karteczce
 var _pay := {}
 var _t := 0.0
 var _stay := STAY_S
-var _flies: Array[Dictionary] = []  # [{node, cur, n, from, to, i, t}]
+var _flies: Array[Dictionary] = []  # [{node, cur, gift?, from, to, i, t}]; `gift` – kwota spoza `_held`
 var _held := {}
 var _late := {}  # waluta → [kwota, skąd]: karteczka zniknęła, a liczniki zasłania jeszcze panel bojowy
 
@@ -82,10 +87,35 @@ func clear() -> void:
 	_queue.clear()
 	_drop_slip()
 	for f in _flies:
+		_land_gift(f)
 		(f["node"] as Node).queue_free()
 	_flies.clear()
 	for k: String in _held.keys():
 		_release(k)
+
+
+## Wypłata już w stanie gry, a na liczniku dopiero, gdy doleci. `false` – licznik pokazuje ją od razu, nic nie leci.
+func hold_gift(cur: String, n: int) -> bool:
+	if n <= 0 or res == null or Settings.reduce_motion or not res.is_visible_in_tree() or _battle_panel():
+		return false
+	res.hold(StringName(cur), n)
+	return true
+
+
+## Kwota z `hold_gift` leci do licznika; `from` – jej środek na ekranie.
+func send_gift(cur: String, n: int, from: Vector2) -> void:
+	_fly_from(cur, n, get_global_transform().affine_inverse() * from, GIFT_K)
+	_flies.back()["gift"] = n
+	_flies.back()["t"] = -GIFT_WAIT_S
+
+
+func gift_flying() -> bool:
+	return _flies.any(func(f: Dictionary) -> bool: return f.has("gift"))
+
+
+func _land_gift(f: Dictionary) -> void:
+	if f.has("gift") and res != null:
+		res.release(StringName(str(f["cur"])), int(f["gift"]))
 
 
 func _on_paid(p: Dictionary) -> void:
@@ -208,16 +238,23 @@ func _battle_panel() -> bool:
 
 
 func _launch() -> void:
-	var inv := get_global_transform().affine_inverse()
 	for k: String in _late:
-		var node := amount(k, int(_late[k][0]))
-		add_child(node)
-		node.reset_size()
-		var from: Vector2 = _late[k][1]
-		var to: Vector2 = inv * res.anchor(k) - node.size * 0.5
-		node.position = from.round()
-		_flies.append({"node": node, "cur": k, "from": from, "to": to, "i": 0, "t": -0.1 * _flies.size()})
+		_fly_from(k, int(_late[k][0]), _late[k][1])
 	_late.clear()
+
+
+## `k` > 0 – kwota w tej skali, `from` to jej środek (bez `k`: lewy górny róg).
+func _fly_from(cur: String, n: int, from: Vector2, k := 0.0) -> void:
+	var node := amount(cur, n)
+	node.z_index = FLY_Z
+	add_child(node)
+	node.reset_size()
+	if k > 0.0:
+		node.scale = Vector2.ONE * k
+		from -= node.size * k * 0.5
+	var to: Vector2 = get_global_transform().affine_inverse() * res.anchor(cur) - node.size * node.scale * 0.5
+	node.position = from.round()
+	_flies.append({"node": node, "cur": cur, "from": from, "to": to, "i": 0, "t": -0.1 * _flies.size()})
 
 
 func _drop_slip() -> void:
@@ -235,7 +272,11 @@ func _tick_flies(delta: float) -> void:
 			f["i"] = int(f["i"]) + 1
 		var u := float(f["i"]) / FLY_STEPS
 		if u >= 1.0:
-			_release(f["cur"])
+			if f.has("gift"):
+				_land_gift(f)
+				AudioHub.play(SND_LAND)
+			else:
+				_release(f["cur"])
 			(f["node"] as Node).queue_free()
 			_flies.erase(f)
 			continue

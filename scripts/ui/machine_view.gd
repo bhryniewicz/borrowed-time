@@ -120,7 +120,7 @@ func _ready() -> void:
 	add_child(health)
 	add_child(_ability)
 	add_child(state_tag)
-	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
+	_curse = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 4, 8, 4), Pal.ALARM)
 	_curse.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_curse_l = UiBits.label("", &"LabelLabel", Pal.BONE)
 	_curse_l.uppercase = true

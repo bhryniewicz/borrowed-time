@@ -116,7 +116,7 @@ func _ready() -> void:
 
 
 func _build_summon() -> void:
-	_summon = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 2, 8, 2), Pal.ALARM)
+	_summon = SchemBits.box(Pal.VOID_2, 3, Vector4(8, 4, 8, 4), Pal.ALARM)
 	_summon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_summon_l = UiBits.label("", &"LabelLabel", Pal.BONE)
 	_summon_l.uppercase = true

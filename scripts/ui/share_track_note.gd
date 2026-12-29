@@ -93,7 +93,7 @@ func setup(p_index: int, item: Dictionary) -> void:
 	_body.add_child(_dent)
 	_stamp = LevelPaper.stamp(STAMP, STAMP_DEG)
 	_body.add_child(_stamp)
-	_next = StaffFileBits.silk(tr("UI_SHARES_NEXT"), 16, Pal.BONE)
+	_next = StaffFileBits.caps(tr("UI_SHARES_NEXT"), 16, Pal.BONE)
 	_next.add_theme_stylebox_override(&"normal", _flat(Pal.BLOOD))
 	StaffFileBits.put(_body, _next, NEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	_pin = UiAssets.boxed(&"share_pin", Vector2(UiAssets.frame_size(&"share_pin")))

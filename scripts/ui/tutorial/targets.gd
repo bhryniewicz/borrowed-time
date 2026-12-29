@@ -11,6 +11,7 @@ const DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const ROUTE_DONE := ":done"
 const NESTS_MAX := 3  # tyle wolnych gniazd naraz przy stawianiu Maszyny
 const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const CLICKABLE_MAX := 0.3  # większe od takiej części ekranu to tło, nie przycisk
 
 var panel: SidePanelJ4
@@ -175,9 +176,12 @@ func _play() -> Array[Rect2]:
 	return _node(b.button() if b.shown() else null)
 
 
-## Ze Sklepu na przystanku wychodzi się strzałką przy zegarze.
+## Wyjście ze Sklepu na przystanku: strzałka przy zegarze albo świecący przystanek na pasku trasy.
 func _shop_exit() -> Array[Rect2]:
 	var open := panel.tabs() != null and panel.tabs().open_tab == PanelTabs.SHOP
+	if open and GO_NEXT.by_route():
+		var gate := panel.tabs().find_child("Gate", true, false) as Control
+		return _node(gate)
 	return _play() if open else _one(Rect2())
 
 

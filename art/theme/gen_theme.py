@@ -1,5 +1,5 @@
 """Generator Theme HD: siatki 9-patchy (art/src/theme_9p_*.json) → PNG (assets/theme/9p_*.png),
-fonty (assets/fonts/silkscreen.tres, pixelify.tres) i assets/theme/main_theme.tres.
+fonty (assets/fonts/elite_*.tres) i assets/theme/main_theme.tres.
 
 Kolory WYŁĄCZNIE z assets/palette/palette.json (generowany z tokens.json przez tools/sync_palette.py) –
 w .tres trafiają dokładne wartości tokenów. Nie edytuj wygenerowanych plików ręcznie: zmień ten skrypt.
@@ -144,41 +144,30 @@ def col(tok: str) -> str:
     return f"Color({r:.6g}, {g:.6g}, {b:.6g}, 1)"
 
 
-# Interlinia jak w tokenach systemu (hd-timer/hd-plaque 1.0, hd-title/hd-label 1.1): Godot daje wysokość linii
-# ascent+descent (Silkscreen 16 → 22 px), CSS – line-height. spacing_top/bottom = połowa (L − (A + D)) na stronę,
-# osobny FontVariation na rozmiar (spacing jest w px). A/D zmierzone w Godocie 4 (M1): 16→17/5, 24→25/7,
-# 32→33/9, 64→66/18.
-SILK_TIGHT = {16: (-2, -2), 24: (-3, -3), 32: (-5, -5), 64: (-10, -10)}
+# Interlinia ciasna: spacing_top/bottom = połowa (L − (A + D)) na stronę, osobny FontVariation na rozmiar (spacing
+# jest w px).
+CAPS_TIGHT = {16: (-2, -2), 24: (-3, -3), 32: (-5, -5), 64: (-10, -10)}
+CAPS_WEIGHT = 0.55  # gruby odcisk, jak cyfry licznika czasu (typewriter_bold.tres)
+TEXT_WEIGHT = 0.25
+
+
+def font_variation(name: str, ttf: str, weight: float, top: int = 0, bottom: int = 0) -> None:
+    out = ('[gd_resource type="FontVariation" load_steps=2 format=3]\n\n'
+           f'[ext_resource type="FontFile" path="res://assets/fonts/{ttf}" id="1_base"]\n\n'
+           '[resource]\n'
+           'base_font = ExtResource("1_base")\n'
+           f"variation_embolden = {weight}\n")
+    if top or bottom:
+        out += f"spacing_top = {top}\nspacing_bottom = {bottom}\n"
+    (ROOT / f"assets/fonts/{name}.tres").write_text(out, encoding="utf-8")
 
 
 def write_fonts() -> None:
-    # Silkscreen: baza BTSilkscreenPL.ttf = Silkscreen + glify PL (Q-004, D83 – art/fonts/gen_silkscreen_pl.py),
-    # fallback Pixelify Sans tylko dla znaków spoza Silkscreen
-    for size, (top, bottom) in SILK_TIGHT.items():
-        (ROOT / f"assets/fonts/silkscreen_{size}.tres").write_text(
-            '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
-            '[ext_resource type="FontFile" path="res://assets/fonts/BTSilkscreenPL.ttf" id="1_base"]\n'
-            '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
-            "[resource]\n"
-            "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
-            'base_font = ExtResource("1_base")\n'
-            f"spacing_top = {top}\n"
-            f"spacing_bottom = {bottom}\n", encoding="utf-8")
-    (ROOT / "assets/fonts/silkscreen.tres").write_text(
-        '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/BTSilkscreenPL.ttf" id="1_base"]\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
-        "[resource]\n"
-        "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
-        'base_font = ExtResource("1_base")\n', encoding="utf-8")
-    # hd-body: cyfry z Silkscreen (BTBodyDigits.ttf – art/fonts/gen_body_digits.py, F9), reszta Pixelify Sans
-    (ROOT / "assets/fonts/pixelify.tres").write_text(
-        '[gd_resource type="FontVariation" load_steps=3 format=3]\n\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/BTBodyDigits.ttf" id="1_base"]\n'
-        '[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans-Variable.ttf" id="2_fallback"]\n\n'
-        "[resource]\n"
-        "fallbacks = Array[Font]([ExtResource(\"2_fallback\")])\n"
-        'base_font = ExtResource("1_base")\n', encoding="utf-8")
+    # Krój licznika czasu (Special Elite) w metrykach pól UI – art/fonts/gen_typewriter_ui.py. Znaki PL są w kroju.
+    font_variation("elite_caps", "BTEliteCaps.ttf", CAPS_WEIGHT)
+    for size, (top, bottom) in CAPS_TIGHT.items():
+        font_variation(f"elite_caps_{size}", "BTEliteCaps.ttf", CAPS_WEIGHT, top, bottom)
+    font_variation("elite_text", "BTEliteText.ttf", TEXT_WEIGHT)
 
 
 def label_tip(name: str, px: int) -> list:
@@ -191,12 +180,12 @@ def label_tip(name: str, px: int) -> list:
 
 
 def write_theme() -> None:
-    ext = ['[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]',
-           '[ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]',
+    ext = ['[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps.tres" id="f_caps"]',
+           '[ext_resource type="FontVariation" path="res://assets/fonts/elite_text.tres" id="f_body"]',
            '[ext_resource type="FontVariation" path="res://assets/fonts/typewriter.tres" id="f_type"]',
            '[ext_resource type="FontVariation" path="res://assets/fonts/typewriter_bold.tres" id="f_type_bold"]']
-    for size in SILK_TIGHT:
-        ext.append(f'[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_{size}.tres" id="f_s{size}"]')
+    for size in CAPS_TIGHT:
+        ext.append(f'[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps_{size}.tres" id="f_s{size}"]')
     for nid in NINE:
         ext.append(f'[ext_resource type="Texture2D" path="res://assets/theme/9p_{nid}.png" id="t_{nid}"]')
     subs = []
@@ -252,7 +241,7 @@ def write_theme() -> None:
     sbflat("sb_cycle_fill", bg="flesh", border="void", widths=(0, 0, 0, 1))
 
     props = [
-        "default_font = ExtResource(\"f_silk\")",
+        "default_font = ExtResource(\"f_caps\")",
         "default_font_size = 16",
         # Label (domyślny = hd-label)
         f"Label/colors/font_color = {col('bone')}",
@@ -320,7 +309,7 @@ def main() -> int:
         write_png(json.loads(p.read_text(encoding="utf-8")))
     write_fonts()
     write_theme()
-    print(f"Theme HD: {len(NINE)} 9-patchy, main_theme.tres, fonty silkscreen/pixelify.tres")
+    print(f"Theme HD: {len(NINE)} 9-patchy, main_theme.tres, fonty elite_*.tres")
     return 0
 
 

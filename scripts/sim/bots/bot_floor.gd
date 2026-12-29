@@ -123,13 +123,14 @@ func _do(what: String) -> bool:
 	return false
 
 
+## Ulubiony los z profilu; gdy zaden z listy nie jest dostepny – pierwszy dostepny (wybor nie moze zablokowac wajchy).
 func _survivor() -> bool:
 	var picks := legal_of(ReelSystem.ACTION_SURVIVOR_PICK)
 	for target: String in params["survivor"]:
 		for a in picks:
 			if str(a["params"]["target"]) == target:
 				return _act(a, "hands")
-	return false
+	return _first(picks, "hands")
 
 
 ## Krysztal do Maszyny ulubionej rodziny, inaczej do pierwszej wolnej.

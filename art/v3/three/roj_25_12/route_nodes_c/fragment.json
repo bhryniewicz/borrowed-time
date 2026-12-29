@@ -749,6 +749,40 @@
     64,
     84
    ]
+  },
+  "mystery_current_violet": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_current_violet.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mystery_next_violet": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mystery_next_violet.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
   }
  },
  "layout": {

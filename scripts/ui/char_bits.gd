@@ -114,7 +114,7 @@ static func set_art(r: TextureRect, id: StringName, box: Vector2, fit := false) 
 	r.size = sz
 
 
-## Etykieta Silkscreen w rozmiarze `size` (wyjątki ekranów 40 / 96); gdy tekst nie mieści się w `max_w`, rozmiar
+## Etykieta BT Elite w rozmiarze `size` (wyjątki ekranów 40 / 96); gdy tekst nie mieści się w `max_w`, rozmiar
 ## spada do `fallback` (PL: „ZEGARMISTRZ” w 96 px).
 static func big_label(text: String, size: int, color: Color, max_w := 0.0, fallback := 0) -> Label:
 	var l := UiBits.label(text, &"LabelPlaque", color)

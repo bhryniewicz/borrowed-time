@@ -489,7 +489,7 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 			var want := "add" if n.ends_with("add") else "mix"
 			for cmd: Dictionary in st[side]:
 				if str(UiAssets.entry(cmd["id"]).get("blend", "mix")) == want:
-					_draw_part(l, cmd, c, env)
+					_draw_part(l, cmd, c, env, ReelGrid.sym_scale(sym))
 
 
 ## Pole wilda (ReelWildFx): Pieczęć z małym symbolem linii na laku w warstwie symbolu, błysk trafienia w
@@ -562,7 +562,8 @@ func _draw_tint(l: Control, cell: int, tint: Array, a: float, env: float) -> voi
 
 
 
-func _draw_part(l: Control, cmd: Dictionary, c: Vector2, env: float) -> void:
+## Część pokazu symbolu w skali symbolu `k` (ReelGrid.sym_scale).
+func _draw_part(l: Control, cmd: Dictionary, c: Vector2, env: float, k: float) -> void:
 	var id: StringName = cmd["id"]
 	if not UiAssets.has_file(id):
 		return
@@ -576,8 +577,7 @@ func _draw_part(l: Control, cmd: Dictionary, c: Vector2, env: float) -> void:
 		return
 	var col: Color = cmd["col"]
 	col.a *= env
-	const K_SYM := ReelGrid.SYM_SCALE  # części symbolu w skali symbolu
-	l.draw_set_transform(c + (cmd["off"] as Vector2) * K_SYM, float(cmd["rot"]), (cmd["sc"] as Vector2) * K_SYM)
+	l.draw_set_transform(c + (cmd["off"] as Vector2) * k, float(cmd["rot"]), (cmd["sc"] as Vector2) * k)
 	var src := Rect2(0, -float(cmd.get("scroll", 0.0)), ts.x, ts.y * rv)
 	l.draw_texture_rect_region(tex, Rect2(-anchor, Vector2(ts.x, ts.y * rv)), src, col)
 	l.draw_set_transform(Vector2.ZERO)

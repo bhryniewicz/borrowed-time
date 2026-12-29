@@ -9,7 +9,8 @@
 # Zycie zabieraja tylko stwory z dzialaniem break; reszta wylacza, spowalnia albo kradnie czas (reach_effects.gd).
 # hp 0 = stan MachineSystem.BROKEN: Maszyna nie dziala, a stwory ida do nastepnej.
 # Naprawa do pelna, takze zepsutej: akcja repair_machine (Zawory = scrap, slownik kosztow phase.repair.cost, tylko
-# fazy phase.repair.phases) albo zaklecie repair (wszystkie, za darmo, w walce).
+# fazy phase.repair.phases). Zaklecie repair (wszystkie, za darmo, w walce): uszkodzone do pelna, zepsute wstaja
+# z czescia zycia (pole revive efektu machines_repair_all).
 # Wszystkie zepsute w fali lub hordzie = koniec zycia machines_destroyed (LifeSystem).
 class_name MachineHealth
 extends RefCounted
@@ -216,12 +217,13 @@ func repair_slot(slot: int) -> Dictionary:
 	return {}
 
 
-## Zaklecie repair: wszystkie Maszyny do pelna, zepsute wracaja do pracy. false = nie bylo czego naprawic.
-func repair_all() -> bool:
+## Efekt machines_repair_all: uszkodzone do pelna, zepsute wracaja do pracy z czescia `revive` pelnego zycia.
+## false = nie bylo czego naprawic.
+func repair_all(revive: float = 1.0) -> bool:
 	var any := false
 	for m in Run.machines.instances:
 		if points(m) < m.hp_max:
-			_repair(m, BY_SPELL, {})
+			_repair(m, BY_SPELL, {}, revive if is_broken(m) else 1.0)
 			any = true
 	return any
 
@@ -244,14 +246,15 @@ static func _repair_block(m: MachineSystem.MachineInst) -> StringName:
 	return &""
 
 
-func _repair(m: MachineSystem.MachineInst, by: StringName, price: Dictionary) -> void:
+## `part` – do jakiej czesci pelnego zycia (co najmniej 1 punkt).
+func _repair(m: MachineSystem.MachineInst, by: StringName, price: Dictionary, part: float = 1.0) -> void:
 	var before := points(m)
 	var was_broken := is_broken(m)
-	m.hp = m.hp_max
+	m.hp = clampf(m.hp_max * part, 1.0, m.hp_max)
 	if was_broken:
 		Run.machines.restore(m)
 	EventBus.emit(&"machine_repaired", {"machine": m.id, "def": String(m.def_id), "by": String(by),
-		"restored": m.hp_max - before, "hp_max": m.hp_max, "was_broken": was_broken, "cost": price,
+		"restored": points(m) - before, "hp_max": m.hp_max, "was_broken": was_broken, "cost": price,
 		"scrap": int(price.get("scrap", 0))})
 
 

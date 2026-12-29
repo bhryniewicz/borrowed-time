@@ -7,13 +7,11 @@
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
 # Widać najwyżej `ui.route_max_visible` węzłów (28.12.2026): dłuższa trasa przesuwa się pod oknem razem z wózkiem,
 # a brzeg, za którym jest dalszy ciąg, blaknie. Okno nie zmienia szerokości przez całe piętro.
-# Najechanie na pasek nic nie robi: bez dymków, rozjaśnienia i zmiany kursora (autor). Gdy da się zacząć
-# falę, pasek jest klikalny (`pressed`).
+# Klikalny jest tylko następny przystanek i tylko wtedy, gdy da się iść dalej (autor 30.12.2026): świecąca ramka
+# RouteGate (`gate`), klik zgłasza `pressed`. Reszta paska nie reaguje na mysz; fali pasek nie startuje.
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
-# Pokój „?” (30.12.2026): przy drzwiach, w które gracz wszedł w ciemno, w okienku stoi „?”, a po chwili przewija się
-# jak tarcza windy na znak wylosowanego pokoju (`ui.route_reveal_wait_s`, `ui.route_reveal_s`) i ten znak już zostaje,
-# także po zaliczeniu. Zwykłe drzwi zostają drzwiami. Każdy pokój odsłania się raz; „Ogranicz ruch” i wczytany zapis:
-# od razu.
+# Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przez cały
+# czas – przed wejściem, w środku i po zaliczeniu – ma znak „?”; wylosowanego pokoju (`inside`) pasek nie zdradza.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
@@ -35,8 +33,6 @@ const DIM := 0.86  # gdy czeka na start, bieżący węzeł lekko mruga
 const FMT := "route_%s_%s"
 const MINI := "mini_boss"
 const MYSTERY := "mystery"
-const EVENT := "event"
-const REEL := Rect2(27, 63, 74, 64)  # px pliku: wnętrze okienka, w którym przewija się znak
 const FLOOR_BOSS := "floor_boss"  # mini-boss na końcu trasy: okienko szerokie jak u bossa
 const DONE := "done"
 const CURRENT := "current"
@@ -46,6 +42,7 @@ const LOCKED := "locked"
 ## w sali walki, na Sklepie i na przystankach firm.
 const NO_BAR_TABS: Array[StringName] = [&"machines", &"alembic", &"journal"]
 const NO_BAR_PHASES: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER, PhaseSystem.CHOICE]
+const GATE := preload("res://scripts/ui/route/route_gate.gd")
 const EDGE_SHADER := preload("res://shaders/route_edge.gdshader")
 
 var ready_to_start := false:
@@ -54,10 +51,10 @@ var ready_to_start := false:
 			ready_to_start = v
 			queue_redraw()
 
-static var _revealed := ""  # pokój „?”, który gracz już widział odsłonięty; wspólne dla paska sali i Sklepu
-
 ## Miejsce na pasek (px); długa trasa zmniejsza cały pasek.
 var max_w := INF
+
+var gate := GATE.new()
 
 var _route: Array = []
 var _depth := 0
@@ -69,9 +66,6 @@ var _scroll_from := 0.0
 var _slide := 0.0  # od ruszenia wózka; < 0 – jeszcze czeka
 var _riding := false
 var _dim := false
-var _firm := ""  # firma piętra: znak oferty zza „?”
-var _wait := 0.0  # od zatrzymania wózka przy „?”
-var _open := 1.0  # 0 – stoi „?”, 1 – widać pokój
 var _sig := ""
 
 
@@ -84,17 +78,13 @@ func _init() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = EDGE_SHADER
 	material = mat
+	gate.pressed.connect(pressed.emit)
+	add_child(gate)
 
 
 func _ready() -> void:
-	EventBus.life_started.connect(func(_p: Dictionary) -> void:
-		_at = -1
-		_revealed = "")
-	EventBus.run_loaded.connect(func(_p: Dictionary) -> void:
-		_at = -1
-		if Run.phase != null:
-			var route := Run.phase.route_nodes()
-			_revealed = _room_key(Run.phase.depth, spot(route)))
+	EventBus.life_started.connect(func(_p: Dictionary) -> void: _at = -1)
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _at = -1)
 
 
 static func enabled() -> bool:
@@ -114,7 +104,6 @@ static func mid_y() -> float:
 ## `phase` – `run.phase`, `t` – czas HUD-u.
 func sync(phase: Dictionary, t: float, delta: float) -> void:
 	_route = phase.get("route", [])
-	_firm = str((phase.get("floor_firm", {}) as Dictionary).get("firm", ""))
 	var depth := int(phase.get("depth", 1))
 	var here := spot(_route)
 	size = Vector2(_width(), HEIGHT)
@@ -128,13 +117,13 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 		_at = here
 		_depth = depth
 	_ride(delta)
-	_reveal(delta)
 	_dim = ready_to_start and not Settings.reduce_motion and int(t / BLINK_S) % 2 == 1
-	var sig := "%s|%s|%s|%s|%s" % [states(), _x, _scroll, _dim, _open]
+	var sig := "%s|%s|%s|%s" % [states(), _x, _scroll, _dim]
 	if sig != _sig:
 		_sig = sig
 		_sync_edge()
 		queue_redraw()
+	_sync_gate(delta)
 
 
 ## Miejsce paska w sali, na Sklepie i na ekranach drzwi (autor 29.12.2026): środek obszaru `w`, wysokość TOP.
@@ -162,29 +151,6 @@ func _ride(delta: float) -> void:
 	_scroll = lerpf(_scroll_from, _scroll_for(_at), k)
 	if k >= 1.0:
 		_riding = false
-
-
-## Znak „?” przy wózku → znak pokoju, raz na pokój.
-func _reveal(delta: float) -> void:
-	var key := _room_key(_depth, _at)
-	var hidden := _at >= 0 and bool(_route[_at].get("mystery", false)) and str(_route[_at]["state"]) == CURRENT
-	if not hidden or key == _revealed or Settings.reduce_motion:
-		_open = 1.0
-		_wait = 0.0
-		if hidden:
-			_revealed = key
-		return
-	if not _riding:
-		_wait += delta
-	var hold := float(DB.balance.get_value("ui.route_reveal_wait_s", 0.0))
-	var k := clampf((_wait - hold) / maxf(0.01, float(DB.balance.get_value("ui.route_reveal_s", 0.0))), 0.0, 1.0)
-	_open = k * k * (3.0 - 2.0 * k)
-	if k >= 1.0:
-		_revealed = key
-
-
-static func _room_key(depth: int, index: int) -> String:
-	return "%d:%d" % [depth, index]
 
 
 ## Wózek i okno od razu na swoim miejscu.
@@ -238,11 +204,12 @@ static func spot(route: Array) -> int:
 	return out
 
 
-## Rodzaj i stan kolejnych węzłów (testy).
+## Rodzaj i stan kolejnych węzłów (testy); „?” wybrane na „Co dalej?” to `choice?`.
 func states() -> Array[String]:
 	var out: Array[String] = []
 	for n: Dictionary in _route:
-		out.append("%s:%s" % [n["kind"], n["state"]])
+		var mark := "?" if bool(n.get("mystery", false)) and n["kind"] != MYSTERY else ""
+		out.append("%s%s:%s" % [n["kind"], mark, n["state"]])
 	return out
 
 
@@ -279,11 +246,13 @@ func current_rect() -> Rect2:
 	return Rect2(Vector2.ZERO, size)
 
 
-func _gui_input(e: InputEvent) -> void:
-	var b := e as InputEventMouseButton
-	if b != null and b.pressed and b.button_index == MOUSE_BUTTON_LEFT and ready_to_start:
-		accept_event()
-		pressed.emit()
+## Następny przystanek – przejście dalej.
+func _sync_gate(delta: float) -> void:
+	for i in _route.size():
+		if str(_route[i]["state"]) == NEXT:
+			gate.sync(_route[i], node_rect(i), UiAssets.texture(_node_id(i)), SC, delta)
+			return
+	gate.sync({}, Rect2(), null, SC, delta)
 
 
 static func _w(id: StringName) -> float:
@@ -295,13 +264,7 @@ func _node_w(i: int) -> float:
 
 
 func _node_id(i: int) -> StringName:
-	if i == _at and _open < 1.0:
-		return StringName(FMT % [MYSTERY, CURRENT])
-	return _room_id(i)
-
-
-func _room_id(i: int) -> StringName:
-	return node_id(_route[i], i == _route.size() - 1, _firm)
+	return node_id(_route[i], i == _route.size() - 1)
 
 
 ## Firma przystanku oferty: ta, w której drzwi gracz wszedł, a przed tym (i po ominięciu) firma piętra; "" = żadna.
@@ -311,14 +274,17 @@ static func firm_of(n: Dictionary) -> String:
 
 
 ## Grafika węzła; oferta ma znak firmy piętra (autor 29.12.2026: w każdym stanie), bez firmy – teczkę z rozetami.
-## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa. Pokój zza „?” ma znak tego, co w nim było;
-## `house` – firma piętra, bo jego węzeł jej nie zna.
-static func node_id(n: Dictionary, last := false, house := "") -> StringName:
-	var blind := bool(n.get("mystery", false))
-	var kind := str(n["room"] if blind else n["kind"])
+## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa; „?” (`mystery`) – zawsze „?”,
+## w wyglądzie `GATE.mystery_look` tam, gdzie ma on własną grafikę (`route_mystery_<stan>_violet`).
+static func node_id(n: Dictionary, last := false) -> StringName:
+	if bool(n.get("mystery", false)):
+		var plain := FMT % [MYSTERY, n["state"]]
+		var look := StringName("%s_%s" % [plain, GATE.mystery_look])
+		return look if UiAssets.has(look) else StringName(plain)
+	var kind := str(n["kind"])
 	if last and kind == MINI:
 		return StringName(FMT % [FLOOR_BOSS, n["state"]])
-	var firm := house if blind and kind == EVENT else firm_of(n)
+	var firm := firm_of(n)
 	var own := StringName(FMT % ["event_" + firm, n["state"]])
 	return own if firm != "" and UiAssets.has(own) else StringName(FMT % [kind, n["state"]])
 
@@ -346,12 +312,7 @@ func _draw() -> void:
 	x = _put(&"route_link", x)
 	for i in _route.size():
 		var st := str(_route[i]["state"])
-		if i == _at and _open > 0.0 and _open < 1.0:
-			_put(_node_id(i), x, _light(st))
-			_draw_reel(i, x, _light(st))
-			x += _node_w(i)
-		else:
-			x = _put(_node_id(i), x, _light(st))
+		x = _put(_node_id(i), x, _light(st))
 		if i < _route.size() - 1:
 			var ahead := str(_route[i + 1]["state"]) in [NEXT, LOCKED]  # trasa za bieżącym węzłem jest wygaszona
 			x = _put(&"route_link", x, FAR if ahead else Color.WHITE)
@@ -363,17 +324,6 @@ func _draw() -> void:
 			_sprite(&"route_check", at, Color.WHITE, CHECK_K)
 	if _at >= 0:
 		_sprite(&"route_here", Vector2(_x - _w(&"route_here") * HERE_K * 0.5, HERE_TOP), Color.WHITE, HERE_K)
-
-
-## Przewijanie w okienku: „?” ucieka w górę, od dołu wchodzi znak pokoju.
-func _draw_reel(i: int, x: float, col: Color) -> void:
-	var up := REEL.size.y * _open
-	var rest := REEL.size.y - up
-	for part: Array in [[_node_id(i), up, rest, 0.0], [_room_id(i), 0.0, up, rest]]:
-		var from := Rect2(REEL.position + Vector2(0, part[1]), Vector2(REEL.size.x, part[2]))
-		var to := Rect2(REEL.position + Vector2(0, part[3]), from.size)
-		draw_texture_rect_region(UiAssets.texture(part[0]),
-			Rect2(to.position * SC + Vector2(x - _scroll, 0), to.size * SC), from, col)
 
 
 func _light(state: String) -> Color:

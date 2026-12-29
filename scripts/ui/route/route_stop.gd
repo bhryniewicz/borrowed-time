@@ -6,6 +6,7 @@ extends Control
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const TITLE_W := 250.0  # szyld Sklepu z lewej; tyle samo wolnego z prawej, żeby środek się zgadzał
 
 var bar: ROUTE = BAR.instantiate()
@@ -20,6 +21,7 @@ func _init() -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bar)
+	bar.pressed.connect(GO_NEXT.go)
 	_process(0.0)
 	if Run.phase != null and not Settings.reduce_motion:
 		bar.arrive(Run.phase.to_json())

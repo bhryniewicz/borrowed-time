@@ -225,7 +225,7 @@ func _show_tip(i: int) -> void:
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.custom_minimum_size = Vector2(TIP_W, 0)
 	var col := UiBits.vbox(8)
-	var head := CharInfoBody.silk(tr("UI_CHAR_LOCKED_TITLE"), 16, Pal.FLESH)
+	var head := CharInfoBody.caps(tr("UI_CHAR_LOCKED_TITLE"), 16, Pal.FLESH)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
 	var goal := CharInfoBody.text(_goal_text(i), Pal.BONE, TIP_W - 2 * TIP_PAD)

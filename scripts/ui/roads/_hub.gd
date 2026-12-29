@@ -1,33 +1,22 @@
-# Drogi i zapowiedź fali w Piwnicy (27.12.2026, pętla piętra z drogami): na posadzce wydeptane wejścia i obchód
-# (road_view), wyrwy (entry_view), a nad światem tabliczki przy wejściach (wave_sign). Przed falą i w trybie
-# wskazywania gniazda czynne wejścia są mocne, nieczynne ledwo widać; w walce wszystko przygasa.
+# Drogi i zapowiedź fali w Piwnicy (27.12.2026, pętla piętra z drogami): na posadzce świetlna trasa (path_glow,
+# 29.12.2026), wyrwy (entry_view), a nad światem tabliczki przy wejściach (wave_sign). Trasa świeci, gdy horda stoi
+# (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia i obchód; w walce gaśnie.
 # Czyta `run.room`, `run.phase.incoming` i `run.chute.rings` ze snapshotu; bez dróg (puste `run.room`) nic nie rysuje.
 extends Node
 
-const ROAD := preload("res://scripts/ui/roads/road_view.gd")
+const GLOW := preload("res://scripts/ui/roads/path_glow.gd")
 const ENTRY := preload("res://scripts/ui/roads/entry_view.gd")
 const SIGN := preload("res://scripts/ui/roads/wave_sign.gd")
-const LOOP_ID := "loop"
 const BREACH := "breach"
 const FIELD_H := 1080.0
-const ARROW_GAP := 62.0
-const LOOP_ARROW_GAP := 190.0
-## (siła pasa, siła strzałek)
-const PLAN_ON := Vector2(1.0, 0.85)
-const PLAN_OFF := Vector2(0.28, 0.0)
-const PLAN_LOOP := Vector2(0.8, 0.35)
-const FIGHT_ON := Vector2(0.5, 0.16)
-const FIGHT_OFF := Vector2(0.18, 0.0)
-const FIGHT_LOOP := Vector2(0.45, 0.0)
-const JOIN_CUT := 24.0  # pas wejścia kończy się tyle przed osią obchodu – bez jasnej plamy na złączu
 const LEAVE_PX := 60.0  # wyrwa czeka, aż ostatni stwór odejdzie na tyle
 
-var planning := false  # tryb wskazywania gniazda: drogi mocne jak przed falą
+var planning := false  # tryb wskazywania gniazda: trasa świeci jak przed falą
 
 var _world: Control
 var _ground := Control.new()
 var _signs := Control.new()
-var _roads: Dictionary = {}  # id wejścia / loop -> ROAD
+var _glow := GLOW.new()
 var _entries: Dictionary = {}  # id -> ENTRY
 var _boards: Dictionary = {}  # id -> SIGN
 var _sig := ""
@@ -41,6 +30,7 @@ func setup(play: Control, world: Control, ground: FloorView, under: Node) -> voi
 	for c: Control in [_ground, _signs]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ground.name = "Roads"
+	_ground.add_child(_glow)
 	ground.add_child(_ground)
 	ground.move_child(_ground, ground.decal_layer().get_index())
 	_signs.name = "WaveSigns"
@@ -68,7 +58,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 	var boss: Dictionary = incoming.get("boss", {})
 	var moving := str((phase.get("transition", {}) as Dictionary).get("kind", "")) != ""
 	_signs.visible = not moving
-	_sync_roads(active, now or str(phase.get("mode", "")) == String(PhaseSystem.MODE_BATTLE), delta)
+	_glow.sync(active, planning or str(incoming.get("state", "")) == "next", int(phase.get("depth", 1)), delta)
 	var near := _near_entry((snap.get("chute", {}) as Dictionary).get("rings", []))
 	for id: String in _boards:
 		var kind := str(boss.get("kind", "")) if str(boss.get("path_id", "")) == id else ""
@@ -87,18 +77,6 @@ func boards() -> Array[Rect2]:
 	return out
 
 
-func _sync_roads(active: Dictionary, fight: bool, delta: float) -> void:
-	var weak := fight and not planning
-	for id: String in _roads:
-		var to := FIGHT_OFF if weak else PLAN_OFF
-		if id == LOOP_ID:
-			to = FIGHT_LOOP if weak else PLAN_LOOP
-		elif active.has(id):
-			to = FIGHT_ON if weak else PLAN_ON
-		(_roads[id] as ROAD).aim(to.x, to.y)
-		(_roads[id] as ROAD).tick(delta)
-
-
 ## Wejścia, w których ktoś jeszcze stoi albo dopiero z nich schodzi.
 func _near_entry(rings: Array) -> Dictionary:
 	var out := {}
@@ -109,48 +87,28 @@ func _near_entry(rings: Array) -> Dictionary:
 
 
 func _build(room: Dictionary) -> void:
-	UiBits.clear(_ground)
+	for hole: Node in _entries.values():
+		hole.queue_free()
 	UiBits.clear(_signs)
-	_roads.clear()
 	_entries.clear()
 	_boards.clear()
+	_glow.build(room)
 	if room.is_empty():
 		return
-	var loop := _points(room["loop"])
-	loop.append(loop[0])
-	_road(LOOP_ID, loop, LOOP_ARROW_GAP)
 	for p: Dictionary in room["paths"]:
 		var id := str(p["path_id"])
-		var pts := _points(p["points"])
-		_road(id, _trimmed(pts), ARROW_GAP)
+		var start := Vector2(float(p["points"][0][0]), float(p["points"][0][1]))
 		if str(p["look"]) == BREACH:
 			var hole := ENTRY.new()
 			_ground.add_child(hole)
-			hole.position = pts[0]
+			hole.position = start
 			_entries[id] = hole
 		var board := SIGN.new()
 		_signs.add_child(board)
 		board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		board.setup(id, _to_field(pts[0]), _signs.size.y / FIELD_H)
+		board.setup(id, _to_field(start), _signs.size.y / FIELD_H)
 		_boards[id] = board
-
-
-func _road(id: String, points: Array, gap: float) -> void:
-	var road := ROAD.new()
-	_ground.add_child(road)
-	road.setup(points, gap)
-	_roads[id] = road
 
 
 func _to_field(p: Vector2) -> Vector2:
 	return _signs.get_global_transform().affine_inverse() * (_world.get_global_transform() * p)
-
-
-static func _trimmed(points: Array) -> Array:
-	var out := points.duplicate()
-	out[-1] = (out[-1] as Vector2).move_toward(out[-2], JOIN_CUT)
-	return out
-
-
-static func _points(raw: Array) -> Array:
-	return raw.map(func(p: Array) -> Vector2: return Vector2(float(p[0]), float(p[1])))

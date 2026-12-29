@@ -5,7 +5,7 @@
 # każdy pokaz linii dolicza swoją kwotę do bieżącej sumy waluty, w fazie sumy liczba dochodzi do `total` z payloadu.
 # Tabliczka dopasowana do treści: `reel_winfx_board` cięta w poziomie na 3 części (końce bez zniekształceń, środek
 # rozciągnięty) i przeskalowana do wysokości BOARD_H; brak tekstury – zapas kodem (ReelWinFxKit.draw_plaque).
-# Glify `reel_winfx_glyphs_s`, podpisy `reel_winfx_unit_*` / `icon_sand`; brak – krój BTSilkscreenPL + tr().
+# Glify `reel_winfx_glyphs_s`, podpisy `reel_winfx_unit_*` / `icon_sand`; brak – krój BT Elite + tr().
 # „Gorąca seria” (payload `hot_streak`): kwota skacze do sumy z premią (mnożnik pokazuje ReelHotView).
 # Widoczne tylko w czasie pokazu (wjazd z góry, wyjazd w górę). Czasy z osi ReelPlay; dane tylko z payloadu
 # `reels_spun` (ReelGrid.play()) – UI nic nie liczy. „Ogranicz ruch”: zanik bez zjazdu, od razu kwoty końcowe pokazu.

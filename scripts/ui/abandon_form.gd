@@ -91,7 +91,7 @@ func _build() -> void:
 	ring([back, seal] as Array[Control], back)
 
 
-## Napis na bordowym pasku (Silkscreen 16, jak na wszystkich drukach).
+## Napis na bordowym pasku (BT Elite 16, jak na wszystkich drukach).
 func _band(s: String, align: HorizontalAlignment) -> void:
 	var l := LevelPaper.ink(s, 16, Pal.BONE, HEAD, align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

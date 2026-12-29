@@ -459,8 +459,8 @@ func _plaque(it: Dictionary) -> Control:
 	if pairs.is_empty():
 		box.add_child(_shadowed(tr("UI_PRICE_FREE"), &"LabelLabel", Pal.BONE))
 		return box
-	# jedna waluta – ikona 24 + Silkscreen 24; kilka walut – ikony 14
-	# + Silkscreen 16, od trzech walut w dwóch linijkach (żeby zmieściły się na kamiennej plakietce)
+	# jedna waluta – ikona 24 + BT Elite 24; kilka walut – ikony 14
+	# + BT Elite 16, od trzech walut w dwóch linijkach (żeby zmieściły się na kamiennej plakietce)
 	var small := pairs.size() > 1
 	var lines: Array[HBoxContainer] = [box]
 	if pairs.size() > 2:

@@ -47,6 +47,10 @@ ENAMEL["event_nimbus"] = ENAMEL["event"]
 ENAMEL["event_sulphur"] = ENAMEL["boss"]
 GAP, MY = .82, 47.75  # skala okienka względem listwy i jego środek (te same co w scene.js)
 LUM = np.array([.3, .59, .11])
+# drugi wygląd „?”: zastępczy fiolet z ametystu Alembiku (crystalAmethyst.png), decyzja autora; do palety po akceptacji
+AMETHYST = [np.array([int(v[i:i + 2], 16) for i in (0, 2, 4)], float) for v in ("7a3ca6", "a462d2", "d4a8ee")]
+VIOLET = [AMETHYST[0], (AMETHYST[0] + AMETHYST[1]) / 2, AMETHYST[1], AMETHYST[1], (AMETHYST[1] + AMETHYST[2]) / 2]
+VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 
 
 def noise(h, w, cell, seed):
@@ -100,12 +104,14 @@ def lines(d):
     return thin, s, ring
 
 
-def paint(d, state):
+def paint(d, state, mark=None):
+    """`mark` – inna rampa zamiast złota."""
     m, on, name = d["mat"], d["on"], d["name"]
     lit, big, small = d["lit"], d["big"], d["small"]
     rgb = np.zeros((d["h"], d["w"], 3))
     y, x = np.mgrid[0:d["h"], 0:d["w"]] / S
     ramp = dict(RAMP)
+    ramp[11] = mark or RAMP[11]
     ramp[4] = ENAMEL.get(name, IRON)
     ramp[5] = [mid("ash-light", "flesh-dark", .5)] * 2 if name not in WIDE else [C["flesh"]] * 2
     for k, r in ramp.items():
@@ -228,6 +234,8 @@ def main():
         d = build(raw, k)
         for s in STATES:
             save(paint(d, s), f"{k}_{s}")
+        for s in VIOLET_STATES if k == "mystery" else ():
+            save(paint(d, s, VIOLET), f"mystery_{s}_violet")
     for k in [k for k in ("link", "cap_l", "cap_r", "here") if not only or k in only]:
         save(paint(build(raw, k), "locked"), k)
     seam(OUT)

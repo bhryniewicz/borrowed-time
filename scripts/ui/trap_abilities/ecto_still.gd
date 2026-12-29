@@ -115,7 +115,7 @@ func _gain(ctx: RefCounted, goal: Dictionary, hp: int) -> void:
 	var g: Dictionary = ctx.trap_at(int(goal["id"]))
 	if g.is_empty():
 		return
-	var box := SchemBits.box(Pal.VOID, 3, Vector4(6, 0, 8, 0), Pal.GRACE)
+	var box := SchemBits.box(Pal.VOID, 3, Vector4(6, 3, 8, 3), Pal.GRACE)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE

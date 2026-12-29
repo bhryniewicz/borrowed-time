@@ -57,6 +57,9 @@ static func until(target: StringName, max_s: float = 400.0) -> bool:
 			return true
 		if not Run.is_alive:
 			return false
+		if Run.phase.is_fighting():  # w walce nie ma czego zaczac; sama lista akcji trwa dluzej niz tick
+			GameAPI.advance(1)
+			continue
 		if Run.phase.phase == PhaseSystem.EVENT:
 			act(&"side_deal_decline")
 			continue

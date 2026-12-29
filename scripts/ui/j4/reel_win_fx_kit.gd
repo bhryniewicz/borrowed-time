@@ -5,7 +5,7 @@
 class_name ReelWinFxKit
 extends RefCounted
 
-const FONT_PATH := "res://assets/fonts/BTSilkscreenPL.ttf"
+const FONT_PATH := "res://assets/fonts/elite_caps.tres"
 
 static var _soft: Dictionary = {}  # klucz → GradientTexture2D
 static var _font: Font

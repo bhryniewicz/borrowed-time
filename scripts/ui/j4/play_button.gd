@@ -1,6 +1,6 @@
 # Przycisk obok tabliczki czasu (autor 27.12.2026: przed każdą falą gracz sam klika start). Znak na klawiszu mówi, co
-# będzie: PLAY – rusza fala, horda albo boss, strzałka – przejście do następnej sali (`next.kind` = room; dziś wyjście
-# ze Sklepu).
+# będzie: PLAY – rusza fala, horda albo boss, strzałka – przejście do następnej sali (`next.kind` = room: wyjście
+# ze Sklepu). Strzałki nie ma, gdy gracz idzie dalej klikiem w pasek trasy (route/go_next.gd); PLAY jest zawsze.
 # Dziecko górnej ramy panelu (`Frame`), więc skóra bojowa i bonusowa zakrywają go razem z ramą. Gdy jest co zacząć
 # (`run.phase.play.action`), kamienna tabliczka czasu zwęża się (połówki zachodzą na siebie), a zza prawego filara
 # wysuwa się przycisk; po starcie wracają i zostaje zwykła rama. Położenie: wpisy
@@ -18,6 +18,7 @@ const PLATE := &"side_panel_play_plate"
 const WALL := &"side_panel_play_wall"
 const TIPS := {"wave": "UI_PLAY_WAVE", "horde": "UI_PLAY_HORDE", "boss": "UI_PLAY_BOSS", "room": "UI_PLAY_ROOM"}
 const ROOMS := {"wave": "UI_ROUTE_BATTLE", "mini": "UI_ROUTE_MINI_BOSS", "main": "UI_ROUTE_BOSS"}
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const POLL_S := 0.2
 
 var panel: SidePanelJ4
@@ -39,12 +40,12 @@ var _hit := Control.new()  # sam przycisk: klik i dymek
 func _init() -> void:
 	name = "PlayButton"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	position = _at(WALL)
+	position = at(WALL)
 	size = UiAssets.texture(WALL).get_size()
 	clip_contents = true  # przycisk wyjeżdża zza filara
 	UiAssets.apply_filter(self, BUTTON)
 	_hit.name = "Hit"
-	_hit.size = _cell()
+	_hit.size = cell_size()
 	add_child(_hit)
 
 
@@ -97,7 +98,8 @@ func face() -> StringName:
 
 ## Jest co zacząć, a panel pokazuje zwykłą ramę.
 func shown() -> bool:
-	return action() != &"" and not niche.centered and Run.reels.mode == ReelSystem.MODE_NORMAL \
+	return action() != &"" and not (face() == NEXT and GO_NEXT.by_route()) and not niche.centered \
+		and Run.reels.mode == ReelSystem.MODE_NORMAL \
 		and not Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM) and not _battle_skin()
 
 
@@ -169,9 +171,9 @@ func _on_input(e: InputEvent) -> void:
 
 func _pose() -> void:
 	var k := smoothstep(0.0, 1.0, slide)
-	var off := (_vec(UiAssets.entry(PLATE)["squeeze"]) * k).round()
+	var off := (squeeze() * k).round()
 	niche.fit(off.x, off.y)
-	_hit.position = Vector2(roundf(lerpf(size.x, _at(BUTTON).x - position.x, k)), _at(BUTTON).y - position.y)
+	_hit.position = Vector2(roundf(lerpf(size.x, at(BUTTON).x - position.x, k)), at(BUTTON).y - position.y)
 	_hit.visible = slide > 0.0
 	if not _hit.visible:
 		_hover = false
@@ -189,22 +191,28 @@ func _draw() -> void:
 	if slide <= 0.0:
 		return
 	draw_texture(UiAssets.texture(WALL), Vector2.ZERO)
+	paint_plate(self, _seen[0])
+	paint_cell(self, _face, _hit.position, cell(), 1.0)
+	if glow() > 0.0:
+		paint_cell(self, _face, _hit.position, Cell.LIT, float(_seen[3]))
+
+
+## Tabliczka czasu na murze (początek układu = mur), ściśnięta o `off`; zwraca jej miejsce.
+static func paint_plate(ci: CanvasItem, off: Vector2) -> Rect2:
 	var plate := UiAssets.texture(PLATE)
-	var off: Vector2 = _seen[0]
+	var from := at(PLATE) - at(WALL)
 	var half := Vector2(floorf(plate.get_width() * 0.5), plate.get_height())
 	var gap := off.x - off.y  # o tyle połówki zachodzą na siebie
 	for i in 2:
 		var src := Rect2(Vector2((half.x + gap) * i, 0.0), half)
 		src.size.x = plate.get_width() - src.position.x if i == 1 else half.x
-		draw_texture_rect_region(plate, Rect2(_at(PLATE) - position + src.position + Vector2(off[i], 0.0), src.size), src)
-	_draw_cell(cell(), 1.0)
-	if glow() > 0.0:
-		_draw_cell(Cell.LIT, float(_seen[3]))
+		ci.draw_texture_rect_region(plate, Rect2(from + src.position + Vector2(off[i], 0.0), src.size), src)
+	return Rect2(from + Vector2(off.x, 0.0), Vector2(plate.get_width() - gap, plate.get_height()))
 
 
-func _draw_cell(c: Cell, a: float) -> void:
-	var s := _cell()
-	draw_texture_rect_region(UiAssets.texture(_face), Rect2(_hit.position, s), Rect2(Vector2(s.x * c, 0), s),
+static func paint_cell(ci: CanvasItem, id: StringName, to: Vector2, c: Cell, a: float) -> void:
+	var s := cell_size()
+	ci.draw_texture_rect_region(UiAssets.texture(id), Rect2(to, s), Rect2(Vector2(s.x * c, 0), s),
 		Color(Color.WHITE, a))
 
 
@@ -212,11 +220,16 @@ static func _num(key: String) -> float:
 	return float(DB.balance.get_value("ui.play_button." + key, 0.0))
 
 
-static func _cell() -> Vector2:
+## O ile zjeżdżają się połówki tabliczki, gdy obok stoi przycisk.
+static func squeeze() -> Vector2:
+	return _vec(UiAssets.entry(PLATE)["squeeze"])
+
+
+static func cell_size() -> Vector2:
 	return _vec(UiAssets.entry(BUTTON)["cell_size"])
 
 
-static func _at(id: StringName) -> Vector2:
+static func at(id: StringName) -> Vector2:
 	return _vec(UiAssets.entry(id)["at"])
 
 

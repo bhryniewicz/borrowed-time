@@ -16,6 +16,7 @@ var _niche: HourglassNiche
 func before_each() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = true
+	Settings.next_room = &"arrow"  # klik w pasek trasy: test_next_room
 	TranslationServer.set_locale("en")
 	_cellar = CELLAR.instantiate()
 	add_child_autofree(_cellar)
@@ -27,6 +28,7 @@ func before_each() -> void:
 func after_each() -> void:
 	FLOW.stop()
 	Settings.reduce_motion = false
+	Settings.next_room = &"route"
 
 
 func _start(runs_in_prep := false) -> void:

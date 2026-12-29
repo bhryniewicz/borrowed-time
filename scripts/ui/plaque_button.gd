@@ -10,7 +10,7 @@
 # w górę; wciśnięty – `_hover`, 2 px w dół (min. 0,12 s) + dźwięk zamka; `primary` i wybrana zakładka (`toggle_mode`
 # + wciśnięty) – na stałe `_hover`, napis `bone`, bez ruchu; nieaktywny – `_disabled`, napis `flesh-dark`, bez ruchu
 # i dźwięku. „Ogranicz ruch” – bez przesunięć. Cień tabliczki 6 px `ink` (twardy prostokąt, nie w grafice).
-# Napis: Silkscreen wielkimi literami, odstęp liter 2 px, cień 2 px `ink`; 32 przy 75 px, 24 przy 64 px; wyśrodkowany
+# Napis: BT Elite wielkimi literami, odstęp liter 2 px, cień 2 px `ink`; 32 przy 75 px, 24 przy 64 px; wyśrodkowany
 # w całej tabliczce (lampka to ozdoba przy lewej krawędzi – długi napis poszerza tabliczkę symetrycznie).
 # Napis to zwykły `Button.text` (testy i czytniki go widzą), rysowany przez _draw – kolory fontu Buttona przezroczyste.
 class_name PlaqueButton
@@ -36,7 +36,7 @@ const ID_LARGE := &"ui_btn_large"
 	set(v):
 		primary = v
 		queue_redraw()
-## Druga linia (Silkscreen 16) – ustawiona = tabliczka duża 580×124; pusta = brak.
+## Druga linia (BT Elite 16) – ustawiona = tabliczka duża 580×124; pusta = brak.
 @export var sub := "":
 	set(v):
 		sub = v

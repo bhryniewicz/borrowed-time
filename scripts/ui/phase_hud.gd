@@ -6,7 +6,7 @@
 # 27.12.2026: na czas walki z bossem pasek trasy znika, w jego miejscu jest pasek życia bossa.
 # 29.12.2026: w walce z bossem nie ma znaków firm (wiszą tylko obok paska trasy).
 # TYMCZASOWO (autor 24.12.2026: przycisk startu „nie ma istnieć”; miejsce startu do decyzji): `start_wave` /
-# `start_horde` woła Enter albo klik w pasek fal.
+# `start_horde` woła Enter albo klik w pasek fal; klik w pasek trasy to przejście dalej (route/go_next.gd).
 # Czyta `snapshot.run.phase`, nic nie liczy. Skutki zaklęcia automatu bitewnego (życie bossa, łup, trwające zaklęcia,
 # koniec hordy) widać dopiero po zatrzymaniu bębnów (PhaseSpellHold) – logika jest wtedy już dalej.
 # Dopóki wisi sztandar piętra (FloorSign), HUD czeka – potem pasek wjeżdża z góry. „Ogranicz ruch”: bez wjazdu,
@@ -31,6 +31,7 @@ const PULSE_S := 2.4
 const KILL_S := 0.8  # horda skończona zaklęciem: pusty pasek bossa, zanim wejdzie wybór nagrody
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
 const ROUTE_TOP := ROUTE.TOP
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
@@ -82,7 +83,7 @@ func _ready() -> void:
 	_glow.visible = false
 	add_child(_glow)
 	add_child(route)
-	route.pressed.connect(start)
+	route.pressed.connect(GO_NEXT.go)
 	add_child(deal_signs)
 	add_child(plaque)
 	boss.hold = hold

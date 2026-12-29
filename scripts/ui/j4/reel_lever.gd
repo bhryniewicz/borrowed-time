@@ -25,6 +25,8 @@ extends Control
 signal pulled
 ## wajcha ruszyła (przed decyzją) – SidePanelJ4 kończy wtedy przerwany pokaz wygranej (ReelGrid.skip_play)
 signal pull_started
+## próba pociągnięcia odrzucona, choć bębny stoją (nie stać)
+signal denied
 
 const ACTION: StringName = &"pull_lever"
 const ROD := &"side_panel_v6_lever"
@@ -116,7 +118,7 @@ func _ready() -> void:
 	_refresh_state()
 
 
-## Koszt pod obudową: ikona paliwa + liczba (Silkscreen 24 bone, cień ink) – cena zawsze widoczna.
+## Koszt pod obudową: ikona paliwa + liczba (BT Elite 24 bone, cień ink) – cena zawsze widoczna.
 func _make_cost() -> void:
 	_cost = UiBits.hbox(4)
 	_cost.name = "Cost"
@@ -205,6 +207,7 @@ func pull() -> bool:
 		_deny_t = 0.0 if not Settings.reduce_motion else -1.0
 		if not busy and _anim == 0:
 			AudioHub.play("ui_error")  # nie stać na pociągnięcie (dźwięk v2, 21.12.2026)
+			denied.emit()
 		_refresh_state()
 		return false
 	pull_started.emit()

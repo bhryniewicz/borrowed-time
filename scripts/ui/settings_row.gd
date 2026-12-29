@@ -1,5 +1,5 @@
 # SettingsRow – wiersz Ustawień jako tekst (23.12.2026): po lewej nazwa krojem menu głównego (Grenze Gotisch), po
-# prawej kontrolka w Silkscreen PL, wszystko bez tła. Wskazany wiersz (kursor albo fokus klawiatury / pada) – nazwa
+# prawej kontrolka w BT Elite, wszystko bez tła. Wskazany wiersz (kursor albo fokus klawiatury / pada) – nazwa
 # `bone` i bordowa kreska jak w menu głównym (MenuItemButton / MenuTextButton).
 #   TOGGLE – dwa słowa WŁ. / WYŁ. (`values` = [włączone, wyłączone]); wybrane ma bordowy pikselowy romb,
 #   CHOICE – ‹ wartość › (w kółko),
@@ -197,7 +197,7 @@ func _draw_choice() -> void:
 		_chevron(Vector2(x, MID_Y), side, Pal.FLESH.lerp(Pal.BONE, _heat) if not disabled else col)
 	_value(labels[_index()], Rect2(ZONE_X, 0, W - ZONE_X, MID_Y * 2.0), col, 0)
 	if disabled and note != "":
-		_line(silk(), NOTE_PX, 0.62, note.to_upper(), Rect2(ZONE_X, MID_Y + 18.0, W - ZONE_X, NOTE_PX), Pal.FLESH_DARK,
+		_line(caps(), NOTE_PX, 0.62, note.to_upper(), Rect2(ZONE_X, MID_Y + 18.0, W - ZONE_X, NOTE_PX), Pal.FLESH_DARK,
 			0, TEXT_SHADOW)
 
 
@@ -219,9 +219,9 @@ func knob_state() -> SettingsSlider.State:
 
 ## Napis kontrolki: `align` -1 do lewej, 0 na środku, 1 do prawej.
 func _value(s: String, r: Rect2, col: Color, align: int) -> void:
-	var w := silk().get_string_size(s.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
+	var w := caps().get_string_size(s.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, VALUE_PX).x
 	var x := r.position.x if align < 0 else (r.end.x - w if align > 0 else r.position.x + (r.size.x - w) * 0.5)
-	_line(silk(), VALUE_PX, 0.62, s.to_upper(), Rect2(x, r.position.y, w, r.size.y), col, 0, TEXT_SHADOW)
+	_line(caps(), VALUE_PX, 0.62, s.to_upper(), Rect2(x, r.position.y, w, r.size.y), col, 0, TEXT_SHADOW)
 
 
 ## Romb ze schodków UNIT px z obrysem `void` (wybrane słowo przełącznika).
@@ -244,5 +244,5 @@ func _chevron(c: Vector2, side: float, col: Color) -> void:
 			draw_rect(r.grow(grow), Pal.VOID if grow > 0.0 else col)
 
 
-static func silk() -> Font:
-	return preload("res://assets/fonts/BTSilkscreenPL.ttf")
+static func caps() -> Font:
+	return preload("res://assets/fonts/elite_caps.tres")

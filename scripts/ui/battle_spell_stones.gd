@@ -29,8 +29,8 @@ const TAG_AT := Vector2(-24, 23)  # „+N” od prawego górnego rogu (linia pis
 const IDLE_ICON := 0.45  # przygaszenie ikony, gdy komora się ładuje
 const FLASH_A := 0.45
 const BLOCKED_A := 0.7
-const LOCK := &"level_glyph_locked"  # ozdobna kłódka z teczek poziomów i Alembiku
-const LOCK_PX := 84.0
+const LOCK := &"battle_a_lock"  # kłódka z teczek poziomów w żelazie (30.12.2026, autor: mniejsza, inna kolorystyka)
+const LOCK_PX := 54.0
 
 var skin: BattleSkin
 var slots: Control  # battle_skill_slots – kto jest klikalny i pod kursorem
@@ -123,7 +123,7 @@ func _draw() -> void:
 			_draw_track(bar(box(i)))
 		else:
 			draw_texture_rect(UiAssets.texture(LOCK), Rect2((box(i).get_center() - Vector2.ONE * LOCK_PX * 0.5).round(),
-				Vector2.ONE * LOCK_PX), false, Pal.BONE_SHADE)
+				Vector2.ONE * LOCK_PX), false)
 
 
 ## Jasna ikona: komora czeka na klik albo zaklęcie poszło przed chwilą.

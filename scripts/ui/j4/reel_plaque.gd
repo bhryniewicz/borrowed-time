@@ -1,5 +1,5 @@
 # ReelPlaque – plakietka / baner automatu (UI, pixel art): wypełnienie `void-deep`, obrys 1 px `ink`, ramka `border`
-# (grubość `thick`), opcjonalnie wewnętrzna linia `border2`; napisy Silkscreen jeden pod drugim, wyśrodkowane.
+# (grubość `thick`), opcjonalnie wewnętrzna linia `border2`; napisy BT Elite jeden pod drugim, wyśrodkowane.
 # Tylko tokeny Pal, bez zaokrągleń i gradientów. Pozycję (środek) i kolory ustawia ReelHud co klatkę. Mroczny krój
 # (17.12.2026): ramki scab/blood, litery bone-shade/flesh (bone tylko jako błysk), twardy cień `scab` 2 px.
 class_name ReelPlaque
@@ -8,7 +8,7 @@ extends Control
 const PAD := Vector2(10, 4)
 const LINE_GAP := -2
 ## styl napisu „DARK” (np. JACKPOT!): wnętrze z koloru linii (scab/blood), obrys 2 px `void`, światło 2 px `bone-shade`
-## na lewej-górnej krawędzi (twardy cień przesunięty w górę-lewo) – Silkscreen, bez skalowania węzła
+## na lewej-górnej krawędzi (twardy cień przesunięty w górę-lewo) – BT Elite, bez skalowania węzła
 const DARK := &"dark"
 const DARK_OUTLINE := 2
 const DARK_RIM := -2

@@ -1,6 +1,6 @@
 extends GutTest
 # Ekran Ustawień (23.12.2026): wiersze-napisy zapisują przez Settings.set_value, fokus chodzi w kółko i zostaje na
-# ekranie po zmianie języka, żaden krój nie pada na Pixelify Sans.
+# ekranie po zmianie języka, tylko krój menu i krój licznika czasu.
 
 const SCENE := preload("res://scenes/screens/menu/settings.tscn")
 
@@ -50,7 +50,7 @@ func test_every_setting_has_a_row() -> void:
 		s.free()
 	seen.sort()
 	var want: Array[String] = ["volume_master", "volume_music", "volume_sfx", "volume_clock", "fullscreen",
-		"window_size", "vsync", "scale_mode", "reduce_motion", "screen_shake", "locale"]
+		"window_size", "vsync", "scale_mode", "reduce_motion", "screen_shake", "locale", "next_room"]
 	want.sort()
 	assert_eq(seen, want)
 
@@ -131,7 +131,7 @@ func test_language_keeps_focus() -> void:
 	assert_eq(_row(s, "locale").text, tr("UI_SETTINGS_LANGUAGE"))
 
 
-func test_long_captions_fit_and_no_pixelify() -> void:
+func test_long_captions_fit_and_no_pixel_font() -> void:
 	for l in Settings.LOCALES:
 		Settings.set_value(&"locale", l)
 		for t in SettingsScreen.TABS:
@@ -144,7 +144,7 @@ func test_long_captions_fit_and_no_pixelify() -> void:
 				if not n.is_visible_in_tree():
 					continue  # dymek przycisku „wróć” – tylko przy blokadzie
 				var f := n.get_theme_font(&"font")
-				assert_true(f == SettingsRow.silk() or f == ScreenBanner.title_font(), n.text)
+				assert_true(f == SettingsRow.caps() or f == ScreenBanner.title_font(), n.text)
 			s.free()
 
 

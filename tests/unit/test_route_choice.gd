@@ -92,6 +92,7 @@ func test_placement_rules() -> void:
 
 
 func test_choice_does_not_move_the_rest_of_route() -> void:
+	DB.balance.override(PATH + "mystery.route.chance", 0.0)  # „?” omija drzwi, wiec jego miejsce od nich zalezy
 	Rng.set_seed(4)
 	var with := range(1, DEPTHS + 1).map(func(d: int) -> Array: return Gen.make_floor(d))
 	DB.balance.override(PATH + "enabled", false)

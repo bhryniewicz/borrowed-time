@@ -1,6 +1,6 @@
 # ResourceRowJ4 – waluty prawego panelu Piwnicy v5 (paczka autora `pakiet 2`, 27.11.2026, PANEL_BOCZNY_INSTRUKCJA §5).
 # Trzy równe kolumny w slotach ramy `cur_blood`, `cur_souls`, `cur_slots` (SidePanelSlots): ikona wyśrodkowana nad
-# liczbą Silkscreen 24 `bone-shade` (cień `ink` 2; najechanie – `bone`); 18.12.2026: liczby ≥ 1000 skrócone
+# liczbą BT Elite 24 `bone-shade` (cień `ink` 2; najechanie – `bone`); 18.12.2026: liczby ≥ 1000 skrócone
 # (UiBits.short_num: 1100 → „1.1k”), dokładna wartość w podpowiedzi; rozmiar 40 → 24 (do 5 znaków w slocie 94 px).
 # Krew, Dusze, Gniazda `used/total` (zębatka; w referencji `1/4` – rekomendacja Reżysera 27.11: liczba Maszyn /
 # Gniazd, nie Złom). Podpowiedź z SAMĄ nazwą waluty
@@ -11,7 +11,8 @@
 # 24.12.2026 (autor): limit Gniazd wyłączony – trzecią przegródkę zajmuje ZŁOM; z limitem (SchemBits.slots_shown)
 # wracają w niej Gniazda, a Złom nie ma wtedy miejsca w panelu.
 # `solo(waluta)` (29.12.2026, autor: „w walce tylko duch i jego wartość”) – jedna waluta na środku kieszeni, ikona obok
-# liczby, bez dymka; reszta schowana. „” – zwykłe trzy kolumny.
+# liczby, bez dymka; reszta schowana. Zero jest w tym samym kolorze co każda liczba (30.12.2026); próba kręcenia bez
+# Dusz trzęsie ikoną (`shake`, przy „Ogranicz ruch” nic). „” – zwykłe trzy kolumny.
 # `anchor(waluta)` – cel lecących kwot (cellar.gd, PhasePaySlip).
 # UI tylko czyta (Run, Meta, snapshot) – nic nie liczy.
 class_name ResourceRowJ4
@@ -49,9 +50,12 @@ var _t := 0.0
 var _held: Dictionary = {&"blood": 0, &"souls": 0}
 var _bump: Dictionary = {}  # klucz → s od doliczenia
 const BUMP_S := 0.12
+const SHAKE_S := 0.32
+const SHAKE_PX := 7.0
+const SHAKE_SWINGS := 3.0  # pełnych wychyleń w obie strony
 var _solo: StringName = &""
 var _drop := 0.0
-var _poor := false  # wartość na czerwono
+var _shake: Dictionary = {}  # klucz → s od odmowy
 
 
 func _init() -> void:
@@ -173,6 +177,18 @@ func shown(key: StringName) -> int:
 	return maxi(0, Run.currency_value(key) - int(_held.get(key, 0)))
 
 
+## Nie stać: ikona waluty `key` chwilę kręci się na boki.
+func shake(key: StringName) -> void:
+	if not Settings.reduce_motion:
+		_shake[key] = 0.0
+
+
+## Wychylenie ikony w bok (px), gasnące.
+func shake_x(key: StringName) -> float:
+	var u := float(_shake.get(key, SHAKE_S)) / SHAKE_S
+	return roundf(SHAKE_PX * sin(TAU * SHAKE_SWINGS * u) * (1.0 - u))
+
+
 func clear_held() -> void:
 	for k: StringName in _held:
 		_held[k] = 0
@@ -185,6 +201,11 @@ func _process(delta: float) -> void:
 		if float(_bump[k]) >= BUMP_S:
 			_bump.erase(k)
 		_dirty = true
+	for k: StringName in _shake.keys():
+		_shake[k] = float(_shake[k]) + delta
+		if float(_shake[k]) >= SHAKE_S:
+			_shake.erase(k)
+		_dirty = true
 	_t -= delta
 	if _t <= 0.0:  # odświeżenie co REFRESH_S także bez zdarzenia
 		_t = REFRESH_S
@@ -195,17 +216,14 @@ func _process(delta: float) -> void:
 
 
 ## `room` 0…1 – ile miejsca pod spodem zajmują płytki stawek; bez nich waluta stoi na środku kieszeni.
-func solo(key: StringName, poor := false, room := 1.0) -> void:
+func solo(key: StringName, room := 1.0) -> void:
 	if key != &"":
 		_drop = roundf(SOLO_DROP * (1.0 - room))
 		if key == _solo:
 			(_cols[key]["box"] as Control).position = _solo_at()
-	if key == _solo and poor == _poor:
-		return
-	_dirty = true
-	_poor = poor
 	if key == _solo:
 		return
+	_dirty = true
 	var old := _solo
 	_solo = key
 	for k: StringName in [old, key]:
@@ -276,10 +294,10 @@ func _place() -> void:
 		l.position = Vector2(roundf((box.size.x - l.size.x) / 2.0), ny - (2.0 if _bump.has(k) else 0.0))
 		if k == _solo:
 			var x := roundf((box.size.x - ic.size.x - SOLO_GAP - l.size.x) * 0.5)
-			ic.position = Vector2(x, roundf((box.size.y - ic.size.y) * 0.5))
+			ic.position = Vector2(x + shake_x(k), roundf((box.size.y - ic.size.y) * 0.5))
 			l.position = Vector2(x + ic.size.x + SOLO_GAP, roundf((box.size.y - l.size.y) * 0.5)
 				- (2.0 if _bump.has(k) else 0.0))
-			l.add_theme_color_override(&"font_color", Pal.ALARM if _poor else Pal.BONE)
+			l.add_theme_color_override(&"font_color", Pal.BONE)
 			continue
 		if _bump.has(k):
 			l.add_theme_color_override(&"font_color", Pal.BONE)

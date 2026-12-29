@@ -57,9 +57,16 @@ static func offer(p: PhaseSystem) -> Dictionary:
 		"next_boss": str(ahead.get("boss", "")), "goal": ahead.get("goal", {}),
 		"chance": p.descend_offers_used, "chances": roundi(_num("descend_offers_max")), "final": last, "can_stay": not last,
 		"next_depth": p.depth + 1, "next_time_min_s": _time_s("min"), "next_time_max_s": _time_s("max"),
-		"next_wave": {"kind": str(next.get("kind", "")), "count": int(next.get("count", 0))},
+		"next_wave": _next_wave(p, next),
 		"firm": str(FloorFirm.ally().get("firm", "")),
 	}
+
+
+## Co czeka po „Zostaje”: {kind: wave|horde, count}; przed pokojem „?” kind mystery i count 0 – nic nie zdradza.
+static func _next_wave(p: PhaseSystem, next: Dictionary) -> Dictionary:
+	if PhaseSystem.Route.stops_before(p.plan, p.wave_idx + 1, p.depth).has(PhaseSystem.Route.MYSTERY):
+		return {"kind": PhaseSystem.Route.MYSTERY, "count": 0}
+	return {"kind": str(next.get("kind", "")), "count": int(next.get("count", 0))}
 
 
 ## Jedyny licznik gry, w kazdej fazie ten sam: reszta czasu pietra (u bossa glownego jego czas). running = teraz leci

@@ -266,6 +266,7 @@ func test_last_working_machine_stays() -> void:
 	assert_true(bool(Run.machines.can_dismantle(_m(0).id)["ok"]), "zepsuta wolno")
 
 
+## Autor 29.12: zniszczona wstaje po Naprawie, ale nie do pelna; uszkodzona do pelna.
 func test_repair_spell_fixes_all_and_has_highest_need() -> void:
 	Flow.start({}, [[{"kind": "horde", "count": 30}]])
 	Run.machines.build(&"horn_crusher", true)
@@ -277,14 +278,49 @@ func test_repair_spell_fixes_all_and_has_highest_need() -> void:
 	_m(1).hp = 1.0
 	Run.battle._cast("repair", 1)
 	assert_true(bool(rec.call(&"of", "spell_cast")[1]["applied"]))
-	assert_eq([_m(0).hp, _m(1).hp], [float(_m(0).hp_max), float(_m(1).hp_max)])
-	assert_ne(_m(0).state, MachineSystem.BROKEN)
+	var back := _m(0).hp_max * float(DB.balance.get_value("battle_reels.spells.repair.effect.revive"))
+	assert_eq([_m(0).hp, _m(1).hp], [back, float(_m(1).hp_max)])
+	assert_between(_m(0).hp, 1.0, _m(0).hp_max - 1.0, "zniszczona nie do pelna")
+	assert_eq(_m(0).state, MachineSystem.IDLE)
+	var ev: Dictionary = rec.call(&"of", "machine_repaired")[0]
+	assert_eq([ev["was_broken"], ev["restored"]], [true, MachineHealth.points(_m(0))])
 	var by: Array = rec.call(&"of", "machine_repaired").map(func(p: Dictionary) -> String: return str(p["by"]))
 	assert_eq(by, ["spell", "spell"])
 	assert_true(BattleReelSystem.meter_ids().has("repair"))
 	for id: String in BattleReelSystem.meter_ids():
 		if id != "repair":
 			assert_gt(BattleReelSystem.charge_need("repair"), BattleReelSystem.charge_need(id), id)
+
+
+## Zniszczona w walce, Naprawa w tej samej walce: znow pracuje i moze dostac ciosy; dwa przebiegi identyczne.
+func test_repair_spell_revives_mid_fight_and_is_deterministic() -> void:
+	var runs: Array[String] = []
+	for i in 2:
+		_wave(2.0, 6, 2, {"phase.creature.walk_s": 0})
+		GameAPI.advance(2)
+		_immortal()
+		_m(0).hp = 0.01
+		GameAPI.advance(1)
+		assert_true(MachineHealth.is_broken(_m(0)))
+		var cycles := _m(0).cycles
+		Run.battle._cast("repair", 1)
+		var seen: Dictionary = Run.snapshot()["machines"][0]
+		assert_eq([seen["broken"], seen["damaged"]], [false, true])
+		GameAPI.advance(DB.balance.s_to_ticks(8.0))
+		assert_true(Run.phase.is_fighting())
+		assert_gt(_m(0).cycles, cycles, "pracuje")
+		runs.append(JSON.stringify(Run.snapshot()))
+		Flow.stop()
+	assert_eq(runs[0], runs[1])
+
+
+## Efekt bez pola revive (oferta uboczna warranty): zepsuta do pelna.
+func test_repair_effect_without_revive_is_full() -> void:
+	_wave(0.0, 1, 2)
+	Run.machines.break_down(_m(0))
+	_m(0).hp = 0.0
+	assert_true(Run.phase.health.repair_all())
+	assert_eq([_m(0).hp, _m(0).state], [float(_m(0).hp_max), MachineSystem.IDLE])
 
 
 func test_boss_attacks() -> void:

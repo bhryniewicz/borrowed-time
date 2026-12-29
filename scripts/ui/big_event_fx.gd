@@ -7,7 +7,7 @@
 # * `text` (Node2D) – NAD przedmiotem: tytuł (styl `big` – duży) i podpis (styl `small` – mały).
 # Napisy składane z atlasu glifów (art/v3/gen_big_event.py → assets/ui/big_event/, wpisy `big_event_*`): krój i
 # warstwy 1:1 z tytułu komunikatu v6 (InterDisplay Black Italic, lico kość, obwódka krwi, obrys, wytłoczka) – działa
-# dla dowolnego tekstu (nazwy Maszyn, przyszłe eventy); znak spoza atlasu → zapas krojem BTSilkscreenPL.
+# dla dowolnego tekstu (nazwy Maszyn, przyszłe eventy); znak spoza atlasu → zapas krojem BT Elite.
 # Ruch jak tytuł komunikatu v6: nalot z 2,7× ciemną sylwetką → uderzenie z błyskiem kości, sprężyna (squash),
 # echo konturu w krwi, przelot światła co 2 s; podpis wjeżdża z lewej ze smugą; wyjście – lekki wzrost i zanik.
 # Oś: wywołujący podaje czasy względem uderzenia tytułu i startu światła (`update`). Barwy tylko Pal.*.

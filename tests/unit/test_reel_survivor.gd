@@ -1,6 +1,7 @@
 extends GutTest
 # Automat 3×3 – symbol Ocalonego (linia res survivor -> survivor_pending -> akcja reels_survivor_pick
-# executioner / confessor / alembic; zdarzenie reels_survivor_picked; snapshot reels.survivor_*).
+# z pelna lista celow, takze pomocnikami; zdarzenie reels_survivor_picked; snapshot reels.survivor_*).
+# Trzy opcje z danych gry (alembic, coins, souls): test_survivor_choice.gd.
 
 const SURV_GRID := ["survivor", "survivor", "survivor", "key", "skull", "crown", "soul", "blood", "skull"]
 
@@ -19,6 +20,7 @@ func before_each() -> void:
 	GameAPI.start_life({"seed": 100})
 	Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
 	DB.balance.override("reels.bonus.spins", 0)
+	DB.balance.override("reels.survivor.targets", ["executioner", "confessor", "alembic"])
 	# w tych testach rekrutacja nie zalezy od wolnych Maszyn (osobny test wlacza wymog)
 	DB.balance.override("helpers.require_free_machine", false)
 

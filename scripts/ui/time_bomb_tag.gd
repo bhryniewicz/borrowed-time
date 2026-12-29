@@ -25,7 +25,7 @@ func sync(v: Dictionary) -> void:
 
 
 func _build() -> void:
-	_box = SchemBits.box(Pal.VOID_2, 3, Vector4(6, 0, 6, 0), Pal.ALARM)
+	_box = SchemBits.box(Pal.VOID_2, 3, Vector4(6, 3, 6, 3), Pal.ALARM)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label = UiBits.label("", &"LabelLabel", Pal.BONE)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

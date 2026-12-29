@@ -507,7 +507,7 @@ func _apply_battle(type: StringName, effect: Dictionary, source: StringName) -> 
 		&"mark_timed":
 			return Run.phase.mark_target(value, dur, source)
 		&"machines_repair_all":
-			return Run.phase.health.repair_all()
+			return Run.phase.health.repair_all(float(effect.get("revive", 1.0)))
 		&"enemies_smoke_timed":
 			return Run.battle.smoke.start(effect, source)
 		ReelCoinRain.EFFECT:

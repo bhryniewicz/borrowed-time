@@ -1,19 +1,18 @@
-// Bęben destylacji Alembiku – podmalówka: rama z uszczelką i rurkami, pole kryształu, pole z X, wieniec zębaty,
-// koła napędu, zapadka. Jednostka = 100 px ekranu, rzut prostokątny, światło z lewej-góry. Farbę kładzie paint.py.
+// Obudowa bębna destylacji Alembiku – podmalówka: rama z uszczelką i rurkami, zapadka, kształtki rur.
+// Jednostka = 100 px ekranu, rzut prostokątny, światło z lewej-góry. Farbę kładzie paint.py.
 import * as THREE from 'three';
 import { envFrom, makeRenderer, accumulate, rng } from '/transitions/common.js';
-import { fbm3, clamp, smooth } from '/bonus_drum/kit.js';
+import { fbm3, clamp } from '/bonus_drum/kit.js';
 
 const K = 400;  // px obrazu na jednostkę (4 × ekran)
-const SIZE = { frame: [3.6, 3.8], plate: [1.96, 1.62], cross: [1.96, 1.62], ring: [0.26, 1.69], gear: [0.64, 0.64],
-  pinion: [0.4, 0.4], pawl: [0.72, 0.4], pipes: [5.19, 9.56] };
+const SIZE = { frame: [3.6, 3.8], pawl: [0.72, 0.4], pipes: [5.19, 9.56] };
 const TONE = {  // [ciemny, jasny, szorstkość, metaliczność, młotkowanie, częstość]
   iron: [0x2b2a34, 0x74717f, 0.55, 0.6, 0.006, 7], dark: [0x17161c, 0x35333f, 0.75, 0.35, 0.006, 8],
-  copper: [0x3d2822, 0xb07c58, 0.42, 0.75, 0.005, 9], slate: [0x201f29, 0x4a4859, 0.92, 0, 0.012, 5],
-  rubber: [0x0d0c10, 0x24222a, 0.6, 0, 0.004, 9], blood: [0x5a0a0d, 0xd4201c, 0.3, 0, 0.006, 6],
-  ecto: [0x2f6a3a, 0x9ce89a, 0.16, 0, 0, 5], bone: [0x7a5f5f, 0xe3c6c2, 0.6, 0, 0.004, 9],
+  copper: [0x3d2822, 0xb07c58, 0.42, 0.75, 0.005, 9],
+  rubber: [0x0d0c10, 0x24222a, 0.6, 0, 0.004, 9],
+  ecto: [0x2f6a3a, 0x9ce89a, 0.16, 0, 0, 5],
 };
-const GLOW = { ecto: [0x2f9a46, 0.55], blood: [0x4a0604, 0.5] };
+const GLOW = { ecto: [0x2f9a46, 0.55] };
 const mats = {};
 const mat = (k) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: TONE[k][2],
   metalness: TONE[k][3], emissive: GLOW[k] ? GLOW[k][0] : 0, emissiveIntensity: GLOW[k] ? GLOW[k][1] : 1 }));
@@ -60,43 +59,6 @@ function bolt(r, x, y, z, a = 0, kind = 'iron') {
 }
 const tube = (pts, r, kind, seg = 60, closed = false) => clay(new THREE.TubeGeometry(
   new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), seg, r, 14, closed), kind);
-/** Zaciek ektoplazmy: wąska smuga z ciężką kroplą na końcu. */
-function drip(x, y, len, r, z, seed) {
-  const pts = [], R = rng(seed), wob = R() * 6;
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    const w = r * (0.75 * (1 - smooth(0, 0.5, t)) + 0.34) + r * 0.62 * Math.exp(-(((t - 0.9) / 0.1) ** 2));
-    pts.push(new THREE.Vector2(i === 40 ? 0.0005 : w * (t > 0.94 ? Math.sqrt(Math.max(0, 1 - ((t - 0.94) / 0.06) ** 2)) : 1), -t * len));
-  }
-  const g = new THREE.LatheGeometry(pts.reverse(), 18), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + Math.sin(p.getY(i) * 9 + wob) * r * 0.25);
-  g.scale(1, 1, 0.7); g.computeVertexNormals();
-  return clay(g, 'ecto', x, y, z);
-}
-function gearShape(ro, ri, n, hub, holes) {
-  const s = new THREE.Shape();
-  for (let i = 0; i < n; i++) for (const [f, r] of [[-0.29, ri], [-0.17, ro], [0.17, ro], [0.29, ri]]) {
-    const a = (i + f) / n * Math.PI * 2;
-    s[i || f > -0.29 ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
-  }
-  s.closePath();
-  for (let i = 0; i < holes; i++) {
-    const a = (i + 0.5) / holes * Math.PI * 2, d = (ri * 0.86 + hub) / 2, h = new THREE.Path();
-    h.absarc(Math.cos(a) * d, Math.sin(a) * d, (ri * 0.86 - hub) * 0.4, 0, Math.PI * 2, true);
-    s.holes.push(h);
-  }
-  return s;
-}
-function cog(ro, ri, n, hub, holes, kind) {
-  const g = new THREE.Group();
-  g.add(clay(new THREE.ExtrudeGeometry(gearShape(ro, ri, n, hub, holes), { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012,
-    bevelSize: 0.01, bevelOffset: -0.01, bevelSegments: 2, curveSegments: 20 }), kind));
-  g.add(clay(new THREE.TorusGeometry(ri * 0.9, 0.012, 8, 60), kind, 0, 0, 0.062));
-  g.add(clay(new THREE.CylinderGeometry(hub * 0.8, hub, 0.06, 32).rotateX(Math.PI / 2), 'iron', 0, 0, 0.09));
-  g.add(bolt(hub * 0.46, 0, 0, 0.12, 0.3, 'copper'));
-  return g;
-}
-
 const OPEN = [1.27, 1.41, 0.27];
 const grow = (d) => [OPEN[0] + d, OPEN[1] + d, OPEN[2] + d * 0.6];
 
@@ -116,7 +78,7 @@ function frame() {
     g.add(bolt(0.058, sx * 1.485, sy * 1.635, 0.25, R() * 2), rivet(0.024, sx * 1.17, sy * 1.655, 0.25), rivet(0.024, sx * 1.51, sy * 1.21, 0.25));
   }
   for (const sy of [-1, 1]) for (const x of [-0.9, -0.66, 0.66, 0.9]) g.add(rivet(0.026, x, sy * 1.655, 0.19));
-  for (const y of [-1.0, 1.0]) g.add(rivet(0.022, -1.555, y, 0.19));
+  for (const y of [-1.0, -0.42, 0.42, 1.0]) g.add(rivet(0.022, -1.555, y, 0.19));
   for (const y of [-1.0, -0.42, 0.42, 1.0]) g.add(rivet(0.022, 1.565, y, 0.19));
   for (const [x, y0, y1, lvl] of [[-1.475, -0.98, -0.44, 0.62], [1.475, -0.98, -0.44, 0.45]]) {  // rurki poziomu
     const L = y1 - y0, cy = (y0 + y1) / 2;
@@ -134,67 +96,8 @@ function frame() {
   g.add(box(0.98, 0.16, 0.05, 'dark', 0, -1.655, 0.18));
   g.add(clay(new THREE.CylinderGeometry(0.046, 0.046, 0.72, 24).rotateZ(Math.PI / 2), 'ecto', 0, -1.655, 0.27));
   for (const x of [-0.38, -0.13, 0.13, 0.38]) g.add(clay(new THREE.CylinderGeometry(0.064, 0.064, Math.abs(x) > 0.3 ? 0.08 : 0.03, 28).rotateZ(Math.PI / 2), 'copper', x, -1.655, 0.27));
-  // łoże zapadki po prawej, łoże przekładni po lewej
+  // łoże zapadki po prawej
   g.add(box(0.2, 0.46, 0.03, 'dark', 1.53, 0, 0.18), bolt(0.022, 1.53, 0.17, 0.215, 0.4), bolt(0.022, 1.53, -0.17, 0.215, 1.1));
-  g.add(box(0.23, 0.88, 0.03, 'rubber', -1.485, 0.12, 0.18));
-  // zacieki: spod uszczelki w okno i po ramie
-  for (const [x, y, l, r, z] of [[-0.93, 1.40, 0.34, 0.032, 0.17], [-0.80, 1.40, 0.14, 0.024, 0.17], [-0.33, 1.41, 0.20, 0.026, 0.17], [0.55, 1.41, 0.13, 0.022, 0.17], [0.86, 1.40, 0.44, 0.036, 0.17],
-    [0.97, 1.39, 0.18, 0.024, 0.17], [0.16, -1.60, 0.21, 0.026, 0.33], [-0.40, -1.58, 0.17, 0.02, 0.33], [-1.50, 1.60, 0.20, 0.02, 0.27], [1.47, 0.58, 0.14, 0.018, 0.2], [-1.49, -1.02, 0.2, 0.022, 0.25], [1.49, -1.0, 0.3, 0.02, 0.25]])
-    g.add(drip(x, y, l, r, z, Math.round(x * 100 + 500)));
-  return g;
-}
-
-function plate(cross) {
-  const g = new THREE.Group(), hw = 0.98, hh = 0.81, seg = new THREE.PlaneGeometry(hw * 2, hh * 2, 260, 210), p = seg.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setZ(i, (fbm3(p.getX(i) * 5, p.getY(i) * 5, 2) - 0.5) * 0.05);
-  seg.computeVertexNormals();
-  g.add(clay(seg, 'slate'));
-  g.add(band([0.93, 0.70, 0.10], [0.82, 0.59, 0.10], 0.06, 0.02, 'iron', 0.02));
-  g.add(band([0.835, 0.605, 0.11], [0.80, 0.57, 0.11], 0.05, 0.01, 'copper', 0.02));
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) g.add(bolt(0.036, sx * 0.845, sy * 0.615, 0.10, sx + sy));
-  for (const x of [-0.5, -0.25, 0, 0.25, 0.5]) for (const sy of [-1, 1]) g.add(rivet(0.017, x, sy * 0.645, 0.10));
-  for (const y of [-0.3, 0, 0.3]) for (const sx of [-1, 1]) g.add(rivet(0.017, sx * 0.875, y, 0.10));
-  // gniazdo: miska z obręczą i podziałką
-  g.add(clay(new THREE.RingGeometry(0.001, 0.53, 60, 24), 'dark', 0, 0, 0.035));
-  g.add(clay(new THREE.TorusGeometry(0.535, 0.026, 12, 90), 'copper', 0, 0, 0.05), clay(new THREE.TorusGeometry(0.485, 0.009, 8, 90), 'iron', 0, 0, 0.045));
-  for (let i = 0; i < 24; i++) {
-    const a = i / 24 * Math.PI * 2, l = i % 6 ? 0.03 : 0.055, m = clay(new THREE.BoxGeometry(l, 0.009, 0.012), 'copper');
-    m.position.set(Math.cos(a) * (0.47 - l / 2), Math.sin(a) * (0.47 - l / 2), 0.045); m.rotation.z = a; g.add(m);
-  }
-  for (let i = 0; i < 4; i++) {  // łapki
-    const a = (i + 0.5) / 4 * Math.PI * 2, m = box(0.15, 0.07, 0.03, 'iron', 0, 0, 0.055);
-    m.position.set(Math.cos(a) * 0.535, Math.sin(a) * 0.535, 0.055); m.rotation.z = a; g.add(m);
-    g.add(rivet(0.018, Math.cos(a) * 0.56, Math.sin(a) * 0.56, 0.095));
-  }
-  if (cross) for (const s of [-1, 1]) {  // dwa cięcia, w nich krew
-    const pts = [], n = 60;
-    for (const side of [1, -1]) for (let i = 0; i <= n; i++) {
-      const t = (side > 0 ? i : n - i) / n, u = t * 2 - 1, w = 0.088 * (1 - Math.abs(u) ** 3.2) * (1 + 0.25 * (s > 0 ? u : -u)) + 0.006;
-      const j = (fbm3(t * 13, side * 3 + s * 7, 1, 3) - 0.5) * 0.04, x = u * 0.40, y = -s * u * 0.40 + 0.03 * (1 - u * u) * s;
-      pts.push(new THREE.Vector2(x + side * (w + j) * 0.7, y + side * s * (w + j) * 0.7));
-    }
-    const mk = (kind, d, z, k) => { const e = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: d, bevelEnabled: true, bevelThickness: 0.03, bevelSize: k, bevelOffset: -k * 0.6, bevelSegments: 4 }); return clay(e, kind, 0, 0, z); };
-    g.add(mk('blood', 0.02, 0.05 + s * 0.008, 0.028));
-  }
-  if (cross) for (const [x, y, l, r] of [[-0.30, -0.30, 0.2, 0.02], [0.27, -0.28, 0.27, 0.024], [0.02, -0.05, 0.24, 0.018]]) {
-    const d = drip(x, y, l, r, 0.07, 3); d.geometry = d.geometry.clone(); g.add(clay(d.geometry, 'blood', x, y, 0.08));
-  }
-  for (const sy of [-1, 1]) {  // wałek na złączu pól (połowa z każdej strony)
-    g.add(clay(new THREE.CylinderGeometry(0.075, 0.075, hw * 2, 28, 60).rotateZ(Math.PI / 2), 'dark', 0, sy * hh, 0.06));
-    for (const x of [-0.86, -0.43, 0, 0.43, 0.86]) g.add(clay(new THREE.CylinderGeometry(0.092, 0.092, 0.09, 28).rotateZ(Math.PI / 2), 'copper', x, sy * hh, 0.06),
-      clay(new THREE.CylinderGeometry(0.1, 0.1, 0.022, 28).rotateZ(Math.PI / 2), 'iron', x, sy * hh, 0.06));
-  }
-  return g;
-}
-
-function ring() {
-  const g = new THREE.Group(), h = 1.69;
-  g.add(box(0.25, h + 0.4, 0.04, 'dark', 0, 0, 0));
-  for (const s of [-1, 1]) g.add(box(0.035, h + 0.4, 0.08, 'copper', s * 0.108, 0, 0));
-  for (let i = -1; i <= 3; i++) {
-    const y = (i - 1) * h / 3;
-    g.add(box(0.17, 0.27, 0.13, 'iron', 0, y, 0.03, 0.03), rivet(0.025, 0, y, 0.18));
-  }
   return g;
 }
 
@@ -250,9 +153,7 @@ export async function make(kind) {
   const scene = new THREE.Scene();
   scene.environment = envFrom(r, 0x0a090d, [[0xf3e6e8, 5, [-4, 7, 6], 7, 3], [0x9d97c4, 2.2, [8, 2, 5], 2, 7], [0x58c070, 1.6, [0, -8, 5], 8, 2]]);
   scene.environmentIntensity = 0.8;
-  const spin = kind === 'gear' || kind === 'pinion';  // koła się kręcą: światło prawie na wprost
-  scene.add({ frame, pipes, plate: () => plate(false), cross: () => plate(true), ring, pawl, gear: () => cog(0.27, 0.215, 14, 0.085, 5, 'copper'),
-    pinion: () => cog(0.155, 0.112, 8, 0.05, 0, 'iron') }[kind]());
+  scene.add({ frame, pawl, pipes }[kind]());
   const cam = new THREE.OrthographicCamera(-sw / 2, sw / 2, sh / 2, -sh / 2, 0.1, 12); cam.position.z = 6;
   const mk = (c, i) => { const l = new THREE.DirectionalLight(c, i); l.castShadow = true; l.shadow.mapSize.set(2048, 2048);
     const q = kind === 'pipes' ? 5.2 : 2.6;
@@ -260,7 +161,7 @@ export async function make(kind) {
   const key = mk(0xfff0ea, 2.9), dome = mk(0xb4aedc, 1.3), R = rng(9);
   return { frames: 1, render: (f, s) => {
     const buf = accumulate(r, s || 40, () => {
-      key.position.set(spin ? R() * 2 - 1 : -3.2 + R(), spin ? R() * 2 - 1 : 4.6 + R(), 4.4);
+      key.position.set(-3.2 + R(), 4.6 + R(), 4.4);
       const a = R() * Math.PI * 2, q = Math.sqrt(R()); dome.position.set(Math.cos(a) * q * 6, Math.sin(a) * q * 6, 6 * Math.sqrt(1 - q * q) + 0.5);
       cam.setViewOffset(w, h, R() - 0.5, R() - 0.5, w, h);
       r.render(scene, cam);

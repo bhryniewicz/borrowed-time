@@ -1,7 +1,8 @@
 # Oferta obcej korporacji (przystanek `event` na trasie piętra), w układzie Działu Umów (CreditHourScreen): kantorek
 # firmy na całym ekranie, przedstawiciel z kwestią, druki umów. Dwa kroki: drzwi (SideDealDoors, gdy logika je daje),
-# potem 2–3 druki, PODPISZ na każdym i ODMÓW. Na górze sztandar i pasek trasy, na dole wskaźnik Podejrzenia –
-# wskazany druk pokazuje na nim, o ile wzrośnie.
+# potem 2–3 druki i PODPISZ na każdym. Odmowa = przejście dalej (route/go_next.gd): strzałka przy zegarze w stopce
+# (ClockArrow) albo klik w następny przystanek na pasku trasy. Na górze sztandar i pasek trasy,
+# na dole wskaźnik Podejrzenia – wskazany druk pokazuje na nim, o ile wzrośnie.
 # Podpis: pieczęć spada na druk, przedstawiciel komentuje, ekran gaśnie i dopiero wtedy idzie `side_deal_accept`
 # (jak PhaseOfferFlow – sala nie rusza pod spodem); odmowa tak samo z `side_deal_decline`. Zegar trzyma logika.
 # Woła go PhaseOfferFlow: `sync(snap)` co klatkę. Klawiatura / pad: strzałki – fokus, Enter – wybór, 1–3 – druk albo
@@ -20,8 +21,9 @@ const PAPERS_Y := 312.0
 const PAPER_GAP := 18.0
 const SPEECH := Rect2(626, 138, 1262, 146)
 const METER_AT := Vector2(626, 892)
-const DECLINE := Vector2(360, 75)
-const DECLINE_AT := Vector2(1500, 892)  # najdłuższy napis (EN) poszerza tabliczkę do ok. 386
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
+const CLOCK_ARROW := preload("res://scripts/ui/route/clock_arrow.gd")
+const OUT := Rect2(1500, 892, 388, 84)  # zegar ze strzałką albo zdanie o pasku trasy
 const RULE := Rect2(1500, 984, 388, 72)
 const SIGNED := Rect2(32, 892, 578, 166)  # stopka drzwi: podpisane umowy (przy drukach stoi tu przedstawiciel)
 const ROUTE_LEFT := 470.0  # za sztandarem; tyle samo wolnego z prawej
@@ -37,7 +39,7 @@ const SOUND_DOOR := "trans_room_gate_open"
 var doors: Doors
 var papers: Array[Paper] = []
 var meter: SuspicionMeter
-var decline: PlaqueButton
+var decline: Control  # wyjście bez podpisu: strzałka albo przystanek na pasku trasy
 var _stage: Control
 var _route: ROUTE
 var _rep: TextureRect
@@ -76,7 +78,7 @@ func sync(snap: Dictionary) -> void:
 	if _leaving:
 		return
 	_deals = snap.get("side_deals", {})
-	var sig := str([_deals.get("doors", []), _deals.get("offer", {}), TranslationServer.get_locale()])
+	var sig := str([_deals.get("doors", []), _deals.get("offer", {}), TranslationServer.get_locale(), GO_NEXT.by_route()])
 	if sig != _sig:
 		_sig = sig
 		_build(snap.get("phase", {}))
@@ -139,6 +141,9 @@ func _build(phase: Dictionary) -> void:
 	ScreenBanner.attach(_stage, "SIDE_DOOR_TITLE" if at_doors() else "SIDE_UI_TITLE")
 	_route = ROUTE_BAR.instantiate()
 	_stage.add_child(_route)
+	_route.pressed.connect(refuse)
+	if GO_NEXT.by_route():
+		decline = _route.gate
 	_sync_route(phase, 0.0)
 	ScreenFit.mark(_route, &"skip", &"start")  # środek ekranu liczy _sync_route
 	ScreenFit.attach(_stage)
@@ -161,20 +166,23 @@ func _build_doors(list: Array) -> void:
 	doors.entered.connect(_enter)
 	_stage.add_child(doors)
 	_build_signed()
-	_build_foot("SIDE_DOOR_SKIP")
+	_build_foot()
 
 
 ## Stopka obu kroków, w tych samych miejscach: wskaźnik Podejrzenia, wyjście i zasada jednego podpisu.
-func _build_foot(out_key: String) -> void:
+func _build_foot() -> void:
 	meter = SuspicionMeter.new()
 	meter.position = METER_AT
 	_stage.add_child(meter)
 	meter.show_deals(_deals)
-	decline = PlaqueButton.make(tr(out_key), DECLINE)
-	decline.name = "Decline"
-	decline.position = DECLINE_AT
-	decline.pressed.connect(refuse)
-	_stage.add_child(decline)
+	if GO_NEXT.by_route():
+		_stage.add_child(Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, OUT))
+	else:
+		var out := CLOCK_ARROW.new()
+		out.position = OUT.position
+		out.button.pressed.connect(refuse)
+		_stage.add_child(out)
+		decline = out.button
 	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
 
 
@@ -219,7 +227,7 @@ func _build_offer(offer: Dictionary) -> void:
 		p.hovered.connect(func(_on: bool) -> void: _preview())
 		_stage.add_child(p)
 		papers.append(p)
-	_build_foot("SIDE_UI_DECLINE")
+	_build_foot()
 
 
 ## Karteczka z kwestią; klin wskazuje mówiącego.
@@ -293,7 +301,9 @@ func refuse() -> void:
 func _lock() -> void:
 	_leaving = true
 	get_viewport().gui_release_focus()
-	decline.disabled = true
+	_route.gate.locked = true
+	if decline is Button:
+		(decline as Button).disabled = true
 	for p in papers:
 		p.lock()
 	if at_doors():
@@ -377,7 +387,8 @@ func _choices() -> Array[Control]:
 		for p in papers:
 			if not p.button.disabled:
 				out.append(p.button)
-	out.append(decline)
+	if decline.visible:
+		out.append(decline)
 	return out
 
 

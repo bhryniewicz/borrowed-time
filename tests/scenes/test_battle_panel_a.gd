@@ -102,6 +102,35 @@ func test_souls_have_no_tooltip_in_battle() -> void:
 	assert_ne(box.tooltip_text, "")
 
 
+## Autor 30.12.2026: zero Dusz jest białe jak każda liczba, a korba bez Dusz trzęsie duchem.
+func test_no_souls_stay_white_and_the_ghost_shakes() -> void:
+	await _fight("a")
+	var row := get_tree().root.find_children("*", "ResourceRowJ4", true, false)[0] as ResourceRowJ4
+	var lever := _skin.panel.lever()
+	await wait_until(func() -> bool: return not lever.busy and not lever.is_moving(), 5.0)
+	Run.souls = 0
+	await wait_seconds(POLL)
+	row.refresh()
+	assert_eq((row._cols[&"souls"]["label"] as Label).get_theme_color(&"font_color"), Pal.BONE)
+	assert_false(lever.pull())
+	assert_true(row._shake.is_empty(), "Ogranicz ruch")
+	Settings.reduce_motion = false
+	var icon := row._cols[&"souls"]["icon"] as Control
+	var home := icon.position.x
+	var seen: Array[float] = []
+	assert_false(lever.pull())
+	assert_true(row._shake.has(&"souls"))
+	for i in 60:
+		row._process(0.02)
+		seen.append(icon.position.x - home)
+		if row._shake.is_empty():
+			break
+	assert_gt(seen.max(), 1.0, "w prawo")
+	assert_lt(seen.min(), -1.0, "w lewo")
+	row.refresh()
+	assert_eq(icon.position.x, home, "wraca na miejsce")
+
+
 func test_tanks_follow_the_souls() -> void:
 	var p := await _fight("a")
 	Run.souls = 0

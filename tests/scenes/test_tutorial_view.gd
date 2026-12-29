@@ -382,6 +382,7 @@ func _buttons(root: Node) -> Array:
 ## Ocaleni bez wolnego naczynia (kilka linii naraz) nie zamykają zakładek – krok build musi dać się zrobić.
 func test_stuck_survivors_leave_tabs_open() -> void:
 	await _to_job()
+	DB.balance.override("reels.survivor.targets", ["alembic"])
 	Run.reels.survivor_pending = 2
 	assert_eq(PanelTabs.blocked(), "reels", "jest wolne naczynie – najpierw wybor")
 	assert_true(bool(Run.reels.pick_survivor("alembic")["ok"]))

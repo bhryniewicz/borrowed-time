@@ -6,10 +6,11 @@
 - `pack.py` – miękkie tony z tokenów, kontur, stany `done/current/next/locked`, Lanczos/box do ×2, test styku kafli, `fragment.json`.
 - Tylko wybrane rzeczy: `node render.mjs <raw> choice`, potem `python3 pack.py <raw> choice` (reszta plików i wpisów zostaje).
 - `plate.py` – pieczątka „zaliczone” (tabliczka piętra zdjęta z paska 27.12.2026).
+- `repair_tag.py` – tabliczka ceny naprawy nad Maszyną w tej samej farbie (`route_tag`, `route_tag_hot`, 9-patch ×2; 30.12.2026).
 - `podglad.py` – pasek 8 i 12 węzłów na zrzucie gry, tabela stanów, wzorce ikon zakładek.
 - `sh run.sh <katalog roboczy> <zrzut gry>` z `THREE_DIR` = pakiet three; usuwa surowe rendery.
 
-Stany: done = pole `grace-dark` i znak `grace` (dokładnie tokeny palety) + pieczątka z gry, current = pełny kolor, jasna obwódka i poświata okienka, next = przygaszony kolor, locked = sama sylwetka z jaśniejszą krawędzią. Boss: czaszka w koronie, rogi ponad ramą; mini-boss: czerwony pysk z baranimi rogami; `floor_boss` = mini-boss kończący piętro (szerokie okienko); `choice` = „Co dalej?”: troje jednakowych zamkniętych drzwi (29.12.2026: deski, zawiasy, klamki, próg); `mystery` = pokój „?” (30.12.2026): mosiężny znak zapytania, w grze przewija się na znak wylosowanego pokoju; `event_nimbus` / `event_sulphur` = przystanek oferty na piętrze z firmą, 4 stany jak reszta.
+Stany: done = pole `grace-dark` i znak `grace` (dokładnie tokeny palety) + pieczątka z gry, current = pełny kolor, jasna obwódka i poświata okienka, next = przygaszony kolor, locked = sama sylwetka z jaśniejszą krawędzią. Boss: czaszka w koronie, rogi ponad ramą; mini-boss: czerwony pysk z baranimi rogami; `floor_boss` = mini-boss kończący piętro (szerokie okienko); `choice` = „Co dalej?”: troje jednakowych zamkniętych drzwi (29.12.2026: deski, zawiasy, klamki, próg); `mystery` = pokój „?” (30.12.2026): mosiężny znak zapytania, w grze zostaje nim przed wejściem, w środku i po zaliczeniu; `mystery_current_violet` / `mystery_next_violet` = drugi wygląd w zastępczym fiolecie ametystu (`VIOLET` w `pack.py`; przełącznik `mystery_look` w `route_gate.gd`, reszta stanów wspólna); `event_nimbus` / `event_sulphur` = przystanek oferty na piętrze z firmą, 4 stany jak reszta.
 
 Wynik: `assets/sprites/v3/roj/route_nodes_c_*.png` (×2, w grze skala `SC` z `route_bar.gd`, filtr liniowy). Układ i kotwice: `fragment.json`.
 

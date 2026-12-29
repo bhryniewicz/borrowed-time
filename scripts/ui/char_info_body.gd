@@ -144,7 +144,7 @@ static func _earned(c: Dictionary) -> Array[Control]:
 	return out
 
 
-static func silk(t: String, size: int, col: Color) -> Label:
+static func caps(t: String, size: int, col: Color) -> Label:
 	var l := UiBits.label(t, &"LabelPlaque", col)
 	l.add_theme_font_size_override(&"font_size", size)
 	l.uppercase = true
@@ -170,15 +170,15 @@ static func _row(body: Control) -> Control:
 	return n
 
 
-## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
+## Napis na bordowym pasku (BT Elite 16, jak druk poziomu).
 static func _band(n: Control, t: String, align: HorizontalAlignment) -> void:
-	_place(n, silk(t, 16, Pal.BONE), HEAD, align, VERTICAL_ALIGNMENT_CENTER)
+	_place(n, caps(t, 16, Pal.BONE), HEAD, align, VERTICAL_ALIGNMENT_CENTER)
 
 
 ## Wersaliki tuszem w polu `r` (środek w pionie); za długie – mniejszy stopień, aż się zmieszczą.
 static func _ink(n: Control, t: String, px: int, col: Color, r: Rect2, bold := false,
 		align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := silk(t, px, col)
+	var l := caps(t, px, col)
 	var f := DocFont.apply(l, px, bold)
 	while px > MIN_PX and f.get_string_size(t.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x:
 		px -= 2
@@ -238,7 +238,7 @@ static func _power(n: Control, c: Dictionary) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_PASS
 	icon.tooltip_text = n.tr("UI_CS_CHARGES")
 	n.add_child(icon)
-	var num := silk(_charges(c), NAME_PX, Pal.INK)
+	var num := caps(_charges(c), NAME_PX, Pal.INK)
 	DocFont.apply(num, NAME_PX, true)
 	var ink := ink_box(DocFont.BOLD, NAME_PX, num.text)
 	var mid := icon.position.y + ICON_SIZE.y * 0.5

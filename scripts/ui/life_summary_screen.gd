@@ -274,7 +274,7 @@ func _build_sheet(page: Control) -> void:
 		_void_field()
 
 
-## Napis tuszem (bez cienia); Silkscreen wielkimi literami.
+## Napis tuszem (bez cienia); BT Elite wielkimi literami.
 func _ink(text: String, style: StringName, col := Pal.VOID) -> Label:
 	var l := UiBits.label(text, style, col)
 	l.uppercase = style != &"LabelBody"

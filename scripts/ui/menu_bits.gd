@@ -64,12 +64,12 @@ static func body(text: String, color: Color = Pal.BONE_SHADE, px := 26) -> Label
 	return l
 
 
-## Napis krojem menu (Grenze Gotisch) i drobny druk (Silkscreen PL, wersaliki) – te same co w Ustawieniach.
+## Napis krojem menu (Grenze Gotisch) i drobny druk (BT Elite, wersaliki) – te same co w Ustawieniach.
 static func gothic(text: String, px: int, color: Color) -> Label:
 	return SettingsScreen._gothic(text, px, color)
 
 
-static func silk(text: String, px: int, color: Color) -> Label:
+static func caps(text: String, px: int, color: Color) -> Label:
 	return SettingsScreen._print(text, px, color)
 
 

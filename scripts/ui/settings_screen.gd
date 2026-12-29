@@ -1,13 +1,14 @@
 # Ustawienia (23.12.2026, autor: „tak jak główne menu – nie batony, tylko teksty”). Otwierane z ekranu startowego
 # i z menu pauzy (`show_screen settings`, grupa `main`); Esc / okrągły „wróć” zamyka (router).
 # Wygląd jak menu główne i pauza: na środku mniejszy sztandar SETTINGS, pod nim rząd zakładek (SettingsTab –
-# same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + Silkscreen PL.
+# same napisy) i wiersze tekstu (SettingsRow), bez okna i tabliczek. Kroje: Grenze Gotisch + BT Elite.
 # Tło zależy od tego, skąd wejście: z menu głównego – to samo biuro (MenuBackdrop) przyciemnione; z pauzy – gra
 # przyciemniona dokładnie jak w pauzie (menu pauzy pod spodem chowa na ten czas swoje napisy).
 #   AUDIO    – suwaki MASTER / MUSIC / EFFECTS / CLOCK (SettingsSlider),
 #   VIDEO    – FULLSCREEN, WINDOW SIZE (tylko w oknie), VSYNC, INTEGER SCALE, REDUCE MOTION, SCREEN SHAKE; krew
 #              zawsze pełna (D270 – bez ustawienia),
-#   CONTROLS – LANGUAGE, POWTÓRZ SZKOLENIE (27.12.2026; akcja `tutorial_replay` – następna nowa gra od razu
+#   CONTROLS – LANGUAGE, PRZEJŚCIE DALEJ (30.12.2026: klik w pasek trasy albo strzałka przy zegarze, `next_room`),
+#              POWTÓRZ SZKOLENIE (27.12.2026; akcja `tutorial_replay` – następna nowa gra od razu
 #              zaczyna szkolenie; wiersza nie ma, gdy samouczek jest wyłączony) i klawisze (tylko odczyt),
 #   CREDITS  – lista twórców (CreditsScreen.entries).
 # Na dole numer buildu (`application/config/version`, brak → WORKING BUILD; D211 – jedyne miejsce buildu).
@@ -35,7 +36,7 @@ const LIST_H := SettingsRow.H * 6.0  # najdłuższa zakładka (OBRAZ)
 const AUDIO_TOP := 12.0
 const AUDIO_STEP := 108.0  # cztery suwaki rozstawione na wysokość LIST_H
 const HINT_GAP := 16.0
-const KEY_H := 50.0
+const KEY_H := 44.0
 const KEY_PX := 32
 const REPLAY := &"tutorial_replay"
 const CREDIT_TITLE_PX := 40
@@ -285,10 +286,16 @@ func _build_controls() -> float:
 		lang.labels.append(LOCALE_NAMES.get(l, l.to_upper()))
 	_body.add_child(lang)
 	var y := SettingsRow.H
+	var way := _row(SettingsRow.Kind.CHOICE, &"next_room", y)
+	way.values = Array(Settings.NEXT_ROOM_WAYS)
+	way.labels = [tr("UI_SETTINGS_NEXT_ROOM_ROUTE"), tr("UI_SETTINGS_NEXT_ROOM_ARROW")]
+	way.hint = tr("UI_SETTINGS_NEXT_ROOM_HINT")
+	_body.add_child(way)
+	y += SettingsRow.H
 	if not MenuBits.find(REPLAY).is_empty():
 		_body.add_child(_replay_row(y))
 		y += SettingsRow.H
-	y += 24.0
+	y += 14.0
 	for it: Array in KEYS:
 		var what := _gothic(tr(it[1]), KEY_PX, Pal.BONE_SHADE)
 		what.position = Vector2(SettingsRow.LABEL_X, y)
@@ -348,10 +355,10 @@ static func _gothic(t: String, px: int, col: Color) -> Label:
 	return l
 
 
-## Drobny druk: Silkscreen PL, wyśrodkowany, z cieniem.
+## Drobny druk: BT Elite, wyśrodkowany, z cieniem.
 static func _print(t: String, px: int, col: Color) -> Label:
 	var l := UiBits.label(t, &"LabelLabel", col)
-	l.add_theme_font_override(&"font", SettingsRow.silk())
+	l.add_theme_font_override(&"font", SettingsRow.caps())
 	l.add_theme_font_size_override(&"font_size", px)
 	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
 	l.add_theme_constant_override(&"shadow_offset_x", 2)

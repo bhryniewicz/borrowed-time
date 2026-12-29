@@ -35,6 +35,7 @@
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
+# Pokoj „?” (przystanek mystery): to samo bez wyboru i bez wlasnej fazy – gracz od razu jest w wylosowanym pokoju.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny.
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
@@ -748,6 +749,10 @@ func _open_stop(stop: String) -> bool:
 		Route.CHOICE when choice.open(self):
 			_open_decision(CHOICE)
 			choice.announce(self)
+			return true
+		Route.MYSTERY:
+			choice.enter_mystery(self)
+			_visit_stops(Route.MYSTERY)  # przystanki po zamianie sali na wylosowany pokoj
 			return true
 		Route.SHOP:
 			Run.counter.new_stop()

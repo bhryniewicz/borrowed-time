@@ -316,6 +316,7 @@ func test_panel_tabs_blocked_by_reel_choice() -> void:
 func test_survivor_choice_without_options_keeps_lever_free() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3, "overrides": {"helpers.slots_block": true,
+		"reels.survivor.targets": ["executioner", "confessor", "alembic"],
 		"survivors.alembic_cauldrons_start": 0}})
 	for i in Run.helpers.slots():  # miejsca pomocników zajęte (slots_block) – Kat i Spowiednik niedostępni
 		var h := HelperSystem.HelperInst.new()

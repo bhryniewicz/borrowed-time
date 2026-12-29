@@ -7,6 +7,7 @@ extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
 const WAVES := preload("res://scripts/systems/wave_paths.gd")
+const ROOMS_HUB := preload("res://scripts/ui/transitions/_hub.gd")
 const TRAPS: Array[StringName] = [&"horn_crusher", &"fear_condenser", &"salt_pump", &"sacred_light", &"exorcism_bell",
 	&"penance_clock"]
 const COUNT := 14
@@ -51,7 +52,7 @@ func _room(id: String) -> void:
 		var node := get_tree().root.find_child(str(t).capitalize(), true, false)
 		if node == null:
 			node = get_tree().root.find_child("Floor", true, false).find_child(str(t).capitalize(), true, false)
-		node.call("set_art", StringName("room_%s_%s" % [t, id]))
+		node.call("set_art", ROOMS_HUB.board(t, id))
 	var e := Run.phase.entry()
 	e["count"] = COUNT
 	for k in ["spawns", "paths", "boss_path"]:

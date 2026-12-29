@@ -1,13 +1,11 @@
 # HourglassNiche (Piwnica, prawy panel; v5 27.11 – cyfry 64 `flesh-dark` na kamieniu, pauza w szarości):
 # czas pozostały w tabliczce ramy panelu; klepsydry na ramie nie ma od v6 (grafiki usunięte 28.12.2026).
 # Węzeł obejmuje sloty `hourglass` (łuk z czaszką) i `timer` (SidePanelSlots).
-# Timer: Silkscreen 40 `bone`, cień `ink` 3,
+# Timer: Special Elite `bone-shade`, cień `ink` 3,
 # wyśrodkowany w slocie `timer`; alarm – `alarm`, pauza – `flesh-dark`. Liczby usunięte z panelu (tempo, numer życia,
 # limit zabójstw, aktywne efekty) bez własnego miejsca – dymek ze statystykami wyrzucony (autor 23.12.2026).
 # UI tylko czyta (Run, Hourglass) – nic nie liczy.
-# 18.12.2026 v4 (autor: „zmniejszyć czcionkę czasu i dobrze wyrównać”): cyfry Silkscreen 40 (cień 3) – 64 nie mieściło
-# „59:59” w tabliczce (216 px > 183); slot `timer` = wnętrze tabliczki ramy (art/v3/gen_side_panel_v6.py). Cyfry
-# wyśrodkowane w pionie i poziomie po realnym obrysie glifów (DIGIT_CAP – wysokość cyfr Silkscreen = 5/8 rozmiaru).
+# Slot `timer` = wnętrze tabliczki ramy (art/v3/gen_side_panel_v6.py).
 # 24.12.2026 (autor): w tabliczce jest zawsze tylko czas – linia kosztu pociągnięcia (zegarek + 0:05) usunięta;
 # koszt podaje dymek wajchy (ReelLever).
 # 28.12.2026 (autor): jeden licznik – tabliczka pokazuje w każdej fazie czas piętra, żadnego odliczania przerwy.
@@ -19,11 +17,8 @@
 class_name HourglassNiche
 extends Control
 
-## v5 (pakiet 2, 27–30.11.2026): cyfry „wykute w kamieniu” – Silkscreen 64 `bone-shade` (jak w referencji),
-## cień `ink` 4, bez tabliczki
-## Krój czasu (24.12.2026, autor: „spróbuj na ten, co mamy w tytułach… Special”): true – maszynowy z druków
-## (Special Elite), false – dawny pikselowy Silkscreen. Zmienna statyczna, żeby sonda mogła pokazać oba.
-static var typewriter := true
+## Krój czasu (24.12.2026, autor: „spróbuj na ten, co mamy w tytułach… Special”): maszynowy z druków; od 29.12.2026
+## tym samym krojem pisana jest cała gra (elite_*.tres).
 const TYPE_SIZE := 38  # autor 24.12: mniejszy, z oddechem od góry tabliczki
 const TYPE_CELL := 24.0  # stałe pole cyfry (najszersza cyfra kroju ≈ 0,612 rozmiaru) – nic nie skacze przy zmianie
 const TYPE_COLON := 13.0
@@ -31,9 +26,7 @@ const COLON_SIZE := 28  # dwukropek kroju jest ciężki – mniejszy, uniesiony 
 const COLON_UP := 5.0
 const TYPE_CAP := 0.71  # wysokość cyfr Special Elite / rozmiar fontu
 const TYPE_OUTLINE := 4  # obrys `ink` (2 px z każdej strony)
-const TIMER_SIZE := 40
 const TIMER_SHADOW := 3
-const DIGIT_CAP := 0.625  # wysokość cyfr Silkscreen / rozmiar fontu (5 z 8 pikseli kroju)
 const PAUSED_DIM := 0.3  # przyciemnienie cyfr w pauzie (maska Color.WHITE, nie kolor palety)
 
 var _timer: Label
@@ -78,7 +71,7 @@ func _init() -> void:
 	_home = timer_rect
 	_timer = UiBits.label("0:00", &"LabelTimer")
 	_timer.name = "Timer"
-	_timer.add_theme_font_size_override(&"font_size", TIMER_SIZE)
+	_timer.add_theme_font_size_override(&"font_size", TYPE_SIZE)
 	_timer.add_theme_color_override(&"font_shadow_color", Pal.INK)
 	_timer.add_theme_constant_override(&"shadow_offset_x", TIMER_SHADOW)
 	_timer.add_theme_constant_override(&"shadow_offset_y", TIMER_SHADOW)
@@ -94,26 +87,6 @@ func _init() -> void:
 	_type.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_type.draw.connect(_draw_type)
 	_timer.add_child(_type)
-
-
-## Wysokość cyfr (px) – obrys glifów, nie pudełko Labela.
-func _cap_h() -> float:
-	return roundf(TIMER_SIZE * DIGIT_CAP)
-
-
-## Góra cyfr wyśrodkowanych w pionie w tabliczce.
-func _digits_top() -> float:
-	return timer_rect.position.y + roundf((timer_rect.size.y - _cap_h()) * 0.5)
-
-
-## Pozycja Labela timera: górna krawędź cyfr w _digits_top (baseline kroju z fontu), w poziomie środek tabliczki.
-func _timer_pos() -> Vector2:
-	var f := _timer.get_theme_font(&"font")
-	var top_in_label := 0.0
-	if f != null:
-		var asc := f.get_ascent(TIMER_SIZE)
-		top_in_label = roundf((_timer.size.y - f.get_height(TIMER_SIZE)) * 0.5) + asc - _cap_h()
-	return Vector2(timer_rect.position.x, _digits_top() - top_in_label)
 
 
 func _ready() -> void:
@@ -263,22 +236,21 @@ func refresh() -> void:
 	var ink := Pal.ALARM if st == &"alarm" or _drop_lit() else (Pal.BONE if bump else Pal.BONE_SHADE)
 	_timer.add_theme_color_override(&"font_color", ink)
 	var up := TICK_UP if bump and _bump_t < 0.16 or _tick_t >= 0.0 else 0.0
-	_timer.position = _timer_pos() - Vector2(0, up)
+	_timer.position = timer_rect.position - Vector2(0, up)
 	_timer.modulate = Color.WHITE.darkened(PAUSED_DIM) if _dimmed() and _land_t < 0.0 else Color.WHITE
 	_timer.tooltip_text = tr("HUD_SAND")
-	_timer.self_modulate.a = 0.0 if typewriter or awaits_time() else 1.0
-	_type.visible = typewriter and not awaits_time()
+	_timer.self_modulate.a = 0.0  # cyfry rysuje _type
+	_type.visible = not awaits_time()
 	_type.queue_redraw()
 
 
 ## Czas krojem maszynowym na środku tabliczki.
 func _draw_type() -> void:
-	var mid := timer_rect.get_center() - _timer_pos()  # układ Labela; podskok przy zysku czasu niesie sam Label
-	mid.y = timer_rect.position.y + roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5) \
-		- TYPE_SIZE * TYPE_CAP * 0.5 - _timer_pos().y
+	var mid := timer_rect.size * 0.5  # układ Labela; podskok przy zysku czasu niesie sam Label
+	mid.y = roundf((timer_rect.size.y + TYPE_SIZE * TYPE_CAP) * 0.5) - TYPE_SIZE * TYPE_CAP * 0.5
 	var col := _timer.get_theme_color(&"font_color")
 	if _land_t >= 0.0:
-		_type.draw_rect(Rect2(timer_rect.position - _timer_pos(), timer_rect.size), Pal.BONE_SHADE)
+		_type.draw_rect(Rect2(Vector2.ZERO, timer_rect.size), Pal.BONE_SHADE)
 		paint_time(_type, _timer.text, mid, 1.0, Pal.INK, Pal.BONE_SHADE)
 		return
 	paint_time(_type, _timer.text, mid, 1.0, col)

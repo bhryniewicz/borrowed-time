@@ -104,13 +104,25 @@ func test_vessel_shows_progress_only_on_the_line() -> void:
 	assert_eq(_slot(al).find_children("*", "Label", true, false).size(), 0, "bez czasu liczbą")
 
 
-func test_keys_explain_themselves() -> void:
+func test_keys_have_no_tooltip() -> void:
 	var keys := AlembicDistillKeys.new()
 	add_child_autofree(keys)
 	for i in AlembicDistillKeys.IDS.size():
 		var pad := keys.key(AlembicDistillKeys.IDS[i])
-		assert_eq(pad.tooltip_text, AlembicDistillKeys.TEXTS[i])
-		assert_ne(tr(pad.tooltip_text), pad.tooltip_text, "tekst dymku istnieje")
+		assert_eq(pad.tooltip_text, "", "bez dymka (autor 30.12.2026)")
+
+
+func test_drum_is_the_bonus_drum() -> void:
+	var drum := AlembicDistillDrum.new()
+	drum.crystals = ["quartz", "opal"]
+	add_child_autofree(drum)
+	var body := drum.get_node(^"StoneDrum") as StoneDrum
+	var bonus := StoneDrum.new()
+	add_child_autofree(bonus)
+	assert_eq(body._mat.shader, bonus._mat.shader, "ten sam walec")
+	assert_eq(body._mat.get_shader_parameter(&"tiles"), bonus._mat.get_shader_parameter(&"tiles"), "te same tabliczki")
+	var parts := body.front.get_children().map(func(n: Node) -> String: return str(n.name))
+	assert_eq(parts, ["Housing", "Pawl"], "bez zębatek i szyby")
 
 
 func test_first_draw_always_stops_on_the_crystal() -> void:

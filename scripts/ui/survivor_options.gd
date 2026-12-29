@@ -2,12 +2,13 @@
 # `GameAPI.available_actions()`: `reels_survivor_pick` (cel = `params.target`). Ile akcji, tyle druków – lista celów
 # nie jest tu wpisana; ORDER to tylko kolejność (Alembik, Kat, Spowiednik – autor 21.12.2026), nieznane na końcu.
 # Bez ceny i czasu (autor 22.12.2026: „to jest nieważne”).
-# Opcja: {key, no, name, desc, photo, enabled, why, action}.
+# Opcja: {key, no, name, desc, photo, gain, currency, enabled, why, action}; `gain` – co gracz dostaje („+75”,
+# „KRYSZTAŁ”), `currency` – waluta wypłaty z `preview` akcji (pusta: bez wypłaty).
 class_name SurvivorOptions
 extends RefCounted
 
 const REEL_ACTION := "reels_survivor_pick"
-const ORDER: Array[String] = ["alembic", "executioner", "confessor"]
+const ORDER: Array[String] = ["alembic", "coins", "souls", "executioner", "confessor"]
 
 
 ## Druki dla Ocalonego z automatu (`survivor_pending` > 0).
@@ -38,7 +39,12 @@ static func _option(key: String, a: Dictionary) -> Dictionary:
 	var o := {"key": key, "no": 1, "enabled": bool(a.get("enabled", false)), "why": why,
 		"action": a, "photo": "blank"}
 	o["name"] = _tr_or("UI_FATE_%s" % key.to_upper(), _tr_or(str(a.get("label_key", "")), key.replace("_", " ")))
-	o["desc"] = _tr_or("UI_FATE_%s_DESC" % key.to_upper(), "")
+	var pre: Dictionary = a.get("preview", {})
+	var n := int(pre.get("amount", 0))
+	o["desc"] = _tr_or("UI_FATE_%s_DESC" % key.to_upper(), "").format({"n": n})
+	o["currency"] = str(pre.get("currency", ""))
+	o["gain"] = _t("HUD_REEL_PRIZE_AMOUNT_FMT").format({"n": n}) if n > 0 \
+		else _tr_or("UI_FATE_%s_GAIN" % key.to_upper(), "")
 	if UiAssets.has(StringName("form_photo_%s" % key)):
 		o["photo"] = key
 	return o

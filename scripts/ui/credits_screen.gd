@@ -13,10 +13,8 @@ extends MenuPlateScreen
 const PATH := "res://data/credits.json"
 const FONT_LINES: Array[String] = [
 	"Grenze Gotisch – Omnibus-Type (SIL OFL 1.1)",
-	"Silkscreen – Jason Kottke (SIL OFL 1.1)",
-	"BT Silkscreen PL – Silkscreen + Polish glyphs (SIL OFL 1.1)",
 	"Special Elite – Astigmatic (Apache 2.0)",
-	"Pixelify Sans – Stefie Justprince (SIL OFL 1.1)",
+	"BT Elite – modified Special Elite (Apache 2.0)",
 ]
 const LINE_PX := 26  # nazwiska i licencje: Special Elite
 const TOP_MIN := SettingsScreen.BANNER_Y  # sztandar najwyżej tu; krótsza lista – całość na środku ekranu

@@ -10,6 +10,8 @@
 #   wszystkie pokoje, ktore maja teraz sens, i mini-boss (takze tuz po innym albo tuz przed innym mini-bossem); nigdy
 #   boss glowny. Po wejsciu: zdarzenie room_mystery_revealed, pole revealed, wpis planu z mystery = true; dalej to
 #   zwykly pokoj tego rodzaju.
+# Pokoj „?” na trasie (przystanek mystery; autor 30.12.2026, mystery.route, miejsca: FloorGen): to samo bez drzwi i bez
+#   decyzji – enter_mystery przy wejsciu, ta sama pula, strumien i zdarzenie (index -1, source route).
 # Zegar stoi (nakladka i pauza phase_choice). Bez ekranu wyboru: auto_pick_on_screen (patrz auto()).
 # Liczby: balance.json phase.route.choice.
 extends RefCounted
@@ -24,8 +26,11 @@ const MAX_DOORS := 3
 const MIN_DOORS := 2
 const KINDS: Array[String] = [Route.BATTLE, Route.SHOP, Route.EVENT]
 ## Drzwi „?”: id i rodzaj naraz.
-const MYSTERY := "mystery"
-const MYSTERY_STREAM: StringName = &"mystery"
+const MYSTERY := Route.MYSTERY
+const MYSTERY_STREAM := Route.MYSTERY_STREAM
+## Zdarzenie room_mystery_revealed, pole source: drzwi na „Co dalej?” albo przystanek trasy.
+const FROM_DOOR := "door"
+const FROM_ROUTE := "route"
 ## Pole choice wpisu, gdy nie bylo z czego wybierac.
 const NONE := "none"
 
@@ -33,7 +38,8 @@ const NONE := "none"
 ## albo pietra; na wybor czekaja tylko przy picked == -1.
 var options: Array[Dictionary] = []
 var picked: int = -1
-## Pokoj, ktory byl za wybranymi drzwiami „?” (pola jak drzwi); {} = jeszcze nieznany albo zwykle drzwi.
+## Pokoj, ktory byl za wybranymi drzwiami „?” albo na przystanku „?” (pola jak drzwi); {} = jeszcze nieznany albo
+## zwykle drzwi.
 var revealed: Dictionary = {}
 ## Sale tego zycia, w ktorych miejsce wszedl Sklep albo oferta (PhaseSystem.waves_in_run).
 var rooms_skipped: int = 0
@@ -88,7 +94,7 @@ func announce(p: PhaseSystem) -> void:
 
 
 ## Drzwi, ktore maja teraz sens. Sklepu i oferty nie ma, gdy stoja juz przed nastepnym wpisem albo stoi tam nastepne
-## „Co dalej?” (jeden wpis pamieta jeden wybor).
+## „Co dalej?” albo „?” (jeden wpis pamieta jeden pokoj).
 static func _doors(p: PhaseSystem) -> Array:
 	if p.is_last_entry() or p.entry_kind() != PhaseSystem.KIND_WAVE:
 		return []
@@ -100,7 +106,7 @@ static func _doors(p: PhaseSystem) -> Array:
 ## Rodzaj pokoju -> czy ma teraz sens przed biezacym wpisem.
 static func _usable(p: PhaseSystem) -> Dictionary:
 	var after := Route.stops_before(p.plan, p.wave_idx + 1, p.depth)
-	var free := not after.has(Route.CHOICE)
+	var free := Route.swap_at(after) < 0
 	return {
 		Route.BATTLE: true,
 		Route.SHOP: free and Route.on_floor("phase.route.shop_every_floors", p.depth) and not after.has(Route.SHOP),
@@ -147,9 +153,36 @@ func pick(p: PhaseSystem, index: int) -> Dictionary:
 	var o := options[index]
 	var wave := p.wave_idx + 1
 	if o["kind"] == MYSTERY:
-		var pool := mystery_pool(p)
-		revealed = _door(p, str(Rng.pick_weighted(MYSTERY_STREAM, pool.keys(), pool.values())), index)
-	var room := o if revealed.is_empty() else revealed
+		revealed = _roll_mystery(p, index)
+	_place(p, o if revealed.is_empty() else revealed)
+	EventBus.emit(&"choice_picked", o.merged({"depth": p.depth, "wave": wave, "waves": p.plan.size(),
+		"offered": options.map(func(d: Dictionary) -> String: return d["id"])}))
+	if not revealed.is_empty():
+		_tell(p, wave, FROM_DOOR)
+	return {"index": index, "id": o["id"], "kind": o["kind"]}
+
+
+## Gracz wchodzi na przystanek „?” na trasie: pokoj losuje sie teraz i od razu zajmuje miejsce sali.
+func enter_mystery(p: PhaseSystem) -> void:
+	enter_floor()
+	var wave := p.wave_idx + 1
+	revealed = _roll_mystery(p, -1)
+	_place(p, revealed)
+	_tell(p, wave, FROM_ROUTE)
+
+
+static func _roll_mystery(p: PhaseSystem, index: int) -> Dictionary:
+	var pool := mystery_pool(p)
+	return _door(p, str(Rng.pick_weighted(MYSTERY_STREAM, pool.keys(), pool.values())), index)
+
+
+func _tell(p: PhaseSystem, wave: int, source: String) -> void:
+	EventBus.emit(&"room_mystery_revealed", revealed.merged({"depth": p.depth, "wave": wave, "waves": p.plan.size(),
+		"source": source}))
+
+
+## Pokoj wchodzi w miejsce sali biezacego wpisu.
+func _place(p: PhaseSystem, room: Dictionary) -> void:
 	match str(room["kind"]):
 		Route.BATTLE:
 			p.plan[p.wave_idx] = PhaseSystem.FloorGen.retemplate(p.entry(), str(room["template"]), p.depth)
@@ -160,17 +193,12 @@ func pick(p: PhaseSystem, index: int) -> Dictionary:
 	p.plan[p.wave_idx]["choice"] = room["id"]
 	if not revealed.is_empty():
 		p.plan[p.wave_idx]["mystery"] = true
-	EventBus.emit(&"choice_picked", o.merged({"depth": p.depth, "wave": wave, "waves": p.plan.size(),
-		"offered": options.map(func(d: Dictionary) -> String: return d["id"])}))
-	if not revealed.is_empty():
-		EventBus.emit(&"room_mystery_revealed", revealed.merged({"depth": p.depth, "wave": wave, "waves": p.plan.size()}))
-	return {"index": index, "id": o["id"], "kind": o["kind"]}
 
 
 ## Sala wypada z planu; jej przystanki (do wyboru wlacznie) i `stop` ida przed nastepny wpis.
 func _replace_room(p: PhaseSystem, stop: String) -> void:
 	var stops := Route.stops_before(p.plan, p.wave_idx, p.depth)
-	stops = stops.slice(0, stops.find(Route.CHOICE) + 1)
+	stops = stops.slice(0, Route.swap_at(stops) + 1)
 	stops.append(stop)
 	stops.append_array(Route.stops_before(p.plan, p.wave_idx + 1, p.depth))
 	p.plan.remove_at(p.wave_idx)
@@ -217,6 +245,10 @@ static func _validate_mystery(where: String, pool: Dictionary) -> Array[String]:
 		out.append(where + ".chance: 0–1")
 	if int(_value("mystery.max_doors", -1)) < 0 or int(_value("mystery.max_doors")) >= int(_value("doors_min")):
 		out.append(where + ".max_doors: 0 <= max_doors < doors_min (zawsze sa tez zwykle drzwi)")
+	var on_route := float(_value("mystery.route.chance", -1.0))
+	if on_route < 0.0 or on_route > 1.0 or int(_value("mystery.route.max_per_floor", -1)) < 0 \
+			or int(_value("mystery.route.gap")) < 1:
+		out.append(where + ".route: chance 0–1, max_per_floor >= 0, gap >= 1")
 	for key: String in ["name_key", "desc_key", "mini_boss.name_key", "mini_boss.desc_key"]:
 		if str(_value("mystery." + key, "")) == "":
 			out.append("%s.%s: brak klucza tekstu" % [where, key])

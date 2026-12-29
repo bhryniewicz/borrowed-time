@@ -12,7 +12,9 @@
 # Piasek stoi tylko na czas decyzji (`Hourglass.PAUSE_REELS_SURVIVOR_ANIM`, decyzja autora 23.12.2026): od otwarcia
 # druków do uderzenia stempla; wyjście druków już kosztuje czas. Pauza nie trafia do zapisu życia, po wczytaniu
 # z `survivor_pending` > 0 wybór otwiera się znowu i wkłada ją z powrotem.
-# Kilku Ocalonych naraz – po wyborze druki wracają dla kolejnego. UI tylko czyta stan i woła GameAPI.
+# Monety i Dusze za Ocalonego lecą ze środka druku do licznika (PhasePaySlip) po wyjściu druków.
+# Kilku Ocalonych naraz – po wyborze (i po locie wypłaty) druki wracają dla kolejnego.
+# UI tylko czyta stan i woła GameAPI.
 class_name ReelSurvivorChoice
 extends SurvivorForms
 
@@ -22,10 +24,12 @@ const REOPEN_S := 0.25
 var grid: ReelGrid
 var lever: ReelLever
 var bonus: ReelBonus
+var pay: PhasePaySlip  # lot wypłaty do liczników (null – licznik od razu)
 
 var _pending := 0
 var _wait := 0.0
 var _paused := false
+var _gift := {}  # {cur, n, from} – wypłata, która poleci po wyjściu druków
 var _stuck := false  # zaległy Ocalony bez żadnej dostępnej opcji – okno się nie otwiera, wajcha czynna
 
 
@@ -37,7 +41,7 @@ func _ready() -> void:
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: _refresh(true))
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: _close_now())
 	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _refresh(true))
-	EventBus.reels_survivor_picked.connect(func(_p: Dictionary) -> void: _refresh())
+	EventBus.reels_survivor_picked.connect(_on_survivor_picked)
 	_refresh.call_deferred(true)
 
 
@@ -82,6 +86,19 @@ func _on_spun(p: Dictionary) -> void:
 	_pending = int(p.get("survivor_pending", _pending))
 
 
+## `_decided` – wybór z druku; decyzje z boku (boty, sondy) nic nie wysyłają.
+func _on_survivor_picked(p: Dictionary) -> void:
+	_refresh()
+	var i := _options.find_custom(func(o: Dictionary) -> bool: return str(o["key"]) == _picked)
+	if not _decided or pay == null or i < 0 or i >= forms().size():
+		return
+	var cur := str(p.get("currency", ""))
+	var n := int(p.get("amount", 0))
+	if pay.hold_gift(cur, n):
+		var f := forms()[i]
+		_gift = {"cur": cur, "n": n, "from": f.get_global_transform_with_canvas() * ChoiceSheet.PIC.get_center()}
+
+
 func _can_open() -> bool:
 	if _pending <= 0 or not Run.is_alive:
 		return false
@@ -106,7 +123,8 @@ func _process(delta: float) -> void:
 			lever.busy = true
 		return
 	if _pending > 0 and _can_open():
-		_wait += delta
+		if pay == null or not pay.gift_flying():
+			_wait += delta
 		if lever != null and not _stuck:
 			lever.busy = true  # wajcha czeka na wybór (pull_lever i tak niedostępne)
 		if _wait >= REOPEN_S:
@@ -140,6 +158,9 @@ func _after_decide(_ok: bool) -> void:
 
 func _after_close() -> void:
 	_pop_pause()
+	if not _gift.is_empty():
+		pay.send_gift(_gift["cur"], _gift["n"], _gift["from"])
+		_gift = {}
 	_wait = 0.0
 	if lever != null and grid != null:
 		lever.busy = grid.busy() or (bonus != null and bonus.state != ReelBonus.St.IDLE)

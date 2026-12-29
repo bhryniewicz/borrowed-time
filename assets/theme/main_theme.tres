@@ -2,14 +2,14 @@
 
 ; GENEROWANY przez art/theme/gen_theme.py – nie edytuj ręcznie. Kolory = tokeny (art/palette.json).
 
-[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen.tres" id="f_silk"]
-[ext_resource type="FontVariation" path="res://assets/fonts/pixelify.tres" id="f_body"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps.tres" id="f_caps"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_text.tres" id="f_body"]
 [ext_resource type="FontVariation" path="res://assets/fonts/typewriter.tres" id="f_type"]
 [ext_resource type="FontVariation" path="res://assets/fonts/typewriter_bold.tres" id="f_type_bold"]
-[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_16.tres" id="f_s16"]
-[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_24.tres" id="f_s24"]
-[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_32.tres" id="f_s32"]
-[ext_resource type="FontVariation" path="res://assets/fonts/silkscreen_64.tres" id="f_s64"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps_16.tres" id="f_s16"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps_24.tres" id="f_s24"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps_32.tres" id="f_s32"]
+[ext_resource type="FontVariation" path="res://assets/fonts/elite_caps_64.tres" id="f_s64"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_panel.png" id="t_panel"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_primary.png" id="t_button_primary"]
 [ext_resource type="Texture2D" path="res://assets/theme/9p_button_primary_hover.png" id="t_button_primary_hover"]
@@ -170,7 +170,7 @@ border_color = Color(0.105882, 0.101961, 0.113725, 1)
 anti_aliasing = false
 
 [resource]
-default_font = ExtResource("f_silk")
+default_font = ExtResource("f_caps")
 default_font_size = 16
 Label/colors/font_color = Color(0.952941, 0.847059, 0.847059, 1)
 Label/constants/shadow_offset_x = 0

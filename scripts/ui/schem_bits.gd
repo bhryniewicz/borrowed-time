@@ -108,8 +108,8 @@ static func res_box(icon_id: StringName, text: String, icon_scale := 2) -> Panel
 
 ## Koszt plakietkami (MASZYNY): piasek `m:ss`, Krew, Dusze, Złom, kryształ (`crystal_any`); brak
 ## środków danej waluty (`why` = `no_sand` / `no_blood` / `no_souls` / `no_scrap` / `no_crystal`) – ramka i liczba
-## `alarm` (F9). `big` – ikona w kadrze 24×28 + Silkscreen 24, ramka `ink` (karta-pergamin MASZYN); inaczej
-## ikona ×1 + Silkscreen 16, ramka `panel`. Wspólne od 18.12.2026 (przegląd zakładek).
+## `alarm` (F9). `big` – ikona w kadrze 24×28 + BT Elite 24, ramka `ink` (karta-pergamin MASZYN); inaczej
+## ikona ×1 + BT Elite 16, ramka `panel`. Wspólne od 18.12.2026 (przegląd zakładek).
 const COST_CHIPS := [["blood", &"icon_blood", "no_blood"], ["souls", &"icon_soul", "no_souls"],
 	["scrap", &"icon_scrap", "no_scrap"], ["crystal_any", &"icon_crystal_quartz", "no_crystal"]]
 
@@ -136,7 +136,7 @@ static func cost_chip(icon_id: StringName, text: String, poor: bool, big := true
 	return c
 
 
-## Plakietka z samym tekstem (FREE, cykl, rodzina…): tło `void`, krawędź `edge`, Silkscreen 16.
+## Plakietka z samym tekstem (FREE, cykl, rodzina…): tło `void`, krawędź `edge`, BT Elite 16.
 static func text_chip(text: String, edge: Color = Pal.INK, color: Variant = Pal.BONE) -> PanelContainer:
 	var c := box(Pal.VOID, 2, Vector4(10, 4, 10, 4), edge)
 	c.add_child(UiBits.label(text, &"LabelLabel", color))

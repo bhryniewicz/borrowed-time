@@ -66,7 +66,7 @@ static func art(tex: Texture2D, r: Rect2) -> TextureRect:
 	return t
 
 
-## Napis Silkscreen w polu `r` – bez cienia (tusz na papierze).
+## Napis BT Elite w polu `r` – bez cienia (tusz na papierze).
 static func ink(text: String, px: int, col: Color, r: Rect2, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := UiBits.label(text, &"LabelPlaque", col)
 	l.add_theme_font_size_override(&"font_size", px)
@@ -74,7 +74,7 @@ static func ink(text: String, px: int, col: Color, r: Rect2, align := HORIZONTAL
 	return _plain(l, r, align)
 
 
-## Zdanie Pixelify w polu `r` (zawijane, od góry).
+## Zdanie BT Elite w polu `r` (zawijane, od góry).
 static func body(text: String, col: Color, r: Rect2) -> Label:
 	var l := UiBits.label(text, &"LabelBody", col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

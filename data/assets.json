@@ -10,17 +10,17 @@
     },
     {
       "id": "font_display",
-      "file": "assets/fonts/silkscreen.tres",
+      "file": "assets/fonts/elite_caps.tres",
       "category": "Fundamenty",
       "status": "ok",
-      "source": "assets/fonts/BTSilkscreenPL.ttf (Silkscreen + glify PL, art/fonts/gen_silkscreen_pl.py; fallback PixelifySans)"
+      "source": "assets/fonts/BTEliteCaps.ttf (Special Elite jak licznik czasu, art/fonts/gen_typewriter_ui.py)"
     },
     {
       "id": "font_body",
-      "file": "assets/fonts/pixelify.tres",
+      "file": "assets/fonts/elite_text.tres",
       "category": "Fundamenty",
       "status": "ok",
-      "source": "assets/fonts/PixelifySans-Variable.ttf"
+      "source": "assets/fonts/BTEliteText.ttf (Special Elite jak licznik czasu, art/fonts/gen_typewriter_ui.py)"
     },
     {
       "id": "theme_9p_button_disabled",
@@ -16819,86 +16819,6 @@
       "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): rama okna: płaskowniki, okucia, śruby, miedziana listwa, uszczelka, rurki poziomu i zacieki ektoplazmy."
     },
     {
-      "id": "alembic_drum_field",
-      "file": "assets/sprites/v3/roj/alembic_drum_field.png",
-      "size": [
-        392,
-        324
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): pole kryształu: okucie, gniazdo z łapkami i podziałką."
-    },
-    {
-      "id": "alembic_drum_field_x",
-      "file": "assets/sprites/v3/roj/alembic_drum_field_x.png",
-      "size": [
-        392,
-        324
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): pole porażki: krwawy X."
-    },
-    {
-      "id": "alembic_drum_ring",
-      "file": "assets/sprites/v3/roj/alembic_drum_ring.png",
-      "size": [
-        52,
-        338
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): wieniec zębaty bębna, jedno pole obrotu."
-    },
-    {
-      "id": "alembic_drum_gear",
-      "file": "assets/sprites/v3/roj/alembic_drum_gear.png",
-      "size": [
-        128,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): koło napędu, 14 zębów."
-    },
-    {
-      "id": "alembic_drum_pinion",
-      "file": "assets/sprites/v3/roj/alembic_drum_pinion.png",
-      "size": [
-        80,
-        80
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): zębnik, 8 zębów."
-    },
-    {
       "id": "alembic_drum_pawl",
       "file": "assets/sprites/v3/roj/alembic_drum_pawl.png",
       "size": [
@@ -16929,22 +16849,6 @@
       "display_scale": 0.5,
       "filter": "linear",
       "note": "Kształtki rur wokół bębna destylacji (alembic_distill_pipes.gd): kołnierze, trójniki, miedziane opaski; szkło i płyn rysuje shaders/alembic_pipes.gdshader."
-    },
-    {
-      "id": "alembic_drum_glass",
-      "file": "assets/sprites/v3/roj/alembic_drum_glass.png",
-      "size": [
-        508,
-        564
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/alembik_beben (three.js) → paint.py (27.12.2026 – ROBOCZE)",
-      "display_scale": 0.5,
-      "filter": "linear",
-      "note": "Bęben destylacji Alembiku (alembic_drum_body.gd): szyba okna: odblask, para, krople."
     },
     {
       "id": "alembic_drum_sym_quartz",
@@ -22988,6 +22892,234 @@
       "note": "przejście pięter (scripts/ui/transitions/floor_transition.gd): zlecenie wsuwa sie z prawej na nowym pietrze, stempel przybija pieczec"
     },
     {
+      "id": "room_floor_cellar_v2",
+      "file": "assets/sprites/v3/cellar/room_cellar_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Piwnica Zakładowa”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_cellar)"
+    },
+    {
+      "id": "room_wall_cellar_v2",
+      "file": "assets/sprites/v3/cellar/room_cellar_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Piwnica Zakładowa”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_cellar)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_archive_v2",
+      "file": "assets/sprites/v3/cellar/room_archive_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Archiwum Spraw”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_archive)"
+    },
+    {
+      "id": "room_wall_archive_v2",
+      "file": "assets/sprites/v3/cellar/room_archive_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Archiwum Spraw”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_archive)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_boiler_v2",
+      "file": "assets/sprites/v3/cellar/room_boiler_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Kotłownia”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_boiler)"
+    },
+    {
+      "id": "room_wall_boiler_v2",
+      "file": "assets/sprites/v3/cellar/room_boiler_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Kotłownia”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_boiler)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_crypt_v2",
+      "file": "assets/sprites/v3/cellar/room_crypt_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Krypta Założycieli”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_crypt)"
+    },
+    {
+      "id": "room_wall_crypt_v2",
+      "file": "assets/sprites/v3/cellar/room_crypt_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Krypta Założycieli”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_crypt)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_chapel_v2",
+      "file": "assets/sprites/v3/cellar/room_chapel_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Kaplica Zakładowa”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_chapel)"
+    },
+    {
+      "id": "room_wall_chapel_v2",
+      "file": "assets/sprites/v3/cellar/room_chapel_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Kaplica Zakładowa”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_chapel)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_abyss_v2",
+      "file": "assets/sprites/v3/cellar/room_abyss_v2.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Otchłań”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_abyss)"
+    },
+    {
+      "id": "room_wall_abyss_v2",
+      "file": "assets/sprites/v3/cellar/room_abyss_v2.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "placeholder",
+      "source": "art/v3/gen_room_boards_v2.py",
+      "note": "pas niższej ściany (górne 310 wierszy), piętro „Otchłań”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_abyss)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
       "id": "room_floor_cellar",
       "file": "assets/sprites/v3/cellar/room_cellar.png",
       "size": [
@@ -26211,6 +26343,22 @@
       "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
+      "id": "route_mystery_current_violet",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_current_violet.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”, drugi wygląd: zastępczy fiolet ametystu (mystery_look w route_gate.gd); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
       "id": "route_mystery_next",
       "file": "assets/sprites/v3/roj/route_nodes_c_mystery_next.png",
       "size": [
@@ -26225,6 +26373,22 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pokój „?”: znak przed odsłonięciem; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+    },
+    {
+      "id": "route_mystery_next_violet",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mystery_next_violet.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pokój „?”, drugi wygląd: zastępczy fiolet ametystu (mystery_look w route_gate.gd); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
       "id": "route_mystery_locked",
@@ -26370,6 +26534,8 @@
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
+    {"id": "route_tag", "file": "assets/sprites/v3/roj/route_tag.png", "size": [112, 80], "scale": 1, "frames": 1, "category": "HUD", "status": "placeholder", "source": "art/v3/three/roj_25_12/route_nodes_c/repair_tag.py (30.12.2026)", "display_scale": 0.5, "filter": "linear", "margin": 34, "pad": 12, "note": "kamienna tabliczka ceny naprawy nad Maszyną w farbie paska trasy; 9-patch z cieniem (`pad`)"},
+    {"id": "route_tag_hot", "file": "assets/sprites/v3/roj/route_tag_hot.png", "size": [112, 80], "scale": 1, "frames": 1, "category": "HUD", "status": "placeholder", "source": "art/v3/three/roj_25_12/route_nodes_c/repair_tag.py (30.12.2026)", "display_scale": 0.5, "filter": "linear", "margin": 34, "pad": 12, "note": "ta sama tabliczka najechana: jasna otoczka jak bieżące okienko trasy"},
     {
       "id": "route_check",
       "file": "assets/sprites/v3/roj/route_nodes_c_check.png",
@@ -28409,6 +28575,7 @@
     {"id": "battle_a_spell_glow", "file": "assets/sprites/v3/roj/battle_a_spell_glow.png", "size": [144, 146], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/gen_battle_spell_stones.py (29.12.2026)", "display_scale": 1, "filter": "linear", "margin": 34, "pad": 10, "note": "światło tabliczki – białe, kolor daje gra (zablokowany klik, błysk)"},
     {"id": "battle_a_spell_ready", "file": "assets/sprites/v3/roj/battle_a_spell_ready.png", "size": [144, 146], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/gen_battle_spell_stones.py (31.12.2026)", "display_scale": 1, "filter": "linear", "margin": 34, "pad": 10, "note": "światło kamienia, który gracz może kliknąć – świecąca zieleń"},
     {"id": "battle_a_spell_bar", "file": "assets/sprites/v3/roj/battle_a_spell_bar.png", "size": [46, 28], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/gen_battle_spell_stones.py (31.12.2026)", "display_scale": 1, "filter": "linear", "margin": 13, "pad": 9, "note": "pełny pasek ładowania zaklęcia: świecąca zieleń z poświatą"},
+    {"id": "battle_a_lock", "file": "assets/sprites/v3/roj/battle_a_lock.png", "size": [108, 108], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "art/v3/gen_battle_lock.py z art/v3/src/padlock_wzorzec.png (30.12.2026)", "display_scale": 0.5, "filter": "linear", "note": "żelazna kłódka na zablokowanym kamieniu zaklęć"},
     {"id": "battle_a_stake", "file": "assets/sprites/v3/roj/battle_a_stake.png", "size": [180, 32], "scale": 1, "frames": 3, "category": "Ekrany", "status": "placeholder", "source": "art/v3/gen_battle_spell_stones.py (29.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [60, 32], "note": "mała płytka stawki: spoczynek, najechana, wybrana"},
     {"id": "battle_lever_a_base", "file": "assets/sprites/v3/roj/battle_lever_a_base.png", "size": [119, 250], "scale": 1, "frames": 1, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/dzwignia_bojowa/ (28.12.2026)", "display_scale": 1, "filter": "linear", "note": "dźwignia automatu bojowego: obudowa korby (zakrywa dawną obudowę wajchy)"},
     {"id": "battle_lever_a_wheel", "file": "assets/sprites/v3/roj/battle_lever_a_wheel.png", "size": [672, 448], "scale": 1, "frames": 24, "category": "Ekrany", "status": "placeholder", "source": "three.js: art/v3/three/dzwignia_bojowa/ (28.12.2026)", "display_scale": 1, "filter": "linear", "cell_size": [112, 112], "note": "dźwignia automatu bojowego: koło korby, pełny obrót co 15° zgodnie z zegarem"},

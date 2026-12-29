@@ -3,8 +3,8 @@
 # progiem szumu), filtr liniowy.
 # Źródła (kontrakt Animatora art/anim_v3/reels_bonus_src/wygrane_v2/README.md):
 # * `set_row` – wiersz z części: glify z atlasu `reel_winfx_glyphs_s|l`, tekstury (`unit_*`, `icon_*`) i zapasowy
-#   krój BTSilkscreenPL – składany raz w SubViewport (ponownie przy zmianie, np. nabijanie kwoty);
-# * `set_font_lines` – zapas bez tekstur: krój BTSilkscreenPL (maska: lico kość, obrys void-deep → rampa tokenów).
+#   krój BT Elite – składany raz w SubViewport (ponownie przy zmianie, np. nabijanie kwoty);
+# * `set_font_lines` – zapas bez tekstur: krój BT Elite (maska: lico kość, obrys void-deep → rampa tokenów).
 # Sylwetki (smuga wjazdu) – ta sama tekstura przez reel_silhouette w barwie modulate. Węzeł = zaczep (środek).
 class_name ReelWinFxText
 extends Node2D
@@ -83,7 +83,7 @@ func colors(top: Color, mid: Color, bot: Color, glow: Color, hot_rim: Color) -> 
 
 # --- źródła ---
 
-## Zapas: linie krojem BTSilkscreenPL: [[tekst, rozmiar, przesunięcie x], ...].
+## Zapas: linie krojem BT Elite: [[tekst, rozmiar, przesunięcie x], ...].
 func set_font_lines(lines: Array) -> void:
 	if _key is Array and (_key as Array) == lines:
 		return

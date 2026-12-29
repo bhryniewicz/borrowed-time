@@ -15,6 +15,8 @@ const MOVES := preload("res://scripts/systems/floor_moves.gd")
 const ROOMS := {"UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_FLOOR_NAME_3": "boiler",
 	"UI_FLOOR_NAME_4": "crypt", "UI_FLOOR_NAME_5": "chapel", "UI_FLOOR_NAME_6": "archive",
 	"UI_FLOOR_NAME_7": "crypt", "UI_FLOOR_NAME_BOTTOM": "abyss"}
+## Wersja plansz: "_v2" = niższa ściana i ostry obraz (29.12.2026), "" = dawne plansze (`room_floor_<x>`).
+const BOARD := "_v2"
 const EARLY: Array[String] = ["horde", "reward", "offer"]  # po tych fazach może być zjazd – obraz wczytuje się w tle
 
 var room := ROOM.new()
@@ -69,8 +71,13 @@ func setup(field: Control, inset: float, under: float, top: Control, hud: PhaseH
 func show_floor(depth: int) -> void:
 	_depth = maxi(1, depth)
 	var n := room_of(_depth)
-	_floor.set_art(StringName("room_floor_" + n))
-	_wall.set_art(StringName("room_wall_" + n))
+	_floor.set_art(board("floor", n))
+	_wall.set_art(board("wall", n))
+
+
+## Id planszy sali z data/assets.json; `part` = floor | wall.
+static func board(part: String, room_name: String) -> StringName:
+	return StringName("room_%s_%s%s" % [part, room_name, BOARD])
 
 
 static func room_of(depth: int) -> String:

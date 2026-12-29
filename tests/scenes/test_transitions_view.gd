@@ -52,7 +52,7 @@ func _bg() -> Texture2D:
 func test_every_picture_is_in_the_manifest() -> void:
 	var ids: Array = Array(HUB.ROOM.IDS) + Array(HUB.LIFT.IDS) + Array(HUB.CARD.ARTS)
 	for n: String in HUB.ROOMS.values():
-		ids.append_array([&"room_floor_%s" % n, &"room_wall_%s" % n])
+		ids.append_array([HUB.board("floor", n), HUB.board("wall", n)])
 	for id: StringName in ids:
 		assert_true(ResourceLoader.exists("res://" + str(UiAssets.entry(id).get("file", "-"))), id)
 
@@ -162,12 +162,12 @@ func test_every_floor_name_has_a_room() -> void:
 		assert_eq(HUB.room_of(i + 1), HUB.ROOMS[names[i]])
 		assert_ne(HUB.room_of(i + 1), HUB.room_of(i) if i > 0 else "")
 		_hub.show_floor(i + 1)
-		assert_eq(_bg(), UiAssets.texture(StringName("room_floor_%s" % HUB.ROOMS[names[i]])))
+		assert_eq(_bg(), UiAssets.texture(HUB.board("floor", HUB.ROOMS[names[i]])))
 
 
 func test_new_life_restores_the_first_floor() -> void:
 	var before := _bg()
-	assert_eq(before, UiAssets.texture(&"room_floor_cellar"), "życie zaczyna się na tle pierwszego piętra")
+	assert_eq(before, UiAssets.texture(HUB.board("floor", "cellar")), "życie zaczyna się na tle pierwszego piętra")
 	_descend()
 	_click(_hub.lift)
 	FLOW.stop()

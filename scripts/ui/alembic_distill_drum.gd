@@ -1,5 +1,5 @@
-# AlembicDistillDrum – bęben losujący maszyny Alembiku (AlembicDistillPanel): napęd i animacja jak w bonusie
-# (StoneDrum), wygląd własny, malowany – AlembicDrumBody (27.12.2026). Tu taśma pól: kryształy albo pole z krwawym X.
+# AlembicDistillDrum – bęben losujący maszyny Alembiku (AlembicDistillPanel): walec, tabliczki i ruch te same co
+# w bonusie (StoneDrum), obudowa Alembiku – alembic_drum_body.gd. Tu taśma pól: kryształy albo pole z X.
 # Bez napisów i szans; przy kilku sztukach `×N` w rogu tabliczki.
 # Taśma (`fill`): w pierwszym losowaniu same kryształy, w kolejnych wszystkie kryształy i X-y – z każdą próbą gęściej
 # (sam wygląd, wynik daje logika przed startem). Przebieg: fill(próba) → spin(kryształ albo "") → `landed`.

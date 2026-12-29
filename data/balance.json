@@ -375,6 +375,25 @@
       "halo_px": 7.0,
       "halo_alpha": 0.2
     },
+    "path_glow": {
+      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo płynięcia; gap_px – odstęp grotów (dopasowany do długości obchodu); half_w – pół szerokości smugi dymu, halo_w / halo – zasięg i siła poświaty, thread_w – jasna nić, arrow_px – pół szerokości grota, tail – siła ogona grota, shade – przyciemnienie posadzki pod światłem, brightness – całość; core_white – ile bieli w nici i grotach; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie",
+      "floors": ["green", "blue", "violet", "gold"],
+      "speed_px_s": 95,
+      "gap_px": 190,
+      "half_w": 14,
+      "halo_w": 30,
+      "halo": 0.12,
+      "thread_w": 1.6,
+      "arrow_px": 9,
+      "tail": 0.5,
+      "shade": 0.15,
+      "brightness": 0.55,
+      "core_white": 0.3,
+      "mouth_px": 60,
+      "join_px": 14,
+      "fade_in_s": 0.7,
+      "fade_out_s": 0.9
+    },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",
       "enabled": true,
@@ -416,11 +435,9 @@
     },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
-    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś”; route_reveal_wait_s – tyle stoi „?”, route_reveal_s – potem przewinięcie „?” na znak wylosowanego pokoju; route_next_light – jasność węzła „następny” (1 = jak bieżący) · ROBOCZE",
+    "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś”; route_next_light – jasność węzła „następny” (1 = jak bieżący) · ROBOCZE",
     "route_bar": true,
     "route_slide_s": 0.6,
-    "route_reveal_wait_s": 1.0,
-    "route_reveal_s": 0.55,
     "route_next_light": 0.72,
     "_note_route_max": "Pasek trasy: najwyżej tyle przystanków widać naraz (autor 28.12.2026); dłuższa trasa przesuwa się razem z wózkiem, a brzeg z dalszym ciągiem blaknie",
     "route_max_visible": 10,
@@ -615,9 +632,10 @@
      "event": {"kind": "event", "weight": 2, "name_key": "UI_CHOICE_EVENT", "desc_key": "UI_CHOICE_EVENT_DESC"}
     },
     "mystery": {
-     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool albo mini_boss → waga; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma",
+     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool albo mini_boss → waga; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
      "chance": 0.2,
      "max_doors": 1,
+     "route": {"chance": 0.15, "max_per_floor": 2, "gap": 1},
      "name_key": "UI_CHOICE_MYSTERY",
      "desc_key": "UI_CHOICE_MYSTERY_DESC",
      "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2},
@@ -789,6 +807,7 @@
     ],
     "_note_unlock": "Zaklęcia do odblokowania (28.12.2026) · ROBOCZE całość, do oceny autora. pool: czekają na odblokowanie i nie wypadają na bębnach, dopóki nie ma ich w active (jedyny przełącznik); każde włączone potrzebuje wolnego slotu (slots.open). rat_race (Wyścig szczurów): value = obrażenia ciosu, który co every_s każdy zwykły stwór zadaje najbliższemu koledze (razy piętro), stojąc w miejscu; bez bossów. shared_blame (Wspólna wina): value = część obrażeń od pułapek, która dzieli się po równo na resztę sali, porcjami co every_s. brainstorm (Burza mózgów): value = część ładowania umiejętności, którą od razu dostaje każda pułapka. time_bomb (Bomba zegarowa, autor 28.12.2026): bomba ląduje w największym tłumie, tyka fuse_s (tyknięcie co every_s) i wybucha: value = obrażenia do radius_px od niej (razy piętro), outside = jaka część tego trafia resztę sali (0 = nic); boss zostaje z 1 punktem",
     "unlock": {"pool": ["rat_race", "shared_blame", "brainstorm", "time_bomb"], "active": []},
+    "_note_repair": "Naprawa (autor 29.12.2026: zepsute naprawia, ale nie do maksa) · uszkodzone do pełna; revive = część pełnego życia, z którą wstaje zniszczona Maszyna, wartość ROBOCZE",
     "spells": {
       "bolt": {"charge_need": 5, "effect": {"type": "enemies_damage_all", "value": 60}},
       "mark": {"charge_need": 6, "effect": {"type": "mark_timed", "value": 2.0, "duration_s": 10}},
@@ -798,7 +817,7 @@
         "effect_convert": {"type": "reel_convert", "symbol": "blood", "spins": 3, "cells": 3, "keep": ["survivor"]}},
       "overtime": {"charge_need": 8, "pause_s": 0, "effect": {"type": "add_sand_instant", "value": 3}},
       "blast": {"charge_need": 8, "effect": {"type": "enemies_damage_all", "value": 160}},
-      "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all"}},
+      "repair": {"charge_need": 12, "effect": {"type": "machines_repair_all", "revive": 0.5}},
       "cleanup": {"charge_need": 8, "effect": {"type": "enemies_smoke_timed", "value": 25, "slow": 0.4, "every_s": 0.5, "duration_s": 4}},
       "rat_race": {"charge_need": 9, "effect": {"type": "enemies_brawl_timed", "value": 15, "every_s": 1, "duration_s": 6},
         "desc_key": "UI_SPELL_RAT_RACE_DESC", "desc_args": {"d": ["@effect.value", "int"], "e": ["@effect.every_s", "num"], "t": ["@effect.duration_s", "num"]}},
@@ -909,7 +928,7 @@
         "res": "survivor",
         "amount": 1,
         "grade": 3,
-        "note": "Ocalony (życzenie autora 17.12.2026): linia 3× = amount Ocalonych do wyboru (reels_survivor_pick: Kat / Spowiednik / Alembik), bez waluty · ROBOCZE"
+        "note": "Ocalony (życzenie autora 17.12.2026): linia 3× = amount Ocalonych do wyboru (reels_survivor_pick, opcje: reels.survivor.targets), bez waluty · ROBOCZE"
       },
       {
         "id": "controller",
@@ -925,8 +944,14 @@
       "all_wild_sym": "crown"
     },
     "survivor": {
+      "_note": "Los Ocalonego (decyzja autora 29.12.2026: trzy opcje do wyboru) · ROBOCZE kwoty. targets: opcje w kolejności pokazu – alembic (jak dotąd: pierwsze wolne naczynie) albo id z payouts; executioner i confessor (pomocnicy) działają po dopisaniu do listy. payouts: stała kwota od razu, bez mnożnika piętra, bo wave_pay też go nie ma. coins 75 = 1,5 zapłaty za zwykłą falę (50) = 7 kręceń automatem przygotowawczym po 10; souls 15 = 3 kręcenia automatem bojowym po 5",
+      "targets": ["alembic", "coins", "souls"],
+      "payouts": {
+        "coins": {"currency": "blood", "amount": 75},
+        "souls": {"currency": "souls", "amount": 15}
+      },
       "souls_value": 15,
-      "note": "wycena Dusz Ocalonego z automatu w Alembiku (souls_x3: × survivors.alembic_souls_mult) – jak ofiara light · ROBOCZE"
+      "note": "souls_value: wycena Dusz Ocalonego z automatu w Alembiku (souls_x3: × survivors.alembic_souls_mult) i zamiana na Dusze, gdy żadna opcja nie jest dostępna – jak ofiara light · ROBOCZE"
     },
     "tier_big_syms": ["crown", "survivor"],
     "tier_huge_lines": 2,

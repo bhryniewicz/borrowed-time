@@ -1,9 +1,10 @@
 # MachineHealthView – życie Maszyny w pętli piętra (25.12.2026; dziecko MachineView, dane `hp`, `hp_max`, `broken`
 # ze snapshotu): cienki pasek NAD bryłą i tylko, gdy ubyło życia (autor 25.12.2026), drgnięcie i iskry po `machine_hit`.
 # Zniszczona – bez paska, szara i przekrzywiona (sadza, dym, trójkątny znak: machine_damage_fx.gd). W fazach naprawy
-# (tylko przygotowanie, nigdy walka) nad bryłą tabliczka-przycisk: klucz na kole zaworu i cena w Zaworach (akcja
-# `repair_machine`, przekazuje ją FloorView); ramka jak w płytkach stanu (machine_state_tag.gd). Naprawiona –
-# krótki błysk; gdy salę zasłania karta, błysk czeka na jej zamknięcie. „Ogranicz ruch”: bez drgań, iskier i błysku.
+# (tylko przygotowanie, nigdy walka) nad bryłą mała kamienna tabliczka-przycisk w farbie paska trasy (`route_tag`,
+# 30.12.2026): klucz na kole zaworu i cena w Zaworach krojem zegara (akcja `repair_machine`, przekazuje ją
+# FloorView); najechana ma jasną otoczkę jak bieżące okienko trasy. Naprawiona – krótki błysk; gdy salę zasłania
+# karta, błysk czeka na jej zamknięcie. „Ogranicz ruch”: bez drgań, iskier i błysku.
 # Nic nie liczy.
 class_name MachineHealthView
 extends Control
@@ -29,11 +30,14 @@ const DEAD_TILT := 5.0
 const FIX_S := 0.35
 const FIX_WAIT_S := 0.25  # po zamknięciu karty: zasłona musi najpierw zjechać z sali
 const OFF_S := 0.18  # gaśnięcie i zapalanie wyłączonej
-const TAG_H := 44.0  # tabliczka naprawy
-const TAG_PAD := 12.0  # od brzegu do ikony i od liczby do brzegu
-const TAG_GAP := 10.0  # między ikoną a liczbą
+const TAG := &"route_tag"
+const TAG_HOT := &"route_tag_hot"
+const TAG_H := 28.0  # tabliczka naprawy
+const TAG_PAD := 8.0  # od brzegu do ikony i od liczby do brzegu
+const TAG_GAP := 4.0  # między ikoną a liczbą
+const DIGIT_K := 0.5  # cena w skali cyfr zegara
 const TAG_UP := 8.0  # nad paskiem życia, a u zniszczonej (bez paska) nad bryłą
-const ICON := 32.0
+const ICON := 20.0
 const REPAIR := &"icon_repair"
 
 var hp := 0
@@ -52,6 +56,7 @@ var _bar := Rect2(Vector2.ZERO, BAR)  # w układzie MachineView
 var _id := -1
 var _button := Control.new()
 var _icon: TextureRect
+var _plate := {}  # grafika płytki → StyleBoxTexture
 var _action: Dictionary = {}
 var _hot := false
 var _dark := false  # stwór ją wyłączył
@@ -71,6 +76,12 @@ func _init() -> void:
 	_icon = UiAssets.boxed(REPAIR, Vector2(ICON, ICON))
 	_icon.position = Vector2(TAG_PAD, (TAG_H - ICON) * 0.5)
 	_button.add_child(_icon)
+	_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	for id: StringName in [TAG, TAG_HOT]:
+		var s := StyleBoxTexture.new()
+		s.texture = UiAssets.texture(id)
+		s.set_texture_margin_all(float(UiAssets.entry(id)["margin"]))
+		_plate[id] = s
 	add_child(_button)
 	_mat.shader = SHADER
 	_mat.set_shader_parameter(&"dead_tint", Pal.ASH_LIGHT)
@@ -145,11 +156,7 @@ func _price() -> String:
 
 
 func _price_w() -> float:
-	return get_theme_font(&"font", &"LabelTitle").get_string_size(_price(), HORIZONTAL_ALIGNMENT_LEFT, -1, _px()).x
-
-
-func _px() -> int:
-	return get_theme_font_size(&"font_size", &"LabelTitle")
+	return HourglassNiche.time_width(_price()) * DIGIT_K
 
 
 func _set_hot(on: bool) -> void:
@@ -263,15 +270,15 @@ func _draw_sparks() -> void:
 
 func _draw_button() -> void:
 	var ok := bool(_action.get("enabled", false))
-	var r := Rect2(Vector2.ZERO, _button.size)
-	var edge := (Pal.BONE if _hot else Pal.FLESH) if ok else Pal.ASH_LIGHT
-	_button.draw_rect(Rect2(Vector2(U, U), r.size), Pal.INK)
-	_button.draw_rect(r, Pal.VOID)
-	_button.draw_rect(r.grow(-1.0), edge)
-	_button.draw_rect(r.grow(-U), Pal.PANEL if _hot and ok else Pal.VOID_2)
+	var id := TAG_HOT if _hot and ok else TAG
+	var e := UiAssets.entry(id)
+	var k := float(e["display_scale"])
+	_button.draw_set_transform(Vector2.ZERO, 0.0, Vector2(k, k))  # płytka ×2: brzegi 9-patcha w px pliku
+	_button.draw_style_box(_plate[id], Rect2(Vector2.ZERO, _button.size / k).grow(float(e["pad"])))
+	_button.draw_set_transform(Vector2.ZERO)
 	_icon.modulate = Color.WHITE if ok else Color.WHITE.darkened(0.45)
-	PhaseBossBar.say(_button, get_theme_font(&"font", &"LabelTitle"), _px(), _price(),
-		Vector2(TAG_PAD + ICON + TAG_GAP + _price_w() * 0.5, TAG_H * 0.5), Pal.BONE if ok else Pal.ALARM)
+	HourglassNiche.paint_time(_button, _price(), Vector2(TAG_PAD + ICON + TAG_GAP + _price_w() * 0.5, TAG_H * 0.5),
+		DIGIT_K, Pal.BONE if ok else Pal.ALARM)
 
 
 ## Stały „los” iskry / kłębu (bez Rng – tylko obraz).

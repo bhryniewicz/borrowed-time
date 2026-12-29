@@ -166,7 +166,7 @@ func _field(y: float, key: String, value: String) -> void:
 	_text(value, TEXT_PX, Pal.SCAB_DEEP, Rect2(FIELD_X, y + 1, TEXT_X + TEXT_W - FIELD_X, FIELD_H)).uppercase = false
 
 
-## Napis na bordowym pasku (Silkscreen 16, jak druk poziomu).
+## Napis na bordowym pasku (BT Elite 16, jak druk poziomu).
 func _band(s: String, align: HorizontalAlignment) -> void:
 	var l := LevelPaper.ink(s, 16, Pal.BONE, HEAD, align)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Farba na podmalówce bębna destylacji (parts.js → render.mjs) → assets/sprites/v3/roj/alembic_drum_*.png.
+"""Farba na podmalówce obudowy bębna destylacji (parts.js → render.mjs) → assets/sprites/v3/roj/alembic_drum_*.png.
 
-Użycie: python3 paint.py <katalog raw> [pipes] (z `pipes` tylko kształtki rur). Plamy pędzla (Kuwahara), paleta panelu, kontur tuszem, zadrapania i patyna.
+Użycie: python3 paint.py <katalog raw> [frame|pawl|pipes|sym …] (bez nazw: wszystko). Plamy pędzla (Kuwahara), paleta panelu, kontur tuszem, zadrapania i patyna.
 Symbole kryształów: zatwierdzony rysunek ikon 64×64 wygładzony i domalowany, bez zmiany kształtu.
 Wyjście 2 × ekran (display_scale 0.5).
 """
@@ -154,64 +154,23 @@ def crystal(path):
     return cv2.copyMakeBorder(np.clip(s, 0, 1), pad, pad, pad, pad, cv2.BORDER_CONSTANT)
 
 
-def glass():
-    """Szyba okna 252×280 px (×2): dwa pasma odblasku, para i krople przy uszczelce, rysy."""
-    w, h = 508, 564
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    d = x + y * .55
-    a = np.zeros((h, w), np.float32)
-    for c, s, k in [(150, 26, .075), (205, 9, .055), (520, 40, .04)]:
-        a += k * (1 / (1 + np.exp(np.clip((np.abs(d - c + noise((h, w), 90) * 12) - s) / 3, -40, 40))))
-    a *= .55 + .45 * np.clip(1 - y / h * 1.2, 0, 1)
-    ex, ey = np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)
-    e = np.minimum(np.minimum(ex, ey), (ex + ey - 54) * .707)
-    fog = np.clip(1 - e / 58, 0, 1) ** 2 * np.clip(noise((h, w), 26) * 1.5 - .35, 0, 1)
-    col = np.full((h, w, 3), (.88, .86, .92), np.float32)
-    t = np.clip(fog * .20 / np.maximum(a + fog * .20, 1e-3), 0, 1)[..., None]
-    col = col * (1 - t) + np.array([.48, .72, .50], np.float32) * t
-    a += fog * .20
-    for _ in range(46):  # krople
-        side = RNG.integers(0, 4)
-        r = RNG.uniform(1.6, 5.2)
-        u, v = RNG.uniform(.06, .94), RNG.uniform(10, 46)
-        cx, cy = [(u * w, v), (u * w, h - v), (v, u * h), (w - v, u * h)][side]
-        dd = np.hypot(x - cx, (y - cy) * .85) / r
-        body = np.clip((1 - dd) * r, 0, 1)
-        lit = np.clip((dd * .9 + ((x - cx) + (y - cy)) / r * .35), 0, 1)
-        hl = np.clip(1 - np.hypot(x - cx + r * .35, y - cy + r * .35) / (r * .38), 0, 1)
-        dc = np.array([.30, .52, .32]) * (.45 + .8 * lit)[..., None] + hl[..., None]
-        col = col * (1 - body[..., None]) + dc * body[..., None]
-        a = np.maximum(a, body * (.42 + .5 * hl))
-    return np.dstack([np.clip(col, 0, 1), np.clip(a, 0, 1) * np.clip(e, 0, 1)])
+PARTS = {"frame": 6, "pawl": 4, "pipes": 5}  # promień pędzla
 
 
-def pipes():
-    im = half(paint(*load("pipes"), r=5, patina=.6))
-    save("pipes", outline(im, 2))
+def part(name):
+    im = half(paint(*load(name), r=PARTS[name], patina=.6 if name == "pipes" else .5))
+    if name == "pawl":
+        im[..., :3] *= .9
+    save(name, outline(im, 2))
 
 
 def main():
-    if sys.argv[2:] == ["pipes"]:
-        return pipes()
-    fr = paint(*load("frame"))
-    save("frame", outline(half(fr), 2))
-    tiles = []
-    for n in ("plate", "cross"):
-        rgb, a = load(n)
-        tiles.append(half(paint(rgb, np.ones_like(a), patina=.7))[..., :3])
-    for n, t in zip(("field", "field_x"), tiles):
-        save(n, t)
-    rgb, a = load("ring")
-    m = np.vstack([rgb[-40:], rgb, rgb[:40]])  # zapas, żeby pasek się zamykał
-    save("ring", half(paint(m, np.ones(m.shape[:2], np.float32), r=5)[40:-40])[..., :3])
-    for n in ("gear", "pinion", "pawl"):
-        im = half(paint(*load(n), r=4))
-        im[..., :3] *= .66 if n == "gear" else .9  # koła liczone z lampą na wprost
-        save(n, outline(im, 2))
-    save("glass", glass())
-    for k, p in CRYSTALS.items():
-        save(f"sym_{k}", crystal(p))
-    pipes()
+    for n in sys.argv[2:] or [*PARTS, "sym"]:
+        if n == "sym":
+            for k, p in CRYSTALS.items():
+                save(f"sym_{k}", crystal(p))
+        else:
+            part(n)
 
 
 main()

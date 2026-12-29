@@ -88,6 +88,8 @@ func test_repair_button_pays_scrap_and_heals() -> void:
 	assert_true(_health().button().visible)
 	var price := int(MachineHealth.repair_cost(_inst())["scrap"])
 	assert_eq(_health()._price(), str(price))
+	assert_eq(_health().button().size.y, MachineHealthView.TAG_H)
+	assert_true(UiAssets.has_file(MachineHealthView.TAG) and UiAssets.has_file(MachineHealthView.TAG_HOT), "kamień")
 	var scrap := Run.scrap
 	_click(_health().button())
 	await wait_seconds(POLL)

@@ -1,4 +1,4 @@
-// Render: node render.mjs <frame|plate|cross|ring|gear|pinion|pawl> [--frames=0,5] [--samples=N] [--out=DIR]
+// Render: node render.mjs <frame|pawl|pipes> [--frames=0,5] [--samples=N] [--out=DIR]
 // THREE_DIR – katalog pakietu three (domyślnie ./node_modules/three), OUT – katalog wyników.
 import http from 'node:http';
 import fs from 'node:fs';
