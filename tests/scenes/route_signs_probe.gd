@@ -16,8 +16,10 @@ const COLS := [["ZALICZONY", 1, 2, false, false], ["BIEŻĄCY", 1, 1, false, fal
 	["NASTĘPNY\n(trwa walka)", 1, 0, false, false], ["NASTĘPNY\n(świeci, klik)", 1, 0, true, false],
 	["POD KURSOREM", 1, 0, true, true], ["DALSZY", 2, 0, false, false]]
 const ROWS := [["Walka", "battle", ""], ["Sklep", "shop", ""], ["Pokój „?”", "mystery", ""],
-	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DAR – A\ndłoń z monetą\n(zapas)", "gift", "gift_palm"],
-	["DAR – B\npaczka\n(wpięta)", "gift", "gift_parcel"], ["DAR – C\ndłoń z płomykiem\n(zapas)", "gift", "gift_flame"]]
+	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DOBRY – A\npodkowa\n(wpięta)", "gift", "good_horseshoe"],
+	["DOBRY – B\nkoniczyna", "gift", "good_clover"], ["DOBRY – C\npieczęć\nz aureolą", "gift", "good_halo"],
+	["ZŁY – A\nostrzeżenie\n(wpięty)", "saboteur", "bad_warning"], ["ZŁY – B\nczaszka", "saboteur", "bad_skull"],
+	["ZŁY – C\nzłamana\npieczęć", "saboteur", "bad_seal"]]
 
 var _view := SubViewport.new()
 
@@ -56,8 +58,10 @@ func _cell(row: Array, col: Array, at: Vector2) -> void:
 	clip.position = at
 	clip.size = CELL * ZOOM
 	_view.add_child(clip)
-	if row[2] != "":
-		ROUTE.GATE.gift_look = row[2]
+	if row[1] == "gift":
+		ROUTE.GATE.good_look = row[2]
+	elif row[2] != "":
+		ROUTE.GATE.bad_look = row[2]
 	var spot := int(col[1])
 	var route: Array = []
 	for i in 4:

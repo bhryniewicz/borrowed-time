@@ -3,6 +3,7 @@
 
     THREE_DIR=<…>/node_modules/three node ../char_glyphs/render.mjs /tmp/raw paper_signs
     python3 pack.py refuse                  # sam X odmowy (bez renderu)
+    python3 pack.py decline                 # X odmowy w kresce monety: kontur i pełny tusz (bez renderu)
     python3 pack.py yield                   # sama biała flaga: godzę się na stratę (bez renderu)
     python3 pack.py /tmp/raw [katalog]      # domyślnie assets/ui/form/form_sign_<znak>.png, 400×280 (znak 200×140, ×2)
 
@@ -31,6 +32,23 @@ def noise(rng, cell):
 def rendered(raw, kind):
     idp = np.asarray(Image.open(raw / f"{kind}_id_000.png").convert("RGBA")).astype(int)
     return idp, np.asarray(Image.open(raw / f"{kind}_nrm_000.png").convert("RGB"), float) / 127.5 - 1
+
+
+def decline():
+    """X odmowy na Zakładzie: te same pociągnięcia co `cross`, w kresce monety – kontur, prześwit i pełny tusz w środku;
+    na skrzyżowaniu jedno pociągnięcie leży na drugim."""
+    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    t = np.linspace(0, 1, 140)
+    for i, (a, b, bend) in enumerate((((56, 24), (146, 117), 5), ((147, 22), (54, 118), -6))):
+        a, b = np.array(a, float), np.array(b, float)
+        n = np.array([a[1] - b[1], b[0] - a[0]]) / np.hypot(*(b - a))
+        for grow, col in ((0.0, (1 + i, 100 + 40 * i, 0, 255)), (-3.0, (3 + i, 100 + 40 * i, 0, 255))):
+            for u in t if grow == 0 else t[5:-9]:
+                x, y = a + (b - a) * u + n * bend * np.sin(np.pi * u)
+                r = max(0.4, 12.0 * min(1.0, 0.45 + 3.0 * u) * (1.0 - 0.72 * u ** 2.4) + grow)
+                d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=col)
+    return np.asarray(im).astype(int), np.broadcast_to([0.0, 0.62, 0.78], (H * S, W * S, 3))
 
 
 def cross():
@@ -119,7 +137,7 @@ def save(im, name, dst):
 if __name__ == "__main__":
     src = Path(sys.argv[1])
     out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "assets/ui/form"
-    drawn = {"refuse": (cross, 17), "yield": (flag, 19)}  # znaki bez renderu
+    drawn = {"refuse": (cross, 17), "yield": (flag, 19), "decline": (decline, 23)}  # znaki bez renderu
     for kind, (make, seed) in drawn.items():
         if str(src) == kind or str(src) not in drawn:
             save(sign(*make(), seed), kind, out_dir)

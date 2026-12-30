@@ -195,8 +195,8 @@ func _move_tool() -> void:
 	if not _landed and _stamp_t >= SurvivorForm.FALL_S:
 		_landed = true
 		AudioHub.play("stamp_hit")
-	var i := int((_stamp_t - SurvivorForm.FALL_S) / CreditHourForm.SHAKE_STEP_S)
-	_paper.position = CreditHourForm.SHAKE[i] if _landed and i < CreditHourForm.SHAKE.size() and ScreenFX.enabled() \
+	var i := int((_stamp_t - SurvivorForm.FALL_S) / SurvivorForm.SHAKE_STEP_S)
+	_paper.position = SurvivorForm.SHAKE[i] if _landed and i < SurvivorForm.SHAKE.size() and ScreenFX.enabled() \
 		else Vector2.ZERO
 	var dy := 0.0
 	var a := 1.0

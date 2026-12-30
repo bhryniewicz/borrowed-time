@@ -27,7 +27,7 @@ func after_each() -> void:
 
 
 func _meet(kind: String, money: int = RICH, over: Dictionary = {}) -> EncounterScreen:
-	var bad := kind in Route.BAD
+	var bad := not kind in Route.OPEN
 	var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
 		{"kind": "wave", "count": 1, "stops": ["mystery" if bad else kind], "template": "standard"},
 		{"kind": "horde", "count": 1, "stops": [], "template": ""}]
@@ -136,7 +136,7 @@ func test_full_screen_hides_the_panel_until_leaving() -> void:
 	tabs = panel.tabs()
 	own.free()
 	for kind: String in EncounterScreen.VIEWS:
-		await _meet(kind, 77)
+		await _meet(kind)
 		await _check_full(panel, kind)
 		Flow.stop()
 
@@ -331,6 +331,55 @@ func test_bad_event_too_expensive() -> void:
 		assert_false(_met()["done"])
 		assert_true(s.view.buttons[1].available())
 		Flow.stop()
+
+
+# --- Dział umów ------------------------------------------------------------------------------------------------------
+
+func test_contracts_show_the_time_and_the_penalties() -> void:
+	var s := await _meet("contracts")
+	var d: Dictionary = _met()["data"]
+	assert_eq((s.find_child("ScreenBanner", true, false) as ScreenBanner).title_key, d["name_key"])
+	assert_eq(s.view.find_child("Story", true, false).text, tr(d["desc_key"]))
+	assert_eq(s.view.find_child("Time", true, false).text, "+" + Hourglass.format_seconds(int(d["seconds"])))
+	assert_eq(s.view.buttons.size(), d["terms"].size())
+	assert_false(_texts(s.view).contains("%"), "bez hazardu")
+	for i in s.view.buttons.size():
+		var f: Control = s.view.buttons[i]
+		var t: Dictionary = d["terms"][i]
+		assert_eq(f.count.text, str(int(t["amount"])))
+		assert_eq(f.available(), t["affordable"])
+		assert_eq(f.count.get_theme_color(&"font_color"), Pal.INK if t["affordable"] else Pal.BLOOD)
+		if not t["affordable"]:
+			f.press()
+			assert_false(_met()["done"], "nie stać: pole nie działa")
+
+
+func test_contracts_signed_by_the_stamp() -> void:
+	var s := await _meet("contracts")
+	var price := int(_met()["data"]["terms"][0]["amount"])
+	assert_eq(_met()["data"]["terms"][0]["kind"], "blood")
+	s.view.buttons[0].press()
+	assert_true(_met()["done"])
+	assert_eq(Run.blood, RICH - price)
+	assert_true((s.view.buttons[0].find_child("Stamp", true, false) as Control).visible)
+	assert_eq(s.view.buttons[0].count.text, "−%d" % price)
+	assert_null(s.view.buttons[1].find_child("Stamp", true, false))
+	assert_false(s.view.buttons.any(func(b: Control) -> bool: return b.available()), "jeden podpis")
+
+
+## Pola Zakładu to ten sam komponent co na raporcie: ta sama wysokość, tusz i reakcja na najechanie.
+func test_wager_fields_look_like_the_report() -> void:
+	var s := await _meet("wager", 100)
+	var report := SummaryGambleDrum.new({}, Callable(), s, autofree(SummarySheet.new()), 0.0)
+	autofree(report)
+	for pair: Array in [[s.view.buttons[0], report._stake], [s.view.buttons[1], report._take]]:
+		assert_eq(pair[0].get_script(), pair[1].get_script())
+		assert_eq(pair[0].icon.size, pair[1].icon.size)
+		for on: bool in [false, true]:
+			pair[0]._point(on)
+			pair[1]._point(on)
+			assert_eq(pair[0].icon.self_modulate, pair[1].icon.self_modulate)
+			assert_eq(pair[0].tone(), pair[1].tone())
 
 
 func test_encounter_right_after_an_encounter_gets_its_own_screen() -> void:

@@ -1,7 +1,7 @@
 # Stan biezacego zycia + instancje systemow (RefCounted) wolane w stalej kolejnosci z tick().
 # Czas tylko w tickach (TICK = DB.balance.tick_seconds). Zadnych wezlow, _process, Timer, Time (wym. 1, 2).
 # Kolejnosc ticku: Hourglass (osobno, pierwszy) -> effects -> years_sys -> phase (petla pietra) -> battle (automat
-#   bitewny) -> chute -> machines -> traps (walka) -> survivors (Alembik) -> helpers -> counter -> credit
+#   bitewny) -> chute -> machines -> traps (walka) -> survivors (Alembik) -> helpers -> counter
 #   -> schematics -> life. victims/floor/profile/demon nie tickuja.
 #   Pauza (Hourglass.is_paused()) zatrzymuje systemy z runs_in_pause() == false. tick_count plynie zawsze,
 #   life_time_ticks tylko poza pauza.
@@ -72,7 +72,6 @@ var machines: MachineSystem = null
 ## M4: Sklep.
 var counter: CounterSystem = null
 ## 22.12.2026: Godzina na kredyt (jedna oferta na zycie).
-var credit: CreditSystem = null
 ## M5: Stol kreslarski (schematy, cele, oferta demona).
 var schematics: SchematicSystem = null
 ## M9: Kajdany.
@@ -139,9 +138,8 @@ func start(opts: Dictionary = {}) -> void:
 	years_sys = YearsSystem.new()
 	machines = MachineSystem.new(floor_sys, effects)
 	counter = CounterSystem.new(effects)
-	credit = CreditSystem.new()
 	schematics = SchematicSystem.new()
-	systems = [effects, years_sys, phase, side_deals, battle, chute, machines, traps, survivors, helpers, counter, credit,
+	systems = [effects, years_sys, phase, side_deals, battle, chute, machines, traps, survivors, helpers, counter,
 		schematics, life]
 	is_alive = true
 
@@ -248,7 +246,7 @@ func take_crystal_for_machine(id: StringName) -> Dictionary:
 	return {"ok": false, "machines_only": false}
 
 
-## M5: zdejmuje 1 krysztal z zapasu ogolnego (nie machines_only) – zaplata (S4; target: schematic, credit).
+## M5: zdejmuje 1 krysztal z zapasu ogolnego (nie machines_only) – zaplata (S4; target: schematic, contracts).
 ## false = brak.
 func take_crystal_general(id: StringName, target: StringName = &"schematic") -> bool:
 	if int(crystals.get(id, 0)) <= 0:
@@ -381,7 +379,6 @@ func snapshot() -> Dictionary:
 		"chips": effects.active_chips() if effects != null else [],
 		"counter": counter.to_json() if counter != null else {},
 		"side_deals": side_deals.to_json() if side_deals != null and is_alive else {},
-		"credit": credit.to_json() if credit != null else {},
 		"schematics": schematics.to_json() if schematics != null else {},
 		"years_state": years_sys.to_json() if years_sys != null else {},
 		"demon": demon.state_json() if demon != null else {},

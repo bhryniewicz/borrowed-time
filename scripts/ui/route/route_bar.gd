@@ -10,9 +10,11 @@
 # Świeci i jest klikalny tylko następny przystanek i tylko wtedy, gdy da się iść dalej (autor 30.12.2026): ramka
 # RouteGate (`gate`), klik zgłasza `pressed`. Reszta paska nie reaguje na mysz; fali pasek nie startuje.
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
-# Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przez cały
-# czas – przed wejściem, w środku i po zaliczeniu – ma znak „?”; wylosowanego pokoju (`inside`) pasek nie zdradza.
-# Eventy na trasie (30.12.2026): `crystal` – Paser, `gift` – Dar, `wager` – Zakład; znak daje `GATE.sign_of`.
+# Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przed
+# wejściem ma znak „?”; w środku i po zaliczeniu zdradza tylko dobry albo zły event (`GATE.revealed`),
+# reszta to dalej „?”.
+# Eventy na trasie (30.12.2026): `crystal` – Paser, `gift` – dobry event (Dar, Mentor), `wager` – Zakład;
+# znak daje `GATE.sign_of`.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
@@ -275,10 +277,13 @@ static func firm_of(n: Dictionary) -> String:
 
 
 ## Grafika węzła; oferta ma znak firmy piętra (autor 29.12.2026: w każdym stanie), bez firmy – teczkę z rozetami.
-## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa; „?” (`mystery`) – zawsze „?”,
-## w wyglądzie `GATE.mystery_look` tam, gdzie ma on własną grafikę (`route_mystery_<stan>_violet`).
+## Mini-boss, który kończy piętro (`last`), ma szerokie okienko bossa; „?” (`mystery`) – dobry albo zły event po
+## odkryciu, inaczej „?” w wyglądzie `GATE.mystery_look` tam, gdzie ma on własną grafikę
+## (`route_mystery_<stan>_violet`).
 static func node_id(n: Dictionary, last := false) -> StringName:
 	if bool(n.get("mystery", false)):
+		if GATE.revealed(n):
+			return StringName(FMT % [GATE.sign_of(n["inside"]), n["state"]])
 		var plain := FMT % [MYSTERY, n["state"]]
 		var look := StringName("%s_%s" % [plain, GATE.mystery_look])
 		return look if UiAssets.has(look) else StringName(plain)

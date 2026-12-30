@@ -1,6 +1,6 @@
 # PaperChoice – pole wyboru na druku: napis i pod nim (niekoniecznie) jeden drobny wiersz. Ramka tuszem albo
 # czerwona (`accent`). Klik / Enter → `pressed`, a gdy nie wolno (`enabled` = false) – odmowa. Nic nie liczy.
-# Używają: ostrzeżenie Działu Umów (CreditHourWarning); pola na pieczątkę (paper_stamp_field.gd) dziedziczą zachowanie.
+# Pola na pieczątkę (paper_stamp_field.gd) dziedziczą zachowanie.
 class_name PaperChoice
 extends Control
 
@@ -58,15 +58,6 @@ func say(text: String) -> void:
 	DocFont.apply(rule, px, true)
 	rule.size.x = room
 	rule.position.x = PAD
-
-
-## Napis w dwóch wierszach: łamie na spacji najbliżej środka.
-static func two_lines(text: String) -> String:
-	var best := -1
-	for i in text.length():
-		if text[i] == " " and (best < 0 or absi(2 * i + 1 - text.length()) < absi(2 * best + 1 - text.length())):
-			best = i
-	return text if best < 0 else text.substr(0, best) + "\n" + text.substr(best + 1)
 
 
 func available() -> bool:

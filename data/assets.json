@@ -6717,7 +6717,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
-      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). BIORĘ na raporcie i PŁACĘ w Dziale Umów: dłoń z monetami. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). BIORĘ na raporcie i zapłata za zły event: dłoń z monetami. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
       "filter": "linear",
       "display_scale": 0.5
     },
@@ -6733,7 +6733,23 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "tusz: art/v3/three/paper_signs/pack.py refuse (30.12.2026 – ROBOCZE)",
-      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). Odmowa w Zakładzie diabła: X. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). X zepsutego bębna (druk i wajcha automatu). Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_decline",
+      "file": "assets/ui/form/form_sign_decline.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "tusz: art/v3/three/paper_signs/pack.py decline (30.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). Odmowa w Zakładzie diabła: X w tej samej kresce co moneta. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
       "filter": "linear",
       "display_scale": 0.5
     },
@@ -13541,22 +13557,6 @@
       "filter": "linear"
     },
     {
-      "id": "stamp_waived",
-      "file": "assets/ui/stamp/stamp_waived.png",
-      "size": [
-        480,
-        237
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Stempel bez słów, jeden dla wszystkich języków: kara darowana – rozpięte kajdany; wynik losowania na druku działu umów (CreditHourForm).",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "stamp_paid",
       "file": "assets/ui/stamp/stamp_paid.png",
       "size": [
@@ -13584,7 +13584,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_stamp_signs.py game (proceduralnie, 28.12.2026 – ROBOCZE)",
-      "note": "Stempel bez słów, jeden dla wszystkich języków: przegrany rzut monetą – rogaty demon z przegranej strony monety; druk Działu Umów (CreditHourForm) i raport (SummaryGamble).",
+      "note": "Stempel bez słów, jeden dla wszystkich języków: przegrany rzut monetą – rogaty demon z przegranej strony monety; raport (SummaryGamble).",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -14126,57 +14126,9 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Ekran „Godzina na kredyt”: urzędnik działu kadr przy biurku; postać w lewej połowie, prawa strona pod druk. DO PODMIANY: ilustracja autora.",
+      "note": "Tło Działu umów (event „?”, scripts/ui/encounter/contracts_view.gd): zakapturzony urzędnik z pieczątką; postać po lewej, prawa strona pod druk.",
       "filter": "linear",
       "display_scale": 1.0
-    },
-    {
-      "id": "credit_hour_offer",
-      "file": "assets/sprites/v3/credit_hour/credit-hour-offer.png",
-      "size": [
-        156,
-        128
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Kwit kredytu – przycisk oferty na ścianie Piwnicy; świstek papieru druków bez nadruku; teksty i pasek czasu rysuje gra.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_hour_offer_halo",
-      "file": "assets/sprites/v3/credit_hour/credit-hour-offer-halo.png",
-      "size": [
-        212,
-        184
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Poświata najechania kwitu (28 px z każdej strony), biała – kolor nadaje gra.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "credit_hour_nail",
-      "file": "assets/sprites/v3/credit_hour/credit-hour-nail.png",
-      "size": [
-        36,
-        36
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Gwóźdź, na którym wisi weksel.",
-      "filter": "linear",
-      "display_scale": 0.7
     },
     {
       "id": "form_stay_order",
@@ -14348,23 +14300,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_credit_hour.py warning (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Mały druk ostrzeżenia Działu Umów (CreditHourWarning): przegrana zakładu kończy zlecenie. Bez tekstów.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "form_credit",
-      "file": "assets/ui/form/form_credit.png",
-      "size": [
-        880,
-        1032
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Wniosek o nadgodziny N-1: papier, pasek i oderwane brzegi jak druk poziomu, stopka na strzałkę „Płacę”; pola na pieczątkę rysuje gra.",
+      "note": "Mały druk pytania przed pierwszym zleceniem (tutorial/ask_form.gd). Bez tekstów.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -28692,7 +28628,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (wpięty): paczka z pieczęcią"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (zapas): paczka z pieczęcią"
     },
     {
       "id": "route_gift_parcel_current",
@@ -28708,7 +28644,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (wpięty): paczka z pieczęcią"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (zapas): paczka z pieczęcią"
     },
     {
       "id": "route_gift_parcel_next",
@@ -28724,7 +28660,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (wpięty): paczka z pieczęcią"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (zapas): paczka z pieczęcią"
     },
     {
       "id": "route_gift_parcel_locked",
@@ -28740,7 +28676,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (wpięty): paczka z pieczęcią"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar (zapas): paczka z pieczęcią"
     },
     {
       "id": "route_gift_flame_done",
@@ -28805,6 +28741,390 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Dar, wariant zapasowy: dłoń z płomykiem Ektoplazmy"
+    },
+    {
+      "id": "route_good_horseshoe_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_horseshoe_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (wpięty): złota podkowa z iskrą"
+    },
+    {
+      "id": "route_good_horseshoe_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_horseshoe_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (wpięty): złota podkowa z iskrą"
+    },
+    {
+      "id": "route_good_horseshoe_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_horseshoe_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (wpięty): złota podkowa z iskrą"
+    },
+    {
+      "id": "route_good_horseshoe_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_horseshoe_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (wpięty): złota podkowa z iskrą"
+    },
+    {
+      "id": "route_good_clover_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_clover_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): czterolistna koniczyna"
+    },
+    {
+      "id": "route_good_clover_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_clover_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): czterolistna koniczyna"
+    },
+    {
+      "id": "route_good_clover_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_clover_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): czterolistna koniczyna"
+    },
+    {
+      "id": "route_good_clover_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_clover_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): czterolistna koniczyna"
+    },
+    {
+      "id": "route_good_halo_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_halo_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): lakowa pieczęć z aureolą"
+    },
+    {
+      "id": "route_good_halo_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_halo_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): lakowa pieczęć z aureolą"
+    },
+    {
+      "id": "route_good_halo_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_halo_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): lakowa pieczęć z aureolą"
+    },
+    {
+      "id": "route_good_halo_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_good_halo_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); dobry event (zapas): lakowa pieczęć z aureolą"
+    },
+    {
+      "id": "route_bad_warning_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_warning_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+    },
+    {
+      "id": "route_bad_warning_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_warning_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+    },
+    {
+      "id": "route_bad_warning_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_warning_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+    },
+    {
+      "id": "route_bad_warning_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_warning_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+    },
+    {
+      "id": "route_bad_skull_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_skull_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta czaszka"
+    },
+    {
+      "id": "route_bad_skull_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_skull_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta czaszka"
+    },
+    {
+      "id": "route_bad_skull_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_skull_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta czaszka"
+    },
+    {
+      "id": "route_bad_skull_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_skull_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta czaszka"
+    },
+    {
+      "id": "route_bad_seal_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_seal_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): rozłamana pieczęć"
+    },
+    {
+      "id": "route_bad_seal_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_seal_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): rozłamana pieczęć"
+    },
+    {
+      "id": "route_bad_seal_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_seal_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): rozłamana pieczęć"
+    },
+    {
+      "id": "route_bad_seal_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_seal_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): rozłamana pieczęć"
     },
     {
       "id": "route_wager_done",

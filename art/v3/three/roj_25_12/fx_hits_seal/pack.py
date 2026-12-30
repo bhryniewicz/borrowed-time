@@ -15,7 +15,7 @@ mix = lambda a, b, t: TOK[a] * (1 - t) + TOK[b] * t
 WAX, PLATE, MARK, IRON, HOT, FLAME, CORD, PAPER, INK, CRACK, EDGE = range(1, 12)
 
 # papier i farba prosto z dzisiejszego druku
-doc = np.asarray(Image.open(REPO / "assets/ui/form/form_credit.png").convert("RGB")).astype(float)
+doc = np.asarray(Image.open(Path(__file__).with_name("form_credit.png")).convert("RGB")).astype(float)
 body = doc[300:900, 60:820]
 lum = body.mean(-1); q = lambda p: body[np.abs(lum - np.percentile(lum, p)) < 1.5].mean(0)
 SHEET = [q(2) * .74, q(4), q(25), q(60), q(95)]

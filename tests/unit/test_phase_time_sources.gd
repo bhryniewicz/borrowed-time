@@ -1,18 +1,18 @@
 extends GutTest
-# Czas w petli pietra: dolewaja go tylko zrodla z phase.time_sources (automat, automat bitewny, bossowie).
+# Czas w petli pietra: dolewaja go tylko zrodla z phase.time_sources (automat, automat bitewny, bossowie, umowa).
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const S := 5.0
 const TIME_ITEMS: Array[StringName] = [&"discount", &"hour_vial", &"soul_wick", &"bloodletting"]
-const CUT: Array[StringName] = [&"kill", &"counter:hour_vial", &"credit", &"perk:clockwork_heart", &"crystal:quartz",
+const CUT: Array[StringName] = [&"kill", &"counter:hour_vial", &"perk:clockwork_heart", &"crystal:quartz",
 	&"double", &"blood_to_sand"]
 
 var rec: RefCounted = null
 
 
 func before_each() -> void:
-	rec = Recorder.new(["sand_added", "credit_offered", "borrowed_minute_used"])
+	rec = Recorder.new(["sand_added", "borrowed_minute_used"])
 
 
 func after_each() -> void:
@@ -30,7 +30,7 @@ func _adds(source: StringName) -> bool:
 func test_only_listed_sources_add_time() -> void:
 	Flow.start()
 	for ok: StringName in [ReelSystem.SOURCE_WIN, ReelClassPower.SOURCE, &"spell:overtime",
-			PhaseSystem.SOURCE_BOSS_KILL, &"debug"]:
+			PhaseSystem.SOURCE_BOSS_KILL, PhaseSystem.Encounter.Contracts.SOURCE, &"debug"]:
 		assert_true(_adds(ok), String(ok))
 	for cut in CUT:
 		assert_false(_adds(cut), String(cut))
@@ -57,13 +57,16 @@ func test_shop_sells_no_time() -> void:
 	assert_gt(Run.counter.shelf.size(), 0)
 
 
-func test_credit_is_not_offered() -> void:
+## Malo czasu: w sali nikt nie proponuje pozyczki (Dzial umow jest tylko pod „?”).
+func test_no_loan_when_time_runs_low() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.WAVE))
 	Run.chute.waves = 99
 	Hourglass.set_sand(DB.balance.s_to_ticks(10.0), &"test")
 	GameAPI.advance(5)
-	assert_eq(rec.call(&"count", "credit_offered"), 0)
+	assert_eq(GameAPI.available_actions().filter(func(a: Dictionary) -> bool:
+		return String(a["id"]).begins_with("credit") or a["id"] == &"contracts_sign"), [])
+	assert_eq(rec.call(&"count", "sand_added"), 0)
 
 
 func test_rescue_perk_does_not_save() -> void:

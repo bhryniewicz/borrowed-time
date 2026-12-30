@@ -44,7 +44,7 @@ RAMP = {
 ROUGH = {"stone_l": .24, "stone": .2, "stone_d": .15, "iron": .09, "iron_l": .08, "hopper": .10, "brass": .26, "wood": .12, "powder": .16, "salt": .2, "silver": .1, "herb": .2, "cloth": .10}
 # papier z dzisiejszego dokumentu gry
 FLOOR = "/tmp/claude-0/s/944135267093/scratchpad/poprawki/pulapki_v2/01_plansza_spoczynek.png"
-_b = np.asarray(Image.open(ROOT / "assets/ui/form/form_credit.png").convert("RGB")).astype(float)[300:900, 60:820]; _l = _b.mean(-1)
+_b = np.asarray(Image.open(ROOT / "art/v3/three/roj_25_12/fx_hits_seal/form_credit.png").convert("RGB")).astype(float)[300:900, 60:820]; _l = _b.mean(-1)
 PAPER = [_b[np.abs(_l - np.percentile(_l, q)) < 1.5].mean(0) * k for q, k in ((2, .5), (2, .72), (4, .88), (25, 1), (60, 1), (95, 1))]
 BAYER = np.array([[0, 2], [3, 1]]) / 4 - .375
 

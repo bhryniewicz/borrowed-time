@@ -1,4 +1,4 @@
-# Oferta obcej korporacji (przystanek `event` na trasie piętra), w układzie Działu Umów (CreditHourScreen): kantorek
+# Oferta obcej korporacji (przystanek `event` na trasie piętra), postać po lewej, druk po prawej: kantorek
 # firmy na całym ekranie, przedstawiciel z kwestią, druki umów. Dwa kroki: drzwi (SideDealDoors, gdy logika je daje),
 # potem 2–3 druki i PODPISZ na każdym. Odmowa = przejście dalej (route/go_next.gd): klik w następny przystanek
 # na pasku trasy. Na górze sztandar i pasek trasy,

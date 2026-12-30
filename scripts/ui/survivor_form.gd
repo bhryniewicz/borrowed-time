@@ -1,4 +1,4 @@
-# SurvivorForm – wspólne liczby stempla i pola pieczątki druków UNDEVIL INC. (ChoiceSheet, CreditHourForm, AbandonForm,
+# SurvivorForm – wspólne liczby stempla i pola pieczątki druków UNDEVIL INC. (ChoiceSheet, LevelSheet, AbandonForm,
 # SummaryGambleField). Sam druk losu Ocalonego (arkusze `fate_sheet_N`) zastąpił ChoiceSheet na wspólnym ekranie wyboru
 # (24.12.2026) – zostały tylko czasy stempla i rysunek wskazanego pola.
 class_name SurvivorForm
@@ -10,6 +10,8 @@ const FIELD_TINT := 0.1
 const FALL_S := 0.15
 const HOLD_S := 0.09
 const LIFT_S := 0.20
+const SHAKE := [Vector2(3, 5), Vector2(-3, -3), Vector2(2, 3), Vector2(-2, -2), Vector2(1, 1)]  # drganie po uderzeniu
+const SHAKE_STEP_S := 0.034
 
 
 ## Wskazane pole: grubsze kreski na tych samych miejscach co nadruk i lekki tusz pod nimi.

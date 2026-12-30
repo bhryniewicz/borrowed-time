@@ -1,7 +1,6 @@
-# Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Paser, Dar, Zakład diabła albo zły event
-# spod „?”. Ekran przystanku na pełnym ekranie (projekt STAGE, prawy
-# panel schowany): tło, sztandar, pasek trasy u góry (RouteStop dokłada go
-# PanelTabs).
+# Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Paser, Dar, Zakład diabła, a spod „?” także
+# Dział umów i złe eventy. Ekran przystanku na pełnym ekranie (projekt STAGE, prawy panel schowany): tło, sztandar,
+# pasek trasy u góry (RouteStop dokłada go PanelTabs).
 # Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska
 # (route/go_next.gd); Esc – menu pauzy, bo spotkanie nie wraca. Tło i sztandar podaje widok (`bg`, `title`);
 # postać na ilustracji stoi po lewej, druki po prawej.
@@ -19,6 +18,7 @@ const VIEWS := {
 	"capsule_escape": BAD,
 	"broken_drum": BAD,
 	"clockmaker": BAD,
+	"contracts": preload("res://scripts/ui/encounter/contracts_view.gd"),
 }
 const STAGE := Vector2(1920, 1080)
 const BG_FOCUS := Vector2(0.0, 0.5)  # pole węższe niż ilustracja: ucinany prawy brzeg, postać zostaje

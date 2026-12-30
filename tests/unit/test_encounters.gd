@@ -1,6 +1,7 @@
 extends GutTest
 # Spotkania na trasie (EncounterSystem, phase.route.encounters): miejsca i limity, Paser, dar, zaklad diabla,
 # zle eventy (tylko pod „?”), wezel trasy i przejscie dalej, pokoj „?”, zapis w srodku, boty, walidacja.
+# Dzial umow: test_encounter_contracts.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -102,6 +103,7 @@ func test_places_and_limits() -> void:
 	assert_eq(bad, [] as Array[String])
 	assert_eq(kinds.size(), 3)
 	assert_false(Route.BAD.any(func(k: String) -> bool: return kinds.has(k)), "zle eventy tylko pod „?”")
+	assert_false(kinds.has("contracts"), "Dzial umow tylko pod „?”")
 
 
 func test_chance_from_data_and_one_per_floor() -> void:
@@ -667,7 +669,7 @@ func test_save_in_the_middle_of_a_bad_event() -> void:
 func test_inside_mystery_room() -> void:
 	for kind: String in Route.ENCOUNTERS:
 		_start(["mystery"], {"phase.route.choice.mystery.weights": {kind: 1, "standard": 0.000001}},
-			{"blood": 100, "vessels": 1})
+			{"blood": 300, "vessels": 1})
 		var node: Dictionary = _phase()["route"][1]
 		assert_eq([_phase()["phase"], node["kind"], node["state"], node["room"], node["inside"]],
 			["encounter", "mystery", "current", "mystery", kind], kind)

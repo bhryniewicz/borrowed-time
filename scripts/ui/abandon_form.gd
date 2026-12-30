@@ -1,5 +1,5 @@
 # AbandonForm – druk „Zerwanie zlecenia” (REZYGNACJA R-1): potwierdzenie porzucenia zapisanego zlecenia, arkusz z tej
-# samej rodziny co druk działu umów (CreditHourForm): papier `form_abandon` (art/v3/gen_abandon_form.py), tekst pismem
+# samej rodziny co druki poziomów: papier `form_abandon` (art/v3/gen_abandon_form.py), tekst pismem
 # maszynowym (DocFont). Z lewej jedno zdanie skutku na linijkach, z prawej pole stempla z bladym napisem PORZUĆ ZLECENIE
 # (jak ZBUDUJ na drukach Maszyn). Klik w pole = stempel porzucenia (`stamp_abandoned`); odcisk zostaje i dopiero
 # wtedy idzie odpowiedź.
@@ -197,8 +197,8 @@ func _apply_stamp() -> void:
 	if not _hit and _stamp_t >= SurvivorForm.FALL_S:
 		_hit = true
 		AudioHub.play("stamp_hit")
-	var i := int((_stamp_t - SurvivorForm.FALL_S) / CreditHourForm.SHAKE_STEP_S)
-	var jolt: Vector2 = CreditHourForm.SHAKE[i] if _hit and i < CreditHourForm.SHAKE.size() and ScreenFX.enabled() \
+	var i := int((_stamp_t - SurvivorForm.FALL_S) / SurvivorForm.SHAKE_STEP_S)
+	var jolt: Vector2 = SurvivorForm.SHAKE[i] if _hit and i < SurvivorForm.SHAKE.size() and ScreenFX.enabled() \
 		else Vector2.ZERO
 	_sheet.position = _home() + jolt
 	_imprint.visible = _hit and (still or _stamp_t >= up_at)

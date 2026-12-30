@@ -2,7 +2,7 @@
 # (BannerCloth) pośrodku pola, jeden wiersz gotykiem „P-001 - Otchłań”, długość dopasowana do napisu. Zwinięty wałek
 # wysuwa się zza górnej krawędzi i rozwija w dół; po chwili zwija się z powrotem i chowa za krawędź.
 # Po `setup` węzeł ma `size` i leży w stanie spoczynku; `pose(into, out)` ustawia ruch (0…1 każde).
-# Najdłuższy sztandar (MID_MAX) mieści się na środku pola między ścianą a kwitem oferty przy panelu (CreditHourOffer).
+# Najdłuższy sztandar (MID_MAX) mieści się na środku pola między ścianą a prawym panelem.
 class_name FloorSignBanner
 extends Control
 

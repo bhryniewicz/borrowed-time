@@ -71,7 +71,6 @@ var _toasts: Array[Dictionary] = []  # {node, t}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
 var _phase_hud: PhaseHud  # pętla piętra: licznik fal, boss, start fali, „Co dalej?”
-var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
 var _suspicion := SUSPICION.new()
@@ -93,17 +92,14 @@ func _ready() -> void:
 	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_top_layer)
 	add_child(UiTip.new())  # dymki silnika: wygląd druków, nie zasłaniają wskazanego elementu
-	_credit_offer = CreditHourOffer.new()
-	_play.add_child(_credit_offer)
-	_play.move_child(_credit_offer, _overlay.get_index())  # pod dymkami i nakładkami pola
 	var floor_sign := FloorSign.attach(_play)  # podpis lokacji przy wejściu na piętro
-	_play.move_child(floor_sign, _overlay.get_index())
+	_play.move_child(floor_sign, _overlay.get_index())  # pod dymkami i nakładkami pola
 	_phase_hud = PhaseHud.new()
 	_phase_hud.sign_view = floor_sign
 	_phase_hud.start_button.panel = %SidePanel
 	_phase_hud.start_button.letters.reels = %SidePanel.reels()
 	_play.add_child(_phase_hud)
-	_play.move_child(_phase_hud, _credit_offer.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
+	_play.move_child(_phase_hud, floor_sign.get_index())  # nad światem, pod sztandarem i dymkami
 	_pay = PhasePaySlip.new()
 	_pay.hud = _phase_hud
 	_phase_hud.pay = _pay
@@ -194,7 +190,6 @@ func _process(delta: float) -> void:
 		_boss_fx.sync(snap, delta)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
 		_sync_perks(snap)
-		_credit_offer.sync(snap.get("credit", {}))
 		_suspicion.sync(snap.get("side_deals", {}), delta)
 	_tick_toasts(delta)
 
@@ -431,7 +426,6 @@ func _bind_screen_fx() -> void:
 
 
 func _on_life_started(_p: Dictionary) -> void:
-	_credit_offer.reset()
 	_place_perk_strip()
 	_close_shackle_pick()
 	_routed_souls = 0

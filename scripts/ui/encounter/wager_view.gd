@@ -1,7 +1,7 @@
 # Zakład diabła: pełny ekran z ilustracją autora, po prawej jedna karta – tytuł, STAWKA (ikona waluty i sama kwota;
 # bez szansy i bez „z ilu”, decyzja autora 30.12.2026) i dwa pola ze znakiem jak na raporcie (paper_sign_field.gd):
 # moneta = gram, X = odmawiam (przejście dalej). Po „gram” na środek ekranu spada moneta firmy (CoinTossView – ta
-# sama co na raporcie i w Dziale Umów), potem na karcie stoi wynik z kwotą, a na pole monety spada stempel.
+# sama co na raporcie), potem na karcie stoi wynik z kwotą, a na pole monety spada stempel.
 extends Control
 
 const Bits := preload("res://scripts/ui/encounter/encounter_bits.gd")
@@ -11,7 +11,7 @@ const SignField := preload("res://scripts/ui/paper_sign_field.gd")
 const TITLE := "UI_CHOICE_WAGER"
 const BG := &"encounter_wager_bg"
 const PAPER := &"form_worker_card"
-const REFUSE := &"form_sign_refuse"
+const REFUSE := &"form_sign_decline"
 const BOX := Bits.SHEET_BOX
 const PAD := Bits.SHEET_PAD
 const W := Bits.SHEET_W
@@ -27,8 +27,8 @@ const ICON_Y := 260.0
 const COUNT := Vector2(334, 74)  # y, wysokość
 const COUNT_PX := 64
 const COUNT_MANY_PX := 34
-const FIELD := Vector2(Bits.SHEET_COL_W, 150)
-const FIELD_Y := 440.0
+const FIELD := Vector2(Bits.SHEET_COL_W, SignField.FIELD_H)
+const FIELD_Y := 444.0
 
 var buttons: Array[Control] = []  # gram, odmawiam
 var coin: CoinTossView  # moneta – tylko na czas rzutu
@@ -108,7 +108,7 @@ func accept() -> void:
 	var r: Dictionary = _shell.call(&"decide", Wager.ACTION, {})
 	if r.is_empty():
 		return
-	_choose()
+	SignField.choose(buttons, buttons[0])
 	coin = CoinTossView.new()
 	coin.finished.connect(func() -> void:
 		coin.queue_free()
@@ -116,14 +116,6 @@ func accept() -> void:
 		_finish(r, false))
 	_shell.add_child(coin)  # nad paskiem trasy, na środku całego ekranu
 	coin.run(r["won"])
-
-
-## Moneta wybrana: jej znak zostaje czarny, X blednie.
-func _choose() -> void:
-	for f: SignField in buttons:
-		f.close(false)
-	buttons[0].modulate.a = 1.0
-	(buttons[0] as SignField).icon.self_modulate = Pal.VOID
 
 
 func _finish(r: Dictionary, still: bool) -> void:
@@ -134,7 +126,7 @@ func _finish(r: Dictionary, still: bool) -> void:
 		l.add_theme_color_override(&"font_color", col)
 	for l in _counts:
 		l.text = ("+" if won else "−") + l.text
-	_choose()
+	SignField.choose(buttons, buttons[0])
 	var f := buttons[0] as SignField
 	f.close(true)
 	f.use(SummaryGamble.VERDICT_WON if won else SummaryGamble.VERDICT_LOST)

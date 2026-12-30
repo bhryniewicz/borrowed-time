@@ -63,9 +63,9 @@ func test_sign_announces_first_place_and_leaves() -> void:
 	assert_eq(s.get_child_count(), 0, "zniknął")
 
 
-func test_sign_one_line_clear_of_credit_offer() -> void:
+func test_sign_one_line_clear_of_the_panel() -> void:
 	const FIELD_X := 1401.0  # pole gry bez prawego panelu
-	var free_x := FIELD_X - CreditHourOffer.GAP - CreditHourOffer.SIZE.x - CreditHourOffer.HALO_PAD
+	const MARGIN := 100.0
 	var keys: Array = range(1, 10).map(func(n: int) -> String: return "UI_CIRCLE_TITLE_%d" % n)
 	keys.append_array(["UI_FLOOR_HELL_NAME", "UI_FLOOR_PURGATORY_NAME", "UI_FLOOR_CRYPT_NAME", "UI_FLOOR_ARCHIVE_NAME",
 		"UI_FLOOR_ABYSS_NAME"])
@@ -77,7 +77,7 @@ func test_sign_one_line_clear_of_credit_offer() -> void:
 			b.setup(7, LevelPaper.circle_name(k))
 			assert_string_contains(b.line, "-007 - ")
 			assert_eq(b.line_px, FloorSignBanner.PX, "bez zmniejszania: " + b.line)
-			assert_lt((FIELD_X + b.size.x) * 0.5, free_x, "obok kwitu oferty: " + b.line)
+			assert_lt((FIELD_X + b.size.x) * 0.5, FIELD_X - MARGIN, "nie dochodzi do panelu: " + b.line)
 			b.free()
 	TranslationServer.set_locale(locale)
 

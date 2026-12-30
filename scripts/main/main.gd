@@ -24,7 +24,7 @@ const MENU_SCREENS := {
 }
 ## Ekrany, ktorych Esc nie zdejmuje w routerze (obsluga w main.gd: pauza → resume, menu glowne – nic).
 const ESC_LOCKED: Array[StringName] = [&"main_menu", &"pause_menu",
-	&"character_select", CreditHourScreen.ID]
+	&"character_select"]
 const DEBUG_KEYS := {
 	KEY_F1: &"debug_add_sand", KEY_F2: &"debug_remove_sand", KEY_F3: &"debug_pause", KEY_F4: &"debug_end_life",
 	KEY_F6: &"debug_end_life", KEY_F7: &"debug_add_scars", KEY_F9: &"debug_add_crystals",
@@ -56,7 +56,6 @@ func _ready() -> void:
 		router.register(id, FLOW_SCREENS[id])
 	for id2: StringName in MENU_SCREENS:
 		router.register(id2, MENU_SCREENS[id2])
-	router.register(CreditHourScreen.ID, "res://scenes/screens/credit_hour/credit_hour.tscn")
 	router.esc_locked = ESC_LOCKED
 	router.show(&"cellar")
 	if ResourceLoader.exists(TUTORIAL_HUB):
@@ -152,8 +151,6 @@ func _on_screen_opened(p: Dictionary) -> void:
 	var id := StringName(str(p.get("id", "")))
 	if id == GameAPI.SCREEN_SHARE_TRACK:
 		_show_share_track()
-	elif id == CreditHourScreen.ID:
-		router.show(id)  # zdejmuje się sam po `screen_closed` (najpierw widać odcisk pieczątki)
 	elif FLOW_SCREENS.has(id):
 		_show_flow(id, p)
 

@@ -11,6 +11,7 @@ extends "res://tests/scenes/phase_hud_probe.gd"
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const WALLET := {"blood": 180, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
 const RICH := {"blood": 640, "souls": 24, "scrap": 3, "crystals": {}}
+const OFFICE := {"blood": 640, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
 const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
 ## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
 ## „room” wyjście aż do sali („fight” i start walki),
@@ -31,6 +32,8 @@ const CASES: Array[Array] = [
 	["mentor_po", "gift", 5, WALLET, "take", {"variant": "mentor"}],
 	["zaklad", "wager", 5, WALLET, "", {"wager.currencies": ["blood"]}],
 	["zaklad_krysztaly", "wager", 5, WALLET, "", {"wager.currencies": ["crystal"], "wager.pct_min": 0.7}],
+	["zaklad_najechanie", "wager", 5, WALLET, "hover", {"wager.currencies": ["blood"]}],
+	["zaklad_najechanie_x", "wager", 5, WALLET, "hover_last", {"wager.currencies": ["blood"]}],
 	["zaklad_rzut", "wager", 5, WALLET, "toss", {"wager.currencies": ["blood"]}],
 	["zaklad_wynik_wygrana", "wager", 5, WALLET, "win", {"wager.currencies": ["blood"]}],
 	["zaklad_wynik_przegrana", "wager", 5, WALLET, "lose", {"wager.currencies": ["blood"]}],
@@ -46,9 +49,14 @@ const CASES: Array[Array] = [
 	["zegarmistrz", "clockmaker", 5, RICH, "", {}],
 	["zegarmistrz_nie_stac", "clockmaker", 5, WALLET, "", {}],
 	["zegarmistrz_po_stracie", "clockmaker", 5, RICH, "yield", {}],
+	["umowy", "contracts", 5, OFFICE, "", {}],
+	["umowy_najechanie", "contracts", 5, OFFICE, "hover", {}],
+	["umowy_nie_stac", "contracts", 5, WALLET, "", {}],
+	["umowy_po", "contracts", 5, OFFICE, "take", {}],
 ]
 const ALL_SIGNS: Array[String] = ["crystal", "gift", "wager"]
-const BAD := preload("res://scripts/systems/floor_route.gd").BAD  # złe eventy: tylko pod „?”
+const ROUTE := preload("res://scripts/systems/floor_route.gd")
+const HIDDEN: Array[String] = ROUTE.BAD + [ROUTE.CONTRACTS]  # tylko pod „?”
 const VESSELS := 2  # zajęte naczynia Alembiku
 const PATH := "phase.route.encounters."
 const FILM_REST := Vector2(700, 1000)
@@ -68,6 +76,8 @@ func _setup() -> void:
 		if _arg["set"] in ["", "pasek"]:
 			_begin("gift", 5, WALLET, {"wager.currencies": ["blood"]})
 			await _shot("pasek")
+		if _arg["set"] in ["", "odkryte"]:
+			await _revealed()
 		var cases := CASES
 		if _arg["variant"] != "":
 			cases = [["dar_" + str(_arg["variant"]), "gift", 5, WALLET, "", {"variant": _arg["variant"]}]]
@@ -78,15 +88,34 @@ func _setup() -> void:
 	get_tree().quit()
 
 
+## Dwa pokoje „?” pod rząd: najpierw zły event, potem dobry – znaki na pasku po odkryciu.
+func _revealed() -> void:
+	_begin("saboteur", 5, WALLET, {}, ["", "mystery"])  # między „?” zwykła sala
+	for room: String in ["saboteur", "gift"]:
+		DB.balance.override("phase.route.choice.mystery.weights", {room: 1, "standard": 0.000001})
+		while Run.phase.phase != PhaseSystem.CLEARED:
+			if Run.phase.phase == PhaseSystem.ENCOUNTER:
+				FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
+			GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+			GameAPI.advance(1)
+		while str(Run.phase.route_nodes()[PhaseHud.ROUTE.spot(Run.phase.route_nodes())]["inside"]) != room:
+			FLOW.go_on()
+			if Run.phase.phase != PhaseSystem.ENCOUNTER:
+				GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+				GameAPI.advance(1)
+		await _shot("odkryty_" + room)
+
+
 ## Oczyszczona pierwsza sala; dalej na trasie `stop`, potem wszystkie trzy znaki.
-func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary) -> void:
+func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary,
+		then: Array = []) -> void:
 	DB.reset_overrides()
-	var bad := stop in BAD
+	var bad := stop in HIDDEN
 	var plan: Array = [{"kind": "wave", "count": 2},
 		{"kind": "wave", "count": 4, "stops": ["mystery" if bad else stop]}]
-	for s in ALL_SIGNS:
+	for s: String in then + ALL_SIGNS:
 		if s != stop:
-			plan.append({"kind": "wave", "count": 4, "stops": [s]})
+			plan.append({"kind": "wave", "count": 4, "stops": [s] if s != "" else []})
 	plan.append({"kind": "horde", "count": 4})
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
 	var all := {"phase.enabled": true, PATH + "max_same_per_floor": 9, "phase.transitions.start_title": false,
@@ -130,9 +159,9 @@ func _case(c: Array) -> void:
 					break
 		"yield":
 			s.view.buttons[1].emit_signal(&"pressed")
-		"hover":
+		"hover", "hover_last":
 			_cursor = ProbeCursor.add_to(self, FILM_REST)
-			_target = s.view.buttons[0].get_global_rect().get_center() + Vector2(60, 40)
+			_target = s.view.buttons[0 if c[4] == "hover" else -1].get_global_rect().get_center() + Vector2(60, 40)
 		"leave":
 			FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
 		"room", "fight":

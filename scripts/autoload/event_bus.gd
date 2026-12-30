@@ -142,7 +142,8 @@ signal choice_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal room_mystery_revealed(payload: Dictionary)
 ## Spotkanie na trasie (EncounterSystem; po phase_changed encounter, zegar stoi): {depth, wave,
-## kind (crystal|gift|wager; tylko mystery: saboteur|capsule_escape|broken_drum|clockmaker), source (route|mystery),
+## kind (crystal|gift|wager; tylko mystery: contracts|saboteur|capsule_escape|broken_drum|clockmaker),
+## source (route|mystery),
 ## data [jak snapshot run.phase.encounter.data]}.
 @warning_ignore("unused_signal")
 signal encounter_opened(payload: Dictionary)
@@ -155,6 +156,10 @@ signal encounter_closed(payload: Dictionary)
 ## alembic_escaped; {} po wykupie), broken_drum: dud_next true, clockmaker: cut_s (0 po wykupie).
 @warning_ignore("unused_signal")
 signal encounter_resolved(payload: Dictionary)
+## Podpisana umowa w Dziale umow (kara pobrana, czas doliczony): {index, term, kind (blood|crystal|shackle), amount,
+## crystal ("" | id), shackles [id], sand_s, depth}. Odmowa: samo encounter_closed z used false.
+@warning_ignore("unused_signal")
+signal contract_signed(payload: Dictionary)
 ## Wymiana u Pasera (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
 ## (blood|souls|scrap|crystal), amount, pay_crystal ("" | id), crystal (dostany), depth}.
 @warning_ignore("unused_signal")
@@ -604,26 +609,6 @@ signal counter_restocked(payload: Dictionary)
 ## Platny reset sklepu (21.12.2026) {currency, price, resets, offer, life_time_s}.
 @warning_ignore("unused_signal")
 signal counter_reset(payload: Dictionary)
-## Godzina na kredyt (22.12.2026, CreditSystem): oferta {timer_s, sand_s, wave, life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_offered(payload: Dictionary)
-## Wzieta {term, kind, amount (pobrana kara), crystal, crystals, shackles, waiver: declined|won|lost, sand_s,
-## life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_taken(payload: Dictionary)
-## Timer minal {life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_expired(payload: Dictionary)
-## Ekran zamkniety bez wziecia {timer_s, life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_declined(payload: Dictionary)
-## Aneks „Umorzenie kary” dostepny (z otwarciem ekranu) {chance, loss_mult, life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_waiver_offered(payload: Dictionary)
-## Zaklad rozstrzygniety {term, kind, accepted, won, side: demon|controller, state: won|lost, chance, amount, penalty,
-## ends_run (przegrana bez pokrycia: credit_take konczy zycie, life_ended.reason credit_gamble), life_time_s}.
-@warning_ignore("unused_signal")
-signal credit_waiver_resolved(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal boost_started(payload: Dictionary)
 @warning_ignore("unused_signal")

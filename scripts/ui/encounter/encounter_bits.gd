@@ -4,6 +4,7 @@ extends RefCounted
 
 const Deal := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const CRYSTAL := "crystal"
+const SHACKLE := "shackle"
 const ICONS := {"blood": &"side_cur_v6_blood", "souls": &"side_cur_v6_soul", "scrap": &"icon_scrap"}
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
@@ -17,7 +18,7 @@ const HEAD_RIGHT := 26.0
 const SHEETS_RIGHT := 1700.0
 const TRADE_RIGHT := 1812.0
 const SHEETS_MID := 600.0  # środek w pionie
-const SHEET_BOX := Vector2(560, 640)  # jeden druk: Dar, złe eventy, Zakład; papier ma 600 px, więc bez rozciągania
+const SHEET_BOX := Vector2(560, 640)  # jeden druk (wszystko poza Paserem); papier ma 600 px, więc bez rozciągania
 const SHEET_PAD := 40.0
 const SHEET_W := SHEET_BOX.x - SHEET_PAD * 2.0
 const SHEET_COL_W := 232.0  # jedna z dwóch kolumn (pola ze znakami)
@@ -45,11 +46,13 @@ static func crystals(id: String, n: int) -> String:
 	return text("ENCOUNTER_CRYSTAL_N_FMT", {"n": n, "what": what})
 
 
-## Ikona waluty wysoka na `h`, a kryształu – w kadrze `h` × `h`; środek w `mid`.
+## Ikona waluty wysoka na `h`, a kryształu i Kajdan – w kadrze `h` × `h`; środek w `mid`. Kryształ bez id: kwarc.
 static func icon(kind: String, crystal: String, h: float, mid: Vector2) -> TextureRect:
 	var t: TextureRect
 	if kind == CRYSTAL:
-		t = UiAssets.boxed(StringName("icon_crystal_" + crystal), Vector2.ONE * h)
+		t = UiAssets.boxed(StringName("icon_crystal_" + (crystal if crystal != "" else "quartz")), Vector2.ONE * h)
+	elif kind == SHACKLE:
+		t = UiAssets.boxed(&"counter_item_shackles", Vector2.ONE * h)
 	else:
 		t = TextureRect.new()
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE

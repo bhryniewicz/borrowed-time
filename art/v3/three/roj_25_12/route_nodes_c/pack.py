@@ -15,7 +15,8 @@ TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
 KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery",
-         "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager")
+         "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager", "good_horseshoe", "good_clover", "good_halo",
+         "bad_warning", "bad_skull", "bad_seal")
 WIDE = ("boss", "floor_boss")
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
@@ -60,6 +61,8 @@ RAMP |= {24: [AMETHYST[0] * .55, AMETHYST[0], AMETHYST[1], (AMETHYST[1] + AMETHY
 ENAMEL["crystal"] = [C["void"] * .7 + AMETHYST[0] * .1, C["void-2"] * .7 + AMETHYST[0] * .2, C["panel"] * .55 + AMETHYST[0] * .35,
                      C["panel"] * .45 + AMETHYST[0] * .55]
 ENAMEL["gift_palm"] = ENAMEL["gift_parcel"] = ENAMEL["gift_flame"] = ENAMEL["battle"]
+ENAMEL["good_horseshoe"] = ENAMEL["good_clover"] = ENAMEL["good_halo"] = ENAMEL["battle"]
+ENAMEL["bad_warning"] = ENAMEL["bad_skull"] = ENAMEL["bad_seal"] = ENAMEL["mini_boss"]
 ENAMEL["wager"] = [C["void-deep"], mid("void", "scab-dark", .5), mid("void-2", "scab-dark", .7), mid("scab-dark", "scab", .35)]
 VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 

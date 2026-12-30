@@ -14,7 +14,8 @@ const PATH := "phase.route.choice."
 const FIRM := {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1}
 const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event",
 	"crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
-## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia): test_encounters.
+## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia) i Dzial umow (czegos na kare): takze
+## test_encounters.
 const MEETINGS := ["crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
 ## Sala, drzwi zamiast drugiej sali, sala, horda; drugi plan tylko po to, zeby pierwsze pietro nie mialo bossa glownego.
 const PLAN := [
@@ -219,6 +220,23 @@ func test_two_mini_bosses_in_a_row() -> void:
 		var kinds: Array = range(5).map(func(i: int) -> String: return Run.phase.entry_kind(i))
 		assert_eq(kinds.slice(mini(at, 1), mini(at, 1) + 2), ["mini", "mini"], "wpis %d" % at)
 		Flow.stop()
+
+
+## Dzial umow jest za „?” tylko wtedy, gdy gracza stac na jakas kare; na trasie wciaz „?”.
+func test_contracts_only_with_something_to_pay() -> void:
+	_open()
+	Run.crystals = {}
+	Run.blood = 0
+	assert_false(Choice.mystery_pool(Run.phase).has("contracts"))
+	Run.crystals = {&"quartz": 1}
+	assert_eq(Choice.mystery_pool(Run.phase)["contracts"], float(DB.balance.get_value(PATH + "mystery.weights.contracts")))
+	DB.balance.override(PATH + "mystery.weights", {"contracts": 1})
+	assert_true(_enter())
+	assert_eq([Run.phase.phase, Run.phase.encounter.kind], [PhaseSystem.ENCOUNTER, "contracts"])
+	assert_eq(_of("room_mystery_revealed").back()["kind"], "contracts")
+	var node: Dictionary = _snap()["route"][1]
+	assert_eq([node["room"], node["inside"]], ["mystery", "contracts"])
+	_check_save("contracts")
 
 
 func test_same_seed_same_room() -> void:

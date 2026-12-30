@@ -1,6 +1,6 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dziale
-# UDZIAŁY, pod kwotą (autor 30.12.2026), dwa równe pola wyboru ze znakami na całą szerokość druku, jak w Dziale
-# Umów: z lewej moneta – WSZYSTKO ALBO NIC, z prawej dłoń – BIORĘ (premia bez zmian), bez szans i kwot (decyzja
+# UDZIAŁY, pod kwotą (autor 30.12.2026), dwa równe pola wyboru ze znakami na całą szerokość druku, jak w Zakładzie
+# diabła: z lewej moneta – WSZYSTKO ALBO NIC, z prawej dłoń – BIORĘ (premia bez zmian), bez szans i kwot (decyzja
 # autora, jak w Alembiku). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
 # a jedyna pieczątka spada na stałe pole na dole druku (`SummarySheet.field`): worek (premia razy win_mult), demon
 # (premia przepadła) albo – po BIORĘ – zwykła pieczątka firmy, także po przegranej. Wybrany znak zostaje czarny,
@@ -8,7 +8,7 @@
 class_name SummaryGambleDrum
 extends SummaryGamble
 
-const BOX := Vector2(369, 142)
+const BOX := Vector2(369, SignField.FIELD_H)
 const STAKE := Rect2(Vector2(28, 0), BOX)
 const TAKE := Rect2(Vector2(409, 0), BOX)  # prawy brzeg = brzeg paska druku
 const IN_S := 0.2
@@ -62,10 +62,7 @@ func choose(stake: bool) -> void:
 	get_viewport().gui_release_focus()  # Enter w trakcie losowania ma je pominąć
 	var accepted := _settle_in_logic(stake)
 	var picked := _stake if accepted else _take  # odrzucony zakład = premia bez zmian
-	for f: SignField in [_take, _stake]:
-		f.close(false)
-	picked.modulate.a = 1.0
-	picked.icon.self_modulate = Pal.VOID
+	SignField.choose([_take, _stake], picked)
 	if not accepted:
 		_drop(SignField.FIRM, closed.emit)
 		return

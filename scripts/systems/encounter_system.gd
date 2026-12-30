@@ -4,6 +4,7 @@
 #   crystal – Paser: kilka wymian „oddajesz X, dostajesz krysztal”, najwyzej jedna (encounters/crystal_trade.gd);
 #   gift – ktos daje jedna rzecz za darmo (encounters/gift.gd);
 #   wager – diabel stawia czesc jednej z walut gracza na rzut moneta (encounters/wager.gd);
+#   contracts – Dzial umow, tylko w pokoju „?”: dodatkowy czas za jedna z kar albo odmowa (encounters/contracts.gd);
 #   zle eventy, tylko w pokoju „?” (Route.BAD; wspolne akcje encounter_accept i encounter_pay: encounters/bad_event.gd):
 #   saboteur, capsule_escape, broken_drum, clockmaker. Po decyzji: zdarzenie encounter_resolved.
 # Tresc losuje sie przy wejsciu (strumien encounter; rzut zakladu: wager) i siedzi w zwyklych slownikach (`data`,
@@ -22,6 +23,7 @@ const Saboteur := preload("res://scripts/systems/encounters/saboteur.gd")
 const CapsuleEscape := preload("res://scripts/systems/encounters/capsule_escape.gd")
 const BrokenDrum := preload("res://scripts/systems/encounters/broken_drum.gd")
 const Clockmaker := preload("res://scripts/systems/encounters/clockmaker.gd")
+const Contracts := preload("res://scripts/systems/encounters/contracts.gd")
 const PATH := Route.ENCOUNTER_PATH
 const STREAM := Route.ENCOUNTER_STREAM
 const KIND: StringName = &"encounter"
@@ -30,7 +32,8 @@ const FROM_ROUTE := "route"
 const FROM_MYSTERY := "mystery"
 ## Rodzaj -> czesc z draw() ({} = nie ma czego zaproponowac), actions(data), decide(data, params) i ACTION.
 const PARTS := {Route.CRYSTAL: CrystalTrade, Route.GIFT: Gift, Route.WAGER: Wager, Route.SABOTEUR: Saboteur,
-	Route.CAPSULE_ESCAPE: CapsuleEscape, Route.BROKEN_DRUM: BrokenDrum, Route.CLOCKMAKER: Clockmaker}
+	Route.CAPSULE_ESCAPE: CapsuleEscape, Route.BROKEN_DRUM: BrokenDrum, Route.CLOCKMAKER: Clockmaker,
+	Route.CONTRACTS: Contracts}
 
 ## Rodzaj trwajacego spotkania ("" = zadne).
 var kind: String = ""
@@ -46,9 +49,9 @@ static func _value(key: String, default: Variant = 0) -> Variant:
 
 
 ## Czy to spotkanie ma teraz sens (pokoj „?”): wlaczone, nie bylo go jeszcze na pietrze, diabel ma o co grac,
-## a zly event ma co popsuc.
+## zly event ma co popsuc, a Dzial umow – kare, na ktora gracza stac.
 static func can_open(what: String, plan: Array) -> bool:
-	if Route.BAD.has(what) and not PARTS[what].possible():
+	if (Route.BAD.has(what) or what == Route.CONTRACTS) and not PARTS[what].possible():
 		return false
 	return Route.encounters_left(what, plan) and (what != Route.WAGER or not Wager.currencies().is_empty())
 
@@ -123,7 +126,7 @@ static func validate(keys: Dictionary) -> Array[String]:
 		out.append(where + "enabled true|false, chance 0–1, max_per_floor i max_same_per_floor >= 0")
 	for what: String in Route.ENCOUNTERS:
 		var share := ("bad.weights." if Route.BAD.has(what) else "weights.") + what
-		if float(_value(share, -1.0)) < 0.0:
+		if what != Route.CONTRACTS and float(_value(share, -1.0)) < 0.0:
 			out.append("%s%s: waga >= 0" % [where, share])
 		check_keys(out, where + what, _value(what, {}), keys)
 		out.append_array(PARTS[what].validate(where + what, keys))

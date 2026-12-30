@@ -60,10 +60,10 @@ func advance_action() -> StringName:
 	return ADVANCE.get(Run.phase.phase, &"") if Run.is_alive else &""
 
 
-## Czy przejscie jest TERAZ mozliwe, czyli czy advance_action stoi na liscie akcji (menu, kredyt i Kajdany ja chowaja).
+## Czy przejscie jest TERAZ mozliwe, czyli czy advance_action stoi na liscie akcji (menu i Kajdany ja chowaja).
 func can_advance() -> bool:
 	return advance_action() != &"" and not GameAPI.menu_open and not GameAPI.main_menu_open \
-		and not Run.credit.is_open() and GameAPI.overlay() == Run.phase.overlay()
+		and GameAPI.overlay() == Run.phase.overlay()
 
 
 ## {waiting, action (id akcji PLAY, "" = teraz nie ma), next}. next = {} bez akcji, inaczej {kind: wave | horde

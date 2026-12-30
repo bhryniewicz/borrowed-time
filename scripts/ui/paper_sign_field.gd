@@ -4,10 +4,11 @@
 # i czytnik ekranu). Po wyborze pole gaśnie (bez myszy i fokusu) i czeka na odcisk (`use` + `imprint`).
 # Dłoń (zwykła decyzja) podbija wszędzie firmową pieczątkę UNDEVIL; własny odcisk, zależny od wyniku rzutu, ma tylko
 # moneta (autor 28.12.2026).
-# Używają: Dział Umów (CreditHourGamble, CreditHourSeal) i premia na raporcie (SummaryGambleDrum).
+# Używają: premia na raporcie (SummaryGambleDrum), Zakład, Dział umów i złe eventy (scripts/ui/encounter/).
 extends "res://scripts/ui/paper_stamp_field.gd"
 
 const SIGN := Vector2(200, 140)  # proporcje znaku
+const FIELD_H := 142.0  # wysokość pola: raport i Zakład, znak wszędzie tej samej wielkości
 const PAD_Y := 14.0
 const STAMP_PAD := 13.0
 const FADED_A := 0.42  # wyblakły nadruk
@@ -24,7 +25,6 @@ var hint := false:
 		_ink()
 var icon: TextureRect
 var _sign := &""
-var _keys := true  # czy pole łapie fokus
 
 
 func _init(r: Rect2, sign_id: StringName, key: String, why_box := Rect2(), why_px := 22) -> void:
@@ -33,16 +33,29 @@ func _init(r: Rect2, sign_id: StringName, key: String, why_box := Rect2(), why_p
 	word.text = String(TranslationServer.translate(key))
 	word.visible = false
 	accessibility_name = word.text
-	icon = TextureRect.new()
+	icon = _make_icon()
 	icon.name = "Sign"
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(icon)
 	focus_entered.connect(_ink)
 	focus_exited.connect(_ink)
 	_fit_sign()
 	_refresh()
+
+
+func _make_icon() -> TextureRect:
+	var t := TextureRect.new()
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+## Wybór między polami jednego druku: znak wybranego zostaje czarny, pozostałe bledną.
+static func choose(fields: Array, picked: Control) -> void:
+	for f: Control in fields:
+		f.close(false)
+	picked.modulate.a = 1.0
+	picked.icon.self_modulate = Pal.VOID
 
 
 func say(text: String) -> void:
@@ -78,7 +91,7 @@ func reopen() -> void:
 	super()
 	icon.modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	focus_mode = Control.FOCUS_ALL if _keys else Control.FOCUS_NONE
+	focus_mode = Control.FOCUS_ALL
 
 
 ## Znak na środku tego, co nad powodem odmowy.

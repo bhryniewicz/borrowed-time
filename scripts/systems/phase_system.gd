@@ -40,7 +40,7 @@
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
 # Pokoj „?” (przystanek mystery): to samo bez wyboru i bez wlasnej fazy – gracz od razu jest w wylosowanym pokoju.
 # Spotkania (EncounterSystem, pole encounter, faza ENCOUNTER; phase.route.encounters): Paser, dar albo zaklad
-#   diabla przed mala sala albo w pokoju „?”, zle eventy tylko w „?”; nakladka i pauza encounter,
+#   diabla przed mala sala albo w pokoju „?”, zle eventy i Dzial umow tylko w „?”; nakladka i pauza encounter,
 #   wyjscie: leave_encounter.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _enter_entry_room, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny,
@@ -207,7 +207,7 @@ static func on() -> bool:
 
 
 ## Czy zrodlo moze dolac czas: tylko phase.time_sources. Nazwa na liscie: automat
-## (z moca klasy) = reels, zaklecia = battle_reels, inne = zrodlo bez id (kill, credit, counter, perk, crystal…).
+## (z moca klasy) = reels, zaklecia = battle_reels, inne = zrodlo bez id (kill, contracts, counter, perk, crystal…).
 static func time_allowed(source: StringName) -> bool:
 	if not on() or source == GameAPI.KIND_DEBUG:
 		return true
@@ -474,7 +474,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			_visit_stops(Route.CHOICE)
 			return room
 		Encounter.CrystalTrade.ACTION, Encounter.Gift.ACTION, Encounter.Wager.ACTION, Encounter.Bad.ACTION, \
-				Encounter.Bad.ACTION_PAY:
+				Encounter.Bad.ACTION_PAY, Encounter.Contracts.ACTION:
 			return encounter.decide(params, id)
 		Encounter.ACTION_LEAVE:
 			release()

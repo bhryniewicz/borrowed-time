@@ -4,14 +4,17 @@ ilustracja autora / ComfyUI o tych samych id.
 
 Konwencja ilustracji postaci (char_screen_*): ciasny, ciemny fiolet, wielka sylwetka w kapturze na jasnej mgle, strzępione
 brzegi, czerwone płomienie, płaskie plamy farby (filtr Kuwahary) i mgła u dołu.
+30.12.2026: Dział umów to event na trasie (scripts/ui/encounter/contracts_view.gd). Gra używa już tylko tła i małego druku
+`form_credit_warning`; kwit, gwóźdź, pióro i wniosek N-1 (papier dla fx_hits_seal/pack.py) zdjęte z gry.
+
 Wyjście:
   assets/sprites/v3/credit_hour/credit-hour-bg.png  1920×1080 – urzędnik działu kadr przy biurku (postać w lewej
                                                     połowie, prawa strona spokojna – leży na niej druk),
   assets/sprites/v3/credit_hour/credit-hour-nail.png – gwóźdź, na którym wisi kwit,
   assets/sprites/v3/credit_hour/credit-hour-quill.png – pióro, którym podpisuje się wniosek,
   druki – papier, pasek i oderwane brzegi jak zlecenia poziomów (gen_char_forms.sheet):
-  assets/ui/form/form_credit.png  880×1032 – wniosek N-1: kreski rubryk (pola na pieczątkę rysuje gra),
-  assets/ui/form/form_credit_warning.png 880×420 – ostrzeżenie: przegrana kończy zlecenie (CreditHourWarning),
+  art/v3/three/roj_25_12/fx_hits_seal/form_credit.png  880×1032 – wniosek N-1: kreski rubryk (pola na pieczątkę rysuje gra),
+  assets/ui/form/form_credit_warning.png 880×420 – mały druk pytania (tutorial/ask_form.gd),
   assets/sprites/v3/credit_hour/credit-hour-offer.png 156×128 + -halo.png – kwit bez nadruku (przycisk oferty w Piwnicy)
                                                     i poświata najechania (HALO px z każdej strony),
 Teksty rysuje gra (UI, tokeny `Pal`).
@@ -418,7 +421,7 @@ def form():
             d.line([(x0, y), (x1, y)], fill=wf.RULE + (220,), width=1)
 
     img = cf.sheet(FORM_W, FORM_H, 173, draw, band=BAND, wear=0.26)
-    img.save(ROOT / "assets/ui/form/form_credit.png", optimize=True)
+    img.save(ROOT / "art/v3/three/roj_25_12/fx_hits_seal/form_credit.png", optimize=True)
     print("form_credit.png", img.size)
 
 

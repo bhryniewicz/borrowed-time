@@ -26,8 +26,14 @@ const TINTS := {"battle": Pal.ALARM, "mini_boss": Pal.BLOOD, "boss": Pal.BLOOD, 
 	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE, "crystal": VIOLET, "gift": Pal.GRACE, "wager": Pal.GOLD}
 ## Poświata w innym kolorze niż ramka: Zakład ma złotą ramkę w czerwonej łunie (samo złoto to Sklep, czerwień – walka).
 const HALOS := {"wager": Pal.BLOOD}
-## Znak Daru: paczka z pieczęcią (wybór autora 30.12.2026); dłoń z monetą i dłoń z płomykiem to warianty zapasowe.
-const GIFT_LOOKS: Array[String] = ["gift_parcel", "gift_palm", "gift_flame"]
+## Znak dobrego eventu (Dar, Mentor): złota podkowa zamiast paczki (autor 30.12.2026: „zmień z prezentu na coś innego”);
+## dalsze to warianty zapasowe, na końcu dawne znaki Daru.
+const GOOD_LOOKS: Array[String] = ["good_horseshoe", "good_clover", "good_halo", "gift_parcel", "gift_palm",
+	"gift_flame"]
+## Znak złego eventu: tablica ostrzegawcza z rogami; dalsze zapasowe. Złe są tylko pod „?”, więc znak widać po odkryciu.
+const BAD_LOOKS: Array[String] = ["bad_warning", "bad_skull", "bad_seal"]
+const GOOD := "gift"
+const BAD := preload("res://scripts/systems/floor_route.gd").BAD
 const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.VOID_DEEP}
 ## Firma z czarną ramką w stalowym rancie (autor 30.12.2026: „świecąca, ale czarna, metaliczne końce”).
 const METAL_FIRM := "sulphur"
@@ -53,8 +59,9 @@ const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akce
 ## Wygląd pokoju „?” na pasku – znak (RouteBar.node_id) i ramka: fiolet (autor 30.12.2026);
 ## LOOK_GOLD to stary wariant.
 static var mystery_look := LOOK_VIOLET
-## Wpięty znak Daru (z GIFT_LOOKS).
-static var gift_look := GIFT_LOOKS[0]
+## Wpięte znaki (z GOOD_LOOKS i BAD_LOOKS).
+static var good_look := GOOD_LOOKS[0]
+static var bad_look := BAD_LOOKS[0]
 
 ## Ekran już wychodzi: przystanek nie reaguje.
 var locked := false
@@ -91,9 +98,19 @@ static func halo(n: Dictionary) -> Color:
 	return HALOS.get(n["kind"], tint(n))
 
 
-## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, Dar – wybrana propozycja.
+## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, dobry i zły event – wpięty
+## znak.
 static func sign_of(kind: String) -> String:
-	return gift_look if kind == "gift" else kind
+	if kind == GOOD:
+		return good_look
+	return bad_look if kind in BAD else kind
+
+
+## Pokój „?”, w którym gracz już jest albo był, zdradza dobry lub zły event; wszystko inne (Dział umów, Paser, Zakład,
+## walka, Sklep) zostaje „?”.
+static func revealed(n: Dictionary) -> bool:
+	var inside := str(n.get("inside", ""))
+	return n["state"] in ["done", "current"] and (inside == GOOD or inside in BAD)
 
 
 static func is_metal(n: Dictionary) -> bool:

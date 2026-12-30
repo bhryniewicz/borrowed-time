@@ -195,6 +195,63 @@ function giftFlame() {
   ext(null, .6, .6, 'light', -4.6, -.4, 6, { shape: curve([[0, 1], [-3.2, -1.2], [-2.6, -5], [.6, -10.4], [3.4, -4.8], [3, -1]]) });
   palm();
 }
+/** Dobry event A: złota podkowa na szczęście, z gwoździami i iskrą w środku. */
+function goodHorseshoe() {
+  const o = [], n = [];
+  for (let i = 0; i <= 40; i++) { const a = Math.PI * (-.2 + 1.4 * i / 40), x = Math.cos(a), y = Math.sin(a); o.push([x * 18, 1 + y * 18.6]); n.push([x * 9.6, 1 + y * 10.4]); }
+  const foot = (s, y) => [[s * 16.4, y], [s * 17.4, y - 5.6], [s * 6.2, y - 5.6], [s * 7.2, y]];
+  ext([...o, [-13.6, -16.6], [-6.4, -16.6], ...n.reverse(), [6.4, -16.6], [13.6, -16.6]], 3, 1.6, 'gold', 0, 0, 0, { t: 2.4 });
+  for (const s of [-1, 1]) ext(foot(s, -13.6), 3, 1.2, 'gold', 0, 0, 2.4);
+  for (const a of [.02, .27, .73, .98]) { const q = Math.PI * a; ext(oct(-1.5, -2.2, 1.5, 2.2, .8), .5, .2, 'grip', Math.cos(q) * 13.8, 1 + Math.sin(q) * 14.4, 6, { r: [0, 0, Math.PI / 2 - q] }); }
+  spark(0, -2, 8.6, 5);
+}
+const spark = (x, y, r, z) => { const p = []; for (let i = 0; i < 8; i++) { const a = Math.PI * i / 4, q = i % 2 ? r * .27 : r; p.push([Math.sin(a) * q, -Math.cos(a) * q * 1.12]); } ext(p, .8, .5, 'light', x, y, z); };
+/** Dobry event B: czterolistna koniczyna. */
+function goodClover() {
+  same(() => horn([[0, 1], [2.4, 10], [8.6, 20]], 2.3, 'ghost', -1, .75));
+  for (let i = 0; i < 4; i++) {
+    const m = ext(null, 2, 2.2, 'ghost', 0, -3.6, i % 2 ? 2 : 0, { t: 2.6, r: [0, 0, Math.PI / 4 + i * Math.PI / 2],
+      shape: curve([[0, -1], [-6.4, -6.6], [-9.2, -12.6], [-6.6, -17.6], [-2, -17.6], [0, -14.8], [2, -17.6], [6.6, -17.6], [9.2, -12.6], [6.4, -6.6]]) });
+    m.castShadow = false;
+  }
+  same(() => { for (let i = 0; i < 4; i++) ext([[-.5, -2], [.5, -2], [.3, -10], [-.3, -10]], .4, 0, 'light', 0, -3.6, 8, { r: [0, 0, Math.PI / 4 + i * Math.PI / 2] }); });
+}
+/** Dobry event C: lakowa pieczęć z iskrą, na wstążkach, pod aureolą. */
+function goodHalo() {
+  for (const s of [-1, 1]) ext([[s * 1, 8], [s * 9.6, 5], [s * 12.6, 22], [s * 7.4, 19], [s * 4, 23]], 1.4, .6, 'light', 0, 0, 0);
+  ext(null, 2.4, 2, 'red', 0, 2.6, 3, { shape: curve([...Array(16)].map((_, i) => { const a = Math.PI * i / 8, r = 13.4 + (i % 2 ? .9 : -.9); return [Math.cos(a) * r, Math.sin(a) * r]; })) });
+  tor(8.9, .8, 'red', 0, 2.6, 7.4);
+  spark(0, 2.6, 7.4, 7.6);
+  tor(12, 1.9, 'gold', 0, -17, 6, { s: [1, .36, 1] });
+}
+/** Zły event A: czerwona tablica ostrzegawcza z rogami i wykrzyknikiem. */
+function badWarning() {
+  for (const s of [-1, 1]) horn([[s * 5, -9], [s * 12, -9.4], [s * 17.4, -14], [s * 16.4, -23.4]], 4, 'horn', 0, .08);
+  const tri = (k) => curve(mirror([[0, -17], [3.4, -14.6], [11.2, 0], [19.6, 14.8], [18.4, 18.8], [9, 19.4], [0, 19.4]].map(([x, y]) => [x * k, 5 + (y - 5) * k])));
+  ext(null, 3, 1.8, 'red', 0, 0, 2, { shape: tri(1), t: 2.4 });
+  ext(null, .8, .5, 'light', 0, 0, 7, { shape: tri(.74) });
+  ext([[-3.1, -6], [3.1, -6], [1.7, 7.4], [-1.7, 7.4]], .8, .5, 'ink', 0, 0, 8.4);
+  ball(2.7, 'ink', 0, 12.2, 8.6, { s: [1, 1, .5] });
+}
+/** Zły event B: pęknięta czaszka bez żuchwy, w głębi oczodołów żar. */
+function badSkull() {
+  const K = [1.16, 1.12, 1];
+  ext(null, 2, 4, 'bone', 0, 0, 1, { t: 4, s: K, shape: curve(mirror([[0, -18], [8.4, -16.6], [14, -10], [14.4, -2], [11.4, 4], [10.6, 9], [6.6, 11], [6.2, 16.6], [0, 17.6]])) });
+  same(() => { for (const s of [-1, 1]) ext(curve([[s * 2.2, .6], [s * 4, -5], [s * 9.4, -5.6], [s * 10.8, -.4], [s * 7.6, 4], [s * 3.4, 4]]).getPoints(4).map((p) => [p.x, -p.y]), .5, .1, 'ink', 0, 0, 7.4, { s: K }); });
+  for (const s of [-1, 1]) ball(1.7, 'eye', s * 7.6, -.6, 8.6);
+  ext([[0, 4.4], [2.2, 9], [0, 8], [-2.2, 9]], .4, .1, 'ink', 0, 0, 7.4, { s: K });
+  same(() => { for (const x of [-3.6, 0, 3.6]) ext([[x - .7, 12], [x + .7, 12], [x + .5, 18], [x - .5, 18]], .4, 0, 'ink', 0, 0, 7.4, { s: K }); });
+  ext([[1.6, -19], [6, -18.4], [3.4, -13.4], [7.2, -11.6], [2.4, -5.6], [3.6, -10.4], [-.8, -12]], .4, 0, 'ink', 0, 0, 7.4, { s: K });
+}
+/** Zły event C: lakowa pieczęć rozłamana zygzakiem na dwie połówki. */
+function badSeal() {
+  const zig = [[1.6, -19], [-3, -9.6], [4, -2.6], [-3.4, 5.4], [3, 12], [-1.4, 20]];
+  for (const s of [-1, 1]) {
+    const arc = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (.5 - i / 24), r = 17.6 + (i % 4 < 2 ? .9 : -.7); arc.push([s * Math.cos(a) * r, Math.sin(a) * r]); }
+    ext([...arc, ...zig], 3, 1.2, 'red', s * 3, s * 1.2, 1, { t: 2, r: [0, 0, -s * .12] });
+    same(() => { ext([[s * 4.6, -1.6], [s * 12, -6.4], [s * 11.4, .4], [s * 7, 2.2]], .5, .2, 'ink', s * 3, s * 1.2, 7, { r: [0, 0, -s * .12] }); });
+  }
+}
 /** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
 function wager() {
   for (const s of [-1, 1]) horn([[s * 7, -5], [s * 14.6, -8.6], [s * 19.4, -14.4], [s * 16.4, -23]], 5.2, 'red', 0, .08);
@@ -244,6 +301,12 @@ else if (kind.startsWith('cap')) {
   if (kind === 'gift_parcel') at(W / 2, mid - .8, .86, giftParcel);
   if (kind === 'gift_flame') at(W / 2 - 1.5, mid - .4, .86, giftFlame);
   if (kind === 'wager') at(W / 2, mid + 2, .9, wager);
+  if (kind === 'good_horseshoe') at(W / 2, mid + .6, .92, goodHorseshoe);
+  if (kind === 'good_clover') at(W / 2, mid + .6, .9, goodClover);
+  if (kind === 'good_halo') at(W / 2, mid + .2, .88, goodHalo);
+  if (kind === 'bad_warning') at(W / 2, mid + 1.4, .84, badWarning);
+  if (kind === 'bad_skull') at(W / 2, mid + 1.4, .92, badSkull);
+  if (kind === 'bad_seal') at(W / 2, mid + .6, .9, badSeal);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

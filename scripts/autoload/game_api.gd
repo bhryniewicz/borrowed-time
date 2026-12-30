@@ -177,7 +177,6 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 		GameMenu.close_pause(true)
 	Run.is_alive = false
 	Run.end_reason = reason
-	Run.credit.release()
 	Run.phase.release()
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
@@ -252,9 +251,6 @@ func _actions_base() -> Array[Dictionary]:
 		var offer := Run.phase.actions()
 		offer.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return offer
-	if alive and Run.credit != null and Run.credit.is_open():
-		out.append_array(Run.credit.actions())  # ekran Godziny na kredyt – tylko wziac albo zamknac
-		return out
 	if alive and Run.machines != null:
 		_floor_actions(out)
 		out.append_array(Run.phase.actions())
@@ -262,7 +258,6 @@ func _actions_base() -> Array[Dictionary]:
 		_schematic_actions(out)
 		_survivor_actions(out)
 		_helper_actions(out)
-		out.append_array(Run.credit.actions())
 		# Automat pull_lever; automat bitewny battle_pull.
 		out.append_array(Run.reels.actions() + Run.battle.actions())
 		out.append(Run.journal.action())
@@ -483,8 +478,6 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"buy_counter":
 			var bp: Dictionary = listed["params"]
 			result = Run.counter.buy(StringName(str(bp["item"])), bp)
-		&"credit_open", &"credit_take", &"credit_waiver_bet", &"credit_close":
-			result = Run.credit.decide(id, listed["params"])
 		&"counter_reset":
 			result = Run.counter.reset_offer()
 		&"insert_crystal":
@@ -531,7 +524,7 @@ func _decide(action: Dictionary) -> Dictionary:
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
 				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", \
 				&"close_order", &"choice_pick", &"crystal_trade_take", &"gift_take", &"wager_accept", \
-				&"encounter_accept", &"encounter_pay", &"leave_encounter":
+				&"encounter_accept", &"encounter_pay", &"contracts_sign", &"leave_encounter":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -715,9 +708,6 @@ func _settle_m4(summary: Dictionary) -> void:
 		summary["counter_uses"] = uses
 		summary["counter_resets"] = Run.counter.resets
 		summary["sand_bought_s"] = DB.balance.ticks_to_s(Run.counter.sand_bought_ticks)
-	if Run.credit != null:
-		summary["credit"] = {"state": String(Run.credit.state), "term": Run.credit.taken_term,
-			"waiver": String(Run.credit.waiver_state)}
 	var unused := 0
 	for c: Variant in Run.crystals:
 		unused += int(Run.crystals[c])

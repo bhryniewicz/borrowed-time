@@ -57,19 +57,37 @@ func test_every_node_has_its_picture() -> void:
 			assert_true(ROUTE.GATE.TINTS.has(k), k)
 
 
-## Dar to paczka z pieczęcią (dłonie zapasowe); w pokoju „?” żaden event się nie zdradza.
-func test_gift_sign_can_be_swapped() -> void:
-	var before := ROUTE.GATE.gift_look
-	assert_eq(before, "gift_parcel")
-	for look in ROUTE.GATE.GIFT_LOOKS:
-		ROUTE.GATE.gift_look = look
+## Dobry event to podkowa, zły – tablica ostrzegawcza; pozostałe znaki (także dawna paczka) są zapasowe.
+func test_event_signs_can_be_swapped() -> void:
+	var good := ROUTE.GATE.good_look
+	var bad := ROUTE.GATE.bad_look
+	assert_eq([good, bad], ["good_horseshoe", "bad_warning"])
+	assert_has(ROUTE.GATE.GOOD_LOOKS, "gift_parcel")
+	for look: String in ROUTE.GATE.GOOD_LOOKS + ROUTE.GATE.BAD_LOOKS:
+		ROUTE.GATE.good_look = look
+		ROUTE.GATE.bad_look = look
 		for s in STATES:
-			var id := ROUTE.node_id({"kind": "gift", "state": s})
-			assert_eq(id, StringName(ROUTE.FMT % [look, s]))
-			assert_true(UiAssets.has(id), id)
-	ROUTE.GATE.gift_look = before
-	for k: String in ["crystal", "gift", "wager"]:
-		assert_eq(ROUTE.node_id({"kind": k, "mystery": true, "state": "done"}), &"route_mystery_done", k)
+			for kind: String in ["gift", "saboteur"]:
+				var id := ROUTE.node_id({"kind": kind, "state": s})
+				assert_eq(id, StringName(ROUTE.FMT % [look, s]))
+				assert_true(UiAssets.has(id), id)
+	ROUTE.GATE.good_look = good
+	ROUTE.GATE.bad_look = bad
+
+
+## „?” zdradza tylko dobry i zły event, i dopiero po wejściu.
+func test_mystery_reveals_only_good_and_bad_events() -> void:
+	var signs := {"gift": "good_horseshoe", "saboteur": "bad_warning", "capsule_escape": "bad_warning",
+		"broken_drum": "bad_warning", "clockmaker": "bad_warning"}
+	for room: String in signs:
+		var n := {"kind": "mystery", "mystery": true, "inside": "", "state": "next"}
+		assert_eq(ROUTE.node_id(n), &"route_mystery_next_violet", room)
+		for s: String in ["current", "done"]:
+			assert_eq(ROUTE.node_id(n.merged({"inside": room, "state": s}, true)),
+				StringName(ROUTE.FMT % [signs[room], s]), room)
+	for room: String in ["contracts", "crystal", "wager", "shop", "battle"]:
+		assert_eq(ROUTE.node_id({"kind": "mystery", "mystery": true, "inside": room, "state": "done"}),
+			&"route_mystery_done", room)
 
 
 func test_bar_replaces_the_sign_and_reads_the_route() -> void:

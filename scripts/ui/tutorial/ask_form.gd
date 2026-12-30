@@ -100,9 +100,9 @@ func _apply_stamp() -> void:
 	if not _hit and _stamp_t >= SurvivorForm.FALL_S:
 		_hit = true
 		AudioHub.play("stamp_hit")
-	var i := int((_stamp_t - SurvivorForm.FALL_S) / CreditHourForm.SHAKE_STEP_S)
-	var shaken := _hit and i < CreditHourForm.SHAKE.size() and ScreenFX.enabled()
-	position = _home + (CreditHourForm.SHAKE[i] if shaken else Vector2.ZERO)
+	var i := int((_stamp_t - SurvivorForm.FALL_S) / SurvivorForm.SHAKE_STEP_S)
+	var shaken := _hit and i < SurvivorForm.SHAKE.size() and ScreenFX.enabled()
+	position = _home + (SurvivorForm.SHAKE[i] if shaken else Vector2.ZERO)
 	var field := choices[_chosen] as FIELD
 	field.imprint.visible = _hit and (still or _stamp_t >= UP_S)
 	_tool.visible = not still and _stamp_t < UP_S + SurvivorForm.LIFT_S

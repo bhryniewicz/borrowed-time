@@ -200,18 +200,8 @@
     "hour_vial_limit": 6
   },
   "credit": {
-    "_note": "Godzina na kredyt (CreditSystem) – decyzja autora 22.12.2026: jedna oferta na życie, timer w Piwnicy, trzy warunki (jeden spełniany od razu), bez długu i wyboru kwoty. Oferta raz, gdy piasek < offer.sand_below_s i fala >= offer.min_wave; wisi offer.timer_s (stoi w pauzie). terms: kind blood | crystal | shackle; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); shackle = losowe Kajdany od razu. Wszystkie liczby ROBOCZE",
+    "_note": "Dział umów (CreditSystem; autor 30.12.2026: spotkanie contracts w pokoju „?” zamiast karteczki w sali, bez zakładu o umorzenie): sand_s dodatkowego czasu za jedną z kar terms, spełnianą od razu. terms: kind blood | crystal | shackle; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); shackle = losowe Kajdany od razu (przy years.shackles_offered false pula jest pusta i tej kary nie da się wybrać). Wszystkie liczby ROBOCZE",
     "sand_s": 60,
-    "offer": {
-      "sand_below_s": 120,
-      "min_wave": 3,
-      "timer_s": 20
-    },
-    "waiver": {
-      "_note": "Aneks „Umorzenie kary” (26.12.2026, credit_waiver_bet): win_chance – szansa, że kara jest darowana; loss_mult – ile razy kara jest pobierana po przegranej (krew ×2, dwa kryształy, dwoje Kajdan); gdy gracza na to nie stać, przegrana kończy życie · ROBOCZE",
-      "win_chance": 0.5,
-      "loss_mult": 2
-    },
     "terms": [
       {
         "id": "blood",
@@ -545,7 +535,7 @@
     "risk_cap_pct": 150
   },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie, od 30.12.2026 także umowa z Działu umów – contracts; Sklep, zabójstwa, perki, kryształy nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "_note_floors": "Długość przebiegu (autor 27.12.2026: minimum 5, na razie do 8). base: piętra każdego przebiegu, na ostatnim pierwszy boss główny; deep: dno po odblokowaniu (pierwsze pokonanie tego bossa). Jedyne miejsce z liczbą pięter; plany, nazwy i pule pięter: data/floors.json",
     "floors": {"base": 5, "deep": 8},
     "floor_paths": {
@@ -578,7 +568,7 @@
     "battle_locks": ["counter", "build", "crystal", "survivor", "distill"],
     "break_locks": ["counter", "distill"],
     "break_lock_phases": ["wave"],
-    "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability"],
+    "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability", "contracts"],
     "reels_sand_mult": 0.1,
     "descend_offers_max": 2,
     "decision_pauses": true,
@@ -636,13 +626,13 @@
      "event": {"kind": "event", "weight": 2, "name_key": "UI_CHOICE_EVENT", "desc_key": "UI_CHOICE_EVENT_DESC"}
     },
     "mystery": {
-     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool, mini_boss albo spotkanie (crystal, gift, wager – phase.route.encounters) → waga; bad = wszystkie złe eventy razem (podział: encounters.bad.weights; są tylko pod „?”). Autor 30.12.2026: dary głównie pod „?”, dobre do złych jak 60 do 40, czyli gift 12 : bad 8; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
+     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool, mini_boss albo spotkanie (crystal, gift, wager, contracts – phase.route.encounters) → waga; bad = wszystkie złe eventy razem (podział: encounters.bad.weights; są tylko pod „?”). Autor 30.12.2026: dary głównie pod „?”, dobre do złych jak 60 do 40, czyli gift 12 : bad 8; contracts (Dział umów) tylko pod „?”, waga ROBOCZA; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
      "chance": 0.2,
      "max_doors": 1,
      "route": {"chance": 0.15, "max_per_floor": 2, "gap": 1},
      "name_key": "UI_CHOICE_MYSTERY",
      "desc_key": "UI_CHOICE_MYSTERY_DESC",
-     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2, "crystal": 1, "gift": 12, "wager": 1, "bad": 8},
+     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2, "crystal": 1, "gift": 12, "wager": 1, "contracts": 3, "bad": 8},
      "mini_boss": {"name_key": "UI_ROUTE_MINI_BOSS", "desc_key": "UI_CHOICE_MINI_BOSS_DESC"}
     }
    },
@@ -703,6 +693,11 @@
      "pct_min": 0.3,
      "pct_max": 0.7,
      "win_chance": 0.5
+    },
+    "contracts": {
+     "_note": "Dział umów, tylko w pokoju „?” (waga: choice.mystery.weights). Czas i kary: sekcja credit. Nie przychodzi, gdy gracza nie stać na żadną karę",
+     "name_key": "ENCOUNTER_CONTRACTS_NAME",
+     "desc_key": "ENCOUNTER_CONTRACTS_DESC"
     },
     "bad": {
      "_note": "Złe eventy (autor 30.12.2026) – tylko w pokoju „?”, nigdy jawnie na trasie · ROBOCZE. weights: podział wagi bad z choice.mystery.weights między eventy, które mogą się teraz trafić (capsule_escape: jest zajęte naczynie; clockmaker: jest piętro niżej; broken_drum: poprzedni zepsuty bęben już zużyty). penalty_key: opis kary; price: wykup w monetach (0 = bez wykupu)",
