@@ -1,9 +1,10 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock) – układ z 21.12.2026 (życzenie autora): ilustracja nowej
 # postaci na cały ekran (`char_screen_<id>`), malowana na oczach gracza przez niewidzialną rękę pędzlem
-# (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się: na dole na środku
-# sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu tylko
-# jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
-# gotowy; dopiero następne naciśnięcie przechodzi dalej.
+# (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się na dole, na jednej
+# osi pionowej (środek ekranu, autor 30.12.2026): napis `NEW CHARACTER UNLOCKED` – ten sam nagłówek co „Co dalej?”
+# (ChoiceFullscreen.head_label), łagodnie pulsujący (`ui.unlock_caption`; „Ogranicz ruch” – stoi) – a pod nim jeden
+# przycisk dalej (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu gotowy;
+# dopiero następne naciśnięcie przechodzi dalej.
 # Dopiero gdy obraz jest gotowy, z lewej wsuwa się karta pracownika nowej postaci – ten sam druk co na wyborze postaci
 # (CharInfoBody.card, ruch CharEnterPanel; „Ogranicz ruch” – od razu).
 # Pokazywana po rozliczeniu, przed podsumowaniem (kolejka `start_flow.unlocks_pending`). Bez demona.
@@ -12,9 +13,8 @@ class_name CharacterUnlockScreen
 extends Control
 
 const MARGIN := 32
-const CAPTION_PX := 44
-const CAPTION_BOTTOM := 40  # dół napisu nad dolną krawędzią ekranu
-const CAPTION_OUTLINE := 10
+const AXIS_X := 960.0  # wspólna oś napisu i przycisku
+const CAPTION_GAP := 16.0  # dół napisu nad przyciskiem
 const UI_FADE_S := 0.4
 
 var args: Dictionary = {}
@@ -54,16 +54,16 @@ func _ready() -> void:
 	CharInfoBody.fill(CharInfoBody.body_of(_info), _c)
 	var caption := _caption()
 	add_child(caption)
-	caption.size = caption.get_combined_minimum_size()
-	caption.position = Vector2(roundf((1920.0 - caption.size.x) * 0.5), 1080.0 - CAPTION_BOTTOM - caption.size.y)
 	var b := ArrowButton.forward("UI_CONTINUE_CAPS")
 	b.name = "Continue"
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.pressed.connect(_continue)
-	ScreenFit.mark(b, &"end", &"end")
+	ScreenFit.mark(b, &"center", &"end")
 	add_child(b)
-	b.position = Vector2(1920 - CharacterSelectScreen.BEGIN_RIGHT, 1080 - MARGIN) - b.size
+	b.position = Vector2(AXIS_X - b.size.x * 0.5, 1080.0 - MARGIN - b.size.y)
+	caption.size = caption.get_combined_minimum_size()
+	caption.position = Vector2(AXIS_X - caption.size.x * 0.5, b.position.y - CAPTION_GAP - caption.size.y)
 	_ui = [caption, b]
 	for c in _ui:
 		c.visible = false
@@ -73,36 +73,37 @@ func _ready() -> void:
 	ScreenFit.attach(self)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
 
 
-## Na dole na środku: `+ NEW CHARACTER UNLOCKED +` – maszynowy odcisk `bone` z obrysem `void-deep` i cieniem `ink`,
-## plusy pikselowe `blood`; bez tabliczki, wprost na ilustracji.
-func _caption() -> Control:
-	var row := UiBits.hbox(18)
-	row.name = "Caption"
-	for part: String in ["+", tr("UI_NEW_CHARACTER_UNLOCKED"), "+"]:
-		var plus := part == "+"
-		var l := UiBits.label(part, &"LabelPlaque" if plus else &"LabelTitle", Pal.BLOOD if plus else Pal.BONE)
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		CharBits.text_shadow(l, Pal.INK, 3)
-		if plus:
-			l.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # oś wielkich liter napisu
-		else:
-			DocFont.apply(l, CAPTION_PX, true)
-			l.add_theme_color_override(&"font_outline_color", Pal.VOID_DEEP)
-			l.add_theme_constant_override(&"outline_size", CAPTION_OUTLINE)
-			l.add_theme_constant_override(&"shadow_outline_size", CAPTION_OUTLINE)
-		row.add_child(l)
-	ScreenFit.mark(row, &"center", &"end")
-	return row
+## Napis tym samym krojem, rozmiarem i kolorem co tytuł „Co dalej?”.
+func _caption() -> Label:
+	var l := ChoiceFullscreen.head_label(tr("UI_NEW_CHARACTER_UNLOCKED"), ChoiceFullscreen.TITLE_PX, Pal.BONE)
+	l.name = "Caption"
+	ScreenFit.mark(l, &"center", &"end")
+	return l
 
 
-## Pod koniec malowania: napis i tabliczka wyłaniają się.
+## Łagodny puls napisu: przygasa do `alpha_min` i wraca, w kółko.
+func _pulse(caption: CanvasItem) -> void:
+	var half := _pulse_num("period_s") * 0.5
+	var tw := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(caption, "modulate:a", _pulse_num("alpha_min"), half)
+	tw.tween_property(caption, "modulate:a", 1.0, half)
+
+
+static func _pulse_num(key: String) -> float:
+	return float(DB.balance.get_value("ui.unlock_caption." + key, 1.0))
+
+
+## Pod koniec malowania: napis i przycisk wyłaniają się, napis zaczyna pulsować.
 func _show_ui() -> void:
 	for c in _ui:
 		c.visible = true
 		if Settings.reduce_motion:
 			continue
 		c.modulate.a = 0.0
-		create_tween().tween_property(c, "modulate:a", 1.0, UI_FADE_S)
+		var tw := create_tween()
+		tw.tween_property(c, "modulate:a", 1.0, UI_FADE_S)
+		if c.name == &"Caption":
+			tw.tween_callback(_pulse.bind(c))
 
 
 ## Obraz gotowy – karta pracownika.

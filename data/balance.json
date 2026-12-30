@@ -419,6 +419,11 @@
       "_note": "Znaki i odznaka ukończenia na karcie postaci (28.12.2026, scripts/ui/char_done_badge.gd, char_class_marks.gd): tone 0 = czarny tusz z białym (podstawa), 1 = w kolorze (na przyszły wyższy poziom)",
       "tone": 0
     },
+    "unlock_caption": {
+      "_note": "Puls napisu „Nowa postać odblokowana” (autor 30.12.2026, scripts/ui/character_unlock_screen.gd) · ROBOCZE, sam obraz: period_s – pełny cykl przygaśnięcia i powrotu, alpha_min – krycie w najciemniejszym punkcie; „Ogranicz ruch” – napis stoi w pełni widoczny",
+      "period_s": 1.6,
+      "alpha_min": 0.45
+    },
     "difficulty": {
       "_note": "Poziom trudności w UI (autor 28.12.2026). visible true = pasek i okno poziomów na wyborze postaci, ale tylko gdy ta postać ma otwarty więcej niż jeden poziom; z samym pierwszym strzałka od razu zaczyna zlecenie. visible false = nigdy, także bez wiersza w raporcie; logika, dane i zapis (difficulty.levels, Meta.last_difficulty) bez zmian",
       "visible": true

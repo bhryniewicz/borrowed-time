@@ -197,20 +197,54 @@ func test_banner_title_case_and_fit() -> void:
 	assert_lt(b._label.position.x + b._label.size.x, b._mid_w * ScreenBanner.SCALE, "napis na pasie tkaniny")
 
 
-func test_unlock_caption_at_bottom_in_doc_font() -> void:
+## Napis odblokowania: nagłówek jak „Co dalej?”, bez plusów, na jednej osi z przyciskiem.
+func test_unlock_caption_like_stay_title_on_button_axis() -> void:
+	var stay := StayScreen.new()
+	add_child_autofree(stay)
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
 		var u: CharacterUnlockScreen = UNLOCK.instantiate()
 		u.setup({"character": "butcher"})
 		add_child_autofree(u)
-		var row := u.get_node("Caption") as Control
-		var l := row.get_child(1) as Label
+		var l := u.get_node("Caption") as Label
 		assert_eq(l.text, tr("UI_NEW_CHARACTER_UNLOCKED"))
-		assert_eq(l.get_theme_font(&"font"), DocFont.BOLD as Font, "pismo maszynowe")
-		assert_gt(row.position.y, 900.0, "na dole ekranu")
-		assert_true(row.position.y + row.size.y <= 1080.0, "w kadrze")
-		assert_lt(row.position.x + row.size.x, (u.get_node("Continue") as Control).position.x, "obok przycisku")
+		assert_eq(l.get_theme_font(&"font"), stay._title.get_theme_font(&"font"), "krój tytułu")
+		for key: StringName in [&"font_color", &"font_shadow_color"]:
+			assert_eq(l.get_theme_color(key), stay._title.get_theme_color(key), String(key))
+		assert_eq(l.get_theme_font_size(&"font_size"), stay._title.get_theme_font_size(&"font_size"))
+		assert_eq(l.uppercase, stay._title.uppercase)
+		for other: Label in u.find_children("*", "Label", true, false):
+			assert_ne(other.text, "+", "bez plusów")
+		var b := u.get_node("Continue") as Control
+		assert_eq(l.get_rect().get_center().x, b.get_rect().get_center().x, "wspólna oś")
+		assert_true(l.get_rect().end.y <= b.position.y, "napis nad przyciskiem")
+		assert_true(b.get_rect().end.y <= 1080.0, "w kadrze")
 	TranslationServer.set_locale("en")
+
+
+func test_unlock_caption_pulses_unless_reduced_motion() -> void:
+	DB.balance.override("ui.unlock_caption.period_s", 0.2)
+	for reduced: bool in [true, false]:
+		Settings.set_value(&"reduce_motion", reduced)
+		var u: CharacterUnlockScreen = UNLOCK.instantiate()
+		u.setup({"character": "butcher"})
+		add_child_autofree(u)
+		u._art.skip()
+		var l := u.get_node("Caption") as Label
+		if not reduced:
+			await wait_seconds(CharacterUnlockScreen.UI_FADE_S + 0.1)
+		var low := 1.0
+		var high := 0.0
+		for i in 30:
+			await wait_process_frames(1)
+			low = minf(low, l.modulate.a)
+			high = maxf(high, l.modulate.a)
+		if reduced:
+			assert_eq(low, 1.0, "ograniczony ruch – stoi w pełni widoczny")
+		else:
+			assert_lt(low, 0.7, "przygasa")
+			assert_gt(high, 0.8, "wraca")
+			assert_true(low >= CharacterUnlockScreen._pulse_num("alpha_min") - 0.01, "nie znika całkiem")
 
 
 func test_worker_card_fits_paper() -> void:
