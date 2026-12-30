@@ -35,6 +35,7 @@ var _t := 0.0
 var _from := REST
 var _clicks := 0
 var _last_state := -1
+var _last_drum := -1
 var _sub := 0
 var _early := false
 
@@ -112,6 +113,9 @@ func _process(delta: float) -> void:
 	if _bonus != null and int(_bonus.state) != _last_state:
 		_last_state = int(_bonus.state)
 		_mark("state_%s" % ReelBonus.St.keys()[_last_state])
+	if _bonus != null and int(_bonus.drum._st) != _last_drum:  # fazy wielkiego bębna: SHOW – bęben stanął, PRIZE – pokaz
+		_last_drum = int(_bonus.drum._st)
+		_mark("drum_%s" % ReelBonusDrum.St.keys()[_last_drum])
 	if SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START):
 		return  # start piętra: plansza i wlot czasu do licznika
 	_t += delta
