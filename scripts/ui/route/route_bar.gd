@@ -12,7 +12,7 @@
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
 # Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przez cały
 # czas – przed wejściem, w środku i po zaliczeniu – ma znak „?”; wylosowanego pokoju (`inside`) pasek nie zdradza.
-# Eventy na trasie (30.12.2026): `crystal` – Kryształarz, `gift` – Dar, `wager` – Zakład; znak daje `GATE.sign_of`.
+# Eventy na trasie (30.12.2026): `crystal` – Paser, `gift` – Dar, `wager` – Zakład; znak daje `GATE.sign_of`.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 

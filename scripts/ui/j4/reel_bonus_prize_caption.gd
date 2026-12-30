@@ -2,7 +2,7 @@
 # i +40, bez dokładnych opisów”; 30.12.2026: „najpierw +X, potem symbol”, bez tabliczki, pasów i tła – pole i tak jest
 # przyciemnione): jeden wiersz – kwota i za nią ikona zasobu (czas = zegarek), przy schemacie nazwa Maszyny i ikona,
 # przy złapanym demonie +1 i jego symbol. Wszystko z payloadu `reels_bonus_spun` (res, amount, ids); UI nic nie liczy.
-# Czas podaje ReelBonusPrize (`update`): wejście w kulminacji pokazu, zejście po wylocie żetonów. „Ogranicz ruch”:
+# Czas podaje ReelBonusPrize (`update`): wejście w kulminacji pokazu, zejście na końcu pokazu. „Ogranicz ruch”:
 # bez wjazdu, sama alfa.
 class_name ReelBonusPrizeCaption
 extends Control
@@ -44,7 +44,7 @@ func set_prize(p: Dictionary) -> void:
 	_what = what_text(p)
 	_px = NAME_PX if str(p.get("res", "")) == SCHEMATIC else BIG_PX
 	var res := str(p.get("res", ""))
-	_icon = UiAssets.texture(CurrencySkin.icon(ReelBonusDrum.TOKEN_SYM.merged(ICONS).get(res, &"reel_sym_blood")))
+	_icon = UiAssets.texture(CurrencySkin.icon(ReelBonusDrum.RES_ICON.merged(ICONS).get(res, &"reel_sym_blood")))
 	var im := _icon.get_image() if _icon != null else null
 	_crop = Rect2(im.get_used_rect()) if im != null and not im.is_compressed() else Rect2(Vector2.ZERO, _icon.get_size())
 

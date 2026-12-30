@@ -6,7 +6,7 @@
 # Kolejność: skrócony pokaz czaszek kończy uderzenie stempla (BonusStampEntry – własna oś) → przemiana
 # (czasy: `reels.bonus_volt` w data/balance.json) → po niej wajcha aktywna, pętla oczekiwania.
 # Rzut (t = 0 – zdarzenie reels_bonus_spun = dobicie wajchy): odcisk gaśnie, wielki bęben kręci się
-# i staje – czasy obrotu, pokazu i wypłaty w ReelBonusDrum, potem powrót maszyny.
+# i staje – czasy obrotu i pokazu w ReelBonusDrum, potem powrót maszyny.
 class_name ReelBonusTime
 extends RefCounted
 
@@ -22,4 +22,3 @@ const RM_BANNER_S := 0.20
 
 # --- rzut bonusowy ---
 const SND_SPIN_FROM := 0.20  # wajcha gra dźwięk przy kliknięciu; zdarzenie po LEVER_DOWN_S → plik od tej chwili
-const FLY_S := 0.42  # lot żetonu do licznika (jak ReelHud.FLY_S)

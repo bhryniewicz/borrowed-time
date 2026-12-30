@@ -1,5 +1,5 @@
 extends GutTest
-# Spotkania na trasie (EncounterSystem, phase.route.encounters): miejsca i limity, Krysztalarz, dar, zaklad diabla,
+# Spotkania na trasie (EncounterSystem, phase.route.encounters): miejsca i limity, Paser, dar, zaklad diabla,
 # wezel trasy i przejscie dalej, pokoj „?”, zapis w srodku, boty, walidacja.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
@@ -11,6 +11,7 @@ const PATH := "phase.route.encounters."
 const LEAVE: StringName = &"leave_encounter"
 const NAMES := ["encounter_opened", "encounter_closed", "crystal_traded", "gift_taken", "wager_resolved",
 	"coin_tossed", "route_node_entered", "crystal_spent", "crystal_gained", "play_wait_changed"]
+const COMMON := ["porter", "cleaner", "courier", "debtor"]
 const PRICES := {"blood": 7, "souls": 5, "scrap": 3}
 
 var rec: RefCounted
@@ -188,7 +189,7 @@ func test_save_in_the_middle() -> void:
 			Flow.stop()
 
 
-# --- Krysztalarz -----------------------------------------------------------------------------------------------
+# --- Paser -----------------------------------------------------------------------------------------------------
 
 func _cheap() -> Dictionary:
 	var out := {}
@@ -198,7 +199,8 @@ func _cheap() -> Dictionary:
 
 
 func test_crystal_offers_and_trade() -> void:
-	_start(["crystal"], _cheap(), {"blood": 7, "souls": 4, "scrap": 3})
+	var over := _cheap()
+	_start(["crystal"], over, {"blood": 7, "souls": 4, "scrap": 3})
 	var offers: Array = _met()["data"]["offers"]
 	assert_eq(offers.size(), 3)
 	var seen := {}
@@ -244,10 +246,16 @@ func test_crystal_swap_two_for_a_rarer_one() -> void:
 
 # --- dar -------------------------------------------------------------------------------------------------------
 
+## Nadpisania: przychodza tylko odmiany z listy.
+func _only(ids: Array, over: Dictionary = {}) -> Dictionary:
+	var all: Array = DB.balance.get_value(PATH + "gift.variants")
+	return over.merged({PATH + "gift.variants": all.filter(func(v: Dictionary) -> bool: return ids.has(v["id"]))})
+
+
 func test_gift_every_reward() -> void:
 	var table: Dictionary = DB.balance.get_value(PATH + "gift.rewards")
 	for what: String in table:
-		_start(["gift"], {PATH + "gift.rewards": {what: table[what]}})
+		_start(["gift"], _only(COMMON, {PATH + "gift.rewards": {what: table[what]}}))
 		var r: Dictionary = _met()["data"]["reward"]
 		assert_eq(r["kind"], what)
 		if what == "item":
@@ -265,7 +273,7 @@ func test_gift_every_reward() -> void:
 
 func test_gift_items_work() -> void:
 	for id: String in DB.balance.get_value(PATH + "gift.items"):
-		_start(["gift"], {PATH + "gift.rewards": {"item": {"weight": 1}}, PATH + "gift.items": [id]})
+		_start(["gift"], _only(COMMON, {PATH + "gift.rewards": {"item": {"weight": 1}}, PATH + "gift.items": [id]}))
 		assert_true(_decide(&"gift_take"), id)
 		match id:
 			"quartz":
@@ -279,7 +287,7 @@ func test_gift_items_work() -> void:
 
 
 func test_gift_falls_back_to_crystal_and_comes_with_leaving() -> void:
-	_start(["gift"], {PATH + "gift.rewards": {"item": {"weight": 1}}, PATH + "gift.items": []})
+	_start(["gift"], _only(COMMON, {PATH + "gift.rewards": {"item": {"weight": 1}}, PATH + "gift.items": []}))
 	assert_eq([_met()["data"]["reward"]["kind"], _met()["data"]["reward"]["crystal"]], ["crystal", "quartz"])
 	assert_true(_decide(LEAVE))
 	assert_eq(Run.crystal_count(&"quartz"), 1, "nieodebrany dar nie przepada")
@@ -293,11 +301,67 @@ func test_gift_odds_and_variants() -> void:
 	var who := {}
 	for _i in n:
 		var d := Encounter.Gift.draw()
-		kinds[d["reward"]["kind"]] = int(kinds.get(d["reward"]["kind"], 0)) + 1
 		who[d["variant"]] = int(who.get(d["variant"], 0)) + 1
-	assert_almost_eq(kinds["item"] / float(n), 0.04, 0.01)
-	assert_almost_eq(kinds["blood"] / float(n), 0.40, 0.02)
-	assert_eq(who.size(), 4)
+		assert_true((d["reward"]["kind"] == "perk") == (d["variant"] == "mentor"))
+		if d["variant"] != "mentor":
+			kinds[d["reward"]["kind"]] = int(kinds.get(d["reward"]["kind"], 0)) + 1
+	var common := float(n - int(who["mentor"]))
+	assert_almost_eq(kinds["item"] / common, 0.04, 0.01)
+	assert_almost_eq(kinds["blood"] / common, 0.40, 0.02)
+	var weights := {}
+	var total := 0.0
+	for v: Dictionary in DB.balance.get_value(PATH + "gift.variants"):
+		weights[v["id"]] = float(v["weight"])
+		total += float(v["weight"])
+	assert_eq(who.size(), 5)
+	for id: String in COMMON + ["mentor"]:
+		assert_almost_eq(int(who.get(id, 0)) / float(n), weights[id] / total, 0.02, id)
+
+
+func test_gift_variant_from_seed() -> void:
+	var seen := {}
+	for s in 40:
+		var twice: Array = []
+		for _i in 2:
+			_start(["gift"], {}, {}, s)
+			twice.append(JSON.stringify(_met()["data"]))
+			seen[_met()["data"]["variant"]] = true
+			assert_eq(_of("encounter_opened").back()["data"]["variant"], _met()["data"]["variant"])
+			Flow.stop()
+		assert_eq(twice[0], twice[1], "seed %d" % s)
+	assert_eq(seen.size(), 5, "kazda odmiana osiagalna w grze")
+
+
+func test_mentor_gives_a_perk() -> void:
+	for leave: bool in [false, true]:
+		_start(["gift"], _only(["mentor"]))
+		var had := Run.perks.duplicate()
+		var r: Dictionary = _met()["data"]["reward"]
+		assert_eq([_met()["data"]["variant"], r["kind"], r["level_from"], r["level_to"]], ["mentor", "perk", 1, 2])
+		assert_has(DB.balance.get_value("phase.reward.pool"), r["perk"])
+		assert_ne(tr(r["name_key"]), r["name_key"])
+		assert_true(_decide(LEAVE if leave else &"gift_take"))
+		assert_eq(Run.perks, had + [StringName(str(r["perk"]))])
+		assert_eq([_of("gift_taken").back()["variant"], _of("gift_taken").back()["perk"]], ["mentor", r["perk"]])
+		assert_false(PhaseReward.candidates().has(StringName(str(r["perk"]))), "horda nie da go drugi raz")
+		Flow.stop()
+
+
+func test_mentor_perk_works_and_survives_a_save() -> void:
+	_start(["gift"], _only(["mentor"], {"phase.reward.pool": ["quartz_seed"]}))
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_true(_decide(&"gift_take"))
+	assert_eq(Run.perks, [&"quartz_seed"] as Array[StringName])
+	assert_eq(Run.crystal_count(&"quartz"), 1, "efekt perka od razu")
+
+
+func test_mentor_stays_away_without_a_perk_to_give() -> void:
+	for over: Dictionary in [{"phase.reward.pool": []}, {"phase.reward.max_perks": 0}]:
+		_start(["gift"], over)
+		for _i in 200:
+			assert_ne(Encounter.Gift.draw()["variant"], "mentor")
+		Flow.stop()
 
 
 # --- zaklad ----------------------------------------------------------------------------------------------------

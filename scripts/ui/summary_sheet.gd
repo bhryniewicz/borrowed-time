@@ -17,8 +17,8 @@ const ART_PAD := Vector2(2, 2)  # grafika pola ma zapas na grubość kresek
 const SIZE := Vector2(800, 1032)
 const TEXT_X := 36.0
 const TEXT_W := 734.0
-const FIELD := Vector2(300, 146)  # przerywane pole pieczątki
-const FIELD_AT := Vector2(478, 652)
+const FIELD := Vector2(300, 146)  # przerywane pole pieczątki – zawsze na dole druku
+const FIELD_AT := Vector2(28, 846)
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const SLIDE_S := 0.38
@@ -73,11 +73,6 @@ func body() -> Control:
 ## Przerywane pole pieczątki.
 func field() -> Rect2:
 	return Rect2(_field.position, FIELD)
-
-
-## Bez pola jest w tym miejscu czysty papier (oferta premii ma własne pola).
-func show_field(on: bool) -> void:
-	_field.visible = on
 
 
 func _print(id: StringName, r: Rect2) -> Control:

@@ -238,7 +238,7 @@ func test_line_plays_the_big_show_once_before_forms() -> void:
 		starts += 1 if pz._active and not was else 0
 		was = pz._active
 	assert_eq(starts, 1, "jeden pokaz na pociągnięcie")
-	assert_almost_eq(frames * STEP, 3.65, 0.3)
+	assert_almost_eq(frames * STEP, 3.0, 0.1)
 	assert_false(pz.prepared(), "posprzątany przed drukami")
 	assert_ne(ch.state, ReelSurvivorChoice.St.HIDDEN, "potem druki")
 

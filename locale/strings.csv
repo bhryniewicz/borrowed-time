@@ -792,7 +792,6 @@ WHY_BETWEEN_WAVES,NOT BETWEEN WAVES,NIE MIĘDZY FALAMI
 WHY_SHOP_ON_ROUTE,ONLY AT THE SHOP STOP,TYLKO NA PRZYSTANKU SKLEPU
 WHY_FLOOR_DONE,FLOOR CLEARED,PIĘTRO WYCZYSZCZONE
 WHY_FULL_HP,NOT DAMAGED,NIEUSZKODZONA
-WHY_MACHINES_DESTROYED,Machines destroyed,Maszyny zniszczone
 UI_SPELL_BOLT_NAME,Bolt,Piorun
 UI_SPELL_MARK_NAME,Mark,Piętno
 UI_SPELL_FRENZY_NAME,Overdrive,Rozruch
@@ -823,7 +822,6 @@ UI_REPAIR_DO,REPAIR,NAPRAW
 UI_REPAIR_LIFE_FMT,LIFE {hp} / {max},ŻYCIE {hp} / {max}
 UI_REPAIR_WORKS,In working order,Sprawna
 UI_REPAIR_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
-UI_SUMMARY_REASON_FMT,Reason: {reason},Powód: {reason}
 UI_SUMMARY_STATS,SUMMARY,PODSUMOWANIE
 UI_SUMMARY_BONUSES,BONUSES,PREMIE
 UI_SUMMARY_UNLOCKED,UNLOCKED,ODBLOKOWANO
@@ -1310,14 +1308,12 @@ UI_CHOICE_EVENT_DESC,"No fight and no pay. Another company is waiting.","Bez wal
 UI_CHOICE_MYSTERY,Unknown,Nieznane
 UI_CHOICE_MYSTERY_DESC,"No one knows what's inside. It could be anything except the main boss.","Nie wiadomo, co jest w środku. Może być wszystko poza głównym bossem."
 UI_CHOICE_MINI_BOSS_DESC,A mini-boss and its creatures.,Mini-boss i jego stwory.
-UI_CHOICE_CRYSTAL,Crystal dealer,Kryształarz
-UI_CHOICE_CRYSTAL_DESC,"No fight. A demon trades crystals.","Bez walki. Demon wymienia kryształy."
+UI_CHOICE_CRYSTAL,Fence,Paser
+UI_CHOICE_CRYSTAL_DESC,"No fight. The fence trades crystals.","Bez walki. Paser wymienia kryształy."
 UI_CHOICE_GIFT,A gift,Dar
 UI_CHOICE_GIFT_DESC,"No fight. Someone has something for you.","Bez walki. Ktoś ma coś dla ciebie."
 UI_CHOICE_WAGER,The Devil's wager,Zakład diabła
 UI_CHOICE_WAGER_DESC,"No fight. The Devil wants to flip a coin.","Bez walki. Diabeł chce rzucić monetą."
-ENCOUNTER_CRYSTAL_LINE,"Pick one trade, or walk on.","Wybierz jedną wymianę albo idź dalej."
-ENCOUNTER_CRYSTAL_DONE,Deal done.,Wymiana zrobiona.
 ENCOUNTER_GIFT_PORTER_NAME,Night porter,Nocny portier
 ENCOUNTER_GIFT_PORTER_DESC,"Someone left this at the front desk. Take it, my shift is over.","Ktoś zostawił to na portierni. Weź, ja już kończę zmianę."
 ENCOUNTER_GIFT_CLEANER_NAME,Cleaner,Sprzątaczka
@@ -1326,6 +1322,8 @@ ENCOUNTER_GIFT_COURIER_NAME,Lost courier,Zagubiony kurier
 ENCOUNTER_GIFT_COURIER_DESC,"I can't find the address. Sign here and it's yours.","Nie mogę znaleźć adresu. Podpisz tutaj i paczka jest twoja."
 ENCOUNTER_GIFT_DEBTOR_NAME,Old debtor,Stary dłużnik
 ENCOUNTER_GIFT_DEBTOR_DESC,"I owed you this. Now we're even.","Byłem ci to winien. Teraz jesteśmy kwita."
+ENCOUNTER_GIFT_MENTOR_NAME,Mentor,Mentor
+ENCOUNTER_GIFT_MENTOR_DESC,"You're doing it wrong. Watch, I'll show you once.","Źle to robisz. Patrz, pokażę ci raz."
 ENCOUNTER_WAGER_TITLE,Wager,Zakład
 ENCOUNTER_WAGER_WHO,The Devil,Diabeł
 ENCOUNTER_WAGER_ACCEPT,Accept,Przyjmij
@@ -1334,11 +1332,14 @@ ENCOUNTER_WAGER_IF_WON_FMT,Win: +{n},Wygrana: +{n}
 ENCOUNTER_WAGER_IF_LOST_FMT,Loss: −{n},Przegrana: −{n}
 ENCOUNTER_WAGER_WON_LINE,Enjoy it. Luck runs out.,"Ciesz się, póki możesz. Szczęście się kończy."
 ENCOUNTER_WAGER_LOST_LINE,Thank you. Come back any time.,Dziękuję. Zapraszam ponownie.
-ENCOUNTER_CRYSTAL_OFFER_FMT,Trade {n},Wymiana {n}
+ENCOUNTER_CRYSTAL_CODE_FMT,F-{n},P-{n}
+ENCOUNTER_FENCE_LORE_1,From lost property. Nobody came asking.,Z biura rzeczy znalezionych. Nikt o to nie pytał.
+ENCOUNTER_FENCE_LORE_2,The previous owner has no use for pockets any more.,Poprzedni właściciel nie potrzebuje już kieszeni.
+ENCOUNTER_FENCE_LORE_3,The company wrote it off as broken. It looks fine to me.,Firma spisała to jako stłuczkę. Jak widać: całe.
+ENCOUNTER_FENCE_LORE_4,It fell off a company cart. I happened to be behind it.,Spadło z firmowego wózka. Akurat szedłem za nim.
+ENCOUNTER_FENCE_LORE_5,The warehouse has a hole in the wall. I don't ask who made it.,"Magazyn ma dziurę w ścianie. Nie pytam, kto ją zrobił."
+ENCOUNTER_FENCE_LORE_6,Stocktaking was on Tuesday. This turned up on Wednesday.,Inwentaryzacja była we wtorek. To znalazło się w środę.
 ENCOUNTER_CRYSTAL_N_FMT,{n} × {what},{n} × {what}
-ENCOUNTER_GIVE,You give,Oddajesz
-ENCOUNTER_GET,You get,Dostajesz
-ENCOUNTER_HAVE_FMT,you have {n},masz {n}
 ENCOUNTER_N_BLOOD_ONE,{n} coin,{n} monetę
 ENCOUNTER_N_BLOOD_FEW,{n} coins,{n} monety
 ENCOUNTER_N_BLOOD_MANY,{n} coins,{n} monet

@@ -93,7 +93,7 @@ function drops(a) {
     const s = (i + 0.5) / 44 * 2 - 1, age = a - 0.012 * h(i, 9) - (i % 4 === 3 ? 0.07 : 0);
     const vx = s * (1.25 + 1.5 * h(i, 10)), vy = (2.0 + 2.5 * h(i, 11) ** 1.2) * (1 - 0.30 * Math.abs(s)), life = 0.40 + 0.34 * h(i, 12);
     if (age < 0 || age > life) continue;
-    out.push([s * 0.46 + vx * age, 0.05 + vy * age - G * age * age / 2, (0.016 + 0.036 * h(i, 13) ** 1.8) * Math.min(1, (life - age) * 5, Math.max(0, age - 0.045) * 9), vx, vy - G * age]);
+    out.push([s * 0.46 + vx * age, 0.05 + vy * age - G * age * age / 2, (0.016 + 0.036 * h(i, 13) ** 1.8) * Math.min(1, (life - age) * 5, Math.max(0, age - 0.045) * 9), vx, vy - G * age, i]);
   }
   return out;
 }

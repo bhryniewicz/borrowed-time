@@ -4,6 +4,11 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as M from '/motion.js';
 import * as Demon from '/demon.js';
+import * as MAT from '/mat_presets.js';
+import * as FLUID from '/matte_fluid.js';
+
+// ?mat=mat_b1|mat_b2 – wersja matowa (mat_presets.json); bez tego wersja lśniąca, bez żadnych różnic
+const P = await MAT.loadPreset(new URLSearchParams(location.search).get('mat')), DT = P ? P.detail : null;
 
 export const FRAMES = Math.round(M.T.end * M.FPS), EVENTS = Object.fromEntries(Object.entries(M.T).map(([k, v]) => [k, Math.round(v * M.FPS)]));
 const PX = 210, BODY = [1000, 1000], GLOW = [1200, 960], SS = 2, GLOW_K = 1000 / 1200;  // glow: 1000×800 → pack.py 500×400
@@ -37,6 +42,7 @@ const key = new THREE.DirectionalLight(0xffe4cc, 1.7), rimL = new THREE.Directio
 key.position.set(-4, 6, 6); rimL.position.set(6, 2, -3);
 const inner = new THREE.PointLight(0x7fc46a, 0, 6, 1.6), burst = new THREE.PointLight(0xd8ffdc, 0, 8, 1.4);
 scene.add(key, rimL, burst);
+if (P) MAT.lights(P, key, rimL, scene, THREE);
 
 // --- bryła ---
 const all = new THREE.Group(), g = new THREE.Group(), lid = new THREE.Group(), HINGE = [0.66, 0.60];
@@ -53,10 +59,11 @@ function grime(seed, scratch) {  // mapa chropowatości i wypukłości: plamy, r
 }
 const map1 = grime(11, 130), map2 = grime(77, 60);
 const metal = (color, rough, map, bump = 0.6) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: rough, roughnessMap: map, bumpMap: map, bumpScale: bump, clearcoat: 0.15, clearcoatRoughness: 0.5, side: THREE.DoubleSide });
-const STEEL = metal(0xaeadb6, 0.62, map1), STEEL2 = metal(0x8d8c98, 0.62, map1), BRASS = metal(0xd2a052, 0.50, map2, 0.4), DARK = metal(0x24242c, 0.9, map2);
+const STEEL = P ? MAT.matte(THREE, P, P.metal.steel, map1) : metal(0xaeadb6, 0.62, map1), STEEL2 = P ? MAT.matte(THREE, P, P.metal.steel2, map1) : metal(0x8d8c98, 0.62, map1);
+const BRASS = P ? MAT.matte(THREE, P, P.metal.brass, map2) : metal(0xd2a052, 0.50, map2, 0.4), DARK = metal(0x24242c, 0.9, map2);
 // przybrudzenie przy krawędziach części (ciemniej ku dołowi) i tusz: odwrócona, powiększona kopia
-const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: 0.0125 } },
-  vertexShader: 'uniform float w; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); vec3 n = normalize(normalMatrix * normal); p.xy += n.xy * w; p.z -= .01; gl_Position = projectionMatrix * p; }',
+const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: P ? P.light.ink : 0.0125 }, dz: { value: P ? 0.035 : 0.01 } },
+  vertexShader: 'uniform float w, dz; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); vec3 n = normalize(normalMatrix * normal); p.xy += n.xy * w; p.z -= dz; gl_Position = projectionMatrix * p; }',
   fragmentShader: 'void main(){ gl_FragColor = vec4(.0048, .0045, .0062, 1.); }' });
 function add(to, geo, mat, x = 0, y = 0, z = 0, ink = true) {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); to.add(m);
@@ -67,8 +74,8 @@ const lathe = (to, prof, mat, x = 0, y = 0, ink = true) => {  // gładki profil 
   const c = new THREE.CatmullRomCurve3(prof.map((p) => new THREE.Vector3(p[0], p[1], 0)), false, 'catmullrom', 0.35).getPoints(90);
   return add(to, new THREE.LatheGeometry(c.map((p) => new THREE.Vector2(Math.max(p.x, 0.0001), p.y)), 128), mat, x, y, 0, ink);
 };
-const hoop = (to, x, y, r = 0.648, w = 0.080, mat = BRASS) => { const m = add(to, new THREE.TorusGeometry(r, w, 28, 160), mat, x, y); m.rotation.x = Math.PI / 2; m.scale.z = 1.05; return m; };
-const rivets = (to, n, r, y, s, mat, ox = 0) => { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; add(to, new THREE.SphereGeometry(s, 16, 12), mat, ox + Math.sin(a) * r, y, Math.cos(a) * r); } };
+const hoop = (to, x, y, r = 0.648, w = 0.080, mat = BRASS) => { if (P && !DT.thin && w < 0.03) return null; const m = add(to, new THREE.TorusGeometry(r, w, 28, 160), mat, x, y); m.rotation.x = Math.PI / 2; m.scale.z = 1.05; return m; };
+const rivets = (to, n, r, y, s, mat, ox = 0) => { if (P && !DT.rivets) return; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; add(to, new THREE.SphereGeometry(s, 16, 12), mat, ox + Math.sin(a) * r, y, Math.cos(a) * r); } };
 lathe(g, [[0.655, -0.66], [0.655, -0.74], [0.635, -0.85], [0.555, -0.955], [0.40, -1.015], [0.27, -1.03]], STEEL2);
 lathe(g, [[0.0, -1.165], [0.24, -1.165], [0.285, -1.145], [0.29, -1.08], [0.27, -1.01]], BRASS);
 hoop(g, 0, -0.66); hoop(g, 0, -0.875, 0.615, 0.020);
@@ -98,7 +105,7 @@ const SURF = `uniform float t, level, slosh, dip; uniform vec2 wave;
 float surf(vec2 q){ float r = length(q), k = 15.; float front = smoothstep(wave.y * 3.4 + .06, wave.y * 3.4 - .10, r);
   return level + slosh * q.x + wave.x * front * cos(r * k - wave.y * 34.) * (1. - .45 * r / .585) - dip * exp(-r * r * 26.) + .004 * sin(q.x * 17. + t * 6.) * cos(q.y * 13. - t * 5.); }`;
 const wallMat = new THREE.ShaderMaterial({ uniforms: U, transparent: true, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `${NOISE}${SURF}
+  fragmentShader: P ? FLUID.wall(P, NOISE, SURF) : `${NOISE}${SURF}
   uniform float foam, churn, glow, flash, hasDemon; uniform sampler2D demon; uniform vec4 dpos; uniform vec2 dscale; uniform vec4 bub[44]; varying vec3 p;
   vec4 dem(vec2 q){ vec2 v = q - dpos.xy; float c = cos(-dpos.z), s = sin(-dpos.z); v = mat2(c, s, -s, c) * v / dscale; vec2 uv = vec2(v.x / 1.6 + .5, (v.y + 1.05) / 2.); if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec4(0.); return texture2D(demon, uv); }
   void main(){
@@ -149,7 +156,7 @@ const discGeo = new THREE.CircleGeometry(RL, 128, 0, Math.PI * 2); discGeo.rotat
 const dense = (() => { const n = 90, m = 160, pos = [], idx = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const r = RL * i / n, a = j / m * Math.PI * 2; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j; idx.push(a, a + 1, a + m + 1, a + 1, a + m + 2, a + m + 1); } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setIndex(idx); return b; })();
 const discs = [-1, 1].map((side) => { const m = new THREE.Mesh(dense, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, uniforms: { ...U, side: { value: side } },
   vertexShader: `${SURF} varying vec3 p, n; void main(){ vec2 q = position.xz; float e = .004, L = surf(q); p = vec3(q.x, L, q.y); n = normalize(vec3(surf(q - vec2(e, 0.)) - surf(q + vec2(e, 0.)), 2. * e, surf(q - vec2(0., e)) - surf(q + vec2(0., e)))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
-  fragmentShader: `${NOISE} uniform float side, glow, flash, foam, t; varying vec3 p, n; void main(){ if (p.z * side < 0.) discard; vec3 N = normalize(n), V = normalize(vec3(0., .16, 1.));
+  fragmentShader: P ? FLUID.disc(P, NOISE) : `${NOISE} uniform float side, glow, flash, foam, t; varying vec3 p, n; void main(){ if (p.z * side < 0.) discard; vec3 N = normalize(n), V = normalize(vec3(0., .16, 1.));
     float f = pow(1. - clamp(abs(dot(N, V)), 0., 1.), 2.); vec3 H = normalize(V + normalize(vec3(-.5, .9, .25))); float sp = pow(clamp(dot(N, H), 0., 1.), 40.);
     vec3 c = mix(vec3(.035, .13, .045), vec3(.21, .42, .19), clamp(.5 + 1.6 * dot(N, vec3(-.6, .1, .5)), 0., 1.)) * (.55 + .5 * f) + vec3(.8, 1., .85) * sp * .8 + vec3(.24, .7, .24) * (glow * .6 + flash);
     c = mix(c, vec3(.42, .64, .36), foam * smoothstep(.45, .75, fbm(p.xz * 14. + t))); c *= mix(1., .35, smoothstep(.50, .585, length(p.xz))); gl_FragColor = vec4(c, .96); }` })); m.renderOrder = side < 0 ? 2 : 4; return m; });
@@ -157,9 +164,9 @@ const discs = [-1, 1].map((side) => { const m = new THREE.Mesh(dense, new THREE.
 const glassGeo = new THREE.CylinderGeometry(0.61, 0.61, 1.24, 160, 1, true); glassGeo.translate(0, -0.03, 0);
 const GV = 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 const back = new THREE.Mesh(glassGeo, new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, transparent: true, depthWrite: false, vertexShader: GV,
-  fragmentShader: `${NOISE} uniform float glow, flash, t; varying vec3 p; void main(){ float nx = p.x / .61; vec3 c = mix(vec3(.006, .011, .010), vec3(.022, .048, .034), 1. - abs(nx)) + vec3(.04, .16, .04) * (glow + flash); gl_FragColor = vec4(c, .80); }` })); back.renderOrder = 1;
+  fragmentShader: P ? FLUID.back(P) : `${NOISE} uniform float glow, flash, t; varying vec3 p; void main(){ float nx = p.x / .61; vec3 c = mix(vec3(.006, .011, .010), vec3(.022, .048, .034), 1. - abs(nx)) + vec3(.04, .16, .04) * (glow + flash); gl_FragColor = vec4(c, .80); }` })); back.renderOrder = 1;
 const front = new THREE.Mesh(glassGeo, new THREE.ShaderMaterial({ uniforms: { ...U, sweep: { value: -2 } }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: GV,
-  fragmentShader: `${NOISE} uniform float glow, flash, sweep, t; varying vec3 p; void main(){ float nx = p.x / .61, y = p.y; float a = asin(clamp(nx, -1., 1.));
+  fragmentShader: P ? FLUID.front(P) : `${NOISE} uniform float glow, flash, sweep, t; varying vec3 p; void main(){ float nx = p.x / .61, y = p.y; float a = asin(clamp(nx, -1., 1.));
     float sm = .72 + .5 * fbm(vec2(a * 5., y * 2.2) + 4.);                                       // smugi na szkle
     float win = smoothstep(-.98, -.90, a) * smoothstep(-.60, -.70, a) * smoothstep(-.50, -.38, y) * smoothstep(.50, .40, y); win *= .62 + .38 * smoothstep(-.4, .45, y);
     win *= 1. - .85 * smoothstep(.012, .004, abs(y - .19));                                       // szczeblina okna
@@ -179,7 +186,7 @@ const PLANE = (hx, hy) => `varying vec2 p; void main(){ p = position.xy * vec2($
 const quad = new THREE.PlaneGeometry(2, 2), SEG = 64;
 const PRE = { transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
 const dropU = { n: { value: 0 }, a: { value: Array.from({ length: SEG }, () => new THREE.Vector4()) }, r: { value: Array.from({ length: SEG }, () => new THREE.Vector2()) }, glow: U.glow, cr: { value: new THREE.Vector4() } };  // cr: wysokość, postęp, podstawa, czas korony
-const dropMat = new THREE.ShaderMaterial({ ...PRE, uniforms: dropU, vertexShader: PLANE(half, half), fragmentShader: `${NOISE} uniform vec4 cr; uniform int n; uniform vec4 a[${SEG}]; uniform vec2 r[${SEG}]; uniform float glow; varying vec2 p;
+const dropMat = new THREE.ShaderMaterial({ ...PRE, uniforms: dropU, vertexShader: PLANE(half, half), fragmentShader: P ? FLUID.drop(P, NOISE, SEG) : `${NOISE} uniform vec4 cr; uniform int n; uniform vec4 a[${SEG}]; uniform vec2 r[${SEG}]; uniform float glow; varying vec2 p;
   float rad;                                                                          // promień kropli w tym miejscu (średnia ważona)
   float field(vec2 q){ float d = 0., w = 0.; for (int i = 0; i < ${SEG}; i++) { if (i >= n) break; vec2 A = a[i].xy, B = a[i].zw - A, v = q - A; float h = clamp(dot(v, B) / (dot(B, B) + 1e-6), 0., 1.), R = mix(r[i].x, r[i].y, h), e = length(v - B * h) - R, k = exp(-e * 90.); d += k; w += k * R; } rad = w / (d + 1e-9); return -log(d + 1e-9) / 90.; }
   vec4 sheet(float s){                                                               // błona korony: s = 1 przód, -1 tył walca
@@ -206,13 +213,13 @@ const SMOKE = /* glsl */`uniform int np; uniform vec4 pf[40]; uniform float seed
     vec3 c = vec3(.007, .015, .009) + vec3(.040, .105, .044) * d + vec3(.17, .32, .15) * clamp(l * 1.7, 0., 1.) + vec3(.05, .20, .06) * clamp(b * 1.3, 0., 1.) * (.6 + glow);
     float A = clamp(d * 1.25, 0., .93); return vec4(c * A, A); }`;
 const pfU = () => ({ np: { value: 0 }, pf: { value: Array.from({ length: 40 }, () => new THREE.Vector4()) }, seed: { value: new Array(40).fill(0) }, t: U.t });
-const wispU = pfU(), wispMat = new THREE.ShaderMaterial({ ...PRE, uniforms: wispU, vertexShader: PLANE(half, half), fragmentShader: `${NOISE}${SMOKE} varying vec2 p; void main(){ if (np == 0) discard; gl_FragColor = smoke(p + vec2(.31, .1), 0.) * .8; }` });
+const wispU = pfU(), wispMat = new THREE.ShaderMaterial({ ...PRE, uniforms: wispU, vertexShader: PLANE(half, half), fragmentShader: `${P ? FLUID.smoke(P, NOISE, SMOKE) : NOISE + SMOKE} varying vec2 p; void main(){ if (np == 0) discard; gl_FragColor = smoke(p + vec2(.31, .1), 0.) * .8; }` });
 const wisps = new THREE.Mesh(quad, wispMat), splash = new THREE.Mesh(quad, dropMat);
 for (const [m, o] of [[wisps, 7], [splash, 8]]) { m.frustumCulled = false; m.renderOrder = o; scene.add(m); }
 
 const gx = GLOW[0] / PX / 2, gy = GLOW[1] / PX / 2, glowScene = new THREE.Scene();
 const glowU = { ...pfU(), glow: U.glow, flash: U.flash, c: { value: 0 }, a: { value: 0 }, ctr: { value: new THREE.Vector3() }, mo: { value: Array.from({ length: 64 }, () => new THREE.Vector4()) }, nm: { value: 0 }, splashL: { value: 0 } };
-glowScene.add(new THREE.Mesh(quad, new THREE.ShaderMaterial({ ...PRE, uniforms: glowU, vertexShader: PLANE(gx, gy), fragmentShader: `${NOISE}${SMOKE}
+glowScene.add(new THREE.Mesh(quad, new THREE.ShaderMaterial({ ...PRE, uniforms: glowU, vertexShader: PLANE(gx, gy), fragmentShader: P ? FLUID.glow(P, NOISE, SMOKE, gx, gy) : `${NOISE}${SMOKE}
   uniform float glow, flash, c, a, splashL; uniform vec3 ctr; uniform vec4 mo[64]; uniform int nm; varying vec2 p;
   void main(){ vec2 q = p - ctr.xy; float s = sin(-ctr.z), k = cos(ctr.z); q = mat2(k, s, -s, k) * q;
     vec2 b = abs(q + vec2(0., .12)) - vec2(.40, .62); float d = length(max(b, 0.)) + min(max(b.x, b.y), 0.) - .2, dd = max(d, 0.);
@@ -246,6 +253,10 @@ function save(target, tone) {
 
 export function frame(i) {
   const t = i / M.FPS, p = M.pose(t), sc = p.scale;
+  if (P) {  // rzadsze bąble, krople i drobiny – stały wybór, więc nic nie miga
+    p.bubbles = p.bubbles.map((b, k) => (M.h(k, 71) < DT.bubbles ? b : [0, 0, 0, 0]));
+    p.motes = p.motes.map((q) => [q[0], q[1], q[2], q[3] * DT.motes]);
+  }
   all.position.set(0, M.REST_Y + p.lift + p.sink - 1.1 * p.sq * 0.9 + (1 - sc) * -M.REST_Y, 0);
   all.scale.set(sc * (1 + p.sq * 0.75), sc * (1 - p.sq * 0.9), sc); all.rotation.z = p.rot;
   lid.rotation.z = -p.lid;
@@ -256,15 +267,15 @@ export function frame(i) {
   front.material.uniforms.sweep.value = p.c > 0 ? -1.5 + p.c * 5.2 : -1.6 + t * 9;
   U.hasDemon.value = p.demon ? 1 : 0; air.visible = !!p.demon && p.a < 0.6 && !closed;
   if (p.demon) {
-    const d = p.demon; Demon.draw(d, t); demonTex.needsUpdate = true;
+    const d = p.demon; Demon.draw(d, t, P ? DT.demon_rim : 1); demonTex.needsUpdate = true;
     U.dpos.value.set(d.x, d.y, d.rot, 0); U.dscale.value.set(d.sx, d.sy);
     air.position.set(d.x, d.y, 0); air.rotation.z = d.rot; air.scale.set(d.sx, d.sy, 1);
   }
-  inner.intensity = 0.5 + 9 * p.glow + 14 * p.flash; burst.intensity = 30 * p.flash + 8 * p.splashLight; burst.position.set(0, all.position.y + 0.55, 1.6);
+  inner.intensity = 0.5 + 9 * p.glow + 14 * p.flash; burst.intensity = 30 * p.flash + 8 * p.splashLight; if (P) { inner.intensity *= 0.25; burst.intensity *= 0.2; } burst.position.set(0, all.position.y + 0.55, 1.6);
   // krople i korona plusku
   let n = 0; const seg = (ax, ay, bx, by, r0, r1) => { if (n < SEG && Math.max(r0, r1) > 0.001) { dropU.a.value[n].set(ax, ay, bx, by); dropU.r.value[n].set(r0, r1); n++; } };
   const by = M.REST_Y + 0.57;
-  for (const [x, y, r, vx, vy] of p.drops) { const k = Math.min(0.030, r * 3.2 / Math.hypot(vx, vy)); seg(x, by + y, x - vx * k, by + y - vy * k, r, r * 0.35); }
+  for (const [x, y, r, vx, vy, id] of p.drops) { if (P && M.h(id, 72) > DT.drops) continue; const k = Math.min(0.030, r * 3.2 / Math.hypot(vx, vy)); seg(x, by + y, x - vx * k, by + y - vy * k, r, r * 0.35); }
   const cu = p.a / 0.34;
   dropU.cr.value.set(cu > 0 && cu < 1 ? 0.50 * Math.max(0, Math.sin(Math.min(1, cu * 1.12 + 0.06) * 3.1416)) ** 0.8 : 0, cu, all.position.y + all.scale.y * 0.555 + 0.035, p.a);
   dropU.n.value = n; splash.visible = n > 0;

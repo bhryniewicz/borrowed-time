@@ -1,6 +1,6 @@
 # Zakład diabła: diabeł z kwestią i druk ze stawką (waluta, kwota, część stanu w procentach), szansą i obiema kwotami;
 # PRZYJMIJ albo ODMÓW (odmowa = przejście dalej). Po przyjęciu na środek ekranu spada moneta firmy (CoinTossView – ta
-# sama co na raporcie i w Dziale Umów), potem wynik na druku. Wynik zna już logika, więc licznik na panelu do
+# sama co na raporcie i w Dziale Umów), potem wynik na druku. Wynik zna już logika, więc licznik zasobów do
 # lądowania monety pokazuje stary stan (`ResourceRowJ4.veil`).
 extends Control
 
@@ -9,13 +9,14 @@ const Wager := preload("res://scripts/systems/encounters/wager.gd")
 const CoinTossView := preload("res://scripts/ui/coin_toss_view.gd")
 const TITLE := "ENCOUNTER_WAGER_TITLE"
 const BG := &"deal_hell_booth"  # ZASTĘPCZE: kantorek i przedstawiciel Siarki
+const BG_FOCUS := Vector2(0.5, 0.5)
 const DEVIL := &"deal_hell_rep"
-const DEVIL_AT := Rect2(30, 440, 520, 640)
+const DEVIL_AT := Rect2(230, 203, 713, 877)  # w skali tła
 const CALM := 0
 const ANGRY := 1
 const PAPER := &"form_gear"
-const SHEET := Rect2(588, 330, 780, 638)
-const SPEECH := Rect2(588, 156, 780, 148)
+const SHEET := Rect2(1104, 330, 780, 638)
+const SPEECH := Rect2(1104, 156, 780, 148)
 const BUTTON := Vector2(330, 64)
 const X := 40.0
 const W := 700.0
@@ -26,7 +27,7 @@ var _shell: Control
 var _sheet: Control
 var _devil: TextureRect
 var _say: Label
-var _veiled: Array = []  # [waluta, zmiana] ukryta na panelu
+var _veiled: Array = []  # [waluta, zmiana] ukryta na liczniku
 
 
 func build(shell: Control, met: Dictionary) -> void:
@@ -35,7 +36,7 @@ func build(shell: Control, met: Dictionary) -> void:
 	_devil = LevelPaper.art(null, DEVIL_AT)
 	_devil.name = "Devil"
 	add_child(_devil)
-	var box := Bits.speech(SPEECH, tr("ENCOUNTER_WAGER_WHO"), "", Vector2(-70, 196), Pal.SCAB)
+	var box := Bits.speech(SPEECH, tr("ENCOUNTER_WAGER_WHO"), "", Vector2(-120, 196), Pal.SCAB)
 	add_child(box)
 	_say = box.get_node(^"Say") as Label
 	_talk("ENCOUNTER_WAGER_LINE", CALM)
@@ -121,7 +122,7 @@ func accept() -> void:
 		coin = null
 		_unveil()
 		_finish(r, false))
-	_shell.add_child(coin)  # nad paskiem trasy i panelem, na środku całego ekranu
+	_shell.add_child(coin)  # nad paskiem trasy, na środku całego ekranu
 	coin.run(r["won"])
 
 

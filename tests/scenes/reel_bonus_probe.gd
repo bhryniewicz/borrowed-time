@@ -7,7 +7,8 @@
 # ma schematu do wygrania i pole schematu płaci nagrodę zastępczą); `--only=<id nagrody>` zostawia w worku bonusu wagę
 # tylko tej nagrody (pola bębna bez zmian), np. `--only=schematic`.
 # Inne: `--lang=pl|en`, `--resume` (wejście od razu w trybie bonus – jak po wczytaniu zapisu), `--rm` („Ogranicz
-# ruch”). Na stdout `MARK <nazwa> <klatka>` – chwile faz do cięcia klipów.
+# ruch”), `--variant=b1|b2` – próbna taśma złapanego demona (`reel_drum_prize_survivor_<wersja>`) tylko w sondzie.
+# Na stdout `MARK <nazwa> <klatka>` – chwile faz do cięcia klipów.
 # Użycie: xvfb-run -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/reel_bonus_probe.tscn --write-movie <out>.avi --fixed-fps 60 -- --seed=S --trigger=N
 extends Node
@@ -57,6 +58,8 @@ func _ready() -> void:
 			_machines = true
 		elif a.begins_with("--lang="):
 			_lang = v
+		elif a.begins_with("--variant="):
+			_use_variant(v)
 		elif a == "--resume":
 			_resume = true
 		elif a == "--rm":
@@ -91,6 +94,16 @@ func _setup() -> void:
 			d["weight"] = 1 if str(d["id"]) == _only else 0
 		DB.balance.override("reels.bonus.symbols", bag)
 	GameAPI.start_life({"seed": _seed})
+
+
+## Podmienia w pamięci wpisy taśmy złapanego demona (bryła i łuna); pliki i manifest gry zostają bez zmian.
+func _use_variant(v: String) -> void:
+	for part: String in ["", "_glow"]:
+		var e := UiAssets.entry(StringName("reel_drum_prize_survivor_%s%s" % [v, part]))
+		if e.is_empty():
+			push_error("reel_bonus_probe: brak wersji %s" % v)
+			return
+		UiAssets._by_id["reel_drum_prize_survivor%s" % part] = e
 
 
 func _on_bonus_spun(p: Dictionary) -> void:

@@ -6,7 +6,6 @@
 #   [--done=1] [--quit=<s>] [--unlock=1|after] – sekcja ODBLOKOWANO: postać i piętra (`after` – dopiero po
 #   decyzji o premii, razem z --gamble=1)
 #   [--news=1] – razem z --unlock: pierwsze odblokowanie w całej grze (telefon z Kadr)
-#   [--reason=machines_destroyed] – nazwany powód przegranej w stopce
 #   [--unfinished=1] – śmierć na piętrach 6–8 po bossie 5. (razem z --won=1)
 #   [--center=1]
 #   --rows – ile wierszy premii (1..6, domyślnie 4; 5. i 6. są tylko w sondzie); --won=1 –
@@ -37,7 +36,6 @@ func _ready() -> void:
 	var gamble := false
 	var unlock := []
 	var unlock_after := false
-	var reason := ""
 	var pick := ""
 	var hover := ""
 	var result := "win"
@@ -64,8 +62,6 @@ func _ready() -> void:
 			unlock = [{"kind": "person", "id": "butcher", "name_key": "CHAR_BUTCHER_NAME", "args": {}},
 				{"kind": "floors", "id": "floors", "name_key": "UI_SUMMARY_FLOORS_FMT",
 				"args": {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep()}}]
-		elif a.begins_with("--reason="):
-			reason = v
 		elif a == "--news=1":
 			news = true
 		elif a == "--unfinished=1":
@@ -109,8 +105,7 @@ func _ready() -> void:
 		LifeSummaryScreen.mock_gamble = func(stake: bool) -> Dictionary:
 			s.summary["unlocked_items"] = unlock
 			return {"accepted": stake, "won": result == "win"}
-	if reason == "":
-		reason = "level_closed" if won else ("abandoned" if abandoned else "sand_out")
+	var reason := "level_closed" if won else ("abandoned" if abandoned else "sand_out")
 	s.setup({"reason": reason, "outcome": outcome, "won": won, "circle": 1,
 		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "cleared_total": 128,
 		"machines_total": 5, "gamble": offer, "unlocked_items": [] if unlock_after else unlock, "floors_news": news})

@@ -1,0 +1,35 @@
+{
+  "_opis": "Matowe materiały i postproces nagród bębna: bliżej ilustracji gry niż lśniący render. Użycie: mat_presets.js (bryły, światło, GLSL), mat_post.py (obraz po renderze). Barwy sRGB z art/PALETA.md, reszta – jednostki three.js.",
+  "_pola": {
+    "metal": "metalness, rough – jak w three.js; map – siła mapy brudu 0…1; steel, steel2, brass – barwy",
+    "tone": "k – ile z cieniowania zastępują płaskie tony 0…1; edge – progi jasności, level – jasność tonów (o jeden więcej), soft – pół szerokości przejścia; shade, light – zabarwienie cienia i światła; brush – nierówność granic tonów, tint – ile barwy lamp przechodzi na metal",
+    "light": "key, rim, ambient, env – mnożniki świateł; ink – grubość konturu części w jednostkach sceny (0.0125 = 2,6 px gry)",
+    "detail": "rivets, thin – nity i cienkie obręcze (true/false); bubbles, drops, motes – jaka część zostaje; noise – oktawy szumu; swirl – siła smug w cieczy; demon_rim – światło krawędzi sylwetki",
+    "glass": "band – jasność jedynego pasa światła; sweep – błysk biegnący po szkle",
+    "fluid": "tones – 4 barwy cieczy od ciemnej; foam – piana; soft – przejście między tonami; spec – jeden miękki odblask kropli",
+    "glow": "light, rays, ring – mnożniki łuny, snopów i pierścieni",
+    "post": "paint – promień wygładzenia malarskiego (px renderu ×2, 0 = brak), bloom – siła poświaty (obecna wersja: 1), ink – krycie ciemnego konturu całej sylwetki, ink_px – jego szerokość (px gry)"
+  },
+  "mat_b1": {
+    "opis": "lekko stonowana: bryła nadal przestrzenna, metal matowy, jeden pas na szkle, spokojniejsza ciecz",
+    "metal": { "metalness": 0.55, "rough": 0.74, "map": 0.25, "steel": "#8b8e9c", "steel2": "#686a7b", "brass": "#b0915a" },
+    "tone": { "k": 0.70, "brush": 0.14, "edge": [0.28, 0.64, 1.02], "level": [0.09, 0.28, 0.62, 1.05], "soft": 0.12, "tint": 0.25, "shade": "#d6d2f0", "light": "#fff8f0" },
+    "light": { "key": 3.0, "rim": 0.8, "ambient": 0.45, "env": 0.55, "ink": 0.0145 },
+    "detail": { "rivets": false, "thin": true, "bubbles": 0.6, "drops": 0.75, "motes": 0.5, "noise": 4, "swirl": 0.75, "demon_rim": 0.6 },
+    "glass": { "band": 0.20, "sweep": 0.35 },
+    "fluid": { "tones": ["#101d16", "#29482f", "#4a7a4c", "#78b573"], "foam": "#a5cf9c", "soft": 0.13, "spec": 0.35 },
+    "glow": { "light": 0.85, "rays": 0.55, "ring": 0.6 },
+    "post": { "paint": 0, "bloom": 0.35, "ink": 0.55, "ink_px": 2.0 }
+  },
+  "mat_b2": {
+    "opis": "wyraźnie prostsza, najbliżej ilustracji gry: 4 płaskie tony z miękkim przejściem, gruby kontur, bez poświaty",
+    "metal": { "metalness": 0.0, "rough": 0.95, "map": 0.0, "steel": "#74778a", "steel2": "#565867", "brass": "#a08550" },
+    "tone": { "k": 0.95, "brush": 0.26, "edge": [0.36, 0.70, 1.04], "level": [0.13, 0.32, 0.62, 1.0], "soft": 0.04, "tint": 0.12, "shade": "#ccc6ec", "light": "#fff8f0" },
+    "light": { "key": 3.0, "rim": 0.5, "ambient": 0.5, "env": 0.25, "ink": 0.019 },
+    "detail": { "rivets": false, "thin": false, "bubbles": 0.35, "drops": 0.5, "motes": 0.25, "noise": 2, "swirl": 0.55, "demon_rim": 0.3 },
+    "glass": { "band": 0.13, "sweep": 0.0 },
+    "fluid": { "tones": ["#152219", "#2c4a32", "#4f7751", "#71b071"], "foam": "#9cc596", "soft": 0.05, "spec": 0.0 },
+    "glow": { "light": 0.85, "rays": 0.25, "ring": 0.25 },
+    "post": { "paint": 5, "bloom": 0.0, "ink": 0.80, "ink_px": 3.0 }
+  }
+}

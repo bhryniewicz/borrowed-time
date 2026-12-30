@@ -119,8 +119,7 @@ func test_unlocked_section_only_with_items() -> void:
 		assert_eq(s._unlocks.text.to_upper().find(tr("CHAR_BUTCHER_NAME").to_upper()), 0)
 		assert_lt(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, s._total_num.position.y, "nad kwotą")
 		await wait_physics_frames(2)
-		assert_eq(s._unlocks.size, s.UNLOCK_BOX.size, "mieści się w sekcji")
-		assert_lt(s._unlocks.get_rect().end.y, s._sheet.field().position.y, "nad polem pieczątki")
+		assert_eq(s._unlocks.size, s.UNLOCK_SIZE, "mieści się w sekcji")
 	TranslationServer.set_locale("en")
 
 
@@ -131,46 +130,55 @@ func _rows(n: int) -> Array:
 	return out
 
 
-## Sześć wierszy, ODBLOKOWANO, oferta i kwota naraz: jedno pod drugim, nad strzałką; odstęp wierszy zawsze ten sam.
-func test_full_report_fits() -> void:
-	for n: int in [0, 4, 6]:
-		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "scar_rows": _rows(n),
-			"unlocked_items": [WHO, FLOORS]})
-		s._finish_all()
-		var y := SummarySheet.TEXT_X  # dół poprzedniego elementu
-		var bases := _typed(s).filter(func(l: Label) -> bool: return l.text == tr("SCARS_FOUND"))
-		assert_eq(bases.size(), n)
-		for i in n:
-			var r := (bases[i] as Label).get_rect()
-			assert_gte(r.position.y, y)
-			if i > 0:
-				assert_eq(r.position.y - (bases[i - 1] as Label).position.y, s.ROW_PITCH)
-			y = r.end.y
-		assert_gte(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, y, "ODBLOKOWANO pod wierszami")
-		assert_gte(s._gamble.position.y, s._unlocks.position.y + s.UNLOCK_BOX.size.y, "oferta pod ODBLOKOWANO")
-		assert_gte(s._total_num.position.y, s._gamble.get_rect().end.y - 8.0, "kwota pod ofertą")
-		assert_lt(s._total_icon.get_rect().end.y, s._next_btn.position.y, "kwota nad strzałką")
+## Działy jeden pod drugim w każdym zestawie: równe odstępy wierszy, wszystko nad polem pieczątki na dole druku.
+func test_sections_flow_from_the_top() -> void:
+	for n: int in [0, 4, 6, 9]:
+		for items: Array in [[], [WHO, FLOORS]]:
+			for offer: Dictionary in [{}, OFFER]:
+				var s := _screen({"won": true, "scars_total": 22, "gamble": offer, "scar_rows": _rows(n),
+					"unlocked_items": items})
+				s._finish_all()
+				_check_flow(s, n, not items.is_empty())
 
 
-## Działy oddzielają same tytuły tym samym pismem: PODSUMOWANIE, PREMIE (tylko z wierszami), ODBLOKOWANO; znaki
-## i kwota Udziałów bez żadnego podpisu.
-func test_sections_have_titles_only() -> void:
-	for n: int in [0, 4, 6]:
-		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "scar_rows": _rows(n),
-			"unlocked_items": [WHO]})
-		var texts := _typed(s).map(func(l: Label) -> String: return l.text)
-		assert_eq(texts.has(tr("UI_SUMMARY_BONUSES")), n > 0)
-		var titles := [_label(s, tr("UI_SUMMARY_STATS")), _label(s, tr("UI_SUMMARY_UNLOCKED"))]
-		if n > 0:
-			titles.insert(1, _label(s, tr("UI_SUMMARY_BONUSES")))
-		for i in titles.size():
-			assert_eq(titles[i].get_theme_font(&"font"), titles[-1].get_theme_font(&"font"))
-			assert_eq(titles[i].get_theme_font_size(&"font_size"), titles[-1].get_theme_font_size(&"font_size"))
-			if i > 0:
-				assert_gt(titles[i].position.y, titles[i - 1].position.y)
-		for l: Label in _typed(s):
-			if l != s._total_num:
-				assert_lt(l.position.y, s._gamble.position.y, "bez podpisu przy znakach i kwocie: " + l.text)
+func _check_flow(s: LifeSummaryScreen, n: int, unlocked: bool) -> void:
+	var keys := ["UI_SUMMARY_STATS"]
+	if n > 0:
+		keys.append("UI_SUMMARY_BONUSES")
+	if unlocked:
+		keys.append("UI_SUMMARY_UNLOCKED")
+	keys.append("UI_SHARES_TITLE")
+	var titles := keys.map(func(k: String) -> Label: return _label(s, tr(k)))
+	var texts := _typed(s).map(func(l: Label) -> String: return l.text)
+	assert_eq(texts.has(tr("UI_SUMMARY_BONUSES")), n > 0)
+	assert_eq(texts.has(tr("UI_SUMMARY_UNLOCKED")), unlocked)
+	for i in range(1, titles.size()):
+		assert_eq(titles[i].get_theme_font(&"font"), titles[0].get_theme_font(&"font"))
+		assert_eq(titles[i].get_theme_font_size(&"font_size"), titles[0].get_theme_font_size(&"font_size"))
+		assert_gt(titles[i].position.y, titles[i - 1].position.y)
+	var rows := _typed(s).filter(func(l: Label) -> bool: return l.text == tr("SCARS_FOUND"))
+	assert_eq(rows.size(), n)
+	for i in range(1, n):
+		assert_eq(rows[i].position.y - rows[i - 1].position.y, rows[1].position.y - rows[0].position.y)
+	var shares: Label = titles[-1]
+	if n > 0:
+		assert_gt(titles[2].position.y, rows[-1].position.y)
+	if not unlocked and s._gamble == null and n in [4, 6]:
+		assert_eq(shares.position.y + _ascent(shares) - rows[-1].position.y - _ascent(rows[-1]), s.SECTION_GAP,
+			"UDZIAŁY zaraz pod PREMIAMI")
+	assert_gt(s._total_num.position.y, shares.position.y, "kwota pod tytułem")
+	var field := s._sheet.field()
+	assert_eq(field.position, SummarySheet.FIELD_AT, "pole pieczątki zawsze w tym samym miejscu")
+	assert_lt(s._total_icon.get_rect().end.y, field.position.y)
+	if s._gamble != null:
+		assert_gte(s._gamble.position.y, s._total_icon.get_rect().end.y, "wybór pod kwotą")
+		assert_lt(s._gamble.get_rect().end.y, field.position.y, "wybór nad polem pieczątki")
+	assert_false(field.intersects(s._next_btn.get_rect()), "strzałka obok pola")
+	assert_true(Rect2(Vector2.ZERO, SummarySheet.SIZE).encloses(field))
+
+
+func _ascent(l: Label) -> float:
+	return roundf(l.get_theme_font(&"font").get_ascent(l.get_theme_font_size(&"font_size")))
 
 
 ## Wygrany zakład dokłada cyfrę: znak waluty nie wchodzi na kwotę.
@@ -179,13 +187,6 @@ func test_icon_moves_with_longer_total() -> void:
 	s._finish_all()
 	s._set_total(1160)
 	assert_gte(s._total_icon.position.x, s._total_num.get_rect().end.x)
-
-
-## Wiersze i ODBLOKOWANO nie ruszają kwoty ani pola pieczątki.
-func test_total_stays_in_place() -> void:
-	for n: int in [0, 4, 6]:
-		for items: Array in [[], [WHO]]:
-			assert_eq(_screen({"scar_rows": _rows(n), "unlocked_items": items})._total_y, LifeSummaryScreen.TOTAL_Y)
 
 
 ## Kurs po decyzji o premii może coś otworzyć – sekcja pojawia się na gotowym raporcie.
@@ -197,7 +198,10 @@ func test_unlocks_refresh_after_gamble() -> void:
 	await _choose(s, false)
 	assert_not_null(s._unlocks)
 	assert_eq(s._unlocks.visible_characters, -1)
-	assert_lte(s._unlocks.get_rect().end.y, s._gamble.position.y, "miejsce czekało nad polami")
+	var shares := _label(s, tr("UI_SHARES_TITLE"))
+	assert_lt(s._unlocks.position.y, shares.position.y, "ODBLOKOWANO wchodzi nad UDZIAŁY")
+	assert_lt(shares.position.y, s._total_num.position.y)
+	assert_lt(s._gamble.get_rect().end.y, s._sheet.field().position.y)
 	GameAPI.last_summary["unlocked_items"] = []
 
 
@@ -423,7 +427,7 @@ func test_gamble_lives_on_the_report() -> void:
 		assert_lt(faded.a, 0.6)
 		assert_eq(f.find_children("*", "PanelContainer", true, false), [], "bez karteczki")
 	assert_lt(g._stake.position.x, g._take.position.x, "z lewej moneta, z prawej dłoń")
-	assert_lt(g.get_rect().end.y, s._total_y, "pola nad kwotą")
+	assert_gt(g.position.y, s._total_num.position.y, "pola pod kwotą")
 
 
 func test_coin_lands_in_the_middle_of_the_screen() -> void:
@@ -444,7 +448,10 @@ func test_one_stamp_after_every_decision() -> void:
 			assert_eq(s._sheet.body().find_children("Verdict", "", true, false).size(), 1, "jedna pieczątka")
 			assert_eq(_stamps(s), [], "bez zwykłej pieczątki raportu")
 			var g := s._gamble as SummaryGambleDrum
-			assert_not_null((g._stake if stake else g._take).find_child("Verdict", false, false), "w wybranym polu")
+			var st := s._sheet.body().find_child("Verdict", true, false) as TextureRect
+			assert_true(st.visible)
+			assert_true(s._sheet.field().has_point(st.get_rect().get_center()), "na polu na dole druku")
+			assert_gt((g._stake if stake else g._take).modulate.a, (g._take if stake else g._stake).modulate.a)
 			for f: SummaryGambleDrum.SignField in [g._take, g._stake]:
 				assert_false(f.available(), "pola wygaszone")
 				assert_eq(f.mouse_filter, Control.MOUSE_FILTER_IGNORE)
@@ -452,8 +459,10 @@ func test_one_stamp_after_every_decision() -> void:
 
 func test_take_always_gets_the_firm_stamp() -> void:
 	for run_won: bool in [true, false]:
-		var g := (await _play(false, true, run_won))._gamble as SummaryGambleDrum
-		assert_eq(g._take.imprint.texture, LevelPaper.stamp(g._take.stamp_room(), 0.0).texture, "znak firmy")
+		var s := await _play(false, true, run_won)
+		var st := s._sheet.body().find_child("Verdict", true, false) as TextureRect
+		var room := s._sheet.field().grow(-LifeSummaryScreen.STAMP_PAD)
+		assert_eq(st.texture, (autofree(LevelPaper.stamp(room, 0.0)) as TextureRect).texture, "znak firmy")
 
 
 func test_gamble_decides_in_logic() -> void:

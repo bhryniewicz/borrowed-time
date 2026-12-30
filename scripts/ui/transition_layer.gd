@@ -17,6 +17,8 @@
 # cichszy stuk (`ui_lock`). Ogranicz ruch: zrzut pola gaśnie w 0,12 s (bez kraty, wstrząsu i iskier). Kierunek:
 # `tab_<id>` – przełącznik (jedna zakładka naraz); drugie wywołanie w tej samej klatce tylko podmienia kierunek
 # (zamknięcie jednej zakładki + otwarcie innej = jedno wejście).
+# Ekran na cały ekran (PanelTabs `full_screen`, 30.12.2026): `play_fade` – zrzut starego obrazu gaśnie na całej
+# szerokości, bez kraty (ROBOCZE: autor zrobi własną animację); „Ogranicz ruch” – krócej (GATE_FADE_S).
 class_name TransitionLayer
 extends CanvasLayer
 
@@ -29,6 +31,7 @@ const GATE_SHADER := preload("res://shaders/cellar_gate.gdshader")
 const GATE_IN := [0.13, 0.035, 0.245]
 const GATE_OUT := [0.1, 0.03, 0.15]
 const GATE_FADE_S := 0.12
+const FULL_FADE_S := 0.3
 const GATE_SFX := {true: "shackle_pick", false: "ui_lock"}
 ## Wstrząs po stuknięciu (px na kolejne klatki 60 fps).
 const SHAKE := [Vector2(0, 3), Vector2(-2, -2), Vector2(2, 1), Vector2(-1, 0), Vector2(0, 1)]
@@ -66,6 +69,7 @@ var _mat: ShaderMaterial
 var _g_t := 0.0
 var _g_in := true
 var _g_fade := false
+var _g_full := false  # wygaszenie całego ekranu zamiast kraty
 var _g_ph: Array = GATE_IN
 var _g_frame := -1
 var _g_hit := false
@@ -123,19 +127,20 @@ func play_for(id: String, dir := -1) -> bool:
 
 
 ## Krata zakładek: `opening` – wejście do zakładki, inaczej powrót (krócej, cichszy stuk).
-func play_gate(opening: bool) -> bool:
+func play_gate(opening: bool, full := false) -> bool:
 	if not enabled or DisplayServer.get_name() == "headless":
 		return false
-	if _gate.visible and _g_frame == Engine.get_process_frames():
+	if _gate.visible and _g_frame == Engine.get_process_frames() and (_g_full or not full):
 		_set_gate_dir(opening)  # druga prośba w tej samej klatce – ten sam zrzut, nowy kierunek
 		return true
-	if active():
+	if active() and _g_frame != Engine.get_process_frames():
 		return false
+	_g_full = full
 	var img := get_viewport().get_texture().get_image()
 	if img == null or img.is_empty():
 		return false
 	var rect := get_viewport().get_visible_rect()
-	var field_w := maxf(rect.size.x - float(SidePanelJ4.frame_width()), 0.0)
+	var field_w := rect.size.x if full else maxf(rect.size.x - float(SidePanelJ4.frame_width()), 0.0)
 	var k := Vector2(img.get_width() / rect.size.x, img.get_height() / rect.size.y)
 	_gate.position = rect.position
 	_gate.size = Vector2(field_w, rect.size.y)
@@ -156,14 +161,24 @@ func play_gate(opening: bool) -> bool:
 	return true
 
 
+## Wejście na pełny ekran i wyjście z niego: stary obraz gaśnie na całej szerokości.
+func play_fade() -> bool:
+	_tab_open.clear()
+	return play_gate(true, true)
+
+
 func _set_gate_dir(opening: bool) -> void:
 	_g_in = opening
-	_g_fade = Settings.reduce_motion
+	_g_fade = Settings.reduce_motion or _g_full
 	_g_ph = GATE_IN if opening else GATE_OUT
 
 
+func _fade_s() -> float:
+	return FULL_FADE_S if _g_full and not Settings.reduce_motion else GATE_FADE_S
+
+
 func _gate_dur() -> float:
-	return GATE_FADE_S if _g_fade else float(_g_ph[0]) + float(_g_ph[1]) + float(_g_ph[2])
+	return _fade_s() if _g_fade else float(_g_ph[0]) + float(_g_ph[1]) + float(_g_ph[2])
 
 
 func play(anim: StringName, speed := 1.0) -> bool:
@@ -237,7 +252,7 @@ func _apply_gate() -> void:
 	var h := _gate.size.y
 	if _g_fade:
 		_mat.set_shader_parameter(&"has_old", true)
-		_mat.set_shader_parameter(&"old_alpha", 1.0 - clampf(_g_t / GATE_FADE_S, 0.0, 1.0))
+		_mat.set_shader_parameter(&"old_alpha", 1.0 - clampf(_g_t / _fade_s(), 0.0, 1.0))
 		_mat.set_shader_parameter(&"gate_y", -1.0)
 		_mat.set_shader_parameter(&"light_r", 2.0)
 		_mat.set_shader_parameter(&"shake", Vector2.ZERO)

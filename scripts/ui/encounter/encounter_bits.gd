@@ -8,6 +8,10 @@ const ICONS := {"blood": &"side_cur_v6_blood", "souls": &"side_cur_v6_soul", "sc
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const HEAD_PX := 16
+const TAIL := 24  # oderwany brzeg papieru
+const TAIL_BLEND := 24
+
+static var _papers: Dictionary = {}
 
 
 static func text(key: String, args: Dictionary = {}) -> String:
@@ -43,13 +47,13 @@ static func icon(kind: String, crystal: String, h: float, mid: Vector2) -> Textu
 	return t
 
 
-## Druk z twardym cieniem; treść dokłada ekran.
-static func paper(id: StringName, r: Rect2) -> Control:
+## Druk z twardym cieniem; treść dokłada ekran. `cut` – papier nie jest ściskany: nadmiar pliku wycięty ze środka.
+static func paper(id: StringName, r: Rect2, cut := false) -> Control:
 	var c := Control.new()
 	c.position = r.position
 	c.size = r.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex := LevelPaper.scaled(id, Vector2i(r.size))
+	var tex := _cut(id, Vector2i(r.size)) if cut else LevelPaper.scaled(id, Vector2i(r.size))
 	var shade := LevelPaper.art(tex, Rect2(SHADOW, r.size))
 	shade.self_modulate = Color(Pal.VOID, SHADOW_A)
 	c.add_child(shade)
@@ -57,6 +61,27 @@ static func paper(id: StringName, r: Rect2) -> Control:
 	sheet.name = "Sheet"
 	c.add_child(sheet)
 	return c
+
+
+## Papier skrócony do `px` w jednym wymiarze (drugi wyznacza skalę): zostaje góra i lewa strona pliku, a przeciwny
+## oderwany brzeg wchodzi miękkim przejściem.
+static func _cut(id: StringName, px: Vector2i) -> Texture2D:
+	var key := "%s@%s" % [id, px]
+	if _papers.has(key):
+		return _papers[key]
+	var src := UiAssets.texture(id).get_size()
+	var k := maxf(px.x / src.x, px.y / src.y)
+	var full := LevelPaper.scaled(id, Vector2i((src * k).round())).get_image()
+	var img := full.get_region(Rect2i(Vector2i.ZERO, px))
+	var off := full.get_size() - px
+	var wide := off.x > 0
+	var edge := (px.x if wide else px.y) - TAIL
+	for y in range(0 if wide else edge - TAIL_BLEND, px.y):
+		for x in range(edge - TAIL_BLEND if wide else 0, px.x):
+			var t := minf(1.0, float((x if wide else y) - edge + TAIL_BLEND) / TAIL_BLEND)
+			img.set_pixel(x, y, img.get_pixel(x, y).lerp(full.get_pixel(x + off.x, y + off.y), t))
+	_papers[key] = ImageTexture.create_from_image(img)
+	return _papers[key]
 
 
 ## Napis maszynowy; `align` w poziomie, w pionie środek pola.

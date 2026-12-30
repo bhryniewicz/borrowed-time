@@ -26,8 +26,8 @@ const TINTS := {"battle": Pal.ALARM, "mini_boss": Pal.BLOOD, "boss": Pal.BLOOD, 
 	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE, "crystal": VIOLET, "gift": Pal.GRACE, "wager": Pal.GOLD}
 ## Poświata w innym kolorze niż ramka: Zakład ma złotą ramkę w czerwonej łunie (samo złoto to Sklep, czerwień – walka).
 const HALOS := {"wager": Pal.BLOOD}
-## Znak Daru – trzy propozycje do wyboru autora (30.12.2026): `gift_palm`, `gift_parcel`, `gift_flame`.
-const GIFT_LOOKS: Array[String] = ["gift_palm", "gift_parcel", "gift_flame"]
+## Znak Daru: paczka z pieczęcią (wybór autora 30.12.2026); dłoń z monetą i dłoń z płomykiem to warianty zapasowe.
+const GIFT_LOOKS: Array[String] = ["gift_parcel", "gift_palm", "gift_flame"]
 const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.VOID_DEEP}
 ## Firma z czarną ramką w stalowym rancie (autor 30.12.2026: „świecąca, ale czarna, metaliczne końce”).
 const METAL_FIRM := "sulphur"

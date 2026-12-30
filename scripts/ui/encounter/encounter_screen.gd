@@ -1,25 +1,26 @@
-# Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Kryształarz, Dar albo Zakład diabła. Ekran przystanku
-# w układzie Sklepu: tło na polu gry, sztandar, pasek trasy u góry (RouteStop dokłada go PanelTabs), prawy panel zostaje
-# widoczny. Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska
-# (route/go_next.gd); Esc – menu pauzy, bo spotkanie nie wraca. Tła i postacie są ZASTĘPCZE (id w stałych BG widoków).
+# Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Paser, Dar albo Zakład diabła. Ekran przystanku
+# na pełnym ekranie (projekt STAGE, prawy panel schowany): tło, sztandar, pasek trasy u góry (RouteStop dokłada go
+# PanelTabs).
+# Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska
+# (route/go_next.gd); Esc – menu pauzy, bo spotkanie nie wraca. Tła Daru i Zakładu są
+# ZASTĘPCZE (id w stałych BG widoków; BG_FOCUS – który kawałek szerszego tła widać).
 # Otwiera i zamyka go PanelTabs. Tylko czyta `Run.phase.encounter` i woła GameAPI.decide.
 class_name EncounterScreen
 extends Control
 
-const Deal := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const VIEWS := {
 	"crystal": preload("res://scripts/ui/encounter/crystal_trade_view.gd"),
 	"gift": preload("res://scripts/ui/encounter/gift_view.gd"),
 	"wager": preload("res://scripts/ui/encounter/wager_view.gd"),
 }
-const STAGE := Vector2(1401, 1080)  # pole gry w projekcie
-const HINT := Rect2(200, 112, 1001, 30)
+const STAGE := Vector2(1920, 1080)
 const NAV: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"]
 
 var kind := ""
 var view: Control
 var _field: Control
+var _bg: TextureRect
 var _stage: Control
 
 
@@ -40,13 +41,10 @@ func _ready() -> void:
 	_field.clip_contents = true
 	_field.mouse_filter = Control.MOUSE_FILTER_STOP
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.offset_right = -float(SidePanelJ4.frame_width())
 	add_child(_field)
-	var bg := LevelPaper.art(UiAssets.texture(view.BG, Vector2i(STAGE)), Rect2())
-	bg.name = "Background"
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.add_child(bg)
+	_bg = LevelPaper.art(UiAssets.texture(view.BG, Vector2i(STAGE)), Rect2())
+	_bg.name = "Background"
+	_field.add_child(_bg)
 	_stage = Control.new()
 	_stage.name = "Stage"
 	_stage.size = STAGE
@@ -58,28 +56,19 @@ func _ready() -> void:
 	_stage.add_child(view)
 	view.build(self, met)
 	ScreenBanner.attach(_field, view.TITLE)
-	_hint()
 	_field.resized.connect(_center)
 	_center()
 
 
-## Pole szersze albo wyższe niż projekt: treść na środku.
+## Kontrakt PanelTabs: ekran bez prawego panelu.
+func full_screen() -> bool:
+	return true
+
+
+## Pole szersze albo wyższe niż projekt: treść na środku. Tło zawsze zakrywa całe pole; nadmiar ucinany wg BG_FOCUS.
 func _center() -> void:
+	UiBits.cover(_bg, _field.size, view.BG_FOCUS)
 	_stage.position = ((_field.size - STAGE) * 0.5).max(Vector2.ZERO).round()
-
-
-## Jak wyjść – tuż pod paskiem trasy.
-func _hint() -> void:
-	var l := Deal.typed(tr("ENCOUNTER_GO_ROUTE"), 20, Pal.BONE_SHADE, HINT)
-	l.name = "Hint"
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	l.add_theme_constant_override(&"shadow_offset_x", 2)
-	l.add_theme_constant_override(&"shadow_offset_y", 2)
-	_field.add_child(l)
-	l.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	l.offset_top = HINT.position.y
-	l.offset_bottom = HINT.end.y
 
 
 ## Akcje spotkania o tym id.
@@ -122,7 +111,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if not NAV.any(func(a: StringName) -> bool: return e.is_action_pressed(a)):
 		return
-	for b: PlaqueButton in view.buttons:
+	for b: BaseButton in view.buttons:
 		if b.visible and not b.disabled:
 			b.grab_focus()
 			get_viewport().set_input_as_handled()

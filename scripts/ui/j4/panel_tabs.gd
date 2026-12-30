@@ -27,17 +27,21 @@
 # albo programu – w zapisie ich nie ma).
 # Sklep = przystanek na trasie (SHOP, bez ikony): w fazie `shop` pętli piętra otwiera się sam w tym samym miejscu,
 # a poza nią wcale. Wyjście: klik w pasek trasy
-# (route/go_next.gd) i zawsze Esc – wszystkie wołają `leave_shop`. Zakładki można
-# wtedy otworzyć – po nich wraca Sklep.
+# (route/go_next.gd) i zawsze Esc – wszystkie wołają `leave_shop`. Panelu wtedy nie
+# widać, więc gracz zakładek nie otworzy; otwarte z kodu – po nich wraca Sklep.
 # Gdy gracz wskazuje gniazdo (nests/place_mode.gd), Sklep czeka z powrotem.
 # Spotkanie (ENCOUNTER, faza `encounter`; 30.12.2026) – tak samo, ale zakładki są wtedy zamknięte (logika blokuje
 # resztę akcji), a Esc otwiera menu pauzy. Menu pauzy leży pod warstwą zakładek, więc ta na ten czas znika.
-# Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
+# PEŁNY EKRAN (30.12.2026): ekran z metodą `full_screen() -> bool` zwracającą true sam rysuje cały ekran; PanelTabs
+# chowa wtedy panel (`full_screen_changed`), pasek trasy przystanku staje na środku ekranu razem z podpowiedzią,
+# zasobami i menu (RouteStop), a przejście to wygaszenie zamiast kraty. Przy menu pauzy i po wyjściu panel wraca.
+# Panel z przyciskami zostaje widoczny obok każdej innej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
 
 signal tab_opened(id: StringName)
 signal tab_closed(id: StringName)
+signal full_screen_changed(on: bool)  # ekran zajmuje też miejsce panelu – SidePanelJ4 się chowa
 signal place_requested(machine: StringName)  # MASZYNY: podbity druk – wskaż gniazdo (nests/_hub.gd)
 signal move_requested(inst: int)  # MASZYNY: PRZENIEŚ stojącą
 
@@ -76,6 +80,8 @@ static var _seen_life := 0
 
 var _buttons: Dictionary = {}
 var _layer: CanvasLayer
+var _full := false  # otwarty ekran jest pełny
+var _full_on := false  # ogłoszone przez full_screen_changed
 var _screen: Control
 var _t := 0.0
 var _dirty := true
@@ -179,8 +185,8 @@ func open(id: StringName, args := {}) -> void:
 	if blocked() != "" or open_tab == id or (id != stop_id() and id in [SHOP, ENCOUNTER]) \
 			or (stop_id() == ENCOUNTER and id != ENCOUNTER):
 		return
+	var was_full := _full
 	_free_screen()
-	_transition(id)
 	var node := (load(SCREENS[id]) as PackedScene).instantiate() as Control
 	if node.has_method(&"setup"):
 		var a := {"tab": String(id)}
@@ -194,9 +200,12 @@ func open(id: StringName, args := {}) -> void:
 		if node.has_signal(sig):
 			node.connect(sig, func(what: Variant) -> void: emit_signal(sig, what))
 	_layer.add_child(node)
+	_full = node.has_method(&"full_screen") and bool(node.call(&"full_screen"))
+	_transition(id, _full or was_full)
 	if id in [SHOP, ENCOUNTER]:
 		node.add_child(ROUTE_STOP.new())
 	_screen = node
+	_sync_full()
 	open_tab = id
 	AudioHub.set_tab_bed(String(id))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
 	refresh()
@@ -247,7 +256,7 @@ func close() -> void:
 	if _screen == null:
 		return
 	var id := open_tab
-	_transition(id)  # łapie jeszcze narysowany ekran zakładki
+	_transition(id, _full)  # łapie jeszcze narysowany ekran zakładki
 	_free_screen()
 	refresh()
 	tab_closed.emit(id)
@@ -261,15 +270,30 @@ func _free_screen() -> void:
 		_screen = null
 		AudioHub.set_tab_bed("")
 	open_tab = &""
+	_full = false
+	_sync_full()
 
 
-func _transition(id: StringName) -> void:
-	if TransitionLayer.instance != null and is_instance_valid(TransitionLayer.instance):
+## Panel chowa się na czas pełnego ekranu; pod menu pauzy (warstwa zakładek znika) jest z powrotem.
+func _sync_full() -> void:
+	var on := _full and _layer.visible
+	if on != _full_on:
+		_full_on = on
+		full_screen_changed.emit(on)
+
+
+func _transition(id: StringName, full: bool) -> void:
+	if TransitionLayer.instance == null or not is_instance_valid(TransitionLayer.instance):
+		return
+	if full:
+		TransitionLayer.instance.play_fade()
+	else:
 		TransitionLayer.instance.play_for("tab_%s" % String(id))
 
 
 func _process(delta: float) -> void:
 	_layer.visible = not GameAPI.menu_open
+	_sync_full()
 	_sync_stop()
 	_t -= delta
 	if _t <= 0.0:

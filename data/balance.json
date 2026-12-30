@@ -651,14 +651,14 @@
     "before": [3]
    },
    "encounters": {
-    "_note": "Spotkania na trasie (EncounterSystem; autor 30.12.2026: Kryształarz, dar, zakład diabła; każde może być też w pokoju „?” – choice.mystery.weights) · ROBOCZE wszystkie liczby poza wager.pct_min, pct_max i win_chance, niezmierzone. enabled: przełącznik; max_per_floor: ile prób na piętro, każda z szansą chance stawia jedno spotkanie przed losową małą salą bez innego przystanku (nigdy przed pierwszą); weights: który rodzaj; max_same_per_floor: najwyżej tyle spotkań jednego rodzaju na piętrze, razem z pokojami „?”. W samouczku ich nie ma",
+    "_note": "Spotkania na trasie (EncounterSystem; autor 30.12.2026: Paser, dar, zakład diabła; każde może być też w pokoju „?” – choice.mystery.weights) · ROBOCZE wszystkie liczby poza wager.pct_min, pct_max i win_chance, niezmierzone. enabled: przełącznik; max_per_floor: ile prób na piętro, każda z szansą chance stawia jedno spotkanie przed losową małą salą bez innego przystanku (nigdy przed pierwszą); weights: który rodzaj; max_same_per_floor: najwyżej tyle spotkań jednego rodzaju na piętrze, razem z pokojami „?”. W samouczku ich nie ma",
     "enabled": true,
     "chance": 0.35,
     "max_per_floor": 1,
     "max_same_per_floor": 1,
     "weights": {"crystal": 3, "gift": 2, "wager": 2},
     "crystal": {
-     "_note": "Kryształarz · ROBOCZE. offers: ile wymian, każda za co innego i za inny kryształ; pay_weights: czym się płaci (crystal = swap_count takich samych kryształów za jeden rzadszy, tylko gdy gracz je ma); crystal_weights: co można dostać; prices: cena kryształu w każdej walucie (Kwarc w Sklepie kosztuje 75 monet)",
+     "_note": "Paser · ROBOCZE. offers: ile wymian, każda za co innego i za inny kryształ; pay_weights: czym się płaci (crystal = swap_count takich samych kryształów za jeden rzadszy, tylko gdy gracz je ma); crystal_weights: co można dostać; prices: cena kryształu w każdej walucie (Kwarc w Sklepie kosztuje 75 monet)",
      "name_key": "UI_CHOICE_CRYSTAL",
      "desc_key": "UI_CHOICE_CRYSTAL_DESC",
      "offers": 3,
@@ -674,15 +674,17 @@
      }
     },
     "gift": {
-     "_note": "Dar · ROBOCZE. variants: kogo gracz spotyka (po równo); rewards: wagi i kwoty od min do max co step; item: towar Sklepu z listy items (tylko te, które da się teraz przyznać), a gdy żadnego nie ma – kryształ crystal_fallback",
+     "_note": "Dar · ROBOCZE. variants: kogo gracz spotyka (weight = waga; reward perk = zamiast rewards daje perk z phase.reward.pool, a gdy nie ma czego dać, nie przychodzi); perk: poziomy pokazywane przy perku mentora (KONCEPT, autor 30.12.2026: ulepszenie z 1 na 2; poziomów perków jeszcze nie ma); rewards: wagi i kwoty od min do max co step; item: towar Sklepu z listy items (tylko te, które da się teraz przyznać), a gdy żadnego nie ma – kryształ crystal_fallback",
      "name_key": "UI_CHOICE_GIFT",
      "desc_key": "UI_CHOICE_GIFT_DESC",
      "variants": [
-      {"id": "night_porter", "name_key": "ENCOUNTER_GIFT_PORTER_NAME", "desc_key": "ENCOUNTER_GIFT_PORTER_DESC"},
-      {"id": "cleaner", "name_key": "ENCOUNTER_GIFT_CLEANER_NAME", "desc_key": "ENCOUNTER_GIFT_CLEANER_DESC"},
-      {"id": "lost_courier", "name_key": "ENCOUNTER_GIFT_COURIER_NAME", "desc_key": "ENCOUNTER_GIFT_COURIER_DESC"},
-      {"id": "old_debtor", "name_key": "ENCOUNTER_GIFT_DEBTOR_NAME", "desc_key": "ENCOUNTER_GIFT_DEBTOR_DESC"}
+      {"id": "porter", "weight": 1, "name_key": "ENCOUNTER_GIFT_PORTER_NAME", "desc_key": "ENCOUNTER_GIFT_PORTER_DESC"},
+      {"id": "cleaner", "weight": 1, "name_key": "ENCOUNTER_GIFT_CLEANER_NAME", "desc_key": "ENCOUNTER_GIFT_CLEANER_DESC"},
+      {"id": "courier", "weight": 1, "name_key": "ENCOUNTER_GIFT_COURIER_NAME", "desc_key": "ENCOUNTER_GIFT_COURIER_DESC"},
+      {"id": "debtor", "weight": 1, "name_key": "ENCOUNTER_GIFT_DEBTOR_NAME", "desc_key": "ENCOUNTER_GIFT_DEBTOR_DESC"},
+      {"id": "mentor", "weight": 1, "reward": "perk", "name_key": "ENCOUNTER_GIFT_MENTOR_NAME", "desc_key": "ENCOUNTER_GIFT_MENTOR_DESC"}
      ],
+     "perk": {"level_from": 1, "level_to": 2},
      "rewards": {
       "blood": {"weight": 40, "min": 30, "max": 60, "step": 5},
       "souls": {"weight": 28, "min": 8, "max": 15, "step": 1},
@@ -1051,6 +1053,8 @@
       },
       "spins": 1,
       "jackpot_sym": "jackpot",
+      "_note_show": "Pokaz nagrody (autor 30.12.2026: „2,5–3 sekundy max”): najdłuższy czas od wylotu z bębna do zniknięcia podpisu (s); tylko widok · ROBOCZE",
+      "show_max_s": 3.0,
       "_note_weights": "Szansa pola = waga / suma wag; suma nie musi wynosić 100 (od 30.12.2026: 98) · ROBOCZE",
       "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_scrap", "jackpot", "big_sand"],
       "symbols": [

@@ -1,4 +1,4 @@
-// THREE_DIR=<pakiet three> node render.mjs --out=DIR [--from=0 --step=1] [--frames=27,40] → DIR/<klatka>_{body,glow}.png
+// THREE_DIR=<pakiet three> node render.mjs --out=DIR [--mat=mat_b1|mat_b2] [--from=0 --step=1] [--frames=27,40] → DIR/<klatka>_{body,glow}.png
 // (barwy przemnożone przez alfę, body 2000×2000, glow 1000×800); potem pack.py DIR
 import http from 'node:http';
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ await new Promise((ok) => srv.on('listening', ok));
 const br = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await br.newPage();
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 1500)); });
-await page.goto(`http://127.0.0.1:${srv.address().port}/`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/?mat=${arg('mat', '')}`);
 await page.waitForFunction('window.ready || window.failed', null, { timeout: 120000 });
 const failed = await page.evaluate('window.failed');
 if (failed) { console.error(failed); process.exit(1); }

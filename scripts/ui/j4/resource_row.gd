@@ -105,7 +105,7 @@ func _make_col(key: StringName, icon: StringName, name_key: String, r: Rect2) ->
 	return {"box": box, "icon": ic, "label": l}
 
 
-## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości `h` (filtr z manifestu; także ReelBonusLower).
+## Ikona przycięta do widocznego rysunku i przeskalowana do wysokości `h` (filtr z manifestu).
 ## Z rysunków tej samej ikony (`sizes`, `small` w manifeście) bierze ten najbliższy wysokości `h` – 1:1 bez rozmycia.
 static func fit_icon(ic: TextureRect, id: StringName, h: float) -> void:
 	id = _drawing(id, h)

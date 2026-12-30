@@ -1,6 +1,6 @@
 extends GutTest
 # Prawy panel w bonusie (ReelBonusLower, autor 24.12.2026): zostają bęben z wajchą, zegar i przycisk menu – liczniki
-# i zakładki są ukryte (nieklikalne); licznik nagrody pokazuje się tylko na chwilę dolotu; po powrocie
+# i zakładki są ukryte (nieklikalne); nagroda bonusu nigdy nie pokazuje się na panelu; po powrocie
 # (także po końcu życia w trakcie) wszystko widoczne i klikalne.
 
 const STEP := 1.0 / 60.0
@@ -85,40 +85,56 @@ func test_only_drum_clock_and_menu_in_bonus() -> void:
 	assert_true((_panel.get_node(^"HourglassNiche") as Control).is_visible_in_tree(), "zegar zostaje")
 	assert_true(_panel.lever().is_visible_in_tree(), "wajcha zostaje")
 	assert_true(_bonus().drum.is_visible_in_tree() and _bonus().lower.is_visible_in_tree())
-	assert_eq(_bonus().lower.counter(), &"", "pusty mur")
+	_assert_bare_panel("czekanie")
 
 
-func test_counter_shows_up_for_the_prize_and_everything_returns() -> void:
-	_enter()
-	_until(ReelBonus.St.WAIT)
-	_throw("big_souls")
-	var b := _bonus()
-	var seen := false
-	var n := 0
-	while b.state == ReelBonus.St.SPIN and n < LIMIT:
-		b._process(STEP)
-		if b.state != ReelBonus.St.SPIN:
-			break
-		if b.drum._st == ReelBonusDrum.St.SPIN:
-			assert_eq(b.lower.counter(), &"", "w czasie obrotu wynik nieznany")
-		if b.drum._st == ReelBonusDrum.St.PAY:
-			seen = true
-			assert_eq(b.lower.counter(), &"souls", "licznik czeka, zanim żetony ruszą")
-			assert_eq(b.drum._target(), b.lower.counter_point(), "żetony lecą do niego")
-		assert_false(_res().visible, "rząd liczników dalej ukryty")
-		n += 1
-	assert_true(seen)
-	assert_eq(b.lower._shown, Run.souls, "wszystko doliczone")
-	assert_eq(b.state, ReelBonus.St.BACK)
-	assert_true(_res().visible and _panel.tabs().visible, "wracają pod kurtyną")
-	for i in 30:
-		b._process(STEP)
-	assert_eq(b.lower.counter(), &"souls", "licznik stoi, aż zabierze go kurtyna")
-	_until(ReelBonus.St.IDLE)
-	_assert_all_back()
-	_panel.tabs().button(&"alembic").pressed.emit()
-	assert_eq(_panel.tabs().open_tab, &"alembic", "zakładka znów się otwiera")
-	_panel.tabs().close()
+## Autor 30.12.2026: „ten panel ma mieć tylko bonus, nic więcej” – żadna nagroda nie pojawia się na panelu; liczniki
+## wracają od razu z nowym stanem, a wygrany czas wchodzi jednym odświeżeniem po wyjściu z bonusu.
+func test_no_prize_on_the_panel_until_bonus_ends() -> void:
+	DB.balance.override("phase.reels_sand_mult", 1.0)
+	var niche := _panel.get_node(^"HourglassNiche") as HourglassNiche
+	var ends := {"big_blood": &"blood", "big_souls": &"souls", "big_scrap": &"scrap", "big_sand": &"sand"}
+	for rm: bool in [false, true]:
+		Settings.reduce_motion = rm
+		for id: String in ends:
+			var key: StringName = ends[id]
+			_enter()
+			_until(ReelBonus.St.WAIT)
+			var ticks := Run.sand_ticks
+			var before := 0 if key == &"sand" else _res().shown(key)
+			assert_eq(str(_throw(id)["res"]), String(key), id)
+			var b := _bonus()
+			var n := 0
+			while b.state == ReelBonus.St.SPIN and n < LIMIT:
+				b._process(STEP)
+				n += 1
+				if b.state != ReelBonus.St.SPIN:
+					break
+				_assert_bare_panel(id)
+				if key != &"sand":
+					assert_eq(_res().shown(key), before, "%s: stary stan" % id)
+			assert_eq(b.state, ReelBonus.St.BACK)
+			if key == &"sand":
+				assert_gt(Run.sand_ticks, ticks, "logika dopisała czas od razu")
+				assert_eq(niche._shown_ticks(), ticks, "zegar jeszcze bez wygranej")
+			else:
+				assert_gt(Run.currency_value(key), before, "%s: logika dopisała od razu" % id)
+				assert_eq(_res().shown(key), Run.currency_value(key), "%s: licznik wraca z nowym stanem" % id)
+			_until(ReelBonus.St.IDLE)
+			assert_eq(niche._shown_ticks(), Run.sand_ticks, id)
+			assert_eq(niche._bump_t, -1.0, "%s: zegar bez podskoku" % id)
+			assert_true(_res()._bump.is_empty(), "%s: licznik bez podskoku" % id)
+			_assert_all_back()
+
+
+## Na panelu w bonusie: bez liczników, zakładek i napisów innych niż zegar.
+func _assert_bare_panel(id: String) -> void:
+	assert_false(_res().visible or _panel.tabs().visible, "%s: liczniki i zakładki ukryte" % id)
+	assert_eq(_bonus().lower.get_child_count(), 0, "%s: pusty mur" % id)
+	for c: Node in _panel.find_children("*", "Label", true, false):
+		var l := c as Label
+		if l.is_visible_in_tree() and l.text != "" and l.name != &"Timer":
+			fail_test("%s: na panelu widać „%s” (%s)" % [id, l.text, l.get_path()])
 
 
 ## Autor 29.12.2026: wygrany schemat pokazuje się i gaśnie w miejscu – nic nie leci na mur ani do kółka zakładki.
@@ -137,9 +153,8 @@ func test_schematic_stays_in_place() -> void:
 		if b.state != ReelBonus.St.SPIN:
 			break
 		assert_false(tabs.visible, "zakładki dalej ukryte")
-		assert_eq(b.lower.counter(), &"", "mur pusty")
 		if pz._active and pz._a > pz.skip_to():
-			assert_eq(pz._frame_i(), roundi(float(pz._ev["hold"]) * ReelBonusPrize.FPS), "arkusz stoi rozwinięty")
+			assert_true(pz._frame_i() >= roundi(float(pz._ev["ink_on"]) * ReelBonusPrize.FPS), "arkusz rozwinięty")
 			assert_lt(pz._fade(), last, "i gaśnie")
 			last = pz._fade()
 		n += 1
@@ -161,7 +176,7 @@ func test_skip_click_keeps_order() -> void:
 	b._process(STEP)
 	b.drum._pz = b.drum.prize.skip_to()  # klik pokazu
 	_until(ReelBonus.St.IDLE)
-	assert_eq(b.lower._shown, Run.blood)
+	assert_eq(_res().shown(&"blood"), Run.blood)
 	_assert_all_back()
 
 

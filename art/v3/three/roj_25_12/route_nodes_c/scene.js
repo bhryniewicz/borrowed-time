@@ -240,9 +240,9 @@ else if (kind.startsWith('cap')) {
   if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
   if (kind === 'mystery') at(W / 2, mid + 2.2, .77, mystery);
   if (kind === 'crystal') at(W / 2, mid + 2, .9, crystal);
-  if (kind === 'gift_palm') at(W / 2 - .6, mid + 1.2, .88, giftPalm);
-  if (kind === 'gift_parcel') at(W / 2, mid + 1.6, .86, giftParcel);
-  if (kind === 'gift_flame') at(W / 2, mid + 1.6, .86, giftFlame);
+  if (kind === 'gift_palm') at(W / 2 - 1.15, mid - 1.7, .88, giftPalm);
+  if (kind === 'gift_parcel') at(W / 2, mid - .8, .86, giftParcel);
+  if (kind === 'gift_flame') at(W / 2 - 1.5, mid - .4, .86, giftFlame);
   if (kind === 'wager') at(W / 2, mid + 2, .9, wager);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();

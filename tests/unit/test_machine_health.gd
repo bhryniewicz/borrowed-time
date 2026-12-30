@@ -246,7 +246,6 @@ func test_all_broken_in_wave_loses() -> void:
 	assert_eq(str(rec.call(&"of", "life_ended")[0]["reason"]), "machines_destroyed")
 	assert_eq(str(GameAPI.last_summary["reason"]), "machines_destroyed")
 	assert_eq(str(GameAPI.last_summary["outcome"]), LevelSystem.OUTCOME_FAILED)
-	assert_ne(tr("WHY_MACHINES_DESTROYED"), "WHY_MACHINES_DESTROYED")
 
 
 func test_broken_in_break_is_not_a_loss() -> void:

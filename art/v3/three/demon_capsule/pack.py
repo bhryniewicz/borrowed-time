@@ -14,6 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[4]
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, PAD = 30, 4096, 2
+CUT = {*range(65, 69), *range(79, 84)}  # spokojne klatki pominięte – cały pokaz ma trwać 3,0 s (autor 30.12.2026)
 TAPES = {"survivor": dict(src="body", size=(1000, 1000), scale=1, q=90, bloom=5,
                           note="duży pokaz złapanego demona (wielki bęben i linia na automacie): kapsuła się otwiera, demon spada w zieloną ciecz, plusk, "
                                "pokrywa się zatrzaskuje, kapsuła skacze i świeci. Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"),
@@ -81,10 +82,12 @@ def manifest(e):
 def main():
     raw = Path(sys.argv[1])
     ev = json.loads((raw / "events.json").read_text())
-    n = ev.pop("end")
+    keep = [i for i in range(ev.pop("end")) if i not in CUT]
+    n, ev = len(keep), {k: keep.index(v) for k, v in ev.items()}
+    old = {e["id"]: e for e in json.loads((ROOT / "data/assets.json").read_text())["assets"]}
     for k, t in TAPES.items():
         size = t["size"]
-        fr = [load(raw / f"{i:03d}_{t['src']}.png", size, t["bloom"]) for i in range(n)]
+        fr = [load(raw / f"{i:03d}_{t['src']}.png", size, t["bloom"]) for i in keep]
         regs, high = layout(fr)
         sheet = np.zeros((high, WIDE, 4), np.uint8)
         for f, (x, y, x0, y0, w, h) in zip(fr, regs):
@@ -95,11 +98,13 @@ def main():
         e = {"id": f"reel_drum_prize_{k}", "file": f"{DIR}/{k}.webp", "category": "Animacje", "size": list(size), "anchor": [size[0] // 2, size[1] // 2],
              "scale": t["scale"], "filter": "linear", "frames": n, "fps": FPS, "loop": False, "hit_frame": ev["hit"], "gore": "none"}
         if k == "survivor":
-            e["events"] = {**ev, "still": ev["out"] - 10}
+            e["events"] = {**ev, "still": ev["out"] - 5}
+            e["show"] = old[e["id"]]["show"]  # dźwięki, lot, światło – zostają z manifestu
         e.update({"spriteframes": f"{DIR}/{k}.tres", "animations": [k], "layer": "prize_icon", "status": "placeholder",
                   "source": "three.js: art/v3/three/demon_capsule/", "note": t["note"]})
         manifest(e)
         print(k, sheet.shape[1::-1], n, "kl.", f"{p.stat().st_size / 1e6:.2f} MB, BC7 {sheet.size / 4 / 1e6:.1f} MB", ev)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-# Krysztalarz (spotkanie `crystal`): wymiany „oddajesz X, dostajesz krysztal Y”; gracz bierze najwyzej jedna.
+# Paser (spotkanie `crystal`): wymiany „oddajesz X, dostajesz krysztal Y”; gracz bierze najwyzej jedna.
 # Kazda wymiana chce czego innego (monety, Dusze, Zlom albo `swap.count` takich samych krysztalow za jeden rzadszy)
 # i daje inny krysztal. Wymiana krysztalow trafia sie tylko temu, kto ma czym zaplacic; na reszte moze go nie stac.
 # data = {offers: [{index, pay (blood|souls|scrap|crystal), amount, pay_crystal ("" albo id), crystal}]}.

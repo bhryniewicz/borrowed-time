@@ -13,7 +13,9 @@
 # maszynę 3×3 w bęben jedną przemianą, powrót zabiera go tak samo (decyzja autora 24.12.2026; dawniej 3 wysokie bębny).
 # Reszta panelu (autor 24.12.2026): na czas bonusu zostają bęben z wajchą, zegar i przycisk menu. Liczniki i zakładki
 # zasłania zwykły mur (ReelBonusLower) w tym samym paśmie, a po przejściu łuku są ukryte (`visible` –
-# nieklikalne); wracają pod obudową w czasie powrotu. Licznik nagrody staje na murze tylko na chwilę dolotu.
+# nieklikalne); wracają pod obudową w czasie powrotu.
+# Nagroda bonusu nie pokazuje się na panelu wcale (autor 30.12.2026): liczniki wracają od razu z nowym stanem,
+# zegar dolicza wygrany czas jednym odświeżeniem po wyjściu z bonusu.
 # Pamięć: taśmy przemiany i stempla wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
 # zwalniane po użyciu (ReelBonusFrames.release).
 # Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
@@ -156,13 +158,6 @@ func _show_hidden() -> void:
 	_hidden.clear()
 
 
-func _step_lower(delta: float) -> void:
-	if state != St.BACK:  # licznik nagrody zostaje, aż zabierze go łuk powrotu
-		lower.show_item(drum.counter_due())
-	lower.panel_h = maxf(panel.size.y, ReelBonusLower.DESIGN_H)
-	lower.advance(delta)
-
-
 # --- węzły ---
 
 func _ctl(n: String, parent: Node, filt := CanvasItem.TEXTURE_FILTER_LINEAR) -> Control:
@@ -228,9 +223,7 @@ func _build_layers() -> void:
 	var wb := _band("BonusLowerBand", _reel_band)  # nad licznikami i zakładkami (_raise_layers)
 	_lower_band = wb[0]
 	lower = ReelBonusLower.new()
-	lower.res_row = res_row
 	wb[1].add_child(lower)
-	drum.lower = lower
 	# wierzch panelu
 	_top_lin = _ctl("BonusTop", panel)
 	_top_lin.draw.connect(func() -> void: morph.draw_top(_top_lin))
@@ -277,7 +270,6 @@ func reset_from_snapshot(force := false) -> void:
 	for id: StringName in VOLT_SKIN.IDS_KEEP:
 		frames.get_sf(id)
 	drum.reset(rs)
-	lower.reset()
 	morph.t_in = -1.0
 	morph.t_out = -1.0
 	banner.start(BonusStampEntry.SETTLED)
@@ -307,7 +299,6 @@ func _start_morph() -> void:
 	for id: StringName in VOLT_SKIN.IDS_MORPH + VOLT_SKIN.IDS_KEEP:
 		frames.get_sf(id)
 	drum.reset(_snap_reels())
-	lower.reset()
 	morph.t_in = 0.0
 	morph.t_out = -1.0
 	_fired.clear()
@@ -358,6 +349,7 @@ func _on_bonus_finished() -> void:
 		frames.get_sf(id)
 	morph.t_out = 0.0
 	_fired.clear()
+	res_row.clear_held()  # nowy stan, zanim liczniki wyjdą spod muru
 	_show_hidden()
 	reels.visible = true
 	reel_hud.visible = true
@@ -376,6 +368,8 @@ func _to_idle() -> void:
 	drum.stop()
 	_stop_loop()
 	_show_layers(false)
+	res_row.clear_held()
+	niche.clear_held()
 	_show_hidden()
 	niche.clock_only = false
 	_set_crest_fade(1.0)
@@ -470,7 +464,6 @@ func _process(delta: float) -> void:
 	drum.advance(delta)
 	if state == St.IDLE:
 		return
-	_step_lower(delta)
 	_knob(delta)
 	_layout()
 	_redraw()
@@ -516,6 +509,7 @@ func _knob(delta: float) -> void:
 ## Pasma odsłonięcia, drżenie panelu, kotwice sceny (stempel na środku pola gry).
 func _layout() -> void:
 	morph.panel_h = panel.size.y
+	lower.panel_h = maxf(panel.size.y, ReelBonusLower.DESIGN_H)
 	var b := morph.band()
 	_set_band(_frame_band, b)
 	_set_band(_reel_band, b)

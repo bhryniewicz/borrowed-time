@@ -39,7 +39,7 @@
 # „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
 # Pokoj „?” (przystanek mystery): to samo bez wyboru i bez wlasnej fazy – gracz od razu jest w wylosowanym pokoju.
-# Spotkania (EncounterSystem, pole encounter, faza ENCOUNTER; phase.route.encounters): Krysztalarz, dar albo zaklad
+# Spotkania (EncounterSystem, pole encounter, faza ENCOUNTER; phase.route.encounters): Paser, dar albo zaklad
 #   diabla przed mala sala albo w pokoju „?”; nakladka i pauza encounter, wyjscie: leave_encounter.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _enter_entry_room, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny,

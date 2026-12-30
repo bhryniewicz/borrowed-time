@@ -16,8 +16,8 @@ const COLS := [["ZALICZONY", 1, 2, false, false], ["BIEŻĄCY", 1, 1, false, fal
 	["NASTĘPNY\n(trwa walka)", 1, 0, false, false], ["NASTĘPNY\n(świeci, klik)", 1, 0, true, false],
 	["POD KURSOREM", 1, 0, true, true], ["DALSZY", 2, 0, false, false]]
 const ROWS := [["Walka", "battle", ""], ["Sklep", "shop", ""], ["Pokój „?”", "mystery", ""],
-	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DAR – A\ndłoń z monetą\n(wpięta)", "gift", "gift_palm"],
-	["DAR – B\npaczka\nz pieczęcią", "gift", "gift_parcel"], ["DAR – C\ndłoń\nz płomykiem", "gift", "gift_flame"]]
+	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DAR – A\ndłoń z monetą\n(zapas)", "gift", "gift_palm"],
+	["DAR – B\npaczka\n(wpięta)", "gift", "gift_parcel"], ["DAR – C\ndłoń z płomykiem\n(zapas)", "gift", "gift_flame"]]
 
 var _view := SubViewport.new()
 

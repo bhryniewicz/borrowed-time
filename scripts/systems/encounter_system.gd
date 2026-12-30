@@ -1,7 +1,7 @@
 # Spotkania na trasie pietra (autor 30.12.2026): trzy rodzaje przystanku bez walki, ktore stoja przed mala sala jak
 # Sklep, a moga tez byc w pokoju „?” (RoomChoice, mystery.weights). Jedna faza PhaseSystem.ENCOUNTER, pole
 # PhaseSystem.encounter; rodzaj = rodzaj wezla trasy:
-#   crystal – Krysztalarz: kilka wymian „oddajesz X, dostajesz krysztal”, najwyzej jedna (encounters/crystal_trade.gd);
+#   crystal – Paser: kilka wymian „oddajesz X, dostajesz krysztal”, najwyzej jedna (encounters/crystal_trade.gd);
 #   gift – ktos daje jedna rzecz za darmo (encounters/gift.gd);
 #   wager – diabel stawia czesc jednej z walut gracza na rzut moneta (encounters/wager.gd).
 # Tresc losuje sie przy wejsciu (strumien encounter; rzut zakladu: wager) i siedzi w zwyklych slownikach (`data`,

@@ -1,11 +1,10 @@
 extends GutTest
-# Wielki bęben bonusu (ReelBonusDrum, 24.12.2026): jedyna runda bonusu – staje na polu z payloadu, nagroda dolicza się
-# żetonami jak wygrana linii, schemat gra „zdobyto schemat”; „Ogranicz ruch” – wynik od razu.
+# Wielki bęben bonusu (ReelBonusDrum, 24.12.2026): jedyna runda bonusu – staje na polu z payloadu, nagrodę pokazuje
+# tylko pokaz na środku pola (nic nie leci na panel), schemat gra „zdobyto schemat”; „Ogranicz ruch” – wynik od
+# razu.
 
 const STEP := 1.0 / 60.0
 const LIMIT := 2000
-## nagrody, które czekają na taśmę pokazu (Animator) – na razie na środku stoi sam symbol z bębna
-const WITHOUT_TAPE: Array[String] = ["big_scrap"]
 
 var _panel: SidePanelJ4
 var _motion := false
@@ -51,24 +50,29 @@ func _run() -> int:
 	return n
 
 
-func test_stops_on_field_and_pays_like_line_win() -> void:
+func test_stops_on_field_and_panel_gets_the_prize_at_the_end() -> void:
 	var d := _drum()
 	d.reset(Run.snapshot()["reels"])
 	var res := _panel.find_child("Resources", false, false) as ResourceRowJ4
 	var p := _throw("big_blood")
-	assert_eq(int(res._held.get(&"blood", 0)), int(p["amount"]), "licznik czeka na żetony")
-	var frames := _run()
+	var before := Run.blood - int(p["amount"])
+	assert_gt(int(p["amount"]), 0)
+	var frames := 0
+	while d.busy() and frames < LIMIT:
+		assert_eq(res.shown(&"blood"), before, "do końca rundy licznik ma stary stan")
+		d.advance(STEP)
+		frames += 1
 	assert_lt(frames, LIMIT)
-	assert_gt(frames * STEP, d.spin_s(), "obrót, pokaz, wypłata")
+	assert_gt(frames * STEP, d.spin_s(), "obrót i pokaz")
 	assert_eq(d.face(), int(p["field"]), "bęben stoi na wylosowanym polu")
-	assert_eq(int(res._held.get(&"blood", 0)), 0, "żetony doliczone")
+	assert_eq(int(res._held.get(&"blood", 0)), 0, "po bonusie nowy stan")
+	assert_true(res._bump.is_empty(), "bez podskoku licznika")
 
 
 func test_reduced_motion_shows_result_at_once() -> void:
 	Settings.reduce_motion = true
 	var p := _throw("big_souls")
 	assert_eq(_drum().face(), int(p["field"]))
-	assert_true(_drum()._tokens.is_empty())
 	assert_lt(_run() * STEP, 2.0, "bez animacji – krótka nieruchoma klatka")
 
 
@@ -99,20 +103,62 @@ func test_every_prize_has_its_own_show() -> void:
 	var tapes := {}
 	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
 		var id := str(d["id"])
-		var tape := StringName(ReelBonusPrize.TAPE % id)
-		assert_eq(UiAssets.has_file(tape), not WITHOUT_TAPE.has(id), "taśma: %s" % tape)
-		if not WITHOUT_TAPE.has(id):
-			var ev: Dictionary = UiAssets.entry(tape)["events"]
-			assert_true(ev.has_all(["hit", "out", "still"]), "zdarzenia: %s" % tape)
-			tapes[UiAssets.entry(tape)["file"]] = true
+		var tape := ReelBonusPrize.tape_of(id)
+		assert_true(UiAssets.has_file(tape), "ma taśmę: %s" % id)
+		assert_eq(str(UiAssets.entry(tape).get("filter", "")), "linear", "gładka taśma: %s" % id)
+		_check_tape(tape)
+		assert_false(tapes.has(UiAssets.entry(tape)["file"]), "własna animacja: %s" % id)
+		tapes[UiAssets.entry(tape)["file"]] = true
 		_drum().reset(Run.snapshot()["reels"])
 		_throw(id)
 		assert_true(_drum().prize.prepared(), id)
 		assert_eq(_drum().prize._sym, id)
-		assert_lt(_drum().prize.length_s(), 4.0, "%s: nie dłużej niż dawny pokaz schematu" % id)
+		assert_true(_drum().prize.length_s() <= _max_s(), "%s: limit czasu pokazu" % id)
 		assert_lt(_run(), LIMIT)
 		assert_false(_drum().prize.prepared(), "%s posprzątany" % id)
-	assert_eq(tapes.size(), 6, "sześć różnych animacji")
+
+
+func _max_s() -> float:
+	return float(DB.balance.get_value(ReelBonusPrize.MAX_KEY))
+
+
+## Wpis taśmy: zdarzenia w taśmie, całość z lotem z bębna mieści się w limicie, łuna klatka w klatkę.
+func _check_tape(tape: StringName) -> void:
+	var e := UiAssets.entry(tape)
+	var ev: Dictionary = e["events"]
+	var n := int(e["frames"])
+	assert_true(ev.has_all(["hit", "out", "still"]), "zdarzenia: %s" % tape)
+	for k: String in ev:
+		assert_between(int(ev[k]), 0, n - 1, "%s: %s" % [tape, k])
+	var show: Dictionary = e.get("show", {})
+	var fly := float(show.get("fly", ReelBonusPrize.FLY_IN_S))
+	assert_true(fly + n / ReelBonusPrize.FPS <= _max_s() + 0.001, "%s: taśma i lot w limicie" % tape)
+	for s: Array in show.get("shake", []):
+		assert_true(ev.has(s[0]), "%s: wstrząs %s" % [tape, s[0]])
+	assert_eq((load(ReelBonusFrames.path_of(tape)) as SpriteFrames).get_frame_count(UiAssets.anim_name(tape)), n)
+	var glow := StringName(ReelBonusPrize.GLOW % tape)
+	if UiAssets.has_file(glow):
+		assert_eq(int(UiAssets.entry(glow)["frames"]), n, "%s: łuna klatka w klatkę" % tape)
+
+
+## Autor 30.12.2026: nic nie zastyga w powietrzu – taśma idzie klatka po klatce do końca, podpis gaśnie z pokazem.
+func test_show_never_freezes_and_caption_fades_with_it() -> void:
+	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+		var id := str(d["id"])
+		var pz := _drum().prize
+		pz.prepare(ReelBonusPrize.pick({"sym": id, "res": d["res"], "amount": 1, "ids": ["exorcism_bell"]}))
+		if not pz._taped():
+			continue
+		var a := pz._fly_s + 0.001
+		var i := 0
+		while a < pz._fly_s + pz._len - 0.02:
+			pz.update(a)
+			assert_eq(pz._frame_i(), i, "%s: klatka" % id)
+			i += 1
+			a += 1.0 / ReelBonusPrize.FPS
+		pz.update(pz.length_s() - 0.01)
+		assert_true(pz._caption.modulate.a < 0.1, "%s: podpis zgasł razem z pokazem" % id)
+		pz.stop()
 
 
 ## Autor 24.12.2026: pod pokazem tylko ikona i liczba (bez waluty i opisu), przy schemacie nazwa Maszyny.
@@ -183,7 +229,7 @@ func test_survivor_opens_choice_after_bonus() -> void:
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_REELS_SURVIVOR_ANIM), "decyzja – piasek stoi")
 
 
-## Ocalony bez wolnej opcji: ten sam pokaz, ale podpis i żetony to Dusze, które naprawdę wpłynęły.
+## Ocalony bez wolnej opcji: ten sam pokaz, ale podpis to Dusze, które naprawdę wpłynęły.
 func test_routed_survivor_pays_souls() -> void:
 	var p := {"sym": "survivor", "res": "survivor", "amount": 1, "ids": [], "field": 0, "survivor_pending": 0,
 		"survivor_routed": [ReelSystem.ROUTE_SOULS], "fields": [{"sym": "survivor", "res": "survivor", "amount": 1}]}

@@ -1,5 +1,5 @@
 # Widok walki z 25.12.2026 w Piwnicy (pętla piętra): pasek życia i zepsuta Maszyna, przycisk naprawy, przełącznik
-# stawek, brak liczb łupu, karteczka zapłaty za falę, panel Maszyny zamknięty w walce, powód przegranej na raporcie.
+# stawek, brak liczb łupu, karteczka zapłaty za falę, panel Maszyny zamknięty w walce.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -263,12 +263,3 @@ func test_machine_panel_stays_shut_in_battle() -> void:
 	var tabs := (_cellar.find_child("SidePanel", true, false) as SidePanelJ4).tabs()
 	_cellar._open_detail(_inst().id)
 	assert_eq(tabs.open_tab, &"")
-
-
-func test_report_names_the_reason() -> void:
-	var s := (load("res://scenes/screens/life_summary/life_summary.tscn") as PackedScene).instantiate() \
-		as LifeSummaryScreen
-	s.setup({"won": false, "reason": "machines_destroyed", "scar_rows": []})
-	add_child_autofree(s)
-	var texts: Array = s.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text)
-	assert_has(texts, "Powód: Maszyny zniszczone")

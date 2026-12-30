@@ -100,6 +100,7 @@ func _ready() -> void:
 	if SidePanelSlots.has("tab_machines"):
 		_tabs = PanelTabs.new()
 		_tabs.name = "Tabs"
+		_tabs.full_screen_changed.connect(func(on: bool) -> void: visible = not on)
 		add_child(_tabs)
 	if _reels_on:
 		BattleSkin.attach(self, _bottom)  # skóra bojowa pętli piętra (24.12.2026; bez flagi nic nie buduje)

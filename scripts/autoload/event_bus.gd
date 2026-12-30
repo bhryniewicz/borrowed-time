@@ -148,11 +148,12 @@ signal encounter_opened(payload: Dictionary)
 ## wpada wtedy sam, gift_taken tuz przed tym)}.
 @warning_ignore("unused_signal")
 signal encounter_closed(payload: Dictionary)
-## Wymiana u Krysztalarza (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
+## Wymiana u Pasera (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
 ## (blood|souls|scrap|crystal), amount, pay_crystal ("" | id), crystal (dostany), depth}.
 @warning_ignore("unused_signal")
 signal crystal_traded(payload: Dictionary)
-## Odebrany dar: {depth, variant, kind (blood|souls|scrap|item|crystal), amount, item, crystal}.
+## Odebrany dar: {depth, variant (porter|cleaner|courier|debtor|mentor), kind (blood|souls|scrap|item|crystal|perk),
+## amount, item, crystal, perk}.
 @warning_ignore("unused_signal")
 signal gift_taken(payload: Dictionary)
 ## Zaklad diabla (stan walut juz zmieniony, zaraz po coin_tossed {place: wager}): {won, side, chance, currency

@@ -5,18 +5,18 @@
 # (SummarySheet) – pasek firmy `R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
 # działy oddzielone samymi tytułami, bez kresek (autor 30.12.2026): PODSUMOWANIE – w jednym rzędzie czas zlecenia
 # (nabijany od zera), wyczyszczone demony i Maszyny (ikona, liczba, podpis); PREMIE – wiersze `summary.scar_rows`
-# (bez ikon, z kropkami; stały odstęp); ODBLOKOWANO; niżej, już bez tytułów, znaki i kwota Udziałów
-# z polem pieczątki – odcisk Undevil Inc. po wygranej, skreślenie po przegranej. Zlecenie porzucone: też skreślenie
-# i liczniki, ale bez Udziałów i bez
-# oferty premii (autor 24.12.2026). Gdy oferta trwa, w miejscu pola pieczątki stoją dwa pola ze znakami, a kwota
-# schodzi pod nie: BIORĘ podbija znak firmy, także po przegranej, a rzut monetą – swój wynik (SummaryGambleDrum).
+# (bez ikon, z kropkami); ODBLOKOWANO; UDZIAŁY – kwota ze znakiem, a gdy trwa oferta premii, pod nią dwa pola ze
+# znakami (SummaryGambleDrum). Działy stoją jeden pod drugim z tym samym odstępem (SummaryFlow), brakujący nie zostawia
+# dziury. Na dole zawsze to samo pole pieczątki: znak Undevil Inc. po wygranej, skreślenie po przegranej, a przy
+# ofercie puste do decyzji – BIORĘ podbija znak firmy, także po przegranej, rzut monetą – swój wynik.
+# Zlecenie porzucone: skreślenie i liczniki, 0 Udziałów, bez oferty (autor 24.12.2026).
 # Druk ma całą wysokość ekranu, a w jego stopce stoi jedyny przycisk, sama strzałka (ArrowButton →
 # `open_share_track`: Udziały, potem wybór Kręgu); do końca oferty przygaszony i nieczynny. Dane tylko z payloadu
 # `life_settled` (= GameAPI.last_summary) – nic nie liczy. Wejście: czerń → tło → druk → przycisk. Gdy nad
 # podsumowaniem stoi plansza odblokowania postaci, wejście czeka na jej zamknięcie. Klik / Enter / Esc / Spacja w
 # trakcie – od razu gotowy ekran; tak samo „Ogranicz ruch”. Na gotowym ekranie `ui_accept` = przycisk „dalej”.
 # ODBLOKOWANO (`summary.unlocked_items`) – same nazwy, tylko gdy jest co wypisać; po decyzji o premii lista jest czytana
-# jeszcze raz, a jej miejsce nad znakami jest zawsze wolne. Za pierwszym odblokowaniem niższych pięter w całej grze
+# jeszcze raz i UDZIAŁY zjeżdżają niżej, jeśli coś doszło. Za pierwszym odblokowaniem niższych pięter w całej grze
 # (`summary.floors_news`), gdy raport jest gotowy, dzwoni pani z Kadr (summary_hr_call.gd).
 class_name LifeSummaryScreen
 extends Control
@@ -42,15 +42,14 @@ const STATS_NUM_Y := 144.0  # linie pisma (dół liter)
 const STATS_CAP_Y := 169.0
 const STATS_GAP := 10.0
 const ROWS_GAP := 38.0  # tytuł PREMIE – pierwszy wiersz
-const ROW_PITCH := 44.0  # stały odstęp wierszy
-const ROWS_MAX := 6  # przy większej liczbie wiersze zagęszczają się w tym samym miejscu
-## Kwota Udziałów (linia pisma): obok pola pieczątki, a przy ofercie pod jej polami
-const TOTAL_Y := 746.0
-const TOTAL_UNDER_Y := 862.0
-const UNLOCK_BOX := Rect2(SummarySheet.TEXT_X, 18, SummarySheet.TEXT_W, 72)  # nazwy, od linii tytułu ODBLOKOWANO
+const ROW_PITCH := 44.0
+const UNLOCK_GAP := 14.0  # tytuł ODBLOKOWANO – góra nazw
+const TOTAL_GAP := 60.0  # tytuł UDZIAŁY – kwota
+const GAMBLE_GAP := 26.0  # kwota – pola oferty
+const FLOW_END := SummarySheet.FIELD_AT.y - 14.0  # działy kończą się nad polem pieczątki
+const UNLOCK_SIZE := Vector2(SummarySheet.TEXT_W, 72)  # nazwy: najwyżej tyle, inaczej mniejsze pismo
 const UNLOCK_SEP := "  ·  "
-const REASON_Y := 976.0
-const NEXT_MID := Vector2(738, 946)  # środek przycisku „dalej” w stopce
+const NEXT_MID := Vector2(738, SummarySheet.FIELD_AT.y + SummarySheet.FIELD.y * 0.5)  # „dalej”, w rzędzie pieczątki
 const NEXT_WAIT_A := 0.35  # przycisk, gdy premia czeka na decyzję
 ## Pismo: rozmiar, gruby odcisk
 const T_LABEL := [26, true]  # tytuły działów
@@ -99,8 +98,7 @@ var _banner: ScreenBanner
 var _sheet: SummarySheet
 var _gamble: SummaryGamble
 var _call: HrCall  # tylko przy pierwszym odblokowaniu w całej grze
-var _total_y := TOTAL_Y  # linia pisma kwoty
-var _unlock_y := 0.0  # linia tytułu ODBLOKOWANO
+var _flow := SummaryFlow.new()  # działy pod licznikami
 var _total_num: Label
 var _total_icon: Control
 var _unlocks: Label  # sekcja ODBLOKOWANO; null = nic nowego
@@ -254,24 +252,23 @@ func _build_sheet(page: Control) -> void:
 		return str(r.get("id", "")) != "difficulty" or CharBits.levels_visible())
 	_title("UI_SUMMARY_STATS", TITLE_Y)
 	_stats()
-	var last := STATS_CAP_Y  # ostatnia zajęta linia
-	var pitch := minf(ROW_PITCH, floorf(ROW_PITCH * ROWS_MAX / maxf(rows.size(), 1.0)))
 	if not rows.is_empty():
-		_title("UI_SUMMARY_BONUSES", last + SECTION_GAP)
-		last += SECTION_GAP + ROWS_GAP
+		_flow.add(SECTION_GAP, [_title("UI_SUMMARY_BONUSES")])
 		for i in rows.size():
-			_row(last + pitch * i, rows[i], minf(SLOT_ROW_MAX_S, SLOT_ROWS_S / rows.size()))
-		last += pitch * (rows.size() - 1)
-	_unlock_y = last + SECTION_GAP
+			_flow.add(ROW_PITCH if i > 0 else ROWS_GAP,
+				_row(rows[i], minf(SLOT_ROW_MAX_S, SLOT_ROWS_S / rows.size())))
 	_unlocked()
-	_total_y = TOTAL_UNDER_Y if drum else TOTAL_Y
+	_flow.add(SECTION_GAP, [_title("UI_SHARES_TITLE")], 0.0, &"shares")
 	_total()
-	_reason()
 	_build_next()
 	if drum:
-		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet, _sheet.field().position.y))
+		_use_gamble(SummaryGambleDrum.new(_offer(), _decider(), self, _sheet, STAMP_TILT))
 		paper.add_child(_gamble)
-	elif _won():
+		_flow.add(GAMBLE_GAP, [_gamble], _gamble.size.y)
+	_flow.lay(STATS_CAP_Y, FLOW_END)
+	if drum:
+		return  # pole czeka na wynik
+	if _won():
 		_sheet.add_stamp(LevelPaper.stamp(_sheet.field().grow(-STAMP_PAD), STAMP_TILT), STAMP_WAIT_S, 0.0)
 	elif fail_stamp == &"torn":
 		var torn := LevelPaper.stamp(_sheet.field().grow(-STAMP_PAD), STAMP_TILT, &"stamp_denied")
@@ -282,8 +279,10 @@ func _build_sheet(page: Control) -> void:
 
 
 ## Tytuł działu – jedyne, co oddziela działy.
-func _title(key: String, base: float) -> void:
-	_sheet.type([_typed(tr(key), T_LABEL, SummarySheet.TEXT_X, base)], SLOT_STAT_S)
+func _title(key: String, base := 0.0) -> Label:
+	var l := _typed(tr(key), T_LABEL, SummarySheet.TEXT_X, base)
+	_sheet.type([l], SLOT_STAT_S)
+	return l
 
 
 ## Napis tuszem (bez cienia); BT Elite wielkimi literami.
@@ -331,23 +330,27 @@ func _unlocked() -> void:
 		return
 	var labels: Array[Label] = []
 	if _unlocks == null:
-		labels.append(_typed(tr("UI_SUMMARY_UNLOCKED"), T_LABEL, SummarySheet.TEXT_X, _unlock_y))
+		labels.append(_typed(tr("UI_SUMMARY_UNLOCKED"), T_LABEL, SummarySheet.TEXT_X, 0.0))
 		_unlocks = _ink("", &"LabelBody", Pal.SCAB)
 		_unlocks.name = "Unlocks"
 		_unlocks.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		_unlocks.size = UNLOCK_BOX.size  # szerokość przed zawijaniem, inaczej etykieta rośnie w dół
+		_unlocks.position = Vector2(SummarySheet.TEXT_X, 0)
+		_unlocks.size = UNLOCK_SIZE  # szerokość przed zawijaniem, inaczej etykieta rośnie w dół
 		_unlocks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_sheet.body().add_child(_unlocks)
 		labels.append(_unlocks)
+		_flow.add(SECTION_GAP, [labels[0]], 0.0, &"", &"shares")
+		_flow.add(UNLOCK_GAP, [_unlocks], 0.0, &"unlocks", &"shares")
 	_unlocks.text = UNLOCK_SEP.join(names)
 	var px := int(T_UNLOCK[0])
 	var f := DocFont.apply(_unlocks, px, bool(T_UNLOCK[1]))
-	while px > UNLOCK_MIN_PX and f.get_multiline_string_size(_unlocks.text, HORIZONTAL_ALIGNMENT_LEFT,
-			UNLOCK_BOX.size.x, px).y > UNLOCK_BOX.size.y:
+	var high := func() -> float:
+		return f.get_multiline_string_size(_unlocks.text, HORIZONTAL_ALIGNMENT_LEFT, UNLOCK_SIZE.x, px).y
+	while px > UNLOCK_MIN_PX and high.call() > UNLOCK_SIZE.y:
 		px -= 1
 	DocFont.apply(_unlocks, px, bool(T_UNLOCK[1]))
-	_unlocks.position = UNLOCK_BOX.position + Vector2(0, _unlock_y)
-	_unlocks.size = UNLOCK_BOX.size
+	_unlocks.size = UNLOCK_SIZE
+	_flow.set_tail(&"unlocks", ceilf(float(high.call()) - f.get_descent(px)))  # do ostatniej linii pisma
 	if not labels.is_empty():
 		_sheet.type(labels, SLOT_TOTAL_S)
 
@@ -357,21 +360,23 @@ static func _calm(s: String) -> String:
 	return s.left(1) + s.substr(1).to_lower() if s == s.to_upper() else s
 
 
-## Decyzja o premii przesuwa kurs Udziałów, więc logika liczy odblokowania od nowa.
-func _refresh_unlocks() -> void:
+## Decyzja o premii przesuwa kurs Udziałów, więc logika liczy odblokowania od nowa; `done` – gdy UDZIAŁY zjadą na
+## nowe miejsce.
+func _refresh_unlocks(done: Callable) -> void:
+	var had := _unlocks.text if _unlocks != null else ""
 	if not mock_gamble.is_valid():
 		summary["unlocked_items"] = GameAPI.last_summary.get("unlocked_items", [])
 	_unlocked()
 	_sheet.finish_writing()
-
-
-## Powód przegranej w stopce – tylko gdy ma nazwę (`WHY_<powód>`, np. „Maszyny zniszczone”).
-func _reason() -> void:
-	var key := "WHY_%s" % str(summary.get("reason", "")).to_upper()
-	if _won() and not _unfinished() or _abandoned() or tr(key) == key:
-		return
-	_sheet.type([_typed(tr("UI_SUMMARY_REASON_FMT").format({"reason": tr(key)}), T_ROW, SummarySheet.TEXT_X, REASON_Y,
-		Pal.SCAB)], SLOT_STAT_S)
+	if _unlocks == null or _unlocks.text == had:
+		done.call()
+	elif Settings.reduce_motion:
+		_flow.lay(STATS_CAP_Y, FLOW_END)
+		done.call()
+	else:
+		var tw := create_tween()
+		_flow.lay(STATS_CAP_Y, FLOW_END, tw)
+		tw.chain().tween_callback(done)
 
 
 ## Pole pieczątki skreślone piórem, w dole podpis maszynowy.
@@ -418,8 +423,9 @@ func _stat(s: Array) -> String:
 	return _mmss(float(summary.get(s[1], 0.0))) if s[1] == TIME_FIELD else str(int(summary.get(s[1], 0)))
 
 
-## Wiersz premii na linijce druku: opis (+ drobny podpis obok), kropki, kwota.
-func _row(base: float, r: Dictionary, slot_s: float) -> void:
+## Wiersz premii: opis (+ drobny podpis obok), kropki, kwota; zwraca etykiety z linią pisma w y = 0.
+func _row(r: Dictionary, slot_s: float) -> Array[Label]:
+	var base := 0.0
 	var args: Dictionary = {}
 	for k: String in (r.get("args", {}) as Dictionary):
 		var a: Variant = r["args"][k]
@@ -443,15 +449,17 @@ func _row(base: float, r: Dictionary, slot_s: float) -> void:
 		labels.append(_typed(DOTS.repeat(n), T_DOTS, end - (skip + n) * step, base, Pal.SCAB_DARK))
 	labels.append(amount)
 	_sheet.type(labels, slot_s)
+	return labels
 
 
-## Sama kwota Udziałów ze znakiem waluty, bez podpisu.
+## Kwota Udziałów ze znakiem waluty, pod tytułem działu.
 func _total() -> void:
 	var n := int(summary.get("scars_total", 0))
-	var num := _typed("+%d" % n if n > 0 else "0", T_BIG, SummarySheet.TEXT_X, _total_y)
+	var num := _typed("+%d" % n if n > 0 else "0", T_BIG, SummarySheet.TEXT_X, 0.0)
 	_sheet.type([num], SLOT_TOTAL_S)
 	_total_num = num
-	_total_icon = _icon(SHARES, Rect2(Vector2(_after_total(num), _total_y - 54.0), SHARES_BIG))
+	_total_icon = _icon(SHARES, Rect2(Vector2(_after_total(num), -54.0), SHARES_BIG))
+	_flow.add(TOTAL_GAP, [num, _total_icon], 0.0, &"total")
 
 
 func _after_total(num: Label) -> float:
@@ -473,9 +481,7 @@ func _use_gamble(g: SummaryGamble) -> void:
 	_gamble.chosen.connect(func(stake: bool) -> void:
 		if stake:
 			_total_num.modulate.a = 0.35)  # kwota zawieszona do rozstrzygnięcia
-	_gamble.closed.connect(func() -> void:
-		_refresh_unlocks()
-		_show_next())
+	_gamble.closed.connect(func() -> void: _refresh_unlocks(_show_next))
 	_gamble.settled.connect(_settle)
 
 
@@ -488,12 +494,8 @@ func _decide_gamble(stake: bool) -> Dictionary:
 
 ## Pieczątka wyniku uderzyła: nowa kwota (wygrana) albo skreślenie i zero.
 func _settle(value: int, won: bool) -> void:
-	_refresh_unlocks()
 	_total_num.modulate.a = 1.0
-	if won:
-		_pay_out(value)
-	else:
-		_write_off()
+	_refresh_unlocks(_pay_out.bind(value) if won else _write_off)
 
 
 ## Nowa kwota; znak waluty odsuwa się, gdy przybywa cyfr.
@@ -535,7 +537,7 @@ func _pay_out(value: int) -> void:
 
 
 func _write_off() -> void:
-	var base := _total_y
+	var base := _flow.base(&"total")
 	var x := _after_total(_total_num) + 4.0
 	var strike := Control.new()  # skreślenie piórem przez starą kwotę
 	strike.name = "Strike"

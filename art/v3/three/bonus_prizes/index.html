@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}
+@font-face{font-family:Elite;src:url(/game/fonts/BTEliteCaps.ttf)} @font-face{font-family:Stencil;src:url(/game/fonts/BlackOpsOne-Regular.ttf)}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+try {
+  await Promise.all([document.fonts.load('40px Elite'), document.fonts.load('40px Stencil')]);
+  window.api = await import(`/${new URLSearchParams(location.search).get('id')}/scene.js`); await window.api.ready; window.ready = true;
+} catch (e) { window.failed = String(e && e.stack || e); }
+</script>

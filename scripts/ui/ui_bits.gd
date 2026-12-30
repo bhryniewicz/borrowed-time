@@ -86,3 +86,11 @@ static func short_num(n: int) -> String:
 	@warning_ignore("integer_division")
 	var tenths := (n % unit) / (unit / 10)
 	return "%d%s" % [whole, SHORT_SUFFIXES[i]] if tenths == 0 else "%d.%d%s" % [whole, tenths, SHORT_SUFFIXES[i]]
+
+
+## Ilustracja zakrywa całe `room`, nadmiar ucięty; `focus` (0…1) – który kawałek zostaje: 0 lewy / górny,
+## 1 prawy / dolny.
+static func cover(art: TextureRect, room: Vector2, focus: Vector2) -> void:
+	var src := art.texture.get_size()
+	art.size = (src * maxf(room.x / src.x, room.y / src.y)).ceil()
+	art.position = ((room - art.size) * focus).round()

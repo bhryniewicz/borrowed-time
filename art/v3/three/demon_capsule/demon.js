@@ -21,7 +21,8 @@ function strip(c, a, m, b, w0, w1 = 0) {
   for (const q of L.concat(R.reverse())) c.lineTo(...q);
   c.closePath(); c.fill();
 }
-export function draw(d, t) {
+/** rim – siła światła krawędzi i fałd (1 = wersja lśniąca, mniej = matowe presety). */
+export function draw(d, t, rim_k = 1) {
   const { up = 0, arms = 0, press = 0 } = d;
   sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, W, H); base(sc);
   sc.fillStyle = '#000'; sc.lineJoin = 'round';
@@ -77,12 +78,12 @@ export function draw(d, t) {
   base(ctx); ctx.filter = 'blur(2.5px)';
   for (let i = 0; i < 9; i++) {
     const s = i / 8 * 2 - 1;
-    ctx.fillStyle = i % 2 ? 'rgba(62,84,72,.55)' : 'rgba(0,0,0,.9)';
+    ctx.fillStyle = i % 2 ? `rgba(62,84,72,${0.55 * rim_k})` : 'rgba(0,0,0,.9)';
     strip(ctx, [s * 0.10, -0.06], [s * 0.17, -0.20], [s * 0.33, -0.50], 0.012, 0.035);
   }
   ctx.filter = 'none'; ctx.setTransform(1, 0, 0, 1, 0, 0);
-  edge(9, 11, 5, '#5d8f6d'); ctx.drawImage(rim, 0, 0);
-  edge(3, 4, 1.6, '#a9d3ae'); ctx.globalAlpha = 0.8; ctx.drawImage(rim, 0, 0); ctx.globalAlpha = 0.6;
+  ctx.globalAlpha = rim_k; edge(9, 11, 5, '#5d8f6d'); ctx.drawImage(rim, 0, 0);
+  edge(3, 4, 1.6, '#a9d3ae'); ctx.globalAlpha = 0.8 * rim_k ** 2; ctx.drawImage(rim, 0, 0); ctx.globalAlpha = 0.6 * rim_k;
   edge(-6, 5, 4, '#2f6a45'); ctx.drawImage(rim, 0, 0); ctx.globalAlpha = 1;
   // mrok pod kapturem i oczy
   base(ctx);

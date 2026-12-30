@@ -27,12 +27,25 @@ static func candidates() -> Array[StringName]:
 	return out
 
 
+## Perki, ktore mozna teraz dac: candidates(), a przy komplecie phase.reward.max_perks zadnego.
+static func grantable() -> Array[StringName]:
+	if Run.perks.size() >= int(DB.balance.get_value("phase.reward.max_perks", 0)):
+		return []
+	return candidates()
+
+
+## Daje perk w biegu: dziala od razu i do konca zycia.
+static func grant(id: StringName) -> void:
+	Run.perks.append(id)
+	Run.effects.apply_perk(id)
+
+
 ## Losuje oferte. false = nie ma czego dac.
 func open() -> bool:
 	choices = []
 	var size := int(DB.balance.get_value("phase.reward.choices", 0))
-	if Run.perks.size() < int(DB.balance.get_value("phase.reward.max_perks", 0)):
-		var pool := candidates()
+	var pool := grantable()
+	if not pool.is_empty():
 		Rng.shuffle(PhaseSystem.STREAM, pool)
 		choices = pool.slice(0, size)
 	for s in supplies():
@@ -62,8 +75,7 @@ func pick(id: StringName) -> void:
 	choices = []
 	var pay := supply(id)
 	if pay.is_empty():
-		Run.perks.append(id)
-		Run.effects.apply_perk(id)
+		grant(id)
 	else:
 		Run.earn(StringName(str(pay["currency"])), int(pay["amount"]), StringName(SOURCE_FMT % id))
 	EventBus.emit(&"reward_picked", {"id": String(id), "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})

@@ -21,7 +21,7 @@ func test_default_set_is_v3_and_has_every_symbol() -> void:
 		if d.has("res") or bool(d.get("wild", false)):  # symbole płacące i wild – własny dźwięk
 			assert_true(sounds.has("reel_win_%s_v3" % d["id"]), "dźwięk symbolu %s" % d["id"])
 	for s2: Variant in DB.balance.get_value("reels.bonus.symbols", []):
-		var snd := ReelBonusPrize.win_snd(str((s2 as Dictionary)["id"]))  # Ocalony gra dźwiękiem Dusz (WIN_SND)
+		var snd := ReelBonusPrize.win_snd(str((s2 as Dictionary)["id"]))  # Ocalony gra dźwiękiem Dusz (show.win)
 		assert_true(sounds.has(snd + "_v3"), "nagroda bonusu %s" % s2["id"])
 
 
@@ -51,8 +51,6 @@ func test_win_line_set_v4_is_wired() -> void:
 func test_every_prize_show_has_sounds() -> void:
 	for d: Variant in DB.balance.get_value("reels.bonus.symbols", []):
 		var sym := str((d as Dictionary)["id"])
-		if not UiAssets.has_file(ReelBonusPrize.tape_of(sym)):
-			continue  # nagroda bez taśmy pokazu (big_scrap): krótki błysk i sam dźwięk nagrody
 		var ev: Dictionary = UiAssets.entry(ReelBonusPrize.tape_of(sym))["events"]
 		var kinds := {}
 		for c: Array in ReelBonusPrize.cues(sym):

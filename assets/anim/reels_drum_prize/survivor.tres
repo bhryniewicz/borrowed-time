@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=92 format=3]
+[gd_resource type="SpriteFrames" load_steps=83 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/reels_drum_prize/survivor.webp" id="1"]
 
@@ -392,30 +392,6 @@ region = Rect2(2804, 4732, 344, 512)
 margin = Rect2(328, 320, 656, 488)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="A65"]
-atlas = ExtResource("1")
-region = Rect2(3148, 4732, 344, 516)
-margin = Rect2(328, 316, 656, 484)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A66"]
-atlas = ExtResource("1")
-region = Rect2(3492, 4732, 344, 516)
-margin = Rect2(328, 316, 656, 484)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A67"]
-atlas = ExtResource("1")
-region = Rect2(0, 5248, 344, 516)
-margin = Rect2(328, 316, 656, 484)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A68"]
-atlas = ExtResource("1")
-region = Rect2(344, 5248, 344, 512)
-margin = Rect2(328, 320, 656, 488)
-filter_clip = true
-
 [sub_resource type="AtlasTexture" id="A69"]
 atlas = ExtResource("1")
 region = Rect2(688, 5248, 348, 512)
@@ -474,36 +450,6 @@ filter_clip = true
 atlas = ExtResource("1")
 region = Rect2(0, 5764, 348, 512)
 margin = Rect2(324, 320, 652, 488)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A79"]
-atlas = ExtResource("1")
-region = Rect2(348, 5764, 348, 512)
-margin = Rect2(324, 320, 652, 488)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A80"]
-atlas = ExtResource("1")
-region = Rect2(696, 5764, 344, 512)
-margin = Rect2(328, 320, 656, 488)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A81"]
-atlas = ExtResource("1")
-region = Rect2(1040, 5764, 344, 512)
-margin = Rect2(328, 320, 656, 488)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A82"]
-atlas = ExtResource("1")
-region = Rect2(1384, 5764, 344, 512)
-margin = Rect2(328, 320, 656, 488)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="A83"]
-atlas = ExtResource("1")
-region = Rect2(1728, 5764, 344, 512)
-margin = Rect2(328, 320, 656, 488)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A84"]
@@ -741,18 +687,6 @@ animations = [{
 "texture": SubResource("A64")
 }, {
 "duration": 1.0,
-"texture": SubResource("A65")
-}, {
-"duration": 1.0,
-"texture": SubResource("A66")
-}, {
-"duration": 1.0,
-"texture": SubResource("A67")
-}, {
-"duration": 1.0,
-"texture": SubResource("A68")
-}, {
-"duration": 1.0,
 "texture": SubResource("A69")
 }, {
 "duration": 1.0,
@@ -781,21 +715,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("A78")
-}, {
-"duration": 1.0,
-"texture": SubResource("A79")
-}, {
-"duration": 1.0,
-"texture": SubResource("A80")
-}, {
-"duration": 1.0,
-"texture": SubResource("A81")
-}, {
-"duration": 1.0,
-"texture": SubResource("A82")
-}, {
-"duration": 1.0,
-"texture": SubResource("A83")
 }, {
 "duration": 1.0,
 "texture": SubResource("A84")

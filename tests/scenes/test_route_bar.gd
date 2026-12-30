@@ -57,9 +57,10 @@ func test_every_node_has_its_picture() -> void:
 			assert_true(ROUTE.GATE.TINTS.has(k), k)
 
 
-## Dar ma trzy propozycje znaku; pasek bierze wybraną, a w pokoju „?” żaden event się nie zdradza.
+## Dar to paczka z pieczęcią (dłonie zapasowe); w pokoju „?” żaden event się nie zdradza.
 func test_gift_sign_can_be_swapped() -> void:
 	var before := ROUTE.GATE.gift_look
+	assert_eq(before, "gift_parcel")
 	for look in ROUTE.GATE.GIFT_LOOKS:
 		ROUTE.GATE.gift_look = look
 		for s in STATES:
@@ -279,7 +280,8 @@ func test_open_shop_shows_the_stop() -> void:
 		return
 	var bar: ROUTE = stop.get("bar")
 	assert_has(bar.states(), "shop:current")
-	assert_eq(bar.global_position, _hall_spot(bar), "to samo miejsce co w sali")
+	assert_almost_eq(bar.get_global_rect().get_center().x, stop.get_global_rect().get_center().x, 1.0, "środek ekranu")
+	assert_eq(bar.global_position.y, _hall_spot(bar).y, "wysokość jak w sali")
 	assert_eq(bar.marker_x(), bar.node_rect(ROUTE.spot(Run.phase.route_nodes())).get_center().x)
 
 

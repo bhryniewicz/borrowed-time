@@ -9,11 +9,14 @@ extends "res://tests/scenes/phase_hud_probe.gd"
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const WALLET := {"blood": 180, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
 const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
-## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „take” decyzja, „win” / „lose” rzut), nadpisania
+## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
+## „take” decyzja, „win” / „lose” rzut), nadpisania
 const CASES: Array[Array] = [
-	["krysztalarz", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
-	["krysztalarz_brak", "crystal", 7, POOR, "", {}],
-	["krysztalarz_po", "crystal", 5, WALLET, "take", {"crystal.pay_weights.crystal": 900}],
+	["paser", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
+	["paser_nie_stac", "crystal", 7, POOR, "", {}],
+	["paser_po_wymianie", "crystal", 5, WALLET, "take", {"crystal.pay_weights.crystal": 900}],
+	["paser_najechanie", "crystal", 5, WALLET, "hover", {"crystal.pay_weights.crystal": 900}],
+	["powrot_sala", "crystal", 5, WALLET, "leave", {}],
 	["dar", "gift", 5, WALLET, "", {}],
 	["dar_przedmiot", "gift", 6, WALLET, "", {"gift.rewards": {"item": {"weight": 1}}}],
 	["dar_po", "gift", 5, WALLET, "take", {}],
@@ -83,10 +86,15 @@ func _case(c: Array) -> void:
 	var s := _screen()
 	match str(c[4]):
 		"take":
-			for b: PlaqueButton in s.view.buttons:
+			for b: BaseButton in s.view.buttons:
 				if not b.disabled:
 					b.pressed.emit()
 					break
+		"hover":
+			_cursor = ProbeCursor.add_to(self, FILM_REST)
+			_target = s.view.buttons[0].get_global_rect().get_center() + Vector2(60, 40)
+		"leave":
+			FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
 		"toss", "win", "lose":
 			_rig(c[4] == "lose")
 			s.view.accept()

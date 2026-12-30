@@ -1,13 +1,13 @@
 # Sklep Demona v3 (zakładka prawego panelu Piwnicy; 21.12.2026 – decyzja autora: stary sklep z demonem za Ladą,
 # regałem 4×2 i szyldami wyrzucony, Lada (CounterScreen) wyrzucona; zostaje jeden sklep w nowej grafice). ROBOCZE.
-# Scena zakładki na warstwie PanelTabs (bez własnej CanvasLayer): pole gry x 0 … 1920 − SidePanelJ4.frame_width()
-# (prawy panel zostaje widoczny i klikalny – ikona sklepu świeci jako aktywna; `cover_right_panel` zakrywa cały ekran).
+# Przystanek trasy na warstwie PanelTabs (bez własnej CanvasLayer), od 30.12.2026 na cały ekran: prawy panel jest
+# schowany (`full_screen`), a pasek trasy, podpowiedź, zasoby i menu dokłada RouteStop.
 #
-# UKŁAD (px pola 1401×1080, bez górnego paska):
-# - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) na całe pole;
+# UKŁAD (px projektu STAGE; na szerszym albo wyższym oknie treść stoi na środku):
+# - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) zakrywa cały ekran (BG_FOCUS);
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
-# - JEDEN rząd kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json) na osi
-#   lady – półka z `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli
+# - JEDEN rząd kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json) na
+#   środku, pod ladą – półka z `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli
 #   `data/counter_items.json`; reset i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez
 #   stronicowania, bez schematów (schematy – tylko z bonusu automatu).
 #   W oknie ikona towaru, na plakietce cena ikoną waluty i liczbą (F9; brak środków – liczba `alarm`); zablokowany /
@@ -22,7 +22,7 @@
 #   półka pełna) – ikona wyszarzona, kamień lekko przygaszony (OFF_TINT), powód na druczku. Klik: ikona robi
 #   pełny obrót, stare ramki
 #   opadają, nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
-# - posiadane przedmioty: rząd kafelków GearShelf w prawym górnym rogu (wyłącznik: GearShelf.ENABLED);
+# - posiadane przedmioty: rząd kafelków GearShelf przy prawym brzegu, pod zasobami (wyłącznik: GearShelf.ENABLED);
 # - klawiatura / pad: `ui_left` / `ui_right` – następna ramka, `ui_accept` (bez spacji – to wajcha automatu) – klik.
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk
 # aureoli. UI tylko czyta (`GameAPI.available_actions()`, `Run.snapshot()`), nic nie liczy. Piasek płynie (D237).
@@ -35,6 +35,10 @@ extends Control
 signal close_requested
 
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
+const STAGE := Vector2(1920, 1080)
+const BG_FOCUS := Vector2(0.5, 0.5)
+const STONE_SCALE := 1.32  # px pliku ramki → px ekranu
+const ROW_Y := 640.0
 const MARGIN := 24.0
 const PITCH_LOOSE := 1.15  # najluźniejszy odstęp ramek (× odstęp z rysunku)
 const GAP_MIN := 24.0  # ciaśniej kamienie nie stoją – wtedy maleją do rozmiaru pliku
@@ -67,11 +71,12 @@ const DIM := Pal.FLESH_DARK
 const COST_ICONS := [["blood", &"icon_blood"], ["souls", &"icon_soul"], ["scrap", &"icon_scrap"],
 	["crystals", &"icon_crystal_quartz"], ["sand_s", &"ui_hourglass_small"]]
 
-@export var cover_right_panel := false
 ## Miejsce druczka opisu: `&"stone"` – pod najechanym kamieniem, `&"wall"` – stałe, na ścianie z lewej (sonda).
 static var note_place := &"stone"
 
 var _field: Control
+var _bg: TextureRect
+var _stage: Control  # treść w układzie projektu
 var _row: Control
 var _old_row: Control  # ramki schodzące z półki po resecie
 var _reset: Dictionary = {}  # ostatni kamień: {key, ctrl, frame, halo, tint}; stały – reset go nie przebudowuje
@@ -105,26 +110,36 @@ func _ready() -> void:
 	_field.name = "Field"
 	_field.mouse_filter = Control.MOUSE_FILTER_STOP
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	if not cover_right_panel:
-		_field.offset_right = -float(SidePanelJ4.frame_width())  # panel z przyciskami zostaje widoczny
 	add_child(_field)
-	var under := ColorRect.new()  # pod tłem (aspect expand – pas poza grafiką)
-	under.color = Pal.VOID
-	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	under.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.add_child(under)
-	var bg := UiAssets.sprite(&"shop_bg")
-	bg.name = "Background"
-	_field.add_child(bg)
+	_bg = LevelPaper.art(UiAssets.texture(&"shop_bg"), Rect2())
+	_bg.name = "Background"
+	_field.add_child(_bg)
+	_stage = Control.new()
+	_stage.name = "Stage"
+	_stage.size = STAGE
+	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_field.add_child(_stage)
 	_row = _layer("Row")
 	_old_row = _layer("OldRow")
 	_build_reset()
 	_note = ShopItemNote.new(note_place)
-	_field.add_child(_note)
+	_stage.add_child(_note)
 	ScreenBanner.attach(_field, "SCREEN_TITLE_SHOP")  # sztandar nazwy ekranu (lewy górny róg)
 	_gear = GearShelf.attach(_field)
+	_field.resized.connect(_center)
+	_center()
 	TabBits.watch(_on_event)
 	refresh.call_deferred()
+
+
+## Kontrakt PanelTabs: ekran bez prawego panelu.
+func full_screen() -> bool:
+	return true
+
+
+func _center() -> void:
+	UiBits.cover(_bg, _field.size, BG_FOCUS)
+	_stage.position = ((_field.size - STAGE) * 0.5).max(Vector2.ZERO).round()
 
 
 func _layer(n: String) -> Control:
@@ -132,7 +147,7 @@ func _layer(n: String) -> Control:
 	c.name = n
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.add_child(c)
+	_stage.add_child(c)
 	return c
 
 
@@ -288,10 +303,9 @@ func _shelf_count() -> int:
 	return _items.size() if not _items.is_empty() else CounterSystem.shelf_size()
 
 
-## Skala kamieni dla `n` w rzędzie: z manifestu, a gdy stałyby ciaśniej niż GAP_MIN – rozmiar pliku 1:1.
+## Skala kamieni dla `n` w rzędzie: STONE_SCALE, a gdy stałyby ciaśniej niż GAP_MIN – rozmiar pliku 1:1.
 func _stone_scale(n: int) -> float:
-	var k := UiAssets.display_scale(&"shop_slot_frame")
-	return k if n * (_file_size().x * k + GAP_MIN) - GAP_MIN <= _room() else 1.0
+	return STONE_SCALE if n * (_file_size().x * STONE_SCALE + GAP_MIN) - GAP_MIN <= _room() else 1.0
 
 
 func _file_size() -> Vector2:
@@ -303,7 +317,7 @@ func _stone() -> Vector2:
 	return (_file_size() * _k).round()
 
 
-## Szerokość pola na rząd.
+## Szerokość na rząd.
 func _room() -> float:
 	return (_axis() - MARGIN) * 2.0
 
@@ -314,18 +328,14 @@ func _pitch() -> float:
 	return floorf(minf(loose, (_room() - _stone().x) / maxf(1.0, _count() - 1.0)))
 
 
-## Lewa krawędź rzędu – wyśrodkowany w polu sklepu.
+## Lewa krawędź rzędu – wyśrodkowany na ekranie.
 func _row_x() -> float:
 	return roundf(_axis() - (_pitch() * (_count() - 1) + _stone().x) * 0.5)
 
 
-## Oś pola sklepu (rząd, okienko wyboru Maszyny).
+## Oś ekranu (rząd, okienko wyboru Maszyny).
 func _axis() -> float:
-	return (1920.0 - float(SidePanelJ4.frame_width())) * 0.5
-
-
-func _row_y() -> float:
-	return float(_geo["row_y_bg"])
+	return STAGE.x * 0.5
 
 
 # --- rząd ramek ---------------------------------------------------------------------------------------------------
@@ -343,7 +353,7 @@ func _fill_row() -> void:
 		e.add_theme_constant_override(&"shadow_offset_x", 2)
 		e.add_theme_constant_override(&"shadow_offset_y", 2)
 		var w := _pitch() * (_shelf_count() - 1) + _stone().x
-		e.position = Vector2(_row_x(), _row_y() + 60.0)
+		e.position = Vector2(_row_x(), ROW_Y + 60.0)
 		e.size = Vector2(w, 48)
 		_row.add_child(e)
 		return
@@ -354,7 +364,7 @@ func _fill_row() -> void:
 		var key := str(it["key"])
 		var s := _make_slot(key, "Item_%s" % key.replace(":", "_"))
 		var slot := s["ctrl"] as Button
-		slot.position = Vector2(roundf(x0 + _pitch() * i), _row_y())
+		slot.position = Vector2(roundf(x0 + _pitch() * i), ROW_Y)
 		_row.add_child(slot)
 		var art := _art(it, wr)
 		if art != null:
@@ -544,7 +554,7 @@ func _build_reset() -> void:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.size = Vector2(RESET_ICON * UiAssets.scale_of(&"shop_reset"))
 	slot.add_child(icon)
-	_field.add_child(slot)
+	_stage.add_child(slot)
 
 
 func _reset_ok() -> bool:
@@ -565,7 +575,7 @@ func _fill_reset() -> void:
 	var slot := _reset["ctrl"] as Button
 	slot.visible = not _reset_act.is_empty()
 	_fit_slot(_reset)
-	slot.position = Vector2(roundf(_row_x() + _pitch() * _shelf_count()), _row_y())
+	slot.position = Vector2(roundf(_row_x() + _pitch() * _shelf_count()), ROW_Y)
 	slot.disabled = _reset_used()
 	(_reset["halo"] as Control).visible = not _reset_used()
 	var art := slot.get_node(^"Art") as Control
@@ -716,10 +726,10 @@ func _toggle_target(key: String, acts: Array) -> void:
 		return
 	_target = ShopTarget.make(key, acts)
 	_target.chosen.connect(func(a: Dictionary) -> void: _buy_act(key, a))
-	_field.add_child(_target)
+	_stage.add_child(_target)
 	var s := _target.get_combined_minimum_size()
 	_target.position = Vector2(maxf(MARGIN, roundf(_axis() - s.x * 0.5)),
-		_row_y() - s.y - TARGET_GAP)
+		ROW_Y - s.y - TARGET_GAP)
 
 
 func _close_target() -> void:

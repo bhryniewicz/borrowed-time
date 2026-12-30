@@ -8,7 +8,7 @@
 # (Esc / klik obok zamyka).
 # 22.12.2026: Koperty, karty, Ręka, Drobny Druk i samouczek usunięte z gry.
 # M9: Wybór Kajdan (`shackle_pick` po ustalonej fali) – okno na polu gry. Ocalony z automatu bez wolnej opcji
-# (`survivor_routed` = "souls" w `reels_spun` / `reels_bonus_spun`) → toast „+n DUSZ” po pokazie wygranej.
+# (`survivor_routed` = "souls" w `reels_spun`; w bonusie wystarcza podpis pokazu) → toast „+n DUSZ” po pokazie wygranej.
 # v3 J4 (09.11.2026, pakiety J4-F + J4-P; wzorzec `Screens/cellar-j4/*`): rama pola cienka z nitami (0,0) 1532×968,
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
 # prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
@@ -109,6 +109,9 @@ func _ready() -> void:
 	_phase_hud.pay = _pay
 	_pay.res = %SidePanel.get_node_or_null("Resources") as ResourceRowJ4
 	_overlay.add_child(_pay)
+	(%SidePanel as Control).visibility_changed.connect(func() -> void:
+		if not %SidePanel.visible:  # przystanek na cały ekran: nie ma dokąd lecieć, liczniki od razu pełne
+			_pay.drop())
 	if %SidePanel.survivor_choice() != null:
 		%SidePanel.survivor_choice().pay = _pay  # monety i Dusze za Ocalonego lecą do liczników
 	_perk_strip = PerkStrip.new()
@@ -158,10 +161,6 @@ func _ready() -> void:
 	var reels := (%SidePanel as SidePanelJ4).reels()
 	if reels != null:
 		reels.play_finished.connect(_on_reels_finished)
-	EventBus.reels_bonus_spun.connect(_on_reels_spun)
-	var bonus := (%SidePanel as SidePanelJ4).survivor_choice().bonus
-	if bonus != null:
-		bonus.drum.play_finished.connect(_on_reels_finished)
 	_visit = ControllerVisitFlow.new()
 	_visit.grid = reels
 	add_child(_visit)

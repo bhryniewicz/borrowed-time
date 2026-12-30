@@ -6,8 +6,7 @@ ROBOCZE (status `placeholder`) – docelowo grafika autora.
           (postać w lewej, odsłoniętej części ekranu), rozmyte i przyciemnione; docelowo dyrektor działu.
   report  assets/ui/form/form_report{,_fail}.png  800×1032 RGBA – druk raportu po wygranej / przegranej: arkusz jak
           druki poziomów (firm_sheet), bez kresek działów (autor 30.12.2026). Osobno, przezroczyste:
-          form_report_field.png (przerywane pole pieczątki) i form_report_rule.png (kreska działu – nieużywana,
-          zapas). Teksty rysuje gra.
+          form_report_field.png (przerywane pole pieczątki). Teksty rysuje gra.
   void    assets/ui/stamp/report_void_strokes.png – pole pieczątki skreślone piórem (próbka). Bez tekstu.
 Pieczątka przegranej: gen_stamp_signs.py.
 
@@ -38,7 +37,6 @@ def build_bg() -> None:
 # ---------------------------------------------------------------- druk raportu
 
 REPORT = (800, 1032)  # SummarySheet.SIZE
-RULE_X = (28, 778)  # kreska działu
 FIELD = (300, 146)  # pole pieczątki = SummarySheet.FIELD
 SHEETS = {"form_report": (117, 11), "form_report_fail": (119, 27)}  # wygrana i przegrana: (papier, brzegi)
 
@@ -50,13 +48,9 @@ def build_report() -> None:
     for name, (seed, tear) in SHEETS.items():
         fs.torn(fs.paper(w, h, seed), tear).save(out / f"{name}.png", optimize=True)
 
-    def loose(size, seed, draw):
-        return fs.printed(Image.new("RGBA", size, (*fs.PRINT, 0)), seed, draw)
-
-    n = RULE_X[1] - RULE_X[0] + 1
-    loose((n, 2), 131, lambda d: fs.rule(d, 0, n - 1, 0)).save(out / "form_report_rule.png", optimize=True)
     fw, fh = FIELD
-    loose((fw + 2, fh + 2), 133, lambda d: fs.field(d, 0, 0, fw, fh)).save(out / "form_report_field.png", optimize=True)
+    blank = Image.new("RGBA", (fw + 2, fh + 2), (*fs.PRINT, 0))
+    fs.printed(blank, 133, lambda d: fs.field(d, 0, 0, fw, fh)).save(out / "form_report_field.png", optimize=True)
 
 
 # ---------------------------------------------------------------- przegrana: pole pieczątki
