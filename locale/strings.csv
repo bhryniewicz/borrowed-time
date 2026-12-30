@@ -140,7 +140,7 @@ UI_NEXT_STEP,NEXT,DALEJ
 UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
 UI_STAT_CLEANED,CLEANED,WYCZYSZCZONO
 UI_STAT_SPARED,SPARED,OSZCZĘDZENI
-UI_STAT_SURVIVORS,SURVIVORS,OCALENI
+UI_STAT_SURVIVORS,CAPTURED DEMONS,ZŁAPANE DEMONY
 UI_STAT_MACHINES,MACHINES,MASZYNY
 ACTION_BUY_COUNTER,BUY,KUP
 ACTION_COUNTER_RESET,RESTOCK,ODNÓW SKLEP
@@ -225,7 +225,7 @@ ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
 ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
 WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
 WHY_NOT_READY,STILL DRIPPING,JESZCZE SIĘ SĄCZY
-ALEMBIC_OCCUPANT_SURVIVOR,SURVIVOR,OCALONY
+ALEMBIC_OCCUPANT_SURVIVOR,CAPTURED DEMON,ZŁAPANY DEMON
 WHY_WRONG_FAMILY,WRONG MACHINE,ZŁA MASZYNA
 WHY_MACHINE_TAKEN,MACHINE TAKEN,MASZYNA ZAJĘTA
 WHY_SAME_MACHINE,ALREADY HERE,JUŻ TU STOI
@@ -417,10 +417,6 @@ UI_KEY_ARROWS,Choose (characters),Wybór (postacie)
 UI_KEYCAP_LMB,LMB,LPM
 UI_KEYCAP_RMB,RMB,PPM
 UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – później.
-UI_SETTINGS_NEXT_ROOM,NEXT ROOM,PRZEJŚCIE DALEJ
-UI_SETTINGS_NEXT_ROOM_ROUTE,CLICK ROUTE BAR,KLIK W PASEK TRASY
-UI_SETTINGS_NEXT_ROOM_ARROW,ARROW BY CLOCK,STRZAŁKA PRZY ZEGARZE
-UI_SETTINGS_NEXT_ROOM_HINT,"How you leave a cleared hall, the Shop and side offers.","Jak wychodzi się z czystej sali, ze Sklepu i z ofert na boku."
 UI_SETTINGS_TUTORIAL_REPLAY,REPEAT TRAINING,POWTÓRZ SZKOLENIE
 UI_SETTINGS_TUTORIAL_REPLAY_HINT,"When on, your next new job starts with the training right away.","Włączone: następne nowe zlecenie od razu zacznie się od szkolenia."
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
@@ -522,15 +518,6 @@ HUD_REEL_WIN_SURVIVOR_FEW,+{n} DEMONS,+{n} DEMONY
 HUD_REEL_WIN_SURVIVOR_MANY,+{n} DEMONS,+{n} DEMONÓW
 HUD_REEL_CHIP_SURVIVOR_FMT,+{n},+{n}
 HUD_REEL_CHIP_COUNT_FMT,{n}×,{n}×
-HUD_REEL_FX_UNIT_BLOOD,BLOOD,KRWI
-HUD_REEL_FX_UNIT_SOULS,ECTOPLASM,EKTOPLAZMY
-HUD_REEL_FX_UNIT_SURVIVOR,DEMON,DEMON
-HUD_REEL_FX_UNIT_SCRAP_ONE,VALVE,ZAWÓR
-HUD_REEL_FX_UNIT_SCRAP_FEW,VALVES,ZAWORY
-HUD_REEL_FX_UNIT_SCRAP_MANY,VALVES,ZAWORÓW
-HUD_REEL_FX_UNIT_WANTED_ONE,WANTED POSTER,LIST GOŃCZY
-HUD_REEL_FX_UNIT_WANTED_FEW,WANTED POSTERS,LISTY GOŃCZE
-HUD_REEL_FX_UNIT_WANTED_MANY,WANTED POSTERS,LISTÓW GOŃCZYCH
 UI_WANTED_WAITING_FMT,"Wanted in the next wave: {n}","Poszukiwani w najbliższej fali: {n}"
 UI_REEL_SURVIVOR_TITLE,DEMON CAPTURED!,DEMON ZŁAPANY!
 UI_REEL_SURVIVOR_SUB,What do we do with him?,Co z nim zrobić?
@@ -544,7 +531,7 @@ UI_REEL_SURVIVOR_ALEMBIC_DESC,Into the kettle. Distil him into something harder.
 UI_MACHINES_IN_HAND,IN HAND,W RĘKU
 UI_MACHINES_SCHEM_FROM_BONUS,"Schematics are not sold. This one drops only from the bonus on the reel machine.","Schematów się nie kupuje. Ten wypada tylko z bonusu na automacie."
 UI_PANEL_TAB_ALEMBIC,ALEMBIC,ALEMBIK
-UI_PANEL_TAB_ALEMBIC_TIP,Three chambers: brew Survivors into crystals,Trzy komory: przetop Ocalonych w kryształy
+UI_PANEL_TAB_ALEMBIC_TIP,Three chambers: brew captured demons into crystals,Trzy komory: przetop złapane demony w kryształy
 UI_PERK_STRIP_KIND_PERK,STAFF PERK,PERK Z AKT
 UI_PERK_STRIP_KIND_SHACKLE,SHACKLES · CURSE,KAJDANY · KLĄTWA
 UI_PERK_STRIP_LEVEL_FMT,LEVEL {n}/{max},POZIOM {n}/{max}
@@ -782,11 +769,11 @@ ACTION_ADVANCE_ROOM,Move on to the next stop,Idź do następnego przystanku
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
 UI_PHASE_START_WAVE,START WAVE,ZACZNIJ FALĘ
 UI_PHASE_START_HORDE,CALL THE HORDE,WEZWIJ HORDĘ
-UI_PLAY_WAVE,"PLAY: wave {n} of {of}\nDemons: {count}","START: fala {n} z {of}\nDemonów: {count}"
-UI_PLAY_HORDE,"PLAY: horde with a mini-boss\nDemons: {count}","START: horda z mini-bossem\nDemonów: {count}"
-UI_PLAY_BOSS,"PLAY: the boss of this contract\nDemons with it: {count}","START: boss zlecenia\nDemonów przy nim: {count}"
-UI_PLAY_ROOM,"PLAY: on to the next room\nThere: {what}","START: do następnej sali\nTam: {what}"
+UI_PLAY_WAVE,"START: wave {n} of {of}\nDemons: {count}","START: fala {n} z {of}\nDemonów: {count}"
+UI_PLAY_HORDE,"START: horde with a mini-boss\nDemons: {count}","START: horda z mini-bossem\nDemonów: {count}"
+UI_PLAY_BOSS,"START: the boss of this contract\nDemons with it: {count}","START: boss zlecenia\nDemonów przy nim: {count}"
 UI_PLAY_NOT_NOW,"Finish the open decision first.","Najpierw dokończ otwartą decyzję."
+UI_START_CLEANING,START CLEANING,ROZPOCZNIJ CZYSZCZENIE
 ACTION_BATTLE_PULL,Spin the battle reels,Zakręć automatem bitewnym
 ACTION_BATTLE_SET_STAKE,Set the stake,Ustaw stawkę
 ACTION_BATTLE_CAST,Cast the ready spell,Rzuć gotowe zaklęcie
@@ -1109,16 +1096,16 @@ TUT_BUILD,"One trap is not much. Open the MACHINES tab, the trap permits are the
 TUT_BUILD_PERMIT,Click a trap permit to stamp it. The price is above the stamp field.,"Kliknij druk pułapki, by go podbić. Cena stoi nad polem pieczątki."
 TUT_BUILD_NEST,"Now click a glowing nest. The circle shows how far the trap reaches.","Teraz kliknij świecące gniazdo. Koło pokazuje zasięg pułapki."
 TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. Seals need the kit from the Shop.","Mechaniczne biją, Tesla razi i osłania, Widmowe trzymają. Pieczęcie otwiera zestaw ze Sklepu."
-TUT_START_WAVE,"Ready? Press the red PLAY button next to your watch and the demons will come in.","Gotowe? Proszę wcisnąć czerwony przycisk PLAY obok zegarka, a demony wejdą."
+TUT_START_WAVE,"Ready? Press START CLEANING at the top of the hall and the demons will come in.","Gotowe? Proszę wcisnąć ROZPOCZNIJ CZYSZCZENIE u góry sali, a demony wejdą."
 TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
 TUT_GO_NEXT,"Nobody will rush you out of a clean hall. When ready, move on to the next stop right here.","Z czystej sali nikt nie wygania. Po wszystkim proszę przejść tutaj do następnego przystanku."
-TUT_BREAK,"Between waves, build and plan. The next wave waits for you until you press PLAY, but the watch keeps running.","Między falami buduj i planuj. Następna fala czeka na PLAY, ale zegarek idzie dalej."
+TUT_BREAK,"Between waves, build and plan. The next wave waits for you until you press START CLEANING, but the watch keeps running.","Między falami buduj i planuj. Następna fala czeka na ROZPOCZNIJ CZYSZCZENIE, ale zegarek idzie dalej."
 TUT_BATTLE_PULL,"In a fight the machine turns into a battle machine. Pull the lever, one spin costs {cost} Ectoplasm.","W walce automat staje się bitewny. Pociągnij wajchę, jedno kręcenie kosztuje {cost} Ektoplazmy."
 TUT_SPELLS,"Symbols charge eight chambers, and a full one casts its spell by itself.","Symbole ładują osiem komór, a pełna sama rzuca zaklęcie."
 TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first: the horde will wait, the watch will not.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj: horda poczeka, zegarek nie."
-TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
-TUT_START_HORDE,"When everything is set, press PLAY next to your watch.","Gdy wszystko stoi, wciśnij PLAY obok zegarka."
+TUT_TABS,The Alembic turns captured demons into trap crystals. It is closed during fights.,Alembik zmienia złapane demony w kryształy do pułapek. W walce jest zamknięty.
+TUT_START_HORDE,"When everything is set, press START CLEANING at the top of the hall.","Gdy wszystko stoi, wciśnij ROZPOCZNIJ CZYSZCZENIE u góry sali."
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
@@ -1276,18 +1263,18 @@ TUT_BUILD_IDLE,"No permit, no trap, no job. It is a short form.","Bez pozwolenia
 TUT_BUILD_WRONG,"Lovely, but that is not a permit. The MACHINES tab, please.","Ładnie, ale to nie pozwolenie. Proszę zakładkę MASZYNY."
 TUT_FAMILIES_IDLE,"Take notes if you like. There is no exam, only demons.","Można notować. Egzaminu nie ma, są tylko demony."
 TUT_START_WAVE_IDLE,The demons are queuing politely. Do not make it awkward.,Demony grzecznie stoją w kolejce. Nie róbmy im przykrości.
-TUT_START_WAVE_WRONG,"The red button next to the watch, please. Enter works too.","Proszę czerwony przycisk obok zegarka. Enter też się liczy."
+TUT_START_WAVE_WRONG,"The red button at the top of the hall, please. Enter works too.","Proszę czerwony przycisk u góry sali. Enter też się liczy."
 TUT_FIGHT_IDLE,You may watch. It is billed as supervision.,Można popatrzeć. Księgujemy to jako nadzór.
 TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",Nie trzeba liczyć dwa razy. Księgowość policzyła trzy.
 TUT_GO_NEXT_IDLE,"The hall is as clean as it gets. The next stop is this way, please.",Czyściej już nie będzie. Następny przystanek jest tędy.
-TUT_BREAK_IDLE,Still planning? The next wave is waiting politely for your PLAY.,Nadal planujemy? Następna fala grzecznie czeka na PLAY.
+TUT_BREAK_IDLE,Still planning? The next wave is waiting politely for your START CLEANING.,Nadal planujemy? Następna fala grzecznie czeka na ROZPOCZNIJ CZYSZCZENIE.
 TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
 TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
 TUT_SPELLS_IDLE,The spells cast themselves. Nobody here had to be trained.,Zaklęcia rzucają się same. Nikogo nie trzeba było szkolić.
 TUT_HORDE_IDLE,"I would hurry, purely as a colleague. From a safe distance.","Radzę się pospieszyć, czysto koleżeńsko. Z bezpiecznej odległości."
 TUT_TABS_IDLE,Browsing costs nothing between waves. Except time.,"Między falami oglądanie nic nie kosztuje. Poza czasem."
 TUT_START_HORDE_IDLE,The mini-boss has an appointment. Please do not keep it waiting.,Mini-boss jest umówiony. Nie każmy mu czekać.
-TUT_START_HORDE_WRONG,"Preparing is lovely, but the horde starts with the PLAY button next to the watch.","Przygotowania są miłe, ale hordę zaczyna przycisk PLAY obok zegarka."
+TUT_START_HORDE_WRONG,"Preparing is lovely, but the horde starts with START CLEANING at the top of the hall.","Przygotowania są miłe, ale hordę zaczyna ROZPOCZNIJ CZYSZCZENIE u góry sali."
 TUT_REWARD_IDLE,"One only. We checked with the board, twice.","Tylko jedna. Pytaliśmy zarząd, dwa razy."
 TUT_OFFER_IDLE,Both options are voluntary. That is what the form says.,Obie opcje są dobrowolne. Tak stoi na druku.
 TUT_RULES_IDLE,That was the important part. I put it last so you would still be here.,"To była ta ważna część. Dałam ją na koniec, żeby nikt nie uciekł."
@@ -1365,7 +1352,6 @@ ENCOUNTER_N_CRYSTAL_ONE,{n} crystal,{n} kryształ
 ENCOUNTER_N_CRYSTAL_FEW,{n} crystals,{n} kryształy
 ENCOUNTER_N_CRYSTAL_MANY,{n} crystals,{n} kryształów
 ENCOUNTER_GO_ROUTE,To move on click the glowing stop on the route bar.,Dalej: kliknij świecący przystanek na pasku trasy.
-ENCOUNTER_GO_ARROW,To move on click the arrow by the clock.,Dalej: kliknij strzałkę przy zegarze.
 ENCOUNTER_WAGER_LINE,"One coin. Win and I double your stake, lose and it's mine.","Jedna moneta. Wygrasz, to podwoję stawkę, przegrasz, to ją zabieram."
 ENCOUNTER_WAGER_STAKE_FMT,Stake: {n} of {have} ({pct}%),Stawka: {n} z {have} ({pct}%)
 ENCOUNTER_WAGER_CHANCE_FMT,Chance to win: {pct}%,Szansa na wygraną: {pct}%

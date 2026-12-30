@@ -1,6 +1,6 @@
 # Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Kryształarz, Dar albo Zakład diabła. Ekran przystanku
 # w układzie Sklepu: tło na polu gry, sztandar, pasek trasy u góry (RouteStop dokłada go PanelTabs), prawy panel zostaje
-# widoczny. Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska albo strzałka przy zegarze
+# widoczny. Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska
 # (route/go_next.gd); Esc – menu pauzy, bo spotkanie nie wraca. Tła i postacie są ZASTĘPCZE (id w stałych BG widoków).
 # Otwiera i zamyka go PanelTabs. Tylko czyta `Run.phase.encounter` i woła GameAPI.decide.
 class_name EncounterScreen
@@ -70,7 +70,7 @@ func _center() -> void:
 
 ## Jak wyjść – tuż pod paskiem trasy.
 func _hint() -> void:
-	var l := Deal.typed(tr("ENCOUNTER_GO_ROUTE" if GO_NEXT.by_route() else "ENCOUNTER_GO_ARROW"), 20, Pal.BONE_SHADE, HINT)
+	var l := Deal.typed(tr("ENCOUNTER_GO_ROUTE"), 20, Pal.BONE_SHADE, HINT)
 	l.name = "Hint"
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override(&"font_shadow_color", Pal.INK)

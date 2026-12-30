@@ -26,7 +26,7 @@
 # `journal_seen` z ekranu Dziennika). Otwarcie zakładki gasi: „widziane” naczynia pamięta UI (`_seen_*`, do końca życia
 # albo programu – w zapisie ich nie ma).
 # Sklep = przystanek na trasie (SHOP, bez ikony): w fazie `shop` pętli piętra otwiera się sam w tym samym miejscu,
-# a poza nią wcale. Wyjście: strzałka przy zegarze albo klik w pasek trasy
+# a poza nią wcale. Wyjście: klik w pasek trasy
 # (route/go_next.gd) i zawsze Esc – wszystkie wołają `leave_shop`. Zakładki można
 # wtedy otworzyć – po nich wraca Sklep.
 # Gdy gracz wskazuje gniazdo (nests/place_mode.gd), Sklep czeka z powrotem.

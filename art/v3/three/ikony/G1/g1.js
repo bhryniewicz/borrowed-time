@@ -54,7 +54,7 @@ const S = from(1459, 455, 262);      // czaszka
 const G = from(882, 455, 258);       // duch
 
 /** Złapany demon (30.12.2026): stojąca kapsuła-nabój, w zielonej cieczy rogata sylwetka z żarzącymi się oczami.
- * Bez pozy = symbol. `pose(p)` rusza częściami w taśmach (kapsula/ruch.js) i w pokazie wielkiego bębna (drum_prize/prizes.js). */
+ * Bez pozy = symbol. `pose(p)` rusza częściami w taśmach (kapsula/ruch.js). */
 export function capsule(k) {
   const all = new THREE.Group(); k.root.add(all);
   const g = new THREE.Group(); g.rotation.x = 0.13; all.add(g);  // lekko z góry – obręcze łukiem

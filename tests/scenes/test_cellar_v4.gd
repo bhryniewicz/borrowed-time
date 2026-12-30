@@ -488,7 +488,6 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	assert_false(ReelBigShot._wants(p), "bez wejścia w bonus")
 	var r := ReelPlay.from_payload(p)
 	assert_false(r.big_shot, "zwykłe linie")
-	assert_false(r.board_big, "bez mocnego wariantu w polu wygranych")
 	assert_eq(r.shows.size(), 2, "dwie linie – dwa pokazy po kolei")
 	assert_lt(r.end_s, 4.8, "blokada wajchy krótsza niż z mocnym wariantem 2 linii (4,8 s)")
 	for k in 2:
@@ -498,7 +497,7 @@ func test_huge_win_plays_lines_without_big_shot() -> void:
 	assert_true(ReelBigShot._wants(p), "wejście w bonus tylko przy bonus_triggered")
 	var rb := ReelPlay.from_payload(p)
 	assert_true(rb.big_shot, "wejście w bonus")
-	assert_false(ReelWinFx.owns(rb), "wejście w bonus – bez kwoty w polu wygranych")
+	assert_false(ReelWinFx.owns(rb), "wejście w bonus – bez pokazu linii")
 	# autor 19.12.2026 („nie animuje każdej wygranej linii”): pola linii grają pokaz symbolu także przy wejściu w bonus
 	assert_true(ReelWinFx.animates(rb), "wejście w bonus – trafione pola grają pokaz symbolu")
 	for li: Variant in DB.balance.get_value("reels.lines", []):

@@ -6,15 +6,15 @@
 #   Krew – moneta wbija się w stos (skórka `blood`: serce pęka w imadle); Dusze – teczka się otwiera;
 #   Czas – złoty zegarek na łańcuchu, wokół opada złoty pył; najwyższa – Szef;
 #   złapany demon (`survivor`, autor 30.12.2026) – spada z góry do otwartej kapsuły z zieloną cieczą, pokrywa się
-#   zatrzaskuje, kapsuła skacze i świeci; za nią i przed nią gładki blask (`…_light_back` /
-#   `…_light_front`, art/v3/three/survivor_light/); po powrocie maszyny te same druki losu co po linii 3× na zwykłym
-#   automacie (ReelSurvivorChoice);
+#   zatrzaskuje, kapsuła skacze i świeci. Gładki render w pełnej rozdzielczości (art/v3/three/demon_capsule/, filtr
+#   liniowy z wpisu), za nim łuna i dym (`…_glow`); wlatuje pierwsza klatka taśmy zamiast symbolu. Ten sam pokaz gra
+#   po linii 3× na automacie przygotowawczym (`from_line`), zegar i druki losu: ReelSurvivorChoice;
 #   schemat – zwój uderza i się rozwija (sam rysunek, bez noża i krwi – autor 29.12.2026), na nim rysuje się Maszyna
 #   (`schem_ink_<id>`; bez wielkiego napisu – autor 24.12.2026), arkusz stoi i gaśnie w miejscu – nigdzie nie leci.
 # Dźwięk (29.12.2026): wejście, odsłonięcie, kulminacja i koniec każdej nagrody – tabela CUES (istniejące pliki).
-# Pod każdym pokazem krótki podpis (ikona i liczba albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
+# Pod każdym pokazem krótki podpis (liczba i ikona albo nazwa schematu): ReelBonusPrizeCaption; ostatnia klatka przed
 # `out` stoi tak długo, żeby dało się go przeczytać (CAPTION_S).
-# Malowana, pełnoekranowa wersja Krwi wycofana 24.12.2026 („za mocna”) – wszystkie nagrody mają taśmy pikselowe.
+# Malowana, pełnoekranowa wersja Krwi wycofana 24.12.2026 („za mocna”) – taśmy są pikselowe (poza demonem).
 # Zasoby: od `pay_s()` żetony lecą ze środka pokazu do licznika (ReelBonusDrum).
 # Czas podaje ReelBonusDrum.advance (update), klik przeskakuje do wyjścia. Warstwy w Piwnicy wokół panelu: „pod”
 # (przyciemnienie, winieta, światło BigEventFx, taśma) i „nad” (lot symbolu). Taśmy ładują się leniwie po
@@ -37,7 +37,7 @@ const VIG_A := 0.30
 const TAPE := "reel_drum_prize_%s"
 const CELL := 3.0  # px na komórkę taśmy (domyślnie; właściwe: `scale` wpisu taśmy)
 const FPS := 30.0
-## nagroda bez taśmy (Zawory, super jackpot – taśmę zrobi Animator): sam symbol z bębna stoi na środku i znika;
+## nagroda bez taśmy (Zawory – taśmę zrobi Animator): sam symbol z bębna stoi na środku i znika;
 ## zdarzenia w s jak we wpisie taśmy, długość znikania
 const STILL_EV := {"hit": 0.12, "out": 0.9, "still": 0.0}
 const STILL_OUT_S := 0.14
@@ -45,12 +45,13 @@ const STILL_OUT_S := 0.14
 const FLY_IN_S := 0.28
 const FLY_ARC := 150.0
 const FLY_K := Vector2(1.0, 4.0)
+const FLY_TAPE_K := Vector2(0.18, 1.0)  # gładka taśma leci sama (pierwsza klatka)
 const FLASH_S := 0.067  # sylwetka w kości na lądowaniu (zakrywa zamianę symbolu na taśmę)
 const PAY_LAG_S := 0.12  # żetony ruszają, gdy przedmiot zapada się w punkt
 ## środek taśmy: zasoby, schemat (px pola gry; łańcuch zegarka wychodzi z górnej krawędzi ekranu)
 const POS := Vector2(700, 440)
 const POS_SCHEMATIC := Vector2(700, 384)
-## podpis: najkrótszy czas od kulminacji do wylotu żetonów, zejście (od – po `pay_s`, czas), górna krawędź tabliczki
+## podpis: najkrótszy czas od kulminacji do wylotu żetonów, zejście (od – po `pay_s`, czas), górna krawędź podpisu
 const CAPTION_S := 1.5
 const CAPTION_OUT := Vector2(0.30, 0.15)
 const CAPTION_Y := 850.0
@@ -67,12 +68,11 @@ const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
 const SIL_SHADER := preload("res://shaders/reel_silhouette.gdshader")
 const SCHEMATIC := "schematic"
 const JACKPOT := "jackpot"
-const SUPER := "super_jackpot"
 const SURVIVOR := "survivor"
 ## dźwięk pokazu bez własnego pliku `reel_bonus_win_<nagroda>`: złapany demon – szklany akord i chór Dusz
 const WIN_SND := {SURVIVOR: "big_souls"}
-## światło pokazu: taśmy gładkie pod i nad taśmą nagrody (gdy są w manifeście), od klatki `from_frame`
-const LIGHTS: Array[String] = ["%s_light_back", "%s_light_front"]
+## światło pokazu: gładka taśma pod taśmą nagrody (gdy jest w manifeście), klatka w klatkę z nią
+const GLOW := "%s_glow"
 ## dźwięki pokazu poza kulminacją (`win_snd`) i hukiem: [id z audio.json, zdarzenie taśmy (`fly` – wylot z bębna,
 ## `out` – wyjście), przesunięcie s, głośność dB]. Klucz – symbol taśmy (Krew → `big_coin` albo `big_blood`)
 const CUES := {
@@ -88,12 +88,11 @@ const CUES := {
 	"schematic": [["papyrus_unroll", "hit", 0.06, 3.0], ["papyrus_line", "hold", -0.32, 5.0],
 		["papyrus_line", "hold", -0.02, 4.0], ["order_pick", "out", 0.0, 2.0]],
 	"jackpot": [["backfire", "hit", -0.24, -6.0], ["alembic_land", "out", 0.0, -4.0]],
-	"super_jackpot": [["backfire", "hit", -0.24, -6.0], ["alembic_land", "out", 0.0, -4.0]],
 	"big_scrap": [["alembic_land", "out", 0.0, -4.0]],
 }
 ## wstrząs w kulminacji [px, s]
 const SHAKE := {"big_blood": [6.0, 0.22], "big_souls": [4.0, 0.16], "big_sand": [4.0, 0.16], SCHEMATIC: [8.0, 0.24],
-	SURVIVOR: [4.0, 0.16], JACKPOT: [11.0, 0.40], "big_scrap": [6.0, 0.22], SUPER: [11.0, 0.40]}
+	SURVIVOR: [4.0, 0.16], JACKPOT: [11.0, 0.40], "big_scrap": [6.0, 0.22]}
 
 var panel: Control
 var sfx: ReelSfx
@@ -110,7 +109,7 @@ var _big := BigEventFx.new()
 var _caption: ReelBonusPrizeCaption
 var _stay := 0.0  # o ile dłużej gra postój ostatniej klatki przed `out`
 var _flash: Node2D  # sylwetka taśmy na lądowaniu
-var _glow: Array[Node2D] = []  # światło pod i nad taśmą (LIGHTS)
+var _glow: Node2D  # światło pod taśmą (GLOW)
 var _ink: Node2D  # Maszyna tuszem na arkuszu
 var _ink_mat := ShaderMaterial.new()
 var _ink_id := &""
@@ -157,11 +156,9 @@ func _attach() -> void:
 	var sil := ShaderMaterial.new()
 	sil.shader = SIL_SHADER
 	_flash = _node("Flash", sil, _draw_tape.bind(true))
-	for i in LIGHTS.size():
-		var g := _node("Glow%d" % i, null, _draw_glow.bind(i))
-		g.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		g.show_behind_parent = i == 0
-		_glow.append(g)
+	_glow = _node("Glow", null, _draw_glow)
+	_glow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_glow.show_behind_parent = true
 	_caption = ReelBonusPrizeCaption.new()
 	_caption.size = ReelGrid.LAYER_SIZE
 	parent.add_child(_caption)
@@ -208,6 +205,26 @@ static func pick(p: Dictionary) -> Dictionary:
 	if str(p.get("res", "")) == SCHEMATIC and ids.is_empty() or not UiAssets.has_file(icon_id(sym)):
 		return {}
 	return {"sym": sym, "ids": ids.duplicate(), "spun": p}
+
+
+## Payload z nagrodą, która naprawdę wpłynęła: złapany demon bez wolnej opcji zamienia się w Dusze (podpis, żetony).
+static func paid(p: Dictionary) -> Dictionary:
+	var n := (p.get("survivor_routed", []) as Array).count(ReelSystem.ROUTE_SOULS)
+	return p if n == 0 else p.merged({"res": "souls", "amount": n * ReelSystem.survivor_souls_value()}, true)
+
+
+## Pokaz złapanego demona z payloadu `reels_spun`: jeden na pociągnięcie, także przy kilku liniach; `cell` – pole
+## bębnów, z którego wylatuje. {} – nie ma takiej linii.
+static func from_line(p: Dictionary) -> Dictionary:
+	var won := (p.get("wins", []) as Array).filter(func(w: Dictionary) -> bool: return str(w.get("res", "")) == SURVIVOR)
+	if won.is_empty():
+		return {}
+	var n := 0
+	for w: Dictionary in won:
+		n += int(w.get("amount", 0))
+	var cells: Array = won[0].get("cells", [])
+	var spun := {"res": SURVIVOR, "amount": n, "survivor_routed": p.get("survivor_routed", [])}
+	return {"sym": SURVIVOR, "ids": [], "spun": paid(spun), "cell": int(cells[cells.size() / 2]) if cells else 0}
 
 
 ## Czy jest co pokazać (po prepare).
@@ -260,13 +277,13 @@ func prepare(pr: Dictionary) -> void:
 		CAPTION_S - PAY_LAG_S - (float(_ev.get("out", 0.0)) - float(_ev.get("hit", 0.0))))
 	_ink_id = &""
 	_setup_light()
-	_frames.request([_tape(), _light(0), _light(1)])
+	_frames.request([_tape(), _glow_id()])
 
 
-## Barwa nagrody (światło, pasy tabliczki podpisu).
+## Barwa nagrody (światło).
 func _accent() -> Color:
 	return {"big_blood": CurrencySkin.color(), "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
-		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM, "big_scrap": Pal.BLOOD, SUPER: Pal.GOLD,
+		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM, "big_scrap": Pal.BLOOD,
 		SURVIVOR: Pal.GRACE_DARK}.get(_sym, Pal.BONE_SHADE)
 
 
@@ -283,8 +300,13 @@ static func icon_id(sym: String) -> StringName:
 	return CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % sym))
 
 
-func _light(i: int) -> StringName:
-	return StringName(LIGHTS[i] % _tape())
+func _glow_id() -> StringName:
+	return StringName(GLOW % _tape())
+
+
+## Gładka taśma (`filter: linear`) – bez komórek pikseli.
+func _smooth() -> bool:
+	return _taped() and str(UiAssets.entry(_tape()).get("filter", "")) == "linear"
 
 
 ## Taśma pokazu nagrody w bieżącej skórce waluty (Krew → monety: `reel_drum_prize_big_coin`).
@@ -313,7 +335,7 @@ func _setup_light() -> void:
 	_big.blast_colors = {"spike": Pal.BONE, "spike2": Pal.BONE_SHADE, "outline": Pal.INK, "ring": Pal.BONE,
 		"chip": Pal.ASH_LIGHT, "chip2": Pal.INK, "bg0": Pal.BONE, "bg1": Pal.VOID_DEEP, "lines0": Pal.INK,
 		"lines1": Pal.BONE, "core": Pal.BONE}
-	if _sym in [JACKPOT, SUPER]:
+	if _sym == JACKPOT:
 		_big.blast_colors.merge({"spike": Pal.ALARM, "spike2": Pal.BLOOD, "ring": Pal.ALARM, "chip": Pal.BLOOD,
 			"lines1": Pal.ALARM}, true)
 	_big.title_style = "white"
@@ -331,7 +353,16 @@ func _setup_light() -> void:
 			_ink_mat.set_shader_parameter(&"cells", 0.0 if _ink_fine() else INK_H / 4.0)
 
 
-## Chwila pokazu `a` (s od jego startu; wołane co klatkę z ReelBonusDrum.advance).
+## Zegar pokazu: następna chwila po `a` (klik – od razu do wyjścia). Prowadzą go ReelBonusDrum i ReelSurvivorChoice.
+func step(a: float, delta: float) -> float:
+	a += delta
+	if take_skip():
+		a = maxf(a, skip_to())
+	update(a)
+	return a
+
+
+## Chwila pokazu `a` (s od jego startu).
 func update(a: float) -> void:
 	if _p.is_empty() or a < 0.0:
 		return
@@ -348,7 +379,7 @@ func update(a: float) -> void:
 	_update_caption()
 	_flash.visible = not Settings.reduce_motion and _t() >= 0.0 and _t() < FLASH_S
 	_flash.queue_redraw()
-	for l: CanvasItem in [_dim_l, _under, _fly] + _glow:
+	for l: CanvasItem in [_dim_l, _under, _fly, _glow]:
 		l.queue_redraw()
 
 
@@ -361,16 +392,17 @@ func _begin() -> void:
 	_frames.get_sf(_tape())
 	for l: Control in [_dim_l, _light_l, _under, _big_l, _fly]:
 		l.visible = true
-	for i in LIGHTS.size():
-		_glow[i].visible = UiAssets.has_file(_light(i))
-		if _glow[i].visible:
-			_frames.get_sf(_light(i))
+	for l: Control in [_under, _fly]:
+		l.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if _smooth() else CanvasItem.TEXTURE_FILTER_NEAREST
+	_glow.visible = UiAssets.has_file(_glow_id())
+	if _glow.visible:
+		_frames.get_sf(_glow_id())
 	var c := _pos()
-	_caption.set_prize(_p.get("spun", {}), _accent())
+	_caption.set_prize(_p.get("spun", {}))
 	_caption.at = Vector2(c.x, CAPTION_Y)
 	_big.light_at = c
 	_big.blast_at = c
-	_big.light_r = 820.0 if _sym == SCHEMATIC else (760.0 if _sym in [JACKPOT, SUPER] else 600.0)
+	_big.light_r = 820.0 if _sym == SCHEMATIC else (760.0 if _sym == JACKPOT else 600.0)
 	_big.field = _screen_rect(_big.impact)
 
 
@@ -382,7 +414,7 @@ func stop() -> void:
 	if _shaking and _shake_host != null:
 		_shake_host.position = _shake_base
 		_shaking = false
-	for n: CanvasItem in [_dim_l, _light_l, _under, _big_l, _fly, _ink, _flash, _caption] + _glow:
+	for n: CanvasItem in [_dim_l, _light_l, _under, _big_l, _fly, _ink, _flash, _caption, _glow]:
 		if n != null:
 			n.visible = false
 	_big.hide()
@@ -454,7 +486,7 @@ func _sounds() -> void:
 		return
 	var hit := FLY_IN_S + float(_ev["hit"])
 	_cue(&"win", hit - SND_PEAK_S, func(a: float) -> void: sfx.play(win, a))
-	if _sym in [SCHEMATIC, JACKPOT, SUPER]:
+	if _sym in [SCHEMATIC, JACKPOT]:
 		_cue(&"hit", hit - ReelBonusTime.BANNER_HIT_SND_AT * 0.5,
 			func(a: float) -> void: sfx.play(ReelBonusTime.BANNER_HIT_SND, ReelBonusTime.BANNER_HIT_SND_AT * 0.5 + a))
 
@@ -519,7 +551,7 @@ func _update_big() -> void:
 	var ex := (t - out) / BIG_EXIT_S if t >= out else 0.0
 	var hit := CAPTION_T if _sym == SCHEMATIC else float(_ev["hit"])
 	_big.update(t - hit, t, ex)
-	if _sym in [SCHEMATIC, JACKPOT, SUPER]:
+	if _sym in [SCHEMATIC, JACKPOT]:
 		_big.update_blast(t - float(_ev["hit"]))
 
 
@@ -579,18 +611,14 @@ func _draw_still(sil: bool) -> void:
 		Pal.BONE if sil else Color(Color.WHITE, _fade()))
 
 
-## Światło pokazu (0 – pod taśmą, 1 – nad nią): ta sama chwila co klatka taśmy, od `from_frame`; środek = środek taśmy.
-func _draw_glow(i: int) -> void:
+## Światło pokazu: ta sama klatka co taśma, środek = środek taśmy.
+func _draw_glow() -> void:
 	var f := _frame_i() if _active else -1
-	var e := UiAssets.entry(_light(i))
-	f -= int(e.get("from_frame", 0))
-	if f < 0 or f >= int(e.get("frames", 0)):
-		return
-	var tex := _frames.frame_n(_light(i), f)
+	var tex := _frames.frame_n(_glow_id(), f) if f >= 0 else null
 	if tex == null:
 		return
-	var sz := tex.get_size() * float(e["scale"])
-	_glow[i].draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, Color(Color.WHITE, _fade()))
+	var sz := tex.get_size() * float(UiAssets.entry(_glow_id())["scale"])
+	_glow.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, Color(Color.WHITE, _fade()))
 
 
 ## Maszyna tuszem na arkuszu: rysuje się od podstawy, gaśnie razem z arkuszem.
@@ -633,12 +661,13 @@ func _draw_fly() -> void:
 		return
 	var mid := center_in(_fly)
 	var from := _fly.get_global_transform().affine_inverse() * (panel.get_global_transform() * drum_at)
-	_draw_symbol(from, mid, FLY_ARC, func(u: float) -> float: return lerpf(FLY_K.x, FLY_K.y, u * u), _a / FLY_IN_S)
+	var tex := _frames.frame_n(_tape(), 0) if _smooth() else UiAssets.texture(icon_id(_sym))
+	var k := FLY_TAPE_K * float(UiAssets.entry(_tape())["scale"]) if _smooth() else FLY_K
+	_draw_symbol(tex, from, mid, FLY_ARC, func(u: float) -> float: return lerpf(k.x, k.y, u * u), _a / FLY_IN_S)
 
 
-## Symbol pola po łuku `a` → `b` ze smugą sylwetek; `scale_at(u)` – skala na drodze.
-func _draw_symbol(a: Vector2, b: Vector2, arc: float, scale_at: Callable, u: float) -> void:
-	var tex := UiAssets.texture(icon_id(_sym))
+## Symbol `tex` po łuku `a` → `b` ze smugą sylwetek; `scale_at(u)` – skala na drodze.
+func _draw_symbol(tex: Texture2D, a: Vector2, b: Vector2, arc: float, scale_at: Callable, u: float) -> void:
 	if tex == null:
 		return
 	var ctrl := Vector2((a.x + b.x) * 0.5, minf(a.y, b.y) - arc)

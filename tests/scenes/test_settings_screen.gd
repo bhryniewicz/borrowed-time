@@ -50,7 +50,7 @@ func test_every_setting_has_a_row() -> void:
 		s.free()
 	seen.sort()
 	var want: Array[String] = ["volume_master", "volume_music", "volume_sfx", "volume_clock", "fullscreen",
-		"window_size", "vsync", "scale_mode", "reduce_motion", "screen_shake", "locale", "next_room"]
+		"window_size", "vsync", "scale_mode", "reduce_motion", "screen_shake", "locale"]
 	want.sort()
 	assert_eq(seen, want)
 

@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=1382 format=3]
+[gd_resource type="SpriteFrames" load_steps=1406 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/anim/reels/reel_idle_blood.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/anim/reels/reel_idle_hourglass.png" id="3"]
@@ -7117,117 +7117,261 @@ region = Rect2(1290, 0, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_24"]
+atlas = ExtResource("8")
+region = Rect2(1346, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_25"]
+atlas = ExtResource("8")
+region = Rect2(1402, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_26"]
+atlas = ExtResource("8")
+region = Rect2(1458, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_27"]
+atlas = ExtResource("8")
+region = Rect2(1514, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_28"]
+atlas = ExtResource("8")
+region = Rect2(1570, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_29"]
+atlas = ExtResource("8")
+region = Rect2(1626, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_30"]
+atlas = ExtResource("8")
+region = Rect2(1682, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_31"]
+atlas = ExtResource("8")
+region = Rect2(1738, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_32"]
+atlas = ExtResource("8")
+region = Rect2(1794, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_33"]
+atlas = ExtResource("8")
+region = Rect2(1850, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_34"]
+atlas = ExtResource("8")
+region = Rect2(1906, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_35"]
+atlas = ExtResource("8")
+region = Rect2(1962, 0, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_36"]
+atlas = ExtResource("8")
+region = Rect2(0, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_37"]
+atlas = ExtResource("8")
+region = Rect2(56, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_38"]
+atlas = ExtResource("8")
+region = Rect2(112, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_39"]
+atlas = ExtResource("8")
+region = Rect2(168, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_40"]
+atlas = ExtResource("8")
+region = Rect2(224, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_41"]
+atlas = ExtResource("8")
+region = Rect2(280, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_42"]
+atlas = ExtResource("8")
+region = Rect2(336, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_43"]
+atlas = ExtResource("8")
+region = Rect2(392, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_44"]
+atlas = ExtResource("8")
+region = Rect2(448, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_45"]
+atlas = ExtResource("8")
+region = Rect2(504, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_46"]
+atlas = ExtResource("8")
+region = Rect2(560, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="demon_idle_survivor_47"]
+atlas = ExtResource("8")
+region = Rect2(616, 82, 56, 82)
+margin = Rect2(182, 169, 364, 398)
+filter_clip = true
+
 [sub_resource type="AtlasTexture" id="demon_win_survivor_0"]
 atlas = ExtResource("37")
-region = Rect2(1829, 0, 56, 82)
+region = Rect2(1809, 0, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_1"]
 atlas = ExtResource("37")
-region = Rect2(1885, 0, 56, 82)
+region = Rect2(1865, 0, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_2"]
 atlas = ExtResource("37")
-region = Rect2(1941, 0, 56, 82)
+region = Rect2(1921, 0, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_3"]
 atlas = ExtResource("37")
-region = Rect2(0, 115, 56, 82)
+region = Rect2(1977, 0, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_4"]
 atlas = ExtResource("37")
-region = Rect2(2, 0, 66, 115)
-margin = Rect2(183, 136, 354, 365)
+region = Rect2(293, 0, 61, 112)
+margin = Rect2(183, 139, 359, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_5"]
 atlas = ExtResource("37")
-region = Rect2(142, 0, 75, 113)
-margin = Rect2(183, 138, 345, 367)
+region = Rect2(2, 0, 72, 114)
+margin = Rect2(183, 137, 348, 366)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_6"]
 atlas = ExtResource("37")
-region = Rect2(817, 0, 76, 111)
-margin = Rect2(182, 140, 344, 369)
+region = Rect2(734, 0, 77, 111)
+margin = Rect2(182, 140, 343, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_7"]
 atlas = ExtResource("37")
-region = Rect2(893, 0, 77, 111)
+region = Rect2(811, 0, 77, 111)
 margin = Rect2(182, 140, 343, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_8"]
 atlas = ExtResource("37")
-region = Rect2(970, 0, 76, 111)
+region = Rect2(888, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_9"]
 atlas = ExtResource("37")
-region = Rect2(437, 0, 76, 112)
+region = Rect2(354, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_10"]
 atlas = ExtResource("37")
-region = Rect2(513, 0, 76, 112)
+region = Rect2(430, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_11"]
 atlas = ExtResource("37")
-region = Rect2(589, 0, 76, 112)
+region = Rect2(506, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_12"]
 atlas = ExtResource("37")
-region = Rect2(665, 0, 76, 112)
+region = Rect2(582, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_13"]
 atlas = ExtResource("37")
-region = Rect2(1046, 0, 76, 111)
+region = Rect2(964, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_14"]
 atlas = ExtResource("37")
-region = Rect2(1122, 0, 76, 111)
+region = Rect2(1040, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_15"]
 atlas = ExtResource("37")
-region = Rect2(741, 0, 76, 112)
+region = Rect2(658, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_16"]
 atlas = ExtResource("37")
-region = Rect2(1275, 0, 80, 106)
+region = Rect2(1257, 0, 80, 106)
 margin = Rect2(181, 145, 340, 374)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_17"]
 atlas = ExtResource("37")
-region = Rect2(1355, 0, 79, 106)
+region = Rect2(1337, 0, 79, 106)
 margin = Rect2(181, 145, 341, 374)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_18"]
 atlas = ExtResource("37")
-region = Rect2(1198, 0, 77, 110)
+region = Rect2(1116, 0, 77, 110)
 margin = Rect2(182, 141, 343, 370)
 filter_clip = true
 
@@ -7239,229 +7383,229 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_20"]
 atlas = ExtResource("37")
-region = Rect2(68, 0, 74, 114)
-margin = Rect2(183, 137, 346, 366)
+region = Rect2(74, 0, 73, 114)
+margin = Rect2(183, 137, 347, 366)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_21"]
 atlas = ExtResource("37")
-region = Rect2(293, 0, 75, 113)
-margin = Rect2(182, 138, 345, 367)
+region = Rect2(147, 0, 70, 114)
+margin = Rect2(182, 137, 350, 366)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_22"]
 atlas = ExtResource("37")
-region = Rect2(368, 0, 69, 113)
-margin = Rect2(182, 138, 351, 367)
+region = Rect2(1193, 0, 64, 110)
+margin = Rect2(182, 141, 356, 370)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_23"]
 atlas = ExtResource("37")
-region = Rect2(1434, 0, 59, 103)
-margin = Rect2(182, 148, 361, 377)
+region = Rect2(1416, 0, 57, 99)
+margin = Rect2(182, 152, 363, 381)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_24"]
 atlas = ExtResource("37")
-region = Rect2(1122, 115, 56, 81)
+region = Rect2(1066, 114, 56, 81)
 margin = Rect2(182, 170, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_25"]
 atlas = ExtResource("37")
-region = Rect2(56, 115, 58, 82)
+region = Rect2(0, 114, 58, 82)
 margin = Rect2(181, 169, 362, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_26"]
 atlas = ExtResource("37")
-region = Rect2(1493, 0, 56, 86)
+region = Rect2(1473, 0, 56, 86)
 margin = Rect2(182, 161, 364, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_27"]
 atlas = ExtResource("37")
-region = Rect2(1549, 0, 56, 86)
+region = Rect2(1529, 0, 56, 86)
 margin = Rect2(182, 159, 364, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_28"]
 atlas = ExtResource("37")
-region = Rect2(1605, 0, 56, 86)
+region = Rect2(1585, 0, 56, 86)
 margin = Rect2(182, 157, 364, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_29"]
 atlas = ExtResource("37")
-region = Rect2(1661, 0, 56, 85)
+region = Rect2(1641, 0, 56, 85)
 margin = Rect2(182, 157, 364, 395)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_30"]
 atlas = ExtResource("37")
-region = Rect2(1178, 115, 56, 81)
+region = Rect2(1122, 114, 56, 81)
 margin = Rect2(182, 160, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_31"]
 atlas = ExtResource("37")
-region = Rect2(1292, 115, 58, 80)
+region = Rect2(1236, 114, 58, 80)
 margin = Rect2(181, 162, 362, 400)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_32"]
 atlas = ExtResource("37")
-region = Rect2(1466, 115, 60, 78)
+region = Rect2(1410, 114, 60, 78)
 margin = Rect2(180, 165, 360, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_33"]
 atlas = ExtResource("37")
-region = Rect2(1526, 115, 60, 78)
+region = Rect2(1470, 114, 60, 78)
 margin = Rect2(180, 167, 360, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_34"]
 atlas = ExtResource("37")
-region = Rect2(1350, 115, 58, 80)
+region = Rect2(1294, 114, 58, 80)
 margin = Rect2(181, 168, 362, 400)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_35"]
 atlas = ExtResource("37")
-region = Rect2(1234, 115, 58, 81)
+region = Rect2(1178, 114, 58, 81)
 margin = Rect2(181, 170, 362, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_36"]
 atlas = ExtResource("37")
-region = Rect2(1586, 115, 59, 78)
+region = Rect2(1530, 114, 59, 78)
 margin = Rect2(181, 173, 361, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_37"]
 atlas = ExtResource("37")
-region = Rect2(1408, 115, 58, 79)
+region = Rect2(1352, 114, 58, 79)
 margin = Rect2(181, 172, 362, 401)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_38"]
 atlas = ExtResource("37")
-region = Rect2(114, 115, 56, 82)
+region = Rect2(58, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_39"]
 atlas = ExtResource("37")
-region = Rect2(1717, 0, 56, 83)
+region = Rect2(1697, 0, 56, 83)
 margin = Rect2(182, 168, 364, 397)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_40"]
 atlas = ExtResource("37")
-region = Rect2(1773, 0, 56, 83)
+region = Rect2(1753, 0, 56, 83)
 margin = Rect2(182, 168, 364, 397)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_41"]
 atlas = ExtResource("37")
-region = Rect2(170, 115, 56, 82)
+region = Rect2(114, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_42"]
 atlas = ExtResource("37")
-region = Rect2(226, 115, 56, 82)
+region = Rect2(170, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_43"]
 atlas = ExtResource("37")
-region = Rect2(282, 115, 56, 82)
+region = Rect2(226, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_44"]
 atlas = ExtResource("37")
-region = Rect2(338, 115, 56, 82)
+region = Rect2(282, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_45"]
 atlas = ExtResource("37")
-region = Rect2(394, 115, 56, 82)
+region = Rect2(338, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_46"]
 atlas = ExtResource("37")
-region = Rect2(450, 115, 56, 82)
+region = Rect2(394, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_47"]
 atlas = ExtResource("37")
-region = Rect2(506, 115, 56, 82)
+region = Rect2(450, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_48"]
 atlas = ExtResource("37")
-region = Rect2(562, 115, 56, 82)
+region = Rect2(506, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_49"]
 atlas = ExtResource("37")
-region = Rect2(618, 115, 56, 82)
+region = Rect2(562, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_50"]
 atlas = ExtResource("37")
-region = Rect2(674, 115, 56, 82)
+region = Rect2(618, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_51"]
 atlas = ExtResource("37")
-region = Rect2(730, 115, 56, 82)
+region = Rect2(674, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_52"]
 atlas = ExtResource("37")
-region = Rect2(786, 115, 56, 82)
+region = Rect2(730, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_53"]
 atlas = ExtResource("37")
-region = Rect2(842, 115, 56, 82)
+region = Rect2(786, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_54"]
 atlas = ExtResource("37")
-region = Rect2(898, 115, 56, 82)
+region = Rect2(842, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_55"]
 atlas = ExtResource("37")
-region = Rect2(954, 115, 56, 82)
+region = Rect2(898, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_56"]
 atlas = ExtResource("37")
-region = Rect2(1010, 115, 56, 82)
+region = Rect2(954, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_57"]
 atlas = ExtResource("37")
-region = Rect2(1066, 115, 56, 82)
+region = Rect2(1010, 114, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
@@ -7629,349 +7773,349 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_0"]
 atlas = ExtResource("38")
-region = Rect2(56, 115, 56, 82)
+region = Rect2(0, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_1"]
 atlas = ExtResource("38")
-region = Rect2(112, 115, 56, 82)
+region = Rect2(56, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_2"]
 atlas = ExtResource("38")
-region = Rect2(168, 115, 56, 82)
+region = Rect2(112, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_3"]
 atlas = ExtResource("38")
-region = Rect2(224, 115, 56, 82)
+region = Rect2(168, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_4"]
 atlas = ExtResource("38")
-region = Rect2(2, 0, 66, 115)
-margin = Rect2(183, 136, 354, 365)
+region = Rect2(292, 0, 61, 112)
+margin = Rect2(183, 139, 359, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_5"]
 atlas = ExtResource("38")
-region = Rect2(216, 0, 75, 113)
-margin = Rect2(183, 138, 345, 367)
+region = Rect2(75, 0, 72, 114)
+margin = Rect2(183, 137, 348, 366)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_6"]
 atlas = ExtResource("38")
-region = Rect2(816, 0, 76, 111)
-margin = Rect2(182, 140, 344, 369)
+region = Rect2(733, 0, 77, 111)
+margin = Rect2(182, 140, 343, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_7"]
 atlas = ExtResource("38")
-region = Rect2(892, 0, 77, 111)
+region = Rect2(810, 0, 77, 111)
 margin = Rect2(182, 140, 343, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_8"]
 atlas = ExtResource("38")
-region = Rect2(969, 0, 76, 111)
+region = Rect2(887, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_9"]
 atlas = ExtResource("38")
-region = Rect2(436, 0, 76, 112)
+region = Rect2(353, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_10"]
 atlas = ExtResource("38")
-region = Rect2(512, 0, 76, 112)
+region = Rect2(429, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_11"]
 atlas = ExtResource("38")
-region = Rect2(588, 0, 76, 112)
+region = Rect2(505, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_12"]
 atlas = ExtResource("38")
-region = Rect2(664, 0, 76, 112)
+region = Rect2(581, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_13"]
 atlas = ExtResource("38")
-region = Rect2(1045, 0, 76, 111)
+region = Rect2(963, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_14"]
 atlas = ExtResource("38")
-region = Rect2(1121, 0, 76, 111)
+region = Rect2(1039, 0, 76, 111)
 margin = Rect2(182, 140, 344, 369)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_15"]
 atlas = ExtResource("38")
-region = Rect2(740, 0, 76, 112)
+region = Rect2(657, 0, 76, 112)
 margin = Rect2(182, 139, 344, 368)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_16"]
 atlas = ExtResource("38")
-region = Rect2(1275, 0, 82, 104)
+region = Rect2(1257, 0, 82, 104)
 margin = Rect2(180, 147, 338, 376)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_17"]
 atlas = ExtResource("38")
-region = Rect2(1357, 0, 81, 104)
+region = Rect2(1339, 0, 81, 104)
 margin = Rect2(180, 147, 339, 376)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_18"]
 atlas = ExtResource("38")
-region = Rect2(1197, 0, 78, 109)
+region = Rect2(1179, 0, 78, 109)
 margin = Rect2(181, 142, 342, 371)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_19"]
 atlas = ExtResource("38")
-region = Rect2(291, 0, 76, 113)
+region = Rect2(216, 0, 76, 113)
 margin = Rect2(182, 138, 344, 367)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_20"]
 atlas = ExtResource("38")
-region = Rect2(68, 0, 74, 114)
-margin = Rect2(183, 137, 346, 366)
+region = Rect2(2, 0, 73, 115)
+margin = Rect2(183, 136, 347, 365)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_21"]
 atlas = ExtResource("38")
-region = Rect2(142, 0, 74, 114)
-margin = Rect2(183, 137, 346, 366)
+region = Rect2(147, 0, 69, 114)
+margin = Rect2(183, 137, 351, 366)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_22"]
 atlas = ExtResource("38")
-region = Rect2(367, 0, 69, 113)
-margin = Rect2(182, 138, 351, 367)
+region = Rect2(1115, 0, 64, 110)
+margin = Rect2(182, 141, 356, 370)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_23"]
 atlas = ExtResource("38")
-region = Rect2(1438, 0, 59, 103)
-margin = Rect2(182, 148, 361, 377)
+region = Rect2(1420, 0, 57, 99)
+margin = Rect2(182, 152, 363, 381)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_24"]
 atlas = ExtResource("38")
-region = Rect2(732, 115, 56, 81)
+region = Rect2(676, 115, 56, 81)
 margin = Rect2(182, 170, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_25"]
 atlas = ExtResource("38")
-region = Rect2(280, 115, 60, 82)
+region = Rect2(224, 115, 60, 82)
 margin = Rect2(180, 169, 360, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_26"]
 atlas = ExtResource("38")
-region = Rect2(1553, 0, 58, 86)
+region = Rect2(1533, 0, 58, 86)
 margin = Rect2(181, 160, 362, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_27"]
 atlas = ExtResource("38")
-region = Rect2(1611, 0, 57, 86)
+region = Rect2(1591, 0, 57, 86)
 margin = Rect2(182, 156, 363, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_28"]
 atlas = ExtResource("38")
-region = Rect2(1497, 0, 56, 87)
+region = Rect2(1477, 0, 56, 87)
 margin = Rect2(182, 152, 364, 393)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_29"]
 atlas = ExtResource("38")
-region = Rect2(1722, 0, 56, 85)
+region = Rect2(1702, 0, 56, 85)
 margin = Rect2(182, 151, 364, 395)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_30"]
 atlas = ExtResource("38")
-region = Rect2(1832, 0, 56, 84)
+region = Rect2(1812, 0, 56, 84)
 margin = Rect2(182, 151, 364, 396)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_31"]
 atlas = ExtResource("38")
-region = Rect2(340, 115, 56, 82)
+region = Rect2(284, 115, 56, 82)
 margin = Rect2(182, 153, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_32"]
 atlas = ExtResource("38")
-region = Rect2(1014, 115, 58, 80)
+region = Rect2(958, 115, 58, 80)
 margin = Rect2(181, 155, 362, 400)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_33"]
 atlas = ExtResource("38")
-region = Rect2(1130, 115, 60, 79)
+region = Rect2(1074, 115, 60, 79)
 margin = Rect2(180, 158, 360, 401)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_34"]
 atlas = ExtResource("38")
-region = Rect2(1306, 115, 60, 78)
+region = Rect2(1250, 115, 60, 78)
 margin = Rect2(180, 161, 360, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_35"]
 atlas = ExtResource("38")
-region = Rect2(1366, 115, 60, 78)
+region = Rect2(1310, 115, 60, 78)
 margin = Rect2(180, 164, 360, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_36"]
 atlas = ExtResource("38")
-region = Rect2(1072, 115, 58, 80)
+region = Rect2(1016, 115, 58, 80)
 margin = Rect2(181, 166, 362, 400)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_37"]
 atlas = ExtResource("38")
-region = Rect2(788, 115, 56, 81)
+region = Rect2(732, 115, 56, 81)
 margin = Rect2(182, 170, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_38"]
 atlas = ExtResource("38")
-region = Rect2(1543, 115, 60, 77)
+region = Rect2(1487, 115, 60, 77)
 margin = Rect2(180, 173, 360, 403)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_39"]
 atlas = ExtResource("38")
-region = Rect2(844, 115, 58, 81)
+region = Rect2(788, 115, 58, 81)
 margin = Rect2(181, 166, 362, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_40"]
 atlas = ExtResource("38")
-region = Rect2(1778, 0, 54, 85)
+region = Rect2(1758, 0, 54, 85)
 margin = Rect2(183, 160, 366, 395)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_41"]
 atlas = ExtResource("38")
-region = Rect2(1668, 0, 54, 86)
+region = Rect2(1648, 0, 54, 86)
 margin = Rect2(183, 158, 366, 394)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_42"]
 atlas = ExtResource("38")
-region = Rect2(1888, 0, 56, 83)
+region = Rect2(1868, 0, 56, 83)
 margin = Rect2(182, 161, 364, 397)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_43"]
 atlas = ExtResource("38")
-region = Rect2(1190, 115, 58, 79)
+region = Rect2(1134, 115, 58, 79)
 margin = Rect2(181, 165, 362, 401)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_44"]
 atlas = ExtResource("38")
-region = Rect2(1426, 115, 59, 78)
+region = Rect2(1370, 115, 59, 78)
 margin = Rect2(181, 168, 361, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_45"]
 atlas = ExtResource("38")
-region = Rect2(1248, 115, 58, 79)
+region = Rect2(1192, 115, 58, 79)
 margin = Rect2(181, 169, 362, 401)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_46"]
 atlas = ExtResource("38")
-region = Rect2(902, 115, 56, 81)
+region = Rect2(846, 115, 56, 81)
 margin = Rect2(182, 170, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_47"]
 atlas = ExtResource("38")
-region = Rect2(1603, 115, 60, 76)
+region = Rect2(1547, 115, 60, 76)
 margin = Rect2(180, 175, 360, 404)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_48"]
 atlas = ExtResource("38")
-region = Rect2(1485, 115, 58, 78)
+region = Rect2(1429, 115, 58, 78)
 margin = Rect2(181, 173, 362, 402)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_49"]
 atlas = ExtResource("38")
-region = Rect2(958, 115, 56, 81)
+region = Rect2(902, 115, 56, 81)
 margin = Rect2(182, 170, 364, 399)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_50"]
 atlas = ExtResource("38")
-region = Rect2(1944, 0, 56, 83)
+region = Rect2(1924, 0, 56, 83)
 margin = Rect2(182, 168, 364, 397)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_51"]
 atlas = ExtResource("38")
-region = Rect2(0, 115, 56, 83)
+region = Rect2(1980, 0, 56, 83)
 margin = Rect2(182, 168, 364, 397)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_52"]
 atlas = ExtResource("38")
-region = Rect2(396, 115, 56, 82)
+region = Rect2(340, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_53"]
 atlas = ExtResource("38")
-region = Rect2(452, 115, 56, 82)
+region = Rect2(396, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_54"]
 atlas = ExtResource("38")
-region = Rect2(508, 115, 56, 82)
+region = Rect2(452, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_55"]
 atlas = ExtResource("38")
-region = Rect2(564, 115, 56, 82)
+region = Rect2(508, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_56"]
 atlas = ExtResource("38")
-region = Rect2(620, 115, 56, 82)
+region = Rect2(564, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="demon_win_survivor_big_57"]
 atlas = ExtResource("38")
-region = Rect2(676, 115, 56, 82)
+region = Rect2(620, 115, 56, 82)
 margin = Rect2(182, 169, 364, 398)
 filter_clip = true
 
@@ -8447,77 +8591,149 @@ animations = [{
 "speed": 100.0
 }, {
 "frames": [{
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_0")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_1")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_2")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_3")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_4")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_5")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_6")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_7")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_8")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_9")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_10")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_11")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_12")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_13")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_14")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_15")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_16")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_17")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_18")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_19")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_20")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_21")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_22")
 }, {
-"duration": 14.0,
+"duration": 7.0,
 "texture": SubResource("demon_idle_survivor_23")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_24")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_25")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_26")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_27")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_28")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_29")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_30")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_31")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_32")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_33")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_34")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_35")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_36")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_37")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_38")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_39")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_40")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_41")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_42")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_43")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_44")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_45")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_46")
+}, {
+"duration": 7.0,
+"texture": SubResource("demon_idle_survivor_47")
 }],
 "loop": true,
 "name": &"idle_survivor",

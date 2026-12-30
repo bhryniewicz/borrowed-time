@@ -114,7 +114,7 @@ func set_font_lines(lines: Array) -> void:
 	_render(0.0)
 
 
-## Wiersz z części: {"glyph": "s"|"l", "text": "+18"} / {"tex": Texture2D} / {"font": rozmiar, "text": "…"}.
+## Wiersz z części: {"glyph": "l", "text": "×3"} / {"tex": Texture2D} / {"font": rozmiar, "text": "…"}.
 func set_row(pieces: Array) -> void:
 	var key := str(pieces)
 	if _key is String and _key == key:

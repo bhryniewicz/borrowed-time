@@ -107,7 +107,7 @@ func test_normal_spin_switches_to_bonus_mode() -> void:
 	assert_eq(snap["mode"], "bonus")
 	assert_eq(snap["bonus_spins_left"], ReelSystem.bonus_spins_cfg())
 	assert_eq(snap["bonus_symbols"], ["big_blood", "big_souls", "big_sand", "big_scrap", "schematic",
-		"survivor", "jackpot", "super_jackpot"])
+		"survivor", "jackpot"])
 	assert_eq(snap["last_bonus"], {})
 	assert_true(bool(snap["bonus_drum"]["active"]))
 	assert_eq(int(snap["bonus_drum"]["field"]), -1)
@@ -139,7 +139,7 @@ func test_bonus_spin_is_free_and_returns_to_normal() -> void:
 
 ## Jeden wielki beben (decyzja autora 24.12.2026): jeden rzut = jedna nagroda, dodana od razu.
 func test_one_throw_pays_exactly_one_prize() -> void:
-	for id: String in ["big_blood", "big_souls", "big_sand", "big_scrap", "jackpot", "super_jackpot"]:
+	for id: String in ["big_blood", "big_souls", "big_sand", "big_scrap", "jackpot"]:
 		DB.reset_overrides()
 		DB.balance.override("phase.reels_sand_mult", 1.0)
 		_only(id)
@@ -153,14 +153,13 @@ func test_one_throw_pays_exactly_one_prize() -> void:
 			"sand": DB.balance.ticks_to_s(Run.sand_ticks - before["sand"])}
 		for res: String in gained:
 			assert_eq(float(gained[res]), _amount(id) if res == r["res"] else 0.0, "%s: %s" % [id, res])
-		assert_eq(bool(r["jackpot"]), id.ends_with("jackpot"))
-		assert_eq(bool(r["super"]), id == "super_jackpot")
+		assert_eq(bool(r["jackpot"]), id == "jackpot")
 		assert_eq(r["big"], r["jackpot"])
 
 
 func test_drum_fields_match_bag() -> void:
 	var fields := ReelSystem.bonus_fields()
-	assert_eq(fields.size(), 8, "8 pol wielkiego bebna")
+	assert_eq(fields.size(), 7, "7 pol wielkiego bebna")
 	var chance := {}
 	var total := 0.0
 	for i in fields.size():
@@ -213,7 +212,7 @@ func test_bonus_started_event_after_trigger() -> void:
 	assert_eq(order[-2], "spun")
 	assert_eq(order[-1]["trigger_sym"], "skull")
 	assert_eq(int(order[-1]["spins"]), ReelSystem.bonus_spins_cfg())
-	assert_eq((order[-1]["fields"] as Array).size(), 8)
+	assert_eq((order[-1]["fields"] as Array).size(), 7)
 
 
 func test_schematic_prize_unlocks_and_falls_back() -> void:
@@ -275,7 +274,7 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 	var keys := r.keys()
 	keys.sort()
 	assert_eq(keys, ["amount", "big", "field", "fields", "grid", "ids", "jackpot", "mode", "prizes", "res", "spin_n",
-		"spins_left", "super", "survivor_pending", "survivor_routed", "sym", "total"])
+		"spins_left", "survivor_pending", "survivor_routed", "sym", "total"])
 	assert_eq(r["grid"], [r["sym"]])
 	assert_eq(r["fields"][int(r["field"])]["sym"], r["sym"])
 	var tk := (r["total"] as Dictionary).keys()
@@ -285,7 +284,7 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 	var drum: Dictionary = Run.snapshot()["reels"]["bonus_drum"]
 	assert_eq(int(drum["field"]), int(r["field"]))
 	assert_false(bool(drum["active"]))
-	assert_eq((drum["fields"] as Array).size(), 8)
+	assert_eq((drum["fields"] as Array).size(), 7)
 	assert_eq(r["spin_n"], 1)
 	assert_eq(_events.size(), 1)
 	assert_eq(_events[0], r)

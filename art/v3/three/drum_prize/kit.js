@@ -90,15 +90,6 @@ const RAMPS = {
   cloth: [[0, 'scab-dark'], [0.20, 'flesh-dark'], [0.46, 'flesh'], [0.76, 'bone-shade']],
   paper: [[0, 'flesh'], [0.10, 'bone-shade'], [0.40, 'bone']],
   grey: [[0, 'void'], [0.16, 'wall-seam'], [0.40, 'panel'], [0.74, 'ash-light']],
-  // złapany demon (ikony/capsule_ramps.py)
-  iron: [[0, 'void-2'], [0.14, 'panel'], [0.28, 'ash-light'], [0.44, 'steel-dark'], [0.66, 'steel'], [0.93, 'bone']],
-  fluid: [[0, 'panel+grace-dark'], [0.27, 'grace-dark'], [0.65, 'grace-dark+grace']],
-  fluid_hot: [[0, 'grace-dark'], [0.27, 'grace-dark+grace'], [0.52, 'grace'], [0.84, 'grace+bone']],
-  hollow: [[0, 'void'], [0.45, 'void-2'], [0.76, 'panel']],
-  smoke: [[0, 'void-2'], [0.25, 'panel'], [0.50, 'panel+grace-dark'], [0.88, 'grace-dark']],
-  beast: [[0, 'void']],
-  eye: [[0, 'gold+bone']],
-  shine: [[0, 'bone']],
 };
 export function paint(name, part, tone = 1) {
   const m = mat('V', part), r = RAMPS[name];

@@ -3,8 +3,8 @@
 # tylko efekty miejscowe – cięcie linii (ostrze + rana gasnąca alarm → krew → strup, shader reel_winfx_slash),
 # uderzenie i puls trafionych symboli bez odbić, własny pokaz każdego symbolu (ReelWinFxSym), poświata pól, krew,
 # żar i iskry (ReelWinFxParts); mocna wygrana – grubsze cięcie, pęknięcia z żarem, rozbłysk linii, dym, fontanna
-# krwi z pól i wstrząs panelu (sygnał `impact` → ReelHud). Bez okrzyków (autor 27.12.2026); kwota –
-# ReelWinBoard (pole u góry ekranu). Kilka linii = pokazy po kolei.
+# krwi z pól i wstrząs panelu (sygnał `impact` → ReelHud). Bez okrzyków (autor 27.12.2026) i bez pola z kwotą
+# (autor 30.12.2026) – wygraną pokazują linia, żetony lecące do liczników i liczniki. Kilka linii = pokazy po kolei.
 # Przygaszenie pozostałych pól robi ReelGrid. Stare taśmy symboli, ramki, obwódki i plakietki – za WIN_FX_V2.
 # Czasy z osi ReelPlay (blokada wajchy bez zmian). UI tylko czyta payload `reels_spun` (przez ReelGrid.play()).
 # „Ogranicz ruch”: stany końcowe z zanikiem, bez ostrza, błysków, wstrząsu i cząstek.
@@ -17,6 +17,8 @@ signal impact(at_t: float, amp: float, dur: float)
 ## przełącznik wyglądu wygranych v2 (false – stare pikselowe taśmy symboli)
 const WIN_FX_V2 := true
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
+## nagrody linii z mocnym pokazem
+const RESOURCES: Array[String] = ["blood", "souls", "sand", "scrap", "survivor", "wanted"]
 const EXT: Array[float] = [62.0, 80.0]
 const DRAW_S: Array[float] = [0.13, 0.10]
 const WMAX: Array[float] = [9.0, 13.0]  # cięcie = tło; pierwszy plan ma pokaz symbolu
@@ -73,7 +75,7 @@ static func strong_show(p: Dictionary, k: int) -> bool:
 	if (st == 0 and not huge) or (st < 0 and ReelBigShot._wants(p)):
 		return false
 	var w: Dictionary = wins[k]
-	if not ReelWinBoard.RES_KEY.has(str(w.get("res", ""))):
+	if not RESOURCES.has(str(w.get("res", ""))):
 		return false
 	if st > 0 and k == wins.size() - 1:
 		return st >= 3
@@ -200,7 +202,7 @@ func _build(p: ReelPlay) -> void:
 		(_cell_fx[i]["parts"] as ReelWinFxParts).salt = _parts.salt * 16 + i
 	for sh in p.shows:
 		var k := int(sh["k"])
-		var strong := p.board_big or strong_show(p.payload, k)
+		var strong := strong_show(p.payload, k)
 		var lv := 1 if strong else 0
 		var cells: Array = sh["cells"]
 		var t0 := p.big_s + ENTRY_STEP_S * k if p.bonus_entry else float(sh["t0"])

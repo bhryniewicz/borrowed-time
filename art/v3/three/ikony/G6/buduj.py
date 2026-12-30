@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Nowe symbole automatów (G6, 30.12.2026: zawór, list gończy, sterta zaworów, super jackpot) wspólnym przepisem
+"""Nowe symbole automatów (G6, 30.12.2026: list gończy, sterta zaworów) wspólnym przepisem
 ikon – art/v3/gen_icons_painted.py. Składa w roboczym kit + bryły i woła wspólny skrypt.
 Użycie (z katalogu repo): THREE_DIR=<…>/node_modules/three python3 -B art/v3/three/ikony/G6/buduj.py <roboczy>
-  [--bez-renderu] [--tylko=scrap,wanted] [--gra]   (--gra zapisuje pliki w assets/; potem import Godota)
+  [--bez-renderu] [--tylko=wanted] [--gra]   (--gra zapisuje pliki w assets/; potem import Godota)
 """
 import shutil
 import sys

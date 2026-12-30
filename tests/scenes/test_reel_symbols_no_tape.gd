@@ -1,11 +1,11 @@
 extends GutTest
-# Symbole bez taśm animatora (Zawory, List gończy, sterta Zaworów, super jackpot; 30.12.2026): stoją nieruchomo,
+# Symbole bez taśm animatora (Zawory, List gończy, sterta Zaworów; 30.12.2026): stoją nieruchomo,
 # a spin, pokaz wygranej i wielki bęben dochodzą do końca.
 
 const STEP := 1.0 / 60.0
 const LIMIT := 2000
 const GRID_IDS: Array[String] = ["scrap", "wanted"]
-const DRUM_IDS: Array[String] = ["big_scrap", "super_jackpot"]
+const DRUM_IDS: Array[String] = ["big_scrap"]
 
 var _panel: SidePanelJ4
 
@@ -69,43 +69,6 @@ func test_drum_lands_on_a_field_without_a_tape() -> void:
 			d.advance(STEP)
 			n += 1
 		assert_lt(n, LIMIT, id)
-		assert_eq(ReelBonusDrum.sym_of(d._slots[d.face()]), id, "bęben stoi na polu nagrody (pól więcej niż ścianek)")
+		assert_eq(ReelBonusDrum.sym_of(d._slots[d.face()]), id, "bęben stoi na polu nagrody (każde pole ma ściankę)")
 		assert_true(is_equal_approx(d.turn(), roundf(d.turn())), id)
-	assert_true(ReelBonusDrum.is_rare({"sym": "super_jackpot", "res": "blood"}))
-
-
-## Pole wygranych: Zawory z sumy, List gończy jako liczba listów, a list ponad limit – zapłata w monetach.
-func test_board_rows_of_valves_and_letters() -> void:
-	var board := ReelWinBoard.new()
-	board.panel = _panel
-	add_child_autofree(board)
-	var lang := TranslationServer.get_locale()
-	TranslationServer.set_locale("pl")
-	assert_eq(board._row("scrap", 2.0)[0]["text"], "+2 ZAWORY")
-	assert_eq(board._row("scrap", 6.0)[0]["text"], "+6 ZAWORÓW")
-	assert_eq(board._row("wanted", 1.0)[0]["text"], "+1 LIST GOŃCZY")
-	TranslationServer.set_locale(lang)
-	for over: bool in [false, true]:
-		var letters := {"added": 0, "waiting": 2, "over": 1, "over_pay": {"blood": 6}} if over \
-			else {"added": 1, "waiting": 1, "over": 0, "over_pay": {}}
-		EventBus.reels_spun.emit({"grid": ["blood", "soul", "skull", "wanted", "wanted", "wanted", "soul", "skull", "blood"],
-			"wins": [{"sym": "wanted", "line": 1, "cells": [3, 4, 5], "res": "wanted", "amount": 1.0, "grade": 3,
-			"wild_cells": []}], "tier": 2, "spin_n": 1, "mode": "normal", "total": {"blood": 6.0 if over else 0.0},
-			"lines": [1], "bonus_triggered": false, "wanted": letters})
-		board._begin((_panel.find_child("Reels", true, false) as ReelGrid).play())
-		assert_eq(board._slots.map(func(s: Dictionary) -> Array: return [s["raw"], s["final"]]),
-			[["blood", 6.0]] if over else [["wanted", 1.0]])
-
-
-## Znak czekających listów: po pokazie bębnów, znika bez listów.
-func test_waiting_letters_sign() -> void:
-	var s := _panel.wanted_sign()
-	s._process(STEP)
-	assert_false(s.visible)
-	Run.phase.wanted.add(2)
-	s._process(STEP)
-	assert_true(s.visible)
-	assert_true(s._get_tooltip(Vector2.ZERO).contains("2"))
-	Run.phase.wanted.waiting = 0
-	s._process(STEP)
-	assert_false(s.visible)
+	assert_true(ReelBonusDrum.is_rare({"sym": "jackpot", "res": "blood"}))

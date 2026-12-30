@@ -102,8 +102,7 @@ ekranie (`scale` wpisu), 30 kl./s, tokeny i półtony ikon, alfa 0/255, Nearest;
 - `models.js` – bryły (ikony przejęte przez `kit.adopt`, ruchome części osobno); serce w imadle = skórka `blood`.
 - 29.12.2026 (autor): schemat to sam rysunek, bez noża i krwi – ta sama ikona na bębnie, w locie i w podpisie
   (`schematic` w `../ikony/G3`); arkusz po rozwinięciu stoi, a gra gasi go w miejscu (bez zwijania i lotu); zegarek bez obręczy, wokół opada złoty pył (`dust`), `out` − `hit` = 1,38 s, więc taśma się nie zatrzymuje.
-- 30.12.2026: `survivor` – demon spada do kapsuły (`trapped` = bryła symbolu `capsule` z G1, ruch `../ikony/G1/kapsula/ruch.js`
-  wspólny z taśmami automatu); gładki blask osobno – `../survivor_light/`; potem gra otwiera druki losu (`ReelSurvivorChoice`).
+- Złapany demon (`survivor`) ma własny, gładki render: `../demon_capsule/`.
 - `prizes.js` – sceny: `update(t)` to czysta funkcja czasu; `big_coin` = Krew w skórce monet. `T` = zdarzenia (s).
 - `kit.js` – shader zapisuje numer barwy, części i głębię; `paint` = rampy ikon malowanych; obrys `void`. W serwerze
   `render.mjs` leży pod `/prizekit.js`, bo `/kit.js` to klocki ikon.

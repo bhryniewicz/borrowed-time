@@ -492,13 +492,10 @@ signal reels_bonus_started(payload: Dictionary)
 ## Rzut wielkim bebnem (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata): {fields: [{idx, sym, res,
 ## amount, weight, chance, fallback}] (beben z chwili rzutu), field (wylosowany indeks), sym, res blood|souls|sand|
 ## scrap|schematic|survivor, amount (piasek w s), ids (schematy), total: {blood, souls, scrap, sand (s),
-## schematics: [id]}, super (pole super_sym),
-## jackpot (pole
-## jackpot_sym albo super_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus", grid: [sym], prizes:
-## [{sym, res,
-## amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem schematic_bought {source
-## "reels"}. survivor_pending i survivor_routed jak w reels_spun: pole Ocalonego (jeden symbol) = to samo co linia 3×,
-## wybor reels_survivor_pick po powrocie do trybu normal. Piasek leci przez caly bonus.
+## schematics: [id]}, jackpot (pole jackpot_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus",
+## grid: [sym], prizes: [{sym, res, amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem
+## schematic_bought {source "reels"}. survivor_pending i survivor_routed jak w reels_spun: pole Ocalonego (jeden
+## symbol) = to samo co linia 3×, wybor reels_survivor_pick po powrocie do trybu normal. Piasek leci przez caly bonus.
 @warning_ignore("unused_signal")
 signal reels_bonus_spun(payload: Dictionary)
 ## List gonczy (wanted_letter.gd). Linia na automacie, po reels_spun i wyplacie: {added (nowe listy), waiting (ile

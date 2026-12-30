@@ -25,7 +25,7 @@ func _run() -> void:
 	for id: StringName in [&"fear_condenser", &"salt_pump", &"exorcism_bell"]:
 		Run.machines.build(id, true)
 	await _until(func() -> bool: return not SceneTransition3D.covering(get_tree()) \
-		and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and _panel.play_button().ready_to_press(), READY_S)
+		and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and StartButton.of(self).ready_to_press(), READY_S)
 	RenderingServer.render_loop_enabled = true
 	_mouse(_at)
 	await _wait(1.5)

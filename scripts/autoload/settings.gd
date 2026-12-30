@@ -22,13 +22,11 @@ const VOLUME_BUSES := {
 	&"volume_master": &"Master", &"volume_music": &"Music", &"volume_sfx": &"SFX",
 	&"volume_clock": &"Clock",
 }
-## Przejscie do nastepnego przystanku trasy: klik w pasek trasy albo strzalka przy zegarze (ui/route/go_next.gd).
-const NEXT_ROOM_WAYS: Array[StringName] = [&"route", &"arrow"]
 ## Klucze dozwolone w set_value (= nazwy pol).
 const KEYS: Array[StringName] = [
 	&"reduce_motion", &"screen_shake", &"volume_master", &"volume_music", &"volume_sfx",
 	&"volume_clock", &"locale", &"fullscreen", &"scale_mode", &"window_size", &"vsync", &"debug_log",
-	&"content_warning_seen", &"next_room",
+	&"content_warning_seen",
 ]
 
 var path: String = PATH
@@ -56,7 +54,6 @@ var vsync: bool = true
 var debug_log: bool = false
 ## M12: ostrzezenie o tresciach (raz na instalacje) – przeplyw startu w scripts/main/main.gd.
 var content_warning_seen: bool = false
-var next_room: StringName = NEXT_ROOM_WAYS[0]
 
 
 func _init() -> void:
@@ -121,7 +118,6 @@ func reset() -> void:
 	vsync = true
 	debug_log = false
 	content_warning_seen = false
-	next_room = NEXT_ROOM_WAYS[0]
 
 
 ## Intencja UI: zmienia jedno ustawienie, stosuje i zapisuje od razu. Nieznany klucz = blad, false.
@@ -223,9 +219,6 @@ func _assign(key: StringName, value: Variant) -> void:
 		&"scale_mode":
 			var s := StringName(str(value))
 			scale_mode = s if SCALE_MODES.has(s) else &"fractional"
-		&"next_room":
-			var n := StringName(str(value))
-			next_room = n if NEXT_ROOM_WAYS.has(n) else NEXT_ROOM_WAYS[0]
 		&"volume_master", &"volume_music", &"volume_sfx", &"volume_clock":
 			set(key, clampf(float(value), 0.0, 1.0))
 		&"locale":

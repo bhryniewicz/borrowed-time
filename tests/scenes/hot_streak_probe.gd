@@ -69,9 +69,6 @@ func _bare() -> void:
 	p.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	p.position = Vector2(1920.0 - p.size.x, 0)
 	add_child(p)
-	var board := ReelWinBoard.new()
-	board.panel = p
-	add_child(board)
 
 
 func _begin() -> void:

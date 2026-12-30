@@ -915,11 +915,10 @@ func spin_bonus() -> Dictionary:
 	bonus_spins_left = maxi(0, bonus_spins_left - 1)
 	if bonus_spins_left == 0:
 		mode = MODE_NORMAL
-	var top := sym == str(DB.balance.get_value("reels.bonus.super_sym", ""))
-	var jackpot := top or sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
+	var jackpot := sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
 	last_bonus = {
 		"fields": fields, "field": idx, "sym": sym, "res": res, "amount": amount, "ids": ids.duplicate(),
-		"total": total, "jackpot": jackpot, "super": top, "big": jackpot,
+		"total": total, "jackpot": jackpot, "big": jackpot,
 		"spins_left": bonus_spins_left, "spin_n": bonus_spin_n, "mode": MODE_BONUS,
 		"grid": [sym], "prizes": [{"sym": sym, "res": res, "amount": amount, "ids": ids.duplicate()}],
 		"survivor_pending": survivor_pending, "survivor_routed": routed,

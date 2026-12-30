@@ -140,8 +140,7 @@ func _play_room() -> void:
 
 
 func _press_play() -> void:
-	var panel := get_tree().root.find_children("*", "SidePanelJ4", true, false)[0] as SidePanelJ4
-	_target = panel.play_button().button().get_global_rect().get_center()
+	_target = StartButton.of(self).get_global_rect().get_center()
 	await _wait(1.0)
 	_click()
 	await _wait(0.3)

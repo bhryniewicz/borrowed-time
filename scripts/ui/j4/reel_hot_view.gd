@@ -20,6 +20,7 @@ const HEATS := 4  # stopnie wyglądu; więcej stopni w danych rozkłada się na 
 const AT := Vector2(420, 229)
 const TILT := -0.15  # rad – prawa strona w górę
 const GLYPHS := "l"
+const PAY_AT_S := 0.85  # od startu ostatniej linii (najpóźniej w fazie sumy)
 const FONT_PX := 64  # zapas bez atlasu glifów
 const SIZE_OF: Array[float] = [0.70, 0.70, 0.78, 0.86, 0.95]  # skala napisu na stopniu
 const RED_OF: Array[float] = [0.0, 0.30, 0.52, 0.74, 0.95]  # czerwień lica
@@ -249,12 +250,18 @@ static func mult_text(m: float) -> String:
 	return "×%s" % DB.whole_num(m)
 
 
-## Premia serii doliczona do kwoty wygranej (ReelWinBoard) – napis odpowiada pompnięciem.
+## Mnożnik serii na tym pociągnięciu (1.0 – bez premii).
+static func hot_mult(p: ReelPlay) -> float:
+	var h: Dictionary = p.payload.get("hot_streak", {})
+	return 1.0 if (h.get("extra", {}) as Dictionary).is_empty() else float(h.get("mult", 1.0))
+
+
+## Premia serii w ostatniej linii pokazu – napis odpowiada pompnięciem.
 func _watch_pay() -> void:
 	var p := grid.play() if grid != null else null
-	if p == null or p == _paid or not ReelWinFx.owns(p) or ReelWinBoard.hot_mult(p) <= 1.0:
+	if p == null or p == _paid or not ReelWinFx.owns(p) or hot_mult(p) <= 1.0:
 		return
-	if grid.play_time() >= ReelWinBoard.hot_at(p):
+	if grid.play_time() >= minf(p.tw0, float(p.shows[-1]["t0"]) + PAY_AT_S):
 		_paid = p
 		if not Settings.reduce_motion:
 			_pay_t = 0.0

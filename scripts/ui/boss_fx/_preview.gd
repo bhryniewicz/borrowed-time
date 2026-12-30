@@ -1,15 +1,16 @@
-# Zapowiedź bossa przed PLAY (28.12.2026, dla każdego bossa z umiejętnością): wąski pasek pod paskiem trasy – nazwa i
-# ikony umiejętności – więc nie zasłania pułapek, wejść ani dzwonów. Najechanie otwiera kartkę ze zdaniami
+# Zapowiedź bossa przed startem (28.12.2026, dla każdego bossa z umiejętnością): wąski pasek pod przyciskiem startu
+# (StartButton) – nazwa i ikony umiejętności – więc nie zasłania pułapek, wejść ani dzwonów. Najechanie otwiera
+# kartkę ze zdaniami
 # `run.phase.boss.ability.preview` (ikona + zdanie), zjechanie zamyka, klik ją przypina do następnego kliknięcia
-# gdziekolwiek. Kartka wisi nad automatem w prawym panelu, powyżej PLAY (28.12.2026: w sali zawsze coś zasłaniała).
+# gdziekolwiek. Kartka wisi nad automatem w prawym panelu, powyżej zegara (28.12.2026: w sali zawsze coś zasłaniała).
 # Znika w walce, w innych fazach i podczas wskazywania miejsca pod Maszynę. Tworzy ją _hub.gd, dziecko PhaseHud.
 extends PanelContainer
 
 const PHASES: Array[String] = ["prep_start", "break", "horde_ready"]
-const TOP_GAP := 6.0  # pod paskiem trasy
+const TOP_GAP := 6.0  # pod przyciskiem startu
 const SHEET_X := 24.0  # kartka od brzegów panelu
 const SHEET_Y := 66.0  # pod przyciskiem menu
-const SHEET_END := 596.0  # nad tabliczką czasu i PLAY
+const SHEET_END := 596.0  # nad tabliczką czasu
 const SHEET_PAD := Vector4(16, 10, 16, 12)
 const ICON := 28.0
 const PAD := Vector4(14, 5, 14, 5)
@@ -87,14 +88,14 @@ func update(snap: Dictionary) -> void:
 	if sig != _sig:
 		_sig = sig
 		_build(str(ability["id"]), rows)
-	position = Vector2(roundf((_hub.hud.size.x - size.x) * 0.5), roundf(_hub.hud.route_keep() + TOP_GAP))
+	position = Vector2(roundf((_hub.hud.size.x - size.x) * 0.5), roundf(_hub.hud.start_keep() + TOP_GAP))
 	_slim = get_global_rect()
 	_sheet.visible = _open
 	if _open:
 		_place_sheet()
 
 
-## Kartka nad automatem: szerokość panelu, środek między menu a PLAY.
+## Kartka nad automatem: szerokość panelu, środek między menu a zegarem.
 func _place_sheet() -> void:
 	var panel := _sheet_field()
 	_sheet.size = Vector2(panel.size.x, 0)

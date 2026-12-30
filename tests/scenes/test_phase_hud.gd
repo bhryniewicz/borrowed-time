@@ -145,7 +145,6 @@ func test_horde_payment_shows_before_the_reward_and_never_at_the_start() -> void
 
 func test_bar_click_and_enter_start_the_right_thing() -> void:
 	await _start()
-	assert_null(_hud.find_child("StartButton", true, false), "przycisk startu usunięty")
 	assert_true(_hud.plaque.ready_to_start)
 	assert_eq(_hud.action(), PhaseSystem.ACTION_START_WAVE)
 	var click := InputEventMouseButton.new()

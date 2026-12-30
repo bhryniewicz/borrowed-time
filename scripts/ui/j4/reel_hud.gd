@@ -84,7 +84,7 @@ func _ready() -> void:
 	_fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_fx.draw.connect(_draw_fx)
 	add_child(_fx)
-	if ReelWinFx.WIN_FX_V2:  # wygrane v2: efekty miejscowe na bębnach (kwota – ReelWinBoard u góry)
+	if ReelWinFx.WIN_FX_V2:  # wygrane v2: efekty miejscowe na bębnach
 		var wfx := ReelWinFx.new()
 		wfx.grid = grid
 		wfx.impact.connect(func(at_t: float, amp: float, dur: float) -> void: _imp.append(Vector4(at_t, amp, dur, 0.0)))
@@ -240,7 +240,7 @@ func _sum_lines(p: ReelPlay, col: Color) -> Array:
 func _texts(p: ReelPlay, t: float) -> void:
 	_hide_texts()
 	if ReelWinFx.owns(p):
-		return  # wygrane v2: kwota w polu wygranych (ReelWinBoard)
+		return  # wygrane v2: bez napisów
 	if p.big_shot:
 		return  # wejście w bonus – bez kwoty
 	if not p.has_wins():

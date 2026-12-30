@@ -54,7 +54,7 @@ func _run() -> void:
 	for i in 900:
 		await get_tree().process_frame
 		if not SceneTransition3D.covering(get_tree()) and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-				and _panel.play_button().ready_to_press():
+				and StartButton.of(self).ready_to_press():
 			break
 	Run.earn(&"blood", 400, &"probe")
 	Run.earn(&"souls", 200, &"probe")

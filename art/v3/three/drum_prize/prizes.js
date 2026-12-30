@@ -3,7 +3,6 @@
 // `still` – klatka dla „Ogranicz ruch”, `hold` – klatka, na której schemat stoi, póki rysuje się tusz.
 import * as K from './prizekit.js';
 import * as M from './models.js';
-import { trap } from '/ruch.js';
 const { THREE, add, grp, mat, box, ball, tube, seg, lerp, clamp, smooth, outC, inC, backOut, wob, Drops, rng } = K;
 
 const out = (g, t, a, b) => {  // wyjście: przysiad i zapadnięcie w punkt
@@ -319,23 +318,7 @@ function jackpot() {
   } };
 }
 
-// Złapany demon: kapsuła osiada niżej i otwiera się, demon spada z góry w zieloną ciecz, pokrywa się zatrzaskuje, kapsuła
-// skacze i świeci (ruch wspólny z taśmą automatu: ikony/G1/kapsula/ruch.js). Gładki blask – ../survivor_light/.
-function survivor() {
-  const scene = new THREE.Scene(), T = { snap: 0.3, hit: 0.9, lid: 1.2, out: 2.28, end: 2.48 };
-  const g = grp(scene), c = M.trapped(g, 27), st = star(scene);
-  const S = { open: T.snap, fall: 0.5, hit: T.hit, shut: T.lid, calm: 2.6, top: 3.7 };
-  return { T, scene, update(t) {
-    c.at(trap(t, S, true));
-    out(g, t, T.out, T.end);
-    land(g, t);
-    g.position.y = -14 * smooth(seg(t, 0.06, T.snap));
-    const b = t - T.lid;
-    st.visible = b >= 0 && b < 0.2; st.position.set(-16, 6, 60); st.scale.setScalar(1.2 * Math.sin(seg(b, -0.02, 0.2) * Math.PI) + 0.01); st.rotation.z = b * 4;
-  } };
-}
-
-export const PRIZES = { survivor,  big_coin: coins, big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
+export const PRIZES = { big_coin: coins, big_blood: blood, big_souls: souls, big_sand: sand, schematic, jackpot };
 let cur;
 export function open(id) {
   cur = PRIZES[id]();

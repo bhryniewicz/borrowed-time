@@ -26,7 +26,6 @@ for i, n in enumerate(NAMES):
 WHAT = {"big_coin": "moneta wyskakuje ze stosu, wiruje i wbija się w niego – fontanna monet", "big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, wylatują duszki",
         "big_sand": "złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, stop na dwunastej, wokół opada złoty pył",
         "schematic": "zwój uderza, arkusz się rozwija (rysunek Maszyny dokłada gra)",
-        "survivor": "kapsuła się otwiera, demon spada z góry w zieloną ciecz, pokrywa się zatrzaskuje, kapsuła skacze i świeci",
         "jackpot": "Szef wyjeżdża, oczy zapalają się, wybuch i deszcz krwi"}
 GORE = {"big_blood": "full", "jackpot": "full"}
 
@@ -108,7 +107,7 @@ def main():
         assert (np.asarray(Image.open(ROOT / png).convert("RGBA"))[sheet < HOLE] == LUT[sheet[sheet < HOLE]]).all()
         tres(k, regs, png)
         ev = {e: round(v * FPS) for e, v in T.items() if e != "end"}
-        still = {"jackpot": ev["out"] - 8, "schematic": ev.get("hold", 0), "big_souls": 0, "survivor": ev["out"] - 12}.get(k, 0)
+        still = {"jackpot": ev["out"] - 8, "schematic": ev.get("hold", 0), "big_souls": 0}.get(k, 0)
         rows.append({"id": f"reel_drum_prize_{k}", "file": png, "category": "Animacje", "size": [W, H],
                      "anchor": [W // 2, H // 2], "scale": PX, "frames": n, "fps": FPS, "loop": False,
                      "hit_frame": ev["hit"], "gore": GORE.get(k, "none"), "events": {**ev, "still": still},

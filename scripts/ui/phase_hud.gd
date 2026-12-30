@@ -5,8 +5,8 @@
 # 25.12.2026: `ui.route_bar` – zamiast sztandaru piętra i paska fal pasek trasy (RouteBar); reszta HUD-u wisi pod nim.
 # 27.12.2026: na czas walki z bossem pasek trasy znika, w jego miejscu jest pasek życia bossa.
 # 29.12.2026: w walce z bossem nie ma znaków firm (wiszą tylko obok paska trasy).
-# TYMCZASOWO (autor 24.12.2026: przycisk startu „nie ma istnieć”; miejsce startu do decyzji): `start_wave` /
-# `start_horde` woła Enter albo klik w pasek fal; klik w pasek trasy to przejście dalej (route/go_next.gd).
+# 30.12.2026 (autor): start fali i hordy = mały przycisk tuż pod paskiem trasy (StartButton) albo Enter; klik w pasek
+# trasy to przejście dalej (route/go_next.gd). Bez paska trasy startuje też klik w pasek fal.
 # Czyta `snapshot.run.phase`, nic nie liczy. Skutki zaklęcia automatu bitewnego (życie bossa, łup, trwające zaklęcia,
 # koniec hordy) widać dopiero po zatrzymaniu bębnów (PhaseSpellHold) – logika jest wtedy już dalej.
 # Dopóki wisi sztandar piętra (FloorSign), HUD czeka – potem pasek wjeżdża z góry. „Ogranicz ruch”: bez wjazdu,
@@ -35,6 +35,7 @@ const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const DEAL_SIGNS := preload("res://scripts/ui/side_deal/side_deal_signs.gd")
 const ROUTE_TOP := ROUTE.TOP
 const ROUTE_SIDE := 16.0  # odstęp długiego paska trasy od brzegów pola
+const START_GAP := 6.0  # pasek trasy → przycisk startu
 const SIGNS_GAP := 12.0  # między paskiem trasy a znakami firm
 const SHADER := preload("res://shaders/phase_glow.gdshader")
 const DECISIONS := ROUTE.NO_BAR_PHASES  # decyzja na cały ekran
@@ -46,6 +47,7 @@ var sign_view: FloorSign  # sztandar piętra – HUD czeka, aż zniknie
 var plaque := PhasePlaque.new()
 var route: ROUTE = ROUTE_BAR.instantiate()
 var deal_signs := DEAL_SIGNS.new()  # znaki firm, z którymi gracz ma umowę; tylko obok paska trasy
+var start_button := StartButton.new()
 var boss := PhaseBossBar.new()
 var offer := PhaseOfferFlow.new()
 var calls := PhaseCalls.new()  # nazwy zaklęć automatu bitewnego, Krew za zapas czasu
@@ -86,6 +88,8 @@ func _ready() -> void:
 	route.pressed.connect(GO_NEXT.go)
 	add_child(deal_signs)
 	add_child(plaque)
+	start_button.pressed.connect(start)
+	add_child(start_button)
 	boss.hold = hold
 	spells.hold = hold
 	add_child(boss)
@@ -98,18 +102,27 @@ func _ready() -> void:
 	_place()
 
 
-## Miejsce u góry pola zajęte przez licznik i pasek bossa (0 – HUD-u nie ma).
+## Miejsce u góry pola zajęte przez licznik, przycisk startu i pasek bossa (0 – HUD-u nie ma).
 func top_keep() -> float:
 	if not visible:
 		return 0.0
 	if boss.visible:
 		return boss.position.y + boss.size.y
-	return route_keep() if _route_on else TOP + PhasePlaque.HEIGHT
+	return start_keep()
 
 
 ## Dolny brzeg paska trasy (0 – paska nie ma, także w walce z bossem).
 func route_keep() -> float:
 	return ROUTE_TOP + ROUTE.HEIGHT if ROUTE.enabled() and not _boss_on else 0.0
+
+
+## Dolny brzeg miejsca na przycisk startu (stałe, także gdy przycisku nie ma – nic pod nim nie skacze).
+func start_keep() -> float:
+	return _start_y() + StartButton.SIZE_MIN.y
+
+
+func _start_y() -> float:
+	return START_GAP + (route_keep() if _route_on else TOP + PhasePlaque.HEIGHT)
 
 
 ## Akcja startu w bieżącej fazie.
@@ -179,6 +192,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 		if _boss_on else 0
 	spells.sync(reels.get("active", []), reels.get("bounty", {}), delta)
 	_sync_start(StringName(str(p.get("phase", ""))), delta)
+	start_button.sync(p, plaque.ready_to_start)
 	_sync_glow(str(p.get("mode", "")) == String(PhaseSystem.MODE_BATTLE), delta)
 	_place()
 
@@ -247,6 +261,7 @@ func _place() -> void:
 	var bar: Control = route if _route_on else boss
 	var bar_w := route.size.x * route.scale.x if _route_on else PhaseBossBar.FULL.x
 	deal_signs.position = Vector2(bar.position.x + bar_w + SIGNS_GAP, bar.position.y)
+	start_button.position = Vector2(roundf((size.x - start_button.size.x) * 0.5), _start_y() + dy)
 	calls.size = Vector2(size.x, 0.0)
 	var y := BAR_GAP + (route_keep() if _route_on else TOP + PhasePlaque.HEIGHT)
 	spells.position = Vector2(roundf((size.x - spells.size.x) * 0.5), y)

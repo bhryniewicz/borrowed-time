@@ -5,7 +5,7 @@ extends GutTest
 const STEP := 1.0 / 60.0
 const LIMIT := 2000
 ## nagrody, które czekają na taśmę pokazu (Animator) – na razie na środku stoi sam symbol z bębna
-const WITHOUT_TAPE: Array[String] = ["big_scrap", "super_jackpot"]
+const WITHOUT_TAPE: Array[String] = ["big_scrap"]
 
 var _panel: SidePanelJ4
 var _motion := false
@@ -150,7 +150,7 @@ func test_fields_are_symbols_only() -> void:
 		assert_true(UiAssets.has_file(StringName(ReelBonusDrum.ICON_ID % d["id"])), "grafika: %s" % d["id"])
 	var d := _drum()
 	d.reset(Run.snapshot()["reels"])
-	assert_eq(d._syms.size(), ReelBonusDrum.FIELDS)
+	assert_eq(d._syms.size(), (DB.balance.get_value("reels.bonus.symbols", []) as Array).size(), "każde pole raz")
 	assert_true(d.find_children("*", "Label", true, false).is_empty(), "pola bez tekstu")
 	_throw("big_blood")
 	_run()

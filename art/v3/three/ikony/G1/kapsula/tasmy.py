@@ -29,7 +29,7 @@ JOB = next(j for j in json.loads((HERE.parent / "g1.json").read_text()) if j["ic
 RAMP = {**JOB["ramps"], "paper": "g1_fluid_hot", "red": "g1_fluid_hot", "dark": "g1_empty", "grey": "g1_smoke"}
 STATIC = ROOT / "assets/ui/reels/sym_survivor.png"
 OUT, TRES = ROOT / "assets/anim/reels", ROOT / "assets/anim/reels/reels.tres"
-FPS, IDLE_HZ, IDLE_N, IDLE_D = 30, 100, 24, 14
+FPS, IDLE_HZ, IDLE_N, IDLE_D = 30, 100, 48, 7
 CAN, ANCHOR, SS = (420, 480), (210, 210), G.SS
 VIEW_X, VIEW_TOP, PPU = -2.4, 3.2, 1024 / 2.2  # = VIEW w scena.js
 T = {"open": 0.10, "fall": 0.23, "hit": 0.50, "shut": 0.80, "calm": 1.90}  # start po rozbłysku cięcia linii (ReelWinFx)

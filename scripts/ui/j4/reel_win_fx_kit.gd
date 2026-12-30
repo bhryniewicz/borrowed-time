@@ -90,34 +90,3 @@ static func material(path: String, cols: Dictionary) -> ShaderMaterial:
 	for k: String in cols:
 		m.set_shader_parameter(k, cols[k])
 	return m
-
-
-# --- tabliczka (zapas bez tekstury pola wygranych) ---
-
-## Korpus tabliczki (równoległobok z kolcami na końcach), rozwinięty od środka w poziomie o `open` (0..1).
-static func draw_plaque(ci: CanvasItem, c: Vector2, w: float, h: float, slant: float, open: float,
-		alpha: float) -> void:
-	if open <= 0.01 or alpha <= 0.01:
-		return
-	var hw := w * 0.5 * open
-	var hh := h * 0.5
-	var sl := slant * open
-	var outer := PackedVector2Array([c + Vector2(-hw + sl * 0.5, -hh), c + Vector2(hw + sl * 0.5, -hh),
-		c + Vector2(hw - sl * 0.5, hh), c + Vector2(-hw - sl * 0.5, hh)])
-	var spk := 8.0 + h * 0.12
-	var lspike := PackedVector2Array([c + Vector2(-hw - 2.0, -hh * 0.3), c + Vector2(-hw - spk, 0.0),
-		c + Vector2(-hw - 2.0, hh * 0.3)])
-	var rspike := PackedVector2Array([c + Vector2(hw + 2.0, -hh * 0.3), c + Vector2(hw + spk, 0.0),
-		c + Vector2(hw + 2.0, hh * 0.3)])
-	for sp: PackedVector2Array in [lspike, rspike]:
-		ci.draw_colored_polygon(sp, Color(Pal.VOID_DEEP, alpha))
-		ci.draw_polyline(sp, Color(Pal.SCAB, alpha), 1.5, true)
-	var top := Color(Pal.SCAB_DEEP, alpha * 0.94)
-	var mid := Color(Pal.VOID_DEEP, alpha * 0.94)
-	ci.draw_polygon(outer, PackedColorArray([top, top, mid, mid]))
-	var ring := outer.duplicate()
-	ring.append(outer[0])
-	ci.draw_polyline(ring, Color(Pal.VOID_DEEP, alpha), 5.0, true)
-	ci.draw_polyline(PackedVector2Array([outer[0], outer[1]]), Color(Pal.BLOOD, alpha), 2.0, true)
-	ci.draw_polyline(PackedVector2Array([outer[1], outer[2], outer[3]]), Color(Pal.SCAB, alpha), 2.0, true)
-	ci.draw_polyline(PackedVector2Array([outer[3], outer[0]]), Color(Pal.SCAB, alpha), 2.0, true)

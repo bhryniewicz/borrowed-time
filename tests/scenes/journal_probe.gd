@@ -1,4 +1,5 @@
-# Sonda prawego panelu i Dziennika (28.12.2026): złota ikona, Statystyki, Stwory, PLAY, przystanek Sklepu ze strzałką.
+# Sonda prawego panelu i Dziennika (28.12.2026): złota ikona, Statystyki, Stwory, start fali, przystanek Sklepu
+# i wyjście paskiem trasy.
 # Liczby statystyk i część spotkań wpisuje sonda; stan gry prawdziwy. Klika prawdziwą myszą.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/journal_probe.tscn -- --shots=<kat> [--locale=en]
@@ -64,11 +65,11 @@ func _run() -> void:
 	if await _until_shop():
 		await _wait(2.5)
 		await _shot("5_sklep")
-		print("sklep: ", _panel.tabs().open_tab, " ", _panel.play_button().face())
-		await _press(_panel.play_button().button())
+		print("sklep: ", _panel.tabs().open_tab)
+		await _press(_panel.tabs().find_child("Gate", true, false) as Control)
 		await _wait(2.0)
 		await _shot("6_po_sklepie")
-		print("po strzalce: faza=", Run.phase.phase, " otwarte=", _panel.tabs().open_tab)
+		print("po wyjsciu: faza=", Run.phase.phase, " otwarte=", _panel.tabs().open_tab)
 	else:
 		print("nie doszlo do Sklepu: ", Run.phase.phase)
 	get_tree().quit()
@@ -97,7 +98,7 @@ func _settled() -> void:
 	for i in 600:
 		await get_tree().process_frame
 		if not SceneTransition3D.covering(get_tree()) and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-				and _panel.play_button().ready_to_press():
+				and StartButton.of(self).ready_to_press():
 			break
 	await _wait(0.6)
 

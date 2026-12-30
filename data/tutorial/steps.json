@@ -17,7 +17,7 @@
     {"id": "pay", "text_key": "TUT_PAY", "highlight": ["currencies"], "pause": true, "next": true,
       "phases": ["cleared", "break", "horde_ready"],
       "args": {"coins": "phase.wave_pay.wave.blood", "valves": "phase.wave_pay.wave.scrap"}},
-    {"id": "go_next", "text_key": "TUT_GO_NEXT", "highlight": ["route", "play"], "phases": ["cleared"],
+    {"id": "go_next", "text_key": "TUT_GO_NEXT", "highlight": ["route"], "phases": ["cleared"],
       "done_on": [{"event": "room_advanced"}],
       "pass_phases": ["break", "horde_ready", "wave", "horde", "shop", "event", "choice", "boss_card"]},
     {"id": "break", "text_key": "TUT_BREAK", "highlight": ["play", "clock"],

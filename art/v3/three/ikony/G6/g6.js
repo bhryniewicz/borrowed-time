@@ -1,9 +1,8 @@
-// Podmalówki G6 (30.12.2026): nowe symbole automatów – zawór na rurze i list gończy (bębny 3×3), sterta zaworów
-// i super jackpot (wielki bęben bonusu). Klocki: /kit.js, komórki i czaszka Szefa: /g3.js (G3).
+// Podmalówki G6 (30.12.2026): nowe symbole automatów – list gończy (bębny 3×3), sterta zaworów
+// (wielki bęben bonusu). Zawór na bębnach 3×3 to ikona licznika (G4, icon_scrap.png). Klocki: /kit.js, komórki: /g3.js (G3).
 import * as THREE from 'three';
 import { smooth } from '/kit.js';
-import { Cells, skull } from '/g3.js';
-import { tube as taper } from '/prizekit.js';
+import { Cells } from '/g3.js';
 
 const TAU = Math.PI * 2;
 const RED = { ramp: 'red' }, STEEL = { ramp: 'steel' };
@@ -26,27 +25,6 @@ function wheel(k, to, part, o = {}) {
 }
 
 export const ICONS = {
-  // zawór na kawałku rury, lekko z góry i z boku – obrys inny niż okrągła Pieczęć
-  scrap(k) {
-    k.root.scale.setScalar(0.88);  // koło mieści się w kadrze
-    const tube = (r, len, pos, rot, o) => k.add(new THREE.CylinderGeometry(r, r, len, 64), { ...o, pos, rot });
-    const side = [0, 0, Math.PI / 2];
-    tube(0.27, 1.9, [0, -0.78, 0], side, { ...STEEL, part: 1 });
-    for (const s of [-1, 1]) {
-      tube(0.40, 0.17, [s * 0.86, -0.78, 0], side, { ...STEEL, part: 3 + s });
-      tube(0.40, 0.12, [s * 0.68, -0.78, 0], side, { ...STEEL, part: 8 + s, tone: 0.8 });
-    }
-    k.ball(0.40, { ...STEEL, part: 5, pos: [0, -0.74, 0.02], scale: [1.05, 0.95, 1] });
-    tube(0.21, 0.34, [0, -0.36, 0.05], [0, 0, 0], { ...STEEL, part: 6 });
-    k.add(new THREE.CylinderGeometry(0.30, 0.30, 0.13, 6), { ramp: 'gold', part: 10, pos: [0, -0.27, 0.08], rot: [0.25, 0.3, 0] });
-    tube(0.10, 0.3, [0, -0.17, 0.05], [0, 0, 0], { ...STEEL, part: 11 });
-    const g = new THREE.Group();
-    g.position.set(0, 0.50, 0.5);
-    g.rotation.set(-0.72, 0.16, 0.10);
-    k.root.add(g);
-    wheel(k, g, 12, { spin: 0.42, plain: true });
-  },
-
   // list gończy: pergamin na gwoździu, czarna rogata sylwetka z czerwonymi oczami, lakowa pieczęć nagrody na wstędze
   wanted(k) {
     const g = new THREE.Group();
@@ -93,35 +71,5 @@ export const ICONS = {
     put(35.2, 25.2, 2, 7.6, [-1.02, 0, -0.04], { r: 0.2, plain: true, spin: 0.6 });
     put(21.5, 25.8, 8, 7.8, [-1.02, 0, 0], { r: 0.2, plain: true, spin: 0.4 });
     put(21.5, 10.8, 10, 10.6, [-0.12, 0, 0.12], {});
-  },
-
-  // super jackpot: Szef cały ze złota, w koronie, na tle gwiazdy promieni – ważniejszy niż zwykły jackpot
-  super_jackpot(k) {
-    const c = new Cells(k, 22.5, 15.5, 22);
-    const star = (n, R, r, turn) => Array.from({ length: n * 2 }, (_, i) => {
-      const a = (i + turn) / n * Math.PI, d = i % 2 ? r : R;
-      return [22.5 + d * 1.36 * Math.cos(a), 16.6 + d * Math.sin(a)];
-    });
-    c.poly(star(14, 15.6, 10.5, 1), -14, { ramp: 'red', part: 2, h: 0.4, bevel: 0.2, tone: 0.8 });  // dwie gwiazdy promieni
-    c.poly(star(14, 14.6, 8.5, 0), -12, { ramp: 'wood', part: 1, h: 0.4, bevel: 0.3 });
-    for (const q of [-1, 1]) {
-      const x = (v) => 22.5 + q * v;
-      const horn = [[6, 16.4], [10.6, 16.2], [15, 14.6], [18.2, 11], [19.2, 4.4]].map(([a, y]) => new THREE.Vector3(...c.at(x(a), y, a > 14 ? (a - 14) * 0.3 : 0)).toArray());
-      k.add(taper(horn, (u) => (1 - u) ** 0.72 * 3.7 * (1 + 0.055 * Math.sin(u * 62)) + 0.12, 160, 32), { to: c.g, ramp: 'steel', part: 3, tone: q < 0 ? 1.05 : 0.85 });
-      const cv = new THREE.CatmullRomCurve3(horn.map((p) => new THREE.Vector3(...p)));
-      for (let i = 0; i < 4; i++) {
-        const u = 0.30 + i * 0.14, t = cv.getTangent(u);
-        const m = k.add(new THREE.TorusGeometry((1 - u) ** 0.72 * 3.7 + 0.04, 0.3, 12, 48), { to: c.g, ramp: 'steel', part: 23 + i, tone: 0.8, pos: cv.getPoint(u).toArray() });
-        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
-      }
-    }
-    skull(c, 22.5, 19.2, 8, 19.5, true);
-    // korona: pięć zębów z kulkami, obręcz z rubinami
-    const top = [[14.4, 9.6], [13.2, 2.6], [17.2, 5.8], [19, 1.8], [20.9, 5.2], [22.5, -0.2], [24.1, 5.2], [26, 1.8], [27.8, 5.8], [31.8, 2.6], [30.6, 9.6]];
-    c.poly(top, 17, { ramp: 'gold', part: 10, h: 1.2, bevel: 0.4, tone: 0.8 });
-    for (const [x, y] of [top[1], top[3], top[5], top[7], top[9]]) c.ball(x, y, 18.4, y < 0 ? 1.25 : 1, { ramp: 'gold', part: 11, tone: 1.2 });
-    c.poly([[13.8, 8], [31.2, 8], [30.8, 11.6], [14.2, 11.6]], 18, { ramp: 'gold', part: 12, h: 1.2, bevel: 0.6, tone: 1.15 });
-    for (const [x, r] of [[17.4, 1], [22.5, 1.5], [27.6, 1]])
-      c.geo(new THREE.OctahedronGeometry(r, 0), x, 9.8, 20.4, { ramp: 'red', part: 13, scale: [1.15, 1.15, 0.6], rot: [0, 0.35, 0], tone: 1.3 });
   },
 };

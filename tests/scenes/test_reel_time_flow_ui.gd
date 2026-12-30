@@ -216,3 +216,57 @@ func test_survivor_choice_pauses_only_when_forms_are_open() -> void:
 	var s := Run.sand_ticks
 	GameAPI.advance(20)
 	assert_eq(Run.sand_ticks, s)
+
+
+## Autor 30.12.2026: po linii złapanego demona gra ten sam duży pokaz co na bębnie bonusowym – raz, także przy kilku
+## liniach, po pokazach linii i przed drukami; wajcha czeka, piasek leci.
+func test_line_plays_the_big_show_once_before_forms() -> void:
+	_pull(SURVIVOR)  # cały automat w demonach – wszystkie linie naraz
+	var ch := _panel.survivor_choice()
+	var pz := _bonus().drum.prize
+	var n := 0
+	var starts := 0
+	var was := false
+	var frames := 0
+	while ch.state == ReelSurvivorChoice.St.HIDDEN and n < LIMIT:
+		_frame()
+		n += 1
+		if pz._active:
+			frames += 1
+			assert_false(_panel.reels().busy(), "po pokazach linii")
+			assert_true(_panel.lever().busy, "wajcha czeka")
+		starts += 1 if pz._active and not was else 0
+		was = pz._active
+	assert_eq(starts, 1, "jeden pokaz na pociągnięcie")
+	assert_almost_eq(frames * STEP, 3.65, 0.3)
+	assert_false(pz.prepared(), "posprzątany przed drukami")
+	assert_ne(ch.state, ReelSurvivorChoice.St.HIDDEN, "potem druki")
+
+
+func test_line_show_skips_on_click_and_respects_reduce_motion() -> void:
+	var p := {"wins": [{"sym": "survivor", "res": "survivor", "amount": 1, "cells": [0, 4, 8]},
+		{"sym": "blood", "res": "blood", "amount": 6, "cells": [0, 1, 2]},
+		{"sym": "survivor", "res": "survivor", "amount": 1, "cells": [2, 4, 6]}]}
+	var show := ReelBonusPrize.from_line(p)
+	assert_eq(show["spun"]["amount"], 2, "wszystkie linie demona w jednym pokazie")
+	assert_eq(show["cell"], 4)
+	assert_eq(ReelBonusPrize.from_line({"wins": [p["wins"][1]]}), {}, "bez linii demona – bez pokazu")
+	var routed := ReelBonusPrize.from_line(p.merged({"survivor_routed": ["souls", "souls"]}))
+	assert_eq(routed["spun"]["res"], "souls", "bez wolnej opcji – podpis z Duszami")
+	var pz := _bonus().drum.prize
+	pz.prepare(show)
+	var a := pz.step(0.0, 0.5)
+	pz._skip = true
+	a = pz.step(a, STEP)
+	assert_almost_eq(a, pz.skip_to(), 0.001, "klik – od razu wyjście")
+	pz.stop()
+	var rm := Settings.reduce_motion
+	Settings.reduce_motion = true
+	pz.prepare(show)
+	pz.step(0.0, 0.1)
+	var f := pz._frame_i()
+	pz.step(0.1, 0.8)
+	assert_eq(pz._frame_i(), f, "jedna nieruchoma klatka")
+	assert_lt(pz.length_s(), 1.5)
+	pz.stop()
+	Settings.reduce_motion = rm

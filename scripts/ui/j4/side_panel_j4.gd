@@ -54,8 +54,6 @@ var panel_w := frame_width()
 const FRAME_TOP := &"side_panel_v6_top"
 const FRAME_FILL := &"side_panel_v6_fill"
 const FRAME_BOTTOM := &"side_panel_v6_bottom"
-const PLAY_BUTTON := preload("res://scripts/ui/j4/play_button.gd")
-const WANTED_SIGN := preload("res://scripts/ui/j4/wanted_sign.gd")
 const LEFT_PIPES := preload("res://scripts/ui/j4/reel_left_pipes.gd")
 const SURVIVOR_CHOICE_SCENE := preload("res://scenes/ui/reel_survivor_choice.tscn")
 
@@ -63,8 +61,6 @@ var _frame: TextureRect  # góra ramy
 var _fill: TextureRect
 var _bottom: TextureRect
 var _niche: HourglassNiche
-var _play: PLAY_BUTTON
-var _wanted: WANTED_SIGN
 var _res: ResourceRowJ4
 ## v6 automat: wnęki = bębny (`_reels` w JSON slotów)
 var _reels_on := bool(SidePanelSlots.meta("_reels", false))
@@ -91,12 +87,6 @@ func _ready() -> void:
 	_niche = HourglassNiche.new()
 	_niche.name = "HourglassNiche"
 	add_child(_niche)
-	_play = PLAY_BUTTON.new()  # start fali obok tabliczki czasu – na murze, więc w górnej ramie
-	_play.panel = self
-	_play.niche = _niche
-	_frame.add_child(_play)
-	_wanted = WANTED_SIGN.new()  # listy gończe czekające na najbliższą falę
-	_frame.add_child(_wanted)
 	var hg := SidePanelSlots.rect("hourglass")
 	_crest = PanelCrest.new()
 	_crest.name = "Crest"
@@ -131,7 +121,6 @@ func _make_reels() -> void:
 	add_child(sfx)
 	_reels = ReelGrid.new()
 	add_child(_reels)
-	_wanted.reels = _reels
 	var pipes := LEFT_PIPES.new()  # skrzynia z rurami po lewej (26.12.2026) – na murze, więc w górnej ramie
 	pipes.grid = _reels
 	_frame.add_child(pipes)
@@ -236,16 +225,6 @@ func hot_view() -> ReelHotView:
 ## Efekty mocy klasy na maszynie (null bez `_reels`) – dla sond i testów.
 func power_fx() -> ReelPowerFx:
 	return _power_fx
-
-
-## Przycisk startu fali – dla samouczka, sond i testów.
-func play_button() -> PLAY_BUTTON:
-	return _play
-
-
-## Znak czekających listów gończych – dla sond i testów.
-func wanted_sign() -> WANTED_SIGN:
-	return _wanted
 
 
 ## Zakładki pod licznikami (null bez slotów `tab_*`) – dla sond i testów.

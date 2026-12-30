@@ -5,7 +5,7 @@ extends RefCounted
 ## Ekrany wyboru i raport: okno rozmowy je omija, a kółka obwodzą druki do wyboru (na raporcie nic).
 const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
-const FIELD: Array[String] = ["plaque", "route", "floor", "wall"]  # zasłania je otwarta zakładka
+const FIELD: Array[String] = ["plaque", "route", "play", "floor", "wall"]  # zasłania je otwarta zakładka
 const MAX_EACH := 2  # tyle obrysów, gdy krok ma jedną nazwę; przy kilku – po jednym
 const DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const ROUTE_DONE := ":done"
@@ -172,17 +172,13 @@ func _plaque() -> Array[Rect2]:
 
 
 func _play() -> Array[Rect2]:
-	var b := panel.play_button()
-	return _node(b.button() if b.shown() else null)
+	return _node(hud().start_button if hud() != null else null)
 
 
-## Wyjście ze Sklepu na przystanku: strzałka przy zegarze albo świecący przystanek na pasku trasy.
+## Wyjście ze Sklepu na przystanku: świecący przystanek na pasku trasy.
 func _shop_exit() -> Array[Rect2]:
 	var open := panel.tabs() != null and panel.tabs().open_tab == PanelTabs.SHOP
-	if open and GO_NEXT.by_route():
-		var gate := panel.tabs().find_child("Gate", true, false) as Control
-		return _node(gate)
-	return _play() if open else _one(Rect2())
+	return _node(panel.tabs().find_child("Gate", true, false) as Control if open else null)
 
 
 static func _one(r: Rect2) -> Array[Rect2]:
@@ -240,8 +236,7 @@ func _chambers() -> Array[Rect2]:
 	return _one(_at(skin, box.grow(3)))
 
 
-## Najbliższa horda na trasie piętra; bez paska trasy – sztandar. Gdy da się iść dalej: świecący następny przystanek,
-## a przy przejściu strzałką nic (wtedy cel to `play`).
+## Najbliższa horda na trasie piętra; bez paska trasy – sztandar. Gdy da się iść dalej: świecący następny przystanek.
 func _route() -> Array[Rect2]:
 	var bar := hud().route if hud() != null else null
 	if GO_NEXT.allowed():

@@ -8,7 +8,6 @@ const BLOOD := [{"id": "blood", "weight": 1, "res": "blood", "amount": 6, "grade
 const DUD := [{"id": "dud", "weight": 1}]
 
 var _panel: SidePanelJ4
-var _board: ReelWinBoard
 var _rm := false
 
 
@@ -23,10 +22,6 @@ func before_each() -> void:
 	_panel.size = Vector2(SidePanelJ4.frame_width(), 1080)
 	add_child_autofree(_panel)
 	_panel.process_mode = Node.PROCESS_MODE_DISABLED
-	_board = ReelWinBoard.new()
-	_board.panel = _panel
-	add_child_autofree(_board)
-	_board.set_process(false)
 
 
 func after_each() -> void:
@@ -59,7 +54,6 @@ func _play(bag: Array) -> void:
 	while _panel.reels().busy() and n < LIMIT:
 		assert_eq(_hot().shown, before, "stan wskaźnika do końca pokazu")
 		simulate(_panel, 1, STEP)
-		simulate(_board, 1, STEP)
 		n += 1
 	simulate(_panel, 1, STEP)
 

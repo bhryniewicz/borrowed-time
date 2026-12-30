@@ -1,5 +1,5 @@
-// Ruch złapanego demona – czyste funkcje czasu (s). Wspólne dla taśm automatu (tasmy.py) i pokazu wielkiego bębna
-// (../../../drum_prize/prizes.js). Jednostki = bryła symbolu (g1.js, capsule): wysokość kapsuły ok. 2,3.
+// Ruch złapanego demona na polach automatu (tasmy.py) – czyste funkcje czasu (s); duży pokaz: ../../../demon_capsule/.
+// Jednostki = bryła symbolu (g1.js, capsule): wysokość kapsuły ok. 2,3.
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a)), TAU = Math.PI * 2;
 const outC = (u) => 1 - (1 - u) ** 3, wob = (t, f, d) => (t < 0 ? 0 : Math.sin(t * f * TAU) * Math.exp(-t * d));
 const h = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -25,8 +25,8 @@ export function trap(t, T, big = false) {
   const p = {}, a = t - T.hit, c = t - T.shut, m = big ? 1 : 0;
   const calm = 1 - seg(t, T.calm - 0.35, T.calm);  // 1 → 0: na końcu dokładnie symbol
   // pokrywa: odskakuje, wisi na zawiasie, spada i odbija się raz
-  const opened = seg(t, T.open, T.open + 0.11), closing = seg(t, T.shut - 0.11, T.shut);
-  p.lid = 1.78 * (1 + 1.9 * (opened - 1) ** 3 + 0.9 * (opened - 1) ** 2) * (1 - closing ** 2) + (c > 0 ? 0.16 * Math.abs(wob(c, 5, 16)) : 0);
+  const opened = seg(t, T.open, T.open + 0.15), closing = seg(t, T.shut - 0.17, T.shut);
+  p.lid = 1.78 * (1 + 1.9 * (opened - 1) ** 3 + 0.9 * (opened - 1) ** 2) * (1 - closing ** 2.4) + (c > 0 ? 0.16 * Math.abs(wob(c, 5, 16)) : 0);
   if (t < T.open) p.lid = 0;
   // skok kapsuły po zatrzaśnięciu (big: wyżej i drugi raz) i przysiady
   const J = big ? [[0.03, 0.40, 0.46], [0.46, 0.27, 0.20]] : [[0.03, 0.33, 0.27]];
@@ -50,7 +50,7 @@ export function trap(t, T, big = false) {
   const glow = c < 0 ? 0 : Math.max(Math.exp(-c * 2.2), 0.55 * Math.sin(seg(c, 0.25, 0.7 + 0.25 * m) * Math.PI));
   p.hot = (a >= 0 && a < 0.07) || t < T.open + 0.03 || glow > (big ? 0.32 : 0.42) ? 1 : 0;
   // demon: pusta kapsuła → spada w kłębie dymu → zanurza się, szarpie, uspokaja
-  const REST_Y = 0, top = T.top ?? 2.5;
+  const REST_Y = 0, top = 2.5;
   if (t < T.fall) p.demon = null;
   else if (a < 0) {
     const u = seg(t, T.fall, T.hit), y = top + (0.42 - top) * u ** 1.7;

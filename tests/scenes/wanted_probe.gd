@@ -1,4 +1,4 @@
-# Sonda Listu gończego (30.12.2026) w prawdziwej grze: znak czekających listów przy przycisku PLAY, potem fala
+# Sonda Listu gończego (30.12.2026) w prawdziwej grze: znak czekających listów przy przycisku startu, potem fala
 # z elitarnym stworem na sali. Listy dopisuje sonda (`--letters=N`), falę rusza `GameAPI.decide`.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/wanted_probe.tscn -- --shots=<kat> [--letters=1] [--lang=pl|en]
@@ -33,13 +33,12 @@ func _ready() -> void:
 func _run() -> void:
 	GameAPI.decide({"id": "begin_life", "params": {"seed": 11}})
 	await _wait(1.0)
-	var panel: SidePanelJ4 = get_tree().root.find_children("*", "SidePanelJ4", true, false)[0]
 	Run.phase.wanted.add(_letters)
-	while not panel.play_button().ready_to_press():
+	while not StartButton.of(self).ready_to_press():
 		await _wait(0.2)
 	await _wait(1.0)
 	await _shot("list_czeka")
-	panel.play_button().press()
+	StartButton.of(self).pressed.emit()
 	for i in FIGHT_SHOTS:
 		await _wait(FIGHT_STEP_S)
 		await _shot("list_sala_%d" % i)

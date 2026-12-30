@@ -39,12 +39,12 @@ func _run() -> void:
 	RenderingServer.render_loop_enabled = true
 	_mouse(_at)
 	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-			or not _panel.play_button().ready_to_press():
+			or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
 	_mark("przygotowanie", {})
 	await _wait(3.0)
 	await _shot("00_przed_play")
-	await _go((_panel.play_button().get_node(^"Hit") as Control).get_global_rect().get_center())
+	await _go(StartButton.of(self).get_global_rect().get_center())
 	await _click()
 	_mark("play", {})
 	await _until(func() -> bool: return Run.phase.boss_hp_max > 0, 12.0)

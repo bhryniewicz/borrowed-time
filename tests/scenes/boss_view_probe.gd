@@ -39,7 +39,7 @@ func _run() -> void:
 	await _wait(0.4)
 	_mouse(Vector2(1240, 1000))
 	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-			or not _panel.play_button().ready_to_press():
+			or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
 	await _wait(2.0)
 	await _snap("przed_play")

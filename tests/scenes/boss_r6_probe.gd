@@ -31,7 +31,7 @@ func _run() -> void:
 	RenderingServer.render_loop_enabled = not _o.has("dry")
 	_mouse(_at)
 	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-			or not _panel.play_button().ready_to_press():
+			or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
 	_note("przed_play", {})
 	await _wait(3.5)

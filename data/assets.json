@@ -858,11 +858,11 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/ikony/G6/buduj.py (three.js + malowanie, 30.12.2026)",
+      "source": "assets/sprites/v3/cellar/icon_scrap.png ÷ 2 (ikona licznika, 30.12.2026)",
       "display_scale": 1,
       "filter": "linear",
       "accent": "blood",
-      "note": "automat 3×3: Zawory (waluta scrap) – koło zaworu na kawałku rury, inny obrys niż Pieczęć; bez taśm animatora (stoi nieruchomo). accent = token palety"
+      "note": "automat 3×3: Zawory (waluta scrap) – to samo koło zaworu co w liczniku prawego panelu, 55 px na środku płótna, na bębnie 1:1 (ReelGrid.SYM_FIT); bez taśm animatora (stoi nieruchomo). accent = token palety"
     },
     {
       "id": "reel_sym_wanted",
@@ -1496,101 +1496,58 @@
       "note": "pole wielkiego bębna bonusu: dużo Zaworów – sterta kół zaworów; bez taśmy pokazu (reel_drum_prize_big_scrap). accent = token barwy błysku"
     },
     {
-      "id": "reel_drum_super_jackpot",
-      "file": "assets/ui/reels/drum/sym_super_jackpot.png",
-      "size": [
-        129,
-        93
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/ikony/G6/buduj.py (three.js + malowanie, 30.12.2026)",
-      "filter": "linear",
-      "accent": "gold",
-      "note": "pole wielkiego bębna bonusu: super jackpot (ulepszenie perka) – złoty Szef w koronie na gwieździe promieni; bez taśmy pokazu (reel_drum_prize_super_jackpot). accent = token barwy błysku"
-    },
-    {
-      "id": "reel_drum_prize_survivor_light_back",
-      "file": "assets/anim/reels_drum_prize/survivor_light_back.webp",
+      "id": "reel_drum_prize_survivor_glow",
+      "file": "assets/anim/reels_drum_prize/survivor_glow.webp",
       "category": "Animacje",
       "size": [
-        704,
-        512
+        500,
+        400
       ],
       "anchor": [
-        352,
-        256
+        250,
+        200
       ],
-      "scale": 1.875,
+      "scale": 2.4,
       "filter": "linear",
-      "frames": 48,
+      "frames": 90,
       "fps": 30,
       "loop": false,
-      "from_frame": 27,
+      "hit_frame": 27,
       "gore": "none",
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_light_back.tres",
+      "spriteframes": "assets/anim/reels_drum_prize/survivor_glow.tres",
       "animations": [
-        "survivor_light_back"
+        "survivor_glow"
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/survivor_light/",
-      "note": "blask zielonej cieczy za kapsułą: snopy, fala, iskry (gładkie, malowane, tylko tokeny grace/grace-dark/bone). Gra od klatki `from_frame` taśmy kapsuły; środek = środek taśmy"
-    },
-    {
-      "id": "reel_drum_prize_survivor_light_front",
-      "file": "assets/anim/reels_drum_prize/survivor_light_front.webp",
-      "category": "Animacje",
-      "size": [
-        704,
-        512
-      ],
-      "anchor": [
-        352,
-        256
-      ],
-      "scale": 1.875,
-      "filter": "linear",
-      "frames": 48,
-      "fps": 30,
-      "loop": false,
-      "from_frame": 27,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_light_front.tres",
-      "animations": [
-        "survivor_light_front"
-      ],
-      "layer": "prize_icon",
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/survivor_light/",
-      "note": "blask zielonej cieczy przed kapsułą: iskry (gładkie, malowane, tylko tokeny grace/grace-dark/bone). Gra od klatki `from_frame` taśmy kapsuły; środek = środek taśmy"
+      "source": "three.js: art/v3/three/demon_capsule/",
+      "note": "łuna, snopy, dym i drobiny za kapsułą (`reel_drum_prize_survivor`): ten sam czas i środek"
     },
     {
       "id": "reel_drum_prize_survivor",
-      "file": "assets/anim/reels_drum_prize/survivor.png",
+      "file": "assets/anim/reels_drum_prize/survivor.webp",
       "category": "Animacje",
       "size": [
-        440,
-        320
+        1000,
+        1000
       ],
       "anchor": [
-        220,
-        160
+        500,
+        500
       ],
-      "scale": 3,
-      "frames": 74,
+      "scale": 1,
+      "filter": "linear",
+      "frames": 90,
       "fps": 30,
       "loop": false,
       "hit_frame": 27,
       "gore": "none",
       "events": {
-        "snap": 9,
+        "snap": 8,
         "hit": 27,
-        "lid": 36,
-        "out": 68,
-        "still": 56
+        "lid": 38,
+        "out": 84,
+        "still": 74
       },
       "spriteframes": "assets/anim/reels_drum_prize/survivor.tres",
       "animations": [
@@ -1598,8 +1555,8 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/drum_prize/",
-      "note": "pokaz wygranej wielkiego bębna: kapsuła się otwiera, demon spada z góry w zieloną ciecz, pokrywa się zatrzaskuje, kapsuła skacze i świeci. Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+      "source": "three.js: art/v3/three/demon_capsule/",
+      "note": "duży pokaz złapanego demona (wielki bęben i linia na automacie): kapsuła się otwiera, demon spada w zieloną ciecz, plusk, pokrywa się zatrzaskuje, kapsuła skacze i świeci. Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
       "id": "reel_drum_prize_big_blood",
@@ -8604,34 +8561,58 @@
       "scale": 1,
       "display_scale": 1,
       "filter": "linear",
-      "frames": 24,
+      "frames": 48,
       "fps": 100,
       "loop": true,
       "durations": [
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
       ],
       "hit_frame": null,
       "gore": "none",
@@ -10681,334 +10662,6 @@
       "note": "odrzucenie: zwija się do góry (0–9, treść wjeżdża pod dolny wałek stopniowo, pieczęć i wstążki znikają w kl. 2, gdy wałek dochodzi do laku), zwój spada (10–21) i rozsypuje się w ditherze (16–21); start 0, 0,1 s po hit scroll_pick. Prostokąty treści, zaczep, oś czasu i „ogranicz ruch”: README papirusy. Skala ×2 NEAREST."
     },
     {
-      "id": "reel_winfx_glyphs_s",
-      "file": "assets/anim/reels_winfx/glyphs_s.png",
-      "category": "Animacje",
-      "size": [
-        572,
-        46
-      ],
-      "anchor": [
-        0.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "glyphs": {
-        "0": [
-          2,
-          2,
-          40,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "1": [
-          44,
-          2,
-          33,
-          42,
-          6.2,
-          33.9,
-          21.53
-        ],
-        "2": [
-          79,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "3": [
-          122,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "4": [
-          165,
-          2,
-          37,
-          42,
-          4.2,
-          33.9,
-          26.43
-        ],
-        "5": [
-          204,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "6": [
-          247,
-          2,
-          39,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "7": [
-          288,
-          2,
-          36,
-          42,
-          1.2,
-          33.9,
-          25.03
-        ],
-        "8": [
-          326,
-          2,
-          40,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "9": [
-          368,
-          2,
-          39,
-          42,
-          4.2,
-          33.9,
-          25.03
-        ],
-        "+": [
-          409,
-          2,
-          33,
-          32,
-          2.2,
-          28.9,
-          25.03
-        ],
-        "×": [
-          444,
-          2,
-          34,
-          32,
-          2.2,
-          28.9,
-          25.03
-        ],
-        ".": [
-          480,
-          2,
-          22,
-          21,
-          6.2,
-          12.9,
-          11.03
-        ],
-        "k": [
-          504,
-          2,
-          38,
-          42,
-          6.2,
-          33.9,
-          23.62
-        ],
-        ":": [
-          544,
-          2,
-          26,
-          36,
-          6.2,
-          27.9,
-          11.03
-        ]
-      },
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "glify małe (wersalik 28 px): cyfry, + × . k : – kość; pole glyphs: [x, y, w, h, ox, oy, adv]. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_glyphs_s_face",
-      "file": "assets/anim/reels_winfx/glyphs_s_face.png",
-      "category": "Animacje",
-      "size": [
-        572,
-        46
-      ],
-      "anchor": [
-        0.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": "bone",
-      "glyphs": {
-        "0": [
-          2,
-          2,
-          40,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "1": [
-          44,
-          2,
-          33,
-          42,
-          6.2,
-          33.9,
-          21.53
-        ],
-        "2": [
-          79,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "3": [
-          122,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "4": [
-          165,
-          2,
-          37,
-          42,
-          4.2,
-          33.9,
-          26.43
-        ],
-        "5": [
-          204,
-          2,
-          41,
-          42,
-          6.2,
-          33.9,
-          25.03
-        ],
-        "6": [
-          247,
-          2,
-          39,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "7": [
-          288,
-          2,
-          36,
-          42,
-          1.2,
-          33.9,
-          25.03
-        ],
-        "8": [
-          326,
-          2,
-          40,
-          42,
-          5.2,
-          33.9,
-          25.03
-        ],
-        "9": [
-          368,
-          2,
-          39,
-          42,
-          4.2,
-          33.9,
-          25.03
-        ],
-        "+": [
-          409,
-          2,
-          33,
-          32,
-          2.2,
-          28.9,
-          25.03
-        ],
-        "×": [
-          444,
-          2,
-          34,
-          32,
-          2.2,
-          28.9,
-          25.03
-        ],
-        ".": [
-          480,
-          2,
-          22,
-          21,
-          6.2,
-          12.9,
-          11.03
-        ],
-        "k": [
-          504,
-          2,
-          38,
-          42,
-          6.2,
-          33.9,
-          23.62
-        ],
-        ":": [
-          544,
-          2,
-          26,
-          36,
-          6.2,
-          27.9,
-          11.03
-        ]
-      },
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "glify małe (wersalik 28 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_s. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
       "id": "reel_winfx_glyphs_l",
       "file": "assets/anim/reels_winfx/glyphs_l.png",
       "category": "Animacje",
@@ -11335,342 +10988,6 @@
       "status": "placeholder",
       "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
       "note": "glify duże (wersalik 66 px): cyfry, + × . k : – lico (rozżarzenie przy nabijaniu); prostokąty jak glyphs_l. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_blood_pl",
-      "file": "assets/anim/reels_winfx/unit_blood_pl.png",
-      "category": "Animacje",
-      "size": [
-        63,
-        27
-      ],
-      "anchor": [
-        31.5,
-        13.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „KRWI” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_blood_pl_l",
-      "file": "assets/anim/reels_winfx/unit_blood_pl_l.png",
-      "category": "Animacje",
-      "size": [
-        138,
-        54
-      ],
-      "anchor": [
-        69.0,
-        27.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „KRWI” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_blood_en",
-      "file": "assets/anim/reels_winfx/unit_blood_en.png",
-      "category": "Animacje",
-      "size": [
-        76,
-        28
-      ],
-      "anchor": [
-        38.0,
-        14.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „BLOOD” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_blood_en_l",
-      "file": "assets/anim/reels_winfx/unit_blood_en_l.png",
-      "category": "Animacje",
-      "size": [
-        166,
-        57
-      ],
-      "anchor": [
-        83.0,
-        28.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „BLOOD” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_souls_pl",
-      "file": "assets/anim/reels_winfx/unit_souls_pl.png",
-      "category": "Animacje",
-      "size": [
-        65,
-        26
-      ],
-      "anchor": [
-        32.5,
-        13.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „DUSZ” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_souls_pl_l",
-      "file": "assets/anim/reels_winfx/unit_souls_pl_l.png",
-      "category": "Animacje",
-      "size": [
-        143,
-        53
-      ],
-      "anchor": [
-        71.5,
-        26.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „DUSZ” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_souls_en",
-      "file": "assets/anim/reels_winfx/unit_souls_en.png",
-      "category": "Animacje",
-      "size": [
-        76,
-        28
-      ],
-      "anchor": [
-        38.0,
-        14.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „SOULS” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_souls_en_l",
-      "file": "assets/anim/reels_winfx/unit_souls_en_l.png",
-      "category": "Animacje",
-      "size": [
-        168,
-        57
-      ],
-      "anchor": [
-        84.0,
-        28.5
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „SOULS” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_seal_pl",
-      "file": "assets/anim/reels_winfx/unit_seal_pl.png",
-      "category": "Animacje",
-      "size": [
-        95,
-        32
-      ],
-      "anchor": [
-        47.5,
-        16.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „PIECZĘĆ” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_seal_pl_l",
-      "file": "assets/anim/reels_winfx/unit_seal_pl_l.png",
-      "category": "Animacje",
-      "size": [
-        210,
-        68
-      ],
-      "anchor": [
-        105.0,
-        34.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "pl",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „PIECZĘĆ” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_seal_en",
-      "file": "assets/anim/reels_winfx/unit_seal_en.png",
-      "category": "Animacje",
-      "size": [
-        59,
-        28
-      ],
-      "anchor": [
-        29.5,
-        14.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „SEAL” (wersalik 15 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_unit_seal_en_l",
-      "file": "assets/anim/reels_winfx/unit_seal_en_l.png",
-      "category": "Animacje",
-      "size": [
-        128,
-        56
-      ],
-      "anchor": [
-        64.0,
-        28.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "lang": "en",
-      "blend": "mix",
-      "tint": null,
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "podpis waluty „SEAL” (wersalik 34 px). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
       "id": "reel_winfx_icon_sand",
@@ -12609,51 +11926,6 @@
       "status": "placeholder",
       "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
       "note": "wachlarz 16 promieni za czaszką (obrót 14°/s; alfa × radialny zanik w shaderze); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
-    },
-    {
-      "id": "reel_winfx_board",
-      "file": "assets/anim/reels_winfx/board.png",
-      "category": "Animacje",
-      "size": [
-        760,
-        170
-      ],
-      "anchor": [
-        380.0,
-        0.0
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "filter": "linear",
-      "frames": 1,
-      "place": {
-        "space": "screen",
-        "pos": "README wygrane_v2"
-      },
-      "layer": "winfx",
-      "blend": "mix",
-      "tint": null,
-      "slots": {
-        "shout": [
-          380,
-          62
-        ],
-        "amount": [
-          380,
-          124
-        ],
-        "size": [
-          720,
-          150
-        ],
-        "anchor_top": [
-          380,
-          0
-        ]
-      },
-      "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pole wygranych u góry ekranu – nisza w kamieniu, rama bordo, nity; tabliczka 720×150 w teksturze 760×170 (margines na ostrza i cień); zaczep środek-góra; slots: środek okrzyku i kwoty (px tekstury). Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
       "id": "hud_menu_button",
@@ -33393,74 +32665,6 @@
       "note": "dźwignia automatu bojowego: poświata cylindra"
     },
     {
-      "id": "side_panel_play_wall",
-      "file": "assets/ui/side_panel/v6/play/play_wall.png",
-      "size": [
-        288,
-        70
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/play_button/ (27.12.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "at": [
-        116,
-        604
-      ],
-      "note": "mur pod tabliczką czasu, odsłaniany, gdy tabliczka się przesuwa"
-    },
-    {
-      "id": "side_panel_play_plate",
-      "file": "assets/ui/side_panel/v6/play/play_plate.png",
-      "size": [
-        205,
-        65
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/play_button/ (27.12.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "at": [
-        157,
-        609
-      ],
-      "squeeze": [
-        -27,
-        -60
-      ],
-      "note": "tabliczka czasu wycięta z ramy v6; squeeze = o ile px jadą lewa i prawa połowa, gdy obok wysuwa się PLAY (razem stoją na osi panelu, 259)"
-    },
-    {
-      "id": "side_panel_play_button",
-      "file": "assets/ui/side_panel/v6/play/play_button.png",
-      "size": [
-        420,
-        70
-      ],
-      "scale": 1,
-      "frames": 5,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/play_button/ (27.12.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "at": [
-        304,
-        604
-      ],
-      "cell_size": [
-        84,
-        70
-      ],
-      "note": "PLAY: zwykły, najechany, wciśnięty, niedostępny, rozświetlony (szczyt pulsu)"
-    },
-    {
       "id": "fx_wave_entry_warn",
       "file": "assets/sprites/v3/roj/fx_wave_entry_warn.png",
       "size": [
@@ -34080,26 +33284,6 @@
       "display_scale": 1,
       "filter": "nearest",
       "note": "ikona kategorii Dziennika na kamieniu (journal_stones.gd): miniatura bossa głównego, robocza"
-    },
-    {
-      "id": "side_panel_play_next",
-      "file": "assets/ui/side_panel/v6/play/play_next.png",
-      "size": [
-        420,
-        70
-      ],
-      "scale": 1,
-      "frames": 5,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/three/play_button/ (28.12.2026)",
-      "display_scale": 1,
-      "filter": "linear",
-      "cell_size": [
-        84,
-        70
-      ],
-      "note": "przycisk przy zegarze ze strzałką: następna akcja to przejście do kolejnej sali; komórki i miejsce jak side_panel_play_button"
     },
     {
       "id": "trap_dmg_spark",

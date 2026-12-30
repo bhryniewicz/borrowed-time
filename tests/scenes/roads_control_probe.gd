@@ -76,7 +76,7 @@ func _first_floor() -> void:
 		_mark("skrot_fali")
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 	_mark("przerwa")
-	await _until(func() -> bool: return _panel.play_button().ready_to_press(), 20.0)
+	await _until(func() -> bool: return StartButton.of(self).ready_to_press(), 20.0)
 	await _wait(0.6)
 	await _move(1, 8)
 	_check("po przeniesieniu")
@@ -103,7 +103,7 @@ func _boss_floor() -> void:
 	for id in EXTRA:
 		Run.machines.build(id, true)
 	_toughen()
-	await _until(func() -> bool: return _panel.play_button().ready_to_press(), 20.0)
+	await _until(func() -> bool: return StartButton.of(self).ready_to_press(), 20.0)
 	RenderingServer.render_loop_enabled = true
 	_kinds()
 	await _wait(1.2)
@@ -150,7 +150,7 @@ func _down(mark: String) -> void:
 func _ready_floor() -> void:
 	RenderingServer.render_loop_enabled = true
 	await _until(func() -> bool: return not SceneTransition3D.covering(get_tree()) \
-		and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and _panel.play_button().ready_to_press(), SETTLE_S)
+		and not Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and StartButton.of(self).ready_to_press(), SETTLE_S)
 	_mouse(_at)
 	var id := str(Run.snapshot()["room"]["layout"])
 	if not _layouts.is_empty() and _layouts[-1] == id:

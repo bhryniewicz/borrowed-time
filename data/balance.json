@@ -400,12 +400,6 @@
       "stamp_delay_s": 0.3,
       "skip_s": 0.12
     },
-    "play_button": {
-      "_note": "Przycisk PLAY obok tabliczki czasu (27.12.2026, scripts/ui/j4/play_button.gd) · ROBOCZE, sam obraz: slide_seconds – tabliczka odjeżdża w lewo i przycisk wysuwa się zza filara; pulse_seconds – okres żarzenia, gdy gra czeka na start; pulse_alpha – jego siła",
-      "slide_seconds": 0.28,
-      "pulse_seconds": 2.2,
-      "pulse_alpha": 0.9
-    },
     "clock_start": {
       "_note": "Start zegara piętra (autor 27.12.2026, scripts/systems/floor_clock.gd) · ROBOCZE: zegar stoi od wejścia na piętro do końca animacji czasu (środek ekranu → licznik). enabled false = rusza zaraz po planszy; seconds – długość animacji; guard_seconds – tyle ponad nią czeka logika, gdyby UI nie zawołało start_floor_clock. Animacja (scripts/ui/clock_start.gd): pop_seconds – wbicie czasu na środek, hold_seconds – od pojawienia do startu lotu (reszta seconds to lot), flash_seconds – błysk licznika po lądowaniu",
       "enabled": true,
@@ -570,7 +564,7 @@
     "clock": {
       "_note": "Autor 28.12.2026: czas startowy piętra (po losowaniu i stacie floor_time_mult) zaokrąglany w górę do pełnych round_start_to_s sekund (9:53 → 10:00); 0 = bez zaokrąglenia",
       "round_start_to_s": 10,
-      "_note_prep": "Autor 28.12.2026: jeden licznik (czas piętra), przygotowanie bez limitu i bez własnego odliczania, falę puszcza tylko PLAY. runs_in_prep: czy zegar piętra leci w przygotowaniu (przed falą, hordą, bossem i w Sklepie) – true = leci, więc długie przygotowanie skraca czas na walkę, a zero kończy życie; false = stoi do PLAY (jak 27–28.12.2026) · decyzja autora 29.12.2026: true, czas leci zawsze, także przed PLAY i w Sklepie",
+      "_note_prep": "Autor 28.12.2026: jeden licznik (czas piętra), przygotowanie bez limitu i bez własnego odliczania, falę puszcza tylko przycisk startu. runs_in_prep: czy zegar piętra leci w przygotowaniu (przed falą, hordą, bossem i w Sklepie) – true = leci, więc długie przygotowanie skraca czas na walkę, a zero kończy życie; false = stoi do PLAY (jak 27–28.12.2026) · decyzja autora 29.12.2026: true, czas leci zawsze, także przed PLAY i w Sklepie",
       "runs_in_prep": true
     },
     "_note_reel": "Autor 25.12.2026: battle_reel_every_wave true = automat bitewny w każdej fali (zwykła, mini-boss, boss), w przygotowaniach i przerwie zwykły; false = tylko w fazach battle_phases (horda). Nie zmienia blokad zakupów: battle_locks dalej idą za battle_phases",
@@ -1051,16 +1045,14 @@
       "morph_out_s": 1.0
     },
     "bonus": {
-      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls|scrap (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym i super_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
+      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls|scrap (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
       "triggers": {
         "sym_line": "skull"
       },
       "spins": 1,
       "jackpot_sym": "jackpot",
-      "_note_super": "Super jackpot (autor 30.12.2026): docelowo ulepszenie posiadanego perka; perki nie mają jeszcze poziomów, więc na razie płaci zastępczo monety · ROBOCZE",
-      "super_sym": "super_jackpot",
-      "_note_weights": "Wagi od 30.12.2026 sumują się do 100 (waga = szansa w %) · ROBOCZE",
-      "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_scrap", "jackpot", "big_sand", "super_jackpot"],
+      "_note_weights": "Szansa pola = waga / suma wag; suma nie musi wynosić 100 (od 30.12.2026: 98) · ROBOCZE",
+      "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_scrap", "jackpot", "big_sand"],
       "symbols": [
         {
           "id": "big_blood",
@@ -1108,13 +1100,8 @@
           "id": "jackpot",
           "weight": 5,
           "res": "blood",
-          "amount": 100
-        },
-        {
-          "id": "super_jackpot",
-          "weight": 2,
-          "res": "blood",
-          "amount": 200
+          "amount": 200,
+          "note": "TODO: docelowo ulepszenie posiadanego perka (decyzja autora 30.12.2026; przejęte po usuniętym super jackpocie). Perki nie mają jeszcze poziomów, więc płaci zastępczo monety · ROBOCZE"
         }
       ]
     },

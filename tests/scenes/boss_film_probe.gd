@@ -62,14 +62,14 @@ func _run() -> void:
 
 func _ready_to_play() -> void:
 	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
-			or not _panel.play_button().ready_to_press():
+			or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
 
 
 ## Klik, a gdyby wpadł w kurtynę – jeszcze raz. Bez okna (--headless) mysz nie trafia w przycisk: start akcją.
 func _press_play() -> void:
 	var from := Run.phase.phase
-	await _go((_panel.play_button().get_node(^"Hit") as Control).get_global_rect().get_center())
+	await _go(StartButton.of(self).get_global_rect().get_center())
 	for i in 4:
 		await _click()
 		await _wait(0.4)

@@ -9,6 +9,8 @@
 # zwykłą trasą (`survivor_routed`, gdy żadna opcja nie jest dostępna) nie zwiększa
 # `survivor_pending` – wtedy tylko pokaz linii i okrzyk. Dopóki wybór jest
 # otwarty, wajcha zablokowana (logika i tak nie wystawia `pull_lever`, dopóki `survivor_pending` > 0).
+# Przed drukami po linii na zwykłym automacie gra ten sam duży pokaz co na wielkim bębnie (ReelBonusPrize.from_line,
+# autor 30.12.2026) – raz na pociągnięcie, po pokazach linii; wajcha czeka, klik przeskakuje do wyjścia.
 # Piasek stoi tylko na czas decyzji (`Hourglass.PAUSE_REELS_SURVIVOR_ANIM`, decyzja autora 23.12.2026): od otwarcia
 # druków do uderzenia stempla; wyjście druków już kosztuje czas. Pauza nie trafia do zapisu życia, po wczytaniu
 # z `survivor_pending` > 0 wybór otwiera się znowu i wkłada ją z powrotem.
@@ -30,17 +32,22 @@ var _pending := 0
 var _wait := 0.0
 var _paused := false
 var _gift := {}  # {cur, n, from} – wypłata, która poleci po wyjściu druków
+var _line := {}  # pokaz po linii czekający na koniec pociągnięcia (ReelBonusPrize.from_line)
+var _pz := -1.0  # s tego pokazu (< 0 – nie gra)
 var _stuck := false  # zaległy Ocalony bez żadnej dostępnej opcji – okno się nie otwiera, wajcha czynna
 
 
 func _ready() -> void:
 	super()
 	name = "ReelSurvivorChoice"
+	EventBus.reels_spun.connect(_on_line)
 	EventBus.reels_spun.connect(_on_spun)
 	EventBus.reels_bonus_spun.connect(_on_spun)  # jeden Ocalony na wielkim bębnie = to samo co linia 3×
-	EventBus.life_started.connect(func(_p: Dictionary) -> void: _refresh(true))
-	EventBus.life_ended.connect(func(_p: Dictionary) -> void: _close_now())
-	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _refresh(true))
+	EventBus.life_started.connect(func(_p: Dictionary) -> void: _drop_and_refresh())
+	EventBus.life_ended.connect(func(_p: Dictionary) -> void:
+		_drop_show()
+		_close_now())
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: _drop_and_refresh())
 	EventBus.reels_survivor_picked.connect(_on_survivor_picked)
 	_refresh.call_deferred(true)
 
@@ -100,7 +107,12 @@ func _on_survivor_picked(p: Dictionary) -> void:
 
 
 func _can_open() -> bool:
-	if _pending <= 0 or not Run.is_alive:
+	return _pending > 0 and _idle()
+
+
+## Automat w spoczynku, nic nie zasłania pola gry.
+func _idle() -> bool:
+	if not Run.is_alive:
 		return false
 	if grid != null and grid.busy():
 		return false
@@ -114,6 +126,56 @@ func stuck() -> bool:
 	return _stuck
 
 
+# --- duży pokaz po linii ---
+
+func _prize() -> ReelBonusPrize:
+	return bonus.drum.prize if bonus != null and bonus.drum != null else null
+
+
+## Wynik pociągnięcia: linia złapanego demona – taśmy pokazu ładują się w tle, póki kręcą się bębny.
+func _on_line(p: Dictionary) -> void:
+	_drop_show()
+	if _prize() == null:
+		return
+	_line = ReelBonusPrize.from_line(p)
+	if not _line.is_empty():
+		_prize().prepare(_line)
+
+
+func _drop_show() -> void:
+	if _pz >= 0.0:
+		_prize().stop()
+	_pz = -1.0
+	_line = {}
+
+
+func _drop_and_refresh() -> void:
+	_drop_show()
+	_refresh(true)
+
+
+## Trwa (albo czeka na koniec pociągnięcia) duży pokaz – druki jeszcze nie wchodzą.
+func _step_show(delta: float) -> bool:
+	if _line.is_empty():
+		return false
+	if _pz < 0.0:
+		if not _idle():
+			return true
+		_pz = 0.0
+		_prize().drum_at = _prize().panel.get_global_transform().affine_inverse() \
+			* (grid.get_global_transform() * grid.cell_center(int(_line["cell"])))
+		_prize().prepare(_line)  # bonus po drodze mógł podmienić pokaz
+	if lever != null:
+		lever.busy = true
+	_pz = _prize().step(_pz, delta)
+	if _pz < _prize().length_s():
+		return true
+	_drop_show()
+	if lever != null and _pending <= 0:
+		lever.busy = false
+	return false
+
+
 # --- przebieg ---
 
 func _process(delta: float) -> void:
@@ -121,6 +183,8 @@ func _process(delta: float) -> void:
 		_step(delta)
 		if state != St.HIDDEN and lever != null:
 			lever.busy = true
+		return
+	if _step_show(delta):
 		return
 	if _pending > 0 and _can_open():
 		if pay == null or not pay.gift_flying():

@@ -32,8 +32,9 @@ const CHAMFER := 7.0
 ## pokazów wygranej i startu lotu – wszyscy biorą symbol z `sym_texture` albo `draw_symbol`.
 const SYM_SCALE := 0.88
 ## Dopasowanie pojedynczych symboli (razy SYM_SCALE): pieczęć jest szersza i pełniejsza niż reszta
-## (autor 29.12.2026: „za duże”) – tu mniejsza, żeby na oko ważyła tyle samo. Skala symbolu: `sym_scale`.
-const SYM_FIT := {"seal": 0.85}
+## (autor 29.12.2026: „za duże”) – tu mniejsza, żeby na oko ważyła tyle samo; list lekko większy (autor
+## 30.12.2026); zawór 1:1, bo to ikona licznika. Skala symbolu: `sym_scale`.
+const SYM_FIT := {"seal": 0.85, "wanted": 1.1, "scrap": 1.0 / SYM_SCALE}
 const LAYER_SIZE := Vector2(1920, 1080)  # rozmiar warstw tylko dla prostokąta widoczności
 const SEAM_HI := 2.0  # jasna faza nad płytką taśmy
 const SHUTTER := 0.72  # część klatki (60 fps) „otwartej migawki” – długość rozmycia
@@ -491,7 +492,7 @@ func skip_play() -> void:
 ## w bonus, spinu bonusowego i Wielkiego Strzału. Nagrody są już w stanie gry – przerwanie (skip_play) tylko zdejmuje
 ## wstrzymanie liczników (ReelHud na `end`).
 func skippable() -> bool:
-	if _play == null or spinning or not _play.has_wins() or _play.big_shot or _play.board_big:
+	if _play == null or spinning or not _play.has_wins() or _play.big_shot:
 		return false
 	var p := _play.payload
 	return _t >= _play.rest_s() and str(p.get("mode", "normal")) != "bonus" \

@@ -1,14 +1,14 @@
-# Sonda przejścia do następnego przystanku (Settings.next_room) w prawdziwej grze (main.tscn).
+# Sonda przejścia do następnego przystanku w prawdziwej grze (main.tscn).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     --fixed-fps 10 res://tests/scenes/next_room_probe.tscn -- --shots=<katalog> [--way=route|arrow] [--lang=pl|en]
-#     [--only=shop,doors,papers,battle,fight,cleared,tints,board,looks,settings] [--firm=nimbus|sulphur] [--rm]
+#     --fixed-fps 10 res://tests/scenes/next_room_probe.tscn -- --shots=<katalog> [--lang=pl|en]
+#     [--only=shop,doors,papers,battle,fight,cleared,tints,board,looks] [--firm=nimbus|sulphur] [--rm]
 #     [--mystery=gold|violet]
 # shop – Sklep; doors, papers – oferta firmy; battle – przed falą; fight – w walce; cleared – w opróżnionej
 # sali; tints – ramka każdego rodzaju przystanku;
 # board – ×3 każdy rodzaj przystanku jako następny (w walce i gdy da się iść), pod kursorem i jako bieżący;
 # looks – „?” obok Sklepu ×3 w każdym stanie;
-# settings – przełącznik. --film (z --write-movie): Sklep, najazd kursora, klik i następny pokój;
-# --film=hall: koniec walki, świecący następny przystanek, klik, następna sala i PLAY.
+# --film (z --write-movie): Sklep, najazd kursora, klik i następny pokój;
+# --film=hall: koniec walki, świecący następny przystanek, klik, następna sala i start fali.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -26,7 +26,7 @@ const LOOKS := {"przyszly": ["current", "next", "locked", 2], "nastepny": ["curr
 	"kursor": ["current", "next", "locked", 1], "biezacy": ["done", "current", "next", 1],
 	"zaliczony": ["done", "done", "current", 1]}
 
-var _arg := {"shots": "", "way": "route", "lang": "pl", "only": "shop,doors,papers,battle", "firm": "nimbus",
+var _arg := {"shots": "", "lang": "pl", "only": "shop,doors,papers,battle", "firm": "nimbus",
 	"mystery": "violet", "film": ""}
 var _film := false
 var _panel: SidePanelJ4
@@ -41,7 +41,6 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reduce_motion = "--rm" in OS.get_cmdline_user_args()
-	Settings.next_room = StringName(str(_arg["way"]))
 	TranslationServer.set_locale(str(_arg["lang"]))
 	add_child(MAIN.instantiate())
 	_run.call_deferred()
@@ -113,15 +112,6 @@ func _step_papers() -> void:
 	GameAPI.decide({"id": "choose_event_door", "params": {"door": str(_arg["firm"])}})
 	await _wait(1.5)
 	await _shot("papers")
-
-
-func _step_settings() -> void:
-	SettingsScreen.last_tab = &"controls"
-	get_tree().call_group(&"main", &"show_screen", &"settings")
-	await _wait(1.0)
-	(find_child("Row_next_room", true, false) as Control).grab_focus()
-	await _wait(0.4)
-	await _shot("settings")
 
 
 ## Ramka przy każdym rodzaju: sama trasa na ciemnym tle, w Sklepie (wtedy da się iść dalej).
@@ -234,12 +224,9 @@ func _step_looks() -> void:
 func _step_film() -> void:
 	var cur := ProbeCursor.add_to(self, Vector2(900, 700))
 	await _wait(1.5)
-	var target: Control = _panel.play_button().button()
-	if _arg["way"] == "route":
-		target = _panel.tabs().find_child("Gate", true, false)
-	await _go_click(cur, target)
+	await _go_click(cur, _panel.tabs().find_child("Gate", true, false) as Control)
 	await _wait(4.0)
-	print("FILM ", _arg["way"], " ", Run.phase.phase)
+	print("FILM ", Run.phase.phase)
 
 
 func _hall_film() -> void:
@@ -250,10 +237,10 @@ func _hall_film() -> void:
 	await _wait(2.0)
 	GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 	await _wait(3.5)
-	await _go_click(cur, hud.route.gate if _arg["way"] == "route" else _panel.play_button().button())
+	await _go_click(cur, hud.route.gate)
 	await _wait(3.0)
 	print("SALA ", Run.phase.phase, " ", hud.route.states(), " swieci: ", hud.route.gate.visible)
-	await _go_click(cur, _panel.play_button().button())
+	await _go_click(cur, StartButton.of(self))
 	await _wait(3.0)
 	print("FILM hall ", Run.phase.phase, " ", Engine.get_frames_drawn())
 
@@ -284,7 +271,7 @@ func _mouse(e: InputEventMouse, at: Vector2) -> void:
 func _shot(file: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(
-		str(_arg["shots"]).path_join("%s_%s.png" % [_arg["way"], file]))
+		str(_arg["shots"]).path_join(file + ".png"))
 	print("SHOT ", file, " ", Run.phase.phase if Run.phase != null else &"")
 
 

@@ -19,7 +19,6 @@ signal play_finished
 
 enum St { REST, SPIN, SHOW, PRIZE, PAY, HOLD }
 
-const FIELDS := 8  # ścianki bębna
 const CENTER := Vector2(259, 405)  # środek pola bębnów 3×3 (px panelu)
 const LAYER := Vector2(1920, 1080)
 const SPEED := StoneDrum.SPEED
@@ -63,7 +62,7 @@ var _st := St.REST
 var _t := 0.0
 var _clock := 0.0
 var _p: Dictionary = {}
-var _slots: Array = []  # 8 ścianek → wpis `fields`
+var _slots: Array = []  # ścianki = pola logiki (`fields`), każde raz
 var _slot := 0
 var _tokens: Array[Dictionary] = []
 var _fly_s := ReelBonusTime.FLY_S
@@ -142,9 +141,9 @@ func counter_due() -> StringName:
 	return &""
 
 
-## Ścianka na wprost (0…7).
+## Ścianka na wprost.
 func face() -> int:
-	return posmod(roundi(_drum.turn), FIELDS)
+	return posmod(roundi(_drum.turn), maxi(1, _slots.size()))
 
 
 ## Spoczynek: pola ze snapshotu `reels.bonus_drum`, bęben stoi na ostatnio wylosowanym (albo pierwszym).
@@ -161,10 +160,7 @@ func reset(rs: Dictionary) -> void:
 
 ## Rzut (zdarzenie reels_bonus_spun): bęben rusza i staje na `field`.
 func start(p: Dictionary) -> void:
-	_p = p
-	var routed := (p.get("survivor_routed", []) as Array).count(ReelSystem.ROUTE_SOULS)
-	if routed > 0:  # Ocalony bez wolnej opcji – pokaz ten sam, a z niego lecą Dusze (toast: cellar.gd)
-		_p = p.merged({"res": "souls", "amount": routed * ReelSystem.survivor_souls_value()}, true)
+	_p = ReelBonusPrize.paid(p)  # demon bez wolnej opcji – pokaz ten sam, a z niego lecą Dusze (toast: cellar.gd)
 	_set_fields(p.get("fields", []), int(p.get("field", 0)))
 	_t = 0.0
 	_pz = -1.0
@@ -177,7 +173,7 @@ func start(p: Dictionary) -> void:
 		return
 	_st = St.SPIN
 	var at := _drum.least()
-	_drum.roll(at + posmod(_slot - at, FIELDS))
+	_drum.roll(at + posmod(_slot - at, maxi(1, _slots.size())))
 	var res := _res()  # stan gry ma już nagrodę – licznik pokaże ją, gdy żetony dolecą
 	if res == "sand":
 		niche.hold_ticks(_whole())
@@ -235,10 +231,7 @@ func advance(delta: float) -> void:
 func _step_prize(delta: float) -> void:
 	if _pz < 0.0:
 		return
-	_pz += delta
-	if prize.take_skip():
-		_pz = maxf(_pz, prize.skip_to())
-	prize.update(_pz)
+	_pz = prize.step(_pz, delta)
 
 
 func _next(s: St) -> void:
@@ -264,16 +257,12 @@ func _redraw() -> void:
 
 # --- pola ---
 
-## 8 ścianek z pól logiki (`fields`; mniej pól – powtórzone po kolei) i ścianka z polem `field`.
+## Ścianki z pól logiki (`fields`) i ta z polem `field`.
 func _set_fields(fields: Array, field: int) -> void:
-	_slot = posmod(field, FIELDS) if field >= 0 else 0
+	_slot = maxi(0, field)
 	if fields.is_empty():
 		return
-	_slots.clear()
-	for i in FIELDS:
-		_slots.append(fields[i % fields.size()])
-	if field >= 0 and field < fields.size():
-		_slots[_slot] = fields[field]
+	_slots = fields.duplicate()
 	var key: Array[StringName] = []
 	for f in _slots:
 		key.append(icon_of(f))
@@ -287,17 +276,16 @@ func _set_fields(fields: Array, field: int) -> void:
 
 ## Pole bębna: symbol ścianki i jej tabliczka (StoneDrum.field_of).
 func _field(at: int) -> Vector2i:
-	var i := posmod(at, FIELDS)
-	if i >= _slots.size():
+	if _slots.is_empty():
 		return Vector2i(StoneDrum.EMPTY, StoneDrum.PLAIN)
+	var i := posmod(at, _slots.size())
 	return Vector2i(i, StoneDrum.RARE if is_rare(_slots[i]) else StoneDrum.PLAIN)
 
 
-## Tabliczka z nitami: schemat, główna wygrana i super jackpot (`reels.bonus.jackpot_sym` / `super_sym`).
+## Tabliczka z nitami: schemat i główna wygrana (`reels.bonus.jackpot_sym`).
 static func is_rare(f: Dictionary) -> bool:
-	var top: Array = ["jackpot_sym", "super_sym"].map(func(k: String) -> String:
-		return str(DB.balance.get_value("reels.bonus.%s" % k, "")))
-	return str(f.get("res", "")) == SCHEMATIC or top.has(str(f.get("sym", "-")))
+	return str(f.get("res", "")) == SCHEMATIC \
+		or str(f.get("sym", "-")) == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
 
 
 ## Symbol pola; nagroda zastępcza (`fallback`) – symbol zasobu, który naprawdę wypłaci.

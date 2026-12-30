@@ -1,5 +1,5 @@
-# RouteGate – następny przystanek na pasku trasy (dziecko RouteBar), gdy da się iść dalej i przejściem jest klik
-# w pasek (go_next.gd): pełne światło, pulsująca ramka z poświatą w kolorze rodzaju przystanku (`tint`), kursor ręki,
+# RouteGate – następny przystanek na pasku trasy (dziecko RouteBar), gdy da się iść dalej (klik w pasek,
+# go_next.gd): pełne światło, pulsująca ramka z poświatą w kolorze rodzaju przystanku (`tint`), kursor ręki,
 # pod kursorem albo fokusem większy. Ramka leży na kamiennej ramce okienka, a poświata nie wychodzi poza listwę paska;
 # dopiero pod kursorem wychodzą na zewnątrz (`_grow`).
 # Klik i Enter tylko zgłaszają `pressed` – akcję wykonuje ekran, na którym wisi
@@ -108,11 +108,11 @@ static func _firm(n: Dictionary) -> String:
 ## Co klatkę z RouteBar: węzeł „następny” ({} – nie ma), jego miejsce, obraz i skala pliku.
 func sync(n: Dictionary, at: Rect2, tex: Texture2D, k: float, delta: float) -> void:
 	_poll -= delta
-	var now := "%s|%s|%s" % [n.get("index", -1), GoNext.action(), GoNext.by_route()]
+	var now := "%s|%s" % [n.get("index", -1), GoNext.action()]
 	if now != _seen or _poll <= 0.0:
 		_seen = now
 		_poll = POLL_S
-		_open = not n.is_empty() and GoNext.by_route() and GoNext.allowed()
+		_open = not n.is_empty() and GoNext.allowed()
 	visible = _open and not locked
 	if not visible:
 		_hover = false

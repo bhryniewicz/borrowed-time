@@ -3,7 +3,7 @@
 import * as K from './prizekit.js';
 import { Icon, RAMP } from '/kit.js';
 import { ICONS as G3, Cells, goldWatch, skull as skullG3, WATCH } from '/g3.js';
-import { ICONS as G1, capsule } from '/g1.js';
+import { ICONS as G1 } from '/g1.js';
 import { ICONS as COIN } from '/coin.js';
 const { THREE, add, grp, mat, box, ball, cyl, tube, sculpt, ell, rbox, sm } = K;
 
@@ -171,19 +171,6 @@ export function chain(parent, n, step = 6.4) {  // ogniwa w górę od (0,0)
     links.push(l);
   }
   return links;
-}
-
-/** Złapany demon: kapsuła symbolu (ikony/G1/g1.js) z pozami, dym i krople z ruch.js; `size` – jednostki pokazu na jednostkę bryły. */
-export function trapped(parent, size) {
-  let cap;
-  const r = icon(parent, (k) => { cap = capsule(k); }, size, { green: 'fluid', paper: 'fluid_hot', steel: 'iron', cloth: 'beast', wood: 'eye', glass: 'shine', dark: 'hollow' });
-  const smoke = K.newPart(), pool = (n, m) => Array.from({ length: n }, () => add(r.root, ball(1, 14), m));
-  const puffs = pool(18, P('smoke', smoke)), drops = pool(34, P('fluid_hot', K.newPart()));
-  return { g: r.g, at(p) {
-    cap.pose(p);
-    puffs.forEach((m, i) => { const q = p.puffs?.[i]; m.visible = !!q; if (q) { m.position.set(q[0], q[1], 0.3); m.scale.setScalar(q[2]); } });
-    drops.forEach((m, i) => { const q = p.drops?.[i]; m.visible = !!q; if (q) { m.position.set(q[0], q[1], 1.1); m.scale.set(q[2] / Math.sqrt(q[3]), q[2] * q[3], q[2]); m.rotation.z = q[4]; } });
-  } };
 }
 
 export function boss(parent) {

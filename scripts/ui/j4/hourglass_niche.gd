@@ -10,9 +10,7 @@
 # koszt podaje dymek wajchy (ReelLever).
 # 28.12.2026 (autor): jeden licznik – tabliczka pokazuje w każdej fazie czas piętra, żadnego odliczania przerwy.
 # Mało czasu (`ui.low_time_seconds`): cyfry `alarm`, co sekundę drgnięcie i tyknięcie; „Ogranicz ruch” – bez drgania.
-# Gdy zegar stoi (czekanie na PLAY, menu, decyzja), te same cyfry są tylko przygaszone – bez znaku i bez napisu.
-# 27.12.2026: gdy gra czeka na PLAY, tabliczka zwęża się i robi miejsce przyciskowi (PlayButton woła `fit`;
-# `timer_rect` idzie razem z nią).
+# Gdy zegar stoi (czekanie na start fali, menu, decyzja), te same cyfry są tylko przygaszone – bez znaku i bez napisu.
 # 27.12.2026: na starcie piętra tabliczka jest pusta, aż ClockStart przyniesie czas ze środka ekranu (`land` – błysk).
 class_name HourglassNiche
 extends Control
@@ -34,9 +32,6 @@ var _type: Control  # cyfry kroju maszynowego (dziecko Labela: bierze jego tekst
 var _state := &""
 ## Slot czasu w układzie węzła (dla Z24 `−0:20` nad tabliczką).
 var timer_rect := Rect2()
-## Inna skóra panelu (destylacja) – tabliczka stoi na środku, bez PLAY.
-var centered := false
-var _home := Rect2()  # miejsce na czas w zwykłej ramie
 ## Automat v3: wygrany piasek (tiki) już w Klepsydrze, ale jeszcze nie pokazany – timer dolicza go w chwili, gdy
 ## nagroda dolatuje (ReelHud). Tylko prezentacja – stan bez zmian.
 var _held_ticks := 0
@@ -62,13 +57,12 @@ var _drop_ticks := 0  # o tyle czasu zegar spadł
 
 
 func _init() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE  # klik łapie panel pod spodem; sloty zachodzą na PLAY
+	mouse_filter = Control.MOUSE_FILTER_IGNORE  # klik łapie panel pod spodem
 	var box := SidePanelSlots.union(["hourglass", "timer"])
 	position = box.position
 	size = box.size
 	custom_minimum_size = box.size
 	timer_rect = Rect2(SidePanelSlots.rect("timer").position - box.position, SidePanelSlots.rect("timer").size)
-	_home = timer_rect
 	_timer = UiBits.label("0:00", &"LabelTimer")
 	_timer.name = "Timer"
 	_timer.add_theme_font_size_override(&"font_size", TYPE_SIZE)
@@ -129,16 +123,6 @@ func lose() -> void:
 ## Czas pokazuje jeszcze ClockStart na środku ekranu (przy „Ogranicz ruch” nic nie leci, więc cyfry stoją).
 func awaits_time() -> bool:
 	return Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) and not Settings.reduce_motion
-
-
-## Brzegi tabliczki przesunięte o `left` i `right` px (PlayButton).
-func fit(left: float, right: float) -> void:
-	var r := _home.grow_side(SIDE_LEFT, -left).grow_side(SIDE_RIGHT, right)
-	if timer_rect == r:
-		return
-	timer_rect = r
-	_timer.size = r.size
-	refresh()
 
 
 ## Zegar stoi, więc cyfry są przygaszone. Sam przylot czasu na starcie piętra ich nie gasi (błysk lądowania).

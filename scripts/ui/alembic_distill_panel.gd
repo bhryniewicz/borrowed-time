@@ -173,7 +173,6 @@ func open() -> void:
 	_sounded = false
 	if _niche != null:
 		_niche.z_index = Z + 1
-		_niche.centered = true
 	drum.power = 0.0
 	set_process(true)
 	_layout()
@@ -310,7 +309,6 @@ func _restore() -> void:
 	_show_panel(true)
 	if _niche != null and is_instance_valid(_niche):
 		_niche.z_index = 0
-		_niche.centered = false
 	if _shaking:
 		_shaking = false
 		_host.position = _shake_base

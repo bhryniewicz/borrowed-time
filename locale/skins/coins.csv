@@ -37,7 +37,6 @@ COUNTER_COIN_FEED_NAME,COIN FEED,WRZUTNIK MONET
 COUNTER_COIN_FEED_DESC,"The battle machine runs on coins, not Ectoplasm, until the job ends. One spin at the lowest stake: {cost} coins.","Automat bojowy chodzi na monety, nie na Ektoplazmę, do końca zlecenia. Kręcenie na najniższej stawce: {cost} monet."
 UI_CREDIT_TERM_BLOOD,{n} COINS,{n} MONET
 HUD_REEL_WIN_BLOOD_FMT,+{n} COINS,+{n} MONET
-HUD_REEL_FX_UNIT_BLOOD,COINS,MONET
 UI_CREST_BUTCHER_DESC,Charges with Coin lines. Coins from the next spin ×{mult}.,Ładuje się liniami monet. Monety z następnego spinu ×{mult}.
 UI_SKILL_RAIN,COIN RAIN,DESZCZ MONET
 UI_SHARES_D_BLOOD_JAR,Fills by itself.,Napełnia się sama.

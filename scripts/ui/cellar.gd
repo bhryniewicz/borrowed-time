@@ -71,7 +71,6 @@ var _toasts: Array[Dictionary] = []  # {node, t}
 var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajdan)
 var _helper_popup: HelperPopup = null  # M6
 var _phase_hud: PhaseHud  # pętla piętra: licznik fal, boss, start fali, „Co dalej?”
-var _board: ReelWinBoard
 var _credit_offer: CreditHourOffer  # weksel na ścianie (Godzina na kredyt, 22.12.2026)
 var _perk_strip: PerkStrip
 var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
@@ -93,11 +92,6 @@ func _ready() -> void:
 	_top_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_top_layer)
-	var board := ReelWinBoard.new()  # wygrane automatu v2 – pole u góry, na środku pola gry (pod TopLayer)
-	board.panel = %SidePanel
-	add_child(board)
-	move_child(board, _top_layer.get_index())
-	_board = board
 	add_child(UiTip.new())  # dymki silnika: wygląd druków, nie zasłaniają wskazanego elementu
 	_credit_offer = CreditHourOffer.new()
 	_play.add_child(_credit_offer)
@@ -106,6 +100,8 @@ func _ready() -> void:
 	_play.move_child(floor_sign, _overlay.get_index())
 	_phase_hud = PhaseHud.new()
 	_phase_hud.sign_view = floor_sign
+	_phase_hud.start_button.panel = %SidePanel
+	_phase_hud.start_button.letters.reels = %SidePanel.reels()
 	_play.add_child(_phase_hud)
 	_play.move_child(_phase_hud, _credit_offer.get_index())  # nad światem, pod kwitem oferty, sztandarem i dymkami
 	_pay = PhasePaySlip.new()
@@ -188,7 +184,6 @@ func _process(delta: float) -> void:
 	else:
 		var snap := SurvivorBits.state()  # = Run.snapshot()
 		_phase_hud.sync(snap, delta)
-		_board.position.y = _phase_hud.top_keep()
 		_floor.sync(snap.get("floor", {}), snap.get("machines", []), delta)
 		_nests.mode.keep_clear = _roads.boards()
 		_nests.sync(snap, delta)

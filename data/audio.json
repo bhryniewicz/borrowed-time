@@ -949,14 +949,6 @@
       "status": "placeholder",
       "note": "30.12.2026 – zastępczo dźwięk dużego czasu"
     },
-    "reel_bonus_win_super_jackpot": {
-      "file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav",
-      "bus": "SFX",
-      "volume_db": -3,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "30.12.2026 – zastępczo dźwięk jackpotu"
-    },
     "reel_bonus_win_jackpot": {
       "file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav",
       "bus": "SFX",
@@ -1443,14 +1435,6 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "30.12.2026 – zastępczo dźwięk dużego czasu"
-    },
-    "reel_bonus_win_super_jackpot_v3": {
-      "file": "res://assets/sfx/v3/reel_bonus_win_jackpot.wav",
-      "bus": "SFX",
-      "volume_db": -2,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "30.12.2026 – zastępczo dźwięk jackpotu"
     },
     "reel_bonus_win_jackpot_v3": {
       "file": "res://assets/sfx/v3/reel_bonus_win_jackpot.wav",

@@ -73,9 +73,8 @@ func _start() -> void:
 	Run.earn(&"scrap", 20, &"probe")
 	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": Run.schematics.new_ids.duplicate()}})
 	var hud := get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
-	var panel := get_tree().root.find_children("*", "SidePanelJ4", true, false)[0] as SidePanelJ4
 	while not hud.visible or SceneTransition3D.covering(get_tree()) \
-			or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) or not panel.play_button().ready_to_press():
+			or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
 	hud.sign_view.clear()
 
