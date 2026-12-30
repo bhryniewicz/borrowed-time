@@ -1,5 +1,7 @@
-// Pokaz Ektoplazmy: ssawka Undevil Inc. (własny projekt: lejek z mosiądzu, turbina, szklany zbiornik, manometr, pistoletowy uchwyt) wciąga duszka.
-import { THREE, STEEL, STEEL2, BRASS, DARK, INK, metal, paint, map1, map2, add, lathe, hoop, rivets, stage, quad, PRE, NOISE, SMOKE, pfU, vecs, col, P, DT, GL, flat3 } from '/kit_ecto_czas/kit.js';
+// Pokaz Ektoplazmy: ssawka Undevil Inc. (własny projekt: ciemny lejek, turbina, szklany zbiornik, manometr, pistoletowy uchwyt) wciąga duszka.
+import * as KIT from '/kit_ecto_czas/kit.js';
+import { vec } from '/mat_presets.js';
+import { THREE, INK, metal, paint, map1, map2, add, lathe, rivets, stage, quad, PRE, NOISE, SMOKE, pfU, vecs, col, P, DT, GL, flat3 } from '/kit_ecto_czas/kit.js';
 import * as MT from '/kit_ecto_czas/matte.js';
 import { smoke as matSmoke } from '/matte_fluid.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -12,7 +14,14 @@ const st = stage([1400, 880]), { scene, at } = st, U = TANK.U, K = 0.82, TK = 0.
 const all = new THREE.Group(), g = new THREE.Group(), horn = new THREE.Group(), tank = new THREE.Group(), lid = new THREE.Group();
 scene.add(all); all.add(g); g.add(horn, tank); horn.rotation.z = Math.PI / 2; g.rotation.x = 0.10;
 tank.position.set(0.30, 1.16, 0); tank.scale.setScalar(TK); tank.add(lid);
-const LEATHER = paint(0x3a2320, 0.75), RUBBER = P ? flat3('#34333c') : paint(0x17161b, 0.65), GRIP = P ? flat3('#6b2a2b') : paint(0x4a1719, 0.62, map1);
+// Ssawka cała w ciemnym metalu, bez mosiądzu (decyzja autora 30.12.2026). `edged` = flat3 + płaska jasna krawędź od lewej-góry, żeby bryła odcinała się od sali.
+const edged = (color, edge) => { const m = flat3(color), base = m.onBeforeCompile; m.onBeforeCompile = (h) => { base(h); h.fragmentShader = h.fragmentShader.replace('#include <opaque_fragment>',
+  `{ vec3 en = normalize(normal); float nv = abs(dot(en, normalize(vViewPosition))); outgoingLight = mix(outgoingLight, ${vec(edge)}, smoothstep(.50, .42, nv) * smoothstep(-.05, .12, dot(en.xy, vec2(-.5, .86)))); }
+#include <opaque_fragment>`); }; m.customProgramCacheKey = () => `edged_${color}_${edge}`; return m; };
+const STEEL = P ? edged('#474957', '#8a8da0') : KIT.STEEL, STEEL2 = P ? edged('#393a46', '#74778a') : KIT.STEEL2, DARK = P ? flat3('#1f1f26') : KIT.DARK;
+const BRASS = P ? edged('#5a5c6c', '#9a9db0') : KIT.BRASS;   // obręcze i okucia: najjaśniejszy z ciemnych tonów
+const hoop = (to, y, r, w, mat = BRASS) => KIT.hoop(to, y, r, w, mat);
+const RUBBER = P ? flat3('#34333c') : paint(0x17161b, 0.65), GRIP = P ? edged('#2f2e38', '#5f6172') : paint(0x4a1719, 0.62, map1);
 
 // --- lejek i korpus: oś lokalna Y = do przodu dyszy ---
 lathe(horn, [[0.17, 0.30], [0.19, 0.46], [0.235, 0.66], [0.32, 0.86], [0.455, 1.04], [0.60, 1.15]], BRASS);
@@ -24,7 +33,7 @@ for (let i = 0; i < 6; i++) {  // stalowe żebra lejka
 const mouthU = { t: U.t, run: { value: 0 }, flash: U.flash };
 const inside = new THREE.Mesh(new THREE.LatheGeometry([[0.0, 0.42], [0.15, 0.44], [0.20, 0.66], [0.29, 0.86], [0.43, 1.05], [0.57, 1.15]].map((p) => new THREE.Vector2(...p)), 96), new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: mouthU,
   vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: P ? MT.mouth(P, NOISE) : `${NOISE} uniform float t, run, flash; varying vec3 p; void main(){ float r = length(p.xz) / .57, th = atan(p.z, p.x), s = vn(vec2(cos(th + r * 5. + t * 26.), sin(th + r * 5. + t * 26.)) * 3.5 + r);
+  fragmentShader: P ? MT.mouth(P, NOISE).replace('vec3(.030, .024, .020)', 'vec3(.018, .018, .026)') : `${NOISE} uniform float t, run, flash; varying vec3 p; void main(){ float r = length(p.xz) / .57, th = atan(p.z, p.x), s = vn(vec2(cos(th + r * 5. + t * 26.), sin(th + r * 5. + t * 26.)) * 3.5 + r);
     vec3 c = mix(vec3(.004, .006, .005), vec3(.055, .040, .024), smoothstep(.45, 1., r)) + vec3(.10, .42, .13) * run * (pow(s, 2.) * 1.6 * smoothstep(1.05, .3, r) + .9 * exp(-r * r * 9.)) + vec3(.4, .9, .4) * flash * exp(-r * r * 4.); gl_FragColor = vec4(c, 1.); }` }));
 horn.add(inside);
 const bodyL = (prof, mat) => lathe(horn, prof, mat);
@@ -34,10 +43,13 @@ bodyL([[0.26, -0.12], [0.36, -0.17], [0.385, -0.26], [0.385, -0.60], [0.36, -0.6
 hoop(horn, -0.22, 0.385, 0.036); hoop(horn, -0.64, 0.380, 0.036); rivets(horn, 14, 0.418, -0.22, 0.016, BRASS); rivets(horn, 14, 0.414, -0.64, 0.016, BRASS);
 bodyL([[0.27, -0.72], [0.25, -0.86], [0.17, -0.95], [0.0, -0.98]], BRASS);
 for (let i = 0; i < 9; i++) { const q = i / 9 * Math.PI * 2, m = add(horn, new RoundedBoxGeometry(0.045, 0.24, 0.03, 3, 0.012), DARK, Math.cos(q) * 0.385, -0.43, Math.sin(q) * 0.385); m.rotation.y = -q + Math.PI / 2; }  // szczeliny
-// tabliczka firmowa
-const plate = document.createElement('canvas'); plate.width = 512; plate.height = 150; { const x = plate.getContext('2d'); x.fillStyle = P ? P.metal.brass : '#b98b46'; x.fillRect(0, 0, 512, 150); x.strokeStyle = '#2a1a10'; x.lineWidth = 8; x.strokeRect(14, 14, 484, 122); x.fillStyle = '#24160e'; x.font = P ? 'bold 80px serif' : 'bold 66px serif'; x.textAlign = 'center'; x.fillText('UNDEVIL INC.', 256, 98, 440); }
-const plateT = new THREE.CanvasTexture(plate); plateT.colorSpace = THREE.SRGBColorSpace; plateT.anisotropy = 8;
-const PL = add(g, new THREE.PlaneGeometry(0.44, 0.13), P ? MT.flatTex(THREE, plateT) : new THREE.MeshPhysicalMaterial({ map: plateT, metalness: 0.75, roughness: 0.6 }), 0.42, 0.0, 0.425, false);
+// naklejka egzemplarza testowego na turbinie (zamiast mosiężnej tabliczki), wygięta po walcu i lekko krzywo przyklejona
+const tag = document.createElement('canvas'); tag.width = 512; tag.height = 576; { const x = tag.getContext('2d'); x.fillStyle = '#d8b5b5'; x.fillRect(0, 0, 512, 576); x.fillStyle = '#1b1a1d'; x.textAlign = 'center';
+  x.strokeStyle = '#1b1a1d'; x.lineJoin = 'round'; const big = (txt, h, y, sy, w) => { x.save(); x.translate(256, y); x.scale(1, sy); x.font = `bold ${h}px sans-serif`; x.lineWidth = w; x.strokeText(txt, 0, 0, 440); x.fillText(txt, 0, 0, 440); x.restore(); };
+  big('TEST', 178, 236, 1.40, 10); big('03', 300, 524, 1.05, 8); }  // grube litery: wygładzenie malarskie zjada cienkie kreski
+const tagT = new THREE.CanvasTexture(tag); tagT.colorSpace = THREE.SRGBColorSpace; tagT.anisotropy = 8;
+{ const geo = new THREE.PlaneGeometry(0.37, 0.42, 1, 24), q = geo.attributes.position, R0 = 0.425; for (let i = 0; i < q.count; i++) { const a = q.getY(i) / R0; q.setXYZ(i, q.getX(i), Math.sin(a) * R0, Math.cos(a) * R0); } geo.computeVertexNormals();
+  const m = add(g, geo, MT.flatTex(THREE, tagT), 0.43, 0, 0, false); m.rotation.z = 0.06; m.rotation.x = -0.08; }
 // uchwyt ze spustem
 const grip = add(g, new RoundedBoxGeometry(0.21, 0.62, 0.20, 5, 0.07), GRIP, 0.36, -0.62, 0); grip.rotation.z = 0.26;
 const butt = add(g, new RoundedBoxGeometry(0.27, 0.085, 0.25, 4, 0.03), BRASS, 0.445, -0.93, 0); butt.rotation.z = 0.26;
@@ -51,10 +63,10 @@ const trig = add(g, new RoundedBoxGeometry(0.045, 0.17, 0.05, 3, 0.02), STEEL, 0
 const dial = new THREE.Group(); g.add(dial); dial.position.set(-0.42, 0.56, 0.10);
 add(g, new THREE.CylinderGeometry(0.04, 0.055, 0.34, 20), BRASS, -0.40, 0.34, 0.04);
 { const b = lathe(dial, [[0.0, -0.05], [0.20, -0.05], [0.235, -0.02], [0.235, 0.05], [0.205, 0.075], [0.185, 0.06]], BRASS); b.rotation.x = Math.PI / 2; }
-const face = document.createElement('canvas'); face.width = face.height = 256; { const x = face.getContext('2d'); const gr = x.createRadialGradient(110, 100, 10, 128, 128, 130); gr.addColorStop(0, '#e8dcc0'); gr.addColorStop(1, '#9c8766'); x.fillStyle = P ? '#cdbd98' : gr; x.fillRect(0, 0, 256, 256); x.translate(128, 128); x.strokeStyle = '#a01818'; x.lineWidth = 16; x.beginPath(); x.arc(0, 0, 92, -0.55, 0.65); x.stroke(); x.strokeStyle = '#1d1512'; for (let i = 0; i <= 10; i++) { x.save(); x.rotate(-2.3 + i * 0.46); x.lineWidth = i % 5 ? 5 : 10; x.beginPath(); x.moveTo(0, -108); x.lineTo(0, i % 5 ? -88 : -78); x.stroke(); x.restore(); } }
+const face = document.createElement('canvas'); face.width = face.height = 256; { const x = face.getContext('2d'); const gr = x.createRadialGradient(110, 100, 10, 128, 128, 130); gr.addColorStop(0, '#e8dcc0'); gr.addColorStop(1, '#9c8766'); x.fillStyle = P ? '#24232a' : gr; x.fillRect(0, 0, 256, 256); x.translate(128, 128); x.strokeStyle = P ? '#7a2a2c' : '#a01818'; x.lineWidth = 16; x.beginPath(); x.arc(0, 0, 92, -0.55, 0.65); x.stroke(); x.strokeStyle = P ? '#d8b5b5' : '#1d1512'; for (let i = 0; i <= 10; i++) { x.save(); x.rotate(-2.3 + i * 0.46); x.lineWidth = i % 5 ? 5 : 10; x.beginPath(); x.moveTo(0, -108); x.lineTo(0, i % 5 ? -88 : -78); x.stroke(); x.restore(); } }
 const faceT = new THREE.CanvasTexture(face); faceT.colorSpace = THREE.SRGBColorSpace;
 add(dial, new THREE.CircleGeometry(0.195, 48), P ? MT.flatTex(THREE, faceT) : new THREE.MeshStandardMaterial({ map: faceT, roughness: 0.6 }), 0, 0, 0.052, false);
-const needle = new THREE.Group(); dial.add(needle); needle.position.z = 0.066; add(needle, new THREE.PlaneGeometry(P ? 0.034 : 0.022, 0.17), new THREE.MeshBasicMaterial({ color: col(0x7a0d0d) }), 0, 0.055, 0, false); add(needle, new THREE.SphereGeometry(0.022, 16, 12), BRASS, 0, 0, 0, false);
+const needle = new THREE.Group(); dial.add(needle); needle.position.z = 0.066; add(needle, new THREE.PlaneGeometry(P ? 0.034 : 0.022, 0.17), new THREE.MeshBasicMaterial({ color: P ? col(0xd8b5b5) : col(0x7a0d0d) }), 0, 0.055, 0, false); add(needle, new THREE.SphereGeometry(0.022, 16, 12), BRASS, 0, 0, 0, false);
 
 // --- zbiornik ---
 lathe(tank, [[0.655, -0.66], [0.655, -0.74], [0.60, -0.86], [0.45, -0.95], [0.34, -1.02], [0.33, -1.16]], STEEL2);

@@ -2,10 +2,10 @@
 # napisami (dokłada klasa pochodna) i na dole pole stempla (sheet_button.gd).
 extends "res://scripts/ui/encounter/sheet_button.gd"
 
-const BOX := Vector2(500, 640)
-const PAD := 40.0
-const W := 420.0
-const MID := 250.0
+const BOX := Bits.SHEET_BOX
+const PAD := Bits.SHEET_PAD
+const W := Bits.SHEET_W
+const MID := BOX.x * 0.5
 const STORY := Rect2(PAD, 64, W, 162)
 const STORY_PX := 23
 const RULE_Y := 236.0
@@ -17,7 +17,7 @@ const NAME := Rect2(PAD, 384, W, 46)
 const NAME_PX := 36
 const ABOUT := Rect2(PAD, 435, W, 62)
 const ABOUT_PX := 20
-const FIELD := Rect2(130, 503, 240, 84)
+const FIELD := Rect2(MID - 135.0, 503, 270, 84)
 
 
 func _init(story: String, at: Vector2, code: String, field := FIELD) -> void:

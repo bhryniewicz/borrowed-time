@@ -1349,7 +1349,7 @@ ENCOUNTER_N_SOULS_MANY,{n} Ectoplasm,{n} Ektoplazmy
 ENCOUNTER_N_SCRAP_ONE,{n} valve,{n} zawór
 ENCOUNTER_N_SCRAP_FEW,{n} valves,{n} zawory
 ENCOUNTER_N_SCRAP_MANY,{n} valves,{n} zaworów
-ENCOUNTER_GO_ROUTE,To move on click the glowing stop on the route bar.,Dalej: kliknij świecący przystanek na pasku trasy.
+ENCOUNTER_GO_ROUTE,Click the glowing stop on the route bar.,Kliknij świecący przystanek na pasku trasy.
 ACTION_CRYSTAL_TRADE_TAKE,Trade,Wymień
 ACTION_GIFT_TAKE,Take it,Odbierz
 ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą

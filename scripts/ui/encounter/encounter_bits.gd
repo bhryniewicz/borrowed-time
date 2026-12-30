@@ -12,8 +12,16 @@ const HEAD_X := 34.0
 const HEAD_Y := 22.0
 const HEAD_H := 25.0
 const HEAD_RIGHT := 26.0
-const SHEETS_RIGHT := 1884.0  # druki na ekranie 1920×1080: prawy brzeg i środek w pionie
-const SHEETS_MID := 600.0
+## Układ druków na ekranie 1920×1080 (autor 30.12.2026): od prawej krawędzi co najmniej 100 px, licząc z cieniem.
+const SHEETS_RIGHT := 1812.0
+const SHEETS_MID := 600.0  # środek w pionie
+const SHEET_BOX := Vector2(560, 640)  # jeden druk: Dar, złe eventy, Zakład; papier ma 600 px, więc bez rozciągania
+const SHEET_PAD := 40.0
+const SHEET_W := SHEET_BOX.x - SHEET_PAD * 2.0
+const SHEET_COL_W := 232.0  # jedna z dwóch kolumn (pola ze znakami)
+const TRADE_BOX := Vector2(340, 400)  # trzy druki Pasera
+const TRADE_GAP := 10.0
+const TRADE_MID := 520.0
 const TAIL := 24  # oderwany brzeg papieru
 const TAIL_BLEND := 24
 
@@ -121,9 +129,9 @@ static func arrow(mid: Vector2) -> Control:
 	return a
 
 
-## Lewy górny róg druku przy prawym brzegu ekranu, na wspólnej wysokości.
-static func sheet_at(box: Vector2) -> Vector2:
-	return Vector2(SHEETS_RIGHT - box.x, roundf(SHEETS_MID - box.y * 0.5))
+## Lewy górny róg druku (albo rzędu druków) przy prawym brzegu ekranu; `mid` – środek w pionie.
+static func sheet_at(box: Vector2, mid := SHEETS_MID) -> Vector2:
+	return Vector2(SHEETS_RIGHT - box.x, roundf(mid - box.y * 0.5))
 
 
 ## Odcisk spadający na druk; `done` – w chwili uderzenia. `still` – stoi od razu (wczytane spotkanie).

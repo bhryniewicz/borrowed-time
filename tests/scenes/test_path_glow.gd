@@ -1,5 +1,5 @@
-# Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce, w oczyszczonej sali
-# jeszcze jej nie ma (wejścia losuje dopiero następna sala), wraca przed następną falą;
+# Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce (zostaje szara linia),
+# w oczyszczonej sali jeszcze jej nie ma (wejścia losuje dopiero następna sala), wraca przed następną falą;
 # barwa wg piętra; łamane te same, po których idą stwory.
 extends GutTest
 
@@ -50,21 +50,52 @@ func test_shown_while_the_horde_waits_hidden_in_a_fight_and_back() -> void:
 	_sync()
 	for id: String in on + [GLOW.LOOP_ID]:
 		assert_false(_glow.lit(id), id)
+		assert_true(_glow.lined(id), "szara linia: " + id)
+	var gone := {}
 	for i in 4000:
 		if Run.phase.phase != PhaseSystem.WAVE:
 			break
+		_sync()
+		for id: String in on:
+			if not _glow.lined(id):
+				gone[id] = true
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
+	assert_eq(gone, {}, "linia trwa, także gdy wszyscy już weszli")
 	assert_eq(Run.phase.phase, PhaseSystem.CLEARED)
 	_sync()
+	assert_false(_glow.lined(GLOW.LOOP_ID), "po fali linia znika")
 	assert_false(_glow.lit(GLOW.LOOP_ID), "oczyszczona sala: wejścia następnej jeszcze nieznane")
 	assert_true(FLOW.until(PhaseSystem.HORDE_READY), "przez przystanki trasy do sali hordy")
 	_sync()
 	assert_true(_glow.lit(GLOW.LOOP_ID), "wraca przed następną falą")
+	assert_false(_glow.lined(GLOW.LOOP_ID))
 	on = _active()
 	assert_gt(on.size(), 0)
 	for id: String in on:
 		assert_true(_glow.lit(id), id)
+
+
+func test_planning_in_a_fight_brings_the_neon_back() -> void:
+	assert_true(FLOW.until(PhaseSystem.WAVE))
+	_sync()
+	_roads.planning = true
+	_sync()
+	assert_true(_glow.lit(GLOW.LOOP_ID))
+	assert_false(_glow.lined(GLOW.LOOP_ID))
+	_roads.planning = false
+	_sync()
+	assert_false(_glow.lit(GLOW.LOOP_ID))
+	assert_true(_glow.lined(GLOW.LOOP_ID))
+
+
+func test_reduced_motion_swaps_at_once() -> void:
+	Settings.reduce_motion = true
+	_sync(0.01)
+	assert_true(FLOW.until(PhaseSystem.WAVE))
+	_sync(0.01)
+	assert_false(_glow.lit(GLOW.LOOP_ID))
+	assert_eq((_glow._lines[GLOW.LOOP_ID] as Line2D).modulate.a, 1.0)
 
 
 func test_tint_goes_by_floor() -> void:

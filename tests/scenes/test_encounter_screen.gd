@@ -6,6 +6,7 @@ const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const PATH := "phase.route.encounters."
 const Route := preload("res://scripts/systems/floor_route.gd")
 const MYSTERY := "phase.route.choice.mystery.weights"
+const EncounterBits := preload("res://scripts/ui/encounter/encounter_bits.gd")
 const RICH := 900
 const POOR := 1
 
@@ -69,6 +70,19 @@ func test_opens_alone_with_the_route_bar_and_leaves_by_it() -> void:
 		await wait_process_frames(2)
 		assert_eq(tabs.open_tab, &"")
 		assert_false(tabs.button(&"machines").disabled)
+		Flow.stop()
+
+
+## Druki stoją co najmniej 100 px od prawej krawędzi ekranu (razem z cieniem) i pod napisem „Dalej…”.
+func test_sheets_keep_away_from_the_right_edge() -> void:
+	for kind: String in EncounterScreen.VIEWS:
+		var s := await _meet(kind)
+		var sheets := s.view.find_children("Sheet", "TextureRect", true, false)
+		assert_eq(sheets.size(), 3 if kind == "crystal" else 1, kind)
+		for t: Control in sheets:
+			var r: Rect2 = s.view.get_global_transform().affine_inverse() * t.get_global_rect()
+			assert_lte(r.end.x + EncounterBits.SHADOW.x, EncounterScreen.STAGE.x - 100.0, kind)
+			assert_gt(r.position.y, 150.0, kind)
 		Flow.stop()
 
 

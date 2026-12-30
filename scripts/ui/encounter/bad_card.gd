@@ -22,7 +22,7 @@ const CROSS_PX := Vector2(143, 100)
 const NOTE := Rect2(PAD, 390, W, 96)  # wpis w książce usterek
 const NOTE_PX := 26
 # dwie kolumny
-const COL := Vector2(202, 134)  # pole ze znakiem
+const COL := Vector2(Bits.SHEET_COL_W, 134)  # pole ze znakiem
 const COL_Y := 456.0
 const CAP := Vector2(246, 28)  # y, wysokość
 const COL_ICON := 80.0

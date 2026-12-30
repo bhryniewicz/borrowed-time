@@ -373,7 +373,7 @@
       "wanted": {"edge_color": "GOLD", "edge_px": 2.0, "edge_alpha": 1.0, "edge_low": 1.0, "halo_alpha": 0.6}
     },
     "path_glow": {
-      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo, w jakim fale jasności płyną w stronę marszu (drobne iskrzenie dwa razy szybciej); core_w – szerokość jasnej nici w px; near_w / near – zasięg i siła żaru tuż przy nici; halo_w / halo – zasięg i siła szerokiej poświaty; wave_px / spark_px – długość fali i drobnego iskrzenia; shimmer – siła mienienia (0 = świeci równo, jak przy „Ogranicz ruch”); shade – krycie poświaty; brightness – całość; core_white – ile bieli w nici; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie",
+      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie i zostaje cienka szara linia bez poświaty (30.12.2026, decyzja autora): wave_line – width_px, color (token Pal), alpha. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo, w jakim fale jasności płyną w stronę marszu (drobne iskrzenie dwa razy szybciej); core_w – szerokość jasnej nici w px; near_w / near – zasięg i siła żaru tuż przy nici; halo_w / halo – zasięg i siła szerokiej poświaty; wave_px / spark_px – długość fali i drobnego iskrzenia; shimmer – siła mienienia (0 = świeci równo, jak przy „Ogranicz ruch”); shade – krycie poświaty; brightness – całość; core_white – ile bieli w nici; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie neonu (fade_out_s także pojawianie się i znikanie szarej linii)",
       "floors": ["green", "blue", "violet", "gold"],
       "speed_px_s": 95,
       "core_w": 1.2,
@@ -390,7 +390,8 @@
       "mouth_px": 60,
       "join_px": 3,
       "fade_in_s": 0.7,
-      "fade_out_s": 0.9
+      "fade_out_s": 0.3,
+      "wave_line": {"width_px": 2.0, "color": "STEEL_DARK", "alpha": 0.8}
     },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",

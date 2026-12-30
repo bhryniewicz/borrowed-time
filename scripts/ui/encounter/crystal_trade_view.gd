@@ -7,10 +7,9 @@ const Card := preload("res://scripts/ui/encounter/crystal_trade_card.gd")
 const Trade := preload("res://scripts/systems/encounters/crystal_trade.gd")
 const TITLE := "UI_CHOICE_CRYSTAL"
 const BG := &"encounter_fence_bg"
-const GAP := 10.0
 
 var buttons: Array[Control] = []
-var bg_zoom := 1.08  # tło przesunięte w lewo: latarnia mieści się obok druków
+var bg_zoom := 1.2  # tło przesunięte w lewo: latarnia mieści się obok druków
 var _shell: Control
 
 
@@ -25,8 +24,9 @@ static func title(_met: Dictionary) -> String:
 func build(shell: Control, met: Dictionary) -> void:
 	_shell = shell
 	var offers: Array = met["data"]["offers"]
-	var step := Card.BOX.x + GAP
-	var at := Card.Bits.sheet_at(Vector2(offers.size() * step - GAP, Card.BOX.y))
+	var gap := Card.Bits.TRADE_GAP
+	var step := Card.BOX.x + gap
+	var at := Card.Bits.sheet_at(Vector2(offers.size() * step - gap, Card.BOX.y), Card.Bits.TRADE_MID)
 	var met_no := Run.phase.depth * offers.size()  # na innym piętrze inne opisy
 	for i in offers.size():
 		var o: Dictionary = offers[i]

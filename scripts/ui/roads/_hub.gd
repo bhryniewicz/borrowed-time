@@ -1,6 +1,7 @@
 # Drogi i zapowiedź fali w Piwnicy (27.12.2026, pętla piętra z drogami): na posadzce świetlna trasa (path_glow,
 # 29.12.2026), wyrwy (entry_view), a nad światem tabliczki przy wejściach (wave_sign). Trasa świeci, gdy horda stoi
-# (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia i obchód; w walce gaśnie.
+# (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia i obchód; w walce zostaje cienka szara
+# linia.
 # Czyta `run.room`, `run.phase.incoming` i `run.chute.rings` ze snapshotu; bez dróg (puste `run.room`) nic nie rysuje.
 extends Node
 
@@ -19,6 +20,7 @@ var _signs := Control.new()
 var _glow := GLOW.new()
 var _entries: Dictionary = {}  # id -> ENTRY
 var _boards: Dictionary = {}  # id -> SIGN
+var _walked: Dictionary = {}  # wejścia trwającej fali; zapowiedź gubi te, którymi wszyscy już weszli
 var _sig := ""
 
 
@@ -58,8 +60,11 @@ func sync(snap: Dictionary, delta: float) -> void:
 	var boss: Dictionary = incoming.get("boss", {})
 	var moving := str((phase.get("transition", {}) as Dictionary).get("kind", "")) != ""
 	_signs.visible = not moving
-	_glow.sync(active, planning or str(incoming.get("state", "")) == "next", int(phase.get("depth", 1)), delta)
-	var near := _near_entry((snap.get("chute", {}) as Dictionary).get("rings", []))
+	var rings: Array = (snap.get("chute", {}) as Dictionary).get("rings", [])
+	var ahead := str(incoming.get("state", "")) == "next"
+	_track_walked(active, rings, ahead, now)
+	_glow.sync(active, planning or ahead, int(phase.get("depth", 1)), delta, _walked if now else {})
+	var near := _near_entry(rings)
 	for id: String in _boards:
 		var kind := str(boss.get("kind", "")) if str(boss.get("path_id", "")) == id else ""
 		(_boards[id] as SIGN).sync(active.get(id, {}), kind, now)
@@ -75,6 +80,17 @@ func boards() -> Array[Rect2]:
 		if b.is_visible_in_tree():
 			out.append(b.get_global_transform() * b.rect())
 	return out
+
+
+## Wejścia fali: z zapowiedzi sprzed startu, a w walce także te, którymi ktoś idzie albo jeszcze wejdzie.
+func _track_walked(active: Dictionary, rings: Array, ahead: bool, now: bool) -> void:
+	if not now:
+		_walked = active.duplicate() if ahead else {}
+		return
+	_walked.merge(active)
+	for v: Variant in rings:
+		if v is Dictionary and str(v.get("path_id", "")) != "":
+			_walked[str(v["path_id"])] = true
 
 
 ## Wejścia, w których ktoś jeszcze stoi albo dopiero z nich schodzi.

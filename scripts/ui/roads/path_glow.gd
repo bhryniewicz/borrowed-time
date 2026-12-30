@@ -1,6 +1,7 @@
 # Świetlna trasa stworów (autor 29.12.2026): gdy horda stoi, na posadzce świeci neonowa nić od wylotów po obchodzie –
 # dokładnie po łamanych, po których idą stwory (`run.room` ze snapshotu). Rysuje shaders/path_glow.gdshader, jeden
 # prostokąt na wejście i jeden na obchód. Kierunek marszu pokazuje płynące mienienie.
+# W fali (autor 30.12.2026) neon gaśnie, a na drodze zostaje cienka szara linia bez poświaty i ruchu (Line2D).
 # Barwa wg piętra, reszta liczb: balance.json `ui.path_glow`.
 # „Ogranicz ruch”: świeci równo, bez mienienia, i zapala się od razu.
 extends Control
@@ -18,6 +19,7 @@ const PASSED: Array[StringName] = [&"core_w", &"near_w", &"near", &"halo_w", &"h
 var _d: Dictionary = {}
 var _strips: Dictionary = {}  # id wejścia / loop -> ColorRect
 var _levels: Dictionary = {}  # id -> 0–1
+var _lines: Dictionary = {}  # id -> Line2D, szara linia w fali
 var _loop_len := 1.0
 var _flow := 0.0
 
@@ -37,6 +39,7 @@ static func tint_name(depth: int) -> String:
 func build(room: Dictionary) -> void:
 	UiBits.clear(self)
 	_strips.clear()
+	_lines.clear()
 	_levels.clear()
 	_d = DB.balance.get_value(CONFIG, {})
 	if room.is_empty() or _d.is_empty():
@@ -53,8 +56,8 @@ func build(room: Dictionary) -> void:
 		_strip(str(p["path_id"]), pts, _lengths(pts, at[int(p["join"])] - own[-1]), true)
 
 
-## `active` – wejścia następnej fali, `on` – horda stoi.
-func sync(active: Dictionary, on: bool, depth: int, delta: float) -> void:
+## `active` – wejścia następnej fali, `on` – horda stoi; `walked` – wejścia trwającej fali ({} – nie ma walki).
+func sync(active: Dictionary, on: bool, depth: int, delta: float, walked := {}) -> void:
 	if _strips.is_empty():
 		return
 	var still := Settings.reduce_motion
@@ -66,6 +69,7 @@ func sync(active: Dictionary, on: bool, depth: int, delta: float) -> void:
 		var to := 1.0 if on and (id == LOOP_ID or active.has(id)) else 0.0
 		var time := float(_d["fade_in_s"] if to > 0.0 else _d["fade_out_s"])
 		_levels[id] = move_toward(float(_levels[id]), to, 1.0 if still else delta / maxf(time, 0.01))
+		_sync_line(id, to == 0.0 and not walked.is_empty() and (id == LOOP_ID or walked.has(id)), delta)
 		var strip := _strips[id] as ColorRect
 		strip.visible = _levels[id] > 0.0
 		if not strip.visible:
@@ -83,8 +87,35 @@ func lit(id: String) -> bool:
 	return _strips.has(id) and (_strips[id] as Control).visible
 
 
+## Czy widać szarą linię fali: wejście `id` albo obchód (`loop`).
+func lined(id: String) -> bool:
+	return _lines.has(id) and (_lines[id] as Line2D).visible
+
+
 func tint() -> Color:
 	return (_strips[LOOP_ID].material as ShaderMaterial).get_shader_parameter(&"tint")
+
+
+func _sync_line(id: String, on: bool, delta: float) -> void:
+	var line := _lines[id] as Line2D
+	var step := 1.0 if Settings.reduce_motion else delta / maxf(float(_d["fade_out_s"]), 0.01)
+	line.modulate.a = move_toward(line.modulate.a, 1.0 if on else 0.0, step)
+	line.visible = line.modulate.a > 0.0
+
+
+func _line(id: String, points: Array[Vector2]) -> void:
+	var cfg: Dictionary = _d["wave_line"]
+	var line := Line2D.new()
+	line.points = PackedVector2Array(points)
+	line.position = Vector2(0.5, 0.5)  # środek piksela, jak nić neonu
+	line.width = float(cfg["width_px"])
+	line.default_color = Color(TabBackdrop.tok(cfg["color"]), float(cfg["alpha"]))
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.antialiased = true
+	line.modulate.a = 0.0
+	line.visible = false
+	add_child(line)
+	_lines[id] = line
 
 
 func _strip(id: String, points: Array[Vector2], at: PackedFloat32Array, entry: bool) -> void:
@@ -115,6 +146,7 @@ func _strip(id: String, points: Array[Vector2], at: PackedFloat32Array, entry: b
 	add_child(c)
 	_strips[id] = c
 	_levels[id] = 0.0
+	_line(id, points)
 
 
 static func _points(raw: Array) -> Array[Vector2]:
