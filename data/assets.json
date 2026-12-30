@@ -13310,7 +13310,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, kreska pod kategoriami. Bez tekstów.",
+      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -13326,7 +13326,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, kreska pod kategoriami. Bez tekstów.",
+      "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -13342,7 +13342,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 30.12.2026 – ROBOCZE)",
-      "note": "Kreska działu na druku raportu (SummarySheet.rule), przezroczysta.",
+      "note": "Kreska działu na druku raportu, przezroczysta – NIEUŻYWANA od 30.12.2026 (działy oddzielają same tytuły).",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -13358,7 +13358,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "source": "art/v3/gen_summary_art.py (proceduralnie, 30.12.2026 – ROBOCZE)",
-      "note": "Przerywane pole pieczątki na druku raportu (SummarySheet.place_field), przezroczyste.",
+      "note": "Przerywane pole pieczątki na druku raportu (SummarySheet.field), przezroczyste.",
       "display_scale": 1.0,
       "filter": "linear"
     },

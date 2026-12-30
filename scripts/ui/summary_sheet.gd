@@ -12,16 +12,13 @@ signal finished
 
 const ART := &"form_report"
 const ART_FAIL := &"form_report_fail"
-const ART_RULE := &"form_report_rule"
 const ART_FIELD := &"form_report_field"
 const ART_PAD := Vector2(2, 2)  # grafika pola ma zapas na grubość kresek
 const SIZE := Vector2(800, 1032)
-const BAND_X := 28.0  # pasek i kreski na papierze: 28…778 (gen_summary_art.py)
 const TEXT_X := 36.0
 const TEXT_W := 734.0
-const RULE := Vector2(751, 2)
 const FIELD := Vector2(300, 146)  # przerywane pole pieczątki
-const FIELD_AT := Vector2(478, 12)  # od kreski nad RAZEM
+const FIELD_AT := Vector2(478, 652)
 const SHADOW := Vector2(8, 10)
 const SHADOW_A := 0.6
 const SLIDE_S := 0.38
@@ -73,16 +70,7 @@ func body() -> Control:
 	return _body
 
 
-## Kreska działu przez całą szerokość druku.
-func rule(y: float) -> void:
-	_print(ART_RULE, Rect2(Vector2(BAND_X, y), RULE))
-
-
-## Przerywane pole pieczątki przy RAZEM, którego górna kreska leży na `y`.
-func place_field(y: float) -> void:
-	_field.position = FIELD_AT + Vector2(0, y)
-
-
+## Przerywane pole pieczątki.
 func field() -> Rect2:
 	return Rect2(_field.position, FIELD)
 

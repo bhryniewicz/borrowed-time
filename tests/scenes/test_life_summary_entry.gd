@@ -117,10 +117,10 @@ func test_unlocked_section_only_with_items() -> void:
 		s._finish_all()
 		assert_string_contains(s._unlocks.text, tr("UI_SUMMARY_FLOORS_FMT").format({"from": 6, "to": 8}))
 		assert_eq(s._unlocks.text.to_upper().find(tr("CHAR_BUTCHER_NAME").to_upper()), 0)
-		assert_lt(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, _label(s, tr("UI_TOTAL")).position.y, "nad RAZEM")
+		assert_lt(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, s._total_num.position.y, "nad kwotą")
 		await wait_physics_frames(2)
 		assert_eq(s._unlocks.size, s.UNLOCK_BOX.size, "mieści się w sekcji")
-		assert_lt(s._unlocks.get_rect().end.y, s._total_y, "nad kreską RAZEM")
+		assert_lt(s._unlocks.get_rect().end.y, s._sheet.field().position.y, "nad polem pieczątki")
 	TranslationServer.set_locale("en")
 
 
@@ -131,7 +131,7 @@ func _rows(n: int) -> Array:
 	return out
 
 
-## Sześć wierszy, oferta, ODBLOKOWANO i RAZEM naraz: jedno pod drugim, nad strzałką; odstęp wierszy zawsze ten sam.
+## Sześć wierszy, ODBLOKOWANO, oferta i kwota naraz: jedno pod drugim, nad strzałką; odstęp wierszy zawsze ten sam.
 func test_full_report_fits() -> void:
 	for n: int in [0, 4, 6]:
 		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "scar_rows": _rows(n),
@@ -146,11 +146,31 @@ func test_full_report_fits() -> void:
 			if i > 0:
 				assert_eq(r.position.y - (bases[i - 1] as Label).position.y, s.ROW_PITCH)
 			y = r.end.y
-		assert_gte(s._gamble.position.y, y, "oferta pod wierszami")
-		assert_gte(s._total_y - s.UNLOCK_H, s._gamble.get_rect().end.y, "ODBLOKOWANO pod ofertą")
-		assert_gte(s._total_y, s._unlocks.get_rect().end.y)
-		assert_lt(s._total_num.get_rect().end.y, s.TOTAL_END_MAX, "kwota nad dolną kreską")
-		assert_lt(s.TOTAL_END_MAX, s._next_btn.position.y, "RAZEM nad strzałką")
+		assert_gte(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, y, "ODBLOKOWANO pod wierszami")
+		assert_gte(s._gamble.position.y, s._unlocks.position.y + s.UNLOCK_BOX.size.y, "oferta pod ODBLOKOWANO")
+		assert_gte(s._total_num.position.y, s._gamble.get_rect().end.y - 8.0, "kwota pod ofertą")
+		assert_lt(s._total_icon.get_rect().end.y, s._next_btn.position.y, "kwota nad strzałką")
+
+
+## Działy oddzielają same tytuły tym samym pismem: PODSUMOWANIE, PREMIE (tylko z wierszami), ODBLOKOWANO; znaki
+## i kwota Udziałów bez żadnego podpisu.
+func test_sections_have_titles_only() -> void:
+	for n: int in [0, 4, 6]:
+		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "scar_rows": _rows(n),
+			"unlocked_items": [WHO]})
+		var texts := _typed(s).map(func(l: Label) -> String: return l.text)
+		assert_eq(texts.has(tr("UI_SUMMARY_BONUSES")), n > 0)
+		var titles := [_label(s, tr("UI_SUMMARY_STATS")), _label(s, tr("UI_SUMMARY_UNLOCKED"))]
+		if n > 0:
+			titles.insert(1, _label(s, tr("UI_SUMMARY_BONUSES")))
+		for i in titles.size():
+			assert_eq(titles[i].get_theme_font(&"font"), titles[-1].get_theme_font(&"font"))
+			assert_eq(titles[i].get_theme_font_size(&"font_size"), titles[-1].get_theme_font_size(&"font_size"))
+			if i > 0:
+				assert_gt(titles[i].position.y, titles[i - 1].position.y)
+		for l: Label in _typed(s):
+			if l != s._total_num:
+				assert_lt(l.position.y, s._gamble.position.y, "bez podpisu przy znakach i kwocie: " + l.text)
 
 
 ## Wygrany zakład dokłada cyfrę: znak waluty nie wchodzi na kwotę.
@@ -161,11 +181,11 @@ func test_icon_moves_with_longer_total() -> void:
 	assert_gte(s._total_icon.position.x, s._total_num.get_rect().end.x)
 
 
-## Bez oferty sekcja ODBLOKOWANO nie rusza RAZEM.
+## Wiersze i ODBLOKOWANO nie ruszają kwoty ani pola pieczątki.
 func test_total_stays_in_place() -> void:
 	for n: int in [0, 4, 6]:
 		for items: Array in [[], [WHO]]:
-			assert_eq(_screen({"scar_rows": _rows(n), "unlocked_items": items})._total_y, LifeSummaryScreen.TOTAL_MIN_Y)
+			assert_eq(_screen({"scar_rows": _rows(n), "unlocked_items": items})._total_y, LifeSummaryScreen.TOTAL_Y)
 
 
 ## Kurs po decyzji o premii może coś otworzyć – sekcja pojawia się na gotowym raporcie.
@@ -177,7 +197,7 @@ func test_unlocks_refresh_after_gamble() -> void:
 	await _choose(s, false)
 	assert_not_null(s._unlocks)
 	assert_eq(s._unlocks.visible_characters, -1)
-	assert_lt(s._gamble.get_rect().end.y, s._total_y - s.UNLOCK_H, "miejsce czekało pod polami")
+	assert_lte(s._unlocks.get_rect().end.y, s._gamble.position.y, "miejsce czekało nad polami")
 	GameAPI.last_summary["unlocked_items"] = []
 
 
@@ -403,7 +423,7 @@ func test_gamble_lives_on_the_report() -> void:
 		assert_lt(faded.a, 0.6)
 		assert_eq(f.find_children("*", "PanelContainer", true, false), [], "bez karteczki")
 	assert_lt(g._stake.position.x, g._take.position.x, "z lewej moneta, z prawej dłoń")
-	assert_lt(g.get_rect().end.y, _label(s, tr("UI_TOTAL")).position.y, "pola nad RAZEM")
+	assert_lt(g.get_rect().end.y, s._total_y, "pola nad kwotą")
 
 
 func test_coin_lands_in_the_middle_of_the_screen() -> void:

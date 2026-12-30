@@ -1,6 +1,6 @@
 # SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). Pod
-# wierszami premii (`top`), nad ODBLOKOWANO i RAZEM, dwa równe pola na całą szerokość druku na pieczątkę ze znakami, jak
-# w Dziale Umów:
+# ODBLOKOWANO (`top`; autor 30.12.2026), nad kwotą Udziałów i bez tytułu, dwa równe pola na całą szerokość druku
+# na pieczątkę ze znakami, jak w Dziale Umów:
 # z lewej moneta – WSZYSTKO ALBO NIC, z prawej dłoń – BIORĘ (premia bez zmian), bez szans i kwot
 # (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
 # (`SummarySheet.show_field`). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
@@ -12,7 +12,7 @@ extends SummaryGamble
 
 const BOX := Vector2(369, 142)
 const STAKE := Rect2(Vector2(28, 0), BOX)
-const TAKE := Rect2(Vector2(409, 0), BOX)  # prawy brzeg = brzeg kresek druku
+const TAKE := Rect2(Vector2(409, 0), BOX)  # prawy brzeg = brzeg paska druku
 const IN_S := 0.2
 const REST_S := 0.15  # od powrotu raportu do pieczątki
 const SignField := preload("res://scripts/ui/paper_sign_field.gd")

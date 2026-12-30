@@ -138,7 +138,6 @@ UI_SUMMARY_VOID,NOT APPROVED,NIE ZATWIERDZONO
 UI_SUMMARY_GAMBLE_TAKE,TAKE IT,BIORĘ
 UI_NEXT_STEP,NEXT,DALEJ
 UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
-UI_TOTAL,TOTAL,RAZEM
 UI_STAT_CLEANED,CLEANED,WYCZYSZCZONO
 UI_STAT_SPARED,SPARED,OSZCZĘDZENI
 UI_STAT_SURVIVORS,SURVIVORS,OCALENI
@@ -838,6 +837,8 @@ UI_REPAIR_LIFE_FMT,LIFE {hp} / {max},ŻYCIE {hp} / {max}
 UI_REPAIR_WORKS,In working order,Sprawna
 UI_REPAIR_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
 UI_SUMMARY_REASON_FMT,Reason: {reason},Powód: {reason}
+UI_SUMMARY_STATS,SUMMARY,PODSUMOWANIE
+UI_SUMMARY_BONUSES,BONUSES,PREMIE
 UI_SUMMARY_UNLOCKED,UNLOCKED,ODBLOKOWANO
 UI_SUMMARY_FLOORS_FMT,Floors {from}–{to},Piętra {from}–{to}
 UI_HR_FLOORS_OPEN,"Please take a look: the lower floors are open. We have no map, so please do not ask for one.","Proszę spojrzeć: niższe piętra są otwarte. Mapy nie mamy, proszę o nią nie pytać."
