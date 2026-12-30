@@ -7,11 +7,12 @@
 # (`ui.route_slide_s`; „Ogranicz ruch”, nowe piętro i wczytany zapis: od razu na miejscu).
 # Widać najwyżej `ui.route_max_visible` węzłów (28.12.2026): dłuższa trasa przesuwa się pod oknem razem z wózkiem,
 # a brzeg, za którym jest dalszy ciąg, blaknie. Okno nie zmienia szerokości przez całe piętro.
-# Klikalny jest tylko następny przystanek i tylko wtedy, gdy da się iść dalej (autor 30.12.2026): świecąca ramka
+# Świeci i jest klikalny tylko następny przystanek i tylko wtedy, gdy da się iść dalej (autor 30.12.2026): ramka
 # RouteGate (`gate`), klik zgłasza `pressed`. Reszta paska nie reaguje na mysz; fali pasek nie startuje.
 # Gdzie paska nie ma, mówi jedna lista: `NO_BAR_TABS`, `NO_BAR_PHASES` (`allowed`).
 # Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przez cały
 # czas – przed wejściem, w środku i po zaliczeniu – ma znak „?”; wylosowanego pokoju (`inside`) pasek nie zdradza.
+# Eventy na trasie (30.12.2026): `crystal` – Kryształarz, `gift` – Dar, `wager` – Zakład; znak daje `GATE.sign_of`.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
 extends Control
 
@@ -286,7 +287,7 @@ static func node_id(n: Dictionary, last := false) -> StringName:
 		return StringName(FMT % [FLOOR_BOSS, n["state"]])
 	var firm := firm_of(n)
 	var own := StringName(FMT % ["event_" + firm, n["state"]])
-	return own if firm != "" and UiAssets.has(own) else StringName(FMT % [kind, n["state"]])
+	return own if firm != "" and UiAssets.has(own) else StringName(FMT % [GATE.sign_of(kind), n["state"]])
 
 
 ## Cała trasa z końcami ramy.

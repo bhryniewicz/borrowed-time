@@ -7,6 +7,6 @@
   {"icon": "crown", "file": "assets/ui/reels/sym_crown.png", "canvas": [84, 84], "box": [71, 62], "at": [-1, -1], "edge": 2},
   {"icon": "hourglass", "file": "assets/ui/reels/sym_hourglass.png", "canvas": [84, 84], "box": [57, 72], "at": [1, 0], "gain": 1.0, "ramps": {"paper": "g1_face"}},
   {"icon": "seal", "file": "assets/ui/reels/sym_seal.png", "canvas": [84, 84], "box": [69, 69], "at": [0, 0], "gain": 0.98},
-  {"icon": "survivor", "file": "assets/ui/reels/sym_survivor.png", "canvas": [84, 84], "box": [46, 70], "at": [1, -1], "ramps": {"green": "g1_green", "cloth": "g1_robe"}},
+  {"icon": "survivor", "file": "assets/ui/reels/sym_survivor.png", "canvas": [84, 84], "box": [54, 80], "ink": 1.1, "ramps": {"green": "g1_fluid", "steel": "g1_iron", "cloth": "g1_beast", "wood": "g1_eye", "glass": "g1_shine"}},
   {"icon": "controller", "file": "assets/ui/reels/sym_controller_2.png", "canvas": [84, 84], "box": [69, 81], "at": [-1, -1]}
 ]

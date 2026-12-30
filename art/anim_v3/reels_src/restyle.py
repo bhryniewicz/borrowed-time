@@ -59,12 +59,12 @@ GLOSS = {"iron": "bone-shade", "blood": "bone-shade", "wax": "bone-shade", "bone
 # materiał główny symbolu (piksele neutralne) i czy chłodna szarość to żelazo
 MAIN = {
     "blood": ("blood", False), "soul": ("grace", False), "skull": ("bone", False), "key": ("iron", True),
-    "crown": ("blood", False), "hourglass": ("skin", False), "seal": ("wax", False), "survivor": ("skin", True),
+    "crown": ("blood", False), "hourglass": ("skin", False), "seal": ("wax", False),
     "big_blood": ("bone", True), "big_souls": ("iron", True), "big_sand": ("bone", True),
     "schematic": ("bone", True), "jackpot": ("bone", False), "scar": ("skin", False),
 }
 # symbole, w których zieleń łaski jest właściwa
-GRACE_OK = {"soul", "survivor", "big_souls"}
+GRACE_OK = {"soul", "big_souls"}
 
 _NOISE = None
 

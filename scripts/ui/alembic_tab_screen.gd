@@ -1,21 +1,21 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
-# alembik – pod kłódką / pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
+# alembik – pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
 # ScreenBanner, w prawym górnym rząd tabliczek kryształów (AlembicStore). Prawy panel zostaje; warstwa PanelTabs (bez
 # własnej CanvasLayer). Szans nie pokazuje nigdzie (autor 24.12.2026).
-# Bez przycisków (autor 21.12.2026): klik w zamkniętą przegrodę z ceną otwiera, pusta i warząca nie reagują.
+# Trzy naczynia są otwarte od początku życia, nic się nie kupuje (autor 29.12.2026).
+# Bez przycisków (autor 21.12.2026): klika się tylko gotowe naczynie, puste i warzące nie reagują.
 # Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
 # Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
 #
 # Dane (tylko odczyt): `Run.snapshot().alembic` – `chambers[]` (zapasowo `cauldrons[]`), `tables`;
-# `GameAPI.available_actions()` – `alembic_collect`, `alembic_distill`, `alembic_buy_cauldron` (enabled,
-# why_disabled, cost, preview).
+# `GameAPI.available_actions()` – `alembic_collect`, `alembic_distill` (enabled, preview).
 # Akcje tylko `GameAPI.decide`. Nic nie liczy.
 # Odświeżanie: zdarzenia EventBus (`TabBits.EVENTS`); co LIVE_S sam postęp warzących się komór.
 # Klik w gotowe naczynie zamienia prawy panel w maszynę losującą (AlembicDistillFlow, autor 24.12.2026): przejście
 # przez zieleń, kryształ, potem bierz albo destyluj dalej. W tym czasie widok naczynia stoi –
 # inaczej zdradziłby wynik przed bębnem.
-# Ruch: otwarcie komory (AlembicUnlock), wydobycie jak wygrana na automacie (AlembicWinFx – przy samym naczyniu, potem
+# Ruch: wydobycie jak wygrana na automacie (AlembicWinFx – przy samym naczyniu, potem
 # przelot do magazynu); „Ogranicz ruch” – bez nich.
 # API (kontrakt zakładki PanelTabs): `setup(args)` (przed add_child), sygnały `close_requested` (Esc / `close()` –
 # zwalnia host), `tab_requested`.
@@ -28,7 +28,6 @@ signal tab_requested(id: StringName, args: Dictionary)
 
 const GEO_PATH := "res://assets/sprites/v3/alembic_room/alembic-room.json"
 const CHAMBERS := 3
-const ROMAN: Array[String] = ["I", "II", "III"]
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
 const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; górna krawędź na linii tkaniny sztandaru
@@ -38,7 +37,7 @@ const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym 
 
 
 var _field: Control
-var _stage: Control  # scena przesuwana przy wstrząsie
+var _stage: Control  # tło i przegrody
 var _store: AlembicStore
 var _banner: ScreenBanner
 var _wins: Dictionary = {}  # kocioł → AlembicWinFx w toku
@@ -49,12 +48,9 @@ var _acts: Array = []
 var _chambers: Array = []  # znormalizowane: {idx, state, result, progress}
 var _live_t := 0.0
 var _dirty := false
-var _unlock: AlembicUnlock = null
 var _flow: AlembicDistillFlow = null
 var _flow_idx := -1
 var _tapes := ReelBonusFrames.new()  # taśmy przemiany panelu – wczytywane w tle, gdy naczynie jest gotowe
-var _shake := 0.0
-var _shake_t := 0.0
 
 
 func setup(_args: Dictionary) -> void:
@@ -138,19 +134,6 @@ func _process(delta: float) -> void:
 			for ch: Dictionary in _chambers:
 				if not _held(int(ch["idx"])):
 					_slots[int(ch["idx"])].live(ch)
-	if _shake > 0.0:  # wstrząs: scena całymi pikselami, wygasa
-		_shake_t += delta
-		var a := _shake * exp(-_shake_t * 14.0)
-		if a < 0.5:
-			_shake = 0.0
-			a = 0.0
-		_stage.position = Vector2(roundf(sin(_shake_t * 91.0) * a), roundf(cos(_shake_t * 73.0) * a * 0.7))
-
-
-func shake(px: float) -> void:
-	if not Settings.reduce_motion:
-		_shake = px
-		_shake_t = 0.0
 
 
 # --- dane -----------------------------------------------------------------------------------------------------------
@@ -169,7 +152,7 @@ func _read() -> void:
 	_read_chambers()
 
 
-## Komory: `alembic.chambers[]` (nowy kontrakt) albo `alembic.cauldrons[]`; brakujące do 3 – zamknięte.
+## Komory: `alembic.chambers[]` (nowy kontrakt) albo `alembic.cauldrons[]`.
 func _read_chambers() -> void:
 	_chambers.clear()
 	var src: Array = _al.get("chambers", _al.get("cauldrons", []))
@@ -181,8 +164,6 @@ func _read_chambers() -> void:
 		_chambers.append({"idx": int(c.get("idx", c.get("index", i))), "state": st,
 			"result": str(c.get("result", "")),
 			"progress": float(c.get("progress", 0.0))})
-	while _chambers.size() < CHAMBERS:
-		_chambers.append({"idx": _chambers.size(), "state": "locked", "result": "", "progress": 0.0})
 	if _chambers.size() > CHAMBERS:
 		_chambers.resize(CHAMBERS)
 
@@ -206,10 +187,6 @@ func _held(idx: int) -> bool:
 	return _wins.has(idx) or _flow_idx == idx
 
 
-func _buy_action() -> Dictionary:
-	return SurvivorBits.find(_acts, ["alembic_buy_cauldron"])
-
-
 func refresh() -> void:
 	if not Run.is_alive or _store == null:
 		return
@@ -218,8 +195,7 @@ func refresh() -> void:
 	if _chambers.any(func(ch: Dictionary) -> bool: return ch["state"] == "ready"):
 		_tapes.request(AlembicDistillPanel.TAPES)
 	for ch: Dictionary in _chambers:
-		# w trakcie otwierania przegrody widok zmienia dopiero koniec animacji; w trakcie wydobycia – samo wydobycie
-		if _unlock == null and not _held(int(ch["idx"])):
+		if not _held(int(ch["idx"])):
 			_fill_slot(ch)
 
 
@@ -245,57 +221,26 @@ func _add_crystal(to: Array[String], id: String) -> void:
 		to.append(id)
 
 
-## Przegroda: czy klik coś robi, dymek z ceną – wg stanu i akcji.
+## Przegroda wg stanu; klika się tylko gotowe naczynie, które można odebrać.
 func _fill_slot(ch: Dictionary) -> void:
 	var idx := int(ch["idx"])
-	var act := {"on": false, "tip": ""}
-	match str(ch["state"]):
-		"locked":
-			var buy := _buy_action()
-			if int((buy.get("preview", {}) as Dictionary).get("next", 0)) - 1 != idx:
-				act["tip"] = tr("UI_ALEMBIC_TAB_LOCKED_HINT")
-			else:
-				act["on"] = bool(buy.get("enabled", false))
-				act["tip"] = tr("UI_ALEMBIC_TAB_UNLOCK") if act["on"] else SurvivorBits.why(buy)
-				var souls := int((buy.get("cost", {}) as Dictionary).get("souls", 0))
-				act["tip"] = "%d %s · %s" % [souls, tr(TextFmt.plural_key("UI_SOULS", souls)), act["tip"]]
-		"ready":
-			act["on"] = bool(_collect_action(idx).get("enabled", false))
-			act["tip"] = tr("UI_ALEMBIC_TAB_COLLECT")
-	_slots[idx].sync(ch, act)
+	_slots[idx].sync(ch, ch["state"] == "ready" and bool(_collect_action(idx).get("enabled", false)))
 
 
 # --- akcje ----------------------------------------------------------------------------------------------------------
 
-## Klik w przegrodę – jedna akcja zależna od stanu.
+## Klik w przegrodę: gotowe naczynie – destylacja albo odbiór.
 func _on_chamber(idx: int) -> void:
-	if _unlock != null or _flow != null:
+	if _flow != null:
 		return
 	for ch: Dictionary in _chambers:
 		if int(ch["idx"]) == idx:
-			match str(ch["state"]):
-				"locked":
-					_buy(idx)
-				"ready":
-					if _can_distill(idx):
-						_distill(idx)
-					else:  # kryształ bez przejścia – nie ma w co grać
-						_collect(idx)
+			if ch["state"] == "ready":
+				if _can_distill(idx):
+					_distill(idx)
+				else:  # kryształ bez przejścia – nie ma w co grać
+					_collect(idx)
 			return
-
-
-func _buy(idx: int) -> void:
-	var slot := _slots[idx]
-	if not bool(SurvivorBits.decide(_buy_action()).get("ok", false)):
-		return
-	_unlock = AlembicUnlock.new()
-	_unlock.setup(shake, slot, float(_geo["floor_y"]))
-	_stage.add_child(_unlock)
-	_unlock.finished.connect(func() -> void:
-		_unlock.queue_free()
-		_unlock = null
-		refresh())
-	_dirty = true
 
 
 ## Maszyna losująca (AlembicDistillFlow).

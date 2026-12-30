@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Taśmy spoczynku i wygranej z dokładnych symboli (27.12.2026): te same ruchy co dotąd (art/anim_v3/reels_symbole.py),
-nowe rysunki z rysunki/, zegarek i jego wskazówki z watch.py. Potem: import Godota (flock).
+nowe rysunki z rysunki/, zegarek i jego wskazówki z watch.py (złapany demon ma własne: kapsula/tasmy.py). Potem: import Godota (flock).
 
 Użycie (z katalogu repo): python3 -B art/v3/three/ikony/G1/tasmy.py [symbol,symbol…]"""
 import sys

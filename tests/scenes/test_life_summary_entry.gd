@@ -79,53 +79,113 @@ func test_accept_on_ready_screen_goes_next() -> void:
 	assert_signal_emitted(s._next_btn, "pressed")
 
 
-func test_counters_killed_and_machines_only() -> void:
-	var s := _screen({"kills": 128, "spared": 46, "survivors": 7, "machines_built": 5})
-	s._finish_all()
-	var texts: Array[String] = []
-	for l: Node in s.find_children("*", "Label", true, false):
-		texts.append((l as Label).text)
-	for t: String in [tr("UI_STAT_KILLED"), tr("UI_STAT_MACHINES"), "128", "5"]:
-		assert_has(texts, t)
-	for t: String in [tr("UI_STAT_SPARED"), tr("UI_STAT_SURVIVORS"), "46", "7"]:
-		assert_does_not_have(texts, t)
-
-
-func test_boss_note_only_when_depth_opens() -> void:
-	assert_null(_screen({"won": true, "unlocked_floors": {}})._note)
-	var floors := {"from": 6, "to": 8, "lore_key": "LORE_BOSS_5", "character": "butcher"}
-	for locale: String in ["en", "pl"]:
-		TranslationServer.set_locale(locale)
-		var s := _screen({"won": true, "unlocked_floors": floors})
-		Settings.reduce_motion = true  # set_value przywraca też język ustawień
+## Jeden rząd: czas, wyczyszczone demony, Maszyny; podpis pod liczbą, nic się nie zachodzi i nie wychodzi z druku.
+func test_header_is_one_row_of_three() -> void:
+	for lang: String in ["en", "pl"]:
+		TranslationServer.set_locale(lang)
+		var s := _screen({"time_s": 7472.0, "kills": 1, "machines_built": 2, "cleared_total": 1280, "machines_total": 15})
 		s._finish_all()
-		Settings.reduce_motion = false
-		var n := s._note
-		assert_true(n.stamped(), "pieczątka bossa")
-		assert_eq((n.find_child("Lore", true, false) as Label).text, tr("LORE_BOSS_5"))
-		assert_eq((n.find_child("Unlocked", true, false) as Label).text,
-			tr("UI_SUMMARY_UNLOCKED_FMT").format({"from": 6, "to": 8}))
-		assert_eq((n.find_child("Who", true, false) as Label).text, tr("CHAR_BUTCHER_NAME"))
-		await wait_physics_frames(2)
-		for part: Array in [["Lore", n.LORE], ["Unlocked", n.OPENED], ["Who", n.WHO]]:
-			var l := n.find_child(part[0], true, false) as Label
-			assert_lte(l.get_minimum_size().y, (part[1] as Rect2).size.y, "%s %s mieści się" % [locale, part[0]])
-		assert_lte(s.NOTE_POS.x + n.SIZE.x, s.SHEET_POS.x, "obok raportu")
+		var end := 0.0
+		for part: Array in [["124:32", "UI_SUMMARY_TIME"], ["1280", "UI_STAT_CLEANED"], ["15", "UI_STAT_MACHINES"]]:
+			var num := _label(s, part[0])
+			var cap := _label(s, tr(part[1]))
+			assert_eq(num.position.x, cap.position.x)
+			assert_gt(cap.position.y, num.position.y, "podpis pod liczbą")
+			assert_gt(num.position.x, end)
+			end = maxf(num.get_rect().end.x, cap.get_rect().end.x)
+		assert_lte(end, SummarySheet.TEXT_X + SummarySheet.TEXT_W + 1.0, lang)
 	TranslationServer.set_locale("en")
 
 
-## Pierwsze odblokowanie w całej grze: punkt nad RAZEM i telefon z Kadr; bez `floors_news` – ani jednego.
-func test_floors_news_point_and_call() -> void:
-	var floors := {"from": 6, "to": 8, "lore_key": "LORE_BOSS_5", "character": "butcher"}
-	var quiet := _screen({"won": true, "unlocked_floors": floors, "floors_news": false})
-	assert_not_null(quiet._note, "kartka o bossie zostaje")
-	assert_null(quiet._call)
-	assert_null(quiet.find_child("FloorsNews", true, false))
-	var s := _screen({"won": true, "unlocked_floors": floors, "floors_news": true})
+func _label(s: LifeSummaryScreen, text: String) -> Label:
+	for l: Label in s._sheet.body().find_children("*", "Label", true, false):
+		if l.text == text:
+			return l
+	fail_test("brak napisu " + text)
+	return null
+
+
+const FLOORS := {"kind": "floors", "id": "floors", "name_key": "UI_SUMMARY_FLOORS_FMT", "args": {"from": 6, "to": 8}}
+const WHO := {"kind": "person", "id": "butcher", "name_key": "CHAR_BUTCHER_NAME", "args": {}}
+
+
+func test_unlocked_section_only_with_items() -> void:
+	assert_null(_screen({"won": true, "unlocked_items": []})._unlocks)
+	for lang: String in ["en", "pl"]:
+		TranslationServer.set_locale(lang)
+		var s := _screen({"won": true, "unlocked_items": [WHO, FLOORS]})
+		s._finish_all()
+		assert_string_contains(s._unlocks.text, tr("UI_SUMMARY_FLOORS_FMT").format({"from": 6, "to": 8}))
+		assert_eq(s._unlocks.text.to_upper().find(tr("CHAR_BUTCHER_NAME").to_upper()), 0)
+		assert_lt(_label(s, tr("UI_SUMMARY_UNLOCKED")).position.y, _label(s, tr("UI_TOTAL")).position.y, "nad RAZEM")
+		await wait_physics_frames(2)
+		assert_eq(s._unlocks.size, s.UNLOCK_BOX.size, "mieści się w sekcji")
+		assert_lt(s._unlocks.get_rect().end.y, s._total_y, "nad kreską RAZEM")
+	TranslationServer.set_locale("en")
+
+
+func _rows(n: int) -> Array:
+	var out := []
+	for i in n:
+		out.append({"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": i + 1})
+	return out
+
+
+## Sześć wierszy, oferta, ODBLOKOWANO i RAZEM naraz: jedno pod drugim, nad strzałką; odstęp wierszy zawsze ten sam.
+func test_full_report_fits() -> void:
+	for n: int in [0, 4, 6]:
+		var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "scar_rows": _rows(n),
+			"unlocked_items": [WHO, FLOORS]})
+		s._finish_all()
+		var y := SummarySheet.TEXT_X  # dół poprzedniego elementu
+		var bases := _typed(s).filter(func(l: Label) -> bool: return l.text == tr("SCARS_FOUND"))
+		assert_eq(bases.size(), n)
+		for i in n:
+			var r := (bases[i] as Label).get_rect()
+			assert_gte(r.position.y, y)
+			if i > 0:
+				assert_eq(r.position.y - (bases[i - 1] as Label).position.y, s.ROW_PITCH)
+			y = r.end.y
+		assert_gte(s._gamble.position.y, y, "oferta pod wierszami")
+		assert_gte(s._total_y - s.UNLOCK_H, s._gamble.get_rect().end.y, "ODBLOKOWANO pod ofertą")
+		assert_gte(s._total_y, s._unlocks.get_rect().end.y)
+		assert_lt(s._total_num.get_rect().end.y, s.TOTAL_END_MAX, "kwota nad dolną kreską")
+		assert_lt(s.TOTAL_END_MAX, s._next_btn.position.y, "RAZEM nad strzałką")
+
+
+## Wygrany zakład dokłada cyfrę: znak waluty nie wchodzi na kwotę.
+func test_icon_moves_with_longer_total() -> void:
+	var s := _screen({"scars_total": 58})
 	s._finish_all()
-	var point := s.find_child("FloorsNews", true, false) as Label
-	assert_eq(point.text, tr("UI_SUMMARY_FLOORS_OPEN_FMT").format({"from": 6, "to": 8}))
-	assert_lt(point.get_rect().end.y, s._total_num.position.y, "nad udziałami")
+	s._set_total(1160)
+	assert_gte(s._total_icon.position.x, s._total_num.get_rect().end.x)
+
+
+## Bez oferty sekcja ODBLOKOWANO nie rusza RAZEM.
+func test_total_stays_in_place() -> void:
+	for n: int in [0, 4, 6]:
+		for items: Array in [[], [WHO]]:
+			assert_eq(_screen({"scar_rows": _rows(n), "unlocked_items": items})._total_y, LifeSummaryScreen.TOTAL_MIN_Y)
+
+
+## Kurs po decyzji o premii może coś otworzyć – sekcja pojawia się na gotowym raporcie.
+func test_unlocks_refresh_after_gamble() -> void:
+	Settings.set_value(&"reduce_motion", true)
+	var s := _screen({"won": true, "scars_total": 22, "gamble": OFFER, "unlocked_items": []})
+	assert_null(s._unlocks)
+	GameAPI.last_summary["unlocked_items"] = [WHO]
+	await _choose(s, false)
+	assert_not_null(s._unlocks)
+	assert_eq(s._unlocks.visible_characters, -1)
+	assert_lt(s._gamble.get_rect().end.y, s._total_y - s.UNLOCK_H, "miejsce czekało pod polami")
+	GameAPI.last_summary["unlocked_items"] = []
+
+
+## Pierwsze odblokowanie pięter w całej grze: telefon z Kadr; bez `floors_news` – cisza.
+func test_floors_news_call() -> void:
+	assert_null(_screen({"won": true, "unlocked_items": [FLOORS], "floors_news": false})._call)
+	var s := _screen({"won": true, "unlocked_items": [FLOORS], "floors_news": true})
+	s._finish_all()
 	assert_true(s._call.active())
 	assert_eq(s._next_btn.mouse_filter, Control.MOUSE_FILTER_IGNORE, "strzałka czeka na koniec rozmowy")
 	watch_signals(s._next_btn)
@@ -133,7 +193,7 @@ func test_floors_news_point_and_call() -> void:
 	assert_eq(s._call.live.bubble._text, tr("UI_HR_FLOORS_OPEN"))
 	assert_true(s._call.live.bubble.next.visible, "ROZŁĄCZ")
 	for r: Rect2 in s._call.live.rects():
-		assert_lte(r.end.x, LifeSummaryScreen.NOTE_POS.x, "obok kartki o bossie")
+		assert_lte(r.end.x, LifeSummaryScreen.SHEET_POS.x, "obok raportu")
 	s._unhandled_input(_action(&"ui_accept"))
 	s._unhandled_input(_action(&"ui_accept"))
 	assert_true(s._call.done())
@@ -144,8 +204,7 @@ func test_floors_news_point_and_call() -> void:
 
 
 func test_call_rings_by_itself() -> void:
-	var s := _screen({"won": true, "floors_news": true, "unlocked_floors": {"from": 6, "to": 8,
-		"lore_key": "LORE_BOSS_5", "character": "butcher"}})
+	var s := _screen({"won": true, "floors_news": true, "unlocked_items": [FLOORS]})
 	s._finish_all()
 	assert_false(s._call.live.visible)
 	s._call._process(s._call.RING_AFTER_S)
@@ -197,7 +256,7 @@ func test_stamps_after_win_and_loss() -> void:
 
 ## Porzucone: skreślenie, liczniki i czas zostają, Udziałów 0, oferty premii nie ma nawet z ofertą w danych.
 func test_abandoned_has_stats_but_no_shares() -> void:
-	var s := _screen({"reason": "abandoned", "outcome": LevelSystem.OUTCOME_ABANDONED, "kills": 128,
+	var s := _screen({"reason": "abandoned", "outcome": LevelSystem.OUTCOME_ABANDONED, "cleared_total": 128,
 		"scars_total": 0, "gamble": OFFER})
 	s._finish_all()
 	assert_eq(_stamps(s), ["TornStamp"])
@@ -221,7 +280,7 @@ func test_abandon_run_report() -> void:
 
 
 func test_numbers_end_on_exact_values() -> void:
-	var s := _screen({"time_s": 872.9, "kills": 128, "scars_total": 40,
+	var s := _screen({"time_s": 872.9, "cleared_total": 128, "scars_total": 40,
 		"scar_rows": [{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 7}]})
 	s._finish_all()
 	assert_eq((s._sheet._counts[0]["label"] as Label).text, "14:32")
@@ -343,9 +402,8 @@ func test_gamble_lives_on_the_report() -> void:
 		assert_eq(faded, Color(Pal.VOID, faded.a), "wyblakły nadruk tym samym tuszem")
 		assert_lt(faded.a, 0.6)
 		assert_eq(f.find_children("*", "PanelContainer", true, false), [], "bez karteczki")
-	var total := s._total_icon.get_rect().end.x
 	assert_lt(g._stake.position.x, g._take.position.x, "z lewej moneta, z prawej dłoń")
-	assert_gt(g._stake.position.x, total, "pola nie zachodzą na RAZEM")
+	assert_lt(g.get_rect().end.y, _label(s, tr("UI_TOTAL")).position.y, "pola nad RAZEM")
 
 
 func test_coin_lands_in_the_middle_of_the_screen() -> void:

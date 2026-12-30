@@ -100,3 +100,25 @@ func test_base_boss_offers_close_or_deeper() -> void:
 	s.pick(0)
 	await wait_for_signal(s.decided, 2.0)
 	assert_signal_emitted_with_parameters(s, "decided", [StayScreen.CLOSE])
+
+
+## Zejście na dno: lista finałów z procentami zamiast wiersza z bossem, pieczęć firmy w wierszu jej piętra.
+func test_bottom_floor_lists_the_finals_with_chances() -> void:
+	TranslationServer.set_locale("en")
+	var d := _data(false)
+	d["next"].merge({"no": 8, "goal": {"floor_no": 8, "boss": "???"}, "firm": "nimbus", "paths": [
+		{"id": "nimbus", "name": "NIMBUS floors", "boss": "Fallen Angel", "pct": 75},
+		{"id": "wander", "name": "Unmarked", "boss": "The Biggest Order", "pct": 25}]}, true)
+	var card := _open(d).forms()[0]
+	for s: String in ["75%", "25%", "FALLEN ANGEL", "THE BIGGEST ORDER"]:
+		assert_has(_texts(card), s)
+	assert_does_not_have(_texts(card), "???")
+	assert_lt((card.find_child("FirmSeal", true, false) as Control).size.x, 100.0)
+
+
+## Na piętrach po drodze boss jest losowy – oferta nie daje listy.
+func test_only_the_bottom_has_a_list() -> void:
+	var path := {"id": "hell", "name_key": "UI_FLOOR_PATH_HELL", "boss": "", "boss_name": "", "pct": 100}
+	assert_eq(PhaseOfferFlow._paths([path]), [])
+	path.merge({"boss": "lucifer", "boss_name": "UI_BOSS_LUCIFER_NAME"}, true)
+	assert_eq(PhaseOfferFlow._paths([path])[0]["pct"], 100)

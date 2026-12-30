@@ -35,25 +35,25 @@ func test_wild_in_data() -> void:
 	assert_false(ReelWild.is_wild("blood"))
 	assert_false(ReelWild.is_wild(""))
 	assert_gt(float(ReelSystem.symbol_def("seal").get("weight", 0.0)), 0.0)
-	assert_eq(ReelWild.all_wild_sym(), "crown")
+	assert_eq(ReelWild.all_wild_sym(), "blood")
 
 
 func test_one_wild_counts_as_line_symbol() -> void:
-	var w := ReelSystem.wins_for(_grid("crown,seal,crown,a,b,c,d,e,f"))
+	var w := ReelSystem.wins_for(_grid("scrap,seal,scrap,a,b,c,d,e,f"))
 	assert_eq(w.size(), 1)
-	assert_eq(w[0]["sym"], "crown")
+	assert_eq(w[0]["sym"], "scrap")
 	assert_eq(w[0]["line"], 0)
-	assert_eq(w[0]["res"], "blood")
-	assert_almost_eq(float(w[0]["amount"]), 15.0, 0.001)
-	assert_eq(w[0]["grade"], 3)
+	assert_eq(w[0]["res"], "scrap")
+	assert_almost_eq(float(w[0]["amount"]), 2.0, 0.001)
+	assert_eq(w[0]["grade"], 2)
 	assert_eq(w[0]["wild_cells"], [1] as Array[int])
 	assert_eq(w[0]["cells"], [0, 1, 2] as Array[int])
 
 
 func test_two_wilds_count_as_remaining_symbol() -> void:
-	var w := ReelSystem.wins_for(_grid("seal,a,b,c,key,d,e,f,seal"))
+	var w := ReelSystem.wins_for(_grid("seal,a,b,c,soul,d,e,f,seal"))
 	assert_eq(_lines(w), [3])
-	assert_eq(w[0]["sym"], "key")
+	assert_eq(w[0]["sym"], "soul")
 	assert_eq(w[0]["res"], "souls")
 	assert_eq(w[0]["wild_cells"], [0, 8] as Array[int])
 
@@ -65,8 +65,8 @@ func test_mixed_line_with_two_different_symbols_misses() -> void:
 func test_all_wild_line_uses_all_wild_sym() -> void:
 	var w := ReelSystem.wins_for(_grid("seal,seal,seal,a,b,c,d,e,f"))
 	assert_eq(_lines(w), [0])
-	assert_eq(w[0]["sym"], "crown")
-	assert_almost_eq(float(w[0]["amount"]), 15.0, 0.001)
+	assert_eq(w[0]["sym"], "blood")
+	assert_almost_eq(float(w[0]["amount"]), 6.0, 0.001)
 	assert_eq(w[0]["wild_cells"], [0, 1, 2] as Array[int])
 	DB.balance.override("reels.wild.all_wild_sym", "")
 	assert_eq(ReelSystem.wins_for(_grid("seal,seal,seal,a,b,c,d,e,f")), [], "\"\" = linia z samych wildow nie placi")
@@ -115,7 +115,7 @@ func test_no_wild_behaviour_unchanged() -> void:
 
 
 func test_spin_payload_carries_wild_cells_and_pays() -> void:
-	# worek z samych wildow: kazda linia = all_wild_sym (crown, 15 Krwi) × 8 linii
+	# worek z samych wildow: kazda linia = all_wild_sym (Moneta) × 8 linii
 	DB.balance.override("reels.symbols.seal.weight", 1000000.0)
 	var blood := Run.blood
 	var got: Array = []
@@ -129,7 +129,7 @@ func test_spin_payload_carries_wild_cells_and_pays() -> void:
 	assert_eq(p["grid"], ["seal", "seal", "seal", "seal", "seal", "seal", "seal", "seal", "seal"])
 	assert_eq(p["wild_cells"], [0, 1, 2, 3, 4, 5, 6, 7, 8] as Array[int])
 	assert_eq((p["wins"] as Array).size(), ReelSystem.line_defs().size())
-	assert_eq(Run.blood - blood, 15 * ReelSystem.line_defs().size())
+	assert_eq(Run.blood - blood, int(ReelSystem.symbol_def("blood")["amount"]) * ReelSystem.line_defs().size())
 
 
 func test_same_seed_same_wilds() -> void:

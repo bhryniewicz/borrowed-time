@@ -192,7 +192,8 @@ func actions(reels: ReelSystem) -> Array[Dictionary]:
 	return out
 
 
-## Podglad: {id, effect, charge, max}; va banque + {chance, win: {blood, souls, sand}, lose: {...}} (kwoty liczba –
+## Podglad: {id, effect, charge, max}; va banque + {chance, win: {blood, souls, scrap, sand}, lose: {...}} (kwoty
+## liczba –
 ## zasada jawnych szans); blood_x2 + {mult}.
 func preview(reels: ReelSystem) -> Dictionary:
 	var fx := effect()
@@ -212,13 +213,14 @@ static func lose_amounts(t: Dictionary) -> Dictionary:
 	return {
 		ReelSystem.RES_BLOOD: mini(int(t.get(ReelSystem.RES_BLOOD, 0)), Run.blood),
 		ReelSystem.RES_SOULS: mini(int(t.get(ReelSystem.RES_SOULS, 0)), Run.souls),
+		ReelSystem.RES_SCRAP: mini(int(t.get(ReelSystem.RES_SCRAP, 0)), Run.scrap),
 		ReelSystem.RES_SAND: minf(float(t.get(ReelSystem.RES_SAND, 0.0)), sand_cap),
 	}
 
 
 static func _sum(t: Dictionary) -> float:
 	return float(t.get(ReelSystem.RES_BLOOD, 0)) + float(t.get(ReelSystem.RES_SOULS, 0)) \
-		+ float(t.get(ReelSystem.RES_SAND, 0.0))
+		+ float(t.get(ReelSystem.RES_SCRAP, 0)) + float(t.get(ReelSystem.RES_SAND, 0.0))
 
 
 ## Uzycie (sprawdz akcje wczesniej): zeruje ladunek, emituje reels_class_power_used {id, effect, charge_used, ...};
@@ -245,7 +247,7 @@ func resolved(fx: String, result: Dictionary) -> void:
 
 
 ## Va banque: Rng.roll(reels, chance) – wygrana: ostatnia wygrana drugi raz; przegrana: odbiera lose_amounts.
-## result {won, chance, amounts: {blood, souls, sand}} (amounts dodatnie; przy przegranej = odebrane).
+## result {won, chance, amounts: {blood, souls, scrap, sand}} (amounts dodatnie; przy przegranej = odebrane).
 func _va_banque(reels: ReelSystem) -> Dictionary:
 	var c := chance()
 	var won := Rng.roll(ReelSystem.STREAM, c)
@@ -253,11 +255,13 @@ func _va_banque(reels: ReelSystem) -> Dictionary:
 	if won:
 		Run.earn(&"blood", int(amounts[ReelSystem.RES_BLOOD]), SOURCE)
 		Run.earn(&"souls", int(amounts[ReelSystem.RES_SOULS]), SOURCE)
+		Run.earn(&"scrap", int(amounts[ReelSystem.RES_SCRAP]), SOURCE)
 		if float(amounts[ReelSystem.RES_SAND]) > 0.0:
 			Hourglass.add_sand(DB.balance.s_to_ticks(float(amounts[ReelSystem.RES_SAND])), SOURCE)
 	else:
 		Run.spend(&"blood", int(amounts[ReelSystem.RES_BLOOD]), SOURCE)
 		Run.spend(&"souls", int(amounts[ReelSystem.RES_SOULS]), SOURCE)
+		Run.spend(&"scrap", int(amounts[ReelSystem.RES_SCRAP]), SOURCE)
 		if float(amounts[ReelSystem.RES_SAND]) > 0.0:
 			Hourglass.remove_sand(DB.balance.s_to_ticks(float(amounts[ReelSystem.RES_SAND])), SOURCE, 1)
 	var r := {"won": won, "chance": c, "amounts": amounts}

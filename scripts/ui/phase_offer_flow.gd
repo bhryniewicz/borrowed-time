@@ -128,11 +128,19 @@ static func data(snap: Dictionary) -> Dictionary:
 		"chance": int(o.get("chance", 0)), "chances": int(o.get("chances", 0)), "next_wave": o.get("next_wave", {}),
 		"next": {"no": next, "photo": _photo(circle, next), "time_min": float(o.get("next_time_min_s", 0.0)),
 			"time_max": float(o.get("next_time_max_s", 0.0)), "firm": str(o.get("firm", "")),
-			"name": _name(o.get("next_name", "")), "goal": _goal(o.get("goal", {}))}}
+			"name": _name(o.get("next_name", "")), "goal": _goal(o.get("goal", {})),
+			"paths": _paths(o.get("paths", []))}}
 
 
 static func _goal(g: Dictionary) -> Dictionary:
 	return {} if g.is_empty() else {"floor_no": int(g["depth"]), "boss": _name(g["boss_name"])}
+
+
+## Możliwe finały na dnie z szansami od logiki; na innych piętrach (boss losowy) nic.
+static func _paths(list: Array) -> Array:
+	return list.filter(func(p: Dictionary) -> bool: return str(p["boss"]) != "").map(
+		func(p: Dictionary) -> Dictionary: return {"id": p["id"], "name": _name(p["name_key"]),
+			"boss": _name(p["boss_name"]), "pct": p["pct"]})
 
 
 static func _name(key: String) -> String:

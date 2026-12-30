@@ -81,8 +81,6 @@ func _run() -> void:
 	Run.sand_ticks = DB.balance.s_to_ticks(900.0)
 	Run.souls = 480
 	var sv := Run.survivors
-	for i in 2:
-		GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
 	sv.brew(sv.spawn(15))
 	var c := sv.cauldrons[0]
 	c.result = _start

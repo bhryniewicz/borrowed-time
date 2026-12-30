@@ -8,7 +8,8 @@
 # Drzwi „?” (kind mystery; autor 29.12.2026, phase.route.choice.mystery): zastepuja jedne ze zwyklych drzwi. Pokoj
 #   losuje sie DOPIERO przy wejsciu (osobny strumien `mystery`), wiec przed wyborem nie ma go nigdzie w stanie. Pula:
 #   wszystkie pokoje, ktore maja teraz sens, i mini-boss (takze tuz po innym albo tuz przed innym mini-bossem); nigdy
-#   boss glowny. Po wejsciu: zdarzenie room_mystery_revealed, pole revealed, wpis planu z mystery = true; dalej to
+#   boss glowny; do tego spotkania (EncounterSystem), ktorych na zwyklych drzwiach nie ma. Po wejsciu: zdarzenie
+#   room_mystery_revealed, pole revealed, wpis planu z mystery = true; dalej to
 #   zwykly pokoj tego rodzaju.
 # Pokoj „?” na trasie (przystanek mystery; autor 30.12.2026, mystery.route, miejsca: FloorGen): to samo bez drzwi i bez
 #   decyzji – enter_mystery przy wejsciu, ta sama pula, strumien i zdarzenie (index -1, source route).
@@ -115,9 +116,11 @@ static func _usable(p: PhaseSystem) -> Dictionary:
 	}
 
 
-## Co moze byc teraz za drzwiami „?”: id z pool albo Route.MINI_BOSS -> waga.
+## Co moze byc teraz za drzwiami „?”: id z pool, Route.MINI_BOSS albo spotkanie -> waga.
 static func mystery_pool(p: PhaseSystem) -> Dictionary:
 	var ids := _doors(p) + [Route.MINI_BOSS]
+	if p.entry_kind() == PhaseSystem.KIND_WAVE and Route.swap_at(Route.stops_before(p.plan, p.wave_idx + 1, p.depth)) < 0:
+		ids += Route.ENCOUNTERS.filter(func(k: String) -> bool: return PhaseSystem.Encounter.can_open(k, p.plan))
 	var weights: Dictionary = _value("mystery.weights", {})
 	var out := {}
 	for id: String in weights:
@@ -128,8 +131,10 @@ static func mystery_pool(p: PhaseSystem) -> Dictionary:
 
 static func _door(p: PhaseSystem, id: String, index: int) -> Dictionary:
 	var mini := id == Route.MINI_BOSS
-	var d: Dictionary = _value("mystery.mini_boss" if mini else "pool." + id, {})
-	var kind := Route.MINI_BOSS if mini else str(d["kind"])
+	var meets := Route.ENCOUNTERS.has(id)
+	var d: Dictionary = DB.balance.get_value(Route.ENCOUNTER_PATH + id, {}) if meets \
+		else _value("mystery.mini_boss" if mini else "pool." + id, {})
+	var kind := id if mini or meets else str(d["kind"])
 	var template := str(d.get("template", ""))
 	var count := int(PhaseSystem.FloorGen.mini_room(p.entry(), p.depth)["count"]) if mini else 0
 	if kind == Route.BATTLE:
@@ -255,11 +260,12 @@ static func _validate_mystery(where: String, pool: Dictionary) -> Array[String]:
 	var weights: Dictionary = _value("mystery.weights", {})
 	var battles := 0
 	for id: String in weights:
-		if id != Route.MINI_BOSS and not pool.has(id):
-			out.append("%s.weights.%s: id z pool albo %s" % [where, id, Route.MINI_BOSS])
+		var extra := id == Route.MINI_BOSS or Route.ENCOUNTERS.has(id)
+		if not extra and not pool.has(id):
+			out.append("%s.weights.%s: id z pool, %s albo %s" % [where, id, Route.MINI_BOSS, Route.ENCOUNTERS])
 		elif float(weights[id]) < 0.0:
 			out.append("%s.weights.%s: waga >= 0" % [where, id])
-		elif id != Route.MINI_BOSS and str(pool[id].get("kind", "")) == Route.BATTLE:
+		elif not extra and str(pool[id].get("kind", "")) == Route.BATTLE:
 			battles += int(float(weights[id]) > 0.0)
 	if battles == 0:
 		out.append(where + ".weights: co najmniej jedna sala walki z waga > 0")

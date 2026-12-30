@@ -1,6 +1,7 @@
 # Przycisk obok tabliczki czasu (autor 27.12.2026: przed każdą falą gracz sam klika start). Znak na klawiszu mówi, co
-# będzie: PLAY – rusza fala, horda albo boss, strzałka – przejście do następnej sali (`next.kind` = room: wyjście
-# ze Sklepu). Strzałki nie ma, gdy gracz idzie dalej klikiem w pasek trasy (route/go_next.gd); PLAY jest zawsze.
+# będzie: PLAY – rusza fala, horda albo boss, strzałka – przejście do następnego przystanku (`next.kind` = room:
+# opróżniona sala, Sklep). Strzałki nie ma, gdy gracz idzie dalej klikiem w pasek trasy
+# (route/go_next.gd); PLAY jest zawsze.
 # Dziecko górnej ramy panelu (`Frame`), więc skóra bojowa i bonusowa zakrywają go razem z ramą. Gdy jest co zacząć
 # (`run.phase.play.action`), kamienna tabliczka czasu zwęża się (połówki zachodzą na siebie), a zza prawego filara
 # wysuwa się przycisk; po starcie wracają i zostaje zwykła rama. Położenie: wpisy
@@ -17,7 +18,9 @@ const KIND_ROOM := "room"
 const PLATE := &"side_panel_play_plate"
 const WALL := &"side_panel_play_wall"
 const TIPS := {"wave": "UI_PLAY_WAVE", "horde": "UI_PLAY_HORDE", "boss": "UI_PLAY_BOSS", "room": "UI_PLAY_ROOM"}
-const ROOMS := {"wave": "UI_ROUTE_BATTLE", "mini": "UI_ROUTE_MINI_BOSS", "main": "UI_ROUTE_BOSS"}
+const ROOMS := {"wave": "UI_ROUTE_BATTLE", "mini": "UI_ROUTE_MINI_BOSS", "main": "UI_ROUTE_BOSS",
+	"shop": "UI_CHOICE_SHOP", "event": "UI_CHOICE_EVENT", "choice": "UI_ROUTE_CHOICE", "mystery": "UI_CHOICE_MYSTERY",
+	"crystal": "UI_CHOICE_CRYSTAL", "gift": "UI_CHOICE_GIFT", "wager": "UI_CHOICE_WAGER"}
 const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const POLL_S := 0.2
 

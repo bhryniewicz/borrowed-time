@@ -1,16 +1,16 @@
 # Wybór postaci (ScreenCharacterSelect) – układ z 21.12.2026 (życzenie autora): ilustracja wybranej postaci na cały
-# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu duży sztandar z nazwą klasy i stanowiskiem
-# (ScreenBannerHero, układ `ui.hero_banner.variant`, długość wg napisu), pod nim karta pracownika na druku UNDEVIL INC.
-# (CharInfoBody: moc klasy, ładunki, zalety / wady liczbami, notka), na dole na środku rząd kamieni postaci
-# (CharStoneRow: glif postaci, zablokowana – czarny kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
+# ekran (`char_screen_<id>`, CharArtStage), w lewym górnym rogu karta pracownika na druku UNDEVIL INC.
+# (CharInfoBody: nazwa i opis klasy – bez sztandaru, autor 30.12.2026 – moc klasy, ładunki, plusy, minusy,
+# umiejętność pasywna), na dole na środku rząd kamieni postaci (CharStoneRow: glif postaci, zablokowana – czarny
+# kamień ze znakiem zapytania) – wybór tylko klikiem w kamień,
 # bez strzałek na ekranie. Na zablokowaną postać nie da się wejść (decyzja autora 21.12): najechanie albo klik w
 # ciemny kamień pokazuje nad nim tylko podpowiedź „musisz wypełnić cele” z warunkiem; klawiatura ją omija.
 # Przy prawej krawędzi, w osi kamieni, mały przycisk startu (ArrowButton).
 # Zmiana postaci (24.12.2026, całość CharEnterFx.DURATION): przejście 3D wchodzącej postaci pod kartą i kamieniami
 # (CharArtStage / CharEnter3D), a karta przekładana jak kartka w aktach (w lewo przy następnej, w prawo przy
-# poprzedniej), na końcu dobijają się liczby (CharEnterPanel), litery imienia wymieniają się na wiszącym sztandarze,
-# światło biegnie po kamieniach. Następny wybór w trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz
-# wyłania się z czerni, kartka, sztandar i kamienie wchodzą tym samym ruchem. „Ogranicz ruch” – przenikanie.
+# poprzedniej), na końcu dobijają się liczby (CharEnterPanel), światło biegnie po kamieniach. Następny wybór w
+# trakcie nie czeka – zaczyna się od razu. Pierwsze wejście: obraz wyłania się z czerni, kartka i kamienie wchodzą
+# tym samym ruchem. „Ogranicz ruch” – przenikanie.
 # Klawiatura / pad (← → / A D, Enter) zostają. Sygnały
 # `character_previewed` i `confirm_fx_started` to haki na dźwięk.
 # Poziom trudności (26.12.2026): między kamieniami a strzałką pasek z wybranym poziomem (LevelTag); strzałka, Enter
@@ -27,11 +27,9 @@ extends Control
 signal character_previewed(id: String)  # wybrano kamień (podgląd) – dźwięk postaci
 signal confirm_fx_started(id: String)  # ruszyło przejście po „play life”
 
-const ScreenBannerHero := preload("res://scripts/ui/screen_banner_hero.gd")
 const LevelTag := preload("res://scripts/ui/level_tag.gd")
 const LevelModal := preload("res://scripts/ui/level_modal.gd")
 const MARGIN := 32
-const INFO_POS := Vector2(32, 250)
 const BEGIN_RIGHT := 52  # przycisk startu od prawej krawędzi
 const TAG_GAP := 40.0  # pasek poziomu od przycisku startu
 const STONES_BOTTOM := 24
@@ -46,7 +44,6 @@ var _chars: Array = []
 var _sel := 0
 var _snap: Dictionary = {}
 var _art: CharArtStage
-var _banner: ScreenBannerBig
 var _info: Control  # papier karty + treść
 var _body: Control
 var _stones: CharStoneRow
@@ -81,7 +78,6 @@ func _ready() -> void:
 	_art = CharArtStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	_banner = ScreenBannerHero.attach_hero(self, "")
 	_build_info()
 	_build_stones()
 	_build_begin()
@@ -116,8 +112,6 @@ func _step(dir: int) -> int:
 ## Pierwsze wejście na ekran.
 func _enter() -> void:
 	_art.show_character(str(_cur().get("id", "")), not Settings.reduce_motion)
-	_art.swapped.connect(_on_swapped)
-	_banner.play_in()
 	_panel_fx.enter()
 	_stones.enter()
 	if not Settings.reduce_motion:
@@ -159,23 +153,12 @@ func pick(i: int, dir := 0) -> void:
 	_sel = i
 	_stones.select(i, dir)
 	var c := _cur()
-	if CharEnterFx.cuts():
-		_banner.swap_title(str(c.get("name_key", "")), dir)
-	else:
-		_banner.play_out()
 	_panel_fx.swap(dir, c)
 	_body = _panel_fx.body()
 	_fill_begin(c)
 	_art.show_character(str(c.get("id", "")), true, dir)
 	_prepare_art()
 	character_previewed.emit(str(c.get("id", "")))
-
-
-## Połowa przenikania („Ogranicz ruch”): stary sztandar zniknął, nowy się pojawia.
-func _on_swapped() -> void:
-	if not CharEnterFx.cuts():
-		_banner.set_title(str(_cur().get("name_key", "")))
-		_banner.play_in()
 
 
 # --- kamienie i start ---
@@ -373,21 +356,20 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# --- sztandar i tabliczka informacji ---
+# --- karta pracownika ---
 
-## Karta pracownika pod sztandarem: papier (stoi), na nim wiersze treści.
+## Karta pracownika: papier (stoi), na nim wiersze treści.
 func _build_info() -> void:
 	_info = CharInfoBody.card()
-	_info.position = INFO_POS
+	_info.position = CharInfoBody.CARD_POS
 	_body = CharInfoBody.body_of(_info)
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
 
 
-## Cała treść od razu (sztandar, karta, start).
+## Cała treść od razu (karta, start).
 func _fill() -> void:
 	var c := _cur()
-	_banner.set_title(str(c.get("name_key", "")))
 	UiBits.clear(_body)
 	CharInfoBody.fill(_body, c)
 	_fill_begin(c)

@@ -116,7 +116,6 @@ if __name__ == "__main__":
         sys.exit()
     b, s = big(PICK), np.array([list(r) for r in SMALL])
     out = {CELLAR / "icon_scrap.png": img(b, 5, (144, 112)), CELLAR / "icon_scrap_none.png": img(none(b, 2), 5, (144, 112)),
-           CELLAR / "icon_scrap_s.png": img(s), CELLAR / "icon_scrap_none_s.png": img(none(s, 1)),
-           ROOT / "assets/ui/reels/sym_scrap.png": img(b, 3, (84, 84))}
+           CELLAR / "icon_scrap_s.png": img(s), CELLAR / "icon_scrap_none_s.png": img(none(s, 1))}
     for f, im in out.items():
         im.save(f, optimize=True)

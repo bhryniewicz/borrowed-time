@@ -1,11 +1,14 @@
 # Sonda przejścia do następnego przystanku (Settings.next_room) w prawdziwej grze (main.tscn).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/next_room_probe.tscn -- --shots=<katalog> [--way=route|arrow] [--lang=pl|en]
-#     [--only=shop,doors,papers,battle,tints,settings] [--firm=nimbus|sulphur] [--rm]
+#     [--only=shop,doors,papers,battle,fight,cleared,tints,board,looks,settings] [--firm=nimbus|sulphur] [--rm]
 #     [--mystery=gold|violet]
-# shop – Sklep; doors, papers – oferta firmy; battle – po wygranej fali; tints – ramka każdego rodzaju przystanku;
+# shop – Sklep; doors, papers – oferta firmy; battle – przed falą; fight – w walce; cleared – w opróżnionej
+# sali; tints – ramka każdego rodzaju przystanku;
+# board – ×3 każdy rodzaj przystanku jako następny (w walce i gdy da się iść), pod kursorem i jako bieżący;
 # looks – „?” obok Sklepu ×3 w każdym stanie;
-# settings – przełącznik. --film (z --write-movie): Sklep, najazd kursora, klik i następny pokój.
+# settings – przełącznik. --film (z --write-movie): Sklep, najazd kursora, klik i następny pokój;
+# --film=hall: koniec walki, świecący następny przystanek, klik, następna sala i PLAY.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
@@ -15,13 +18,16 @@ const BAR_CODE := preload("res://scripts/ui/route/route_bar.gd")
 const KINDS := [["battle"], ["mini_boss"], ["boss"], ["shop"], ["choice"], ["mystery"], ["event", "nimbus"],
 	["event", "sulphur"]]
 const MAX_STEPS := 4000
+## Wygląd na planszy → faza gry i stan przystanku.
+const BOARD := {"off": [PhaseSystem.WAVE, "next"], "on": [PhaseSystem.CLEARED, "next"],
+	"hover": [PhaseSystem.CLEARED, "next"], "current": [PhaseSystem.WAVE, "current"]}
 ## Zrzut → stany trzech przystanków i ten, w którym stoi „?” albo Sklep.
 const LOOKS := {"przyszly": ["current", "next", "locked", 2], "nastepny": ["current", "next", "locked", 1],
 	"kursor": ["current", "next", "locked", 1], "biezacy": ["done", "current", "next", 1],
 	"zaliczony": ["done", "done", "current", 1]}
 
 var _arg := {"shots": "", "way": "route", "lang": "pl", "only": "shop,doors,papers,battle", "firm": "nimbus",
-	"mystery": "gold"}
+	"mystery": "violet", "film": ""}
 var _film := false
 var _panel: SidePanelJ4
 
@@ -30,7 +36,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--") and "=" in a:
 			_arg[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
-	_film = "--film" in OS.get_cmdline_user_args()
+	_film = "--film" in OS.get_cmdline_user_args() or _arg["film"] != ""
 	BAR_CODE.GATE.mystery_look = str(_arg["mystery"])
 	Save.enabled = false
 	Settings.persist = false
@@ -43,8 +49,11 @@ func _ready() -> void:
 
 func _run() -> void:
 	if _film:
-		await _life(PhaseSystem.SHOP)
-		await _step_film()
+		if _arg["film"] == "hall":
+			await _hall_film()
+		else:
+			await _life(PhaseSystem.SHOP)
+			await _step_film()
 		get_tree().quit()
 		return
 	DirAccess.make_dir_recursive_absolute(str(_arg["shots"]))
@@ -56,7 +65,8 @@ func _run() -> void:
 func _life(phase: StringName) -> void:
 	GameAPI.start_life({"seed": 5, "overrides": {"phase.transitions.start_title": false, "phase.route.random": false,
 		"phase.route.shop_before": [2] if phase == PhaseSystem.SHOP else [],
-		"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1, "phase.route.firms.min_chance": 0.0,
+		"phase.route.event.enabled": _arg["film"] != "hall",
+		"phase.route.firms.from_floor": 1, "phase.route.firms.min_chance": 0.0,
 		"phase.route.firms.good_chance": float(_arg["firm"] == "nimbus")}})
 	_panel = find_children("*", "SidePanelJ4", true, false)[0] as SidePanelJ4
 	for cur: StringName in [&"blood", &"souls", &"scrap"]:
@@ -80,6 +90,16 @@ func _step_shop() -> void:
 func _step_battle() -> void:
 	await _life(PhaseSystem.BREAK)
 	await _shot("battle")
+
+
+func _step_fight() -> void:
+	await _life(PhaseSystem.WAVE)
+	await _shot("fight")
+
+
+func _step_cleared() -> void:
+	await _life(PhaseSystem.CLEARED)
+	await _shot("cleared")
 
 
 func _step_doors() -> void:
@@ -135,6 +155,50 @@ func _step_tints() -> void:
 	await _shot("tints")
 
 
+func _step_board() -> void:
+	for look: String in BOARD:
+		await _life(BOARD[look][0])
+		var top := CanvasLayer.new()
+		top.layer = 120
+		add_child(top)
+		var bg := ColorRect.new()
+		bg.color = Pal.VOID_DEEP
+		bg.size = get_viewport().get_visible_rect().size
+		top.add_child(bg)
+		for i in KINDS.size():
+			var zoom := Node2D.new()
+			zoom.scale = Vector2.ONE * 3.0
+			zoom.position = Vector2(20 + 900 * int(i / 4.0), 6 + 270 * (i % 4))
+			top.add_child(zoom)
+			var bar := BAR.instantiate()
+			zoom.add_child(bar)
+			bar.visible = true
+			var route := _board_route(KINDS[i], str(BOARD[look][1]))
+			for delta: float in [0.0, 1.0]:
+				bar.gate._hover = look == "hover"
+				bar.sync({"depth": 1, "route": route}, 0.0, delta)
+			bar.gate._t = BAR_CODE.GATE.PULSE_S * 0.5
+			bar.gate.queue_redraw()
+		await _wait(0.3)
+		await _shot("board_" + look)
+		top.queue_free()
+
+
+## Trzy przystanki: `kind` w stanie `state` w środku, a boss na końcu trasy.
+func _board_route(kind: Array, state: String) -> Array:
+	var states := ["current", "next", "locked"] if state == "next" else ["done", "current", "next"]
+	var own := 1
+	if kind[0] == "boss":
+		own = 2
+		states = ["done", "current", "next"] if state == "next" else ["done", "done", "current"]
+	var out: Array = []
+	for i in 3:
+		var k: String = kind[0] if i == own else "battle"
+		out.append({"index": i, "kind": k, "state": states[i], "mystery": k == "mystery", "door": "",
+			"firm": kind[1] if i == own and kind.size() > 1 else ""})
+	return out
+
+
 func _step_looks() -> void:
 	await _life(PhaseSystem.SHOP)
 	for look: String in LOOKS:
@@ -173,6 +237,29 @@ func _step_film() -> void:
 	var target: Control = _panel.play_button().button()
 	if _arg["way"] == "route":
 		target = _panel.tabs().find_child("Gate", true, false)
+	await _go_click(cur, target)
+	await _wait(4.0)
+	print("FILM ", _arg["way"], " ", Run.phase.phase)
+
+
+func _hall_film() -> void:
+	await _life(PhaseSystem.WAVE)
+	var cur := ProbeCursor.add_to(self, Vector2(900, 700))
+	var hud := find_child("PhaseHud", true, false) as PhaseHud
+	print("START ", Engine.get_frames_drawn())
+	await _wait(2.0)
+	GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
+	await _wait(3.5)
+	await _go_click(cur, hud.route.gate if _arg["way"] == "route" else _panel.play_button().button())
+	await _wait(3.0)
+	print("SALA ", Run.phase.phase, " ", hud.route.states(), " swieci: ", hud.route.gate.visible)
+	await _go_click(cur, _panel.play_button().button())
+	await _wait(3.0)
+	print("FILM hall ", Run.phase.phase, " ", Engine.get_frames_drawn())
+
+
+## Kursor dojeżdża do `target`, chwilę stoi i klika.
+func _go_click(cur: ProbeCursor, target: Control) -> void:
 	var to := target.get_global_rect().get_center()
 	var from := cur.at()
 	for i in 31:
@@ -186,8 +273,6 @@ func _step_film() -> void:
 		b.pressed = down
 		_mouse(b, to.round())
 		await _wait(0.1)
-	await _wait(4.0)
-	print("FILM ", _arg["way"], " ", Run.phase.phase)
 
 
 func _mouse(e: InputEventMouse, at: Vector2) -> void:

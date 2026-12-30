@@ -279,7 +279,7 @@ func test_clockmaker_respin_pays_only_gain() -> void:
 	assert_eq(int(res["respin_reel"]), 1)
 	assert_eq(res["grid"][1], "dud")
 	assert_eq(res["grid"][0], "blood", "pozostale kolumny stoja")
-	assert_eq(res["total"], {"blood": 0, "souls": 0, "sand": 0})
+	assert_eq(res["total"], {"blood": 0, "souls": 0, "scrap": 0, "sand": 0})
 	assert_eq(Run.blood, b0, "gorszy wynik nic nie zabiera")
 	assert_eq(int(_cp()["charge"]), 0)
 	assert_eq(_events_of(&"reels_class_power_resolved")[0]["effect"], "respin")

@@ -51,6 +51,8 @@ func test_win_line_set_v4_is_wired() -> void:
 func test_every_prize_show_has_sounds() -> void:
 	for d: Variant in DB.balance.get_value("reels.bonus.symbols", []):
 		var sym := str((d as Dictionary)["id"])
+		if not UiAssets.has_file(ReelBonusPrize.tape_of(sym)):
+			continue  # nagroda bez taśmy pokazu (big_scrap, super_jackpot): krótki błysk i sam dźwięk nagrody
 		var ev: Dictionary = UiAssets.entry(ReelBonusPrize.tape_of(sym))["events"]
 		var kinds := {}
 		for c: Array in ReelBonusPrize.cues(sym):

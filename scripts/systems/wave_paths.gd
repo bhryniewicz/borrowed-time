@@ -60,7 +60,8 @@ static func enter(v: VictimSystem.VictimInst, path_id: StringName) -> void:
 			v.dist = minf(v.dist, o.dist - float(DB.balance.get_value("phase.paths.gap_px", 0.0)))
 
 
-## run.phase.incoming: cala nastepna fala (next) albo ci, ktorzy w tej fali jeszcze nie weszli (now).
+## run.phase.incoming: cala nastepna fala (next) albo ci, ktorzy w tej fali jeszcze nie weszli (now). wanted = stwory
+## z listow gonczych: w next dojda ponad count (rodzaj i wejscie dopiero przy starcie), w now sa juz wliczone.
 static func incoming_json() -> Dictionary:
 	var p := Run.phase
 	if not RoomLayout.on() or p.won or p.entry().is_empty():
@@ -73,7 +74,7 @@ static func incoming_json() -> Dictionary:
 		for v: VictimSystem.VictimInst in Run.chute.waiting():
 			if v.path_id != &"" and v.dist < 0.0:
 				if v.boss == &"":
-					left.append({"weight": String(v.weight_id), "path_id": String(v.path_id)})
+					left.append({"weight": String(v.weight_id), "path_id": String(v.path_id), "wanted": v.wanted})
 				else:
 					boss = String(v.path_id)
 		return _json(e, p.entry_kind(), left, boss).merged({"state": STATE_NOW})
@@ -81,7 +82,8 @@ static func incoming_json() -> Dictionary:
 		return {}
 	var spawns: Array = e["spawns"].duplicate()
 	_mark_summons(spawns)
-	return _json(e, p.entry_kind(), spawns, str(e["boss_path"])).merged({"state": STATE_NEXT})
+	return _json(e, p.entry_kind(), spawns, str(e["boss_path"])).merged(
+		{"state": STATE_NEXT, "wanted": p.wanted.waiting}, true)
 
 
 # --- wewnetrzne ------------------------------------------------------------------------------------------------
@@ -113,8 +115,14 @@ static func _draw_weights(entry: Dictionary, count: int) -> Array[StringName]:
 
 ## Przyzwania z kart podmieniaja rodzaj najblizszych stworow (wejscie zostaje).
 static func _mark_summons(spawns: Array) -> void:
-	for i in mini(spawns.size(), Run.chute.summons.size()):
-		spawns[i] = {"weight": String(Run.chute.summons[i]["weight"]), "path_id": spawns[i]["path_id"]}
+	var k := 0
+	for i in spawns.size():
+		if k >= Run.chute.summons.size():
+			return
+		if bool(spawns[i].get("wanted", false)):
+			continue
+		spawns[i] = {"weight": String(Run.chute.summons[k]["weight"]), "path_id": spawns[i]["path_id"]}
+		k += 1
 
 
 static func _json(entry: Dictionary, kind: String, spawns: Array, boss_path: String) -> Dictionary:
@@ -129,4 +137,5 @@ static func _json(entry: Dictionary, kind: String, spawns: Array, boss_path: Str
 		if not here.is_empty() or boss_path == id:
 			paths.append({"path_id": id, "count": here.size(), "kinds": kinds})
 	return {"wave": Run.phase.wave_idx + 1, "kind": kind, "count": spawns.size(), "paths": paths,
+		"wanted": spawns.filter(func(s: Dictionary) -> bool: return bool(s.get("wanted", false))).size(),
 		"boss": {"kind": kind, "path_id": boss_path} if boss_path != "" else {}}

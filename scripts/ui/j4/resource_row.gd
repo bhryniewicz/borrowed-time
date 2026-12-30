@@ -18,6 +18,7 @@
 class_name ResourceRowJ4
 extends Control
 
+const GROUP := &"resource_row"
 const NUM_SIZE := 24
 const NUM_SHADOW := 2
 ## 24.12.2026 (autor: „za mały padding z góry”): wspólna wysokość widocznego rysunku ikony (bez pustego marginesu
@@ -47,7 +48,7 @@ var _cols: Dictionary = {}  # klucz → {box: Control, icon: TextureRect, label:
 var _dirty := true
 var _t := 0.0
 ## Automat v3: wygrana już w stanie, ale jeszcze niepokazana (ReelHud dolicza ją, gdy nagroda dolatuje) – prezentacja
-var _held: Dictionary = {&"blood": 0, &"souls": 0}
+var _held: Dictionary = {&"blood": 0, &"souls": 0, &"scrap": 0}
 var _bump: Dictionary = {}  # klucz → s od doliczenia
 const BUMP_S := 0.12
 const SHAKE_S := 0.32
@@ -142,15 +143,17 @@ static func _drawing(id: StringName, h: float) -> StringName:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	for s: Signal in [EventBus.life_started, EventBus.currency_changed, EventBus.machine_built,
 			EventBus.machine_dismantled, EventBus.scars_changed]:
 		s.connect(func(_p: Dictionary) -> void: _dirty = true)
 	EventBus.currency_changed.connect(_on_currency)
 
 
-## Złom nie ma lotu do licznika (Krew i Dusze podskakują, gdy doleci żeton – release) – podskakuje od razu.
+## Zawory spoza automatu nie lecą do licznika, więc podskakuje od razu; z automatu – gdy doleci żeton (release).
 func _on_currency(p: Dictionary) -> void:
-	if p.get("currency", "") == "scrap" and int(p.get("delta", 0)) > 0 and not Settings.reduce_motion:
+	if p.get("currency", "") == "scrap" and int(p.get("delta", 0)) > 0 and int(_held[&"scrap"]) == 0 \
+			and not Settings.reduce_motion:
 		_bump[&"scrap"] = 0.0
 
 
@@ -159,9 +162,16 @@ func _notification(what: int) -> void:
 		_dirty = true
 
 
-## Automat: `n` jednostek waluty `key` (&"blood" / &"souls") nie pokazuj, dopóki nie doleci (release).
+## Automat: `n` jednostek waluty `key` (&"blood" / &"souls" / &"scrap") nie pokazuj, dopóki nie doleci (release).
 func hold(key: StringName, n: int) -> void:
 	_held[key] = int(_held.get(key, 0)) + maxi(0, n)
+	_dirty = true
+
+
+## Zmiana waluty (także strata), której gracz ma jeszcze nie zobaczyć – rzut monetą; odsłania ją `veil(key, -delta)`.
+func veil(key: StringName, delta: int) -> void:
+	_held[key] = int(_held.get(key, 0)) + delta
+	_bump.erase(key)
 	_dirty = true
 
 

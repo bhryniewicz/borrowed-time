@@ -57,9 +57,11 @@ func _waits(phase: StringName, action: String, next: Dictionary) -> void:
 	assert_eq(Run.sand_ticks, sand - 1)
 
 
+## Do nastepnego PLAY; z oproznionej sali od razu dalej (czekanie w niej: test_advance_room).
 func _to_next_wait() -> void:
 	for i in DB.balance.s_to_ticks(400.0):
 		if not Run.phase.is_fighting():
+			Flow.go_on()
 			return
 		GameAPI.advance(1)
 
@@ -108,7 +110,8 @@ func test_one_clock_in_every_phase() -> void:
 			if Run.phase.phase == PhaseSystem.REWARD and seen.has("reward"):
 				Flow.take_reward()
 			GameAPI.advance(1)
-		assert_eq(seen.keys(), ["prep_start", "wave", "break", "horde_ready", "horde", "reward", "offer"])
+		assert_eq(seen.keys(), ["prep_start", "wave", "cleared", "break", "horde_ready", "horde", "reward",
+			"offer"])
 		Flow.stop()
 
 

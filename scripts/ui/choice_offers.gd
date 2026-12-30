@@ -8,7 +8,6 @@ const PERK_ICON := "perk_pick_icon_"  # dokładniejszy zestaw ikon perków
 const PHOTO_CUT := Rect2(0.025, 0.03, 0.95, 0.94)  # odbitka `form_photo_*` bez ramki i zszywek
 const CURRENCY_ICONS := {"blood": &"icon_blood", "souls": &"icon_soul", "scrap": &"icon_scrap"}
 const SHACKLE_STAMP := &"stamp_control_paper"  # karę podbija kontroler, nie firma (autor 24.12.2026)
-const SURVIVOR_ICON := &"reel_sym_survivor"  # symbol z automatu obok tytułu
 const DECREE := "decree"  # tag kary DecreeDef w ofercie (reszta to dawne Kajdany)
 const DEAL := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const DEAL_DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
@@ -59,7 +58,7 @@ static func supply(c: Dictionary) -> Dictionary:
 # --- Ocalony ---
 
 static func survivor_head(line: String) -> Dictionary:
-	return {"title": _t("UI_REEL_SURVIVOR_TITLE"), "line": line, "icon": SURVIVOR_ICON}
+	return {"title": _t("UI_REEL_SURVIVOR_TITLE"), "line": line}
 
 
 ## `o` – opcja z SurvivorOptions: Alembik ma zdjęcie, wypłata – ikonę swojej waluty.

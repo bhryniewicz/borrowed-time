@@ -113,13 +113,9 @@
     "round_mode": "nearest"
   },
   "survivors": {
-    "_note": "M6 · mechaniki/06 · Ocaleni tylko z automatu (reels, decyzja autora 22.12.2026 – bez karty przy Maszynie i Progu), P3 (Alembik 3:00, kotły 1 + 150/300, tabela data/alembic_table.json – zawsze kryształ, nigdy Dusze, decyzja autora 24.12.2026; alembic_souls_mult tylko dla gotowego kotła ze starego zapisu). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia. Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – od 24.12.2026 żadna, stat bez skutku do decyzji autora; ROBOCZE, perki/02 §2.2)",
+    "_note": "M6 · mechaniki/06 · Ocaleni tylko z automatu (reels, decyzja autora 22.12.2026 – bez karty przy Maszynie i Progu), P3 (Alembik 3:00, 3 kotły od startu życia, bez kupowania – decyzja autora 29.12.2026, tabela data/alembic_table.json – zawsze kryształ, nigdy Dusze, decyzja autora 24.12.2026; alembic_souls_mult tylko dla gotowego kotła ze starego zapisu). ROBOCZE (D83, KOLEJKA M6): wynik Alembiku losowany na końcu sączenia. Blizna z Onyksu/Opalu – life.scar_sources (D6b 50%) · M10 CRUCIBLE (stat crystal_find_mult, baza 1): każdy stopień ponad 1 przesuwa crystal_find_shift_pts pkt wagi z souls_x3 po równo na crystal_find_targets (tylko tabele z souls_x3 – od 24.12.2026 żadna, stat bez skutku do decyzji autora; ROBOCZE, perki/02 §2.2)",
     "alembic_time_s": 180,
-    "alembic_cauldrons_start": 1,
-    "alembic_cauldron_costs": [
-      150,
-      300
-    ],
+    "alembic_cauldrons_start": 3,
     "alembic_souls_mult": 3,
     "crystal_find_shift_pts": 10,
     "crystal_find_targets": ["quartz", "garnet"],
@@ -363,7 +359,7 @@
       "window_fade_px": 24
     },
     "creature_outline": {
-      "_note": "Kontur stworów i bossów na sali (29.12.2026, prośba autora; scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: enabled false = bez konturu; line_px / line_color / line_alpha – ciemna linia przy sylwetce (px ekranu, token palety, krycie); edge_px / edge_color / edge_alpha – cienka jasna krawędź za nią, edge_low – część jej siły od dołu; halo_px / halo_alpha – słaba poświata w kolorze krawędzi. Jeden dla wszystkich figur",
+      "_note": "Kontur stworów i bossów na sali (29.12.2026, prośba autora; scripts/ui/creature_look.gd, shaders/creature.gdshader) · ROBOCZE: enabled false = bez konturu; line_px / line_color / line_alpha – ciemna linia przy sylwetce (px ekranu, token palety, krycie); edge_px / edge_color / edge_alpha – cienka jasna krawędź za nią, edge_low – część jej siły od dołu; halo_px / halo_alpha – słaba poświata w kolorze krawędzi. Jeden dla wszystkich figur; wanted – pola nadpisane u stwora z listu gończego (30.12.2026)",
       "enabled": true,
       "line_px": 2.0,
       "line_color": "VOID",
@@ -373,24 +369,26 @@
       "edge_alpha": 0.5,
       "edge_low": 0.4,
       "halo_px": 7.0,
-      "halo_alpha": 0.2
+      "halo_alpha": 0.2,
+      "wanted": {"edge_color": "GOLD", "edge_px": 2.0, "edge_alpha": 1.0, "edge_low": 1.0, "halo_alpha": 0.6}
     },
     "path_glow": {
-      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo płynięcia; gap_px – odstęp grotów (dopasowany do długości obchodu); half_w – pół szerokości smugi dymu, halo_w / halo – zasięg i siła poświaty, thread_w – jasna nić, arrow_px – pół szerokości grota, tail – siła ogona grota, shade – przyciemnienie posadzki pod światłem, brightness – całość; core_white – ile bieli w nici i grotach; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie",
+      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo, w jakim fale jasności płyną w stronę marszu (drobne iskrzenie dwa razy szybciej); core_w – szerokość jasnej nici w px; near_w / near – zasięg i siła żaru tuż przy nici; halo_w / halo – zasięg i siła szerokiej poświaty; wave_px / spark_px – długość fali i drobnego iskrzenia; shimmer – siła mienienia (0 = świeci równo, jak przy „Ogranicz ruch”); shade – krycie poświaty; brightness – całość; core_white – ile bieli w nici; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie",
       "floors": ["green", "blue", "violet", "gold"],
       "speed_px_s": 95,
-      "gap_px": 190,
-      "half_w": 14,
-      "halo_w": 30,
-      "halo": 0.12,
-      "thread_w": 1.6,
-      "arrow_px": 9,
-      "tail": 0.5,
-      "shade": 0.15,
-      "brightness": 0.55,
-      "core_white": 0.3,
+      "core_w": 1.2,
+      "near_w": 5,
+      "near": 0.38,
+      "halo_w": 46,
+      "halo": 0.34,
+      "wave_px": 260,
+      "spark_px": 60,
+      "shimmer": 0.85,
+      "shade": 0.25,
+      "brightness": 0.8,
+      "core_white": 0.55,
       "mouth_px": 60,
-      "join_px": 14,
+      "join_px": 3,
       "fade_in_s": 0.7,
       "fade_out_s": 0.9
     },
@@ -416,10 +414,6 @@
       "pop_seconds": 0.15,
       "flash_seconds": 0.12,
       "guard_seconds": 10.0
-    },
-    "hero_banner": {
-      "_note": "Sztandar postaci (28.12.2026, scripts/ui/screen_banner_hero.gd) · variant \"c\" = sama nazwa klasy (decyzja autora, na razie), \"a\" = dwie linijki (nazwa, pod nią stanowisko), \"b\" = jedna linijka „Nazwa – stanowisko”",
-      "variant": "c"
     },
     "char_marks": {
       "_note": "Znaki i odznaka ukończenia na karcie postaci (28.12.2026, scripts/ui/char_done_badge.gd, char_class_marks.gd): tone 0 = czarny tusz z białym (podstawa), 1 = w kolorze (na przyszły wyższy poziom)",
@@ -554,6 +548,16 @@
     "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie; Sklep, zabójstwa, perki, kryształy, pożyczka nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "_note_floors": "Długość przebiegu (autor 27.12.2026: minimum 5, na razie do 8). base: piętra każdego przebiegu, na ostatnim pierwszy boss główny; deep: dno po odblokowaniu (pierwsze pokonanie tego bossa). Jedyne miejsce z liczbą pięter; plany, nazwy i pule pięter: data/floors.json",
     "floors": {"base": 5, "deep": 8},
+    "floor_paths": {
+      "_note": "Rodzaj pięter pod piętrem base (FloorPath; autor 30.12.2026: piętro 8 wynika z wyborów po drodze) · ROBOCZE wszystkie liczby, niezmierzone. Losowany przy zejściu, szanse widać wcześniej (snapshot offer.paths). waga = weight + per_floor × piętra tego rodzaju za nami + per_deal × umowy z firmą firm. final_needs_floor: na dnie tylko po wcześniejszym piętrze tego rodzaju (bez piekła po drodze nie ma Lucyfera). bosses: wagi losowych bossów na piętrach po drodze (reszta puli 1). plain: rodzaj zwykłych pięter. Boss dna: data/bosses.json, pole floor_path",
+      "plain": "wander",
+      "kinds": {
+        "hell": {"name_key": "UI_FLOOR_PATH_HELL", "weight": 50, "per_floor": 50, "per_deal": 0, "final_needs_floor": true, "bosses": {"boiler_warden": 3, "iron_stoker": 3}},
+        "nimbus": {"name_key": "UI_FLOOR_PATH_NIMBUS", "firm": "nimbus", "weight": 0, "per_floor": 50, "per_deal": 50, "bosses": {"bell_bailiff": 3, "turned_back": 3}},
+        "sulphur": {"name_key": "UI_FLOOR_PATH_SULPHUR", "firm": "sulphur", "weight": 0, "per_floor": 50, "per_deal": 50, "bosses": {"distiller": 3, "the_clog": 3}},
+        "wander": {"name_key": "UI_FLOOR_PATH_WANDER", "weight": 50, "per_floor": 50, "per_deal": 0, "bosses": {"overtime": 3, "triple_seven": 3}}
+      }
+    },
     "floor_time_s": {
       "min": 660,
       "max": 840
@@ -572,7 +576,7 @@
       "horde"
     ],
     "battle_locks": ["counter", "build", "crystal", "survivor", "distill"],
-    "break_locks": ["counter", "alembic_buy_cauldron", "distill"],
+    "break_locks": ["counter", "distill"],
     "break_lock_phases": ["wave"],
     "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability"],
     "reels_sand_mult": 0.1,
@@ -632,13 +636,13 @@
      "event": {"kind": "event", "weight": 2, "name_key": "UI_CHOICE_EVENT", "desc_key": "UI_CHOICE_EVENT_DESC"}
     },
     "mystery": {
-     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool albo mini_boss → waga; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
+     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool, mini_boss albo spotkanie (crystal, gift, wager – phase.route.encounters) → waga; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
      "chance": 0.2,
      "max_doors": 1,
      "route": {"chance": 0.15, "max_per_floor": 2, "gap": 1},
      "name_key": "UI_CHOICE_MYSTERY",
      "desc_key": "UI_CHOICE_MYSTERY_DESC",
-     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2},
+     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2, "crystal": 1, "gift": 1, "wager": 1},
      "mini_boss": {"name_key": "UI_ROUTE_MINI_BOSS", "desc_key": "UI_CHOICE_MINI_BOSS_DESC"}
     }
    },
@@ -646,6 +650,58 @@
     "_note": "Oferta obcej korporacji (SideDealSystem) jako przystanek na trasie · ROBOCZE. enabled: przełącznik (false = nie ma firm), before: miejsce w stałym układzie, dokładnie jedno: last albo numer fali (3 = przed trzecią falą, czyli przed pierwszym mini-bossem). Druki: data/side_deals/deals.json",
     "enabled": true,
     "before": [3]
+   },
+   "encounters": {
+    "_note": "Spotkania na trasie (EncounterSystem; autor 30.12.2026: Kryształarz, dar, zakład diabła; każde może być też w pokoju „?” – choice.mystery.weights) · ROBOCZE wszystkie liczby poza wager.pct_min, pct_max i win_chance, niezmierzone. enabled: przełącznik; max_per_floor: ile prób na piętro, każda z szansą chance stawia jedno spotkanie przed losową małą salą bez innego przystanku (nigdy przed pierwszą); weights: który rodzaj; max_same_per_floor: najwyżej tyle spotkań jednego rodzaju na piętrze, razem z pokojami „?”. W samouczku ich nie ma",
+    "enabled": true,
+    "chance": 0.35,
+    "max_per_floor": 1,
+    "max_same_per_floor": 1,
+    "weights": {"crystal": 3, "gift": 2, "wager": 2},
+    "crystal": {
+     "_note": "Kryształarz · ROBOCZE. offers: ile wymian, każda za co innego i za inny kryształ; pay_weights: czym się płaci (crystal = swap_count takich samych kryształów za jeden rzadszy, tylko gdy gracz je ma); crystal_weights: co można dostać; prices: cena kryształu w każdej walucie (Kwarc w Sklepie kosztuje 75 monet)",
+     "name_key": "UI_CHOICE_CRYSTAL",
+     "desc_key": "UI_CHOICE_CRYSTAL_DESC",
+     "offers": 3,
+     "pay_weights": {"blood": 3, "souls": 3, "scrap": 3, "crystal": 3},
+     "swap_count": 2,
+     "crystal_weights": {"quartz": 4, "garnet": 3, "amethyst": 3, "onyx": 2, "opal": 1},
+     "prices": {
+      "quartz": {"blood": 60, "souls": 20, "scrap": 2},
+      "garnet": {"blood": 110, "souls": 35, "scrap": 4},
+      "amethyst": {"blood": 110, "souls": 35, "scrap": 4},
+      "onyx": {"blood": 160, "souls": 50, "scrap": 6},
+      "opal": {"blood": 240, "souls": 80, "scrap": 8}
+     }
+    },
+    "gift": {
+     "_note": "Dar · ROBOCZE. variants: kogo gracz spotyka (po równo); rewards: wagi i kwoty od min do max co step; item: towar Sklepu z listy items (tylko te, które da się teraz przyznać), a gdy żadnego nie ma – kryształ crystal_fallback",
+     "name_key": "UI_CHOICE_GIFT",
+     "desc_key": "UI_CHOICE_GIFT_DESC",
+     "variants": [
+      {"id": "night_porter", "name_key": "ENCOUNTER_GIFT_PORTER_NAME", "desc_key": "ENCOUNTER_GIFT_PORTER_DESC"},
+      {"id": "cleaner", "name_key": "ENCOUNTER_GIFT_CLEANER_NAME", "desc_key": "ENCOUNTER_GIFT_CLEANER_DESC"},
+      {"id": "lost_courier", "name_key": "ENCOUNTER_GIFT_COURIER_NAME", "desc_key": "ENCOUNTER_GIFT_COURIER_DESC"},
+      {"id": "old_debtor", "name_key": "ENCOUNTER_GIFT_DEBTOR_NAME", "desc_key": "ENCOUNTER_GIFT_DEBTOR_DESC"}
+     ],
+     "rewards": {
+      "blood": {"weight": 40, "min": 30, "max": 60, "step": 5},
+      "souls": {"weight": 28, "min": 8, "max": 15, "step": 1},
+      "scrap": {"weight": 28, "min": 1, "max": 2, "step": 1},
+      "item": {"weight": 4}
+     },
+     "items": ["quartz", "press", "trigger_coil", "release_key"],
+     "crystal_fallback": "quartz"
+    },
+    "wager": {
+     "_note": "Zakład diabła (autor 30.12.2026: 30–70% jednej z walut gracza, rzut 50/50). currencies: o co może grać (losowo z tych, które gracz ma; crystal = kryształy z zapasu); pct_min, pct_max: część stanu, zaokrąglona do całych, co najmniej 1; win_chance: szansa gracza",
+     "name_key": "UI_CHOICE_WAGER",
+     "desc_key": "UI_CHOICE_WAGER_DESC",
+     "currencies": ["blood", "souls", "scrap", "crystal"],
+     "pct_min": 0.3,
+     "pct_max": 0.7,
+     "win_chance": 0.5
+    }
    }
   },
   "boss_card": {
@@ -750,7 +806,7 @@
     },
     "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna, tylko w fazach phases; cost: składnik (scrap = Zawory, blood, souls) → {hp_per_unit, min}, cena = max(min, ceil(brakujące życie / hp_per_unit)); 25 = ta sama cena co dawne 0,04 Złomu za punkt. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
     "machine_hp": {"base": 100, "per_tier": 50},
-    "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "break", "horde_ready"]},
+    "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "cleared", "break", "horde_ready"]},
     "reward": {
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
       "choices": 3,
@@ -860,7 +916,7 @@
     "deaf_sinners": {"value": 0.4}
   },
   "reels": {
-    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt wg fuel (_note_fuel; brak monet = no_blood, brak czasu = no_sand), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus to jeden wielki bęben – linii tam nie ma. grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
+    "_note": "Automat 3×3 w prawym panelu Piwnicy (decyzja autora 16.12.2026, docs/automat/AUTOMAT.md §3) · ROBOCZE całość. ReelSystem (Run.reels), akcja pull_lever: koszt wg fuel (_note_fuel; brak monet = no_blood, brak czasu = no_sand), 9 pól losowanych niezależnie wagami (strumień Rng reels; wagi wzorem worka AUTOMAT §3.2), linia trafiona = 3 takie same symbole płacące: res blood|souls|scrap (Run.earn, źródło reels) albo sand (amount w s piasku, Hourglass.add_sand). Pieczęć (seal) = wild (reels.wild). tier: 0 brak, 3 gdy linii ≥ tier_huge_lines, 2 gdy wygrał symbol z tier_big_syms, inaczej 1. Grafika symbolu = reel_sym_<id> w data/assets.json, dźwięki reel_win_<id> w data/audio.json. lines: indeksy pól (siatka wierszami: 0–2 górny, 3–5 środkowy, 6–8 dolny) – 0–2 poziome, 3–4 ukośne, 5–7 pionowe (kolumna = jeden bęben; życzenie autora 19.12.2026 · ROBOCZE). Pionowa linia działa jak każda inna (wypłata, tier_huge_lines, moc klasy, okrzyki, Ocalony); bonus to jeden wielki bęben – linii tam nie ma. grade 1–3 symbolu = poziom okrzyku wygranej nad maszyną (reels_spun.wins[].grade, UI) · ROBOCZE.",
     "enabled": true,
     "cols": 3,
     "rows": 3,
@@ -875,14 +931,14 @@
     "symbols": [
       {
         "id": "blood",
-        "weight": 4,
+        "weight": 4.7,
         "res": "blood",
         "amount": 6,
         "grade": 1
       },
       {
         "id": "soul",
-        "weight": 4,
+        "weight": 4.7,
         "res": "souls",
         "amount": 6,
         "grade": 1
@@ -891,40 +947,44 @@
         "id": "skull",
         "weight": 3.7,
         "res": "blood",
-        "amount": 9,
-        "grade": 2
-      },
-      {
-        "id": "key",
-        "weight": 3,
-        "res": "souls",
-        "amount": 9,
-        "grade": 2
-      },
-      {
-        "id": "crown",
-        "weight": 2,
-        "res": "blood",
-        "amount": 15,
-        "grade": 3
+        "amount": 6,
+        "grade": 2,
+        "note": "Czaszka (autor 30.12.2026): tyle monet co Moneta + bęben bonusowy (bonus.triggers)"
       },
       {
         "id": "hourglass",
         "weight": 2,
         "res": "sand",
-        "amount": 30,
-        "grade": 3
+        "amount": 15,
+        "grade": 3,
+        "note": "Zegarek (autor 30.12.2026: 15 s). Wypłata = amount × phase.reels_sand_mult, jak big_sand w bonusie"
+      },
+      {
+        "id": "scrap",
+        "weight": 2.3,
+        "res": "scrap",
+        "amount": 2,
+        "grade": 2,
+        "note": "Zawory (autor 30.12.2026) · waga i kwota ROBOCZE"
+      },
+      {
+        "id": "wanted",
+        "weight": 1.6,
+        "res": "wanted",
+        "amount": 1,
+        "grade": 3,
+        "note": "List gończy (autor 30.12.2026): amount listów = tyle elitarnych stworów w najbliższej fali (reels.wanted) · waga ROBOCZA"
       },
       {
         "id": "seal",
-        "weight": 1,
+        "weight": 0.65,
         "wild": true,
         "grade": 3,
-        "note": "Pieczęć = wild (decyzja autora 22.12.2026) · waga ROBOCZE – do pomiaru Analityka"
+        "note": "Pieczęć = wild (decyzja autora 22.12.2026), rzadsza od 30.12.2026 (ok. 3% na pole, było 4,6%) · waga ROBOCZE"
       },
       {
         "id": "survivor",
-        "weight": 2,
+        "weight": 2.1,
         "res": "survivor",
         "amount": 1,
         "grade": 3,
@@ -941,7 +1001,7 @@
     "wild": {
       "_note": "Wild = Pieczęć (decyzja autora 22.12.2026; ReelWild) · ROBOCZE. Zastępuje każdy symbol oprócz bonusowego (bonus.triggers.sym_line – zawsze wyjęty). except: dodatkowe wyjątki. all_wild_sym: linia z samych Pieczęci liczy się jak ten symbol (\"\" = nie płaci). Maszyna bonusowa ma własny worek – bez wilda.",
       "except": [],
-      "all_wild_sym": "crown"
+      "all_wild_sym": "blood"
     },
     "survivor": {
       "_note": "Los Ocalonego (decyzja autora 29.12.2026: trzy opcje do wyboru) · ROBOCZE kwoty. targets: opcje w kolejności pokazu – alembic (jak dotąd: pierwsze wolne naczynie) albo id z payouts; executioner i confessor (pomocnicy) działają po dopisaniu do listy. payouts: stała kwota od razu, bez mnożnika piętra, bo wave_pay też go nie ma. coins 75 = 1,5 zapłaty za zwykłą falę (50) = 7 kręceń automatem przygotowawczym po 10; souls 15 = 3 kręcenia automatem bojowym po 5",
@@ -953,7 +1013,14 @@
       "souls_value": 15,
       "note": "souls_value: wycena Dusz Ocalonego z automatu w Alembiku (souls_x3: × survivors.alembic_souls_mult) i zamiana na Dusze, gdy żadna opcja nie jest dostępna – jak ofiara light · ROBOCZE"
     },
-    "tier_big_syms": ["crown", "survivor"],
+    "wanted": {
+      "_note": "List gończy (decyzja autora 30.12.2026; wanted_letter.gd) · ROBOCZE wszystkie liczby. Linia 3× = w najbliższej fali albo hordzie dodatkowy elitarny stwór (rodzaj elite piętra z data/floors.json): życie × hp_mult, łup = jego wycena × loot_mult, wypłacany po fali. max_waiting: ile listów może czekać naraz, każdy ponad limit płaci od razu over",
+      "max_waiting": 2,
+      "hp_mult": 4,
+      "loot_mult": 5,
+      "over": {"currency": "blood", "amount": 6}
+    },
+    "tier_big_syms": ["survivor", "wanted"],
     "tier_huge_lines": 2,
     "shout": {
       "_note": "Okrzyki nad automatem – eskalacja (Animator 17.12.2026, art/anim_v3/reels_bonus_src/okrzyki/README.md „Eskalacja”): reels_spun.streak / shout_tier / shout_mult / shout_streak. Poziom 4 gdy: streak >= tier4_streak i linia z grade >= tier4_grade (mult min(streak, mult_max)); wypłata linii >= tier4_payout_x × bazowa amount (mult floor(wypłata/baza)). Okrzyk serii od streak_min · ROBOCZE",
@@ -979,35 +1046,45 @@
       "morph_out_s": 1.0
     },
     "bonus": {
-      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
+      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls|scrap (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym i super_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
       "triggers": {
         "sym_line": "skull"
       },
       "spins": 1,
       "jackpot_sym": "jackpot",
-      "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_blood", "big_souls", "big_sand", "jackpot"],
+      "_note_super": "Super jackpot (autor 30.12.2026): docelowo ulepszenie posiadanego perka; perki nie mają jeszcze poziomów, więc na razie płaci zastępczo monety · ROBOCZE",
+      "super_sym": "super_jackpot",
+      "_note_weights": "Wagi od 30.12.2026 sumują się do 100 (waga = szansa w %) · ROBOCZE",
+      "drum": ["big_blood", "survivor", "big_souls", "schematic", "big_scrap", "jackpot", "big_sand", "super_jackpot"],
       "symbols": [
         {
           "id": "big_blood",
-          "weight": 5,
+          "weight": 24,
           "res": "blood",
           "amount": 40
         },
         {
           "id": "big_souls",
-          "weight": 5,
+          "weight": 24,
           "res": "souls",
           "amount": 40
         },
         {
           "id": "big_sand",
-          "weight": 4,
+          "weight": 19,
           "res": "sand",
           "amount": 45
         },
         {
+          "id": "big_scrap",
+          "weight": 12,
+          "res": "scrap",
+          "amount": 10,
+          "note": "Dużo Zaworów (autor 30.12.2026) · waga i kwota ROBOCZE"
+        },
+        {
           "id": "schematic",
-          "weight": 2,
+          "weight": 4,
           "res": "schematic",
           "amount": 1,
           "fallback": {
@@ -1017,16 +1094,22 @@
         },
         {
           "id": "survivor",
-          "weight": 2,
+          "weight": 10,
           "res": "survivor",
           "amount": 1,
-          "note": "Ocalony (decyzja autora 29.12.2026): jeden symbol na wielkim bębnie = to samo co linia 3× na zwykłym automacie (amount Ocalonych do wyboru reels_survivor_pick, bez waluty; gdy żadna opcja nie jest dostępna – Dusze). Zajął jedno z dwóch pól big_sand (bęben ma 8 ścianek; szanse zależą tylko od wag). Waga ROBOCZA jak schematu: 2/19 = 10,5%; pozostałe nagrody × 17/19 (np. jackpot 5,9% -> 5,3%)"
+          "note": "Ocalony (decyzja autora 29.12.2026): jeden symbol na wielkim bębnie = to samo co linia 3× na zwykłym automacie (amount Ocalonych do wyboru reels_survivor_pick, bez waluty; gdy żadna opcja nie jest dostępna – Dusze). Waga ROBOCZA"
         },
         {
           "id": "jackpot",
-          "weight": 1,
+          "weight": 5,
           "res": "blood",
           "amount": 100
+        },
+        {
+          "id": "super_jackpot",
+          "weight": 2,
+          "res": "blood",
+          "amount": 200
         }
       ]
     },

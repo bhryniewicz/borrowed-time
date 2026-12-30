@@ -7,6 +7,7 @@
 class_name CharacterSystem
 extends RefCounted
 
+const Digest := preload("res://scripts/systems/summary_digest.gd")
 const SOURCE_PREFIX := "character:"
 const WHY_LOCKED: StringName = &"locked"
 const WHY_UNKNOWN: StringName = &"unknown_character"
@@ -190,6 +191,7 @@ static func check_unlocks() -> Array[StringName]:
 ## Rozliczenie (GameAPI._settle po LifeSystem.settle – Meta.lives_played, best_life_s juz nowe):
 ## licznik rekrutacji (summary.recruits – HelperSystem; najem nie liczy sie), zycia postaci, potem odblokowania.
 ## Uzupelnia summary o unlocks, character_goals, side_deals_signed i new_marks (znaki klasy zdobyte teraz).
+## Na koncu gotowe pola raportu (summary_digest.gd: cleared_total, machines_total, unlocked_items).
 static func settle(summary: Dictionary) -> Array[StringName]:
 	var goals := Meta.character_goals
 	goals[KEY_RECRUITED] = int(goals.get(KEY_RECRUITED, 0)) + int(summary.get("recruits", 0))
@@ -202,6 +204,7 @@ static func settle(summary: Dictionary) -> Array[StringName]:
 	var unlocks := check_unlocks()
 	summary["unlocks"] = unlocks.map(func(u: StringName) -> String: return String(u))
 	summary["character_goals"] = goals.duplicate(true)
+	Digest.fill(summary)
 	return unlocks
 
 

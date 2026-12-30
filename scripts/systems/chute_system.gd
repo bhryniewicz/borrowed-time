@@ -9,6 +9,7 @@ class_name ChuteSystem
 extends RefCounted
 
 const WavePaths := preload("res://scripts/systems/wave_paths.gd")
+const Wanted := preload("res://scripts/systems/wanted_letter.gd")
 
 ## VictimSystem.VictimInst albo null (wolny pierscien).
 var rings: Array = []
@@ -28,7 +29,8 @@ var spawn_attack: float = 0.0
 var elite_left: int = 0
 var elite_weight: StringName = &""
 ## Stwory biezacej fali, ktore jeszcze nie wyszly: [{weight, path_id}] (WavePaths); [] = losowanie przy wyjsciu.
-## Wpis bossa (boss_abilities/_creatures.gd) ma tez id i hp: dokladnie ten stwor, bez podmiany przez karty.
+## Wpis bossa (boss_abilities/_creatures.gd) ma tez id i hp, a wpis listu gonczego wanted: true (wanted_letter.gd):
+## dokladnie ten stwor, bez podmiany przez karty.
 var spawns: Array = []
 
 
@@ -201,12 +203,14 @@ func summon(weight_id: StringName, value_mult: float, source: StringName) -> boo
 	return true
 
 
-## M8 Przetasuj Kolejke: stwory z pierscieni (poza bossem) znikaja w Zsypie, od razu spadaja nowe w liczbie wolnych
+## M8 Przetasuj Kolejke: stwory z pierscieni (poza bossem i listem gonczym) znikaja w Zsypie, od razu spadaja nowe w
+## liczbie wolnych
 ## pierscieni (rodzaj z losu, wejscie z czynnych w tej fali; spawns bez zmian) -> rings_shuffled {returned, fell}.
 func shuffle_rings(source: StringName) -> bool:
 	var back: Array = []
 	for k in rings.size():
-		if rings[k] != null and (rings[k] as VictimSystem.VictimInst).boss == &"":  # boss zostaje na miejscu
+		var here: VictimSystem.VictimInst = rings[k]
+		if here != null and here.boss == &"" and not here.wanted:  # boss i stwor z listu zostaja na miejscu
 			back.append(rings[k])
 			rings[k] = null
 	var landed: Array = []
@@ -237,6 +241,10 @@ func _next_victim(lead: StringName = &"") -> VictimSystem.VictimInst:
 ## Stwor z listy spawns; wpis z id (boss) dostaje je razem ze swoim zyciem.
 func _planned_victim(planned: Dictionary) -> VictimSystem.VictimInst:
 	var weight := StringName(str(planned["weight"]))
+	if bool(planned.get("wanted", false)):
+		var elite := Wanted.make(weight)
+		elite.attack = spawn_attack
+		return elite
 	if not planned.has("id"):
 		return _next_victim(weight)
 	var v := victims.roll_victim_as(weight)
@@ -302,6 +310,11 @@ func _fall(n: int, with_lead: bool) -> void:
 	EventBus.emit(&"wave_fell", {"n": ids.size(), "victims": ids, "rings_free": free_rings(), "wave": waves,
 		"lead": mini(lead.size(), n)})
 	_emit_arrived(landed)
+	for k: int in landed:
+		var v: VictimSystem.VictimInst = rings[k]
+		if v != null and v.wanted:
+			EventBus.emit(&"wanted_arrived", {"victim": v.id, "weight": String(v.weight_id), "hp_max": v.hp_max,
+				"path_id": String(v.path_id), "ring": k})
 
 
 ## Ofiara laduje na pierscieniu k (victim_arrived po wave_fell – _emit_arrived).

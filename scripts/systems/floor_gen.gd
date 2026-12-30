@@ -58,6 +58,7 @@ static func make_floor(depth: int) -> Array:
 		plan[i]["stops"].append(Route.SHOP)
 	_put_choices(plan)
 	_put_mysteries(plan)
+	_put_encounters(plan)
 	return plan
 
 
@@ -203,6 +204,24 @@ static func _put_mysteries(plan: Array) -> void:
 			left -= 1
 
 
+## Spotkania (phase.route.encounters; EncounterSystem): do max_per_floor razy z szansa chance przed losowa mala sala bez
+## innych przystankow, nigdy przed pierwsza; rodzaj z wag. Osobny strumien, na koncu – reszta trasy sie nie zmienia.
+static func _put_encounters(plan: Array) -> void:
+	var rules: Dictionary = DB.balance.get_value("phase.route.encounters", {})
+	if Run.tutorial.active or not bool(rules.get("enabled", false)):
+		return
+	for _i in int(rules["max_per_floor"]):
+		var rooms := range(1, plan.size()).filter(func(i: int) -> bool:
+			return plan[i]["kind"] == PhaseSystem.KIND_WAVE and (plan[i]["stops"] as Array).is_empty())
+		var kinds := Route.ENCOUNTERS.filter(func(k: String) -> bool: return Route.encounters_left(k, plan))
+		if not Rng.roll(Route.ENCOUNTER_STREAM, float(rules["chance"])) or rooms.is_empty():
+			continue
+		var kind: Variant = Rng.pick_weighted(Route.ENCOUNTER_STREAM, kinds, kinds.map(func(k: String) -> float:
+			return float(rules["weights"][k])))
+		if kind != null:
+			plan[rooms[Rng.randi_range(Route.ENCOUNTER_STREAM, 0, rooms.size() - 1)]]["stops"].append(kind)
+
+
 static func _free(span: Array, taken: Array[int], gap: int) -> Array:
 	return span.filter(func(i: int) -> bool:
 		return taken.all(func(t: int) -> bool: return absi(i - t) >= gap))
@@ -235,6 +254,8 @@ static func _summary(depth: int, plan: Array) -> Dictionary:
 	return {"depth": depth, "waves": plan.size(), "battles": rooms.size(), "mini": int(hordes[0]) + 1,
 		"shops": with.call(Route.SHOP), "events": with.call(Route.EVENT), "choices": with.call(Route.CHOICE),
 		"mysteries": with.call(Route.MYSTERY),
+		"encounters": Route.ENCOUNTERS.reduce(func(out: Dictionary, k: String) -> Dictionary:
+			return out.merged({k: with.call(k)}), {}),
 		"templates": plan.map(func(e: Dictionary) -> String: return e["template"]),
 		"counts": plan.map(func(e: Dictionary) -> int: return int(e["count"]))}
 

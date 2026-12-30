@@ -11,7 +11,7 @@ extends Node
 const PAUSE_REASONS: Array[StringName] = [
 	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"credit", &"floor_sign", &"phase_offer",
 	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card", &"clock_start", &"wave_ready",
-	&"phase_choice", &"boss_hold",
+	&"phase_choice", &"boss_hold", &"encounter",
 ]
 ## Animacje automatu, ktore KOSZTUJA CZAS (decyzja autora 23.12.2026: licznik nie moze zdradzac wyniku, animacje
 ## nie zatrzymuja piasku). UI moze je dalej zglaszac przez push_pause / pop_pause, ale to tylko znacznik „animacja
@@ -27,6 +27,8 @@ const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
 const PAUSE_SIDE_DEAL: StringName = &"side_deal"
 ## Petla pietra: „Co dalej?” – wybor drzwi do nastepnej sali (RoomChoice).
 const PAUSE_PHASE_CHOICE: StringName = &"phase_choice"
+## Petla pietra: spotkanie na trasie (EncounterSystem).
+const PAUSE_ENCOUNTER: StringName = &"encounter"
 ## Walka z bossem czeka na decyzje gracza (boss_abilities/_ctx.gd hold): krecenie automatem albo akcja boss_pass.
 const PAUSE_BOSS_HOLD: StringName = &"boss_hold"
 ## Przejscie na nizsze pietro (FloorMoves): zdejmuje ja sama logika po phase.transitions.floor.seconds.

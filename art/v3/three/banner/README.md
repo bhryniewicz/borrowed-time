@@ -8,5 +8,5 @@ barw sztandarów ramy panelu i zapisuje `assets/ui/banner/`.
 THREE_DIR=<pakiet three> node render.mjs --out=/tmp/banner && python3 pack.py /tmp/banner && godot --headless --import
 ```
 
-W grze rysuje go `scripts/ui/banner_cloth.gd` (wszystkie sztandary: `ScreenBanner`, `ScreenBannerBig`,
+W grze rysuje go `scripts/ui/banner_cloth.gd` (wszystkie sztandary: `ScreenBanner`,
 `ScreenBannerCenter`). `banner-cloth-left.png` – osobny lewy koniec sztandaru wyśrodkowanego.

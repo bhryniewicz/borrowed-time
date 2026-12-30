@@ -1,15 +1,18 @@
 # Trasa pietra (25.12.2026; pole PhaseSystem.route): wezly wyprowadzone z planu fal + przystanki Sklepu
 # (phase.route.shop_before). Sama trasa nic nie zmienia w walkach; do zapisu ida tylko klucz i numer wezla (zdarzenia).
-#   wezel: {index (od 0), kind: battle|mini_boss|shop|event|choice|mystery|boss, state: done|current|next|locked,
-#   wave (od 1; shop i event – fala, przed ktora stoja), count (stwory bez bossa; shop i event 0),
+#   wezel: {index (od 0), kind: battle|mini_boss|shop|event|choice|mystery|crystal|gift|wager|boss,
+#   state: done|current|next|locked, wave (od 1; shop i event – fala, przed ktora stoja; takze spotkania),
+#   count (stwory bez bossa; przystanki 0),
 #   firm (event: firma tego pietra – FloorFirm, znana od wejscia; inne ""), door (event: ta sama
 #   firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo ominal; inne ""),
 #   template (szablon sali z FloorGen; inne ""), room (choice: pokoj, ktory gracz tu wybral –
 #   battle|shop|event; "" = jeszcze nie; mystery = za drzwiami „?”; inne ""), mystery (true = widok zawsze rysuje „?”),
-#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event – dla logiki i dziennika; "" = gracz jeszcze nie wszedl)}.
+#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event|crystal|gift|wager – dla logiki i
+#   dziennika; "" = gracz jeszcze nie wszedl)}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
-# Na REWARD, OFFER i po wygranej current nie ma: oczyszczony wezel jest done.
+# Na REWARD, OFFER, CLEARED i po wygranej current nie ma: oczyszczony wezel jest done. Czy na next mozna teraz przejsc:
+# snapshot run.phase.can_advance (PlayWait).
 # Przystanek: faza PhaseSystem.SHOP przed wpisem planu, bez odliczania (zegar pietra leci, jak w przygotowaniach);
 # konczy ja akcja leave_shop. Przystanek EVENT (oferta obcej korporacji, SideDealSystem; phase.route.event): zegar
 # stoi, koncza go side_deal_accept i side_deal_decline. Oba przed tym samym wpisem: najpierw event, potem shop.
@@ -20,6 +23,8 @@
 # Przystanek MYSTERY (kind mystery, pokoj „?” na trasie; tylko z pola stops): tez jeden wezel z pokojem, ale bez
 # wyboru – pokoj losuje sie przy wejsciu (RoomChoice.enter_mystery). kind i room sa mystery przed wejsciem, w srodku
 # i po nim (autor 30.12.2026: znak „?” nigdy sie nie zmienia); tak samo room po wejsciu w drzwi „?” na choice.
+# Spotkania CRYSTAL, GIFT, WAGER (EncounterSystem, phase.route.encounters; z pola stops albo z pokoju „?”): przystanek
+# bez walki przed mala sala, zegar stoi, konczy je akcja leave_encounter.
 extends RefCounted
 
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
@@ -34,6 +39,14 @@ const MYSTERY := "mystery"
 const CHOICE_STREAM: StringName = &"choice"
 ## Strumien pokoi „?”: miejsca na trasie (FloorGen) i zawartosc (RoomChoice).
 const MYSTERY_STREAM: StringName = &"mystery"
+const CRYSTAL := "crystal"
+const GIFT := "gift"
+const WAGER := "wager"
+## Spotkania (EncounterSystem).
+const ENCOUNTERS: Array[String] = [CRYSTAL, GIFT, WAGER]
+const ENCOUNTER_PATH := "phase.route.encounters."
+## Strumien spotkan: miejsca na trasie (FloorGen) i tresc (EncounterSystem).
+const ENCOUNTER_STREAM: StringName = &"encounter"
 const BOSS := "boss"
 const DONE := "done"
 const CURRENT := "current"
@@ -102,17 +115,24 @@ static func swap_at(stops: Array[String]) -> int:
 	return maxi(stops.find(CHOICE), stops.find(MYSTERY))
 
 
-## Pokoj, w ktory zamienil sie przystanek choice albo mystery przed tym wpisem: battle|mini_boss|shop|event; "" =
-## gracz jeszcze nie wszedl.
+## Czy na pietrze o tym planie moze stanac jeszcze jedno spotkanie tego rodzaju (licza sie takze te z pokojow „?”).
+static func encounters_left(kind: String, plan: Array) -> bool:
+	var here := plan.filter(func(e: Dictionary) -> bool: return (e.get("stops", []) as Array).has(kind)).size()
+	return bool(DB.balance.get_value(ENCOUNTER_PATH + "enabled", false)) \
+		and here < int(DB.balance.get_value(ENCOUNTER_PATH + "max_same_per_floor", 0))
+
+
+## Pokoj, w ktory zamienil sie przystanek choice albo mystery przed tym wpisem: battle|mini_boss|shop|event albo
+## spotkanie; "" = gracz jeszcze nie wszedl.
 static func room_of(e: Dictionary) -> String:
 	var id := str(e.get("choice", ""))
-	if id == MINI_BOSS:
-		return MINI_BOSS
+	if id == MINI_BOSS or ENCOUNTERS.has(id):
+		return id
 	return "" if id == "" else str(DB.balance.get_value("phase.route.choice.pool.%s.kind" % id, BATTLE))
 
 
 ## `entries` = PhaseSystem.Readout.entries(); `stop` – przystanek przed biezacym wpisem, na ktorym gracz
-## teraz stoi (SHOP, EVENT, CHOICE albo ""); `firm` – firma pietra.
+## teraz stoi (SHOP, EVENT, CHOICE, spotkanie albo ""); `firm` – firma pietra.
 static func nodes(plan: Array, entries: Array[Dictionary], depth: int, stop: String, firm: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in entries.size():
@@ -187,6 +207,14 @@ func sync(list: Array[Dictionary], depth: int) -> void:
 		var node := list[now]
 		EventBus.emit(&"route_node_entered", {"depth": depth, "index": now, "nodes": list.size(), "kind": node["kind"],
 			"wave": node["wave"], "count": node["count"]})
+
+
+## {index, kind} nastepnego wezla ({} = nie ma).
+static func next_of(list: Array[Dictionary]) -> Dictionary:
+	for n in list:
+		if n["state"] == NEXT:
+			return {"index": n["index"], "kind": n["kind"]}
+	return {}
 
 
 static func only_on_route() -> bool:

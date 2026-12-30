@@ -2,8 +2,9 @@
 # ocalonych -> wybor reels_survivor_pick (ReelSystem.pick_survivor): Alembik (brew), monety albo Dusze (cash; decyzja
 # autora 29.12.2026); Kat / Spowiednik (HelperSystem.recruit) czekaja poza lista reels.survivor.targets.
 # Karta przy Maszynie, timer decyzji i Prog usuniete.
-# Alembik: kotly alembic_cauldrons_start + kupione (alembic_cauldron_costs); saczenie alembic_time_s × stat
-# alembic_time_mult; na koncu wynik z tabeli rodzaju (DB.alembic_weights, strumien Rng "alembic"), kociol READY
+# Alembik: zawsze alembic_cauldrons_start kotlow od startu zycia (decyzja autora 29.12.2026: 3, bez kupowania);
+# saczenie alembic_time_s × stat alembic_time_mult; na koncu wynik z tabeli rodzaju
+# (DB.alembic_weights, strumien Rng "alembic"), kociol READY
 # czeka na alembic_collect: zawsze +1 krysztal (decyzja autora 24.12.2026 – destylacja nie daje Dusz; wynik souls_x3
 # zostaje tylko w gotowym kotle ze starego zapisu i jest wyplacany jak dawniej).
 # Gotowe naczynie mozna tez destylowac dalej (alembic_distill, hazard o calosc) – AlembicDistill.
@@ -26,8 +27,6 @@ const SOURCE_ALEMBIC: StringName = &"alembic"
 ## Zrodlo currency_changed wyplaty za Ocalonego.
 const SOURCE_CASH: StringName = &"reels_survivor"
 const WHY_NO_CAULDRON: StringName = &"no_cauldron"
-const WHY_MAX_CAULDRONS: StringName = &"max_cauldrons"
-const WHY_NO_SOULS: StringName = &"no_souls"
 const WHY_EMPTY: StringName = &"empty"
 const WHY_NOT_READY: StringName = &"not_ready"
 const CAULDRON_EMPTY: StringName = &"empty"
@@ -93,7 +92,6 @@ class Cauldron:
 var effects: EffectSystem
 var next_id: int = 1
 var cauldrons: Array[Cauldron] = []
-var cauldrons_bought: int = 0
 var survivors_total: int = 0
 ## Liczniki do metryk (podsumowanie): wybory, wyniki Alembiku.
 var choices: Dictionary = {}
@@ -115,8 +113,10 @@ func dispose() -> void:
 	pass
 
 
-## Po wczytaniu zapisu (SaveCodec): gotowe naczynie bez nastepnego krysztalu albo z gorszym (stary zapis) losuje go.
+## Po wczytaniu zapisu (SaveCodec): stary zapis z mniejsza liczba kotlow dostaje brakujace;
+## gotowe naczynie bez nastepnego krysztalu albo z gorszym (stary zapis) losuje go.
 func after_load() -> void:
+	_fill_cauldrons()
 	for c in cauldrons:
 		if c.ready and not AlembicDistill.has_valid_next(c):
 			AlembicDistill.roll_next(c)
@@ -125,7 +125,12 @@ func after_load() -> void:
 ## Start zycia (Run.start_floor): kotly startowe.
 func start_life() -> void:
 	cauldrons.clear()
-	for i in int(DB.balance.get_value("survivors.alembic_cauldrons_start", 0)):
+	_fill_cauldrons()
+
+
+## Dopelnia kotly do survivors.alembic_cauldrons_start (istniejacych nie rusza).
+func _fill_cauldrons() -> void:
+	while cauldrons.size() < int(DB.balance.get_value("survivors.alembic_cauldrons_start", 0)):
 		cauldrons.append(Cauldron.new())
 
 
@@ -191,35 +196,6 @@ func _decided(s: SurvivorInst, choice: StringName, helper_class: StringName) -> 
 
 
 # --- Alembik ------------------------------------------------------------------------------------------------------
-
-func cauldrons_max() -> int:
-	return int(DB.balance.get_value("survivors.alembic_cauldrons_start", 0)) \
-		+ (DB.balance.get_value("survivors.alembic_cauldron_costs", []) as Array).size()
-
-
-func next_cauldron_cost() -> int:
-	var costs: Array = DB.balance.get_value("survivors.alembic_cauldron_costs", [])
-	return int(costs[cauldrons_bought]) if cauldrons_bought < costs.size() else -1
-
-
-func can_buy_cauldron() -> Dictionary:
-	var price := next_cauldron_cost()
-	if price < 0:
-		return _no(WHY_MAX_CAULDRONS)
-	if Run.souls < price:
-		return _no(WHY_NO_SOULS)
-	return _ok()
-
-
-func buy_cauldron() -> Dictionary:
-	var price := next_cauldron_cost()
-	Run.spend(&"souls", price, &"cauldron")
-	cauldrons_bought += 1
-	cauldrons.append(Cauldron.new())
-	var p := {"cauldrons": cauldrons.size(), "price": price}
-	EventBus.emit(&"cauldron_bought", p)
-	return p
-
 
 ## Indeks pierwszego pustego kotla (−1 = brak).
 func free_cauldron() -> int:
@@ -354,7 +330,7 @@ func alembic_json() -> Dictionary:
 	for k in DB.ALEMBIC_KINDS:
 		tables[String(k)] = alembic_weights(k)
 	return {
-		"cauldrons": cs, "count": cauldrons.size(), "max": cauldrons_max(), "next_cost": next_cauldron_cost(),
+		"cauldrons": cs, "count": cauldrons.size(),
 		"time_s": DB.balance.ticks_to_s(alembic_ticks()),
 		"souls_mult": float(DB.balance.get_value("survivors.alembic_souls_mult", 1)), "tables": tables,
 		"chambers": AlembicChambers.chambers_json(self),

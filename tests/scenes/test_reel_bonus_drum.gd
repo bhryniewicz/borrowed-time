@@ -4,6 +4,8 @@ extends GutTest
 
 const STEP := 1.0 / 60.0
 const LIMIT := 2000
+## nagrody, które czekają na taśmę pokazu (Animator) – na razie na środku stoi sam symbol z bębna
+const WITHOUT_TAPE: Array[String] = ["big_scrap", "super_jackpot"]
 
 var _panel: SidePanelJ4
 var _motion := false
@@ -98,10 +100,11 @@ func test_every_prize_has_its_own_show() -> void:
 	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
 		var id := str(d["id"])
 		var tape := StringName(ReelBonusPrize.TAPE % id)
-		assert_true(UiAssets.has_file(tape), "taśma: %s" % tape)
-		var ev: Dictionary = UiAssets.entry(tape)["events"]
-		assert_true(ev.has_all(["hit", "out", "still"]), "zdarzenia: %s" % tape)
-		tapes[UiAssets.entry(tape)["file"]] = true
+		assert_eq(UiAssets.has_file(tape), not WITHOUT_TAPE.has(id), "taśma: %s" % tape)
+		if not WITHOUT_TAPE.has(id):
+			var ev: Dictionary = UiAssets.entry(tape)["events"]
+			assert_true(ev.has_all(["hit", "out", "still"]), "zdarzenia: %s" % tape)
+			tapes[UiAssets.entry(tape)["file"]] = true
 		_drum().reset(Run.snapshot()["reels"])
 		_throw(id)
 		assert_true(_drum().prize.prepared(), id)
@@ -125,7 +128,7 @@ func test_caption_is_short() -> void:
 			var p := _throw(id)
 			var what := ReelBonusPrizeCaption.what_text(p)
 			assert_false(what == "" or what.contains("HUD_") or what.contains("_NAME") or what.contains("{"), what)
-			if str(p["res"]) in ["blood", "souls"]:
+			if str(p["res"]) in ["blood", "souls", "scrap"]:
 				assert_eq(what, "+%d" % int(p["amount"]))
 			elif str(p["res"]) == "sand":
 				assert_eq(what, "+" + Hourglass.format_seconds(int(p["amount"])))

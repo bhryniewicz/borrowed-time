@@ -86,8 +86,10 @@ func test_coins_and_souls_pay_at_once() -> void:
 
 func test_queue_and_full_alembic_do_not_block() -> void:
 	Run.reels.survivor_pending = 3
+	while Run.survivors.free_cauldrons() > 1:
+		Run.survivors.brew(Run.survivors.spawn(0))
 	assert_true(bool(_pick("alembic")["ok"]))
-	assert_eq(_pick("alembic")["reason"], String(GameAPI.REASON_NOT_AVAILABLE), "jedno naczynie")
+	assert_eq(_pick("alembic")["reason"], String(GameAPI.REASON_NOT_AVAILABLE), "ostatnie wolne naczynie zajete")
 	assert_eq(_picks()[0]["why_disabled"], SurvivorSystem.WHY_NO_CAULDRON)
 	assert_true(Run.reels.survivor_waiting())
 	assert_true(bool(_pick("coins")["ok"]))
@@ -118,6 +120,8 @@ func test_floor_bot_falls_back_when_alembic_is_full() -> void:
 	var bot: BotBase = BOT_FLOOR.new(1)
 	assert_true(bot.call(&"load_profile", "hazardzista"))  # lista profilu: pomocnicy i Alembik
 	Run.reels.survivor_pending = 2
+	while Run.survivors.free_cauldrons() > 1:
+		Run.survivors.brew(Run.survivors.spawn(0))
 	assert_true(bot.call(&"_survivor"))
 	assert_true(bot.call(&"_survivor"))
 	assert_eq(_picked.map(func(p: Dictionary) -> String: return p["target"]), ["alembic", "coins"])

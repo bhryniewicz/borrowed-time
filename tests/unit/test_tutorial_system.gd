@@ -13,7 +13,8 @@ const SEED := 11
 const IDLE_TICKS := 5
 ## Czynnosc gracza dla kroku albo wtracenia bez DALEJ.
 const DO := {
-	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "break": [&"start_wave"],
+	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "go_next": [&"advance_room"],
+	"break": [&"start_wave"],
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
@@ -98,7 +99,7 @@ func _play_one(t: Dictionary) -> void:
 		return
 	var id := str(t["aside"]) if t["aside"] != "" else (str(t["step"]) if t["text_key"] != "" else "")
 	var want: Array = DO.get(id, [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle",
-		&"side_deal_decline", &"leave_shop", &"choice_pick"])
+		&"side_deal_decline", &"leave_shop", &"advance_room", &"choice_pick"])
 	for a in GameAPI.available_actions():
 		if want.has(a["id"]) and bool(a["enabled"]):
 			GameAPI.decide({"id": a["id"], "params": a["params"]})
@@ -124,7 +125,7 @@ func _play_until(stop: String, max_steps: int = 4000) -> bool:
 
 func test_data_valid() -> void:
 	assert_eq(Run.TutorialSystem.validate(DB._string_keys()), [] as Array[String])
-	assert_eq(DB.tutorial["steps"].size(), 19)
+	assert_eq(DB.tutorial["steps"].size(), 20)
 
 
 func test_whole_tutorial_by_actions_only() -> void:
@@ -142,7 +143,7 @@ func test_whole_tutorial_by_actions_only() -> void:
 	assert_eq(Run.sand_ticks, sand, "piasek stoi, dopoki gracz nie odbierze")
 	assert_true(_act(&"tutorial_answer_call"))
 	var t := _tut()
-	assert_eq([t["call_state"], t["step"], t["text_key"], t["index"], t["total"]], ["call", "hello", "TUT_HELLO", 1, 19])
+	assert_eq([t["call_state"], t["step"], t["text_key"], t["index"], t["total"]], ["call", "hello", "TUT_HELLO", 1, 20])
 	GameAPI.advance(IDLE_TICKS)
 	assert_eq(Run.sand_ticks, sand, "i przez cala rozmowe")
 	assert_true(_act(&"tutorial_next"))
@@ -157,7 +158,7 @@ func test_whole_tutorial_by_actions_only() -> void:
 	assert_eq(_tut()["text_key"], "TUT_END_WON")
 	assert_true(_act(&"tutorial_next"))
 	assert_false(_tut()["active"])
-	assert_eq(_payloads(&"tutorial_done"), [{"reason": "completed", "step": "life_end", "index": 19}])
+	assert_eq(_payloads(&"tutorial_done"), [{"reason": "completed", "step": "life_end", "index": 20}])
 	var done := _payloads(&"tutorial_step_done").map(func(p: Dictionary) -> String: return str(p["step"]))
 	var order := done.filter(func(id: String) -> bool: return not id.begins_with("a_"))
 	assert_eq(order, DB.tutorial["steps"].map(func(s: Dictionary) -> String: return str(s["id"])), "kazdy krok raz")

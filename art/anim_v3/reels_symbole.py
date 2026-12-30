@@ -1,7 +1,8 @@
 """Animacje symboli automatu budowane z RYSUNKÓW STATYCZNYCH (22.12.2026, Animator).
 
-Wejście: katalog z ośmioma plikami sym_<blood|soul|skull|key|crown|hourglass|seal|survivor>.png (rozmiar parzysty,
-środek PNG = środek pola). Podmiana jednego pliku (np. nowy `survivor`) nie wymaga zmian w kodzie: aureola,
+Złapany demon (`survivor`) ma własne taśmy: art/v3/three/ikony/G1/kapsula/tasmy.py.
+Wejście: katalog z plikami sym_<blood|soul|skull|key|crown|hourglass|seal>.png (rozmiar parzysty,
+środek PNG = środek pola). Podmiana jednego pliku nie wymaga zmian w kodzie:
 oczodoły, szczęka i oś klucza są wykrywane z rysunku, a gdy ich nie ma – symbol dostaje sam ruch i błysk.
 
 Wyjście (jeden zestaw naraz):
@@ -11,14 +12,13 @@ Wyjście (jeden zestaw naraz):
   assets/anim/reels/reels.tres, wpisy reel_idle_* / reel_win_* w data/assets.json (edycja na tekście)
   assets/anim/reels_winfx/sym/skull_eyes.png  żar oczodołów pokazu wygranej – trafia w oczodoły rysunku
   assets/anim/reels_winfx/sym/hourglass_{dial,stream}[_big].png   zegarek (24.12.2026): wskazówki i małe zegarki
-  zaczep reel_winfx_sym_survivor_halo (data/assets.json)              rozbłysk trafia w aureolę rysunku
 Taśmy reel_win_*_over (cząstki, promienie – bez rysunku symbolu) zostają bez zmian, tak jak czasy i hit_frame.
 
 Użycie (z katalogu repo):
   python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba          # wersja gładka (domyślna)
   python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_proba_piksel   # wersja pikselowa
   python3 art/anim_v3/reels_symbole.py --src=art/v3/src/reel_symbols_stare          # poprzednie rysunki
-  … --only=survivor        # tylko wskazane symbole (po podmianie jednego pliku)
+  … --only=soul            # tylko wskazane symbole (po podmianie jednego pliku)
 Ikona czasu przy kwocie (reels_winfx/icon_sand.png) i sam zegarek: art/v3/gen_watches.py --symbol (najpierw).
 potem: godot --headless --import
 """
@@ -46,8 +46,7 @@ W, H = R.CAN_W, R.CAN_H
 AX, AY = int(R.ANCHOR[0]), int(R.ANCHOR[1])
 GREEN = ("grace", "grace-dark")
 PAD = 8                                              # margines rysunku na wychylenia spoczynku
-PER = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 21.2, "hourglass": 12.0, "seal": 3.4,
-       "survivor": 4.2}
+PER = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 21.2, "hourglass": 12.0, "seal": 3.4}
 DIAL = (42.5, 49.5)                                  # środek tarczy zegarka na płótnie 84×84 (gen_watches: SYM_NUDGE)
 
 
@@ -81,16 +80,9 @@ class Sym:
         names = list(P.TOK)
         a[vis, :3] = P.nearest(a[vis][:, :3].astype(float), names).astype(np.uint8)
         self.a = a
-        self.halo = np.zeros(vis.shape, bool)
         g = is_tok(a, *GREEN)
-        if sym == "survivor":                       # aureola = największa zielona plama; drobne = resztki tła
-            lab, n = ndimage.label(g, np.ones((3, 3)))
-            if n:
-                sz = ndimage.sum(g, lab, range(1, n + 1))
-                if sz.max() >= 60:
-                    self.halo = lab == (1 + int(np.argmax(sz)))
-        if sym not in ("soul", "crown"):            # zielone resztki klucza tła poza duszą, aureolą i klejnotami
-            bad = g & ~self.halo
+        if sym not in ("soul", "crown"):            # zielone resztki klucza tła poza duszą i klejnotami
+            bad = g
             if bad.any():
                 a[bad, :3] = P.nearest(a[bad][:, :3].astype(float), [k for k in names if k not in GREEN]
                                        ).astype(np.uint8)
@@ -461,7 +453,7 @@ def idle_seq(S):
         face = np.hypot(xx - PAD - DIAL[0], yy - PAD - DIAL[1]) < 28
         lit = [sweep(tick(9), (i + 1) / (n + 1), 7) for i in range(n)]
         seq[9:10] = [(tick(9), 30)] + [(np.where(face[..., None], b, tick(9)), 5) for b in lit] + [(tick(9), 30)]
-    elif sym == "seal":                              # błysk laku po skosie, iskra na krawędzi
+    else:                                            # pieczęć: błysk laku po skosie, iskra na krawędzi
         n = 12
         seq = [(a, 250)]
         for i in range(n):
@@ -469,30 +461,6 @@ def idle_seq(S):
             if i >= n - 6:
                 star(b, x1 - (x1 - x0) * 0.2, y0 + (y1 - y0) * 0.2, STAR_SEQ[i - n + 6] - 1, px)
             seq.append((b, 6))
-    else:                                            # ocalony: aureola pulsuje (bez aureoli – błysk po postaci)
-        halo = np.pad(S.halo, PAD)
-
-        def pulse(k):
-            if not halo.any():
-                return sweep(a, k / 5.0, 6) if k else a
-            b = a.copy()
-            ys, xs = np.where(halo)
-            cy, cx, r = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2, (np.ptp(xs) + 1) / 2
-            rr = np.hypot(xx // px * px - cx, yy // px * px - cy)
-            free = (a[..., 3] == 0) | (is_tok(a, *P.DARK) & (rr > r - 1.5))
-            up = yy < cy + r * 0.55
-            b[halo & is_tok(a, "grace-dark"), :3] = tok("grace")
-            if k >= 2:
-                b[free & up & (rr >= r - 1) & (rr < r + 1.5)] = tok4("grace")
-            if k >= 3:
-                b[free & up & (rr >= r + 1.5) & (rr < r + 3)] = tok4("grace-dark")
-            if k >= 4:                               # krótkie promienie
-                ang = np.degrees(np.arctan2(yy // px * px - cy, xx // px * px - cx))
-                ray = (np.abs((ang + 90 + 18) % 36 - 18) < 4.5) & (rr >= r + 4) & (rr < r + 7.5)
-                b[ray & free & (yy < cy + 1)] = tok4("grace")
-            return b
-        seq = [(a, 90)] + [(pulse(k), t) for k, t in ((1, 16), (2, 16), (3, 18), (4, 34), (3, 18), (2, 16), (1, 16))]
-        seq += [(a, 60)] + [(pulse(k), t) for k, t in ((1, 16), (2, 16), (3, 18), (2, 16), (1, 16))]
     s = sum(t for _, t in seq)
     assert s <= total, "%s: %d > %d" % (sym, s, total)
     return [(seq[0][0], seq[0][1] + total - s)] + seq[1:]
@@ -636,27 +604,13 @@ def win_symbol(S, base, f, hu, big):
         w = math.exp(-t / 0.13) * math.cos(t * 20)
         ring = 2.5 * A * math.sin(t * 40) * math.exp(-t / 0.5)               # dzwoni jak budzik
         return warp(flash(base, fl), 1 + 0.14 * A * w, 1 - 0.16 * A * w, ring, pivot=foot)
-    if sym == "seal":                                # stempel: dociśnięcie, błysk laku, dwa ciężkie tętna
-        if t < 0:
-            return warp(base, 1 - 0.10 * pre, 1 - 0.10 * pre)
-        b1, b2 = punch(t - 0.5, 0.09), punch(t - 0.95, 0.09)
-        s = 1 + (0.26 * A * p + 0.09 * A * b1 + 0.07 * A * b2) * end
-        return warp(flash(flash(base, 0.28 * b1 + 0.24 * b2, "alarm"), fl), s, s,
-                    6 * math.sin(t * 24) * math.exp(-t / 0.13))
-    # ocalony: przygięty, uniesiony w świetle łaski, aureola rozbłyska, opada
+    # pieczęć – stempel: dociśnięcie, błysk laku, dwa ciężkie tętna
     if t < 0:
-        return warp(base, 1 + 0.06 * pre, 1 - 0.10 * pre, pivot=foot)
-    lift = (1 - math.exp(-t / 0.12)) * (1 - ease(u, 0.76, 0.95))
-    dy = (-10 * A - 2 * math.sin(t * 4)) * lift
-    out = np.zeros_like(base)
-    if S.halo.any():
-        ys, xs = np.where(S.halo)
-        g = lift * (0.6 + 0.2 * math.sin(t * 8)) + 0.3 * p
-        R._over_pm(out, R._radial(ox + xs.mean(), oy + (ys.min() + ys.max()) / 2 + dy, 27 * (1 + 0.3 * p) *
-                                  (1.15 if big else 1), tok("grace") / 255.0, min(0.9, g)))
-    s = 1 + 0.16 * A * p + 0.05 * lift
-    R._over_pm(out, warp(flash(base, fl), s, s, dy=dy))
-    return out
+        return warp(base, 1 - 0.10 * pre, 1 - 0.10 * pre)
+    b1, b2 = punch(t - 0.5, 0.09), punch(t - 0.95, 0.09)
+    s = 1 + (0.26 * A * p + 0.09 * A * b1 + 0.07 * A * b2) * end
+    return warp(flash(flash(base, 0.28 * b1 + 0.24 * b2, "alarm"), fl), s, s,
+                6 * math.sin(t * 24) * math.exp(-t / 0.13))
 
 
 def tile_watch(f, hu, big):
@@ -751,7 +705,7 @@ def win_frames(S, big):
                 R._over_pm(pm, R._radial(AX, AY, 58 if big else 50, glow_c, ga * (1.15 if big else 1.0)))
         R._over_pm(pm, win_symbol(S, base, f, hu, big).astype(np.float32))
         out.append(P.quantize_image(R._pm_to_u8(pm), alarm=sym in ("blood", "crown", "seal", "skull"),
-                                    grace=sym in ("soul", "survivor", "crown")))
+                                    grace=sym in ("soul", "crown")))
     out[-1] = place(S.a)
     return out
 
@@ -812,14 +766,10 @@ def job(args):
         idle = name.startswith("idle")
         out[name] = dict(file="reel_%s.png" % name, regions=regs, durations=[int(d) for _, d in r], loop=idle,
                          fps=R.IDLE_HZ if idle else R.FPS, big=name.endswith("_big"), layer="idle" if idle else "body")
-    print("%-10s %dx%d px=%d oczodoły=%s szczęka=%s aureola=%d px oś=(%.2f, %.2f)  %.0f s" % (
+    print("%-10s %dx%d px=%d oczodoły=%s szczęka=%s oś=(%.2f, %.2f)  %.0f s" % (
         sym, S.a.shape[1], S.a.shape[0], S.px, [tuple(round(float(v), 1) for v in e) for e in S.eyes], S.jaw,
-        int(S.halo.sum()), *S.axis, time.time() - t0), flush=True)
-    halo = None
-    if S.halo.any():                                 # środek aureoli względem środka pola
-        ys, xs = np.where(S.halo)
-        halo = ((xs.min() + xs.max() + 1 - S.a.shape[1]) / 2, (ys.min() + ys.max() + 1 - S.a.shape[0]) / 2)
-    return out, sym, S.a.shape[1::-1], halo
+        *S.axis, time.time() - t0), flush=True)
+    return out, sym, S.a.shape[1::-1]
 
 
 SRC_TXT = "generator art/anim_v3/reels_symbole.py (22.12.2026) z rysunków %s"
@@ -842,20 +792,6 @@ def patch_static(sizes, rel):
         fh.write(raw)
 
 
-def patch_halo(halo):
-    """Zaczep rozbłysku aureoli (maska 70×70, pierścień w jej środku): ReelWinFxSym przesuwa go o −6 px i rośnie
-    0,6 → 1,3 wokół zaczepu, więc trafia w aureolę rysunku przy skali ok. 1,2."""
-    raw = open(R.ASSETS, encoding="utf-8").read()
-    i = raw.index('"id": "reel_winfx_sym_survivor_halo"')
-    j = raw.index("\n    }", i)
-    ax, ay = round(35 - halo[0] / 1.2, 1), round(35 - (halo[1] + 6) / 1.2, 1)
-    e = re.sub(r'("anchor": \[\s*)[\d.]+(,\s*)[\d.]+', lambda m: "%s%s%s%s" % (m[1], ax, m[2], ay), raw[i:j], count=1)
-    raw = raw[:i] + e + raw[j:]
-    json.loads(raw)
-    with open(R.ASSETS, "w", encoding="utf-8") as fh:
-        fh.write(raw)
-
-
 def main():
     opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
     src = os.path.abspath(opt.get("src", os.path.join(REPO, "art/v3/src/reel_symbols_proba")))
@@ -866,12 +802,10 @@ def main():
     from multiprocessing import Pool
     anims = read_tres()
     sizes = {}
-    aureola = None
     with Pool(4) as p:
-        for out, sym, size, halo in p.imap_unordered(job, [(s, src) for s in only]):
+        for out, sym, size in p.imap_unordered(job, [(s, src) for s in only]):
             anims.update(out)
             sizes[sym] = size
-            aureola = halo or aureola
     R.write_tres(anims)
     rel = os.path.relpath(src, REPO)
     ents = R.entries(anims)
@@ -884,8 +818,6 @@ def main():
     R.write_assets(anims)
     R.entries = make
     patch_static(sizes, rel)
-    if aureola:
-        patch_halo(aureola)
     print("gotowe:", rel, "→ teraz: godot --headless --import")
 
 

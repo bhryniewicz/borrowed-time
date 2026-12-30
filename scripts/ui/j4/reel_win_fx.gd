@@ -53,7 +53,7 @@ var _parts: ReelWinFxParts  # cząstki linii (iskry cięcia)
 ## pole → {clip: Control (okno pola, przycina pokaz symbolu), layers: {nazwa → Control}, parts: ReelWinFxParts}
 var _cell_fx: Array[Dictionary] = []
 ## warstwy pokazu symbolu – w oknie pola (autor 19.12.2026: „żaden symbol nie wychodzi poza swoje pole”,
-## wyjątek: Ocalony – OVERFLOW_SYMS)
+## wyjątek: demon wpadający do kapsuły – OVERFLOW_SYMS)
 const CELL_LAYERS: Array[String] = ["back_mix", "back_add", "sym", "sil", "front_mix", "front_add"]
 const OVERFLOW_SYMS: Array[String] = ["survivor"]
 
@@ -150,7 +150,7 @@ func _mk_layer(n: String, parent: Node, mat: Material, cell := -1) -> Control:
 	return l
 
 
-## Okna pól (przycinanie) w miejscu okien bębnów; Ocalony bez przycinania i nad sąsiednimi polami.
+## Okna pól (przycinanie) w miejscu okien bębnów; `survivor` bez przycinania i nad sąsiednimi polami.
 func _place_clips() -> void:
 	var top: Array[Control] = []
 	for i in _cell_fx.size():
@@ -452,7 +452,7 @@ func _draw_layer(n: String, l: Control) -> void:
 			_draw_frame(l, cell, float(st["flash"]), env, st["glow"])
 
 
-## Warstwy pokazu symbolu pola `cell` (w oknie pola – przycięte; Ocalony bez przycinania).
+## Warstwy pokazu symbolu pola `cell` (w oknie pola – przycięte; `survivor` bez przycinania).
 func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 	if _play == null or not _cells.has(cell):
 		return
@@ -474,17 +474,24 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 			_draw_symbol(l, sym, c, Vector2.ZERO, 0.0, Vector2.ONE, Color.WHITE)
 		return
 	var st := ReelWinFxSym.state(sym, a, bool(cs["strong"]), rm)
+	var tape := bool(st.get("tape", false))
 	match n:
 		"sym":
 			_draw_tint(l, cell, st["tint"], a, env)
+			if tape and grid.draw_win_tape(l, sym, bool(cs["strong"]), false, a, c):
+				return
 			for g: Array in st["ghosts"]:
 				_draw_symbol(l, sym, c, g[0], float(st["rot"]), st["sc"], Color(Pal.GRACE, float(g[1]) * env))
 			_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], Color.WHITE, float(st["jaw"]))
 		"sil":
 			if float(st["flash"]) > 0.01:
-				_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], Color(Pal.BONE, float(st["flash"])),
-					float(st["jaw"]))
+				var hot := Color(Pal.BONE, float(st["flash"]))
+				if tape and grid.draw_win_tape(l, sym, bool(cs["strong"]), false, a, c, hot):
+					return
+				_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], hot, float(st["jaw"]))
 		"back_mix", "back_add", "front_mix", "front_add":
+			if n == "front_mix" and tape:  # demon w locie, dym i krople – nad symbolem i sąsiednimi polami
+				grid.draw_win_tape(l, sym, bool(cs["strong"]), true, a, c)
 			var side := "back" if n.begins_with("back") else "front"
 			var want := "add" if n.ends_with("add") else "mix"
 			for cmd: Dictionary in st[side]:

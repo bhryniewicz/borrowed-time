@@ -5,9 +5,10 @@
 # w klatkach):
 #   Krew – moneta wbija się w stos (skórka `blood`: serce pęka w imadle); Dusze – teczka się otwiera;
 #   Czas – złoty zegarek na łańcuchu, wokół opada złoty pył; najwyższa – Szef;
-#   Ocalony – skute dłonie zrywają łańcuch i składają się do modlitwy (autor 29.12.2026), za nimi i przed nimi gładkie
-#   światło łaski (`…_light_back` / `…_light_front`, art/v3/three/survivor_light/); po powrocie maszyny te same druki
-#   losu co po linii 3× na zwykłym automacie (ReelSurvivorChoice);
+#   złapany demon (`survivor`, autor 30.12.2026) – spada z góry do otwartej kapsuły z zieloną cieczą, pokrywa się
+#   zatrzaskuje, kapsuła skacze i świeci; za nią i przed nią gładki blask (`…_light_back` /
+#   `…_light_front`, art/v3/three/survivor_light/); po powrocie maszyny te same druki losu co po linii 3× na zwykłym
+#   automacie (ReelSurvivorChoice);
 #   schemat – zwój uderza i się rozwija (sam rysunek, bez noża i krwi – autor 29.12.2026), na nim rysuje się Maszyna
 #   (`schem_ink_<id>`; bez wielkiego napisu – autor 24.12.2026), arkusz stoi i gaśnie w miejscu – nigdzie nie leci.
 # Dźwięk (29.12.2026): wejście, odsłonięcie, kulminacja i koniec każdej nagrody – tabela CUES (istniejące pliki).
@@ -36,6 +37,10 @@ const VIG_A := 0.30
 const TAPE := "reel_drum_prize_%s"
 const CELL := 3.0  # px na komórkę taśmy (domyślnie; właściwe: `scale` wpisu taśmy)
 const FPS := 30.0
+## nagroda bez taśmy (Zawory, super jackpot – taśmę zrobi Animator): sam symbol z bębna stoi na środku i znika;
+## zdarzenia w s jak we wpisie taśmy, długość znikania
+const STILL_EV := {"hit": 0.12, "out": 0.9, "still": 0.0}
+const STILL_OUT_S := 0.14
 ## symbol z bębna: lot (s), unoszenie łuku (px), skala od–do (komórka 3 px → 12 px, jak pierwsza klatka taśmy)
 const FLY_IN_S := 0.28
 const FLY_ARC := 150.0
@@ -62,8 +67,9 @@ const INK_SHADER := preload("res://shaders/schem_ink_reveal.gdshader")
 const SIL_SHADER := preload("res://shaders/reel_silhouette.gdshader")
 const SCHEMATIC := "schematic"
 const JACKPOT := "jackpot"
+const SUPER := "super_jackpot"
 const SURVIVOR := "survivor"
-## dźwięk pokazu bez własnego pliku `reel_bonus_win_<nagroda>`: Ocalony – szklany akord i chór Dusz
+## dźwięk pokazu bez własnego pliku `reel_bonus_win_<nagroda>`: złapany demon – szklany akord i chór Dusz
 const WIN_SND := {SURVIVOR: "big_souls"}
 ## światło pokazu: taśmy gładkie pod i nad taśmą nagrody (gdy są w manifeście), od klatki `from_frame`
 const LIGHTS: Array[String] = ["%s_light_back", "%s_light_front"]
@@ -77,15 +83,17 @@ const CUES := {
 	"big_souls": [["transition_stamp_open", "hit", -0.18, 4.0], ["loot_souls", "out", 0.0, 2.0]],
 	"big_sand": [["tick", "hit", -0.75, 2.0], ["tick", "hit", -0.50, 2.0], ["tick", "hit", -0.25, 2.0],
 		["choir_income", "out", 0.0, -2.0]],
-	"survivor": [["shackle_pick", "snap", 0.0, 2.0], ["helper_recruit", "hit", 0.35, -5.0],
-		["loot_souls", "out", 0.0, 0.0]],
+	"survivor": [["alembic_glass", "snap", 0.0, 6.0], ["machine_acid_vat_hit", "hit", 0.0, 3.0],
+		["alembic_land", "lid", 0.0, 3.0], ["loot_souls", "out", 0.0, 0.0]],
 	"schematic": [["papyrus_unroll", "hit", 0.06, 3.0], ["papyrus_line", "hold", -0.32, 5.0],
 		["papyrus_line", "hold", -0.02, 4.0], ["order_pick", "out", 0.0, 2.0]],
 	"jackpot": [["backfire", "hit", -0.24, -6.0], ["alembic_land", "out", 0.0, -4.0]],
+	"super_jackpot": [["backfire", "hit", -0.24, -6.0], ["alembic_land", "out", 0.0, -4.0]],
+	"big_scrap": [["alembic_land", "out", 0.0, -4.0]],
 }
 ## wstrząs w kulminacji [px, s]
 const SHAKE := {"big_blood": [6.0, 0.22], "big_souls": [4.0, 0.16], "big_sand": [4.0, 0.16], SCHEMATIC: [8.0, 0.24],
-	SURVIVOR: [4.0, 0.16], JACKPOT: [11.0, 0.40]}
+	SURVIVOR: [4.0, 0.16], JACKPOT: [11.0, 0.40], "big_scrap": [6.0, 0.22], SUPER: [11.0, 0.40]}
 
 var panel: Control
 var sfx: ReelSfx
@@ -197,7 +205,7 @@ static func is_fallback(p: Dictionary) -> bool:
 static func pick(p: Dictionary) -> Dictionary:
 	var ids: Array = p.get("ids", [])
 	var sym := ReelBonusDrum.sym_of(p.merged({"fallback": is_fallback(p)}, true))
-	if str(p.get("res", "")) == SCHEMATIC and ids.is_empty() or not UiAssets.has_file(tape_of(sym)):
+	if str(p.get("res", "")) == SCHEMATIC and ids.is_empty() or not UiAssets.has_file(icon_id(sym)):
 		return {}
 	return {"sym": sym, "ids": ids.duplicate(), "spun": p}
 
@@ -245,6 +253,9 @@ func prepare(pr: Dictionary) -> void:
 	for k: String in e.get("events", {}):
 		_ev[k] = float(e["events"][k]) / FPS
 	_len = float(e.get("frames", 1)) / FPS
+	if not _taped():
+		_ev = STILL_EV.duplicate()
+		_len = float(_ev["out"]) + STILL_OUT_S
 	_stay = 0.0 if _sym == SCHEMATIC else maxf(0.0,
 		CAPTION_S - PAY_LAG_S - (float(_ev.get("out", 0.0)) - float(_ev.get("hit", 0.0))))
 	_ink_id = &""
@@ -255,11 +266,21 @@ func prepare(pr: Dictionary) -> void:
 ## Barwa nagrody (światło, pasy tabliczki podpisu).
 func _accent() -> Color:
 	return {"big_blood": CurrencySkin.color(), "big_souls": Pal.GRACE_DARK, "big_sand": Pal.FLESH_DARK,
-		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM, SURVIVOR: Pal.GRACE_DARK}.get(_sym, Pal.BONE_SHADE)
+		SCHEMATIC: Pal.BONE_SHADE, JACKPOT: Pal.ALARM, "big_scrap": Pal.BLOOD, SUPER: Pal.GOLD,
+		SURVIVOR: Pal.GRACE_DARK}.get(_sym, Pal.BONE_SHADE)
 
 
 func _tape() -> StringName:
 	return tape_of(_sym)
+
+
+func _taped() -> bool:
+	return UiAssets.has_file(_tape())
+
+
+## Symbol pola bębna w bieżącej skórce waluty.
+static func icon_id(sym: String) -> StringName:
+	return CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % sym))
 
 
 func _light(i: int) -> StringName:
@@ -268,8 +289,7 @@ func _light(i: int) -> StringName:
 
 ## Taśma pokazu nagrody w bieżącej skórce waluty (Krew → monety: `reel_drum_prize_big_coin`).
 static func tape_of(sym: String) -> StringName:
-	var icon_id := String(CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % sym)))
-	return StringName(TAPE % icon_id.trim_prefix(ReelBonusDrum.ICON_ID % ""))
+	return StringName(TAPE % String(icon_id(sym)).trim_prefix(ReelBonusDrum.ICON_ID % ""))
 
 
 ## Chwila taśmy (s) dla czasu pokazu `t`: ostatnia klatka przed `out` stoi o `_stay` dłużej.
@@ -293,7 +313,7 @@ func _setup_light() -> void:
 	_big.blast_colors = {"spike": Pal.BONE, "spike2": Pal.BONE_SHADE, "outline": Pal.INK, "ring": Pal.BONE,
 		"chip": Pal.ASH_LIGHT, "chip2": Pal.INK, "bg0": Pal.BONE, "bg1": Pal.VOID_DEEP, "lines0": Pal.INK,
 		"lines1": Pal.BONE, "core": Pal.BONE}
-	if _sym == JACKPOT:
+	if _sym in [JACKPOT, SUPER]:
 		_big.blast_colors.merge({"spike": Pal.ALARM, "spike2": Pal.BLOOD, "ring": Pal.ALARM, "chip": Pal.BLOOD,
 			"lines1": Pal.ALARM}, true)
 	_big.title_style = "white"
@@ -350,7 +370,7 @@ func _begin() -> void:
 	_caption.at = Vector2(c.x, CAPTION_Y)
 	_big.light_at = c
 	_big.blast_at = c
-	_big.light_r = 820.0 if _sym == SCHEMATIC else (760.0 if _sym == JACKPOT else 600.0)
+	_big.light_r = 820.0 if _sym == SCHEMATIC else (760.0 if _sym in [JACKPOT, SUPER] else 600.0)
 	_big.field = _screen_rect(_big.impact)
 
 
@@ -434,7 +454,7 @@ func _sounds() -> void:
 		return
 	var hit := FLY_IN_S + float(_ev["hit"])
 	_cue(&"win", hit - SND_PEAK_S, func(a: float) -> void: sfx.play(win, a))
-	if _sym in [SCHEMATIC, JACKPOT]:
+	if _sym in [SCHEMATIC, JACKPOT, SUPER]:
 		_cue(&"hit", hit - ReelBonusTime.BANNER_HIT_SND_AT * 0.5,
 			func(a: float) -> void: sfx.play(ReelBonusTime.BANNER_HIT_SND, ReelBonusTime.BANNER_HIT_SND_AT * 0.5 + a))
 
@@ -499,7 +519,7 @@ func _update_big() -> void:
 	var ex := (t - out) / BIG_EXIT_S if t >= out else 0.0
 	var hit := CAPTION_T if _sym == SCHEMATIC else float(_ev["hit"])
 	_big.update(t - hit, t, ex)
-	if _sym in [SCHEMATIC, JACKPOT]:
+	if _sym in [SCHEMATIC, JACKPOT, SUPER]:
 		_big.update_blast(t - float(_ev["hit"]))
 
 
@@ -537,6 +557,9 @@ func _draw_vignette(k: float) -> void:
 ## Klatka taśmy na środku pola; `sil` – sylwetka w kości na lądowaniu.
 func _draw_tape(sil: bool) -> void:
 	var i := _frame_i() if _active else -1
+	if i >= 0 and not _taped():
+		_draw_still(sil)
+		return
 	var tex := _frames.frame_n(_tape(), i) if i >= 0 else null
 	if tex == null:
 		return
@@ -544,6 +567,16 @@ func _draw_tape(sil: bool) -> void:
 	var ci: CanvasItem = _flash if sil else _under
 	var col := Pal.BONE if sil else Color(Color.WHITE, _fade())
 	ci.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false, col)
+
+
+## Nagroda bez taśmy: symbol z bębna w skali lądowania, po `out` ściąga się w punkt.
+func _draw_still(sil: bool) -> void:
+	var ci: CanvasItem = _flash if sil else _under
+	var tex := UiAssets.texture(icon_id(_sym))
+	var gone := 0.0 if Settings.reduce_motion else clampf((_t() - _stay - float(_ev["out"])) / STILL_OUT_S, 0.0, 1.0)
+	var sz := tex.get_size() * FLY_K.y * (1.0 - gone * gone)
+	ci.draw_texture_rect(tex, Rect2((_pos() - sz * 0.5).round(), sz), false,
+		Pal.BONE if sil else Color(Color.WHITE, _fade()))
 
 
 ## Światło pokazu (0 – pod taśmą, 1 – nad nią): ta sama chwila co klatka taśmy, od `from_frame`; środek = środek taśmy.
@@ -605,7 +638,7 @@ func _draw_fly() -> void:
 
 ## Symbol pola po łuku `a` → `b` ze smugą sylwetek; `scale_at(u)` – skala na drodze.
 func _draw_symbol(a: Vector2, b: Vector2, arc: float, scale_at: Callable, u: float) -> void:
-	var tex := UiAssets.texture(CurrencySkin.icon(StringName(ReelBonusDrum.ICON_ID % _sym)))
+	var tex := UiAssets.texture(icon_id(_sym))
 	if tex == null:
 		return
 	var ctrl := Vector2((a.x + b.x) * 0.5, minf(a.y, b.y) - arc)

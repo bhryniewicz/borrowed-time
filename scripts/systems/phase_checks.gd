@@ -42,6 +42,7 @@ static func validate() -> Array[String]:
 	out.append_array(PhaseSystem.RoomChoice.validate())
 	out.append_array(TrapSystem.validate())
 	out.append_array(PhaseSystem.Pool.validate())
+	out.append_array(PhaseSystem.Wanted.validate())
 	var pays: Dictionary = DB.balance.get_value("phase.wave_pay", {})
 	for key: String in kinds + bosses:
 		if not pays.get(key, null) is Dictionary:

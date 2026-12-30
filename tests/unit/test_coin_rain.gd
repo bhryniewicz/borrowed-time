@@ -88,7 +88,7 @@ func test_lasts_n_spins_and_reports() -> void:
 
 func test_lines_counted_after_conversion() -> void:
 	DB.balance.override("reels.symbols", [{"id": COIN, "weight": 0, "res": "blood", "amount": 6},
-		{"id": "key", "weight": 1, "res": "souls", "amount": 9}])
+		{"id": "scrap", "weight": 1, "res": "souls", "amount": 9}])
 	var cells := ReelSystem.cols() * ReelSystem.rows()
 	var before := Run.blood
 	_rain(1, cells)
@@ -99,18 +99,18 @@ func test_lines_counted_after_conversion() -> void:
 		assert_eq(w["sym"], COIN)
 	assert_eq(int(p["total"]["souls"]), 0)
 	assert_eq(Run.blood - before, lines * 6)
-	assert_eq(p["rain"]["from"].count("key"), cells)
+	assert_eq(p["rain"]["from"].count("scrap"), cells)
 
 
 func test_keeps_wild_visit_and_listed() -> void:
 	DB.balance.override("reels.symbols", DB.balance.get_value("reels.symbols") + [{"id": "controller", "weight": 0,
 		"visit": true}])
-	_rain(1, 9, ["crown"])
-	var g: Array[String] = ["seal", "crown", "controller", "key", "soul", COIN, "skull", "key", "hourglass"]
+	_rain(1, 9, ["wanted"])
+	var g: Array[String] = ["seal", "wanted", "controller", "scrap", "soul", COIN, "skull", "scrap", "hourglass"]
 	var r := Run.reels.rain.convert(g)
 	assert_eq(r["cells"], [3, 4, 6, 7, 8])
-	assert_eq(r["from"], ["key", "soul", "skull", "key", "hourglass"])
-	assert_eq(g, ["seal", "crown", "controller", COIN, COIN, COIN, COIN, COIN, COIN] as Array[String])
+	assert_eq(r["from"], ["scrap", "soul", "skull", "scrap", "hourglass"])
+	assert_eq(g, ["seal", "wanted", "controller", COIN, COIN, COIN, COIN, COIN, COIN] as Array[String])
 
 
 func test_recast_keeps_longer_time() -> void:

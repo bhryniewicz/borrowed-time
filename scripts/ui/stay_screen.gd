@@ -7,7 +7,8 @@
 # Dane: {floor_no, photo, wave, waves, can_stay, can_close?, chance, chances (0 = bez wiersza),
 #   next_wave: {kind, count} (kind mystery = pokój „?” na trasie: oba wiersze to „?”),
 #   next: {no, photo, time_min, time_max (s), firm (run.phase.offer.firm),
-#   name? (nazwa piętra), goal? {floor_no, boss}: na którym piętrze czeka boss i jak się nazywa}}
+#   name? (nazwa piętra), goal? {floor_no, boss}: na którym piętrze czeka boss i jak się nazywa,
+#   paths? [{id, name, boss, pct}]: możliwe finały na dnie – lista z procentami na zdjęciu zamiast wiersza goal}}
 # – ekran nic nie liczy i nie woła GameAPI.
 class_name StayScreen
 extends ChoiceFullscreen
@@ -75,7 +76,7 @@ func _descend() -> Dictionary:
 	var n: Dictionary = _data["next"]
 	var rows: Array = []
 	var goal: Dictionary = n.get("goal", {})
-	if not goal.is_empty():
+	if not goal.is_empty() and (n.get("paths", []) as Array).is_empty():
 		rows.append({"head": tr("UI_STAY_FLOOR_FMT").format({"n": goal["floor_no"]}), "value": goal["boss"]})
 	rows.append(_row("UI_STAY_FLOOR_TIME", "%s–%s" % [MenuBits.mmss(n["time_min"]), MenuBits.mmss(n["time_max"])]))
 	if bool(_data.get("can_close", false)):
@@ -93,6 +94,8 @@ func _down_card(n: Dictionary, rows: Array, title := "UI_STAY_DESCEND") -> Dicti
 	var out := _card(n["no"], n["photo"], title, rows)
 	if str(n.get("name", "")) != "":
 		out["tag"] += " · " + str(n["name"])
+	if not (n.get("paths", []) as Array).is_empty():
+		out["paths"] = n["paths"]
 	if str(n.get("firm", "")) != "":
 		out["firm"] = n["firm"]
 	return out

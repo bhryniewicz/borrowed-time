@@ -14,16 +14,19 @@ static func to_json(p: PhaseSystem) -> Dictionary:
 		"wave": p.wave_idx + 1, "waves": p.plan.size(), "untimed": p.is_untimed(), "clock": clock(),
 		"room": p.wave_idx + 1, "rooms_on_floor": p.plan.size(), "transition": p.moves.to_json(),
 		"boss_card": p.card.to_json(), "clock_start": p.clock.to_json(), "play": p.play.to_json(),
+		"can_advance": p.play.can_advance(), "advance_action": String(p.play.advance_action()),
 		"reel_mode": String(BattleReelSystem.reel_mode()),
 		"plan": p.plan.map(func(e: Dictionary) -> String: return str(e.get("kind", ""))), "entries": entries(p),
-		"route": p.route_nodes(), "choice": p.choice.to_json(), "floor_firm": p.floor_firm.duplicate(),
+		"route": p.route_nodes(), "choice": p.choice.to_json(),
+		"encounter": p.encounter.to_json(), "floor_firm": p.floor_firm.duplicate(),
 		"to_spawn": p.to_spawn, "queue": p.queue,
-		"floor_boss": p.bosses.floor_info(),
+		"floor_boss": p.bosses.floor_info(), "floor_path": floor_path(p),
 		"boss": p.boss_info().merged({"victim": p.boss_id, "kind": String(p.boss_kind), "hp": p.boss_hp,
 			"hp_max": p.boss_hp_max, "limit_s": p.boss_limit_s,
 			"path_id": String(p.boss_path), "ability": p.ability.to_json()}),
 		"incoming": PhaseSystem.WavePaths.incoming_json(),
 		"last_pay": p.last_pay.duplicate(true), "wave_loot": p.loot.totals(),
+		"wanted": p.wanted.to_json(),
 		"attackers": MachineHealth.attacks(),
 		"offer": offer(p), "reward": p.reward.to_json(), "floor_time_s": b.ticks_to_s(p.floor_time_ticks),
 		"floor_elapsed_s": b.ticks_to_s(Run.life_time_ticks - p.floor_started_tick),
@@ -31,10 +34,11 @@ static func to_json(p: PhaseSystem) -> Dictionary:
 
 
 ## Caly uklad pietra dla UI: [{wave (od 1), kind: wave|mini|main, state: done|current|next, count}]. current = wpis,
-## ktory trwa albo na ktory czekamy (przygotowania, przerwa); na REWARD i OFFER wygrana horda jest juz done.
+## ktory trwa albo na ktory czekamy (przygotowania, przerwa); na REWARD, OFFER i CLEARED wygrany wpis jest juz done.
 static func entries(p: PhaseSystem) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var cleared := p.phase == PhaseSystem.REWARD or p.phase == PhaseSystem.OFFER or p.won
+	var cleared := p.phase == PhaseSystem.REWARD or p.phase == PhaseSystem.OFFER \
+		or p.phase == PhaseSystem.CLEARED or p.won
 	for i in p.plan.size():
 		var state := PhaseSystem.ENTRY_NEXT
 		if i < p.wave_idx or (i == p.wave_idx and cleared):
@@ -52,9 +56,13 @@ static func offer(p: PhaseSystem) -> Dictionary:
 	var last := p.is_last_entry()
 	var next: Dictionary = {} if last else p.plan[p.wave_idx + 1]
 	var ahead := Depth.ahead(p.depth, p.deep_open)
+	var paths := p.paths.options(p.depth + 1)
+	var goal: Dictionary = ahead.get("goal", {})
+	if paths.size() == 1 and paths[0]["boss"] != "":  # wiadomo na pewno, kto stoi na dnie
+		goal["boss_name"] = paths[0]["boss_name"]
 	return {
 		"can_close": p.depth >= p.depths_total, "next_name": str(ahead.get("name", "")),
-		"next_boss": str(ahead.get("boss", "")), "goal": ahead.get("goal", {}),
+		"next_boss": str(ahead.get("boss", "")), "goal": goal, "paths": paths,
 		"chance": p.descend_offers_used, "chances": roundi(_num("descend_offers_max")), "final": last, "can_stay": not last,
 		"next_depth": p.depth + 1, "next_time_min_s": _time_s("min"), "next_time_max_s": _time_s("max"),
 		"next_wave": _next_wave(p, next),
@@ -83,10 +91,18 @@ static func summary(p: PhaseSystem) -> Dictionary:
 		"main_bosses": p.main_bosses.duplicate()}
 
 
-## Co czeka pietro nizej (Depth.ahead) + firms {firma: szansa 0–1} ({} = tam nie ma firmy); {} = to juz dno.
+## Rodzaj biezacego pietra: {id, name_key, walked [rodzaje pieter pod base, od gory]}; id "" = pietra do base.
+static func floor_path(p: PhaseSystem) -> Dictionary:
+	var id := p.paths.current()
+	return {"id": id, "name_key": PhaseSystem.FloorPath.name_key(id), "walked": p.paths.walked.duplicate()}
+
+
+## Co czeka pietro nizej (Depth.ahead) + firms {firma: szansa 0–1} ({} = tam nie ma firmy) + paths (FloorPath.options:
+## rodzaje tego pietra z szansami, gdyby zejsc teraz; [] = bez rodzaju albo glebia zamknieta); {} = to juz dno.
 static func _ahead(p: PhaseSystem) -> Dictionary:
 	var out := Depth.ahead(p.depth, p.deep_open)
-	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(p.depth + 1)})
+	return out if out.is_empty() else out.merged({"firms": FloorFirm.chances_on(p.depth + 1),
+		"paths": [] if bool(out["locked"]) else p.paths.options(p.depth + 1)})
 
 
 ## Granica losowanego czasu pietra (po stacie floor_time_mult i zaokragleniu – tyle, ile pokaze licznik).

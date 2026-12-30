@@ -3,8 +3,8 @@
 extends GutTest
 
 const PIPES := preload("res://scripts/ui/j4/reel_left_pipes.gd")
-const GRID: Array[String] = ["key", "blood", "soul", "hourglass", "skull", "crown", "soul", "key", "blood"]
-const WIN_GRID: Array[String] = ["key", "blood", "soul", "skull", "skull", "skull", "soul", "key", "blood"]
+const GRID: Array[String] = ["scrap", "blood", "soul", "hourglass", "skull", "wanted", "soul", "scrap", "blood"]
+const WIN_GRID: Array[String] = ["scrap", "blood", "soul", "skull", "skull", "skull", "soul", "scrap", "blood"]
 
 var _panel: SidePanelJ4
 var _pipes: PIPES

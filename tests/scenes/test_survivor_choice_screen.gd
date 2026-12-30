@@ -69,7 +69,6 @@ func test_three_forms_with_numbers_from_the_actions() -> void:
 	assert_has(_texts(_choice.forms()[2]), "+17")
 	assert_eq(_choice.forms()[1].opt["photo"], String(CurrencySkin.icon(&"icon_blood")))
 	assert_eq(_choice.forms()[2].opt["photo"], "icon_soul")
-	assert_true(_choice.view()._icon.visible, "postać Ocalonego przy tytule")
 	assert_eq(_choice.view()._title.text, tr("UI_REEL_SURVIVOR_TITLE"))
 
 
@@ -110,6 +109,8 @@ func test_life_end_during_the_choice_leaves_no_held_coins() -> void:
 
 func test_several_survivors_one_after_another() -> void:
 	Settings.reduce_motion = true
+	while Run.survivors.free_cauldrons() > 1:
+		Run.survivors.brew(Run.survivors.spawn(0))
 	await _show(3)
 	for i in KEYS.size():
 		await _until(SurvivorForms.St.OPEN)
@@ -119,7 +120,7 @@ func test_several_survivors_one_after_another() -> void:
 			assert_eq(_choice.view()._line.text, tr("UI_REEL_SURVIVOR_SUB_MANY_FMT").format({"n": left}))
 		else:
 			assert_eq(_choice.view()._line.text, tr("UI_REEL_SURVIVOR_SUB"))
-		assert_eq(_choice.forms()[0].available(), i == 0, "jedno naczynie: potem Alembik niedostępny")
+		assert_eq(_choice.forms()[0].available(), i == 0, "jedno wolne naczynie: potem Alembik niedostępny")
 		_click(KEYS[i])
 		await _until(SurvivorForms.St.HIDDEN)
 	assert_eq(_picked.map(func(p: Dictionary) -> String: return p["target"]), KEYS)

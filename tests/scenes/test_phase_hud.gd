@@ -71,6 +71,7 @@ func test_panel_clock_is_always_the_floor_clock() -> void:
 	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	FLOW.act(PhaseSystem.ACTION_STAY)
+	FLOW.go_on()
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	for s: float in [0.0, 3.0]:
 		GameAPI.advance(DB.balance.s_to_ticks(s))
@@ -117,6 +118,7 @@ func test_low_time_looks_the_same_between_waves() -> void:
 	var niche := _cellar.find_children("*", "HourglassNiche", true, false)[0] as HourglassNiche
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	FLOW.act(PhaseSystem.ACTION_STAY)
+	FLOW.go_on()
 	_seconds_left(10.0)
 	niche.refresh()
 	assert_true(niche.low_time())
@@ -215,7 +217,7 @@ func test_offer_opens_and_closes_after_the_choice() -> void:
 	await _start()
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	await _pick(_hud.offer.screen, 0)
-	assert_eq(Run.phase.phase, PhaseSystem.BREAK, "zostaję – przerwa przed następną falą")
+	assert_eq(Run.phase.phase, PhaseSystem.CLEARED, "zostaję – opróżniona sala czeka na przejście")
 	assert_false(_hud.offer.screen.visible)
 	assert_true(FLOW.until(PhaseSystem.OFFER))
 	await _pick(_hud.offer.screen, 0)  # po ostatniej hordzie jest już tylko karta zejścia

@@ -1,6 +1,6 @@
 # ReelBonusPrizeCaption – krótki podpis pod pokazem wygranej wielkiego bębna (autor 24.12.2026: „wystarczy ikonka
 # i +40, bez dokładnych opisów”): płaska tabliczka z jednym wierszem – ikona zasobu i kwota (czas = zegarek), przy
-# schemacie ikona i nazwa Maszyny, przy Ocalonym jego
+# schemacie ikona i nazwa Maszyny, przy złapanym demonie jego
 # symbol i +1. Wszystko z payloadu `reels_bonus_spun` (res, amount, ids); UI nic nie liczy.
 # Czas podaje ReelBonusPrize (`update`): wejście w kulminacji pokazu, zejście po wylocie żetonów. „Ogranicz ruch”:
 # bez wjazdu, sama alfa. Tabliczka ma treść od pierwszej klatki (dawny biały błysk wyglądał jak pusta ramka).

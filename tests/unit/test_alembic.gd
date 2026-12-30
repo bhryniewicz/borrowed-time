@@ -1,6 +1,6 @@
 extends GutTest
 # Alembik (M6 §12, P3, D6): kociol 180 s, wynik z tabeli rodzaju (strumien alembic), odbior: zawsze
-# krysztal (24.12.2026), kotly 150/300, gotowy czeka na odbior, Blizna z Onyksu/Opalu (life.scar_sources).
+# krysztal (24.12.2026), 3 kotly od startu, gotowy czeka na odbior, Blizna z Onyksu/Opalu (life.scar_sources).
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -15,7 +15,7 @@ func before_each() -> void:
 	DB.balance.override("hourglass.start_sand", 900)
 	DB.balance.override("phase.clock.runs_in_prep", true)  # zegar leci przed fala (stojacy zegar: test_play_wait)
 	GameAPI.start_life({"seed": 63})
-	rec = Recorder.new(["alembic_started", "alembic_ready", "alembic_collected", "cauldron_bought", "scar_found"])
+	rec = Recorder.new(["alembic_started", "alembic_ready", "alembic_collected", "scar_found"])
 
 
 func after_each() -> void:
@@ -124,19 +124,12 @@ func test_amethyst_from_table_to_stock_and_save() -> void:
 	assert_eq(Run.crystal_count(&"amethyst"), 1, "zapis")
 
 
-func test_buy_cauldron_150_300() -> void:
-	Run.souls = 1000
-	var costs: Array = _b("survivors.alembic_cauldron_costs")
-	for c: Variant in costs:
-		var a: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-			return x["id"] == &"alembic_buy_cauldron")[0]
-		assert_eq(int(a["cost"]["souls"]), int(c))
-		assert_true(bool(GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})["ok"]))
-	assert_eq(Run.survivors.cauldrons.size(), Run.survivors.cauldrons_max())
-	assert_eq(Run.souls, 1000 - 450)
-	var last: Dictionary = GameAPI.available_actions().filter(func(x: Dictionary) -> bool:
-		return x["id"] == &"alembic_buy_cauldron")[0]
-	assert_eq(last["why_disabled"], SurvivorSystem.WHY_MAX_CAULDRONS)
+## Decyzja autora 29.12.2026: trzy kotly od poczatku gry, bez kupowania.
+func test_new_life_has_three_free_cauldrons() -> void:
+	assert_eq(Run.survivors.cauldrons.size(), 3)
+	assert_eq(Run.survivors.free_cauldrons(), 3)
+	assert_true(GameAPI.available_actions().all(func(x: Dictionary) -> bool:
+		return x["id"] != &"alembic_buy_cauldron"), "nie ma czego kupowac")
 
 
 func test_ready_waits_for_collect() -> void:
@@ -146,7 +139,7 @@ func test_ready_waits_for_collect() -> void:
 	_cook()
 	GameAPI.advance(DB.balance.s_to_ticks(600.0))
 	assert_eq(Run.survivors.cauldrons[0].state(), SurvivorSystem.CAULDRON_READY, "czeka bez limitu")
-	assert_eq(Run.survivors.free_cauldron(), -1, "zajety do odbioru")
+	assert_eq(Run.survivors.free_cauldron(), 1, "zajety do odbioru – wolny dopiero nastepny")
 	assert_eq(rec.call(&"count", "alembic_ready"), 1)
 
 

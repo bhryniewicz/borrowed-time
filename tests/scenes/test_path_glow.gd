@@ -87,7 +87,13 @@ func test_reduced_motion_stops_the_flow() -> void:
 	_sync(0.1)
 	var before := _glow._flow
 	assert_gt(before, 0.0)
+	assert_gt(_shimmer(), 0.0)
 	Settings.reduce_motion = true
 	_sync(0.1)
 	assert_eq(_glow._flow, before)
+	assert_eq(_shimmer(), 0.0, "świeci równo")
 	assert_true(_glow.lit(GLOW.LOOP_ID), "świeci bez płynięcia")
+
+
+func _shimmer() -> float:
+	return (_glow._strips[GLOW.LOOP_ID].material as ShaderMaterial).get_shader_parameter(&"shimmer")

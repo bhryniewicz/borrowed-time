@@ -77,6 +77,20 @@ func test_store_lists_every_crystal_from_the_start() -> void:
 	assert_eq(_count_text(al, "opal"), "×0")
 
 
+## Decyzja autora 29.12.2026: trzy naczynia otwarte od początku życia – bez kłódek, cen i kupowania.
+func test_new_life_shows_three_open_empty_vessels() -> void:
+	var al := AlembicTabScreen.new()
+	al.size = Vector2(1920, 1080)
+	add_child_autofree(al)
+	for i in AlembicTabScreen.CHAMBERS:
+		var slot := al.find_child("Chamber_%d" % i, true, false) as AlembicSlot
+		assert_eq(slot._state(), "empty", "naczynie %d puste" % i)
+		assert_true(slot._still.is_visible_in_tree(), "naczynie %d stoi we wnęce" % i)
+		assert_eq(slot._row(), 0, "bez płynu")
+		assert_eq(slot.tooltip_text, "", "bez ceny w dymku")
+		assert_null(slot.find_child("Lock", true, false), "bez kłódki")
+
+
 func test_no_odds_anywhere() -> void:
 	var al := _screen(&"quartz")
 	_slot(al).mouse_entered.emit()

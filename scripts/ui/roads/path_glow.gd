@@ -1,7 +1,8 @@
-# Świetlna trasa stworów (autor 29.12.2026): gdy horda stoi, na posadzce płynie linia światła od wylotów po obchodzie –
+# Świetlna trasa stworów (autor 29.12.2026): gdy horda stoi, na posadzce świeci neonowa nić od wylotów po obchodzie –
 # dokładnie po łamanych, po których idą stwory (`run.room` ze snapshotu). Rysuje shaders/path_glow.gdshader, jeden
-# prostokąt na wejście i jeden na obchód. Barwa wg piętra, reszta liczb: balance.json `ui.path_glow`.
-# „Ogranicz ruch”: linia świeci, ale nie płynie, i zapala się od razu.
+# prostokąt na wejście i jeden na obchód. Kierunek marszu pokazuje płynące mienienie.
+# Barwa wg piętra, reszta liczb: balance.json `ui.path_glow`.
+# „Ogranicz ruch”: świeci równo, bez mienienia, i zapala się od razu.
 extends Control
 
 const GATE := preload("res://scripts/ui/route/route_gate.gd")
@@ -10,9 +11,9 @@ const CONFIG := "ui.path_glow"
 const MAX_POINTS := 24  # jak w shaderze
 const TINTS := {"green": Pal.GRACE, "blue": Pal.VOLT, "violet": GATE.VIOLET, "gold": Pal.GOLD}
 const LOOP_ID := "loop"
-const BEND_FULL := 0.6  # rad: od takiego skrętu grot gaśnie całkiem
 ## Klucze danych przekazywane shaderowi bez zmian.
-const PASSED: Array[StringName] = [&"half_w", &"halo_w", &"halo", &"thread_w", &"arrow_px", &"tail", &"shade"]
+const PASSED: Array[StringName] = [&"core_w", &"near_w", &"near", &"halo_w", &"halo", &"shade", &"wave_px",
+	&"spark_px"]
 
 var _d: Dictionary = {}
 var _strips: Dictionary = {}  # id wejścia / loop -> ColorRect
@@ -48,7 +49,7 @@ func build(room: Dictionary) -> void:
 	for p: Dictionary in room["paths"]:
 		var pts := _points(p["points"])
 		var own := _lengths(pts, 0.0)
-		# miara wejścia kończy się tam, gdzie obchód ma punkt `join` – groty przechodzą bez skoku
+		# miara wejścia kończy się tam, gdzie obchód ma punkt `join` – mienienie przechodzi bez skoku
 		_strip(str(p["path_id"]), pts, _lengths(pts, at[int(p["join"])] - own[-1]), true)
 
 
@@ -73,6 +74,7 @@ func sync(active: Dictionary, on: bool, depth: int, delta: float) -> void:
 		mat.set_shader_parameter(&"tint", tint)
 		mat.set_shader_parameter(&"core", core)
 		mat.set_shader_parameter(&"flow", _flow)
+		mat.set_shader_parameter(&"shimmer", 0.0 if still else float(_d["shimmer"]))
 		mat.set_shader_parameter(&"level", smoothstep(0.0, 1.0, float(_levels[id])) * float(_d["brightness"]))
 
 
@@ -99,15 +101,12 @@ func _strip(id: String, points: Array[Vector2], at: PackedFloat32Array, entry: b
 	for p in points:
 		pts.append(p - c.position)
 	var n := mini(pts.size(), MAX_POINTS)
-	var bend := _bends(points, entry)
-	bend.resize(MAX_POINTS)
 	pts.resize(MAX_POINTS)
 	at.resize(MAX_POINTS)
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
-	for row: Array in [[&"pts", pts], [&"at", at], [&"bend", bend], [&"count", n], [&"rect_px", c.size],
+	for row: Array in [[&"pts", pts], [&"at", at], [&"count", n], [&"rect_px", c.size],
 			[&"loop_len", _loop_len],
-			[&"gap", _loop_len / maxf(1.0, roundf(_loop_len / float(_d["gap_px"])))],
 			[&"mouth", float(_d["mouth_px"]) if entry else 0.0], [&"join", float(_d["join_px"]) if entry else 0.0]]:
 		mat.set_shader_parameter(row[0], row[1])
 	for key in PASSED:
@@ -130,18 +129,4 @@ static func _lengths(points: Array[Vector2], from: float) -> PackedFloat32Array:
 	var out := PackedFloat32Array([from])
 	for i in range(1, points.size()):
 		out.append(out[-1] + points[i - 1].distance_to(points[i]))
-	return out
-
-
-## Jak ostro droga skręca w każdym punkcie, 0–1; wejście kończy się zakrętem, obchód zamyka się w punkcie 0.
-static func _bends(points: Array[Vector2], entry: bool) -> PackedFloat32Array:
-	var out := PackedFloat32Array()
-	var last := points.size() - 1
-	for i in points.size():
-		var before := points[i] - points[i - 1 if i > 0 else last - 1]
-		var after := points[i + 1 if i < last else 1] - points[i]
-		out.append(clampf(absf(before.angle_to(after)) / BEND_FULL, 0.0, 1.0))
-	if entry:
-		out[0] = 0.0
-		out[last] = 1.0
 	return out

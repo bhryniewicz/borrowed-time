@@ -1,11 +1,10 @@
 # Sonda ekranu Alembiku (makieta A2 bez przycisków; Grafik, 21.12.2026): prawdziwa gra (main.tscn), klik myszą w trzecią
-# zakładkę → stan mieszany (warzy się / gotowa / zamknięta) → klik gotowej przegrody zbiera → klik zamkniętej otwiera →
-# Esc. Ocaleni na Progu podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
-# `--still=start|mixed` – stały stan do zrzutu: start (jedna komora warzy, boczne zamknięte, nie stać na nic) albo
-# mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
+# zakładkę → stan mieszany (gotowa / warzy się / pusta) → klik gotowej przegrody → Esc. Ocaleni na Progu
+# podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
+# `--still=start|one|mixed` – stały stan do zrzutu: start (początek życia: trzy puste naczynia), one (jedno zajęte)
+# albo mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
 # `--still=levels` – trzy naczynia w toku: 15, 50 i 85%.
-# `--still=one` – gotowa / warzy się / zamknięta z ceną, na którą stać. `--still=brew` – film: jedna komora warzy
-# w przyspieszeniu do gotowej, najechanie, odbiór, otwarcie komory.
+# `--still=brew` – film: jedna komora warzy w przyspieszeniu do gotowej, najechanie, odbiór.
 # `--win=quartz|garnet|onyx|opal` – wynik gotowego naczynia (podstawiony tylko w sondzie), `--still=win` – film: gotowe
 # naczynie, najechanie, wydobycie; `--stock=n` – zapas kryształów na start, `--all` – po jednym każdym.
 # `--glint=n` – zegary błysków na tabliczkach n razy szybsze (krótki film).
@@ -52,16 +51,15 @@ func _ready() -> void:
 	add_child(MAIN.instantiate())
 	_setup.call_deferred()
 	_steps = [
-		[0.4, "film"], [1.0, "hover_tab"], [1.6, "click_tab"], [5.0, "hover", "Chamber_1"], [6.2, "click", "Chamber_1"],
-		[8.4, "hover", "Chamber_2"], [9.2, "click", "Chamber_2"], [12.4, "esc"], [13.2, "quit"],
+		[0.4, "film"], [1.0, "hover_tab"], [1.6, "click_tab"], [5.0, "hover", "Chamber_0"], [6.2, "click", "Chamber_0"],
+		[12.4, "esc"], [13.2, "quit"],
 	]
 	if _still != "":
 		_steps = [[0.8, "click_tab"], [1.6, "still"]]
 		var target := "Chamber_%d" % _at
 		if _still == "brew":
 			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.4, "hover", target], [2.6, "away"], [2.8, "rush"],
-				[9.0, "hover", target], [10.6, "click", target],
-				[13.2, "hover", "Chamber_1"], [14.0, "click", "Chamber_1"], [17.0, "quit"]]
+				[9.0, "hover", target], [10.6, "click", target], [14.0, "quit"]]
 		elif _still == "win":
 			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.6, "hover", target], [2.1, "click", target], [2.3, "away"],
 				[5.4, "quit"]]
@@ -126,20 +124,17 @@ func _run(s: Array) -> void:
 
 func _make_still() -> void:
 	var sv := Run.survivors
-	Run.souls = 100 if _still == "start" else 480
+	if _still == "start":
+		return
 	if _still == "brew":
 		sv.brew(sv.spawn(15))
 		return
 	if _still == "levels":
-		for i in 2:
-			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
 		for left: float in [0.5, 0.85, 0.15]:  # środek, lewa, prawa
 			var c := sv.cauldrons[sv.brew(sv.spawn(15))]
 			c.left_ticks = int(c.total_ticks * left)
 		return
-	if _still != "start":
-		for i in (2 if _still in ["mixed", "win"] else 1):
-			GameAPI.decide({"id": "alembic_buy_cauldron", "params": {}})
+	if _still != "one":
 		sv.brew(sv.spawn(15))
 		sv.cauldrons[0].left_ticks = 1
 		sv.tick(1)

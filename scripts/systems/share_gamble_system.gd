@@ -10,6 +10,7 @@ class_name ShareGambleSystem
 extends RefCounted
 
 const Coin := preload("res://scripts/systems/coin_toss.gd")
+const Digest := preload("res://scripts/systems/summary_digest.gd")
 const STREAM: StringName = &"gamble"
 const ACTION: StringName = &"gamble_shares"
 const STATE_OPEN := "open"
@@ -115,3 +116,4 @@ static func _update_summary(state: String, side: String, gained: int, fresh: Arr
 	s["scars_after"] = Meta.scars
 	s["share_unlocks"] = fresh
 	s["unlocks"] = (s.get("unlocks", []) as Array) + people
+	Digest.refresh_unlocks(s)

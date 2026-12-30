@@ -510,8 +510,6 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = Run.machines.move(int(listed["params"]["machine"]), int(params.get("slot", -1)))
 		&"dismantle":
 			result = {"refund_scrap": Run.machines.dismantle(int(listed["params"]["machine"]))}
-		&"alembic_buy_cauldron":
-			result = Run.survivors.buy_cauldron()
 		&"alembic_distill":
 			result = AlembicDistill.distill(Run.survivors, int(listed["params"]["cauldron"]))
 		&"alembic_collect":
@@ -530,8 +528,10 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
-				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"boss_card_done", \
-				&"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", &"close_order", &"choice_pick":
+				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
+				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", \
+				&"close_order", &"choice_pick", &"crystal_trade_take", &"gift_take", &"wager_accept", \
+				&"leave_encounter":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":
@@ -548,16 +548,9 @@ func _decide(action: Dictionary) -> Dictionary:
 	return {"ok": true, "reason": "", "result": result}
 
 
-## M6: Alembik (alembic_buy_cauldron; odbior – AlembicChambers). Los Ocalonego: reels_survivor_pick (ReelSystem).
+## M6: Alembik (odbior, destylacja – AlembicChambers). Los Ocalonego: reels_survivor_pick (ReelSystem).
 func _survivor_actions(out: Array[Dictionary]) -> void:
-	var sv := Run.survivors
-	var cauldron := sv.next_cauldron_cost()
-	var cb := sv.can_buy_cauldron()
-	var a3 := _action(&"alembic_buy_cauldron", KIND_SURVIVOR, {}, {"souls": cauldron} if cauldron >= 0 else {},
-		bool(cb["ok"]), cb["why"], "ACTION_ALEMBIC_BUY_CAULDRON")
-	a3["preview"] = {"next": sv.cauldrons.size() + 1, "max": sv.cauldrons_max()}
-	out.append(a3)
-	out.append_array(AlembicChambers.actions(sv))
+	out.append_array(AlembicChambers.actions(Run.survivors))
 
 
 ## M6: pomocnicy – helper_assign (kazda para pomocnik × Maszyna), helper_unassign, helper_dismiss.
@@ -632,8 +625,8 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal, boss_card)
-## albo "" – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal, boss_card,
+## phase_choice, encounter) albo "" – UI i boty.
 func overlay() -> StringName:
 	if not Run.is_alive or Run.years_sys == null:
 		return &""

@@ -90,18 +90,24 @@ signal wave_fell(payload: Dictionary)
 signal survivor_appeared(payload: Dictionary)
 # Petla pietra (PhaseSystem).
 ## {phase, mode (prep|battle), depth, wave, waves, left_s}; phase:
-## prep_start|wave|break|horde_ready|horde|reward|offer|shop.
+## prep_start|wave|cleared|break|horde_ready|horde|reward|offer|shop|event|choice|encounter|boss_card.
 @warning_ignore("unused_signal")
 signal phase_changed(payload: Dictionary)
 ## {depth, depths, waves, time_s (wylosowany czas pietra), layout (id ukladu gniazd z data/rooms.json, "" bez drog),
-## boss (id z data/bosses.json: kto stoi na koncu pietra)}.
+## boss (id z data/bosses.json: kto stoi na koncu pietra),
+## path (rodzaj pietra – FloorPath; "" do pietra base)}.
 @warning_ignore("unused_signal")
 signal floor_entered(payload: Dictionary)
-## {from, to, left_s (przepadajacy czas)} – tuz przed floor_entered.
+## {from, to, left_s (przepadajacy czas), path (wylosowany rodzaj nowego pietra – FloorPath; "" = bez)} – tuz
+## przed floor_entered.
 @warning_ignore("unused_signal")
 signal floor_descended(payload: Dictionary)
-## Nastepna sala tego samego pietra (po wave_paid albo decyzji, przed phase_changed): {from, to, dir (left|right|up|down
-## – drzwi, ktorymi wychodzimy), depth, room (= to), rooms, seconds, pauses}.
+## Gracz idzie dalej z oproznionej sali (akcja advance_room; przed phase_changed i route_changed nastepnego przystanku):
+## {depth, wave (oczyszczona), waves, to {index, kind} – wezel trasy, na ktory idzie}.
+@warning_ignore("unused_signal")
+signal room_advanced(payload: Dictionary)
+## Nastepna sala tego samego pietra (po room_advanced albo decyzji, przed phase_changed): {from, to, dir
+## (left|right|up|down – drzwi, ktorymi wychodzimy), depth, room (= to), rooms, seconds, pauses}.
 @warning_ignore("unused_signal")
 signal room_transition(payload: Dictionary)
 ## Karta bossa pietra, przed wejsciem do ostatniej sali (po phase_changed boss_card, przed room_transition); piasek
@@ -117,7 +123,7 @@ signal boss_card_ended(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal route_changed(payload: Dictionary)
 ## Gracz stanal w nowym wezle (zaraz po route_changed): {depth, index, nodes, kind (battle|mini_boss|shop|event|
-## choice|mystery|boss), wave, count}.
+## choice|mystery|crystal|gift|wager|boss), wave, count}.
 ## Pokoj wybrany na choice to ten sam wezel: samo route_changed (pole room), bez wejscia.
 @warning_ignore("unused_signal")
 signal route_node_entered(payload: Dictionary)
@@ -130,10 +136,29 @@ signal choice_offered(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal choice_picked(payload: Dictionary)
 ## Co jest w pokoju „?”, w chwili wejscia, przed route_changed (drzwi: zaraz po choice_picked z kind mystery): pola
-## pokoju jak u drzwi (index, -1 na trasie; id, kind: battle|mini_boss|shop|event, template, firm, count, name_key,
-## desc_key) + {depth, wave, waves, source: door („Co dalej?”) | route (przystanek trasy)}.
+## pokoju jak u drzwi (index, -1 na trasie; id, kind: battle|mini_boss|shop|event|crystal|gift|wager, template,
+## firm, count, name_key, desc_key) + {depth, wave, waves, source: door („Co dalej?”) | route (przystanek trasy)}.
 @warning_ignore("unused_signal")
 signal room_mystery_revealed(payload: Dictionary)
+## Spotkanie na trasie (EncounterSystem; po phase_changed encounter, zegar stoi): {depth, wave,
+## kind (crystal|gift|wager), source (route|mystery), data [jak snapshot run.phase.encounter.data]}.
+@warning_ignore("unused_signal")
+signal encounter_opened(payload: Dictionary)
+## Gracz idzie dalej ze spotkania (przed nastepna faza): {depth, wave, kind, used (false = nic nie wzial; dar
+## wpada wtedy sam, gift_taken tuz przed tym)}.
+@warning_ignore("unused_signal")
+signal encounter_closed(payload: Dictionary)
+## Wymiana u Krysztalarza (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
+## (blood|souls|scrap|crystal), amount, pay_crystal ("" | id), crystal (dostany), depth}.
+@warning_ignore("unused_signal")
+signal crystal_traded(payload: Dictionary)
+## Odebrany dar: {depth, variant, kind (blood|souls|scrap|item|crystal), amount, item, crystal}.
+@warning_ignore("unused_signal")
+signal gift_taken(payload: Dictionary)
+## Zaklad diabla (stan walut juz zmieniony, zaraz po coin_tossed {place: wager}): {won, side, chance, currency
+## (blood|souls|scrap|crystal), amount, crystals {id: ile}, have (stan przed), pct, depth}.
+@warning_ignore("unused_signal")
+signal wager_resolved(payload: Dictionary)
 ## Zjazd nizej, miedzy floor_descended a floor_entered: {from_depth, to_depth, name (klucz tekstu), seconds, pauses}.
 @warning_ignore("unused_signal")
 signal floor_transition(payload: Dictionary)
@@ -152,11 +177,12 @@ signal floor_clock_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal prep_started(payload: Dictionary)
 ## Gra zaczela albo przestala czekac na PLAY (takze zmiana fazy w trakcie czekania; po phase_changed): {waiting, action
-## (start_wave | start_horde | leave_shop | ""), next ({} | {kind: wave | horde | boss | room, entry: wave | mini |
-## main, wave, waves, count}), phase, depth}. To samo co snapshot run.phase.play.
+## (start_wave | start_horde | leave_shop | leave_encounter | advance_room | ""), next ({} |
+## {kind: wave | horde | boss | room, entry: wave | mini | main | shop | event | choice | mystery | crystal | gift |
+## wager, wave, waves, count}), phase, depth}. To samo co snapshot run.phase.play.
 @warning_ignore("unused_signal")
 signal play_wait_changed(payload: Dictionary)
-## Przygotowanie po zwyklej fali albo po „zostaje”, bez limitu: {depth, wave (nastepna), waves}.
+## Przygotowanie przed zwykla fala, po advance_room, bez limitu: {depth, wave (nastepna), waves}.
 @warning_ignore("unused_signal")
 signal break_started(payload: Dictionary)
 ## Koniec tego przygotowania (start_wave): {depth, wave (ktora rusza)} – przed wave_started.
@@ -174,7 +200,7 @@ signal wave_planned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
 ## Wylosowany uklad pietra (FloorGen; na starcie zycia, raz na pietro): {depth, waves, battles, mini (numer fali), shops
-## [numer fali, przed ktora stoja], events, choices i mysteries [tak samo],
+## [numer fali, przed ktora stoja], events, choices i mysteries [tak samo], encounters {crystal, gift, wager: tak samo},
 ## templates [na wpis, "" = horda], counts [stwory na wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
@@ -216,7 +242,8 @@ signal trap_hit(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal trap_effect(payload: Dictionary)
 ## {victim, machine, def, ring (przed smiercia), weight, look, boss, cause (trap|execute|spell), stacks_pct,
-## bounty (monety z premii Deszczu monet, 0 = nie dziala; przy phase.loot.pay_after_wave wchodza po fali)}.
+## bounty (monety z premii Deszczu monet, 0 = nie dziala; przy phase.loot.pay_after_wave wchodza po fali), wanted_pay
+## {waluta: ile} (lup stwora z listu gonczego, wchodzi tak samo; {} = zwykly stwor)}.
 @warning_ignore("unused_signal")
 signal enemy_killed(payload: Dictionary)
 ## Tykacz (time_bomb.gd) zabity, po enemy_killed: {victim, ring, weight, cause, lost_s (ile naprawde ubylo; 0 = smierc
@@ -324,7 +351,8 @@ signal battle_chamber_drained(payload: Dictionary)
 ## {chance (ktora okazja), chances, final, can_stay, next_depth, next_time_min_s, next_time_max_s,
 ## next_wave {kind, count}, firm (z ktora firma gracz trzyma – FloorFirm; "" = z zadna),
 ## can_close (boss konczacy przebieg padl – mozna zamknac zlecenie), next_name, next_boss (mini|main),
-## goal {depth, name, boss, boss_name} (pietro z bossem glownym), depth, left_s}.
+## goal {depth, name, boss, boss_name} (pietro z bossem glownym), paths [{id, name_key, chance, pct, boss,
+## boss_name}] (mozliwe rodzaje nastepnego pietra – FloorPath.options), depth, left_s}.
 @warning_ignore("unused_signal")
 signal descend_offered(payload: Dictionary)
 ## Pierwszy boss glowny pokonany ta postacia – glebia otwarta dla niej na stale, przy rozliczeniu zycia, przed
@@ -429,10 +457,10 @@ signal kill_bounty_started(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal kill_bounty_ended(payload: Dictionary)
 ## Automat 3×3 (ReelSystem.spin, akcja pull_lever; po pobraniu kosztu, przed wyplata): {grid: [9 id], lines: [indeksy
-## reels.lines placacych], spin_n, wins: [{line, sym, cells, res blood|souls|sand|survivor, amount,
+## reels.lines placacych], spin_n, wins: [{line, sym, cells, res blood|souls|sand|scrap|survivor|wanted, amount,
 ## grade 1–3 (poziom okrzyku nad maszyna: reels.symbols[].grade), wild_cells: [pola z wildem w tej wygranej; sym =
 ## symbol, jako ktory liczy sie linia – ReelWild, reels.wild]}], wild_cells (wszystkie pola wildow w wygranych),
-## total: {blood, souls, sand (s)}, tier 0–3,
+## total: {blood, souls, scrap, sand (s)}, tier 0–3,
 ## cost: {blood (monety)} albo {sand (s)} wg reels.fuel, mode "normal", bonus_triggered (linia 3×
 ## reels.bonus.triggers.sym_line -> tryb bonus), bonus_spins (darmowe spiny bonusu po tym spinie),
 ## survivor_pending (Ocaleni
@@ -443,7 +471,8 @@ signal kill_bounty_ended(payload: Dictionary)
 ## full_total, class_power, hot_streak (tylko postac z goraca seria – ReelHotStreak.on_spin: {mult na tym spinie, extra
 ## {blood, souls} juz wliczone w total (wins[].amount bez premii), change ""|started|stepped|ended, level,
 ## next_mult}), visit_cells (pola z symbolem kontrolera; przy respinie tylko nowe – niepuste = zaraz po wyplacie
-## przyjdzie controller_visit), rain (tylko w Deszczu monet: {symbol, cells (zamienione pola), from (co na nich
+## przyjdzie controller_visit), wanted (tylko z linia listu gonczego: pola jak w wanted_posted), rain (tylko w
+## Deszczu monet: {symbol, cells (zamienione pola), from (co na nich
 ## wypadlo), spins_left}; grid jest juz po zamianie)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora
 ## 23.12.2026) – zadnej pauzy w chwili pociagniecia.
 @warning_ignore("unused_signal")
@@ -462,14 +491,24 @@ signal reels_survivor_picked(payload: Dictionary)
 signal reels_bonus_started(payload: Dictionary)
 ## Rzut wielkim bebnem (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata): {fields: [{idx, sym, res,
 ## amount, weight, chance, fallback}] (beben z chwili rzutu), field (wylosowany indeks), sym, res blood|souls|sand|
-## schematic|survivor, amount (piasek w s), ids (schematy), total: {blood, souls, sand (s), schematics: [id]},
+## scrap|schematic|survivor, amount (piasek w s), ids (schematy), total: {blood, souls, scrap, sand (s),
+## schematics: [id]}, super (pole super_sym),
 ## jackpot (pole
-## jackpot_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus", grid: [sym], prizes: [{sym, res,
+## jackpot_sym albo super_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus", grid: [sym], prizes:
+## [{sym, res,
 ## amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem schematic_bought {source
 ## "reels"}. survivor_pending i survivor_routed jak w reels_spun: pole Ocalonego (jeden symbol) = to samo co linia 3×,
 ## wybor reels_survivor_pick po powrocie do trybu normal. Piasek leci przez caly bonus.
 @warning_ignore("unused_signal")
 signal reels_bonus_spun(payload: Dictionary)
+## List gonczy (wanted_letter.gd). Linia na automacie, po reels_spun i wyplacie: {added (nowe listy), waiting (ile
+## czeka na najblizsza fale), over (listy ponad limit), over_pay {waluta: ile} (zaplata za nie, juz w
+## reels_spun.total)}.
+@warning_ignore("unused_signal")
+signal wanted_posted(payload: Dictionary)
+## Elitarny stwor z listu wszedl na sale, po victim_arrived: {victim, weight, hp_max, path_id, ring}.
+@warning_ignore("unused_signal")
+signal wanted_arrived(payload: Dictionary)
 ## Moc klasy na automacie (ReelClassPower; czaszka nad bebnami). Zmiana ladunku (spin, uzycie -> 0):
 ## {id (postac), charge, max, ready}.
 @warning_ignore("unused_signal")
@@ -480,7 +519,7 @@ signal reels_class_power_charged(payload: Dictionary)
 signal reels_class_power_used(payload: Dictionary)
 ## Rozliczenie efektu mocy: {id, effect, result}. result: free_spin {saved: cost}, blood_x2 {mult, extra: {blood}},
 ## refund {refunded: cost} (na nastepnym spinie, po reels_spun i wyplacie); respin {reel, grid, paid, full_total,
-## old_total}; va_banque {won, chance, amounts: {blood, souls, sand}} (od razu po used).
+## old_total}; va_banque {won, chance, amounts: {blood, souls, scrap, sand}} (od razu po used).
 @warning_ignore("unused_signal")
 signal reels_class_power_resolved(payload: Dictionary)
 ## Goraca seria automatu (ReelHotStreak; cecha Hazardzisty; po reels_spun i wyplacie). Start: {level 1, mult nastepnej
@@ -526,7 +565,8 @@ signal share_gamble_offered(payload: Dictionary)
 ## source: decision|left|reload}.
 @warning_ignore("unused_signal")
 signal share_gamble_resolved(payload: Dictionary)
-## Rzut moneta (coin_toss.gd), tuz przed *_resolved: {place: bonus (premia na raporcie) | term (Dzial Umow),
+## Rzut moneta (coin_toss.gd), tuz przed *_resolved: {place: bonus (premia na raporcie) | term (Dzial Umow) |
+## wager (zaklad diabla, przed wager_resolved),
 ## side: demon (wygrana) | controller, won, chance}.
 @warning_ignore("unused_signal")
 signal coin_tossed(payload: Dictionary)
@@ -611,8 +651,6 @@ signal alembic_distill_started(payload: Dictionary)
 ## auto (true = najlepszy krysztal, zaraz potem alembic_collected; naczynie puste)}.
 @warning_ignore("unused_signal")
 signal alembic_distilled(payload: Dictionary)
-@warning_ignore("unused_signal")
-signal cauldron_bought(payload: Dictionary)
 ## Alembik – 3 komory (AlembicChambers): Ocalony z automatu w komorze {chamber, kind "survivor", id, table, time_s,
 ## from (reels)}. Obok alembic_started.
 @warning_ignore("unused_signal")

@@ -1,5 +1,6 @@
-# SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). W dolnym
-# pasie raportu, obok RAZEM, dwa równe pola na pieczątkę ze znakami (autor 29.12.2026), jak w Dziale Umów:
+# SummaryGambleDrum – „wszystko albo nic” wprost na raporcie, bez drugiego dokumentu (autor 24.12.2026). Pod
+# wierszami premii (`top`), nad ODBLOKOWANO i RAZEM, dwa równe pola na całą szerokość druku na pieczątkę ze znakami, jak
+# w Dziale Umów:
 # z lewej moneta – WSZYSTKO ALBO NIC, z prawej dłoń – BIORĘ (premia bez zmian), bez szans i kwot
 # (decyzja autora, jak w Alembiku). Pole pieczątki z druku jest wtedy zakryte
 # (`SummarySheet.show_field`). WSZYSTKO ALBO NIC rzuca monetą firmy na środek ekranu (CoinTossView: korona albo demon),
@@ -9,9 +10,9 @@
 class_name SummaryGambleDrum
 extends SummaryGamble
 
-const BOX := Vector2(248, 146)
-const STAKE := Rect2(Vector2(270, 724), BOX)
-const TAKE := Rect2(Vector2(530, 724), BOX)  # prawy brzeg = brzeg kresek druku
+const BOX := Vector2(369, 142)
+const STAKE := Rect2(Vector2(28, 0), BOX)
+const TAKE := Rect2(Vector2(409, 0), BOX)  # prawy brzeg = brzeg kresek druku
 const IN_S := 0.2
 const REST_S := 0.15  # od powrotu raportu do pieczątki
 const SignField := preload("res://scripts/ui/paper_sign_field.gd")
@@ -25,14 +26,15 @@ var _stake: SignField
 var _picked: SignField  # tu spada pieczątka
 
 
-## `host` – cały ekran (nad nim leci moneta).
-func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummarySheet) -> void:
+## `host` – cały ekran (nad nim leci moneta), `top` – górna krawędź pól na druku.
+func _init(offer: Dictionary, decide: Callable, host: Control, sheet: SummarySheet, top: float) -> void:
 	_offer = offer
 	_decide = decide
 	_host = host
 	_sheet = sheet
 	name = "GambleDrum"
-	size = SummarySheet.SIZE
+	position.y = top
+	size = Vector2(SummarySheet.SIZE.x, BOX.y)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	_stake = SignField.new(STAKE, SignField.COIN, "UI_ALL_OR_NOTHING")

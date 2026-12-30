@@ -240,9 +240,12 @@ func _chambers() -> Array[Rect2]:
 	return _one(_at(skin, box.grow(3)))
 
 
-## Najbliższa horda na trasie piętra; bez paska trasy – sztandar.
+## Najbliższa horda na trasie piętra; bez paska trasy – sztandar. Gdy da się iść dalej: świecący następny przystanek,
+## a przy przejściu strzałką nic (wtedy cel to `play`).
 func _route() -> Array[Rect2]:
 	var bar := hud().route if hud() != null else null
+	if GO_NEXT.allowed():
+		return _node(bar.gate if bar != null else null)
 	if bar == null or not bar.is_visible_in_tree():
 		return _plaque()
 	var all := bar.states()

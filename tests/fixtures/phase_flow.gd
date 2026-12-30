@@ -49,6 +49,12 @@ static func act(id: StringName) -> bool:
 	return bool(GameAPI.decide({"id": id})["ok"])
 
 
+## Z oproznionej sali dalej; w innej fazie nic nie robi.
+static func go_on() -> void:
+	if Run.phase.phase == PhaseSystem.CLEARED:
+		act(PhaseSystem.ACTION_ADVANCE)
+
+
 ## Tickuje do fazy (start fal i hordy od razu); po drodze bierze pierwszy perk nagrody;
 ## false = nie doszla w `max_s` sekund gry.
 static func until(target: StringName, max_s: float = 400.0) -> bool:
@@ -65,6 +71,12 @@ static func until(target: StringName, max_s: float = 400.0) -> bool:
 			continue
 		if Run.phase.phase == PhaseSystem.CHOICE:
 			GameAPI.decide({"id": PhaseSystem.RoomChoice.ACTION_PICK, "params": {"index": 0}})
+			continue
+		if Run.phase.phase == PhaseSystem.CLEARED:
+			go_on()
+			continue
+		if Run.phase.phase == PhaseSystem.ENCOUNTER:
+			act(PhaseSystem.Encounter.ACTION_LEAVE)
 			continue
 		if Run.phase.phase == PhaseSystem.SHOP:
 			act(PhaseSystem.ACTION_LEAVE_SHOP)

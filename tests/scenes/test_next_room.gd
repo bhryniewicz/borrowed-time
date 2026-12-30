@@ -10,6 +10,7 @@ const GATE := preload("res://scripts/ui/route/route_gate.gd")
 const BAR := preload("res://scripts/ui/route/route_bar.gd")
 const PLAY := preload("res://scripts/ui/j4/play_button.gd")
 const DEAL := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
+const TARGETS := preload("res://scripts/ui/tutorial/targets.gd")
 const PLAN := [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]]
 
 var _cellar: Control
@@ -88,6 +89,56 @@ func test_play_stays_in_both_ways() -> void:
 			assert_false(hud.route.gate.is_visible_in_tree(), "pasek nie startuje fali")
 
 
+func _hud() -> PhaseHud:
+	return _cellar.find_child("PhaseHud", true, false) as PhaseHud
+
+
+## Autor 30.12.2026: następny przystanek świeci dopiero po skończonej walce i wtedy klik prowadzi dalej.
+func test_cleared_hall_by_route() -> void:
+	await _until(PhaseSystem.WAVE)
+	assert_has(_hud().route.states(), "event:next")
+	assert_false(_hud().route.gate.visible, "w walce nie świeci")
+	await _until(PhaseSystem.CLEARED)
+	assert_true(_hud().route.gate.is_visible_in_tree())
+	assert_false(_panel.play_button().shown(), "bez strzałki")
+	_click(_hud().route.gate)
+	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
+	await wait_process_frames(3)
+	assert_false(_hud().route.gate.is_visible_in_tree(), "oferta ma własny pasek")
+
+
+func test_cleared_hall_by_arrow() -> void:
+	_use(GO_NEXT.ARROW)
+	await _until(PhaseSystem.CLEARED)
+	assert_false(_hud().route.gate.visible, "pasek nie świeci")
+	assert_eq(_panel.play_button().face(), PLAY.NEXT)
+	assert_true(_panel.play_button().ready_to_press())
+	assert_string_contains(_panel.play_button().tip(), tr("UI_CHOICE_EVENT"))
+	_click(_panel.play_button().button())
+	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
+
+
+## Przebieg prawdziwych faz: tests/unit/test_advance_room.gd; tu sam odczyt UI.
+func test_no_way_on_during_decisions() -> void:
+	for phase: StringName in [PhaseSystem.REWARD, PhaseSystem.OFFER, PhaseSystem.CHOICE]:
+		Run.phase.phase = phase
+		assert_false(GO_NEXT.allowed(), phase)
+
+
+## Samouczek wskazuje to, w co się klika.
+func test_tutorial_points_at_the_way_on() -> void:
+	var spots := TARGETS.new()
+	assert_true(spots.bind(self))
+	await _until(PhaseSystem.CLEARED)
+	var at := spots.rects(["route", "play"])
+	assert_eq(at.size(), 1)
+	assert_true(at[0].is_equal_approx(_hud().route.gate.get_global_rect()), "świecący przystanek")
+	_use(GO_NEXT.ARROW)
+	await wait_process_frames(3)
+	_panel.play_button()._process(1.0)
+	assert_eq(spots.rects(["route", "play"]), [_panel.play_button().button().get_global_rect()] as Array[Rect2])
+
+
 func test_shop_by_arrow() -> void:
 	_use(GO_NEXT.ARROW)
 	await _until(PhaseSystem.SHOP)
@@ -162,22 +213,26 @@ func test_no_route_bar_brings_the_arrow_back() -> void:
 
 func test_tints() -> void:
 	var want := {"battle": Pal.ALARM, "mini_boss": Pal.BLOOD, "boss": Pal.BLOOD, "shop": Pal.GOLD,
-		"choice": Pal.BONE, "mystery": Pal.GOLD}
+		"choice": Pal.BONE, "mystery": GATE.VIOLET}
 	for k: String in want:
 		assert_eq(GATE.tint({"kind": k}), want[k], k)
 	assert_eq(GATE.tint({"kind": "event", "firm": "nimbus", "door": ""}), Pal.VOLT)
-	assert_eq(GATE.tint({"kind": "event", "firm": "sulphur", "door": ""}), Pal.GRACE)
+	assert_eq(GATE.tint({"kind": "event", "firm": "sulphur", "door": ""}), Pal.VOID_DEEP)
+	assert_true(GATE.is_metal({"kind": "event", "firm": "", "door": "sulphur"}), "Siarka: czerń w stalowym rancie")
+	assert_false(GATE.is_metal({"kind": "event", "firm": "nimbus", "door": ""}))
+	assert_false(GATE.is_metal({"kind": "battle", "firm": "sulphur"}))
 
 
 func test_mystery_look() -> void:
-	assert_eq(GATE.mystery_look, GATE.LOOK_GOLD, "domyślnie złoty")
-	GATE.mystery_look = GATE.LOOK_VIOLET
+	assert_eq(GATE.mystery_look, GATE.LOOK_VIOLET, "domyślnie fioletowy")
 	assert_eq(GATE.tint({"kind": "mystery"}), GATE.VIOLET)
 	assert_eq(GATE.tint({"kind": "shop"}), Pal.GOLD)
 	for state: String in ["current", "next", "locked", "done"]:
 		var id := BAR.node_id({"kind": "mystery", "state": state, "mystery": true})
 		assert_eq(String(id).ends_with("_violet"), state in ["current", "next"], state)
 	GATE.mystery_look = GATE.LOOK_GOLD
+	assert_eq(GATE.tint({"kind": "mystery"}), Pal.GOLD, "stary wariant")
+	GATE.mystery_look = GATE.LOOK_VIOLET
 
 
 func test_pulse_stops_with_reduced_motion() -> void:

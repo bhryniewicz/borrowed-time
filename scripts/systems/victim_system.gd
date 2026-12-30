@@ -31,6 +31,8 @@ class VictimInst:
 	## M8: przyzwana karta (Wezwij Ciezkiego) – plakietka alarm; value_mult – wycena ×1.5 (Ciezki).
 	var summoned: bool = false
 	var value_mult: float = 1.0
+	## Elitarny stwor z listu gonczego (wanted_letter.gd): wiecej zycia, osobny lup.
+	var wanted: bool = false
 	## Petla pietra: "mini" / "main" / "".
 	var boss: StringName = &""
 	## Petla pietra: obrazenia na sekunde zadawane pulapce (MachineHealth; 0 = nie atakuje).
@@ -83,6 +85,8 @@ class VictimInst:
 		}
 		if boss != &"":
 			j["boss"] = String(boss)
+		if wanted:
+			j["wanted"] = true
 		if attack > 0.0:
 			j["attack"] = attack
 		if hp_max > 0:

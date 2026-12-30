@@ -163,6 +163,8 @@ func sync(snap: Dictionary, delta: float) -> void:
 		route.ready_to_start = plaque.ready_to_start
 		var aside := deal_signs.size.x + SIGNS_GAP if deal_signs.size.x > 0.0 else 0.0
 		route.max_w = size.x - ROUTE_SIDE - aside * 2.0
+		route.gate.locked = StringName(str(p.get("phase", ""))) in PhaseSystem.STOPS \
+			or PanelTabs.open_id() == PanelTabs.ENCOUNTER  # ekran przystanku ma własny pasek
 		route.sync(p, _t, delta)
 		var here := route.current_rect()
 		plaque.over = Rect2(here.position * route.scale, here.size * route.scale)

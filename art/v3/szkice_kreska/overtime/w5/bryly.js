@@ -1,0 +1,41 @@
+// PAN NADGODZINA, wersja 5: wysoki kaptur, zegar w piersi z wahadlem w rozcieciu szaty, rozlozone rece w podartych rekawach, polamane kola zebate za glowa.
+import { THREE, tkanina, dlon, obrecz, kula, pret, dodaj, nowaCzesc } from '/kit/kit.js';
+export const KADR = await (await fetch('/fig/kadr.json')).json();
+const CX = 40, CY = 1035, CZ = 400;                                                   // srodek zegara
+const rozlej = (moc, lewo) => (p, u, v, F) => { const e = Math.pow(Math.max(0, (v - .70) / .30), 1.7); p.x += Math.cos(u) * moc * e * (.5 + F) - lewo * e; p.z += Math.sin(u) * moc * .45 * e; };
+// --- 1 szata, 2 ciemne wnetrze w rozcieciu
+tkanina([[20, 1360, -40, 120, 90], [10, 1190, -30, 270, 190], [0, 940, -10, 305, 225], [-5, 640, 0, 345, 260], [-10, 330, 0, 425, 310], [-20, 90, 10, 540, 370], [-25, -40, 10, 610, 400]], { poziom: true, nu: 2000, nv: 240, faldy: 13, drobne: .22, gl: [10, 100], skret: .03, luz: 1.9, ziarno: 3, strzepy: { n: 17, dl: .38, ostrosc: .85 }, otwor: { u: .24, szer: .10, od: .12, do: .86, zamk: 1 }, ksztalt: rozlej(250, 20) });
+tkanina([[20, 1200, -40, 170, 100], [10, 800, -20, 230, 120], [0, 420, -10, 310, 210], [-10, 20, 0, 480, 330]], { poziom: true, nu: 1400, faldy: 9, drobne: .22, gl: [8, 60], ziarno: 12, strzepy: { n: 15, dl: .16 }, ksztalt: rozlej(80, 10) });
+// --- 3 pelerynka
+tkanina([[20, 1400, -20, 130, 110], [10, 1290, -10, 290, 205], [0, 1140, 0, 385, 275], [-10, 940, 10, 420, 300], [-20, 620, 10, 465, 315]], { poziom: true, nu: 1800, faldy: 11, drobne: .22, gl: [8, 70], luz: 1.7, ziarno: 27, strzepy: { n: 14, dl: .52, ostrosc: .8 }, otwor: { u: .24, szer: .10, od: .05, do: .9 } });
+// --- 4 kaptur: waski i wysoki, zwrocony w prawo-do widza, szpic zalamany do przodu
+const OK = [[166, 1524, 205, 122, 184], [118, 1517, 140, 146, 208], [50, 1505, 50, 158, 208], [-25, 1476, -40, 144, 186], [-105, 1440, -95, 122, 156], [-185, 1402, -145, 84, 112]];
+tkanina(OK, { nu: 900, nv: 200, faldy: 7, gl: [5, 46], ziarno: 38, luz: 1.2, strzepy: null, drobne: .22, bok: new THREE.Vector3(0, 1, 0), ksztalt: (p, u, v) => { const q = Math.min(4.999, v * 5), i = Math.floor(q), f = q - i, sr = (k) => OK[i][k] * (1 - f) + OK[i + 1][k] * f, g = Math.max(0, (p.y - 1500) / 200), c = Math.pow(1 - v, .8), w = Math.min(.74, g * g * .62) * c; p.x += (sr(0) + 34 * c - p.x) * w; p.z += (sr(2) - p.z) * w; p.y += g * g * g * 95 * c; const b = Math.max(0, (1500 - p.y) / 170); p.x -= b * 34 * c; } });
+kula(136, [78, 1500, 50], 'pustka', [.74, 1.2, .74]);
+// --- 6 zwoje pod kapturem
+tkanina([[90, 1375, 60, 125, 110], [60, 1335, 40, 225, 170], [30, 1270, 20, 300, 225], [10, 1190, 20, 335, 245]], { nu: 1000, faldy: 14, gl: [10, 40], ziarno: 47, skret: .16, luz: 1.5, strzepy: { n: 10, dl: .5, ostrosc: .8 } });
+// --- lewa (ekranu) reka: uniesiona w bok, dlon zwisa z nadgarstka
+tkanina([[-60, 1210, -30, 90, 90], [-200, 1215, 40, 128, 128], [-370, 1130, 90, 138, 130], [-520, 1040, 130, 145, 125], [-650, 970, 160, 165, 135], [-725, 930, 175, 185, 140]], { nu: 1000, faldy: 8, drobne: .24, gl: [8, 48], ziarno: 52, opad: 330, strzepy: { n: 12, dl: .42, ostrosc: .8 } });
+dlon({ nadg: [-868, 868, 220], przod: [-.62, -.76, .16], grzbiet: [-.72, .42, .55], kciuk: -1, skala: 1.12, gr: 17, ramie: [[-520, 1060, 130, 48], [-660, 985, 175, 42], [-790, 925, 205, 32]], palce: [[290, [12, 30, 30], 21], [345, [6, 28, 32], 6], [325, [10, 32, 32], -9], [262, [20, 36, 34], -25]], kc: [215, [24, 26], 46] });
+// --- prawa reka: nizej, zgieta, palce rozwarte
+tkanina([[90, 1190, -30, 90, 90], [230, 1180, 40, 128, 128], [385, 1070, 90, 138, 130], [510, 940, 130, 145, 125], [610, 820, 160, 162, 135], [665, 745, 172, 180, 140]], { nu: 1000, faldy: 8, drobne: .24, gl: [8, 46], ziarno: 63, opad: 240, strzepy: { n: 12, dl: .42, ostrosc: .8 } });
+dlon({ nadg: [782, 660, 220], przod: [.62, -.76, .16], grzbiet: [.72, .42, .55], kciuk: 1, skala: 1.08, gr: 17, ramie: [[520, 950, 130, 48], [625, 815, 170, 42], [722, 712, 205, 32]], palce: [[285, [14, 30, 32], 20], [340, [8, 30, 34], 6], [320, [14, 32, 34], -9], [260, [26, 36, 34], -24]], kc: [212, [22, 26], 46] });
+// --- zebatki: plaski wieniec z zebami; luk < 360 = zlamane, zwezone na koncach
+const zebatka = (x, y, z, R, w, n, { od = 0, luk = 360, gr = 34, rot = [0, 0, 0], szpr = 0, zab = .62, pz = .27 } = {}) => { const g = nowaCzesc(), sh = new THREE.Shape(), K = Math.round(luk / 1.5), pel = luk >= 360, wsp = (t) => pel ? 1 : Math.pow(Math.max(.0, Math.sin(Math.PI * Math.min(1, .02 + t * .96))), .8), kr = Math.PI / 180, P = [], Q = []; for (let i = 0; i <= K; i++) { const t = i / K, a = (od + t * luk) * kr, f = (t * n * luk / 360) % 1, z1 = Math.max(0, Math.min(1, (Math.abs(f - .5) < pz ? 1 : 0))), s = wsp(t), r = R + w * zab * z1 * Math.min(1, s * 1.3); P.push([Math.cos(a) * r, Math.sin(a) * r]); Q.push([Math.cos(a) * (R - w * s), Math.sin(a) * (R - w * s)]); }
+  P.forEach((p, i) => i ? sh.lineTo(...p) : sh.moveTo(...p)); if (pel) { const h = new THREE.Path(); Q.forEach((p, i) => i ? h.lineTo(...p) : h.moveTo(...p)); sh.holes.push(h); } else Q.reverse().forEach((p) => sh.lineTo(...p));
+  const G = new THREE.ExtrudeGeometry(sh, { depth: gr, bevelEnabled: true, bevelThickness: 22, bevelSize: 10, bevelSegments: 4 }), PO = G.attributes.position, NO = G.attributes.normal, da = new Float32Array(PO.count * 3); for (let i = 0; i < PO.count; i++) { const X = PO.getX(i), Y = PO.getY(i), rr = Math.hypot(X, Y); da[i * 3] = rr * .5; da[i * 3 + 1] = Math.atan2(Y, X) * R + 4000; da[i * 3 + 2] = .6; if (Math.abs(NO.getZ(i)) > .95) { const k = (rr - R + w * .3) / w * .75; NO.setXYZ(i, X / rr * k, Y / rr * k, NO.getZ(i)); } } NO.needsUpdate = true; G.setAttribute('dane', new THREE.BufferAttribute(da, 3)); const m = dodaj(G, 'metal', { czesc: g }); m.position.set(x, y, z); const e = new THREE.Euler(...rot.map((q) => q * kr)); m.rotation.copy(e);
+  if (szpr) { for (let i = 0; i < szpr; i++) { const a = i / szpr * Math.PI * 2 + .5, v = new THREE.Vector3(Math.cos(a) * (R - w * .7), Math.sin(a) * (R - w * .7), gr / 2).applyEuler(e); pret([x, y, z + gr / 2], [x + v.x, y + v.y, z + v.z], Math.max(12, w * .36), Math.max(9, w * .26), 'metal', { czesc: g }); } kula(Math.max(24, w * .75), [x, y, z + gr / 2]); } };
+zebatka(-90, 1500, -230, 318, 68, 19, { od: 74, luk: 156 });                          // wielki zlamany wieniec z lewej
+zebatka(150, 1490, -250, 330, 62, 19, { od: -44, luk: 104 });                          // odlamek z prawej
+zebatka(-662, 1490, -200, 116, 20, 8, { zab: 2, pz: .2, szpr: 3, rot: [0, 14, 0] });                   // zebatka z lewej
+zebatka(640, 1270, -200, 74, 15, 7, { zab: 2, pz: .2, szpr: 3, rot: [0, -14, 0] });                    // mala z prawej
+// --- zegar w piersi
+const R = 205; obrecz(R, 34, [CX, CY, CZ]); obrecz(R - 34, 9, [CX, CY, CZ + 14]); const tar = dodaj(new THREE.CylinderGeometry(R - 20, R - 20, 14, 64), 'szklo'); tar.position.set(CX, CY, CZ - 8); tar.rotation.x = Math.PI / 2;
+for (let i = 0; i < 4; i++) { const a = (i + .5) * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); pret([CX + c * (R + 14), CY + s * (R + 14), CZ + 6], [CX + c * (R + 118), CY + s * (R + 118), CZ - 40], 30, 5); }
+for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a), d = i % 3 ? 24 : 44; pret([CX + c * (R - 48), CY + s * (R - 48), CZ + 6], [CX + c * (R - 48 - d), CY + s * (R - 48 - d), CZ + 6], i % 3 ? 5 : 8, 2, 'akcent'); }
+const wsk = (kat, l, b) => { const a = kat * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), q = nowaCzesc(), P = (t) => [CX + c * l * t, CY + s * l * t, CZ + 34]; pret(P(0), P(.42), 8, b, 'akcent', { czesc: q }); pret(P(.42), P(1), b, 1.5, 'akcent', { czesc: q }); };
+wsk(91, 152, 31); wsk(198, 118, 30); wsk(-34, 154, 27); kula(24, [CX, CY, CZ + 52]);
+// --- wahadlo: trzy prety, pierscien swiatla w zelaznej oprawie, kolec
+const WY = 520, WX = CX - 14; for (const [dx, r] of [[-62, 9], [62, 9], [0, 15]]) pret([CX + dx, CY - R - 10, CZ - 12], [WX + dx * .8, WY + 108, CZ - 6], r);
+obrecz(122, 22, [WX, WY, CZ]); obrecz(80, 24, [WX, WY, CZ + 14], null, 'akcent'); const pk = dodaj(new THREE.CylinderGeometry(112, 112, 12, 64), 'pustka'); pk.position.set(WX, WY, CZ - 12); pk.rotation.x = Math.PI / 2;
+kula(27, [WX, WY + 136, CZ]); pret([WX, WY - 132, CZ], [WX - 4, WY - 262, CZ - 20], 25, 2);

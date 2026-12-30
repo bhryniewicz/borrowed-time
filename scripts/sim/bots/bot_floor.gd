@@ -58,12 +58,14 @@ func phase_step() -> void:
 	_track()
 	if _phase_name() == String(PhaseSystem.REWARD):
 		decide(_best_perk(legal_of(PhaseReward.ACTION_PICK)))
-	choice_step()  # losowe drzwi
-	side_deal_step()  # domyslnie odmowa (side_deal_chance 0)
 	if _phase_name() == String(PhaseSystem.OFFER):
 		var down := legal_of(PhaseSystem.ACTION_DESCEND)
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(down[0] if stay.is_empty() or str(params["descend"]) == DESCEND_FIRST else stay[0])
+	advance_step()
+	choice_step()  # losowe drzwi
+	side_deal_step()  # domyslnie odmowa (side_deal_chance 0)
+	encounter_step()
 	_battle_pull()
 
 

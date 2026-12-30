@@ -5,7 +5,9 @@
 # Linie (reels.lines, listy indeksow pol): 3 wiersze, 2 przekatne, 3 kolumny (kolumna = jeden beben; zyczenie autora
 # 19.12.2026) – wszystkie liczone tak samo (wyplata, tier_huge_lines, moc klasy, okrzyki, Ocalony, respin).
 # Pieczec (seal) = wild (decyzja autora 22.12.2026): zastepuje kazdy symbol oprocz bonusowego (ReelWild).
-# Wyplaty: Krew/Dusze przez Run.earn (currency_changed), piasek przez Hourglass.add_sand (sand_added) – zrodlo "reels".
+# Wyplaty: Krew/Dusze/Zawory (res scrap) przez Run.earn (currency_changed), piasek przez Hourglass.add_sand
+# (sand_added) – zrodlo "reels".
+# List gonczy (res wanted): linia = elitarny stwor w najblizszej fali (wanted_letter.gd, Run.phase.wanted).
 # Moc klasy (czaszka; ReelClassPower w polu class_power, akcja reels_class_power): uzbrojone efekty rozlicza
 # spin_normal (_armed_effect), Cofnij beben – _respin. Opis regul: scripts/systems/reel_class_power.gd.
 # Goraca seria (Hazardzista; ReelHotStreak w polu hot): premia do wyplaty zwyklego spinu – reels_spun.hot_streak.
@@ -18,7 +20,8 @@
 # pull_lever bez kosztu kreci JEDNYM WIELKIM BEBNEM (decyzja autora 24.12.2026, zastepuje 3 bebny z trojkami):
 # jeden rzut = jedno pole = jedna nagroda, od razu dodana (Run.earn / Hourglass.add_sand / SchematicSystem.grant).
 # Pola bebna w kolejnosci rysowania: reels.bonus.drum (id z reels.bonus.symbols); waga pola = waga nagrody / liczba
-# jej pol, wiec szanse nagrod zaleza tylko od symbols[].weight (strumien &"reels_bonus"). Opis pol: bonus_fields().
+# jej pol, wiec szanse nagrod nie zaleza od liczby scianek – zaleza tylko od symbols[].weight (strumien
+# &"reels_bonus"). Opis pol: bonus_fields().
 # Po ostatnim spinie mode wraca do "normal".
 # Pole Ocalonego (res survivor, decyzja autora 29.12.2026): jeden symbol = to samo co linia 3× na zwyklym automacie –
 # ta sama sciezka _add_survivors -> survivor_pending -> reels_survivor_pick (po powrocie do trybu normal).
@@ -66,8 +69,13 @@ const SOURCE_COST: StringName = &"reels_spin"
 const RES_BLOOD := "blood"
 const RES_SOULS := "souls"
 const RES_SAND := "sand"
+const RES_SCRAP := "scrap"
 ## Linia ocalonych (reels_spun.wins[].res; amount = liczba Ocalonych do wyboru).
 const RES_SURVIVOR := "survivor"
+## Linia listow gonczych (amount = liczba listow).
+const RES_WANTED := "wanted"
+const LINE_RES: Array[String] = [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCRAP, RES_SURVIVOR, RES_WANTED]
+const BONUS_RES: Array[String] = [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCRAP, RES_SCHEMATIC, RES_SURVIVOR]
 ## reels_spun.survivor_routed: Ocalony bez dostepnej opcji zamieniony na Dusze.
 const ROUTE_SOULS := "souls"
 ## Akcja wyboru losu Ocalonego z automatu i znane cele poza payouts (params.target); wlaczone: survivor_targets().
@@ -227,7 +235,7 @@ static func wins_for(g: Array) -> Array:
 			continue
 		var d := symbol_def(sym)
 		var res := str(d.get("res", ""))
-		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SURVIVOR].has(res):
+		if not LINE_RES.has(res):
 			continue
 		out.append({
 			"line": i, "sym": sym, "cells": cells.duplicate(), "res": res, "amount": _prize(d),
@@ -249,7 +257,7 @@ static func _prize(d: Dictionary) -> Variant:
 	return amount
 
 
-## Suma wyplat {blood, souls, sand} (bonus nie wchodzi).
+## Suma wyplat {blood, souls, scrap, sand} (bonus nie wchodzi).
 static func total_of(wins: Array) -> Dictionary:
 	var t := _zero_total()
 	for w: Variant in wins:
@@ -342,7 +350,8 @@ func spin_normal() -> Dictionary:
 	if triggered:
 		mode = MODE_BONUS
 		bonus_spins_left = bonus_spins_cfg()
-	_add_survivors(_survivors_in(last_wins), routed)
+	_add_survivors(_count_in(last_wins, RES_SURVIVOR), routed)
+	var letters := _add_wanted(_count_in(last_wins, RES_WANTED))
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
 		"total": last_total.duplicate(), "tier": last_tier, "cost": price, "mode": MODE_NORMAL,
@@ -356,6 +365,8 @@ func spin_normal() -> Dictionary:
 		payload["class_power"] = cp
 	if not hs.is_empty():
 		payload["hot_streak"] = hs.duplicate(true)
+	if not letters.is_empty():
+		payload["wanted"] = letters.duplicate(true)
 	if not rained.is_empty():
 		payload["rain"] = rained.duplicate(true)
 	EventBus.emit(&"reels_spun", payload)
@@ -367,6 +378,7 @@ func spin_normal() -> Dictionary:
 	class_power.on_spin(last_wins, fx)
 	hot.announce(hs)
 	rain.announce(rained, spins)
+	Run.phase.wanted.announce(letters)
 	Run.years_sys.visit.request(payload["visit_cells"], spins)
 	return payload.duplicate(true)
 
@@ -383,10 +395,11 @@ func _set_result(g: Array[String]) -> void:
 	last_tier = tier_of(last_wins)
 
 
-static func _survivors_in(wins: Array) -> int:
+## Suma amount wygranych o tym res (Ocaleni, listy goncze).
+static func _count_in(wins: Array, res: String) -> int:
 	var n := 0
 	for w: Variant in wins:
-		if str((w as Dictionary)["res"]) == RES_SURVIVOR:
+		if str((w as Dictionary)["res"]) == res:
 			n += maxi(0, int((w as Dictionary)["amount"]))
 	return n
 
@@ -398,6 +411,15 @@ func _add_survivors(n: int, routed: Array) -> void:
 			routed.append(_route_default())
 	else:
 		survivor_pending += maxi(0, n)
+
+
+## Nowe listy goncze; zaplata za listy ponad limit wchodzi do last_total. Zwraca reels_spun.wanted.
+func _add_wanted(n: int) -> Dictionary:
+	var letters := Run.phase.wanted.add(n)
+	var pay: Dictionary = letters.get("over_pay", {})
+	for cur: String in pay:
+		last_total[cur] += pay[cur]
+	return letters
 
 
 ## Uzbrojony efekt mocy klasy na tym spinie (last_total juz policzony): payload reels_spun.class_power
@@ -428,7 +450,8 @@ func _armed_effect(fx: String, price: Dictionary) -> Dictionary:
 func _respin(reel: int) -> Dictionary:
 	var old_total := last_total.duplicate()
 	var was_empty := last_wins.is_empty()
-	var old_surv := _survivors_in(last_wins)
+	var old_surv := _count_in(last_wins, RES_SURVIVOR)
+	var old_letters := _count_in(last_wins, RES_WANTED)
 	var g: Array[String] = grid.duplicate()
 	var c := cols()
 	var col := clampi(reel, 0, c - 1)
@@ -439,6 +462,7 @@ func _respin(reel: int) -> Dictionary:
 		g[r * c + col] = str(v) if v != null else ""
 	rain.drop_col(col, c)
 	_set_result(g)
+	var letters := _add_wanted(_count_in(last_wins, RES_WANTED) - old_letters)
 	var paid := _zero_total()
 	for k: Variant in paid:
 		paid[k] = max(0, last_total[k] - old_total[k])
@@ -450,7 +474,7 @@ func _respin(reel: int) -> Dictionary:
 		mode = MODE_BONUS
 		bonus_spins_left = bonus_spins_cfg()
 	var routed: Array = []
-	_add_survivors(_survivors_in(last_wins) - old_surv, routed)
+	_add_survivors(_count_in(last_wins, RES_SURVIVOR) - old_surv, routed)
 	var cp := {"id": ReelClassPower.char_id(), "effect": ReelClassPower.FX_RESPIN, "reel": col, "paid": paid}
 	var payload := {
 		"grid": grid.duplicate(), "lines": hit_lines.duplicate(), "spin_n": spins, "wins": last_wins.duplicate(true),
@@ -462,9 +486,12 @@ func _respin(reel: int) -> Dictionary:
 		"visit_cells": ControllerVisit.cells_in(grid, c, col),
 	}
 	payload.merge(last_shout)
+	if not letters.is_empty():
+		payload["wanted"] = letters.duplicate(true)
 	EventBus.emit(&"reels_spun", payload)
 	_announce_bonus(payload)
 	_pay(paid)
+	Run.phase.wanted.announce(letters)
 	class_power.resolved(ReelClassPower.FX_RESPIN, {"reel": col, "grid": grid.duplicate(), "paid": paid,
 		"full_total": last_total.duplicate(), "old_total": old_total})
 	Run.years_sys.visit.request(payload["visit_cells"], spins)
@@ -474,6 +501,7 @@ func _respin(reel: int) -> Dictionary:
 func _pay(t: Dictionary) -> void:
 	Run.earn(&"blood", int(t[RES_BLOOD]), SOURCE_WIN)
 	Run.earn(&"souls", int(t[RES_SOULS]), SOURCE_WIN)
+	Run.earn(&"scrap", int(t[RES_SCRAP]), SOURCE_WIN)
 	if float(t[RES_SAND]) > 0.0:
 		Hourglass.add_sand(DB.balance.s_to_ticks(float(t[RES_SAND])), SOURCE_WIN)
 
@@ -772,7 +800,7 @@ static func bonus_drum_ids() -> Array[String]:
 	return out if not out.is_empty() else known
 
 
-## Pola bebna do narysowania i losowania: [{idx, sym, res blood|souls|sand|schematic|survivor, amount (piasek w s),
+## Pola bebna do narysowania i losowania: [{idx, sym, res (BONUS_RES), amount (piasek w s),
 ## weight, chance 0..1, fallback}]. fallback true = nagroda zastepcza (schemat bez kandydata) – res i amount juz
 ## zastepcze, wiec pole pokazuje dokladnie to, co wyplaci.
 static func bonus_fields() -> Array:
@@ -802,10 +830,27 @@ func bonus_drum_json() -> Dictionary:
 		"field": int(last_bonus.get("field", -1))}
 
 
+## Bledy worka zwyklego automatu: znane res, odwolania do symboli.
+static func _validate_symbols() -> Array[String]:
+	var out: Array[String] = []
+	for s: Dictionary in _arr("reels.symbols"):
+		if not bool(s.get("wild", false)) and not bool(s.get("visit", false)) \
+				and not LINE_RES.has(str(s.get("res", ""))):
+			out.append("balance.json reels.symbols: nieznane res symbolu '%s'" % s.get("id", ""))
+	var refs := {"reels.wild.all_wild_sym": [DB.balance.get_value("reels.wild.all_wild_sym", "")],
+		"reels.bonus.triggers.sym_line": [bonus_trigger_sym()], "reels.tier_big_syms": _arr("reels.tier_big_syms")}
+	for path: String in refs:
+		for id: Variant in refs[path]:
+			if str(id) != "" and symbol_def(str(id)).is_empty():
+				out.append("balance.json %s: nieznany symbol '%s'" % [path, id])
+	return out
+
+
 ## Bledy paliwa (ReelFuel) i danych bonusu (DB.validate): pola bebna i nagrody wskazuja na siebie nawzajem, znane res.
 static func validate_bonus() -> Array[String]:
 	var out: Array[String] = ReelFuel.validate()
 	out.append_array(_validate_survivor())
+	out.append_array(_validate_symbols())
 	var drum := _arr("reels.bonus.drum").map(func(v: Variant) -> String: return str(v))
 	var ids := bonus_symbol_ids()
 	for v: String in drum:
@@ -814,7 +859,7 @@ static func validate_bonus() -> Array[String]:
 	for id in ids:
 		if not drum.has(id):
 			out.append("balance.json reels.bonus.drum: nagroda '%s' nie ma pola na bebnie" % id)
-		if not [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCHEMATIC, RES_SURVIVOR].has(str(bonus_symbol_def(id).get("res", ""))):
+		if not BONUS_RES.has(str(bonus_symbol_def(id).get("res", ""))):
 			out.append("balance.json reels.bonus.symbols: nieznane res nagrody '%s'" % id)
 	return out
 
@@ -870,11 +915,12 @@ func spin_bonus() -> Dictionary:
 	bonus_spins_left = maxi(0, bonus_spins_left - 1)
 	if bonus_spins_left == 0:
 		mode = MODE_NORMAL
-	var jackpot := sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
+	var top := sym == str(DB.balance.get_value("reels.bonus.super_sym", ""))
+	var jackpot := top or sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
 	last_bonus = {
 		"fields": fields, "field": idx, "sym": sym, "res": res, "amount": amount, "ids": ids.duplicate(),
-		"total": total, "jackpot": jackpot, "big": jackpot, "spins_left": bonus_spins_left, "spin_n": bonus_spin_n,
-		"mode": MODE_BONUS,
+		"total": total, "jackpot": jackpot, "super": top, "big": jackpot,
+		"spins_left": bonus_spins_left, "spin_n": bonus_spin_n, "mode": MODE_BONUS,
 		"grid": [sym], "prizes": [{"sym": sym, "res": res, "amount": amount, "ids": ids.duplicate()}],
 		"survivor_pending": survivor_pending, "survivor_routed": routed,
 	}
@@ -886,7 +932,7 @@ func spin_bonus() -> Dictionary:
 
 
 static func _zero_total() -> Dictionary:
-	return {RES_BLOOD: 0, RES_SOULS: 0, RES_SAND: 0}
+	return {RES_BLOOD: 0, RES_SOULS: 0, RES_SCRAP: 0, RES_SAND: 0}
 
 
 static func _arr(path: String) -> Array:

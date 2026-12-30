@@ -32,8 +32,11 @@ const COUNT_S: Array[float] = [0.40, 0.55]
 const HOT_AT_S := 0.85
 const AMOUNT_FONT := 32
 const AMOUNT_SCALE := 1.0
-const ORDER: Array[String] = ["blood", "souls", "sand", "survivor"]
-const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "survivor": "survivor"}
+const ORDER: Array[String] = ["blood", "souls", "sand", "scrap", "survivor", "wanted"]
+const RES_KEY := {"blood": "blood", "souls": "souls", "sand": "sand", "scrap": "scrap", "survivor": "survivor",
+	"wanted": "wanted"}
+const IN_TOTAL: Array[String] = ["blood", "souls", "sand", "scrap"]  # waluty z `total` payloadu
+const COUNTED: Array[String] = ["scrap", "wanted"]  # podpis odmieniany przez liczbę
 
 ## prawy panel (SidePanelJ4) – bębny i środek pola gry
 var panel: Control
@@ -100,6 +103,8 @@ func _begin(p: ReelPlay) -> void:
 	var hot_t := hot_at(p)
 	# kroki nabijania: każdy pokaz dolicza swoją kwotę do waluty; faza sumy – do `total` (Krew, Dusze, piasek)
 	var by_raw := {}
+	var letters: Dictionary = p.payload.get("wanted", {})
+	var posted := int(letters.get("added", 0))
 	for sh in p.shows:
 		var raw := str(sh["res"])
 		if not RES_KEY.has(raw):
@@ -107,6 +112,17 @@ func _begin(p: ReelPlay) -> void:
 		var k := int(sh["k"])
 		var strong := ReelWinFx.strong_show(p.payload, k)
 		var amt := maxf(1.0, float(sh["amount"])) if raw == "survivor" else float(sh["amount"])
+		if raw == "wanted":
+			if posted <= 0:  # listy ponad limit: linia płaci walutą (`over_pay`)
+				for cur: String in letters.get("over_pay", {}):
+					raw = cur
+				amt = float((letters.get("over_pay", {}) as Dictionary).get(raw, 0))
+				letters = {}
+				if raw == "wanted" or amt <= 0.0:
+					continue
+			else:
+				amt = minf(amt, float(posted))
+				posted -= int(amt)
 		if not by_raw.has(raw):
 			by_raw[raw] = {"raw": raw, "steps": [], "sum": 0.0}
 		var d: Dictionary = by_raw[raw]
@@ -120,7 +136,7 @@ func _begin(p: ReelPlay) -> void:
 			continue
 		var d: Dictionary = by_raw[raw]
 		var fin := float(d["sum"])
-		if raw in ["blood", "souls", "sand"] and p.total_of(raw) > 0.0:
+		if raw in IN_TOTAL and p.total_of(raw) > 0.0:
 			fin = p.total_of(raw)
 			if absf(fin - float(d["sum"])) >= 0.5:
 				(d["steps"] as Array).append({"t": minf(p.tw0, hot_t), "v0": float(d["sum"]), "v1": fin, "strong": false})
@@ -138,7 +154,7 @@ func _begin(p: ReelPlay) -> void:
 		_slots[i]["x"] = x
 		x += float(_slots[i]["w"]) + GAP_X
 		_texts[i].set_burn(K.hash01(i, _parts.salt) * 50.0, 0.0)
-	visible = true
+	visible = not _slots.is_empty()  # nagroda spoza ORDER (bez kwoty) – bez pustego pola
 
 
 ## Koniec pokazu: naturalny – od razu; przerwany wajchą przed końcem osi – kwoty skaczą na końcowe i gasną w CUT_S.
@@ -269,7 +285,7 @@ func _row(raw: String, v: float) -> Array:
 	match raw:
 		"sand":
 			num = "+" + Hourglass.format_seconds(roundi(v))
-		"survivor":
+		"survivor", "wanted":
 			num = "+%d" % roundi(v)
 		_:
 			num = "+" + UiBits.short_num(roundi(v))
@@ -279,17 +295,20 @@ func _row(raw: String, v: float) -> Array:
 		unit = &"reel_winfx_icon_sand"
 	if ReelWinFxText.glyphs_ok("s", num) and UiAssets.has_file(unit):
 		return [{"glyph": "s", "text": num}, {"tex": UiAssets.texture(unit)}]
-	var u := tr("HUD_REEL_FX_UNIT_%s" % res.to_upper())
+	var key := "HUD_REEL_FX_UNIT_%s" % res.to_upper()
+	var u := tr(TextFmt.plural_key(key, roundi(v), true) if res in COUNTED else key)
 	return [{"font": AMOUNT_FONT, "text": num + ("" if u.is_empty() or res == "sand" else " " + u)}]
 
 
-## Barwy zasobu (tokeny): [dół wypełnienia, poświata, obrys przy rozżarzeniu]. Dusze i Ocaleni – zieleń łaski.
+## Barwy zasobu (tokeny): [dół wypełnienia, poświata, obrys przy rozżarzeniu]. Dusze i złapany demon – zieleń łaski.
 static func _scheme(raw: String) -> Array:
 	match raw:
 		"souls", "survivor":
 			return [Pal.GRACE, Pal.GRACE_DARK, Pal.GRACE]
 		"sand":
 			return [Pal.FLESH, Pal.FLESH_DARK, Pal.BONE_SHADE]
+		"scrap", "wanted":
+			return [Pal.BLOOD, Pal.BLOOD, Pal.ALARM]
 	return [Pal.GOLD, Pal.GOLD_DARK, Pal.BONE_SHADE] if CurrencySkin.coins() else [Pal.BLOOD, Pal.BLOOD, Pal.ALARM]
 
 

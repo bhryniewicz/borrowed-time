@@ -14,7 +14,7 @@ SS = 8
 SYMS = {  # symbol → plik bazowy (do szkicu)
     'blood': 'assets/ui/reels/sym_blood.png', 'soul': 'assets/ui/reels/sym_soul.png', 'skull': 'assets/ui/reels/sym_skull.png',
     'key': 'assets/ui/reels/sym_key.png', 'crown': 'assets/ui/reels/sym_crown.png', 'hourglass': 'assets/ui/reels/sym_hourglass.png',
-    'seal': 'assets/ui/reels/sym_seal.png', 'survivor': 'assets/ui/reels/sym_survivor.png',
+    'seal': 'assets/ui/reels/sym_seal.png',
     'big_blood': 'assets/ui/reels/bonus/sym_big_blood.png', 'big_souls': 'assets/ui/reels/bonus/sym_big_souls.png',
     'big_sand': 'assets/ui/reels/bonus/sym_big_sand.png', 'schematic': 'assets/ui/reels/bonus/sym_schematic.png',
     'jackpot': 'assets/ui/reels/bonus/sym_jackpot.png', 'scar': 'assets/ui/reels/bonus/sym_scar.png',
@@ -23,7 +23,6 @@ SYMS = {  # symbol → plik bazowy (do szkicu)
 SKULL_EYES = [(-16, -5), (9, -4)]
 JACKPOT_EYES = [(-11, 4), (9, 4)]
 CROWN_TIPS = [(-30, -20), (-15, -26), (0, -30), (15, -26), (30, -20)]
-SURVIVOR_HALO = (0, -36)
 HOURGLASS_NECK = (0, 0)
 
 
@@ -170,17 +169,6 @@ def build(save_mask, save_rgba, reg):
             c.poly([(math.cos(a) * 26, math.sin(a) * 26), (math.cos(a + 0.25) * 16, math.sin(a + 0.25) * 16),
                     (math.cos(a - 0.25) * 16, math.sin(a - 0.25) * 16)])
     M('seal_sigil', 100, 100, 50, 50, sigil, 'scab / blood', 'odcisk pieczęci (pierścień z karbami) – uderzenie: skala 1,6 → 1, potem fala jak fx_ring', sym='seal')
-
-    # 8. Ocalony – aureola rozbłyska, łańcuchy pękają
-    def halo(c):
-        c.arc(SURVIVOR_HALO[0], SURVIVOR_HALO[1], 16, 0, 360, 4)
-    M('survivor_halo', 70, 70, 35, 71, halo, 'grace (łaska)', 'rozbłysk aureoli nad głową (add, skala 1 → 1,3)', blend='add', blur=4, sym='survivor')
-    def rays(c):
-        for i in range(12):
-            a = -math.pi / 2 + (i - 5.5) * 0.2; ca, sa = math.cos(a), math.sin(a); wd = 2.2 if i % 2 else 4.0
-            hx, hy = SURVIVOR_HALO
-            c.poly([(hx + ca * 18, hy + sa * 18), (hx + ca * 92 - sa * wd, hy + sa * 92 + ca * wd), (hx + ca * 92 + sa * wd, hy + sa * 92 - ca * wd)])
-    M('survivor_rays', 180, 140, 90, 136, rays, 'grace / bone-shade', 'promienie łaski w górę z aureoli (alfa ≤ 0,5)', blur=4, sym='survivor')
 
     # 9. Kielich krwi (bonus) – przelewa się przez krawędź
     def overflow(c):
@@ -394,9 +382,6 @@ def keyframes(out_dir, cell=130):
         'seal': [lambda c: (part(c, 'seal_sigil', 0.5, 'blood', 1.6, 1.6), sym(c, 'seal', 1.15)),
                  lambda c: (part(c, 'seal_sigil', 1.0, 'blood'), sym(c, 'seal', 1.0), glow(c, 0, 0, 30, 'blood', 0.35)),
                  lambda c: (part(c, 'seal_sigil', 0.4, 'scab'), sym(c, 'seal', 0.98, dy=3), _over(c, reveal_y('seal_melt', 1.0), C, C, 40, 28, 1, 'blood'))],
-        'survivor': [lambda c: (sym(c, 'survivor', 1.03), part(c, 'survivor_halo', 0.6, 'grace', add=True)),
-                     lambda c: (part(c, 'survivor_rays', 0.45, 'grace-dark'), sym(c, 'survivor', 1.0), part(c, 'survivor_halo', 1.0, 'grace', 1.25, 1.25, add=True)),
-                     lambda c: (part(c, 'survivor_rays', 0.2, 'grace-dark'), sym(c, 'survivor', 1.0, dy=-3), part(c, 'survivor_halo', 0.6, 'grace', add=True))],
         'big_blood': [lambda c: (sym(c, 'big_blood', 1.06), glow(c, 0, -22, 14, 'blood', 0.4)),
                       lambda c: (sym(c, 'big_blood', 1.0), _over(c, reveal_y('big_blood_overflow', 0.5), C, C, 35, 40, 1, 'blood')),
                       lambda c: (sym(c, 'big_blood', 1.0), _over(c, reveal_y('big_blood_overflow', 1.0), C, C, 35, 40, 1, 'scab'))],

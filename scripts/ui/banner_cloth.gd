@@ -12,7 +12,6 @@ const RES := 3.0  # px pliku na px grafiki
 const HEIGHT := 57
 const TAIL := 62  # postrzępiony koniec
 const MID_MAX := 460  # najdłuższy pas pod napis
-const STRIP := 4
 
 static var _smooth: Font
 
@@ -35,25 +34,6 @@ static func draw(ci: CanvasItem, len_px: float, sc: float, off: Vector2, col: Co
 	var w := len_px - from
 	ci.draw_texture_rect_region(tex, Rect2(off + Vector2(from * sc, 0), Vector2(w, HEIGHT) * sc),
 		Rect2(tex.get_width() - w * RES, 0, w * RES, tex.get_height()), col)
-
-
-## Tkanina w ruchu (wjazd, zmiana napisu): `shift(gx)` – przesunięcie kolumny w px ekranu.
-static func draw_shifted(ci: CanvasItem, len_px: float, sc: float, off: Vector2, col: Color, shift: Callable) -> void:
-	var tex := UiAssets.texture(TEX)
-	var tw := float(tex.get_width())
-	var x0 := tw - len_px * RES
-	var down := Vector2(0, HEIGHT * sc)
-	var cols := PackedColorArray([col, col, col, col])
-	var x := 0.0
-	while x < len_px:
-		var x1 := minf(x + STRIP, len_px)
-		var a := Vector2(x * sc, 0) + off + (shift.call(x) as Vector2)
-		var b := Vector2(x1 * sc, 0) + off + (shift.call(x1) as Vector2)
-		var ua := (x0 + x * RES) / tw
-		var ub := (x0 + x1 * RES) / tw
-		ci.draw_primitive(PackedVector2Array([a, b, b + down, a + down]), cols,
-			PackedVector2Array([Vector2(ua, 0), Vector2(ub, 0), Vector2(ub, 1), Vector2(ua, 1)]), tex)
-		x = x1
 
 
 ## Lewy koniec sztandaru wyśrodkowanego; bez `lap` tylko same strzępy (cień – zakładka nie ciemnieje podwójnie).

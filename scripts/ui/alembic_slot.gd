@@ -1,8 +1,6 @@
 # AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi mały alembik (pixel art ×2, tokeny; autor
 # 22.12.2026 – zamiast klatki z płomieniem). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez
 # przycisków – klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
-#  - `locked`  – sama zaciemniona wnęka z kłódką (`level_glyph_locked`, jak na zablokowanym druku poziomu); klik
-#                otwiera, a gdy nie można – kłódka trzyma (cena i powód w dymku),
 #  - `empty`   – ciemna kolba bez płynu,
 #  - `brewing` – poziom płynu w kolbie = postęp, bąbelki, słaba poświata, linia dookoła (AlembicTimer),
 #  - `ready`   – pełna, jaskrawa, bez napisu, z zieloną linią dookoła (AlembicTimer): poświata w barwie płynu stale
@@ -36,19 +34,12 @@ const MOTE_S := 2.2  # tyle leci jedna
 const MOTE_RISE := 96.0
 const MOTE_PX := 3.0
 const DRAIN := 0.8  # przyciemnienie pustej kolby za pokazaną wygraną
-const LOCK := 126.0
-const LOCK_Y := 60.0
-const SHADE_A := 0.62  # zaciemnienie zamkniętej wnęki
-const SHADE_PAD := Vector4(14, 8, 14, 10)  # otwór wnęki w polu komory: lewo, góra, prawo, dół
-const SHADE_STEP := 9.0  # schodki łuku wnęki
 
 var idx := 0
 var center := false
 var chamber: Dictionary = {}
-var lock: TextureRect
 var _work: TextureRect
 var _still: Control
-var _shade: Control
 var _glow: Control
 var _motes: Control
 var _timer: AlembicTimer
@@ -60,7 +51,6 @@ var _hover_k := 0.0
 var _flare := 0.0
 var _surge := 1.0  # mnożnik stałego światła w napięciu przed wydobyciem
 var _home := Vector2.ZERO
-var _freed := false  # kłódka oddana animacji odblokowania
 
 
 func setup(index: int, geo: Dictionary) -> void:
@@ -91,21 +81,14 @@ func setup(index: int, geo: Dictionary) -> void:
 	_glow.material = m
 	_glow.draw.connect(func() -> void:
 		_glow.draw_texture_rect(UiAssets.texture(&"alembic_still_glow"), Rect2(Vector2.ZERO, _glow.size), false))
-	_shade = _layer("Shade", size, CanvasItem.TEXTURE_FILTER_NEAREST)
-	_shade.draw.connect(_draw_shade)
-	lock = LevelPaper.art(LevelPaper.scaled(&"level_glyph_locked", Vector2i(LOCK, LOCK)),
-		Rect2(roundf((size.x - LOCK) * 0.5), LOCK_Y, LOCK, LOCK))
-	lock.name = "Lock"
-	lock.pivot_offset = Vector2(LOCK * 0.5, LOCK * 0.2)
-	add_child(lock)
 	_motes = _layer("Motes", size, CanvasItem.TEXTURE_FILTER_NEAREST)
 	_motes.draw.connect(_draw_motes)
 	mouse_entered.connect(func() -> void:
 		if _state() == "ready":
 			AudioHub.play("alembic_glass")
-		_set_hover(true))
+		_hover = true)
 	mouse_exited.connect(func() -> void:
-		_set_hover(false))
+		_hover = false)
 
 
 func _layer(id: String, s: Vector2, filter: CanvasItem.TextureFilter) -> Control:
@@ -118,22 +101,11 @@ func _layer(id: String, s: Vector2, filter: CanvasItem.TextureFilter) -> Control
 	return c
 
 
-## Wygląd wg stanu komory. `act`: {on – klik coś robi, tip – co albo dlaczego nie}.
-func sync(ch: Dictionary, act: Dictionary) -> void:
-	chamber = ch
-	_freed = false
+## Wygląd wg stanu komory; `can` – klik coś robi.
+func sync(ch: Dictionary, can: bool) -> void:
 	_flare = 0.0
-	var shut := _state() == "locked"
-	lock.visible = shut
-	_still.visible = not shut
-	_still.modulate.a = 1.0
-	_shade.visible = shut
-	_shade.modulate.a = 1.0
-	tooltip_text = "%s · %s\n%s" % [tr("UI_ALEMBIC_TAB_CHAMBER_FMT").format({"n": AlembicTabScreen.ROMAN[idx % 3]}),
-		tr("UI_ALEMBIC_TAB_STATE_LOCKED"), str(act["tip"])] if shut else ""
-	_can = bool(act["on"])
+	_can = can
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _can else Control.CURSOR_ARROW
-	_set_hover(_hover)
 	live(ch)
 
 
@@ -182,31 +154,9 @@ func _draw_motes() -> void:
 		_motes.draw_rect(Rect2(at.snappedf(MOTE_PX), Vector2.ONE * MOTE_PX * (2.0 if u < 0.6 and i % 3 == 0 else 1.0)), col)
 
 
-## Kłódka oddana animacji odblokowania; wnęka jeszcze ciemna.
-func release_lock() -> void:
-	_freed = true
-	lock.visible = false
-	tooltip_text = ""
-
-
-## Odsłonięcie po otwarciu: 0 – ciemna wnęka, 1 – jasna, z pustym alembikiem (AlembicUnlock).
-func show_still(k: float) -> void:
-	_shade.modulate.a = 1.0 - k
-	_still.visible = k > 0.0
-	_still.modulate.a = k
-	_still.queue_redraw()
-
-
-## Zielony żar (0…1) – otwarcie komory (AlembicUnlock) i wydobycie (AlembicWinFx).
+## Zielony żar (0…1) przy wydobyciu (AlembicWinFx).
 func flare(a: float) -> void:
 	_flare = a
-
-
-func _set_hover(on: bool) -> void:
-	_hover = on
-	var st := _state()
-	var lift := on and _can and st == "locked"
-	lock.self_modulate = Color(1.2, 1.18, 1.18) if lift else Color.WHITE  # kłódka, na którą stać, jaśnieje
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -215,8 +165,6 @@ func _gui_input(e: InputEvent) -> void:
 		accept_event()
 		if _can:
 			pressed.emit(idx)
-		elif _state() == "locked" and not _freed:
-			LevelPaper.jolt(lock)
 
 
 func _process(delta: float) -> void:
@@ -271,13 +219,3 @@ func _row() -> int:
 func _draw_still() -> void:
 	_still.draw_texture_rect_region(UiAssets.texture(&"alembic_still"), Rect2(Vector2.ZERO, FRAME * PX),
 		Rect2(FRAME * Vector2(posmod(_step + idx, FRAMES), _row()), FRAME))
-
-
-## Cień w otworze wnęki – kształt schodkowego łuku z malowanego tła.
-func _draw_shade() -> void:
-	var r := Rect2(SHADE_PAD.x, SHADE_PAD.y, size.x - SHADE_PAD.x - SHADE_PAD.z, size.y - SHADE_PAD.y - SHADE_PAD.w)
-	var col := Color(Pal.VOID_DEEP, SHADE_A)
-	for i in 3:
-		var inset := SHADE_STEP * float(3 - i)
-		_shade.draw_rect(Rect2(r.position + Vector2(inset, SHADE_STEP * i), Vector2(r.size.x - inset * 2.0, SHADE_STEP)), col)
-	_shade.draw_rect(Rect2(r.position + Vector2(0, SHADE_STEP * 3.0), r.size - Vector2(0, SHADE_STEP * 3.0)), col)

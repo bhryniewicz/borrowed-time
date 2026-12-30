@@ -12,7 +12,7 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const PULL_AT := 0.8
 const PICK_AFTER := 1.9  # od `forms_due`
 const END_S := 1.0
-const GRID: Array[String] = ["key", "hourglass", "blood", "skull", "soul", "crown", "soul", "key", "skull"]
+const GRID: Array[String] = ["scrap", "hourglass", "blood", "skull", "soul", "wanted", "soul", "scrap", "skull"]
 const REST := Vector2(1400, 1070)
 const CURSOR_K := 9.0
 

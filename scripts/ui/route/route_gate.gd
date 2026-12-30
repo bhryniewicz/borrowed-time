@@ -1,6 +1,8 @@
 # RouteGate – następny przystanek na pasku trasy (dziecko RouteBar), gdy da się iść dalej i przejściem jest klik
 # w pasek (go_next.gd): pełne światło, pulsująca ramka z poświatą w kolorze rodzaju przystanku (`tint`), kursor ręki,
-# pod kursorem albo fokusem większy. Klik i Enter tylko zgłaszają `pressed` – akcję wykonuje ekran, na którym wisi
+# pod kursorem albo fokusem większy. Ramka leży na kamiennej ramce okienka, a poświata nie wychodzi poza listwę paska;
+# dopiero pod kursorem wychodzą na zewnątrz (`_grow`).
+# Klik i Enter tylko zgłaszają `pressed` – akcję wykonuje ekran, na którym wisi
 # pasek. „Ogranicz ruch”: ramka świeci bez pulsowania. Pozostałe przystanki nie reagują.
 extends Control
 
@@ -12,22 +14,47 @@ const PULSE_S := 1.3
 const WINDOW := Rect2(11, 48, -22, 92)  # px pliku: okienko w klocku (szerokość = klocek + size.x)
 const CUT := 15.0  # ścięte rogi okienka
 const FRAME := 3.0  # px ekranu
+const FRAME_IN := 4.0  # o tyle ramka bez kursora cofa się w głąb, na kamienną ramkę
 const HALO := 7  # pierścienie poświaty
-const HALO_STEP := 2.5
+const HALO_STEP := Vector2(1.6, 2.5)  # bez kursora, pod kursorem
 const HALO_A := Vector2(0.18, 0.5)  # najsłabiej, najmocniej
 const FRAME_LOW := 0.35  # o tyle ramka przygasa w pulsie
 const HOVER_K := 1.18
 const HOVER_S := 0.09
 ## Rodzaj przystanku → kolor ramki; oferta – kolor firmy (FIRMS).
 const TINTS := {"battle": Pal.ALARM, "mini_boss": Pal.BLOOD, "boss": Pal.BLOOD, "shop": Pal.GOLD, "choice": Pal.BONE,
-	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE}
-const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.GRACE}
+	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE, "crystal": VIOLET, "gift": Pal.GRACE, "wager": Pal.GOLD}
+## Poświata w innym kolorze niż ramka: Zakład ma złotą ramkę w czerwonej łunie (samo złoto to Sklep, czerwień – walka).
+const HALOS := {"wager": Pal.BLOOD}
+## Znak Daru – trzy propozycje do wyboru autora (30.12.2026): `gift_palm`, `gift_parcel`, `gift_flame`.
+const GIFT_LOOKS: Array[String] = ["gift_palm", "gift_parcel", "gift_flame"]
+const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.VOID_DEEP}
+## Firma z czarną ramką w stalowym rancie (autor 30.12.2026: „świecąca, ale czarna, metaliczne końce”).
+const METAL_FIRM := "sulphur"
+const METAL_BAND := 5.0  # czarna część ramki, px ekranu
+const METAL_RIM := 1.2  # stalowa linia po obu stronach czerni
+const METAL_CAP := 2.0  # okucia na ściętych rogach
+const METAL_CAP_ARM := 0.25  # o tyle długości ścięcia okucie zachodzi na proste krawędzie
+const METAL_GLINT := 1.0  # biały błysk na górnych okuciach
+const METAL_IN := 1.2  # o tyle ramka leży głębiej niż zwykła (jest grubsza)
+const METAL_DARK := 4  # tyle pierścieni poświaty przy ramce jest czarnych, dalsze są stalowe
+const METAL_DARK_A := 0.85
+## Części bossa wystające z okienka: róg (drugi to odbicie) i korona; bez kursora leżą na ramce. Px pliku.
+const HORN: Array[Vector2] = [Vector2(27, 70), Vector2(24, 61), Vector2(24, 50), Vector2(26.5, 38), Vector2(31, 28),
+	Vector2(34.5, 24), Vector2(38.5, 24.5), Vector2(38, 27), Vector2(34.5, 34), Vector2(33, 42),
+	Vector2(34, 51), Vector2(37, 61), Vector2(43, 70)]
+const CROWN: Array[Vector2] = [Vector2(54, 66), Vector2(53.5, 55), Vector2(56, 55), Vector2(66, 63), Vector2(69, 49),
+	Vector2(72, 48.5), Vector2(80, 61), Vector2(88, 48.5), Vector2(91, 49), Vector2(94, 63), Vector2(104, 55),
+	Vector2(106.5, 55), Vector2(106, 66)]
 const LOOK_GOLD := "gold"
 const LOOK_VIOLET := "violet"
 const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akceptacji (fiolet ametystu z Alembiku)
 
-## Wygląd pokoju „?” na pasku – znak (RouteBar.node_id) i ramka: LOOK_GOLD albo LOOK_VIOLET.
-static var mystery_look := LOOK_GOLD
+## Wygląd pokoju „?” na pasku – znak (RouteBar.node_id) i ramka: fiolet (autor 30.12.2026);
+## LOOK_GOLD to stary wariant.
+static var mystery_look := LOOK_VIOLET
+## Wpięty znak Daru (z GIFT_LOOKS).
+static var gift_look := GIFT_LOOKS[0]
 
 ## Ekran już wychodzi: przystanek nie reaguje.
 var locked := false
@@ -57,9 +84,25 @@ func _init() -> void:
 static func tint(n: Dictionary) -> Color:
 	if n["kind"] == "mystery" and mystery_look == LOOK_VIOLET:
 		return VIOLET
-	var firm := str(n.get("door", ""))
-	firm = firm if firm != "" else str(n.get("firm", ""))
-	return FIRMS.get(firm, TINTS["event"]) if n["kind"] == "event" else TINTS.get(n["kind"], Pal.BONE)
+	return FIRMS.get(_firm(n), TINTS["event"]) if n["kind"] == "event" else TINTS.get(n["kind"], Pal.BONE)
+
+
+static func halo(n: Dictionary) -> Color:
+	return HALOS.get(n["kind"], tint(n))
+
+
+## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, Dar – wybrana propozycja.
+static func sign_of(kind: String) -> String:
+	return gift_look if kind == "gift" else kind
+
+
+static func is_metal(n: Dictionary) -> bool:
+	return n.get("kind", "") == "event" and _firm(n) == METAL_FIRM
+
+
+static func _firm(n: Dictionary) -> String:
+	var door := str(n.get("door", ""))
+	return door if door != "" else str(n.get("firm", ""))
 
 
 ## Co klatkę z RouteBar: węzeł „następny” ({} – nie ma), jego miejsce, obraz i skala pliku.
@@ -115,25 +158,72 @@ func _draw() -> void:
 	var col := tint(_node)
 	var box := Rect2(win.position * _k, win.size * _k)
 	var a := lerpf(HALO_A.x, HALO_A.y, glow())
+	var step := lerpf(HALO_STEP.x, HALO_STEP.y, _grow)
+	var ring := box.grow(FRAME * 0.5 - FRAME_IN * (1.0 - _grow))
+	if is_metal(_node):
+		_metal(box, ring, a, step)
+		return
+	var aura := halo(_node)
 	for i in range(HALO, 0, -1):
 		var fade := 1.0 - float(i - 1) / HALO
-		_ring(box.grow(FRAME + i * HALO_STEP), Color(col, a * fade * fade), HALO_STEP + 1.0)
-	var pts := _cut(box, CUT * _k)
+		_ring(ring.grow(FRAME * 0.5 + i * step), Color(aura, a * fade * fade), step + 1.0)
+	_piece(_cut(box, CUT * _k))
+	_ring(ring, Pal.VOID, FRAME + 3.0)
+	_ring(ring, col.darkened(FRAME_LOW * (1.0 - glow())), FRAME)
+	if _node["kind"] == "boss" and _grow < 1.0:
+		for part: Array in [HORN, HORN.map(func(p: Vector2) -> Vector2: return Vector2(_tex.get_width() - p.x, p.y)),
+				CROWN]:
+			_piece(Transform2D.IDENTITY.scaled(Vector2.ONE * _k) * PackedVector2Array(part), 1.0 - _grow)
+
+
+## Czarna ramka: chłodna stalowa poświata, w niej czarna, a na niej czerń między dwoma stalowymi rantami
+## i jaśniejsze okucia na rogach (na górnych błysk – światło z góry).
+func _metal(box: Rect2, frame: Rect2, a: float, step: float) -> void:
+	var ring := frame.grow(-METAL_IN)
+	var edge := ring.grow(METAL_BAND * 0.5)
+	for i in range(HALO, 0, -1):
+		var fade := 1.0 - float(i - 1) / HALO
+		_ring(edge.grow(i * step), Color(Pal.STEEL_DARK, a * fade), step + 1.0)
+	for i in range(METAL_DARK, 0, -1):
+		var fade := 1.0 - float(i - 1) / METAL_DARK
+		_ring(edge.grow(i * step * 0.8), Color(Pal.VOID_DEEP, METAL_DARK_A * fade), step + 1.0)
+	_piece(_cut(box, CUT * _k))
+	_ring(ring, Pal.VOID_DEEP, METAL_BAND + METAL_RIM * 2.0)
+	_ring(ring.grow(-METAL_BAND * 0.5), Pal.STEEL_DARK, METAL_RIM)
+	_ring(edge, Pal.STEEL_DARK.lerp(Pal.STEEL, glow()), METAL_RIM)
+	var p := _cut(edge, _corner(edge))
+	var dim := FRAME_LOW * (1.0 - glow())
+	for c: int in [7, 1, 3, 5]:
+		var from := p[c]
+		var to := p[(c + 1) % 8]
+		var arm := from.distance_to(to) * METAL_CAP_ARM
+		var before := from + from.direction_to(p[(c + 7) % 8]) * arm
+		var after := to + to.direction_to(p[(c + 2) % 8]) * arm
+		draw_polyline([before, from, to, after], Pal.STEEL.darkened(dim), METAL_CAP, true)
+		if c in [7, 1]:
+			draw_line(from, to, Pal.BONE.darkened(dim), METAL_GLINT, true)
+
+
+## Wycinek rysunku przystanku w pełnym świetle; `pts` – px paska.
+func _piece(pts: PackedVector2Array, a := 1.0) -> void:
 	var uv := PackedVector2Array()
 	for p in pts:
 		uv.append(p / _k / _tex.get_size())
-	draw_colored_polygon(pts, Color.WHITE, uv, _tex)
-	_ring(box.grow(FRAME * 0.5), Pal.VOID, FRAME + 3.0)
-	_ring(box.grow(FRAME * 0.5), col.darkened(FRAME_LOW * (1.0 - glow())), FRAME)
+	draw_colored_polygon(pts, Color(Color.WHITE, a), uv, _tex)
 
 
 func _ring(r: Rect2, col: Color, w: float) -> void:
-	var pts := _cut(r, CUT * _k + (r.size.y - WINDOW.size.y * _k) * 0.3)
+	var pts := _cut(r, _corner(r))
 	var seam := (pts[0] + pts[1]) * 0.5  # łączenie w środku krawędzi, nie na rogu
 	pts.append(pts[0])
 	pts[0] = seam
 	pts.append(seam)
 	draw_polyline(pts, col, w, true)
+
+
+## Ścięcie rogu pierścienia `r` (rośnie z pierścieniem).
+func _corner(r: Rect2) -> float:
+	return CUT * _k + (r.size.y - WINDOW.size.y * _k) * 0.3
 
 
 static func _cut(r: Rect2, c: float) -> PackedVector2Array:

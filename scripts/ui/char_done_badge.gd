@@ -12,6 +12,7 @@ extends Control
 const MAX_LEVEL := 2
 const TONE_COLOR := 1
 const INK_TEX := "_ink"
+const INK_A := 0.78  # tusz wsiąknięty w pergamin – przebija papier
 const CELL := Vector2(56, 56)
 const GAP := 20.0  # jak w char_class_marks.gd
 const SKULL := Vector2(48, 52)  # czaszka 1:1, na środku pola
@@ -46,6 +47,11 @@ static func tone() -> int:
 
 static func tone_suffix(t: int) -> String:
 	return "" if t >= TONE_COLOR else INK_TEX
+
+
+## Krycie oznaki w tonie `t`: kolor pełny, tusz jaśniejszy.
+static func tint(t: int) -> Color:
+	return Color.WHITE if t >= TONE_COLOR else Color(1, 1, 1, INK_A)
 
 
 ## Oznaka poziomu `lvl` (1 – duszek, 2 – czaszka).
@@ -104,7 +110,7 @@ func _draw() -> void:
 		var px := (CELL if lvl == 1 else SKULL) * (_k if lvl == _shown else 1.0)
 		var mid := Vector2((lvl - 1) * (CELL.x + GAP), 0) + CELL * 0.5
 		var tex := LevelPaper.scaled(tex_id(lvl), Vector2i(CELL)) if lvl == 1 else UiAssets.texture(tex_id(lvl))
-		draw_texture_rect(tex, Rect2((mid - px * 0.5).round(), px), false)
+		draw_texture_rect(tex, Rect2((mid - px * 0.5).round(), px), false, tint(tone()))
 
 
 # --- co gracz już widział ---

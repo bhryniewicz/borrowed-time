@@ -7,7 +7,8 @@ const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const STATES: Array[String] = ["done", "current", "next", "locked"]
-const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "mystery", "boss"]
+const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "mystery", "crystal", "gift",
+	"wager", "boss"]
 const PLAN := [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
 const LONG_S := 10.0
 const MAX_STEPS := 400
@@ -52,7 +53,22 @@ func _tick_until(phase: StringName) -> void:
 func test_every_node_has_its_picture() -> void:
 	for k in KINDS:
 		for s in STATES:
-			assert_true(UiAssets.has(StringName(ROUTE.FMT % [k, s])), "%s %s" % [k, s])
+			assert_true(UiAssets.has(ROUTE.node_id({"kind": k, "state": s})), "%s %s" % [k, s])
+			assert_true(ROUTE.GATE.TINTS.has(k), k)
+
+
+## Dar ma trzy propozycje znaku; pasek bierze wybraną, a w pokoju „?” żaden event się nie zdradza.
+func test_gift_sign_can_be_swapped() -> void:
+	var before := ROUTE.GATE.gift_look
+	for look in ROUTE.GATE.GIFT_LOOKS:
+		ROUTE.GATE.gift_look = look
+		for s in STATES:
+			var id := ROUTE.node_id({"kind": "gift", "state": s})
+			assert_eq(id, StringName(ROUTE.FMT % [look, s]))
+			assert_true(UiAssets.has(id), id)
+	ROUTE.GATE.gift_look = before
+	for k: String in ["crystal", "gift", "wager"]:
+		assert_eq(ROUTE.node_id({"kind": k, "mystery": true, "state": "done"}), &"route_mystery_done", k)
 
 
 func test_bar_replaces_the_sign_and_reads_the_route() -> void:
@@ -144,8 +160,9 @@ func test_mystery_stop_stays_a_question_mark() -> void:
 		assert_eq(_node(2), &"route_mystery_locked", room)
 		assert_true(FLOW.until(PhaseSystem.BREAK))
 		_sync()
-		assert_eq(_node(2), &"route_mystery_next", room)
+		assert_eq(_node(2), &"route_mystery_next_violet", room)
 		_leave_room(1)
+		FLOW.go_on()
 		_sync()
 		_check_mystery(room, "mystery")
 		FLOW.stop()
@@ -160,7 +177,7 @@ func _check_mystery(room: String, kind: String) -> void:
 	assert_eq(bar.states()[at], kind + ":current", room)
 	for s: float in [0.0, LONG_S, LONG_S]:
 		_sync(s)
-		assert_eq(_node(at), &"route_mystery_current", room)
+		assert_eq(_node(at), &"route_mystery_current_violet", room)
 	_leave_room(at)
 	_sync()
 	assert_eq(_node(at), &"route_mystery_done", room)

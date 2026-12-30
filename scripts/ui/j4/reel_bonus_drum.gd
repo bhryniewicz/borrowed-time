@@ -42,10 +42,11 @@ const PX := 3.0
 const ICON_ID := "reel_drum_%s"
 const ICON_PX := 3  # px grafiki na kratkę bębna
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu
-const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand"}
+const RES_SYM := {"blood": "big_blood", "souls": "big_souls", "sand": "big_sand", "scrap": "big_scrap"}
 ## symbol żetonu (Czas – zegarek z bębna, bez klepsydry) i slot licznika (jak w ReelHud)
-const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand": &"reel_drum_big_sand"}
-const RES_SLOT := {"blood": "cur_blood", "souls": "cur_souls", "sand": "timer"}
+const TOKEN_SYM := {"blood": &"reel_sym_blood", "souls": &"reel_sym_soul", "sand": &"reel_drum_big_sand",
+	"scrap": &"reel_sym_scrap"}
+const RES_SLOT := {"blood": "cur_blood", "souls": "cur_souls", "scrap": "cur_slots", "sand": "timer"}
 const SCHEMATIC := "schematic"
 
 var sfx: ReelSfx
@@ -55,7 +56,7 @@ var niche: HourglassNiche
 var prize: ReelBonusPrize
 ## warstwa nad panelem (żetony, iskry)
 var hud: Control
-## licznik nagrody na tabliczce pod zegarem (ReelBonusLower) – cel lotu Krwi i Dusz
+## licznik nagrody na tabliczce pod zegarem (ReelBonusLower) – cel lotu Krwi, Dusz i Zaworów
 var lower: ReelBonusLower
 
 var _st := St.REST
@@ -292,10 +293,11 @@ func _field(at: int) -> Vector2i:
 	return Vector2i(i, StoneDrum.RARE if is_rare(_slots[i]) else StoneDrum.PLAIN)
 
 
-## Tabliczka z nitami: schemat i główna wygrana (`reels.bonus.jackpot_sym`).
+## Tabliczka z nitami: schemat, główna wygrana i super jackpot (`reels.bonus.jackpot_sym` / `super_sym`).
 static func is_rare(f: Dictionary) -> bool:
-	return str(f.get("res", "")) == SCHEMATIC \
-		or str(f.get("sym", "")) == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
+	var top: Array = ["jackpot_sym", "super_sym"].map(func(k: String) -> String:
+		return str(DB.balance.get_value("reels.bonus.%s" % k, "")))
+	return str(f.get("res", "")) == SCHEMATIC or top.has(str(f.get("sym", "-")))
 
 
 ## Symbol pola; nagroda zastępcza (`fallback`) – symbol zasobu, który naprawdę wypłaci.

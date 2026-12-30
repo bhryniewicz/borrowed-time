@@ -12,6 +12,8 @@
 
 Stany: done = pole `grace-dark` i znak `grace` (dokładnie tokeny palety) + pieczątka z gry, current = pełny kolor, jasna obwódka i poświata okienka, next = przygaszony kolor, locked = sama sylwetka z jaśniejszą krawędzią. Boss: czaszka w koronie, rogi ponad ramą; mini-boss: czerwony pysk z baranimi rogami; `floor_boss` = mini-boss kończący piętro (szerokie okienko); `choice` = „Co dalej?”: troje jednakowych zamkniętych drzwi (29.12.2026: deski, zawiasy, klamki, próg); `mystery` = pokój „?” (30.12.2026): mosiężny znak zapytania, w grze zostaje nim przed wejściem, w środku i po zaliczeniu; `mystery_current_violet` / `mystery_next_violet` = drugi wygląd w zastępczym fiolecie ametystu (`VIOLET` w `pack.py`; przełącznik `mystery_look` w `route_gate.gd`, reszta stanów wspólna); `event_nimbus` / `event_sulphur` = przystanek oferty na piętrze z firmą, 4 stany jak reszta.
 
+Eventy na trasie (30.12.2026), po 4 stany: `crystal` = Kryształarz (ametyst z Alembiku na fioletowym polu), `wager` = Zakład (moneta z diabelską gębą i rogami), Dar w trzech propozycjach: `gift_palm` (dłoń z monetą, wpięta), `gift_parcel` (paczka z lakową pieczęcią), `gift_flame` (dłoń z płomykiem). Przełącznik Daru: `gift_look` w `route_gate.gd`. Plansza wszystkich znaków w grze: `tests/scenes/route_signs_probe.tscn`.
+
 Wynik: `assets/sprites/v3/roj/route_nodes_c_*.png` (×2, w grze skala `SC` z `route_bar.gd`, filtr liniowy). Układ i kotwice: `fragment.json`.
 
 Okienka są mniejsze od listwy (`GAP` = 0,82 w `scene.js` i `pack.py`, 28.12.2026): odstęp od rurek listwy i od sąsiadów.

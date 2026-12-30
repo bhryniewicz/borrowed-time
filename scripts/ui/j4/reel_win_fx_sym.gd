@@ -8,23 +8,27 @@
 # gładko): każdy symbol ma własny RUCH (nie tylko części), własne zabarwienie płytki (`tint`), barwę poświaty
 # i ramki (`glow`) oraz cząstki. Krew – kropla pęcznieje i pęka, krew zalewa płytkę i cieknie; dusza – szamocze się
 # w polu z powidokami w zielonym ogniu; czaszka – płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną,
-# pęka, lecą kości; klucz – wbija się, zgrzyt (błysk zębów), snop zimnego światła; korona – unosi się
-# lekko i kołysze na wirujących promieniach, fontanna ziaren; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
-# wskazówki wirują, kilka małych zegarków rozrzuconych po polu wlatuje w tarczę; Ocalony – unosi się w słupie łaski.
+# pęka, lecą kości; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
+# wskazówki wirują, kilka małych zegarków rozrzuconych po polu wlatuje w tarczę; złapany demon (`survivor`,
+# 30.12.2026) – spada z góry do kapsuły; jedyny pokaz z taśmą Animatora (`st.tape`: `reel_win_survivor[_big][_over]`,
+# źródła art/v3/three/ikony/G1/kapsula/).
 # Poprawki autora 19.12.2026: pokaz symbolu NIE wychodzi poza swoje pole (ReelWinFx przycina warstwy i cząstki
-# do okna pola; tu – ruchy małe), wyjątek: Ocalony; dusza bez wyrywania w górę, klucz bez obrotu.
+# do okna pola; tu – ruchy małe), wyjątek: demon wpadający do kapsuły; dusza bez wyrywania w górę.
 class_name ReelWinFxSym
 extends RefCounted
 
 const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
 ## symbole z własnym pokazem (normalna maszyna)
-const OWN := ["blood", "soul", "skull", "key", "crown", "hourglass", "survivor"]
+const OWN := ["blood", "soul", "skull", "hourglass", "survivor"]
 const ID_BEAM := &"reel_winfx_fx_glow"
 const ID_RAYS := &"reel_winfx_sym_jackpot_rays"
 ## wysokość szczęki czaszki (część tekstury symbolu od dołu, 0..1)
 const JAW_SPLIT := 0.72
 ## zegarek: małe zegarki pojawiają się tyle s po trafieniu (taśma `stream`)
 const FEW_T0 := 0.16
+## demon w kapsule: chwile taśmy `reel_win_survivor` (s) – plusk, zatrzaśnięcie pokrywy
+const TRAP_HIT := 0.50
+const TRAP_SHUT := 0.80
 
 
 static func pid(sym: String, part: String) -> StringName:
@@ -38,7 +42,7 @@ static func has_parts(sym: String) -> bool:
 
 
 static func _first_part(sym: String) -> String:
-	return {"blood": "drips", "soul": "trail", "skull": "eyes", "key": "hole", "crown": "thorns",
+	return {"blood": "drips", "soul": "trail", "skull": "eyes",
 		"hourglass": "dial", "survivor": "halo"}.get(sym, "")
 
 
@@ -60,12 +64,13 @@ static func _strip(id: StringName, t: float, st := {}) -> Dictionary:
 
 ## Barwa poświaty i ramki trafionego pola (tokeny Pal).
 static func glow_color(sym: String) -> Color:
-	return {"blood": CurrencySkin.color(), "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE, "key": Pal.ASH_LIGHT,
-		"crown": Pal.FLESH, "hourglass": Pal.FLESH, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
+	return {"blood": CurrencySkin.color(), "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE,
+		"hourglass": Pal.FLESH, "scrap": Pal.BLOOD, "wanted": Pal.ALARM, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
 
 
 ## Stan pola: {off, rot, sc: Vector2, flash, back: [cmd], front: [cmd], glow: Color, tint: [Color, siła 0..1,
-## od dołu?], jaw: px (czaszka – szczęka), ghosts: [[off, alfa]] (dusza – powidoki)}; `big` – mocna wygrana.
+## od dołu?], jaw: px (czaszka – szczęka), ghosts: [[off, alfa]] (dusza – powidoki),
+## tape: symbol gra taśmą `reel_win_<sym>` (demon)}; `big` – mocna wygrana.
 static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 	var sym := CurrencySkin.look(p_sym)
 	var amp := 0.18 if big else 0.12
@@ -146,45 +151,6 @@ static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 				Vector2(0, -4.0 * ph * ch if not rm else 0.0), pv))
 			st["crack"] = 1.0 if rm else K.out_expo(K.seg(a, 0.22, 0.5))
 			st["crack_ember"] = 0.0 if rm else exp(-maxf(0.0, a - 0.22) / 0.5)
-		"key":  # klucz wbija się w zamek, zgrzyt (błysk zębów, drgnięcie), snop zimnego światła w polu
-			var hs := lerpf(0.6, 1.15, K.out_expo(K.seg(t, 0.0, 0.2))) * ps
-			var hf := 0.95 if rm else 1.0 - K.seg(a, 1.4, 2.0)
-			back.append(_cmd(pid(sym, "hole"), Pal.VOID_DEEP, hf, Vector2.ZERO, Vector2(hs, hs)))
-			var rim_f := 0.0 if rm else K.punch(a, 0.27, 1.0, 0.12)
-			back.append(_cmd(pid(sym, "hole_rim"), Pal.BONE_SHADE.lerp(Pal.BONE, clampf(rim_f, 0.0, 1.0)),
-				hf * (0.5 + 0.5 * rim_f), Vector2.ZERO, Vector2(hs, hs)))
-			if not rm:  # wbicie + drgnięcie o kilka stopni (bez obrotu – autor 19.12.2026)
-				var thrust := K.out_expo(K.seg(a, 0.0, 0.12))
-				var ks := lerpf(1.18, 0.94, thrust) + 0.06 * K.seg(a, 0.5, 0.7)
-				st["sc"] = Vector2(ks, ks) * s
-				st["rot"] = deg_to_rad(5.0) * sin((a - 0.27) * 40.0) * K.seg(a, 0.27, 0.29) * (1.0 - K.seg(a, 0.29, 0.5))
-				st["off"] = Vector2(0, -5.0 * (1.0 - thrust) + K.punch(a, 0.27, 2.0, 0.05))
-				st["flash"] = maxf(float(st["flash"]), 0.7 * K.punch(a, 0.27, 1.0, 0.07))  # błysk zębów (zgrzyt)
-			var ba := (0.55 if rm else 0.75 * K.out_cubic(K.seg(a, 0.28, 0.4)) * (1.0 - K.seg(a, 1.1, 1.7)))
-			if ba > 0.01:
-				var bl := (1.0 if rm else K.out_expo(K.seg(a, 0.28, 0.5))) * ps
-				front.append(_cmd(ID_BEAM, Pal.BONE_SHADE, ba, Vector2(0, -20.0 * bl), Vector2(0.3 * ps, 0.6 * bl)))
-			st["tint"] = [Pal.ASH_LIGHT, 0.35 * K.out_cubic(K.seg(t, 0.0, 0.2)) + (0.0 if rm else
-				0.3 * K.punch(a, 0.27, 1.0, 0.15))]
-		"crown":  # korona unosi się i kołysze na wirujących promieniach, płytka brązowieje
-			var lift := K.out_cubic(K.seg(t, 0.0, 0.3)) * (1.0 - K.smooth(K.seg(t, 1.0, 1.45)))
-			st["off"] = Vector2(0, -7.0 * lift)
-			st["sc"] = Vector2(s, s) * (1.0 + 0.08 * lift)
-			if not rm:
-				st["rot"] = deg_to_rad(10.0) * sin(a * 9.0) * exp(-a * 2.0) * K.seg(a, 0.0, 0.08)
-			var ra := (0.7 if rm else 0.85 * K.out_cubic(K.seg(a, 0.05, 0.3)) * (1.0 - K.seg(a, 1.1, 1.7)))
-			var rs := (0.75 if rm else lerpf(0.4, 0.8, K.out_expo(K.seg(a, 0.05, 0.35)))) * ps
-			back.append(_cmd(ID_RAYS, Pal.FLESH, ra, Vector2(0, -4.0 * lift), Vector2(rs, rs),
-				0.0 if rm else a * 0.9))
-			back.append(_cmd(ID_BEAM, Pal.FLESH, ra * 0.8, Vector2(0, -7.0 * lift), Vector2(0.6, 0.55) * ps))
-			var ta := K.out_expo(K.seg(t, 0.0, 0.25)) * (1.0 if rm else 1.0 - K.seg(a, 1.4, 2.0))
-			var ts := lerpf(0.7, 1.05, K.out_expo(K.seg(t, 0.0, 0.25))) * ps
-			back.append(_cmd(pid(sym, "thorns"), Pal.SCAB, ta, Vector2(0, -7.0 * lift), Vector2(ts, ts),
-				0.0 if rm else -deg_to_rad(25.0) * a))
-			var rv := 1.0 if rm else K.out_cubic(K.seg(a, 0.25, 1.2))
-			front.append(_cmd(pid(sym, "drips"), Pal.BLOOD.lerp(Pal.SCAB, K.seg(t, 0.15, 2.0)), 0.55,
-				Vector2(0, -7.0 * lift), Vector2(1.0, 0.7) * ps, 0.0, rv))
-			st["tint"] = [Pal.SCAB_DEEP, 0.6 * K.out_cubic(K.seg(t, 0.0, 0.3))]
 		"hourglass":  # zegarek: drży, podskakuje, wskazówki wirują, po polu rozrzucone małe zegarki wlatują w tarczę
 			var few := pid(sym, "stream_big" if big else "stream")
 			if rm:
@@ -206,22 +172,21 @@ static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 						st["flash"] = maxf(float(st["flash"]), 0.4 * hit)
 						st["sc"] += Vector2(0.05, 0.05) * hit
 			st["tint"] = [Pal.FLESH_DARK, 0.4 * K.out_cubic(K.seg(t, 0.4, 0.8))]
-		"survivor":  # Ocalony unosi się w słupie łaski, aureola, opada
-			var lift := K.out_cubic(K.seg(t, 0.08, 0.6)) * (1.0 - K.smooth(K.seg(t, 1.1, 1.6)))
-			st["off"] = Vector2(0, -26.0 * lift)
+		"survivor":  # demon spada do otwartej kapsuły (taśma `win_survivor`), plusk, pokrywa, kapsuła skacze i świeci
+			st["sc"] = Vector2.ONE  # skok i przysiad są w taśmie
 			if not rm:
-				var tug := K.seg(a, 0.0, 0.04) * (1.0 - K.seg(a, 0.04, 0.1))  # szarpnięcie w dół przed zerwaniem
-				st["off"] += Vector2(0, 6.0 * tug)
-			var hs := (1.15 if rm else lerpf(0.6, 1.3, K.out_expo(K.seg(a, 0.08, 0.3)))) * ps
-			var ha := 1.0 if rm else minf(1.0, 0.7 + K.punch(a, 0.1, 1.0, 0.15)) * K.seg(a, 0.06, 0.12) \
-				* (1.0 - K.seg(a, 1.2, 2.0))
-			front.append(_cmd(pid(sym, "halo"), Pal.GRACE, ha, Vector2(0, -6.0 - 26.0 * lift), Vector2(hs, hs)))
-			var ra := 0.4 if rm else 0.7 * K.seg(a, 0.1, 0.5) * (1.0 - K.seg(a, 1.2, 2.0))
-			back.append(_cmd(pid(sym, "rays"), Pal.GRACE_DARK, ra, Vector2(0, 30.0), pv * 1.15,
-				0.0 if rm else deg_to_rad(3.0) * sin(a * 2.0)))
-			var ba := 0.45 if rm else 0.6 * K.out_cubic(K.seg(a, 0.1, 0.4)) * (1.0 - K.seg(a, 1.1, 1.7))
-			back.append(_cmd(ID_BEAM, Pal.GRACE, ba, Vector2(0, -60.0), Vector2(0.4 * ps, 1.4 * ps)))
-			st["tint"] = [Pal.GRACE_DARK, 0.3 * K.out_cubic(K.seg(t, 0.08, 0.4))]
+				st["tape"] = true
+				st["flash"] = maxf(float(st["flash"]), maxf(0.2 * K.punch(a, TRAP_HIT, 1.0, 0.05),
+					0.3 * K.punch(a, TRAP_SHUT, 1.0, 0.05)))
+			var lit := 0.55 if rm else 0.9 * K.punch(a, TRAP_HIT, 0.6, 0.12) \
+				+ 0.75 * K.seg(a, TRAP_SHUT, TRAP_SHUT + 0.05) * (1.0 - K.smooth(K.seg(a, 1.2, 2.0)))
+			front.append(_cmd(pid(sym, "halo"), Pal.GRACE, lit * 0.14, Vector2.ZERO, pv * 1.7))
+			back.append(_cmd(pid(sym, "halo"), Pal.GRACE, lit, Vector2.ZERO, pv * 2.4))
+			if not rm:  # snop światła z otwartej kapsuły – do zatrzaśnięcia pokrywy
+				var up := K.seg(a, 0.12, 0.25) * (0.4 + 0.6 * K.seg(a, TRAP_HIT, TRAP_HIT + 0.05)) \
+					* (1.0 - K.seg(a, TRAP_SHUT - 0.05, TRAP_SHUT + 0.05))
+				back.append(_cmd(pid(sym, "rays"), Pal.GRACE, 0.8 * up, Vector2(0, -20.0), pv))
+			st["tint"] = [Pal.GRACE_DARK, 0.35 * K.out_cubic(K.seg(t, TRAP_HIT, TRAP_HIT + 0.3))]
 	return st
 
 
@@ -246,25 +211,16 @@ static func bursts(sym: String, big: bool) -> Array:
 			out.append(_b(0.12, &"shard", 14 * m, Vector2.UP, PI, Vector2(220, 520), Vector2(0.4, 0.8), Vector2(6, 10)))
 			out.append(_b(0.2, &"ember", 10 * m, Vector2.UP, 0.6, Vector2(40, 160), Vector2(0.6, 1.2), Vector2(3, 6),
 				Vector2(0, -6)))
-		"key":
-			out.append(_b(0.27, &"spark", 8 * m, Vector2.RIGHT, PI, Vector2(150, 380), Vector2(0.15, 0.35), Vector2(8, 14)))
-			out.append(_b(0.52, &"spark", 12 * m, Vector2.UP, PI, Vector2(180, 460), Vector2(0.15, 0.4), Vector2(8, 16)))
-			out.append(_b(0.52, &"shard", 8 * m, Vector2.UP, PI, Vector2(60, 200), Vector2(0.4, 0.9), Vector2(4, 8)))
-		"crown":
-			out.append(_b(0.15, &"grain", 26 * m, Vector2.UP, 0.5, Vector2(280, 520), Vector2(0.7, 1.1), Vector2(3, 6),
-				Vector2(0, -24)))
-			out.append(_b(0.15, &"blood", 10 * m, Vector2.DOWN, 0.4, Vector2(40, 120), Vector2(0.6, 1.2), Vector2(2, 4),
-				Vector2(0, -10), Vector2(30, 4)))
 		"hourglass":
 			out.append(_b(0.5, &"spark", 10 * m, Vector2.UP, 1.2, Vector2(150, 400), Vector2(0.15, 0.4), Vector2(8, 14),
 				Vector2(0, -30)))
 			out.append(_b(0.5, &"ember", 10 * m, Vector2.UP, 0.5, Vector2(30, 90), Vector2(0.5, 1.0), Vector2(3, 6),
 				Vector2(0, 24)))
 		"survivor":
-			out.append(_b(0.08, &"shard", 12 * m, Vector2.UP, PI, Vector2(160, 360), Vector2(0.4, 0.8), Vector2(5, 8),
-				Vector2(0, 20), Vector2(40, 10)))
-			out.append(_b(0.15, &"wisp", 26 * m, Vector2.UP, 0.4, Vector2(40, 150), Vector2(0.8, 1.6), Vector2(3, 6),
-				Vector2(0, 10), Vector2(30, 20)))
+			out.append(_b(TRAP_HIT, &"wisp", 20 * m, Vector2.UP, 0.6, Vector2(60, 220), Vector2(0.5, 1.1), Vector2(3, 6),
+				Vector2(0, -22), Vector2(20, 3)))
+			out.append(_b(TRAP_SHUT, &"spark", 10 * m, Vector2.UP, 1.4, Vector2(140, 340), Vector2(0.15, 0.35),
+				Vector2(8, 14), Vector2(0, -20), Vector2(24, 2)))
 	return out
 
 

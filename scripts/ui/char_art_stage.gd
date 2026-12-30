@@ -10,8 +10,6 @@
 class_name CharArtStage
 extends TextureRect
 
-signal swapped  # połowa przenikania („Ogranicz ruch”) – moment podmiany sztandaru; bez animacji – od razu
-
 const SHADER := preload("res://shaders/char_fog_transition.gdshader")
 const ALIVE_SHADER := preload("res://shaders/char_enter_alive.gdshader")
 const BREATH_S := 7.0
@@ -64,7 +62,6 @@ func _init() -> void:
 	_fx = CharEnter3D.new()
 	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fx.started.connect(_on_fx_started)
-	_fx.hit.connect(func(_id: String) -> void: swapped.emit())
 	_fx.missed.connect(func(_id: String) -> void: _fade(FADE_S))
 	add_child(_fx)
 
@@ -101,7 +98,6 @@ func show_character(char_id: String, animate: bool, dir := 1) -> void:
 		_fx.stop()
 		_set_progress(1.0)
 		_mat.set_shader_parameter(&"fig", CharEnterFx.figure(char_id))
-		swapped.emit()
 		return
 	_wind = -WIND * dir
 	if _old == null or not CharEnterFx.cuts():
@@ -142,9 +138,7 @@ func _fade(s: float) -> void:
 	_set_progress(0.0)
 	_mat.set_shader_parameter(&"fig", CharEnterFx.figure(_char_id))
 	_tw = create_tween()
-	_tw.tween_method(_set_progress, 0.0, 0.5, s * 0.5)
-	_tw.tween_callback(func() -> void: swapped.emit())
-	_tw.tween_method(_set_progress, 0.5, 1.0, s * 0.5)
+	_tw.tween_method(_set_progress, 0.0, 1.0, s)
 
 
 ## Dojazd kadru w głąb (zatwierdzenie postaci).

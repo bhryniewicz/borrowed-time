@@ -941,6 +941,22 @@
       "pitch_var": 0.0,
       "status": "placeholder"
     },
+    "reel_bonus_win_big_scrap": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_big_sand.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "30.12.2026 – zastępczo dźwięk dużego czasu"
+    },
+    "reel_bonus_win_super_jackpot": {
+      "file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "30.12.2026 – zastępczo dźwięk jackpotu"
+    },
     "reel_bonus_win_jackpot": {
       "file": "res://assets/sfx/reels/reel_bonus_win_jackpot.wav",
       "bus": "SFX",
@@ -980,21 +996,21 @@
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
     },
-    "reel_win_key": {
+    "reel_win_scrap": {
       "file": "res://assets/sfx/v2/win_medium.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+      "note": "30.12.2026 – Zawory: plik klasy średniej"
     },
-    "reel_win_crown": {
+    "reel_win_wanted": {
       "file": "res://assets/sfx/v2/win_big.wav",
       "bus": "SFX",
       "volume_db": -5,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – 0,2 s ciszy na początku (ReelPlay.SND_PREROLL_S); klasa symbolu 1/2/3 = mała/średnia/duża"
+      "note": "30.12.2026 – List gończy: plik klasy dużej"
     },
     "reel_win_hourglass": {
       "file": "res://assets/sfx/v2/win_big.wav",
@@ -1019,14 +1035,6 @@
       "pitch_var": 0.02,
       "status": "placeholder",
       "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – nie stać / zablokowane (sklep, wajcha)"
-    },
-    "alembic_unlock": {
-      "file": "res://assets/sfx/v2/alembic_unlock.wav",
-      "bus": "SFX",
-      "volume_db": -4,
-      "pitch_var": 0.0,
-      "status": "placeholder",
-      "note": "v2 21.12.2026 (tools/audio/gen_sfx.py) – cauldron_bought: łańcuch pęka, płyta zjeżdża, buchnięcie"
     },
     "reel_wild": {
       "file": "res://assets/sfx/v2/wild.wav",
@@ -1260,21 +1268,21 @@
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – czaszka: trzy puste stuki kości + niski dzwon rurowy"
     },
-    "reel_win_key_v3": {
-      "file": "res://assets/sfx/v3/reel_win_key.wav",
+    "reel_win_scrap_v3": {
+      "file": "res://assets/sfx/v3/reel_win_scrap.wav",
       "bus": "SFX",
       "volume_db": -7,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – klucz: zgrzyt w zamku, trzy zapadki, rygiel"
+      "note": "30.12.2026 – Zawory: zgrzyt i trzy zapadki (dawny dźwięk Klucza)"
     },
-    "reel_win_crown_v3": {
-      "file": "res://assets/sfx/v3/reel_win_crown.wav",
+    "reel_win_wanted_v3": {
+      "file": "res://assets/sfx/v3/reel_win_wanted.wav",
       "bus": "SFX",
       "volume_db": -6,
       "pitch_var": 0.0,
       "status": "placeholder",
-      "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – korona: mosiężny dzwon A + kwinta, trzy monety"
+      "note": "30.12.2026 – List gończy: mosiężny dzwon (dawny dźwięk Korony)"
     },
     "reel_win_hourglass_v3": {
       "file": "res://assets/sfx/v3/reel_win_hourglass.wav",
@@ -1427,6 +1435,22 @@
       "pitch_var": 0.0,
       "status": "placeholder",
       "note": "v3 23.12.2026 (tools/audio/gen_reel_sfx.py), zestaw reel_set=v3 – bonus – Blizna: ostrze, cięcie, niski języczek"
+    },
+    "reel_bonus_win_big_scrap_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_big_sand.wav",
+      "bus": "SFX",
+      "volume_db": -3,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "30.12.2026 – zastępczo dźwięk dużego czasu"
+    },
+    "reel_bonus_win_super_jackpot_v3": {
+      "file": "res://assets/sfx/v3/reel_bonus_win_jackpot.wav",
+      "bus": "SFX",
+      "volume_db": -2,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "30.12.2026 – zastępczo dźwięk jackpotu"
     },
     "reel_bonus_win_jackpot_v3": {
       "file": "res://assets/sfx/v3/reel_bonus_win_jackpot.wav",
@@ -2610,7 +2634,6 @@
     "helper_recruited": "helper_recruit",
     "unrest_stage": "unrest",
     "shackle_picked": "shackle_pick",
-    "cauldron_bought": "alembic_unlock",
     "trap_effect": [
       {
         "by": "def",

@@ -3,7 +3,7 @@
 # (ta sama wyplata, Ocalony, tier, okrzyki, moc klasy) – reszta ReelSystem widzi tylko wins[].sym. Reguly (reels.wild):
 # - symbol bonusowy (reels.bonus.triggers.sym_line – czaszka) nigdy nie jest zastepowany: bonus tylko z 3 czaszek;
 # - except: dodatkowe symbole, ktorych wild nie zastepuje;
-# - all_wild_sym: linia z samych wildow liczy sie jak ten symbol ("" = nie placi; domyslnie najcenniejszy zwykly);
+# - all_wild_sym: linia z samych wildow liczy sie jak ten symbol ("" = nie placi);
 # Bonus (reels.bonus) ma osobny worek – wilda tam nie ma. Statyczne helpery bez stanu (stan = siatka ReelSystem).
 class_name ReelWild
 extends RefCounted

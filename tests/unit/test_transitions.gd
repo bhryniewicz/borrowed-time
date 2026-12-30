@@ -48,6 +48,8 @@ func test_room_transition_between_rooms() -> void:
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_eq(_of("room_transition").size(), 1, "do decyzji gracz stoi w tej samej sali")
 	assert_true(Flow.act(&"stay_floor"))
+	assert_eq(_of("room_transition").size(), 1, "takze po „zostaje” – az pojdzie dalej")
+	assert_true(Flow.act(&"advance_room"))
 	assert_eq(_of("room_transition")[1]["to"], 3)
 
 

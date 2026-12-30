@@ -16,7 +16,8 @@ W, H, FPS, PX = 440, 320, 30, 3
 WIDE = 2048  # szerokość atlasu: klatki przycięte i ułożone półkami (AtlasTexture.margin odtwarza płótno)
 NAMES = ["void", "void-deep", "wall-seam", "panel", "ash-light", "flesh-dark", "flesh", "bone-shade", "bone", "alarm",
          "blood", "scab", "scab-dark", "grace", "grace-dark", "iron-shadow",
-         "scab-deep", "gold-dark", "gold-dark+gold", "gold", "gold+bone", "grace-dark+grace"]  # = TOK w kit.js; „a+b” = półton jak w ikonach
+         "scab-deep", "gold-dark", "gold-dark+gold", "gold", "gold+bone", "grace-dark+grace", "panel+grace-dark", "grace+bone",
+         "void-2", "steel-dark", "steel"]  # = TOK w kit.js; „a+b” = półton jak w ikonach
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 HOLE = len(NAMES)  # komórka pusta
 LUT = np.zeros((HOLE + 1, 4), np.uint8)
@@ -25,7 +26,7 @@ for i, n in enumerate(NAMES):
 WHAT = {"big_coin": "moneta wyskakuje ze stosu, wiruje i wbija się w niego – fontanna monet", "big_blood": "imadło dokręca się, serce pęka i chlusta krwią", "big_souls": "teczka otwiera się, wylatują duszki",
         "big_sand": "złoty zegarek z otwartą kopertą na łańcuchu: wahadło, wskazówki wstecz, stop na dwunastej, wokół opada złoty pył",
         "schematic": "zwój uderza, arkusz się rozwija (rysunek Maszyny dokłada gra)",
-        "survivor": "skute dłonie Ocalonego zrywają łańcuch i składają się do modlitwy, zielone światło łaski",
+        "survivor": "kapsuła się otwiera, demon spada z góry w zieloną ciecz, pokrywa się zatrzaskuje, kapsuła skacze i świeci",
         "jackpot": "Szef wyjeżdża, oczy zapalają się, wybuch i deszcz krwi"}
 GORE = {"big_blood": "full", "jackpot": "full"}
 

@@ -1,7 +1,7 @@
-"""Światło łaski Ocalonego: natężenia z render.mjs → malowane taśmy gry (gładkie, alfa miękka, filtr liniowy).
+"""Blask kapsuły złapanego demona: natężenia z render.mjs → malowane taśmy gry (gładkie, alfa miękka, filtr liniowy).
 python3 pack.py DIR --arkusz=plik.png | --gra   (potem godot --headless --import)
 Barwy tylko z tokenów (grace-dark → grace → bone); snopy i dym dostają ślad pędzla (przesunięcie po szumie i miękkie
-stopnie tonu), iskry i wstęgi zostają ostre. Wyjście: assets/anim/reels_drum_prize/survivor_light_{back,front}.webp + .tres."""
+stopnie tonu), iskry zostają ostre. Wyjście: assets/anim/reels_drum_prize/survivor_light_{back,front}.webp + .tres."""
 import json
 import re
 import sys
@@ -14,7 +14,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "assets/anim/reels_drum_prize"
 W, H, COLS = 704, 512, 8
-FROM, FPS, SCALE = 27, 30, 1.875  # klatka taśmy dłoni, od której gra światło; 704×1,875 = 1320 px = płótno dłoni
+FROM, FPS, SCALE = 27, 30, 1.875  # klatka taśmy kapsuły, od której gra światło; 704×1,875 = 1320 px = płótno taśmy
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 rgb = lambda n: np.array([int(TOK[n][k:k + 2], 16) for k in (1, 3, 5)], float)
 RAMP_V = [0.0, 0.30, 0.72, 1.25, 1.9]
@@ -92,15 +92,15 @@ def main():
         im.convert("RGB").save(opt["arkusz"])
         return
     n = len(fr)
-    for name, c, what in (("survivor_light_back", 1, "światło łaski za dłońmi Ocalonego: snopy, aureola, fala, iskry"),
-                          ("survivor_light_front", 2, "światło łaski przed dłońmi Ocalonego: wstęgi i iskry")):
+    for name, c, what in (("survivor_light_back", 1, "blask zielonej cieczy za kapsułą: snopy, fala, iskry"),
+                          ("survivor_light_front", 2, "blask zielonej cieczy przed kapsułą: iskry")):
         im = np.zeros(((n + COLS - 1) // COLS * H, COLS * W, 4), np.uint8)
         for k, f in enumerate(fr):
             im[k // COLS * H:(k // COLS + 1) * H, k % COLS * W:(k % COLS + 1) * W] = f[c]
         p = OUT / f"{name}.webp"
         Image.fromarray(im).save(p, quality=92, method=1)
         tres(name, n)
-        manifest(name, n, what + " (gładkie, malowane, tylko tokeny grace/grace-dark/bone). Gra od klatki `from_frame` taśmy dłoni; środek = środek taśmy")
+        manifest(name, n, what + " (gładkie, malowane, tylko tokeny grace/grace-dark/bone). Gra od klatki `from_frame` taśmy kapsuły; środek = środek taśmy")
         print(p.name, im.shape[1::-1], f"{p.stat().st_size / 1024:.0f} KB, BC3 {im.size / 4 / 1e6:.1f} MB")
 
 

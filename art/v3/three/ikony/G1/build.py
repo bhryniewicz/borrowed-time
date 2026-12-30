@@ -14,15 +14,15 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[2]), str(HERE.parent), str(HERE)]
 import gen_icons_painted as G  # noqa: E402
 import watch  # noqa: E402
+from capsule_ramps import RAMPS as CAPSULE  # noqa: E402
 from obwodka import edge  # noqa: E402
 
 # rampy tylko tej grupy (same tokeny – taśmy reels_symbole.py nie znają półtonów)
 G.RAMPS.update({
     "g1_green": [(0, "grace-dark"), (.42, "grace")],
-    "g1_robe": [(0, "scab-dark"), (.07, "flesh-dark"), (.24, "flesh"), (.44, "bone-shade"), (.60, "bone")],
     "g1_face": [(0, "bone")],
     "g1_key": [(0, "scab-dark"), (.12, "flesh-dark"), (.36, "flesh"), (.62, "bone-shade"), (.88, "bone")],
-})
+}, **CAPSULE)
 KIT = HERE.parents[1] / "icons_painted"
 
 

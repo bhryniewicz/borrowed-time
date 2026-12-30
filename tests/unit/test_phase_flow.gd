@@ -95,6 +95,8 @@ func test_entries_follow_progress() -> void:
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_eq(_states(), ["done", "done", "done", "next", "next"])
 	assert_true(Flow.act(&"stay_floor"))
+	assert_eq(_states(), ["done", "done", "done", "next", "next"])
+	assert_true(Flow.act(&"advance_room"))
 	assert_eq(_states(), ["done", "done", "done", "current", "next"])
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_true(Flow.act(&"descend_floor"))
@@ -106,6 +108,7 @@ func test_events_order() -> void:
 	Flow.start({}, PLANS)
 	assert_true(Flow.act(&"start_wave"))
 	while Run.phase.phase != PhaseSystem.HORDE_READY and Run.is_alive:
+		Flow.go_on()
 		if Run.phase.phase == PhaseSystem.BREAK:
 			Flow.act(&"start_wave")
 		GameAPI.advance(1)
@@ -164,7 +167,7 @@ func test_reel_mode_event() -> void:
 	GameAPI.advance(1)
 	assert_eq(modes.call(&"of", "reel_mode_changed"), [
 		{"mode": "battle", "prev": "calm", "phase": "wave", "depth": 1, "wave": 1},
-		{"mode": "calm", "prev": "battle", "phase": "break", "depth": 1, "wave": 2}])
+		{"mode": "calm", "prev": "battle", "phase": "cleared", "depth": 1, "wave": 1}])
 	modes.call(&"stop")
 
 

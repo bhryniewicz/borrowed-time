@@ -41,7 +41,7 @@ func _shout(g: Array, run_streak: int, triggered := false) -> Dictionary:
 
 
 func _line(sym: String) -> Array:
-	return [sym, sym, sym, "key", "soul", "crown", "soul", "seal", "key"]
+	return [sym, sym, sym, "scrap", "soul", "survivor", "soul", "seal", "scrap"]
 
 
 func test_config_in_data() -> void:
@@ -53,7 +53,7 @@ func test_levels_1_to_3_from_grade() -> void:
 	assert_eq(_shout(_line("blood"), 1)["shout_tier"], 1)
 	assert_eq(_shout(_line("skull"), 1)["shout_tier"], 2)
 	assert_eq(_shout(_line("hourglass"), 1)["shout_tier"], 3)  # grade 3, tier 1
-	assert_eq(_shout(_line("crown"), 1)["shout_tier"], 3)  # tier 2
+	assert_eq(_shout(_line("wanted"), 1)["shout_tier"], 3)  # tier 2
 	assert_eq(_shout(_line("blood"), 1)["shout_mult"], 0)
 
 
@@ -64,7 +64,7 @@ func test_empty_spin_no_shout() -> void:
 
 ## Pieczec (wild) poza trafiona linia nie zmienia okrzyku.
 func test_seals_do_not_change_shout() -> void:
-	var seals := ["blood", "blood", "blood", "seal", "key", "crown", "soul", "hourglass", "skull"]
+	var seals := ["blood", "blood", "blood", "seal", "scrap", "survivor", "soul", "hourglass", "skull"]
 	assert_eq(_shout(seals, 1), _shout(_line("blood"), 1))
 
 

@@ -1,6 +1,8 @@
 # Czekanie na PLAY (autor 27.12.2026: przed kazda fala, takze zwykla, gracz sam klika start). Pole PhaseSystem.play.
-# Fazy z ACTIONS (przygotowania, miedzy falami, przed horda, Sklep) nie maja limitu ani wlasnego odliczania (autor
-#   28.12.2026: jeden licznik, czas pietra) – koncza je tylko start_wave / start_horde / leave_shop.
+# Fazy z ACTIONS (przygotowania, miedzy falami, przed horda, Sklep, spotkanie, oprozniona sala) nie maja limitu ani
+#   wlasnego odliczania (autor 28.12.2026: jeden licznik, czas pietra) – koncza je tylko start_wave / start_horde /
+#   leave_shop / leave_encounter / advance_room.
+# Przejscie do nastepnego przystanku trasy (autor 30.12.2026) to osobna sprawa niz PLAY: ADVANCE, can_advance().
 # phase.clock.runs_in_prep = false: zegar pietra wtedy stoi (pauza Hourglass.PAUSE_WAVE_READY; zakupy, budowa i automat
 #   dzialaja, bo to nie nakladka, a Alembik i efekty na czas stoja razem z zegarem). true: zegar leci dalej, wiec
 #   dlugie przygotowanie skraca czas na walke, a zero w przygotowaniu konczy zycie.
@@ -16,6 +18,12 @@ const KIND_ROOM := "room"
 const ACTIONS := {
 	PhaseSystem.PREP_START: PhaseSystem.ACTION_START_WAVE, PhaseSystem.BREAK: PhaseSystem.ACTION_START_WAVE,
 	PhaseSystem.HORDE_READY: PhaseSystem.ACTION_START_HORDE, PhaseSystem.SHOP: PhaseSystem.ACTION_LEAVE_SHOP,
+	PhaseSystem.CLEARED: PhaseSystem.ACTION_ADVANCE, PhaseSystem.ENCOUNTER: PhaseSystem.Encounter.ACTION_LEAVE,
+}
+## Akcja, ktora gracz przechodzi do nastepnego przystanku trasy; w innych fazach nie ma dokad isc.
+const ADVANCE := {
+	PhaseSystem.CLEARED: PhaseSystem.ACTION_ADVANCE, PhaseSystem.SHOP: PhaseSystem.ACTION_LEAVE_SHOP,
+	PhaseSystem.EVENT: PhaseSystem.SideDeals.ACTION_DECLINE, PhaseSystem.ENCOUNTER: PhaseSystem.Encounter.ACTION_LEAVE,
 }
 
 ## Gra czeka na PLAY (zegar pietra moze przy tym leciec: clock_runs()).
@@ -47,23 +55,43 @@ func cancel() -> void:
 		Hourglass.pop_pause(Hourglass.PAUSE_WAVE_READY)
 
 
+## Akcja przejscia w tej fazie (&"" = nie ma).
+func advance_action() -> StringName:
+	return ADVANCE.get(Run.phase.phase, &"") if Run.is_alive else &""
+
+
+## Czy przejscie jest TERAZ mozliwe, czyli czy advance_action stoi na liscie akcji (menu, kredyt i Kajdany ja chowaja).
+func can_advance() -> bool:
+	return advance_action() != &"" and not GameAPI.menu_open and not GameAPI.main_menu_open \
+		and not Run.credit.is_open() and GameAPI.overlay() == Run.phase.overlay()
+
+
 ## {waiting, action (id akcji PLAY, "" = teraz nie ma), next}. next = {} bez akcji, inaczej {kind: wave | horde
-## (mini-boss) | boss (glowny) | room (wyjscie ze Sklepu), entry: wave | mini | main (wpis planu, ktory przyjdzie),
-## wave (numer od 1), waves, count}.
+## (mini-boss) | boss (glowny) | room (wyjscie ze Sklepu, ze spotkania albo z oproznionej sali),
+## entry: wave | mini | main (wpis planu, ktory przyjdzie), wave (numer od 1), waves, count}. Z oproznionej sali na
+## przystanek: entry = shop | event | choice | mystery | crystal | gift | wager, count 0.
 func to_json() -> Dictionary:
 	var p := Run.phase
 	var action := String(ACTIONS.get(p.phase, &""))
-	if action == "" or p.wave_idx >= p.plan.size():
+	var at := p.wave_idx + int(p.phase == PhaseSystem.CLEARED)
+	if action == "" or at >= p.plan.size():
 		return {"waiting": held, "action": "", "next": {}}
-	var row: Dictionary = PhaseSystem.Readout.entries(p)[p.wave_idx]
+	var row: Dictionary = PhaseSystem.Readout.entries(p)[at]
 	var entry := str(row["kind"])
+	var count := int(row["count"])
 	var kind := KIND_WAVE
-	if p.phase == PhaseSystem.SHOP:
+	if p.phase == PhaseSystem.CLEARED:
+		kind = KIND_ROOM
+		var to := str(PhaseSystem.Route.next_of(p.route_nodes()).get("kind", ""))
+		if not PhaseSystem.Route.KINDS.values().has(to):
+			entry = to
+			count = 0
+	elif p.phase == PhaseSystem.SHOP or p.phase == PhaseSystem.ENCOUNTER:
 		kind = KIND_ROOM
 	elif entry != PhaseSystem.KIND_WAVE:
 		kind = KIND_BOSS if entry == String(PhaseSystem.BOSS_MAIN) else KIND_HORDE
 	return {"waiting": held, "action": action, "next": {"kind": kind, "entry": entry, "wave": int(row["wave"]),
-		"waves": p.plan.size(), "count": int(row["count"])}}
+		"waves": p.plan.size(), "count": count}}
 
 
 static func validate() -> Array[String]:

@@ -1,6 +1,7 @@
 # Rzut moneta (decyzja autora 26.12.2026): wspolny wynik losowan „wszystko albo nic” – premia na raporcie
-# (ShareGambleSystem) i umorzenie kary w Dziale Umow (CreditSystem). Strona `demon` = wygrana (×2), `controller`
-# (melonik, firma zabiera stawke; nazwa ROBOCZA) = przegrana. Szansa demona z danych (win_chance obu miejsc, 50%),
+# (ShareGambleSystem), umorzenie kary w Dziale Umow (CreditSystem) i zaklad diabla na trasie
+# (encounters/wager.gd). Strona `demon` = wygrana (×2), `controller` (melonik, firma zabiera stawke; nazwa ROBOCZA)
+# = przegrana. Szansa demona z danych (win_chance obu miejsc, 50%),
 # losowanie ze strumienia miejsca. Skutek rozlicza system miejsca. Bez class_name: preload.
 # Zdarzenie: coin_tossed, tuz przed zdarzeniem *_resolved miejsca.
 extends RefCounted
@@ -8,7 +9,7 @@ extends RefCounted
 const SIDE_DEMON := "demon"
 const SIDE_CONTROLLER := "controller"
 const SIDE_NONE := ""  # nie rzucano
-## Miejsce rzutu (coin_tossed.place).
+## Miejsce rzutu (coin_tossed.place); zaklad: Wager.PLACE.
 const PLACE_BONUS := "bonus"
 const PLACE_TERM := "term"
 

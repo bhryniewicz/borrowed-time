@@ -37,6 +37,8 @@ var gamble: bool = false
 var descend_chance: float = 0.5  # ROBOCZE
 ## Oferta obcej korporacji na trasie: szansa, ze bot podpisze losowy druk, na ktory go stac (inaczej odmawia).
 var side_deal_chance: float = 0.0
+## Zaklad diabla na trasie: szansa, ze bot go przyjmie (dar i pierwsza wymiane, na ktora go stac, bierze zawsze).
+var wager_chance: float = 0.5  # ROBOCZE
 ## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
 ## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
 var phase_guard: bool = true
@@ -165,8 +167,10 @@ func phase_step() -> void:
 	if not legal_of(PhaseSystem.ACTION_DESCEND).is_empty():
 		var stay := legal_of(PhaseSystem.ACTION_STAY)
 		decide(legal_of(PhaseSystem.ACTION_DESCEND)[0] if stay.is_empty() or rng.randf() < descend_chance else stay[0])
+	advance_step()
 	choice_step()
 	side_deal_step()
+	encounter_step()
 	for a in legal_of(PhaseSystem.ACTION_LEAVE_SHOP):
 		decide(a)
 	var start := legal_of(PhaseSystem.ACTION_START_HORDE)
@@ -174,6 +178,12 @@ func phase_step() -> void:
 		start = legal_of(PhaseSystem.ACTION_START_WAVE)
 	if not start.is_empty():
 		decide(start[0])
+
+
+## Oprozniona sala: bot od razu idzie dalej.
+func advance_step() -> void:
+	for a in legal_of(PhaseSystem.ACTION_ADVANCE):
+		decide(a)
 
 
 ## „Co dalej?”: losowe drzwi.
@@ -196,6 +206,19 @@ func side_deal_step() -> void:
 		decide(deals[rng.randi_range(0, deals.size() - 1)])
 	else:
 		decide(no[0])
+
+
+## Spotkanie: dar, pierwsza dostepna wymiana albo zaklad (wager_chance), potem dalej.
+func encounter_step() -> void:
+	if legal_of(PhaseSystem.Encounter.ACTION_LEAVE).is_empty():
+		return
+	var take := legal_of(PhaseSystem.Encounter.Gift.ACTION) + legal_of(PhaseSystem.Encounter.CrystalTrade.ACTION)
+	var bet := legal_of(PhaseSystem.Encounter.Wager.ACTION)
+	if not bet.is_empty() and rng.randf() < wager_chance:
+		take.append(bet[0])
+	if not take.is_empty():
+		decide(take[0])
+	decide(legal_of(PhaseSystem.Encounter.ACTION_LEAVE)[0])
 
 
 ## Automat przygotowawczy: Ocalony z poprzedniego krecenia dostaje losowa role, potem krecenia, na ktore stac.

@@ -3,12 +3,14 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/life_summary_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 40 -- \
 #   [--locale=pl] [--motion=reduced] [--rows=N] [--won=1] [--abandoned=1]
-#   [--done=1] [--quit=<s>] [--unlock=1] – druga kartka: wpis o bossie, odblokowane piętra, pieczątka
-#   [--news=1] – razem z --unlock: pierwsze odblokowanie w całej grze (punkt nad RAZEM i telefon z Kadr)
+#   [--done=1] [--quit=<s>] [--unlock=1|after] – sekcja ODBLOKOWANO: postać i piętra (`after` – dopiero po
+#   decyzji o premii, razem z --gamble=1)
+#   [--news=1] – razem z --unlock: pierwsze odblokowanie w całej grze (telefon z Kadr)
+#   [--reason=machines_destroyed] – nazwany powód przegranej w stopce
 #   [--unfinished=1] – śmierć na piętrach 6–8 po bossie 5. (razem z --won=1)
 #   [--center=1]
-#   --rows – ile wierszy premii (1..4, domyślnie 4); --won=1 – po wygranej (pieczątka); --abandoned=1 –
-#   porzucone (bez wierszy i Udziałów)
+#   --rows – ile wierszy premii (1..6, domyślnie 4; 5. i 6. są tylko w sondzie); --won=1 –
+#   po wygranej (pieczątka); --abandoned=1 – porzucone (bez wierszy i Udziałów)
 #   --done=1 – od razu gotowy ekran; --quit – wyjście po s sekundach
 #   [--fail-stamp=none|torn|void] – pole pieczątki po przegranej (gra = torn, reszta to próbki)
 #   [--gamble=1 --pick=take|stake --result=win|lose] – „wszystko albo nic” za premię
@@ -24,12 +26,18 @@ const ROWS := [
 	{"id": "three_machines", "label_key": "SCARS_BONUS_THREE_MACHINES", "args": {}, "scars": 3},
 	{"id": "found", "label_key": "SCARS_FOUND", "args": {}, "scars": 1},
 ]
+const EXTRA_ROWS := [
+	{"id": "main_boss", "label_key": "SCARS_BONUS_MAIN_BOSS_FMT", "args": {"n": 5}, "scars": 10},
+	{"id": "terms", "label_key": "SCARS_DIFFICULTY_FMT", "args": {"k": 1.5}, "scars": 15},
+]
 const PICK_AFTER_S := 1.6  # tyle widać ofertę, zanim sonda wybierze
 
 
 func _ready() -> void:
 	var gamble := false
-	var unlock := {}
+	var unlock := []
+	var unlock_after := false
+	var reason := ""
 	var pick := ""
 	var hover := ""
 	var result := "win"
@@ -48,12 +56,16 @@ func _ready() -> void:
 		elif a == "--motion=reduced":
 			Settings.reduce_motion = true
 		elif a.begins_with("--rows="):
-			n = clampi(int(v), 1, ROWS.size())
+			n = clampi(int(v), 1, ROWS.size() + EXTRA_ROWS.size())
 		elif a == "--won=1":
 			won = true
-		elif a == "--unlock=1":
-			unlock = {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep(), "character": "butcher",
-				"lore_key": PhaseSystem.Depth.LORE_KEY_FMT % PhaseSystem.Depth.base()}
+		elif a.begins_with("--unlock="):
+			unlock_after = v == "after"
+			unlock = [{"kind": "person", "id": "butcher", "name_key": "CHAR_BUTCHER_NAME", "args": {}},
+				{"kind": "floors", "id": "floors", "name_key": "UI_SUMMARY_FLOORS_FMT",
+				"args": {"from": PhaseSystem.Depth.base() + 1, "to": PhaseSystem.Depth.deep()}}]
+		elif a.begins_with("--reason="):
+			reason = v
 		elif a == "--news=1":
 			news = true
 		elif a == "--unfinished=1":
@@ -81,7 +93,7 @@ func _ready() -> void:
 			quit_s = float(v)
 	Settings.persist = false
 	Save.enabled = false
-	var rows := ROWS.slice(0, n)
+	var rows := (ROWS + EXTRA_ROWS).slice(0, n)
 	if won and rows.size() > 1:  # prawdziwy raport po bossie 5. ma premię za zlecenie
 		rows[1] = {"id": "finished", "label_key": "SCARS_BONUS_FINISHED", "args": {}, "scars": 15}
 		if outcome == LevelSystem.OUTCOME_UNFINISHED:
@@ -89,17 +101,19 @@ func _ready() -> void:
 	var total := 0
 	for r: Dictionary in rows:
 		total += int(r["scars"])
+	var s := SCREEN.instantiate() as LifeSummaryScreen
 	var offer := {}
 	if gamble:
 		offer = {"state": "open", "stake": total, "win": ShareGambleSystem.win_amount(total),
 			"chance": float(DB.balance.get_value("share_gamble.win_chance", 0.0))}
 		LifeSummaryScreen.mock_gamble = func(stake: bool) -> Dictionary:
+			s.summary["unlocked_items"] = unlock
 			return {"accepted": stake, "won": result == "win"}
-	var s := SCREEN.instantiate() as LifeSummaryScreen
-	var reason := "level_closed" if won else ("abandoned" if abandoned else "sand_out")
+	if reason == "":
+		reason = "level_closed" if won else ("abandoned" if abandoned else "sand_out")
 	s.setup({"reason": reason, "outcome": outcome, "won": won, "circle": 1,
-		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "kills": 128,
-		"machines_built": 5, "gamble": offer, "unlocked_floors": unlock, "floors_news": news})
+		"level": 1, "time_s": 872.0, "scar_rows": rows, "scars_total": total, "cleared_total": 128,
+		"machines_total": 5, "gamble": offer, "unlocked_items": [] if unlock_after else unlock, "floors_news": news})
 	add_child(AudioHub.new())  # w grze stoi w main.tscn
 	add_child(s)
 	if center:

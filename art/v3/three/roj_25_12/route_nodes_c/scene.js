@@ -5,7 +5,7 @@ T.ColorManagement.enabled = false;
 const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
 const W = { boss: 80, floor_boss: 80, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 64, HH = kind === 'here' ? 24 : H;
 const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, wood: 12,
-  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23 };
+  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
 function add(geo, mat, x = 0, y = 0, z = 0, o = {}) {
@@ -148,6 +148,61 @@ function mystery() {
   ext([...L, ...R.reverse()], 3, 1.8, 'gold', 0, 0, 0, { t: 2.4 });
   ball(4.7, 'gold', .2, 17, 2, { s: [1, 1, .8] });
 }
+/** Słupek kryształu: sześciokątny graniastosłup z ostrym szpicem, płaskie ścianki. `a` – przechył w prawo. */
+function shard(x, y, a, r, h, z, turn = .3) {
+  const pts = [[0, 0], [r * .8, 0], [r, h * .62], [0, h]].map(([u, v]) => new T.Vector2(u, v));
+  const g = new T.LatheGeometry(pts, 6).toNonIndexed(); g.rotateY(turn); g.computeVertexNormals();
+  add(g, 'violet', x, y, z, { r: [0, 0, -a] });
+}
+/** Kryształarz: ametyst z Alembiku – wielki słupek, niższe po bokach (celowo niesymetrycznie) i odłupana skała z jasnym brzegiem. */
+function crystal() {
+  shard(-7, 10, -.42, 5.6, 25, 2, .1); shard(8, 10, .5, 4.8, 18, 3, .5); shard(1.6, 12, .14, 8, 35, 5, .28);
+  shard(-10.6, 12, -.8, 3.6, 12, 6, .2);
+  ext([[-17, 7.6], [-10, 11.6], [-4, 9.4], [3, 12.6], [9, 9.6], [16.6, 8.4], [15, 13], [-15, 13.6]], 3, .8, 'bone', 0, 0, 9.6);
+  ext([[-18, 10], [-10, 14], [-4, 12], [3, 15], [9, 12.4], [17.4, 11], [17, 18], [11, 20.8], [-9, 21], [-17, 18.4]], 4, 1.6, 'stone', 0, 0, 10.6);
+}
+const coin = (r, x, y, z) => same(() => { disc(r, 2.6, 'gold', x, y, z); tor(r * .87, r * .09, 'gold', x, y, z + 1.4); });
+/** Otwarta dłoń z boku, palce w lewo, ciemny rękaw ze złotym mankietem. */
+function palm() {
+  ext(null, 3, 2, 'light', 0, 0, 0, { t: 3, shape: curve([[13, 5], [7, 5.6], [0, 9.4], [-8, 8.6], [-14, 4], [-19, 1.6], [-20.4, 4.4], [-16, 10], [-9, 15.4], [0, 18], [13, 18]]) });
+  ext(null, 1.4, 1.6, 'light', 0, 0, 5, { shape: curve([[13, 4.8], [7, 2.4], [1, 2.6], [-5, 1.8], [-6.4, 4.4], [-3, 7.4], [3, 8.8], [6, 12], [13, 13]]) });
+  same(() => { for (const [a, b, c, d] of [[-14.6, 7.6, -8, 11.6], [-9.4, 12.2, -3, 14.4]]) ext([[a, b - .5], [c, d - .6], [c, d + .5], [a, b + .3]], .3, 0, 'ink', 0, 0, 6.4); });
+  ext([[12, 2], [15.4, 1.4], [15.4, 20.6], [12, 20]], 7, 1, 'gold', 0, 0, 0);
+  ext([[15.4, .2], [22.4, -1], [22.4, 22.4], [15.4, 21.6]], 7, 1.2, 'stone', 0, 0, 1);
+}
+/** Dar A: na dłoni stoi moneta z godłem jak na worku Sklepu, przytrzymana kciukiem. */
+function giftPalm() {
+  coin(11.8, -4, -8, 1);
+  ext([[-8, -14.4], [-5.8, -11.6], [-2.2, -11.6], [0, -14.4], [1, -8.2], [-1.4, -3.4], [-4, -1.6], [-6.6, -3.4], [-9, -8.2]], .5, .2, 'grip', 0, 0, 3);
+  palm();
+}
+/** Dar B: paczka w szarym papierze, sznurek na krzyż z kokardą i lakowa pieczęć. */
+function giftParcel() {
+  ext([[-16.4, -9], [16.4, -9], [19, -4], [-19, -4]], 3, .6, 'kraft', 0, 0, -1);
+  ext([[-19, -4], [19, -4], [18.4, 19], [-18.4, 19]], 6, 1, 'kraft', 0, 0, 0);
+  same(() => { ext([[-1.3, -8.6], [1.3, -8.6], [1.6, -4], [1.6, 19], [-1.6, 19], [-1.6, -4]], .8, .5, 'cord', 0, 0, 8); ext([[-18.6, 5.8], [18.6, 5.8], [18.6, 9], [-18.6, 9]], .8, .5, 'cord', 0, 0, 8); });
+  for (const s of [-1, 1]) {
+    same(() => horn([[s * 1, -9], [s * 5, -15.6], [s * 11.4, -17.4], [s * 12.6, -12.6], [s * 7, -9.4], [s * 1, -8.6]], 1.6, 'cord', 6, .9));
+    same(() => horn([[s * 1, -8], [s * 5, -4.6], [s * 9.4, -.6]], 1.5, 'cord', 10, .7));
+  }
+  ball(2.8, 'cord', 0, -8.8, 10);
+  ext(null, 1.6, 1.4, 'red', 0, 0, 9.4, { shape: curve([[0, -.8], [5.6, .4], [8, 4.8], [7.6, 10], [4, 14.8], [-1.6, 15.2], [-6.8, 13], [-8.4, 7.4], [-6.4, 1.6]]) });
+  tor(5, .6, 'red', 0, 7.2, 12.6); ext([[0, 3.6], [2.6, 7.2], [0, 10.8], [-2.6, 7.2]], .5, .2, 'cord', 0, 0, 12.4);
+}
+/** Dar C: ta sama dłoń, nad nią unosi się płomyk Ektoplazmy. */
+function giftFlame() {
+  ext(null, 2, 2, 'ghost', -4.6, -.4, 1, { t: 3, shape: curve([[0, 3], [-6.6, .6], [-8.6, -5.6], [-5.6, -11], [-4, -15], [1.4, -22], [2.2, -16.4], [7, -11.6], [8.4, -5], [6.2, .8]]) });
+  ext(null, .6, .6, 'light', -4.6, -.4, 6, { shape: curve([[0, 1], [-3.2, -1.2], [-2.6, -5], [.6, -10.4], [3.4, -4.8], [3, -1]]) });
+  palm();
+}
+/** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
+function wager() {
+  for (const s of [-1, 1]) horn([[s * 7, -5], [s * 14.6, -8.6], [s * 19.4, -14.4], [s * 16.4, -23]], 5.2, 'red', 0, .08);
+  disc(16.4, 2.6, 'gold', 0, 4.6, 5); tor(14.6, 1.4, 'gold', 0, 4.6, 6.2);
+  const k = 1.22, q = (p) => p.map(([a, b]) => [a * k, 3.4 + b * k]);
+  same(() => { for (const s of [-1, 1]) ext(q([[s * 1.4, -.8], [s * 7, -4.8], [s * 6.6, .4], [s * 3.4, 1.6]]), .5, .1, 'grip', 0, 0, 7); });
+  same(() => ext(q([[-6.4, 3.4], [-3, 5], [0, 4.4], [3, 5], [6.4, 3.4], [4.6, 7.6], [2, 6.8], [0, 8.6], [-2, 6.8], [-4.6, 7.6]]), .5, .1, 'grip', 0, 0, 7));
+}
 // ---------------------------------------------------------------- złożenie
 const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
 function windowed(w, boss) {
@@ -184,6 +239,11 @@ else if (kind.startsWith('cap')) {
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
   if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
   if (kind === 'mystery') at(W / 2, mid + 2.2, .77, mystery);
+  if (kind === 'crystal') at(W / 2, mid + 2, .9, crystal);
+  if (kind === 'gift_palm') at(W / 2 - .6, mid + 1.2, .88, giftPalm);
+  if (kind === 'gift_parcel') at(W / 2, mid + 1.6, .86, giftParcel);
+  if (kind === 'gift_flame') at(W / 2, mid + 1.6, .86, giftFlame);
+  if (kind === 'wager') at(W / 2, mid + 2, .9, wager);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

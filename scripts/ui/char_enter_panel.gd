@@ -1,6 +1,6 @@
 # CharEnterPanel – karta pracownika przekładana jak kartki w aktach (CharInfoBody.card). Następna postać: stara kartka
 # unosi się i odlatuje w lewo z obrotem, nowa leży już pod nią i wyrównuje się. Poprzednia postać: nowa kartka wraca z
-# lewej na wierzch, stara zostaje pod spodem. Potem dobijają się liczby (ładunki, zalety, wady).
+# lewej na wierzch, stara zostaje pod spodem. Potem dobijają się liczby (ładunki).
 # „Ogranicz ruch” – przenikanie kartek FADE_S.
 # Nic się nie kolejkuje: przy następnej zmianie bieżąca kartka rusza z miejsca, w którym jest, a wcześniejsze dolatują
 # same i znikają. Rusza się tylko kartka w środku węzła karty (`position` karty należy do ScreenFit).
@@ -13,6 +13,7 @@ const LAND_S := 0.42  # powrót kartki na wierzch
 const SETTLE_AT := 0.06  # nowa pod spodem zaczyna się wyrównywać
 const SETTLE_S := 0.4
 const TUCK_S := 0.18  # stara pod wierzchnią: wysuwa się i chowa z powrotem
+const TUCK_FADE_S := 0.12  # stara dłuższa od nowej – wystający dół gaśnie, zamiast zniknąć nagle
 const AWAY := Vector2(-740, -46)  # poza lewą krawędzią ekranu
 const AWAY_ROT := -0.17
 const UNDER := Vector2(20, 16)
@@ -136,6 +137,7 @@ func _tuck_under(p: Control) -> void:
 	tw.set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(p, "position", Vector2.ZERO, LAND_S - TUCK_S)
 	tw.parallel().tween_property(p, "rotation", 0.0, LAND_S - TUCK_S)
+	tw.parallel().tween_property(p, "modulate:a", 0.0, TUCK_FADE_S).set_delay(LAND_S - TUCK_S - TUCK_FADE_S)
 	tw.tween_callback(p.queue_free)
 
 

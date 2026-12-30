@@ -14,11 +14,11 @@
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const SYMBOLS: Array[String] = ["blood", "soul", "skull", "key", "crown", "hourglass", "survivor"]
+const SYMBOLS: Array[String] = ["blood", "soul", "skull", "scrap", "wanted", "hourglass", "survivor"]
 const FIRST_WAIT_S := 1.5
 const GAP_S := 0.5
 ## siatka tła: pola spoza wygranych (żadna linia z tych symboli)
-const FILL: Array[String] = ["key", "blood", "soul", "hourglass", "skull", "crown", "soul", "key", "blood"]
+const FILL: Array[String] = ["scrap", "blood", "wanted", "hourglass", "skull", "soul", "survivor", "seal", "blood"]
 
 var _plan: Array = []  # [sym, [linie], etykieta]
 var _i := -1
@@ -57,10 +57,10 @@ static func _parse(spec: String) -> Array:
 	var n := (DB.balance.get_value("reels.lines", []) as Array).size()
 	if spec == "wild":
 		out.append(["blood", [1], "wild w wierszu (krew)", [4]])
-		out.append(["key", [3], "wild na ukosie (klucz)", [0]])
+		out.append(["scrap", [3], "wild na ukosie (Zawory)", [0]])
 		out.append(["soul", [6], "2 wildy w kolumnie (dusza)", [1, 7]])
-		out.append(["crown", [1, 6], "wild na skrzyżowaniu 2 linii", [4]])
-		out.append(["crown", [1], "same wildy (dane: reels.wild.all_wild_sym)", [3, 4, 5]])
+		out.append(["wanted", [1, 6], "wild na skrzyżowaniu 2 linii", [4]])
+		out.append(["blood", [1], "same wildy (dane: reels.wild.all_wild_sym)", [3, 4, 5]])
 		return out
 	if spec == "symbols" or spec == "all":
 		var ln := [1, 3, 1, 6, 0, 7, 4]  # wiersz, ukos, wiersz, kolumna, wiersz, kolumna, ukos
@@ -119,6 +119,9 @@ func _emit(p: Array) -> void:
 	var wins: Array = []
 	var hit: Array = []
 	var wild: Array = p[3] if p.size() > 3 else []
+	var def: Dictionary = (DB.balance.get_value("reels.symbols", []) as Array).filter(
+		func(d: Dictionary) -> bool: return d["id"] == sym)[0]
+	var total := {"blood": 0.0, "souls": 0.0, "sand": 0.0, "scrap": 0.0}
 	for li: int in p[1]:
 		var cells: Array = lines[li]
 		var wc: Array = []
@@ -126,11 +129,16 @@ func _emit(p: Array) -> void:
 			g[int(c)] = "seal" if wild.has(int(c)) else sym
 			if wild.has(int(c)):
 				wc.append(int(c))
-		wins.append({"sym": sym, "line": li, "cells": cells.duplicate(), "res": "blood", "amount": 6.0, "grade": 1,
-			"wild_cells": wc})
+		wins.append({"sym": sym, "line": li, "cells": cells.duplicate(), "res": def["res"], "amount": def["amount"],
+			"grade": def["grade"], "wild_cells": wc})
+		if total.has(def["res"]):
+			total[def["res"]] += float(def["amount"])
 		if li >= 0:
 			hit.append(li)
 	print("PLAY %d %s frame %d" % [_i, p[2], Engine.get_frames_drawn()])
 	var tier := 3 if _entry else (int(p[4]) if p.size() > 4 else 1)
-	EventBus.reels_spun.emit({"grid": g, "wins": wins, "tier": tier, "spin_n": 100 + _i,
-		"mode": "normal", "total": {"blood": 6.0}, "lines": hit, "bonus_triggered": _entry})
+	var payload := {"grid": g, "wins": wins, "tier": tier, "spin_n": 100 + _i,
+		"mode": "normal", "total": total, "lines": hit, "bonus_triggered": _entry}
+	if sym == "wanted":
+		payload["wanted"] = Run.phase.wanted.add(wins.size())
+	EventBus.reels_spun.emit(payload)

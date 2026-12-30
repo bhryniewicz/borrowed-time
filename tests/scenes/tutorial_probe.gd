@@ -17,14 +17,15 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const VIEWS := preload("res://scripts/ui/tutorial/call_screen.gd").View
 ## Czynność gracza dla kroku albo wtrącenia bez DALEJ (jak w test_tutorial_system.gd).
 const DO := {
-	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "break": [&"start_wave"],
+	"lever": [&"pull_lever"], "build": [&"build_machine"], "start_wave": [&"start_wave"], "go_next": [&"advance_room"],
+	"break": [&"start_wave"],
 	"battle_pull": [&"battle_pull"], "start_horde": [&"start_horde"], "reward": [&"pick_reward"],
 	"offer": [&"descend_floor"], "a_bonus": [&"pull_lever"], "a_survivor": [&"reels_survivor_pick"],
 	"a_decree": [&"pick_shackle"], "a_event": [&"side_deal_decline"],
 	"a_choice": [&"choice_pick"],
 }
 const ANY: Array = [&"start_wave", &"start_horde", &"pick_reward", &"pick_shackle", &"side_deal_decline",
-	&"choice_pick", &"leave_shop", &"descend_floor", &"close_order"]
+	&"choice_pick", &"leave_shop", &"advance_room", &"descend_floor", &"close_order"]
 const LIMIT := 60000
 
 var _args := {"step": "lever", "shots": "", "lang": "pl", "seed": "11", "open": "0", "menu": ""}

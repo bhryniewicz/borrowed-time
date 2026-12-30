@@ -4,7 +4,7 @@
 # Blokada: warstwa zatrzymuje mysz (STOP), a każdy klawisz i przycisk pada zjada `_input` – automat, zakładki i menu pod
 # spodem nic nie dostają, od `open()` do `closed`. Wyjątek: przełączenie pełnego ekranu okna.
 # Ekran nie woła GameAPI i nie zatrzymuje piasku – robi to ten, kto go otwiera.
-# `open({title, line, icon?}, oferty)` (`icon` – z lewej tytułu)
+# `open({title, line}, oferty)`
 # → IN (druki od dołu po kolei) → OPEN → klik w druk, klawisz 1–4 albo strzałki +
 # zatwierdzenie → PICK (sam stempel; `picked(i)` w chwili uderzenia) → OUT (wygaszenie) → `closed`.
 # Wszystko liczone w `_process` (bez tweenów). „Ogranicz ruch”: bez wjazdu i przenikania.
@@ -23,9 +23,6 @@ const GAP := 48.0
 const SIDE := 20.0  # najmniejszy margines przy czterech drukach
 const DIM_A := 0.84
 const TITLE_PX := 64
-const ICON_K := 2.0  # piksel ikony nagłówka na ekranie
-const ICON_GAP := 30.0
-const ICON_MID := 100.0  # środek ikony w pionie
 const LINE_PX := 26
 const DIM_S := 0.25
 const ENTER_DY := 920.0
@@ -44,7 +41,6 @@ var _cursor := -1
 var _dim: ColorRect
 var _box: Control
 var _head: VBoxContainer
-var _icon: TextureRect
 var _title: Label
 var _line: Label
 
@@ -71,10 +67,6 @@ func _ready() -> void:
 	head.add_child(_line)
 	_box.add_child(head)
 	_head = head
-	_icon = LevelPaper.art(null, Rect2())
-	_icon.name = "HeadIcon"
-	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_box.add_child(_icon)
 	resized.connect(_place)
 
 
@@ -94,7 +86,6 @@ func open(head: Dictionary, offers: Array) -> void:
 	_clear()
 	_title.text = str(head.get("title", ""))
 	_line.text = str(head.get("line", ""))
-	_set_icon(StringName(str(head.get("icon", ""))))
 	get_viewport().gui_release_focus()
 	for i in offers.size():
 		var f := _new_sheet()
@@ -113,24 +104,6 @@ func open(head: Dictionary, offers: Array) -> void:
 	if Settings.reduce_motion:
 		_ready_to_pick()
 	_place()
-
-
-## Ikona obok nagłówka; razem z napisami stoi na środku ekranu.
-func _set_icon(id: StringName) -> void:
-	_icon.visible = id != &""
-	_head.position.x = 0.0
-	if not _icon.visible:
-		return
-	var src := UiAssets.texture(id)
-	var cut := AtlasTexture.new()
-	cut.atlas = src
-	cut.region = ChoiceSheet._used(id, src)
-	_icon.texture = cut
-	_icon.size = cut.region.size * ICON_K
-	var text_w := maxf(_title.get_minimum_size().x, _line.get_minimum_size().x)
-	_head.position.x = roundf((_icon.size.x + ICON_GAP) * 0.5)
-	_icon.position = Vector2(roundf((FRAME.x - text_w - ICON_GAP - _icon.size.x) * 0.5),
-		roundf(ICON_MID - _icon.size.y * 0.5))
 
 
 ## Druk na ekranie; pochodny ekran może podać własny rodzaj.

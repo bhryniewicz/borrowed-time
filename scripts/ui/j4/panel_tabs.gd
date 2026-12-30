@@ -30,6 +30,8 @@
 # (route/go_next.gd) i zawsze Esc – wszystkie wołają `leave_shop`. Zakładki można
 # wtedy otworzyć – po nich wraca Sklep.
 # Gdy gracz wskazuje gniazdo (nests/place_mode.gd), Sklep czeka z powrotem.
+# Spotkanie (ENCOUNTER, faza `encounter`; 30.12.2026) – tak samo, ale zakładki są wtedy zamknięte (logika blokuje
+# resztę akcji), a Esc otwiera menu pauzy. Menu pauzy leży pod warstwą zakładek, więc ta na ten czas znika.
 # Panel z przyciskami zostaje widoczny obok każdej otwartej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
@@ -47,16 +49,19 @@ const TABS := [
 ]
 ## ekran przystanku trasy – jest w SCREENS, ale nie ma zakładki
 const SHOP: StringName = &"shop"
+const ENCOUNTER: StringName = &"encounter"
 ## ekrany UI na warstwie zakładek
 const SCREENS := {
 	&"machines": "res://scenes/screens/machines/machines_screen.tscn",
 	&"shop": "res://scenes/screens/shop/shop_screen.tscn",
+	&"encounter": "res://scenes/screens/encounter/encounter_screen.tscn",
 	&"alembic": "res://scenes/screens/alembic_tab/alembic_tab_screen.tscn",
 	&"journal": "res://scenes/screens/journal/journal_screen.tscn",
 }
 const LAYER := 2
 const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
-const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na Sklepie-przystanku
+const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na ekranie przystanku
+const BEDS := {ENCOUNTER: SHOP}  # tło dźwiękowe pożyczone od innego ekranu
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
 ## otwarta zakładka-ekran (&"" – żadna)
@@ -77,7 +82,7 @@ var _t := 0.0
 var _dirty := true
 var _was_secret := false
 var _was_card := false
-var _was_stop := false  # gracz stał na przystanku Sklepu
+var _was_stop: StringName = &""  # przystanek, na którym gracz stał
 
 
 func _ready() -> void:
@@ -158,7 +163,7 @@ static func blocked() -> String:
 		return "dead"
 	if Run.screen() != &"":
 		return "screen"
-	if GameAPI.overlay() != &"":
+	if not GameAPI.overlay() in [&"", Hourglass.PAUSE_ENCOUNTER]:
 		return "overlay"
 	if ReelNearMiss.secret or Run.reels == null:
 		return ""
@@ -168,11 +173,12 @@ static func blocked() -> String:
 
 
 ## Otwiera ekran `id`; `args` trafiają do `setup`. Nic nie robi, gdy `blocked()` – inny ekran / nakładka / wybór ma
-## pierwszeństwo – i gdy to Sklep poza swoim przystankiem.
+## pierwszeństwo – i gdy to ekran przystanku poza swoim przystankiem.
 func open(id: StringName, args := {}) -> void:
 	if not SCREENS.has(id) or not ResourceLoader.exists(SCREENS[id]):
 		return
-	if blocked() != "" or open_tab == id or (id == SHOP and not _at_stop()):
+	if blocked() != "" or open_tab == id or (id != stop_id() and id in [SHOP, ENCOUNTER]) \
+			or (stop_id() == ENCOUNTER and id != ENCOUNTER):
 		return
 	_free_screen()
 	_transition(id)
@@ -189,11 +195,11 @@ func open(id: StringName, args := {}) -> void:
 		if node.has_signal(sig):
 			node.connect(sig, func(what: Variant) -> void: emit_signal(sig, what))
 	_layer.add_child(node)
-	if id == SHOP:
+	if id in [SHOP, ENCOUNTER]:
 		node.add_child(ROUTE_STOP.new())
 	_screen = node
 	open_tab = id
-	AudioHub.set_tab_bed(String(id))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
+	AudioHub.set_tab_bed(String(BEDS.get(id, id)))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
 	refresh()
 	tab_opened.emit(id)
 
@@ -215,21 +221,25 @@ func _card() -> bool:
 
 ## Gracz sam zamyka ekran: ze Sklepu idzie do następnego węzła trasy.
 func _leave() -> void:
-	if open_tab == SHOP and _at_stop():
+	if open_tab == SHOP and stop_id() == SHOP:
 		GameAPI.decide({"id": PhaseSystem.ACTION_LEAVE_SHOP})
 	close()
 
 
-static func _at_stop() -> bool:
-	return Run.is_alive and Run.phase != null and Run.phase.phase == PhaseSystem.SHOP
+## Ekran przystanku, na którym gracz stoi (&"" – żaden).
+static func stop_id() -> StringName:
+	if not Run.is_alive or Run.phase == null:
+		return &""
+	return {PhaseSystem.SHOP: SHOP, PhaseSystem.ENCOUNTER: ENCOUNTER}.get(Run.phase.phase, &"")
 
 
-## Przystanek Sklepu: otwiera go od razu (po pokazie pociągnięcia i po innym ekranie), zamyka, gdy przystanek minął.
+## Przystanek (Sklep, spotkanie): otwiera go od razu (po pokazie pociągnięcia i po innym ekranie), zamyka,
+## gdy przystanek minął.
 func _sync_stop() -> void:
-	var stop := _at_stop()
-	if stop and _screen == null and not PLACE.placing() and not ReelNearMiss.secret and blocked() == "":
-		open(SHOP)
-	elif _was_stop and not stop and open_tab == SHOP:
+	var stop := stop_id()
+	if stop != &"" and _screen == null and not PLACE.placing() and not ReelNearMiss.secret and blocked() == "":
+		open(stop)
+	elif _was_stop != &"" and stop != _was_stop and open_tab == _was_stop:
 		close()
 	_was_stop = stop
 
@@ -260,6 +270,7 @@ func _transition(id: StringName) -> void:
 
 
 func _process(delta: float) -> void:
+	_layer.visible = not GameAPI.menu_open
 	_sync_stop()
 	_t -= delta
 	if _t <= 0.0:
@@ -295,7 +306,7 @@ func refresh() -> void:
 	if _screen != null and _was_secret and not ReelNearMiss.secret:  # koniec pokazu – czekający wybór ma pierwszeństwo
 		_check_block.call_deferred()
 	_was_secret = ReelNearMiss.secret
-	var block := blocked() != "" and _screen == null
+	var block := (blocked() != "" and _screen == null) or stop_id() == ENCOUNTER
 	var alive := Run.is_alive
 	for t: Array in TABS:
 		var b := button(t[0])

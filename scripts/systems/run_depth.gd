@@ -74,7 +74,8 @@ static func boss_time_s(left_s: float) -> float:
 	return maxf(limit, minf(limit + floorf(left_s / per), float(DB.balance.get_value("phase.boss.limit_max_s", 0.0))))
 
 
-## Pietro z bossem glownym, do ktorego prowadzi pietro `depth`. Na dnie glebi stoi losowy – nazwy jeszcze nie ma.
+## Pietro z bossem glownym, do ktorego prowadzi pietro `depth`. Kto stoi na dnie, zalezy od rodzaju pietra
+## (FloorPath) – nazwy jeszcze nie ma.
 static func goal(depth: int) -> Dictionary:
 	var at := base() if depth <= base() else deep()
 	var name := str(BossPool.info(BossPool.POOL_MAIN)["name_key"]) if at == base() else BossPool.UNKNOWN_KEY
@@ -97,7 +98,8 @@ static func to_json(deep_open: bool) -> Dictionary:
 	return {"base": base(), "deep": deep(), "deep_open": deep_open}
 
 
-## Rozliczenie zycia (LevelSystem.settle): pieczatki za bossow glownych tej postaci ->
+## Rozliczenie zycia (LevelSystem.settle): pokonani bossowie glowni -> Meta.main_bosses_beaten (osiagniecia),
+## pieczatki za bossow glownych tej postaci ->
 ## summary.unlocked_floors {from, to, lore_key, character} ({} = nic nowego; depth_unlocked) i
 ## summary.unlocked_difficulties [id] (poziomy trudnosci otwarte dla niej wlasnie teraz).
 ## summary.floors_news = pierwsze takie odblokowanie w calej grze (Meta.floors_announced): punkt na raporcie
@@ -108,6 +110,9 @@ static func settle(summary: Dictionary, main_bosses: Array[int]) -> void:
 	var locked := Difficulty.locked_ids(who)
 	summary["unlocked_floors"] = {}
 	summary["floors_news"] = false
+	for b: Dictionary in Run.phase.beaten_bosses if Run.phase != null else []:
+		if BossPool.is_main(str(b["id"])):
+			Meta.main_bosses_beaten[str(b["id"])] = int(Meta.main_bosses_beaten.get(str(b["id"]), 0)) + 1
 	var by: Dictionary = Meta.boss_stamps.get(String(who), {})
 	for at in main_bosses:
 		by[str(at)] = int(by.get(str(at), 0)) + 1

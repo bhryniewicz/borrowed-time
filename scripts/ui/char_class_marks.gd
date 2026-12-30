@@ -11,7 +11,11 @@ const TEX := "mark_%s%s"
 
 
 static func tex_id(m: Dictionary) -> StringName:
-	return StringName(TEX % [m["id"], CharDoneBadge.tone_suffix(int(m.get("tone", CharDoneBadge.tone())))])
+	return StringName(TEX % [m["id"], CharDoneBadge.tone_suffix(_tone(m))])
+
+
+static func _tone(m: Dictionary) -> int:
+	return int(m.get("tone", CharDoneBadge.tone()))
 
 
 func _init(marks: Array) -> void:
@@ -24,6 +28,7 @@ func _init(marks: Array) -> void:
 		t.texture = LevelPaper.scaled(tex_id(marks[i]), Vector2i(CELL))
 		t.position = Vector2(i * (CELL.x + GAP), 0)
 		t.size = CELL
+		t.modulate = CharDoneBadge.tint(_tone(marks[i]))
 		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(t)

@@ -647,7 +647,7 @@ func _make_gamble() -> void:
 
 func _gam_rebuild(mult: int, lost: bool) -> void:
 	UiBits.clear(_gam_row)
-	for res: String in ["blood", "souls", "sand"]:
+	for res: String in ["blood", "souls", "scrap", "sand"]:
 		var v := float(_gam_amt.get(res, 0.0))
 		if v <= 0.0:
 			continue
@@ -679,6 +679,7 @@ func _start_gamble(r: Dictionary) -> void:
 	if _gam_won and not Settings.reduce_motion:  # liczniki doliczą w chwili odsłony
 		_hold(&"blood", int(_gam_amt.get("blood", 0)))
 		_hold(&"souls", int(_gam_amt.get("souls", 0)))
+		_hold(&"scrap", int(_gam_amt.get("scrap", 0)))
 		_hold(&"sand", DB.balance.s_to_ticks(float(_gam_amt.get("sand", 0.0))))
 	if Settings.reduce_motion:
 		_reveal_gamble()

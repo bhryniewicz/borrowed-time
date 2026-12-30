@@ -1,4 +1,4 @@
-# Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar, kamienie postaci): klik w kamień wybiera
+# Wybór postaci (Grafik, 21.12.2026 – ilustracja na cały ekran, karta, kamienie postaci): klik w kamień wybiera
 # postać (bez strzałek na ekranie), klawiatura przechodzi z zawijaniem i omija zablokowane, zablokowanej nie da się
 # wybrać (tylko podpowiedź nad kamieniem), start woła `choose_character` (→ życie); plansza
 # odblokowania ma tylko CONTINUE.
@@ -39,6 +39,11 @@ func _id(s: CharacterSelectScreen) -> String:
 	return str(s._cur().get("id", ""))
 
 
+## Nazwa klasy na karcie leżącej na wierzchu.
+func _title(s: CharacterSelectScreen) -> String:
+	return (s._body.get_node(^"About/Title") as Label).text
+
+
 func _key(s: CharacterSelectScreen, k: Key) -> void:
 	var e := InputEventKey.new()
 	e.keycode = k
@@ -74,10 +79,7 @@ func test_click_stone_selects_character() -> void:
 	_click_stone(s, "penitent")
 	assert_eq(_id(s), "penitent")
 	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 2, "zaznaczony kamień")
-	await wait_seconds(CharArtStage.FADE_S + 0.1)  # treść podmienia się w połowie przejścia
-	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "sztandar z nazwą postaci")
-	assert_eq(s._banner.role_text(), tr("CHAR_PENITENT_ROLE"), "stanowisko w tłumaczeniach")
-	assert_eq("".join(s._banner._chars), s._banner._label.text, "na sztandarze sama nazwa")
+	assert_eq(_title(s), ScreenBanner.title_case(tr("CHAR_PENITENT_NAME")), "karta z nazwą postaci")
 
 
 func test_keys_change_selection_with_wrap() -> void:
@@ -96,7 +98,7 @@ func test_locked_stone_only_shows_tip() -> void:
 	assert_eq(_id(s), "condemned", "zablokowanej nie da się wybrać")
 	assert_eq((s.get_node("Stones") as CharStoneRow).selected(), 0)
 	assert_signal_not_emitted(s, "character_previewed")
-	assert_eq(s._banner.title_key, "CHAR_CONDEMNED_NAME", "ilustracja i sztandar bez zmian")
+	assert_eq(_title(s), ScreenBanner.title_case(tr("CHAR_CONDEMNED_NAME")), "karta bez zmian")
 	var texts := s._tip.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	assert_has(texts, tr("UI_CHAR_LOCKED_TITLE"))
 	var at := ShareTrackSystem.threshold("person", &"gambler")
@@ -195,57 +197,6 @@ func test_banner_title_case_and_fit() -> void:
 	assert_lt(b._label.position.x + b._label.size.x, b._mid_w * ScreenBanner.SCALE, "napis na pasie tkaniny")
 
 
-func test_hero_banner_fits_name_and_role() -> void:
-	var s := _screen("condemned")
-	var was: Variant = DB.balance.get_value("ui.hero_banner.variant")
-	assert_eq(was, "c", "domyślnie sama nazwa")
-	var cap := CharInfoBody.ink_box(BannerCloth.font(), 100, "H").size.y / 100.0
-	for variant: String in ["a", "b", "c"]:
-		DB.balance.override("ui.hero_banner.variant", variant)
-		for locale: String in ["pl", "en"]:
-			TranslationServer.set_locale(locale)
-			for c: Dictionary in GameAPI.snapshot()["characters"]:
-				var b: ScreenBannerBig = s._banner
-				b.set_title(str(c["name_key"]))
-				var what := "%s %s: %s" % [variant, locale, "".join(b._chars)]
-				assert_ne(b.role_text(), "", what)
-				if variant == "c":
-					assert_eq("".join(b._chars), b._label.text, "sama nazwa: " + what)
-				else:
-					assert_string_contains("".join(b._chars).to_lower(), b.role_text().to_lower())
-				var ys := {}
-				for i in b._chars.size():
-					ys[b._char_y[i]] = true
-					assert_true(b._char_x[i] + b._char_w[i] <= b._mid_w * b.sc, "na tkaninie: " + what)
-					assert_true(b._char_y[i] - cap * b._char_fs[i] > 0.0 and b._char_y[i] < b._big_h(), what)
-				assert_eq(ys.size(), 2 if variant == "a" else 1, "liczba linijek: " + what)
-				assert_true(b.position.y + b.size.y <= s._info.position.y, "nie zachodzi na dokument")
-	DB.balance.override("ui.hero_banner.variant", was)
-	assert_lt(s._info.position.y + CharInfoBody.H, s._stones.position.y, "dokument nad kamieniami")
-	TranslationServer.set_locale("en")
-
-
-func test_big_banner_leaves_and_returns() -> void:
-	for motion in [false, true]:
-		Settings.set_value(&"reduce_motion", motion)
-		var b := ScreenBannerBig.attach_big(self, "CHAR_BUTCHER_NAME")
-		autofree(b)
-		b.play_out()
-		b._process(0.03)
-		b.play_out()  # drugie zejście nie zaczyna od nowa
-		b._process(1.0)
-		assert_eq(b._shown(), 0.0, "schowany")
-		b.play_in()
-		b._process(0.1)
-		b.play_out()  # przerwane wejście schodzi z miejsca, w którym było
-		assert_lt(b._shown(), 1.01)
-		b.play_in()
-		b._process(1.0)
-		assert_false(b.busy(), "stoi")
-		assert_eq(b.modulate.a, 1.0)
-		assert_eq(b._shift(0.0), Vector2.ZERO)
-
-
 func test_unlock_caption_at_bottom_in_doc_font() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
@@ -266,18 +217,28 @@ func test_worker_card_fits_paper() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
 		for c: Dictionary in GameAPI.snapshot()["characters"]:
-			var host := Control.new()
-			add_child_autofree(host)
-			CharInfoBody.fill(host, c)
+			var info := CharInfoBody.card()
+			add_child_autofree(info)
+			var body := CharInfoBody.body_of(info)
+			CharInfoBody.fill(body, c)
 			await wait_process_frames(1)
-			for l: Label in host.find_children("*", "Label", true, false):
+			var h := body.size.y
+			assert_eq((info.get_node(^"Page") as Control).size.y, h, "kartka na wysokość treści")
+			assert_eq((info.get_node(^"Page/Paper") as Control).size.y, h + CharInfoBody.SHADOW.y, "papier też")
+			assert_between(h, CharInfoBody.MIN_H, CharInfoBody.H)
+			var end := 0.0
+			for l: Label in info.find_children("*", "Label", true, false):
+				var what := "%s %s: %s" % [c["id"], locale, l.text]
 				var r := l.get_global_rect()
-				assert_true(r.end.x <= CharInfoBody.W and r.end.y <= CharInfoBody.H - 10.0,
-					"%s %s: %s" % [c["id"], locale, l.text])
+				end = maxf(end, r.end.y)
+				assert_true(r.end.x <= CharInfoBody.W and r.end.y <= h - 30.0, what)
+				if l.autowrap_mode != TextServer.AUTOWRAP_OFF:
+					assert_lte(l.get_line_count() * (l.get_line_height() + CharInfoBody.LEAD), ceili(l.size.y), what)
+			assert_gt(end, h - 60.0, "bez pustego dołu: %s %s" % [c["id"], locale])
 	TranslationServer.set_locale("en")
 
 
-## Ładunki: liczba i kaptur na osi nazwy mocy, po prawej, bez napisu; zalet i wad karta nie pokazuje.
+## Ładunki: liczba i kaptur na osi nazwy mocy, po prawej, bez napisu.
 func test_card_shows_charges_as_icon_and_number() -> void:
 	for locale: String in ["pl", "en"]:
 		TranslationServer.set_locale(locale)
@@ -292,7 +253,8 @@ func test_card_shows_charges_as_icon_and_number() -> void:
 				assert_does_not_have(labels, tr(key))
 			var icon := host.find_children("Charges", "TextureRect", true, false)[0] as TextureRect
 			assert_eq(icon.tooltip_text, tr("UI_CS_CHARGES"))
-			assert_eq(icon.texture, UiAssets.texture(&"icon_charge_hood"), "jeden czarny kaptur dla każdej klasy")
+			assert_eq(icon.texture, LevelPaper.scaled(&"icon_charge_hood", CharInfoBody.ICON_SIZE),
+				"jeden czarny kaptur dla każdej klasy")
 			var kind := PanelCrest.kind_of(StringName(str(c["id"])))
 			var stone: Color = CharEnterFx.colors(str(c["id"]))["glow"]
 			var by_stone := {Pal.BONE: &"white", Pal.ALARM: &"red", Pal.GRACE: &"green", Pal.VOLT: &"blue"}
@@ -345,19 +307,40 @@ func test_banner_cloth_covers_longest_title() -> void:
 		for key: String in ["UI_PAUSE_TITLE", "UI_SETTINGS_TITLE", "UI_CREDITS_TITLE"]:
 			var b := ScreenBannerCenter.attach_center(self, key)
 			autofree(b)
-			assert_true(b._len() * 2 - BannerCloth.TAIL <= tex.get_width() / BannerCloth.RES, key)
-			var w := b._char_x[-1] + b._char_w[-1] - b._char_x[0]
-			assert_true(w <= b._mid_w * 2 * b.sc, "napis na pasie jednej długości: %s" % b._label.text)
+			assert_true(b.half_len() * 2 - BannerCloth.TAIL <= tex.get_width() / BannerCloth.RES, key)
+			var w := -b._char_x[0] * 2.0
+			assert_true(w <= b.HALF_W * 2 * b.SC, "napis na pasie jednej długości: %s" % b._label.text)
 
 
 ## Napis równo od góry i od dołu tkaniny – środek wersalików w jej środku, każdy rozmiar sztandaru.
 func test_banner_caps_in_the_middle_of_cloth() -> void:
-	for it: Array in [[ScreenBanner.SCALE, ScreenBanner.FONT_SIZE], [ScreenBannerBig.SC, ScreenBannerBig.BIG_FONT],
-			[ScreenBannerCenter.CENTER_SC, 67]]:
+	for it: Array in [[ScreenBanner.SCALE, ScreenBanner.FONT_SIZE], [ScreenBannerCenter.SC, ScreenBannerCenter.FONT]]:
 		var cap := CharInfoBody.ink_box(BannerCloth.font(), it[1], "H")
 		var h: float = BannerCloth.HEIGHT * it[0]
 		assert_almost_eq(ScreenBanner.baseline(h, it[1]) + cap.get_center().y, h * 0.5, 1.6, str(it))
 	TranslationServer.set_locale("en")
+
+
+## Bez sztandaru (autor 30.12.2026): karta u góry ekranu, na niej nazwa klasy, opis klasy i pod nimi moc.
+func test_class_name_and_description_on_sheet() -> void:
+	var s := _screen("butcher")
+	assert_null(s.get_node_or_null(^"ScreenBanner"), "bez sztandaru")
+	assert_eq(s._info.position, CharInfoBody.CARD_POS)
+	assert_true(s._info.position.y + CharInfoBody.H < s._stones.position.y, "dokument nad kamieniami")
+	_click_stone(s, "penitent")
+	assert_eq(_title(s), ScreenBanner.title_case(tr("CHAR_PENITENT_NAME")))
+	var title := s._body.get_node(^"About/Title") as Label
+	assert_eq(title.get_theme_font(&"font"), BannerCloth.font())
+	var desc := s._body.get_node(^"About").get_child(-1) as Label
+	assert_eq(desc.text, tr("CHAR_PENITENT_DESC"))
+	assert_lt(title.position.y, desc.position.y, "opis pod nazwą")
+	assert_lt(desc.position.y + desc.size.y, (s._body.get_node(^"Power") as Control).position.y + 12.0)
+	var u: CharacterUnlockScreen = UNLOCK.instantiate()
+	u.setup({"character": "gambler"})
+	add_child_autofree(u)
+	u._art.skip()
+	assert_true(u._info.visible)
+	assert_eq(u._info.position, CharInfoBody.CARD_POS)
 
 
 func test_info_panel_without_start_machine() -> void:
@@ -374,7 +357,7 @@ func test_unlock_screen_has_only_continue() -> void:
 	var buttons := u.find_children("*", "Button", true, false)
 	assert_eq(buttons.size(), 1, "tylko jeden przycisk")
 	assert_eq(buttons[0].name, &"Continue")
-	assert_eq(u._banner.title_key, "CHAR_BUTCHER_NAME")
+	assert_null(u.get_node_or_null(^"ScreenBanner"), "bez sztandaru")
 
 
 func test_continue_after_unlock_preselects_new_character() -> void:
@@ -394,11 +377,11 @@ func test_unlock_paints_then_continue_skips_first() -> void:
 	u.setup({"character": "gambler"})
 	add_child_autofree(u)
 	assert_true(u._art.busy(), "malowanie trwa")
-	assert_false(u._banner.visible, "sztandar dopiero pod koniec malowania")
+	assert_false((u.get_node(^"Caption") as Control).visible, "napis dopiero pod koniec malowania")
 	assert_false(u._info.visible, "karta dopiero na gotowym obrazie")
 	u._continue()  # pierwsze naciśnięcie – tylko dokończ obraz
 	assert_false(u._art.busy(), "pominięcie – obraz gotowy")
-	assert_true(u._banner.visible, "sztandar po pominięciu")
+	assert_true((u.get_node(^"Caption") as Control).visible, "napis po pominięciu")
 	assert_true(u._info.visible, "karta pracownika po namalowaniu")
 	var texts := u._info.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	assert_has(texts, tr("UI_CREST_GAMBLER_NAME"))
@@ -427,20 +410,37 @@ func test_paint_processes_only_while_painting() -> void:
 	assert_true(early.is_processing())
 
 
-## Cecha postaci (Gorąca seria) na dole karty zamiast notki; reszta postaci – notka.
-func test_card_shows_character_trait() -> void:
+## Plusy i minusy z neonowym znakiem, umiejętność pasywna pod nagłówkiem bez znaku; bez nich nie ma też linii.
+func test_card_lists_pluses_minuses_and_passive() -> void:
+	var want := {"condemned": [0, 0, false], "butcher": [1, 1, false], "penitent": [1, 1, false],
+		"gambler": [0, 1, true], "clockmaker": [0, 0, false]}
 	for c: Dictionary in GameAPI.snapshot()["characters"]:
-		var info := CharInfoBody.card()
-		add_child_autofree(info)
-		var body := CharInfoBody.body_of(info)
+		var id := str(c["id"])
+		var body := Control.new()
+		add_child_autofree(body)
 		CharInfoBody.fill(body, c)
-		var row := body.get_node_or_null("Trait")
-		assert_eq(row != null, str(c.get("trait_key", "")) != "", str(c["id"]))
-		if row == null:
+		var list := body.get_node_or_null("Traits")
+		assert_eq(list != null, want[id] != [0, 0, false], id)
+		assert_eq(body.get_node_or_null("TraitsRule") != null, list != null, "linia tylko z listą: " + id)
+		if list == null:
 			continue
-		var texts := row.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-		assert_has(texts, tr(str(c["trait_name_key"])))
-		assert_has(texts, tr(str(c["trait_key"])).format(c["trait_args"]))
+		var signs := list.get_children().filter(func(n: Node) -> bool: return n is CharInfoBody.NeonSign)
+		assert_eq(signs.filter(func(n: CharInfoBody.NeonSign) -> bool: return n.plus).size(), want[id][0], id)
+		assert_eq(signs.filter(func(n: CharInfoBody.NeonSign) -> bool: return not n.plus).size(), want[id][1], id)
+		for mark: Control in signs:  # oś wersalików pierwszej linijki obok
+			var line := list.get_child(mark.get_index() + 1) as Label
+			assert_almost_eq(mark.get_rect().get_center().y, _ink_rect(line, "H").get_center().y, 0.6, line.text)
+		var texts := list.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		for t: String in texts:
+			assert_false(t.contains("{"), "liczby wstawione: " + t)
+		var key := id.to_upper()
+		if want[id][0] > 0:
+			assert_has(texts, tr("CHAR_%s_PLUS_1" % key).format(c["boon_args"]))
+		if want[id][1] > 0:
+			assert_has(texts, tr("CHAR_%s_MINUS_1" % key).format(c["bane_args"]))
+		if want[id][2]:
+			assert_has(texts, tr("CHAR_%s_PASSIVE" % key).format(c["trait_args"]))
+			assert_has(texts, "%s · %s" % [tr("CHAR_PASSIVE_LABEL"), tr(str(c["trait_name_key"]))])
 
 
 # --- poziom trudności (LevelTag, LevelModal) ---

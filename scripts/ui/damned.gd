@@ -49,6 +49,9 @@ const DIE_S := 0.55  # upadek bez taśmy
 const DIE_DEG := 78.0
 const BAR := Vector2(52, 4)  # pasek życia bez obrysu
 const BAR_UP := 9.0
+const WANTED := &"reel_sym_wanted"  # znak nad stworem z listu gończego
+const WANTED_PX := 42.0
+const WANTED_UP := 6.0
 const CLAW := 27.0  # długość rysy
 const CLAW_U := 3.0
 
@@ -89,6 +92,7 @@ var _fade := 0.0  # > 0 pojawia się
 var _attack_t := 0.0
 var _claw: Control
 var _mat := LOOK.material()
+var _marked := false  # kontur stwora z listu gończego
 var _act := &""  # trwający gest
 var _act_t := 0.0
 var _act_side := 1.0
@@ -381,8 +385,11 @@ func _draw_claw() -> void:
 				Pal.BONE if k == 1 else Pal.ALARM)
 
 
-## Cienki pasek nad głową, dopiero gdy stwór oberwał.
+## Cienki pasek nad głową, dopiero gdy stwór oberwał; stwór z listu gończego ma nad nim list.
 func _draw_bar() -> void:
+	if on_road and bool(victim.get("wanted", false)):
+		var at := Vector2(-WANTED_PX * 0.5, -fig_h() - BAR_UP - WANTED_UP - WANTED_PX).round()
+		_bar.draw_texture_rect(UiAssets.texture(WANTED), Rect2(at, Vector2.ONE * WANTED_PX), false)
 	var top := float(victim.get("hp_max", 0))
 	var hp := float(victim.get("hp", 0))
 	if not on_road or top <= 0.0 or hp >= top or hp <= 0.0:
@@ -403,6 +410,9 @@ func _fit() -> void:
 
 
 func _build() -> void:
+	if _marked != bool(victim.get("wanted", false)):
+		_marked = not _marked
+		LOOK.mark_wanted(_mat, _marked)
 	var weight := StringName(str(victim.get("weight", "")))
 	var def := DB.victim(weight) as VictimDef
 	var art: StringName = def.art_id if def != null and def.art_id != &"" else StringName("victim_%s" % weight)

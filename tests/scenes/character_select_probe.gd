@@ -1,4 +1,4 @@
-# Sonda ekranu wyboru postaci i planszy odblokowania (Grafik, 21.12.2026 – ilustracja na cały ekran, sztandar,
+# Sonda ekranu wyboru postaci i planszy odblokowania (Grafik, 21.12.2026 – ilustracja na cały ekran, karta,
 # kamienie postaci, cięcie w motywie postaci). Ekran stawiany wprost (bez main.tscn), Meta ustawiona z argumentów.
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/character_select_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 8 -- \
@@ -23,7 +23,6 @@
 #   --done=<0|1|2> – poziom ukończenia postaci --char (odznaka)
 #   --marks=<clean,nimbus,sulphur> – zdobyte znaki klasy postaci --char; --hover-mark=<id> – kursor nad znakiem
 #   --hover-done=1 – kursor nad odznaką ukończenia; --tone=1 – znaki i odznaka w kolorze
-#   --banner=a|b|c – układ sztandaru (ui.hero_banner.variant)
 #   --hover   – kursor nad kamieniem tej postaci (stan najechania)
 extends Node
 
@@ -103,8 +102,6 @@ func _ready() -> void:
 			_no_begin = v != "0"
 		elif a.begins_with("--tone="):
 			DB.balance.override("ui.char_marks.tone", int(v))
-		elif a.begins_with("--banner="):
-			DB.balance.override("ui.hero_banner.variant", v)
 		elif a.begins_with("--style="):
 			CharEnter3D.style = v
 		elif a == "--mem=1":

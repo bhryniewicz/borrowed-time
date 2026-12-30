@@ -97,6 +97,7 @@ func test_route_stop_has_new_shelf() -> void:
 		var price := Run.counter.reset_price()
 		assert_true(Flow.until(PhaseSystem.OFFER))
 		assert_true(Flow.act(&"stay_floor"))
+		Flow.go_on()
 		assert_eq(Run.phase.phase, PhaseSystem.SHOP)
 		assert_eq(Run.counter.shelf.has(COIL) and Run.counter.shelf.has(KEY), on)
 		assert_eq(rec.call(&"count", "counter_restocked"), int(on))

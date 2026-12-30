@@ -3,6 +3,7 @@
 // `still` – klatka dla „Ogranicz ruch”, `hold` – klatka, na której schemat stoi, póki rysuje się tusz.
 import * as K from './prizekit.js';
 import * as M from './models.js';
+import { trap } from '/ruch.js';
 const { THREE, add, grp, mat, box, ball, tube, seg, lerp, clamp, smooth, outC, inC, backOut, wob, Drops, rng } = K;
 
 const out = (g, t, a, b) => {  // wyjście: przysiad i zapadnięcie w punkt
@@ -318,57 +319,19 @@ function jackpot() {
   } };
 }
 
-// Ocalony: skute dłonie szarpią łańcuch, łańcuch pęka, dłonie składają się do modlitwy. Światło łaski (gładkie) – ../survivor_light/.
+// Złapany demon: kapsuła osiada niżej i otwiera się, demon spada z góry w zieloną ciecz, pokrywa się zatrzaskuje, kapsuła
+// skacze i świeci (ruch wspólny z taśmą automatu: ikony/G1/kapsula/ruch.js). Gładki blask – ../survivor_light/.
 function survivor() {
-  const scene = new THREE.Scene(), T = { snap: 0.46, hit: 0.9, out: 2.28, end: 2.48 }, r = rng(31);
-  const g = grp(scene, 0, 0), turn = grp(g, 0, 2);
-  turn.scale.setScalar(0.96);
-  turn.rotation.set(0.10, 0.62, 0);
-  const side = [-1, 1].map((q) => {
-    const arm = grp(turn), h = M.hand(arm, q), low = grp(arm, q * 5.5, -27, -1);
-    const sl = M.sleeve(low, q > 0 ? 5 : 11), cf = grp(arm, q * 5.6, -22, -1);
-    M.cuff(cf);
-    return { q, arm, h, low, sl, cf };
-  });
-  const N = 9, links = [...Array(N)].map((_, i) => ({ g: M.link(turn, i % 2), v: [(i - 4) * 26 + (r() - 0.5) * 40, 60 + r() * 80, 40 + r() * 50], w: [(r() - 0.5) * 24, (r() - 0.5) * 24] }));
-  const chip = new Drops(scene, null, [...Array(34)].map((_, i) => { const a = r() * 6.2832, s = 60 + r() * 130;
-    return { p: [0, -22, 34], v: [Math.cos(a) * s, Math.sin(a) * s + 30, 0], t0: T.snap, r: 0.6 + r() * 0.8, life: 0.22 + r() * 0.3, m: mat('BbFB'[i % 4], K.FX, { flat: true }) }; }),
-  { g: 260, geo: box(1.8, 1.8, 1.8, 0.1) });
-  const st = star(scene);
+  const scene = new THREE.Scene(), T = { snap: 0.3, hit: 0.9, lid: 1.2, out: 2.28, end: 2.48 };
+  const g = grp(scene), c = M.trapped(g, 27), st = star(scene);
+  const S = { open: T.snap, fall: 0.5, hit: T.hit, shut: T.lid, calm: 2.6, top: 3.7 };
   return { T, scene, update(t) {
-    const b = t - T.hit, c = t - T.snap;
+    c.at(trap(t, S, true));
     out(g, t, T.out, T.end);
     land(g, t);
-    // dwa szarpnięcia łańcucha, przy drugim pęka; potem dłonie składają się z rozpędu
-    const pull = Math.sin(seg(t, 0.12, 0.27) * Math.PI) * 0.6 + smooth(seg(t, 0.32, T.snap));
-    const fold = c < 0 ? 0 : seg(t, T.snap + 0.13, T.hit) ** 2.2, fling = c < 0 ? 0 : wob(c, 2.2, 7) * 7;
-    const gap = b >= 0 ? wob(b, 7, 11) * 1.6 : lerp(25 + pull * 7 + fling, 0, fold), open = b >= 0 ? 0 : 1 - fold;
-    const shake = c < 0 ? pull * Math.sin(t * 95) * 0.8 : 0;
-    const calm = smooth(seg(b, 0.15, 0.6)), rise = calm * (4 + Math.sin((b - 0.15) * 3.6) * 1.1);
-    turn.rotation.y = lerp(0.12, 0.62, b >= 0 ? 1 : smooth(fold));
-    g.position.y = rise - wob(b, 7, 9) * 3;
-    side.forEach(({ q, arm, h, low, cf }) => {
-      arm.position.set(q * gap + shake, -open * 3 - Math.abs(fling) * 0.3, 0);
-      arm.rotation.z = -q * open * (0.16 + pull * 0.10);
-      arm.rotation.y = q * open * 0.55;  // otwarte dłonie widać od wnętrza
-      low.rotation.z = q * lerp(0.30, 0.10, open);
-      h.fingers.forEach((f, i) => { f.rotation.x = open * (1.5 - i) * -0.10; f.rotation.z = q * open * (0.26 + 0.06 * i + pull * 0.22); });
-      h.thumb.rotation.x = open * 0.42;
-      const d = Math.max(0, c);  // obręcz spada razem z łańcuchem
-      cf.position.set(q * (5.6 + d * 34), -22 + d * 30 - 260 * d * d, -1 + d * 20);
-      cf.rotation.z = -q * d * 5;
-      cf.visible = d < 0.62;
-    });
-    links.forEach((l, i) => {
-      const s = i / (N - 1), x0 = -gap - 5, sag = (1 - Math.min(1, pull)) * 9 + 2;
-      if (c < 0) { l.g.position.set(lerp(x0, -x0, s) + shake, -24 - Math.sin(s * Math.PI) * sag, 13 + Math.sin(s * Math.PI) * 6); l.g.rotation.z = Math.cos(s * Math.PI) * -sag * 0.05; l.g.scale.setScalar(1); l.g.visible = true; return; }
-      l.g.visible = c < 0.6;
-      l.g.position.set(lerp(-30, 30, s) + l.v[0] * c, -24 + l.v[1] * c - 200 * c * c, 16 + l.v[2] * c);
-      l.g.rotation.set(l.w[0] * c, 0, l.w[1] * c);
-      l.g.scale.setScalar(Math.min(1, (0.6 - c) / 0.2) + 0.001);
-    });
-    chip.at(t);
-    st.visible = c >= 0 && c < 0.2; st.position.set(0, -24, 60); st.scale.setScalar(1.1 * Math.sin(seg(c, -0.02, 0.2) * Math.PI) + 0.01); st.rotation.z = c * 4;
+    g.position.y = -14 * smooth(seg(t, 0.06, T.snap));
+    const b = t - T.lid;
+    st.visible = b >= 0 && b < 0.2; st.position.set(-16, 6, 60); st.scale.setScalar(1.2 * Math.sin(seg(b, -0.02, 0.2) * Math.PI) + 0.01); st.rotation.z = b * 4;
   } };
 }
 

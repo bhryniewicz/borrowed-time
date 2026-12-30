@@ -48,6 +48,11 @@ func test_masks_exist_for_every_character() -> void:
 		assert_true(CharEnterFx.COL.has(StringName(id)), "kolor %s" % id)
 
 
+## Nazwa klasy na karcie leżącej na wierzchu.
+func _title(s: CharacterSelectScreen) -> String:
+	return (s._body.get_node(^"About/Title") as Label).text
+
+
 func test_cut_swaps_content_and_can_be_interrupted() -> void:
 	assert_between(CharArtStage.duration(), 0.75, 0.9, "wejście ok. 0,8 s")
 	var s := _screen()
@@ -56,7 +61,7 @@ func test_cut_swaps_content_and_can_be_interrupted() -> void:
 	s.pick(2)  # przerwanie w pierwszej klatce
 	assert_signal_emit_count(s, "character_previewed", 2)
 	await wait_seconds(CharEnterFx.DURATION + 0.4)
-	assert_eq(s._banner.title_key, "CHAR_PENITENT_NAME", "treść po wejściu")
+	assert_eq(_title(s), ScreenBanner.title_case(tr("CHAR_PENITENT_NAME")), "treść po wejściu")
 	assert_eq(s._info.position.x, float(CharacterSelectScreen.MARGIN), "tabliczka na miejscu")
 	assert_eq(s._info.get_child_count(), 1, "stare kartki zniknęły")
 	var page := s._info.get_node(^"Page") as Control
@@ -66,8 +71,6 @@ func test_cut_swaps_content_and_can_be_interrupted() -> void:
 	for l: Label in s._body.find_children("*", "Label", true, false):
 		assert_eq(l.modulate.a, 1.0, "liczba dobita: %s" % l.text)
 		assert_eq(l.scale, Vector2.ONE)
-	assert_eq(s._banner.position.x, 0.0, "sztandar na miejscu")
-	assert_false(s._banner.busy())
 	assert_false(s._art.busy())
 
 
@@ -93,7 +96,7 @@ func test_rapid_picks_do_not_queue() -> void:
 		await wait_seconds(0.05)
 	assert_eq(str(s._cur()["id"]), "condemned")
 	await wait_seconds(CharEnterFx.DURATION + 0.4)
-	assert_eq(s._banner.title_key, "CHAR_CONDEMNED_NAME")
+	assert_eq(_title(s), ScreenBanner.title_case(tr("CHAR_CONDEMNED_NAME")))
 	assert_eq(s._info.get_child_count(), 1, "bez zaległych kartek")
 	assert_false(s._art.busy())
 

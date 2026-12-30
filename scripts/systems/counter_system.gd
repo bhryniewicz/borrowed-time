@@ -337,6 +337,11 @@ func buy(id: StringName, params: Dictionary = {}) -> Dictionary:
 	return payload
 
 
+## Towar za darmo (spotkanie gift): sam efekt, bez zaplaty, polki i licznika zakupow.
+func grant(id: StringName, source: StringName) -> void:
+	effects.apply_effect(resolved_effect(DB.counter_item(id)), source)
+
+
 ## Efekt pozycji z liczbami rozwiazanymi z balance.json, celem (machine) i zetonem (chip) – gotowy do apply_effect.
 func resolved_effect(it: Dictionary, params: Dictionary = {}) -> Dictionary:
 	var effect: Dictionary = (it.get("effect", {}) as Dictionary).duplicate(true)

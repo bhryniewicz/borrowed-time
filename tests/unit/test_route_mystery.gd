@@ -12,7 +12,8 @@ const NAMES := ["choice_offered", "choice_picked", "room_mystery_revealed", "rou
 const PICK: StringName = &"choice_pick"
 const PATH := "phase.route.choice."
 const FIRM := {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1}
-const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event"]
+const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event",
+	"crystal", "gift", "wager"]
 ## Sala, drzwi zamiast drugiej sali, sala, horda; drugi plan tylko po to, zeby pierwsze pietro nie mialo bossa glownego.
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
@@ -135,7 +136,7 @@ func test_pool_has_every_room_but_main_boss() -> void:
 	for _i in n:
 		var id := str(Rng.pick_weighted(Choice.MYSTERY_STREAM, pool.keys(), pool.values()))
 		hits[id] = int(hits.get(id, 0)) + 1
-	assert_almost_eq(hits["mini_boss"] / float(n), 3.0 / 16.0, 0.02)
+	assert_almost_eq(hits["mini_boss"] / float(n), 3.0 / 19.0, 0.02)
 	Flow.stop()
 	_open()
 	assert_false(Choice.mystery_pool(Run.phase).has("event"), "bez firmy nie ma oferty")
@@ -154,7 +155,8 @@ func test_never_main_boss_on_last_floor() -> void:
 # --- po wejsciu ------------------------------------------------------------------------------------------------
 
 func test_room_plays_like_its_kind() -> void:
-	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY}
+	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY,
+		"crystal": PhaseSystem.ENCOUNTER, "gift": PhaseSystem.ENCOUNTER, "wager": PhaseSystem.ENCOUNTER}
 	for id: String in ROOMS:
 		rec.call(&"stop")
 		rec = Recorder.new(NAMES)
@@ -195,6 +197,7 @@ func _beat_mini() -> bool:
 	assert_true(Flow.take_reward())
 	assert_eq(Run.phase.phase, PhaseSystem.OFFER)
 	assert_true(Flow.act(&"stay_floor"))
+	Flow.go_on()
 	return Run.phase.phase == PhaseSystem.BREAK
 
 
@@ -293,6 +296,7 @@ func test_route_gap_keeps_away_from_choice_and_mystery() -> void:
 func test_route_chance_from_data() -> void:
 	DB.balance.override(PATH + "mystery.route.chance", 0.3)
 	DB.balance.override(PATH + "mystery.route.max_per_floor", 99)
+	DB.balance.override("phase.route.encounters.enabled", false)
 	var hits := 0
 	var rooms := 0
 	for s in 2000:
@@ -306,6 +310,7 @@ func test_route_chance_from_data() -> void:
 
 ## Strumien „?” jest osobny: reszta trasy taka sama; ten sam seed = te same miejsca.
 func test_route_mystery_does_not_move_the_rest() -> void:
+	DB.balance.override("phase.route.encounters.enabled", false)  # staja w salach, ktore zostaly wolne
 	var made: Array = []
 	for chance: float in [0.0, 1.0, 1.0]:
 		DB.balance.override(PATH + "mystery.route.chance", chance)
@@ -347,7 +352,8 @@ func test_route_mystery_tells_nothing_before_entry() -> void:
 
 ## „?” przed wejsciem, w srodku i po nim; w srodku zwykly pokoj wylosowanego rodzaju, bez zadnej decyzji.
 func test_route_room_plays_like_its_kind_and_stays_a_question_mark() -> void:
-	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY}
+	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY,
+		"crystal": PhaseSystem.ENCOUNTER, "gift": PhaseSystem.ENCOUNTER, "wager": PhaseSystem.ENCOUNTER}
 	for id: String in ROOMS:
 		rec.call(&"stop")
 		rec = Recorder.new(NAMES + ["route_node_entered"])
@@ -394,6 +400,7 @@ func test_route_mini_boss_next_to_mini_boss() -> void:
 			assert_true(Flow.until(PhaseSystem.OFFER))
 			assert_eq(_snap()["offer"]["next_wave"], {"kind": "mystery", "count": 0}, "oferta nie zdradza sali")
 			assert_true(Flow.act(&"stay_floor"))
+			Flow.go_on()
 		else:
 			_enter_route_room()
 		assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
@@ -470,11 +477,12 @@ func _start_route(only: String, life_seed: int = Flow.SEED) -> void:
 	Flow.start(o, [_route_plan(), _route_plan()], life_seed)
 
 
-## Konczy pierwsza sale; gra sama wchodzi na nastepny przystanek.
+## Konczy pierwsza sale i idzie dalej, na nastepny przystanek.
 func _enter_route_room() -> void:
 	assert_true(Flow.act(&"start_wave"))
 	for _i in DB.balance.s_to_ticks(200.0):
 		if Run.phase.phase != PhaseSystem.WAVE:
+			Flow.go_on()
 			return
 		GameAPI.advance(1)
 	fail_test("pierwsza sala sie nie skonczyla")

@@ -1,6 +1,6 @@
 extends GutTest
-# Alembik – 3 komory (17.12.2026, AlembicChambers): komory = kotly (start + kupione do cauldrons_max), zamkniete
-# "locked" z cena, Ocalony z automatu do pierwszej wolnej, alembic_inserted, snapshot alembic.chambers, zapis.
+# Alembik – 3 komory (17.12.2026, AlembicChambers): komory = kotly, wszystkie otwarte
+# od startu zycia, Ocalony z automatu do pierwszej wolnej, alembic_inserted, snapshot alembic.chambers, zapis.
 
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 
@@ -30,26 +30,16 @@ func _put(souls_value: int = 10) -> SurvivorSystem.SurvivorInst:
 	return s
 
 
-func _open_all() -> void:
-	Run.souls = 10000
-	while Run.survivors.cauldrons.size() < Run.survivors.cauldrons_max():
-		Run.survivors.buy_cauldron()
-
-
 func test_three_chambers_in_snapshot() -> void:
 	var a: Dictionary = Run.snapshot()["alembic"]
 	var ch: Array = a["chambers"]
-	assert_eq(ch.size(), 3, "3 komory (start + kupowane)")
-	assert_eq(ch.size(), Run.survivors.cauldrons_max())
-	assert_eq(ch[0]["state"], "empty")
-	assert_eq(ch[1]["state"], "locked")
-	assert_eq(int(ch[1]["unlock_cost"]), Run.survivors.next_cauldron_cost())
-	assert_eq(int(ch[2]["unlock_cost"]), -1, "cena tylko przy pierwszej zamknietej")
-	assert_null(ch[0]["occupant"])
+	assert_eq(ch.size(), 3, "3 komory")
+	for c: Dictionary in ch:
+		assert_eq(c["state"], "empty")
+		assert_null(c["occupant"])
 
 
 func test_brew_takes_first_free_chamber() -> void:
-	_open_all()
 	_put()
 	var s := _put()
 	assert_eq(Run.survivors.cauldrons[1].survivor, s)
@@ -70,7 +60,8 @@ func test_brew_takes_first_free_chamber() -> void:
 func test_busy_chamber_and_collect() -> void:
 	DB.balance.override("survivors.alembic_weights.common",
 		{"quartz": 0, "garnet": 100, "amethyst": 0, "onyx": 0, "opal": 0})
-	_put()
+	for i in 3:
+		_put()
 	assert_eq(Run.survivors.can_alembic()["why"], SurvivorSystem.WHY_NO_CAULDRON)
 	GameAPI.advance(Run.survivors.alembic_ticks())
 	var ch: Array = Run.snapshot()["alembic"]["chambers"]
@@ -92,7 +83,6 @@ func test_progress_and_eta() -> void:
 
 
 func test_save_roundtrip_chambers() -> void:
-	_open_all()
 	var s := _put()
 	GameAPI.advance(10)
 	var before: Array = Run.snapshot()["alembic"]["chambers"]
@@ -103,3 +93,20 @@ func test_save_roundtrip_chambers() -> void:
 	assert_eq(after[0]["state"], "brewing")
 	assert_eq(int(after[0]["occupant"]["id"]), s.id)
 	assert_almost_eq(float(after[0]["eta_s"]), float(before[0]["eta_s"]), 0.001)
+
+
+## Zapis sprzed 29.12.2026: jeden kociol i licznik kupionych – po wczytaniu 3 kotly, zajety bez zmian.
+func test_old_save_with_one_cauldron_gets_three() -> void:
+	var s := _put()
+	GameAPI.advance(10)
+	var left := Run.survivors.cauldrons[0].left_ticks
+	Run.survivors.cauldrons.resize(1)
+	var d := Save.run_to_dict()
+	var st: Dictionary = JSON.to_native(d["state"])
+	st["systems"]["survivors"]["cauldrons_bought"] = 0
+	d["state"] = JSON.from_native(st)
+	assert_eq(Save.apply_run_dict(JSON.parse_string(JSON.stringify(d))), "")
+	assert_eq(Run.survivors.cauldrons.size(), 3)
+	assert_eq(Run.survivors.free_cauldrons(), 2)
+	assert_eq(Run.survivors.cauldrons[0].survivor.id, s.id)
+	assert_eq(Run.survivors.cauldrons[0].left_ticks, left)

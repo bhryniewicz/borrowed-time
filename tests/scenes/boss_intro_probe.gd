@@ -16,7 +16,7 @@ func _setup() -> void:
 		get_tree().quit(1)
 		return
 	_arg["id"] = id
-	_arg["boss"] = "main" if pool == "main" else "mini"
+	_arg["boss"] = "main" if PhaseSystem.BossPool.is_main(id) else "mini"
 	await super._setup()
 	if _arg.has("film"):
 		await _film_run(float(_arg["film"]))

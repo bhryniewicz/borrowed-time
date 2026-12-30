@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
-KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery")
+KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery",
+         "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager")
 WIDE = ("boss", "floor_boss")
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
@@ -50,6 +51,16 @@ LUM = np.array([.3, .59, .11])
 # drugi wygląd „?”: zastępczy fiolet z ametystu Alembiku (crystalAmethyst.png), decyzja autora; do palety po akceptacji
 AMETHYST = [np.array([int(v[i:i + 2], 16) for i in (0, 2, 4)], float) for v in ("7a3ca6", "a462d2", "d4a8ee")]
 VIOLET = [AMETHYST[0], (AMETHYST[0] + AMETHYST[1]) / 2, AMETHYST[1], AMETHYST[1], (AMETHYST[1] + AMETHYST[2]) / 2]
+# znaki eventów (30.12.2026): kryształ w ametyście, papier paczki, płomyk Ektoplazmy, skała geody, jasna dłoń i sznurek
+RAMP |= {24: [AMETHYST[0] * .55, AMETHYST[0], AMETHYST[1], (AMETHYST[1] + AMETHYST[2]) / 2, AMETHYST[2]],
+         25: [mid("scab-dark", "gold-dark", .45), mid("gold-dark", "flesh-dark", .3), mid("gold-dark", "flesh", .5), mid("gold", "flesh", .55)],
+         26: [C["grace-dark"], mid("grace-dark", "grace", .6), C["grace"], C["grace"], mid("grace", "bone", .35)],
+         27: IRON[1:], 28: [C["flesh-dark"], C["flesh"], mid("flesh", "bone-shade", .6), C["bone-shade"], mid("bone-shade", "bone", .4)],
+         29: [C["flesh-dark"], C["flesh"], C["bone-shade"], C["bone-shade"]]}
+ENAMEL["crystal"] = [C["void"] * .7 + AMETHYST[0] * .1, C["void-2"] * .7 + AMETHYST[0] * .2, C["panel"] * .55 + AMETHYST[0] * .35,
+                     C["panel"] * .45 + AMETHYST[0] * .55]
+ENAMEL["gift_palm"] = ENAMEL["gift_parcel"] = ENAMEL["gift_flame"] = ENAMEL["battle"]
+ENAMEL["wager"] = [C["void-deep"], mid("void", "scab-dark", .5), mid("void-2", "scab-dark", .7), mid("scab-dark", "scab", .35)]
 VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 
 

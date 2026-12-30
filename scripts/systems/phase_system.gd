@@ -1,10 +1,13 @@
 # Petla pietra (24.12.2026; od 26.12.2026 jedyny przebieg gry). Pietro = depth
 # (nazwa „floor” to siatka Maszyn). Plany fal: data/floors.json (DB.floors.plans), liczby: balance.json → phase.
-# Fazy: PREP_START -(start_wave, bez limitu)-> WAVE -(sala pusta)-> BREAK | HORDE_READY; BREAK -(start_wave)-> WAVE;
+# Fazy: PREP_START -(start_wave, bez limitu)-> WAVE -(sala pusta)-> CLEARED -(advance_room)-> BREAK | HORDE_READY;
+#   BREAK -(start_wave)-> WAVE;
 #   HORDE_READY -(start_horde, bez limitu)-> HORDE -(boss padl i sala pusta)-> OFFER
-#   -(stay_floor)-> BREAK (przed horda HORDE_READY) | -(descend_floor)-> pietro nizej (PREP_START).
-#   Bez oferty (limit descend_offers_max, ostatnie pietro) horda przechodzi od razu do
-#   nastepnego wpisu. Koniec planu: tylko zejscie; na ostatnim pietrze won = true
+#   -(stay_floor)-> CLEARED | -(descend_floor)-> pietro nizej (PREP_START).
+#   Bez oferty (limit descend_offers_max, ostatnie pietro) po hordzie jest od razu CLEARED.
+# CLEARED (autor 30.12.2026): oprozniona sala, wave_idx to wciaz wygrany wpis (na trasie done). Gra sama nie idzie
+#   dalej: czeka bez limitu na advance_room, dopiero ona otwiera nastepny przystanek albo sale. Zegar jak przed PLAY.
+#   Koniec planu: tylko zejscie; na ostatnim pietrze won = true
 #   -> LifeSystem konczy bieg wygrana.
 # Dlugosc przebiegu: Depth (run_depth.gd) – boss glowny na pietrze base; z odblokowana glebia po nim OFFER z wyborem
 #   close_order (wygrana) | descend_floor (depths_total = dno).
@@ -36,8 +39,11 @@
 # „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
 # Pokoj „?” (przystanek mystery): to samo bez wyboru i bez wlasnej fazy – gracz od razu jest w wylosowanym pokoju.
-# Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _next_entry, floor_transition przy zejsciu.
-# Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny.
+# Spotkania (EncounterSystem, pole encounter, faza ENCOUNTER; phase.route.encounters): Krysztalarz, dar albo zaklad
+#   diabla przed mala sala albo w pokoju „?”; nakladka i pauza encounter, wyjscie: leave_encounter.
+# Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _enter_entry_room, floor_transition przy zejsciu.
+# Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny,
+#   na dnie glebi boss rodzaju pietra. Rodzaj glebszych pieter (pieklo, firmy, zwykle): FloorPath (pole paths).
 # Karta bossa pietra: BossCard (pole card, faza BOSS_CARD) – przed wejsciem do ostatniej sali pietra.
 # Uklad gniazd i drog pietra: pole layout, losowany przy wejsciu (RoomLayout.draw).
 # Sklad fali i wejscia: WavePaths, losowane na wejsciu do fazy z PLANNED (przed fala), pole incoming = zapowiedz.
@@ -53,8 +59,10 @@ const FloorGen := preload("res://scripts/systems/floor_gen.gd")
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
 const SideDeals := preload("res://scripts/systems/side_deal_system.gd")
 const RoomChoice := preload("res://scripts/systems/room_choice.gd")
+const Encounter := preload("res://scripts/systems/encounter_system.gd")
 const BossCard := preload("res://scripts/systems/boss_card.gd")
 const BossPool := preload("res://scripts/systems/boss_pool.gd")
+const FloorPath := preload("res://scripts/systems/floor_path.gd")
 const BossAbility := preload("res://scripts/systems/boss_abilities/_hub.gd")
 const FloorClock := preload("res://scripts/systems/floor_clock.gd")
 const PlayWait := preload("res://scripts/systems/play_wait.gd")
@@ -64,6 +72,7 @@ const Pool := preload("res://scripts/systems/creature_pool.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const WavePaths := preload("res://scripts/systems/wave_paths.gd")
 const WaveLoot := preload("res://scripts/systems/wave_loot.gd")
+const Wanted := preload("res://scripts/systems/wanted_letter.gd")
 const STREAM: StringName = &"phase"
 const PREP_START: StringName = &"prep_start"
 const WAVE: StringName = &"wave"
@@ -75,14 +84,16 @@ const REWARD: StringName = &"reward"
 const SHOP: StringName = &"shop"
 const EVENT: StringName = &"event"
 const CHOICE: StringName = &"choice"
+const ENCOUNTER: StringName = &"encounter"
 const BOSS_CARD: StringName = &"boss_card"
+const CLEARED: StringName = &"cleared"
 const MODE_BATTLE: StringName = &"battle"
 const MODE_PREP: StringName = &"prep"
 const KIND_WAVE := "wave"
 const KIND_HORDE := "horde"
 ## Fazy, ktore trwaja, az gracz je zakonczy.
-const UNTIMED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP, EVENT, CHOICE]
-## Fazy, w ktorych gracz stoi na przystanku trasy, a nie w sali.
+const UNTIMED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP, EVENT, CHOICE, ENCOUNTER, CLEARED]
+## Fazy, w ktorych gracz stoi na przystanku trasy, a nie w sali (poza spotkaniem: ENCOUNTER, rodzaj w encounter.kind).
 const STOPS: Array[StringName] = [SHOP, EVENT, CHOICE]
 ## Fazy, w ktorych czeka juz konkretna fala: jej sklad i wejscia sa wylosowane i zapowiedziane.
 const PLANNED: Array[StringName] = [PREP_START, BREAK, HORDE_READY, SHOP]
@@ -100,6 +111,7 @@ const ACTION_STAY: StringName = &"stay_floor"
 const ACTION_DESCEND: StringName = &"descend_floor"
 const ACTION_CLOSE: StringName = &"close_order"
 const ACTION_LEAVE_SHOP: StringName = &"leave_shop"
+const ACTION_ADVANCE: StringName = &"advance_room"
 const ACTION_DEBUG_SKIP: StringName = &"debug_skip_phase"
 const WHY_WRONG_PHASE: StringName = &"wrong_phase"
 const WHY_FLOOR_DONE: StringName = &"floor_done"
@@ -146,6 +158,8 @@ var bosses_killed: int = 0
 var last_pay: Dictionary = {}
 ## Lupy z zabojstw biezacej fali, wyplacane po niej.
 var loot: WaveLoot = WaveLoot.new()
+## Listy goncze z automatu: elitarne stwory najblizszej fali.
+var wanted: Wanted = Wanted.new()
 ## Czas dany na biezacego bossa (0 = walka na zegarze pietra).
 var boss_limit_s: float = 0.0
 var descend_offers_used: int = 0
@@ -170,11 +184,13 @@ var moves: Moves = Moves.new()
 var route: Route = Route.new()
 var card: BossCard = BossCard.new()
 var bosses: BossPool = BossPool.new()
+var paths: FloorPath = FloorPath.new()
 ## Umiejetnosc bossa biezacego wpisu (snapshot boss.ability).
 var ability: BossAbility = BossAbility.new()
 var clock: FloorClock = FloorClock.new()
 var play: PlayWait = PlayWait.new()
 var choice: RoomChoice = RoomChoice.new()
+var encounter: Encounter = Encounter.new()
 
 
 ## Namiastka dla scripts/ui (flagi phase.enabled nie ma od 26.12.2026): petla pietra jest zawsze.
@@ -284,8 +300,8 @@ func _info_of(kind: StringName) -> Dictionary:
 
 ## Trasa pietra dla UI i botow (opis wezla: floor_route.gd).
 func route_nodes() -> Array[Dictionary]:
-	return Route.nodes(plan, Readout.entries(self), depth, String(phase) if STOPS.has(phase) else "",
-		str(floor_firm.get("firm", "")))
+	var stop := encounter.kind if phase == ENCOUNTER else (String(phase) if STOPS.has(phase) else "")
+	return Route.nodes(plan, Readout.entries(self), depth, stop, str(floor_firm.get("firm", "")))
 
 
 ## Nakladka GameAPI (blokuje reszte akcji) = powod pauzy.
@@ -298,6 +314,8 @@ func overlay() -> StringName:
 		return Hourglass.PAUSE_BOSS_CARD
 	if phase == CHOICE:
 		return Hourglass.PAUSE_PHASE_CHOICE
+	if phase == ENCOUNTER:
+		return Hourglass.PAUSE_ENCOUNTER
 	return Hourglass.PAUSE_PHASE_OFFER if phase == OFFER and not won else &""
 
 
@@ -372,6 +390,8 @@ func actions() -> Array[Dictionary]:
 		return Run.side_deals.actions()
 	if phase == CHOICE:
 		return choice.actions()
+	if phase == ENCOUNTER:
+		return encounter.actions()
 	if phase == BOSS_CARD:
 		out.append(_action(BossCard.ACTION_DONE, true, &""))
 		return out
@@ -389,6 +409,8 @@ func actions() -> Array[Dictionary]:
 	out.append(_action(ACTION_START_HORDE, phase == HORDE_READY, WHY_WRONG_PHASE))
 	if phase == SHOP:
 		out.append(_action(ACTION_LEAVE_SHOP, true, &""))
+	if phase == CLEARED:
+		out.append(_action(ACTION_ADVANCE, true, &""))
 	if ability.held():
 		out.append(_action(BossAbility.ACTION_PASS, true, &""))
 	out.append_array(health.actions())
@@ -448,6 +470,13 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			var room := choice.pick(self, int(params["index"]))
 			_visit_stops(Route.CHOICE)
 			return room
+		Encounter.CrystalTrade.ACTION, Encounter.Gift.ACTION, Encounter.Wager.ACTION:
+			return encounter.decide(params)
+		Encounter.ACTION_LEAVE:
+			release()
+			var met := encounter.kind
+			encounter.leave(self)
+			_visit_stops(met)
 		SideDeals.ACTION_DOOR:
 			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)
 			plan[wave_idx]["door"] = chosen["door"]
@@ -456,13 +485,15 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			return chosen
 		ACTION_LEAVE_SHOP:
 			_visit_stops(Route.SHOP)
+		ACTION_ADVANCE:
+			_advance()
 		BossCard.ACTION_DONE:
 			_leave_card(true)
 		BossAbility.ACTION_PASS:
 			return ability.pass_up()
 		ACTION_STAY:
 			release()
-			_next_entry()
+			_set_phase(CLEARED)
 		ACTION_CLOSE:
 			release()
 			won = true
@@ -471,7 +502,8 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			release()
 			if depth >= depths_total:
 				depths_total = Depth.deep()
-			EventBus.emit(&"floor_descended", {"from": depth, "to": depth + 1, "left_s": Hourglass.sand_s()})
+			EventBus.emit(&"floor_descended", {"from": depth, "to": depth + 1, "left_s": Hourglass.sand_s(),
+				"path": paths.walk(depth + 1)})
 			moves.enter_floor(depth, depth + 1)
 			_enter_floor(depth + 1)
 		MachineHealth.ACTION_REPAIR:
@@ -490,7 +522,7 @@ func release() -> void:
 	clock.cancel()
 	play.cancel()
 	for why: StringName in [Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_SIDE_DEAL,
-			Hourglass.PAUSE_PHASE_CHOICE]:
+			Hourglass.PAUSE_PHASE_CHOICE, Hourglass.PAUSE_ENCOUNTER]:
 		if Hourglass.is_paused_by(why):
 			Hourglass.pop_pause(why)
 
@@ -548,9 +580,10 @@ func _enter_floor(to: int) -> void:
 	layout = RoomLayout.draw(layout)
 	plan = _floor_plan(depth).duplicate(true)
 	floor_firm = FloorFirm.roll(depth)
-	bosses.enter_floor(depth, Depth.base())
+	bosses.enter_floor(depth, Depth.base(), paths.current(), depth == Depth.deep())
 	wave_idx = 0
 	choice.enter_floor()
+	encounter.close()
 	descend_offers_used = 0
 	_clear_boss()
 	Run.battle.enter_floor()
@@ -562,7 +595,7 @@ func _enter_floor(to: int) -> void:
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
 	clock.begin()
 	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(), "layout": layout,
-		"boss": bosses.floor_id,
+		"boss": bosses.floor_id, "path": paths.current(),
 		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
 	_set_phase(PREP_START)
 	_announce_prep()
@@ -590,7 +623,7 @@ func _plan_entry() -> void:
 ## Id bossa biezacego wpisu (BossPool), po ktorym laduje sie umiejetnosc: z konca pietra, w srodku mini; "" = fala.
 func ability_boss() -> String:
 	var kind := _boss_of(entry())
-	return bosses.floor_id if kind != &"" and is_last_entry() else String(kind)
+	return BossPool.ability_of(bosses.floor_id) if kind != &"" and is_last_entry() else String(kind)
 
 
 ## SaveCodec: zapis sprzed czekania na PLAY (albo z innym phase.clock.runs_in_prep) dostaje pauze wedlug danych.
@@ -604,8 +637,9 @@ func after_load() -> void:
 		for d in range(floor_plans.size() + 1, Depth.base() + 1 if not floor_plans.is_empty() else 0):
 			floor_plans.append(FloorGen.make_floor(d))
 		depths_total = Depth.base()
+	paths.fill(depth)
 	if bosses.depth != depth:  # zycie sprzed puli bossow
-		bosses.enter_floor(depth, Depth.base())
+		bosses.enter_floor(depth, Depth.base(), paths.current(), depth == Depth.deep())
 	if ability.id == "" and PLANNED.has(phase):  # zycie sprzed umiejetnosci bossow
 		ability.prepare(ability_boss())
 
@@ -639,6 +673,7 @@ func _start_entry() -> void:
 	Run.chute.spawns = (e.get("spawns", []) as Array).duplicate(true)
 	Run.chute.elite_left = int(e.get("elite", 0)) if Run.chute.spawns.is_empty() else 0
 	Run.chute.elite_weight = StringName(str(e.get("elite_weight", "")))
+	to_spawn += wanted.enter()
 	_set_phase(HORDE if horde else WAVE)
 	EventBus.emit(&"wave_started", {"depth": depth, "wave": wave_idx + 1, "kind": str(e.get("kind", "")),
 		"boss": String(_boss_of(e)), "count": to_spawn, "template": str(e.get("template", ""))})
@@ -685,7 +720,7 @@ func _entry_done() -> void:
 			won = true
 			route.sync(route_nodes(), depth)
 	elif not horde:
-		_next_entry()
+		_set_phase(CLEARED)
 	elif reward.open():
 		_open_decision(REWARD)
 		reward.announce()
@@ -713,7 +748,7 @@ func _pay_entry(kind: String) -> void:
 	EventBus.emit(&"wave_paid", last_pay.duplicate(true).merged({"depth": depth, "wave": wave_idx + 1}))
 
 
-## Po nagrodzie: oferta zejscia albo nastepny wpis.
+## Po nagrodzie: oferta zejscia albo czekanie w oproznionej sali.
 func _after_horde() -> void:
 	if is_last_entry():
 		_open_offer()
@@ -721,11 +756,14 @@ func _after_horde() -> void:
 		descend_offers_used += 1
 		_open_offer()
 	else:
-		_next_entry()
+		_set_phase(CLEARED)
 
 
-## Nastepny wpis planu; gdy stoi przed nim przystanek (oferta obcej korporacji, wybor drzwi, Sklep) – najpierw on.
-func _next_entry() -> void:
+## Gracz idzie dalej z oproznionej sali: nastepny wpis planu; gdy stoi przed nim przystanek (oferta obcej korporacji,
+## wybor drzwi, „?”, Sklep) – najpierw on.
+func _advance() -> void:
+	EventBus.emit(&"room_advanced", {"depth": depth, "wave": wave_idx + 1, "waves": plan.size()}.merged(
+		{"to": Route.next_of(route_nodes())}))
 	wave_idx += 1
 	_visit_stops("")
 
@@ -758,6 +796,12 @@ func _open_stop(stop: String) -> bool:
 			Run.counter.new_stop()
 			_set_phase(SHOP)
 			return true
+		_ when Route.ENCOUNTERS.has(stop):
+			var from := Encounter.FROM_MYSTERY if Route.room_of(entry()) == stop else Encounter.FROM_ROUTE
+			if encounter.open(stop, from):
+				_open_decision(ENCOUNTER)
+				encounter.announce(self)
+				return true
 	return false
 
 
@@ -801,6 +845,9 @@ func _open_offer() -> void:
 func _skip() -> void:
 	if phase == SHOP:
 		_visit_stops(Route.SHOP)
+		return
+	if phase == CLEARED:
+		_advance()
 		return
 	if phase == PREP_START or phase == BREAK or phase == HORDE_READY:
 		_start_entry()

@@ -6,6 +6,7 @@ extends RefCounted
 const SHADER := preload("res://shaders/creature.gdshader")
 const KEY := "ui.creature_look"
 const OUTLINE := "ui.creature_outline"
+const WANTED := "ui.creature_outline.wanted"
 const LINE: Array[StringName] = [&"line_px", &"line_alpha", &"edge_px", &"edge_alpha", &"edge_low", &"halo_px",
 	&"halo_alpha"]
 const WINDOWS := 4  # tyle okien ma shader
@@ -37,6 +38,18 @@ static func _outline(m: ShaderMaterial) -> void:
 	m.set_shader_parameter(&"edge_color", TabBackdrop.tok(o.get("edge_color", "BONE")))
 	for k in LINE:
 		m.set_shader_parameter(k, float(o.get(String(k), 0.0)))
+
+
+## Stwór z listu gończego: ten sam kontur z mocniejszą krawędzią (pola nadpisane w `ui.creature_outline.wanted`).
+static func mark_wanted(m: ShaderMaterial, on: bool) -> void:
+	_outline(m)
+	if not on:
+		return
+	var o: Dictionary = DB.balance.get_value(WANTED, {})
+	m.set_shader_parameter(&"edge_color", TabBackdrop.tok(o.get("edge_color", "GOLD")))
+	for k in LINE:
+		if o.has(String(k)):
+			m.set_shader_parameter(k, float(o[String(k)]))
 
 
 ## Bez konturu: rozpad w popiół i kałuża krwi nie dostają obwódki.

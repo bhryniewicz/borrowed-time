@@ -3,7 +3,7 @@
 # * plakietka wypłaty (jedna linia: wyskakuje z linii na nadproże nad bębnami; kilka linii: żetony „+N” na nadprożu,
 #   w fazie sumy scalone w jedną plakietkę); bez okrzyków („CIACH!” itp. usunięte – autor 27.12.2026); tier 2 –
 #   migająca ramka okna i iskry; wejście w bonus – ReelBigShot (tu tylko nagrody i oczy);
-# * nagrody lecą z pól do liczników (Krew, Dusze, timer) – licznik dolicza w chwili przylotu (hold/release w
+# * nagrody lecą z pól do liczników (Krew, Dusze, Zawory, timer) – licznik dolicza w chwili przylotu (hold/release w
 #   ResourceRowJ4 / HourglassNiche; stan gry jest już po decyzji – opóźniamy tylko wyświetlanie);
 # * dźwięki pokazu (reel_win_<sym> na starcie pokazu) – ReelSfx;
 # * reakcja maszyny: kaptur nad bębnami (PanelHood.feed) i poświata w barwie pokazywanego symbolu, wstrząs panelu.
@@ -32,6 +32,8 @@ const TIER_LVL := [0.0, 0.58, 0.80, 1.0]
 const SPARKS_T2 := 40
 ## symbol Ocalonego (wpis `wins.res`) i dźwięk zastępczy, dopóki data/audio.json nie ma `reel_win_survivor`
 const SURVIVOR_RES := "survivor"
+## symbol żetonu lecącego do licznika (czas – zegarek)
+const TOKEN_SYM := {"blood": "blood", "souls": "soul", "scrap": "scrap"}
 const SOUND_FALLBACK := {"survivor": "reel_win_soul"}
 ## dźwięki wygranej v4 (24.12.2026): kolejna linia gra o STEP_SEMI półtonów wyżej (najwyżej STEP_MAX kroków),
 ## doliczenie żetonu – cztery lekko różne wysokości w kółko (krok TICK_PITCH)
@@ -123,6 +125,7 @@ func _on_spun(p: Dictionary) -> void:
 	res_row.hold(&"blood", int(tot.get("blood", 0)))
 	var routed := (p.get("survivor_routed", []) as Array).count(ReelSystem.ROUTE_SOULS)  # Ocalony → Dusze (też po pokazie)
 	res_row.hold(&"souls", int(tot.get("souls", 0)) + routed * ReelSystem.survivor_souls_value())
+	res_row.hold(&"scrap", int(tot.get("scrap", 0)))
 	niche.hold_ticks(DB.balance.s_to_ticks(float(tot.get("sand", 0.0))))
 	# wstrząsy (makieta fx._impulses): dobicie wajchy; zatrzymania kolumn – punkt reżyserii `stop`
 	_imp.append(Vector4(0.0, 4.0, 0.20, 1.0))
@@ -203,7 +206,7 @@ func _show_text(sh: Dictionary) -> String:
 func _chip_text(sh: Dictionary) -> String:
 	var amt := float(sh["amount"])
 	match str(sh["res"]):
-		"blood", "souls":
+		"blood", "souls", "scrap":
 			return tr("HUD_REEL_PRIZE_AMOUNT_FMT").format({"n": UiBits.short_num(int(amt))})
 		"survivor":
 			return tr("HUD_REEL_CHIP_SURVIVOR_FMT").format({"n": maxi(1, int(amt))})
@@ -317,13 +320,15 @@ func _target(res: String) -> Vector2:
 			return SidePanelSlots.rect("cur_blood").get_center()
 		"souls":
 			return SidePanelSlots.rect("cur_souls").get_center()
+		"scrap":
+			return SidePanelSlots.rect("cur_slots").get_center()
 	return niche.position + niche.timer_rect.get_center()
 
 
 func _build_tokens(p: ReelPlay) -> void:
 	_tokens.clear()
 	var parts: Array[Dictionary] = []
-	for res: String in ["blood", "souls", "sand"]:
+	for res: String in ["blood", "souls", "scrap", "sand"]:
 		var amt := p.total_of(res)
 		if amt <= 0.0:
 			continue
@@ -429,7 +434,7 @@ func _draw_fx() -> void:
 		if t < td or t > float(tk["ta"]) + 0.16:
 			continue
 		var res := str(tk["res"])
-		var tex := grid.sym_texture({"blood": "blood", "souls": "soul"}.get(res, "hourglass"))
+		var tex := grid.sym_texture(TOKEN_SYM.get(res, "hourglass"))
 		if t <= float(tk["ta"]):
 			var u := (t - td) / FLY_S
 			for j in range(TOKEN_TRAIL, 0, -1):
@@ -438,7 +443,7 @@ func _draw_fx() -> void:
 					var q := _token_pos(tk, uj)
 					var s := 5.0 - 3.0 * float(j) / TOKEN_TRAIL
 					_fx.draw_rect(Rect2(q - Vector2(s, s) * 0.5, Vector2(s, s)), Color(grid.accent(
-						{"blood": "blood", "souls": "soul"}.get(res, "hourglass")), 1.0 - float(j) / (TOKEN_TRAIL + 1)))
+						TOKEN_SYM.get(res, "hourglass")), 1.0 - float(j) / (TOKEN_TRAIL + 1)))
 			var sc := TOKEN_SCALE * (1.3 if u < 0.3 else 1.0)
 			var sz := tex.get_size() * sc
 			_fx.draw_texture_rect(tex, Rect2(_token_pos(tk, u) - sz * 0.5, sz), false)

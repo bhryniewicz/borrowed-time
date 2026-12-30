@@ -1,7 +1,7 @@
 # Telefon z Kadr na raporcie (autor 29.12.2026): raz w całej grze, po pierwszym odblokowaniu niższych pięter
 # (`summary.floors_news`). Dzwonek, potem ta sama kamerka i ten sam druk co w samouczku (live_window.tscn – grafiki
-# `tut_*` po id z manifestu), jedna kwestia i czerwona słuchawka ROZŁĄCZ. Staje w wolnym polu na lewo od kartki
-# o bossie, więc punkt na raporcie widać. Czeka, aż samouczek skończy mówić. Nic nie decyduje.
+# `tut_*` po id z manifestu), jedna kwestia i czerwona słuchawka ROZŁĄCZ. Staje w wolnym polu na lewo od raportu,
+# więc listę ODBLOKOWANO widać. Czeka, aż samouczek skończy mówić. Nic nie decyduje.
 extends Control
 
 signal hung_up
@@ -11,8 +11,8 @@ const HUB_GROUP := &"tutorial_hub"
 const LINE := "UI_HR_FLOORS_OPEN"
 const HANG_UP := "UI_TUT_HANG_UP"
 const RING_SFX := "trans_lift_bell"
-const AREA := Rect2(0, 276, 404, 656)  # między lewym brzegiem ekranu a kartką o bossie
-const RING_AFTER_S := 1.0  # kartka o bossie zdąży zjechać i dostać pieczątkę
+const AREA := Rect2(0, 276, 404, 656)  # przy lewym brzegu ekranu, pod sztandarem
+const RING_AFTER_S := 1.0  # chwila na przeczytanie raportu
 const TALK_AFTER_S := 0.9  # od dzwonka do obrazu
 const OUT_S := 0.2
 

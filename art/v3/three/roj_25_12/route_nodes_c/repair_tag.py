@@ -13,7 +13,7 @@ from scipy import ndimage as nd
 
 from pack import C, IRON, OUT, RAIL, S, blend, down, noise, tone
 
-W, H, PAD, CUT, RIM = 44, 28, 6, 5.5, 4.2  # px gry
+W, H, PAD, CUT, RIM = 50, 34, 6, 5.5, 3.2  # px gry (wąska rama: znak i cena mają od niej odstęp)
 
 
 def inside(xx, yy, x0, y0, x1, y1, cut):
@@ -43,7 +43,7 @@ def plate(hot):
     edge = smooth(2.6, 1.4, d) * smooth(.9, 1.4, d) * (lit > .62)         # blik na krawędzi od światła: stal i kość
     rgb = blend(rgb, C["steel"], edge * .55)
     rgb = blend(rgb, C["flesh-dark"], edge * np.clip(.15 + big * 2.2, 0, .8))
-    for x, y in ((7.2, 3.6), (W - 7.2, 3.6), (7.2, H - 3.6), (W - 7.2, H - 3.6)):  # nity jak przy okienkach
+    for x, y in ((7, 3), (W - 7, 3), (7, H - 3), (W - 7, H - 3)):  # nity jak przy okienkach
         r = np.hypot(xx - x, yy - y)
         rgb = blend(rgb, C["void-deep"], smooth(1.45, 1.15, r))
         rgb = blend(rgb, tone(IRON, np.clip(.72 - (xx - x) * .22 - (yy - y) * .3, 0, 1)), smooth(1.0, .75, r))

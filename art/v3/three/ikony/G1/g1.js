@@ -52,7 +52,91 @@ const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 const S = from(1459, 455, 262);      // czaszka
 const G = from(882, 455, 258);       // duch
-const M = from(2038, 1118, 266);     // Ocalony
+
+/** Złapany demon (30.12.2026): stojąca kapsuła-nabój, w zielonej cieczy rogata sylwetka z żarzącymi się oczami.
+ * Bez pozy = symbol. `pose(p)` rusza częściami w taśmach (kapsula/ruch.js) i w pokazie wielkiego bębna (drum_prize/prizes.js). */
+export function capsule(k) {
+  const all = new THREE.Group(); k.root.add(all);
+  const g = new THREE.Group(); g.rotation.x = 0.13; all.add(g);  // lekko z góry – obręcze łukiem
+  const lathe = (prof, o) => k.add(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(...p)), 96), { to: g, ...o });
+  const flat = (pts, m, o) => {  // kontur: [x,y] = róg, [x,y,cx,cy] = łuk; m = -1 – odbicie
+    const s = new THREE.Shape(); s.moveTo(m * pts[0][0], pts[0][1]);
+    for (const p of pts.slice(1)) p.length > 2 ? s.quadraticCurveTo(m * p[2], p[3], m * p[0], p[1]) : s.lineTo(m * p[0], p[1]);
+    return k.add(new THREE.ShapeGeometry(s, 24), o);
+  };
+  const hoop = (y, to) => k.add(new THREE.TorusGeometry(0.645, 0.082, 24, 120), { ramp: 'gold', part: 4, to, pos: [0, y, 0], rot: [Math.PI / 2, 0, 0] });
+  // stalowe zaokrąglone końce, mosiężne obręcze i korek; pokrywa (góra z obręczą) na zawiasie z prawej
+  const LID = [0.64, 0.56], lid = new THREE.Group(); lid.position.set(...LID, 0); g.add(lid);
+  lathe([[0, -1.02], [0.34, -1.02], [0.52, -0.96], [0.63, -0.84], [0.65, -0.64]], { ramp: 'steel', part: 1 });
+  lathe([[0.65, 0.54], [0.63, 0.68], [0.54, 0.85], [0.36, 0.99], [0.16, 1.055], [0, 1.065]], { ramp: 'steel', part: 2, to: lid, pos: [-LID[0], -LID[1], 0] });
+  lathe([[0, -1.18], [0.25, -1.18], [0.28, -1.15], [0.28, -1.00]], { ramp: 'gold', part: 3 });
+  hoop(-0.66, g);
+  hoop(0, lid).position.x = -LID[0];
+  // szklany walec: ciecz (druga, jaśniejsza – rozbłysk), jej tafla, puste szkło nad nią i brzeg; po bokach stalowe listwy
+  const N = 96, M = 28, R = 0.59, LOW = -0.68, TOP = 0.60;
+  const wall = new THREE.LatheGeometry(Array.from({ length: M + 1 }, (_, j) => new THREE.Vector2(R, LOW + (TOP - LOW) * j / M)), N);
+  const face = new THREE.CircleGeometry(R, N); face.rotateX(-Math.PI / 2);
+  const fluid = ['green', 'paper'].map((ramp) => k.add(wall, { ramp, part: 5, to: g }));
+  const top = k.add(face, { ramp: 'paper', part: 6, to: g, tone: 1.15 });
+  const empty = lathe([[R - 0.004, LOW], [R - 0.004, TOP]], { ramp: 'dark', part: 7 });
+  const rim = k.add(new THREE.TorusGeometry(R, 0.035, 16, 96), { ramp: 'glass', part: 10, to: g, pos: [0, TOP, 0], rot: [Math.PI / 2, 0, 0] });
+  for (const s of [-1, 1]) k.add(new THREE.BoxGeometry(0.09, 1.20, 0.12), { ramp: 'steel', part: 7 + s, to: g, pos: [s * 0.61, -0.05, 0.2] });
+  // demon: rogaty kaptur, szpony, postrzępiony płaszcz
+  const d = new THREE.Group(); all.add(d);
+  const D = { ramp: 'cloth', part: 9, to: d }, eyes = [];
+  for (const m of [-1, 1]) {
+    flat([[0, 0.12], [0.13, 0.05, 0.10, 0.12], [0.14, -0.08], [0.26, -0.15, 0.24, -0.09], [0.32, -0.34], [0.26, -0.28], [0.24, -0.38], [0.20, -0.27],
+      [0.16, -0.24], [0.16, -0.42], [0.09, -0.34], [0.04, -0.48], [0, -0.40]], m, D);
+    flat([[0.04, 0.06], [0.20, 0.29, 0.23, 0.10], [0.12, -0.02, 0.33, 0.02]], m, D);
+    const eye = new THREE.Group(); eye.position.set(m * 0.089, -0.038, 0.04); d.add(eye); eyes.push(eye);
+    flat([[0.018, -0.065], [0.130, 0.030], [0.118, -0.080]], m, { ...D, ramp: 'wood', to: eye, pos: [-m * 0.089, 0.038, 0] });
+  }
+  // bąbelki (4 z symbolu, reszta w ruchu) i smuga na szkle
+  const BUB = [[0.42, 0.06, 0.05], [0.37, 0.24, 0.032], [-0.41, -0.47, 0.042], [0.40, -0.50, 0.032]];
+  const bubbles = Array.from({ length: 16 }, (_, i) => {
+    const [x, y, r] = BUB[i] ?? [0, 0, 0.03];
+    const b = k.add(new THREE.CircleGeometry(1, 32), { ramp: 'glass', part: 5, pos: [x, y, 0.8], scale: r, to: all });
+    return b;
+  });
+  flat([[-0.47, 0.34], [-0.40, 0.31], [-0.40, -0.02], [-0.47, -0.02]], 1, { ramp: 'glass', part: 5, pos: [0, 0, 0.8], to: all });
+  /** p: lift, sq (+ niżej i szerzej), rot, lid (kąt), level, slosh, wave, ripple [siła, faza], hot 0…1, bubbles [[x,y,r]],
+   *  demon null | { x, y, rot, sx, sy, eye [szer., wys.] } */
+  const pose = (p = {}) => {
+    const { lift = 0, sq = 0, rot = 0, lid: open = 0, level = TOP, slosh = 0, wave = 0, ripple = [0, 0], hot = 0, demon = {}, bubbles: bub = BUB } = p;
+    all.scale.set(1 + sq, 1 - sq, 1);
+    all.position.set(0, lift - 1.1 * sq, 0);
+    all.rotation.z = rot;
+    lid.rotation.z = -open;
+    const at = (x, z) => Math.min(TOP, level + slosh * x + wave * Math.sin(x * 9 + ripple[1]) + wave * 0.5 * z);
+    const P = wall.attributes.position, Q = wall.attributes.normal;
+    for (let i = 0; i <= N; i++) {
+      const a = i / N * 2 * Math.PI, sx = Math.sin(a), cz = Math.cos(a), h = at(sx * R, cz * R);
+      for (let j = 0; j <= M; j++) {
+        const y = LOW + (h - LOW) * j / M, w = y * 11 + 2.2 * Math.sin(a * 2 + 0.6) - ripple[1];
+        const o = i * (M + 1) + j, bend = -ripple[0] * Math.cos(w), l = Math.hypot(1, bend);
+        P.setXYZ(o, sx * R, y, cz * R);
+        Q.setXYZ(o, sx / l, bend / l, cz / l);
+      }
+    }
+    P.needsUpdate = Q.needsUpdate = true;
+    const F = face.attributes.position;
+    for (let i = 0; i < F.count; i++) F.setY(i, at(F.getX(i), F.getZ(i)) - 0.002);
+    F.needsUpdate = true;
+    fluid.forEach((m, i) => { m.visible = (hot > 0) === (i === 1); });
+    const lit = open > 0.02;
+    top.visible = empty.visible = rim.visible = lit;
+    d.visible = !!demon;
+    if (demon) {
+      d.position.set(-0.01 + (demon.x ?? 0), -0.03 + (demon.y ?? 0), 0.72);
+      d.rotation.z = -0.06 + (demon.rot ?? 0);
+      d.scale.set(1.2 * (demon.sx ?? 1), 1.2 * (demon.sy ?? 1), 1.2);
+      eyes.forEach((e) => e.scale.set(...(demon.eye ?? [1, 1]).map((v) => Math.max(v, 0.001)), 1));
+    }
+    bubbles.forEach((m, i) => { const b = bub[i]; m.visible = !!b && b[2] > 0.004; if (b) { m.position.set(b[0], b[1], 0.8); m.scale.setScalar(b[2]); } });
+  };
+  pose();
+  return { pose, demon: d, all };
+}
 
 export const ICONS = {
   blood(k) {
@@ -155,25 +239,7 @@ export const ICONS = {
       [0.085, 0.05], [0.09, -0.40], [0.15, -0.46], [0.13, -0.51], [0, -0.50]]);
     k.plate(c, { ramp: 'red', part: 2, h: 0.10, bevel: 0.035, pos: [0, 0.02, 0.10], tone: 1.35 });
   },
-  survivor(k) {
-    k.ring(0.385, 0.085, { ramp: 'green', part: 1, pos: M([[2021, 968]])[0].concat([-0.4]) });
-    k.turn([[0, 0], [0.38, 0]], { ramp: 'green', part: 1, pos: M([[2021, 968]])[0].concat([-0.42]), tone: 0.8 });
-    const c = (pts, o, n = 160) => puff(k, smooth(M(pts), n), { ramp: 'cloth', h: 0.3, r: 0.3, tone: 1.15, ...o });
-    c([[2140, 1288], [2170, 1290], [2184, 1325], [2204, 1350], [2170, 1364], [2110, 1366], [2110, 1320]], { part: 2, h: 0.16, r: 0.14, pos: [0, 0, -0.2] });         // stopa
-    c([[1925, 1240], [1985, 1215], [2080, 1210], [2140, 1240], [2138, 1300], [2128, 1355], [2060, 1372], [1960, 1370], [1890, 1356], [1874, 1318], [1890, 1278]], { part: 3, r: 0.36 }); // suknia
-    c([[1950, 1045], [2030, 1020], [2110, 1035], [2158, 1100], [2162, 1190], [2140, 1240], [2060, 1258], [1980, 1256], [1920, 1236], [1890, 1186], [1905, 1100]], { part: 4, h: 0.4, r: 0.4, pos: [0, 0, 0.05] }); // tors
-    c([[2140, 1115], [2162, 1180], [2142, 1236], [2095, 1256], [2042, 1250], [2030, 1190], [2050, 1170], [2100, 1180], [2110, 1140]], { part: 5, h: 0.2, r: 0.16, pos: [0, 0, 0.4] });
-    c([[1908, 1115], [1888, 1180], [1905, 1236], [1935, 1256], [1960, 1248], [1968, 1190], [1945, 1165], [1940, 1130]], { part: 6, h: 0.2, r: 0.14, pos: [0, 0, 0.4] });
-    c([[1935, 1042], [2020, 1070], [2110, 1028], [2150, 1070], [2160, 1105], [2100, 1126], [2030, 1132], [1960, 1122], [1908, 1106]], { part: 7, h: 0.2, r: 0.2, pos: [0, 0, 0.45] }); // peleryna
-    c([[2018, 902], [2055, 912], [2076, 942], [2084, 990], [2100, 1035], [2060, 1070], [2020, 1078], [1970, 1058], [1946, 1034], [1956, 965], [1980, 920]], { part: 8, h: 0.4, r: 0.34, pos: [0, 0, 0.55] }); // kaptur
-    k.plate(smooth(M([[1985, 966], [2025, 975], [2056, 1010], [2058, 1050], [2022, 1070], [1975, 1050], [1960, 1010], [1966, 975]])), { ramp: 'ink', part: 9, h: 0.02, bevel: 0, pos: [0, 0, 1.0] });
-    puff(k, smooth(M([[1986, 1004], [2015, 1008], [2032, 1024], [2018, 1048], [1992, 1036]])), { ramp: 'wood', part: 9, h: 0.01, r: 0.05, pos: [0, 0, 1.03], tone: 0.9 });
-    k.plate(M([[1968, 1180], [2030, 1180], [2042, 1256], [1958, 1256]]), { ramp: 'ink', part: 10, h: 0.02, bevel: 0, pos: [0, 0, 0.60] }); // cień między rękawami
-    c([[1990, 1090], [2010, 1112], [2032, 1160], [2034, 1190], [1998, 1184], [1962, 1190], [1964, 1150], [1976, 1112]], { part: 11, h: 0.12, r: 0.1, pos: [0, 0, 0.72], tone: 1.25 }); // dłonie
-    k.plate(M(box(1995, 1108, 2000, 1184)), { ramp: 'ink', part: 11, h: 0.02, bevel: 0, pos: [0, 0, 0.85] });
-    for (const f of [[[1940, 1306], [1975, 1300], [2020, 1272]], [[1935, 1338], [1990, 1348], [2040, 1354]], [[2128, 1256], [2116, 1296], [2076, 1318]], [[2066, 960], [2060, 985], [2068, 1012]]])
-      k.tube(M(f).map((p) => [...p, f[0][1] < 1000 ? 0.93 : 0.34]), 0.018, { ramp: 'ink', part: 3 });
-  },
+  survivor(k) { capsule(k); },  // złapany demon (30.12.2026)
   controller(k) {
     // melonik
     const half = [[0, 1.08], [0.30, 1.06], [0.43, 0.96], [0.47, 0.80], [0.48, 0.52]];

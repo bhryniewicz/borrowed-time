@@ -19,6 +19,7 @@ extends RefCounted
 
 const Field := preload("res://scripts/systems/trap_abilities/field.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
+const Wanted := preload("res://scripts/systems/wanted_letter.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const Reach := preload("res://scripts/systems/reach_effects.gd")
 const STREAM: StringName = &"traps"
@@ -259,7 +260,8 @@ static func def_json(def: MachineDef) -> Dictionary:
 ## Stwor staje na pierscieniu: zycie wg rangi i pietra (boss ma juz swoje) i czas dojscia do pulapki.
 static func arm(v: VictimSystem.VictimInst) -> void:
 	if v.hp_max <= 0:
-		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult() * hp_mult())
+		set_hp(v, (DB.victim(v.weight_id) as VictimDef).hp * depth_mult() * hp_mult()
+			* (Wanted.hp_mult() if v.wanted else 1.0))
 	v.walk_left = DB.balance.s_to_ticks(_num("creature.walk_s"))
 
 
@@ -323,7 +325,7 @@ func _die(v: VictimSystem.VictimInst, who: Dictionary, cause: StringName) -> voi
 	var bounty := Run.battle.bounty.pay()
 	EventBus.emit(&"enemy_killed", who.merged({"victim": v.id, "ring": ring, "weight": String(v.weight_id),
 		"look": String(v.look), "boss": String(v.boss), "cause": String(cause), "stacks_pct": stack_bonus,
-		"bounty": bounty}).merged(RoomLayout.where(v)))
+		"bounty": bounty, "wanted_pay": Wanted.pay(v)}).merged(RoomLayout.where(v)))
 	if v.boss != &"":
 		Run.phase.on_boss_killed(v, int(who["machine"]))
 	TimeBomb.on_killed(v, ring, cause)

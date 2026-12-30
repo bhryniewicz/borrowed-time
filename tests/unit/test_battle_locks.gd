@@ -5,7 +5,7 @@ const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const PLANS := [[{"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}, {"kind": "wave", "count": 1},
 	{"kind": "horde", "count": 1}], [{"kind": "horde", "count": 1}]]
 const LOCKED_IDS: Array[StringName] = [&"buy_counter", &"counter_reset", &"build_machine", &"dismantle",
-	&"insert_crystal", &"alembic_buy_cauldron", &"alembic_collect", &"alembic_distill"]
+	&"insert_crystal", &"alembic_collect", &"alembic_distill"]
 
 
 func after_each() -> void:
@@ -47,6 +47,7 @@ func test_prep_open_battle_locked_break_builds() -> void:
 	assert_true(_enabled(&"battle_pull"))
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	Flow.act(&"stay_floor")
+	Flow.go_on()
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	_rich()
 	assert_true(_enabled(&"build_machine"), "przerwa")
@@ -60,7 +61,7 @@ func test_wave_locks_shop_only() -> void:
 	Flow.start({}, [[{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]])
 	assert_true(Flow.until(PhaseSystem.WAVE))
 	_rich()
-	for id: StringName in [&"buy_counter", &"counter_reset", &"alembic_buy_cauldron"]:
+	for id: StringName in [&"buy_counter", &"counter_reset"]:
 		assert_eq(_of(id)[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES, String(id))
 	assert_true(_enabled(&"build_machine"))
 	assert_ne(_of(&"alembic_collect")[0]["why_disabled"], PhaseSystem.WHY_BETWEEN_WAVES)

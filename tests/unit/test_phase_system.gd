@@ -47,8 +47,10 @@ func test_break_never_ends_by_itself() -> void:
 func test_full_run_order_and_win() -> void:
 	Flow.start()
 	assert_true(Flow.until(PhaseSystem.OFFER))
-	assert_eq(_phases(), ["prep_start", "wave", "horde_ready", "horde", "reward", "offer"])
+	assert_eq(_phases(), ["prep_start", "wave", "cleared", "horde_ready", "horde", "reward", "offer"])
 	assert_true(Flow.act(&"stay_floor"))
+	assert_eq(Run.phase.phase, PhaseSystem.CLEARED)
+	assert_true(Flow.act(&"advance_room"))
 	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
 	assert_true(Flow.until(PhaseSystem.OFFER))
 	assert_false(Flow.act(&"stay_floor"), "plan pietra skonczony")

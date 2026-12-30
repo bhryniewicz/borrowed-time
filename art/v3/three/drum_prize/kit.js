@@ -8,7 +8,7 @@ export { THREE };
 export const W = 440, H = 320, SS = 3, FPS = 30;
 export const TOK = ['void', 'void-deep', 'wall-seam', 'panel', 'ash-light', 'flesh-dark', 'flesh', 'bone-shade', 'bone',
   'alarm', 'blood', 'scab', 'scab-dark', 'grace', 'grace-dark', 'iron-shadow',
-  'scab-deep', 'gold-dark', 'gold-dark+gold', 'gold', 'gold+bone', 'grace-dark+grace'];  // te same nazwy w pack.py
+  'scab-deep', 'gold-dark', 'gold-dark+gold', 'gold', 'gold+bone', 'grace-dark+grace', 'panel+grace-dark', 'grace+bone', 'void-2', 'steel-dark', 'steel'];  // te same nazwy w pack.py
 const KEY = { V: 0, X: 1, W: 2, A: 3, a: 4, f: 5, F: 6, b: 7, B: 8, R: 9, r: 10, D: 11, S: 12, G: 13, g: 14, I: 15 };
 // rampy jak w art/v3/gen_drum_symbols.py (ciemny → jasny)
 export const BONE = 'fFbBB', CLOTH = 'fFFbbB', STEEL = 'WAaafFb', STEELB = 'WAaafFbB', DARK = 'XWAAa', RED = 'SDrrR',
@@ -90,6 +90,15 @@ const RAMPS = {
   cloth: [[0, 'scab-dark'], [0.20, 'flesh-dark'], [0.46, 'flesh'], [0.76, 'bone-shade']],
   paper: [[0, 'flesh'], [0.10, 'bone-shade'], [0.40, 'bone']],
   grey: [[0, 'void'], [0.16, 'wall-seam'], [0.40, 'panel'], [0.74, 'ash-light']],
+  // złapany demon (ikony/capsule_ramps.py)
+  iron: [[0, 'void-2'], [0.14, 'panel'], [0.28, 'ash-light'], [0.44, 'steel-dark'], [0.66, 'steel'], [0.93, 'bone']],
+  fluid: [[0, 'panel+grace-dark'], [0.27, 'grace-dark'], [0.65, 'grace-dark+grace']],
+  fluid_hot: [[0, 'grace-dark'], [0.27, 'grace-dark+grace'], [0.52, 'grace'], [0.84, 'grace+bone']],
+  hollow: [[0, 'void'], [0.45, 'void-2'], [0.76, 'panel']],
+  smoke: [[0, 'void-2'], [0.25, 'panel'], [0.50, 'panel+grace-dark'], [0.88, 'grace-dark']],
+  beast: [[0, 'void']],
+  eye: [[0, 'gold+bone']],
+  shine: [[0, 'bone']],
 };
 export function paint(name, part, tone = 1) {
   const m = mat('V', part), r = RAMPS[name];

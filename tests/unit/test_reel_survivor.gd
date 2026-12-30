@@ -3,7 +3,7 @@ extends GutTest
 # z pelna lista celow, takze pomocnikami; zdarzenie reels_survivor_picked; snapshot reels.survivor_*).
 # Trzy opcje z danych gry (alembic, coins, souls): test_survivor_choice.gd.
 
-const SURV_GRID := ["survivor", "survivor", "survivor", "key", "skull", "crown", "soul", "blood", "skull"]
+const SURV_GRID := ["survivor", "survivor", "survivor", "scrap", "skull", "wanted", "soul", "blood", "skull"]
 
 var _events: Array = []
 
@@ -61,7 +61,7 @@ func test_survivor_line_win_from_data() -> void:
 	assert_eq(w[0]["res"], "survivor")
 	assert_eq(int(w[0]["amount"]), 1)
 	assert_eq(w[0]["sym"], "survivor")
-	assert_eq(ReelSystem.total_of(w), {"blood": 0, "souls": 0, "sand": 0}, "ocalony bez waluty")
+	assert_eq(ReelSystem.total_of(w), {"blood": 0, "souls": 0, "scrap": 0, "sand": 0}, "ocalony bez waluty")
 	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_BIG, "survivor w tier_big_syms")
 
 

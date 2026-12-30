@@ -18,7 +18,7 @@ fs.mkdirSync(out, { recursive: true });
 const mime = { '.js': 'text/javascript', '.html': 'text/html' };
 // kit pokazu jest pod /prizekit.js, bo ikony (g3.js, g1.js, coin.js) importują swoje klocki spod /kit.js
 const ALIAS = { '/prizekit.js': 'kit.js', '/kit.js': '../icons_painted/kit.js', '/coin.js': '../icons_painted/coin.js', '/g1.js': '../ikony/G1/g1.js',
-  '/g3.js': '../ikony/G3/g3.js' };
+  '/g3.js': '../ikony/G3/g3.js', '/ruch.js': '../ikony/G1/kapsula/ruch.js' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   const f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(here, ALIAS[u] ?? u);

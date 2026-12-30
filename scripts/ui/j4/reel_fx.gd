@@ -1,8 +1,9 @@
 # ReelFx – efekty łączące trafioną linię automatu (natywnie w Godocie; makieta v3: art/anim_v3/reels_src/symbols/kits
 # – efekty z flagą LINE_FX – oraz mock/fx/layer.py: cięcie `_slash`). Uproszczone
 # wersje wektorowe (antyaliasing – to efekt ilustracji, nie UI): krew – żyła z kapiącymi kroplami, dusza – dwie
-# splecione wstęgi, czaszka – pęknięcie, klucz – łańcuch, który pęka, korona – szyna z błyskiem, klepsydra –
-# struga ziaren, pieczęć – trójkąt (wielokąt) nici z okiem demona, ocalony – smuga łaski z aureolami nad
+# splecione wstęgi, czaszka – pęknięcie, klepsydra –
+# struga ziaren, reszta – szyna z błyskiem, pieczęć – trójkąt (wielokąt) nici z okiem demona, ocalony – smuga łaski z
+# aureolami nad
 # polami i drobinami światła ulatującymi w górę (`grace` – zieleń łaski, tu właściwa). Kolor = barwa przewodnia
 # symbolu (`accent` w data/assets.json – token palety); jaśniejszy / ciemniejszy odcień – sąsiedni token rampy
 # (`lit` / `shade`), bez barw spoza tokenów.
@@ -15,7 +16,6 @@ const SLASH_BIG_S := 0.30
 const SLASH_EXT := 0.22  # wysunięcie cięcia poza skrajne pola (część rozstawu)
 const GROW_S := 0.28  # narastanie efektu linii
 const FADE := 0.14  # część pokazu na wygaszenie
-const BREAK_U := 0.62  # łańcuch pęka
 ## rampy tokenów: [ciemniejszy, barwa, jaśniejszy]
 const RAMP := [
 	[Pal.SCAB, Pal.BLOOD, Pal.ALARM], [Pal.BLOOD, Pal.ALARM, Pal.BONE], [Pal.SCAB_DARK, Pal.SCAB, Pal.BLOOD],
@@ -45,10 +45,6 @@ static func draw_line_fx(ci: CanvasItem, sym: String, pts: Array[Vector2], line:
 			_ribbon(ci, path, tau, g, k, acc, big)
 		"skull":
 			_crack(ci, path, tau, g, k, acc, big)
-		"key":
-			_chain(ci, path, tau, u, g, k, acc, big)
-		"crown":
-			_rail(ci, path, tau, g, k, acc, big)
 		"hourglass":
 			_sand(ci, path, tau, g, k, acc, big)
 		"survivor":
@@ -256,38 +252,6 @@ static func _crack(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k
 		var v := Vector2((_hash(q, 10) - 0.5) * 160.0, -90.0 - 60.0 * _hash(q, 11))
 		var p := p0 + v * a + Vector2(0, 300.0 * a * a)
 		ci.draw_rect(Rect2(p - Vector2(2, 2), Vector2(4, 3)), _a(acc, k * (1.0 - a / 0.6)))
-
-
-static func _chain(ci: CanvasItem, path: Array[Vector2], tau: float, u: float, g: float, k: float, acc: Color,
-		big: bool) -> void:
-	var total := _length(path)
-	var step := 11.0
-	var n := int(total * g / step)
-	var broken := u >= BREAK_U
-	var tb := (u - BREAK_U) * (tau / maxf(u, 0.001))  # s od pęknięcia
-	var dark := shade(acc)
-	for i in n:
-		var a: Array = _at(path, (float(i) + 0.5) * step)
-		var p: Vector2 = a[0]
-		var dir: Vector2 = a[1]
-		var rot := dir.angle()
-		if broken:
-			if tb > 0.5:
-				continue
-			var side := -1.0 if _hash(i, 12) < 0.5 else 1.0
-			p += Vector2(side * 60.0 * tb * _hash(i, 13), -40.0 * tb + 420.0 * tb * tb)
-			rot += side * tb * 6.0
-		var kk := k * (1.0 - (tb / 0.5 if broken else 0.0))
-		ci.draw_set_transform(p, rot + (PI * 0.5 if i % 2 else 0.0))
-		var w := 9.0 if big else 8.0
-		var r := Rect2(Vector2(-w * 0.5, -2.6), Vector2(w, 5.2))
-		ci.draw_rect(r.grow(1.2), _a(Pal.INK, kk), false, 2.0)
-		ci.draw_rect(r, _a(dark, kk), false, 2.2)
-		ci.draw_line(Vector2(-w * 0.4, -2.0), Vector2(w * 0.4, -2.0), _a(lit(acc), kk), 1.0)
-	ci.draw_set_transform(Vector2.ZERO)
-	if broken and tb < 0.12:  # błysk pęknięcia
-		var c: Vector2 = _at(path, total * 0.5)[0]
-		ci.draw_circle(c, 10.0 + 60.0 * tb, _a(lit(acc), k * (1.0 - tb / 0.12)))
 
 
 static func _rail(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k: float, acc: Color, big: bool) -> void:

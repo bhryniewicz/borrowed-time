@@ -31,9 +31,9 @@ const CHAMFER := 7.0
 ## Symbol na kamieniu wobec pliku `reel_sym_*` (autor 29.12.2026: „trochę mniejsze”); wspólne dla postoju, ruchu,
 ## pokazów wygranej i startu lotu – wszyscy biorą symbol z `sym_texture` albo `draw_symbol`.
 const SYM_SCALE := 0.88
-## Dopasowanie pojedynczych symboli (razy SYM_SCALE): korona i pieczęć są szersze i pełniejsze niż reszta
-## (autor 29.12.2026: „za duże”) – tu mniejsze, żeby na oko ważyły tyle samo. Skala symbolu: `sym_scale`.
-const SYM_FIT := {"crown": 0.85, "seal": 0.85}
+## Dopasowanie pojedynczych symboli (razy SYM_SCALE): pieczęć jest szersza i pełniejsza niż reszta
+## (autor 29.12.2026: „za duże”) – tu mniejsza, żeby na oko ważyła tyle samo. Skala symbolu: `sym_scale`.
+const SYM_FIT := {"seal": 0.85}
 const LAYER_SIZE := Vector2(1920, 1080)  # rozmiar warstw tylko dla prostokąta widoczności
 const SEAM_HI := 2.0  # jasna faza nad płytką taśmy
 const SHUTTER := 0.72  # część klatki (60 fps) „otwartej migawki” – długość rozmycia
@@ -518,6 +518,22 @@ func draw_symbol(ci: CanvasItem, i: int, at: Vector2) -> void:
 		return
 	var tex := _tex[id] as Texture2D
 	ci.draw_texture(tex, (at - tex.get_size() * 0.5).round())
+
+
+## Klatka taśmy `reel_win_<sym>[_big][_over]` w chwili `t` (s) na cudzej warstwie, środkiem w `at` – pokaz wygranej
+## v2 (ReelWinFx). Fałsz: taśm jeszcze nie ma – rysuje się zwykły symbol.
+func draw_win_tape(ci: CanvasItem, sym: String, big: bool, over: bool, t: float, at: Vector2,
+		col := Color.WHITE) -> bool:
+	if not _sf_ready():
+		return false
+	var anim := StringName("win_%s%s%s" % [sym, "_big" if big else "", "_over" if over else ""])
+	var tex := _frame_at(anim, t)
+	if tex == null:
+		return false
+	var k := sym_scale(sym)
+	var anchor := _anchor_of(StringName("reel_" + String(anim))) * k
+	ci.draw_texture_rect(tex, Rect2((at - anchor).round(), tex.get_size() * k), false, col)
+	return true
 
 
 func _draw_idle(ci: CanvasItem, idle: Texture2D, id: String, at: Vector2) -> void:

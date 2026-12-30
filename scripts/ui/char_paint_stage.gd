@@ -9,7 +9,7 @@
 class_name CharPaintStage
 extends TextureRect
 
-signal ui_cue  # pora na sztandar, napis i przycisk (pod koniec malowania)
+signal ui_cue  # pora na napis i przycisk (pod koniec malowania)
 signal finished
 
 const SHADER := preload("res://shaders/char_paint_reveal.gdshader")
@@ -86,7 +86,7 @@ func color_progress() -> float:
 	return clampf((_t - _color_at) / maxf(0.001, _dur - _color_at), 0.0, 1.0)
 
 
-## Pominięcie: obraz od razu gotowy (sztandar i przycisk też).
+## Pominięcie: obraz od razu gotowy (napis i przycisk też).
 func skip() -> void:
 	if _running:
 		_t = _dur

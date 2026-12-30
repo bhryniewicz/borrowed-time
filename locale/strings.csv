@@ -7,14 +7,14 @@ ACTION_DEBUG_ADD_SAND,+60 S (DEBUG),+60 S (DEBUG)
 ACTION_DEBUG_REMOVE_SAND,-60 S (DEBUG),-60 S (DEBUG)
 ACTION_DEBUG_PAUSE,PAUSE (DEBUG),PAUZA (DEBUG)
 HUD_BLOOD,BLOOD,KREW
-HUD_SOULS,SOULS,DUSZE
+HUD_SOULS,ECTOPLASM,EKTOPLAZMA
 HUD_SCRAP,VALVES,ZAWORY
 MACHINE_KEY_CHEST_NAME,KEY CHEST,SKRZYNIA KLUCZY
-MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Souls {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Dusze {mult}, reszta wykrwawia się za Krew {mult}."
+MACHINE_KEY_CHEST_DESC,"One key fits, they guess: {p}% they walk out for Ectoplasm {mult}, the rest bleed for Blood {mult}.","Pasuje jeden klucz, oni zgadują: {p}% wychodzi za Ektoplazmę {mult}, reszta wykrwawia się za Krew {mult}."
 MACHINE_SAND_CAGE_NAME,SAND CAGE,KLATKA Z PIASKIEM
 MACHINE_SAND_CAGE_DESC,"The demon's sand buries them alive: always death, Blood {loot}.","Piasek demona zasypuje ich po czubek głowy: zawsze śmierć, Krew {loot}."
 MACHINE_GLASS_WALK_NAME,GLASS PATH,SZKLANA ŚCIEŻKA
-MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: always live, Souls {loot}.","Idą po szkle i dzwonią przy każdym kroku: zawsze przeżywają, Dusze {loot}."
+MACHINE_GLASS_WALK_DESC,"They walk the glass, ringing at every step: always live, Ectoplasm {loot}.","Idą po szkle i dzwonią przy każdym kroku: zawsze przeżywają, Ektoplazma {loot}."
 WEIGHT_CONTRITE,CONTRITE,SKRUSZONY
 WEIGHT_LIGHT,LIGHT,LEKKI
 WEIGHT_MEDIUM,MEDIUM,ŚREDNI
@@ -29,7 +29,7 @@ ACTION_PLACE_VICTIM,PLACE,POŁÓŻ
 WHY_NO_SAND,NO TIME,BRAK CZASU
 WHY_NO_SCRAP,MISSING VALVES,BRAK ZAWORÓW
 WHY_NO_BLOOD,NO BLOOD,BRAK KRWI
-WHY_NO_SOULS,NO SOULS,BRAK DUSZ
+WHY_NO_SOULS,NO ECTOPLASM,BRAK EKTOPLAZMY
 WHY_NO_SLOTS,NO SLOTS,BRAK GNIAZD
 WHY_NO_PLACE,FLOOR FULL,POSADZKA PEŁNA
 WHY_LOCKED,LOCKED,ZABLOKOWANE
@@ -98,7 +98,7 @@ PERK_SCRAP_STASH_DESC,Every job starts with {n} Valves.,Każde zlecenie zaczyna 
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
 PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Każde zlecenie zaczyna się z Kwarcem ({n}) do wpięcia w Maszynę.
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
-PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Souls it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Dusz oraz +{n} Zaworów.
+PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Ectoplasm it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Ektoplazmy oraz +{n} Zaworów.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
 PERK_CHALK_OUTLINE_DESC,The first Machine you build each job costs no time.,Pierwsza Maszyna zbudowana w zleceniu nie kosztuje czasu.
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
@@ -108,7 +108,7 @@ PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Blood only).,
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce lub w worku dają {pct}% więcej łupu.
 PERK_OPEN_DOOR_NAME,PALE CROWD,BLADY TŁUM
-PERK_OPEN_DOOR_DESC,"Time between waves is {pct}% shorter, and Contrite Damned (Souls only) are twice as likely to fall.","Przerwy między falami są o {pct}% krótsze, a Skruszeni (tylko Dusze) spadają z dwa razy większą szansą."
+PERK_OPEN_DOOR_DESC,"Time between waves is {pct}% shorter, and Contrite Damned (Ectoplasm only) are twice as likely to fall.","Przerwy między falami są o {pct}% krótsze, a Skruszeni (tylko Ektoplazma) spadają z dwa razy większą szansą."
 PERK_QUICK_RECRUIT_NAME,QUICK HANDS,SPRAWNE RĘCE
 PERK_QUICK_RECRUIT_DESC,A Machine with a helper works {pct}% faster.,Maszyna z pomocnikiem pracuje {pct}% szybciej.
 PERK_STEADY_HAND_NAME,HEAVY HAND,CIĘŻKA RĘKA
@@ -120,7 +120,7 @@ PERK_THIRD_HAND_DESC,Every job starts with a Confessor at work.,Każde zlecenie 
 PERK_CLOCKWORK_HEART_NAME,CLOCKWORK HEART,MECHANICZNE SERCE
 PERK_CLOCKWORK_HEART_DESC,Every Machine you build gives back {s} of time (free ones do not count).,Każda zbudowana Maszyna oddaje {s} czasu (darmowe się nie liczą).
 PERK_MERCY_LEDGER_NAME,MERCY LEDGER,KSIĘGA ŁASKI
-PERK_MERCY_LEDGER_DESC,Penance pays {pct}% more Souls.,Pokuta daje {pct}% więcej Dusz.
+PERK_MERCY_LEDGER_DESC,Penance pays {pct}% more Ectoplasm.,Pokuta daje {pct}% więcej Ektoplazmy.
 PERK_PRAYER_BONES_NAME,PRAYER BONES,MODLITEWNE KOŚCI
 PERK_PRAYER_BONES_DESC,Trials: +{pts} pts chance to survive.,Próby: +{pts} pkt szansy na przeżycie.
 PERK_TURNED_GLASS_NAME,TURNED HANDS,COFNIĘTE WSKAZÓWKI
@@ -134,13 +134,12 @@ UI_SUMMARY_LOST,JOB FAILED,ZLECENIE NIEUDANE
 UI_SUMMARY_ABANDONED,JOB TERMINATED,ZLECENIE ZERWANE
 UI_REPORT_NO_FMT,R-{circle}-{level},R-{circle}-{level}
 UI_SUMMARY_TIME,JOB TIME,CZAS ZLECENIA
-UI_SUMMARY_BONUS,BONUS,PREMIA
 UI_SUMMARY_VOID,NOT APPROVED,NIE ZATWIERDZONO
 UI_SUMMARY_GAMBLE_TAKE,TAKE IT,BIORĘ
 UI_NEXT_STEP,NEXT,DALEJ
 UI_ROW_SUB_MINUTES,MINUTES SURVIVED,PRZETRWANE MINUTY
 UI_TOTAL,TOTAL,RAZEM
-UI_STAT_KILLED,KILLED,ZABICI
+UI_STAT_CLEANED,CLEANED,WYCZYSZCZONO
 UI_STAT_SPARED,SPARED,OSZCZĘDZENI
 UI_STAT_SURVIVORS,SURVIVORS,OCALENI
 UI_STAT_MACHINES,MACHINES,MASZYNY
@@ -189,19 +188,19 @@ MACHINE_GREAT_WHEEL_NAME,GREAT WHEEL,WIELKI KOŁOWRÓT
 MACHINE_GREAT_WHEEL_DESC,"Breaks {n} on one turn: always death, Blood {loot}.","Łamie {n} na jednym obrocie: zawsze śmierć, Krew {loot}."
 MACHINE_GREAT_WHEEL_RULE,Each next kill in one turn adds another +{step}% Blood on top of the last.,Każde kolejne zabójstwo w jednym obrocie dokłada kolejne +{step}% Krwi do poprzedniego.
 MACHINE_NEEDLE_CHAIR_NAME,NEEDLE CHAIR,KRZESŁO IGIEŁ
-MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Souls {loot}, +{bonus}% loot.","Każda igła to spowiedź: zawsze przeżywają, Dusze {loot}, +{bonus}% łupu."
+MACHINE_NEEDLE_CHAIR_DESC,"Every needle a confession: always live, Ectoplasm {loot}, +{bonus}% loot.","Każda igła to spowiedź: zawsze przeżywają, Ektoplazma {loot}, +{bonus}% łupu."
 MACHINE_CAGE_OF_SHAME_NAME,CAGE OF SHAME,KLATKA WSTYDU
-MACHINE_CAGE_OF_SHAME_DESC,"Shames {n} at once: always live, Souls {loot}.","Zawstydza {n} naraz: zawsze przeżywają, Dusze {loot}."
+MACHINE_CAGE_OF_SHAME_DESC,"Shames {n} at once: always live, Ectoplasm {loot}.","Zawstydza {n} naraz: zawsze przeżywają, Ektoplazma {loot}."
 MACHINE_CAGE_OF_SHAME_RULE,After each turn your watch runs {slow}% slower for {s}.,Po każdym cyklu zegarek chodzi {slow}% wolniej przez {s}.
 MACHINE_BREATH_CHAMBER_NAME,BREATH CHAMBER,KOMORA ODDECHU
-MACHINE_BREATH_CHAMBER_DESC,"Holds {n} breaths at once: always live, Souls {loot}.","Wstrzymuje {n} oddechy naraz: zawsze przeżywają, Dusze {loot}."
+MACHINE_BREATH_CHAMBER_DESC,"Holds {n} breaths at once: always live, Ectoplasm {loot}.","Wstrzymuje {n} oddechy naraz: zawsze przeżywają, Ektoplazma {loot}."
 MACHINE_CLOCK_COLLAR_NAME,CLOCK COLLAR,OBROŻA Z ZEGAREM
-MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Tik, tak: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
+MACHINE_CLOCK_COLLAR_DESC,"Tick, tock: {p}% they live for Ectoplasm {mult}, the rest die for Blood {mult}.","Tik, tak: {p}% przeżywa za Ektoplazmę {mult}, reszta ginie za Krew {mult}."
 MACHINE_BLOOD_JAR_NAME,BLOOD JAR,SŁÓJ KRWI
-MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Souls {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Dusze {mult}, reszta ginie za Krew {mult}."
+MACHINE_BLOOD_JAR_DESC,"Fills {n} at once: {p}% they live for Ectoplasm {mult}, the rest die for Blood {mult}.","Napełnia {n} naraz: {p}% przeżywa za Ektoplazmę {mult}, reszta ginie za Krew {mult}."
 MACHINE_BLOOD_JAR_RULE,{back}% of the time it bites back: they die for Blood and you lose {s} of time.,"W {back}% przypadków odbija: ginie za Krew, a ty tracisz {s} czasu."
 MACHINE_COIL_OF_FATE_NAME,COIL OF FATE,CEWKA LOSU
-MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Souls {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Dusze {mult} za żywych, Krew {mult} za martwych."
+MACHINE_COIL_OF_FATE_DESC,"Takes {n}: Ectoplasm {mult} for the living, Blood {mult} for the dead.","Bierze {n}: Ektoplazma {mult} za żywych, Krew {mult} za martwych."
 MACHINE_COIL_OF_FATE_RULE,"Order decides: the first always dies, the second always lives, the third gets {p}% to live (with two, the second rolls).","Kolejność decyduje: pierwszy zawsze ginie, drugi zawsze żyje, trzeci ma {p}% na przeżycie (przy dwóch losuje drugi)."
 ACTION_DEBUG_BUY_SCHEMATICS,ALL SCHEMATICS (DEBUG),WSZYSTKIE SCHEMATY (DEBUG)
 ACTION_SCHEMATICS_MARK_SEEN,SEEN,OBEJRZANE
@@ -219,14 +218,12 @@ WHY_RESET_USED,USED ON THIS FLOOR,ZUŻYTE NA TYM PIĘTRZE
 WHY_NO_OFFER,NO OFFER,BRAK OFERTY
 WHY_NO_CHOICE,NO CHOICE,BEZ WYBORU
 WHY_CHOSEN,CHOSEN,WYBRANE
-ACTION_ALEMBIC_BUY_CAULDRON,BUY KETTLE,KUP KOCIOŁ
 ACTION_ALEMBIC_COLLECT,COLLECT,ODBIERZ
 ACTION_ALEMBIC_DISTILL,DISTIL ON,DESTYLUJ DALEJ
 ACTION_HELPER_ASSIGN,ASSIGN,PRZYPISZ
 ACTION_HELPER_UNASSIGN,OFF THE MACHINE,ZDEJMIJ Z MASZYNY
 ACTION_HELPER_DISMISS,DISMISS,ZWOLNIJ
 ACTION_CARRY_HELPER,KEEP,ZATRZYMAJ
-WHY_MAX_CAULDRONS,NO MORE KETTLES,WIĘCEJ KOTŁÓW NIE MA
 WHY_EMPTY,KETTLE EMPTY,KOCIOŁ PUSTY
 WHY_NOT_READY,STILL DRIPPING,JESZCZE SIĘ SĄCZY
 ALEMBIC_OCCUPANT_SURVIVOR,SURVIVOR,OCALONY
@@ -248,19 +245,19 @@ UI_FETCHING,FETCHING,PRZYPROWADZA
 UI_WAITING,WAITING,CZEKA
 UI_HELPER_WORKING,WORKING,PRACUJE
 UI_HELPER_IDLE,READY,GOTOWY
-ALEMBIC_RESULT_SOULS_X3,SOULS ×3,DUSZE ×3
+ALEMBIC_RESULT_SOULS_X3,ECTOPLASM ×3,EKTOPLAZMA ×3
 ALEMBIC_RESULT_QUARTZ,QUARTZ,KWARC
 ALEMBIC_RESULT_GARNET,GARNET,GRANAT
 ALEMBIC_RESULT_AMETHYST,AMETHYST,AMETYST
 ALEMBIC_RESULT_ONYX,ONYX,ONYKS
 ALEMBIC_RESULT_OPAL,OPAL,OPAL
-ALEMBIC_RESULT_SOULS_FMT,SOULS ×{mult},DUSZE ×{mult}
+ALEMBIC_RESULT_SOULS_FMT,ECTOPLASM ×{mult},EKTOPLAZMA ×{mult}
 UI_ASSIGN_FMT,ASSIGN · {m},PRZYPISZ · {m}
 UI_UNASSIGN,UNASSIGN,ODWOŁAJ
 UI_DISMISS,DISMISS,ZWOLNIJ
-UI_SOULS_ONE,SOULS,DUSZA
-UI_SOULS_FEW,SOULS,DUSZE
-UI_SOULS_MANY,SOULS,DUSZ
+UI_SOULS_ONE,ECTOPLASM,EKTOPLAZMY
+UI_SOULS_FEW,ECTOPLASM,EKTOPLAZMY
+UI_SOULS_MANY,ECTOPLASM,EKTOPLAZMY
 UI_THE_CHUTE,THE CHUTE,ZSYP
 UI_CROWD_LEVEL_FMT,CROWD {n} / {max},TŁUM {n} / {max}
 UI_MACHINE_STALLED_FMT,STALLED {t},STOI {t}
@@ -294,7 +291,7 @@ SHACKLE_HEAVY_SAND_DESC,Your watch runs {v} faster.,Zegarek chodzi {v} szybciej.
 SHACKLE_SHORT_FUSE_NAME,SHORT FUSE,KRÓTSZY LONT
 SHACKLE_SHORT_FUSE_DESC,"Your watch runs {v}% faster and the alarm sounds {a} sooner.","Zegarek chodzi {v}% szybciej, a alarm włącza się {a} wcześniej."
 SHACKLE_USURY_NAME,USURY,LICHWA
-SHACKLE_USURY_DESC,"Everything in the Shop, and the Blood and Souls price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w Krwi i Duszach rośnie o {v}%.
+SHACKLE_USURY_DESC,"Everything in the Shop, and the Blood and Ectoplasm price of Machines, costs {v}% more.",Wszystko w Sklepie oraz cena Maszyn w Krwi i Ektoplazmie rośnie o {v}%.
 SHACKLE_DRY_VEINS_NAME,DRY VEINS,SUCHE ŻYŁY
 SHACKLE_DRY_VEINS_DESC,Kills return at most {c} s of time per minute.,Zabójstwa oddają najwyżej {c} s czasu na minutę.
 SHACKLE_DULL_BLADES_NAME,DULL BLADES,TĘPE OSTRZA
@@ -337,6 +334,7 @@ CHAR_BUTCHER_LOCKED_HINT,Joins the staff after enough jobs as the Employee.,Doł
 CHAR_PENITENT_NAME,THE CLEANSER,CZYŚCICIEL
 CHAR_PENITENT_ROLE,Purification specialist,Specjalista od oczyszczania
 CHAR_PENITENT_MOTTO,Detect. Cleanse. Repent.,Wykryć. Oczyścić. Odpokutować.
+CHAR_PENITENT_DESC,"Took the job to pay off his own sins. Sweeps every room with a detector and trusts spectral traps over blades.","Wziął tę robotę za własne winy. Każdy pokój bada detektorem i ufa widmowym pułapkom bardziej niż ostrzom."
 CHAR_PENITENT_STYLE,PENANCE,POKUTA
 CHAR_PENITENT_LOCKED_HINT,Joins the staff after enough jobs as the Disposer.,Dołącza po dość wielu zleceniach Utylizatora.
 CHAR_GAMBLER_NAME,THE GAMBLER,HAZARDZISTA
@@ -347,7 +345,7 @@ CHAR_GAMBLER_STYLE,LUCK,SZCZĘŚCIE
 CHAR_GAMBLER_BOON,+{pts} pts chance to survive a Trial.,+{pts} pkt szansy na przeżycie Próby.
 CHAR_GAMBLER_BANE,Your watch runs {pct}% faster.,Twój zegarek chodzi {pct}% szybciej.
 CHAR_GAMBLER_TRAIT_NAME,HOT STREAK,GORĄCA SERIA
-CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Souls, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Dusz, od {start} do {max}. Puste zakręcenie ją kończy."
+CHAR_GAMBLER_TRAIT,"{n} winning spins in a row start a Hot Streak: each next win pays more Blood and Ectoplasm, from {start} up to {max}. An empty spin ends it.","{n} wygrane zakręcenia z rzędu zaczynają Gorącą serię: każda kolejna wygrana daje więcej Krwi i Ektoplazmy, od {start} do {max}. Puste zakręcenie ją kończy."
 CHAR_GAMBLER_LOCKED_HINT,Joins the staff after enough jobs as the Cleanser.,Dołącza po dość wielu zleceniach Czyściciela.
 CHAR_CLOCKMAKER_NAME,THE WATCHMAKER,ZEGARMISTRZ
 CHAR_CLOCKMAKER_ROLE,Time control department,Dział kontroli czasu
@@ -356,6 +354,13 @@ CHAR_CLOCKMAKER_DESC,He built himself a workmate that never tires. The workmate 
 CHAR_CLOCKMAKER_STYLE,AUTOMATION,AUTOMATYZACJA
 CHAR_CLOCKMAKER_BANE,Your Executioner's upkeep is {mult}: {blood} Blood every {every}.,Utrzymanie twojego Kata {mult}: {blood} Krwi co {every}.
 CHAR_CLOCKMAKER_LOCKED_HINT,Joins the staff after enough jobs as the Gambler.,Dołącza po dość wielu zleceniach Hazardzisty.
+CHAR_BUTCHER_PLUS_1,Mechanical traps {pct}% cheaper.,Mechaniczne pułapki tańsze o {pct}%.
+CHAR_BUTCHER_MINUS_1,Spectral traps {pct}% dearer.,Widmowe pułapki droższe o {pct}%.
+CHAR_PENITENT_PLUS_1,Spectral traps {pct}% cheaper.,Widmowe pułapki tańsze o {pct}%.
+CHAR_PENITENT_MINUS_1,Mechanical traps {pct}% dearer.,Mechaniczne pułapki droższe o {pct}%.
+CHAR_GAMBLER_MINUS_1,Your watch runs {pct}% faster.,Zegarek chodzi {pct}% szybciej.
+CHAR_GAMBLER_PASSIVE,"After {n} wins in a row, wins pay {start} to {max}.",Po {n} wygranych z rzędu zysk od {start} do {max}.
+CHAR_PASSIVE_LABEL,PASSIVE ABILITY,UMIEJĘTNOŚĆ PASYWNA
 UI_CHAR_LOCKED_TITLE,YOU MUST COMPLETE THE GOALS,MUSISZ WYPEŁNIĆ CELE
 UI_LIFE_FMT,JOB {n},ZLECENIE {n}
 UI_NEW_CHARACTER_UNLOCKED,NEW CHARACTER UNLOCKED,NOWA POSTAĆ ODBLOKOWANA
@@ -416,19 +421,15 @@ UI_SETTINGS_CONTROLS_NOTE,Rebinding keys comes later.,Zmiana klawiszy – późn
 UI_SETTINGS_NEXT_ROOM,NEXT ROOM,PRZEJŚCIE DALEJ
 UI_SETTINGS_NEXT_ROOM_ROUTE,CLICK ROUTE BAR,KLIK W PASEK TRASY
 UI_SETTINGS_NEXT_ROOM_ARROW,ARROW BY CLOCK,STRZAŁKA PRZY ZEGARZE
-UI_SETTINGS_NEXT_ROOM_HINT,How you leave the Shop and side offers.,Jak wychodzi się ze Sklepu i z ofert na boku.
+UI_SETTINGS_NEXT_ROOM_HINT,"How you leave a cleared hall, the Shop and side offers.","Jak wychodzi się z czystej sali, ze Sklepu i z ofert na boku."
 UI_SETTINGS_TUTORIAL_REPLAY,REPEAT TRAINING,POWTÓRZ SZKOLENIE
 UI_SETTINGS_TUTORIAL_REPLAY_HINT,"When on, your next new job starts with the training right away.","Włączone: następne nowe zlecenie od razu zacznie się od szkolenia."
 UI_CREDITS_TITLE,CREDITS,TWÓRCY
 UI_CREDITS_EMPTY,The list of credits is still being written.,Lista twórców jeszcze powstaje.
 UI_CREDITS_FONTS,FONTS,FONTY
 UI_KEY_CONFIRM,Confirm,Potwierdź
-UI_SOURCES_FMT,{n} SOURCES,ŹRÓDŁA: {n}
 UI_NO_SCHEMATIC,NO SCHEMATIC,BRAK SCHEMATU
 HUD_SLOTS_NAME,SLOTS,GNIAZDA
-CHAR_PENITENT_DESC,"Took the job to pay off his own sins. Sweeps every room with a detector and trusts spectral traps over blades.","Wziął tę robotę za własne winy. Każdy pokój bada detektorem i ufa widmowym pułapkom bardziej niż ostrzom."
-CHAR_PENITENT_BOON_DESC,Penance machines are cheaper to build.,Maszyny Pokuty taniej się buduje.
-CHAR_PENITENT_BANE_DESC,Every death weighs on the purse.,Każda śmierć ciąży sakiewce.
 COUNTER_HOUR_VIAL_NAME,HOUR VIAL,FIOLKA GODZINY
 COUNTER_HOUR_VIAL_DESC,"Winds {sand} back onto your watch. {cost} blood, each next {mult}; up to {max} per job.","Dokłada {sand} na zegarku. {cost} Krwi, każda kolejna {mult}; do {max} na zlecenie."
 COUNTER_HOUR_VIAL_SAY,Bottled hours. Sip slowly.,Godziny w butelce. Pij powoli.
@@ -442,10 +443,10 @@ COUNTER_GARNET_NAME,GARNET,GRANAT
 COUNTER_GARNET_DESC,"+{count} garnet crystal. {n} on the shelf, fresh ones every {s}.","+{count} kryształ Granatu. {n} na półce, nowe co {s}."
 COUNTER_GARNET_SAY,Red suits you.,Do twarzy ci w czerwieni.
 COUNTER_PRESS_NAME,BLOOD PRESS,PRASA KRWI
-COUNTER_PRESS_DESC,"Press blood into {souls} souls. {cost} blood, each next {mult}.","Wyciśnij z krwi {souls} Dusz. {cost} Krwi, każda kolejna {mult}."
+COUNTER_PRESS_DESC,"Press blood into {souls} Ectoplasm. {cost} blood, each next {mult}.","Wyciśnij z krwi {souls} Ektoplazmy. {cost} Krwi, każda kolejna {mult}."
 COUNTER_PRESS_SAY,Squeeze harder. Something always comes out.,Ściśnij mocniej. Zawsze coś wycieknie.
 COUNTER_SOUL_WICK_NAME,SOUL WICK,KNOT DUSZY
-COUNTER_SOUL_WICK_DESC,"Burns {sand} of time out of a soul. {cost} souls, each next {mult}; up to {max} per job.","Wypala {sand} czasu z duszy. {cost} Dusz, każdy kolejny {mult}; do {max} na zlecenie."
+COUNTER_SOUL_WICK_DESC,"Burns {sand} of time out of a soul. {cost} Ectoplasm, each next {mult}; up to {max} per job.","Wypala {sand} czasu z duszy. {cost} Ektoplazmy, każdy kolejny {mult}; do {max} na zlecenie."
 COUNTER_SOUL_WICK_SAY,A soul burns longer than any candle.,Dusza pali się dłużej niż każda świeca.
 UI_CREDIT_TERM_BLOOD,{n} BLOOD,{n} KRWI
 UI_CREDIT_TERM_CRYSTAL,CRYSTAL ×{n},KRYSZTAŁ ×{n}
@@ -479,11 +480,11 @@ ACTION_TROUGH_PICK,TAKE,WEŹ
 ACTION_TROUGH_DEEPEN,DEEPEN,POGŁĘB
 ACTION_PULL_LEVER,Pull the lever,Pociągnij wajchę
 HUD_LEVER_TIP,Pull the lever,Pociągnij wajchę
-HUD_REEL_SURVIVOR_SOULS_ONE,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZA
-HUD_REEL_SURVIVOR_SOULS_FEW,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZE
-HUD_REEL_SURVIVOR_SOULS_MANY,NO ROOM FOR THE SURVIVOR · +{n} SOULS,BRAK MIEJSCA DLA OCALONEGO · +{n} DUSZ
+HUD_REEL_SURVIVOR_SOULS_ONE,NO ROOM FOR THE DEMON · +{n} ECTOPLASM,BRAK MIEJSCA DLA DEMONA · +{n} EKTOPLAZMY
+HUD_REEL_SURVIVOR_SOULS_FEW,NO ROOM FOR THE DEMON · +{n} ECTOPLASM,BRAK MIEJSCA DLA DEMONA · +{n} EKTOPLAZMY
+HUD_REEL_SURVIVOR_SOULS_MANY,NO ROOM FOR THE DEMON · +{n} ECTOPLASM,BRAK MIEJSCA DLA DEMONA · +{n} EKTOPLAZMY
 WHY_REELS_DISABLED,SLOT MACHINE OFF,AUTOMAT WYŁĄCZONY
-WHY_REELS_SURVIVOR_PENDING,CHOOSE THE SURVIVOR'S FATE,WYBIERZ LOS OCALONEGO
+WHY_REELS_SURVIVOR_PENDING,CHOOSE THE CAPTURED DEMON'S FATE,WYBIERZ LOS ZŁAPANEGO DEMONA
 ACTION_REELS_CLASS_POWER,Unleash the hood's power,Uwolnij moc kaptura
 WHY_NOT_CHARGED,NOT CHARGED,NIENAŁADOWANA
 WHY_REELS_BUSY,SLOT MACHINE BUSY,AUTOMAT ZAJĘTY
@@ -493,9 +494,9 @@ WHY_NO_LAST_SPIN,NO SPIN TO REWIND,BRAK SPINU DO COFNIĘCIA
 WHY_NO_CHARACTER,NO CHARACTER,BRAK POSTACI
 ACTION_REELS_SURVIVOR_PICK,Choose fate,Wybierz los
 HUD_REEL_WIN_BLOOD_FMT,+{n} BLOOD,+{n} KRWI
-HUD_REEL_WIN_SOULS_ONE,+{n} SOULS,+{n} DUSZA
-HUD_REEL_WIN_SOULS_FEW,+{n} SOULS,+{n} DUSZE
-HUD_REEL_WIN_SOULS_MANY,+{n} SOULS,+{n} DUSZ
+HUD_REEL_WIN_SOULS_ONE,+{n} ECTOPLASM,+{n} EKTOPLAZMY
+HUD_REEL_WIN_SOULS_FEW,+{n} ECTOPLASM,+{n} EKTOPLAZMY
+HUD_REEL_WIN_SOULS_MANY,+{n} ECTOPLASM,+{n} EKTOPLAZMY
 HUD_REEL_WIN_SAND_FMT,+{t},+{t}
 HUD_REEL_PRIZE_AMOUNT_FMT,+{n},+{n}
 HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
@@ -517,17 +518,24 @@ UI_SHOP_PART_CHANCE_FMT,{part}: {p}%,{part}: {p}%
 UI_SHOP_UNKNOWN_DESC,Nobody knows yet what this one does.,"Nikt jeszcze nie wie, co to robi."
 UI_PANEL_TAB_MACHINES,MACHINES,MASZYNY
 UI_PANEL_TAB_MACHINES_TIP,"Workshop: machines, schematics, building","Warsztat: Maszyny, schematy, budowa"
-HUD_REEL_WIN_SURVIVOR_ONE,+{n} SURVIVOR,+{n} OCALONY
-HUD_REEL_WIN_SURVIVOR_FEW,+{n} SURVIVOR,+{n} OCALENI
-HUD_REEL_WIN_SURVIVOR_MANY,+{n} SURVIVOR,+{n} OCALONYCH
+HUD_REEL_WIN_SURVIVOR_ONE,+{n} DEMON,+{n} DEMON
+HUD_REEL_WIN_SURVIVOR_FEW,+{n} DEMONS,+{n} DEMONY
+HUD_REEL_WIN_SURVIVOR_MANY,+{n} DEMONS,+{n} DEMONÓW
 HUD_REEL_CHIP_SURVIVOR_FMT,+{n},+{n}
 HUD_REEL_CHIP_COUNT_FMT,{n}×,{n}×
 HUD_REEL_FX_UNIT_BLOOD,BLOOD,KRWI
-HUD_REEL_FX_UNIT_SOULS,SOULS,DUSZ
-HUD_REEL_FX_UNIT_SURVIVOR,SURVIVOR,OCALONY
-UI_REEL_SURVIVOR_TITLE,SURVIVOR!,OCALONY!
-UI_REEL_SURVIVOR_SUB,He lived through it. What do we do with him?,Przeżył. Co z nim zrobić?
-UI_REEL_SURVIVOR_SUB_MANY_FMT,He lived through it. What do we do with him? Survivors to place: {n}.,Przeżył. Co z nim zrobić? Do przydzielenia: {n}.
+HUD_REEL_FX_UNIT_SOULS,ECTOPLASM,EKTOPLAZMY
+HUD_REEL_FX_UNIT_SURVIVOR,DEMON,DEMON
+HUD_REEL_FX_UNIT_SCRAP_ONE,VALVE,ZAWÓR
+HUD_REEL_FX_UNIT_SCRAP_FEW,VALVES,ZAWORY
+HUD_REEL_FX_UNIT_SCRAP_MANY,VALVES,ZAWORÓW
+HUD_REEL_FX_UNIT_WANTED_ONE,WANTED POSTER,LIST GOŃCZY
+HUD_REEL_FX_UNIT_WANTED_FEW,WANTED POSTERS,LISTY GOŃCZE
+HUD_REEL_FX_UNIT_WANTED_MANY,WANTED POSTERS,LISTÓW GOŃCZYCH
+UI_WANTED_WAITING_FMT,"Wanted in the next wave: {n}","Poszukiwani w najbliższej fali: {n}"
+UI_REEL_SURVIVOR_TITLE,DEMON CAPTURED!,DEMON ZŁAPANY!
+UI_REEL_SURVIVOR_SUB,What do we do with him?,Co z nim zrobić?
+UI_REEL_SURVIVOR_SUB_MANY_FMT,What do we do with him? Demons to place: {n}.,Co z nim zrobić? Do przydzielenia: {n}.
 UI_REEL_SURVIVOR_EXECUTIONER,EXECUTIONER,KAT
 UI_REEL_SURVIVOR_EXECUTIONER_DESC,He kills for you now. Drags the next Damned under the blade.,Odtąd zabija za ciebie. Wlecze kolejnych pod ostrze.
 UI_REEL_SURVIVOR_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -538,11 +546,6 @@ UI_MACHINES_IN_HAND,IN HAND,W RĘKU
 UI_MACHINES_SCHEM_FROM_BONUS,"Schematics are not sold. This one drops only from the bonus on the reel machine.","Schematów się nie kupuje. Ten wypada tylko z bonusu na automacie."
 UI_PANEL_TAB_ALEMBIC,ALEMBIC,ALEMBIK
 UI_PANEL_TAB_ALEMBIC_TIP,Three chambers: brew Survivors into crystals,Trzy komory: przetop Ocalonych w kryształy
-UI_ALEMBIC_TAB_CHAMBER_FMT,CHAMBER {n},KOMORA {n}
-UI_ALEMBIC_TAB_STATE_LOCKED,LOCKED,ZAMKNIĘTA
-UI_ALEMBIC_TAB_COLLECT,COLLECT,ZBIERZ
-UI_ALEMBIC_TAB_UNLOCK,UNLOCK,OTWÓRZ
-UI_ALEMBIC_TAB_LOCKED_HINT,Open the chamber before it first.,Najpierw otwórz poprzednią komorę.
 UI_PERK_STRIP_KIND_PERK,STAFF PERK,PERK Z AKT
 UI_PERK_STRIP_KIND_SHACKLE,SHACKLES · CURSE,KAJDANY · KLĄTWA
 UI_PERK_STRIP_LEVEL_FMT,LEVEL {n}/{max},POZIOM {n}/{max}
@@ -555,7 +558,7 @@ UI_CREST_CLOCKMAKER_DESC,"Charges with every spin. Pick a reel and turn it back 
 UI_CREST_GAMBLER_NAME,ALL IN,VA BANQUE
 UI_CREST_GAMBLER_DESC,"Charges with wins. Stake your last win: {p}% it pays again · otherwise it is taken back.","Ładuje się wygranymi. Postaw ostatnią wygraną: {p}% – wypłaca drugi raz · inaczej przepada."
 UI_CREST_PENITENT_NAME,ABSOLUTION,ROZGRZESZENIE
-UI_CREST_PENITENT_DESC,"Charges with Soul lines. If the next spin wins nothing, you get its cost back.","Ładuje się liniami Dusz. Gdy następny spin nic nie wygra, dostajesz zwrot kosztu."
+UI_CREST_PENITENT_DESC,"Charges with Ectoplasm lines. If the next spin wins nothing, you get its cost back.","Ładuje się liniami Ektoplazmy. Gdy następny spin nic nie wygra, dostajesz zwrot kosztu."
 UI_CREST_READY,READY,GOTOWE
 UI_CREST_CHARGE_FMT,{n} / {max},{n} / {max}
 UI_CREST_ARMED,ARMED · NEXT SPIN,UZBROJONA · NASTĘPNY SPIN
@@ -597,12 +600,12 @@ UI_ALEMBIC_STORE_QUARTZ_DESC,"Set in a Machine, it makes the work go faster.",Os
 UI_ALEMBIC_STORE_AMETHYST_DESC,"Set in a Machine, it yields more, but the work takes longer.","Osadzony w Maszynie daje większy łup, ale praca trwa dłużej."
 UI_FATE_NO_FMT,O-{n},O-{n}
 UI_FATE_ALEMBIC,ALEMBIC,ALEMBIK
-UI_FATE_ALEMBIC_DESC,The Survivor goes into the Alembic. What is left of him is a crystal.,Ocalony trafia do Alembiku. Zostanie z niego kryształ.
+UI_FATE_ALEMBIC_DESC,The captured demon goes into the Alembic. What is left of him is a crystal.,Złapany demon trafia do Alembiku. Zostanie z niego kryształ.
 UI_FATE_ALEMBIC_GAIN,CRYSTAL,KRYSZTAŁ
 UI_FATE_COINS,COINS,MONETY
 UI_FATE_COINS_DESC,Sell him. The coins are yours right away.,Sprzedaj go. Monety dostajesz od razu.
-UI_FATE_SOULS,SOULS,DUSZE
-UI_FATE_SOULS_DESC,"Take his Soul and a few spares, right away.","Weź jego Duszę i kilka zapasowych, od razu."
+UI_FATE_SOULS,ECTOPLASM,EKTOPLAZMA
+UI_FATE_SOULS_DESC,"Take his Ectoplasm and a little extra, right away.","Weź jego Ektoplazmę i trochę zapasu, od razu."
 UI_FATE_EXECUTIONER,EXECUTIONER,KAT
 UI_FATE_EXECUTIONER_DESC,He works for you now and drags the Damned under the blade.,Odtąd pracuje dla ciebie i wlecze Potępionych pod ostrze.
 UI_FATE_CONFESSOR,CONFESSOR,SPOWIEDNIK
@@ -627,8 +630,8 @@ UI_PERK_PICK_LEVEL_FMT,LEVEL {n},POZIOM {n}
 UI_PERK_PICK_DEMO_SAND,time at the start of a job,czasu na start zlecenia
 REWARD_PAY_BLOOD_NAME,HAZARD PAY,DODATEK SZKODLIWY
 REWARD_PAY_BLOOD_DESC,+{n} Blood right away.,+{n} Krwi od razu.
-REWARD_PAY_SOULS_NAME,SOUL ALLOWANCE,EKWIWALENT W DUSZACH
-REWARD_PAY_SOULS_DESC,+{n} Souls right away.,+{n} Dusz od razu.
+REWARD_PAY_SOULS_NAME,ECTOPLASM ALLOWANCE,EKWIWALENT W EKTOPLAZMIE
+REWARD_PAY_SOULS_DESC,+{n} Ectoplasm right away.,+{n} Ektoplazmy od razu.
 REWARD_PAY_SCRAP_NAME,SPARE PARTS CRATE,SKRZYNKA CZĘŚCI
 REWARD_PAY_SCRAP_DESC,+{n} Valves right away.,+{n} Zaworów od razu.
 UI_MACHINES_FLOOR,CELLAR SLOTS,GNIAZDA PIWNICY
@@ -679,9 +682,9 @@ UI_SHARES_KIND_SYMBOL,REEL SYMBOL,SYMBOL BĘBNÓW
 UI_SHARES_KIND_HELPER,HELPER,POMOCNIK
 UI_SHARES_KIND_JOB,NEW CIRCLE,NOWY KRĄG
 UI_SHARES_SYM_SEAL,SEAL,PIECZĘĆ
-UI_SHARES_SYM_CROWN,CROWN,KORONA
-UI_SHARES_SYM_SURVIVOR,THE SPARED,OCALONY
-UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Souls go up.,Każda spowiedź trochę boli. Dusze rosną.
+UI_SHARES_SYM_WANTED,WANTED POSTER,LIST GOŃCZY
+UI_SHARES_SYM_SURVIVOR,CAPTURED DEMON,ZŁAPANY DEMON
+UI_SHARES_D_NEEDLE_CHAIR,Every confession hurts a little. Ectoplasm goes up.,Każda spowiedź trochę boli. Ektoplazma rośnie.
 UI_SHARES_D_BUTCHER,Brings his own tank. The company does not ask what is in it.,"Przychodzi z własną butlą. Firma nie pyta, co w środku."
 UI_SHARES_D_GARNET,"Set in a Machine, it squeezes more out of every cycle.",Osadzony w Maszynie wyciska więcej z każdego cyklu.
 UI_SHARES_D_IRON_MAIDEN,Closes from both sides. Complaints not accepted.,Zamyka się z obu stron. Reklamacji nie przyjmujemy.
@@ -697,7 +700,7 @@ UI_SHARES_D_STEADY_HAND,A form for calm hands. Signed in one stroke.,Druk dla sp
 UI_SHARES_D_CLOCK_COLLAR,"Tick, tock. Half of them hear the end.","Tik, tak. Połowa słyszy koniec."
 UI_SHARES_D_CONFESSOR,"A new post: a man who listens, so you do not have to.","Nowy etat: ktoś, kto słucha, żebyś ty nie musiał."
 UI_SHARES_D_GAMBLER,Paid in chips. He insisted.,Pensję bierze w żetonach. Sam nalegał.
-UI_SHARES_D_CROWN,A crown joins the reels. It changes hands quickly.,Na bębny wchodzi korona. Szybko zmienia właściciela.
+UI_SHARES_D_WANTED,A wanted poster joins the reels. The reward still has to be killed.,Na bębny wchodzi list gończy. Nagrodę trzeba jeszcze zabić.
 UI_SHARES_D_GREAT_WHEEL,Breaks several on one turn. Very efficient.,Łamie kilku na jednym obrocie. Bardzo wydajny.
 UI_SHARES_D_QUICK_RECRUIT,"New staff, less paperwork.","Nowi ludzie, mniej papierów."
 UI_SHARES_D_BREATH_CHAMBER,Hold your breath. So do they.,Wstrzymaj oddech. Oni też.
@@ -705,7 +708,7 @@ UI_SHARES_D_OPAL,It glows when someone dies. Nobody knows why.,"Świeci, gdy kto
 UI_SHARES_D_CIRCLE_5,A difficult client. Bring a helmet.,Trudny klient. Weź kask.
 UI_SHARES_D_BLOOD_JAR,Fills by itself. Sometimes it takes yours.,Napełnia się sam. Czasem twoją.
 UI_SHARES_D_CLOCKMAKER,He built his own assistant. The contract covers both.,Sam zbudował sobie asystenta. Umowa obejmuje obu.
-UI_SHARES_D_SURVIVOR,One of the Spared joins the reels.,Na bębny wchodzi jeden z Ocalonych.
+UI_SHARES_D_SURVIVOR,A captured demon joins the reels.,Na bębny wchodzi złapany demon.
 UI_SHARES_D_COIL_OF_FATE,"Three seats, three endings. The order matters.","Trzy miejsca, trzy zakończenia. Liczy się kolejność."
 UI_SHARES_D_CIRCLE_9,The last floor. The client refuses to give a name.,Ostatnie piętro. Klient nie chce podać nazwiska.
 UI_FLOOR_TITLE,Next level,Następny poziom
@@ -758,6 +761,7 @@ UI_STAY_NEXT_WAVE,NEXT WAVE,NASTĘPNA FALA
 UI_STAY_KIND_WAVE,REGULAR,ZWYKŁA
 UI_STAY_KIND_HORDE,HORDE,HORDA
 UI_STAY_DAMNED,DAMNED,POTĘPIENI
+UI_STAY_PATHS,WHERE YOU MAY LAND,DOKĄD MOŻESZ TRAFIĆ
 UI_STAY_FLOOR_TIME,TIME BELOW,CZAS NA DOLE
 UI_STAY_CHANCES,WAY DOWN,OKAZJA ZEJŚCIA
 UI_STAY_CHANCES_FMT,{n} of {of},{n} z {of}
@@ -775,6 +779,7 @@ ACTION_START_FLOOR_CLOCK,Start the clock,Uruchom zegar
 ACTION_BOSS_CARD_DONE,Enter the room,Wejdź do sali
 ACTION_BOSS_PASS,Let the boss go on,Odpuść bossowi
 ACTION_LEAVE_SHOP,Leave the shop,Wyjdź ze Sklepu
+ACTION_ADVANCE_ROOM,Move on to the next stop,Idź do następnego przystanku
 ACTION_DEBUG_SKIP_PHASE,Skip phase (debug),Pomiń fazę (debug)
 UI_PHASE_START_WAVE,START WAVE,ZACZNIJ FALĘ
 UI_PHASE_START_HORDE,CALL THE HORDE,WEZWIJ HORDĘ
@@ -832,15 +837,26 @@ UI_REPAIR_DO,REPAIR,NAPRAW
 UI_REPAIR_LIFE_FMT,LIFE {hp} / {max},ŻYCIE {hp} / {max}
 UI_REPAIR_WORKS,In working order,Sprawna
 UI_REPAIR_BROKEN,"Destroyed, does not work","Zniszczona, nie działa"
-UI_SUMMARY_REASON,REASON,POWÓD
-UI_SUMMARY_UNLOCKED_FMT,Unlocked: floors {from}–{to},Odblokowano: piętra {from}–{to}
-UI_SUMMARY_FLOORS_OPEN_FMT,FLOORS {from}–{to} UNLOCKED,ODBLOKOWANO PIĘTRA {from}–{to}
+UI_SUMMARY_REASON_FMT,Reason: {reason},Powód: {reason}
+UI_SUMMARY_UNLOCKED,UNLOCKED,ODBLOKOWANO
+UI_SUMMARY_FLOORS_FMT,Floors {from}–{to},Piętra {from}–{to}
 UI_HR_FLOORS_OPEN,"Please take a look: the lower floors are open. We have no map, so please do not ask for one.","Proszę spojrzeć: niższe piętra są otwarte. Mapy nie mamy, proszę o nią nie pytać."
-UI_BOSS_NOTE_NO_FMT,B-{n},B-{n}
 UI_PHASE_SURPLUS_FMT,+{n} Blood for time left over,+{n} Krwi za zapas czasu
 UI_PHASE_CHARGES_FMT,Charges: {n}/{of}. Space spins the battle reels.,Ładunki: {n}/{of}. Spacja kręci automatem bitewnym.
 UI_BOSS_MINI_NAME,Junior Auditor,Młodszy audytor
 UI_BOSS_MAIN_NAME,Auditor General,Audytor generalny
+UI_FLOOR_PATH_HELL,Hell,Piekło
+UI_FLOOR_PATH_NIMBUS,NIMBUS floors,Piętra NIMB-u
+UI_FLOOR_PATH_SULPHUR,Sulphur Brotherhood,Bractwo Siarki
+UI_FLOOR_PATH_WANDER,Unmarked floors,Piętra bez oznaczeń
+UI_BOSS_LUCIFER_NAME,Lucifer,Lucyfer
+UI_BOSS_LUCIFER_INTRO,Hell is his. You only rent the floor.,"Piekło jest jego. Ty tylko wynajmujesz piętro."
+UI_BOSS_ANGEL_NIMBUS_NAME,Fallen Angel of NIMBUS,Upadły Anioł NIMB-u
+UI_BOSS_ANGEL_NIMBUS_INTRO,Your policy has matured. He came to collect.,"Twoja polisa dojrzała. Przyszedł ją rozliczyć."
+UI_BOSS_ANGEL_SULPHUR_NAME,Angel of Sulphur,Anioł Siarki
+UI_BOSS_ANGEL_SULPHUR_INTRO,The Brotherhood sends its regards. And him.,"Bractwo przesyła pozdrowienia. I jego."
+UI_BOSS_MOST_WANTED_NAME,The Biggest Order,Największe zlecenie
+UI_BOSS_MOST_WANTED_INTRO,"Nobody ever caught him. The file is older than the company.","Nikt go jeszcze nie złapał. Akta są starsze niż firma."
 UI_BOSS_RANDOM_NAME,Demon at random,Losowy demon
 UI_BOSS_PASS,Let it go,Odpuść
 UI_BOSS_MINI_INTRO,He has checked your working hours. Twice.,Sprawdził twoje godziny pracy. Dwa razy.
@@ -899,12 +915,12 @@ BOSS_BELL_BAILIFF_AT_BOTTOM_RIGHT,bottom right,prawe dolne
 UI_BOSS_DISTILLER_NAME,Chief Distiller,Główny destylator
 UI_BOSS_DISTILLER_INTRO,He needs one more sample. It has to be warm.,Brakuje mu jednej próbki. Musi być ciepła.
 BOSS_DISTILLER_PRE_SIP,"Every {every} s he drinks all charges from your fullest chamber. He points at it {lead} s before.","Co {every} s wypija wszystkie ładunki z najpełniejszej komory. Wskazuje ją {lead} s wcześniej."
-BOSS_DISTILLER_PRE_SOULS,"All chambers empty? He drinks up to {souls} Souls. {per} Souls = 1 charge.","Wszystkie komory puste? Wypija do {souls} Dusz. {per} Dusz = 1 ładunek."
+BOSS_DISTILLER_PRE_SOULS,"All chambers empty? He drinks up to {souls} Ectoplasm. {per} Ectoplasm = 1 charge.","Wszystkie komory puste? Wypija do {souls} Ektoplazmy. {per} Ektoplazmy = 1 ładunek."
 BOSS_DISTILLER_PRE_CHOKE,Time stops when he points. Cast that spell and he chokes: nothing goes into the flask.,"Gdy wskazuje, czas staje. Rzuć to zaklęcie, a się zakrztusi: nic nie trafi do kolby."
 BOSS_DISTILLER_PRE_BREW,"{max} charges fill the flask. After {s} s it heals him by {heal}%, unless you deal {dmg}% of his life in that time.","{max} ładunków napełnia kolbę. Po {s} s leczy go o {heal}%, chyba że w tym czasie zadasz mu {dmg}% jego życia."
 BOSS_DISTILLER_PRE_SLOW,"The fuller the flask, the slower he walks, down to -{pct}%.","Im pełniejsza kolba, tym wolniej idzie, do -{pct}%."
 BOSS_DISTILLER_SIP,He is about to drink: {chamber},Zaraz wypije: {chamber}
-BOSS_DISTILLER_SIP_SOULS,He is about to drink {souls} Souls,Zaraz wypije Dusze: {souls}
+BOSS_DISTILLER_SIP_SOULS,He is about to drink {souls} Ectoplasm,Zaraz wypije Ektoplazmę: {souls}
 BOSS_DISTILLER_CHOKE,He choked on: {chamber},Zakrztusił się: {chamber}
 BOSS_DISTILLER_BREW,"Flask full! Deal {dmg} in {s} s or he heals {heal}%","Kolba pełna! Zadaj {dmg} w {s} s albo wyleczy {heal}%"
 BOSS_DISTILLER_BROKEN,Flask broken. No healing.,Kolba rozbita. Nic nie wyleczył.
@@ -925,12 +941,12 @@ BOSS_TRIPLE_SEVEN_SPIN,Every {every} s he spins his own slot machine. You see th
 BOSS_TRIPLE_SEVEN_COINS,"{chance}%: he takes {pct}% of your coins, {max} at most.","{chance}%: zabiera {pct}% twoich monet, najwyżej {max}."
 BOSS_TRIPLE_SEVEN_HAMMER,{chance}%: your most expensive trap stops for {s} s.,{chance}%: twoja najdroższa pułapka staje na {s} s.
 BOSS_TRIPLE_SEVEN_JACKPOT,"{chance}%: three sevens, his chest opens and he takes {pct}% more damage for {s} s.","{chance}%: trzy siódemki, pierś mu się otwiera i przez {s} s obrywa o {pct}% mocniej."
-BOSS_TRIPLE_SEVEN_RAISE,"Raise: on a bad result time stops. Put {n} Souls into your battle machine and it is void, or let it go. Each raise costs {step} more, up to {max}.","Przebicie: przy złym wyniku czas staje. Wydaj {n} Dusz na automat bojowy, a przepadnie, albo odpuść. Każde przebicie drożeje o {step}, najwyżej do {max}."
-BOSS_TRIPLE_SEVEN_COINS_SOON,In {s} s he takes your coins: {coins}. Void it for {n} Souls.,Za {s} s zabierze monety: {coins}. Unieważnisz to za {n} Dusz.
-BOSS_TRIPLE_SEVEN_HAMMER_SOON,In {s} s he stops the marked trap for {duration} s. Void it for {n} Souls.,Za {s} s zatrzyma wskazaną pułapkę na {duration} s. Unieważnisz to za {n} Dusz.
+BOSS_TRIPLE_SEVEN_RAISE,"Raise: on a bad result time stops. Put {n} Ectoplasm into your battle machine and it is void, or let it go. Each raise costs {step} more, up to {max}.","Przebicie: przy złym wyniku czas staje. Wydaj {n} Ektoplazmy na automat bojowy, a przepadnie, albo odpuść. Każde przebicie drożeje o {step}, najwyżej do {max}."
+BOSS_TRIPLE_SEVEN_COINS_SOON,In {s} s he takes your coins: {coins}. Void it for {n} Ectoplasm.,Za {s} s zabierze monety: {coins}. Unieważnisz to za {n} Ektoplazmy.
+BOSS_TRIPLE_SEVEN_HAMMER_SOON,In {s} s he stops the marked trap for {duration} s. Void it for {n} Ectoplasm.,Za {s} s zatrzyma wskazaną pułapkę na {duration} s. Unieważnisz to za {n} Ektoplazmy.
 BOSS_TRIPLE_SEVEN_JACKPOT_SOON,Three sevens! In {s} s he starts taking {pct}% more damage.,Trzy siódemki! Za {s} s zacznie obrywać o {pct}% mocniej.
 BOSS_TRIPLE_SEVEN_HUD_NEXT,Spins in {s} s,Kręci za {s} s
-BOSS_TRIPLE_SEVEN_CANCELED,Result void. The next raise costs {n} Souls.,Wynik unieważniony. Następne przebicie kosztuje {n} Dusz.
+BOSS_TRIPLE_SEVEN_CANCELED,Result void. The next raise costs {n} Ectoplasm.,Wynik unieważniony. Następne przebicie kosztuje {n} Ektoplazmy.
 UI_BOSS_TURNED_BACK_NAME,The Turned Back,Odwrócony
 UI_BOSS_TURNED_BACK_INTRO,He will turn around when the paperwork is done.,"Odwróci się, gdy papiery będą gotowe."
 BOSS_TURNED_BACK_PRE_MARKS,"Places 1–{n} are marked. One after another, {every} s apart, he drives a spike into each. He aims {lead} s before.","Miejsca 1–{n} są oznaczone. Po kolei, z przerwą {every} s, wbija w nie kolce. Celuje {lead} s wcześniej."
@@ -956,8 +972,8 @@ DECREE_TAKE_CRYSTALS_NAME,CRYSTAL CONFISCATION,KONFISKATA KRYSZTAŁÓW
 DECREE_TAKE_CRYSTALS_DESC,Crystals to hand over: {n}.,Kryształy do oddania: {n}.
 DECREE_TAKE_BLOOD_NAME,FINE,GRZYWNA
 DECREE_TAKE_BLOOD_DESC,Payable to the company: {n} Blood.,Do kasy firmy: {n} Krwi.
-DECREE_TAKE_SOULS_NAME,SOUL LEVY,DANINA W DUSZACH
-DECREE_TAKE_SOULS_DESC,Souls to hand over: {n}.,Dusze do oddania: {n}.
+DECREE_TAKE_SOULS_NAME,ECTOPLASM LEVY,DANINA W EKTOPLAZMIE
+DECREE_TAKE_SOULS_DESC,Ectoplasm to hand over: {n}.,Ektoplazma do oddania: {n}.
 DECREE_TAKE_SCRAP_NAME,RETURN OF MATERIALS,ZWROT MATERIAŁÓW
 DECREE_TAKE_SCRAP_DESC,Valves to hand over: {n}.,Zawory do oddania: {n}.
 DECREE_END_FLOOR_NAME,FLOOR CLOSURE,ZAMKNIĘCIE PIĘTRA
@@ -983,7 +999,7 @@ MACHINE_RESONANCE_CAGE_DESC,Every {s} s locks up one creature for {t} s: it cann
 MACHINE_MIST_COMPRESSOR_NAME,MIST COMPRESSOR,KOMPRESOR MGŁY
 MACHINE_MIST_COMPRESSOR_DESC,Draws creatures away from traps in range. Has {h} life.,Ściąga na siebie stwory od pułapek w zasięgu. Ma {h} życia.
 MACHINE_SOUL_SEPARATOR_NAME,SOUL SEPARATOR,SEPARATOR DUSZ
-MACHINE_SOUL_SEPARATOR_DESC,Every {s} s finishes off a creature with {p}% life or less. Souls for each: {n}. Bosses resist.,"Co {s} s dobija stwora, któremu zostało najwyżej {p}% życia. Dusze za każdego: {n}. Bossowie się opierają."
+MACHINE_SOUL_SEPARATOR_DESC,Every {s} s finishes off a creature with {p}% life or less. Ectoplasm for each: {n}. Bosses resist.,"Co {s} s dobija stwora, któremu zostało najwyżej {p}% życia. Ektoplazma za każdego: {n}. Bossowie się opierają."
 MACHINE_ECTO_STILL_NAME,ECTOPLASM STILL,DESTYLATOR EKTOPLAZMY
 MACHINE_ECTO_STILL_DESC,Slowly mends damaged traps in range: {h} life every {s} s.,Powoli łata uszkodzone pułapki w zasięgu: {h} życia co {s} s.
 MACHINE_SEAL_GENERATOR_NAME,SEAL GENERATOR,GENERATOR PIECZĘCI
@@ -1087,7 +1103,7 @@ UI_TRAP_DOES_IMMUNE_NEIGHBORS,cannot be hurt,nietykalne
 TUT_HELLO,"Good morning, Kunegunda Stempel, HR. We clear demons out of other people's rooms, and this is your first job.","Dzień dobry, Kunegunda Stempel, kadry. Odczyniamy demony z cudzych pomieszczeń, a to pierwsze zlecenie."
 TUT_CLOCK,"This is your watch for the whole floor. It never stops, not even between waves, and at zero the job is over.","To zegarek na całe piętro. Idzie cały czas, także między falami, a przy zerze zlecenie się kończy."
 TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin costs {cost} coins.","Automat to nasz dział finansów. Pociągnij wajchę, jedno kręcenie kosztuje {cost} monet."
-TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Souls and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Dusze i trochę czasu."
+TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Ectoplasm and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Ektoplazma i trochę czasu."
 TUT_BUILD,"One trap is not much. Open the MACHINES tab, the trap permits are there.","Jedna pułapka to mało. Otwórz zakładkę MASZYNY, tam leżą pozwolenia na pułapki."
 TUT_BUILD_PERMIT,Click a trap permit to stamp it. The price is above the stamp field.,"Kliknij druk pułapki, by go podbić. Cena stoi nad polem pieczątki."
 TUT_BUILD_NEST,"Now click a glowing nest. The circle shows how far the trap reaches.","Teraz kliknij świecące gniazdo. Koło pokazuje zasięg pułapki."
@@ -1095,8 +1111,9 @@ TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. 
 TUT_START_WAVE,"Ready? Press the red PLAY button next to your watch and the demons will come in.","Gotowe? Proszę wcisnąć czerwony przycisk PLAY obok zegarka, a demony wejdą."
 TUT_FIGHT,"Traps work on their own, our job is to empty the hall. The bar above a demon is its life.","Pułapki pracują same, my mamy opróżnić salę. Pasek nad demonem to jego życie."
 TUT_PAY,"The hall is clean, so here is your pay: Coins {coins}, Valves {valves}. Valves repair traps.","Sala czysta, więc wypłata: monety {coins}, Zawory {valves}. Zaworami naprawiasz pułapki."
+TUT_GO_NEXT,"Nobody will rush you out of a clean hall. When ready, move on to the next stop right here.","Z czystej sali nikt nie wygania. Po wszystkim proszę przejść tutaj do następnego przystanku."
 TUT_BREAK,"Between waves, build and plan. The next wave waits for you until you press PLAY, but the watch keeps running.","Między falami buduj i planuj. Następna fala czeka na PLAY, ale zegarek idzie dalej."
-TUT_BATTLE_PULL,"In a fight the machine turns into a battle machine. Pull the lever, one spin costs {cost} souls.","W walce automat staje się bitewny. Pociągnij wajchę, jedno kręcenie kosztuje {cost} dusz."
+TUT_BATTLE_PULL,"In a fight the machine turns into a battle machine. Pull the lever, one spin costs {cost} Ectoplasm.","W walce automat staje się bitewny. Pociągnij wajchę, jedno kręcenie kosztuje {cost} Ektoplazmy."
 TUT_SPELLS,"Symbols charge eight chambers, and a full one casts its spell by itself.","Symbole ładują osiem komór, a pełna sama rzuca zaklęcie."
 TUT_HORDE,"The route differs every job, and a skull means a horde with a mini-boss. Prepare first: the horde will wait, the watch will not.","Trasa jest co zlecenie inna, a czaszka to horda z mini-bossem. Najpierw się przygotuj: horda poczeka, zegarek nie."
 TUT_TABS,The Alembic turns Survivors into trap crystals. It is closed during fights.,Alembik zmienia Ocalonych w kryształy do pułapek. W walce jest zamknięty.
@@ -1105,8 +1122,8 @@ TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Prem
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
 TUT_A_BONUS,"Three skulls, a bonus. Pull the lever, this spin is free.","Trzy czaszki, czyli bonus. Pociągnij wajchę, to kręcenie jest darmowe."
-TUT_A_SURVIVOR,"A Survivor. Send him to the Alembic, where crystals for traps are made. You can also trade him for coins or Souls.","Ocalony. Wyślij go do Alembiku, tam powstają kryształy do pułapek. Możesz go też wymienić na monety albo Dusze."
-TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza dusz."
+TUT_A_SURVIVOR,"A captured demon. Send him to the Alembic, where crystals for traps are made. You can also trade him for coins or Ectoplasm.","Złapany demon. Wyślij go do Alembiku, tam powstają kryształy do pułapek. Możesz go też wymienić na monety albo Ektoplazmę."
+TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza Ektoplazmy."
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
 TUT_A_ALARM,"{s} s of floor time left. The machine sometimes gives a little back.","Z czasu piętra zostało {s} s. Automat czasem oddaje trochę czasu."
 TUT_A_DECREE,"An inspection. Choose a decree, and please do not sign anything for me.",Kontrola. Proszę wybrać rozporządzenie i nic nie podpisywać za mnie.
@@ -1140,10 +1157,10 @@ SIDE_MERIT_BONUS_GAIN,+{n} Blood after every cleared wave.,+{n} Krwi po każdej 
 SIDE_MERIT_BONUS_PRICE,Up front: {n} Blood.,Z góry: {n} Krwi.
 SIDE_QUARTZ_NAME,Quartz Allotment,Przydział kwarcu
 SIDE_QUARTZ_GAIN,"+{n} quartz crystals, straight from the stationery cupboard.",+{n} kryształy Kwarcu prosto z szafki biurowej.
-SIDE_QUARTZ_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
+SIDE_QUARTZ_PRICE,Up front: {n} Ectoplasm.,Z góry: {n} Ektoplazmy.
 SIDE_STAFF_RATE_NAME,Staff Discount,Rabat pracowniczy
 SIDE_STAFF_RATE_GAIN,Shop and Machine build prices {pct}% lower until the end of the job. Valve costs stay the same.,Zakupy w Sklepie i budowa Maszyn tańsze o {pct}% do końca zlecenia. Koszty w Zaworach bez zmian.
-SIDE_STAFF_RATE_PRICE,Up front: {n} Souls.,Z góry: {n} Dusz.
+SIDE_STAFF_RATE_PRICE,Up front: {n} Ectoplasm.,Z góry: {n} Ektoplazmy.
 SIDE_PROCEDURE_NAME,Radiant Procedure,Świetlista procedura
 SIDE_PROCEDURE_GAIN,+{pct}% trap damage until the end of the job. No small print.,+{pct}% obrażeń pułapek do końca zlecenia. Bez drobnego druku.
 SIDE_PROCEDURE_PRICE,Up front: {n} Valves.,Z góry: Zawory ×{n}.
@@ -1261,6 +1278,7 @@ TUT_START_WAVE_IDLE,The demons are queuing politely. Do not make it awkward.,Dem
 TUT_START_WAVE_WRONG,"The red button next to the watch, please. Enter works too.","Proszę czerwony przycisk obok zegarka. Enter też się liczy."
 TUT_FIGHT_IDLE,You may watch. It is billed as supervision.,Można popatrzeć. Księgujemy to jako nadzór.
 TUT_PAY_IDLE,"No need to count it twice. Accounting already has, three times.",Nie trzeba liczyć dwa razy. Księgowość policzyła trzy.
+TUT_GO_NEXT_IDLE,"The hall is as clean as it gets. The next stop is this way, please.",Czyściej już nie będzie. Następny przystanek jest tędy.
 TUT_BREAK_IDLE,Still planning? The next wave is waiting politely for your PLAY.,Nadal planujemy? Następna fala grzecznie czeka na PLAY.
 TUT_BATTLE_PULL_IDLE,"The battle machine does not pull itself. We asked, it declined.","Automat bitewny sam się nie pociągnie. Pytaliśmy, odmówił."
 TUT_BATTLE_PULL_WRONG,Fighting is by the book: pull the lever.,Walczymy regulaminowo: prosimy o wajchę.
@@ -1273,7 +1291,7 @@ TUT_REWARD_IDLE,"One only. We checked with the board, twice.","Tylko jedna. Pyta
 TUT_OFFER_IDLE,Both options are voluntary. That is what the form says.,Obie opcje są dobrowolne. Tak stoi na druku.
 TUT_RULES_IDLE,That was the important part. I put it last so you would still be here.,"To była ta ważna część. Dałam ją na koniec, żeby nikt nie uciekł."
 TUT_A_BONUS_IDLE,"Free, as in no charge. Rare here, do use it.","Darmowe, czyli bez opłat. U nas rzadkość, proszę korzystać."
-TUT_A_SURVIVOR_IDLE,The Survivor is waiting. Trauma leave is not available.,Ocalony czeka. Urlop po przejściach nie przysługuje.
+TUT_A_SURVIVOR_IDLE,The captured demon is waiting. Trauma leave is not available.,Złapany demon czeka. Urlop po przejściach nie przysługuje.
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_FORM_NO,K-1,K-1
 TUT_A_EVENT,"A rival firm is poaching our staff. You can enter or walk past, but every signature attracts an inspection.","Obca firma podbiera nam ludzi. Można wejść albo ominąć, a każdy podpis przyciąga kontrolę."
@@ -1304,6 +1322,58 @@ UI_CHOICE_EVENT_DESC,"No fight and no pay. Another company is waiting.","Bez wal
 UI_CHOICE_MYSTERY,Unknown,Nieznane
 UI_CHOICE_MYSTERY_DESC,"No one knows what's inside. It could be anything except the main boss.","Nie wiadomo, co jest w środku. Może być wszystko poza głównym bossem."
 UI_CHOICE_MINI_BOSS_DESC,A mini-boss and its creatures.,Mini-boss i jego stwory.
+UI_CHOICE_CRYSTAL,Crystal dealer,Kryształarz
+UI_CHOICE_CRYSTAL_DESC,"No fight. A demon trades crystals.","Bez walki. Demon wymienia kryształy."
+UI_CHOICE_GIFT,A gift,Dar
+UI_CHOICE_GIFT_DESC,"No fight. Someone has something for you.","Bez walki. Ktoś ma coś dla ciebie."
+UI_CHOICE_WAGER,The Devil's wager,Zakład diabła
+UI_CHOICE_WAGER_DESC,"No fight. The Devil wants to flip a coin.","Bez walki. Diabeł chce rzucić monetą."
+ENCOUNTER_CRYSTAL_LINE,"Pick one trade, or walk on.","Wybierz jedną wymianę albo idź dalej."
+ENCOUNTER_CRYSTAL_DONE,Deal done.,Wymiana zrobiona.
+ENCOUNTER_GIFT_PORTER_NAME,Night porter,Nocny portier
+ENCOUNTER_GIFT_PORTER_DESC,"Someone left this at the front desk. Take it, my shift is over.","Ktoś zostawił to na portierni. Weź, ja już kończę zmianę."
+ENCOUNTER_GIFT_CLEANER_NAME,Cleaner,Sprzątaczka
+ENCOUNTER_GIFT_CLEANER_DESC,"I found it under a machine. It's no use to me.","Znalazłam to pod maszyną. Mnie się nie przyda."
+ENCOUNTER_GIFT_COURIER_NAME,Lost courier,Zagubiony kurier
+ENCOUNTER_GIFT_COURIER_DESC,"I can't find the address. Sign here and it's yours.","Nie mogę znaleźć adresu. Podpisz tutaj i paczka jest twoja."
+ENCOUNTER_GIFT_DEBTOR_NAME,Old debtor,Stary dłużnik
+ENCOUNTER_GIFT_DEBTOR_DESC,"I owed you this. Now we're even.","Byłem ci to winien. Teraz jesteśmy kwita."
+ENCOUNTER_WAGER_TITLE,Wager,Zakład
+ENCOUNTER_WAGER_WHO,The Devil,Diabeł
+ENCOUNTER_WAGER_ACCEPT,Accept,Przyjmij
+ENCOUNTER_WAGER_REFUSE,Refuse,Odmów
+ENCOUNTER_WAGER_IF_WON_FMT,Win: +{n},Wygrana: +{n}
+ENCOUNTER_WAGER_IF_LOST_FMT,Loss: −{n},Przegrana: −{n}
+ENCOUNTER_WAGER_WON_LINE,Enjoy it. Luck runs out.,"Ciesz się, póki możesz. Szczęście się kończy."
+ENCOUNTER_WAGER_LOST_LINE,Thank you. Come back any time.,Dziękuję. Zapraszam ponownie.
+ENCOUNTER_CRYSTAL_OFFER_FMT,Trade {n},Wymiana {n}
+ENCOUNTER_CRYSTAL_N_FMT,{n} × {what},{n} × {what}
+ENCOUNTER_GIVE,You give,Oddajesz
+ENCOUNTER_GET,You get,Dostajesz
+ENCOUNTER_HAVE_FMT,you have {n},masz {n}
+ENCOUNTER_N_BLOOD_ONE,{n} coin,{n} monetę
+ENCOUNTER_N_BLOOD_FEW,{n} coins,{n} monety
+ENCOUNTER_N_BLOOD_MANY,{n} coins,{n} monet
+ENCOUNTER_N_SOULS_ONE,{n} Ectoplasm,{n} Ektoplazmy
+ENCOUNTER_N_SOULS_FEW,{n} Ectoplasm,{n} Ektoplazmy
+ENCOUNTER_N_SOULS_MANY,{n} Ectoplasm,{n} Ektoplazmy
+ENCOUNTER_N_SCRAP_ONE,{n} valve,{n} zawór
+ENCOUNTER_N_SCRAP_FEW,{n} valves,{n} zawory
+ENCOUNTER_N_SCRAP_MANY,{n} valves,{n} zaworów
+ENCOUNTER_N_CRYSTAL_ONE,{n} crystal,{n} kryształ
+ENCOUNTER_N_CRYSTAL_FEW,{n} crystals,{n} kryształy
+ENCOUNTER_N_CRYSTAL_MANY,{n} crystals,{n} kryształów
+ENCOUNTER_GO_ROUTE,To move on click the glowing stop on the route bar.,Dalej: kliknij świecący przystanek na pasku trasy.
+ENCOUNTER_GO_ARROW,To move on click the arrow by the clock.,Dalej: kliknij strzałkę przy zegarze.
+ENCOUNTER_WAGER_LINE,"One coin. Win and I double your stake, lose and it's mine.","Jedna moneta. Wygrasz, to podwoję stawkę, przegrasz, to ją zabieram."
+ENCOUNTER_WAGER_STAKE_FMT,Stake: {n} of {have} ({pct}%),Stawka: {n} z {have} ({pct}%)
+ENCOUNTER_WAGER_CHANCE_FMT,Chance to win: {pct}%,Szansa na wygraną: {pct}%
+ENCOUNTER_WAGER_WON_FMT,You win {n}.,Wygrywasz {n}.
+ENCOUNTER_WAGER_LOST_FMT,You lose {n}.,Przegrywasz {n}.
+ACTION_CRYSTAL_TRADE_TAKE,Trade,Wymień
+ACTION_GIFT_TAKE,Take it,Odbierz
+ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą
+ACTION_LEAVE_ENCOUNTER,Walk on,Idź dalej
 COUNTER_TRIGGER_COIL_NAME,TRIGGER COIL,CEWKA SPUSTOWA
 COUNTER_TRIGGER_COIL_DESC,"Part {part} of {parts}. With the Release Key as well, a filled spell waits: click it to cast. Until then it takes no more symbols.","Część {part} z {parts}. Razem z Kluczem Zwalniającym naładowane zaklęcie czeka, aż je klikniesz. Do tego czasu nie zbiera symboli."
 COUNTER_TRIGGER_COIL_SAY,"Wound by hand. It waits for your word.","Nawinięta ręcznie. Czeka na twoje słowo."
@@ -1311,8 +1381,8 @@ COUNTER_RELEASE_KEY_NAME,RELEASE KEY,KLUCZ ZWALNIAJĄCY
 COUNTER_RELEASE_KEY_DESC,"Part {part} of {parts}. With the Trigger Coil as well, a filled spell waits: click it to cast. Until then it takes no more symbols.","Część {part} z {parts}. Razem z Cewką Spustową naładowane zaklęcie czeka, aż je klikniesz. Do tego czasu nie zbiera symboli."
 COUNTER_RELEASE_KEY_SAY,One key. One thumb. All that ectoplasm.,Jeden klucz. Jeden kciuk. Cała ta ektoplazma.
 COUNTER_COIN_FEED_NAME,BLOOD FEED,ZASILANIE KRWIĄ
-COUNTER_COIN_FEED_DESC,"The battle machine runs on blood, not Souls, until the job ends. One spin at the lowest stake: {cost} blood.","Automat bojowy chodzi na Krew, nie na Dusze, do końca zlecenia. Kręcenie na najniższej stawce: {cost} Krwi."
-COUNTER_COIN_FEED_SAY,Keep your Souls. Pay like everyone else.,Zostaw sobie Dusze. Płać jak wszyscy.
+COUNTER_COIN_FEED_DESC,"The battle machine runs on blood, not Ectoplasm, until the job ends. One spin at the lowest stake: {cost} blood.","Automat bojowy chodzi na Krew, nie na Ektoplazmę, do końca zlecenia. Kręcenie na najniższej stawce: {cost} Krwi."
+COUNTER_COIN_FEED_SAY,Keep your Ectoplasm. Pay like everyone else.,Zostaw sobie Ektoplazmę. Płać jak wszyscy.
 UI_SKILL_AUTO,AUTO,AUTO
 UI_SKILL_CLICK,Click to cast,"Kliknij, aby odpalić"
 UI_SKILL_CHARGE_FMT,Charge: {n}/{need},Naładowanie: {n}/{need}

@@ -3,7 +3,7 @@
 import * as K from './prizekit.js';
 import { Icon, RAMP } from '/kit.js';
 import { ICONS as G3, Cells, goldWatch, skull as skullG3, WATCH } from '/g3.js';
-import { ICONS as G1 } from '/g1.js';
+import { ICONS as G1, capsule } from '/g1.js';
 import { ICONS as COIN } from '/coin.js';
 const { THREE, add, grp, mat, box, ball, cyl, tube, sculpt, ell, rbox, sm } = K;
 
@@ -173,83 +173,17 @@ export function chain(parent, n, step = 6.4) {  // ogniwa w górę od (0,0)
   return links;
 }
 
-/** Dłoń Ocalonego: płaszczyzna YZ, palce w górę, kciuk ku widzowi (+z), grzbiet na zewnątrz (strona `q`); wewnętrzna strona x = 0. */
-export function hand(parent, q) {
-  const g = grp(parent), id = K.newPart(), skin = () => { const m = P('bone', id, 0.96); m.uniforms.gain.value = 0.07; return m; },  // wnętrze dłoni nie wpada w czerń
-    m = (f) => (x, y, z) => f(x * q, y, z);
-  const capF = (a, b, r0, r1) => (x, y, z) => {
-    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]];
-    const u = K.clamp((v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2));
-    return Math.hypot(v[0] - d[0] * u, v[1] - d[1] * u, v[2] - d[2] * u) - K.lerp(r0, r1, u);
-  };
-  const lay = [[11.6, 33, 4.0, 14], [3.9, 38, 4.2, 16], [-3.7, 34.5, 4.0, 14.5], [-10.8, 26, 3.4, 11.5]];  // z, długość, promień, wysokość kostki
-  const wrist = capF([5.5, -14, -1], [6, -40, -2], 8.2, 8.6), heel = capF([4.6, -11, 9], [4.4, -4, 13.5], 5.6, 4.6);
-  const cords = lay.map(([z, , , y]) => capF([10.6, y - 2, z], [10.2, -14, z * 0.35 - 1], 1.5, 1.0));
-  const palmF = (x, y, z) => {
-    let d = sm(rbox(x, y, z, [5.4, 1, 0], [5, 16.5, 14.6 + y * 0.05], 4.8), wrist(x, y, z), 9);
-    d = sm(d, heel(x, y, z), 4);
-    for (const c of cords) d = sm(d, c(x, y, z), 1.6);  // ścięgna
-    for (const [lz, , , y0] of lay) d = sm(d, ell(x, y, z, [9.4, y0 + 0.5, lz], [3, 4, 3.6]), 2);  // kostki
-    return Math.max(d, -x);
-  };
-  add(g, sculpt(m(palmF), q > 0 ? [-2, -42, -20] : [-18, -42, -20], q > 0 ? [18, 24, 24] : [2, 24, 24], 0.9), skin());
-  const fingers = lay.map(([z, L, r, y0]) => {
-    const f = grp(g, 0, y0 - 3, z), fid = K.newPart(), p = [[5.2, 0, 0], [5.4, L * 0.44, 0], [4.5, L * 0.74, 0], [3.7, L, 0]];
-    const seg3 = [0, 1, 2].map((i) => capF(p[i], p[i + 1], r * [1, 0.94, 0.86][i], r * [0.94, 0.86, 0.72][i]));
-    const F = (x, y, w) => {
-      let d = Math.min(...seg3.map((c) => c(x, y, w)));
-      d = sm(d, ell(x, y, w, [6.6, L * 0.44, 0], [3.4, 3.2, r * 0.98]), 1.5);
-      d = sm(d, ell(x, y, w, [5.6, L * 0.74, 0], [2.9, 2.6, r * 0.9]), 1.2);
-      return Math.max(d, -x);
-    };
-    add(f, sculpt(m(F), q > 0 ? [-1, -5, -7] : [-13, -5, -7], q > 0 ? [13, L + 6, 7] : [1, L + 6, 7], 0.75), P('bone', fid, 1.0));
-    add(f, ball(1), P('cloth', K.newPart(), 1.0), q * 6.1, L - 0.6, 0).scale.set(1.1, 3.4, r * 0.56);  // paznokieć
-    return f;
-  });
-  const th = grp(g, 0, -5, 13), tp = [[5.4, 0, 0], [5.0, 11, 6.4], [4.0, 21, 6.6]], tid = K.newPart();
-  const T = (x, y, z) => sm(sm(capF(tp[0], tp[1], 5.0, 4.3)(x, y, z), capF(tp[1], tp[2], 4.3, 3.3)(x, y, z), 1), ell(x, y, z, [5.4, 11, 6.6], [4.6, 3.4, 4.6]), 1.5);
-  add(th, sculpt(m((x, y, z) => Math.max(T(x, y, z), -x)), q > 0 ? [-1, -7, -7] : [-13, -7, -7], q > 0 ? [13, 28, 14] : [1, 28, 14], 0.75), P('bone', tid, 1.05));
-  add(th, ball(1), P('cloth', K.newPart(), 1.1), q * 4.2, 20.4, 9.6).scale.set(2.0, 3.2, 1.0);
-  return { g, fingers, thumb: th };
-}
-
-/** Rękaw habitu: dzwon z fałdami i poszarpanym brzegiem, oś y w dół od nadgarstka; w środku cień. */
-export function sleeve(parent, seed = 1) {
-  const g = grp(parent), r = K.rng(seed), n = 96, k = 26, L = 38, ph = [r() * 6, r() * 6, r() * 6];
-  const tear = [...Array(n)].map((_, i) => 2.2 * Math.sin(i * 0.9 + ph[0]) + 2.6 * Math.sin(i * 2.3 + ph[1]) + (r() < 0.16 ? 5 : 0) * r());
-  const make = (grow, y1) => {
-    const pos = [], idx = [];
-    for (let j = 0; j <= k; j++) for (let i = 0; i <= n; i++) {
-      const u = j / k, a = i % n / n * 6.28318, fold = (0.5 + 1.3 * u) * (Math.sin(a * 6 + ph[0] + u * 1.4) + 0.8 * Math.sin(a * 11 + ph[2] - u * 2));
-      const R = (13.5 + 10.5 * u ** 0.8 + 1.8 * Math.exp(-((u * 9) ** 2)) + fold) * grow;
-      pos.push(Math.cos(a) * R * 0.92, -u * (L + tear[i % n]) * y1, Math.sin(a) * R);
-      if (j < k && i < n) { const o = j * (n + 1) + i; idx.push(o, o + 1, o + n + 1, o + 1, o + n + 2, o + n + 1); }
-    }
-    const b = new THREE.BufferGeometry();
-    b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    b.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
-    b.setIndex(idx);
-    b.computeVertexNormals();
-    return b;
-  };
-  add(g, make(1, 1), P('cloth', K.newPart(), 0.95));
-  const hole = add(g, new THREE.CircleGeometry(13.2, 40), P('ink', K.newPart()), 0, -1.2, 0);
-  hole.rotation.x = -Math.PI / 2;
-  return { g };
-}
-/** Żelazna obręcz na nadgarstek. */
-export function cuff(parent) {
-  const g = grp(parent), id = K.newPart();
-  add(g, new THREE.TorusGeometry(10.8, 2.5, 12, 44), P('steel', id, 0.62)).rotation.x = Math.PI / 2;
-  add(g, box(5, 6, 4, 1), P('steel', K.newPart(), 0.7), 0, 0, 12);
-  return g;
-}
-/** Ogniwo łańcucha (oś x). */
-export function link(parent, odd) {
-  const l = grp(parent), m = add(l, new THREE.TorusGeometry(3.1, 1.15, 10, 20), P('steel', K.newPart(), 0.75));
-  m.scale.set(1.35, 1, 1);
-  m.rotation.x = odd ? 1.2 : 0.15;
-  return l;
+/** Złapany demon: kapsuła symbolu (ikony/G1/g1.js) z pozami, dym i krople z ruch.js; `size` – jednostki pokazu na jednostkę bryły. */
+export function trapped(parent, size) {
+  let cap;
+  const r = icon(parent, (k) => { cap = capsule(k); }, size, { green: 'fluid', paper: 'fluid_hot', steel: 'iron', cloth: 'beast', wood: 'eye', glass: 'shine', dark: 'hollow' });
+  const smoke = K.newPart(), pool = (n, m) => Array.from({ length: n }, () => add(r.root, ball(1, 14), m));
+  const puffs = pool(18, P('smoke', smoke)), drops = pool(34, P('fluid_hot', K.newPart()));
+  return { g: r.g, at(p) {
+    cap.pose(p);
+    puffs.forEach((m, i) => { const q = p.puffs?.[i]; m.visible = !!q; if (q) { m.position.set(q[0], q[1], 0.3); m.scale.setScalar(q[2]); } });
+    drops.forEach((m, i) => { const q = p.drops?.[i]; m.visible = !!q; if (q) { m.position.set(q[0], q[1], 1.1); m.scale.set(q[2] / Math.sqrt(q[3]), q[2] * q[3], q[2]); m.rotation.z = q[4]; } });
+  } };
 }
 
 export function boss(parent) {

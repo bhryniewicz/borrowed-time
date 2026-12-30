@@ -1,5 +1,5 @@
 # SummaryGambleField – uderzenie pieczątki na drukach raportu: odcisk spada na papier z dźwiękiem `stamp_hit`
-# (SummaryGambleDrum, SummaryBossNote).
+# (SummaryGambleDrum).
 class_name SummaryGambleField
 extends RefCounted
 

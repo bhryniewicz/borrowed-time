@@ -1,8 +1,8 @@
 # Alembik – 3 komory (zyczenie autora 17.12.2026, ROBOCZE). Komora = kociol SurvivorSystem (Run.survivors.cauldrons;
-# stan, zapis i tick zostaja tam). Komor zawsze survivors.alembic_cauldrons_start + len(alembic_cauldron_costs)
-# (= cauldrons_max(), dzis 1 + 2 = 3): otwarte = kupione kotly, reszta "locked" (alembic_buy_cauldron otwiera
-# nastepna). Ocalony trafia do pierwszego wolnego kotla prosto z automatu (reels_survivor_pick alembic; wkladanie
-# z karty / Progu – alembic_insert – usuniete 22.12.2026). Gotowe naczynie: alembic_collect {cauldron}
+# stan, zapis i tick zostaja tam). Komor zawsze survivors.alembic_cauldrons_start (3), wszystkie otwarte
+# od startu zycia (decyzja autora 29.12.2026: bez kupowania). Ocalony trafia do pierwszego wolnego
+# kotla prosto z automatu (reels_survivor_pick alembic; wkladanie z karty / Progu – alembic_insert –
+# usuniete 22.12.2026). Gotowe naczynie: alembic_collect {cauldron}
 # albo alembic_distill {cauldron} (AlembicDistill).
 class_name AlembicChambers
 extends RefCounted
@@ -12,15 +12,9 @@ const ACTION_COLLECT: StringName = &"alembic_collect"
 ## Klucz tr() nazwy Ocalonego w komorze.
 const NAME_KEY := "ALEMBIC_OCCUPANT_SURVIVOR"
 const ACTION_KIND: StringName = &"survivor"
-const STATE_LOCKED: StringName = &"locked"
 const STATE_EMPTY: StringName = &"empty"
 const STATE_BREWING: StringName = &"brewing"
 const STATE_READY: StringName = &"ready"
-
-
-## Komory do wyboru (otwarte + zamkniete do kupienia) – cauldrons_max().
-static func chambers_count(sv: SurvivorSystem) -> int:
-	return maxi(sv.cauldrons_max(), sv.cauldrons.size())
 
 
 ## Dusze za wynik souls_x3 (od 24.12.2026 tylko stary zapis): wycena z chwili ocalenia × survivors.alembic_souls_mult.
@@ -42,22 +36,17 @@ static func emit_inserted(chamber: int, c: SurvivorSystem.Cauldron, from: String
 
 # --- akcje i snapshot --------------------------------------------------------------------------------------------
 
-## Komory: [{idx, state (locked|empty|brewing|ready), occupant {kind, id, name} | null,
+## Komory: [{idx, state (empty|brewing|ready), occupant {kind, id, name} | null,
 ##   progress 0..1, eta_s, total_s, table, yield_preview {table: {wynik: waga}, souls_x3} | null,
-##   result, distill (tylko ready; AlembicDistill.to_json), unlock_cost (Dusze; tylko pierwsza zamknieta, inaczej -1)}]
+##   result, distill (tylko ready; AlembicDistill.to_json)}]
 static func chambers_json(sv: SurvivorSystem) -> Array:
 	var out: Array = []
-	for i in chambers_count(sv):
-		var d := {"idx": i, "state": String(STATE_LOCKED), "occupant": null, "progress": 0.0, "eta_s": 0.0,
-			"total_s": 0.0, "table": "", "yield_preview": null, "unlock_cost": -1}
+	for i in sv.cauldrons.size():
+		var d := {"idx": i, "state": String(STATE_EMPTY), "occupant": null, "progress": 0.0, "eta_s": 0.0,
+			"total_s": 0.0, "table": "", "yield_preview": null}
 		out.append(d)
-		if i >= sv.cauldrons.size():
-			if i == sv.cauldrons.size():
-				d["unlock_cost"] = sv.next_cauldron_cost()
-			continue
 		var c := sv.cauldrons[i]
 		if not c.occupied():
-			d["state"] = String(STATE_EMPTY)
 			continue
 		var s := c.survivor
 		d["state"] = String(STATE_READY if c.ready else STATE_BREWING)
@@ -74,7 +63,7 @@ static func chambers_json(sv: SurvivorSystem) -> Array:
 	return out
 
 
-## Akcje per otwarta komora, cost {}: alembic_collect {cauldron}, alembic_distill {cauldron}.
+## Akcje per komora, cost {}: alembic_collect {cauldron}, alembic_distill {cauldron}.
 static func actions(sv: SurvivorSystem) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in sv.cauldrons.size():

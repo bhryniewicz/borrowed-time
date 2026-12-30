@@ -38,7 +38,7 @@ TRES = os.path.join(OUT_DIR, "reels.tres")
 ASSETS = os.path.join(REPO, "data", "assets.json")
 META = os.path.join(C.CACHE, "reels_meta.json")       # układ atlasów (poza repo; potrzebny do preview)
 
-SYMS = ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"]
+SYMS = ["blood", "soul", "skull", "key", "crown", "hourglass", "seal"]  # `survivor` (złapany demon): art/v3/three/ikony/G1/kapsula/tasmy.py
 CELL = 4                                   # pole środkowe – najdalej od krawędzi obrazu makiety
 FPS = 30
 DUR = C.SHOW_SINGLE                        # 2,0 s; pokaz przy kilku liniach (1,5 s) = speed_scale 2,0/1,5
@@ -52,7 +52,7 @@ IDLE_HZ = 100                              # pętle spoczynku próbkowane co 0,0
 ALPHA_EPS = 1.5 / 255.0
 GORE = {"blood": "full"}
 HIT = {  # u (czas/dur) chwili uderzenia pod dźwięk – z osi czasu zestawów
-    "blood": 0.15, "soul": 0.15, "skull": 0.15, "key": 0.165, "crown": 0.15, "seal": 0.15, "survivor": 0.15,
+    "blood": 0.15, "soul": 0.15, "skull": 0.15, "key": 0.165, "crown": 0.15, "seal": 0.15,
     "hourglass": None,                     # liczone: T_A + T_FLIP*(1,25 przy big)*0,66
 }
 HIT_NOTE = {
@@ -60,7 +60,6 @@ HIT_NOTE = {
     "skull": "cios – biała płytka, pęknięcia (A_)", "key": "klucz wbija się w zamek (T_A+SLAM); klik obrotu kl. 12, pęknięcie łańcucha kl. 18",
     "crown": "błysk uderzenia, promienie (P_ANT)", "hourglass": "błysk przy lądowaniu po podskoku (_hit_u)",
     "seal": "błysk laku i fala uderzeniowa (u 0,15)",
-    "survivor": "łańcuchy pękają – błysk kością, ogniwa lecą, postać wyrywa się w górę (u 0,15)",
 }
 DESC = {
     "blood": "kropla pęcznieje i pęka, krew zalewa płytkę, kałuża z falą, zacieki po ramie, rozbryzg",
@@ -70,7 +69,6 @@ DESC = {
     "crown": "płytka brązowieje, wirujące promienie, korona unosi się i obraca, ramka okna mruga, fontanna monet, gwiazdki",
     "hourglass": "drżenie, obrót o 180° ze skokiem, piasek sypie w górę, smugi piasku po płytce, fala-romb, rozprysk ziaren",
     "seal": "lak topnieje i płonie fioletem, krąg znaczków za pieczęcią, żar w płytce, fale uderzeniowe, krople laku",
-    "survivor": "łańcuchy wystrzeliwują z rogów płytki i ściągają ręce w dół, szarpanie, łańcuchy pękają (ogniwa lecą), postać unosi się w bladym świetle łaski (aureola, słup światła, ogniki w górę), opada; big: obręcze spadają, drugi puls",
 }
 
 
@@ -258,7 +256,7 @@ MODERN = {   # poświata, dym, żar (tokeny)
     "blood": ("blood", "scab", "blood"), "soul": ("grace-dark", "ash-light", "grace"),
     "skull": ("blood", "ash-light", "blood"), "key": ("scab", "ash-light", "flesh"),
     "crown": ("blood", "scab", "blood"), "hourglass": ("scab", "ash-light", "flesh"),
-    "seal": ("blood", "scab", "blood"), "survivor": ("grace-dark", "ash-light", "grace"),
+    "seal": ("blood", "scab", "blood"),
 }
 
 
@@ -485,7 +483,7 @@ def _frames_idle(sym):
     """Pętla spoczynku: [(klatka RGBA, ticki)], klatka 0 = symbol bazowy."""
     k = kit(sym)
     base = k.base()
-    per = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 5.3 * 4, "hourglass": 0.48, "seal": 3.4, "survivor": 4.2}[sym]
+    per = {"blood": 7.0, "soul": 3.7, "skull": 6.5, "key": 5.2, "crown": 5.3 * 4, "hourglass": 0.48, "seal": 3.4}[sym]
     n = int(round(per * IDLE_HZ))
     seq = []
     for i in range(n):

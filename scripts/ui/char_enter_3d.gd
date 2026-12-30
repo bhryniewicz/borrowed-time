@@ -34,7 +34,7 @@ const SHAKE_DIR := {"condemned": Vector2(1.0, 0.1), "butcher": Vector2(1.0, -0.1
 const SHAKE_S := 0.26
 ## Nowa ilustracja dojeżdża od tylu ponad 1 do 1:1.
 const PUSH := 0.035
-## Taśma z `over_ui` w manifeście leży nad kartą, sztandarem i kamieniami; odsłania je razem z nową ilustracją.
+## Taśma z `over_ui` w manifeście leży nad kartą i kamieniami; odsłania je razem z nową ilustracją.
 const OVER_UI_Z := 21  # ScreenBanner: 20, okno poziomów: 21 (dalej w drzewie, więc wyżej)
 
 static var style := DEFAULT_STYLE

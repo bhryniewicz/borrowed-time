@@ -3,11 +3,11 @@
 oderwana góra i dół co druki zleceń poziomów (gen_level_orders). Teksty i cień rysuje gra. `sheet` i `scrap` składają
 też druki działu kadr (gen_credit_hour).
 
-  assets/ui/form/form_worker_card.png       karta postaci (CharInfoBody): linia pod opisem mocy, dół czysty (29.12.2026)
-  assets/ui/form/form_worker_card_rule.png  linia nad zdobytymi oznakami – gra kładzie ją dopiero z pierwszą oznaką
+  assets/ui/form/form_worker_card.png       karta postaci (CharInfoBody): bez linii; gra skraca ją do treści (29.12.2026)
+  assets/ui/form/form_worker_card_rule.png  linia między częściami karty – kładzie ją gra
   assets/ui/form/form_worker.png            krótszy druk z dwiema liniami: okólnik przy drzwiach firmy (SideDealLeaflet)
 
-Linie druku (LINE_Y, CARD_MARKS_Y) muszą zgadzać się z układem w scripts/ui/char_info_body.gd.
+Wysokość CARD_H = H w scripts/ui/char_info_body.gd.
 Użycie: python3 art/v3/gen_char_forms.py
 """
 import numpy as np
@@ -20,7 +20,6 @@ W, H, SEED = 600, 592, 211
 LINE_Y = 276
 MARKS_Y = 494  # druga linia krótszego druku
 CARD_H = 640
-CARD_MARKS_Y = 508  # nad oznakami
 MARGIN = 22  # linia marginesu – jak na druku poziomu
 X0, X1 = MARGIN + 6, W - 22
 STRONG = wf.PRINT + (210,)
@@ -69,7 +68,7 @@ def rule(d, y, x0=X0, x1=X1, col=STRONG):
 
 
 def card_rule():
-    """Sama linia nad oznakami, przezroczyste tło (ten sam nierówny druk co linie na papierze)."""
+    """Sama linia karty, przezroczyste tło (ten sam nierówny druk co linie na papierze)."""
     h = 2
     a = np.clip(0.62 + 0.5 * lo.noise(X1 - X0 + 1, 24, 2, SEED + 9)[:h], 0, 1) * STRONG[3]
     img = np.zeros((h, X1 - X0 + 1, 4), np.uint8)
@@ -80,7 +79,7 @@ def card_rule():
 if __name__ == "__main__":
     for name, img in {
         "form_worker": sheet(W, H, SEED, lambda d: (rule(d, LINE_Y), rule(d, MARKS_Y))),
-        "form_worker_card": sheet(W, CARD_H, SEED, lambda d: rule(d, LINE_Y)),
+        "form_worker_card": sheet(W, CARD_H, SEED),
         "form_worker_card_rule": card_rule(),
     }.items():
         img.save(wf.FORM / f"{name}.png", optimize=True)

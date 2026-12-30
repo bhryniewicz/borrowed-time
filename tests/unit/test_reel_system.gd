@@ -41,7 +41,7 @@ func _pull() -> Dictionary:
 
 func test_spin_grid_size_and_known_symbols() -> void:
 	var known := ReelSystem.symbol_ids()
-	assert_eq(known, ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"] as Array[String])
+	assert_eq(known, ["blood", "soul", "skull", "hourglass", "scrap", "wanted", "seal", "survivor"] as Array[String])
 	for _i in 50:
 		var r := Run.reels.spin()
 		var g: Array = r["grid"]
@@ -66,15 +66,15 @@ func test_same_seed_same_sequence() -> void:
 func test_line_detection() -> void:
 	var lines := ReelSystem.line_defs()
 	assert_eq(lines.size(), 8, "3 poziome + 2 ukosne + 3 pionowe")
-	var g := ["blood", "blood", "blood", "key", "skull", "crown", "soul", "hourglass", "skull"]
+	var g := ["blood", "blood", "blood", "scrap", "skull", "wanted", "soul", "hourglass", "skull"]
 	assert_eq(ReelSystem.hits(g, lines), [0] as Array[int])
 	var all_same: Array = []
 	for _i in 9:
 		all_same.append("soul")
 	assert_eq(ReelSystem.hits(all_same, lines), [0, 1, 2, 3, 4, 5, 6, 7] as Array[int])
-	var diag := ["crown", "key", "skull", "blood", "crown", "key", "skull", "blood", "crown"]
+	var diag := ["wanted", "scrap", "skull", "blood", "wanted", "scrap", "skull", "blood", "wanted"]
 	assert_eq(ReelSystem.hits(diag, lines), [3] as Array[int])
-	var anti := ["soul", "key", "crown", "blood", "crown", "key", "crown", "blood", "soul"]
+	var anti := ["soul", "scrap", "wanted", "blood", "wanted", "scrap", "wanted", "blood", "soul"]
 	assert_eq(ReelSystem.hits(anti, lines), [4] as Array[int])
 	assert_eq(ReelSystem.hits(["a", "b", "c", "d", "e", "f", "g", "h", "i"], lines), [] as Array[int])
 	assert_eq(ReelSystem.hits([], lines), [] as Array[int])
@@ -131,7 +131,7 @@ func test_decide_emits_and_snapshot() -> void:
 	assert_eq(snap["cols"], 3)
 	assert_eq(snap["rows"], 3)
 	assert_true(bool(snap["enabled"]))
-	assert_eq(snap["symbols"], ["blood", "soul", "skull", "key", "crown", "hourglass", "seal", "survivor"])
+	assert_eq(snap["symbols"], ["blood", "soul", "skull", "hourglass", "scrap", "wanted", "seal", "survivor"])
 	assert_eq((snap["lines"] as Array).size(), 8)
 	assert_eq(snap["grid"], _events[1]["grid"])
 	assert_eq(snap["hit_lines"], _events[1]["lines"])
@@ -166,8 +166,8 @@ func _grid(s: String) -> Array:
 
 func test_line_payouts_from_data() -> void:
 	var cases := {
-		"blood": ["blood", 6.0], "skull": ["blood", 9.0], "crown": ["blood", 15.0], "soul": ["souls", 6.0],
-		"key": ["souls", 9.0], "hourglass": ["sand", 30.0],
+		"blood": ["blood", 6.0], "skull": ["blood", 6.0], "soul": ["souls", 6.0], "scrap": ["scrap", 2.0],
+		"hourglass": ["sand", 15.0], "wanted": ["wanted", 1.0], "survivor": ["survivor", 1.0],
 	}
 	DB.balance.override("phase.reels_sand_mult", 1.0)
 	for sym: String in cases:
@@ -183,7 +183,7 @@ func test_line_payouts_from_data() -> void:
 
 
 func test_win_grade_from_data() -> void:
-	var expect := {"blood": 1, "soul": 1, "skull": 2, "key": 2, "crown": 3, "hourglass": 3, "seal": 3, "survivor": 3}
+	var expect := {"blood": 1, "soul": 1, "skull": 2, "scrap": 2, "wanted": 3, "hourglass": 3, "seal": 3, "survivor": 3}
 	for sym: String in expect:
 		assert_eq(ReelSystem.grade_of(sym), expect[sym], sym)
 	assert_eq(ReelSystem.grade_of("nope"), ReelSystem.GRADE_MIN, "brak symbolu = GRADE_MIN")
@@ -194,10 +194,10 @@ func test_win_grade_from_data() -> void:
 
 func test_wins_order_lines_total_tier() -> void:
 	# linia 1 (blood), linia 2 (soul), gorny rzad bez trafienia
-	var g := _grid("key,skull,key,blood,blood,blood,soul,soul,soul")
+	var g := _grid("scrap,skull,scrap,blood,blood,blood,soul,soul,soul")
 	var w := ReelSystem.wins_for(g)
 	assert_eq(w.map(func(x: Dictionary) -> int: return x["line"]), [1, 2])
-	assert_eq(ReelSystem.total_of(w), {"blood": 6.0, "souls": 6.0, "sand": 0})
+	assert_eq(ReelSystem.total_of(w), {"blood": 6.0, "souls": 6.0, "scrap": 0, "sand": 0})
 	# 2 linie: tier 3 od progu tier_huge_lines 2 (decyzja autora 16.12.2026), przy progu 3 – zwykla wygrana
 	assert_eq(int(DB.balance.get_value("reels.tier_huge_lines", 0)), 2)
 	assert_eq(ReelSystem.tier_of(w), ReelSystem.TIER_HUGE)
@@ -206,10 +206,10 @@ func test_wins_order_lines_total_tier() -> void:
 	DB.reset_overrides()
 	assert_eq(ReelSystem.tier_of([]), ReelSystem.TIER_NONE)
 	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(_grid("blood,blood,blood,a,b,c,d,e,f"))), ReelSystem.TIER_SMALL)
-	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(_grid("crown,crown,crown,a,b,c,d,e,f"))), ReelSystem.TIER_BIG)
-	var all_key := _grid("key,key,key,key,key,key,key,key,key")
-	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(all_key)), ReelSystem.TIER_HUGE)
-	assert_eq(ReelSystem.total_of(ReelSystem.wins_for(all_key))["souls"], 9.0 * ReelSystem.line_defs().size())
+	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(_grid("wanted,wanted,wanted,a,b,c,d,e,f"))), ReelSystem.TIER_BIG)
+	var all_scrap := _grid("scrap,scrap,scrap,scrap,scrap,scrap,scrap,scrap,scrap")
+	assert_eq(ReelSystem.tier_of(ReelSystem.wins_for(all_scrap)), ReelSystem.TIER_HUGE)
+	assert_eq(ReelSystem.total_of(ReelSystem.wins_for(all_scrap))["scrap"], 2.0 * ReelSystem.line_defs().size())
 
 
 func test_spin_pays_cost_and_wins_into_state() -> void:
@@ -250,8 +250,8 @@ func test_payload_contract_and_snapshot_last() -> void:
 		"shout_mult_src", "shout_streak", "shout_tier", "spin_n", "streak", "survivor_pending", "survivor_routed",
 		"tier", "total", "trigger_sym", "visit_cells", "wild_cells", "wins"])
 	assert_eq(r["mode"], "normal")
-	assert_eq((r["total"] as Dictionary).keys().size(), 3)
-	for k: String in ["blood", "souls", "sand"]:
+	assert_eq((r["total"] as Dictionary).keys().size(), 4)
+	for k: String in ["blood", "souls", "scrap", "sand"]:
 		assert_true((r["total"] as Dictionary).has(k))
 	assert_eq(r["cost"], {"sand": ReelSystem.cost_sand_s()})
 	for w: Variant in r["wins"]:
@@ -260,7 +260,7 @@ func test_payload_contract_and_snapshot_last() -> void:
 		assert_eq(wk, ["amount", "cells", "grade", "line", "res", "sym"])
 		var gr := int((w as Dictionary)["grade"])
 		assert_true(gr >= ReelSystem.GRADE_MIN and gr <= ReelSystem.GRADE_MAX, "grade 1..3")
-		assert_true(["blood", "souls", "sand", "bonus", "survivor"].has((w as Dictionary)["res"]))
+		assert_true(["blood", "souls", "sand", "scrap", "survivor", "wanted"].has((w as Dictionary)["res"]))
 	assert_eq(_events[0], r)
 	var snap: Dictionary = Run.snapshot()["reels"]
 	assert_eq(snap["last_wins"], r["wins"])
@@ -298,7 +298,7 @@ func test_vertical_lines_defined_in_data() -> void:
 
 func test_vertical_line_detected_and_pays() -> void:
 	# kolumna srodkowa (1, 4, 7) – Czaszka; bez innych linii
-	var g := _grid("blood,skull,soul,key,skull,crown,soul,skull,hourglass")
+	var g := _grid("blood,skull,soul,scrap,skull,wanted,soul,skull,hourglass")
 	var lines := ReelSystem.line_defs()
 	var hit := ReelSystem.hits(g, lines)
 	assert_eq(hit.size(), 1)

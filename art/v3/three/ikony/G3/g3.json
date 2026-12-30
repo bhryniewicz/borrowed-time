@@ -8,7 +8,7 @@
   {"icon": "schematic", "file": "assets/ui/reels/drum/sym_schematic.png", "canvas": [126, 93], "box": [120, 87],
    "ramps": {"grey": "drawing"}},
   {"icon": "survivor", "file": "assets/ui/reels/drum/sym_survivor.png", "canvas": [93, 93], "box": [90, 93],
-   "ramps": {"green": "g1_green", "cloth": "g1_robe"}},
+   "ink": 1.1, "ramps": {"green": "g1_fluid", "steel": "g1_iron", "cloth": "g1_beast", "wood": "g1_eye", "glass": "g1_shine"}},
   {"icon": "jackpot", "file": "assets/ui/reels/drum/sym_jackpot.png", "canvas": [129, 93], "box": [129, 93],
    "ramps": {"green": "ember"}}
 ]

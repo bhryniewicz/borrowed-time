@@ -2,17 +2,13 @@
 # `Settings.next_room` (Ustawienia → STEROWANIE):
 #   route – klik w świecący następny przystanek na pasku trasy (RouteGate),
 #   arrow – strzałka obok zegara (PlayButton na panelu, ClockArrow na ekranie oferty, który panel zasłania).
-# Oba wykonują tę samą akcję GameAPI z ACTIONS. PLAY przed falą i hordą to nie przejście: zostaje zawsze.
+# Oba wykonują tę samą akcję: `advance_action` z logiki (opróżniona sala, Sklep, oferta firmy) i oba tylko wtedy, gdy
+# `can_advance`. PLAY przed falą i hordą to nie przejście: zostaje zawsze.
 # Bez paska trasy (`ui.route_bar` = false) działa strzałka.
 extends RefCounted
 
 const ARROW: StringName = &"arrow"
 const ROUTE: StringName = &"route"
-## Fazy, z których gracz sam idzie dalej. Pokój „?” ma fazę tego, co w nim jest.
-const ACTIONS := {
-	PhaseSystem.SHOP: PhaseSystem.ACTION_LEAVE_SHOP,
-	PhaseSystem.EVENT: PhaseSystem.SideDeals.ACTION_DECLINE,
-}
 
 
 static func by_route() -> bool:
@@ -21,13 +17,11 @@ static func by_route() -> bool:
 
 ## Akcja przejścia w bieżącej fazie (&"" – teraz nie ma dokąd iść).
 static func action() -> StringName:
-	return ACTIONS.get(Run.phase.phase, &"") if Run.is_alive and Run.phase != null else &""
+	return Run.phase.play.advance_action() if Run.is_alive and Run.phase != null else &""
 
 
 static func allowed() -> bool:
-	var id := action()
-	return id != &"" and GameAPI.available_actions().any(func(a: Dictionary) -> bool:
-		return a["id"] == id and bool(a["enabled"]))
+	return Run.is_alive and Run.phase != null and Run.phase.play.can_advance()
 
 
 static func go() -> void:

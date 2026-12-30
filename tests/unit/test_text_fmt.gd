@@ -53,7 +53,7 @@ func test_plural_texts() -> void:
 	var got: Array = [1, 3, 45].map(func(n: int) -> String: return tr(TextFmt.plural_key("UI_SOULS", n)))
 	assert_eq(got, ["DUSZA", "DUSZE", "DUSZ"])
 	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", 45, true)).format({"n": 45}), "+45 DUSZ")
-	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", 2)).format({"n": 2}), "+2 OCALENI")
+	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", 2)).format({"n": 2}), "+2 DEMONY")
 	assert_eq(tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": 45}), "+45 MONET")
 	TranslationServer.set_locale("en")
 	for n: int in [1, 3, 45]:

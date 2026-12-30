@@ -66,6 +66,8 @@ func test_debug_skip() -> void:
 	GameAPI.advance(2)
 	assert_true(Flow.act(&"debug_skip_phase"))
 	GameAPI.advance(DB.balance.s_to_ticks(30.0))
+	assert_eq(Run.phase.phase, PhaseSystem.CLEARED)
+	assert_true(Flow.act(&"debug_skip_phase"))
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
 
 

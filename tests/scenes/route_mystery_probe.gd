@@ -14,7 +14,7 @@ const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 
 
 func _setup() -> void:
-	_arg.merge({"shots": "user://", "room": "mini_boss", "mystery": "gold"}, false)
+	_arg.merge({"shots": "user://", "room": "mini_boss", "mystery": "violet"}, false)
 	PhaseHud.ROUTE.GATE.mystery_look = str(_arg["mystery"])
 	_flags.append("--real")
 	var film := _flags.has("--film")
@@ -53,6 +53,7 @@ func _states(file: String, stop: String) -> void:
 	_skip_to(PhaseSystem.BREAK, AT, 1)
 	await _shot(file + "_nastepny")
 	_pass_room()
+	FLOW.go_on()
 	if stop == "choice":
 		await _shot(file + "_wybor")
 		_pick_mystery()
@@ -97,6 +98,7 @@ func _film_room() -> void:
 	await _wait(3.0)
 	await _fight(2.5)  # sala przed „?”
 	print("KADR wejscie ", Engine.get_frames_drawn(), " ", _hud.route.states())
+	FLOW.go_on()
 	await _wait(5.0)
 	await _fight(6.0)  # w „?” walka z tym, co wypadło
 	await _wait(2.0)

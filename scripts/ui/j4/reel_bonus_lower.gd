@@ -22,7 +22,7 @@ const ICON_H := 64.0
 const ICON_GAP := 6.0
 const NUM_SIZE := 40
 const BUMP_S := 0.12
-const ICONS := {&"blood": &"side_cur_v6_blood", &"souls": &"side_cur_v6_soul"}
+const ICONS := {&"blood": &"side_cur_v6_blood", &"souls": &"side_cur_v6_soul", &"scrap": &"icon_scrap"}
 
 var res_row: ResourceRowJ4
 var panel_h := DESIGN_H:
@@ -79,7 +79,7 @@ func reset() -> void:
 	_apply()
 
 
-## Element na murze: &"blood" / &"souls" – licznik, &"" – pusty mur.
+## Element na murze: &"blood" / &"souls" / &"scrap" – licznik, &"" – pusty mur.
 func show_item(key: StringName) -> void:
 	_want = key if ICONS.has(key) else &""
 

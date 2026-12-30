@@ -1,9 +1,8 @@
 # Plansza odblokowania postaci (ScreenCharacterUnlock) – układ z 21.12.2026 (życzenie autora): ilustracja nowej
 # postaci na cały ekran (`char_screen_<id>`), malowana na oczach gracza przez niewidzialną rękę pędzlem
-# (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się: w lewym górnym rogu
-# duży sztandar z nazwą klasy (ScreenBannerHero, długość wg napisu, wejście z animacją); na dole
-# na środku sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu
-# tylko jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
+# (CharPaintStage; „Ogranicz ruch” – przenikanie z gruntu). Pod koniec malowania pojawiają się: na dole na środku
+# sam napis `+ NEW CHARACTER UNLOCKED +` pismem maszynowym (DocFont, bez tabliczki); w prawym dolnym rogu tylko
+# jedna tabliczka `CONTINUE` (bez „zagraj jako”). Klik / Enter / Esc / Spacja w trakcie malowania – obraz od razu
 # gotowy; dopiero następne naciśnięcie przechodzi dalej.
 # Dopiero gdy obraz jest gotowy, z lewej wsuwa się karta pracownika nowej postaci – ten sam druk co na wyborze postaci
 # (CharInfoBody.card, ruch CharEnterPanel; „Ogranicz ruch” – od razu).
@@ -21,7 +20,6 @@ const UI_FADE_S := 0.4
 var args: Dictionary = {}
 var _c: Dictionary = {}
 var _art: CharPaintStage
-var _banner: ScreenBannerBig
 var _info: Control
 var _ui: Array[CanvasItem] = []
 
@@ -48,9 +46,8 @@ func _ready() -> void:
 	_art = CharPaintStage.new()
 	_art.size = Vector2(1920, 1080)
 	add_child(_art)
-	_banner = CharacterSelectScreen.ScreenBannerHero.attach_hero(self, str(_c.get("name_key", "")))
 	_info = CharInfoBody.card()
-	_info.position = CharacterSelectScreen.INFO_POS
+	_info.position = CharInfoBody.CARD_POS
 	_info.visible = false
 	ScreenFit.mark(_info, &"start", &"start")
 	add_child(_info)
@@ -67,7 +64,7 @@ func _ready() -> void:
 	ScreenFit.mark(b, &"end", &"end")
 	add_child(b)
 	b.position = Vector2(1920 - CharacterSelectScreen.BEGIN_RIGHT, 1080 - MARGIN) - b.size
-	_ui = [_banner, caption, b]
+	_ui = [caption, b]
 	for c in _ui:
 		c.visible = false
 	_art.ui_cue.connect(_show_ui)
@@ -98,18 +95,17 @@ func _caption() -> Control:
 	return row
 
 
-## Pod koniec malowania: sztandar gra wejście, napis i tabliczka wyłaniają się.
+## Pod koniec malowania: napis i tabliczka wyłaniają się.
 func _show_ui() -> void:
-	_banner.play_in()
 	for c in _ui:
 		c.visible = true
-		if c == _banner or Settings.reduce_motion:
+		if Settings.reduce_motion:
 			continue
 		c.modulate.a = 0.0
 		create_tween().tween_property(c, "modulate:a", 1.0, UI_FADE_S)
 
 
-## Obraz gotowy – karta z mocą klasy, ładunkami, zaletami i wadami.
+## Obraz gotowy – karta pracownika.
 func _show_info() -> void:
 	_info.visible = true
 	CharEnterPanel.new(_info).enter()
