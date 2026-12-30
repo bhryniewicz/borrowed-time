@@ -1,6 +1,6 @@
 # Plansza znaków paska trasy: każdy przystanek we wszystkich stanach, ×4, rysowany przez RouteBar i RouteGate.
-#   LP_NATIVE_VECTOR_WIDTH=256 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     res://tests/scenes/route_signs_probe.tscn -- --out=<plik.png>
+#   LP_NATIVE_VECTOR_WIDTH=256 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
+#     --audio-driver Dummy --path . res://tests/scenes/route_signs_probe.tscn -- --out=<plik.png>
 extends Node
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")

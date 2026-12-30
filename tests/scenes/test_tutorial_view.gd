@@ -383,9 +383,13 @@ func _buttons(root: Node) -> Array:
 func test_stuck_survivors_leave_tabs_open() -> void:
 	await _to_job()
 	DB.balance.override("reels.survivor.targets", ["alembic"])
-	Run.reels.survivor_pending = 2
+	var free := Run.survivors.free_cauldrons()
+	assert_gt(free, 0)
+	Run.reels.survivor_pending = free + 1
 	assert_eq(PanelTabs.blocked(), "reels", "jest wolne naczynie – najpierw wybor")
-	assert_true(bool(Run.reels.pick_survivor("alembic")["ok"]))
+	for i in free:
+		assert_true(bool(Run.reels.pick_survivor("alembic")["ok"]))
+	assert_eq(Run.reels.survivor_pending, 1, "jeden bez naczynia")
 	assert_false(Run.reels.survivor_waiting())
 	assert_eq(PanelTabs.blocked(), "")
 

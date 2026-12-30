@@ -3,6 +3,7 @@
 extends GutTest
 
 const PREVIEW := preload("res://scripts/ui/boss_fx/_preview.gd")
+const HUB := preload("res://scripts/ui/boss_fx/_hub.gd")
 const DARK: Array[StringName] = [&"boss_fig_turned_back"]
 
 
@@ -55,6 +56,16 @@ func test_dark_figures_are_brighter_and_die_without_outline() -> void:
 		assert_true(fig._mat.get_shader_parameter(&"outline"), String(id))
 		fig.die()
 		assert_false(fig._mat.get_shader_parameter(&"outline"), "rozpad bez konturu")
+
+
+## Bez bossa albo umiejętności dyspozytor nic nie otwiera i nie zgłasza błędów.
+func test_hub_without_a_boss_stays_quiet() -> void:
+	var hub: Control = autofree(HUB.new())
+	autofree(hub.under)
+	autofree(hub.told)
+	for boss: Dictionary in [{}, {"ability": {}}, {"ability": ""}, {"ability": null}]:
+		hub.sync({"phase": {"boss": boss}}, 0.1)
+		assert_null(hub._fx, str(boss))
 
 
 func test_preview_is_one_line_until_clicked() -> void:

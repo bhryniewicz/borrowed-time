@@ -271,4 +271,4 @@ func test_report_names_the_reason() -> void:
 	s.setup({"won": false, "reason": "machines_destroyed", "scar_rows": []})
 	add_child_autofree(s)
 	var texts: Array = s.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text)
-	assert_has(texts, "Maszyny zniszczone")
+	assert_has(texts, "Powód: Maszyny zniszczone")

@@ -61,7 +61,6 @@ const SCREENS := {
 const LAYER := 2
 const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
 const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")  # pasek trasy na ekranie przystanku
-const BEDS := {ENCOUNTER: SHOP}  # tło dźwiękowe pożyczone od innego ekranu
 ## Stan przycisków zależy też od czasu – rzadki zegar obok zdarzeń EventBus.
 const RARE_S := 1.0
 ## otwarta zakładka-ekran (&"" – żadna)
@@ -199,7 +198,7 @@ func open(id: StringName, args := {}) -> void:
 		node.add_child(ROUTE_STOP.new())
 	_screen = node
 	open_tab = id
-	AudioHub.set_tab_bed(String(BEDS.get(id, id)))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
+	AudioHub.set_tab_bed(String(id))  # tło zakładki, muzyka gry cichnie (audio.json → tab_beds)
 	refresh()
 	tab_opened.emit(id)
 

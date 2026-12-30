@@ -91,7 +91,8 @@ func clear() -> void:
 ## Co klatkę z Piwnicy.
 func sync(snap: Dictionary, delta: float) -> void:
 	var b: Dictionary = (snap.get("phase", {}) as Dictionary).get("boss", {})
-	var now := str((b.get("ability", {}) as Dictionary).get("id", ""))
+	var ability: Variant = b.get("ability")
+	var now := str((ability as Dictionary).get("id", "")) if ability is Dictionary else ""
 	if now == "" and int(b.get("hp_max", 0)) > 0:
 		now = str(b.get("id", ""))
 	if now == _id and now != "":

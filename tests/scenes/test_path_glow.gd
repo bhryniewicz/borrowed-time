@@ -1,5 +1,6 @@
-# Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce, wraca przed następną
-# falą; barwa wg piętra; łamane te same, po których idą stwory.
+# Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce, w oczyszczonej sali
+# jeszcze jej nie ma (wejścia losuje dopiero następna sala), wraca przed następną falą;
+# barwa wg piętra; łamane te same, po których idą stwory.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -54,9 +55,16 @@ func test_shown_while_the_horde_waits_hidden_in_a_fight_and_back() -> void:
 			break
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
-	assert_ne(Run.phase.phase, PhaseSystem.WAVE)
+	assert_eq(Run.phase.phase, PhaseSystem.CLEARED)
+	_sync()
+	assert_false(_glow.lit(GLOW.LOOP_ID), "oczyszczona sala: wejścia następnej jeszcze nieznane")
+	assert_true(FLOW.until(PhaseSystem.HORDE_READY), "przez przystanki trasy do sali hordy")
 	_sync()
 	assert_true(_glow.lit(GLOW.LOOP_ID), "wraca przed następną falą")
+	on = _active()
+	assert_gt(on.size(), 0)
+	for id: String in on:
+		assert_true(_glow.lit(id), id)
 
 
 func test_tint_goes_by_floor() -> void:

@@ -51,13 +51,14 @@ func test_plural_key() -> void:
 func test_plural_texts() -> void:
 	TranslationServer.set_locale("pl")
 	var got: Array = [1, 3, 45].map(func(n: int) -> String: return tr(TextFmt.plural_key("UI_SOULS", n)))
-	assert_eq(got, ["DUSZA", "DUSZE", "DUSZ"])
-	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", 45, true)).format({"n": 45}), "+45 DUSZ")
-	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", 2)).format({"n": 2}), "+2 DEMONY")
+	assert_eq(got, ["EKTOPLAZMY", "EKTOPLAZMY", "EKTOPLAZMY"], "niepoliczalna: po liczbie zawsze dopelniacz")
+	assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SOULS", 45, true)).format({"n": 45}), "+45 EKTOPLAZMY")
+	for row: Array in [[1, "+1 DEMON"], [2, "+2 DEMONY"], [45, "+45 DEMONÓW"]]:
+		assert_eq(tr(TextFmt.plural_key("HUD_REEL_WIN_SURVIVOR", row[0])).format({"n": row[0]}), row[1])
 	assert_eq(tr("HUD_REEL_WIN_BLOOD_FMT").format({"n": 45}), "+45 MONET")
 	TranslationServer.set_locale("en")
 	for n: int in [1, 3, 45]:
-		assert_eq(tr(TextFmt.plural_key("UI_SOULS", n)), "SOULS")
+		assert_eq(tr(TextFmt.plural_key("UI_SOULS", n)), "ECTOPLASM")
 
 
 func test_polish_decimal_comma() -> void:
