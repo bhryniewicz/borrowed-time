@@ -1,6 +1,6 @@
 extends GutTest
 # Spotkania na trasie (EncounterSystem, phase.route.encounters): miejsca i limity, Paser, dar, zaklad diabla,
-# wezel trasy i przejscie dalej, pokoj „?”, zapis w srodku, boty, walidacja.
+# zle eventy (tylko pod „?”), wezel trasy i przejscie dalej, pokoj „?”, zapis w srodku, boty, walidacja.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
@@ -8,9 +8,11 @@ const Gen := preload("res://scripts/systems/floor_gen.gd")
 const Route := preload("res://scripts/systems/floor_route.gd")
 const Encounter := preload("res://scripts/systems/encounter_system.gd")
 const PATH := "phase.route.encounters."
+const MYSTERY := "phase.route.choice.mystery.weights"
 const LEAVE: StringName = &"leave_encounter"
 const NAMES := ["encounter_opened", "encounter_closed", "crystal_traded", "gift_taken", "wager_resolved",
-	"coin_tossed", "route_node_entered", "crystal_spent", "crystal_gained", "play_wait_changed"]
+	"encounter_resolved", "alembic_escaped", "reels_spun", "reels_bonus_spun", "battle_reels_spun", "spell_cast",
+	"floor_entered", "coin_tossed", "route_node_entered", "crystal_spent", "crystal_gained", "play_wait_changed"]
 const COMMON := ["porter", "cleaner", "courier", "debtor"]
 const PRICES := {"blood": 7, "souls": 5, "scrap": 3}
 
@@ -57,6 +59,8 @@ func _start(stops: Array, overrides: Dictionary = {}, wallet: Dictionary = {}, l
 	Run.crystals = {}
 	for id: String in wallet.get("crystals", {}):
 		Run.crystals[StringName(id)] = int(wallet["crystals"][id])
+	for _i in int(wallet.get("vessels", 0)):
+		Run.survivors.brew(Run.survivors.spawn(1))
 	Flow.go_on()
 
 
@@ -76,7 +80,7 @@ func _wallet() -> Array:
 
 static func _places(plan: Array) -> Array:
 	return range(plan.size()).filter(func(i: int) -> bool:
-		return Route.ENCOUNTERS.any(func(k: String) -> bool: return plan[i]["stops"].has(k)))
+		return Route.OPEN.any(func(k: String) -> bool: return plan[i]["stops"].has(k)))
 
 
 func test_places_and_limits() -> void:
@@ -97,6 +101,7 @@ func test_places_and_limits() -> void:
 				bad.append("seed %d pietro %d: dwa razy to samo %s" % [s, depth, here])
 	assert_eq(bad, [] as Array[String])
 	assert_eq(kinds.size(), 3)
+	assert_false(Route.BAD.any(func(k: String) -> bool: return kinds.has(k)), "zle eventy tylko pod „?”")
 
 
 func test_chance_from_data_and_one_per_floor() -> void:
@@ -137,7 +142,7 @@ func test_does_not_move_the_rest() -> void:
 # --- przystanek ------------------------------------------------------------------------------------------------
 
 func test_stop_on_route_and_leave() -> void:
-	for kind: String in Route.ENCOUNTERS:
+	for kind: String in Route.OPEN:
 		rec.call(&"stop")
 		rec = Recorder.new(NAMES)
 		_start([kind], {}, {"blood": 100})
@@ -173,7 +178,7 @@ func test_shop_after_encounter() -> void:
 
 
 func test_save_in_the_middle() -> void:
-	for kind: String in Route.ENCOUNTERS:
+	for kind: String in Route.OPEN:
 		for used: bool in [false, true]:
 			_start([kind], {}, {"blood": 500, "souls": 500, "scrap": 500})
 			if used:
@@ -426,11 +431,243 @@ func test_wager_stake_range_and_odds() -> void:
 	assert_almost_eq(hits / float(n), 0.5, 0.015, "szansa pokazana = szansa w kodzie")
 
 
+# --- zle eventy ------------------------------------------------------------------------------------------------
+
+## Pokoj „?”, w ktorym jest ten event.
+func _bad(kind: String, wallet: Dictionary = {}, over: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
+	_start(["mystery"], over.merged({MYSTERY: {kind: 1, "standard": 0.000001}}), wallet, life_seed)
+	assert_eq([_met()["kind"], _met()["source"], _met()["done"]], [kind, "mystery", false])
+
+
+func _price(kind: String) -> int:
+	return int(DB.balance.get_value(PATH + kind + ".price"))
+
+
+func test_bad_event_content_and_leaving_takes_the_penalty() -> void:
+	for kind: String in Route.BAD:
+		_bad(kind, {"blood": 500, "vessels": 2})
+		var d: Dictionary = _met()["data"]
+		for key: String in [d["name_key"], d["desc_key"], d["penalty"]["desc_key"]]:
+			assert_ne(tr(key), key)
+		assert_eq(d["price"], _price(kind), kind)
+		assert_eq(_action_of(&"encounter_accept").size(), 1, kind)
+		assert_eq(_action_of(&"encounter_pay").size(), int(_price(kind) > 0), kind)
+		assert_true(_decide(LEAVE), kind)
+		assert_eq([_of("encounter_resolved").back()["kind"], _of("encounter_resolved").back()["outcome"]],
+			[kind, "accepted"])
+		assert_eq(_of("encounter_closed").back()["used"], false, kind)
+		assert_eq(Run.blood, 500, kind)
+		Flow.stop()
+
+
+func test_saboteur_changes_nothing() -> void:
+	_bad("saboteur", {"blood": 100, "vessels": 1})
+	var before := [_wallet(), JSON.stringify(Run.machines.to_json()), JSON.stringify(Run.survivors.alembic_json())]
+	assert_true(_decide(&"encounter_accept"))
+	assert_eq([_wallet(), JSON.stringify(Run.machines.to_json()), JSON.stringify(Run.survivors.alembic_json())], before)
+	assert_eq(_of("encounter_resolved").size(), 1)
+	assert_true(_met()["done"])
+	assert_false(_decide(&"encounter_accept"), "tylko raz")
+
+
+func test_capsule_escape_pay_or_lose_one_vessel() -> void:
+	var cost := _price("capsule_escape")
+	_bad("capsule_escape", {"blood": cost, "vessels": 2})
+	assert_eq([_met()["data"]["penalty"]["random"], _met()["data"]["penalty"]["filled"]], [true, 2])
+	assert_eq(_action_of(&"encounter_pay")[0]["cost"], {"blood": cost})
+	assert_true(_decide(&"encounter_pay"))
+	assert_eq([Run.blood, Run.survivors.free_cauldrons(), _met()["result"]["vessel"]], [0, 1, {}])
+	assert_eq([_met()["result"]["outcome"], _met()["result"]["paid"]], ["paid", cost])
+	assert_true(_decide(LEAVE))
+	assert_eq(_of("encounter_resolved").size(), 1, "po wykupie nie ma kary")
+	Flow.stop()
+	_bad("capsule_escape", {"blood": cost - 1, "vessels": 2})
+	assert_eq(_action_of(&"encounter_pay")[0]["why_disabled"], &"no_currency")
+	assert_false(_decide(&"encounter_pay"))
+	assert_true(_decide(&"encounter_accept"))
+	var lost: Dictionary = _met()["result"]["vessel"]
+	assert_eq([Run.blood, Run.survivors.free_cauldrons()], [cost - 1, 2])
+	assert_false(Run.survivors.cauldrons[int(lost["cauldron"])].occupied())
+	assert_eq([lost["state"], _of("alembic_escaped").back()], ["working", lost])
+
+
+func test_capsule_escape_is_random_and_takes_ready_ones_too() -> void:
+	var seen := {}
+	for s in 20:
+		_bad("capsule_escape", {"vessels": 3}, {}, s)
+		Run.survivors._alembic_finish(1)
+		assert_true(_decide(&"encounter_accept"))
+		var lost: Dictionary = _met()["result"]["vessel"]
+		seen[int(lost["cauldron"])] = true
+		assert_eq([lost["state"] == "ready", lost["crystal"] != ""], [lost["cauldron"] == 1, lost["cauldron"] == 1])
+		Flow.stop()
+	assert_eq(seen.size(), 3)
+
+
+func test_capsule_escape_needs_a_filled_vessel() -> void:
+	_start(["mystery"], {MYSTERY: {"capsule_escape": 1, "standard": 0.000001}})
+	assert_eq(Run.phase.phase, PhaseSystem.BREAK, "pusty Alembik: zwykla sala")
+	assert_false(Encounter.can_open("capsule_escape", []))
+	assert_eq(Encounter.CapsuleEscape.draw(), {})
+	Run.survivors.brew(Run.survivors.spawn(1))
+	assert_true(Encounter.can_open("capsule_escape", []))
+
+
+func test_broken_drum_has_no_way_out_and_waits_once() -> void:
+	_bad("broken_drum", {"blood": 100000})
+	assert_eq(_action_of(&"encounter_pay"), [])
+	assert_false(_decide(&"encounter_pay"))
+	assert_false(GameAPI.snapshot()["run"]["reels"]["dud_next"])
+	assert_true(_decide(&"encounter_accept"))
+	assert_true(GameAPI.snapshot()["run"]["reels"]["dud_next"])
+	assert_true(GameAPI.snapshot()["run"]["battle_reels"]["dud_next"])
+	assert_false(Encounter.can_open("broken_drum", []), "drugi nie przyjdzie, poki pierwszy czeka")
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_true(Run.reels.dud_next, "zapis pamieta")
+
+
+## Same zwyciezkie siatki, a zepsute krecenie nic nie daje; nastepne placi. Potem to samo w bonusie.
+func test_dud_spin_on_the_prep_machine() -> void:
+	_bad("broken_drum", {}, {"reels.fuel": "coins", "reels.symbols": [
+		{"id": "blood", "weight": 1, "res": "blood", "amount": 50, "grade": 1}]})
+	assert_true(_decide(LEAVE))
+	Run.blood = 1000
+	var cost := int(_action_of(&"pull_lever")[0]["cost"]["blood"])
+	assert_gt(cost, 0)
+	assert_true(_decide(&"pull_lever"))
+	var spun: Dictionary = _of("reels_spun").back()
+	assert_eq([spun["dud"], spun["wins"], spun["lines"], spun["tier"], spun["grid"].size()], [true, [], [], 0, 9])
+	assert_eq([Run.blood, Run.reels.spins, Run.reels.dud_next], [1000 - cost, 1, false], "koszt tak, wyplata nie")
+	assert_false(Run.reels.class_power.last_ok, "respin nie odzyska wygranej")
+	assert_true(_decide(&"pull_lever"))
+	assert_false(_of("reels_spun").back()["dud"])
+	assert_gt(Run.blood, 1000 - cost * 2)
+	Flow.stop()
+	_bad("broken_drum")
+	assert_true(_decide(LEAVE))
+	Run.reels.mode = ReelSystem.MODE_BONUS
+	Run.reels.bonus_spins_left = 3
+	var before := _wallet()
+	assert_true(_decide(&"pull_lever"))
+	spun = _of("reels_bonus_spun").back()
+	assert_eq([spun["dud"], int(spun["amount"]), spun["ids"], spun["jackpot"], spun["spins_left"]],
+		[true, 0, [], false, 2])
+	assert_eq([_wallet(), Run.reels.survivor_pending, Run.reels.dud_next], [before, 0, false])
+
+
+func test_dud_spin_on_the_battle_machine() -> void:
+	_bad("broken_drum")
+	assert_true(_decide(LEAVE))
+	assert_true(Flow.act(&"start_wave"))
+	Run.blood = 1000
+	Run.souls = 1000
+	var meters := Run.battle.meters.duplicate()
+	assert_true(_decide(&"battle_pull"))
+	var spun: Dictionary = _of("battle_reels_spun").back()
+	assert_eq([spun["dud"], spun["spells"], spun["gained"], spun["grid"].size()], [true, [], {}, 9])
+	assert_eq([Run.battle.meters, _of("spell_cast").size(), Run.reels.dud_next], [meters, 0, false])
+	assert_lt(Run.blood + Run.souls, 2000, "koszt normalny")
+	assert_true(_decide(&"battle_pull"))
+	assert_false(_of("battle_reels_spun").back()["dud"])
+	assert_ne(Run.battle.meters, meters)
+
+
+func test_clockmaker_range_and_price() -> void:
+	var low := int(DB.balance.get_value(PATH + "clockmaker.cut_s.min"))
+	var high := int(DB.balance.get_value(PATH + "clockmaker.cut_s.max"))
+	assert_gt(_price("clockmaker"), _price("capsule_escape") * 2, "wykup za duza cene")
+	_bad("clockmaker", {"blood": _price("clockmaker")})
+	var seen := {}
+	for _i in 500:
+		seen[int(Encounter.Clockmaker.draw()["penalty"]["cut_s"])] = true
+	assert_eq([seen.keys().min(), seen.keys().max(), seen.size()], [low, high, high - low + 1])
+	assert_eq(_met()["data"]["penalty"]["desc_args"], {"n": _met()["data"]["penalty"]["cut_s"]})
+	assert_true(_decide(&"encounter_pay"))
+	assert_eq([Run.blood, _phase()["next_floor_cut_s"], _met()["result"]["cut_s"]], [0, 0, 0])
+
+
+## Zegar pietra: dokladnie tyle sekund mniej, ile pokazal event, i tylko raz. Na dnie nie ma czego skracac.
+func test_clockmaker_cuts_only_the_next_floor() -> void:
+	_bad("clockmaker", {}, {"phase.floor_time_s": {"min": 600, "max": 600}})
+	var cut := int(_met()["data"]["penalty"]["cut_s"])
+	var sand := Run.sand_ticks
+	assert_true(_decide(&"encounter_accept"))
+	assert_eq([_phase()["next_floor_cut_s"], _met()["result"]["cut_s"]], [cut, cut])
+	assert_eq(Run.sand_ticks, sand, "to pietro bez zmian")
+	assert_eq(PhaseSystem.Readout._time_s("min"), 600.0 - cut, "oferta zejscia pokazuje skrocony czas")
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_eq(Run.phase.next_floor_cut_s, cut, "zapis pamieta")
+	Run.phase._enter_floor(2)
+	assert_eq([Hourglass.sand_s(), _of("floor_entered").back()["cut_s"], Run.phase.next_floor_cut_s],
+		[600.0 - cut, cut, 0])
+	Run.phase._enter_floor(1)
+	assert_eq([Hourglass.sand_s(), _of("floor_entered").back()["cut_s"]], [600.0, 0], "nastepne juz pelne")
+	Flow.stop()
+	_start(["mystery"])
+	assert_true(Encounter.can_open("clockmaker", []))
+	Run.phase.depth = Run.phase.depths_total
+	assert_false(Encounter.can_open("clockmaker", []))
+
+
+## Pod „?” dary do zlych jak 60 do 40, takze gdy czesc zlych nie moze sie trafic; jawny Dar jest rzadki.
+func test_gifts_live_under_the_question_mark() -> void:
+	for vessels: int in [0, 1]:
+		_start([], {}, {"vessels": vessels})
+		Run.phase.plan[1]["stops"] = ["mystery"]
+		var pool := PhaseSystem.RoomChoice.mystery_pool(Run.phase)
+		var bad: Array = Route.BAD.filter(func(k: String) -> bool: return pool.has(k))
+		assert_eq(bad.size(), 3 + vessels)
+		var sum: float = bad.reduce(func(t: float, k: String) -> float: return t + pool[k], 0.0)
+		assert_almost_eq(pool["gift"] / (pool["gift"] + sum), 0.6, 0.0001)
+		assert_eq(pool.values().max(), pool["gift"], "dar najczestszy")
+		assert_true(["standard", "swarm", "trickle", "elite", "mini_boss", "crystal"].all(func(k: String) -> bool:
+			return pool.has(k)), "dawna zawartosc zostaje")
+		Flow.stop()
+	var open := {}
+	for s in 4000:
+		Rng.set_seed(s)
+		var plan := Gen.make_floor(1)
+		for i: int in _places(plan):
+			open[plan[i]["stops"][0]] = int(open.get(plan[i]["stops"][0], 0)) + 1
+	assert_between(int(open["gift"]), 1, roundi(4000 * 0.06))
+	assert_gt(int(open["wager"]), int(open["gift"]) * 2)
+
+
+func test_bots_settle_every_bad_event() -> void:
+	for kind: String in Route.BAD:
+		for pays: float in [0.0, 1.0]:
+			_bad(kind, {"blood": 1000, "vessels": 1})
+			var bot := BotBase.new(3)
+			bot.bad_pay_chance = pays
+			bot.encounter_step()
+			assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER, kind)
+			assert_eq(_of("encounter_resolved").back()["outcome"],
+				"paid" if pays > 0.0 and _price(kind) > 0 else "accepted", kind)
+			assert_true(_of("encounter_closed").back()["used"], kind)
+			Flow.stop()
+
+
+func test_save_in_the_middle_of_a_bad_event() -> void:
+	for kind: String in Route.BAD:
+		for used: bool in [false, true]:
+			_bad(kind, {"vessels": 2})
+			if used:
+				assert_true(_decide(&"encounter_accept"))
+			var before := JSON.stringify(Run.snapshot())
+			var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+			assert_true(bool(GameAPI.resume_from_save(copy)["ok"]), kind)
+			assert_true(JSON.stringify(Run.snapshot()) == before, kind + " po wczytaniu")
+			Flow.stop()
+
+
 # --- „?”, boty, dane -------------------------------------------------------------------------------------------
 
 func test_inside_mystery_room() -> void:
 	for kind: String in Route.ENCOUNTERS:
-		_start(["mystery"], {"phase.route.choice.mystery.weights": {kind: 1, "standard": 0.000001}}, {"blood": 100})
+		_start(["mystery"], {"phase.route.choice.mystery.weights": {kind: 1, "standard": 0.000001}},
+			{"blood": 100, "vessels": 1})
 		var node: Dictionary = _phase()["route"][1]
 		assert_eq([_phase()["phase"], node["kind"], node["state"], node["room"], node["inside"]],
 			["encounter", "mystery", "current", "mystery", kind], kind)
@@ -452,7 +689,7 @@ func test_mystery_pool_without_wager_for_the_broke() -> void:
 
 
 func test_bots_pass_every_encounter() -> void:
-	for kind: String in Route.ENCOUNTERS:
+	for kind: String in Route.OPEN:
 		for bot: BotBase in [BotBase.new(3), BotRandom.new(3)]:
 			_start([kind], {}, {"blood": 500, "souls": 500, "scrap": 50})
 			bot.phase_step()
@@ -470,3 +707,9 @@ func test_validate() -> void:
 	DB.balance.override(PATH + "gift.items", ["nope"])
 	DB.balance.override(PATH + "crystal.prices.opal.scrap", 0)
 	assert_eq(Encounter.validate(keys).size(), 4)
+	DB.balance.override(PATH + "clockmaker.cut_s.max", 1)
+	DB.balance.override(PATH + "broken_drum.price", 5)
+	DB.balance.override(PATH + "capsule_escape.price", 0)
+	DB.balance.override(PATH + "saboteur.penalty_key", "nope")
+	DB.balance.override(PATH + "bad.weights.saboteur", -1)
+	assert_eq(Encounter.validate(keys).size(), 9)

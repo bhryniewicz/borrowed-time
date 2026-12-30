@@ -1,6 +1,10 @@
 // Wspólny warsztat gładkich pokazów nagród (jackpot, schemat): renderer, światło otoczenia, metal z brudem, tusz, łuna, zapis.
 // Jednostka = 210 px gry przy z = 0. Technika jak w ../demon_capsule/, metal mniej lśniący.
 import * as THREE from 'three';
+import { loadPreset, matte } from '/mat/mat_presets.js';
+
+/** Preset matowy z adresu (`?mat=mat_b2`) albo null – wtedy wersja błyszcząca. */
+export const P = await loadPreset(new URLSearchParams(location.search).get('mat'));
 
 export const PX = 210, SS = 2, D = 12;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -9,10 +13,11 @@ export const smooth = (u) => u * u * (3 - 2 * u), outC = (u) => 1 - (1 - u) ** 3
 export const spring = (t, f, d) => (t <= 0 ? 0 : 1 - Math.exp(-t * d) * (Math.cos(t * f * 6.2832) + d / (f * 6.2832) * Math.sin(t * f * 6.2832)));
 export const ring = (t, f, d) => (t <= 0 ? 0 : Math.sin(t * f * 6.2832) * Math.exp(-t * d));
 export const h = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
-export const NOISE = /* glsl */`
+const noise = /* glsl */`
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
 float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= .5; } return s; }`;
+export const NOISE = P ? noise.replace('i < 5', `i < ${P.detail.noise}`).replace('return s; }', `return s * ${(0.96875 / (1 - 0.5 ** P.detail.noise)).toFixed(5)}; }`) : noise;
 
 export const R = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
 R.setClearColor(0, 0); R.outputColorSpace = THREE.LinearSRGBColorSpace; R.autoClear = true;
@@ -55,8 +60,17 @@ export function grime(seed, scratch) {
   }));
 }
 export const metal = (color, rough, map, o = {}) => new THREE.MeshStandardMaterial({ color, metalness: 0.92, roughness: rough, roughnessMap: map, bumpMap: map, bumpScale: 0.5, envMapIntensity: 0.9, ...o });
+/** Matowy materiał presetu w płaskich tonach; `map` – barwa z obrazka, `p` – preset z poprawkami sceny. */
+export function flatMat(color, map = null, p = P) {
+  const m = matte(THREE, p, color), base = m.onBeforeCompile;
+  if (!map) return m;
+  m.map = map;
+  m.onBeforeCompile = (s) => { base(s); const i = s.fragmentShader.indexOf('const vec3 LW'); s.fragmentShader = s.fragmentShader.slice(0, i) + s.fragmentShader.slice(i).replace(/\bdiffuse\b/g, 'diffuseColor.rgb'); };
+  const key = `${m.customProgramCacheKey()}_map_${JSON.stringify(p.tone)}`; m.customProgramCacheKey = () => key;
+  return m;
+}
 /** Kontur tuszem: odwrócona, powiększona kopia. */
-export const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: 0.013 } },
+export const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: P ? P.light.ink : 0.013 } },
   vertexShader: `uniform float w; void main(){ vec4 q = vec4(position, 1.); vec3 m = normal;
     #ifdef USE_INSTANCING
       q = instanceMatrix * q; m = mat3(instanceMatrix) * m;

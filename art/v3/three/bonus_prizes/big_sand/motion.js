@@ -35,20 +35,20 @@ export function pose(t) {
   return p;
 }
 
-/** Ziarna piasku [x, y, r, vx, vy, barwa] od środka tarczy: wyrzut promienisty, potem opadanie. */
+/** Ziarna piasku [x, y, r, vx, vy, barwa, numer] od środka tarczy: wyrzut promienisty, potem opadanie. */
 function grains(t, a) {
   const out = [];
   if (a > 0) for (let i = 0; i < 110; i++) {
     const q = h(i, 3) * 6.2832, sp = 1.0 + 1.6 * h(i, 4) ** 1.4, life = 0.34 + 0.40 * h(i, 5), D = 2.6, k = (1 - Math.exp(-a * D)) / D, wind = 0.9 * (1 - Math.exp(-a * 3));
     if (a > life) continue;
     const q2 = q - wind * 0.55, r0 = 0.88, vx = Math.cos(q2) * sp * Math.exp(-a * D), vy = Math.sin(q2) * sp * Math.exp(-a * D) - 2.4 * a;
-    out.push([Math.cos(q2) * (r0 + sp * k), Math.sin(q2) * (r0 + sp * k) - 1.2 * a * a, (0.008 + 0.016 * h(i, 6) ** 2) * Math.min(1, (life - a) * 5), vx, vy, h(i, 7)]);
+    out.push([Math.cos(q2) * (r0 + sp * k), Math.sin(q2) * (r0 + sp * k) - 1.2 * a * a, (0.008 + 0.016 * h(i, 6) ** 2) * Math.min(1, (life - a) * 5), vx, vy, h(i, 7), i]);
   }
   for (let i = 0; i < 40; i++) {  // drobiny ściągane do wskazówek przed uderzeniem
     const born = T.open + 0.15 + 0.62 * h(i, 13), age = t - born, life = 0.30;
     if (age < 0 || age > life || a > 0) continue;
     const u = age / life, q = h(i, 14) * 6.2832 + 1.5 * u, r = lerp(1.45, 0.86, u * u);
-    out.push([Math.cos(q) * r, Math.sin(q) * r, 0.011 * Math.sin(u * 3.1416), -Math.sin(q) * 1.5 - Math.cos(q), Math.cos(q) * 1.5 - Math.sin(q), h(i, 15)]);
+    out.push([Math.cos(q) * r, Math.sin(q) * r, 0.011 * Math.sin(u * 3.1416), -Math.sin(q) * 1.5 - Math.cos(q), Math.cos(q) * 1.5 - Math.sin(q), h(i, 15), 110 + i]);
   }
   return out;
 }

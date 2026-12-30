@@ -1,5 +1,5 @@
 # GearShelf – posiadane przedmioty w Sklepie: rząd samych ikon (bez płytek) przy prawym brzegu ekranu, pod
-# zasobami i podpowiedzią przystanku (RouteStop). Pozycja: ikona, a od dwóch sztuk liczba `×N` w rogu;
+# przyciskiem menu i podpowiedzią przystanku (RouteStop). Pozycja: ikona, a od dwóch sztuk liczba `×N` w rogu;
 # najechanie – dymek (nazwa, działanie, zasięg). Bez przedmiotów rzędu nie ma. Kafelki dostawiają się w lewo.
 # Wyłącznik całości: ENABLED.
 class_name GearShelf
@@ -10,7 +10,7 @@ const TILE := Vector2(84, 84)
 const GAP := 8.0
 const ICON := 76.0
 const EDGE := 24.0  # od prawej krawędzi pola
-const TOP := 152.0  # pod RouteStop: rząd zasobów i podpowiedź
+const TOP := 152.0  # pod RouteStop: menu i podpowiedź
 const PER_ROW := 11  # więcej – drugi rząd
 const TIP_W := 342.0
 

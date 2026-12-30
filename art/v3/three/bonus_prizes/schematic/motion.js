@@ -1,6 +1,7 @@
 // Ruch druku ze schematem – czyste funkcje czasu (s od lądowania złożonego arkusza). Jednostka = 210 px gry.
 // fold1 – w bok, fold2 – w dół, hit – góra z czerwonym nagłówkiem trzaska na miejsce, ink…ink_on – kreska, stamp – pieczątka.
-import { clamp, seg, smooth, outC, ring, h } from '/kit.js';
+import { clamp, seg, smooth, outC, ring, h, P } from '/kit.js';
+const few = P ? P.detail.motes : 1;  // jaka część pyłu zostaje
 const f = (n) => n / 30;
 export const FPS = 30, T = { fold1: f(5), fold2: f(11), hit: f(22), ink: f(30), ink_on: f(48), stamp: f(54), out: f(74), end: f(81) };
 export const W = 720 / 210, H = 540 / 210, STAMP = [(591 - 360) / 210, (270 - 452) / 210];
@@ -29,12 +30,13 @@ export function pose(t) {
 function motes(t, a, s) {
   const out = [];
   for (let i = 0; i < 56; i++) {
-    const top = i < 34, age = (top ? a : s) - 0.10 * h(i, 1), life = 0.7 + 1.0 * h(i, 2); if (age < 0 || age > life) continue;
+    const top = i < 34, age = (top ? a : s) - 0.10 * h(i, 1), life = 0.7 + 1.0 * h(i, 2); if (age < 0 || age > life || h(i, 71) > few) continue;
     const q = h(i, 3) * 6.2832, k = (1 - Math.exp(-age * 3)) / 3, v = 0.8 + 2.2 * h(i, 4);
     const x0 = top ? (h(i, 5) - 0.5) * W : STAMP[0] + Math.cos(q) * 0.5, y0 = top ? H / 2 - 0.1 : STAMP[1] + Math.sin(q) * 0.3;
     out.push([x0 + Math.cos(q) * v * k, y0 + (Math.sin(q) + 0.3) * v * k - 0.25 * age * age, 0.007 + 0.010 * h(i, 6), 0.9 * Math.sin(Math.min(1, age / life * 1.3 + 0.1) * 3.1416) * (0.7 + 0.3 * Math.sin(t * 11 + i))]);
   }
   for (let i = 0; i < 26; i++) {  // spokojny kurz w świetle żarówki
+    if (h(i, 72) > few) continue;
     const v = (t * (0.18 + 0.2 * h(i, 11)) + h(i, 12)) % 1;
     out.push([(h(i, 13) - 0.5) * 5 + 0.08 * Math.sin(t * 2 + i), -1.7 + 3.6 * v, 0.006 + 0.008 * h(i, 14), 0.45 * Math.sin(v * 3.1416)]);
   }

@@ -50,7 +50,7 @@ func test_no_shop_outside_the_stop() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.PREP_START)
 
 
-## Sklep na pełnym ekranie: panel schowany, wraca po wyjściu; kafelki przedmiotów nie wchodzą pod zasoby i podpowiedź.
+## Sklep na pełnym ekranie: panel schowany, wraca po wyjściu; kafelki przedmiotów nie wchodzą pod podpowiedź.
 func test_full_screen_and_the_panel_returns() -> void:
 	var panel := SidePanelJ4.new()
 	add_child_autofree(panel)
@@ -64,7 +64,8 @@ func test_full_screen_and_the_panel_returns() -> void:
 	assert_true((s.get_node("Field/Background") as Control).get_rect().encloses(Rect2(Vector2.ZERO, s.size)))
 	var stop: Control = s.get_node("RouteStop")
 	assert_eq(stop.hint.text, tr("ENCOUNTER_GO_ROUTE"))
-	assert_gte(s._gear.position.y, maxf(stop.hint.get_rect().end.y, stop.wallet.get_rect().end.y))
+	assert_gte(s._gear.position.y, stop.hint.get_rect().end.y)
+	assert_null(stop.find_child("Wallet", true, false), "zasobów nie widać")
 	stop.bar.gate.emit_signal(&"pressed")
 	await wait_process_frames(2)
 	assert_eq(tabs.open_tab, &"")

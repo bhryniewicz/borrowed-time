@@ -1,4 +1,4 @@
-# Paser: pełny ekran (ilustracja autora), po lewej Paser za ladą, po prawej pionowe druki wymiany obok siebie.
+# Paser: pełny ekran (ilustracja autora), po lewej Paser za ladą, po prawej trzy druki wymiany obok siebie.
 # Klik w druk = wymiana (crystal_trade_card.gd). Dane i akcje: run.phase.encounter i `crystal_trade_take`
 # (encounter_screen.gd).
 extends Control
@@ -7,20 +7,26 @@ const Card := preload("res://scripts/ui/encounter/crystal_trade_card.gd")
 const Trade := preload("res://scripts/systems/encounters/crystal_trade.gd")
 const TITLE := "UI_CHOICE_CRYSTAL"
 const BG := &"encounter_fence_bg"
-const BG_FOCUS := Vector2(0.5, 0.5)
-const CARDS_RIGHT := 1884.0
-const CARDS_MID := 600.0  # środek druków w pionie
-const GAP := 24.0
+const GAP := 10.0
 
-var buttons: Array[Button] = []
+var buttons: Array[Control] = []
+var bg_zoom := 1.08  # tło przesunięte w lewo: latarnia mieści się obok druków
 var _shell: Control
+
+
+static func bg(_met: Dictionary) -> StringName:
+	return BG
+
+
+static func title(_met: Dictionary) -> String:
+	return TITLE
 
 
 func build(shell: Control, met: Dictionary) -> void:
 	_shell = shell
 	var offers: Array = met["data"]["offers"]
 	var step := Card.BOX.x + GAP
-	var at := Vector2(CARDS_RIGHT + GAP - offers.size() * step, roundf(CARDS_MID - Card.BOX.y * 0.5))
+	var at := Card.Bits.sheet_at(Vector2(offers.size() * step - GAP, Card.BOX.y))
 	var met_no := Run.phase.depth * offers.size()  # na innym piętrze inne opisy
 	for i in offers.size():
 		var o: Dictionary = offers[i]
@@ -48,4 +54,4 @@ func take(index: int) -> void:
 
 func _finish(index: int, still: bool) -> void:
 	for i in buttons.size():
-		buttons[i].close(i == index, still)
+		buttons[i].call(&"close", i == index, still)

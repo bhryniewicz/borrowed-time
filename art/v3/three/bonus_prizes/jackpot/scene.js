@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as K from '/kit.js';
 import * as M from '/jackpot/motion.js';
+import { lights, vec } from '/mat/mat_presets.js';
+import { skull } from '/jackpot/skull.js';
 
 export const FRAMES = Math.round(M.T.end * M.FPS), EVENTS = Object.fromEntries(Object.entries(M.T).map(([k, v]) => [k, Math.round(v * M.FPS)]));
 const BODY = [1200, 1000], GLOW = [1200, 960];
@@ -12,10 +14,14 @@ scene.environment = K.environment(1.15);
 const key = K.sun(0xffe4cc, 3.3, [-4, 6.5, 7], 2048, 3.2), rim = K.sun(0x8ea6d8, 1.6, [6, 2, -3]);
 const gold = new THREE.PointLight(0xffb545, 0, 7, 1.3), spill = new THREE.PointLight(0xffc060, 0, 6, 1.5);
 scene.add(key, rim);
+const { P } = K, dim = P ? P.glow : { light: 1, rays: 1, ring: 1 }, hot = P ? 0.13 : 1;  // preset matowy; hot – ile oślepiającego błysku zostaje
+if (P) { lights(P, key, rim, scene, THREE); scene.environmentIntensity = P.light.env; }
 
 const g1 = K.grime(11, 150), g2 = K.grime(77, 70);
-const STEEL = K.metal(0x74747c, 0.62, g1), DARK = K.metal(0x4a4a52, 0.70, g1), EDGE = K.metal(0xa2a2aa, 0.58, g1), BRASS = K.metal(0xb98a3f, 0.54, g2), RED = K.metal(0x7c1717, 0.62, g2, { metalness: 0.35 });
-const COIN = K.metal(0xe0a63a, 0.44, null, { envMapIntensity: 1.25, bumpScale: 2.2 });
+const CALM = P && { ...P, tone: { ...P.tone, brush: 0.10 } };  // duże płyty sejfu: spokojniejsza granica tonów niż na małej kapsule
+const met = (hex, ...a) => (P ? K.flatMat(hex, null, CALM) : K.metal(...a));
+const STEEL = met(P?.metal.steel, 0x74747c, 0.62, g1), DARK = met(P?.metal.steel2, 0x4a4a52, 0.70, g1), EDGE = met('#9094a4', 0xa2a2aa, 0.58, g1), BRASS = met(P?.metal.brass, 0xb98a3f, 0.54, g2), RED = met('#8f1a1a', 0x7c1717, 0.62, g2, { metalness: 0.35 });
+let COIN = K.metal(0xe0a63a, 0.44, null, { envMapIntensity: 1.25, bumpScale: 2.2 });
 
 // --- tekstury: tabliczka firmy, moneta (korona), pieczęć (sakiewka z koroną jak na stemplach gry) ---
 const crown = (x, cx, cy, w) => { const s = w / 2; x.beginPath(); x.moveTo(cx - s, cy - s * 0.55); x.lineTo(cx - s * 0.45, cy - s * 0.05); x.lineTo(cx, cy - s * 0.85); x.lineTo(cx + s * 0.45, cy - s * 0.05); x.lineTo(cx + s, cy - s * 0.55); x.lineTo(cx + s * 0.72, cy + s * 0.55); x.lineTo(cx - s * 0.72, cy + s * 0.55); x.closePath(); x.fill(); };
@@ -28,8 +34,12 @@ const coinTint = K.texture(K.canvas(256, 256, (x) => {
   x.fillStyle = '#c9a77a'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#fff'; crown(x, 128, 122, 118); x.fillRect(86, 168, 84, 14); x.strokeStyle = '#fff'; x.lineWidth = 18; x.beginPath(); x.arc(128, 128, 112, 0, 7); x.stroke();
 }), true);
 COIN.map = coinTint; COIN.bumpMap = coinBump;
+if (P) COIN = K.flatMat('#ffffff', K.texture(K.canvas(512, 512, (x) => {  // moneta gry: płaskie lico, rant i rogata czaszka
+  x.fillStyle = '#c99c4c'; x.fillRect(0, 0, 512, 512); x.lineWidth = 16; x.strokeStyle = '#7f5f30'; x.beginPath(); x.arc(256, 256, 206, 0, 7); x.stroke();
+  x.fillStyle = '#1c0d0c'; skull(x, 256, 252, 268); x.fill('evenodd');
+}), true));
 const plate = (fg, bg) => K.canvas(1024, 192, (x) => { x.fillStyle = bg; x.fillRect(0, 0, 1024, 192); x.fillStyle = fg; x.font = '118px Stencil'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('UNDEVIL INC.', 512, 102, 900); });
-const PLATE = new THREE.MeshStandardMaterial({ map: K.texture(plate('#e6b45c', '#6e1414'), true), bumpMap: K.texture(plate('#fff', '#555')), bumpScale: 1.6, roughness: 0.62, metalness: 0.45 });
+const PLATE = P ? K.flatMat('#ffffff', K.texture(plate('#d9b06a', '#7a1a1a'), true)) : new THREE.MeshStandardMaterial({ map: K.texture(plate('#e6b45c', '#6e1414'), true), bumpMap: K.texture(plate('#fff', '#555')), bumpScale: 1.6, roughness: 0.62, metalness: 0.45 });
 const sealArt = (fg, bg, ink) => K.canvas(512, 512, (x) => {
   x.fillStyle = bg; x.fillRect(0, 0, 512, 512); x.fillStyle = x.strokeStyle = fg; x.lineWidth = 15; x.beginPath(); x.arc(256, 256, 186, 0, 7); x.stroke(); x.lineWidth = 6; x.beginPath(); x.arc(256, 256, 164, 0, 7); x.stroke();
   crown(x, 256, 160, 104); x.beginPath(); x.moveTo(224, 204); x.lineTo(288, 204); x.bezierCurveTo(390, 270, 372, 372, 310, 376); x.lineTo(202, 376); x.bezierCurveTo(140, 372, 122, 270, 224, 204); x.fill();
@@ -51,14 +61,16 @@ const inU = { gold: { value: 0 }, t: { value: 0 } };
 const inside = new THREE.ShaderMaterial({ uniforms: inU, side: THREE.BackSide, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: `${K.NOISE} uniform float gold, t; varying vec3 p; void main(){ float d = clamp((p.z + .6) / 1.2, 0., 1.), k = .35 + .65 * smoothstep(1., -.5, p.y); float n = .85 + .3 * fbm(p.xy * 3. + p.z + vec2(t * .4, -t));
     gl_FragColor = vec4(vec3(.012, .010, .014) + gold * n * mix(vec3(1.05, .56, .14), vec3(.42, .15, .03), d) * k, 1.); }` });
+if (P) inside.fragmentShader = `${K.NOISE} uniform float gold, t; varying vec3 p; void main(){ float d = clamp((p.z + .6) / 1.2, 0., 1.), v = gold * (1.15 - .75 * d) * (.6 + .4 * smoothstep(1., -.5, p.y)) + (fbm(p.xy * 2.2 + p.z + vec2(t * .2, -t * .5)) - .5) * .25 * gold;
+    vec3 c = mix(${vec('#1a171d')}, ${vec('#4d3620')}, smoothstep(.10, .16, v)); c = mix(c, ${vec('#7f5f30')}, smoothstep(.34, .40, v)); c = mix(c, ${vec('#b98f48')}, smoothstep(.62, .68, v)); gl_FragColor = vec4(c, 1.); }`;
 const box = new THREE.Mesh(new THREE.BoxGeometry(OW + 0.06, OH + 0.06, 1.2), inside); box.position.set(0, OY, F - 0.72); safe.add(box);
 for (const [x, y] of [[-1, -1], [1, -1]]) K.add(safe, new RoundedBoxGeometry(0.40, 0.16, 0.42, 3, 0.03), DARK, [x * 0.86, -H / 2 - 0.06, F - 0.24]);
 K.add(safe, new RoundedBoxGeometry(1.36, 0.235, 0.06, 3, 0.02), BRASS, [0, H / 2 - 0.235, F + 0.015]);
 K.add(safe, new THREE.PlaneGeometry(1.29, 0.17), PLATE, [0, H / 2 - 0.235, F + 0.047], false);
-for (const x of [-1, 1]) for (const y of [-1, -0.36, 0.30, 0.94]) K.add(safe, new THREE.SphereGeometry(0.036, 16, 12), EDGE, [x * (W / 2 - 0.115), y, F + 0.01]).scale.z = 0.6;
+if (!P || P.detail.rivets) for (const x of [-1, 1]) for (const y of [-1, -0.36, 0.30, 0.94]) K.add(safe, new THREE.SphereGeometry(0.036, 16, 12), EDGE, [x * (W / 2 - 0.115), y, F + 0.01]).scale.z = 0.6;
 // szczelina: światło wokół drzwi, zanim puszczą
 const leak = K.sheet(1, 1, { k: { value: 0 }, t: inU.t }, `uniform float k, t; varying vec2 q; void main(){ vec2 b = abs(q) - vec2(${(OW / 2).toFixed(3)}, ${(OH / 2).toFixed(3)}); float d = abs(length(max(b, 0.)) + min(max(b.x, b.y), 0.)); float n = .55 + .9 * vn(vec2(atan(q.y, q.x) * 5., t * 14.));
-  vec3 c = (vec3(3.2, 2.0, .75) * exp(-d * 75.) + vec3(1., .42, .08) * exp(-d * 11.) * .55) * k * n; gl_FragColor = vec4(c, 0.); }`);
+  vec3 c = (vec3(3.2, 2.0, .75) * exp(-d * 75.) + vec3(1., .42, .08) * exp(-d * 11.) * ${(0.55 * hot).toFixed(3)}) * k * n * ${P ? '.55' : '1.'}; gl_FragColor = vec4(c, 0.); }`);
 leak.material.vertexShader = 'varying vec2 p, q; void main(){ p = q = position.xy * 1.3; gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 0., 1.); }'; leak.material.depthTest = true;
 leak.position.set(0, OY, F + 0.10); leak.renderOrder = 5; safe.add(leak);
 
@@ -73,7 +85,8 @@ K.add(door, uvFix(extr(rrect(OW - 0.10, OH - 0.10, 0.05), 0.20, 0.03)), DARK, [D
 for (const y of [-0.58, 0.58]) { K.add(safe, new THREE.CylinderGeometry(0.075, 0.075, 0.36, 24), BRASS, [-OW / 2 - 0.09, OY + y, F + 0.09]); for (const e of [-0.2, 0.2]) K.add(safe, new THREE.SphereGeometry(0.06, 16, 12), BRASS, [-OW / 2 - 0.09, OY + y + e, F + 0.09]); }
 // tarcza z podziałką i koło
 K.add(door, new THREE.CylinderGeometry(0.60, 0.64, 0.07, 72), EDGE, [DX, 0, 0.18]).rotation.x = Math.PI / 2;
-const dial = new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.3, map: K.texture(K.canvas(1024, 1024, (x) => { x.fillStyle = '#17161c'; x.fillRect(0, 0, 1024, 1024); x.translate(512, 512); x.fillStyle = '#d9c9b4'; for (let i = 0; i < 60; i++) { const L = i % 5 ? 34 : 66; x.fillRect(-4, -486, i % 5 ? 6 : 11, L); x.rotate(Math.PI / 30); } }), true) });
+const dialMap = K.texture(K.canvas(1024, 1024, (x) => { x.fillStyle = '#17161c'; x.fillRect(0, 0, 1024, 1024); x.translate(512, 512); x.fillStyle = '#d9c9b4'; for (let i = 0; i < 60; i++) { const L = i % 5 ? 34 : 66; if (!P) x.fillRect(-4, -486, i % 5 ? 6 : 11, L); else if (i % 5 === 0) x.fillRect(-10, -480, 20, 70); x.rotate(Math.PI / 30); } }), true);
+const dial = P ? K.flatMat('#ffffff', dialMap) : new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0.3, map: dialMap });
 K.add(door, new THREE.CircleGeometry(0.575, 72), dial, [DX, 0, 0.217], false);
 const wheel = new THREE.Group(); wheel.position.set(DX, 0, 0.32); door.add(wheel);
 K.add(wheel, new THREE.TorusGeometry(0.40, 0.050, 20, 72), BRASS);
@@ -97,10 +110,10 @@ const flying = swarm(M.N, scene);
 
 // --- pieczęć: nieregularny wosk z wciśniętym znakiem i dwie wstęgi ---
 const seal = new THREE.Group(); scene.add(seal);
-const WAX = new THREE.MeshPhysicalMaterial({ color: 0x86100f, roughness: 0.46, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.9 });
+const WAX = P ? K.flatMat('#a31b1b') : new THREE.MeshPhysicalMaterial({ color: 0x86100f, roughness: 0.46, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.9 });
 const blob = new THREE.Shape(); for (let i = 0; i <= 90; i++) { const a = i / 90 * 6.2832, r = 0.43 + 0.030 * Math.sin(a * 3 + 1) + 0.022 * Math.sin(a * 7 + 2) + 0.012 * Math.sin(a * 11); blob[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
 const wax = K.add(seal, new THREE.ExtrudeGeometry(blob, { depth: 0.05, bevelSize: 0.05, bevelThickness: 0.055, bevelSegments: 8 }), WAX, [0, 0, 0]);
-const FACE = WAX.clone(); FACE.map = K.texture(sealArt('#ff8a78', '#c04040', '#c04040'), true); FACE.color.set(0xb01717); FACE.bumpMap = K.texture(sealArt('#fff', '#555', '#555')); FACE.bumpScale = 5;
+const FACE = P ? K.flatMat('#ffffff', K.texture(sealArt('#d4564a', '#971a1a', '#971a1a'), true)) : WAX.clone(); if (!P) { FACE.map = K.texture(sealArt('#ff8a78', '#c04040', '#c04040'), true); FACE.color.set(0xb01717); FACE.bumpMap = K.texture(sealArt('#fff', '#555', '#555')); FACE.bumpScale = 5; }
 const dish = K.add(seal, new THREE.CircleGeometry(0.375, 72), FACE, [0, 0, 0.108], false);
 dish.geometry.attributes.uv.array.forEach((v, i, a) => { a[i] = (v - 0.5) * 0.86 + 0.5; });
 K.add(seal, new THREE.TorusGeometry(0.375, 0.026, 14, 80), WAX, [0, 0, 0.105], false);
@@ -108,18 +121,19 @@ for (const s of [-1, 1]) { const r = new THREE.Shape(); r.moveTo(-0.11, 0); r.li
 
 // --- blask przed otworem (dodawany na bryłę) i łuna za sejfem ---
 const mist = K.sheet(...BODY, { gold: inU.gold, flash: { value: 0 }, t: inU.t, c: { value: new THREE.Vector2() } }, `uniform float gold, flash, t; uniform vec2 c;
-  void main(){ vec2 v = (p - c) * vec2(1., 1.05); float r2 = dot(v, v); vec3 k = vec3(1., .56, .15) * (exp(-r2 * 1.7) * gold * .26 + exp(-r2 * .8) * flash * .55) + vec3(1., .90, .62) * exp(-r2 * 2.6) * flash * 1.05;
+  void main(){ vec2 v = (p - c) * vec2(1., 1.05); float r2 = dot(v, v); vec3 k = vec3(1., .56, .15) * (exp(-r2 * 1.7) * gold * ${(0.26 * hot).toFixed(3)} + exp(-r2 * .8) * flash * ${(0.55 * hot).toFixed(3)}) + vec3(1., .90, .62) * exp(-r2 * 2.6) * flash * ${(1.05 * hot).toFixed(3)};
     gl_FragColor = vec4(k, 0.); }`);
 mist.renderOrder = 20; scene.add(mist);
 const glowScene = new THREE.Scene(), sparks = K.spots(90);
 const gu = { gold: inU.gold, flash: mist.material.uniforms.flash, slam: { value: 0 }, leak: leak.material.uniforms.k, t: inU.t, a: { value: 0 }, c: mist.material.uniforms.c, ...K.spots(40), ns: sparks.np, sp: sparks.pt };
 glowScene.add(K.sheet(...GLOW, gu, `uniform float gold, flash, slam, leak, t, a; uniform vec2 c; uniform int np, ns; uniform vec4 pt[40], sp[90];
   void main(){ vec2 q = p - c; float r = length(q * vec2(.95, 1.)), th = atan(q.y, q.x); float fade = smoothstep(1., .18, length(p / vec2(${(GLOW[0] / 420).toFixed(3)}, ${(GLOW[1] / 420).toFixed(3)})));
-    vec3 A = vec3(.42, .19, .035), B = vec3(1., .60, .17), W = vec3(1., .93, .72);
-    vec3 L = A * exp(-r * .8) * gold * 1.5 + B * exp(-r * r * .85) * gold * .42 + mix(B, W, .4) * exp(-r * .9) * flash * 1.5 + A * exp(-r * 1.6) * leak * .7;
+    vec3 A = ${P ? 'vec3(.30, .17, .05), B = vec3(.66, .43, .15)' : 'vec3(.42, .19, .035), B = vec3(1., .60, .17)'}, W = vec3(1., .93, .72);
+    vec3 L = A * exp(-r * .8) * gold * 1.5 + B * exp(-r * r * .85) * gold * .42 + mix(B, W, .4) * exp(-r * .9) * flash * ${(P ? 0.5 : 1.5).toFixed(2)} + A * exp(-r * 1.6) * leak * .7;
+    L *= ${dim.light.toFixed(3)};
     float ry = 0.; for (int i = 0; i < 3; i++) { float f = float(i); vec2 u = vec2(cos(th + f + t * .10 * (f - .8)), sin(th + f + t * .10 * (f - .8))) * (1.9 + 1.6 * f); ry += pow(.55 * vn(u * 2. + f * 9.) + .45 * vn(u * 3.4 - vec2(t * .5, f * 5.)), 3.) * 1.7 * (1. - .22 * f); }
-    L += mix(A, B, .6) * ry * exp(-r * .52) * (gold * 1.9 + flash * 2.8);
-    if (a > 0.) { float rr = .5 + 3.3 * (1. - exp(-a * 4.)), w = .05 + .45 * a; L += mix(B, W, .5) * exp(-pow((r - rr) / w, 2.)) * exp(-a * 5.5) * 1.1; }
+    L += mix(A, B, .6) * ry * exp(-r * .52) * (gold * 1.9 + flash * 2.8) * ${dim.rays.toFixed(3)};
+    if (a > 0.) { float rr = .5 + 3.3 * (1. - exp(-a * 4.)), w = .05 + .45 * a; L += mix(B, W, .5) * exp(-pow((r - rr) / w, 2.)) * exp(-a * 5.5) * ${(1.1 * dim.ring).toFixed(3)}; }
     L += vec3(.60, .035, .03) * exp(-r * 1.1) * slam * 1.0;
     float d = 0.; vec2 wv = vec2(fbm(p * 2.4 + t), fbm(p * 2.4 - t + 7.)) - .5; for (int i = 0; i < 40; i++) { if (i >= np) break; vec2 v = (p + wv * .55 - pt[i].xy) / pt[i].z; float e = dot(v, v); if (e < 5.) d += pt[i].w * exp(-e * 1.9); }
     d = d > .01 ? smoothstep(.05, 3.0, d * (.15 + 1.75 * fbm(p * 3.6 + wv * 3.))) : 0.; float S = d * .75; vec3 C = mix(vec3(.030, .028, .040), vec3(.20, .17, .17), d) * S;
@@ -135,7 +149,7 @@ export function frame(i) {
   door.rotation.y = -p.door; wheel.rotation.z = p.wheel;
   bolts.forEach((m, k) => { m.position.x = DX + DW / 2 + 0.06 - 0.20 * p.bolts[k]; });
   inU.gold.value = p.gold; inU.t.value = p.t; leak.material.uniforms.k.value = p.leak; leak.visible = p.leak > 0.01 && p.a < 0.12;
-  gold.intensity = 15 * p.gold + 34 * p.flash; spill.intensity = 3.2 * p.gold + 10 * p.flash;
+  gold.intensity = 15 * p.gold + 34 * hot * p.flash; spill.intensity = 3.2 * p.gold + 10 * hot * p.flash;
   M.coins[i].forEach((c, k) => put(flying, k, c)); flying.instanceMatrix.needsUpdate = true;
   mist.material.uniforms.flash.value = p.flash; mist.material.uniforms.c.value.set(0.34, b + 1.2); K.setSpots(sparks, p.motes);
   seal.visible = !!p.seal;

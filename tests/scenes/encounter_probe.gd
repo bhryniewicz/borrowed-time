@@ -1,33 +1,55 @@
 # Sonda spotkań na trasie (30.12.2026) w prawdziwej grze: piętro z przystankiem spotkania przed drugą salą.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     --fixed-fps 10 res://tests/scenes/encounter_probe.tscn -- --shots=<katalog> [--locale=pl|en] [--set=<nazwa>]
+#     --fixed-fps 10 res://tests/scenes/encounter_probe.tscn -- --shots=<katalog> [--locale=pl|en]
+#     [--set=<nazwa>[,<nazwa>…]]
+#     [--variant=porter|cleaner|courier|debtor|mentor] – jeden zrzut `dar_<odmiana>` z losową nagrodą
 # Zrzuty (CASES): każde spotkanie przed decyzją i po niej, pokój „?”, świecący przystanek przed spotkaniem.
-# --film (z --write-movie, 30 kl./s): Zakład – klik w przystanek, PRZYJMIJ, rzut, wynik, klik w następny przystanek;
+# --film (z --write-movie, 30 kl./s): Zakład – klik w przystanek, znak monety, rzut, wynik, klik w następny przystanek;
 #   [--result=win|lose].
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const WALLET := {"blood": 180, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
+const RICH := {"blood": 640, "souls": 24, "scrap": 3, "crystals": {}}
 const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
 ## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
-## „take” decyzja, „win” / „lose” rzut), nadpisania
+## „room” wyjście aż do sali („fight” i start walki),
+## „take” decyzja (pierwsze pole), „yield” – godzę się na stratę, „win” / „lose” rzut), nadpisania
+## (`variant`, `reward` – odmiana i nagroda Daru)
 const CASES: Array[Array] = [
 	["paser", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
 	["paser_nie_stac", "crystal", 7, POOR, "", {}],
 	["paser_po_wymianie", "crystal", 5, WALLET, "take", {"crystal.pay_weights.crystal": 900}],
 	["paser_najechanie", "crystal", 5, WALLET, "hover", {"crystal.pay_weights.crystal": 900}],
 	["powrot_sala", "crystal", 5, WALLET, "leave", {}],
-	["dar", "gift", 5, WALLET, "", {}],
-	["dar_przedmiot", "gift", 6, WALLET, "", {"gift.rewards": {"item": {"weight": 1}}}],
-	["dar_po", "gift", 5, WALLET, "take", {}],
+	["dar_portier", "gift", 5, WALLET, "", {"variant": "porter", "reward": "blood"}],
+	["dar_sprzataczka", "gift", 5, WALLET, "", {"variant": "cleaner", "reward": "scrap"}],
+	["dar_kurier", "gift", 6, WALLET, "", {"variant": "courier", "reward": "item"}],
+	["dar_dluznik", "gift", 5, WALLET, "", {"variant": "debtor", "reward": "souls"}],
+	["dar_po_stemplu", "gift", 5, WALLET, "take", {"variant": "porter", "reward": "blood"}],
+	["mentor", "gift", 5, WALLET, "", {"variant": "mentor"}],
+	["mentor_po", "gift", 5, WALLET, "take", {"variant": "mentor"}],
 	["zaklad", "wager", 5, WALLET, "", {"wager.currencies": ["blood"]}],
-	["zaklad_krysztaly", "wager", 5, WALLET, "", {"wager.currencies": ["crystal"]}],
+	["zaklad_krysztaly", "wager", 5, WALLET, "", {"wager.currencies": ["crystal"], "wager.pct_min": 0.7}],
 	["zaklad_rzut", "wager", 5, WALLET, "toss", {"wager.currencies": ["blood"]}],
-	["zaklad_wynik", "wager", 5, WALLET, "win", {"wager.currencies": ["blood"]}],
-	["zaklad_przegrana", "wager", 5, WALLET, "lose", {"wager.currencies": ["blood"]}],
+	["zaklad_wynik_wygrana", "wager", 5, WALLET, "win", {"wager.currencies": ["blood"]}],
+	["zaklad_wynik_przegrana", "wager", 5, WALLET, "lose", {"wager.currencies": ["blood"]}],
 	["znak_zapytania", "mystery", 5, WALLET, "", {}],
+	["sabotazysta", "saboteur", 5, WALLET, "", {}],
+	["sabotazysta_po", "saboteur", 5, WALLET, "take", {}],
+	["ucieczka", "capsule_escape", 5, WALLET, "", {}],
+	["ucieczka_po_wykupie", "capsule_escape", 5, WALLET, "take", {}],
+	["ucieczka_po_stracie", "capsule_escape", 5, WALLET, "yield", {}],
+	["beben", "broken_drum", 5, WALLET, "", {}],
+	["beben_sala", "broken_drum", 5, WALLET, "room", {}],
+	["beben_walka", "broken_drum", 5, WALLET, "fight", {}],
+	["zegarmistrz", "clockmaker", 5, RICH, "", {}],
+	["zegarmistrz_nie_stac", "clockmaker", 5, WALLET, "", {}],
+	["zegarmistrz_po_stracie", "clockmaker", 5, RICH, "yield", {}],
 ]
 const ALL_SIGNS: Array[String] = ["crystal", "gift", "wager"]
+const BAD := preload("res://scripts/systems/floor_route.gd").BAD  # złe eventy: tylko pod „?”
+const VESSELS := 2  # zajęte naczynia Alembiku
 const PATH := "phase.route.encounters."
 const FILM_REST := Vector2(700, 1000)
 
@@ -46,8 +68,12 @@ func _setup() -> void:
 		if _arg["set"] in ["", "pasek"]:
 			_begin("gift", 5, WALLET, {"wager.currencies": ["blood"]})
 			await _shot("pasek")
-		for c in CASES:
-			if _arg["set"] in ["", c[0]]:
+		var cases := CASES
+		if _arg["variant"] != "":
+			cases = [["dar_" + str(_arg["variant"]), "gift", 5, WALLET, "", {"variant": _arg["variant"]}]]
+			_arg["set"] = cases[0][0]
+		for c: Array in cases:
+			if _arg["set"] == "" or c[0] in str(_arg["set"]).split(","):
 				await _case(c)
 	get_tree().quit()
 
@@ -55,16 +81,26 @@ func _setup() -> void:
 ## Oczyszczona pierwsza sala; dalej na trasie `stop`, potem wszystkie trzy znaki.
 func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary) -> void:
 	DB.reset_overrides()
-	var plan: Array = [{"kind": "wave", "count": 2}, {"kind": "wave", "count": 4, "stops": [stop]}]
+	var bad := stop in BAD
+	var plan: Array = [{"kind": "wave", "count": 2},
+		{"kind": "wave", "count": 4, "stops": ["mystery" if bad else stop]}]
 	for s in ALL_SIGNS:
 		if s != stop:
 			plan.append({"kind": "wave", "count": 4, "stops": [s]})
 	plan.append({"kind": "horde", "count": 4})
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
 	var all := {"phase.enabled": true, PATH + "max_same_per_floor": 9, "phase.transitions.start_title": false,
-		"phase.route.choice.mystery.weights": {"gift": 1}}
+		"phase.route.choice.mystery.weights": {stop if bad else "gift": 1, "standard": 0.000001}}
 	for k: String in over:
-		all[PATH + k] = over[k]
+		match k:
+			"variant":
+				all[PATH + "gift.variants"] = (DB.balance.get_value(PATH + "gift.variants") as Array).map(
+					func(v: Dictionary) -> Dictionary: return v.merged({"weight": int(v["id"] == over[k])}, true))
+			"reward":
+				var row: Dictionary = DB.balance.get_value(PATH + "gift.rewards." + str(over[k]))
+				all[PATH + "gift.rewards"] = {over[k]: row}
+			_:
+				all[PATH + k] = over[k]
 	GameAPI.start_life({"seed": life_seed, "overrides": all})
 	_build_traps()
 	while Run.phase.phase != PhaseSystem.CLEARED:
@@ -73,6 +109,8 @@ func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary) 
 	Run.blood = int(wallet["blood"])
 	Run.souls = int(wallet["souls"])
 	Run.scrap = int(wallet["scrap"])
+	for _i in VESSELS if bad else 0:
+		Run.survivors.brew(Run.survivors.spawn(1))
 	Run.crystals = {}
 	for id: String in wallet["crystals"]:
 		Run.crystals[StringName(id)] = int(wallet["crystals"][id])
@@ -86,15 +124,23 @@ func _case(c: Array) -> void:
 	var s := _screen()
 	match str(c[4]):
 		"take":
-			for b: BaseButton in s.view.buttons:
-				if not b.disabled:
-					b.pressed.emit()
+			for b: Control in s.view.buttons:
+				if b.focus_mode != Control.FOCUS_NONE:
+					b.emit_signal(&"pressed")
 					break
+		"yield":
+			s.view.buttons[1].emit_signal(&"pressed")
 		"hover":
 			_cursor = ProbeCursor.add_to(self, FILM_REST)
 			_target = s.view.buttons[0].get_global_rect().get_center() + Vector2(60, 40)
 		"leave":
 			FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
+		"room", "fight":
+			while Run.phase.phase == PhaseSystem.ENCOUNTER:
+				FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
+				await _wait(0.5)
+			if c[4] == "fight":
+				FLOW.act(PhaseSystem.ACTION_START_WAVE)
 		"toss", "win", "lose":
 			_rig(c[4] == "lose")
 			s.view.accept()

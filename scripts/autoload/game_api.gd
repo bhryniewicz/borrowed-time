@@ -531,7 +531,7 @@ func _decide(action: Dictionary) -> Dictionary:
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
 				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", \
 				&"close_order", &"choice_pick", &"crystal_trade_take", &"gift_take", &"wager_accept", \
-				&"leave_encounter":
+				&"encounter_accept", &"encounter_pay", &"leave_encounter":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":

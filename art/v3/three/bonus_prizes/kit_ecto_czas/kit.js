@@ -1,7 +1,10 @@
 // Wspólny warsztat gładkich pokazów Ektoplazmy (big_souls) i Czasu (big_sand): światło, metal, tusz, płaszczyzny 2D, zapis klatek.
 // Przeniesione z ../../demon_capsule/scene.js (ten sam wygląd); połysk metalu nieco słabszy. Jednostka = 210 px gry przy z = 0.
 import * as THREE from 'three';
+import * as MAT from '/mat_presets.js';
 export { THREE };
+/** Preset wyglądu matowego (`--mat=mat_b2`, ../../demon_capsule/mat_presets.json); null = wersja lśniąca. */
+export const P = await MAT.loadPreset(new URLSearchParams(location.search).get('mat')), DT = P ? P.detail : null, GL = P ? { ...P.glow, rays: P.glow.rays * 0.35 } : { light: 1, rays: 1, ring: 1 };
 export const PX = 210, SS = 2, GLOW = [1200, 960], GLOW_K = 1000 / 1200;  // glow: 1000×800 → pack.py 500×400
 export const col = (v) => new THREE.Color(v);
 export const R = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
@@ -36,8 +39,11 @@ const map1 = grime(11, 130), map2 = grime(77, 60);
 export { map1, map2 };
 export const metal = (color, rough, map, bump = 0.5) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: rough, roughnessMap: map, bumpMap: map, bumpScale: bump, clearcoat: 0.08, clearcoatRoughness: 0.6, side: THREE.DoubleSide });
 export const paint = (color, rough, map = map2) => new THREE.MeshPhysicalMaterial({ color, metalness: 0, roughness: rough, roughnessMap: map, bumpMap: map, bumpScale: 0.6, side: THREE.DoubleSide });
-export const STEEL = metal(0xaeadb6, 0.68, map1), STEEL2 = metal(0x7f7e8a, 0.70, map1), BRASS = metal(0xcf9a4c, 0.56, map2, 0.4), DARK = metal(0x24242c, 0.9, map2);
-export const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: 0.0125 }, dz: { value: 0.01 } },
+export const flat3 = (color, map = null) => MAT.matte(THREE, P, color, map);  // materiał matowy – tylko z presetem
+/** Jak flat3, ale z równą granicą tonów – na duże płaskie powierzchnie (nierówna robiłaby na nich plamy). */
+export const even = (color) => MAT.matte(THREE, { ...P, name: `${P.name}_even`, tone: { ...P.tone, brush: 0.05 } }, color);
+export const STEEL = P ? flat3(P.metal.steel) : metal(0xaeadb6, 0.68, map1), STEEL2 = P ? flat3(P.metal.steel2) : metal(0x7f7e8a, 0.70, map1), BRASS = P ? flat3(P.metal.brass) : metal(0xcf9a4c, 0.56, map2, 0.4), DARK = P ? flat3('#26262e') : metal(0x24242c, 0.9, map2);
+export const INK = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: P ? P.light.ink : 0.0125 }, dz: { value: P ? 0.035 : 0.01 } },
   vertexShader: 'uniform float w, dz; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); vec3 n = normalize(normalMatrix * normal); p.xy += n.xy * w; p.z -= dz; gl_Position = projectionMatrix * p; }',
   fragmentShader: 'void main(){ gl_FragColor = vec4(.0048, .0045, .0062, 1.); }' });
 export function add(to, geo, mat, x = 0, y = 0, z = 0, ink = true) {
@@ -50,8 +56,8 @@ export const lathe = (to, prof, mat, x = 0, y = 0, ink = true) => {  // gładki 
   const c = new THREE.CatmullRomCurve3(prof.map((p) => new THREE.Vector3(p[0], p[1], 0)), false, 'catmullrom', 0.35).getPoints(90);
   return add(to, new THREE.LatheGeometry(c.map((p) => new THREE.Vector2(Math.max(p.x, 0.0001), p.y)), 128), mat, x, y, 0, ink);
 };
-export const hoop = (to, y, r, w, mat = BRASS) => { const m = add(to, new THREE.TorusGeometry(r, w, 28, 160), mat, 0, y); m.rotation.x = Math.PI / 2; return m; };
-export const rivets = (to, n, r, y, s, mat) => { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; add(to, new THREE.SphereGeometry(s, 16, 12), mat, Math.sin(a) * r, y, Math.cos(a) * r); } };
+export const hoop = (to, y, r, w, mat = BRASS) => { if (P && !DT.thin && w < 0.03) return null; const m = add(to, new THREE.TorusGeometry(r, w, 28, 160), mat, 0, y); m.rotation.x = Math.PI / 2; return m; };
+export const rivets = (to, n, r, y, s, mat) => { if (P && !DT.rivets) return; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; add(to, new THREE.SphereGeometry(s, 16, 12), mat, Math.sin(a) * r, y, Math.cos(a) * r); } };
 export const quad = new THREE.PlaneGeometry(2, 2);
 export const PLANE = (hx, hy) => `varying vec2 p; void main(){ p = position.xy * vec2(${hx.toFixed(5)}, ${hy.toFixed(5)}); gl_Position = vec4(position.xy, 0., 1.); }`;
 export const PRE = { transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
@@ -73,7 +79,7 @@ export function stage(size) {
   scene.environment = environment();
   const cam = new THREE.PerspectiveCamera(2 * Math.atan(hy / D) * 180 / Math.PI, size[0] / size[1], 1, 40); cam.position.z = D;
   const key = new THREE.DirectionalLight(0xffe4cc, 1.7), rim = new THREE.DirectionalLight(0x8ea6d8, 0.9);
-  key.position.set(-4, 6, 6); rim.position.set(6, 2, -3); scene.add(key, rim);
+  key.position.set(-4, 6, 6); rim.position.set(6, 2, -3); scene.add(key, rim); if (P) MAT.lights(P, key, rim, scene, THREE);
   const body = rt(size[0] * SS, size[1] * SS), glow = rt(GLOW[0] * GLOW_K, GLOW[1] * GLOW_K), glowScene = new THREE.Scene();
   const at = (o, v = [0, 0, 0]) => { const q = o.localToWorld(new THREE.Vector3(...v)).project(cam); return [q.x * hx, q.y * hy]; };  // punkt bryły na płaszczyźnie obrazu
   const layer = (uniforms, fragmentShader, order) => { const m = new THREE.Mesh(quad, new THREE.ShaderMaterial({ ...PRE, uniforms, vertexShader: PLANE(hx, hy), fragmentShader })); m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };

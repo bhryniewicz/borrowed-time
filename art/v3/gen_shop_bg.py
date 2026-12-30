@@ -14,7 +14,7 @@ a na dole 6 kamiennych ramek-slotów wpieczonych w obraz. Rozdzielamy na DWIE wa
    w rzędzie (dowolna liczba slotów). Do tego geometria okna i plakietki w `shop-slot-frame.json`.
 
 Uruchom: python3 art/v3/gen_shop_bg.py [--preview]
-Wynik: assets/sprites/v3/shop/{shop-bg.png, shop-slot-frame.png, shop-slot-frame.json}
+Wynik: assets/sprites/v3/shop/{shop-slot-frame.png, shop-slot-frame.json}; tło od 30.12.2026 – gen_shop_bg_v2.py
 """
 import json
 import os
@@ -136,7 +136,6 @@ def build() -> dict:
 def main() -> None:
 	r = build()
 	os.makedirs(OUT, exist_ok=True)
-	Image.fromarray(r["bg"]).save(os.path.join(OUT, "shop-bg.png"))
 	Image.fromarray(r["frame"], "RGBA").save(os.path.join(OUT, "shop-slot-frame.png"))
 	with open(os.path.join(OUT, "shop-slot-frame.json"), "w") as f:
 		json.dump(r["geo"], f, indent=1)

@@ -246,7 +246,7 @@ func test_payload_contract_and_snapshot_last() -> void:
 	var r: Dictionary = _pull()["result"]
 	var keys := r.keys()
 	keys.sort()
-	assert_eq(keys, ["bonus_spins", "bonus_triggered", "cost", "grid", "lines", "mode", "shout_mult",
+	assert_eq(keys, ["bonus_spins", "bonus_triggered", "cost", "dud", "grid", "lines", "mode", "shout_mult",
 		"shout_mult_src", "shout_streak", "shout_tier", "spin_n", "streak", "survivor_pending", "survivor_routed",
 		"tier", "total", "trigger_sym", "visit_cells", "wild_cells", "wins"])
 	assert_eq(r["mode"], "normal")

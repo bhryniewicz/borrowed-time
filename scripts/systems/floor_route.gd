@@ -7,7 +7,7 @@
 #   firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo ominal; inne ""),
 #   template (szablon sali z FloorGen; inne ""), room (choice: pokoj, ktory gracz tu wybral –
 #   battle|shop|event; "" = jeszcze nie; mystery = za drzwiami „?”; inne ""), mystery (true = widok zawsze rysuje „?”),
-#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event|crystal|gift|wager – dla logiki i
+#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event|crystal|gift|wager albo zly event (BAD) – dla logiki i
 #   dziennika; "" = gracz jeszcze nie wszedl)}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
@@ -24,7 +24,8 @@
 # wyboru – pokoj losuje sie przy wejsciu (RoomChoice.enter_mystery). kind i room sa mystery przed wejsciem, w srodku
 # i po nim (autor 30.12.2026: znak „?” nigdy sie nie zmienia); tak samo room po wejsciu w drzwi „?” na choice.
 # Spotkania CRYSTAL, GIFT, WAGER (EncounterSystem, phase.route.encounters; z pola stops albo z pokoju „?”): przystanek
-# bez walki przed mala sala, zegar stoi, konczy je akcja leave_encounter.
+# bez walki przed mala sala, zegar stoi, konczy je akcja leave_encounter. Zle eventy (BAD) sa takimi samymi
+# spotkaniami, ale tylko w pokoju „?”: wezel trasy nigdy nie ma ich rodzaju, najwyzej pole inside.
 extends RefCounted
 
 const FloorFirm := preload("res://scripts/systems/floor_firm.gd")
@@ -42,8 +43,16 @@ const MYSTERY_STREAM: StringName = &"mystery"
 const CRYSTAL := "crystal"
 const GIFT := "gift"
 const WAGER := "wager"
-## Spotkania (EncounterSystem).
-const ENCOUNTERS: Array[String] = [CRYSTAL, GIFT, WAGER]
+const SABOTEUR := "saboteur"
+const CAPSULE_ESCAPE := "capsule_escape"
+const BROKEN_DRUM := "broken_drum"
+const CLOCKMAKER := "clockmaker"
+## Spotkania, ktore moga stac jawnie na trasie.
+const OPEN: Array[String] = [CRYSTAL, GIFT, WAGER]
+## Zle eventy: tylko w pokoju „?” (autor 30.12.2026).
+const BAD: Array[String] = [SABOTEUR, CAPSULE_ESCAPE, BROKEN_DRUM, CLOCKMAKER]
+## Wszystkie spotkania (EncounterSystem).
+const ENCOUNTERS: Array[String] = OPEN + BAD
 const ENCOUNTER_PATH := "phase.route.encounters."
 ## Strumien spotkan: miejsca na trasie (FloorGen) i tresc (EncounterSystem).
 const ENCOUNTER_STREAM: StringName = &"encounter"

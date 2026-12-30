@@ -1,21 +1,20 @@
 # Ekrany spotkań na trasie (EncounterScreen przez PanelTabs): otwierają się same, pasek trasy zostaje, decyzje idą
-# przez GameAPI, wyjście klikiem w świecący przystanek; rzut monetą nie zdradza wyniku na liczniku.
+# przez GameAPI, wyjście klikiem w świecący przystanek; rzut monetą nie zdradza wyniku na karcie.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const PATH := "phase.route.encounters."
+const Route := preload("res://scripts/systems/floor_route.gd")
+const MYSTERY := "phase.route.choice.mystery.weights"
 const RICH := 900
 const POOR := 1
 
 var tabs: PanelTabs
-var row: ResourceRowJ4
 
 
 func before_each() -> void:
 	Settings.persist = false
 	Settings.reduce_motion = true
-	row = ResourceRowJ4.new()
-	add_child_autofree(row)
 	tabs = PanelTabs.new()
 	add_child_autofree(tabs)
 
@@ -27,15 +26,20 @@ func after_each() -> void:
 
 
 func _meet(kind: String, money: int = RICH, over: Dictionary = {}) -> EncounterScreen:
+	var bad := kind in Route.BAD
 	var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
-		{"kind": "wave", "count": 1, "stops": [kind], "template": "standard"},
+		{"kind": "wave", "count": 1, "stops": ["mystery" if bad else kind], "template": "standard"},
 		{"kind": "horde", "count": 1, "stops": [], "template": ""}]
+	if bad:
+		over = over.merged({MYSTERY: {kind: 1, "standard": 0.000001}})
 	Flow.start(over, [plan, plan])
 	assert_true(Flow.until(PhaseSystem.CLEARED))
 	Run.blood = money
 	Run.souls = money
 	Run.scrap = money
 	Run.crystals = {}
+	for _i in 2:
+		Run.survivors.brew(Run.survivors.spawn(1))
 	Flow.go_on()
 	await wait_process_frames(3)
 	return tabs._screen as EncounterScreen
@@ -81,7 +85,10 @@ func test_crystal_trade_by_clicking_the_card() -> void:
 		var said: String = s.view.buttons[i].find_child("Lore", true, false).text
 		assert_false(said.contains("ENCOUNTER_"), said)
 		lore[said] = true
-		assert_gt(s.view.buttons[i].size.y, s.view.buttons[i].size.x, "druk pionowy")
+		var pay: Control = s.view.buttons[i].find_child("Pay", true, false)
+		var got: Control = s.view.buttons[i].find_child("Get", true, false)
+		assert_eq(pay.position.y, got.position.y, "ikony w jednym rzędzie")
+		assert_lt(pay.position.x, got.position.x)
 	assert_eq(lore.size(), 3, "każdy druk ma inny opis")
 	for c: Control in s.view.find_children("*", "Control", true, false):
 		assert_eq(c.tooltip_text, "", "druki bez dymków")
@@ -106,7 +113,7 @@ func _click(c: Control) -> void:
 		get_viewport().push_input(e, true)
 
 
-## Pełny ekran: panel znika na czas przystanku, pasek trasy stoi na środku ekranu, zasoby i menu są w rogu; pod menu
+## Pełny ekran: panel znika na czas przystanku, pasek trasy stoi na środku ekranu, w rogu samo menu; pod menu
 ## pauzy i po wyjściu panel jest z powrotem.
 func test_full_screen_hides_the_panel_until_leaving() -> void:
 	var panel := SidePanelJ4.new()
@@ -132,7 +139,7 @@ func _check_full(panel: SidePanelJ4, kind: String) -> void:
 	assert_almost_eq(bar.position.x + bar.size.x * bar.scale.x * 0.5, s.size.x * 0.5, 1.0)
 	assert_eq(stop.hint.text, tr("ENCOUNTER_GO_ROUTE"))
 	assert_true(stop.hint.visible)
-	assert_eq(stop.wallet.shown()["blood"], 77)
+	assert_null(stop.find_child("Wallet", true, false), "zasobów nie widać")
 	assert_not_null(stop.get_node_or_null("MenuCorner"))
 	GameAPI.decide({"id": "open_menu"})
 	await wait_process_frames(2)
@@ -155,39 +162,71 @@ func test_crystal_trade_too_expensive() -> void:
 	assert_false(_met()["done"])
 
 
-func test_gift_taken() -> void:
-	for over: Dictionary in [{}, {PATH + "gift.rewards": {"item": {"weight": 1}}}]:
-		var s := await _meet("gift", RICH, over)
-		assert_string_contains(_texts(s), s.view.reward_text(_met()["data"]["reward"]))
-		assert_eq(_met()["data"]["reward"]["kind"] in ["item", "crystal"], not over.is_empty())
-		s.view.buttons[0].pressed.emit()
+## Każda odmiana: swoje tło i sztandar, historyjka bez liczb, nagroda; klik w druk = odbiór i stempel.
+func test_gift_variants_taken_by_clicking_the_sheet() -> void:
+	var stories := {}
+	for v: Dictionary in DB.balance.get_value(PATH + "gift.variants"):
+		var s := await _meet("gift", RICH, {PATH + "gift.variants": [v]})
+		var d: Dictionary = _met()["data"]
+		assert_eq(d["variant"], v["id"])
+		assert_true(UiAssets.has_file(s.view.bg(_met())), v["id"])
+		assert_eq((s.find_child("ScreenBanner", true, false) as ScreenBanner).title_key, v["name_key"])
+		var card: Button = s.view.buttons[0]
+		var story: String = card.find_child("Story", true, false).text
+		assert_eq(story, tr(v["desc_key"]))
+		assert_false(RegEx.create_from_string("[0-9]").search(story) != null, "historyjka bez liczb")
+		stories[story] = true
+		assert_eq(card.find_child("Reward", true, false).text, card.reward_text(d["reward"]))
+		assert_eq(s.view.find_children("*", "PlaqueButton", true, false).size(), 0, "druk jest przyciskiem")
+		for c: Control in s.view.find_children("*", "Control", true, false):
+			assert_eq(c.tooltip_text, "", "druki bez dymków")
+		card.pressed.emit()
 		assert_true(_met()["done"])
-		assert_false(s.view.buttons[0].visible)
+		assert_true(card.disabled)
+		assert_not_null(card.find_child("Stamp", true, false))
 		Flow.stop()
+	assert_eq(stories.size(), 5)
 
 
-func test_wager_shows_the_numbers_and_hides_the_result_until_the_coin_lands() -> void:
+func test_gift_item_and_mentor_perk() -> void:
+	var s := await _meet("gift", RICH, {PATH + "gift.rewards": {"item": {"weight": 1}},
+		PATH + "gift.variants": [_variant("porter")]})
+	assert_true(_met()["data"]["reward"]["kind"] in ["item", "crystal"])
+	assert_ne(s.view.buttons[0].find_child("About", true, false).text, "")
+	Flow.stop()
+	s = await _meet("gift", RICH, {PATH + "gift.variants": [_variant("mentor")]})
+	var r: Dictionary = _met()["data"]["reward"]
+	for n: int in [r["level_from"], r["level_to"]]:
+		assert_eq(s.view.buttons[0].find_child("Level_%d" % n, true, false).text,
+			tr("UI_PERK_PICK_LEVEL_FMT").format({"n": n}))
+	s.view.buttons[0].pressed.emit()
+	assert_true(Run.perks.has(StringName(str(r["perk"]))))
+
+
+func _variant(id: String) -> Dictionary:
+	return (DB.balance.get_value(PATH + "gift.variants") as Array).filter(func(v: Dictionary) -> bool:
+		return v["id"] == id)[0]
+
+
+func test_wager_shows_only_the_stake_and_hides_the_result_until_the_coin_lands() -> void:
 	for chance: float in [1.0, 0.0]:
 		var s := await _meet("wager", 100, {PATH + "wager.currencies": ["blood"]})
-		var d: Dictionary = _met()["data"]
-		var all := _texts(s)
-		for n: int in [d["amount"], d["have"], d["pct"], roundi(float(d["chance"]) * 100.0)]:
-			assert_string_contains(all, str(n))
+		var n := str(int(_met()["data"]["amount"]))
+		var stake: Label = s.view.find_child("Stake_0", true, false)
+		assert_eq(stake.text, n)
+		assert_null(s.view.find_child("Speech", true, false))
+		assert_false(_texts(s.view).contains("%"), "bez szansy")
 		Run.phase.encounter.data["chance"] = chance
-		s.view.buttons[0].pressed.emit()
+		s.view.buttons[0].press()
 		assert_true(s.view.busy())
 		assert_ne(Run.blood, 100)
-		assert_eq(row.shown(&"blood"), 100, "licznik czeka na monetę")
+		await wait_process_frames(2)
+		assert_eq(stake.text, n, "karta czeka na monetę")
 		s.view.coin.finished.emit()
 		assert_false(s.view.busy())
-		assert_eq(row.shown(&"blood"), Run.blood)
-		assert_string_contains(_texts(s), _verdict(chance > 0.0, int(d["amount"])))
+		assert_eq(stake.text, ("+" if chance > 0.0 else "−") + n)
+		assert_true((s.view.find_child("Stamp", true, false) as Control).visible)
 		Flow.stop()
-
-
-func _verdict(won: bool, n: int) -> String:
-	return tr("ENCOUNTER_WAGER_WON_FMT" if won else "ENCOUNTER_WAGER_LOST_FMT").format({
-		"n": tr(TextFmt.plural_key("ENCOUNTER_N_BLOOD", n)).format({"n": n})})
 
 
 func test_wager_refused_and_menu() -> void:
@@ -198,7 +237,7 @@ func test_wager_refused_and_menu() -> void:
 	GameAPI.decide({"id": "resume"})
 	await wait_process_frames(2)
 	assert_true(s.is_visible_in_tree())
-	s.view.buttons[1].pressed.emit()
+	s.view.buttons[1].press()
 	assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER)
 	assert_eq([Run.blood, Run.souls, Run.scrap], [100, 100, 100])
 
@@ -210,5 +249,104 @@ func test_reopened_after_the_decision() -> void:
 	tabs.close()
 	await wait_process_frames(3)
 	var s := tabs._screen as EncounterScreen
-	assert_not_null(s.view.find_child("Stamp", true, false))
-	assert_false(s.view.buttons.any(func(b: Control) -> bool: return b.visible))
+	assert_true((s.view.find_child("Stamp", true, false) as Control).visible)
+	assert_false(s.view.buttons.any(func(b: Control) -> bool: return b.available()))
+
+
+# --- złe eventy --------------------------------------------------------------------------------------------------
+
+## Każdy: swoje tło, sztandar i historyjka; bez ceny cały druk jest przyciskiem, z ceną – dwa pola ze znakami.
+func test_bad_events_show_their_sheet() -> void:
+	var seen := {}
+	for kind: String in Route.BAD:
+		var s := await _meet(kind)
+		var d: Dictionary = _met()["data"]
+		assert_true(UiAssets.has_file(s.view.bg(_met())), kind)
+		seen[s.view.bg(_met())] = true
+		assert_eq((s.find_child("ScreenBanner", true, false) as ScreenBanner).title_key, d["name_key"])
+		assert_eq(s.view.find_child("Story", true, false).text, tr(d["desc_key"]))
+		assert_eq(s.view.find_child("About", true, false).text,
+			tr(d["penalty"]["desc_key"]).format(d["penalty"]["desc_args"]))
+		assert_false(_texts(s.view).contains("ENCOUNTER_"), kind)
+		assert_eq(s.view.buttons.size(), 2 if int(d["price"]) > 0 else 1, kind)
+		for c: Control in s.view.find_children("*", "Control", true, false):
+			assert_eq(c.tooltip_text, "", "druki bez dymków")
+		Flow.stop()
+	assert_eq(seen.size(), 4)
+
+
+func test_bad_event_confirmed_by_the_stamp() -> void:
+	for kind: String in ["saboteur", "broken_drum"]:
+		var s := await _meet(kind)
+		s.view.buttons[0].pressed.emit()
+		assert_eq(_met()["result"]["outcome"], "accepted")
+		assert_not_null(s.view.find_child("Stamp", true, false))
+		assert_true(s.view.buttons[0].disabled)
+		Flow.stop()
+
+
+func _count(s: EncounterScreen, i: int) -> Label:
+	return s.view.find_child("Col_%d" % i, true, false).get_node("Count")
+
+
+func test_bad_event_paid_or_taken() -> void:
+	for kind: String in ["capsule_escape", "clockmaker"]:
+		for i in 2:
+			var s := await _meet(kind)
+			var d: Dictionary = _met()["data"]
+			assert_eq(_count(s, 0).text, str(int(d["price"])))
+			assert_eq(_count(s, 0).get_theme_color(&"font_color"), Pal.INK)
+			var note: String = s.view.find_child("About", true, false).text
+			s.view.buttons[i].press()
+			var r: Dictionary = _met()["result"]
+			assert_eq(r["outcome"], ["paid", "accepted"][i])
+			assert_eq(Run.blood, RICH - (int(d["price"]) if i == 0 else 0))
+			assert_true((s.view.buttons[i].find_child("Stamp", true, false) as Control).visible)
+			assert_null(s.view.buttons[1 - i].find_child("Stamp", true, false))
+			assert_false(s.view.buttons.any(func(b: Control) -> bool: return b.available()))
+			assert_ne(s.view.find_child("About", true, false).text, note, "na druku stoi wynik")
+			Flow.stop()
+
+
+func test_bad_event_too_expensive() -> void:
+	for kind: String in ["capsule_escape", "clockmaker"]:
+		var s := await _meet(kind, POOR)
+		assert_eq(_count(s, 0).get_theme_color(&"font_color"), Pal.BLOOD)
+		assert_false(s.view.buttons[0].available())
+		s.view.buttons[0].press()
+		assert_false(_met()["done"])
+		assert_true(s.view.buttons[1].available())
+		Flow.stop()
+
+
+func test_encounter_right_after_an_encounter_gets_its_own_screen() -> void:
+	var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
+		{"kind": "wave", "count": 1, "stops": ["gift", "wager"], "template": "standard"},
+		{"kind": "horde", "count": 1, "stops": [], "template": ""}]
+	Flow.start({}, [plan, plan])
+	assert_true(Flow.until(PhaseSystem.CLEARED))
+	Flow.go_on()
+	await wait_process_frames(3)
+	var first := (tabs._screen as EncounterScreen).kind
+	assert_eq(first, _met()["kind"])
+	(tabs._screen as EncounterScreen).leave()
+	await wait_process_frames(3)
+	assert_eq(Run.phase.phase, PhaseSystem.ENCOUNTER)
+	assert_ne(_met()["kind"], first)
+	assert_eq((tabs._screen as EncounterScreen).kind, _met()["kind"])
+
+
+## Zepsuty bęben: X na wajsze, dopóki niewypał czeka.
+func test_dud_mark_on_the_lever() -> void:
+	var s := await _meet("broken_drum")
+	var lever := ReelLever.new()
+	add_child_autofree(lever)
+	await wait_process_frames(2)
+	var mark: Control = lever.get_node("Dud")
+	assert_false(mark.visible)
+	s.view.buttons[0].pressed.emit()
+	await wait_process_frames(2)
+	assert_true(mark.visible)
+	Run.reels.dud_next = false
+	await wait_process_frames(2)
+	assert_false(mark.visible)

@@ -1,5 +1,6 @@
 """Gładkie pokazy Ektoplazmy i Czasu: klatki z render.mjs → taśma gry (webp, filtr liniowy) i łuna pod nią.
 python3 pack.py <id> DIR ; potem import Godota (.import: compress/mode=2, high_quality – BC7; tworzy go ten skrypt).
+Klatki z `--mat=mat_b2` dostają obróbkę matową. UWAGA: klatki bez presetu nadpisują taśmę gry wersją lśniącą.
 Wyjście: assets/anim/reels_drum_prize/<id>.webp (1 px = 1 px gry), <id>_glow.webp (×2,4) + .tres i wpisy manifestu (tylko te dwa; `show` zostaje)."""
 import json
 import re
@@ -11,6 +12,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "demon_capsule"))
+import mat_post  # noqa: E402  obróbka presetów matowych
+
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, PAD = 30, 4096, 2
 PRIZES = {
@@ -20,11 +24,12 @@ PRIZES = {
                      "błysk, fala i złoty piasek od tarczy", glow="złota łuna, fala i pył za zegarkiem")}
 
 
-def load(p, size, bloom):
+def load(p, size, bloom, mat=None):
+    """`mat` – preset matowy (mat_post): kontur i wygładzenie malarskie zamiast poświaty; tylko bryła."""
     a = np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) / 255
     a[..., :3] *= a[..., 3:]
-    a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)
-    if bloom:  # miękka poświata najjaśniejszych miejsc
+    a = mat_post.finish(a, size, mat) if mat else cv2.resize(a, size, interpolation=cv2.INTER_AREA)
+    if bloom and not mat:  # miękka poświata najjaśniejszych miejsc
         hot = np.clip(a[..., :3] - 0.55, 0, 1) * 0.9
         b = 0.5 * cv2.GaussianBlur(hot, (0, 0), bloom) + 0.35 * cv2.GaussianBlur(hot, (0, 0), bloom * 3)
         b *= np.clip(cv2.GaussianBlur(a[..., 3], (0, 0), 2) * 1.5, 0, 1)[..., None]
@@ -90,9 +95,11 @@ def main():
     z = PRIZES[pid]
     ev = json.loads((raw / "events.json").read_text())
     n = ev.pop("end")
+    name = (raw / "preset.txt").read_text().strip() if (raw / "preset.txt").exists() else ""  # z render.mjs --mat
+    mat = mat_post.preset(name) if name else None
     old = {e["id"]: e for e in json.loads((ROOT / "data/assets.json").read_text())["assets"]}
     for k, src, size, scale, q, bloom, note in [(pid, "body", z["size"], 1, z["q"], 4, z["note"]), (pid + "_glow", "glow", (500, 400), 2.4, 86, 0, z["glow"])]:
-        fr = [load(raw / f"{i:03d}_{src}.png", size, bloom) for i in range(n)]
+        fr = [load(raw / f"{i:03d}_{src}.png", size, bloom, mat if src == "body" else None) for i in range(n)]
         regs, high = layout(fr)
         assert high <= 8192, high
         sheet = np.zeros((high, WIDE, 4), np.uint8)
@@ -111,7 +118,7 @@ def main():
             e["events"] = ev
             e["show"] = old[e["id"]]["show"]  # dźwięki, światło, wstrząsy – ręcznie w manifeście
         e.update({"spriteframes": f"{DIR}/{k}.tres", "animations": [k], "layer": "prize_icon", "status": "placeholder",
-                  "source": f"three.js: art/v3/three/bonus_prizes/{pid}/", "note": note})
+                  "source": f"three.js: art/v3/three/bonus_prizes/{pid}/" + (f" (preset {name})" if name else ""), "note": note})
         manifest(e)
         print(k, sheet.shape[1::-1], n, "kl.", f"{p.stat().st_size / 1e6:.2f} MB", ev)
 

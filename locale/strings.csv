@@ -1314,24 +1314,24 @@ UI_CHOICE_GIFT,A gift,Dar
 UI_CHOICE_GIFT_DESC,"No fight. Someone has something for you.","Bez walki. Ktoś ma coś dla ciebie."
 UI_CHOICE_WAGER,The Devil's wager,Zakład diabła
 UI_CHOICE_WAGER_DESC,"No fight. The Devil wants to flip a coin.","Bez walki. Diabeł chce rzucić monetą."
-ENCOUNTER_GIFT_PORTER_NAME,Night porter,Nocny portier
-ENCOUNTER_GIFT_PORTER_DESC,"Someone left this at the front desk. Take it, my shift is over.","Ktoś zostawił to na portierni. Weź, ja już kończę zmianę."
+ENCOUNTER_GIFT_PORTER_NAME,Doorman,Portier
+ENCOUNTER_GIFT_PORTER_DESC,"This has been lying at the front desk since the last change of management. The doorman opened it on duty, closed it on duty and entered it in the book as ""nothing"". The book is full now. So it goes to the first person who came in without a complaint.","To leży na portierni od ostatniej zmiany zarządu. Portier otworzył to służbowo, zamknął służbowo i wpisał do zeszytu jako „nic”. Zeszyt się skończył, więc oddaje to pierwszej osobie, która przyszła bez skargi."
 ENCOUNTER_GIFT_CLEANER_NAME,Cleaner,Sprzątaczka
-ENCOUNTER_GIFT_CLEANER_DESC,"I found it under a machine. It's no use to me.","Znalazłam to pod maszyną. Mnie się nie przyda."
-ENCOUNTER_GIFT_COURIER_NAME,Lost courier,Zagubiony kurier
-ENCOUNTER_GIFT_COURIER_DESC,"I can't find the address. Sign here and it's yours.","Nie mogę znaleźć adresu. Podpisz tutaj i paczka jest twoja."
-ENCOUNTER_GIFT_DEBTOR_NAME,Old debtor,Stary dłużnik
-ENCOUNTER_GIFT_DEBTOR_DESC,"I owed you this. Now we're even.","Byłem ci to winien. Teraz jesteśmy kwita."
+ENCOUNTER_GIFT_CLEANER_DESC,"The cleaner found this under a Machine, right next to its previous owner. The owner went in the bucket. This she washed, dried and kept in her apron. Nobody came asking, and she won't be mopping around it twice.","Sprzątaczka znalazła to pod Maszyną, tuż obok poprzedniego właściciela. Właściciel poszedł do wiadra, a to umyła, wysuszyła i nosiła w fartuchu. Nikt się nie zgłosił, a drugi raz ścierać wokół tego nie będzie."
+ENCOUNTER_GIFT_COURIER_NAME,Lost Courier,Zagubiony kurier
+ENCOUNTER_GIFT_COURIER_DESC,"The courier has been lost down here since they renumbered the floors. The addressee doesn't exist, the sender doesn't answer, and the parcel gets heavier every day. He has decided that you look like the addressee. Stamp the receipt and he can finally go home.","Kurier błądzi tu, odkąd zmieniono numery pięter. Adresat nie istnieje, nadawca nie odpowiada, a przesyłka robi się coraz cięższa. Uznał, że wyglądasz na adresata. Podbij odbiór, a wreszcie pójdzie do domu."
+ENCOUNTER_GIFT_DEBTOR_NAME,Old Debtor,Stary dłużnik
+ENCOUNTER_GIFT_DEBTOR_DESC,"Long ago someone from your department lent him the fare home. The ticket turned out to be one way, but the debt stayed. He looked for the lender so long that he forgot the face. He is paying you instead and only wants a stamp to prove it.","Dawno temu ktoś z twojego działu pożyczył mu na bilet do domu. Bilet był w jedną stronę, ale dług został. Szukał wierzyciela tak długo, że zapomniał, jak wyglądał. Oddaje więc tobie i prosi tylko o pieczątkę."
 ENCOUNTER_GIFT_MENTOR_NAME,Mentor,Mentor
-ENCOUNTER_GIFT_MENTOR_DESC,"You're doing it wrong. Watch, I'll show you once.","Źle to robisz. Patrz, pokażę ci raz."
-ENCOUNTER_WAGER_TITLE,Wager,Zakład
-ENCOUNTER_WAGER_WHO,The Devil,Diabeł
-ENCOUNTER_WAGER_ACCEPT,Accept,Przyjmij
-ENCOUNTER_WAGER_REFUSE,Refuse,Odmów
-ENCOUNTER_WAGER_IF_WON_FMT,Win: +{n},Wygrana: +{n}
-ENCOUNTER_WAGER_IF_LOST_FMT,Loss: −{n},Przegrana: −{n}
-ENCOUNTER_WAGER_WON_LINE,Enjoy it. Luck runs out.,"Ciesz się, póki możesz. Szczęście się kończy."
-ENCOUNTER_WAGER_LOST_LINE,Thank you. Come back any time.,Dziękuję. Zapraszam ponownie.
+ENCOUNTER_GIFT_MENTOR_DESC,The mentor has worked here longer than the building has stood. He watched you work for a while and sighed so hard the candles went out. He will show you once how it's done. After that he'll deny ever having met you.,"Mentor pracuje tu dłużej, niż stoi ten budynek. Chwilę patrzył, jak pracujesz, i westchnął tak, że zgasły świece. Pokaże ci raz, jak to się robi. Potem wyprze się, że cię zna."
+ENCOUNTER_GIFT_GET,YOU GET,DOSTAJESZ
+ENCOUNTER_GIFT_CODE_FMT,G-{n},D-{n}
+ENCOUNTER_WAGER_ACCEPT,Play,Gram
+ENCOUNTER_WAGER_REFUSE,Refuse,Odmawiam
+ENCOUNTER_WAGER_CODE,W-1,Z-1
+ENCOUNTER_WAGER_STAKE,STAKE,STAWKA
+ENCOUNTER_WAGER_WON,YOU WIN,WYGRANA
+ENCOUNTER_WAGER_LOST,YOU LOSE,PRZEGRANA
 ENCOUNTER_CRYSTAL_CODE_FMT,F-{n},P-{n}
 ENCOUNTER_FENCE_LORE_1,From lost property. Nobody came asking.,Z biura rzeczy znalezionych. Nikt o to nie pytał.
 ENCOUNTER_FENCE_LORE_2,The previous owner has no use for pockets any more.,Poprzedni właściciel nie potrzebuje już kieszeni.
@@ -1349,19 +1349,38 @@ ENCOUNTER_N_SOULS_MANY,{n} Ectoplasm,{n} Ektoplazmy
 ENCOUNTER_N_SCRAP_ONE,{n} valve,{n} zawór
 ENCOUNTER_N_SCRAP_FEW,{n} valves,{n} zawory
 ENCOUNTER_N_SCRAP_MANY,{n} valves,{n} zaworów
-ENCOUNTER_N_CRYSTAL_ONE,{n} crystal,{n} kryształ
-ENCOUNTER_N_CRYSTAL_FEW,{n} crystals,{n} kryształy
-ENCOUNTER_N_CRYSTAL_MANY,{n} crystals,{n} kryształów
 ENCOUNTER_GO_ROUTE,To move on click the glowing stop on the route bar.,Dalej: kliknij świecący przystanek na pasku trasy.
-ENCOUNTER_WAGER_LINE,"One coin. Win and I double your stake, lose and it's mine.","Jedna moneta. Wygrasz, to podwoję stawkę, przegrasz, to ją zabieram."
-ENCOUNTER_WAGER_STAKE_FMT,Stake: {n} of {have} ({pct}%),Stawka: {n} z {have} ({pct}%)
-ENCOUNTER_WAGER_CHANCE_FMT,Chance to win: {pct}%,Szansa na wygraną: {pct}%
-ENCOUNTER_WAGER_WON_FMT,You win {n}.,Wygrywasz {n}.
-ENCOUNTER_WAGER_LOST_FMT,You lose {n}.,Przegrywasz {n}.
 ACTION_CRYSTAL_TRADE_TAKE,Trade,Wymień
 ACTION_GIFT_TAKE,Take it,Odbierz
 ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą
 ACTION_LEAVE_ENCOUNTER,Walk on,Idź dalej
+ENCOUNTER_SABOTEUR_NAME,Saboteur,Sabotażysta
+ENCOUNTER_SABOTEUR_DESC,"He was pouring something from a small flask into your Machine and humming the company anthem. Asked for a pass, he showed the flask. The Machine swallowed it, burped and asked for nothing more. He left before you could read the label.","Dolewał coś z małej kolby do twojej Maszyny i nucił hymn firmy. Zapytany o przepustkę, pokazał kolbę. Maszyna przełknęła, beknęła i o nic więcej nie prosiła. Wyszedł, zanim zdążyłeś przeczytać etykietę."
+ENCOUNTER_SABOTEUR_PENALTY,"One visitor, one empty flask. No damage found.","Jeden gość, jedna pusta kolba. Szkód nie stwierdzono."
+ENCOUNTER_CAPSULE_ESCAPE_NAME,Capsule Escape,Ucieczka z kapsuły
+ENCOUNTER_CAPSULE_ESCAPE_DESC,"Something is knocking on the Alembic, and it is knocking from the inside. The glass is already cracked. The guard can hold the lid down, but he doesn't do overtime for free.","Coś puka w Alembik i puka od środka. Szkło już pękło. Strażnik może przytrzymać pokrywę, ale za darmo nadgodzin nie robi."
+ENCOUNTER_CAPSULE_ESCAPE_PENALTY,Or you lose one random filled vessel.,Albo tracisz jedno losowe wypełnione naczynie.
+ENCOUNTER_BROKEN_DRUM_NAME,Broken Drum,Zepsuty bęben
+ENCOUNTER_BROKEN_DRUM_DESC,"A drum fell off its axle, rolled down the corridor and stopped at your feet. Maintenance put it back with one screw and a prayer. They ask you not to expect much from the first spin.","Bęben spadł z osi, przetoczył się korytarzem i stanął ci pod nogami. Serwis założył go z powrotem na jedną śrubę i jedną modlitwę. Proszą, żeby po pierwszym kręceniu wiele nie oczekiwać."
+ENCOUNTER_BROKEN_DRUM_PENALTY,"It hits whichever machine you spin first, regular or battle. You still pay for the spin.","Dotyczy automatu, którym zakręcisz pierwszym: zwykłego albo bojowego. Za kręcenie i tak zapłacisz."
+ENCOUNTER_CLOCKMAKER_NAME,Crooked Clockmaker,Zegarmistrz-oszust
+ENCOUNTER_CLOCKMAKER_DESC,"He offered to clean your clock for free and gave it back lighter. He says it always weighed that much. The missing seconds are ticking in his pocket, and he will sell them back at a price that suits only him.","Zaproponował, że za darmo wyczyści ci zegar, i oddał go lżejszy. Twierdzi, że zawsze tyle ważył. Brakujące sekundy tykają mu w kieszeni, a odsprzeda je po cenie dobrej tylko dla niego."
+ENCOUNTER_CLOCKMAKER_PENALTY,Or the next floor starts with {n} s less.,Albo następne piętro zaczniesz z czasem krótszym o {n} s.
+ENCOUNTER_BAD_CODE_FMT,B-{n},Z-{n}
+ENCOUNTER_BAD_PAY,BUYOUT,WYKUP
+ENCOUNTER_BAD_LOSS,LOSS,STRATA
+ENCOUNTER_BAD_OR,OR,ALBO
+ENCOUNTER_BAD_SECONDS_FMT,−{n} s,−{n} s
+ENCOUNTER_SABOTEUR_HEAD,FAULT BOOK,KSIĘGA USTEREK
+ENCOUNTER_BROKEN_DRUM_HEAD,NEXT SPIN,NASTĘPNE KRĘCENIE
+ENCOUNTER_BROKEN_DRUM_EFFECT,NO EFFECT,BEZ EFEKTU
+ENCOUNTER_CAPSULE_ESCAPE_PAID,Paid. The lid is holding and everyone stays inside.,"Zapłacone. Pokrywa trzyma, wszyscy zostają w środku."
+ENCOUNTER_CAPSULE_ESCAPE_LOST_FMT,Vessel no. {n} got away.,Uciekło naczynie nr {n}.
+ENCOUNTER_CAPSULE_ESCAPE_LOST_READY_FMT,Vessel no. {n} got away. With it: {what}.,Uciekło naczynie nr {n}. Razem z nim: {what}.
+ENCOUNTER_CLOCKMAKER_PAID,Paid. The seconds are back in your clock.,Zapłacone. Sekundy wróciły do twojego zegara.
+ENCOUNTER_CLOCKMAKER_LOST_FMT,The next floor starts with {n} s less.,Następne piętro zaczniesz z czasem krótszym o {n} s.
+ACTION_ENCOUNTER_ACCEPT,Accept,Trudno
+ACTION_ENCOUNTER_PAY,Pay,Zapłać
 COUNTER_TRIGGER_COIL_NAME,TRIGGER COIL,CEWKA SPUSTOWA
 COUNTER_TRIGGER_COIL_DESC,"Part {part} of {parts}. With the Release Key as well, a filled spell waits: click it to cast. Until then it takes no more symbols.","Część {part} z {parts}. Razem z Kluczem Zwalniającym naładowane zaklęcie czeka, aż je klikniesz. Do tego czasu nie zbiera symboli."
 COUNTER_TRIGGER_COIL_SAY,"Wound by hand. It waits for your word.","Nawinięta ręcznie. Czeka na twoje słowo."

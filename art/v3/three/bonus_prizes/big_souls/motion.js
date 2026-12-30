@@ -55,7 +55,7 @@ function bubbles(t, p) {  // [x, y, r, przed duszkiem]
   return out;
 }
 
-/** Krople i bąble nad brzegiem [x, y, r, vx, vy] w układzie zbiornika (y = 0,58 to brzeg). */
+/** Krople i bąble nad brzegiem [x, y, r, vx, vy, numer] w układzie zbiornika (y = 0,58 to brzeg). */
 function drops(b, t) {
   const out = [], G = 7.5;
   if (b < 0) return out;
@@ -63,13 +63,13 @@ function drops(b, t) {
     const born = i < 26 ? 0.02 * h(i, 9) : 0.18 + 0.55 * h(i, 9), age = b - born, s = (h(i, 8) - 0.5) * 2, k = i < 26 ? 1 : 0.6, life = 0.42 + 0.40 * h(i, 12);
     if (age < 0 || age > life) continue;
     const vx = Math.sign(s) * (0.5 + 1.4 * Math.abs(s)) * k, vy = (1.2 + 2.5 * h(i, 11)) * k;
-    out.push([Math.sign(s) * 0.60 + vx * age, 0.62 + vy * age - G * age * age / 2, (0.022 + 0.055 * h(i, 13) ** 1.6) * Math.min(1, (life - age) * 6, age * 14), vx, vy - G * age]);
+    out.push([Math.sign(s) * 0.60 + vx * age, 0.62 + vy * age - G * age * age / 2, (0.022 + 0.055 * h(i, 13) ** 1.6) * Math.min(1, (life - age) * 6, age * 14), vx, vy - G * age, i]);
   }
   for (let i = 0; i < 16; i++) {  // pęczniejące bąble na brzegu
     const per = 0.34 + 0.25 * h(i, 21), u = (b - 0.05 - 0.2 * h(i, 22)) / per, v = u % 1;
     if (u < 0) continue;
     const n = Math.floor(u), q = h(i, 30 + n) * 6.2832, r = (0.045 + 0.06 * h(i, 40 + n)) * smooth(Math.min(1, v * 1.6)) * (v > 0.9 ? (1 - v) * 10 : 1);
-    out.push([Math.cos(q) * 0.60, 0.60 + 0.05 * Math.sin(q) + r * 0.4, r, 0, 0.001]);
+    out.push([Math.cos(q) * 0.60, 0.60 + 0.05 * Math.sin(q) + r * 0.4, r, 0, 0.001, 40 + i]);
   }
   return out;
 }

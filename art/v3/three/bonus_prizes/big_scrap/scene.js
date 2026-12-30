@@ -31,9 +31,9 @@ const paint = (() => {  // lakier: przybrudzenie, obtłuczenia do gołego żeliw
   return K.tex(c, true);
 })();
 const gr = K.tex(K.grime(11, 150)), G = wheel();
-const RED = new THREE.MeshPhysicalMaterial({ map: paint, metalness: 0.25, roughness: 0.72, roughnessMap: gr, bumpMap: gr, bumpScale: 1.3, clearcoat: 0.24, clearcoatRoughness: 0.38 });
-const HUB = new THREE.MeshPhysicalMaterial({ color: 0x5c1012, metalness: 0.35, roughness: 0.75, roughnessMap: gr, bumpMap: gr, bumpScale: 0.9 });
-const STEEL = new THREE.MeshPhysicalMaterial({ color: 0x8f888c, metalness: 1, roughness: 0.75, roughnessMap: gr, bumpMap: gr, bumpScale: 0.4 });
+const RED = K.P ? K.matte(0x96282a, null, 0.72) : new THREE.MeshPhysicalMaterial({ map: paint, metalness: 0.25, roughness: 0.72, roughnessMap: gr, bumpMap: gr, bumpScale: 1.3, clearcoat: 0.24, clearcoatRoughness: 0.38 });
+const HUB = K.P ? K.matte(0x5a2228, null, 0.8) : new THREE.MeshPhysicalMaterial({ color: 0x5c1012, metalness: 0.35, roughness: 0.75, roughnessMap: gr, bumpMap: gr, bumpScale: 0.9 });
+const STEEL = K.P ? K.matte(K.P.metal.steel) : new THREE.MeshPhysicalMaterial({ color: 0x8f888c, metalness: 1, roughness: 0.75, roughnessMap: gr, bumpMap: gr, bumpScale: 0.4 });
 function make(S, ink) {
   const g = new THREE.Group(); g.scale.setScalar(S);
   for (const [geo, mat] of [[G.red, RED], [G.hub, HUB], [G.steel, STEEL]]) { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m); }
@@ -56,7 +56,7 @@ function pose(t) {
   const b = M.big(t); hero.visible = b.y < 5; hero.position.set(b.x, b.y, M.Z); hero.rotation.set(b.lean, b.yaw, b.roll + b.spin);
   const f = (t0, d) => (t < t0 ? 0 : Math.exp(-(t - t0) * d));
   K.scene.environmentRotation.y = 0.40 * Math.sin((t - T.hit) * 2.1) * K.seg(t, T.hit, T.hit + 0.4);
-  K.burst.color.copy(LAMP); K.burst.position.set(0, TOPY + 0.2, 1.7); K.burst.intensity = 24 * f(T.hit, 6) + 5 * (K.seg(t, T.hit + 0.08, T.hit + 0.2) - K.seg(t, T.hit + 0.5, T.hit + 0.9));
+  K.burst.color.copy(LAMP); K.burst.position.set(0, TOPY + 0.2, 1.7); K.burst.intensity = (K.P ? 0.35 : 1) * (24 * f(T.hit, 6) + 5 * (K.seg(t, T.hit + 0.08, T.hit + 0.2) - K.seg(t, T.hit + 0.5, T.hit + 0.9)));
   K.sparks(t, SPK, FLOOR, LAMP);
 }
 const DU = HITS.filter((e) => e.j > 6).map((e, i) => ({ t: e.t, p: [e.x, 0, e.z], n: 4, w: 0.7, k: 0.55, seed: 10 + i * 7 })); DU.push({ t: T.hit, p: [0, 0, 0.2], n: 14, w: 1.9, k: 1.0, seed: 400 });

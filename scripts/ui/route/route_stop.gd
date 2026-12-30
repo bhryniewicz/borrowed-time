@@ -1,22 +1,18 @@
 # RouteStop – nakładka przystanku trasy na cały ekran (Sklep, spotkanie; autor 30.12.2026): pasek trasy (RouteBar) na
-# środku ekranu, wózek podjeżdża z poprzedniego węzła; pod paskiem jak iść dalej, w prawym górnym rogu przycisk menu
-# i rząd zasobów (stop_wallet.gd) zamiast schowanego panelu.
+# środku ekranu, wózek podjeżdża z poprzedniego węzła; pod paskiem jak iść dalej, w prawym górnym rogu przycisk menu;
+# zasobów nie widać (decyzja autora 30.12.2026).
 # Dokłada go PanelTabs; znika razem z ekranem. Tylko czyta `Run.phase`.
 extends Control
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
-const WALLET := preload("res://scripts/ui/route/stop_wallet.gd")
 const Deal := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const TITLE_W := 250.0  # szyld z lewej; tyle samo wolnego z prawej, żeby środek się zgadzał
 const HINT := Vector2(112, 30)  # y, wysokość
 const HINT_PX := 20
-const WALLET_TOP := 10.0
-const WALLET_GAP := 24.0  # do przycisku menu i do paska
 
 var bar: ROUTE = BAR.instantiate()
-var wallet: WALLET
 var hint: Label
 var _t := 0.0
 
@@ -31,8 +27,6 @@ func _ready() -> void:
 	add_child(bar)
 	bar.pressed.connect(GO_NEXT.go)
 	_add_hint()
-	wallet = WALLET.new()
-	add_child(wallet)
 	add_child(HudMenuCorner.new())
 	_process(0.0)
 	if Run.phase != null and not Settings.reduce_motion:
@@ -42,12 +36,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	bar.visible = ROUTE.allowed() and Run.is_alive and Run.phase != null
 	hint.visible = bar.visible
-	var right := HudMenuCorner.AT_RIGHT + WALLET_GAP
-	wallet.sync(size.x - right, WALLET_TOP)
 	if not bar.visible:
 		return
 	_t += delta
-	bar.max_w = size.x - maxf(TITLE_W, right + wallet.size.x + WALLET_GAP) * 2.0
+	bar.max_w = size.x - TITLE_W * 2.0
 	bar.sync(Run.phase.to_json(), _t, delta)
 	bar.center_in(size.x)
 

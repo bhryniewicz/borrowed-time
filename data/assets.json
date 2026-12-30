@@ -1520,210 +1520,8 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/",
+      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
       "note": "łuna, snopy, dym i drobiny za kapsułą (`reel_drum_prize_survivor`): ten sam czas i środek"
-    },
-    {
-      "id": "reel_drum_prize_survivor_b1",
-      "file": "assets/anim/reels_drum_prize/survivor_b1.webp",
-      "category": "Animacje",
-      "size": [
-        1000,
-        1000
-      ],
-      "anchor": [
-        500,
-        500
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 81,
-      "fps": 30,
-      "loop": false,
-      "hit_frame": 27,
-      "gore": "none",
-      "events": {
-        "snap": 8,
-        "hit": 27,
-        "lid": 38,
-        "out": 75,
-        "still": 70
-      },
-      "show": {
-        "fly": 0.28,
-        "accent": "grace-dark",
-        "shake": [
-          [
-            "hit",
-            4,
-            0.16
-          ]
-        ],
-        "win": "big_souls",
-        "cues": [
-          [
-            "alembic_glass",
-            "snap",
-            0,
-            6
-          ],
-          [
-            "machine_acid_vat_hit",
-            "hit",
-            0,
-            3
-          ],
-          [
-            "alembic_land",
-            "lid",
-            0,
-            3
-          ],
-          [
-            "loot_souls",
-            "out",
-            0,
-            0
-          ]
-        ]
-      },
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_b1.tres",
-      "animations": [
-        "survivor_b1"
-      ],
-      "layer": "prize_icon",
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b1)",
-      "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor` w wersji matowej – lekko stonowana: bryła nadal przestrzenna, metal matowy, jeden pas na szkle, spokojniejsza ciecz"
-    },
-    {
-      "id": "reel_drum_prize_survivor_b1_glow",
-      "file": "assets/anim/reels_drum_prize/survivor_b1_glow.webp",
-      "category": "Animacje",
-      "size": [
-        500,
-        400
-      ],
-      "anchor": [
-        250,
-        200
-      ],
-      "scale": 2.4,
-      "filter": "linear",
-      "frames": 81,
-      "fps": 30,
-      "loop": false,
-      "hit_frame": 27,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_b1_glow.tres",
-      "animations": [
-        "survivor_b1_glow"
-      ],
-      "layer": "prize_icon",
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b1)",
-      "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor_glow` w wersji matowej – lekko stonowana: bryła nadal przestrzenna, metal matowy, jeden pas na szkle, spokojniejsza ciecz"
-    },
-    {
-      "id": "reel_drum_prize_survivor_b2",
-      "file": "assets/anim/reels_drum_prize/survivor_b2.webp",
-      "category": "Animacje",
-      "size": [
-        1000,
-        1000
-      ],
-      "anchor": [
-        500,
-        500
-      ],
-      "scale": 1,
-      "filter": "linear",
-      "frames": 81,
-      "fps": 30,
-      "loop": false,
-      "hit_frame": 27,
-      "gore": "none",
-      "events": {
-        "snap": 8,
-        "hit": 27,
-        "lid": 38,
-        "out": 75,
-        "still": 70
-      },
-      "show": {
-        "fly": 0.28,
-        "accent": "grace-dark",
-        "shake": [
-          [
-            "hit",
-            4,
-            0.16
-          ]
-        ],
-        "win": "big_souls",
-        "cues": [
-          [
-            "alembic_glass",
-            "snap",
-            0,
-            6
-          ],
-          [
-            "machine_acid_vat_hit",
-            "hit",
-            0,
-            3
-          ],
-          [
-            "alembic_land",
-            "lid",
-            0,
-            3
-          ],
-          [
-            "loot_souls",
-            "out",
-            0,
-            0
-          ]
-        ]
-      },
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_b2.tres",
-      "animations": [
-        "survivor_b2"
-      ],
-      "layer": "prize_icon",
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
-      "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor` w wersji matowej – wyraźnie prostsza, najbliżej ilustracji gry: 4 płaskie tony z miękkim przejściem, gruby kontur, bez poświaty"
-    },
-    {
-      "id": "reel_drum_prize_survivor_b2_glow",
-      "file": "assets/anim/reels_drum_prize/survivor_b2_glow.webp",
-      "category": "Animacje",
-      "size": [
-        500,
-        400
-      ],
-      "anchor": [
-        250,
-        200
-      ],
-      "scale": 2.4,
-      "filter": "linear",
-      "frames": 81,
-      "fps": 30,
-      "loop": false,
-      "hit_frame": 27,
-      "gore": "none",
-      "spriteframes": "assets/anim/reels_drum_prize/survivor_b2_glow.tres",
-      "animations": [
-        "survivor_b2_glow"
-      ],
-      "layer": "prize_icon",
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
-      "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor_glow` w wersji matowej – wyraźnie prostsza, najbliżej ilustracji gry: 4 płaskie tony z miękkim przejściem, gruby kontur, bez poświaty"
     },
     {
       "id": "reel_drum_prize_big_coin_glow",
@@ -1750,7 +1548,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_coin/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_coin/ (preset mat_b2)",
       "note": "łuna, snopy, cień na posadzce i kurz pod `reel_drum_prize_big_coin`: ten sam czas i środek"
     },
     {
@@ -1836,7 +1634,13 @@
             "hit",
             0.08,
             -4
-          ], ["alembic_land", "out", 0, -5]
+          ],
+          [
+            "alembic_land",
+            "out",
+            0,
+            -5
+          ]
         ]
       },
       "spriteframes": "assets/anim/reels_drum_prize/big_scrap.tres",
@@ -1845,7 +1649,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_scrap/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_scrap/ (preset mat_b2)",
       "note": "pokaz dużej liczby Zaworów: dziewięć czerwonych kół spada jedno na drugie, dziesiąte, największe, siada na szczycie i się zakręca (fizyka). Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
@@ -1873,7 +1677,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_scrap/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_scrap/ (preset mat_b2)",
       "note": "łuna, snopy, cień na posadzce i kurz pod `reel_drum_prize_big_scrap`: ten sam czas i środek"
     },
     {
@@ -1915,8 +1719,8 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/demon_capsule/",
-      "note": "duży pokaz złapanego demona (wielki bęben i linia na automacie): kapsuła się otwiera, demon spada w zieloną ciecz, plusk, pokrywa się zatrzaskuje, kapsuła skacze i świeci. Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+      "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
+      "note": "duży pokaz złapanego demona (wielki bęben i linia na automacie): kapsuła się otwiera, demon spada w zieloną ciecz, plusk, pokrywa się zatrzaskuje, kapsuła skacze. Wygląd matowy mat_b2 (najprostszy, wybór autora 30.12), filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
       "id": "reel_drum_prize_big_blood",
@@ -1979,7 +1783,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_souls/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_souls/ (preset mat_b2)",
       "note": "łuna zbiornika, wir i para za ssawką"
     },
     {
@@ -2080,7 +1884,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_souls/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_souls/ (preset mat_b2)",
       "note": "duża Ektoplazma (wielki bęben): firmowa ssawka Undevil Inc. wjeżdża z boku, wir wciąga zielonego duszka, zbiornik napełnia się świecącą Ektoplazmą po brzeg i kipi"
     },
     {
@@ -2108,7 +1912,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_sand/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_sand/ (preset mat_b2)",
       "note": "złota łuna, fala i pył za zegarkiem"
     },
     {
@@ -2234,7 +2038,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_sand/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_sand/ (preset mat_b2)",
       "note": "duży czas (wielki bęben): zegarek kieszonkowy spada na łańcuszku, koperta odskakuje, wskazówki pędzą i stają na dwunastej, błysk, fala i złoty piasek od tarczy"
     },
     {
@@ -2262,7 +2066,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/schematic/",
+      "source": "three.js: art/v3/three/bonus_prizes/schematic/ (preset mat_b2)",
       "note": "łuna i światło za przedmiotem (`reel_drum_prize_schematic`): ten sam czas i środek"
     },
     {
@@ -2270,14 +2074,14 @@
       "file": "assets/anim/reels_drum_prize/schematic.webp",
       "category": "Animacje",
       "size": [
-        1000,
-        1000
+        980,
+        980
       ],
       "anchor": [
-        500,
-        500
+        490,
+        490
       ],
-      "scale": 1.0,
+      "scale": 1.02,
       "filter": "linear",
       "frames": 81,
       "fps": 30,
@@ -2370,7 +2174,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/schematic/",
+      "source": "three.js: art/v3/three/bonus_prizes/schematic/ (preset mat_b2)",
       "note": "schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), kreski dorysowują się tuszem (rysunek Maszyny dokłada gra), spada pieczątka"
     },
     {
@@ -2398,7 +2202,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/jackpot/",
+      "source": "three.js: art/v3/three/bonus_prizes/jackpot/ (preset mat_b2)",
       "note": "łuna i światło za przedmiotem (`reel_drum_prize_jackpot`): ten sam czas i środek"
     },
     {
@@ -2406,14 +2210,14 @@
       "file": "assets/anim/reels_drum_prize/jackpot.webp",
       "category": "Animacje",
       "size": [
-        984,
-        820
+        1000,
+        832
       ],
       "anchor": [
-        492,
-        410
+        500,
+        416
       ],
-      "scale": 1.22,
+      "scale": 1.2,
       "filter": "linear",
       "frames": 90,
       "fps": 30,
@@ -2527,7 +2331,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/jackpot/",
+      "source": "three.js: art/v3/three/bonus_prizes/jackpot/ (preset mat_b2)",
       "note": "jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, drzwi wylatują – złoty blask, fontanna monet i lakowa pieczęć firmy"
     },
     {
@@ -2596,7 +2400,13 @@
             "land",
             0,
             -5
-          ], ["alembic_land", "out", 0, -5]
+          ],
+          [
+            "alembic_land",
+            "out",
+            0,
+            -5
+          ]
         ]
       },
       "spriteframes": "assets/anim/reels_drum_prize/big_coin.tres",
@@ -2605,7 +2415,7 @@
       ],
       "layer": "prize_icon",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/bonus_prizes/big_coin/",
+      "source": "three.js: art/v3/three/bonus_prizes/big_coin/ (preset mat_b2)",
       "note": "pokaz dużych monet: wielka moneta z czaszką wbija się na sztorc, wiruje, spod niej bije fontanna monet i spada w stos (fizyka). Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
     },
     {
@@ -6908,6 +6718,38 @@
       "status": "placeholder",
       "source": "three.js + tusz: art/v3/three/paper_signs/ (29.12.2026 – ROBOCZE)",
       "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). BIORĘ na raporcie i PŁACĘ w Dziale Umów: dłoń z monetami. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_refuse",
+      "file": "assets/ui/form/form_sign_refuse.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "tusz: art/v3/three/paper_signs/pack.py refuse (30.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). Odmowa w Zakładzie diabła: X. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
+      "filter": "linear",
+      "display_scale": 0.5
+    },
+    {
+      "id": "form_sign_yield",
+      "file": "assets/ui/form/form_sign_yield.png",
+      "size": [
+        400,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "tusz: art/v3/three/paper_signs/pack.py yield (30.12.2026 – ROBOCZE)",
+      "note": "Znak wydrukowany w polu na pieczątkę (paper_sign_field.gd). Zły event: godzę się na stratę – biała flaga. Biały odcisk z kryciem – kolor tuszu daje gra (Pal).",
       "filter": "linear",
       "display_scale": 0.5
     },
@@ -13061,19 +12903,99 @@
       "filter": "linear"
     },
     {
-      "id": "shop_bg",
-      "file": "assets/sprites/v3/shop/shop-bg.png",
+      "id": "encounter_bad_saboteur_bg",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur.webp",
       "size": [
-        1401,
-        1080
+        1672,
+        941
       ],
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/gen_shop_bg.py z art/v3/src/sklep_tlo_zrodlo.png (grafika autora, 20.12.2026)",
-      "note": "tło Sklepu Demona bez ramek slotów: całe pole gry sklepu 1920−519 × 1080 (bez górnego paska); pełna wysokość źródła, boki przycięte ~40 px źródła; ekran sklepu scripts/ui/shop_screen.gd (sonda tests/scenes/shop_probe)",
-      "display_scale": 1.0,
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_sabotazysta.webp); art/v3/gen_encounter_bad.py",
+      "note": "tło złego eventu – Sabotażysta: rogi usunięte, czerwień minimalnie stonowana (prośba autora)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_bg",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_ucieczka.webp); art/v3/gen_encounter_bad.py",
+      "note": "tło złego eventu – Ucieczka z kapsuły: zieleń lekko przygaszona (prośba autora)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_drum_bg",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_beben.webp); art/v3/gen_encounter_bad.py",
+      "note": "tło złego eventu – Zepsuty bęben: fiolet wygaszony i odrobinę jaśniejszy (prośba autora)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_clockmaker_bg",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_zegarmistrz.webp); art/v3/gen_encounter_bad.py",
+      "note": "tło złego eventu – Zegarmistrz oszust: ogon usunięty, tarcza zielono-niebieska (prośba autora)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_mentor_bg",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor.webp",
+      "size": [
+        1671,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_mentor.webp) – bez zmian, nie przemalowywać",
+      "note": "tło Daru – Mentor",
+      "display_scale": 1.149,
+      "filter": "linear"
+    },
+    {
+      "id": "shop_bg",
+      "file": "assets/sprites/v3/encounter/shop_bg.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_sklep.webp); art/v3/gen_shop_bg_v2.py",
+      "note": "tło Sklepu (scripts/ui/shop_screen.gd) i widok za drzwiami Sklepu (ChoiceOffers.SHOP_VIEW); retusz: tylko znak na skrzynce",
+      "display_scale": 1.1483,
       "filter": "linear"
     },
     {

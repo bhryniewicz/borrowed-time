@@ -1,11 +1,14 @@
 """Pokazy nagród wielkiego bębna: klatki z render.mjs → gładkie taśmy gry (webp, filtr liniowy).
-python3 -B pack.py jackpot|schematic DIR ; potem import Godota (.import: compress/mode=2, high_quality – BC7).
+python3 -B pack.py jackpot|schematic DIR [mat_b2] ; potem import Godota (.import: compress/mode=2, high_quality – BC7).
 Wyjście: assets/anim/reels_drum_prize/<id>.webp + .tres (bryła) i <id>_glow.* (łuna, ×2,4) oraz ich wpisy w data/assets.json
 (tylko one się zmieniają; pole `show` – dźwięki, światło, wstrząsy – zostaje z manifestu). Bryła idzie 1 px = 1 px gry; gdy atlas
-4096×8192 nie mieści klatek, płótno jest zmniejszane o najmniejszy potrzebny krok, a `scale` wpisu to oddaje."""
+4096×8192 nie mieści klatek, płótno jest zmniejszane o najmniejszy potrzebny krok, a `scale` wpisu to oddaje. Trzeci argument – preset matowy (render z tym samym `--mat`): obróbka ../demon_capsule/mat_post.py.
+W grze jest `mat_b2`; bez presetu taśma gry zostałaby nadpisana wersją błyszczącą (jej kopia: art/v3/archiwum_pokazy_blyszczace/)."""
 import json
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -13,20 +16,22 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demon_capsule"))
+import mat_post  # noqa: E402
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, HIGH, PAD = 30, 4096, 8192, 2
 SRC = "three.js: art/v3/three/bonus_prizes/%s/"
-IDS = {"jackpot": dict(size=(1200, 1000), scale=1.2, q=84, bloom=4, still=70, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
+IDS = {"jackpot": dict(size=(1200, 1000), scale=1.2, q=84, bloom=4, paint=3, still=70, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
                        "drzwi wylatują – złoty blask, fontanna monet i lakowa pieczęć firmy"),
-       "schematic": dict(size=(1000, 1000), q=90, bloom=0, still=68, note="schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), "
+       "schematic": dict(size=(1000, 1000), q=90, bloom=0, paint=0, still=68, note="schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), "
                          "kreski dorysowują się tuszem (rysunek Maszyny dokłada gra), spada pieczątka")}
 
 
-def load(p, size, bloom):
+def load(p, size, bloom, mat=None):
     a = np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) / 255
     a[..., :3] *= a[..., 3:]
-    a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)
-    if bloom:  # miękka poświata najjaśniejszych miejsc
+    a = mat_post.finish(a, size, mat) if mat else cv2.resize(a, size, interpolation=cv2.INTER_AREA)
+    if bloom and not mat:  # miękka poświata najjaśniejszych miejsc
         hot = np.clip(a[..., :3] - 0.62, 0, 1) * 0.7
         b = 0.5 * cv2.GaussianBlur(hot, (0, 0), bloom) + 0.35 * cv2.GaussianBlur(hot, (0, 0), bloom * 3)
         b *= np.clip(cv2.GaussianBlur(a[..., 3], (0, 0), 2) * 1.5, 0, 1)[..., None]
@@ -105,7 +110,9 @@ def sheet(k, frames, scale, q, size0):
     for f, (x, y, x0, y0, w, h) in zip(fr, regs):
         img[y:y + h, x:x + w] = f[y0:y0 + h, x0:x0 + w]
     p = ROOT / DIR / f"{k}.webp"
-    Image.fromarray(img).save(p, quality=q, alpha_quality=92, method=5, exact=True)
+    tmp = Path(tempfile.gettempdir()) / f"{k}_pack.webp"
+    Image.fromarray(img).save(tmp, quality=q, alpha_quality=92, method=5, exact=True)
+    shutil.move(tmp, p)  # od razu cały plik – równoległy import Godota nie trafi na połowę
     tres(k, regs, size)
     print(k, img.shape[1::-1], len(fr), "kl.", size, "skala", scale, f"{p.stat().st_size / 1e6:.2f} MB, BC7 {img.size / 4 / 1e6:.1f} MB")
     return size, scale
@@ -113,17 +120,21 @@ def sheet(k, frames, scale, q, size0):
 
 def main():
     pid, raw = sys.argv[1], Path(sys.argv[2])
+    name = sys.argv[3] if len(sys.argv) > 3 else ""
+    mat = mat_post.preset(name) if name else None
+    if mat:  # rysunek na papierze i czaszki na monetach są za drobne na pełne wygładzenie; kontur w px gry niezależnie od skali taśmy
+        mat["post"].update(paint=IDS[pid]["paint"], ink_px=mat["post"]["ink_px"] / IDS[pid].get("scale", 1.0))
     c, ev = IDS[pid], json.loads((raw / "events.json").read_text())
     n = ev.pop("end")
     old = {e["id"]: e for e in json.loads((ROOT / "data/assets.json").read_text())["assets"]}
     for k, src, scale, q, bloom, size0 in ((pid, "body", c.get("scale", 1.0), c["q"], c["bloom"], c["size"]), (f"{pid}_glow", "glow", 2.4, 84, 0, (1200, 960))):
-        size, scale = sheet(k, lambda s: [load(raw / f"{i:03d}_{src}.png", s, bloom) for i in range(n)], scale, q, size0)
+        size, scale = sheet(k, lambda s: [load(raw / f"{i:03d}_{src}.png", s, bloom, mat if src == "body" else None) for i in range(n)], scale, q, size0)
         e = {"id": f"reel_drum_prize_{k}", "file": f"{DIR}/{k}.webp", "category": "Animacje", "size": list(size), "anchor": [size[0] // 2, size[1] // 2],
              "scale": scale, "filter": "linear", "frames": n, "fps": FPS, "loop": False, "hit_frame": ev["hit"], "gore": "none"}
         if k == pid:
             e["events"] = {**ev, "still": c["still"]}
             e["show"] = old[e["id"]]["show"]
-        e.update({"spriteframes": f"{DIR}/{k}.tres", "animations": [k], "layer": "prize_icon", "status": "placeholder", "source": SRC % pid,
+        e.update({"spriteframes": f"{DIR}/{k}.tres", "animations": [k], "layer": "prize_icon", "status": "placeholder", "source": SRC % pid + (f" (preset {name})" if name else ""),
                   "note": c["note"] if k == pid else f"łuna i światło za przedmiotem (`reel_drum_prize_{pid}`): ten sam czas i środek"})
         manifest(e, f"reel_drum_prize_{pid}")
     print(ev)

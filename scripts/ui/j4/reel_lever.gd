@@ -16,6 +16,7 @@
 # Ruch: w dół PULL_S (ease-out), chwila na dole HOLD_S, powrót sprężysty RETURN_S (overshoot). Najechanie: gałka
 # jaśnieje i drga. Klik (obszar `lever`) albo Spacja: akcja `pull_lever` dostępna i bębny stoją → animacja, a na dole
 # `GameAPI.decide`; inaczej krótkie szarpnięcie i nic. „Ogranicz ruch”: bez animacji (decyzja od razu).
+# Zepsuty bęben (`Run.reels.dud_next`): na wajsze czerwony X – następne kręcenie nic nie da; znika, gdy ono się skończy.
 # W walce wygląd bierze BattleLever (`ui.battle_panel.lever`); klik, akcja i czasy zostają tutaj. Bez dymka
 # (29.12.2026).
 class_name ReelLever
@@ -43,6 +44,10 @@ const DENY_S := 0.25
 const DENY_DEG := 4.0
 const HOVER_DEG := 1.5
 const HOVER_S := 0.2
+const DUD := &"form_sign_refuse"
+const DUD_PX := Vector2(80, 56)
+const DUD_AT := 0.45  # na drążku, pod gałką
+const DUD_EDGE := 3.0  # ciemny obrys znaku
 
 ## Ustawia rodzic: bębny kręcą się / trwa pokaz (wajcha zablokowana).
 var busy := false
@@ -70,6 +75,8 @@ var _cost_coins := false
 var _state_t := 0.0
 var _enabled := true
 var _battle: BattleLever
+var _dud: Control  # X zepsutego bębna
+var _dud_spin := false  # to kręcenie jest niewypałem
 
 
 func _init() -> void:
@@ -114,6 +121,7 @@ func _ready() -> void:
 	mouse_entered.connect(func() -> void: _hover_t = 0.0)
 	_make_cost()
 	_battle = BattleLever.attach(self)
+	_make_dud()
 	_pose(1.0, 0.0)
 	_refresh_state()
 
@@ -131,6 +139,26 @@ func _make_cost() -> void:
 	_cost_l.add_theme_constant_override(&"shadow_offset_y", 2)
 	_cost.add_child(_cost_l)
 	add_child(_cost)
+
+
+## X zepsutego bębna: ten sam znak co na druku, w ciemnym obrysie.
+func _make_dud() -> void:
+	_dud = Control.new()
+	_dud.name = "Dud"
+	_dud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dud.visible = false
+	add_child(_dud)
+	var tex := LevelPaper.scaled(DUD, Vector2i(DUD_PX))
+	for off: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN, Vector2.ZERO]:
+		var x := LevelPaper.art(tex, Rect2(off * DUD_EDGE - DUD_PX * 0.5, DUD_PX))
+		x.self_modulate = Pal.ALARM if off == Vector2.ZERO else Pal.VOID
+		_dud.add_child(x)
+
+
+func _show_dud() -> void:
+	_dud_spin = _dud_spin and (busy or _anim != 0)
+	_dud.visible = Run.is_alive and (Run.reels.dud_next or _dud_spin)
+	_dud.position = BattleLever.WHEEL_AT - position if _battle.visible else _pivot + _v * DUD_AT
 
 
 ## Ikona kosztu: moneta albo klepsydra (podmiana tylko przy zmianie paliwa).
@@ -227,6 +255,7 @@ func pull() -> bool:
 func _fire() -> void:
 	var a := _action()
 	if not a.is_empty() and bool(a.get("enabled", false)) and not busy:
+		_dud_spin = Run.reels.dud_next
 		GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
 		pulled.emit()
 
@@ -284,6 +313,7 @@ func _process(delta: float) -> void:
 	_pose(sy, rot)
 	var span: float = [1.0, ReelPlay.LEVER_DOWN_S, ReelPlay.LEVER_HOLD_S, ReelPlay.LEVER_UP_S][_anim]
 	var shake := sin(_deny_t / DENY_S * TAU * 2.0) * (1.0 - _deny_t / DENY_S) if _deny_t >= 0.0 else 0.0
+	_show_dud()
 	_battle.pose(delta, _anim, clampf(_t / span, 0.0, 1.0), shake, _enabled or busy or _anim != 0)
 
 

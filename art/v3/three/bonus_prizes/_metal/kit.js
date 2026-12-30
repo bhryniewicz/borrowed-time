@@ -1,6 +1,9 @@
 // Wspólny warsztat pokazów z metalu (big_coin, big_scrap): światło, materiały, ruch z fizyki, iskry, łuna i zapis klatki.
 // Klatka `body` = SUB podklatek z przesunięciem o ułamek piksela – razem wygładzanie krawędzi i smuga ruchu (pół czasu klatki).
 import * as THREE from 'three';
+import * as MAT from '/mat/mat_presets.js';
+/** Preset wyglądu z ../../demon_capsule/mat_presets.json (`--mat=mat_b2` – wersja w grze); null = wersja błyszcząca. */
+export const P = await MAT.loadPreset(new URLSearchParams(location.search).get('mat'));
 export const PX = 210, BODY = [1000, 1000], GLOW = [1200, 960], FPS = 30, SUB = Number(new URLSearchParams(location.search).get('sub') || 9);
 const SHUTTER = 0.5 / FPS, D = 12, PITCH = 0.27;
 export const h = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -11,7 +14,7 @@ R.setClearColor(0, 0); R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadow
 export const NOISE = /* glsl */`
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= .5; } return s; }`;
+float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < ${P ? P.detail.noise : 5}; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= .5; } return s${P ? ` * ${MAT.f(0.96875 / (1 - 0.5 ** P.detail.noise))}` : ''}; }`;  // mat: mniej oktaw, ta sama średnia
 
 export const scene = new THREE.Scene();
 const half = BODY[1] / PX / 2;
@@ -35,6 +38,15 @@ export const key = new THREE.DirectionalLight(0xffe4cc, 2.2), rim = new THREE.Di
 key.position.set(-4.2, 8, 5); rim.position.set(6, 2.5, -4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 3;
 Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 4, bottom: -3, near: 1, far: 20 });
 scene.add(key, rim, burst);
+if (P) MAT.lights(P, key, rim, scene, THREE);
+/** Matowy materiał presetu; barwa z mapy i z InstancedMesh (`matte` zna tylko jednolitą `color`). */
+export function matte(color, map = null, gain = 1) {  // gain < 1: więcej cienia na bryle zwróconej prosto do lampy
+  const m = MAT.matte(THREE, P, color), base = m.onBeforeCompile; m.map = map;
+  m.onBeforeCompile = (s) => { base(s); s.fragmentShader = s.fragmentShader.replace(/dot\(diffuse, LW\)/, 'dot(diffuseColor.rgb, LW)').replace('LW) / la, q', `LW) / la * ${MAT.f(gain)}, q`).replace('mix(diffuse / la', 'mix(diffuseColor.rgb / la').replace('vec3(la * 1.6) + diffuse)', 'vec3(la * 1.6) + diffuseColor.rgb)')
+    .replace('br(vBr * vec3(14., 34., 14.) + 7.) * .35', '.175'); };  // lica są płaskie: tylko duże plamy pędzla, bez drobnych łat
+  m.customProgramCacheKey = () => `matte_map_${P.name}_${gain}`;
+  return m;
+}
 
 /** Plamy, rysy i wżery: mapa chropowatości i wypukłości. */
 export function grime(seed, scratch, w = 1024, hh = 512) {
@@ -48,12 +60,12 @@ export function grime(seed, scratch, w = 1024, hh = 512) {
 }
 export const tex = (c, srgb = false) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 /** Tusz: odwrócona, powiększona kopia bryły (działa też dla InstancedMesh). */
-export const INK = (w = 0.0125) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: w } },
-  vertexShader: `uniform float w; void main(){ vec4 q = vec4(position, 1.); vec3 n = normal;
+export const INK = (w = 0.0125) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: P ? w * P.light.ink / 0.0125 : w }, dz: { value: P ? 0.035 : 0.012 } },
+  vertexShader: `uniform float w, dz; void main(){ vec4 q = vec4(position, 1.); vec3 n = normal;
     #ifdef USE_INSTANCING
       q = instanceMatrix * q; n = mat3(instanceMatrix) * n;
     #endif
-    vec4 p = modelViewMatrix * q; n = normalize(normalMatrix * n); p.xy += n.xy * w; p.z -= .012; gl_Position = projectionMatrix * p; }`,
+    vec4 p = modelViewMatrix * q; n = normalize(normalMatrix * n); p.xy += n.xy * w; p.z -= dz; gl_Position = projectionMatrix * p; }`,
   fragmentShader: 'void main(){ gl_FragColor = vec4(.0048, .0042, .0058, 1.); }' });
 
 /** Ruch z fizyki: at(t, i, matrix) – false, gdy bryły jeszcze nie ma. */
@@ -76,19 +88,25 @@ sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('
 const sparkMesh = new THREE.Mesh(sg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
   vertexShader: 'attribute vec3 c; attribute vec2 u; varying vec3 k; varying vec2 w; void main(){ k = c; w = u; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: 'varying vec3 k; varying vec2 w; void main(){ float e = 1. - w.y * w.y; gl_FragColor = vec4(k * e * e * smoothstep(0., .25, w.x) * (.25 + .75 * w.x), 0.); }' }));
+if (P) {
+  sparkMesh.material.blendDst = THREE.OneMinusSrcAlphaFactor;
+  sparkMesh.material.fragmentShader = 'varying vec3 k; varying vec2 w; void main(){ float m = step(.01, k.r) * smoothstep(1., .7, abs(w.y) + .8 * (1. - w.x)); gl_FragColor = vec4(k * m, m); }';
+}
 sparkMesh.frustumCulled = false; sparkMesh.renderOrder = 9; scene.add(sparkMesh);
 /** events: [{ t, p:[x,y,z], n, v, up, hot, seed, dir, far }]; far – dalej w bok iskry gasną (węższe klatki);; iskra leci parabolą i odbija się od posadzki. */
 export function sparks(t, events, floor, tint) {
+  if (P) events = events.map((e) => ({ ...e, n: Math.ceil(e.n * P.detail.bubbles) }));
   let n = 0; const A = new THREE.Vector3(), B = new THREE.Vector3(), side = new THREE.Vector3(), fwd = new THREE.Vector3().crossVectors(RIGHT, UP), cc = new THREE.Color();
   for (const e of events) for (let i = 0; i < e.n && n < MAXS; i++) {
     const q = e.seed + i, age = t - e.t - (e.over || 0) * h(q, 9), life = (0.28 + 0.5 * h(q, 1)) * (e.life || 1);
     if (age <= 0 || age > life) continue;
     const an = e.dir !== undefined ? e.dir + (h(q, 2) - 0.5) * e.fan : h(q, 2) * 6.2832, v = e.v * (0.35 + 0.65 * h(q, 3)), vx = Math.cos(an) * v, vz = Math.sin(an) * v * 0.6 + 0.4, vy = e.up * (0.25 + 0.75 * h(q, 4));
     const at = (a, o) => { a = Math.max(a, 0); const k = (1 - Math.exp(-a * 1.6)) / 1.6; let y = e.p[1] + vy * k - 6.5 * a * a; if (y < floor) y = floor + (floor - y) * 0.35; return o.set(e.p[0] + vx * k + (h(q, 6) - 0.5) * (e.wide || 0.34), y, e.p[2] + vz * k); };
-    at(age, A); at(age - 0.030, B); side.subVectors(A, B); const len = side.length(); side.cross(fwd).normalize().multiplyScalar(0.0085 + 0.007 * h(q, 5));
+    at(age, A); at(age - 0.030, B); side.subVectors(A, B); const len = side.length(); side.cross(fwd).normalize().multiplyScalar((0.0085 + 0.007 * h(q, 5)) * (P ? 1.5 * Math.sqrt(1 - age / life) : 1));
     if (len < 0.02) A.addScaledVector(UP, 0.02);
     sp.set([B.x - side.x, B.y - side.y, B.z - side.z, B.x + side.x, B.y + side.y, B.z + side.z, A.x - side.x, A.y - side.y, A.z - side.z, A.x + side.x, A.y + side.y, A.z + side.z], n * 12);
     const f = 1 - age / life; cc.setRGB(1, 0.62 * f + 0.22, 0.42 * f * f + 0.04).lerp(tint, 0.25).multiplyScalar(3.6 * f * Math.min(1, age * 18) * (e.far ? 1 - smooth(seg(Math.abs(A.x), e.far - 0.22, e.far)) : 1) * (e.hot || 1));
+    if (P) cc.setRGB(0.80, 0.42 + 0.14 * f, 0.13).lerp(tint, 0.2).multiplyScalar(e.far && Math.abs(A.x) > e.far - 0.08 ? 0 : 1);  // mat: płaska kreska, cieńsza zamiast gasnącej
     for (let j = 0; j < 4; j++) sc.set([cc.r, cc.g, cc.b], n * 12 + j * 3);
     n++;
   }
@@ -115,13 +133,13 @@ glowScene.add(new THREE.Mesh(quad, new THREE.ShaderMaterial({ depthTest: false, 
     vec2 v = (p - ringA.xy) * vec2(1., 2.7); float e = length(v);                                                    // fala po posadzce (spłaszczona)
     L += mix(c1, vec3(1.), .3) * exp(-pow((e - ringA.z) / (.06 + .10 * ringA.z), 2.)) * ringA.w;
     vec2 sv = (p - shadow.xy) * vec2(1., 3.) / shadow.w; float A = shadow.z * exp(-dot(sv, sv) * 1.5); vec3 C = vec3(.0020, .0016, .0026) * A;
-    float d = dens(p); if (d > 0.) { float l = d - dens(p + vec2(-.075, .085)); vec3 k = dust * (.18 + .55 * d + 2.6 * clamp(l, 0., 1.)) + c1 * d * (light.z * .10 + flash * .35); float a = clamp(d * 1.05, 0., .80); C = C * (1. - a) + k * a; A = A + a - A * a; }
+    float d = dens(p); if (d > 0.) { float l = d - dens(p + vec2(-.075, .085)); vec3 k = dust * (.18 + .55 * d + 2.6 * clamp(l, 0., 1.)) + c1 * d * (light.z * .10 + flash * .35); float a = clamp(d * 1.05, 0., .80); ${P ? `k = dust * (.30 + .45 * smoothstep(.06, .12, l) + .35 * smoothstep(.45, .55, d)) + c1 * d * light.z * .08; a = smoothstep(.05, .16, d) * .40 + smoothstep(.34, .46, d) * .32;` : ''} C = C * (1. - a) + k * a; A = A + a - A * a; }
     C += L * (1. - A * .5) * fade;
     for (int i = 0; i < ${NM}; i++) { if (i >= nm) break; vec2 m = p - mo[i].xy; float g = dot(m, m) / (mo[i].z * mo[i].z); if (g < 60.) C += (mix(c1, vec3(1.), .6) * exp(-g * 1.6) + c1 * exp(-g * .16) * .38) * mo[i].w * fade; }
     C += (h21(gl_FragCoord.xy + t) - .5) * .0016 * step(.0005, max(C.r, max(C.g, C.b)));
     gl_FragColor = vec4(max(C, 0.), A); }` })));
 export const setPuffs = (l) => { glowU.np.value = Math.min(NP, l.length); l.slice(0, NP).forEach((q, i) => glowU.pf.value[i].set(...q)); };
-export const setMotes = (l) => { glowU.nm.value = Math.min(NM, l.length); l.slice(0, NM).forEach((q, i) => glowU.mo.value[i].set(...q)); };
+export const setMotes = (l) => { if (P) l = l.filter((q, i) => h(i, 71) < P.detail.motes); glowU.nm.value = Math.min(NM, l.length); l.slice(0, NM).forEach((q, i) => glowU.mo.value[i].set(...q)); };
 /** Kurz wybity z posadzki: [x, y, r, gęstość] w płaszczyźnie obrazu. */
 export function dustAt(t, e, floor) {
   const out = [], a = t - e.t; if (a < 0 || a > 1.3) return out;
@@ -167,6 +185,7 @@ export function frame(i, pose, glow) {
     R.autoClear = false; draw(add, bodyRT, 1 / SUB, accRT);
   }
   cam.clearViewOffset(); glowU.t.value = i / FPS; glow(i / FPS);
+  if (P) { glowU.light.value.z *= P.glow.light; glowU.rays.value *= P.glow.rays; glowU.flash.value *= P.glow.ring; glowU.ringA.value.w *= P.glow.ring; }
   R.autoClear = true; R.setRenderTarget(glowRT); R.clear(); R.render(glowScene, flat);
   return { body: shot(accRT, 1), glow: shot(glowRT, 0) };
 }

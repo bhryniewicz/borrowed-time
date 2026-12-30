@@ -296,6 +296,16 @@ func collect(index: int, auto: bool = false) -> Dictionary:
 	return p
 
 
+## Ucieczka (event capsule_escape): zajety kociol pustoszeje, zawartosc przepada. Zwraca, co w nim bylo.
+func escape(index: int) -> Dictionary:
+	var c := cauldrons[index]
+	var p := {"cauldron": index, "survivor": c.survivor.id, "kind": String(c.table_kind()), "state": String(c.state()),
+		"crystal": String(c.result), "amount": c.amount if c.ready else 0}
+	c.clear()
+	EventBus.emit(&"alembic_escaped", p)
+	return p
+
+
 # --- stan ---------------------------------------------------------------------------------------------------------
 
 ## Pola podsumowania (API.md §4.5 M6).

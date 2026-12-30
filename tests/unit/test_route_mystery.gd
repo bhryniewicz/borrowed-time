@@ -13,7 +13,9 @@ const PICK: StringName = &"choice_pick"
 const PATH := "phase.route.choice."
 const FIRM := {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1}
 const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event",
-	"crystal", "gift", "wager"]
+	"crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
+## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia): test_encounters.
+const MEETINGS := ["crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
 ## Sala, drzwi zamiast drugiej sali, sala, horda; drugi plan tylko po to, zeby pierwsze pietro nie mialo bossa glownego.
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
@@ -136,7 +138,8 @@ func test_pool_has_every_room_but_main_boss() -> void:
 	for _i in n:
 		var id := str(Rng.pick_weighted(Choice.MYSTERY_STREAM, pool.keys(), pool.values()))
 		hits[id] = int(hits.get(id, 0)) + 1
-	assert_almost_eq(hits["mini_boss"] / float(n), 3.0 / 19.0, 0.02)
+	var total: float = pool.values().reduce(func(sum: float, w: float) -> float: return sum + w, 0.0)
+	assert_almost_eq(hits["mini_boss"] / float(n), 3.0 / total, 0.02)
 	Flow.stop()
 	_open()
 	assert_false(Choice.mystery_pool(Run.phase).has("event"), "bez firmy nie ma oferty")
@@ -155,8 +158,9 @@ func test_never_main_boss_on_last_floor() -> void:
 # --- po wejsciu ------------------------------------------------------------------------------------------------
 
 func test_room_plays_like_its_kind() -> void:
-	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY,
-		"crystal": PhaseSystem.ENCOUNTER, "gift": PhaseSystem.ENCOUNTER, "wager": PhaseSystem.ENCOUNTER}
+	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY}
+	for id: String in MEETINGS:
+		phases[id] = PhaseSystem.ENCOUNTER
 	for id: String in ROOMS:
 		rec.call(&"stop")
 		rec = Recorder.new(NAMES)
@@ -352,8 +356,9 @@ func test_route_mystery_tells_nothing_before_entry() -> void:
 
 ## „?” przed wejsciem, w srodku i po nim; w srodku zwykly pokoj wylosowanego rodzaju, bez zadnej decyzji.
 func test_route_room_plays_like_its_kind_and_stays_a_question_mark() -> void:
-	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY,
-		"crystal": PhaseSystem.ENCOUNTER, "gift": PhaseSystem.ENCOUNTER, "wager": PhaseSystem.ENCOUNTER}
+	var phases := {"shop": PhaseSystem.SHOP, "event": PhaseSystem.EVENT, "mini_boss": PhaseSystem.HORDE_READY}
+	for id: String in MEETINGS:
+		phases[id] = PhaseSystem.ENCOUNTER
 	for id: String in ROOMS:
 		rec.call(&"stop")
 		rec = Recorder.new(NAMES + ["route_node_entered"])

@@ -29,6 +29,7 @@ static func to_json(p: PhaseSystem) -> Dictionary:
 		"wanted": p.wanted.to_json(),
 		"attackers": MachineHealth.attacks(),
 		"offer": offer(p), "reward": p.reward.to_json(), "floor_time_s": b.ticks_to_s(p.floor_time_ticks),
+		"next_floor_cut_s": p.next_floor_cut_s,
 		"floor_elapsed_s": b.ticks_to_s(Run.life_time_ticks - p.floor_started_tick),
 	}
 
@@ -105,10 +106,12 @@ static func _ahead(p: PhaseSystem) -> Dictionary:
 		"paths": [] if bool(out["locked"]) else p.paths.options(p.depth + 1)})
 
 
-## Granica losowanego czasu pietra (po stacie floor_time_mult i zaokragleniu – tyle, ile pokaze licznik).
+## Granica losowanego czasu nastepnego pietra (po stacie floor_time_mult, zaokragleniu i skroceniu – tyle,
+## ile pokaze licznik).
 static func _time_s(edge: String) -> float:
 	var s := _num("floor_time_s.%s" % edge) * Run.effects.stat(&"floor_time_mult")
-	return DB.balance.ticks_to_s(PhaseSystem.FloorClock.round_start(DB.balance.s_to_ticks(s)))
+	var ticks := PhaseSystem.FloorClock.round_start(DB.balance.s_to_ticks(s))
+	return DB.balance.ticks_to_s(PhaseSystem.FloorClock.cut(ticks, Run.phase.next_floor_cut_s))
 
 
 static func _num(key: String) -> float:

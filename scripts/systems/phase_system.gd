@@ -40,7 +40,8 @@
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
 # Pokoj „?” (przystanek mystery): to samo bez wyboru i bez wlasnej fazy – gracz od razu jest w wylosowanym pokoju.
 # Spotkania (EncounterSystem, pole encounter, faza ENCOUNTER; phase.route.encounters): Paser, dar albo zaklad
-#   diabla przed mala sala albo w pokoju „?”; nakladka i pauza encounter, wyjscie: leave_encounter.
+#   diabla przed mala sala albo w pokoju „?”, zle eventy tylko w „?”; nakladka i pauza encounter,
+#   wyjscie: leave_encounter.
 # Przejscia sal i pieter: FloorMoves (pole moves) – room_transition w _enter_entry_room, floor_transition przy zejsciu.
 # Kto jest bossem pietra: BossPool (pole bosses, data/bosses.json) – losowy z puli, na pietrze base zawsze fabularny,
 #   na dnie glebi boss rodzaju pietra. Rodzaj glebszych pieter (pieklo, firmy, zwykle): FloorPath (pole paths).
@@ -166,6 +167,8 @@ var descend_offers_used: int = 0
 ## Wylosowany czas pietra i chwila wejscia (Run.life_time_ticks).
 var floor_time_ticks: int = 0
 var floor_started_tick: int = 0
+## O ile sekund krocej wystartuje najblizsze pietro (event clockmaker); zuzywa sie w _enter_floor.
+var next_floor_cut_s: int = 0
 var wave_started_tick: int = 0
 ## Pierwsza grupa fali jeszcze nie wyszla (perki wave_lead_* dzialaja raz na fale).
 var lead_pending: bool = false
@@ -470,8 +473,9 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			var room := choice.pick(self, int(params["index"]))
 			_visit_stops(Route.CHOICE)
 			return room
-		Encounter.CrystalTrade.ACTION, Encounter.Gift.ACTION, Encounter.Wager.ACTION:
-			return encounter.decide(params)
+		Encounter.CrystalTrade.ACTION, Encounter.Gift.ACTION, Encounter.Wager.ACTION, Encounter.Bad.ACTION, \
+				Encounter.Bad.ACTION_PAY:
+			return encounter.decide(params, id)
 		Encounter.ACTION_LEAVE:
 			release()
 			var met := encounter.kind
@@ -591,12 +595,15 @@ func _enter_floor(to: int) -> void:
 	Run.effects.drop_delayed(SideDeals.SOURCE_PREFIX, &"add_sand_instant")  # czas z drukow nie przechodzi nizej
 	var s := Rng.randi_range(STREAM, int(_num("floor_time_s.min")), int(_num("floor_time_s.max")))
 	floor_time_ticks = FloorClock.round_start(DB.balance.s_to_ticks(s * Run.effects.stat(&"floor_time_mult")))
+	var cut_s := next_floor_cut_s
+	next_floor_cut_s = 0
+	floor_time_ticks = FloorClock.cut(floor_time_ticks, cut_s)
 	floor_started_tick = Run.life_time_ticks
 	Hourglass.set_sand(floor_time_ticks, SOURCE_FLOOR)
 	clock.begin()
 	EventBus.emit(&"floor_entered", {"depth": depth, "depths": depths_total, "waves": plan.size(), "layout": layout,
 		"boss": bosses.floor_id, "path": paths.current(),
-		"time_s": DB.balance.ticks_to_s(floor_time_ticks)})
+		"time_s": DB.balance.ticks_to_s(floor_time_ticks), "cut_s": cut_s})
 	_set_phase(PREP_START)
 	_announce_prep()
 

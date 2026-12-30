@@ -1,4 +1,4 @@
-// THREE_DIR=<pakiet three> node render.mjs --prize=big_coin|big_scrap --out=DIR [--sub=9] [--from=0 --step=1 --to=N] [--frames=27,40] → DIR/<klatka>_{body,glow}.png
+// THREE_DIR=<pakiet three> node render.mjs --prize=big_coin|big_scrap --out=DIR [--mat=mat_b2] [--sub=9] [--from=0 --step=1 --to=N] [--frames=27,40] → DIR/<klatka>_{body,glow}.png
 // potem: python3 pack.py <nagroda> DIR
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || `--$
 const out = arg('out', path.join(here, 'out'));
 fs.mkdirSync(out, { recursive: true });
 const srv = http.createServer((q, r) => {
-  const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : u.startsWith('/prize/') ? path.join(here, '..', arg('prize', 'big_coin'), u.slice(7)) : path.join(here, u === '/' ? 'index.html' : u);
+  const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : u.startsWith('/prize/') ? path.join(here, '..', arg('prize', 'big_coin'), u.slice(7)) : u.startsWith('/mat/') ? path.join(here, '../../demon_capsule', u.slice(5)) : path.join(here, u === '/' ? 'index.html' : u);
   if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'content-type': path.extname(f) === '.html' ? 'text/html' : 'text/javascript' });
   fs.createReadStream(f).pipe(r);
@@ -24,7 +24,7 @@ await new Promise((ok) => srv.on('listening', ok));
 const br = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await br.newPage();
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text().slice(0, 1500)); });
-await page.goto(`http://127.0.0.1:${srv.address().port}/?sub=${arg('sub', 9)}`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/?sub=${arg('sub', 9)}&mat=${arg('mat', '')}`);
 await page.waitForFunction('window.ready || window.failed', null, { timeout: 120000 });
 const failed = await page.evaluate('window.failed');
 if (failed) { console.error(failed); process.exit(1); }

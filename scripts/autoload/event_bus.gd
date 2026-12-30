@@ -136,18 +136,25 @@ signal choice_offered(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal choice_picked(payload: Dictionary)
 ## Co jest w pokoju „?”, w chwili wejscia, przed route_changed (drzwi: zaraz po choice_picked z kind mystery): pola
-## pokoju jak u drzwi (index, -1 na trasie; id, kind: battle|mini_boss|shop|event|crystal|gift|wager, template,
-## firm, count, name_key, desc_key) + {depth, wave, waves, source: door („Co dalej?”) | route (przystanek trasy)}.
+## pokoju jak u drzwi (index, -1 na trasie; id, kind: battle|mini_boss|shop|event|crystal|gift|wager albo zly event,
+## template, firm, count, name_key, desc_key) + {depth, wave, waves, source: door („Co dalej?”) |
+## route (przystanek trasy)}.
 @warning_ignore("unused_signal")
 signal room_mystery_revealed(payload: Dictionary)
 ## Spotkanie na trasie (EncounterSystem; po phase_changed encounter, zegar stoi): {depth, wave,
-## kind (crystal|gift|wager), source (route|mystery), data [jak snapshot run.phase.encounter.data]}.
+## kind (crystal|gift|wager; tylko mystery: saboteur|capsule_escape|broken_drum|clockmaker), source (route|mystery),
+## data [jak snapshot run.phase.encounter.data]}.
 @warning_ignore("unused_signal")
 signal encounter_opened(payload: Dictionary)
 ## Gracz idzie dalej ze spotkania (przed nastepna faza): {depth, wave, kind, used (false = nic nie wzial; dar
-## wpada wtedy sam, gift_taken tuz przed tym)}.
+## wpada wtedy sam, gift_taken tuz przed tym; zly event dzieje sie sam, encounter_resolved tuz przed tym)}.
 @warning_ignore("unused_signal")
 signal encounter_closed(payload: Dictionary)
+## Zly event rozstrzygniety (kara albo zaplata juz zastosowana): {depth, kind (saboteur|capsule_escape|broken_drum|
+## clockmaker), outcome (paid|accepted), currency, paid (0 = bez wykupu)} + capsule_escape: vessel (jak
+## alembic_escaped; {} po wykupie), broken_drum: dud_next true, clockmaker: cut_s (0 po wykupie).
+@warning_ignore("unused_signal")
+signal encounter_resolved(payload: Dictionary)
 ## Wymiana u Pasera (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
 ## (blood|souls|scrap|crystal), amount, pay_crystal ("" | id), crystal (dostany), depth}.
 @warning_ignore("unused_signal")
@@ -382,6 +389,7 @@ signal reel_mode_changed(payload: Dictionary)
 ## spells [{id, count, lines, overload}] (leca teraz – tyle spell_cast przyjdzie),
 ## fuel (battle_fuel.gd, po zaplacie)} – przed spell_cast. Tryb manual: spells puste, a komora zapelniona w tym
 ## kreceniu ma ready i gained > 0 (gotowa juz wczesniej: gained 0). gained = symbole przyjete, bez przepadajacych.
+## dud (true = zepsuty beben: zaplacone, nic nie dalo).
 @warning_ignore("unused_signal")
 signal battle_reels_spun(payload: Dictionary)
 ## Stawka krecenia: {level, prev, cost {waluta: ile}}.
@@ -475,7 +483,8 @@ signal kill_bounty_ended(payload: Dictionary)
 ## przyjdzie controller_visit), wanted (tylko z linia listu gonczego: pola jak w wanted_posted), rain (tylko w
 ## Deszczu monet: {symbol, cells (zamienione pola), from (co na nich
 ## wypadlo), spins_left}; grid jest juz po zamianie)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora
-## 23.12.2026) – zadnej pauzy w chwili pociagniecia.
+## 23.12.2026) – zadnej pauzy w chwili pociagniecia. dud (true = zepsuty beben: siatka jest, ale nic nie placi; to samo
+## pole w reels_bonus_spun).
 @warning_ignore("unused_signal")
 signal reels_spun(payload: Dictionary)
 ## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target alembic|coins|
@@ -640,6 +649,10 @@ signal alembic_ready(payload: Dictionary)
 ## auto (true = najlepszy krysztal z destylacji, bez decyzji gracza)}.
 @warning_ignore("unused_signal")
 signal alembic_collected(payload: Dictionary)
+## Zawartosc naczynia przepadla (event capsule_escape): {cauldron, survivor, kind, state (working|ready), crystal (""
+## = jeszcze sie saczyl), amount}.
+@warning_ignore("unused_signal")
+signal alembic_escaped(payload: Dictionary)
 ## Destylacja dalej (AlembicDistill, akcja alembic_distill). Proba, przed rzutem: {cauldron, survivor, kind, try (1..),
 ## chance 0..1, crystal, amount (stawka – zawsze calosc), next: {crystal, amount}}.
 @warning_ignore("unused_signal")

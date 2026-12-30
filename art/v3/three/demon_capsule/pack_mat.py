@@ -1,7 +1,6 @@
-"""Matowe wersje pokazu złapanego demona: klatki z `render.mjs --mat=mat_bN` → taśmy OBOK obecnych (nie są podpięte w grze).
-python3 -B pack_mat.py b1 DIR ; python3 -B pack_mat.py b2 DIR ; potem import Godota.
-Wyjście: assets/anim/reels_drum_prize/survivor_bN[_glow].webp + .tres, wpisy `reel_drum_prize_survivor_bN[_glow]` w manifeście.
-Cięcie klatek, układ arkusza i zdarzenia – z pack.py; postproces – mat_post.py z presetu."""
+"""Matowe wersje pokazu złapanego demona: klatki z `render.mjs --mat=mat_bN` → taśmy gry.
+python3 -B pack_mat.py b2 DIR → survivor[_glow] (w grze, wybór autora 30.12.2026) ; b1 → próba survivor_b1[_glow] obok ; potem import Godota.
+Cięcie klatek, układ arkusza i zdarzenia – z pack.py; postproces – mat_post.py z presetu; `events` i `show` zostają z manifestu."""
 import json
 import sys
 from pathlib import Path
@@ -36,7 +35,7 @@ def main():
     keep = [i for i in range(ev.pop("end")) if i not in pack.CUT]
     base = {e["id"]: e for e in json.loads((pack.ROOT / "data/assets.json").read_text())["assets"]}
     for src, t in pack.TAPES.items():
-        k, size = src.replace("survivor", f"survivor_{v}"), t["size"]
+        k, size = src if v == "b2" else src.replace("survivor", f"survivor_{v}"), t["size"]
         p = {"body": lambda i: body(raw / f"{i:03d}_body.png", size, preset), "glow": lambda i: pack.load(raw / f"{i:03d}_glow.png", size, 0)}[t["src"]]
         fr = [p(i) for i in keep]
         regs, high = pack.layout(fr)
@@ -53,7 +52,7 @@ def main():
         e = dict(base[f"reel_drum_prize_{src}"])
         e.update({"id": f"reel_drum_prize_{k}", "file": f"{pack.DIR}/{k}.webp", "frames": len(keep), "spriteframes": f"{pack.DIR}/{k}.tres", "animations": [k],
                   "status": "placeholder", "source": f"three.js: art/v3/three/demon_capsule/ (preset {name})",
-                  "note": f"PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_{src}` w wersji matowej – {preset['opis']}"})
+                  "note": e["note"] if v == "b2" else f"PRÓBA, nie podpięta w grze: `reel_drum_prize_{src}` w wersji matowej – {preset['opis']}"})
         pack.manifest(e)
         print(k, sheet.shape[1::-1], len(keep), "kl.", f"{out.stat().st_size / 1e6:.2f} MB, BC7 {sheet.size / 4 / 1e6:.1f} MB")
 

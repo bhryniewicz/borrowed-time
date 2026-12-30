@@ -39,6 +39,8 @@ var descend_chance: float = 0.5  # ROBOCZE
 var side_deal_chance: float = 0.0
 ## Zaklad diabla na trasie: szansa, ze bot go przyjmie (dar i pierwsza wymiane, na ktora go stac, bierze zawsze).
 var wager_chance: float = 0.5  # ROBOCZE
+## Zly event z wykupem: szansa, ze bot zaplaci, gdy go stac (inaczej przyjmuje kare).
+var bad_pay_chance: float = 0.5  # ROBOCZE
 ## Petla pietra: phase_guard = legal() pomija rozbiorke Maszyn i akcje za piasek, po
 ## ktorych zostaloby mniej niz phase_sand_reserve_s. false = pelna losowosc: bot konczy bieg na 1. pietrze.
 var phase_guard: bool = true
@@ -208,7 +210,8 @@ func side_deal_step() -> void:
 		decide(no[0])
 
 
-## Spotkanie: dar, pierwsza dostepna wymiana albo zaklad (wager_chance), potem dalej.
+## Spotkanie: dar, pierwsza dostepna wymiana albo zaklad (wager_chance), zly event: wykup (bad_pay_chance)
+## albo kara; potem dalej.
 func encounter_step() -> void:
 	if legal_of(PhaseSystem.Encounter.ACTION_LEAVE).is_empty():
 		return
@@ -216,6 +219,10 @@ func encounter_step() -> void:
 	var bet := legal_of(PhaseSystem.Encounter.Wager.ACTION)
 	if not bet.is_empty() and rng.randf() < wager_chance:
 		take.append(bet[0])
+	var buy_out := legal_of(PhaseSystem.Encounter.Bad.ACTION_PAY)
+	if not buy_out.is_empty() and rng.randf() < bad_pay_chance:
+		take.append(buy_out[0])
+	take.append_array(legal_of(PhaseSystem.Encounter.Bad.ACTION))
 	if not take.is_empty():
 		decide(take[0])
 	decide(legal_of(PhaseSystem.Encounter.ACTION_LEAVE)[0])

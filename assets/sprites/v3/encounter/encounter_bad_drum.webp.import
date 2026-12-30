@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7y2cxle8avv1"
-path="res://.godot/imported/shop-bg.png-cfbde2c3a5d8ceebab74fd92e2900c13.ctex"
+uid="uid://dc2ccwhdbup1v"
+path="res://.godot/imported/encounter_bad_drum.webp-b9dbf1d5334baa9a0723a7451de6a88d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/shop/shop-bg.png"
-dest_files=["res://.godot/imported/shop-bg.png-cfbde2c3a5d8ceebab74fd92e2900c13.ctex"]
+source_file="res://assets/sprites/v3/encounter/encounter_bad_drum.webp"
+dest_files=["res://.godot/imported/encounter_bad_drum.webp-b9dbf1d5334baa9a0723a7451de6a88d.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 // Druk firmowy: papier, czerwony nagłówek, siatka, rubryki i pole pieczątki (jak assets/ui/form/form_*.png) – malowane w kodzie.
-import { canvas, h, seg } from '/kit.js';
+import { canvas, h, seg, P as MAT } from '/kit.js';  // MAT – preset matowy: papier w 3 płaskich tonach, bez ziarna
 export const S = 2, W = 720, H = 540;
-const RED = '136,61,61', INKC = '38,26,34';
+const RED = MAT ? '142,44,44' : '136,61,61', INKC = '38,26,34';
 const vn = (x, y, k) => { const i = Math.floor(x), j = Math.floor(y), f = (v) => v * v * (3 - 2 * v), u = f(x - i), v = f(y - j), g = (a, b) => h(a + 57 * b, k); return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v; };
 const fbm = (x, y, k) => 0.5 * vn(x, y, k) + 0.25 * vn(x * 2.1, y * 2.1, k + 1) + 0.15 * vn(x * 4.3, y * 4.3, k + 2) + 0.10 * vn(x * 9, y * 9, k + 3);
 
@@ -10,21 +10,21 @@ function paper(seed, dark) {
     const im = x.createImageData(w, hh), d = im.data;
     const edge = (u, k) => 5 + 9 * fbm(u * 0.012, 0, k) + 3 * fbm(u * 0.09, 3, k);  // naddarte brzegi: góra i dół
     for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) {
-      const u = i / S, v = j / S, n = fbm(u * 0.012, v * 0.022, seed), m = Math.min(1, Math.max(0, (n - 0.30) * 2.3));
+      const u = i / S, v = j / S, n = fbm(u * 0.012, v * 0.022, seed), m0 = Math.min(1, Math.max(0, (n - 0.30) * 2.3)), m = MAT ? 0.62 + 0.20 * seg(m0, 0.24, 0.30) + 0.18 * seg(m0, 0.52, 0.58) : m0;
       const t = v - edge(u, seed + 5), b = H - v - edge(u, seed + 9), side = Math.min(u - 1.5 - 1.5 * vn(v * 0.2, 1, 3), W - u - 1.5 - 1.5 * vn(v * 0.2, 2, 4)), e = Math.min(t, b), o = 4 * (j * w + i);
-      const grain = (h(i * 0.37, j * 0.73) - 0.5) * 7 + (j % 4 < 2 ? 1.5 : -1.5) + (i % 5 < 2 ? 1 : -1);
-      let k = (1 - dark) * (0.93 + 0.07 * Math.min(1, Math.min(e, side) / 26)); const lip = e < 4.5 ? 1 : 0; if (e >= 4.5 && e < 7) k *= 0.80 + 0.08 * (e - 4.5);
+      const grain = MAT ? 0 : (h(i * 0.37, j * 0.73) - 0.5) * 7 + (j % 4 < 2 ? 1.5 : -1.5) + (i % 5 < 2 ? 1 : -1);
+      let k = (1 - dark) * (MAT ? (Math.min(e, side) < 16 ? 0.93 : 1) : 0.93 + 0.07 * Math.min(1, Math.min(e, side) / 26)); const lip = e < 4.5 ? 1 : 0; if (e >= 4.5 && e < 7) k *= 0.80 + 0.08 * (e - 4.5);
       const c = [198 + 52 * m, 183 + 58 * m, 174 + 61 * m]; for (let q = 0; q < 3; q++) d[o + q] = (lip ? [246, 240, 232][q] - 10 * vn(u, v, 8) : (c[q] + grain) * k);
       d[o + 3] = 255 * Math.min(1, Math.max(0, Math.min(e, side) * 1.2));
     }
     x.putImageData(im, 0, 0);
-    for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(90,70,66,${0.15 + 0.35 * h(i, seed + 20)})`; x.beginPath(); x.arc(h(i, seed + 21) * w, 30 + h(i, seed + 22) * (hh - 60), 0.8 + 2 * h(i, seed + 23), 0, 7); x.fill(); }
+    for (let i = 0; i < (MAT ? 0 : 90); i++) { x.fillStyle = `rgba(90,70,66,${0.15 + 0.35 * h(i, seed + 20)})`; x.beginPath(); x.arc(h(i, seed + 21) * w, 30 + h(i, seed + 22) * (hh - 60), 0.8 + 2 * h(i, seed + 23), 0, 7); x.fill(); }
   });
 }
 /** Farba drukarska z ziarnem: pasek nagłówka. */
 function band(x, X, Y, w, hh, text, no, size) {
   x.save(); x.beginPath(); x.rect(X, Y, w, hh); x.clip(); x.fillStyle = `rgba(${RED},.97)`; x.fillRect(X, Y, w, hh);
-  for (let i = 0; i < w * hh * 0.10; i++) { x.fillStyle = h(i, 3) > 0.5 ? 'rgba(170,100,98,.16)' : 'rgba(105,28,32,.18)'; x.fillRect(X + h(i, 1) * w, Y + h(i, 2) * hh, 1.6, 1.6); }
+  if (!MAT) for (let i = 0; i < w * hh * 0.10; i++) { x.fillStyle = h(i, 3) > 0.5 ? 'rgba(170,100,98,.16)' : 'rgba(105,28,32,.18)'; x.fillRect(X + h(i, 1) * w, Y + h(i, 2) * hh, 1.6, 1.6); }
   x.restore(); x.fillStyle = '#f1e6de'; x.font = `${size}px Elite`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText(text, X + 14, Y + hh / 2 + 2); x.textAlign = 'right'; if (no) x.fillText(no, X + w - 14, Y + hh / 2 + 2); x.textAlign = 'left';
 }
 const line = (x, a, b, c, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };

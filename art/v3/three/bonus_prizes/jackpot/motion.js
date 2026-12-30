@@ -1,6 +1,7 @@
 // Ruch sejfu Szefa – czyste funkcje czasu (s) i jedna z góry policzona symulacja monet. Jednostka = 210 px gry.
 // drop – sejf spada, spin – koło rusza, bolt1…3 – rygle, hit – drzwi, seal – lakowa pieczęć, out – wygaszanie.
-import { clamp, seg, smooth, outC, spring, ring, h } from '/kit.js';
+import { clamp, seg, smooth, outC, spring, ring, h, P } from '/kit.js';
+const few = P ? P.detail.motes : 1;  // jaka część iskier i pyłu zostaje
 const f = (n) => n / 30;
 export const FPS = 30, T = { drop: f(8), spin: f(12), bolt1: f(22), bolt2: f(25), bolt3: f(28), hit: f(33), seal: f(50), out: f(82), end: f(90) };
 export const FLOOR = -1.55, N = 150;
@@ -48,11 +49,11 @@ function dust(d) {
 function motes(t, a, d) {
   const out = [];
   for (let i = 0; i < 18; i++) {
-    const life = 0.25 + 0.3 * h(i, 11), s = i % 2 ? 1 : -1; if (d < 0 || d > life) continue;
+    const life = 0.25 + 0.3 * h(i, 11), s = i % 2 ? 1 : -1; if (d < 0 || d > life || h(i, 71) > few) continue;
     out.push([s * (1.15 + (1 + 3 * h(i, 12)) * d), FLOOR + 0.03 + (0.8 + 2.2 * h(i, 13)) * d - 6 * d * d, 0.010 + 0.008 * h(i, 14), 1.3 * (1 - d / life)]);
   }
   for (let i = 0; i < 60; i++) {
-    const age = a - 0.02 - 1.15 * h(i, 21) ** 1.5, life = 0.6 + 0.8 * h(i, 22); if (age < 0 || age > life) continue;
+    const age = a - 0.02 - 1.15 * h(i, 21) ** 1.5, life = 0.6 + 0.8 * h(i, 22); if (age < 0 || age > life || h(i, 72) > few) continue;
     const q = (h(i, 23) - 0.5) * 3.4, v = 1.1 + 1.5 * h(i, 24), k = (1 - Math.exp(-age * 2.2)) / 2.2;
     out.push([0.25 + Math.sin(q) * v * k * 1.3 + 0.04 * Math.sin(age * 5 + i), -0.05 + Math.cos(q) * v * k + 0.12 * age, 0.008 + 0.012 * h(i, 25), 1.2 * Math.sin(age / life * 3.1416) * (0.65 + 0.35 * Math.sin(t * 17 + i * 3))]);
   }

@@ -2,7 +2,8 @@
 # z wag, niezaleznie od siebie. Wyjatek: odmiana z polem reward "perk" (mentor) daje zawsze perk z puli nagrody po
 # hordzie (PhaseReward); gdy nie ma czego dac (pula pusta albo komplet perkow), nie jest losowana. KONCEPT (autor
 # 30.12.2026): mentor ma ulepszac perk z poziomu level_from na level_to – poziomow perkow jeszcze nie ma.
-# Nagroda `item` to towar Sklepu z listy gift.items, ktory da sie teraz przyznac (bez zaplaty i bez licznika zakupow); gdy zadnego nie ma – krysztal crystal_fallback.
+# Nagroda `item` to towar Sklepu z listy gift.items, ktory da sie teraz przyznac (bez zaplaty
+# i bez licznika zakupow); gdy zadnego nie ma – krysztal crystal_fallback.
 # data = {variant, name_key, desc_key, reward: {kind: blood|souls|scrap|item|crystal|perk, amount, item, crystal, perk,
 # level_from, level_to, name_key, desc_key, desc_args, icon_id}}; pola, ktore nie dotycza nagrody, sa puste (0).
 extends RefCounted

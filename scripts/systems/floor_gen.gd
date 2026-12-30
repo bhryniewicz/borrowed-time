@@ -213,7 +213,7 @@ static func _put_encounters(plan: Array) -> void:
 	for _i in int(rules["max_per_floor"]):
 		var rooms := range(1, plan.size()).filter(func(i: int) -> bool:
 			return plan[i]["kind"] == PhaseSystem.KIND_WAVE and (plan[i]["stops"] as Array).is_empty())
-		var kinds := Route.ENCOUNTERS.filter(func(k: String) -> bool: return Route.encounters_left(k, plan))
+		var kinds := Route.OPEN.filter(func(k: String) -> bool: return Route.encounters_left(k, plan))
 		if not Rng.roll(Route.ENCOUNTER_STREAM, float(rules["chance"])) or rooms.is_empty():
 			continue
 		var kind: Variant = Rng.pick_weighted(Route.ENCOUNTER_STREAM, kinds, kinds.map(func(k: String) -> float:
@@ -254,7 +254,7 @@ static func _summary(depth: int, plan: Array) -> Dictionary:
 	return {"depth": depth, "waves": plan.size(), "battles": rooms.size(), "mini": int(hordes[0]) + 1,
 		"shops": with.call(Route.SHOP), "events": with.call(Route.EVENT), "choices": with.call(Route.CHOICE),
 		"mysteries": with.call(Route.MYSTERY),
-		"encounters": Route.ENCOUNTERS.reduce(func(out: Dictionary, k: String) -> Dictionary:
+		"encounters": Route.OPEN.reduce(func(out: Dictionary, k: String) -> Dictionary:
 			return out.merged({k: with.call(k)}), {}),
 		"templates": plan.map(func(e: Dictionary) -> String: return e["template"]),
 		"counts": plan.map(func(e: Dictionary) -> int: return int(e["count"]))}

@@ -168,13 +168,6 @@ func hold(key: StringName, n: int) -> void:
 	_dirty = true
 
 
-## Zmiana waluty (także strata), której gracz ma jeszcze nie zobaczyć – rzut monetą; odsłania ją `veil(key, -delta)`.
-func veil(key: StringName, delta: int) -> void:
-	_held[key] = int(_held.get(key, 0)) + delta
-	_bump.erase(key)
-	_dirty = true
-
-
 func release(key: StringName, n: int) -> void:
 	_held[key] = maxi(0, int(_held.get(key, 0)) - maxi(0, n))
 	if not Settings.reduce_motion:

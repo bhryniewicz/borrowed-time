@@ -107,6 +107,7 @@ func _ready() -> void:
 	add_child(_layer)
 	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: close())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: close())
+	EventBus.encounter_opened.connect(_on_encounter)
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: close())
 	for sig: StringName in [&"reels_spun", &"reels_bonus_spun", &"pause_changed"]:
 		if EventBus.has_signal(sig):
@@ -305,6 +306,12 @@ func _process(delta: float) -> void:
 	if _dirty:
 		_dirty = false
 		refresh()
+
+
+## Spotkanie zaraz po spotkaniu: stary ekran znika, `_sync_stop` otwiera nowy.
+func _on_encounter(_p: Dictionary) -> void:
+	if open_tab == ENCOUNTER:
+		close()
 
 
 func _on_state(_p: Dictionary) -> void:

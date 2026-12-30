@@ -1,10 +1,10 @@
 # Sklep Demona v3 (zakładka prawego panelu Piwnicy; 21.12.2026 – decyzja autora: stary sklep z demonem za Ladą,
 # regałem 4×2 i szyldami wyrzucony, Lada (CounterScreen) wyrzucona; zostaje jeden sklep w nowej grafice). ROBOCZE.
 # Przystanek trasy na warstwie PanelTabs (bez własnej CanvasLayer), od 30.12.2026 na cały ekran: prawy panel jest
-# schowany (`full_screen`), a pasek trasy, podpowiedź, zasoby i menu dokłada RouteStop.
+# schowany (`full_screen`), a pasek trasy, podpowiedź i menu dokłada RouteStop.
 #
 # UKŁAD (px projektu STAGE; na szerszym albo wyższym oknie treść stoi na środku):
-# - tło `shop_bg` (ilustracja: sprzedawca w kapturze za ladą, świece, półki) zakrywa cały ekran (BG_FOCUS);
+# - tło `shop_bg` (ilustracja autora: kupiec w kapturze za ladą, półki, kapsuły) zakrywa cały ekran (BG_FOCUS);
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
 # - JEDEN rząd kamiennych ramek `shop_slot_frame` (geometria okna / plakietki / odstępu w shop-slot-frame.json) na
 #   środku, pod ladą – półka z `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli
@@ -38,7 +38,8 @@ const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
 const STAGE := Vector2(1920, 1080)
 const BG_FOCUS := Vector2(0.5, 0.5)
 const STONE_SCALE := 1.32  # px pliku ramki → px ekranu
-const ROW_Y := 640.0
+const ROW_Y := 660.0  # pod blatem lady
+const NOTE_BOTTOM := 4.0  # druczek z cieniem kończy się tyle nad dolną krawędzią
 const MARGIN := 24.0
 const PITCH_LOOSE := 1.15  # najluźniejszy odstęp ramek (× odstęp z rysunku)
 const GAP_MIN := 24.0  # ciaśniej kamienie nie stoją – wtedy maleją do rozmiaru pliku
@@ -774,4 +775,6 @@ func _show_note(key: String, quick: bool) -> void:
 	_note_key = key
 	for s: Dictionary in _all_slots():
 		if str(s["key"]) == key:
-			_note.open((s["ctrl"] as Control).get_rect(), _axis() * 2.0, MARGIN, quick)
+			var stone := (s["ctrl"] as Control).get_rect()
+			stone.end.y = minf(stone.end.y, STAGE.y - NOTE_BOTTOM - _note.size.y)  # zachodzi na dół kamienia
+			_note.open(stone, _axis() * 2.0, MARGIN, quick)

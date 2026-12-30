@@ -4,488 +4,488 @@
 
 [sub_resource type="AtlasTexture" id="A0"]
 atlas = ExtResource("1")
-region = Rect2(1668, 2900, 420, 304)
-margin = Rect2(36, 44, 80, 96)
+region = Rect2(1728, 2752, 372, 260)
+margin = Rect2(76, 68, 128, 140)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A1"]
 atlas = ExtResource("1")
-region = Rect2(3684, 0, 408, 304)
-margin = Rect2(48, 44, 92, 96)
+region = Rect2(0, 2752, 372, 264)
+margin = Rect2(76, 64, 128, 136)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A2"]
 atlas = ExtResource("1")
-region = Rect2(2088, 2900, 408, 304)
-margin = Rect2(48, 44, 92, 96)
+region = Rect2(372, 2752, 340, 264)
+margin = Rect2(76, 64, 160, 136)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A3"]
 atlas = ExtResource("1")
-region = Rect2(2496, 2900, 408, 304)
-margin = Rect2(48, 44, 92, 96)
+region = Rect2(712, 2752, 340, 264)
+margin = Rect2(76, 64, 160, 136)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A4"]
 atlas = ExtResource("1")
-region = Rect2(2904, 2900, 408, 304)
-margin = Rect2(48, 44, 92, 96)
+region = Rect2(1052, 2752, 340, 264)
+margin = Rect2(76, 64, 160, 136)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A5"]
 atlas = ExtResource("1")
-region = Rect2(3312, 2900, 408, 304)
-margin = Rect2(48, 44, 92, 96)
+region = Rect2(2100, 2752, 340, 260)
+margin = Rect2(76, 68, 160, 140)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A6"]
 atlas = ExtResource("1")
-region = Rect2(1252, 2900, 416, 308)
-margin = Rect2(44, 44, 84, 92)
+region = Rect2(1392, 2752, 336, 264)
+margin = Rect2(80, 68, 164, 136)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A7"]
 atlas = ExtResource("1")
-region = Rect2(836, 2900, 416, 312)
-margin = Rect2(44, 44, 84, 88)
+region = Rect2(3644, 2440, 336, 272)
+margin = Rect2(76, 64, 164, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A8"]
 atlas = ExtResource("1")
-region = Rect2(0, 2900, 416, 320)
-margin = Rect2(44, 40, 84, 80)
+region = Rect2(3304, 2440, 340, 280)
+margin = Rect2(64, 60, 160, 120)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A9"]
 atlas = ExtResource("1")
-region = Rect2(416, 2900, 420, 320)
-margin = Rect2(40, 40, 80, 80)
+region = Rect2(3716, 2096, 376, 284)
+margin = Rect2(56, 60, 124, 116)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A10"]
 atlas = ExtResource("1")
-region = Rect2(1744, 2560, 428, 324)
-margin = Rect2(40, 36, 72, 76)
+region = Rect2(1652, 2440, 408, 288)
+margin = Rect2(48, 56, 92, 112)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A11"]
 atlas = ExtResource("1")
-region = Rect2(2172, 2560, 436, 324)
-margin = Rect2(36, 36, 64, 76)
+region = Rect2(2060, 2440, 416, 288)
+margin = Rect2(44, 56, 84, 112)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A12"]
 atlas = ExtResource("1")
-region = Rect2(2608, 2560, 436, 324)
-margin = Rect2(36, 36, 64, 76)
+region = Rect2(2476, 2440, 412, 288)
+margin = Rect2(48, 52, 88, 112)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A13"]
 atlas = ExtResource("1")
-region = Rect2(3044, 2560, 436, 324)
-margin = Rect2(36, 36, 64, 76)
+region = Rect2(2888, 2440, 416, 288)
+margin = Rect2(48, 52, 84, 112)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A14"]
 atlas = ExtResource("1")
-region = Rect2(3480, 2560, 436, 324)
-margin = Rect2(36, 36, 64, 76)
+region = Rect2(1236, 2440, 416, 292)
+margin = Rect2(48, 52, 84, 108)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A15"]
 atlas = ExtResource("1")
-region = Rect2(1308, 2560, 436, 336)
-margin = Rect2(36, 36, 64, 64)
+region = Rect2(820, 2440, 416, 304)
+margin = Rect2(44, 56, 84, 96)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A16"]
 atlas = ExtResource("1")
-region = Rect2(3520, 2200, 436, 340)
-margin = Rect2(36, 36, 64, 60)
+region = Rect2(408, 2440, 412, 308)
+margin = Rect2(44, 56, 88, 92)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A17"]
 atlas = ExtResource("1")
-region = Rect2(0, 2560, 436, 340)
-margin = Rect2(36, 36, 64, 60)
+region = Rect2(2900, 2096, 408, 312)
+margin = Rect2(48, 56, 92, 88)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A18"]
 atlas = ExtResource("1")
-region = Rect2(436, 2560, 436, 340)
-margin = Rect2(36, 36, 64, 60)
+region = Rect2(3308, 2096, 408, 312)
+margin = Rect2(48, 56, 92, 88)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A19"]
 atlas = ExtResource("1")
-region = Rect2(872, 2560, 436, 340)
-margin = Rect2(36, 36, 64, 60)
+region = Rect2(0, 2440, 408, 312)
+margin = Rect2(48, 56, 92, 88)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A20"]
 atlas = ExtResource("1")
-region = Rect2(3076, 2200, 444, 348)
-margin = Rect2(28, 28, 56, 52)
+region = Rect2(2492, 2096, 408, 324)
+margin = Rect2(48, 40, 92, 76)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A21"]
 atlas = ExtResource("1")
-region = Rect2(2200, 2200, 440, 356)
-margin = Rect2(28, 20, 60, 44)
+region = Rect2(1680, 2096, 404, 332)
+margin = Rect2(52, 32, 96, 68)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A22"]
 atlas = ExtResource("1")
-region = Rect2(2640, 2200, 436, 356)
-margin = Rect2(32, 20, 64, 44)
+region = Rect2(2084, 2096, 408, 332)
+margin = Rect2(48, 32, 92, 68)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A23"]
 atlas = ExtResource("1")
-region = Rect2(0, 0, 468, 380)
-margin = Rect2(20, 8, 32, 20)
+region = Rect2(0, 0, 444, 364)
+margin = Rect2(32, 16, 56, 36)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A24"]
 atlas = ExtResource("1")
-region = Rect2(468, 0, 460, 380)
-margin = Rect2(24, 8, 40, 20)
+region = Rect2(884, 0, 444, 360)
+margin = Rect2(32, 20, 56, 40)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A25"]
 atlas = ExtResource("1")
-region = Rect2(928, 0, 460, 380)
-margin = Rect2(24, 8, 40, 20)
+region = Rect2(444, 0, 440, 364)
+margin = Rect2(32, 16, 60, 36)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A26"]
 atlas = ExtResource("1")
-region = Rect2(1388, 0, 460, 376)
-margin = Rect2(24, 12, 40, 24)
+region = Rect2(1328, 0, 440, 356)
+margin = Rect2(32, 20, 60, 44)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A27"]
 atlas = ExtResource("1")
-region = Rect2(1848, 0, 464, 372)
-margin = Rect2(20, 12, 36, 28)
+region = Rect2(1768, 0, 448, 356)
+margin = Rect2(28, 20, 52, 44)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A28"]
 atlas = ExtResource("1")
-region = Rect2(2312, 0, 464, 372)
-margin = Rect2(20, 12, 36, 28)
+region = Rect2(2216, 0, 436, 356)
+margin = Rect2(36, 20, 64, 44)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A29"]
 atlas = ExtResource("1")
-region = Rect2(2776, 0, 456, 372)
-margin = Rect2(28, 12, 44, 28)
+region = Rect2(2652, 0, 432, 356)
+margin = Rect2(36, 20, 68, 44)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A30"]
 atlas = ExtResource("1")
-region = Rect2(3232, 0, 452, 372)
-margin = Rect2(28, 12, 48, 28)
+region = Rect2(3084, 0, 432, 352)
+margin = Rect2(36, 24, 68, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A31"]
 atlas = ExtResource("1")
-region = Rect2(0, 380, 452, 372)
-margin = Rect2(28, 12, 48, 28)
+region = Rect2(3516, 0, 432, 352)
+margin = Rect2(36, 24, 68, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A32"]
 atlas = ExtResource("1")
-region = Rect2(452, 380, 452, 368)
-margin = Rect2(28, 16, 48, 32)
+region = Rect2(0, 364, 432, 352)
+margin = Rect2(36, 24, 68, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A33"]
 atlas = ExtResource("1")
-region = Rect2(904, 380, 452, 368)
-margin = Rect2(28, 16, 48, 32)
+region = Rect2(2164, 364, 432, 348)
+margin = Rect2(36, 24, 68, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A34"]
 atlas = ExtResource("1")
-region = Rect2(1356, 380, 452, 368)
-margin = Rect2(28, 16, 48, 32)
+region = Rect2(2596, 364, 432, 348)
+margin = Rect2(36, 24, 68, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A35"]
 atlas = ExtResource("1")
-region = Rect2(1808, 380, 448, 368)
-margin = Rect2(28, 16, 52, 32)
+region = Rect2(3028, 364, 432, 348)
+margin = Rect2(36, 24, 68, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A36"]
 atlas = ExtResource("1")
-region = Rect2(2704, 380, 448, 364)
-margin = Rect2(28, 16, 52, 36)
+region = Rect2(3460, 364, 424, 348)
+margin = Rect2(40, 24, 76, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A37"]
 atlas = ExtResource("1")
-region = Rect2(3152, 380, 448, 364)
-margin = Rect2(28, 16, 52, 36)
+region = Rect2(0, 716, 424, 348)
+margin = Rect2(40, 24, 76, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A38"]
 atlas = ExtResource("1")
-region = Rect2(3600, 380, 448, 364)
-margin = Rect2(28, 16, 52, 36)
+region = Rect2(424, 716, 424, 348)
+margin = Rect2(40, 24, 76, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A39"]
 atlas = ExtResource("1")
-region = Rect2(0, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(848, 716, 424, 348)
+margin = Rect2(40, 24, 76, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A40"]
 atlas = ExtResource("1")
-region = Rect2(444, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(1272, 716, 424, 348)
+margin = Rect2(40, 24, 76, 52)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A41"]
 atlas = ExtResource("1")
-region = Rect2(888, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(1696, 716, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A42"]
 atlas = ExtResource("1")
-region = Rect2(1332, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(2120, 716, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A43"]
 atlas = ExtResource("1")
-region = Rect2(1776, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(2544, 716, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A44"]
 atlas = ExtResource("1")
-region = Rect2(2220, 752, 444, 364)
-margin = Rect2(32, 16, 56, 36)
+region = Rect2(2968, 716, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A45"]
 atlas = ExtResource("1")
-region = Rect2(888, 1116, 444, 360)
-margin = Rect2(32, 20, 56, 40)
+region = Rect2(3392, 716, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A46"]
 atlas = ExtResource("1")
-region = Rect2(1332, 1116, 444, 360)
-margin = Rect2(32, 20, 56, 40)
+region = Rect2(0, 1064, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A47"]
 atlas = ExtResource("1")
-region = Rect2(1776, 1116, 444, 360)
-margin = Rect2(32, 20, 56, 40)
+region = Rect2(424, 1064, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A48"]
 atlas = ExtResource("1")
-region = Rect2(2220, 1116, 444, 360)
-margin = Rect2(32, 20, 56, 40)
+region = Rect2(848, 1064, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A49"]
 atlas = ExtResource("1")
-region = Rect2(2664, 1116, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(1272, 1064, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A50"]
 atlas = ExtResource("1")
-region = Rect2(3104, 1116, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(1696, 1064, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A51"]
 atlas = ExtResource("1")
-region = Rect2(3544, 1116, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(2120, 1064, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A52"]
 atlas = ExtResource("1")
-region = Rect2(0, 1480, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(2540, 1064, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A53"]
 atlas = ExtResource("1")
-region = Rect2(440, 1480, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(2960, 1064, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A54"]
 atlas = ExtResource("1")
-region = Rect2(880, 1480, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(3380, 1064, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A55"]
 atlas = ExtResource("1")
-region = Rect2(2256, 380, 448, 368)
-margin = Rect2(28, 16, 52, 32)
+region = Rect2(432, 364, 436, 352)
+margin = Rect2(32, 24, 64, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A56"]
 atlas = ExtResource("1")
-region = Rect2(2664, 752, 448, 364)
-margin = Rect2(28, 20, 52, 36)
+region = Rect2(868, 364, 436, 352)
+margin = Rect2(32, 24, 64, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A57"]
 atlas = ExtResource("1")
-region = Rect2(1320, 1480, 448, 360)
-margin = Rect2(28, 20, 52, 40)
+region = Rect2(1304, 364, 432, 352)
+margin = Rect2(36, 24, 68, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A58"]
 atlas = ExtResource("1")
-region = Rect2(1768, 1480, 448, 360)
-margin = Rect2(28, 20, 52, 40)
+region = Rect2(1736, 364, 428, 352)
+margin = Rect2(36, 24, 72, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A59"]
 atlas = ExtResource("1")
-region = Rect2(2216, 1480, 448, 360)
-margin = Rect2(28, 20, 52, 40)
+region = Rect2(0, 1408, 428, 344)
+margin = Rect2(36, 28, 72, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A60"]
 atlas = ExtResource("1")
-region = Rect2(2664, 1480, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(428, 1408, 428, 344)
+margin = Rect2(36, 28, 72, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A61"]
 atlas = ExtResource("1")
-region = Rect2(3108, 1480, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(856, 1408, 428, 344)
+margin = Rect2(36, 28, 72, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A62"]
 atlas = ExtResource("1")
-region = Rect2(3552, 1480, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(1284, 1408, 428, 344)
+margin = Rect2(36, 28, 72, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A63"]
 atlas = ExtResource("1")
-region = Rect2(0, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(1712, 1408, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A64"]
 atlas = ExtResource("1")
-region = Rect2(444, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(2136, 1408, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A65"]
 atlas = ExtResource("1")
-region = Rect2(888, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(2560, 1408, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A66"]
 atlas = ExtResource("1")
-region = Rect2(1332, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(2984, 1408, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A67"]
 atlas = ExtResource("1")
-region = Rect2(1776, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(3408, 1408, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A68"]
 atlas = ExtResource("1")
-region = Rect2(2220, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(0, 1752, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A69"]
 atlas = ExtResource("1")
-region = Rect2(3112, 752, 444, 364)
-margin = Rect2(28, 20, 56, 36)
+region = Rect2(424, 1752, 424, 344)
+margin = Rect2(40, 28, 76, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A70"]
 atlas = ExtResource("1")
-region = Rect2(2664, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(848, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A71"]
 atlas = ExtResource("1")
-region = Rect2(3556, 752, 444, 364)
-margin = Rect2(28, 20, 56, 36)
+region = Rect2(1268, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A72"]
 atlas = ExtResource("1")
-region = Rect2(0, 1116, 444, 364)
-margin = Rect2(28, 20, 56, 36)
+region = Rect2(1688, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A73"]
 atlas = ExtResource("1")
-region = Rect2(444, 1116, 444, 364)
-margin = Rect2(28, 20, 56, 36)
+region = Rect2(2108, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A74"]
 atlas = ExtResource("1")
-region = Rect2(3108, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(2528, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A75"]
 atlas = ExtResource("1")
-region = Rect2(3552, 1840, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(2948, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A76"]
 atlas = ExtResource("1")
-region = Rect2(0, 2200, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(3368, 1752, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A77"]
 atlas = ExtResource("1")
-region = Rect2(444, 2200, 444, 360)
-margin = Rect2(28, 20, 56, 40)
+region = Rect2(0, 2096, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A78"]
 atlas = ExtResource("1")
-region = Rect2(888, 2200, 440, 360)
-margin = Rect2(32, 20, 60, 40)
+region = Rect2(420, 2096, 420, 344)
+margin = Rect2(40, 28, 80, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A79"]
 atlas = ExtResource("1")
-region = Rect2(1328, 2200, 436, 360)
-margin = Rect2(32, 20, 64, 40)
+region = Rect2(840, 2096, 420, 340)
+margin = Rect2(40, 32, 80, 60)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="A80"]
 atlas = ExtResource("1")
-region = Rect2(1764, 2200, 436, 360)
-margin = Rect2(32, 20, 64, 40)
+region = Rect2(1260, 2096, 420, 340)
+margin = Rect2(40, 32, 80, 60)
 filter_clip = true
 
 [resource]

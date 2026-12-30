@@ -1,6 +1,8 @@
 // Szklany zbiornik z Ektoplazmą (walec promień 0,585, y −0,66…0,60) – shadery z ../../demon_capsule/scene.js; w cieczy pływa duszek (tekstura).
 // DROPS – krople i korona: układ zbiornika na obrazie (org: x, y, skala, obrót).
-import { THREE, NOISE } from '/kit_ecto_czas/kit.js';
+import { THREE, NOISE, P } from '/kit_ecto_czas/kit.js';
+import * as MT from '/kit_ecto_czas/matte.js';
+import * as FLUID from '/matte_fluid.js';
 import { canvas as ghost } from '/big_souls/ghost.js';
 // --- ciecz ---
 const LOW = -0.66, TOP = 0.60, RL = 0.585;
@@ -11,7 +13,7 @@ const SURF = `uniform float t, level, slosh, dip; uniform vec2 wave;
 float surf(vec2 q){ float r = length(q), k = 15.; float front = smoothstep(wave.y * 3.4 + .06, wave.y * 3.4 - .10, r);
   return level + slosh * q.x + wave.x * front * cos(r * k - wave.y * 34.) * (1. - .45 * r / .585) - dip * exp(-r * r * 26.) + .004 * sin(q.x * 17. + t * 6.) * cos(q.y * 13. - t * 5.); }`;
 const wallMat = new THREE.ShaderMaterial({ uniforms: U, transparent: true, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `${NOISE}${SURF}
+  fragmentShader: P ? MT.wall(P, NOISE, SURF) : `${NOISE}${SURF}
   uniform float foam, churn, glow, flash, hasDemon; uniform sampler2D demon; uniform vec4 dpos; uniform vec2 dscale; uniform vec4 bub[44]; varying vec3 p;
   vec4 dem(vec2 q){ vec2 v = q - dpos.xy; float c = cos(-dpos.z), s = sin(-dpos.z); v = mat2(c, s, -s, c) * v / dscale; vec2 uv = vec2(v.x / 1.6 + .5, (v.y + 1.05) / 2.); if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return vec4(0.); return texture2D(demon, uv); }
   void main(){
@@ -61,7 +63,7 @@ const discGeo = new THREE.CircleGeometry(RL, 128, 0, Math.PI * 2); discGeo.rotat
 const dense = (() => { const n = 90, m = 160, pos = [], idx = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const r = RL * i / n, a = j / m * Math.PI * 2; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j; idx.push(a, a + 1, a + m + 1, a + 1, a + m + 2, a + m + 1); } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setIndex(idx); return b; })();
 export const discs = [-1, 1].map((side) => { const m = new THREE.Mesh(dense, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, uniforms: { ...U, side: { value: side } },
   vertexShader: `${SURF} varying vec3 p, n; void main(){ vec2 q = position.xz; float e = .004, L = surf(q); p = vec3(q.x, L, q.y); n = normalize(vec3(surf(q - vec2(e, 0.)) - surf(q + vec2(e, 0.)), 2. * e, surf(q - vec2(0., e)) - surf(q + vec2(0., e)))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
-  fragmentShader: `${NOISE} uniform float side, glow, flash, foam, t; varying vec3 p, n; void main(){ if (p.z * side < 0.) discard; vec3 N = normalize(n), V = normalize(vec3(0., .16, 1.));
+  fragmentShader: P ? FLUID.disc(P, NOISE) : `${NOISE} uniform float side, glow, flash, foam, t; varying vec3 p, n; void main(){ if (p.z * side < 0.) discard; vec3 N = normalize(n), V = normalize(vec3(0., .16, 1.));
     float f = pow(1. - clamp(abs(dot(N, V)), 0., 1.), 2.); vec3 H = normalize(V + normalize(vec3(-.5, .9, .25))); float sp = pow(clamp(dot(N, H), 0., 1.), 40.);
     vec3 c = mix(vec3(.035, .13, .045), vec3(.21, .42, .19), clamp(.5 + 1.6 * dot(N, vec3(-.6, .1, .5)), 0., 1.)) * (.55 + .5 * f) + vec3(.8, 1., .85) * sp * .8 + vec3(.24, .7, .24) * (glow * .6 + flash);
     c = mix(c, vec3(.42, .64, .36), foam * smoothstep(.45, .75, fbm(p.xz * 14. + t))); c *= mix(1., .35, smoothstep(.50, .585, length(p.xz))); gl_FragColor = vec4(c, .96); }` })); m.renderOrder = side < 0 ? 2 : 4; return m; });
@@ -69,9 +71,9 @@ export const discs = [-1, 1].map((side) => { const m = new THREE.Mesh(dense, new
 const glassGeo = new THREE.CylinderGeometry(0.61, 0.61, 1.24, 160, 1, true); glassGeo.translate(0, -0.03, 0);
 const GV = 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 const back = new THREE.Mesh(glassGeo, new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, transparent: true, depthWrite: false, vertexShader: GV,
-  fragmentShader: `${NOISE} uniform float glow, flash, t; varying vec3 p; void main(){ float nx = p.x / .61; vec3 c = mix(vec3(.006, .011, .010), vec3(.022, .048, .034), 1. - abs(nx)) + vec3(.04, .16, .04) * (glow + flash); gl_FragColor = vec4(c, .80); }` })); back.renderOrder = 1;
+  fragmentShader: P ? FLUID.back(P) : `${NOISE} uniform float glow, flash, t; varying vec3 p; void main(){ float nx = p.x / .61; vec3 c = mix(vec3(.006, .011, .010), vec3(.022, .048, .034), 1. - abs(nx)) + vec3(.04, .16, .04) * (glow + flash); gl_FragColor = vec4(c, .80); }` })); back.renderOrder = 1;
 export const front = new THREE.Mesh(glassGeo, new THREE.ShaderMaterial({ uniforms: { ...U, sweep: { value: -2 } }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: GV,
-  fragmentShader: `${NOISE} uniform float glow, flash, sweep, t; varying vec3 p; void main(){ float nx = p.x / .61, y = p.y; float a = asin(clamp(nx, -1., 1.));
+  fragmentShader: P ? FLUID.front(P) : `${NOISE} uniform float glow, flash, sweep, t; varying vec3 p; void main(){ float nx = p.x / .61, y = p.y; float a = asin(clamp(nx, -1., 1.));
     float sm = .72 + .5 * fbm(vec2(a * 5., y * 2.2) + 4.);                                       // smugi na szkle
     float win = smoothstep(-.98, -.90, a) * smoothstep(-.60, -.70, a) * smoothstep(-.50, -.38, y) * smoothstep(.50, .40, y); win *= .62 + .38 * smoothstep(-.4, .45, y);
     win *= 1. - .85 * smoothstep(.012, .004, abs(y - .19));                                       // szczeblina okna
@@ -83,7 +85,7 @@ export const front = new THREE.Mesh(glassGeo, new THREE.ShaderMaterial({ uniform
     gl_FragColor = vec4(c, clamp(edge * .55, 0., 1.)); }` })); front.renderOrder = 6;
 export const SEG = 64;
 export const dropU = { n: { value: 0 }, a: { value: Array.from({ length: SEG }, () => new THREE.Vector4()) }, r: { value: Array.from({ length: SEG }, () => new THREE.Vector2()) }, glow: U.glow, org: { value: new THREE.Vector4(0, 0, 1, 0) }, cr: { value: new THREE.Vector4() } };  // cr: wysokość, postęp, podstawa, czas korony
-export const DROPS = `${NOISE} uniform vec4 cr; uniform int n; uniform vec4 a[${SEG}]; uniform vec2 r[${SEG}]; uniform float glow; uniform vec4 org; varying vec2 p; vec2 P;
+export const DROPS = P ? MT.drop(P, NOISE, SEG) : `${NOISE} uniform vec4 cr; uniform int n; uniform vec4 a[${SEG}]; uniform vec2 r[${SEG}]; uniform float glow; uniform vec4 org; varying vec2 p; vec2 P;
   float rad;                                                                          // promień kropli w tym miejscu (średnia ważona)
   float field(vec2 q){ float d = 0., w = 0.; for (int i = 0; i < ${SEG}; i++) { if (i >= n) break; vec2 A = a[i].xy, B = a[i].zw - A, v = q - A; float h = clamp(dot(v, B) / (dot(B, B) + 1e-6), 0., 1.), R = mix(r[i].x, r[i].y, h), e = length(v - B * h) - R, k = exp(-e * 90.); d += k; w += k * R; } rad = w / (d + 1e-9); return -log(d + 1e-9) / 90.; }
   vec4 sheet(float s){                                                               // błona korony: s = 1 przód, -1 tył walca

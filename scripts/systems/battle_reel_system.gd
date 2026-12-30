@@ -24,6 +24,7 @@
 # Ladunki (charges, both): komplet przy wejsciu w tryb battle, potem +1 co charge_every_s (stoi w pauzie).
 # Kto rzuca (autor 27.12.2026): pelna komora rzuca sama; z obiema czesciami wyzwalacza czeka gotowa, az gracz ja kliknie
 # (akcja battle_cast {spell}) – battle_trigger.gd. Po ostatniej walce pietra (boss) i na nowym pietrze komory sa puste.
+# Zepsuty beben (ReelSystem.dud_next, event broken_drum): krecenie placi, ale nie laduje komor i nie rzuca zaklec.
 # W trybie battle pull_lever i moc klasy sa wylaczone (battle_mode). Zdarzenia: battle_reels_spun, spell_cast.
 class_name BattleReelSystem
 extends RefCounted
@@ -322,7 +323,7 @@ func to_json() -> Dictionary:
 		"last": _last_json(), "active": running, "spell_pause_s": _pauses_json(),
 		"bounty": bounty.to_json(), "smoke": smoke.to_json(),
 		"brawl": brawl.to_json(), "blame": blame.to_json(), "bomb": bomb.to_json(),
-		"trigger": trigger.to_json(),
+		"trigger": trigger.to_json(), "dud_next": Run.reels.dud_next,
 	}
 
 
@@ -423,14 +424,18 @@ func pull() -> Dictionary:
 	for _i in ReelSystem.cols() * ReelSystem.rows():
 		grid.append(str(Rng.pick_weighted(STREAM, ids, weights)))
 	last_gained = {}
-	last_spells = [] if BattleTrigger.manual() else trigger.take(meter_ids())
-	last_spells.append_array(_collect() if collects() else spells_for(grid))
+	last_spells = []
+	var dud := Run.reels.take_dud()
+	if not dud:
+		if not BattleTrigger.manual():
+			last_spells = trigger.take(meter_ids())
+		last_spells.append_array(_collect() if collects() else spells_for(grid))
 	last_lines = []
 	for s: Dictionary in last_spells:
 		last_lines.append_array(s["lines"])
 	last_lines.sort()
 	var payload := {"grid": grid.duplicate(), "charges": charges, "mode": str(_cfg("mode", MODE_COLLECT)),
-		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json(),
+		"stake": stake, "pay": _pay(), "cost": price, "meters": meters_json(), "dud": dud,
 		"fuel": BattleFuel.to_json(price, cost(1))}.merged(_last_json())
 	EventBus.emit(&"battle_reels_spun", payload)
 	Run.phase.ability.on_reels_spun(payload)

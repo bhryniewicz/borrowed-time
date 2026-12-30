@@ -17,17 +17,17 @@ python3 -B pack.py RAW && godot --headless --import
 
 Małe taśmy symbolu na bębnach (styl ikon): `../ikony/G1/kapsula/`.
 
-## Wersje matowe B1 / B2 (30.12.2026, próba do wyboru – nie podpięte w grze)
+## Wygląd matowy (30.12.2026) – w grze jest `mat_b2`, wybór autora
 
-Ten sam ruch i kadr, wygląd z presetu. Bez `--mat` render jest identyczny jak dotąd.
+Ten sam ruch i kadr, wygląd z presetu. Bez `--mat` render daje wersję błyszczącą
+(taśmy: `art/v3/archiwum_pokazy_blyszczace/`; `pack.py` nadpisałby nią taśmę gry).
 
 - `mat_presets.json` – presety `mat_b1` (lekko stonowana) i `mat_b2` (najprostsza) z opisem pól.
 - `mat_presets.js` – `loadPreset`, `matte` (metal w 4 tonach), `lights`, `toneGLSL` (tony cieczy i dymu). Do każdej sceny
   three.js; `matte` odwraca tonowanie ACES tej sceny – scena bez niego ustawia `P.metal.aces = false` i `toneGLSL(P, false)`.
 - `mat_post.py` – po renderze: `finish(rgba, rozmiar, preset("mat_b2"))` (kontur sylwetki, wygładzenie malarskie, poświata).
-- `matte_fluid.js` – ciecz, szkło, krople, dym i łuna tylko tej kapsuły; `pack_mat.py` – taśmy `survivor_b1|b2[_glow]`.
+- `matte_fluid.js` – ciecz, szkło, krople, dym i łuna tylko tej kapsuły; `pack_mat.py` – taśmy: `b2` → `survivor[_glow]` (gra), `b1` → próba `survivor_b1[_glow]`.
 
 ```
 node render.mjs --mat=mat_b2 --out=RAW ; python3 -B pack_mat.py b2 RAW
-sonda: reel_bonus_probe.tscn … -- --resume --only=survivor --variant=b2
 ```

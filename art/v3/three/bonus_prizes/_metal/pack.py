@@ -1,5 +1,5 @@
 """Pokazy nagród z metalu (big_coin, big_scrap): klatki z render.mjs → gładkie taśmy gry (webp, filtr liniowy).
-python3 pack.py <nagroda> DIR [--q=78,84] ; potem import Godota (pliki .import: compress/mode=2, high_quality – BC7).
+python3 -B pack.py <nagroda> DIR --mat=mat_b2 [--q=78,84] (bez --mat: wersja błyszcząca – nadpisuje taśmę gry) ; potem import Godota (pliki .import: compress/mode=2, high_quality – BC7).
 Wyjście: assets/anim/reels_drum_prize/<nagroda>.webp (bryła, 1 px = 1 px gry), <nagroda>_glow.webp (łuna, ×2,4) + .tres i wpisy
 `reel_drum_prize_<nagroda>[_glow]` w data/assets.json; pole `show` istniejącego wpisu zostaje (SHOW – tylko przy pierwszym)."""
 import json
@@ -12,6 +12,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "demon_capsule"))
+import mat_post  # noqa: E402
+
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, PAD = 30, 4096, 2
 NOTE = {"big_coin": "pokaz dużych monet: wielka moneta z czaszką wbija się na sztorc, wiruje, spod niej bije fontanna monet i spada w stos (fizyka)",
@@ -24,10 +27,13 @@ SHOW = {"big_coin": {"fly": 0, "accent": "gold", "shake": [["drop", 3, 0.12], ["
 TAPES = {"": dict(src="body", size=(1000, 1000), scale=1, bloom=5), "_glow": dict(src="glow", size=(500, 400), scale=2.4, bloom=0)}
 
 
-def load(p, size, bloom):
+def load(p, size, bloom, mat=None):
     a = np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) / 255
     a[..., :3] *= a[..., 3:]
-    a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)
+    if mat:  # promień wygładzenia presetu liczony jest dla renderu ×2, a ten jest 1:1
+        a, bloom = mat_post.finish(cv2.resize(a, (size[0] * 2, size[1] * 2), interpolation=cv2.INTER_LINEAR), size, mat), 0
+    else:
+        a = cv2.resize(a, size, interpolation=cv2.INTER_AREA)
     if bloom:  # miękka poświata najjaśniejszych miejsc
         hot = np.clip(a[..., :3] - 0.55, 0, 1) * 0.9
         b = 0.5 * cv2.GaussianBlur(hot, (0, 0), bloom) + 0.35 * cv2.GaussianBlur(hot, (0, 0), bloom * 3)
@@ -90,12 +96,13 @@ def manifest(e):
 def main():
     prize, raw = sys.argv[1], Path(sys.argv[2])
     qs = next((a[4:] for a in sys.argv if a.startswith("--q=")), "78,84").split(",")
+    mat = next((a[6:] for a in sys.argv if a.startswith("--mat=")), "")
     ev = json.loads((raw / "events.json").read_text())
     n = ev.pop("end")
     old = {e["id"]: e for e in json.loads((ROOT / "data/assets.json").read_text())["assets"]}
     for (tail, t), q in zip(TAPES.items(), qs):
         k, size = prize + tail, t["size"]
-        fr = [load(raw / f"{i:03d}_{t['src']}.png", size, t["bloom"]) for i in range(n)]
+        fr = [load(raw / f"{i:03d}_{t['src']}.png", size, t["bloom"], mat_post.preset(mat) if mat and not tail else None) for i in range(n)]
         regs, high = layout(fr)
         sheet = np.zeros((high, WIDE, 4), np.uint8)
         for f, (x, y, x0, y0, w, h) in zip(fr, regs):
@@ -111,7 +118,7 @@ def main():
             e["show"] = was["show"] if was.get("filter") == "linear" else SHOW[prize]  # dźwięki i światło – zostają z manifestu
         note = NOTE[prize] + ". Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno" if not tail else f"łuna, snopy, cień na posadzce i kurz pod `reel_drum_prize_{prize}`: ten sam czas i środek"
         e.update({"spriteframes": f"{DIR}/{k}.tres", "animations": [k], "layer": "prize_icon", "status": "placeholder",
-                  "source": f"three.js: art/v3/three/bonus_prizes/{prize}/", "note": note})
+                  "source": f"three.js: art/v3/three/bonus_prizes/{prize}/" + (f" (preset {mat})" if mat else ""), "note": note})
         manifest(e)
         print(k, sheet.shape[1::-1], n, "kl.", f"{p.stat().st_size / 1e6:.2f} MB, BC7 {sheet.size / 4 / 1e6:.1f} MB", ev)
 

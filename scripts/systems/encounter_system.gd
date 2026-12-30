@@ -3,17 +3,25 @@
 # PhaseSystem.encounter; rodzaj = rodzaj wezla trasy:
 #   crystal – Paser: kilka wymian „oddajesz X, dostajesz krysztal”, najwyzej jedna (encounters/crystal_trade.gd);
 #   gift – ktos daje jedna rzecz za darmo (encounters/gift.gd);
-#   wager – diabel stawia czesc jednej z walut gracza na rzut moneta (encounters/wager.gd).
+#   wager – diabel stawia czesc jednej z walut gracza na rzut moneta (encounters/wager.gd);
+#   zle eventy, tylko w pokoju „?” (Route.BAD; wspolne akcje encounter_accept i encounter_pay: encounters/bad_event.gd):
+#   saboteur, capsule_escape, broken_drum, clockmaker. Po decyzji: zdarzenie encounter_resolved.
 # Tresc losuje sie przy wejsciu (strumien encounter; rzut zakladu: wager) i siedzi w zwyklych slownikach (`data`,
 # `result`), wiec zapis w srodku spotkania niczego nie losuje od nowa. Zegar stoi (nakladka i pauza encounter).
 # Wyjscie zawsze wolne, takze przed decyzja: leave_encounter = przejscie dalej na pasku trasy (PlayWait.ADVANCE).
-# Nieodebrany dar wpada wtedy sam. Miejsca na pietrze: FloorGen._put_encounters. Liczby: phase.route.encounters.
+# Nieodebrany dar wpada wtedy sam, a zly event dzieje sie tak, jakby gracz go przyjal. Miejsca na
+# pietrze: FloorGen._put_encounters. Liczby: phase.route.encounters.
 extends RefCounted
 
 const Route := preload("res://scripts/systems/floor_route.gd")
 const CrystalTrade := preload("res://scripts/systems/encounters/crystal_trade.gd")
 const Gift := preload("res://scripts/systems/encounters/gift.gd")
 const Wager := preload("res://scripts/systems/encounters/wager.gd")
+const Bad := preload("res://scripts/systems/encounters/bad_event.gd")
+const Saboteur := preload("res://scripts/systems/encounters/saboteur.gd")
+const CapsuleEscape := preload("res://scripts/systems/encounters/capsule_escape.gd")
+const BrokenDrum := preload("res://scripts/systems/encounters/broken_drum.gd")
+const Clockmaker := preload("res://scripts/systems/encounters/clockmaker.gd")
 const PATH := Route.ENCOUNTER_PATH
 const STREAM := Route.ENCOUNTER_STREAM
 const KIND: StringName = &"encounter"
@@ -21,7 +29,8 @@ const ACTION_LEAVE: StringName = &"leave_encounter"
 const FROM_ROUTE := "route"
 const FROM_MYSTERY := "mystery"
 ## Rodzaj -> czesc z draw() ({} = nie ma czego zaproponowac), actions(data), decide(data, params) i ACTION.
-const PARTS := {Route.CRYSTAL: CrystalTrade, Route.GIFT: Gift, Route.WAGER: Wager}
+const PARTS := {Route.CRYSTAL: CrystalTrade, Route.GIFT: Gift, Route.WAGER: Wager, Route.SABOTEUR: Saboteur,
+	Route.CAPSULE_ESCAPE: CapsuleEscape, Route.BROKEN_DRUM: BrokenDrum, Route.CLOCKMAKER: Clockmaker}
 
 ## Rodzaj trwajacego spotkania ("" = zadne).
 var kind: String = ""
@@ -36,8 +45,11 @@ static func _value(key: String, default: Variant = 0) -> Variant:
 	return DB.balance.get_value(PATH + key, default)
 
 
-## Czy to spotkanie ma teraz sens (pokoj „?”): wlaczone, nie bylo go jeszcze na pietrze, diabel ma o co grac.
+## Czy to spotkanie ma teraz sens (pokoj „?”): wlaczone, nie bylo go jeszcze na pietrze, diabel ma o co grac,
+## a zly event ma co popsuc.
 static func can_open(what: String, plan: Array) -> bool:
+	if Route.BAD.has(what) and not PARTS[what].possible():
+		return false
 	return Route.encounters_left(what, plan) and (what != Route.WAGER or not Wager.currencies().is_empty())
 
 
@@ -79,15 +91,17 @@ static func action(id: StringName, params: Dictionary, cost: Dictionary, why: St
 
 
 ## Decyzja gracza (jedna na spotkanie); spotkanie trwa dalej, az gracz pojdzie dalej.
-func decide(params: Dictionary) -> Dictionary:
-	result = PARTS[kind].decide(data, params)
+func decide(params: Dictionary, id: StringName = &"") -> Dictionary:
+	result = PARTS[kind].decide(data, params.merged({"pay": id == Bad.ACTION_PAY}))
+	if Route.BAD.has(kind):
+		EventBus.emit(&"encounter_resolved", {"depth": Run.phase.depth, "kind": kind}.merged(result.duplicate(true)))
 	return result.duplicate(true)
 
 
 ## Gracz idzie dalej.
 func leave(p: PhaseSystem) -> void:
 	var used := not result.is_empty()
-	if kind == Route.GIFT and not used:
+	if not used and (kind == Route.GIFT or Route.BAD.has(kind)):
 		decide({})
 	EventBus.emit(&"encounter_closed", {"depth": p.depth, "wave": p.wave_idx + 1, "kind": kind, "used": used})
 	close()
@@ -108,8 +122,9 @@ static func validate(keys: Dictionary) -> Array[String]:
 			or int(_value("max_same_per_floor", -1)) < 0:
 		out.append(where + "enabled true|false, chance 0–1, max_per_floor i max_same_per_floor >= 0")
 	for what: String in Route.ENCOUNTERS:
-		if float(_value("weights." + what, -1.0)) < 0.0:
-			out.append("%sweights.%s: waga >= 0" % [where, what])
+		var share := ("bad.weights." if Route.BAD.has(what) else "weights.") + what
+		if float(_value(share, -1.0)) < 0.0:
+			out.append("%s%s: waga >= 0" % [where, share])
 		check_keys(out, where + what, _value(what, {}), keys)
 		out.append_array(PARTS[what].validate(where + what, keys))
 	return out

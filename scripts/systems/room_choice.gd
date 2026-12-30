@@ -8,7 +8,9 @@
 # Drzwi „?” (kind mystery; autor 29.12.2026, phase.route.choice.mystery): zastepuja jedne ze zwyklych drzwi. Pokoj
 #   losuje sie DOPIERO przy wejsciu (osobny strumien `mystery`), wiec przed wyborem nie ma go nigdzie w stanie. Pula:
 #   wszystkie pokoje, ktore maja teraz sens, i mini-boss (takze tuz po innym albo tuz przed innym mini-bossem); nigdy
-#   boss glowny; do tego spotkania (EncounterSystem), ktorych na zwyklych drzwiach nie ma. Po wejsciu: zdarzenie
+#   boss glowny; do tego spotkania (EncounterSystem), ktorych na zwyklych drzwiach nie ma, i zle eventy (Route.BAD),
+#   ktorych nie ma nigdzie indziej: jedna waga BAD_GROUP na wszystkie, dzielona miedzy mozliwe teraz wedlug
+#   encounters.bad.weights – udzial zlych nie zalezy od tego, ile ich moze sie trafic. Po wejsciu: zdarzenie
 #   room_mystery_revealed, pole revealed, wpis planu z mystery = true; dalej to
 #   zwykly pokoj tego rodzaju.
 # Pokoj „?” na trasie (przystanek mystery; autor 30.12.2026, mystery.route, miejsca: FloorGen): to samo bez drzwi i bez
@@ -29,6 +31,9 @@ const KINDS: Array[String] = [Route.BATTLE, Route.SHOP, Route.EVENT]
 ## Drzwi „?”: id i rodzaj naraz.
 const MYSTERY := Route.MYSTERY
 const MYSTERY_STREAM := Route.MYSTERY_STREAM
+## Pozycja mystery.weights: wszystkie zle eventy razem.
+const BAD_GROUP := "bad"
+const BAD_WEIGHTS := Route.ENCOUNTER_PATH + "bad.weights"
 ## Zdarzenie room_mystery_revealed, pole source: drzwi na „Co dalej?” albo przystanek trasy.
 const FROM_DOOR := "door"
 const FROM_ROUTE := "route"
@@ -124,8 +129,24 @@ static func mystery_pool(p: PhaseSystem) -> Dictionary:
 	var weights: Dictionary = _value("mystery.weights", {})
 	var out := {}
 	for id: String in weights:
-		if ids.has(id) and float(weights[id]) > 0.0:
+		if id == BAD_GROUP:
+			out.merge(_bad_pool(ids, float(weights[id])))
+		elif ids.has(id) and float(weights[id]) > 0.0:
 			out[id] = float(weights[id])
+	return out
+
+
+## Zle eventy z listy `ids` -> waga; razem `total`.
+static func _bad_pool(ids: Array, total: float) -> Dictionary:
+	var shares: Dictionary = DB.balance.get_value(BAD_WEIGHTS, {})
+	var able := shares.keys().filter(func(id: String) -> bool: return ids.has(id) and float(shares[id]) > 0.0)
+	var sum := 0.0
+	for id: String in able:
+		sum += float(shares[id])
+	var out := {}
+	for id: String in able:
+		if total > 0.0:
+			out[id] = total * float(shares[id]) / sum
 	return out
 
 
@@ -260,9 +281,10 @@ static func _validate_mystery(where: String, pool: Dictionary) -> Array[String]:
 	var weights: Dictionary = _value("mystery.weights", {})
 	var battles := 0
 	for id: String in weights:
-		var extra := id == Route.MINI_BOSS or Route.ENCOUNTERS.has(id)
+		var extra := id == Route.MINI_BOSS or id == BAD_GROUP or Route.ENCOUNTERS.has(id)
 		if not extra and not pool.has(id):
-			out.append("%s.weights.%s: id z pool, %s albo %s" % [where, id, Route.MINI_BOSS, Route.ENCOUNTERS])
+			out.append("%s.weights.%s: id z pool, %s, %s albo %s" % [where, id, Route.MINI_BOSS, BAD_GROUP,
+				Route.ENCOUNTERS])
 		elif float(weights[id]) < 0.0:
 			out.append("%s.weights.%s: waga >= 0" % [where, id])
 		elif not extra and str(pool[id].get("kind", "")) == Route.BATTLE:

@@ -35,6 +35,11 @@ static func round_start(ticks: int) -> int:
 	return ceili(float(ticks) / step) * step if step > 0 else ticks
 
 
+## Czas startowy krotszy o `seconds_off` sekund, juz po zaokragleniu – licznik pokazuje dokladnie tyle mniej.
+static func cut(ticks: int, seconds_off: int) -> int:
+	return maxi(1, ticks - DB.balance.s_to_ticks(seconds_off))
+
+
 func holds() -> bool:
 	return held
 

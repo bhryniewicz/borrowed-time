@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "reel_drum_prize_survivor_glow",
+    "file": "assets/anim/reels_drum_prize/survivor_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/survivor_glow.tres",
+    "animations": [
+      "survivor_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/",
+    "note": "łuna, snopy, dym i drobiny za kapsułą (`reel_drum_prize_survivor`): ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_survivor_b1",
+    "file": "assets/anim/reels_drum_prize/survivor_b1.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "events": {
+      "snap": 8,
+      "hit": 27,
+      "lid": 38,
+      "out": 75,
+      "still": 70
+    },
+    "show": {
+      "fly": 0.28,
+      "accent": "grace-dark",
+      "shake": [
+        [
+          "hit",
+          4,
+          0.16
+        ]
+      ],
+      "win": "big_souls",
+      "cues": [
+        [
+          "alembic_glass",
+          "snap",
+          0,
+          6
+        ],
+        [
+          "machine_acid_vat_hit",
+          "hit",
+          0,
+          3
+        ],
+        [
+          "alembic_land",
+          "lid",
+          0,
+          3
+        ],
+        [
+          "loot_souls",
+          "out",
+          0,
+          0
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/survivor_b1.tres",
+    "animations": [
+      "survivor_b1"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b1)",
+    "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor` w wersji matowej – lekko stonowana: bryła nadal przestrzenna, metal matowy, jeden pas na szkle, spokojniejsza ciecz"
+  },
+  {
+    "id": "reel_drum_prize_survivor_b1_glow",
+    "file": "assets/anim/reels_drum_prize/survivor_b1_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/survivor_b1_glow.tres",
+    "animations": [
+      "survivor_b1_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b1)",
+    "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor_glow` w wersji matowej – lekko stonowana: bryła nadal przestrzenna, metal matowy, jeden pas na szkle, spokojniejsza ciecz"
+  },
+  {
+    "id": "reel_drum_prize_survivor_b2",
+    "file": "assets/anim/reels_drum_prize/survivor_b2.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "events": {
+      "snap": 8,
+      "hit": 27,
+      "lid": 38,
+      "out": 75,
+      "still": 70
+    },
+    "show": {
+      "fly": 0.28,
+      "accent": "grace-dark",
+      "shake": [
+        [
+          "hit",
+          4,
+          0.16
+        ]
+      ],
+      "win": "big_souls",
+      "cues": [
+        [
+          "alembic_glass",
+          "snap",
+          0,
+          6
+        ],
+        [
+          "machine_acid_vat_hit",
+          "hit",
+          0,
+          3
+        ],
+        [
+          "alembic_land",
+          "lid",
+          0,
+          3
+        ],
+        [
+          "loot_souls",
+          "out",
+          0,
+          0
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/survivor_b2.tres",
+    "animations": [
+      "survivor_b2"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
+    "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor` w wersji matowej – wyraźnie prostsza, najbliżej ilustracji gry: 4 płaskie tony z miękkim przejściem, gruby kontur, bez poświaty"
+  },
+  {
+    "id": "reel_drum_prize_survivor_b2_glow",
+    "file": "assets/anim/reels_drum_prize/survivor_b2_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/survivor_b2_glow.tres",
+    "animations": [
+      "survivor_b2_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/ (preset mat_b2)",
+    "note": "PRÓBA do wyboru autora, nie podpięta w grze: `reel_drum_prize_survivor_glow` w wersji matowej – wyraźnie prostsza, najbliżej ilustracji gry: 4 płaskie tony z miękkim przejściem, gruby kontur, bez poświaty"
+  },
+  {
+    "id": "reel_drum_prize_big_coin_glow",
+    "file": "assets/anim/reels_drum_prize/big_coin_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 86,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 23,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/big_coin_glow.tres",
+    "animations": [
+      "big_coin_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_coin/",
+    "note": "łuna, snopy, cień na posadzce i kurz pod `reel_drum_prize_big_coin`: ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_big_scrap",
+    "file": "assets/anim/reels_drum_prize/big_scrap.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 80,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 36,
+    "gore": "none",
+    "events": {
+      "drop1": 12,
+      "drop2": 20,
+      "drop3": 28,
+      "hit": 36,
+      "still": 64,
+      "out": 73
+    },
+    "show": {
+      "fly": 0,
+      "accent": "alarm",
+      "shake": [
+        [
+          "drop1",
+          2,
+          0.08
+        ],
+        [
+          "drop2",
+          2,
+          0.08
+        ],
+        [
+          "drop3",
+          3,
+          0.1
+        ],
+        [
+          "hit",
+          7,
+          0.26
+        ]
+      ],
+      "fade": true,
+      "cues": [
+        [
+          "machine_resonance_cage_hit",
+          "drop1",
+          0,
+          0
+        ],
+        [
+          "machine_horn_crusher_hit",
+          "drop2",
+          0,
+          0
+        ],
+        [
+          "machine_resonance_cage_hit",
+          "drop3",
+          0,
+          1
+        ],
+        [
+          "trap_mech_place",
+          "hit",
+          0,
+          0
+        ],
+        [
+          "skill_repair_hit",
+          "hit",
+          0.08,
+          -4
+        ],
+        [
+          "alembic_land",
+          "out",
+          0,
+          -5
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/big_scrap.tres",
+    "animations": [
+      "big_scrap"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_scrap/",
+    "note": "pokaz dużej liczby Zaworów: dziewięć czerwonych kół spada jedno na drugie, dziesiąte, największe, siada na szczycie i się zakręca (fizyka). Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+  },
+  {
+    "id": "reel_drum_prize_big_scrap_glow",
+    "file": "assets/anim/reels_drum_prize/big_scrap_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 80,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 36,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/big_scrap_glow.tres",
+    "animations": [
+      "big_scrap_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_scrap/",
+    "note": "łuna, snopy, cień na posadzce i kurz pod `reel_drum_prize_big_scrap`: ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_survivor",
+    "file": "assets/anim/reels_drum_prize/survivor.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 27,
+    "gore": "none",
+    "events": {
+      "snap": 8,
+      "hit": 27,
+      "lid": 38,
+      "out": 75,
+      "still": 70
+    },
+    "show": {
+      "fly": 0.28,
+      "accent": "grace-dark",
+      "shake": [
+        [
+          "hit",
+          4,
+          0.16
+        ]
+      ],
+      "win": "big_souls",
+      "cues": [
+        [
+          "alembic_glass",
+          "snap",
+          0,
+          6
+        ],
+        [
+          "machine_acid_vat_hit",
+          "hit",
+          0,
+          3
+        ],
+        [
+          "alembic_land",
+          "lid",
+          0,
+          3
+        ],
+        [
+          "loot_souls",
+          "out",
+          0,
+          0
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/survivor.tres",
+    "animations": [
+      "survivor"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/demon_capsule/",
+    "note": "duży pokaz złapanego demona (wielki bęben i linia na automacie): kapsuła się otwiera, demon spada w zieloną ciecz, plusk, pokrywa się zatrzaskuje, kapsuła skacze i świeci. Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+  },
+  {
+    "id": "reel_drum_prize_big_blood",
+    "file": "assets/anim/reels_drum_prize/big_blood.png",
+    "category": "Animacje",
+    "size": [
+      440,
+      320
+    ],
+    "anchor": [
+      220,
+      160
+    ],
+    "scale": 3,
+    "frames": 45,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 21,
+    "gore": "full",
+    "events": {
+      "hit": 21,
+      "out": 39,
+      "still": 0
+    },
+    "show": {
+      "accent": "blood",
+      "shake": [
+        [
+          "hit",
+          6,
+          0.22
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/big_blood.tres",
+    "animations": [
+      "big_blood"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/drum_prize/",
+    "note": "pokaz wygranej wielkiego bębna: imadło dokręca się, serce pęka i chlusta krwią. Te same bryły co symbole bębna (ikony/G3). Komórka 3 px, Nearest; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+  },
+  {
+    "id": "reel_drum_prize_big_souls_glow",
+    "file": "assets/anim/reels_drum_prize/big_souls_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 88,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 41,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/big_souls_glow.tres",
+    "animations": [
+      "big_souls_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_souls/",
+    "note": "łuna zbiornika, wir i para za ssawką"
+  },
+  {
+    "id": "reel_drum_prize_big_souls",
+    "file": "assets/anim/reels_drum_prize/big_souls.webp",
+    "category": "Animacje",
+    "size": [
+      1400,
+      880
+    ],
+    "anchor": [
+      700,
+      440
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 88,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 41,
+    "gore": "none",
+    "events": {
+      "on": 13,
+      "hit": 41,
+      "brim": 52,
+      "still": 66,
+      "out": 80
+    },
+    "show": {
+      "fly": 0,
+      "accent": "grace-dark",
+      "light_r": 680,
+      "shake": [
+        [
+          "on",
+          2,
+          0.12
+        ],
+        [
+          "hit",
+          4,
+          0.16
+        ],
+        [
+          "brim",
+          5,
+          0.2
+        ]
+      ],
+      "cues": [
+        [
+          "alembic_fly",
+          "fly",
+          0,
+          -2
+        ],
+        [
+          "trap_tesla_place",
+          "on",
+          -0.04,
+          0
+        ],
+        [
+          "machine_mist_compressor_work",
+          "on",
+          0.02,
+          8
+        ],
+        [
+          "machine_acid_vat_hit",
+          "hit",
+          0,
+          3
+        ],
+        [
+          "alembic_bubble",
+          "brim",
+          -0.05,
+          4
+        ],
+        [
+          "alembic_glass",
+          "brim",
+          0,
+          4
+        ],
+        [
+          "loot_souls",
+          "out",
+          0,
+          0
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/big_souls.tres",
+    "animations": [
+      "big_souls"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_souls/",
+    "note": "duża Ektoplazma (wielki bęben): firmowa ssawka Undevil Inc. wjeżdża z boku, wir wciąga zielonego duszka, zbiornik napełnia się świecącą Ektoplazmą po brzeg i kipi"
+  },
+  {
+    "id": "reel_drum_prize_big_sand_glow",
+    "file": "assets/anim/reels_drum_prize/big_sand_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 88,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 43,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/big_sand_glow.tres",
+    "animations": [
+      "big_sand_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_sand/",
+    "note": "złota łuna, fala i pył za zegarkiem"
+  },
+  {
+    "id": "reel_drum_prize_big_sand",
+    "file": "assets/anim/reels_drum_prize/big_sand.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      880
+    ],
+    "anchor": [
+      500,
+      440
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 88,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 43,
+    "gore": "none",
+    "events": {
+      "yank": 9,
+      "open": 14,
+      "hit": 43,
+      "still": 66,
+      "out": 79
+    },
+    "show": {
+      "fly": 0,
+      "accent": "gold",
+      "light_r": 620,
+      "shake": [
+        [
+          "yank",
+          3,
+          0.12
+        ],
+        [
+          "hit",
+          5,
+          0.2
+        ]
+      ],
+      "cues": [
+        [
+          "alembic_fly",
+          "fly",
+          0,
+          -3
+        ],
+        [
+          "machine_clock_collar_hit",
+          "yank",
+          0,
+          4
+        ],
+        [
+          "alembic_land",
+          "open",
+          0,
+          0
+        ],
+        [
+          "tick",
+          "open",
+          0.12,
+          2
+        ],
+        [
+          "tick",
+          "open",
+          0.32,
+          2
+        ],
+        [
+          "tick",
+          "open",
+          0.48,
+          3
+        ],
+        [
+          "tick",
+          "open",
+          0.61,
+          3
+        ],
+        [
+          "tick",
+          "open",
+          0.71,
+          4
+        ],
+        [
+          "tick",
+          "open",
+          0.79,
+          4
+        ],
+        [
+          "tick",
+          "open",
+          0.86,
+          5
+        ],
+        [
+          "trans_lift_bell",
+          "hit",
+          0,
+          -2
+        ],
+        [
+          "alembic_fly",
+          "out",
+          0,
+          -4
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/big_sand.tres",
+    "animations": [
+      "big_sand"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_sand/",
+    "note": "duży czas (wielki bęben): zegarek kieszonkowy spada na łańcuszku, koperta odskakuje, wskazówki pędzą i stają na dwunastej, błysk, fala i złoty piasek od tarczy"
+  },
+  {
+    "id": "reel_drum_prize_schematic_glow",
+    "file": "assets/anim/reels_drum_prize/schematic_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 22,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/schematic_glow.tres",
+    "animations": [
+      "schematic_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/schematic/",
+    "note": "łuna i światło za przedmiotem (`reel_drum_prize_schematic`): ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_schematic",
+    "file": "assets/anim/reels_drum_prize/schematic.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1.0,
+    "filter": "linear",
+    "frames": 81,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 22,
+    "gore": "none",
+    "events": {
+      "fold1": 5,
+      "fold2": 11,
+      "hit": 22,
+      "ink": 30,
+      "ink_on": 48,
+      "stamp": 54,
+      "out": 74,
+      "still": 68
+    },
+    "show": {
+      "fly": 0.28,
+      "accent": "bone-shade",
+      "light_r": 700,
+      "fade": true,
+      "shake": [
+        [
+          "hit",
+          6,
+          0.2
+        ],
+        [
+          "stamp",
+          6,
+          0.2
+        ]
+      ],
+      "ink": {
+        "off": [
+          -106,
+          36
+        ],
+        "h": 336,
+        "smooth": true
+      },
+      "cues": [
+        [
+          "order_pick",
+          "fold1",
+          0,
+          6
+        ],
+        [
+          "order_pick",
+          "fold2",
+          0,
+          7
+        ],
+        [
+          "bonus_stamp_hit",
+          "hit",
+          0,
+          -11
+        ],
+        [
+          "papyrus_line",
+          "ink",
+          0,
+          4
+        ],
+        [
+          "papyrus_line",
+          "ink",
+          0.3,
+          3
+        ],
+        [
+          "stamp_hit",
+          "stamp",
+          0,
+          1
+        ],
+        [
+          "order_pick",
+          "out",
+          0,
+          2
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/schematic.tres",
+    "animations": [
+      "schematic"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/schematic/",
+    "note": "schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), kreski dorysowują się tuszem (rysunek Maszyny dokłada gra), spada pieczątka"
+  },
+  {
+    "id": "reel_drum_prize_jackpot_glow",
+    "file": "assets/anim/reels_drum_prize/jackpot_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 90,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 33,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/jackpot_glow.tres",
+    "animations": [
+      "jackpot_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/jackpot/",
+    "note": "łuna i światło za przedmiotem (`reel_drum_prize_jackpot`): ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_jackpot",
+    "file": "assets/anim/reels_drum_prize/jackpot.webp",
+    "category": "Animacje",
+    "size": [
+      984,
+      820
+    ],
+    "anchor": [
+      492,
+      410
+    ],
+    "scale": 1.22,
+    "filter": "linear",
+    "frames": 90,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 33,
+    "gore": "none",
+    "events": {
+      "drop": 8,
+      "spin": 12,
+      "bolt1": 22,
+      "bolt2": 25,
+      "bolt3": 28,
+      "hit": 33,
+      "seal": 50,
+      "out": 82,
+      "still": 70
+    },
+    "show": {
+      "fly": 0,
+      "accent": "gold",
+      "light_r": 820,
+      "fade": true,
+      "shake": [
+        [
+          "drop",
+          10,
+          0.26
+        ],
+        [
+          "bolt3",
+          3,
+          0.12
+        ],
+        [
+          "hit",
+          13,
+          0.42
+        ],
+        [
+          "seal",
+          7,
+          0.2
+        ]
+      ],
+      "cues": [
+        [
+          "transition_portcullis_slam",
+          "drop",
+          0,
+          -1
+        ],
+        [
+          "machine_great_wheel_work",
+          "spin",
+          0,
+          8
+        ],
+        [
+          "crystal_insert",
+          "bolt1",
+          0,
+          -3
+        ],
+        [
+          "crystal_insert",
+          "bolt2",
+          0,
+          -2
+        ],
+        [
+          "crystal_insert",
+          "bolt3",
+          0,
+          -1
+        ],
+        [
+          "reel_bonus_card_hit",
+          "hit",
+          -0.3,
+          0
+        ],
+        [
+          "coin_toss_land",
+          "hit",
+          0.55,
+          -5
+        ],
+        [
+          "bonus_stamp_hit",
+          "seal",
+          0,
+          -6
+        ],
+        [
+          "coin_toss_land",
+          "seal",
+          0.35,
+          -7
+        ],
+        [
+          "alembic_land",
+          "out",
+          0,
+          -4
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/jackpot.tres",
+    "animations": [
+      "jackpot"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/jackpot/",
+    "note": "jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, drzwi wylatują – złoty blask, fontanna monet i lakowa pieczęć firmy"
+  },
+  {
+    "id": "reel_drum_prize_big_coin",
+    "file": "assets/anim/reels_drum_prize/big_coin.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      1000
+    ],
+    "anchor": [
+      500,
+      500
+    ],
+    "scale": 1,
+    "filter": "linear",
+    "frames": 86,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 23,
+    "gore": "none",
+    "events": {
+      "drop": 11,
+      "hit": 23,
+      "land": 42,
+      "still": 66,
+      "out": 78
+    },
+    "show": {
+      "fly": 0,
+      "accent": "gold",
+      "shake": [
+        [
+          "drop",
+          3,
+          0.12
+        ],
+        [
+          "hit",
+          6,
+          0.26
+        ],
+        [
+          "land",
+          3,
+          0.14
+        ]
+      ],
+      "win": "big_sand",
+      "fade": true,
+      "cues": [
+        [
+          "coin_toss_land",
+          "drop",
+          0,
+          0
+        ],
+        [
+          "skill_blood_rain_hit",
+          "hit",
+          0,
+          0
+        ],
+        [
+          "skill_blood_rain_hit",
+          "land",
+          0,
+          -5
+        ],
+        [
+          "alembic_land",
+          "out",
+          0,
+          -5
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/big_coin.tres",
+    "animations": [
+      "big_coin"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/big_coin/",
+    "note": "pokaz dużych monet: wielka moneta z czaszką wbija się na sztorc, wiruje, spod niej bije fontanna monet i spada w stos (fizyka). Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
+  }
+]

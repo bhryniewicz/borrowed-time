@@ -2,6 +2,8 @@
 """Znaki w polach na pieczątkę na drukach (29.12.2026, ROBOCZE): bryły z signs.js przerysowane tuszem jak nadruk.
 
     THREE_DIR=<…>/node_modules/three node ../char_glyphs/render.mjs /tmp/raw paper_signs
+    python3 pack.py refuse                  # sam X odmowy (bez renderu)
+    python3 pack.py yield                   # sama biała flaga: godzę się na stratę (bez renderu)
     python3 pack.py /tmp/raw [katalog]      # domyślnie assets/ui/form/form_sign_<znak>.png, 400×280 (znak 200×140, ×2)
 
 Plik to sam odcisk: biel z kryciem (alfa). Kolor tuszu nadaje gra (`Pal`, PaperSignField). Części: 1 papier (tylko kontur), 2 papier z kreskowanym cieniem, 3 i 4 pełny tusz, 5 papier w tuszu.
@@ -10,7 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -26,10 +28,53 @@ def noise(rng, cell):
     return np.asarray(im)[:H * S, :W * S]
 
 
-def sign(raw, kind, seed):
-    rng = np.random.default_rng(seed)
+def rendered(raw, kind):
     idp = np.asarray(Image.open(raw / f"{kind}_id_000.png").convert("RGBA")).astype(int)
-    nrm = np.asarray(Image.open(raw / f"{kind}_nrm_000.png").convert("RGB"), float) / 127.5 - 1
+    return idp, np.asarray(Image.open(raw / f"{kind}_nrm_000.png").convert("RGB"), float) / 127.5 - 1
+
+
+def cross():
+    """X odmowy (ZAKŁAD DIABŁA): dwa pociągnięcia grubym pędzlem, jeden pełny tusz (część 4) – bez bryły."""
+    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    t = np.linspace(0, 1, 90)
+    for a, b, bend in (((56, 25), (146, 117), 5), ((147, 22), (54, 119), -6)):
+        a, b = np.array(a, float), np.array(b, float)
+        n = np.array([a[1] - b[1], b[0] - a[0]]) / np.hypot(*(b - a))
+        for u in t:
+            x, y = a + (b - a) * u + n * bend * np.sin(np.pi * u)
+            r = 9.5 * min(1.0, 0.62 + 3.2 * u) * (1.0 - 0.55 * u ** 3)  # docisk na początku, uniesienie na końcu
+            d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(4, 128, 0, 255))
+    return np.asarray(im).astype(int), np.zeros((H * S, W * S, 3))
+
+
+def flag():
+    """Biała flaga (zły event: godzę się na stratę): drzewce pełnym tuszem (4), płat jako papier z cieniem fałd (2)."""
+    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    u = np.linspace(0, 1, 120)
+    wave = 7 * np.sin(u * 2 * np.pi * 1.15 + 0.4) * (0.35 + 0.65 * u)
+    x = 68 + 84 * u
+    top = np.stack([x, 24 + wave + 5 * u], 1)
+    low = np.stack([x - 3 * u, 80 + wave - 1 * u], 1)
+    tatter = np.array([[148, 73], [141, 66], [150, 59], [143, 50], [153, 43]], float)  # wystrzępiony brzeg
+    pts = np.concatenate([top, tatter[::-1], low[::-1]])
+    d.polygon([tuple(p) for p in pts * S], fill=(2, 128, 0, 255))
+    for t in np.linspace(0, 1, 160):  # drzewce lekko pochylone
+        px, py, r = 70 - 12 * t, 17 + 106 * t, 3.6 - 0.8 * t
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=(4, 140, 0, 255))
+    d.ellipse([(70 - 6.5) * S, 8 * S, (70 + 6.5) * S, 21 * S], fill=(4, 140, 0, 255))
+    slope = np.gradient(wave, x)
+    xx = np.arange(W * S) / S
+    nx = np.interp(xx, x, slope) * 2.4
+    n = np.stack([nx, np.full_like(nx, 0.1), np.ones_like(nx)], 1)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return np.asarray(im).astype(int), np.broadcast_to(n, (H * S, W * S, 3))
+
+
+def sign(idp, nrm, seed):
+    rng = np.random.default_rng(seed)
+    idp = idp.copy()
     idp[[0, -1]] = idp[:, [0, -1]] = 0  # brzeg płótna pusty – `roll` zawija
     on = idp[..., 3] > 127
     part, depth = np.where(on, idp[..., 0], 0), np.where(on, idp[..., 1], 0)
@@ -65,11 +110,19 @@ def sign(raw, kind, seed):
     return out
 
 
+def save(im, name, dst):
+    dst.mkdir(parents=True, exist_ok=True)
+    im.save(dst / f"form_sign_{name}.png", optimize=True)
+    print(name, im.getbbox())
+
+
 if __name__ == "__main__":
     src = Path(sys.argv[1])
-    dst = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "assets/ui/form"
-    dst.mkdir(parents=True, exist_ok=True)
-    for name, s in KINDS.items():
-        im = sign(src, name, s)
-        im.save(dst / f"form_sign_{name}.png", optimize=True)
-        print(name, im.getbbox())
+    out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "assets/ui/form"
+    drawn = {"refuse": (cross, 17), "yield": (flag, 19)}  # znaki bez renderu
+    for kind, (make, seed) in drawn.items():
+        if str(src) == kind or str(src) not in drawn:
+            save(sign(*make(), seed), kind, out_dir)
+    if str(src) not in drawn:
+        for kind, s in KINDS.items():
+            save(sign(*rendered(src, kind), s), kind, out_dir)

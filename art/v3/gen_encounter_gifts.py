@@ -1,4 +1,4 @@
-"""Tła Daru (Portier, Sprzątaczka, Kurier, Dłużnik) z ilustracji autora – delikatny retusz, 30.12.2026.
+"""Tła Daru (Portier, Sprzątaczka, Kurier, Dłużnik, Mentor) i Pasera z ilustracji autora – delikatny retusz, 30.12.2026.
 Użycie: python3 art/v3/gen_encounter_gifts.py [folder na planszę i wariant B Sprzątaczki]
 """
 import shutil
@@ -105,6 +105,43 @@ def cleaner(shift, sat):
     return (rgb * ((a @ LUMA) / np.maximum(rgb @ LUMA, 1e-4))[..., None]).clip(0, 1)
 
 
+def hood_eyes(name, hood, ovals, box):
+    """Tylko oczy -> wnętrze kaptura; poza maską piksele identyczne z oryginałem (stąd zapis bezstratny).
+    hood = obrys ciemnego wnętrza bez jaśniejszej lamówki, ovals = oczy, box = wycinek z zapasem na rozmycie."""
+    src = np.asarray(Image.open(SRC / name).convert("RGB"))
+    a = src.astype(float) / 255
+    size = (a.shape[1], a.shape[0])
+    inside = Image.new("L", size, 0)
+    ImageDraw.Draw(inside).polygon(hood, fill=255)
+    inside = np.asarray(inside) > 0
+    eyes = Image.new("L", size, 0)
+    d = ImageDraw.Draw(eyes)
+    for o in ovals:
+        d.ellipse(o, fill=255)
+    eyes = np.asarray(eyes) > 0
+    keep = (inside & ~eyes)[box].astype(float)[..., None]
+    fill = blur(a[box] * keep, 5) / np.maximum(blur(keep, 5), 1e-6)
+    k = blur((eyes & inside)[box].astype(float), 0.8)[..., None]
+    k[k < 0.02] = 0
+    out = src.copy()
+    out[box] = np.where(k > 0, (a[box] * (1 - k) + fill * k) * 255 + 0.5, src[box]).astype(np.uint8)
+    return Image.fromarray(out)
+
+
+def fence():
+    return hood_eyes("autor_paser.webp",
+                     [(542, 555), (558, 538), (570, 528), (582, 520), (589, 523), (591, 550),
+                      (591, 564), (578, 580), (556, 580), (545, 568)],
+                     [(554, 533, 570, 547), (569, 537, 585, 553)], (slice(490, 610), slice(500, 640)))
+
+
+def courier():
+    return hood_eyes("autor_kurier.webp",
+                     [(490, 308), (497, 313), (502, 325), (504, 345), (508, 358), (485, 380), (465, 400),
+                      (445, 383), (428, 370), (432, 360), (446, 343), (451, 332), (454, 327), (463, 326), (471, 320)],
+                     [(451, 324, 469, 338), (478, 326, 494, 340)], (slice(290, 420), slice(410, 530)))
+
+
 def save(img, path):
     img.save(path, quality=96, method=6)
 
@@ -113,8 +150,10 @@ if __name__ == "__main__":
     p, ca, cb = to_img(porter()), to_img(cleaner(0.018, 0.94)), to_img(cleaner(0.036, 0.88))
     save(p, OUT / "encounter_gift_porter.webp")
     save(ca, OUT / "encounter_gift_cleaner.webp")
-    shutil.copyfile(SRC / "autor_kurier.webp", OUT / "encounter_gift_courier.webp")
+    courier().save(OUT / "encounter_gift_courier.webp", lossless=True, method=6)
     shutil.copyfile(SRC / "autor_dluznik.webp", OUT / "encounter_gift_debtor.webp")
+    shutil.copyfile(SRC / "autor_mentor.webp", OUT / "encounter_gift_mentor.webp")
+    fence().save(OUT / "encounter_fence.webp", lossless=True, method=6)
     if len(sys.argv) > 1:
         dst = Path(sys.argv[1])
         save(cb, dst / "encounter_gift_cleaner_B.webp")
