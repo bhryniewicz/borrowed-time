@@ -26,7 +26,8 @@ func build(shell: Control, met: Dictionary) -> void:
 	var offers: Array = met["data"]["offers"]
 	var gap := Card.Bits.TRADE_GAP
 	var step := Card.BOX.x + gap
-	var at := Card.Bits.sheet_at(Vector2(offers.size() * step - gap, Card.BOX.y), Card.Bits.TRADE_MID, Card.Bits.TRADE_RIGHT)
+	var row := Vector2(offers.size() * step - gap, Card.BOX.y)
+	var at := Card.Bits.sheet_at(row, Card.Bits.TRADE_MID, Card.Bits.TRADE_RIGHT)
 	var met_no := Run.phase.depth * offers.size()  # na innym piętrze inne opisy
 	for i in offers.size():
 		var o: Dictionary = offers[i]
