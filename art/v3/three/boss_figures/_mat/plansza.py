@@ -17,7 +17,7 @@ ID = json.load(open(boss + '/mat.json')).get('id') or 'boss_fig_' + os.path.base
 D = {a['id']: a for a in json.load(open(ROOT + '/data/assets.json'))['assets']}
 UI = json.load(open(ROOT + '/data/balance.json'))['ui']
 C, K = {**UI['creature_look'], **{f'boss_{k}': v for k, v in D[ID].get('look', {}).items()}}, UI['creature_outline']
-tok = {t['name']: np.array([int(t['value'][i:i + 2], 16) for i in (1, 3, 5)]) / 255 for t in json.load(open(ROOT + '/assets/palette/tokens.json'))['color']['tokens']}
+tok = {t['name']: np.array([int(t['value'][i:i + 2], 16) for i in (1, 3, 5)]) / 255 for t in json.load(open(ROOT + '/assets/palette/tokens.json'))['color']['tokens'] if t['value'].startswith('#')}
 VOID, BONE, BG = tok['void'], tok['bone'], (38, 35, 48)
 
 

@@ -74,7 +74,6 @@ var helpers: HelperSystem = null
 var machines: MachineSystem = null
 ## M4: Sklep.
 var counter: CounterSystem = null
-## 22.12.2026: Godzina na kredyt (jedna oferta na zycie).
 ## M5: Stol kreslarski (schematy, cele, oferta demona).
 var schematics: SchematicSystem = null
 ## M9: Kajdany.

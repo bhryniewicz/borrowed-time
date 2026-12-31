@@ -52,10 +52,11 @@ func test_menu_still_pauses() -> void:
 func test_pause_reasons_only_overlays_menu_debug() -> void:
 	# decyzja autora 23.12.2026: automat nie pauzuje (krecenie, pokaz, bonus, wizyta kontrolera kosztuja czas);
 	# reels_survivor_anim = otwarte druki losu Ocalonego (decyzja), shackles = takze oferta kontrolera;
+	# jackpot = wybor perka po jackpocie (po pokazie nagrody);
 	# encounter = ekran spotkania na trasie (decyzja, jak side_deal); oprozniona sala (cleared) stoi na wave_ready
 	var expected: Array[StringName] = [&"shackles", &"menu", &"debug", &"reels_survivor_anim",
 		&"floor_sign", &"phase_offer", &"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card",
-		&"clock_start", &"wave_ready", &"phase_choice", &"boss_hold", &"encounter"]
+		&"clock_start", &"wave_ready", &"phase_choice", &"boss_hold", &"encounter", &"jackpot"]
 	expected.sort()
 	var got := Hourglass.PAUSE_REASONS.duplicate()
 	got.sort()

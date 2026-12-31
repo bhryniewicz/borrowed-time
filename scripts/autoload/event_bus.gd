@@ -489,8 +489,8 @@ signal kill_bounty_ended(payload: Dictionary)
 ## przyjdzie controller_visit), wanted (tylko z linia listu gonczego: pola jak w wanted_posted), rain (tylko w
 ## Deszczu monet: {symbol, cells (zamienione pola), from (co na nich
 ## wypadlo), spins_left}; grid jest juz po zamianie)}. Piasek leci dalej bez wzgledu na wynik (decyzja autora
-## 23.12.2026) – zadnej pauzy w chwili pociagniecia. dud (true = zepsuty beben: siatka jest, ale nic nie placi; to samo
-## pole w reels_bonus_spun).
+## 23.12.2026) – zadnej pauzy w chwili pociagniecia. dud (true = zepsuty beben: siatka jest, ale nic nie placi;
+## bonusu nie uruchamia, a kreceniom bonusu nie szkodzi).
 @warning_ignore("unused_signal")
 signal reels_spun(payload: Dictionary)
 ## Wybor losu Ocalonego z automatu (akcja reels_survivor_pick; ReelSystem.pick_survivor): {target alembic|coins|
@@ -589,7 +589,7 @@ signal share_gamble_offered(payload: Dictionary)
 ## source: decision|left|reload}.
 @warning_ignore("unused_signal")
 signal share_gamble_resolved(payload: Dictionary)
-## Rzut moneta (coin_toss.gd), tuz przed *_resolved: {place: bonus (premia na raporcie) | term (Dzial Umow) |
+## Rzut moneta (coin_toss.gd), tuz przed *_resolved: {place: bonus (premia na raporcie) |
 ## wager (zaklad diabla, przed wager_resolved),
 ## side: demon (wygrana) | controller, won, chance}.
 @warning_ignore("unused_signal")

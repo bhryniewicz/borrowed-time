@@ -1342,7 +1342,7 @@ ENCOUNTER_CAPSULE_ESCAPE_DESC,"Something is knocking on the Alembic, and it is k
 ENCOUNTER_CAPSULE_ESCAPE_PENALTY,Or one random filled vessel is lost.,Albo przepada jedno losowe wypełnione naczynie.
 ENCOUNTER_BROKEN_DRUM_NAME,Broken Drum,Zepsuty bęben
 ENCOUNTER_BROKEN_DRUM_DESC,"A drum fell off its axle, rolled down the corridor and stopped at an employee's feet. Maintenance put it back with one screw and a prayer. They ask that nobody expect much from the first spin.","Bęben spadł z osi, przetoczył się korytarzem i zatrzymał u stóp pracownika. Serwis założył go z powrotem na jedną śrubę i jedną modlitwę. Prosi, żeby po pierwszym kręceniu wiele nie oczekiwać."
-ENCOUNTER_BROKEN_DRUM_PENALTY,"Applies to the first machine spun, regular or battle. The spin is still charged.","Dotyczy pierwszego kręconego automatu, zwykłego lub bojowego. Za kręcenie i tak się płaci."
+ENCOUNTER_BROKEN_DRUM_PENALTY,"Applies to the next paid spin, regular or battle. It won't start a bonus either.","Dotyczy następnego płatnego kręcenia, zwykłego lub bojowego. Bonusu też nie uruchomi."
 ENCOUNTER_CLOCKMAKER_NAME,Crooked Clockmaker,Zegarmistrz-oszust
 ENCOUNTER_CLOCKMAKER_DESC,"He offered to clean a clock for free and gave it back lighter. He says it always weighed that much. The missing seconds are ticking in his pocket. He will gladly sell them back, at a price that suits only him.","Zaproponował darmowe czyszczenie zegara i oddał go lżejszy. Twierdzi, że zegar zawsze tyle ważył. Brakujące sekundy tykają mu w kieszeni. Chętnie je odsprzeda, po cenie dobrej tylko dla niego."
 ENCOUNTER_CLOCKMAKER_PENALTY,Or the next floor starts with {n} s less.,Albo następne piętro zaczyna się z czasem krótszym o {n} s.

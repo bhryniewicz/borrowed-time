@@ -15,6 +15,8 @@
 #   zwykly pokoj tego rodzaju.
 # Pokoj „?” na trasie (przystanek mystery; autor 30.12.2026, mystery.route, miejsca: FloorGen): to samo bez drzwi i bez
 #   decyzji – enter_mystery przy wejsciu, ta sama pula, strumien i zdarzenie (index -1, source route).
+# Na pietrze jest najwyzej mystery.max_per_floor pokojow „?”, z trasy i zza drzwi razem (Route.mysteries_left); moze
+#   nie byc zadnego.
 # Zegar stoi (nakladka i pauza phase_choice). Bez ekranu wyboru: auto_pick_on_screen (patrz auto()).
 # Liczby: balance.json phase.route.choice.
 extends RefCounted
@@ -79,15 +81,15 @@ func open(p: PhaseSystem) -> bool:
 			return float(_value("pool.%s.weight" % k)))))
 		pool.erase(id)
 		options.append(_door(p, id, i))
-	_hide_doors()
+	_hide_doors(Route.mysteries_left(p.plan))
 	return true
 
 
 ## Czesc drzwi staje sie „?”; w samouczku nigdy. Zawsze zostaja jakies zwykle (max_doors < doors_min).
-func _hide_doors() -> void:
+func _hide_doors(room_left: int) -> void:
 	if Run.tutorial.active:
 		return
-	var left := int(_value("mystery.max_doors"))
+	var left := mini(int(_value("mystery.max_doors")), room_left)
 	for o in options:
 		if left > 0 and Rng.roll(MYSTERY_STREAM, float(_value("mystery.chance"))):
 			left -= 1
@@ -271,6 +273,8 @@ static func _validate_mystery(where: String, pool: Dictionary) -> Array[String]:
 		out.append(where + ".chance: 0–1")
 	if int(_value("mystery.max_doors", -1)) < 0 or int(_value("mystery.max_doors")) >= int(_value("doors_min")):
 		out.append(where + ".max_doors: 0 <= max_doors < doors_min (zawsze sa tez zwykle drzwi)")
+	if int(_value("mystery.max_per_floor", -1)) < 0:
+		out.append(where + ".max_per_floor: >= 0")
 	var on_route := float(_value("mystery.route.chance", -1.0))
 	if on_route < 0.0 or on_route > 1.0 or int(_value("mystery.route.max_per_floor", -1)) < 0 \
 			or int(_value("mystery.route.gap")) < 1:

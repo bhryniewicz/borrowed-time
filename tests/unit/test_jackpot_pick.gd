@@ -198,11 +198,13 @@ func test_two_jackpots_wait_for_the_last_spin_and_open_one_by_one() -> void:
 	assert_eq(rec.call(&"of", "perk_leveled").size(), 2)
 
 
-func test_broken_drum_gives_no_choice() -> void:
+## Zepsuty beben nie psuje darmowego krecenia bonusu i czeka dalej na platne.
+func test_broken_drum_spares_the_bonus() -> void:
 	_start()
 	Run.reels.dud_next = true
-	assert_false(bool(_throw()["jackpot"]))
-	assert_false(Run.jackpot.active())
+	assert_true(bool(_throw()["jackpot"]))
+	assert_true(Run.jackpot.active())
+	assert_true(Run.reels.dud_next)
 
 
 func test_pending_jackpot_survives_a_save() -> void:

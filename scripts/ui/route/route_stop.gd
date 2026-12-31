@@ -3,7 +3,8 @@
 # autora 30.12.2026). Napis pod paskiem, jak iść dalej (autor 31.12.2026): od razu tylko na pierwszych
 # `ui.route_hint_times` takich przystankach w całej grze (Meta.full_stops), potem dopiero, gdy gracz może iść, a przez
 # `ui.route_hint_idle_s` s niczego nie rusza – wtedy zostaje do wyjścia.
-# Dokłada go PanelTabs, a na „Co dalej?” RoomChoiceScreen (tam idzie się drzwiami, więc bez napisu); znika razem z ekranem. Tylko czyta `Run.phase`.
+# Dokłada go PanelTabs, a na „Co dalej?” RoomChoiceScreen (tam idzie się drzwiami, więc bez napisu); znika razem
+# z ekranem. Tylko czyta `Run.phase`.
 extends Control
 
 const BAR := "res://scenes/ui/route/route_bar.tscn"  # bez preload: pasek → PanelTabs → RouteStop to pętla

@@ -190,7 +190,7 @@ static func _put_mysteries(plan: Array) -> void:
 	if Run.tutorial.active:
 		return
 	var rules: Dictionary = DB.balance.get_value("phase.route.choice.mystery.route", {})
-	var left := int(rules.get("max_per_floor", 0))
+	var left := mini(int(rules.get("max_per_floor", 0)), Route.mysteries_left(plan))
 	var taken: Array[int] = []
 	taken.assign(range(plan.size()).filter(func(i: int) -> bool: return plan[i]["stops"].has(Route.CHOICE)))
 	for i in range(1, plan.size()):

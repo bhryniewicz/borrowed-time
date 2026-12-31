@@ -530,7 +530,7 @@ func test_broken_drum_has_no_way_out_and_waits_once() -> void:
 	assert_true(Run.reels.dud_next, "zapis pamieta")
 
 
-## Same zwyciezkie siatki, a zepsute krecenie nic nie daje; nastepne placi. Potem to samo w bonusie.
+## Same zwyciezkie siatki, a zepsute krecenie nic nie daje; nastepne placi.
 func test_dud_spin_on_the_prep_machine() -> void:
 	_bad("broken_drum", {}, {"reels.fuel": "coins", "reels.symbols": [
 		{"id": "blood", "weight": 1, "res": "blood", "amount": 50, "grade": 1}]})
@@ -546,17 +546,45 @@ func test_dud_spin_on_the_prep_machine() -> void:
 	assert_true(_decide(&"pull_lever"))
 	assert_false(_of("reels_spun").back()["dud"])
 	assert_gt(Run.blood, 1000 - cost * 2)
-	Flow.stop()
-	_bad("broken_drum")
+
+
+## Same czaszki: zepsute krecenie nie uruchamia bonusu, nastepne juz tak (autor 31.12.2026).
+func test_dud_spin_never_starts_the_bonus() -> void:
+	_bad("broken_drum", {}, {"reels.fuel": "coins", "reels.symbols": [
+		{"id": "skull", "weight": 1, "res": "blood", "amount": 6, "grade": 2}]})
+	assert_true(_decide(LEAVE))
+	Run.blood = 1000
+	assert_true(Run.reels.dud_now())
+	assert_true(_decide(&"pull_lever"))
+	assert_eq([_of("reels_spun").back()["bonus_triggered"], Run.reels.mode, Run.reels.bonus_spins_left],
+		[false, ReelSystem.MODE_NORMAL, 0])
+	assert_eq(Run.reels.dud_next, false)
+	assert_true(_decide(&"pull_lever"))
+	assert_eq([_of("reels_spun").back()["bonus_triggered"], Run.reels.mode], [true, ReelSystem.MODE_BONUS])
+
+
+## Darmowe krecenia – beben bonusowy i moc klasy – placa normalnie, a zepsuty beben czeka dalej na platne.
+func test_dud_spares_free_spins() -> void:
+	_bad("broken_drum", {}, {"reels.fuel": "coins", "reels.bonus.drum": ["big_blood"], "reels.symbols": [
+		{"id": "blood", "weight": 1, "res": "blood", "amount": 50, "grade": 1}]})
 	assert_true(_decide(LEAVE))
 	Run.reels.mode = ReelSystem.MODE_BONUS
-	Run.reels.bonus_spins_left = 3
-	var before := _wallet()
+	Run.reels.bonus_spins_left = 1
+	Run.blood = 0
+	assert_false(Run.reels.dud_now(), "wajcha bez X")
 	assert_true(_decide(&"pull_lever"))
-	spun = _of("reels_bonus_spun").back()
-	assert_eq([spun["dud"], int(spun["amount"]), spun["ids"], spun["jackpot"], spun["spins_left"]],
-		[true, 0, [], false, 2])
-	assert_eq([_wallet(), Run.reels.survivor_pending, Run.reels.dud_next], [before, 0, false])
+	assert_eq(int(_of("reels_bonus_spun").back()["amount"]), Run.blood)
+	assert_gt(Run.blood, 0)
+	assert_true(Run.reels.dud_next and Run.reels.dud_now(), "czeka na platne")
+	Run.reels.class_power.armed = ReelClassPower.FX_FREE_SPIN
+	assert_false(Run.reels.dud_now())
+	var before := Run.blood
+	assert_true(_decide(&"pull_lever"))
+	assert_false(_of("reels_spun").back()["dud"])
+	assert_gt(Run.blood, before)
+	assert_true(Run.reels.dud_next)
+	assert_true(_decide(&"pull_lever"))
+	assert_eq([_of("reels_spun").back()["dud"], Run.reels.dud_next], [true, false])
 
 
 func test_dud_spin_on_the_battle_machine() -> void:

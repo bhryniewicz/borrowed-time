@@ -5,7 +5,7 @@ T.ColorManagement.enabled = false;
 const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
 const W = { boss: 80, floor_boss: 80, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 64, HH = kind === 'here' ? 24 : H;
 const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, wood: 12,
-  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29 };
+  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29, fur: 30, ear: 31 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
 function add(geo, mat, x = 0, y = 0, z = 0, o = {}) {
@@ -321,13 +321,13 @@ function badRaven() {
   ext(null, 1.6, 1.8, 'crown', 0, 0, 8, { t: 2, shape: curve([[-4.4, -5.4], [2.6, -6], [10, 1.6], [18.4, 14.4], [9, 10.4], [1, 8.4], [-4.4, 2.6]]) });
   ext([[-10.4, -14.6], [-3.4, -12.4], [-5, -9.8], [-8, -10.4]], .5, .2, 'ink', 0, 0, 9.4);
 }
-/** Czarny kot: sam łeb, spiczaste uszy, zmrużone mosiężne ślepia. */
+/** Czarny kot: sam łeb, spiczaste uszy, zmrużone złote ślepia; czarna sierść (`fur`), wnętrze uszu i nos o ton jaśniejsze (`ear`). */
 function badCat() {
-  ext(mirror([[0, -9.6], [6.4, -11], [15, -21], [18.6, -6], [18.4, 4], [13.4, 12.6], [6, 17.6], [0, 18.6]]), 3, 3, 'crown', 0, 0, 0, { t: 3.4 });
-  same(() => { for (const s of [-1, 1]) ext([[s * 10.4, -10.4], [s * 14, -15], [s * 15.4, -7.4]], .5, .2, 'ink', 0, 0, 6.2); });
+  ext(mirror([[0, -9.6], [6.4, -11], [15, -21], [18.6, -6], [18.4, 4], [13.4, 12.6], [6, 17.6], [0, 18.6]]), 3, 3, 'fur', 0, 0, 0, { t: 3.4 });
+  same(() => { for (const s of [-1, 1]) ext([[s * 10.4, -10.4], [s * 14, -15], [s * 15.4, -7.4]], .5, .2, 'ear', 0, 0, 6.2); });
   for (const s of [-1, 1]) ext([[s * 2.8, 2.6], [s * 7, -2.6], [s * 14.6, -5], [s * 13.4, 1.4], [s * 8.6, 4.6]], .8, .4, 'gold', 0, 0, 6.6);
   same(() => { for (const s of [-1, 1]) ext([[s * 8.8, -3.4], [s * 10.4, 0], [s * 9, 3.6], [s * 7.4, .4]], .4, .1, 'ink', 0, 0, 8); });
-  ext([[-2.8, 7.6], [2.8, 7.6], [0, 11.4]], .5, .2, 'ink', 0, 0, 6.6);
+  ext([[-2.8, 7.6], [2.8, 7.6], [0, 11.4]], .5, .2, 'ear', 0, 0, 6.6);
 }
 /** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
 function wager() {

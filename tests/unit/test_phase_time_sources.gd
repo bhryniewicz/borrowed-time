@@ -78,8 +78,13 @@ func test_rescue_perk_does_not_save() -> void:
 	assert_eq(rec.call(&"count", "borrowed_minute_used"), 0)
 
 
-func test_reels_time_is_scaled() -> void:
-	Flow.start({"phase.reels_sand_mult": 0.1})
+## Autor 31.12.2026: Zegarek i duzy zegar w bonusie daja pelne sekundy; mnoznik dalej dziala z danych.
+func test_reels_time_is_full_and_scaled_from_data() -> void:
+	Flow.start()
+	assert_eq(float(DB.balance.get_value("phase.reels_sand_mult")), 1.0)
+	var big: Array = ReelSystem.bonus_fields().filter(func(f: Dictionary) -> bool: return f["sym"] == "big_sand")
+	assert_eq(float(big[0]["amount"]), float(ReelSystem.bonus_symbol_def("big_sand")["amount"]))
+	DB.balance.override("phase.reels_sand_mult", 0.1)
 	var grid: Array = []
 	grid.resize(ReelSystem.cols() * ReelSystem.rows())
 	grid.fill("hourglass")

@@ -11,6 +11,7 @@
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const ALL := "trzy,dwoje,siarka,najechanie,wybor,premia,samouczek"
+const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const PATH := "phase.route.choice."
 
 
@@ -101,6 +102,8 @@ func _film_door(id: String) -> void:
 	await _wait(3.5)
 	await _play_room()
 	while flow.rooms.state != ChoiceFullscreen.St.OPEN:
+		if GO_NEXT.allowed():
+			GO_NEXT.go()
 		await get_tree().process_frame
 	_mark("wybor")
 	for o: Dictionary in Run.phase.choice.options:

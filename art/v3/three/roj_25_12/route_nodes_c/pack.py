@@ -58,7 +58,9 @@ RAMP |= {24: [AMETHYST[0] * .55, AMETHYST[0], AMETHYST[1], (AMETHYST[1] + AMETHY
          25: [mid("scab-dark", "gold-dark", .45), mid("gold-dark", "flesh-dark", .3), mid("gold-dark", "flesh", .5), mid("gold", "flesh", .55)],
          26: [C["grace-dark"], mid("grace-dark", "grace", .6), C["grace"], C["grace"], mid("grace", "bone", .35)],
          27: IRON[1:], 28: [C["flesh-dark"], C["flesh"], mid("flesh", "bone-shade", .6), C["bone-shade"], mid("bone-shade", "bone", .4)],
-         29: [C["flesh-dark"], C["flesh"], C["bone-shade"], C["bone-shade"]]}
+         29: [C["flesh-dark"], C["flesh"], C["bone-shade"], C["bone-shade"]],
+         # czarny kot (decyzja autora 31.12.2026): sierść prawie czarna, wnętrze uszu i nos o ton jaśniejsze
+         30: [C["void-deep"], C["void-deep"], C["iron-shadow"], mid("iron-shadow", "void", .6)], 31: [C["void-2"], C["panel"], mid("panel", "ash-light", .5)]}
 ENAMEL["crystal"] = [C["void"] * .7 + AMETHYST[0] * .1, C["void-2"] * .7 + AMETHYST[0] * .2, C["panel"] * .55 + AMETHYST[0] * .35,
                      C["panel"] * .45 + AMETHYST[0] * .55]
 ENAMEL["gift_palm"] = ENAMEL["gift_parcel"] = ENAMEL["gift_flame"] = ENAMEL["battle"]
@@ -122,6 +124,17 @@ def lines(d):
     return thin, s, ring
 
 
+def fur_light(d, rgb, state, plate):
+    """Czarna bryła na ciemnym polu: jaśniejsze pole za łbem i chłodne światło na krawędzi, najmocniejsze od góry-lewej."""
+    fur, sym = d["mat"] == 30, d["sym"]
+    if state == "next":
+        rgb = blend(rgb, C["steel-dark"], np.clip(nd.gaussian_filter(sym.astype(float), 3.6 * S) * 1.5, 0, .75) * plate)
+    deep = nd.distance_transform_edt(sym) / S
+    lee = np.roll(sym, (int(1.6 * S), int(1.2 * S)), (0, 1))              # tu krawędź jest w cieniu
+    rim = np.clip((1.9 - deep) / .5, 0, 1) * fur * np.where(lee, .45, 1)
+    return blend(rgb, C["steel-dark"], nd.gaussian_filter(rim, 1.5) * fur)
+
+
 def paint(d, state, mark=None):
     """`mark` – inna rampa zamiast złota."""
     m, on, name = d["mat"], d["on"], d["name"]
@@ -131,6 +144,8 @@ def paint(d, state, mark=None):
     ramp = dict(RAMP)
     ramp[11] = mark or RAMP[11]
     ramp[4] = ENAMEL.get(name, IRON)
+    if state == "done":                                                   # zaliczony kot zielenieje jak reszta, nie jako czarna plama
+        ramp[30] = RAMP[21]
     ramp[5] = [mid("ash-light", "flesh-dark", .5)] * 2 if name not in WIDE else [C["flesh"]] * 2
     for k, r in ramp.items():
         q = m == k
@@ -164,18 +179,22 @@ def paint(d, state, mark=None):
             rgb = np.where(inner[..., None], rgb * .94, rgb)
         elif state == "done":                                             # zielone pole i ten sam znak w zieleni
             t = np.clip(lit * .85 + small * .1, 0, 1)
-            dark = np.isin(m, (8, 18)) & d["sym"]
+            dark = np.isin(m, (8, 18, 31)) & d["sym"]
             rgb[plate] = tone(SEEN_PLATE, np.clip(lit * .8 + big * .4, 0, 1)[plate])
             rgb[d["sym"]] = tone(SEEN, np.clip(t * .55 + (rgb @ LUM) / 255 * .55, 0, 1)[d["sym"]])
             rgb[dark] = C["void"]
         elif state == "locked":                                           # sama sylwetka z jaśniejszą krawędzią
             rgb[plate] = tone([C["void-deep"], C["iron-shadow"], C["void"]], np.clip(lit * .8 + big * .3, 0, 1)[plate])
             rgb[d["sym"]] = tone(FAR_SYM, np.clip(lit * .8, 0, 1)[d["sym"]])
-            rgb[np.isin(m, (8, 9, 23)) & d["sym"]] = C["void-deep"]
+            rgb[np.isin(m, (8, 9, 23, 31)) & d["sym"]] = C["void-deep"]
             deep = nd.distance_transform_edt(d["sym"]) / S
             shift = np.roll(d["sym"], (int(1.5 * S), int(1.1 * S)), (0, 1))
             lip = np.clip((1.7 - deep) / .6, 0, 1) * d["sym"] * np.where(shift, .3, 1)
             rgb = blend(rgb, mid("steel", "bone", .2), lip)
+            if (m == 30).any():                                           # ślepia kota: przygaszone złoto
+                rgb[m == 11] = mid("void", "gold-dark", .75)
+        if state in ("current", "next") and (m == 30).any():
+            rgb = fur_light(d, rgb, state, plate)
     rgb = blend(rgb, C["void-deep"], nd.gaussian_filter(thin.astype(float), 1.5) * .92)
     rgb[ring_s] = C["void-deep"]
     if name in KINDS and state == "current":                              # jasna otoczka okienka

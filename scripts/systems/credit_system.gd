@@ -1,4 +1,4 @@
-# Dzial umow (dawna Godzina na kredyt): dodatkowy czas za JEDNA z kar umownych. Od 30.12.2026 (decyzja autora) to
+# Dzial umow: dodatkowy czas za JEDNA z kar umownych. Od 30.12.2026 (decyzja autora) to
 # spotkanie `contracts` w pokoju „?” (encounters/contracts.gd): bez oferty w sali, bez timera i bez zakladu o umorzenie.
 # Tu sa tylko reguly bez stanu: lista kar, czy gracza na kare stac, pobranie kary i doliczenie czasu.
 # Kary: blood (monety), crystal (najtanszy posiadany z zapasu ogolnego), decree (31.12.2026: Kontrola i wybor
@@ -29,7 +29,7 @@ static func label_key(t: Dictionary) -> String:
 	return LABEL_PREFIX + str(t.get("kind", "")).to_upper()
 
 
-## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy w zapasie ogolnym (krysztaly „tylko do Maszyn” nie sa
+## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy, ktorego gracz ma >= amount w zapasie ogolnym (krysztaly „tylko do Maszyn” nie sa
 ## waluta) – najnizsza rzadkosc, remis – id. &"" = brak albo za malo.
 static func crystal_for(t: Dictionary) -> StringName:
 	var fixed := StringName(str(t.get("crystal_id", "")))
@@ -49,7 +49,10 @@ static func term_why(t: Dictionary) -> StringName:
 		KIND_BLOOD:
 			return &"" if Run.blood >= int(t.get("amount", 0)) else CounterSystem.WHY_NO_CURRENCY
 		KIND_CRYSTAL:
-			return &"" if crystal_for(t) != &"" else WHY_NO_CRYSTAL
+			if crystal_for(t) != &"":
+				return &""
+			var some := Run.crystals.values().any(func(n: int) -> bool: return n > 0)
+			return CounterSystem.WHY_NO_CURRENCY if some else WHY_NO_CRYSTAL
 		KIND_DECREE:
 			if Run.years_sys.visit.active():
 				return ControllerVisit.WHY_VISIT

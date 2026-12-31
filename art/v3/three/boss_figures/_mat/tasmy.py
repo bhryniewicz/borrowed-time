@@ -80,14 +80,16 @@ def wgraj():
             y, x = i // cols * h, i % cols * w
             P[y:y + h, x:x + w] = straight(np.asarray(c))
         Image.fromarray(P).save(f)
-    e = MAN[ID]                                                            # sprite = pierwsza klatka idle w tej samej skali, stopy na dole
-    f, t = f"{ROOT}/{e['file']}", MAN[f'{ID}_idle']
-    w, h = Image.open(f).size
+    e = MAN[ID]                                                            # sprite = pierwsza klatka idle wpisana w obrys dotychczasowego sprite'a (wysokość, dół, środek)
+    f = f"{ROOT}/{e['file']}"
+    old = Image.open(f).convert('RGBA')
+    (w, h), bb = old.size, old.getbbox()
     im = np.asarray(Image.open(f'{OUT}/kl/idle_00.png')).astype(np.float32)
     im[..., :3] *= im[..., 3:] / 255
-    s = t['figure_h'] / h                                                  # px taśmy na px sprite'a
+    nb = Image.open(f'{OUT}/kl/idle_00.png').getbbox()
+    s = max((nb[3] - nb[1]) / (bb[3] - bb[1]), (nb[2] - nb[0]) / w)          # px taśmy na px sprite'a
     import cv2
-    m = np.float32([[1 / s, 0, w / 2 - AX / s], [0, 1 / s, h - AY / s]])
+    m = np.float32([[1 / s, 0, (bb[0] + bb[2]) / 2 - (nb[0] + nb[2]) / 2 / s], [0, 1 / s, bb[3] - nb[3] / s]])
     big = cv2.GaussianBlur(im, (0, 0), s * .42)
     o = cv2.warpAffine(big, m, (w, h), flags=cv2.INTER_LINEAR)
     o[..., :3] /= np.maximum(o[..., 3:] / 255, 1e-3)

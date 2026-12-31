@@ -1,5 +1,6 @@
 # „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (tło, sztandar, pasek trasy), druki
-# przy prawej krawędzi rzędu Pasera – tyle, ile drzwi daje logika; nazwa, opis i liczba stworów, malowane drzwi w zdjęciu, pieczątka → `choice_pick`, menu pauzy, teksty EN i PL.
+# przy prawej krawędzi rzędu Pasera – tyle, ile drzwi daje logika;
+# nazwa, opis i liczba stworów, malowane drzwi w zdjęciu, pieczątka → `choice_pick`, menu pauzy, teksty EN i PL.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")

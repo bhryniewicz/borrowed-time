@@ -6,6 +6,7 @@ extends GutTest
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Gen := preload("res://scripts/systems/floor_gen.gd")
+const Route := preload("res://scripts/systems/floor_route.gd")
 const Choice := preload("res://scripts/systems/room_choice.gd")
 const NAMES := ["choice_offered", "choice_picked", "room_mystery_revealed", "route_changed", "boss_started",
 	"wave_paid"]
@@ -285,6 +286,8 @@ func test_validate() -> void:
 	assert_eq(Choice.validate().size(), 4)
 	DB.balance.override(PATH + "mystery.route.gap", 0)
 	assert_eq(Choice.validate().size(), 5)
+	DB.balance.override(PATH + "mystery.max_per_floor", -1)
+	assert_eq(Choice.validate().size(), 6)
 
 
 # --- przystanek na trasie --------------------------------------------------------------------------------------
@@ -307,6 +310,33 @@ func test_route_places_and_limit() -> void:
 	assert_eq(most, int(DB.balance.get_value(PATH + "mystery.route.max_per_floor")))
 
 
+## Autor 31.12.2026: najwyzej 3 pokoje „?” na pietrze (trasa i drzwi razem), moze nie byc zadnego.
+func test_floor_limit_counts_route_and_doors() -> void:
+	var limit := int(DB.balance.get_value(PATH + "mystery.max_per_floor"))
+	assert_eq(limit, 3)
+	var none := 0
+	for s in 200:
+		Rng.set_seed(s)
+		none += int(_mysteries(Gen.make_floor(2)).is_empty())
+	assert_gt(none, 0, "pietro bez „?”")
+	DB.balance.override(PATH + "mystery.route.chance", 1.0)
+	DB.balance.override(PATH + "mystery.route.max_per_floor", 99)
+	var most := 0
+	for s in 100:
+		Rng.set_seed(s)
+		most = maxi(most, _mysteries(Gen.make_floor(5)).size())
+	assert_eq(most, limit)
+	for room: String in ["standard", "gift"]:  # walka zostaje na wpisie, spotkanie przechodzi na nastepny
+		_open(room, {PATH + "mystery.max_per_floor": 1})
+		assert_true(_enter(), "pierwszy")
+		assert_eq(Route.mysteries_left(Run.phase.plan), 0, room)
+		Flow.stop()
+	var full := PLAN.duplicate(true)
+	full[2]["stops"] = ["mystery"]
+	_open("", {PATH + "mystery.max_per_floor": 1}, full)
+	assert_false(_enter(), "limit zajety przez trase: zwykle drzwi")
+
+
 func test_route_gap_keeps_away_from_choice_and_mystery() -> void:
 	DB.balance.override(PATH + "mystery.route.chance", 1.0)
 	DB.balance.override(PATH + "mystery.route.gap", 2)
@@ -322,6 +352,7 @@ func test_route_gap_keeps_away_from_choice_and_mystery() -> void:
 func test_route_chance_from_data() -> void:
 	DB.balance.override(PATH + "mystery.route.chance", 0.3)
 	DB.balance.override(PATH + "mystery.route.max_per_floor", 99)
+	DB.balance.override(PATH + "mystery.max_per_floor", 99)
 	DB.balance.override("phase.route.encounters.enabled", false)
 	var hits := 0
 	var rooms := 0

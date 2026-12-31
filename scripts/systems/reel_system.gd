@@ -46,10 +46,10 @@
 # streak = zwykle spiny z wygrana pod rzad (pusty zeruje, bonus nie rusza); shout_for() -> shout_tier 0–4,
 # shout_mult (pieczec ×N, 0 = brak), shout_mult_src (skad mult: streak|payout, "" = brak), shout_streak.
 # Liczby: reels.shout.* (ROBOCZE).
-# Zepsuty beben (event broken_drum; flaga dud_next): nastepne krecenie – zwykle, bonusowe albo bojowe
-# (BattleReelSystem), ktorekolwiek bedzie pierwsze – kosztuje jak zawsze, ale liczy sie jak puste: zadnych
-# linii, wyplat, bonusu, wizyty kontrolera ani zaklec; Deszcz monet czeka na
-# nastepne. Payload krecenia ma wtedy dud = true.
+# Zepsuty beben (event broken_drum; flaga dud_next): nastepne PLATNE krecenie – zwykle albo bojowe (BattleReelSystem),
+# ktorekolwiek bedzie pierwsze – kosztuje jak zawsze, ale liczy sie jak puste: zadnych linii, wyplat, bonusu, wizyty
+# kontrolera ani zaklec; Deszcz monet czeka na nastepne. Payload krecenia ma wtedy dud = true. Darmowe krecenia
+# (beben bonusowy, moc free_spin) nigdy nie sa zepsute i nie zuzywaja flagi (autor 31.12.2026; dud_now).
 class_name ReelSystem
 extends RefCounted
 
@@ -131,7 +131,7 @@ var bonus_spin_n: int = 0
 var last_bonus: Dictionary = {}
 ## Ocaleni z automatu czekajacy na wybor (reels_survivor_pick).
 var survivor_pending: int = 0
-## Nastepne krecenie nic nie da (snapshot reels.dud_next i battle_reels.dud_next).
+## Nastepne platne krecenie nic nie da (snapshot reels.dud_next i battle_reels.dud_next).
 var dud_next: bool = false
 ## Zwykle spiny z wygrana pod rzad (lacznie z ostatnim; pusty zeruje, spiny bonusu nie licza i nie zeruja).
 var streak: int = 0
@@ -342,7 +342,12 @@ func spin() -> Dictionary:
 	return spin_bonus() if mode == MODE_BONUS else spin_normal()
 
 
-## Krecenie pyta raz, czy jest zepsute; flaga gasnie.
+## Czy krecenie, ktore wajcha zrobilaby teraz, bedzie zepsute (darmowe nigdy).
+func dud_now() -> bool:
+	return dud_next and (BattleReelSystem.active() or mode == MODE_NORMAL and not _free_now())
+
+
+## Platne krecenie pyta raz, czy jest zepsute; flaga gasnie.
 func take_dud() -> bool:
 	var dud := dud_next
 	dud_next = false
@@ -355,8 +360,8 @@ func take_dud() -> bool:
 func spin_normal() -> Dictionary:
 	var routed: Array = []
 	_route_stuck(routed)
-	var dud := take_dud()
 	var fx := class_power.take_armed()
+	var dud := fx != ReelClassPower.FX_FREE_SPIN and take_dud()
 	var price := ReelFuel.cost(fx == ReelClassPower.FX_FREE_SPIN)
 	ReelFuel.pay(price, SOURCE_COST)
 	var ids := symbol_ids()
@@ -937,8 +942,7 @@ func spin_bonus() -> Dictionary:
 	var f: Dictionary = fields[idx]
 	var sym := str(f["sym"])
 	var res := str(f["res"])
-	var dud := take_dud()
-	var amount: Variant = 0 if dud else f["amount"]
+	var amount: Variant = f["amount"]
 	var total := _zero_total()
 	var ids: Array = []
 	var routed: Array = []
@@ -957,13 +961,13 @@ func spin_bonus() -> Dictionary:
 	bonus_spins_left = maxi(0, bonus_spins_left - 1)
 	if bonus_spins_left == 0:
 		mode = MODE_NORMAL
-	var jackpot := not dud and sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
+	var jackpot := sym == str(DB.balance.get_value("reels.bonus.jackpot_sym", ""))
 	last_bonus = {
 		"fields": fields, "field": idx, "sym": sym, "res": res, "amount": amount, "ids": ids.duplicate(),
 		"total": total, "jackpot": jackpot, "big": jackpot,
 		"spins_left": bonus_spins_left, "spin_n": bonus_spin_n, "mode": MODE_BONUS,
 		"grid": [sym], "prizes": [{"sym": sym, "res": res, "amount": amount, "ids": ids.duplicate()}],
-		"survivor_pending": survivor_pending, "survivor_routed": routed, "dud": dud,
+		"survivor_pending": survivor_pending, "survivor_routed": routed,
 	}
 	EventBus.emit(&"reels_bonus_spun", last_bonus.duplicate(true))
 	_pay(total)

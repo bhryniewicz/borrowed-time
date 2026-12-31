@@ -149,7 +149,7 @@
     "auto_assign_single": true
   },
   "counter": {
-    "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (Godzina na kredyt od 22.12.2026 osobno – sekcja credit) (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
+    "_note": "Sklep (CounterSystem) – decyzja autora 21.12.2026: towary z data/counter_items.json (ścieżki do tej sekcji – --override działa). ROBOCZE: Upust 10% Krwi min 25 +20 pp/zakup, +0:15; Kwarc 75 Krwi, oferta 2 co 300 s czasu życia (stoi w pauzie); Puszczanie Krwi 200 × 1,8^n, max 5, sand_rate_mult × 0,97 na poziom; Fiolka Godziny 100 × 1,5^n Krwi, +0:30, max 6",
     "_note_reset": "Reset sklepu (akcja counter_reset, decyzje autora 21–22.12.2026): waluta reset_currency (blood|souls), cena do 5(reset_cost × reset_growth^n), n = resety w życiu; losuje nową półkę z puli data/counter_items.json (najpierw te, których nie było na półce), uzupełnia kryształy i zeruje licznik restock_s · ROBOCZE",
     "_note_shelf": "Ile towarów na półce (autor 28.12.2026: zależnie od piętra, najwyżej 7) · ROBOCZE. shelf_by_floor: piętro 1, 2, 3…, głębiej obowiązuje ostatnia liczba; żadna nie może przekroczyć shelf_max. Gdy w puli jest mniej towarów, półka jest krótsza",
     "shelf_by_floor": [3, 4, 5, 6, 7],
@@ -200,18 +200,18 @@
     "hour_vial_limit": 6
   },
   "credit": {
-    "_note": "Dział umów (CreditSystem; autor 30.12.2026: spotkanie contracts w pokoju „?” zamiast karteczki w sali, bez zakładu o umorzenie): sand_s dodatkowego czasu za jedną z kar terms, spełnianą od razu. terms: kind blood | crystal | decree; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); decree (autor 31.12.2026) = Kontrola i wybór Rozporządzenia jak po jednym kontrolerze na automacie (amount zawsze 1; nie da się wybrać, gdy nie ma żadnego wykonalnego Rozporządzenia). Wszystkie liczby ROBOCZE",
+    "_note": "Dział umów (CreditSystem; autor 30.12.2026: spotkanie contracts w pokoju „?” zamiast karteczki w sali, bez zakładu o umorzenie): sand_s dodatkowego czasu za jedną z kar terms, spełnianą od razu. terms: kind blood | crystal | decree; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); decree (autor 31.12.2026) = Kontrola i wybór Rozporządzenia jak po jednym kontrolerze na automacie (amount zawsze 1; nie da się wybrać, gdy nie ma żadnego wykonalnego Rozporządzenia). Autor 31.12.2026: kary w górę (250 → 350 monet, 1 → 2 kryształy tego samego rodzaju), czas bez zmian. Wszystkie liczby ROBOCZE",
     "sand_s": 60,
     "terms": [
       {
         "id": "blood",
         "kind": "blood",
-        "amount": 250
+        "amount": 350
       },
       {
         "id": "crystal",
         "kind": "crystal",
-        "amount": 1,
+        "amount": 2,
         "crystal_id": ""
       },
       {
@@ -538,7 +538,7 @@
     "risk_cap_pct": 150
   },
   "phase": {
-    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie, od 30.12.2026 także umowa z Działu umów – contracts; Sklep, zabójstwa, perki, kryształy nie). reels_sand_mult: czas z symboli zwykłego automatu × tyle. decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
+    "_note": "Pętla piętra (24.12.2026, docs/decyzje_gameplay.md) · PhaseSystem, plany fal w data/floors.json. Od 26.12.2026 jedyny przebieg gry (flaga phase.enabled usunięta). floor_time_s 11–14 min (autor 26.12, po pomiarze Analityka; było 10–15), przed pierwszą falą, mini-bossem i bossem przygotowania bez limitu (autor 25.12), descend_offers_max 2 (autor 24.12: 1–2 okazje zejścia). battle_phases: fazy trybu bitewnego. battle_locks: rodzaje (kind) albo id akcji wyłączone w trybie bitewnym (autor 24.12: bez zakupów w walce). break_locks: to samo w fazach break_lock_phases (w trakcie małej fali). time_sources: jedyne źródła, które mogą dolać czas (autor: tylko automat i bossowie, od 30.12.2026 także umowa z Działu umów – contracts; Sklep, zabójstwa, perki, kryształy nie). reels_sand_mult: czas wygrany na automacie przygotowawczym (Zegarek i big_sand w bonusie) × tyle; 1 = pełne sekundy (autor 31.12.2026, było 0.1). decision_pauses: zegar stoi na wyborze zejścia. boss.mini_hp, boss.main_hp: życie bossów w tych samych punktach co życie stworów · ROBOCZE pozostałe liczby",
     "_note_floors": "Długość przebiegu (autor 27.12.2026: minimum 5, na razie do 8). base: piętra każdego przebiegu, na ostatnim pierwszy boss główny; deep: dno po odblokowaniu (pierwsze pokonanie tego bossa). Jedyne miejsce z liczbą pięter; plany, nazwy i pule pięter: data/floors.json",
     "floors": {"base": 5, "deep": 8},
     "floor_paths": {
@@ -572,7 +572,7 @@
     "break_locks": ["counter", "distill"],
     "break_lock_phases": ["wave"],
     "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability", "contracts"],
-    "reels_sand_mult": 0.1,
+    "reels_sand_mult": 1.0,
     "descend_offers_max": 2,
     "decision_pauses": true,
   "route": {
@@ -629,9 +629,10 @@
      "event": {"kind": "event", "weight": 2, "name_key": "UI_CHOICE_EVENT", "desc_key": "UI_CHOICE_EVENT_DESC"}
     },
     "mystery": {
-     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool, mini_boss albo spotkanie (crystal, gift, wager, contracts – phase.route.encounters) → waga; bad = wszystkie złe eventy razem (podział: encounters.bad.weights; są tylko pod „?”). Autor 30.12.2026: dary głównie pod „?”, dobre do złych jak 60 do 40, czyli gift 12 : bad 8; contracts (Dział umów) tylko pod „?”, waga ROBOCZA; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), max_per_floor: najwyżej tyle na piętrze, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
+     "_note": "Drzwi „?” (autor 29.12.2026: pokój, o którym nie wiadomo, co w nim jest; może być wszystko poza bossem głównym, także drugi mini-boss pod rząd) · ROBOCZE wszystkie liczby, niezmierzone. chance: szansa każdych drzwi na „?” (0 = wyłączone), max_doors: najwyżej tyle na jednym wyborze (mniej niż doors_min, więc zwykłe drzwi są zawsze). Zawartość losuje się dopiero przy wejściu z weights: id z pool, mini_boss albo spotkanie (crystal, gift, wager, contracts – phase.route.encounters) → waga; bad = wszystkie złe eventy razem (podział: encounters.bad.weights; są tylko pod „?”). Autor 30.12.2026: dary głównie pod „?”, dobre do złych jak 60 do 40, czyli gift 12 : bad 8; contracts (Dział umów) tylko pod „?”, waga ROBOCZA; Sklep i oferta odpadają na tych samych zasadach co zwykłe drzwi. mini_boss: teksty po odkryciu; stwory i ataki jak u mini-bossa ze środka piętra (data/floors.json). max_per_floor: najwyżej tyle pokojów „?” na całym piętrze, z trasy i zza drzwi razem; może nie być żadnego (autor 31.12.2026: „2/3 max, ale może być 0”). W samouczku „?” nie ma. route: „?” jako zwykły przystanek trasy (autor 30.12.2026) · ROBOCZE, niezmierzone – chance: szansa każdej małej sali bez innego przystanku (nigdy pierwsza sala piętra, mini-boss ani koniec piętra), route.max_per_floor: najwyżej tyle na trasie, gap: odstęp w salach od drugiego „?” i od „Co dalej?” (1 = mogą stać obok siebie); wejście bez pytania, zawartość z tych samych weights",
      "chance": 0.2,
      "max_doors": 1,
+     "max_per_floor": 3,
      "route": {"chance": 0.15, "max_per_floor": 2, "gap": 1},
      "name_key": "UI_CHOICE_MYSTERY",
      "desc_key": "UI_CHOICE_MYSTERY_DESC",
@@ -720,7 +721,7 @@
      "price": 60
     },
     "broken_drum": {
-     "_note": "Zepsuty bęben: następne kręcenie dowolnym automatem nic nie daje; autor: bez wykupu",
+     "_note": "Zepsuty bęben: następne płatne kręcenie automatem przygotowawczym albo bojowym nic nie daje, więc nie uruchamia też bonusu; darmowe kręcenia (bęben bonusowy, moc klasy) nigdy nie są zepsute (autor 31.12.2026); autor: bez wykupu",
      "name_key": "ENCOUNTER_BROKEN_DRUM_NAME",
      "desc_key": "ENCOUNTER_BROKEN_DRUM_DESC",
      "penalty_key": "ENCOUNTER_BROKEN_DRUM_PENALTY",
@@ -840,9 +841,9 @@
     "machine_hp": {"base": 100, "per_tier": 50},
     "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "cleared", "break", "horde_ready"]},
     "reward": {
-      "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: autor 24.12 – najwyżej 8–10 perków na bieg",
+      "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: najwyżej tyle perków na bieg (autor 31.12.2026: 8)",
       "choices": 3,
-      "max_perks": 10,
+      "max_perks": 8,
       "_note_pool": "Wycięte 25.12.2026, bo pułapki nie wydają wyroków ani nie płacą za ofiary: mercy_ledger, prayer_bones, richer_damned",
       "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed" ],
       "_note_supplies": "Wypłaty na wolne miejsca w wyborze, gdy w puli brakuje perków albo gracz ma ich max_perks (27.12.2026; po kolei z listy, pusta lista = bez wypłat) · ROBOCZE kwoty. Teksty: REWARD_<ID>_NAME i _DESC",
@@ -989,7 +990,7 @@
         "res": "sand",
         "amount": 15,
         "grade": 3,
-        "note": "Zegarek (autor 30.12.2026: 15 s). Wypłata = amount × phase.reels_sand_mult, jak big_sand w bonusie"
+        "note": "Zegarek (autor 30.12.2026: 15 s, od 31.12.2026 wypłacane w całości). Wypłata = amount × phase.reels_sand_mult, jak big_sand w bonusie"
       },
       {
         "id": "scrap",

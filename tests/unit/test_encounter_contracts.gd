@@ -78,7 +78,7 @@ func _signable() -> Array:
 
 
 func test_contracts_content_shows_every_penalty() -> void:
-	_contracts({"blood": 250, "crystals": {"onyx": 1, "quartz": 1}})
+	_contracts({"blood": 350, "crystals": {"onyx": 2, "quartz": 2}})
 	var d: Dictionary = _met()["data"]
 	assert_eq(d["seconds"], CreditSystem.sand_s())
 	assert_eq(d["terms"].map(func(t: Dictionary) -> String: return t["kind"]), ["blood", "crystal", "decree"])
@@ -88,7 +88,7 @@ func test_contracts_content_shows_every_penalty() -> void:
 			return t["label_key"]):
 		assert_ne(tr(key), key)
 	assert_eq(_action_of(&"contracts_sign").map(func(a: Dictionary) -> Dictionary: return a["cost"]),
-		[{"blood": 250}, {"crystal": 1}, {"decree": 1}])
+		[{"blood": 350}, {"crystal": 2}, {"decree": 1}])
 	assert_ne(tr("ACTION_CONTRACTS_SIGN"), "ACTION_CONTRACTS_SIGN")
 
 
@@ -96,11 +96,11 @@ func test_contracts_content_shows_every_penalty() -> void:
 func test_contracts_sign_each_penalty() -> void:
 	var gain := DB.balance.s_to_ticks(CreditSystem.sand_s())
 	for i in 3:
-		_contracts({"blood": 300, "crystals": {"quartz": 2}})
+		_contracts({"blood": 400, "crystals": {"quartz": 3}})
 		var sand := Run.sand_ticks
 		assert_true(_decide(&"contracts_sign", {"index": i}))
 		assert_eq(Run.sand_ticks - sand, gain)
-		assert_eq([Run.blood, Run.crystal_count(&"quartz")], [50 if i == 0 else 300, 1 if i == 1 else 2])
+		assert_eq([Run.blood, Run.crystal_count(&"quartz")], [50 if i == 0 else 400, 1 if i == 1 else 3])
 		var told: Dictionary = _of("contract_signed").back()
 		assert_eq([told["index"], told["kind"], told["sand_s"]],
 			[i, ["blood", "crystal", "decree"][i], CreditSystem.sand_s()])
@@ -125,7 +125,7 @@ func _pick_decree() -> bool:
 
 ## Podpis od razu otwiera zwykla oferte kontrolera; spotkanie konczy sie dopiero po wyborze.
 func test_decree_opens_the_controller_offer() -> void:
-	_contracts({"blood": 300, "souls": 100, "scrap": 5, "crystals": {"quartz": 2}})
+	_contracts({"blood": 400, "souls": 100, "scrap": 5, "crystals": {"quartz": 2}})
 	assert_true(_decide(&"contracts_sign", {"index": DECREE}))
 	var visit: Dictionary = _of("controller_visit").back()
 	assert_eq([visit["source"], visit["cells"], visit["offer"]], ["contracts", [], true])
@@ -150,7 +150,7 @@ func test_decree_opens_the_controller_offer() -> void:
 
 ## Ekran gra wejscie kontrolera: oferta czeka na koniec pokazu mimo pauzy spotkania, menu ja wstrzymuje.
 func test_decree_waits_for_the_animation() -> void:
-	_contracts({"blood": 300})
+	_contracts({"blood": 400})
 	var hold := func(_p: Dictionary) -> void: Hourglass.push_pause(Hourglass.PAUSE_CONTROLLER_ANIM)
 	EventBus.controller_visit.connect(hold)
 	assert_true(_decide(&"contracts_sign", {"index": DECREE}))
@@ -178,7 +178,7 @@ func test_decree_waits_for_the_animation() -> void:
 
 ## Bez wykonalnego Rozporzadzenia kary nie ma; pytanie o to niczego nie losuje.
 func test_decree_needs_an_offer() -> void:
-	_contracts({"blood": 300})
+	_contracts({"blood": 400})
 	var rng := JSON.stringify(Rng.state())
 	for _i in 5:
 		GameAPI.available_actions()
@@ -193,7 +193,7 @@ func test_decree_needs_an_offer() -> void:
 
 
 func test_contracts_refusal_costs_nothing() -> void:
-	_contracts({"blood": 300, "crystals": {"quartz": 1}})
+	_contracts({"blood": 400, "crystals": {"quartz": 1}})
 	var before := [_wallet(), Run.sand_ticks, Run.years_sys.shackles.size()]
 	assert_true(_decide(LEAVE))
 	assert_eq([_wallet(), Run.sand_ticks, Run.years_sys.shackles.size()], before)
@@ -202,7 +202,7 @@ func test_contracts_refusal_costs_nothing() -> void:
 
 
 func test_contracts_blocked_penalties_have_reasons() -> void:
-	_contracts({"blood": 249, "crystals": {"quartz": 1}})
+	_contracts({"blood": 349, "crystals": {"quartz": 2}})
 	(DB.defs[&"decrees"] as Dictionary).clear()
 	Run.phase.encounter.data = Encounter.Contracts.draw()
 	assert_eq(_signable(), [false, true, false])
@@ -212,6 +212,16 @@ func test_contracts_blocked_penalties_have_reasons() -> void:
 		["WHY_NO_CURRENCY", "", "WHY_NO_DECREE"])
 	assert_false(_decide(&"contracts_sign", {"index": 0}))
 	assert_false(_met()["done"], "nieudana proba niczego nie zamyka")
+
+
+## Zawsze trzy rozne kary, takze gdy na dwie gracza nie stac (autor 31.12.2026).
+func test_contracts_always_show_three_different_penalties() -> void:
+	_contracts({})
+	assert_eq(_met()["data"]["terms"].map(func(t: Dictionary) -> String: return t["kind"]),
+		["blood", "crystal", "decree"])
+	assert_eq(_signable(), [false, false, true])
+	assert_eq(_action_of(&"contracts_sign").map(func(a: Dictionary) -> StringName: return a["why_disabled"]),
+		[&"no_currency", &"no_crystal", &""])
 
 
 ## Gracz bez zadnej kary do wyboru nie trafia do Dzialu umow.
@@ -224,21 +234,21 @@ func test_contracts_stay_away_when_nothing_can_be_paid() -> void:
 	assert_false(Encounter.can_open("contracts", []))
 	assert_eq(Encounter.Contracts.draw(), {})
 	assert_false(PhaseSystem.RoomChoice.mystery_pool(Run.phase).has("contracts"))
-	Run.blood = 250
+	Run.blood = 350
 	assert_true(Encounter.can_open("contracts", []))
 	DB.balance.override("phase.time_sources", ["reels"])
 	assert_false(Encounter.can_open("contracts", []), "umowa bez czasu nie ma sensu")
 
 
 func test_contracts_weight_from_data() -> void:
-	_start([], {}, {"blood": 300})
+	_start([], {}, {"blood": 400})
 	var pool := PhaseSystem.RoomChoice.mystery_pool(Run.phase)
 	assert_eq(pool["contracts"], float(DB.balance.get_value(MYSTERY + ".contracts")))
 
 
 func test_contracts_save_in_the_middle_and_bots() -> void:
 	for used: bool in [false, true]:
-		_contracts({"blood": 300})
+		_contracts({"blood": 400})
 		if used:
 			assert_true(_decide(&"contracts_sign", {"index": 0}))
 		var before := JSON.stringify(Run.snapshot())
@@ -247,7 +257,7 @@ func test_contracts_save_in_the_middle_and_bots() -> void:
 		assert_true(JSON.stringify(Run.snapshot()) == before, "po wczytaniu")
 		Flow.stop()
 	for bot_seed in 12:
-		_contracts({"blood": 300, "crystals": {"quartz": 1}})
+		_contracts({"blood": 400, "crystals": {"quartz": 2}})
 		var picker := BotBase.new(bot_seed)
 		picker.contract_chance = 1.0
 		picker.encounter_step()
@@ -255,11 +265,11 @@ func test_contracts_save_in_the_middle_and_bots() -> void:
 		Flow.stop()
 	assert_gt(_of("shackle_picked").size(), 0, "bot wybiera tez Rozporzadzenie")
 	for chance: float in [0.0, 1.0]:
-		_contracts({"blood": 300})
+		_contracts({"blood": 400})
 		(DB.defs[&"decrees"] as Dictionary).clear()
 		var bot := BotBase.new(3)
 		bot.contract_chance = chance
 		bot.encounter_step()
 		assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER)
-		assert_eq(Run.blood, 50 if chance > 0.0 else 300)
+		assert_eq(Run.blood, 50 if chance > 0.0 else 400)
 		Flow.stop()

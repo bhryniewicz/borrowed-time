@@ -44,9 +44,14 @@ func test_crystal_is_the_cheapest_owned() -> void:
 	Run.crystals = {}
 	Run.crystals_machines_only = {&"quartz": 1}
 	assert_eq(CreditSystem.term_why(_term("crystal")), &"no_crystal", "zapas tylko do Maszyn sie nie liczy")
-	Run.crystals = {&"onyx": 1, &"amethyst": 1}
+	var n := int(_term("crystal")["amount"])
+	Run.crystals = {&"onyx": n, &"amethyst": n - 1}
+	assert_eq(CreditSystem.crystal_for(_term("crystal")), &"onyx", "tanszego jest za malo")
+	Run.crystals = {&"quartz": n - 1}
+	assert_eq(CreditSystem.term_why(_term("crystal")), &"no_currency", "ma, ale za malo")
+	Run.crystals = {&"onyx": n, &"amethyst": n}
 	assert_eq(CreditSystem.settle(_term("crystal"), SOURCE)["crystal"], "amethyst")
-	assert_eq(Run.crystals, {&"onyx": 1})
+	assert_eq(Run.crystals, {&"onyx": n})
 
 
 func test_decree_only_when_one_can_be_issued() -> void:
@@ -60,7 +65,6 @@ func test_decree_only_when_one_can_be_issued() -> void:
 
 
 func test_data_is_valid() -> void:
-	assert_true(DB.counter_item(&"credit_hour").is_empty())
 	assert_eq(DB.validate().filter(func(m: String) -> bool:
 		return m.contains("credit") or m.contains("contracts")), [])
 	DB.balance.override("credit.sand_s", 0)

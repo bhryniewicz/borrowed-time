@@ -127,6 +127,14 @@ static func swap_at(stops: Array[String]) -> int:
 	return maxi(stops.find(CHOICE), stops.find(MYSTERY))
 
 
+## Ile pokojow „?” moze jeszcze dojsc na pietrze o tym planie (choice.mystery.max_per_floor; licza sie te na trasie i te
+## zza drzwi, w ktore gracz juz wszedl).
+static func mysteries_left(plan: Array) -> int:
+	var here := plan.filter(func(e: Dictionary) -> bool:
+		return bool(e.get("mystery", false)) or (e.get("stops", []) as Array).has(MYSTERY)).size()
+	return maxi(0, int(DB.balance.get_value("phase.route.choice.mystery.max_per_floor", 0)) - here)
+
+
 ## Czy na pietrze o tym planie moze stanac jeszcze jedno spotkanie tego rodzaju (licza sie takze te z pokojow „?”).
 static func encounters_left(kind: String, plan: Array) -> bool:
 	var here := plan.filter(func(e: Dictionary) -> bool: return (e.get("stops", []) as Array).has(kind)).size()

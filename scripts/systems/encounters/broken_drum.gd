@@ -1,6 +1,6 @@
-# Zepsuty beben (zly event `broken_drum`, tylko pod „?”; autor 30.12.2026: bez wykupu): nastepne krecenie na automacie –
-# przygotowawczym albo bojowym, ktorekolwiek bedzie pierwsze – kosztuje normalnie, ale nic nie daje
-# (ReelSystem.dud_next, take_dud). Gdy zepsuty beben juz czeka, event sie nie trafia.
+# Zepsuty beben (zly event `broken_drum`, tylko pod „?”; autor 30.12.2026: bez wykupu): nastepne platne krecenie na
+# automacie – przygotowawczym albo bojowym, ktorekolwiek bedzie pierwsze – kosztuje normalnie, ale nic nie daje i nie
+# uruchamia bonusu (ReelSystem.dud_next, take_dud). Darmowego krecenia bebna bonusowego nigdy nie psuje. Gdy zepsuty beben juz czeka, event sie nie trafia.
 extends RefCounted
 
 const Bad := preload("res://scripts/systems/encounters/bad_event.gd")
