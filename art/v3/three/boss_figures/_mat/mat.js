@@ -4,6 +4,7 @@
 //   zostaw: [nr ..]                    wyjątki od wyrzuc
 //   grubiej: [{ czesci|mat, o }]       rozdęcie wzdłuż normalnych o `o` jednostek (cienkie pręty, które inaczej zje kontur)
 //   wydluz: [{ czesci, o }]           przedłużenie części o `o` na każdym końcu wzdłuż najdłuższej osi (zakrywa szpary między blaszkami; wymaga scal)
+//   blizej: [{ czesci, o }]           przesunięcie do widza o `o` (część, przez którą w ruchu przebija leżąca pod nią)
 //   gladz: { mat: [..], ile: 6 }       wygładzenie kutych brył (Laplace na sklejonych wierzchołkach)
 //   scal: true                         wspólne normalne sklejonych wierzchołków = miękka bryła zamiast ścianek
 // Część = { pos, idx, a, b }; materiał = b[0], numer = b[1] (tak jest u wszystkich figur v4).
@@ -19,6 +20,7 @@ export function matL(L, cfg, restL = L) {
     return (cfg.zostaw || []).includes(nr) || !(cfg.wyrzuc || []).some((r) => has(r.mat, mt) && has(r.czesci, nr) && inR(r.wierzch, T.v) && inR(r.srednica, T.d)); })
     .map(([m]) => { const mt = m.b[0], nr = m.b[1], T = memo.get(nr); let pos = m.pos; const tri = m.idx || Array.from({ length: pos.length / 3 }, (_, i) => i);
       const g = cfg.gladz && cfg.gladz.mat.includes(mt) && !m.idx ? cfg.gladz.ile : 0, fat = (cfg.grubiej || []).filter((r) => (r.czesci || r.mat).includes(r.czesci ? nr : mt)).reduce((s, r) => s + r.o, 0);
+      const dz = (cfg.blizej || []).filter((r) => r.czesci.includes(nr)).reduce((s, r) => s + r.o, 0); if (dz) { pos = m.pos.slice(); for (let i = 2; i < pos.length; i += 3) pos[i] += dz; m = { ...m, pos }; }
       if (!g && !fat && (m.idx || !cfg.scal)) return m;
       const P = new Float64Array(T.n * 3), c = new Int32Array(T.n); T.id.forEach((j, i) => { c[j]++; for (let q = 0; q < 3; q++) P[j * 3 + q] += pos[i * 3 + q]; }); for (let j = 0; j < T.n; j++) for (let q = 0; q < 3; q++) P[j * 3 + q] /= c[j];
       for (let it = 0; it < g; it++) { const S = new Float64Array(T.n * 3), w = new Int32Array(T.n), l = it % 2 ? -.53 : .5;   // na przemian, żeby bryła nie malała (Taubin)

@@ -1,4 +1,5 @@
 # Anioł NIMB-u v4 – figura i ruch z konceptu autora (29.12.2026; taśmy wgrane jako `boss_fig_angel_nimbus*`, bossa nie ma jeszcze w `data/bosses.json`)
+**W grze od 31.12.2026: wygląd matowy** – `mat/` (`mat.json`, lotki bez zębów w `mat/figure.js`, aura `mat/aura.py`) + `../_mat/`, instrukcja `../MAT.md`. Poprzednie taśmy: `art/v3/archiwum_bossy_przed_matem/angel_nimbus/`. Uruchamianie: `python3 -B ../_mat/tasmy.py mat <wynik> --mat=mat_b2`, potem `--gra` i `python3 -B mat/aura.py <wynik>`. Klatki idle/walk/attack/hit są o 32 px wyższe u dołu (aura 16), `anchor` i skala bez zmian.
 Postać i barwy: `ilustracja_autora.png`; z małych demonów tylko kreska i cieniowanie. Potok z `../boiler_warden_v4/` (siatki three.js w node → `raster.c` → farba, bez przeglądarki).
 ```
 export THREE_DIR=<pakiet three>

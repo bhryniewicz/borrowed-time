@@ -12,3 +12,6 @@ Kadr 576×400, stopy (288, 390): zapas u góry na kapelusz i podskok. idle 24 ·
 ## Ruch
 `cialo` = ciężar skrzyni (przechył na krawędzi, podskok, ugięcie), `sprezyny` = kapelusz, głowa, szata i dźwignia liczone w czasie za ciałem – spóźniają się same. `kreci` = bęben (bieg, stop z przestrzałem), `rzut` = spadanie z odbiciami.
 Figura nie odbija się w lewo (`no_flip`, cyfry), więc marsz jest symetryczny. Pola pozy opisane w `ruch.js`; liczba i siatka części musi być w każdej pozie ta sama, bo farba czyta pozę `rest`. Wyjątek: bębny (`live`) – tam (s, q) przewija symbole.
+## Wygląd matowy (31.12.2026, teraz w grze)
+`mat.json` bryła i barwy, `mat_hook.py` malunek bębnów, oczu, lampek, żaru i ronda, `poza.mjs` pola pozy dla niego; render i wgranie: `../MAT.md`. `mat_fx.py <katalog> [--gra]` = 8 znaków `boss_fx_triple_seven_*`.
+Poprzedni wygląd (malowany `paint.py`): `art/v3/archiwum_bossy_przed_matem/triple_seven/`.

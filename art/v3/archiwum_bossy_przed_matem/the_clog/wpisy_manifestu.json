@@ -1,0 +1,334 @@
+[
+ {
+  "id": "boss_fig_the_clog",
+  "file": "assets/sprites/v3/cellar/boss_fig_the_clog.png",
+  "size": [
+   158,
+   104
+  ],
+  "scale": 1,
+  "display_scale": 2.5,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "Boss losowy 6 na polu (BossFigure): zapchana masa z oknem i zaworem; taśmy _idle, _walk, _attack, _hit, _die.",
+  "filter": "linear"
+ },
+ {
+  "id": "boss_fig_the_clog_idle",
+  "file": "assets/anim/boss/the_clog/boss_fig_the_clog_idle.png",
+  "category": "Animacje",
+  "size": [
+   552,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/the_clog/the_clog.tres",
+  "animations": [
+   "boss_fig_the_clog_idle"
+  ],
+  "anchor": [
+   242,
+   384
+  ],
+  "figure_h": 322,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "spoczynek: ciśnienie wzbiera od dołu ku kapturowi i uchodzi ujściami, zawór się zacina i odskakuje, szlam kapie"
+ },
+ {
+  "id": "boss_fig_the_clog_walk",
+  "file": "assets/anim/boss/the_clog/boss_fig_the_clog_walk.png",
+  "category": "Animacje",
+  "size": [
+   552,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/the_clog/the_clog.tres",
+  "animations": [
+   "boss_fig_the_clog_walk"
+  ],
+  "anchor": [
+   242,
+   384
+  ],
+  "figure_h": 322,
+  "walk_px_s": 45,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "pełznięcie w prawo: ręce na przemian sięgają, wbijają palce w posadzkę i ciągną, masa faluje i dojeżdża, twarze się kołyszą; dłoń nie ślizga się przy walk_px_s"
+ },
+ {
+  "id": "boss_fig_the_clog_attack",
+  "file": "assets/anim/boss/the_clog/boss_fig_the_clog_attack.png",
+  "category": "Animacje",
+  "size": [
+   552,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 10,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/the_clog/the_clog.tres",
+  "animations": [
+   "boss_fig_the_clog_attack"
+  ],
+  "anchor": [
+   242,
+   384
+  ],
+  "figure_h": 322,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "cios: ciśnienie wzbiera, masa odchyla się i przewala w przód, z ujść bije szlam; hit_frame = wyrzut"
+ },
+ {
+  "id": "boss_fig_the_clog_hit",
+  "file": "assets/anim/boss/the_clog/boss_fig_the_clog_hit.png",
+  "category": "Animacje",
+  "size": [
+   552,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/the_clog/the_clog.tres",
+  "animations": [
+   "boss_fig_the_clog_hit"
+  ],
+  "anchor": [
+   242,
+   384
+  ],
+  "figure_h": 322,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "trafienie: masa się rozrywa, bryzga szlamem i zrasta"
+ },
+ {
+  "id": "boss_fig_the_clog_die",
+  "file": "assets/anim/boss/the_clog/boss_fig_the_clog_die.png",
+  "category": "Animacje",
+  "size": [
+   552,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 16,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/the_clog/the_clog.tres",
+  "animations": [
+   "boss_fig_the_clog_die"
+  ],
+  "anchor": [
+   242,
+   384
+  ],
+  "figure_h": 322,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "śmierć: ciśnienie rozsadza brzuch (klatka 8), masa spływa w kałużę, ręce toną; hit_frame = zawór pada na wierzch"
+ },
+ {
+  "id": "boss_fx_the_clog_face",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_the_clog_face.png",
+  "size": [
+   296,
+   196
+  ],
+  "scale": 1,
+  "display_scale": 0.62,
+  "frames": 25,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "twarz oderwana od bossa 6: klatki 0–11 marsz, 12–16 cios, 17 trafienie, 18–23 śmierć, 24 lot; stopy w (128, 186)"
+ },
+ {
+  "id": "boss_fx_the_clog_icon",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_the_clog_icon.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.66,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "twarz bossa 6 przy wejściach, na pasku życia i w zapowiedzi"
+ },
+ {
+  "id": "boss_fx_the_clog_icon_dead",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_the_clog_icon_dead.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.42,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "dobita twarz bossa 6 na pasku życia"
+ },
+ {
+  "id": "boss_fx_the_clog_goo",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_the_clog_goo.png",
+  "size": [
+   320,
+   160
+  ],
+  "scale": 1,
+  "display_scale": 0.5,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/bossy/boss_6/fx/fx.py (28.12.2026 – ROBOCZE)",
+  "note": "kałuża szlamu bossa 6 przy wejściu i pod Maszyną"
+ }
+]

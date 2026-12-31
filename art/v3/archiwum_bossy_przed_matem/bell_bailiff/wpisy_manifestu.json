@@ -1,0 +1,335 @@
+[
+ {
+  "id": "boss_fig_bell_bailiff",
+  "file": "assets/sprites/v3/cellar/boss_fig_bell_bailiff.png",
+  "size": [
+   114,
+   136
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "ok",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "Boss losowy 4 na polu (BossFigure): rogaty z trzema dzwonami i sztandarem; taśmy _idle, _walk, _attack, _hit, _die."
+ },
+ {
+  "id": "boss_fig_bell_bailiff_bell",
+  "file": "assets/sprites/v3/cellar/boss_fig_bell_bailiff_bell.png",
+  "size": [
+   48,
+   48
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "frames": 2,
+  "category": "Postacie",
+  "status": "ok",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "dzwon na piersi Komornika (nakładka boss_fx): klatka 0 – bije, 1 – pęknięty; zawieszenie w (24, 6)"
+ },
+ {
+  "id": "boss_fig_bell_bailiff_idle",
+  "file": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff_idle.png",
+  "category": "Animacje",
+  "size": [
+   512,
+   416
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff.tres",
+  "animations": [
+   "boss_fig_bell_bailiff_idle"
+  ],
+  "anchor": [
+   240,
+   396
+  ],
+  "figure_h": 360,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "stanie: ciężki oddech, dzwony kołyszą się same i spóźniają jeden za drugim, szpony drgają"
+ },
+ {
+  "id": "boss_fig_bell_bailiff_walk",
+  "file": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff_walk.png",
+  "category": "Animacje",
+  "size": [
+   512,
+   416
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff.tres",
+  "animations": [
+   "boss_fig_bell_bailiff_walk"
+  ],
+  "anchor": [
+   240,
+   396
+  ],
+  "figure_h": 360,
+  "loop_px": 70.0,
+  "walk_px_s": 35,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "marsz: wali się z nogi na nogę pod szatą, osiada po każdym kroku; dzwony, łańcuch i tablica spóźniają się za barkami; dół szaty w podporze cofa się równo z marszem"
+ },
+ {
+  "id": "boss_fig_bell_bailiff_attack",
+  "file": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff_attack.png",
+  "category": "Animacje",
+  "size": [
+   512,
+   416
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff.tres",
+  "animations": [
+   "boss_fig_bell_bailiff_attack"
+  ],
+  "anchor": [
+   240,
+   396
+  ],
+  "figure_h": 360,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "cios: ciężar w tył, ręka z łańcuchem w górę, zwala się całą masą w przód; dzwony szarpią w tył i biją; hit_frame = uderzenie"
+ },
+ {
+  "id": "boss_fig_bell_bailiff_hit",
+  "file": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff_hit.png",
+  "category": "Animacje",
+  "size": [
+   512,
+   416
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff.tres",
+  "animations": [
+   "boss_fig_bell_bailiff_hit"
+  ],
+  "anchor": [
+   240,
+   396
+  ],
+  "figure_h": 360,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "trafienie: odrzut, krew, dzwony odskakują i wracają"
+ },
+ {
+  "id": "boss_fig_bell_bailiff_die",
+  "file": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff_die.png",
+  "category": "Animacje",
+  "size": [
+   512,
+   416
+  ],
+  "scale": 1,
+  "display_scale": 0.9444,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 14,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/boss_fig_bell_bailiff/boss_fig_bell_bailiff.tres",
+  "animations": [
+   "boss_fig_bell_bailiff_die"
+  ],
+  "anchor": [
+   240,
+   396
+  ],
+  "figure_h": 360,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+  "note": "śmierć: dzwony urywają się od dołu i spadają, światło twarzy gaśnie, szata zapada się pusta, tablica spada (hit_frame = o posadzkę) i staje za nim jak nagrobek"
+ },
+ {
+  "id": "boss_fx_bell_bailiff_bell",
+  "file": "assets/sprites/v3/cellar/boss_fx_bell_bailiff_bell.png",
+  "size": [
+   320,
+   226
+  ],
+  "scale": 1,
+  "display_scale": 0.7,
+  "frames": 10,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "dzwon bossa 4: klatki 0–8 wychył od lewej do prawej (4 = pion), 9 = pęknięty; zawieszenie w (160, 28)"
+ },
+ {
+  "id": "boss_fx_bell_bailiff_icon",
+  "file": "assets/sprites/v3/cellar/boss_fx_bell_bailiff_icon.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "dzwon bossa 4 w zapowiedzi przed PLAY"
+ },
+ {
+  "id": "boss_fx_bell_bailiff_icon_out",
+  "file": "assets/sprites/v3/cellar/boss_fx_bell_bailiff_icon_out.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "pęknięty dzwon bossa 4 (uciszenie) w zapowiedzi przed PLAY"
+ }
+]

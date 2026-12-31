@@ -1,0 +1,41 @@
+{
+  "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Łuna na polu tablicy, światło twarzy i dzwony: mat_hook.py; dzwony umiejętności: mat_fx.py.",
+  "kadr": [512, 416, 240, 396],
+  "ciecie": {"szpary": 0},
+  "zar": {"sila": "dim"},
+  "bryla": {
+    "wyrzuc": [
+      {"czesci": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+      {"czesci": [83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 101, 102]},
+      {"czesci": [21, 22, 70, 72, 76, 51, 38]}
+    ],
+    "grubiej": [
+      {"mat": [13], "o": 0.02},
+      {"czesci": [43, 44, 45, 46, 53, 54, 55, 56], "o": 0.045},
+      {"czesci": [107, 112, 117], "o": 0.03},
+      {"czesci": [6, 7, 8], "o": 0.03}
+    ]
+  },
+  "grupy": {
+    "pole": {"mat": [9], "tony": ["#4a2a3c", "#6b3d50", "#935a66"], "bez_krawedzi": true, "bez_luny": true},
+    "rama": {"mat": [6], "tony": ["#443b4b", "#645a6c", "#8d8193"], "krawedz": "#b9adbd", "jasniej": 0.25, "bez_luny": true},
+    "tyl": {"mat": [3], "tony": ["#2b2137", "#3d2e4b", "#534064"], "krawedz": "#7a6489"},
+    "szata": {"mat": [1], "tony": ["#35274a", "#56416f", "#7b6094"], "krawedz": "#a88cbc"},
+    "narzuta": {"mat": [2], "tony": ["#4d3760", "#7c5a8c", "#a884b4"], "krawedz": "#d0b0d6"},
+    "pas": {"mat": [12], "tony": ["#4f1626", "#88293b", "#b9444f"], "krawedz": "#e07a74"},
+    "dlonie": {"mat": [5], "tony": ["#4e3a49", "#836472", "#b4929b"], "krawedz": "#d8bcbd"},
+    "czaszka": {"mat": [10], "tony": ["#5e5161", "#968793", "#cbbdbd"], "krawedz": "#ece0d8"},
+    "rogi": {"mat": [11], "tony": ["#40343f", "#6e5c69", "#a08d96"], "krawedz": "#cbb9bd"},
+    "dzwony": {"mat": [7], "tony": ["#6a4150", "#a87076", "#d9a596"], "krawedz": "#f3cfba", "bez_luny": true},
+    "ucha": {"czesci": [103, 108, 113], "tony": ["#4a3a48", "#7a6675", "#a895a2"], "drobne": true, "bez_luny": true},
+    "serca": {"czesci": [107, 112, 117], "tony": ["#3f2d38", "#7a5560", "#ad7f80"], "drobne": true, "bez_luny": true},
+    "ciemne": {"mat": [4], "tony": ["#1d1521"], "bez_krawedzi": true, "bez_luny": true},
+    "lancuch": {"mat": [13], "tony": ["#474152", "#777083", "#aca4b4"], "krawedz": "#d2cad6"},
+    "twarz": {"mat": [8], "tony": ["#6fb544", "#a9e069", "#e6fbb4"], "zar": true, "luna": true, "srodek_px": 5, "plomien": 0.2, "bez_konturu": true},
+    "krew": {"mat": [14], "tony": ["#7d1728", "#b52a3a", "#dc5058"], "drobne": true, "razem": true, "bez_konturu": true},
+    "glos": {"mat": [15], "tony": ["#ffdcb8"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true}
+  },
+  "preset": {"luna": [0.12, 0.24]},
+  "skrawek_px": 40,
+  "luna_barwa": ["#5a7a45", "#93bf62"]
+}

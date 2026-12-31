@@ -1,0 +1,34 @@
+{
+  "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Wnętrze kolby maluje mat_hook.py; mapę kolby i efekty robi mat_fx.py.",
+  "kadr": [544, 460, 272, 424],
+  "ciecie": {"wys": 11, "szpary": 0},
+  "zar": {"sila": "light"},
+  "bryla": {
+    "wyrzuc": [
+      {"mat": [1, 3], "wierzch": [765, 765]},
+      {"czesci": [6, 29, 56, 65, 66, 69, 70, 72, 90, 105, 107, 139, 140, 143, 184, 242, 243, 245, 247, 248, 250, 251, 252, 254, 256, 257, 260]}
+    ],
+    "zostaw": [74, 77, 80, 83, 86, 89],
+    "grubiej": [{"mat": [5], "o": 0.05}, {"mat": [12], "o": 0.035}, {"czesci": [183], "o": 0.05}, {"czesci": [185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218], "o": 0.03}, {"mat": [8], "o": 0.05}, {"mat": [6], "o": 0.05}, {"mat": [7], "o": 0.05}, {"czesci": [180, 181, 182], "o": 0.03}, {"czesci": [168], "o": 0.04}]
+  },
+  "grupy": {
+    "tyl": {"mat": [3], "tony": ["#281e30", "#3d2d42", "#574058"], "krawedz": "#8a6783"},
+    "szata": {"mat": [1], "tony": ["#33263a", "#553d55", "#7d5a76"], "krawedz": "#b086a3"},
+    "faldy": {"mat": [2], "tony": ["#4a3348", "#744e67", "#9c6d82"], "krawedz": "#c795a6"},
+    "wnetrze": {"mat": [4, 11], "tony": ["#130f18"], "bez_krawedzi": true, "bez_luny": true},
+    "dlonie": {"mat": [5, 12], "tony": ["#4b3a42", "#806a6e", "#b39c98"], "krawedz": "#d8c4ba"},
+    "dziob": {"mat": [6], "tony": ["#3d333d", "#6b5c66", "#9c8b92"], "krawedz": "#c6b6b8"},
+    "kolnierz": {"mat": [7], "tony": ["#6a3f4c", "#a06a72", "#d09c98"], "krawedz": "#ecc6bb"},
+    "waz": {"mat": [8], "tony": ["#3d2a3f", "#6d4b66", "#9a7089"], "krawedz": "#c49aae"},
+    "kolba": {"mat": [9], "tony": ["#1f4621", "#27592a"], "zar": true, "luna": true},
+    "struga": {"mat": [10], "tony": ["#5fb85c", "#a6e89b"], "zar": true, "srodek_px": 3},
+    "wywar": {"mat": [15], "tony": ["#5fb85c", "#a6e89b"], "zar": true, "srodek_px": 3, "razem": true},
+    "kaluza": {"mat": [16], "tony": ["#27592a", "#4fa14e"], "zar": true, "bez_konturu": true},
+    "para": {"mat": [13], "tony": ["#6cc067", "#b4eda8"], "zar": true, "razem": true, "bez_konturu": true},
+    "szklo": {"mat": [14], "tony": ["#6f7c68", "#a9b59b", "#d9dfc9"], "bez_luny": true}
+  },
+  "sklej": [[134, 136, 137, 138], [108, 110], [16, 30], [57, 43], [103, 106], [8, 9], [10, 11], [12, 13], [14, 15], [35, 36], [37, 38], [39, 40], [41, 42],
+    [261, 262, 263, 264, 265, 266, 267, 268, 269]],
+  "skrawek_px": 60,
+  "luna_barwa": ["#2f6a3a", "#46994a"]
+}

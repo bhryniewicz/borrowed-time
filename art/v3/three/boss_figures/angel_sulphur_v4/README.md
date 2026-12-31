@@ -1,4 +1,5 @@
 # Anioł Siarki v4 – chodzący piec z ilustracji (29.12.2026, taśmy wgrane, bez wpisu w data/bosses.json)
+Matowy wygląd w grze od 31.12.2026: `mat.json`, `mat_hook.py`, `mat_sprzataj.py`, instrukcja `../MAT.md`; poprzednie taśmy: `art/v3/archiwum_bossy_przed_matem/angel_sulphur/`.
 Koncept autora: `ilustracja_autora.png`. Główny boss Braci Siarki. Z małych demonów tylko kreska i cieniowanie; potok z `iron_stoker_v4` (metal, rasteryzator bez przeglądarki) i `bell_bailiff_v4` (materia).
 ```
 THREE_DIR=<pakiet three> PX=96 ./render.sh <raw> a:0 proba:0          # bufory, ok. 1 s na klatkę

@@ -30,15 +30,16 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
    - `kadr` [szer., wys., stopy x, stopy y] – z tabeli niżej (kadr starych buforów, nie zawsze równy kadrowi taśmy);
    - `bryla.wyrzuc` – nity (`srednica` do ok. 0.3), łuski i odpryski, drobne śruby, co drugi pręt; `zostaw` – wyjątki; `gladz` – kute i postrzępione bryły;
      `grubiej` – wszystko, co na taśmie ma < 5 px (szprychy, kraty, łańcuchy, wskazówki), `o` ujemne = schować część, która wystaje spod innej;
+   - `bryla.wydluz` [{`czesci`, `o`}] – przedłuża blaszki (szpary między nimi), `bryla.blizej` [{`czesci`, `o`}] – przesuwa do widza część, przez którą w ruchu przebija inna;
    - `grupy` – każdy materiał musi mieć grupę (inaczej błąd z listą). `mat` albo `czesci` (numery, ważniejsze niż `mat`), `tony` 3 barwy NA EKRANIE
      cień/środek/światło, `krawedz` barwa jasnej krawędzi. Znaczniki: `razem` (cała grupa jeden obrys – dym, szmaty w wielu płatach), `zar` (świeci),
      `luna` (oświetla sąsiadów barwami `luna_barwa`), `bez_konturu`, `bez_krawedzi`, `bez_luny`, `drobne` (nie sprzątaj skrawków), `jasniej` ±0.2;
    - `sklej` [[nr, nr], …] – części, między którymi nie ma być linii; `skrawek_px` – mniejsze wystające kawałki przejmuje sąsiad;
    - `zar` {`sila`, `faza`: nazwy pól pozy, `rozgrzanie`: numer kanału `a` wierzchołka} – tylko gdy boss je ma;
-   - `ciecie` {`wys`, `szpary` 0…1, `od`: "gory"} – rozpad i dziury w szatach;
+   - `ciecie` {`wys`, `szpary` 0…1, `od`: "gory", `pole`: nazwa pola pozy z rozpadem (domyślnie `dis`), `calosc`: true = rozpada się też to, co nie jest szmatą} – rozpad i dziury w szatach;
    - `preset` – nadpisanie pól `presets.json` tylko dla tego bossa (ostrożnie: rodzina ma wyglądać tak samo).
    - Rysunek w kanałach (s, q) – symbole bębnów, twarz, cyfry, tablica: `$B/mat_hook.py` z `farba(img, b, grupy, hx)` → `img`
-     (float 0…1, rozdzielczość renderu; `b['c']` = 4 liczby `a`, `b['r']` położenie spoczynkowe, `grupy['nazwa']` maska). Bez hooka tych rysunków nie ma.
+     (float 0…1, rozdzielczość renderu; `b['c']` = 4 liczby `a`, `b['r']` położenie spoczynkowe, `b['klatka']` = (taśma, numer), `grupy['nazwa']` maska). Bez hooka tych rysunków nie ma.
 4. **Barwy:** ta sama postać i te same akcenty co na ilustracji `boss_splash_<boss>`. Najciemniejszy ton dużej plamy nie ciemniejszy niż ok. `#2d2539`,
    środkowy wyraźnie jaśniejszy od posadzki sali (ok. `#262330`); jedna rzecz gorąca/świecąca; zieleń tylko łaska i ektoplazma.
 5. **Próba:** `PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2 idle:0 walk:6 attack:<hit_frame> die:<środek>,<koniec>` i obejrzyj `kl/`
@@ -58,8 +59,8 @@ Sylwetka z `bufory.mjs` porównana z taśmą gry (idle 0, sama bryła bez uprosz
 | Boss | `kadr` | Zgodność | Na co uważać |
 | --- | --- | --- | --- |
 | iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent` |
-| triple_seven | 576, 400, 288, 390 | 0.97 | symbole bębnów i napis: `mat_hook.py`; okna bębnów w `data/boss_fx/triple_seven.json` bez zmian |
-| angel_sulphur | 672, 500, 352, 484 | 0.93 | `die` w dwóch rzędach (`--gra` to czyta); szata i listwy klap |
+| triple_seven | 576, 400, 288, 390 | 0.97 | **zrobiony** (`mat_hook.py`, `poza.mjs` = pola pozy z tablicami, `mat_fx.py` = znaki umiejętności rysowane wprost; `grubiej` dla kul z `surf` ma znak odwrotny); symbole bębnów i napis: `mat_hook.py`; okna bębnów w `data/boss_fx/triple_seven.json` bez zmian |
+| angel_sulphur | 672, 500, 352, 484 | – | zrobiony (31.12.2026); przed `--gra` uruchom `angel_sulphur_v4/mat_sprzataj.py <wynik>`; klapy i wyrzut żaru maluje `mat_hook.py`; `a` ma 6 liczb na wierzchołek – `bufory.mjs` to przelicza |
 | angel_nimbus | 928, 672, 448, 624 | 0.94 | taśmy przycięte do własnych kadrów; aura `_aura_*` robiona osobno (`gra.py`, `aura.py`) – zdecyduj, czy ją uprościć |
 | bell_bailiff | 512, 416, 240, 396 | 0.95 | twarz i napis na tablicy: hook; `boss_fig_bell_bailiff_bell`, `boss_fx_bell_bailiff_*` w tym samym stylu |
 | distiller | 544, 460, 272, 424 | 0.99 | kolba: `flask()` w `paint.py` i mapa kolby (`fx.py`) pod shader – szkło musi pasować do klatek |

@@ -1,0 +1,382 @@
+[
+ {
+  "id": "boss_fig_distiller",
+  "file": "assets/sprites/v3/cellar/boss_fig_distiller.png",
+  "size": [
+   128,
+   116
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "ok",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "Boss losowy 5 na polu (BossFigure): zakapturzony destylator z kolbą w brzuchu, pełznie całym ciałem po posadzce; taśmy _idle, _walk, _attack, _hit, _die."
+ },
+ {
+  "id": "boss_fig_distiller_idle",
+  "file": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller_idle.png",
+  "category": "Animacje",
+  "size": [
+   448,
+   412
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller.tres",
+  "animations": [
+   "boss_fig_distiller_idle"
+  ],
+  "anchor": [
+   224,
+   392
+  ],
+  "figure_h": 384,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "spoczynek: stoi podstawą na posadzce, fałdy leniwie falują; ciężki oddech góry, struga z dzioba kapie do kolby, wywar bulgocze, wąż pompuje, para z węża"
+ },
+ {
+  "id": "boss_fig_distiller_walk",
+  "file": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   448
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller.tres",
+  "animations": [
+   "boss_fig_distiller_walk"
+  ],
+  "anchor": [
+   272,
+   424
+  ],
+  "figure_h": 384,
+  "walk_px_s": 35,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "pełznięcie w prawo całym ciałem, jeden długi skok na pętlę: ciało wyciąga się i pochyla, przód podstawy i obie dłonie chwytają posadzkę, ciało kurczy się i garbi, kolba dojeżdża z bezwładnością, tył płaszcza dociąga; zostaje ślad śluzu; podstawa i dłoń nie ślizgają się przy walk_px_s"
+ },
+ {
+  "id": "boss_fig_distiller_attack",
+  "file": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller_attack.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   460
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller.tres",
+  "animations": [
+   "boss_fig_distiller_attack"
+  ],
+  "anchor": [
+   272,
+   424
+  ],
+  "figure_h": 384,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "cios: podstawa zbiera się i wysuwa po posadzce, nabiera wywaru wężem, odchyla się i chlusta z dzioba łukiem w przód; hit_frame = struga trafia"
+ },
+ {
+  "id": "boss_fig_distiller_hit",
+  "file": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller_hit.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   460
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller.tres",
+  "animations": [
+   "boss_fig_distiller_hit"
+  ],
+  "anchor": [
+   272,
+   424
+  ],
+  "figure_h": 384,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "trafienie: odrzut, płyn staje dęba, wywar pryska z kołnierza"
+ },
+ {
+  "id": "boss_fig_distiller_die",
+  "file": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller_die.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   460
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_distiller/boss_fig_distiller.tres",
+  "animations": [
+   "boss_fig_distiller_die"
+  ],
+  "anchor": [
+   272,
+   424
+  ],
+  "figure_h": 384,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+  "note": "śmierć: wywar kipi, szkło pęka i strzela (hit_frame), brzuch się wylewa, pusty płaszcz opada w stertę i niszczeje, zostaje aparatura w kałuży"
+ },
+ {
+  "id": "boss_fx_distiller_glass",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_glass.png",
+  "size": [
+   256,
+   256
+  ],
+  "scale": 1,
+  "display_scale": 0.5,
+  "frames": 2,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "szkło kolby bossa 5: puste i pełne; poziom kładzie shaders/boss_fx_distiller_flask.gdshader"
+ },
+ {
+  "id": "boss_fx_distiller_map",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_map.png",
+  "size": [
+   176,
+   176
+  ],
+  "scale": 1,
+  "display_scale": 0.7552,
+  "frames": 81,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "dane dla shadera, nie obrazek: który punkt szkła widać na każdej klatce taśm bossa 5 (8 w rzędzie; miejsca w data/boss_fx/distiller.json)"
+ },
+ {
+  "id": "boss_fx_distiller_cup",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_cup.png",
+  "size": [
+   128,
+   128
+  ],
+  "scale": 1,
+  "display_scale": 0.6,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "ssawka na końcu węża bossa 5, otwór u góry"
+ },
+ {
+  "id": "boss_fx_distiller_hose",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_hose.png",
+  "size": [
+   96,
+   60
+  ],
+  "scale": 1,
+  "display_scale": 0.4,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "odcinek węża bossa 5, powtarza się w poziomie"
+ },
+ {
+  "id": "boss_fx_distiller_mount",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_mount.png",
+  "size": [
+   256,
+   256
+  ],
+  "scale": 1,
+  "display_scale": 0.5,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "oprawa kolby bossa 5 (kołnierz i brzeg szaty) przy pasku życia i nad głową; kula w środku, średnica 0,586 kadru"
+ },
+ {
+  "id": "boss_fx_distiller_puff",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_puff.png",
+  "size": [
+   192,
+   192
+  ],
+  "scale": 1,
+  "display_scale": 1.3,
+  "frames": 8,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "opar z ust bossa 5 przy zakrztuszeniu, w prawo"
+ },
+ {
+  "id": "boss_fx_distiller_burst",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_distiller_burst.png",
+  "size": [
+   352,
+   352
+  ],
+  "scale": 1,
+  "display_scale": 1.13,
+  "frames": 8,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+  "note": "rozbita pełna kolba bossa 5: odłamki i krople z (0,5; 0,42) kadru"
+ }
+]
