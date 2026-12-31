@@ -273,7 +273,7 @@ func test_bonus_payload_contract_and_snapshot() -> void:
 	var r: Dictionary = _pull()["result"]
 	var keys := r.keys()
 	keys.sort()
-	assert_eq(keys, ["amount", "big", "dud", "field", "fields", "grid", "ids", "jackpot", "mode", "prizes", "res",
+	assert_eq(keys, ["amount", "big", "field", "fields", "grid", "ids", "jackpot", "mode", "prizes", "res",
 		"spin_n", "spins_left", "survivor_pending", "survivor_routed", "sym", "total"])
 	assert_eq(r["grid"], [r["sym"]])
 	assert_eq(r["fields"][int(r["field"])]["sym"], r["sym"])

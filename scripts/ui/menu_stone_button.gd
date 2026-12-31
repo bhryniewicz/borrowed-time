@@ -83,12 +83,12 @@ func paint_glow(on: CanvasItem, at: Vector2, alpha: float) -> void:
 	for id: StringName in [CharStoneRow.SOFT_ID, CharStoneRow.RIM_ID]:
 		var soft := id == CharStoneRow.SOFT_ID
 		var c := Pal.ALARM.lerp(Pal.BLOOD, CharStoneRow.SOFT_MIX if soft else 0.0)
-		_glow_slice(id).modulate_color = Color(c, k * (_pulse() if soft else lerpf(1.0, _pulse(), 0.4)))
-		on.draw_style_box(_glow_slice(id), r)
+		glow_slice(id).modulate_color = Color(c, k * (_pulse() if soft else lerpf(1.0, _pulse(), 0.4)))
+		on.draw_style_box(glow_slice(id), r)
 
 
 ## Poświata kamienia postaci (220×248) rozciągnięta 9-slice na szeroką tabliczkę.
-static func _glow_slice(id: StringName) -> StyleBoxTexture:
+static func glow_slice(id: StringName) -> StyleBoxTexture:
 	if not _glow_box.has(id):
 		var sb := StyleBoxTexture.new()
 		sb.texture = UiAssets.texture(id)

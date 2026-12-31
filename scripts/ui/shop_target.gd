@@ -1,11 +1,13 @@
 # ShopTarget – wybór Maszyny dla towaru z celem (Szał `frenzy`): okienko nad rzędem półki, tytuł i po jednym
-# przycisku na Maszynę (ikona i nazwa). Jeden przycisk = jedna akcja `buy_counter {item, machine}` z available_actions;
+# przycisku na Maszynę (ikona i nazwa); okienko i przyciski to te same kamienne płyty co półka (StoneSlab). Jeden przycisk = jedna akcja `buy_counter {item, machine}` z available_actions;
 # klik oddaje ją przez `chosen`, zakup robi ShopScreen. Esc / drugi klik w towar zamyka. Nic nie liczy.
 class_name ShopTarget
 extends PanelContainer
 
 signal chosen(act: Dictionary)
 
+const SLAB := preload("res://scripts/ui/stone_slab.gd")
+const PAD := 24
 const ICON := Vector2(48, 48)  # miniatura pułapki ×1
 const OPT := Vector2(170, 88)
 const COLS := 6
@@ -17,7 +19,11 @@ static func make(item_key: String, acts: Array) -> ShopTarget:
 	var p := ShopTarget.new()
 	p.name = "Target"
 	p.key = item_key
-	p.theme_type_variation = &"PanelOffer"
+	var pad := StyleBoxEmpty.new()
+	pad.set_content_margin_all(PAD)
+	p.add_theme_stylebox_override(&"panel", pad)
+	p.draw.connect(func() -> void: SLAB.paint(p, Rect2(Vector2.ZERO, p.size), SLAB.ROW_DOWN))
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var col := UiBits.vbox(12)
 	p.add_child(col)
@@ -44,7 +50,7 @@ func focus_first() -> void:
 		(all[0] as BaseButton).grab_focus()
 
 
-func _option(a: Dictionary) -> PlaqueButton:
+func _option(a: Dictionary) -> Button:
 	var id := int((a["params"] as Dictionary)["machine"])
 	var def: MachineDef = null
 	for m: Dictionary in Run.snapshot().get("machines", []):
@@ -60,7 +66,13 @@ func _option(a: Dictionary) -> PlaqueButton:
 		l.uppercase = true
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(l)
-	var b := PlaqueButton.with_content(box, int(OPT.y), false, false)
+	var b := Button.new()
+	for st: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled", &"hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	SLAB.dress(b, SLAB.new())
+	b.add_child(box)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	b.name = "Machine_%d" % id
 	b.custom_minimum_size = OPT
 	b.focus_mode = Control.FOCUS_NONE

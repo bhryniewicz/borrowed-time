@@ -233,7 +233,7 @@ func test_contracts_only_with_something_to_pay() -> void:
 	DB.defs[&"decrees"] = decrees
 	assert_true(Choice.mystery_pool(Run.phase).has("contracts"), "Rozporzadzenie")
 	DB.defs[&"decrees"] = {}
-	Run.crystals = {&"quartz": 1}
+	Run.crystals = {&"quartz": 2}
 	assert_eq(Choice.mystery_pool(Run.phase)["contracts"], float(DB.balance.get_value(PATH + "mystery.weights.contracts")))
 	DB.balance.override(PATH + "mystery.weights", {"contracts": 1})
 	assert_true(_enter())

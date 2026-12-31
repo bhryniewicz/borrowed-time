@@ -23,6 +23,7 @@ var _reset := false
 var _reset_film := false
 var _hover_reset := false
 var _poor := false
+var _blood := -1  # --blood=<n>: tyle Krwi (część towarów za droga)
 var _shot := ""
 var _target_pick := false
 var _locale := ""
@@ -49,6 +50,8 @@ func _ready() -> void:
 			_reset_film = true
 		elif a == "--poor":
 			_poor = true
+		elif a.begins_with("--blood="):
+			_blood = int(a.get_slice("=", 1))
 		elif a.begins_with("--shot="):
 			_shot = a.get_slice("=", 1)
 		elif a == "--note=wall":
@@ -75,8 +78,8 @@ func _run() -> void:
 	Run.earn(&"blood", 900, &"probe")
 	Run.earn(&"souls", 400, &"probe")
 	Run.scrap = 30
-	if _poor:
-		Run.spend(&"blood", Run.blood, &"probe")
+	if _poor or _blood >= 0:
+		Run.spend(&"blood", Run.blood - maxi(_blood, 0), &"probe")
 	var found := find_children("*", "PanelTabs", true, false)
 	_tabs = found[0] as PanelTabs if not found.is_empty() else null
 	if _still != "":

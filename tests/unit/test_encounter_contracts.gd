@@ -216,7 +216,7 @@ func test_contracts_blocked_penalties_have_reasons() -> void:
 
 ## Zawsze trzy rozne kary, takze gdy na dwie gracza nie stac (autor 31.12.2026).
 func test_contracts_always_show_three_different_penalties() -> void:
-	_contracts({})
+	_contracts({"blood": 100})
 	assert_eq(_met()["data"]["terms"].map(func(t: Dictionary) -> String: return t["kind"]),
 		["blood", "crystal", "decree"])
 	assert_eq(_signable(), [false, false, true])

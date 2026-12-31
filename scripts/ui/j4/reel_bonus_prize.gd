@@ -208,7 +208,7 @@ func length_s() -> float:
 	return minf(float(DB.balance.get_value(MAX_KEY, 3.0)), maxf(_fly_s + _len, _caption_s() + CAPTION_S))
 
 
-## Klik w trakcie pokazu – przeskok do wyjścia (ReelBonusDrum przesuwa czas o skip_to()).
+## Klik gdziekolwiek, Enter albo Spacja w trakcie pokazu – przeskok do wyjścia (ReelBonusDrum przesuwa czas o skip_to()).
 func skip_to() -> float:
 	return _fly_s + float(_ev.get("out", 0.0))
 
@@ -398,9 +398,12 @@ func take_skip() -> bool:
 
 
 func _input(e: InputEvent) -> void:
-	if _active and not Settings.reduce_motion and e is InputEventMouseButton \
-			and (e as InputEventMouseButton).pressed and _a < skip_to() - 0.05:
+	var key := e.is_action_pressed(&"ui_accept")
+	if _active and not Settings.reduce_motion and _a < skip_to() - 0.05 \
+			and (key or (e is InputEventMouseButton and e.is_pressed())):
 		_skip = true
+		if key:
+			get_viewport().set_input_as_handled()  # Spacja nie rusza wajchy
 
 
 # --- czas ---
