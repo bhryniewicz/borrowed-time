@@ -79,6 +79,12 @@ def farba(img, b, grupy, hx):
         e = P['ember']
         d = np.hypot(c[..., 2] / .95, (c[..., 3] + .25) / .62)
         pasma(m, np.where(part == 92, .75, 1.25 - d) * (.25 + .75 * e), EMBER, [.36, .62, .98])
+    # monety: ciemniejszy środek krążka
+    m = grupy['monety']
+    for k in np.unique(part[m]):
+        j = m & (part == k)
+        d = np.hypot(c[..., 2], c[..., 3])
+        img[j & (d < d[j].max() * .60)] *= .74
     # trzy lampy-oczy
     for k, on in enumerate(P['eyes']):
         m = part == 160 + k

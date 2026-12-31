@@ -1,5 +1,133 @@
 [
  {
+  "id": "boss_fx_triple_seven_frame",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_frame.png",
+  "size": [
+   512,
+   512
+  ],
+  "scale": 1,
+  "display_scale": 0.36,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "rama automatu bossa 7 nad głową; okna bębnów w (92, 156, 328×200)"
+ },
+ {
+  "id": "boss_fx_triple_seven_reel",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_reel.png",
+  "size": [
+   192,
+   576
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "pasek bębna: moneta, młot, siódemka, po 192 px"
+ },
+ {
+  "id": "boss_fx_triple_seven_hammer",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_hammer.png",
+  "size": [
+   384,
+   384
+  ],
+  "scale": 1,
+  "display_scale": 0.42,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "młot nad pułapką; oś trzonka (364, 192), bijąca strona (102, 298)"
+ },
+ {
+  "id": "boss_fx_triple_seven_chip",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_chip.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.44,
+  "frames": 4,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "żeton-moneta w 4 obrotach"
+ },
+ {
+  "id": "boss_fx_triple_seven_open",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_open.png",
+  "size": [
+   384,
+   384
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "otwarta pierś z sercem (trzy siódemki)"
+ },
+ {
+  "id": "boss_fx_triple_seven_icon",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_icon.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "automat: zapowiedź przed PLAY i wiersz przy pasku bossa"
+ },
+ {
+  "id": "boss_fx_triple_seven_icon_hammer",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_icon_hammer.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "młot w wierszu szans"
+ },
+ {
+  "id": "boss_fx_triple_seven_icon_seven",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_icon_seven.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_7/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "siódemka w wierszu szans"
+ },
+ {
   "id": "boss_fig_triple_seven",
   "no_flip": true,
   "file": "assets/sprites/v3/cellar/boss_fig_triple_seven.png",

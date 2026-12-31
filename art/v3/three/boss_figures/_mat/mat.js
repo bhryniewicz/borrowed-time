@@ -3,6 +3,7 @@
 //   wyrzuc: [{ mat: [..], wierzch: [od, do], srednica: [od, do], czesci: [..] }]  część znika, gdy pasuje do wszystkich pól jednej reguły
 //   zostaw: [nr ..]                    wyjątki od wyrzuc
 //   grubiej: [{ czesci|mat, o }]       rozdęcie wzdłuż normalnych o `o` jednostek (cienkie pręty, które inaczej zje kontur)
+//   wydluz: [{ czesci, o }]           przedłużenie części o `o` na każdym końcu wzdłuż najdłuższej osi (zakrywa szpary między blaszkami; wymaga scal)
 //   gladz: { mat: [..], ile: 6 }       wygładzenie kutych brył (Laplace na sklejonych wierzchołkach)
 //   scal: true                         wspólne normalne sklejonych wierzchołków = miękka bryła zamiast ścianek
 // Część = { pos, idx, a, b }; materiał = b[0], numer = b[1] (tak jest u wszystkich figur v4).
@@ -23,6 +24,10 @@ export function matL(L, cfg, restL = L) {
       for (let it = 0; it < g; it++) { const S = new Float64Array(T.n * 3), w = new Int32Array(T.n), l = it % 2 ? -.53 : .5;   // na przemian, żeby bryła nie malała (Taubin)
         for (let t = 0; t < tri.length; t += 3) for (let e = 0; e < 3; e++) { const x = T.id[tri[t + e]], y = T.id[tri[t + (e + 1) % 3]]; for (let q = 0; q < 3; q++) { S[x * 3 + q] += P[y * 3 + q]; S[y * 3 + q] += P[x * 3 + q]; } w[x]++; w[y]++; }
         for (let j = 0; j < T.n; j++) if (w[j]) for (let q = 0; q < 3; q++) P[j * 3 + q] += l * (S[j * 3 + q] / w[j] - P[j * 3 + q]); }
+      for (const r of (cfg.wydluz || [])) if (r.czesci.includes(nr)) { const m0 = [0, 0, 0], d = [1, 0, 0]; let far = -1; for (let j = 0; j < T.n; j++) for (let q = 0; q < 3; q++) m0[q] += P[j * 3 + q] / T.n;
+        const at = (j) => [0, 1, 2].map((q) => P[j * 3 + q] - m0[q]); for (let j = 0; j < T.n; j++) { const v = at(j), l = Math.hypot(...v); if (l > far) { far = l; for (let q = 0; q < 3; q++) d[q] = v[q] / l; } }
+        for (let it = 0; it < 30; it++) { const e = [0, 0, 0]; for (let j = 0; j < T.n; j++) { const v = at(j), k = v[0] * d[0] + v[1] * d[1] + v[2] * d[2]; for (let q = 0; q < 3; q++) e[q] += v[q] * k; } const l = Math.hypot(...e) || 1; for (let q = 0; q < 3; q++) d[q] = e[q] / l; }
+        for (let j = 0; j < T.n; j++) { const v = at(j), k = Math.sign(v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) * r.o; for (let q = 0; q < 3; q++) P[j * 3 + q] += d[q] * k; } }
       const N = new Float64Array(T.n * 3); for (let t = 0; t < tri.length; t += 3) { const [x, y, z] = [0, 1, 2].map((e) => T.id[tri[t + e]] * 3), u = [0, 1, 2].map((q) => P[y + q] - P[x + q]), v = [0, 1, 2].map((q) => P[z + q] - P[x + q]);
         const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; for (const s of [x, y, z]) for (let q = 0; q < 3; q++) N[s + q] += n[q]; }
       for (let j = 0; j < T.n; j++) { const l = Math.hypot(N[j * 3], N[j * 3 + 1], N[j * 3 + 2]) || 1; for (let q = 0; q < 3; q++) { N[j * 3 + q] /= l; P[j * 3 + q] += N[j * 3 + q] * fat; } }

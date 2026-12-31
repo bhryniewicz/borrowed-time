@@ -1,16 +1,16 @@
 {
   "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Bębny, oczy, lampki i żar maluje mat_hook.py.",
   "kadr": [576, 400, 288, 390],
-  "ciecie": {"pole": "fade", "calosc": true, "od": "gory", "wys": 8.5, "szpary": 0},
+  "ciecie": {"pole": "fade", "calosc": true, "od": "gory", "wys": 6, "szpary": 0},
   "zar": {"sila": "glow"},
   "bryla": {
     "wyrzuc": [
       {"czesci": [4, 5, 6, 7, 8, 9, 10, 11, 98, 99, 100, 101, 102, 103, 104]},
-      {"czesci": [25, 26, 30, 31, 56, 59, 82, 84, 14, 16]},
-      {"czesci": [134, 135, 137, 138, 141, 143, 144, 145, 146, 149]},
+      {"czesci": [25, 26, 30, 31, 56, 59, 82, 84, 88, 89]},
+      {"czesci": [114, 116, 120, 121, 122, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 149, 150]},
       {"mat": [15]}
     ],
-    "grubiej": [{"mat": [14], "o": 0.05}, {"czesci": [27, 32], "o": 0.08}, {"czesci": [54, 55, 57, 58, 93, 94], "o": 0.05}, {"czesci": [81, 83], "o": 0.05}]
+    "grubiej": [{"mat": [14], "o": -0.055}, {"mat": [11], "o": 0.035}, {"czesci": [16], "o": -0.1}, {"czesci": [27, 32], "o": 0.08}, {"czesci": [54, 55, 57, 58, 93, 94], "o": 0.05}, {"czesci": [81, 83], "o": 0.05}]
   },
   "grupy": {
     "tyl": {"mat": [3], "tony": ["#2a2236", "#3a3046", "#4e4159"], "razem": true, "krawedz": "#776888"},
@@ -27,9 +27,10 @@
     "bebny": {"mat": [8], "tony": ["#7a1c2a", "#e24a48"], "zar": true, "luna": true},
     "zar": {"mat": [12], "tony": ["#5a1420", "#ffc070"], "zar": true},
     "oczy": {"mat": [9], "tony": ["#46b558", "#ecffd8"], "zar": true},
-    "lampki": {"mat": [14], "tony": ["#8e2430", "#ffb871"], "zar": true},
+    "lampki": {"mat": [14], "tony": ["#8e2430", "#ffb871"], "zar": true, "bez_konturu": true},
     "szpon": {"mat": [15], "tony": ["#4b3e59"]}
   },
+  "sklej": [[109, 110], [111, 112]],
   "skrawek_px": 40,
   "luna_barwa": ["#a03a3c", "#d05a4c"]
 }
