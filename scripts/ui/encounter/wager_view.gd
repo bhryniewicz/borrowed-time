@@ -1,5 +1,6 @@
-# Zakład diabła: pełny ekran z ilustracją autora, po prawej jedna karta – tytuł, STAWKA (ikona waluty i sama kwota;
-# bez szansy i bez „z ilu”, decyzja autora 30.12.2026) i dwa pola ze znakiem jak na raporcie (paper_sign_field.gd):
+# Zakład diabła: pełny ekran z ilustracją autora, po prawej jedna karta – historyjka jak na innych drukach (autor
+# 31.12.2026: opis zamiast tytułu, bez słowa „stawka”), ikona waluty i sama kwota (bez szansy i bez „z ilu”,
+# decyzja autora 30.12.2026) i dwa pola ze znakiem jak na raporcie (paper_sign_field.gd):
 # moneta = gram, X = odmawiam (przejście dalej). Po „gram” na środek ekranu spada moneta firmy (CoinTossView – ta
 # sama co na raporcie), potem na karcie stoi wynik z kwotą, a na pole monety spada stempel.
 extends Control
@@ -15,18 +16,18 @@ const REFUSE := &"form_sign_decline"
 const BOX := Bits.SHEET_BOX
 const PAD := Bits.SHEET_PAD
 const W := Bits.SHEET_W
-const NAME := Rect2(PAD, 66, W, 56)
-const NAME_PX := 38
-const RULE_Y := 130.0
-const HEAD := Rect2(PAD, 146, W, 34)
+const STORY := Rect2(PAD, 64, W, 162)
+const STORY_PX := 23
+const RULE_Y := 236.0
+const HEAD := Rect2(PAD, 246, W, 30)  # puste do wyniku rzutu
 const HEAD_PX := 24
 ## stawka: jedna rzecz duża, kilka rodzajów kryształów – mniejsze obok siebie
-const ICON := 128.0
-const ICON_MANY := 72.0
-const ICON_Y := 260.0
-const COUNT := Vector2(334, 74)  # y, wysokość
-const COUNT_PX := 64
-const COUNT_MANY_PX := 34
+const ICON := 88.0
+const ICON_MANY := 64.0
+const ICON_Y := 328.0
+const COUNT := Vector2(376, 56)  # y, wysokość
+const COUNT_PX := 48
+const COUNT_MANY_PX := 32
 const FIELD := Vector2(Bits.SHEET_COL_W, SignField.FIELD_H)
 const FIELD_Y := 444.0
 
@@ -53,9 +54,9 @@ func build(shell: Control, met: Dictionary) -> void:
 	_sheet.name = "Wager"
 	add_child(_sheet)
 	Bits.head(_sheet, tr("ENCOUNTER_WAGER_CODE"))
-	_put(tr(TITLE).to_upper(), NAME_PX, NAME)
+	_sheet.add_child(Bits.wrapped(tr("ENCOUNTER_WAGER_DESC"), STORY_PX, STORY))
 	_sheet.add_child(LevelPaper.rect(Rect2(PAD, RULE_Y, W, 2), Pal.SCAB))
-	_head = _put(tr("ENCOUNTER_WAGER_STAKE"), HEAD_PX, HEAD)
+	_head = _put("", HEAD_PX, HEAD)
 	_head.name = "Head"
 	_stake(d)
 	_sign("Accept", SignField.COIN, "ENCOUNTER_WAGER_ACCEPT", PAD, accept)

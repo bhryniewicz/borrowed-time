@@ -1305,7 +1305,7 @@ ENCOUNTER_GIFT_CODE_FMT,G-{n},D-{n}
 ENCOUNTER_WAGER_ACCEPT,Play,Gram
 ENCOUNTER_WAGER_REFUSE,Refuse,Odmawiam
 ENCOUNTER_WAGER_CODE,W-1,Z-1
-ENCOUNTER_WAGER_STAKE,STAKE,STAWKA
+ENCOUNTER_WAGER_DESC,"He was already sitting there, as if the table were his. He says the company and he go back a long way. One coin, one toss: heads, he matches what you put down. Tails, he keeps it and thanks you for your time.","Już tam siedział, jakby stół był jego. Mówi, że zna się z firmą od dawna. Jedna moneta, jeden rzut: wypadnie twoje, dokłada drugie tyle. Wypadnie jego, zabiera i dziękuje za poświęcony czas."
 ENCOUNTER_WAGER_WON,YOU WIN,WYGRANA
 ENCOUNTER_WAGER_LOST,YOU LOSE,PRZEGRANA
 ENCOUNTER_CRYSTAL_CODE_FMT,F-{n},P-{n}

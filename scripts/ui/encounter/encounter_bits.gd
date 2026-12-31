@@ -16,7 +16,7 @@ const HEAD_RIGHT := 26.0
 ## Układ druków na ekranie 1920×1080 (autor 30.12.2026): pojedynczy druk wyraźnie odsunięty od prawej krawędzi,
 ## rząd druków Pasera co najmniej 100 px (licząc z cieniem).
 const SHEETS_RIGHT := 1700.0
-const TRADE_RIGHT := 1700.0
+const TRADE_RIGHT := 1812.0
 const SHEETS_MID := 600.0  # środek w pionie
 const SHEET_BOX := Vector2(560, 640)  # jeden druk (wszystko poza Paserem); papier ma 600 px, więc bez rozciągania
 const SHEET_PAD := 40.0
