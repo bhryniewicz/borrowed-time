@@ -1,6 +1,7 @@
 # Plansza znaków paska trasy: każdy przystanek we wszystkich stanach, ×4, rysowany przez RouteBar i RouteGate.
 #   LP_NATIVE_VECTOR_WIDTH=256 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . res://tests/scenes/route_signs_probe.tscn -- --out=<plik.png>
+#     [--only=mini_boss,boss] (tylko te rodzaje)
 extends Node
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")
@@ -15,7 +16,9 @@ const FONT_PX := 32
 const COLS := [["ZALICZONY", 1, 2, false, false], ["BIEŻĄCY", 1, 1, false, false],
 	["NASTĘPNY\n(trwa walka)", 1, 0, false, false], ["NASTĘPNY\n(świeci, klik)", 1, 0, true, false],
 	["POD KURSOREM", 1, 0, true, true], ["DALSZY", 2, 0, false, false]]
-const ROWS := [["Walka", "battle", ""], ["Sklep", "shop", ""], ["Pokój „?”", "mystery", ""],
+const ROWS := [["Walka", "battle", ""], ["MINI-BOSS", "mini_boss", ""], ["BOSS", "boss", ""],
+	["CO DALEJ?", "choice", ""], ["Sklep", "shop", ""],
+	["Pokój „?”", "mystery", ""],
 	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DOBRY – A\npodkowa\n(wpięta)", "gift", "good_horseshoe"],
 	["DOBRY – B\nkoniczyna", "gift", "good_clover"], ["DOBRY – C\npieczęć\nz aureolą", "gift", "good_halo"],
 	["ZŁY – A\nczarny kot\n(wpięty)", "saboteur", "bad_cat"], ["ZŁY\nkruk", "saboteur", "bad_raven"],
@@ -26,6 +29,7 @@ const ROWS := [["Walka", "battle", ""], ["Sklep", "shop", ""], ["Pokój „?”"
 	["ZŁY – B\nczaszka", "saboteur", "bad_skull"], ["ZŁY – C\nzłamana\npieczęć", "saboteur", "bad_seal"]]
 
 var _view := SubViewport.new()
+var _rows: Array = ROWS
 
 
 func _ready() -> void:
@@ -33,10 +37,13 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.trim_prefix("--out=")
+		elif a.begins_with("--only="):
+			var only := a.trim_prefix("--only=").split(",")
+			_rows = ROWS.filter(func(row: Array) -> bool: return row[1] in only)
 	Settings.persist = false
 	Settings.reduce_motion = true
 	var step := CELL * ZOOM + Vector2.ONE * GAP
-	_view.size = Vector2i(Vector2(LEFT, TOP) + step * Vector2(COLS.size(), ROWS.size()))
+	_view.size = Vector2i(Vector2(LEFT, TOP) + step * Vector2(COLS.size(), _rows.size()))
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(_view)
 	var bg := ColorRect.new()
@@ -45,10 +52,10 @@ func _ready() -> void:
 	_view.add_child(bg)
 	for c in COLS.size():
 		_label(COLS[c][0], Vector2(LEFT + step.x * c, 40))
-	for r in ROWS.size():
-		_label(ROWS[r][0], Vector2(24, TOP + step.y * r + 110))
+	for r in _rows.size():
+		_label(_rows[r][0], Vector2(24, TOP + step.y * r + 110))
 		for c in COLS.size():
-			_cell(ROWS[r], COLS[c], Vector2(LEFT, TOP) + step * Vector2(c, r))
+			_cell(_rows[r], COLS[c], Vector2(LEFT, TOP) + step * Vector2(c, r))
 			for i in 3:
 				await get_tree().process_frame
 	await RenderingServer.frame_post_draw

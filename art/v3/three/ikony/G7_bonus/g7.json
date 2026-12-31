@@ -1,0 +1,4 @@
+[
+  {"icon": "stamp_tool", "file": "B_body.png", "canvas": [84, 84], "box": [52, 52], "at": [0, -11], "ramps": {"wood": "handle", "red": "enamel"}},
+  {"icon": "wax", "file": "C_body.png", "canvas": [84, 84], "box": [74, 74], "ramps": {"red": "enamel"}}
+]

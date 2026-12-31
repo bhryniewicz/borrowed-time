@@ -18,7 +18,7 @@ const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
 ## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
 ## „room” wyjście aż do sali („fight” i start walki),
 ## „take” decyzja (pierwsze pole), „yield” – godzę się na stratę, „win” / „lose” rzut), nadpisania
-## (`variant`, `reward` – odmiana i nagroda Daru)
+## (`variant`, `reward` – odmiana i nagroda Daru; `perks` – posiadane perki z poziomami)
 const CASES: Array[Array] = [
 	["paser", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
 	["paser_nie_stac", "crystal", 7, POOR, "", {}],
@@ -31,6 +31,7 @@ const CASES: Array[Array] = [
 	["dar_dluznik", "gift", 5, WALLET, "", {"variant": "debtor", "reward": "souls"}],
 	["dar_po_stemplu", "gift", 5, WALLET, "take", {"variant": "porter", "reward": "blood"}],
 	["mentor", "gift", 5, WALLET, "", {"variant": "mentor"}],
+	["mentor_ulepszenie", "gift", 5, WALLET, "", {"variant": "mentor", "perks": {"careful_hands": 1}}],
 	["mentor_po", "gift", 5, WALLET, "take", {"variant": "mentor"}],
 	["zaklad", "wager", 5, WALLET, "", {"wager.currencies": ["blood"]}],
 	["zaklad_krysztaly", "wager", 5, WALLET, "", {"wager.currencies": ["crystal"], "wager.pct_min": 0.7}],
@@ -128,8 +129,11 @@ func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary,
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
 	var all := {"phase.enabled": true, PATH + "max_same_per_floor": 9, "phase.transitions.start_title": false,
 		"phase.route.choice.mystery.weights": {stop if bad else "gift": 1, "standard": 0.000001}}
+	var opts := {}
 	for k: String in over:
 		match k:
+			"perks":
+				opts = {"perks": over[k].keys(), "perk_levels": over[k]}
 			"variant":
 				all[PATH + "gift.variants"] = (DB.balance.get_value(PATH + "gift.variants") as Array).map(
 					func(v: Dictionary) -> Dictionary: return v.merged({"weight": int(v["id"] == over[k])}, true))
@@ -138,7 +142,7 @@ func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary,
 				all[PATH + "gift.rewards"] = {over[k]: row}
 			_:
 				all[PATH + k] = over[k]
-	GameAPI.start_life({"seed": life_seed, "overrides": all})
+	GameAPI.start_life({"seed": life_seed, "overrides": all}.merged(opts))
 	_build_traps()
 	while Run.phase.phase != PhaseSystem.CLEARED:
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})

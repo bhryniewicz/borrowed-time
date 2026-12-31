@@ -1,5 +1,6 @@
 extends GutTest
-# Rzut moneta: strony wypadaja z szansa z danych (uczciwe 50/50), na raporcie i w zakladzie diabla (10 000 rzutow, ±1,5 pp).
+# Rzut moneta: strony wypadaja z szansa z danych (uczciwe 50/50), na raporcie i w zakladzie diabla
+# (10 000 rzutow, ±1,5 pp).
 
 const Coin := preload("res://scripts/systems/coin_toss.gd")
 const Wager := preload("res://scripts/systems/encounters/wager.gd")

@@ -29,8 +29,8 @@ static func label_key(t: Dictionary) -> String:
 	return LABEL_PREFIX + str(t.get("kind", "")).to_upper()
 
 
-## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy, ktorego gracz ma >= amount w zapasie ogolnym (krysztaly „tylko do Maszyn” nie sa
-## waluta) – najnizsza rzadkosc, remis – id. &"" = brak albo za malo.
+## Krysztal do oddania: crystal_id z danych albo (puste) najtanszy (najnizsza rzadkosc, remis – id), ktorego gracz ma
+## >= amount w zapasie ogolnym; krysztaly „tylko do Maszyn” nie sa waluta. &"" = brak albo za malo.
 static func crystal_for(t: Dictionary) -> StringName:
 	var fixed := StringName(str(t.get("crystal_id", "")))
 	var best: CrystalDef = null

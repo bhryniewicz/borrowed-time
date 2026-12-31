@@ -879,7 +879,7 @@
       "display_scale": 1,
       "filter": "linear",
       "accent": "alarm",
-      "note": "automat 3×3: List gończy (elitarny stwór w najbliższej fali) – pergamin na gwoździu, rogata sylwetka, lakowa pieczęć nagrody; bez taśm animatora (stoi nieruchomo). accent = token palety"
+      "note": "automat 3×3: List gończy (elitarny stwór w najbliższej fali) – pergamin na gwoździu, rogata sylwetka, okrągły lak firmy w prawym dolnym rogu (31.12.2026: mniejszy druk); bez taśm animatora (stoi nieruchomo). accent = token palety"
     },
     {
       "id": "reel_sym_controller",
@@ -29600,7 +29600,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: moneta z rogami diabła"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
     },
     {
       "id": "route_wager_current",
@@ -29616,7 +29616,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: moneta z rogami diabła"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
     },
     {
       "id": "route_wager_next",
@@ -29632,7 +29632,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: moneta z rogami diabła"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
     },
     {
       "id": "route_wager_locked",
@@ -29648,7 +29648,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: moneta z rogami diabła"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
     },
     {
       "id": "route_wager_coin_done",

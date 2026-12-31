@@ -1,5 +1,5 @@
 extends GutTest
-# Skala symboli na bebnach: pieczec mniejsza, list wiekszy, zawor 1:1 (SYM_FIT), wszystkie w jednej skali dla postoju
+# Skala symboli na bebnach: pieczec mniejsza, zawor 1:1 (SYM_FIT), wszystkie w jednej skali dla postoju
 # i ruchu (sym_texture), symbole bojowe bez dopasowania.
 
 var _grid: ReelGrid
@@ -14,9 +14,8 @@ func before_each() -> void:
 
 func test_seal_is_smaller_than_other_symbols() -> void:
 	assert_lt(ReelGrid.sym_scale("seal"), ReelGrid.SYM_SCALE)
-	assert_almost_eq(ReelGrid.sym_scale("wanted"), ReelGrid.SYM_SCALE * 1.1, 0.001, "list lekko większy")
 	assert_almost_eq(ReelGrid.sym_scale("scrap"), 1.0, 0.001, "ikona licznika 1:1")
-	for id: String in ["hourglass", "soul", "survivor", "bolt", "repair"]:
+	for id: String in ["wanted", "hourglass", "soul", "survivor", "bolt", "repair"]:
 		assert_eq(ReelGrid.sym_scale(id), ReelGrid.SYM_SCALE, id)
 
 

@@ -49,7 +49,8 @@
 # Zepsuty beben (event broken_drum; flaga dud_next): nastepne PLATNE krecenie – zwykle albo bojowe (BattleReelSystem),
 # ktorekolwiek bedzie pierwsze – kosztuje jak zawsze, ale liczy sie jak puste: zadnych linii, wyplat, bonusu, wizyty
 # kontrolera ani zaklec; Deszcz monet czeka na nastepne. Payload krecenia ma wtedy dud = true. Darmowe krecenia
-# (beben bonusowy, moc free_spin) nigdy nie sa zepsute i nie zuzywaja flagi (autor 31.12.2026; dud_now).
+# (beben bonusowy, moc free_spin) nigdy nie sa zepsute i nie zuzywaja flagi (autor 31.12.2026;
+# BrokenDrum.spoils_next_pull).
 class_name ReelSystem
 extends RefCounted
 
@@ -340,11 +341,6 @@ func decide(id: StringName, params: Dictionary) -> Dictionary:
 ## Pociagniecie wajchy (sprawdz can_spin wczesniej): w trybie bonus spin_bonus(), inaczej spin_normal().
 func spin() -> Dictionary:
 	return spin_bonus() if mode == MODE_BONUS else spin_normal()
-
-
-## Czy krecenie, ktore wajcha zrobilaby teraz, bedzie zepsute (darmowe nigdy).
-func dud_now() -> bool:
-	return dud_next and (BattleReelSystem.active() or mode == MODE_NORMAL and not _free_now())
 
 
 ## Platne krecenie pyta raz, czy jest zepsute; flaga gasnie.

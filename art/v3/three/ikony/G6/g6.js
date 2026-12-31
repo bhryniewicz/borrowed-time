@@ -50,11 +50,10 @@ export const ICONS = {
     const seal = new THREE.Group();
     seal.position.set(0.63, -0.76, 0.2); seal.rotation.z = -0.35;
     g.add(seal);
-    const wax = Array.from({ length: 120 }, (_, i) => { const a = i / 120 * TAU, r = 0.43 + 0.012 * Math.cos(5 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; });
+    const wax = Array.from({ length: 120 }, (_, i) => { const a = i / 120 * TAU, r = 0.40 + 0.012 * Math.cos(5 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; });
     k.plate(wax, { to: seal, ramp: 'red', part: 7, h: 0.06, bevel: 0.07 });
-    k.ring(0.345, 0.028, { to: seal, ramp: 'red', part: 7, pos: [0, 0, 0.14], tone: 1.3 });
-    const head = SKULL.map(([x, y]) => [x * 0.47, y * 0.47]), eye = [[0.045, -0.055], [0.045, 0.045], [0.155, 0.065], [0.155, -0.055]];
-    k.plate(head, { to: seal, ramp: 'ink', part: 7, h: 0.05, bevel: 0, pos: [0, 0, 0.18], holes: [eye, eye.map(([x, y]) => [-x, y]).reverse()] });
+    const head = SKULL.map(([x, y]) => [x * 0.43, y * 0.43]), eye = [[0.045, -0.055], [0.045, 0.045], [0.155, 0.065], [0.155, -0.055]];
+    k.plate(head, { to: seal, ramp: 'bone', part: 7, h: 0.01, bevel: 0, pos: [0, -0.01, 0.14], tone: 1.3, holes: [eye, eye.map(([x, y]) => [-x, y]).reverse()] });
     k.plate(smooth([[-0.02, 0.90], [0.10, 0.80], [0.16, 0.70], [0.06, 0.74], [-0.03, 0.82]]), o(8, 0.10, { ramp: 'cloth', tone: 0.5 }));  // cień gwoździa
     k.ball(0.135, { to: g, ramp: 'steel', part: 9, pos: [-0.02, 0.90, 0.25], tone: 1.1 });
   },

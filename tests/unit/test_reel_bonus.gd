@@ -1,6 +1,8 @@
 extends GutTest
 # Maszyna bonusowa automatu (ReelSystem tryb bonus, reels.bonus, zdarzenie reels_bonus_spun).
 
+const BrokenDrum := preload("res://scripts/systems/encounters/broken_drum.gd")
+
 var _events: Array = []
 
 
@@ -414,3 +416,39 @@ func test_bonus_survivor_survives_save() -> void:
 	assert_eq(Run.reels.survivor_pending, 1)
 	assert_eq(Run.reels.last_bonus["sym"], "survivor")
 	assert_false(_picks().is_empty())
+
+
+## Same czaszki: zepsute krecenie nie uruchamia bonusu, nastepne juz tak (autor 31.12.2026).
+func test_dud_spin_never_starts_the_bonus() -> void:
+	DB.balance.override("reels.symbols", [{"id": "skull", "weight": 1, "res": "blood", "amount": 6, "grade": 2}])
+	Run.reels.dud_next = true
+	assert_true(BrokenDrum.spoils_next_pull())
+	var blood := Run.blood
+	var r: Dictionary = _pull()["result"]
+	assert_eq([r["dud"], r["bonus_triggered"], Run.reels.mode, Run.reels.bonus_spins_left, Run.blood],
+		[true, false, ReelSystem.MODE_NORMAL, 0, blood])
+	assert_false(Run.reels.dud_next)
+	r = _pull()["result"]
+	assert_eq([r["dud"], r["bonus_triggered"], Run.reels.mode], [false, true, ReelSystem.MODE_BONUS])
+
+
+## Darmowe krecenia – beben bonusowy i moc klasy – placa normalnie, a zepsuty beben czeka dalej na platne.
+func test_dud_spares_free_spins() -> void:
+	DB.balance.override("reels.symbols", [{"id": "blood", "weight": 1, "res": "blood", "amount": 50, "grade": 1}])
+	_only("big_blood")
+	Run.reels.dud_next = true
+	Run.reels.mode = ReelSystem.MODE_BONUS
+	Run.reels.bonus_spins_left = 1
+	Run.blood = 0
+	assert_false(BrokenDrum.spoils_next_pull(), "wajcha bez X")
+	_pull()
+	assert_eq(float(Run.blood), _amount("big_blood"))
+	assert_true(BrokenDrum.spoils_next_pull(), "czeka na platne")
+	Run.reels.class_power.armed = ReelClassPower.FX_FREE_SPIN
+	assert_false(BrokenDrum.spoils_next_pull())
+	var before := Run.blood
+	assert_false(_pull()["result"]["dud"])
+	assert_gt(Run.blood, before)
+	assert_true(Run.reels.dud_next)
+	assert_true(_pull()["result"]["dud"])
+	assert_false(Run.reels.dud_next)

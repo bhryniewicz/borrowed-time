@@ -16,7 +16,8 @@
 # Ruch: w dół PULL_S (ease-out), chwila na dole HOLD_S, powrót sprężysty RETURN_S (overshoot). Najechanie: gałka
 # jaśnieje i drga. Klik (obszar `lever`) albo Spacja: akcja `pull_lever` dostępna i bębny stoją → animacja, a na dole
 # `GameAPI.decide`; inaczej krótkie szarpnięcie i nic. „Ogranicz ruch”: bez animacji (decyzja od razu).
-# Zepsuty bęben (`Run.reels.dud_now()`): na wajsze czerwony X – następne kręcenie nic nie da; znika, gdy ono się skończy.
+# Zepsuty bęben (`BrokenDrum.spoils_next_pull()`): na wajsze czerwony X – to kręcenie nic nie da;
+# znika, gdy ono się skończy.
 # W walce wygląd bierze BattleLever (`ui.battle_panel.lever`); klik, akcja i czasy zostają tutaj. Bez dymka
 # (29.12.2026).
 class_name ReelLever
@@ -29,6 +30,7 @@ signal pull_started
 ## próba pociągnięcia odrzucona, choć bębny stoją (nie stać)
 signal denied
 
+const BrokenDrum := preload("res://scripts/systems/encounters/broken_drum.gd")
 const ACTION: StringName = &"pull_lever"
 const ROD := &"side_panel_v6_lever"
 const KNOB := &"side_panel_v6_lever_knob"
@@ -157,7 +159,7 @@ func _make_dud() -> void:
 
 func _show_dud() -> void:
 	_dud_spin = _dud_spin and (busy or _anim != 0)
-	_dud.visible = Run.is_alive and (Run.reels.dud_now() or _dud_spin)
+	_dud.visible = Run.is_alive and (BrokenDrum.spoils_next_pull() or _dud_spin)
 	_dud.position = BattleLever.WHEEL_AT - position if _battle.visible else _pivot + _v * DUD_AT
 
 
@@ -255,7 +257,7 @@ func pull() -> bool:
 func _fire() -> void:
 	var a := _action()
 	if not a.is_empty() and bool(a.get("enabled", false)) and not busy:
-		_dud_spin = Run.reels.dud_now()
+		_dud_spin = BrokenDrum.spoils_next_pull()
 		GameAPI.decide({"id": a["id"], "params": a.get("params", {})})
 		pulled.emit()
 
