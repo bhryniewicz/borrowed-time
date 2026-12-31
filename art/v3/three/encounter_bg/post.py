@@ -5,7 +5,7 @@ import sys, os
 import numpy as np, cv2
 
 W, H = 1920, 1080
-P = dict(dof=3.6, wave=16, amp=2.6, cell=9, daub=0.4, ring=6, ringk=0.42, kuw=5, bloom=0.38, vign=0.34, grain=1.3)
+P = dict(dof=3.6, wave=16, amp=2.6, cell=9, daub=0.4, ring=6, ringk=0.42, brush=.009, kuw=5, bloom=0.38, vign=0.34, grain=1.3)
 
 def noise(rng, cell, w=W, h=H):
     n = rng.random((int(h / cell) + 3, int(w / cell) + 3)).astype(np.float32)
@@ -56,7 +56,7 @@ def main(src, out, **kw):
     img = kuwahara(acc.astype(np.float32), p["kuw"]); img = kuwahara(img, max(2, p["kuw"] // 2))
     # 3. pociągnięcia pędzla: pionowe i poziome smugi jasności
     st = cv2.GaussianBlur(noise(rng, 3), (0, 0), sigmaX=2.2, sigmaY=22); st2 = cv2.GaussianBlur(noise(rng, 3), (0, 0), sigmaX=14, sigmaY=2)
-    img *= (1 + .009 * st / st.std() + .006 * st2 / st2.std() + .03 * noise(rng, 34) * .6)[..., None]
+    img *= (1 + p["brush"] * st / st.std() + p["brush"] * .7 * st2 / st2.std() + .03 * noise(rng, 34) * .6)[..., None]
     # 4. bloom i mgiełka wchodząca na sylwetki
     hi = np.maximum(img - 70, 0); img = img + p["bloom"] * (cv2.GaussianBlur(hi, (0, 0), 18) * .6 + cv2.GaussianBlur(hi, (0, 0), 70) * .7)
     # 5. winieta, czerń podniesiona do granatu, ziarno

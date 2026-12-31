@@ -6,8 +6,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 THREE.ColorManagement.enabled = false;
 export { THREE };
 export const CAM = 20, U = 100.8; // przy z = 0: 1 jednostka = 100,8 px kadru 1920×1080
-/** punkt kadru (px) na głębokości z → jednostki sceny */
-export const at = (px, py, z = 0) => { const k = (CAM - z) / CAM / U; return new THREE.Vector3((px - 960) * k, (540 - py) * k, z); };
+/** kamera krążąca wokół (0,0,0): yaw > 0 = kadr ze skosu (głębia ucieka w prawo), pitch > 0 = widok od dołu (głębia ucieka w dół) */
+const CQ = new THREE.Quaternion(), CP = new THREE.Vector3(0, 0, CAM);
+export const setCam = (yaw = 0, pitch = 0, roll = 0) => { CQ.setFromEuler(new THREE.Euler(pitch, yaw, roll, 'YXZ')); CP.set(0, 0, CAM).applyQuaternion(CQ); };
+/** punkt kadru (px) na płaszczyźnie z → jednostki sceny (działa dla każdej kamery) */
+export const at = (px, py, z = 0) => { const d = new THREE.Vector3((px - 960) / U, (540 - py) / U, -CAM).applyQuaternion(CQ); return d.multiplyScalar((z - CP.z) / d.z).add(CP); };
 let s = 7;
 export const seed = (n) => { s = n; };
 export const rnd = (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * (s / 2147483647); };
@@ -18,31 +21,31 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<5;i++){r+=a*vn(p);p=p*2.03+17.1;a*=.5;}return r;}`;
 const AIR = `
-uniform vec2 uRes; uniform vec3 uGlow,uAir,uInk; uniform vec4 uL[4]; uniform vec3 uLc[4]; uniform float uFogK; uniform int uDepth;
+uniform vec2 uRes; uniform vec3 uGlow,uAir,uInk; uniform vec4 uL[6]; uniform vec3 uLc[6]; uniform float uFogK; uniform int uDepth;
 ${NOISE}
 // kolor powietrza w danym punkcie kadru: ciemne tło + plamy światła, z pionowymi smugami
 vec3 air(vec2 p){ float asp=uRes.x/uRes.y; vec3 c=uAir*(.72+.4*vn(p*vec2(9.,1.6)+3.));
- for(int i=0;i<4;i++){ vec2 d=(p-uL[i].xy)*vec2(asp,1.); d.y*=.82; float r=length(d)/uL[i].z;
+ for(int i=0;i<6;i++){ vec2 d=(p-uL[i].xy)*vec2(asp,1.); d.y*=.82; float r=length(d)/uL[i].z;
   float g=exp(-r*r*1.6)*.75+.25/(1.+r*r*5.); g*=smoothstep(3.2,1.2,r);
   c+=uLc[i]*uL[i].w*g*(.72+.5*fbm(p*vec2(7.,3.2)+float(i)*9.)); }
  return c; }`;
 
 export const U_ = {
   uRes: { value: new THREE.Vector2(1920, 1080) }, uGlow: { value: new THREE.Color() }, uAir: { value: new THREE.Color() }, uInk: { value: new THREE.Color() },
-  uL: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) }, uLc: { value: [0, 1, 2, 3].map(() => new THREE.Color()) },
+  uL: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4(0, 0, 1, 0)) }, uLc: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Color()) },
   uFogK: { value: 0.09 }, uDepth: { value: 0 },
 };
 const solid = new THREE.ShaderMaterial({
   uniforms: U_, side: THREE.DoubleSide,
   vertexShader: `attribute vec3 tint; attribute vec2 opt; varying vec3 vN,vV,vT; varying vec2 vO; varying float vZ;
-   void main(){ vec4 m=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-m.xyz); vT=tint; vO=opt; vZ=-m.z; gl_Position=projectionMatrix*m; }`,
+   void main(){ vec4 m=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-m.xyz); vT=tint; vO=opt; vZ=20.-position.z; gl_Position=projectionMatrix*m; }`,
   fragmentShader: `${AIR} varying vec3 vN,vV,vT; varying vec2 vO; varying float vZ;
    void main(){ vec2 p=gl_FragCoord.xy/uRes; vec3 n=normalize(vN); if(dot(n,vV)<0.) n=-n;
     float f=clamp(1.-exp(-uFogK*max(0.,vZ-${CAM.toFixed(1)}))+vO.x,0.,1.);
     if(uDepth==1){ gl_FragColor=vec4(vec3(f),1.); return; }
     vec3 a=air(p); if(vO.y>0.){ gl_FragColor=vec4(mix(a,vT,step(1.5,vO.y))*(vO.y>1.5?vO.y-1.5:vO.y),1.); return; }
     float key=max(0.,dot(n,normalize(vec3(-.45,.75,.5)))), rim=pow(1.-abs(dot(n,vV)),2.6);
-    vec3 c=uInk*vT*(.74+.3*key)+a*rim*.2;                       // sylwetka: prawie płaska, cień i słaby brzeg
+    vec3 c=uInk*vT*(.74+.3*key)*(.9+.2*vn(p*vec2(26.,15.)))+a*rim*.2;                       // sylwetka: prawie płaska, cień i słaby brzeg
     gl_FragColor=vec4(mix(c,a,f),1.); }`,
 });
 const smokeMat = () => new THREE.ShaderMaterial({
@@ -75,12 +78,12 @@ export class Stage {
   }
   smoke(z, k, sx, sy, y0 = 0, y1 = 1) {
     const m = smokeMat(); m.uniforms.uK.value = k; m.uniforms.uS.value.set(sx, sy, z * 3.1, z * 1.7); m.uniforms.uY.value.set(y0, y1);
-    const q = new THREE.Mesh(new THREE.PlaneGeometry(80, 50), m); q.position.z = z; q.renderOrder = 100 + z; this.scene.add(q); this.smokes.push(q);
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), m); q.position.z = z; q.renderOrder = 100 + z; this.scene.add(q); this.smokes.push(q);
   }
   build() { this.scene.add(new THREE.Mesh(mergeGeometries(this.geos), solid)); }
 }
 export function shooter(stage) {
-  const cam = new THREE.PerspectiveCamera(2 * Math.atan(1080 / 2 / U / CAM) * 180 / Math.PI, 16 / 9, 1, 200); cam.position.z = CAM;
+  const cam = new THREE.PerspectiveCamera(2 * Math.atan(1080 / 2 / U / CAM) * 180 / Math.PI, 16 / 9, 1, 900); cam.position.copy(CP); cam.quaternion.copy(CQ);
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace;
   return (look, w) => {
     const h = Math.round(w * 9 / 16); r.setSize(w, h); U_.uRes.value.set(w, h);
