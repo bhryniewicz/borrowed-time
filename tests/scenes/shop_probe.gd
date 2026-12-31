@@ -23,6 +23,7 @@ var _reset := false
 var _reset_film := false
 var _hover_reset := false
 var _poor := false
+var _sold := false  # --sold: pierwszy towar kupiony do limitu
 var _blood := -1  # --blood=<n>: tyle Krwi (część towarów za droga)
 var _shot := ""
 var _target_pick := false
@@ -50,6 +51,8 @@ func _ready() -> void:
 			_reset_film = true
 		elif a == "--poor":
 			_poor = true
+		elif a == "--sold":
+			_sold = true
 		elif a.begins_with("--blood="):
 			_blood = int(a.get_slice("=", 1))
 		elif a.begins_with("--shot="):
@@ -86,6 +89,10 @@ func _run() -> void:
 		await _wait(0.4)
 		_open({})
 		await _wait(0.3)
+		if _sold:
+			Run.counter.shelf[0] = &"trigger_coil"
+			_shop.refresh()
+			_shop.buy("w:trigger_coil")
 		if _hover >= 0:
 			_shop.hover(_key(_hover))
 		if _hover_reset:

@@ -6,6 +6,8 @@
 # Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
 # Wybór drzwi do następnej sali: nakładka `phase_choice` → scena RoomChoiceScreen (druki: ChoiceOffers.room)
 # z `phase.choice.options`, decyzja `choice_pick`.
+# Jackpot wielkiego bębna: nakładka `jackpot` → te same druki (ChoiceOffers.jackpot) z `run.jackpot.options`,
+# decyzja `jackpot_pick`; otwiera się po powrocie zwykłej maszyny (znacznik ReelBonus), rezygnacji nie ma.
 # Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
 extends CanvasLayer
@@ -17,15 +19,18 @@ const PHOTO_FMT := "level_photo_%d_%d"
 const SIDE_DEAL := preload("res://scenes/screens/side_deal/side_deal_screen.tscn")
 const DEAL_SCREEN := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
 const ROOMS := preload("res://scripts/ui/route/room_choice_screen.gd")
+const Jackpot := preload("res://scripts/systems/jackpot_pick.gd")
 const PHOTOS := 3  # zdjęcia na Krąg
 
 var screen := StayScreen.new()
 var reward := ChoiceFullscreen.new()
 var deals: DEAL_SCREEN = SIDE_DEAL.instantiate()
 var rooms := ROOMS.new()
+var jackpot := ChoiceFullscreen.new()
 var _perks: Array = []  # id druków nagrody
 var _perk := ""
 var _door := -1
+var _card := -1
 var _option := &""
 
 
@@ -45,6 +50,9 @@ func _ready() -> void:
 	add_child(rooms)
 	rooms.picked.connect(func(i: int) -> void: _door = i)
 	rooms.closed.connect(_decide_room)
+	add_child(jackpot)
+	jackpot.picked.connect(func(i: int) -> void: _card = i)
+	jackpot.closed.connect(_decide_jackpot)
 	for s: Signal in [EventBus.life_started, EventBus.run_loaded, EventBus.life_ended]:
 		s.connect(func(_p: Dictionary) -> void: drop())
 
@@ -53,10 +61,12 @@ func drop() -> void:
 	_option = &""
 	_perk = ""
 	_door = -1
+	_card = -1
 	screen.drop()
 	reward.drop()
 	deals.drop()
 	rooms.drop()
+	jackpot.drop()
 
 
 ## Co klatkę z Piwnicy: snapshot `run`.
@@ -71,6 +81,11 @@ func sync(snap: Dictionary) -> void:
 		_open_rooms(snap)
 	elif over != Hourglass.PAUSE_PHASE_CHOICE and rooms.state in [ChoiceFullscreen.St.IN, ChoiceFullscreen.St.OPEN]:
 		rooms.drop()
+	if over == Hourglass.PAUSE_JACKPOT and jackpot.state == ChoiceFullscreen.St.HIDDEN:
+		_card = -1
+		jackpot.open(ChoiceOffers.jackpot_head(), (snap["jackpot"]["options"] as Array).map(ChoiceOffers.jackpot))
+	elif over != Hourglass.PAUSE_JACKPOT and jackpot.state in [ChoiceFullscreen.St.IN, ChoiceFullscreen.St.OPEN]:
+		jackpot.drop()
 	var offered := over == Hourglass.PAUSE_PHASE_OFFER
 	if offered and screen.state == ChoiceFullscreen.St.HIDDEN:
 		_option = &""
@@ -115,6 +130,13 @@ func _decide_room() -> void:
 		return
 	_send({"id": PhaseSystem.RoomChoice.ACTION_PICK, "params": {"index": _door}})
 	_door = -1
+
+
+func _decide_jackpot() -> void:
+	if _card < 0 or GameAPI.overlay() != Hourglass.PAUSE_JACKPOT:
+		return
+	_send({"id": Jackpot.ACTION, "params": {"index": _card}})
+	_card = -1
 
 
 static func data(snap: Dictionary) -> Dictionary:

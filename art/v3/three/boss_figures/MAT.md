@@ -44,7 +44,7 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
 5. **Próba:** `PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2 idle:0 walk:6 attack:<hit_frame> die:<środek>,<koniec>` i obejrzyj `kl/`
    (także ×4). Szukaj: czarnych kropek (wystające części → `grubiej` ujemne / `skrawek_px`), prętów zjedzonych przez kontur (→ `grubiej`),
    gąszczu linii (→ `wyrzuc`, `sklej`), plam w jednym tonie (→ `jasniej`).
-6. **Całość:** `DALEJ=1 PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2` (5–6 s na klatkę; po zmianie `mat.json` skasuj `kl/`).
+6. **Całość:** `DALEJ=1 PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2` (ok. 7 s na klatkę, 134 klatki = 16 min; po zmianie `mat.json` skasuj `kl/`).
    Wypisze klatki dotykające brzegu kadru.
 7. **Do gry:** `python3 -B _mat/tasmy.py $B $W --gra` (rozmiar, kolumny i `anchor` bierze z manifestu; `.tres` i wpisy zostają), potem import Godota.
    W `data/assets.json` zmień tylko `source` własnych wpisów.

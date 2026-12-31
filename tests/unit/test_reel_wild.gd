@@ -107,6 +107,47 @@ func test_wild_never_replaces_skull() -> void:
 	assert_false(ReelSystem.bonus_triggered_by(ReelSystem.wins_for(_grid("seal,seal,seal,a,b,c,d,e,f"))))
 
 
+## Trzy wildy placa jak all_wild_sym, ale bonusu nie wlaczaja – nawet gdy dane wskaza symbol bonusowy.
+func test_all_wild_line_never_triggers_bonus() -> void:
+	DB.balance.override("reels.bonus.spins", 1)
+	var g := _grid("seal,seal,seal,a,b,c,d,e,f")
+	var w := ReelSystem.wins_for(g)
+	assert_eq(w.size(), 1)
+	assert_eq(w[0]["sym"], "blood")
+	assert_false(ReelSystem.bonus_triggered_by(w))
+	DB.balance.override("reels.wild.all_wild_sym", ReelSystem.bonus_trigger_sym())
+	assert_eq(ReelSystem.wins_for(g), [], "symbol bonusowy jako all_wild_sym = linia nie placi")
+
+
+## Prawdziwe obroty z workiem pelnym czaszek i wildow: bonus dokladnie wtedy, gdy na linii sa 3 prawdziwe czaszki.
+func test_spins_trigger_bonus_only_on_three_real_skulls() -> void:
+	DB.balance.override("reels.bonus.spins", 1)
+	DB.balance.override("reels.symbols.skull.weight", 30.0)
+	DB.balance.override("reels.symbols.seal.weight", 30.0)
+	Rng.set_seed(21)
+	var bonus := ReelSystem.bonus_trigger_sym()
+	var seen := {true: 0, false: 0}
+	var mixed := 0
+	var wrong := 0
+	for _i in 300:
+		Run.reels.mode = ReelSystem.MODE_NORMAL
+		Run.reels.survivor_pending = 0
+		Run.sand_ticks = DB.balance.s_to_ticks(100000.0)
+		var p := Run.reels.spin_normal()
+		var real := false
+		var mix := false
+		for cells: Array in ReelSystem.line_defs():
+			var syms := cells.map(func(c: int) -> String: return p["grid"][c])
+			real = real or syms.count(bonus) == syms.size()
+			mix = mix or (syms.has(bonus) and syms.has("seal") and syms.count(bonus) + syms.count("seal") == syms.size())
+		seen[real] += 1
+		mixed += int(mix and not real)
+		wrong += int(bool(p["bonus_triggered"]) != real or (Run.reels.mode == ReelSystem.MODE_BONUS) != real)
+	assert_eq(wrong, 0, "bonus <=> linia 3 prawdziwych czaszek")
+	assert_gt(int(seen[true]), 0)
+	assert_gt(mixed, 0, "wypadly tez linie czaszki + wild bez bonusu")
+
+
 func test_no_wild_behaviour_unchanged() -> void:
 	var w := ReelSystem.wins_for(_grid("blood,blood,blood,a,b,c,d,e,f"))
 	assert_eq(w.size(), 1)

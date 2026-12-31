@@ -1,10 +1,12 @@
 # ChoiceOffers – treść wspólnego ekranu wyboru (ChoiceFullscreen): nagłówek i druki dla wyborów z gry – perk, los
-# Ocalonego, nieprawidłowości (kara); także druki drzwi do następnej sali („Co dalej?”, RoomChoiceScreen).
+# Ocalonego, jackpot, nieprawidłowości (kara); także druki drzwi do następnej sali („Co dalej?”, RoomChoiceScreen).
 # Tylko układa gotowe teksty i id grafik; nic nie liczy.
 class_name ChoiceOffers
 extends RefCounted
 
 const PERK_ICON := "perk_pick_icon_"  # dokładniejszy zestaw ikon perków
+const PERK_STONE := "icon_perk_"  # ikony paska perków
+const PERK_UNKNOWN := "icon_decree_block_perk"  # perk bez własnego rysunku
 const PHOTO_CUT := Rect2(0.025, 0.03, 0.95, 0.94)  # odbitka `form_photo_*` bez ramki i zszywek
 const CURRENCY_ICONS := {"blood": &"icon_blood", "souls": &"icon_soul", "scrap": &"icon_scrap"}
 const SHACKLE_STAMP := &"stamp_control_paper"  # karę podbija kontroler, nie firma (autor 24.12.2026)
@@ -33,18 +35,43 @@ static func perk_head() -> Dictionary:
 
 
 ## `it` – {id, icon_id, name_key, desc albo desc_key, price?, level?, next_level?, was_text?, will_text?,
-## delta_text?} (PerkStrip.perk_item + poziomy od logiki); `level` = 0 – nowy perk.
+## delta_text?, change?} (PerkStrip.perk_item + poziomy od logiki); `level` = 0 – nowy perk.
 static func perk(it: Dictionary) -> Dictionary:
-	var fine := PERK_ICON + str(it.get("id", ""))
 	var desc := str(it.get("desc", _t(str(it.get("desc_key", "")))))
 	if str(it.get("price", "")) != "":
 		desc += "\n" + str(it["price"])
 	var out := {"key": str(it.get("id", "")), "doc": _t("UI_PERK_PICK_DOC_FMT"), "kind": _t("UI_PERK_PICK_NEW"),
-		"name": _t(str(it.get("name_key", ""))), "desc": desc, "pixel": true,
-		"photo": fine if UiAssets.has(StringName(fine)) else str(it.get("icon_id", ""))}
-	for k: String in ["level", "next_level", "was_text", "will_text", "delta_text"]:
+		"name": _t(str(it.get("name_key", ""))), "desc": desc}
+	out.merge(_perk_photo(str(it.get("id", "")), str(it.get("icon_id", ""))))
+	for k: String in ["level", "next_level", "was_text", "will_text", "delta_text", "change"]:
 		if it.has(k):
 			out[k] = it[k]
+	return out
+
+
+## Dokładny rysunek perka albo ikony, którą perk pożycza; dalej ikona paska, a bez pliku – znak perka.
+static func _perk_photo(id: String, icon: String) -> Dictionary:
+	for fine: String in [PERK_ICON + id, PERK_ICON + icon.trim_prefix(PERK_STONE)]:
+		if UiAssets.has_file(StringName(fine)):
+			return {"photo": fine, "pixel": true}
+	return {"photo": icon if UiAssets.has_file(StringName(icon)) else PERK_UNKNOWN, "pixel_fit": true}
+
+
+# --- jackpot wielkiego bębna: ulepszenie perka albo nowy ---
+
+static func jackpot_head() -> Dictionary:
+	return {"title": _t("UI_JACKPOT_TITLE"), "line": _t("UI_JACKPOT_LINE")}
+
+
+## `c` – karta z `run.jackpot.options` (perk_levels.gd).
+static func jackpot(c: Dictionary) -> Dictionary:
+	var key := str(c["desc_key"])
+	var out := perk({"id": c["perk"], "icon_id": c["icon_id"], "name_key": c["name_key"],
+		"desc": _t(key).format(c["desc_args"]), "level": c["level_from"], "next_level": c["level_to"],
+		"change": ChoiceChange.changed(key, c["desc_args_from"], c["desc_args"])})
+	out["doc"] = _t("UI_JACKPOT_DOC_FMT")
+	if int(c["max_level"]) > 1:
+		out["kind"] = _t("UI_JACKPOT_NEW_FMT").format({"n": c["level_to"]})
 	return out
 
 

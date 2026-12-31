@@ -7,23 +7,21 @@
 # - tło `shop_bg` (ilustracja autora: kupiec w kapturze za ladą, półki, kapsuły) zakrywa cały ekran (BG_FOCUS);
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
 # - JEDEN rząd kamiennych płyt StoneSlab – tych samych co zakładki prawego panelu (autor 31.12.2026: zamiast „dziwnych
-#   kamieni”); miejsce ikony, rowka z ceną i odstęp dalej z shop-slot-frame.json – na
-#   środku, pod ladą – półka z `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli
-#   `data/counter_items.json`; reset i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez
-#   stronicowania, bez schematów (schematy – tylko z bonusu automatu).
-#   Na płycie ikona towaru, w rowku cena ikoną waluty i liczbą (F9). Stany płyty jak u zakładek: zwykła, najechana (jaśniejsza), wciśnięta =
-#   wykupione (BOUGHT), ciemna = niedostępne: brak środków – liczba `alarm`. Zablokowany / wyprzedany / limit – też
-#   ikona przygaszona (`DIM`) i kłódka przy cenie;
+#   kamieni”; miejsce ikony, ceny i odstęp dalej z shop-slot-frame.json) – na środku, pod ladą: półka z
+#   `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli `data/counter_items.json`; reset
+#   i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez stronicowania, bez schematów (te – tylko z bonusu
+#   automatu). Na płycie ikona towaru, w rowku zakładki cena ikoną waluty i liczbą (F9). Stany płyty jak u zakładek:
+#   zwykła, najechana (jaśniejsza), wciśnięta = wykupione (BOUGHT), ciemna = niedostępne; brak środków – liczba
+#   `alarm`; zablokowane i wykupione – ikona przygaszona (`DIM`) i kłódka przy cenie;
 # - najechanie: poświata kamieni (CharStoneRow, `bone`) ZA płytą + jaśniejsza płyta i druczek firmowy
 #   ShopItemNote (numer przedmiotu, nazwa, powód blokady, opis – bez ceny); miejsce druczka: `note_place`;
 # - rząd (towary i kamień resetu) zawsze wyśrodkowany: odstęp rośnie, gdy kamieni jest mało (PITCH_LOOSE), a gdy nie
 #   mieszczą się w skali rysunku (osiem) – kamienie wracają do rozmiaru pliku (28.12.2026);
 # - OSTATNI KAMIEŃ rzędu = reset sklepu (akcja `counter_reset`; 23.12.2026, autor: zamiast przycisku RESTOCK): ta sama
-#   ramka i plakietka z ceną, ikona odświeżenia `shop_reset*`. Tylko w sklepie, który ma reset (akcja na liście).
+#   płyta z ceną, ikona odświeżenia `shop_reset*`. Tylko w sklepie, który ma reset (akcja na liście).
 #   Zużyty na tym piętrze – przygaszony kamień z samą kłódką, bez najechania i druczka. Inna odmowa (brak środków,
-#   półka pełna) – ikona wyszarzona, ciemna płyta, powód na druczku. Klik: ikona robi
-#   pełny obrót, stare ramki
-#   opadają, nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
+#   półka pełna) – ikona wyszarzona, ciemna płyta, powód na druczku. Klik: ikona robi pełny obrót, stare ramki opadają,
+#   nowe wsuwają się po kolei (SWAP_*), kamień resetu stoi.
 # - posiadane przedmioty: rząd kafelków GearShelf przy prawym brzegu, pod zasobami (wyłącznik: GearShelf.ENABLED);
 # - klawiatura / pad: `ui_left` / `ui_right` – następna ramka, `ui_accept` (bez spacji – to wajcha automatu) – klik.
 # Klik w ramkę = kupno (`GameAPI.decide({"id": "buy_counter", "params": {"item": …}})`); udany zakup – krótki rozbłysk

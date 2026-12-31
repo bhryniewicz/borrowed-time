@@ -1,6 +1,7 @@
 # ShopTarget – wybór Maszyny dla towaru z celem (Szał `frenzy`): okienko nad rzędem półki, tytuł i po jednym
-# przycisku na Maszynę (ikona i nazwa); okienko i przyciski to te same kamienne płyty co półka (StoneSlab). Jeden przycisk = jedna akcja `buy_counter {item, machine}` z available_actions;
-# klik oddaje ją przez `chosen`, zakup robi ShopScreen. Esc / drugi klik w towar zamyka. Nic nie liczy.
+# przycisku na Maszynę (ikona i nazwa); okienko i przyciski to te same kamienne płyty co półka (StoneSlab). Jeden
+# przycisk = jedna akcja `buy_counter {item, machine}` z available_actions; klik oddaje ją przez `chosen`, zakup robi
+# ShopScreen. Esc / drugi klik w towar zamyka. Nic nie liczy.
 class_name ShopTarget
 extends PanelContainer
 

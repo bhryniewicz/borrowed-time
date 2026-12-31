@@ -4,7 +4,7 @@ extends GutTest
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Levels := preload("res://scripts/systems/perk_levels.gd")
-const Gift := PhaseSystem.Encounter.Gift
+const GIFT := PhaseSystem.Encounter.Gift
 const HANDS: StringName = &"careful_hands"
 const SRC: StringName = &"jackpot"
 
@@ -137,13 +137,13 @@ func test_levels_survive_a_save() -> void:
 func test_mentor_raises_an_owned_perk() -> void:
 	_start(["careful_hands", "chalk_outline"], {"chalk_outline": 2})
 	DB.balance.override("phase.reward.max_perks", 1)
-	var all: Array = DB.balance.get_value(Gift.PATH + "variants")
-	DB.balance.override(Gift.PATH + "variants", all.filter(func(v: Dictionary) -> bool: return v["id"] == "mentor"))
+	var all: Array = DB.balance.get_value(GIFT.PATH + "variants")
+	DB.balance.override(GIFT.PATH + "variants", all.filter(func(v: Dictionary) -> bool: return v["id"] == "mentor"))
 	for n in [2, 3]:
-		var data := Gift.draw()
+		var data := GIFT.draw()
 		var r: Dictionary = data["reward"]
 		assert_eq([r["kind"], r["perk"], r["level_from"], r["level_to"]], ["perk", "careful_hands", n - 1, n])
-		assert_eq(Gift.decide(data, {})["level_to"], n)
+		assert_eq(GIFT.decide(data, {})["level_to"], n)
 		assert_eq(Run.perk_level(HANDS), n)
 	assert_eq(Run.perks.size(), 2, "bez nowego perka")
 	assert_eq(rec.call(&"of", "perk_leveled")[0]["source"], "gift")

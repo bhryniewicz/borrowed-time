@@ -2,12 +2,12 @@
 # i kara mają ten sam układ, różni je tylko treść. Arkusz `choice_sheet_N` (art/v3/gen_choice_sheet.py – te same
 # współrzędne): bordowy pasek, wydarte zdjęcie, nazwa, opis, kreska, pole pieczątki.
 # Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, stamp?, kind?, level?, next_level?,
-# was_text?, will_text?, delta_text?, gain?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
+# was_text?, will_text?, delta_text?, change?, gain?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
 # `cut` – kadr (ułamki), `pixel` – ikona na mgle; `pixel_fit` – ikona dowolnej wielkości na mgle, w całości i w skali
 # całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `layers` – zdjęcie złożone z warstw [tekstura, Rect2
 # w px obrazka szerokości `layers_w`], przycięte do otworu od góry (drzwi „Co dalej?”);
 # `kind` – dopisek pod nazwą („NOWY PERK”); `gain` – duża kwota pod nazwą („+75”); `level` > 0 –
-# ulepszenie: odcisk poziomu i duże „było → będzie” zamiast opisu (ChoiceChange); `stamp` – czyj odcisk zostaje po
+# ulepszenie: odcisk poziomu i opis z obiema liczbami (`change` – ChoiceChange.changed) albo duże „było → będzie”; `stamp` – czyj odcisk zostaje po
 # wyborze (domyślnie znak firmy).
 # Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
 # w polu sam odcisk skreślenia, bez powodu (autor 24.12.2026).
@@ -28,7 +28,7 @@ const W := 370.0
 const HEAD := Rect2(X, 31, W, 24)
 const TITLE := Rect2(X, 396, W, 58)
 const TITLE_PX := 50
-const TITLE_MIN_PX := 28
+const TITLE_MIN_PX := 26
 const KIND_H := 32.0
 const KIND_GAP := 9.0
 const KIND_PX := 22
@@ -260,6 +260,9 @@ func _fill_text() -> void:
 		_sheet.add_child(d)
 		box = box.grow_side(SIDE_TOP, -d.size.y)
 		_wrapped(str(opt.get("delta_text", "")), box)
+		return
+	if level > 0 and opt.has("change"):
+		_sheet.add_child(ChoiceChange.text(str(opt["change"]), box, DESC_PX, DESC_MIN_PX))
 		return
 	_wrapped(str(opt.get("desc", "")), box)
 

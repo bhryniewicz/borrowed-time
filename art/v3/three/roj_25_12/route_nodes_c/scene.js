@@ -63,35 +63,34 @@ function sword(a, z) {
   ball(2.7, 'horn', 0, 21.8, 1.4);
   const gr = new T.Group(); for (const m of meshes.slice(n)) gr.add(m); gr.rotation.z = a; gr.position.z = z; scene.add(gr); return gr;
 }
-/** Boss główny: czaszka w koronie; rogi jedną bryłą wychodzą ponad ramę okienka. */
+/** Boss główny: gruba kościana czaszka w złotej koronie; wielkie rogi wychodzą ponad ramę okienka. */
 function king() {
-  const Z = 7, B = [1.12, 1.06, 1], jaw = mirror([[0, -11.5], [7, -11.2], [12.2, -8], [13.4, -2], [11.4, 3], [10.2, 8.4], [6.4, 11.4], [4.6, 17.4], [0, 19.2]]);
-  for (const s of [-1, 1]) horn([[s * 7, -5], [s * 17, -5], [s * 25.5, -9.5], [s * 29.5, -20], [s * 28.4, -31], [s * 25, -38.5]], 5.4, 'horn', 6);
-  ext(null, 2, 5, 'bone', 0, 0, Z + 2, { shape: curve(jaw), t: 5, s: B });
-  same(() => { for (const s of [-1, 1]) ext([[s * 2.4, 1.6], [s * 4.2, -1.8], [s * 10.8, -4.8], [s * 10.6, 1.4], [s * 6.6, 4.4], [s * 3.2, 3.8]], .5, .2, 'ink', 0, 0, Z + 9, { s: B }); });
-  for (const s of [-1, 1]) ext([[s * 4.4, 1.7], [s * 9.6, -1.8], [s * 8.4, 1.6], [s * 5.8, 2.8]], .3, .1, 'eye', 0, 0, Z + 10.2, { s: B });
-  same(() => { for (const s of [-1, 1]) ext([[0, -2.4], [s * 1, -5.6], [s * 11.6, -9], [s * 12.4, -5.6], [s * 3.6, -1.2], [0, .4]], 1, .9, 'bone', 0, 0, Z + 9.4, { s: B }); });
-  ext([[0, 3.6], [2.2, 7.6], [0, 6.8], [-2.2, 7.6]], .4, .1, 'ink', 0, 0, Z + 9.4, { s: B });
-  ext([[-7.6, 9.4], [0, 10.4], [7.6, 9.4], [5.2, 14.4], [0, 16], [-5.2, 14.4]], .4, .1, 'ink', 0, 0, Z + 9.2, { s: B });
-  same(() => { for (const [x, l, y] of [[-5.6, 3.6, 9.4], [-2.2, 2.6, 9.9], [2.2, 2.6, 9.9], [5.6, 3.6, 9.4]]) ext([[x - 1.4, y], [x + 1.4, y], [x * .96, y + l]], .4, .2, 'steel', 0, 0, Z + 9.9, { s: B }); });
-  ext([[-11, -9], [-13, -20], [-6.8, -15.4], [-4.8, -23.5], [0, -16.4], [4.8, -23.5], [6.8, -15.4], [13, -20], [11, -9], [0, -7.2]], 1.4, .9, 'crown', 0, 0, Z + 12, { s: B });
-  ball(2.1, 'red', 0, -12.7, Z + 14.6);
+  const Z = 7;
+  for (const s of [-1, 1]) horn([[s * 7, -4], [s * 17, -4], [s * 25.5, -9.5], [s * 29.5, -20], [s * 28.4, -31], [s * 25, -38.5]], 6.6, 'horn', 6);
+  ext(mirror([[0, -12], [10, -12], [15, -7], [15.4, 1], [12.4, 7.4], [10.4, 9.6], [9.8, 17.6], [6.6, 20.8], [0, 20.8]]), 2, 4, 'bone', 0, 0, Z + 2, { t: 4.4 });
+  same(() => { for (const s of [-1, 1]) ext([[s * 2.4, 3.4], [s * 3.4, -1.6], [s * 12.4, -5.4], [s * 12, 2.4], [s * 7.6, 6]], .5, .3, 'ink', 0, 0, Z + 8.4); });
+  for (const s of [-1, 1]) ext([[s * 4.4, 2.6], [s * 10.8, -2.2], [s * 9.8, 2], [s * 7, 3.8]], .4, .1, 'eye', 0, 0, Z + 9.4);
+  ext([[0, 5.4], [2.8, 10.4], [-2.8, 10.4]], .4, .1, 'ink', 0, 0, Z + 8.4);
+  same(() => { ext([[-6.6, 13.4], [6.6, 13.4], [6, 17.2], [-6, 17.2]], .4, 0, 'ink', 0, 0, Z + 8.4); for (const x of [-3, 0, 3]) ext([[x - .8, 13], [x + .8, 13], [x + .8, 17.6], [x - .8, 17.6]], .3, 0, 'bone', 0, 0, Z + 9.2); });
+  ext([[-12.6, -8.4], [-14.6, -22], [-7, -16.6], [0, -26], [7, -16.6], [14.6, -22], [12.6, -8.4]], 2, 1.4, 'gold', 0, 0, Z + 9, { t: 1.8 });
 }
-/** Mini-boss: żywy pysk demona – baranie rogi zawinięte po bokach, kanciasta czerwona gęba, szczęka z kłami w górę. */
-function beast() {
+/** Mini-boss: mały, prosty łeb diabła – klin z krótkimi rogami i zmrużonymi ślepiami. */
+function imp() {
+  for (const s of [-1, 1]) horn([[s * 8, -7], [s * 14.4, -9.6], [s * 18, -15], [s * 17, -23]], 5, 'horn', 1, .1);
+  ext(mirror([[0, -9.4], [8.6, -11.6], [15.4, -6.6], [15, 3], [9.4, 12], [3.4, 19.6], [0, 20]]), 3, 3, 'skin', 0, 0, 3, { t: 3.4 });
+  for (const s of [-1, 1]) ext([[s * 2.4, 3.2], [s * 12.6, -4], [s * 12, 2.4], [s * 7.4, 5.6]], .8, .3, 'glow', 0, 0, 9.4);
+  ext([[-5, 10.4], [5, 10.4], [0, 14.6]], .5, .2, 'ink', 0, 0, 9.4);
+}
+/** Boss piętra (mini-boss na końcu trasy): baran – wielkie zakręcone rogi po bokach i długi, ciężki pysk. */
+function ram() {
   for (const s of [-1, 1]) {
-    const p = [[s * 6, -8.5]];
-    for (let i = 0; i <= 11; i++) { const a = -2.3 + i * .5, r = 9.6 - i * .5; p.push([s * (17.6 + Math.cos(a) * r), -1.6 + Math.sin(a) * r * 1.12]); }
-    horn(p, 5, 'horn', 1, .16);
+    const p = [[s * 5, -12]];
+    for (let i = 0; i <= 11; i++) { const a = -2 + i * .5, r = 11 - i * .62; p.push([s * (18.4 + Math.cos(a) * r), -3.4 + Math.sin(a) * r * 1.06]); }
+    horn(p, 6.4, 'horn', 1, .2);
   }
-  ext(null, 2, 4, 'skin', 0, 0, 3, { t: 4, shape: shape(mirror([[0, -14.6], [4.4, -12.6], [9.6, -13.4], [13, -7], [12, 1], [14, 8], [10.6, 15.6], [4.6, 18.4], [2.6, 21], [0, 21.6]])) });
-  ext(null, .4, .1, 'ink', 0, 0, 9.2, { shape: shape(mirror([[0, 6.4], [5, 6], [11, 4.6], [10.4, 11], [6.4, 14.6], [0, 15.4]])) });
-  same(() => { for (const x of [-5, -1.7, 1.7, 5]) ext([[x - 1.6, 5.4], [x + 1.6, 5.4], [x, 9.8]], .5, .2, 'bone', 0, 0, 10); });
-  same(() => { for (const s of [-1, 1]) ext([[s * 5.4, 14.8], [s * 10.4, 12.6], [s * 11, -.6], [s * 7.6, 6.6]], 1.4, .7, 'bone', 0, 0, 10.4); });
-  same(() => { for (const s of [-1, 1]) ext([[s * .7, 3.6], [s * 1.5, .2], [s * 3.8, 3.4]], .3, .1, 'ink', 0, 0, 9.4); });
-  same(() => { for (const s of [-1, 1]) ext([[s * 1.8, -1.6], [s * 2.6, -5], [s * 11.8, -8.8], [s * 11.6, -2.4], [s * 6.6, .6]], .5, .1, 'ink', 0, 0, 9); });
-  same(() => { for (const s of [-1, 1]) ext([[s * 3.4, -2.2], [s * 10.6, -6.2], [s * 9.8, -2.2], [s * 6.4, -.6]], .4, .1, 'glow', 0, 0, 9.8); });
-  same(() => { for (const s of [-1, 1]) ext([[0, -4], [s * 1.2, -7.6], [s * 12, -12], [s * 13, -8.4], [s * 3.4, -2.8], [0, -.6]], 1, .9, 'skin', 0, 0, 10); });
+  ext(mirror([[0, -16], [7.6, -15], [12, -8], [10.8, -1], [8.2, 6], [8.8, 15], [5.6, 20.4], [0, 21.4]]), 3, 3.4, 'skin', 0, 0, 4, { t: 4 });
+  for (const s of [-1, 1]) ext([[s * 2, -.6], [s * 9.8, -6.8], [s * 9, -.8], [s * 5.4, 2]], .8, .3, 'glow', 0, 0, 11);
+  same(() => { for (const s of [-1, 1]) ext([[s * 1.6, 15.6], [s * 5.4, 11.4], [s * 5.2, 15.4]], .5, .2, 'ink', 0, 0, 11); });
 }
 function sack() {
   ext(null, 4, 8, 'cloth', 0, 0, 0, { shape: curve([[-3.6, -9], [3.6, -9], [9, -3], [13.4, 5], [15, 13], [13, 18.6], [4, 19.6], [-6, 19.6], [-14, 18.4], [-15.2, 12], [-13, 4], [-8.4, -3.6]]), t: 7 });
@@ -123,22 +122,13 @@ function firmDoor(hell) {
   if (hell) { for (const x of [-2.2, 2.2]) box(x - .8, -7, x + .8, 3.8, 1, 'iron', 8.4); for (const y of [9, 16.4]) box(-12, y - 1.5, 12, y + 1.5, 1.6, 'iron', 7.4); }
   else { for (const s of [-1, 1]) ext([[s * 6.2 - 3.4, 8], [s * 6.2 + 3.4, 8], [s * 6.2 + 3.4, 17.6], [s * 6.2 - 3.4, 17.6]], .6, .3, 'bone', 0, 0, 6.8); }
 }
-/** „Co dalej?”: troje jednakowych zamkniętych drzwi – środkowe z przodu, boczne niższe; nic nie zdradza, co za nimi.
- *  Skrzydło z desek w kamiennym łuku, dwa żelazne zawiasy, mosiężna klamka, wspólny próg. */
+/** „Co dalej?”: jedne grube drzwi w kamiennym łuku, uchylone; w szparze samo światło, nic nie zdradza, co za nimi. */
 function doors() {
-  const BOT = 19;
-  const arc = (w, top, a, b) => { const p = [[a, BOT]]; for (let i = 0; i <= 16; i++) { const x = a + (b - a) * i / 16; p.push([x, top + w - Math.sqrt(Math.max(0, w * w - x * x))]); } p.push([b, BOT]); return p; };
-  const one = (x, w, top, z, planks) => {
-    const l = w - 3.3, t = top + 3.3, step = 2 * l / planks;
-    same(() => {                                                              // deski: rowki widać ze światła, bez kreski
-      for (let i = 0; i < planks; i++) ext(arc(l, t, -l + i * step, -l + (i + 1) * step), .6, 1.1, 'wood', x, 0, z + .4, { t: 1.6 });
-    });
-    ext([...arc(w, top, -w, w), ...arc(l, t, -l, l).reverse()], 4.4, .5, 'bone', x, 0, z, { seg: 3 });
-    for (const y of [t + l + .6, 13.4]) ext([[-l - .4, y - 1.7], [l * .1, y - 1.7], [l * .1 + 1.7, y], [l * .1, y + 1.7], [-l - .4, y + 1.7]], .8, .3, 'crown', x, 0, z + 3.2);   // zawias
-    ball(2, 'gold', x + l - 3, 5.4, z + 5);                                  // klamka
-  };
-  one(-16.8, 8.8, -11, 0, 2); one(16.8, 8.8, -11, 0, 2); one(0, 11.4, -20, 6, 3);
-  ext([[-27, 19.6], [27, 19.6], [27, 22.6], [-27, 22.6]], 9, .7, 'crown', 0, 0, 0);
+  const BOT = 19, arc = (w, top) => { const p = [[-w, BOT]]; for (let i = 0; i <= 28; i++) { const a = Math.PI * i / 28; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, BOT]); return p; };
+  ext(arc(13.4, -16.4), .6, 0, 'glow', 0, 0, 0);                            // światło za drzwiami
+  ext([...arc(19.4, -22.6), ...arc(12.6, -15.6).reverse()], 4, 1.4, 'crown', 0, 0, 0, { t: 2 });
+  ext([[-12.6, BOT], ...arc(12.6, -15.6).slice(1, 17).map(([x, y]) => [x, y + Math.max(0, x + 4) * .3]), [3, 22.4]], 2, 1.6, 'wood', 0, 0, 7, { t: 2 });
+  ball(2.8, 'gold', -1.2, 4.6, 12);
 }
 /** Pokój „?” (30.12.2026): sam wielki mosiężny znak zapytania z nitem w kropce; nic nie zdradza, co jest w środku. */
 function mystery() {
@@ -329,13 +319,27 @@ function badCat() {
   same(() => { for (const s of [-1, 1]) ext([[s * 8.8, -3.4], [s * 10.4, 0], [s * 9, 3.6], [s * 7.4, .4]], .4, .1, 'ink', 0, 0, 8); });
   ext([[-2.8, 7.6], [2.8, 7.6], [0, 11.4]], .5, .2, 'ear', 0, 0, 6.6);
 }
-/** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
+/** Zakład: automat trzybębnowy – jedna gruba mosiężna bryła, trzy okienka i dźwignia z czerwoną gałką. */
 function wager() {
-  for (const s of [-1, 1]) horn([[s * 7, -5], [s * 14.6, -8.6], [s * 19.4, -14.4], [s * 16.4, -23]], 5.2, 'red', 0, .08);
-  disc(16.4, 2.6, 'gold', 0, 4.6, 5); tor(14.6, 1.4, 'gold', 0, 4.6, 6.2);
-  const k = 1.22, q = (p) => p.map(([a, b]) => [a * k, 3.4 + b * k]);
-  same(() => { for (const s of [-1, 1]) ext(q([[s * 1.4, -.8], [s * 7, -4.8], [s * 6.6, .4], [s * 3.4, 1.6]]), .5, .1, 'grip', 0, 0, 7); });
-  same(() => ext(q([[-6.4, 3.4], [-3, 5], [0, 4.4], [3, 5], [6.4, 3.4], [4.6, 7.6], [2, 6.8], [0, 8.6], [-2, 6.8], [-4.6, 7.6]]), .5, .1, 'grip', 0, 0, 7));
+  ext([[14, 3], [20.4, 3], [20.4, 7], [14, 7]], 2, .8, 'crown', 0, 0, 0);
+  ext([[17.6, -9], [21.2, -9], [21.2, 7], [17.6, 7]], 2, .8, 'crown', 0, 0, 1);
+  ball(4.3, 'red', 19.4, -12, 4);
+  ext([[-17, 20], [-17, -13], [-12, -20], [9, -20], [14, -13], [14, 20]], 5, 2.4, 'gold', 0, 0, 0, { t: 3 });
+  ext([[-19.4, 14.4], [16.4, 14.4], [16.4, 21.6], [-19.4, 21.6]], 7, 1.6, 'gold', 0, 0, 2, { t: 2 });
+  for (const x of [-10.8, -1.5, 7.8]) {
+    ext([[x - 3.7, -10], [x + 3.7, -10], [x + 3.7, 8], [x - 3.7, 8]], .6, .3, 'light', 0, 0, 8);
+    ext([[x, -5.6], [x + 2.9, -1], [x, 3.6], [x - 2.9, -1]], .8, .4, 'red', 0, 0, 9);
+  }
+}
+/** Zakład, zapas: gładka rogata moneta w locie, przechylona, widać grubą krawędź. */
+function wagerCoin() {
+  const oval = (rx, ry) => curve([...Array(24)].map((_, i) => { const a = Math.PI * i / 12, c = Math.cos(.34), q = Math.sin(.34), x = Math.cos(a) * rx, y = Math.sin(a) * ry; return [x * c - y * q, x * q + y * c]; }));
+  horn([[-9, -7], [-14.6, -11.4], [-17.4, -17.6], [-13.8, -25]], 5, 'red', -2, .08);
+  horn([[7, -10], [13.4, -11.4], [18.4, -16.4], [17.4, -25]], 5, 'red', -2, .08);
+  ext(null, 3, 1.4, 'wood', 5.4, 3, 0, { shape: oval(13, 17.4) });                // gruba krawędź
+  ext(null, 3, 1.8, 'gold', 0, 0, 3, { shape: oval(13, 17.4), t: 2 });
+  ext(null, 1, .8, 'gold', 0, 0, 6.4, { shape: oval(9, 13) });
+  ext([[0, -8.4], [4, 0], [0, 8.4], [-4, 0]], .6, .3, 'grip', 0, 0, 8.6, { r: [0, 0, -.34] });
 }
 // ---------------------------------------------------------------- złożenie
 const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
@@ -366,18 +370,19 @@ else if (kind.startsWith('cap')) {
   const old = new Set(scene.children);
   windowed(W, W === 80);
   if (kind === 'battle') at(W / 2, mid + 1.4, .95, () => { sword(.82, 0); sword(-.82, 5); });
-  if (kind === 'mini_boss') at(W / 2, mid + .6, .94, beast);
-  if (kind === 'floor_boss') at(W / 2, mid + .6, 1.08, beast);
+  if (kind === 'mini_boss') at(W / 2, mid + 1.4, .94, imp);
+  if (kind === 'floor_boss') at(W / 2, mid - .2, 1.06, ram);
   if (kind === 'boss') at(W / 2, mid + 1, 1.06, king);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
-  if (kind === 'choice') at(W / 2, mid - .6, .82, doors);
+  if (kind === 'choice') at(W / 2, mid + 1.2, .92, doors);
   if (kind === 'mystery') at(W / 2, mid + 2.2, .77, mystery);
   if (kind === 'crystal') at(W / 2, mid + 2, .9, crystal);
   if (kind === 'gift_palm') at(W / 2 - 1.15, mid - 1.7, .88, giftPalm);
   if (kind === 'gift_parcel') at(W / 2, mid - .8, .86, giftParcel);
   if (kind === 'gift_flame') at(W / 2 - 1.5, mid - .4, .86, giftFlame);
-  if (kind === 'wager') at(W / 2, mid + 2, .9, wager);
+  if (kind === 'wager') at(W / 2 - 2.2, mid + 1.4, .9, wager);
+  if (kind === 'wager_coin') at(W / 2 - 1.6, mid + 4.2, .88, wagerCoin);
   if (kind === 'good_horseshoe') at(W / 2, mid + .6, .92, goodHorseshoe);
   if (kind === 'good_clover') at(W / 2, mid + .6, .9, goodClover);
   if (kind === 'good_halo') at(W / 2, mid + .2, .88, goodHalo);

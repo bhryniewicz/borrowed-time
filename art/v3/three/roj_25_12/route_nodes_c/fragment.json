@@ -2075,6 +2075,74 @@
     64,
     84
    ]
+  },
+  "wager_coin_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_wager_coin_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "wager_coin_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_wager_coin_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "wager_coin_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_wager_coin_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "wager_coin_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_wager_coin_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
   }
  },
  "layout": {

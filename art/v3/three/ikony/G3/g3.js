@@ -186,7 +186,63 @@ export const ICONS = {
     c.poly(smooth([[14.4, 25.2], [20, 24.6], [25.6, 25.2], [24.4, 26.8], [21.6, 26.8], [20.8, 29], [19.8, 29], [19.4, 26.8], [15.8, 26.6]]), 0.2, { ramp: 'red', part: 14, h: 0.5, bevel: 0.25 });
   },
 
-  big_souls: G1.soul,  // Ektoplazma = zawsze duszek (autor 31.12.2026; wcześniej czerwona teczka z czaszką)
+  // Dużo Ektoplazmy = ssawka firmy z pokazu wygranej (autor 31.12.2026): lejek, zbiornik z duszkiem, ciemny korpus, naklejka.
+  // Uproszczona bryła z ../../bonus_prizes/big_souls/scene.js; napis naklejki to kreski (na polach bębna bez liter i cyfr).
+  big_souls(k) {
+    const c = new Cells(k, 21.5, 15.5, 22), st = (o) => ({ ramp: 'steel', ...o }), Y = 21.4;
+    const X = (x, y, z, prof, o) => c.geo(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(...p)), 96).rotateZ(Math.PI / 2), x, y, z, st(o));  // oś w lewo
+    const V = (x, y, z, prof, o) => c.geo(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(...p)), 96), x, y, z, st(o));  // oś w górę
+    // wąż, uchwyt, spust
+    const hose = new THREE.CatmullRomCurve3([[33, 21.6], [38, 21.8], [40.4, 18.6], [39.4, 14.8], [35, 14.6]].map(([x, y]) => new THREE.Vector3(...c.at(x, y, -3))));
+    c.geo(new THREE.TubeGeometry(hose, 120, 1.25, 20), 0, 0, 0, { ramp: 'dark', part: 1 }).position.set(0, 0, 0);
+    for (let i = 1; i < 11; i++) {
+      const m = c.geo(new THREE.TorusGeometry(1.35, 0.42, 14, 40), 0, 0, 0, st({ part: 1, tone: 0.8 }));
+      m.position.copy(hose.getPointAt(i / 11));
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hose.getTangentAt(i / 11));
+    }
+    c.poly([[25.4, 24], [30, 24], [32.4, 29.4], [27.8, 30]], -2, st({ part: 2, h: 3, bevel: 0.7, tone: 1.3 }));
+    c.poly([[27, 28.9], [32.8, 28.1], [33.5, 30], [27.4, 30.8]], -1.6, st({ part: 3, h: 4, bevel: 0.6 }));
+    c.tube([[20.6, 24.6], [20.8, 27.4], [23.4, 28.2], [26, 27.4]], 0.6, -0.5, st({ part: 4 }));
+    // korpus: szyjka, turbina, obręcze
+    X(17, Y, 0, [[3.1, -5], [3.1, 5]], { part: 5 });
+    X(27, Y, 0, [[3, -6.6], [4.6, -5.6], [5.1, -4.6], [5.1, 4.6], [4.6, 5.4], [3, 6]], { part: 6 });
+    X(21.6, Y, 0, [[4.4, -0.8], [5.5, -0.5], [5.5, 0.5], [4.4, 0.8]], { part: 7, tone: 1.2 });
+    X(32.4, Y, 0, [[4.4, -0.8], [5.5, -0.5], [5.5, 0.5], [4.4, 0.8]], { part: 8, tone: 1.2 });
+    // naklejka „TEST 03” – kreski zamiast liter
+    c.poly([[23.6, 18.2], [30.2, 17.8], [30.6, 25], [24, 25.4]], 5.3, { ramp: 'paper', part: 9, h: 0.2, bevel: 0.1, tone: 1.2 });
+    for (let i = 0; i < 4; i++) c.line(24.75 + i * 1.5, 19.3 - i * 0.09, 24.82 + i * 1.5, 20.8 - i * 0.09, 0.8, 5.85, { ramp: 'ink', part: 9, h: 0.02 });
+    for (const x of [25.7, 28.7]) c.line(x, 21.7 - (x - 25.7) * 0.06, x + 0.1, 24.4 - (x - 25.7) * 0.06, 1.7, 5.85, { ramp: 'ink', part: 9, h: 0.02 });
+    // lejek otwarty w lewo i trochę do widza
+    const horn = new THREE.Group();
+    horn.position.set(...c.at(5.6, Y - 1.2, 3));
+    horn.rotation.set(0, -1.08, 0);
+    c.g.add(horn);
+    const H = (prof, o) => k.turn(prof, st({ to: horn, ...o }));
+    H([[2.8, -11], [3, -8], [4, -5], [6, -2.2], [8.4, 0]], { part: 10, tone: 2.2 });
+    H([[0, -5], [4, -3.4], [7.8, -0.2]], { ramp: 'ink', part: 11 });
+    H([[1.2, -4.4], [3.6, -3.2], [5.2, -2]], { ramp: 'wood', part: 11, tone: 0.8 });  // zielony poblask w gardzieli
+    k.ring(8.5, 0.95, st({ to: horn, part: 12, tone: 1.35 }));
+    // zbiornik: podstawa, szkło z cieczą, duszek, pręty, pokrywa
+    const T = 27.4;
+    V(T, 15.8, 0, [[4.4, -1.8], [7.4, -0.6], [8.1, 0.2], [8.1, 1], [7.2, 1.3]], { part: 13, tone: 1.1 });
+    V(T, 9.6, 0, [[7, -5.2], [7, 5.2]], { ramp: 'wood', part: 14 });
+    const gh = { ramp: 'green', part: 15 };
+    c.poly(smooth([[26.6, 4.9], [29.4, 5.4], [31, 7.6], [31.1, 9.2], [32.9, 9.2], [33, 10.6], [31.2, 11.6], [31, 12.8], [32.2, 14.1], [30.4, 14.3], [27.6, 13.9], [25, 12.8], [23.4, 11.4], [21.8, 11.2],
+      [21.7, 9.7], [23.2, 9.3], [23.6, 7], [24.8, 5.4]], 200), 7, { ...gh, h: 0.8, bevel: 0.9, lift: 1.2 });
+    for (const [x, y] of [[25.6, 8], [28.7, 8.2]]) {
+      c.poly(ellipse(x, y, 0.95, 1.25), 9.3, { ramp: 'ink', part: 15, h: 0.1, bevel: 0 });
+      c.poly(ellipse(x - 0.3, y - 0.45, 0.42), 9.6, { ramp: 'glass', part: 15, h: 0.1, bevel: 0 });
+    }
+    c.poly(ellipse(27, 10.9, 0.85, 1.15), 9.3, { ramp: 'ink', part: 15, h: 0.1, bevel: 0 });
+    c.line(21.6, 5.2, 21.6, 8.6, 0.75, 8, { ramp: 'glass', part: 14 });
+    for (const x of [-7.3, 7.3]) c.geo(new THREE.CylinderGeometry(0.62, 0.62, 11, 24), T + x, 9.8, 1.5, st({ part: x < 0 ? 16 : 17, tone: 1.2 }));
+    V(T, 4.2, 0, [[7.2, -0.7], [8.1, -0.4], [8.1, 0.5], [7.4, 0.9], [6.2, 2.1], [3.6, 2.9], [0, 3.1]], { part: 18, tone: 1.15 });
+    V(T, 1, 0, [[1, -0.6], [0.9, 0.1], [1.7, 0.4], [1.6, 0.9], [0, 1.1]], { part: 19, tone: 1.2 });
+    // manometr
+    c.turn(17.2, 15.6, 5, [[0, 0.4], [1.9, 0.4]], { ramp: 'ink', part: 20 });
+    c.ring(17.2, 15.6, 5.2, 2.2, 0.55, st({ part: 21, tone: 1.3 }));
+    c.line(16.6, 16.3, 18.2, 14.7, 0.55, 5.8, { ramp: 'paper', part: 20 });
+  },
 
   big_sand(k) {
     goldWatch(new Cells(k, 20.8, 15, 21));

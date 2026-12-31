@@ -138,7 +138,7 @@ func test_perk_cap_and_top_levels() -> void:
 
 
 func test_nothing_to_give_pays_coins_at_once() -> void:
-	_start(ALL, TOP)
+	_start(ALL, TOP, {"phase.reward.pool": ALL})
 	var fb: Dictionary = ReelSystem.bonus_symbol_def("jackpot")["fallback"]
 	var blood := Run.blood
 	var r := _throw()

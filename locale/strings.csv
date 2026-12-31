@@ -105,6 +105,20 @@ PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
 PERK_LONGER_QUEUE_DESC,"The wall has +{n} ring, on top of the Crowd.","Ściana ma +{n} pierścień, ponad Tłum."
 PERK_RIPE_SINNERS_NAME,RED CROWD,CZERWONY TŁUM
 PERK_RIPE_SINNERS_DESC,Hardened Damned (Blood only) at the front of every wave: {n}.,Zatwardziali Potępieni (tylko Krew) na czele każdej fali: {n}.
+PERK_FORCE_ANNEX_NAME,ANNEX ON FORCE,ANEKS O SILE
+PERK_FORCE_ANNEX_DESC,Machines deal {pct}% more damage.,Maszyny zadają o {pct}% większe obrażenia.
+PERK_OVERTIME_CLAUSE_NAME,OVERTIME CLAUSE,KLAUZULA NADGODZIN
+PERK_OVERTIME_CLAUSE_DESC,The pause between Machine hits is {pct}% shorter.,Przerwa między uderzeniami Maszyn jest krótsza o {pct}%.
+PERK_MANAGEMENT_PARAGRAPH_NAME,PARAGRAPH ON MANAGEMENT,PARAGRAF O KIEROWNICTWIE
+PERK_MANAGEMENT_PARAGRAPH_DESC,Bosses take {pct}% more damage.,Bossowie dostają o {pct}% większe obrażenia.
+PERK_PURCHASING_RULE_NAME,PURCHASING RULE,PRAWO ZAKUPÓW
+PERK_PURCHASING_RULE_DESC,Prices in Coins and Ectoplasm are {pct}% lower.,Ceny w monetach i Ektoplazmie są niższe o {pct}%.
+PERK_EXPRESS_PROCEDURE_NAME,EXPRESS PROCEDURE,TRYB PRZYSPIESZONY
+PERK_EXPRESS_PROCEDURE_DESC,The Alembic takes {pct}% less time to distil.,Alembik potrzebuje o {pct}% mniej czasu na destylację.
+PERK_SPARE_FORMS_NAME,SPARE FORMS,ZAPASOWE DRUKI
+PERK_SPARE_FORMS_DESC,Extra charges each spell chamber can hold: {n}.,Dodatkowe ładunki w każdej komorze zaklęcia: {n}.
+PERK_CONDOLENCE_FEE_NAME,CONDOLENCE FEE,OPŁATA KONDOLENCYJNA
+PERK_CONDOLENCE_FEE_DESC,Every cleared wave pays {n} extra Ectoplasm.,Każda odparta fala płaci dodatkowo {n} Ektoplazmy.
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce lub w worku dają {pct}% więcej łupu.
 PERK_OPEN_DOOR_NAME,PALE CROWD,BLADY TŁUM
@@ -593,6 +607,10 @@ UI_PERK_PICK_DOC_FMT,7-{n},7-{n}
 UI_PERK_PICK_NEW,NEW PERK,NOWY PERK
 UI_PERK_PICK_UPGRADE,UPGRADE,ULEPSZENIE
 UI_PERK_PICK_LEVEL_FMT,LEVEL {n},POZIOM {n}
+UI_JACKPOT_TITLE,Jackpot,Jackpot
+UI_JACKPOT_LINE,The boss is paying. Upgrade a perk or take a new one.,Szef płaci. Ulepsz perk albo weź nowy.
+UI_JACKPOT_DOC_FMT,J-{n},J-{n}
+UI_JACKPOT_NEW_FMT,NEW PERK · LEVEL {n},NOWY PERK · POZIOM {n}
 UI_PERK_PICK_DEMO_SAND,time at the start of a job,czasu na start zlecenia
 REWARD_PAY_BLOOD_NAME,HAZARD PAY,DODATEK SZKODLIWY
 REWARD_PAY_BLOOD_DESC,+{n} Blood right away.,+{n} Krwi od razu.

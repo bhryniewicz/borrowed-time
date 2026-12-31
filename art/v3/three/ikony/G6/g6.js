@@ -1,10 +1,13 @@
 // Podmalówki G6 (30.12.2026): nowe symbole automatów – list gończy (bębny 3×3), sterta zaworów
 // (wielki bęben bonusu). Zawór na bębnach 3×3 to ikona licznika (G4, icon_scrap.png). Klocki: /kit.js, komórki: /g3.js (G3).
 import * as THREE from 'three';
-import { smooth } from '/kit.js';
+import { mirror, smooth } from '/kit.js';
 import { Cells } from '/g3.js';
 
 const TAU = Math.PI * 2;
+// znak firmy: czaszka z rogami i trzema zębami (jak na monecie, icons_painted/coin.js)
+const SKULL = mirror([[0, 0.22], [0.22, 0.23], [0.35, 0.29], [0.40, 0.44], [0.41, 0.64], [0.52, 0.56], [0.58, 0.36], [0.54, 0.14],
+  [0.43, 0.02], [0.42, -0.18], [0.34, -0.29], [0.27, -0.33], [0.26, -0.58], [0.16, -0.60], [0.16, -0.42], [0.07, -0.42], [0.07, -0.60], [0, -0.60]]);
 const RED = { ramp: 'red' }, STEEL = { ramp: 'steel' };
 
 /** Koło zaworu jak w ikonie waluty (osiem garbów, cztery szprychy, stalowa nakrętka), pełna bryła: przód = +z grupy. */
@@ -25,7 +28,7 @@ function wheel(k, to, part, o = {}) {
 }
 
 export const ICONS = {
-  // list gończy: pergamin na gwoździu, czarna rogata sylwetka z czerwonymi oczami, lakowa pieczęć nagrody na wstędze
+  // list gończy: pergamin na gwoździu, czarna rogata sylwetka z czerwonymi oczami, okrągły lak firmy
   wanted(k) {
     const g = new THREE.Group();
     g.rotation.z = 0.05;
@@ -43,13 +46,15 @@ export const ICONS = {
     for (const s of [-1, 1]) k.plate([[s * 0.05, 0.0], [s * 0.21, 0.12], [s * 0.19, -0.01], [s * 0.10, -0.05]], o(3, 0.16, { ramp: 'green' }));
     for (const [x0, x1, y] of [[-0.58, -0.10, -0.64], [-0.40, -0.12, -0.78]])  // kreski w miejscu tekstu
       k.plate([[x0, y], [x1, y + 0.01], [x1, y - 0.05], [x0, y - 0.05]], o(1, 0.085, { ramp: 'cloth', tone: 0.6 }));
-    for (const s of [-1, 1])  // wstęga pod pieczęcią
-      k.plate([[0.30 + s * 0.02, -0.66], [0.30 + s * 0.26, -0.72], [0.30 + s * 0.34, -1.12], [0.30 + s * 0.20, -1.04], [0.30 + s * 0.08, -1.14]],
-        { to: g, ramp: 'red', part: 5 + s, h: 0.04, bevel: 0.02, pos: [0, 0, 0.12], tone: 0.8 });
-    const wax = Array.from({ length: 90 }, (_, i) => { const a = i / 90 * TAU, r = 0.31 + 0.02 * Math.cos(7 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; });
-    k.plate(wax, { to: g, ramp: 'red', part: 7, h: 0.08, bevel: 0.07, pos: [0.32, -0.62, 0.2], tone: 1.05 });
-    k.ring(0.19, 0.03, { to: g, ramp: 'red', part: 7, pos: [0.32, -0.62, 0.36], tone: 0.7 });
-    k.ball(0.09, { to: g, ramp: 'red', part: 7, pos: [0.32, -0.62, 0.36], tone: 1.5 });
+    // okrągły lak firmy w prawym dolnym rogu, po skosie, zachodzi na oba brzegi druku (autor 31.12.2026)
+    const seal = new THREE.Group();
+    seal.position.set(0.63, -0.76, 0.2); seal.rotation.z = -0.35;
+    g.add(seal);
+    const wax = Array.from({ length: 120 }, (_, i) => { const a = i / 120 * TAU, r = 0.43 + 0.012 * Math.cos(5 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; });
+    k.plate(wax, { to: seal, ramp: 'red', part: 7, h: 0.06, bevel: 0.07 });
+    k.ring(0.345, 0.028, { to: seal, ramp: 'red', part: 7, pos: [0, 0, 0.14], tone: 1.3 });
+    const head = SKULL.map(([x, y]) => [x * 0.47, y * 0.47]), eye = [[0.045, -0.055], [0.045, 0.045], [0.155, 0.065], [0.155, -0.055]];
+    k.plate(head, { to: seal, ramp: 'ink', part: 7, h: 0.05, bevel: 0, pos: [0, 0, 0.18], holes: [eye, eye.map(([x, y]) => [-x, y]).reverse()] });
     k.plate(smooth([[-0.02, 0.90], [0.10, 0.80], [0.16, 0.70], [0.06, 0.74], [-0.03, 0.82]]), o(8, 0.10, { ramp: 'cloth', tone: 0.5 }));  // cień gwoździa
     k.ball(0.135, { to: g, ramp: 'steel', part: 9, pos: [-0.02, 0.90, 0.25], tone: 1.1 });
   },

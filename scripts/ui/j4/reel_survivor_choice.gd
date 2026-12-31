@@ -116,8 +116,8 @@ func _idle() -> bool:
 		return false
 	if grid != null and grid.busy():
 		return false
-	if GameAPI.overlay() in [Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_PHASE_REWARD]:
-		return false  # najpierw decyzja pętli piętra (PhaseOfferFlow)
+	if GameAPI.overlay() in [Hourglass.PAUSE_PHASE_OFFER, Hourglass.PAUSE_PHASE_REWARD, Hourglass.PAUSE_JACKPOT]:
+		return false  # najpierw decyzja pętli piętra albo jackpot (PhaseOfferFlow)
 	return bonus == null or bonus.state == ReelBonus.St.IDLE
 
 

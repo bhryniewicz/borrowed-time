@@ -845,7 +845,7 @@
       "choices": 3,
       "max_perks": 8,
       "_note_pool": "Wycięte 25.12.2026, bo pułapki nie wydają wyroków ani nie płacą za ofiary: mercy_ledger, prayer_bones, richer_damned",
-      "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed" ],
+      "pool": [ "careful_hands", "chalk_outline", "ripe_sinners", "quartz_seed", "force_annex", "overtime_clause", "management_paragraph", "purchasing_rule", "express_procedure", "spare_forms", "condolence_fee" ],
       "_note_supplies": "Wypłaty na wolne miejsca w wyborze, gdy w puli brakuje perków albo gracz ma ich max_perks (27.12.2026; po kolei z listy, pusta lista = bez wypłat) · ROBOCZE kwoty. Teksty: REWARD_<ID>_NAME i _DESC",
       "supplies": [
         {"id": "pay_blood", "currency": "blood", "amount": 100, "icon_id": "icon_blood"},

@@ -154,3 +154,25 @@ func test_frenzy_is_shown_and_asks_for_machine() -> void:
 	(opts[1] as BaseButton).pressed.emit()
 	assert_eq(int(Run.counter.uses.get(&"frenzy", 0)), 1)
 	assert_null(s._target, "po zakupie okienko znika")
+
+
+## Płyty towarów i resetu to kamień zakładek: zwykła, ciemna (nie stać), wciśnięta (wykupione), jaśniejsza pod kursorem.
+func test_stones_use_tab_rows() -> void:
+	EventBus.disable_log()
+	Meta.reset()
+	GameAPI.start_life({"seed": 3})
+	Run.blood = 0
+	Run.counter.shelf.assign([&"trigger_coil", &"crowd"])
+	var s := SCENE.instantiate() as ShopScreen
+	add_child_autofree(s)
+	await wait_process_frames(3)
+	var at := func(k: String) -> int: return s._slots[s._slot_index(k)]["frame"].shown_row()
+	assert_eq(at.call("w:crowd"), PanelTabButton.ROW_OFF, "nie stać")
+	assert_eq(s._reset["frame"].shown_row(), PanelTabButton.ROW_OFF)
+	Run.earn(&"blood", 5000, &"test")
+	await wait_process_frames(3)
+	assert_eq(at.call("w:crowd"), PanelTabButton.ROW_IDLE)
+	s.hover("w:crowd")
+	assert_eq(at.call("w:crowd"), PanelTabButton.ROW_HOVER)
+	s.buy("w:trigger_coil")
+	assert_eq(at.call("w:trigger_coil"), PanelTabButton.ROW_DOWN, "wykupione")

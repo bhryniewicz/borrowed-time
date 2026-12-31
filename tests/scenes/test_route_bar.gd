@@ -72,6 +72,15 @@ func test_event_signs_can_be_swapped() -> void:
 				var id := ROUTE.node_id({"kind": kind, "state": s})
 				assert_eq(id, StringName(ROUTE.FMT % [look, s]))
 				assert_true(UiAssets.has(id), id)
+	var wager := ROUTE.GATE.wager_look
+	assert_eq(wager, "wager", "wpięty automat, moneta to zapas")
+	for look: String in ROUTE.GATE.WAGER_LOOKS:
+		ROUTE.GATE.wager_look = look
+		for s in STATES:
+			var id := ROUTE.node_id({"kind": "wager", "state": s})
+			assert_eq(id, StringName(ROUTE.FMT % [look, s]))
+			assert_true(UiAssets.has(id), id)
+	ROUTE.GATE.wager_look = wager
 	ROUTE.GATE.good_look = good
 	ROUTE.GATE.bad_look = bad
 

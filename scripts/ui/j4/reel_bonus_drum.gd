@@ -30,7 +30,7 @@ const HOLD_S := 0.60
 const RM_HOLD_S := 1.4
 const SND_PEAK_S := 0.30  # kulminacja plików reel_bonus_win_*
 const PX := 3.0
-## grafika pola: serce w imadle, teczka z klamrą-czaszką, zegarek na łańcuchu, rysunek maszyny, rogaty Szef
+## grafika pola: serce w imadle, ssawka z duszkiem w zbiorniku, zegarek na łańcuchu, rysunek maszyny, rogaty Szef
 const ICON_ID := "reel_drum_%s"
 const ICON_PX := 3  # px grafiki na kratkę bębna
 ## zasób → `sym` nagrody z danych: symbol i dźwięk nagrody zastępczej schematu

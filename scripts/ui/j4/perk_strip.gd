@@ -54,7 +54,7 @@ const LOCK_ID := &"mbuild_permit_lock"
 const LOCK_PAD := Vector2(5, 6)  # kłódka od prawego dolnego rogu kamienia
 const BLOCKED_DIM := 0.62  # ile zablokowany perk ciemnieje
 const DEMO_COUNT := 10
-# zestaw demonstracyjny [poziom, liczba poziomów] – logika nie ma jeszcze poziomów
+# zestaw demonstracyjny [poziom, liczba poziomów]
 const DEMO_LEVELS: Array = [[1, 2], [2, 3], [1, 1], [3, 3], [1, 3], [2, 2], [1, 1], [2, 3], [1, 2], [3, 3]]
 const MAX_LEVEL := 3
 # kropki poziomu (piksel UI = 2 px)
@@ -372,12 +372,13 @@ static func _mix(arr: Array) -> void:
 		return hash(salt + str(a.get("id", ""))) < hash(salt + str(b.get("id", ""))))
 
 
-## Wpis paska z definicji perka (PerkDef) – opis z liczbami przez TextFmt (desc_args z danych).
-static func perk_item(def: Resource) -> Dictionary:
-	var key := str(def.get(&"desc_key"))
+## Wpis paska z definicji perka (PerkDef) na poziomie `lv` – opis z liczbami tego poziomu (TextFmt, desc_args z danych).
+static func perk_item(perk: PerkDef, lv := 1) -> Dictionary:
+	var def := perk.at_level(lv)
+	var key := def.desc_key
 	return {"id": str(def.get(&"id")), "icon_id": str(def.get(&"icon_id")), "name_key": str(def.get(&"name_key")),
 		"desc_key": key, "desc": TextFmt.desc(key, def.get(&"desc_args"), def), "kind": "perk", "price": "",
-		"level": 1, "max_level": 1}  # logika nie zna jeszcze poziomów perków – zawsze 1/1
+		"level": lv, "max_level": def.max_level()}
 
 
 ## Wpis paska z Kajdan ze stanu (`run.years_state.shackles[]`).

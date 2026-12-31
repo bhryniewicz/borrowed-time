@@ -26,14 +26,15 @@ func after_each() -> void:
 	Settings.reduce_motion = false
 
 
-func _meet(kind: String, money: int = RICH, over: Dictionary = {}) -> EncounterScreen:
+func _meet(kind: String, money: int = RICH, over: Dictionary = {},
+		opts: Dictionary = {}) -> EncounterScreen:
 	var bad := not kind in Route.OPEN
 	var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
 		{"kind": "wave", "count": 1, "stops": ["mystery" if bad else kind], "template": "standard"},
 		{"kind": "horde", "count": 1, "stops": [], "template": ""}]
 	if bad:
 		over = over.merged({MYSTERY: {kind: 1, "standard": 0.000001}})
-	Flow.start(over, [plan, plan])
+	Flow.start(over, [plan, plan], Flow.SEED, opts)
 	assert_true(Flow.until(PhaseSystem.CLEARED))
 	Run.blood = money
 	Run.souls = money
@@ -246,11 +247,28 @@ func test_gift_item_and_mentor_perk() -> void:
 	Flow.stop()
 	s = await _meet("gift", RICH, {PATH + "gift.variants": [_variant("mentor")]})
 	var r: Dictionary = _met()["data"]["reward"]
-	for n: int in [r["level_from"], r["level_to"]]:
-		assert_eq(s.view.buttons[0].find_child("Level_%d" % n, true, false).text,
-			tr("UI_PERK_PICK_LEVEL_FMT").format({"n": n}))
+	assert_eq(r["level_from"], 0, "bez perków – nowy, sam poziom 1, bez strzałki")
+	assert_null(s.view.buttons[0].find_child("Arrow", true, false))
+	assert_null(s.view.buttons[0].find_child("Level_0", true, false))
+	assert_eq(_level(s, 1), tr("UI_PERK_PICK_LEVEL_FMT").format({"n": 1}))
 	s.view.buttons[0].pressed.emit()
 	assert_true(Run.perks.has(StringName(str(r["perk"]))))
+	Flow.stop()
+
+
+func test_mentor_upgrades_an_owned_perk() -> void:
+	var over := {PATH + "gift.variants": [_variant("mentor")]}
+	var s := await _meet("gift", RICH, over, {"perks": ["careful_hands"], "perk_levels": {"careful_hands": 2}})
+	assert_not_null(s.view.buttons[0].find_child("Arrow", true, false))
+	for n: int in [2, 3]:
+		assert_eq(_level(s, n), tr("UI_PERK_PICK_LEVEL_FMT").format({"n": n}))
+	assert_not_null(s.view.buttons[0].find_child("Change", true, false))
+	s.view.buttons[0].pressed.emit()
+	assert_eq(Run.perk_level(&"careful_hands"), 3)
+
+
+func _level(s: EncounterScreen, n: int) -> String:
+	return s.view.buttons[0].find_child("Level_%d" % n, true, false).text
 
 
 func _variant(id: String) -> Dictionary:

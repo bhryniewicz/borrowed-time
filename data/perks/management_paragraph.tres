@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PerkDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/perk_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"management_paragraph"
+name_key = "PERK_MANAGEMENT_PARAGRAPH_NAME"
+desc_key = "PERK_MANAGEMENT_PARAGRAPH_DESC"
+desc_args = {"pct": ["@effects.0.value", "over_pct"]}
+effects = Array[Dictionary]([{"type": "stat_mod", "stat": "boss_damage_mult", "op": "mult", "value": 1.15}])
+levels = {"effects.0.value": [1.15, 1.3, 1.45]}
+icon_id = &"icon_perk_prayer_bones"
+status = &"implemented"
+note = "Perk przebiegu (autor 31.12.2026) · przeciw bossom · ikona pożyczona od perka spoza puli · ROBOCZE"

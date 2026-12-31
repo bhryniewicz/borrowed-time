@@ -208,7 +208,8 @@ func length_s() -> float:
 	return minf(float(DB.balance.get_value(MAX_KEY, 3.0)), maxf(_fly_s + _len, _caption_s() + CAPTION_S))
 
 
-## Klik gdziekolwiek, Enter albo Spacja w trakcie pokazu – przeskok do wyjścia (ReelBonusDrum przesuwa czas o skip_to()).
+## Klik gdziekolwiek, Enter albo Spacja w trakcie pokazu – przeskok do wyjścia (ReelBonusDrum przesuwa czas
+## o skip_to()).
 func skip_to() -> float:
 	return _fly_s + float(_ev.get("out", 0.0))
 

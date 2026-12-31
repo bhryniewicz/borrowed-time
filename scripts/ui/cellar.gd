@@ -296,7 +296,8 @@ func _place_perk_strip() -> void:
 ## Pasek tylko na samej Piwnicy (nakładki pola sięgają dołu).
 func _sync_perks(snap: Dictionary) -> void:
 	var shackles: Array = (snap.get("years_state", {}) as Dictionary).get("shackles", [])
-	var sig := str(Run.perks) + JSON.stringify(shackles) + TranslationServer.get_locale()
+	var levels := Run.perks.map(Run.perk_level)
+	var sig := str(Run.perks, levels) + JSON.stringify(shackles) + TranslationServer.get_locale()
 	if sig == _perk_sig:
 		return
 	_perk_sig = sig
@@ -304,7 +305,7 @@ func _sync_perks(snap: Dictionary) -> void:
 	for pid: StringName in Run.perks:
 		var d := DB.perk(pid)
 		if d != null and str(d.get(&"icon_id")) != "":
-			items.append(PerkStrip.perk_item(d))
+			items.append(PerkStrip.perk_item(d, Run.perk_level(pid)))
 	for sh: Variant in shackles:
 		if sh is Dictionary and not PerkStrip.block_item(items, sh):
 			items.append(PerkStrip.shackle_item(sh))

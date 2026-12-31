@@ -180,6 +180,31 @@ func test_skip_click_keeps_order() -> void:
 	_assert_all_back()
 
 
+## Pokaz wygranej (także schematu) nie ma przycisku: kończy go klik gdziekolwiek albo Enter / Spacja.
+func test_show_ends_on_click_or_key() -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var key := InputEventAction.new()
+	key.action = &"ui_accept"
+	key.pressed = true
+	for e: InputEvent in [click, key]:
+		_enter()
+		_until(ReelBonus.St.WAIT)
+		_throw("big_blood")
+		var b := _bonus()
+		var n := 0
+		while not b.drum.prize._active and n < LIMIT:
+			b._process(STEP)
+			n += 1
+		assert_lt(b.drum.prize._a, b.drum.prize.skip_to() - 0.5)
+		b.drum.prize._input(e)
+		b._process(STEP)
+		assert_true(not b.drum.prize._active or b.drum.prize._a >= b.drum.prize.skip_to(), str(e))
+		_until(ReelBonus.St.IDLE)
+		_assert_all_back()
+
+
 func test_life_end_and_new_life_in_the_middle() -> void:
 	for stop: String in ["morph", "wait", "spin"]:
 		_enter()

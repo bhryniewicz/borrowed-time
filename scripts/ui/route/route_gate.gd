@@ -35,7 +35,10 @@ const GOOD_LOOKS: Array[String] = ["good_horseshoe", "good_clover", "good_halo",
 ## Złe są tylko pod „?”, więc znak widać po odkryciu.
 const BAD_LOOKS: Array[String] = ["bad_cat", "bad_raven", "bad_horseshoe", "bad_candle", "bad_eye", "bad_hourglass",
 	"bad_gear", "bad_claw", "bad_warning", "bad_skull", "bad_seal"]
+## Znak Zakładu: automat trzybębnowy (autor 31.12.2026); zapas – przechylona moneta z rogami.
+const WAGER_LOOKS: Array[String] = ["wager", "wager_coin"]
 const GOOD := "gift"
+const WAGER := "wager"
 const BAD := preload("res://scripts/systems/floor_route.gd").BAD
 const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.VOID_DEEP}
 ## Firma z czarną ramką w stalowym rancie (autor 30.12.2026: „świecąca, ale czarna, metaliczne końce”).
@@ -49,12 +52,12 @@ const METAL_IN := 1.2  # o tyle ramka leży głębiej niż zwykła (jest grubsza
 const METAL_DARK := 4  # tyle pierścieni poświaty przy ramce jest czarnych, dalsze są stalowe
 const METAL_DARK_A := 0.85
 ## Części bossa wystające z okienka: róg (drugi to odbicie) i korona; bez kursora leżą na ramce. Px pliku.
-const HORN: Array[Vector2] = [Vector2(27, 70), Vector2(24, 61), Vector2(24, 50), Vector2(26.5, 38), Vector2(31, 28),
-	Vector2(34.5, 24), Vector2(38.5, 24.5), Vector2(38, 27), Vector2(34.5, 34), Vector2(33, 42),
-	Vector2(34, 51), Vector2(37, 61), Vector2(43, 70)]
-const CROWN: Array[Vector2] = [Vector2(54, 66), Vector2(53.5, 55), Vector2(56, 55), Vector2(66, 63), Vector2(69, 49),
-	Vector2(72, 48.5), Vector2(80, 61), Vector2(88, 48.5), Vector2(91, 49), Vector2(94, 63), Vector2(104, 55),
-	Vector2(106.5, 55), Vector2(106, 66)]
+const HORN: Array[Vector2] = [Vector2(23, 70), Vector2(21.5, 61), Vector2(22.5, 50), Vector2(26, 38), Vector2(32.5, 28),
+	Vector2(36, 24), Vector2(39, 25), Vector2(39, 28), Vector2(37, 34), Vector2(35, 42),
+	Vector2(34.5, 51), Vector2(36.5, 61), Vector2(41, 70)]
+const CROWN: Array[Vector2] = [Vector2(54, 67), Vector2(52.5, 58), Vector2(53, 55), Vector2(55, 54), Vector2(66.5, 62),
+	Vector2(75, 52), Vector2(79, 47), Vector2(81, 47), Vector2(85, 52), Vector2(93, 62), Vector2(105, 54),
+	Vector2(107, 55), Vector2(107, 58), Vector2(106, 67)]
 const LOOK_GOLD := "gold"
 const LOOK_VIOLET := "violet"
 const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akceptacji (fiolet ametystu z Alembiku)
@@ -62,9 +65,10 @@ const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akce
 ## Wygląd pokoju „?” na pasku – znak (RouteBar.node_id) i ramka: fiolet (autor 30.12.2026);
 ## LOOK_GOLD to stary wariant.
 static var mystery_look := LOOK_VIOLET
-## Wpięte znaki (z GOOD_LOOKS i BAD_LOOKS).
+## Wpięte znaki (z GOOD_LOOKS, BAD_LOOKS i WAGER_LOOKS).
 static var good_look := GOOD_LOOKS[0]
 static var bad_look := BAD_LOOKS[0]
+static var wager_look := WAGER_LOOKS[0]
 
 ## Ekran już wychodzi: przystanek nie reaguje.
 var locked := false
@@ -101,11 +105,13 @@ static func halo(n: Dictionary) -> Color:
 	return HALOS.get(n["kind"], tint(n))
 
 
-## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, dobry i zły event – wpięty
-## znak.
+## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, dobry i zły event
+## oraz Zakład – wpięty znak.
 static func sign_of(kind: String) -> String:
 	if kind == GOOD:
 		return good_look
+	if kind == WAGER:
+		return wager_look
 	return bad_look if kind in BAD else kind
 
 

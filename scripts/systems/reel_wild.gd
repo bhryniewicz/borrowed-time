@@ -22,10 +22,11 @@ static func substitutes(id: String) -> bool:
 	return not (ex is Array and (ex as Array).has(id))
 
 
-## Symbol, jako ktory liczy sie linia z samych wildow (reels.wild.all_wild_sym; "" albo wild = linia nie placi).
+## Symbol, jako ktory liczy sie linia z samych wildow (reels.wild.all_wild_sym; "", wild albo symbol bonusowy =
+## linia nie placi – same wildy nigdy nie wlaczaja bonusu, autor 31.12.2026).
 static func all_wild_sym() -> String:
 	var s := str(DB.balance.get_value("reels.wild.all_wild_sym", ""))
-	return "" if is_wild(s) else s
+	return "" if is_wild(s) or s == ReelSystem.bonus_trigger_sym() else s
 
 
 ## Symbol trafionej linii albo "" (nietrafiona): pola nie-wild takie same, wild pasuje do kazdego symbolu spoza

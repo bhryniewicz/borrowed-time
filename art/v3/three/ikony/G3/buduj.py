@@ -15,7 +15,11 @@ import gen_icons_painted as gi  # noqa: E402
 from capsule_ramps import RAMPS as CAPSULE  # noqa: E402
 from obwodka import edge  # noqa: E402
 
-gi.RAMPS["ghost"] = [(0, "panel"), (.07, "grace-dark"), (.24, "grace-dark+grace"), (.42, "grace")]  # duszek – jak w G4
+# ssawka (big_souls): grafit, guma węża, ciecz w zbiorniku, duszek
+gi.RAMPS["graphite"] = [(0, "void-2"), (.08, "panel"), (.26, "ash-light"), (.60, "steel-dark"), (.86, "steel")]
+gi.RAMPS["rubber"] = [(0, "void"), (.5, "void-2")]
+gi.RAMPS["jar"] = [(0, "panel+grace-dark"), (.30, "grace-dark")]
+gi.RAMPS["ghost_jar"] = [(0, "grace-dark+grace"), (.25, "grace"), (.90, "grace+bone")]
 gi.RAMPS["glint"] = [(0, "bone")]
 gi.RAMPS["ember"] = [(0, "blood"), (.45, "alarm")]
 gi.RAMPS["dial"] = [(0, "flesh"), (.08, "bone-shade"), (.26, "bone")]

@@ -1,4 +1,4 @@
 [
-  {"icon": "wanted", "file": "assets/ui/reels/sym_wanted.png", "canvas": [84, 84], "box": [68, 76], "ramps": {"green": "ember", "red": "enamel"}},
+  {"icon": "wanted", "file": "assets/ui/reels/sym_wanted.png", "canvas": [84, 84], "box": [66, 70], "ramps": {"green": "ember", "red": "enamel"}},
   {"icon": "big_scrap", "file": "assets/ui/reels/drum/sym_big_scrap.png", "canvas": [129, 93], "box": [129, 93], "ink": 0.8, "ramps": {"red": "enamel", "steel": "g1_iron"}}
 ]
