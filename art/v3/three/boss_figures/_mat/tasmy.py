@@ -40,7 +40,7 @@ def job(b):
     J, Z, bad = json.load(open(d + '/meta.json')), CFG.get('zar', {}), []
     for n, i in b:
         q = J['poza'][f'{n}_{i}']
-        a = mat_look.z_plikow(f'{d}/{n}_{i}', W, H, J['px'] // 32, HEAT=q.get(Z.get('sila'), 1.), FL=q.get(Z.get('faza'), 0.))
+        a = mat_look.z_plikow(f'{d}/{n}_{i}', W, H, J['px'] // 32, HEAT=q.get(Z.get('sila'), 1.), FL=q.get(Z.get('faza'), 0.), klatka=(n, i))   # klatka: dla mat_hook.py
         if 'rozgrzanie' in Z:
             a['heat'] = a['c'][..., Z['rozgrzanie']]
         o = mat_look.paint(a, CFG, PRE, HOOK)

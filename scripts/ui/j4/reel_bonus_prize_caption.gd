@@ -1,7 +1,8 @@
 # ReelBonusPrizeCaption – krótki podpis pod pokazem wygranej wielkiego bębna (autor 24.12.2026: „wystarczy ikonka
 # i +40, bez dokładnych opisów”; 30.12.2026: „najpierw +X, potem symbol”, bez tabliczki, pasów i tła – pole i tak jest
 # przyciemnione): jeden wiersz – kwota i za nią ikona zasobu (czas = zegarek), przy schemacie nazwa Maszyny i ikona,
-# przy złapanym demonie +1 i jego symbol, przy jackpocie samo „JACKPOT” (perk wybiera się zaraz potem). Wszystko z payloadu `reels_bonus_spun` (res, amount, ids); UI nic nie liczy.
+# przy złapanym demonie +1 i jego symbol, przy jackpocie samo „JACKPOT” (perk wybiera się zaraz potem).
+# Wszystko z payloadu `reels_bonus_spun` (res, amount, ids); UI nic nie liczy.
 # Czas podaje ReelBonusPrize (`update`): wejście w kulminacji pokazu, zejście na końcu pokazu. „Ogranicz ruch”:
 # bez wjazdu, sama alfa.
 class_name ReelBonusPrizeCaption

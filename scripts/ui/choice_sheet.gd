@@ -2,13 +2,13 @@
 # i kara mają ten sam układ, różni je tylko treść. Arkusz `choice_sheet_N` (art/v3/gen_choice_sheet.py – te same
 # współrzędne): bordowy pasek, wydarte zdjęcie, nazwa, opis, kreska, pole pieczątki.
 # Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, stamp?, kind?, level?, next_level?,
-# was_text?, will_text?, delta_text?, change?, gain?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z manifestu,
-# `cut` – kadr (ułamki), `pixel` – ikona na mgle; `pixel_fit` – ikona dowolnej wielkości na mgle, w całości i w skali
-# całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `layers` – zdjęcie złożone z warstw [tekstura, Rect2
+# was_text?, will_text?, delta_text?, change?, gain?} – teksty z liczbami gotowe, druk nic nie liczy.
+# `photo` – id z manifestu, `cut` – kadr (ułamki), `pixel` – ikona na mgle; `pixel_fit` – ikona dowolnej wielkości na mgle,
+# w całości i w skali całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `layers` – zdjęcie złożone z warstw [tekstura, Rect2
 # w px obrazka szerokości `layers_w`], przycięte do otworu od góry (drzwi „Co dalej?”);
 # `kind` – dopisek pod nazwą („NOWY PERK”); `gain` – duża kwota pod nazwą („+75”); `level` > 0 –
-# ulepszenie: odcisk poziomu i opis z obiema liczbami (`change` – ChoiceChange.changed) albo duże „było → będzie”; `stamp` – czyj odcisk zostaje po
-# wyborze (domyślnie znak firmy).
+# ulepszenie: odcisk poziomu i opis z obiema liczbami (`change` – ChoiceChange.changed) albo duże
+# „było → będzie”; `stamp` – czyj odcisk zostaje po wyborze (domyślnie znak firmy).
 # Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
 # w polu sam odcisk skreślenia, bez powodu (autor 24.12.2026).
 # Wybór: klik w dowolne miejsce druku; jedyna animacja to stempel – spada, w chwili uderzenia `hit`, druk ani drgnie.

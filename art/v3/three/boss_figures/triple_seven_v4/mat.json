@@ -1,0 +1,35 @@
+{
+  "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Bębny, oczy, lampki i żar maluje mat_hook.py.",
+  "kadr": [576, 400, 288, 390],
+  "ciecie": {"pole": "fade", "calosc": true, "od": "gory", "wys": 8.5, "szpary": 0},
+  "zar": {"sila": "glow"},
+  "bryla": {
+    "wyrzuc": [
+      {"czesci": [4, 5, 6, 7, 8, 9, 10, 11, 98, 99, 100, 101, 102, 103, 104]},
+      {"czesci": [25, 26, 30, 31, 56, 59, 82, 84, 14, 16]},
+      {"czesci": [134, 135, 137, 138, 141, 143, 144, 145, 146, 149]},
+      {"mat": [15]}
+    ],
+    "grubiej": [{"mat": [14], "o": 0.05}, {"czesci": [27, 32], "o": 0.08}, {"czesci": [54, 55, 57, 58, 93, 94], "o": 0.05}, {"czesci": [81, 83], "o": 0.05}]
+  },
+  "grupy": {
+    "tyl": {"mat": [3], "tony": ["#2a2236", "#3a3046", "#4e4159"], "razem": true, "krawedz": "#776888"},
+    "szata": {"mat": [1, 2], "tony": ["#2d2539", "#4b3e59", "#6d5e7c"], "krawedz": "#9d8dab"},
+    "lamowka": {"mat": [17], "tony": ["#453a51", "#6f607c", "#94859f"], "krawedz": "#b9aac2"},
+    "kapelusz": {"mat": [5], "tony": ["#2c2834", "#48424f", "#706877"], "krawedz": "#a29aa8"},
+    "glowa": {"mat": [4], "tony": ["#120f17"], "bez_krawedzi": true, "bez_luny": true},
+    "skrzynia": {"mat": [6], "tony": ["#33263a", "#543f53", "#78606f"], "krawedz": "#a58c98"},
+    "miedz": {"mat": [7], "tony": ["#4d2531", "#8f4c50", "#c68475"], "krawedz": "#ecb9a0"},
+    "stal": {"mat": [16], "tony": ["#3a313f", "#655966", "#958694"], "krawedz": "#bfb1ba"},
+    "kula": {"mat": [10], "tony": ["#6a1622", "#b02a33", "#dc4f49"], "krawedz": "#f59a80"},
+    "monety": {"mat": [11], "tony": ["#5b2f38", "#94565a", "#c98a72"], "krawedz": "#ecb9a0"},
+    "ciemne": {"mat": [13], "tony": ["#1b1520", "#241b29"], "bez_krawedzi": true, "bez_luny": true},
+    "bebny": {"mat": [8], "tony": ["#7a1c2a", "#e24a48"], "zar": true, "luna": true},
+    "zar": {"mat": [12], "tony": ["#5a1420", "#ffc070"], "zar": true},
+    "oczy": {"mat": [9], "tony": ["#46b558", "#ecffd8"], "zar": true},
+    "lampki": {"mat": [14], "tony": ["#8e2430", "#ffb871"], "zar": true},
+    "szpon": {"mat": [15], "tony": ["#4b3e59"]}
+  },
+  "skrawek_px": 40,
+  "luna_barwa": ["#a03a3c", "#d05a4c"]
+}

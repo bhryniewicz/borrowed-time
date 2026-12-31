@@ -1,0 +1,538 @@
+[
+ {
+  "id": "boss_fig_angel_nimbus",
+  "file": "assets/sprites/v3/cellar/boss_fig_angel_nimbus.png",
+  "size": [
+   174,
+   154
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "Główny boss NIMB-u na polu (BossFigure), jeszcze poza data/bosses.json: skrzydlaty anioł z aureolą-zębatką, unosi się nad posadzką; taśmy _idle, _walk, _attack, _hit, _die i biała aura pod figurą: _aura_<taśma>."
+ },
+ {
+  "id": "boss_fig_angel_nimbus_idle",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_idle.png",
+  "category": "Animacje",
+  "size": [
+   820,
+   618
+  ],
+  "scale": 1,
+  "display_scale": 0.72,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 13,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_idle"
+  ],
+  "anchor": [
+   420,
+   592
+  ],
+  "figure_h": 531,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "zawis: ciężkie machnięcie skrzydeł z falą od barku do końcówek, ciało unosi się po uderzeniu, szata i łańcuchy spóźnione, zębatki i aureola się kręcą, kryształ pulsuje"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_aura_idle",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura_idle.png",
+  "category": "Animacje",
+  "size": [
+   430,
+   330
+  ],
+  "scale": 1,
+  "display_scale": 1.44,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 13,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_aura_idle"
+  ],
+  "anchor": [
+   220,
+   306
+  ],
+  "figure_h": 265.5,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_idle: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_walk",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_walk.png",
+  "category": "Animacje",
+  "size": [
+   826,
+   614
+  ],
+  "scale": 1,
+  "display_scale": 0.72,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 18,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_walk"
+  ],
+  "anchor": [
+   390,
+   588
+  ],
+  "figure_h": 531,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "lot: pochylony w kierunku ruchu, mocniejsze uderzenia skrzydeł, szata ciągnie się z tyłu; tempo walk_px_s = 35"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_aura_walk",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura_walk.png",
+  "category": "Animacje",
+  "size": [
+   432,
+   328
+  ],
+  "scale": 1,
+  "display_scale": 1.44,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 18,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_aura_walk"
+  ],
+  "anchor": [
+   204,
+   304
+  ],
+  "figure_h": 265.5,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_walk: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_attack",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_attack.png",
+  "category": "Animacje",
+  "size": [
+   820,
+   644
+  ],
+  "scale": 1,
+  "display_scale": 0.72,
+  "filter": "linear",
+  "frames": 20,
+  "fps": 16,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 11,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_attack"
+  ],
+  "anchor": [
+   384,
+   622
+  ],
+  "figure_h": 531,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "cios: laska w górę razem ze skrzydłami, piorun się ładuje, uderzenie w dół – piorun z zębatki laski bije w posadzkę (hit_frame)"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_aura_attack",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura_attack.png",
+  "category": "Animacje",
+  "size": [
+   438,
+   334
+  ],
+  "scale": 1,
+  "display_scale": 1.44,
+  "filter": "linear",
+  "frames": 20,
+  "fps": 16,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 11,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_aura_attack"
+  ],
+  "anchor": [
+   206,
+   312
+  ],
+  "figure_h": 265.5,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_attack: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_hit",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_hit.png",
+  "category": "Animacje",
+  "size": [
+   820,
+   596
+  ],
+  "scale": 1,
+  "display_scale": 0.72,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_hit"
+  ],
+  "anchor": [
+   436,
+   590
+  ],
+  "figure_h": 531,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "trafienie: odrzut, skrzydła rozrzucone i zaraz łapią powietrze, kryształ przygasa"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_aura_hit",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura_hit.png",
+  "category": "Animacje",
+  "size": [
+   426,
+   320
+  ],
+  "scale": 1,
+  "display_scale": 1.44,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_aura_hit"
+  ],
+  "anchor": [
+   222,
+   308
+  ],
+  "figure_h": 265.5,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_hit: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_die",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_die.png",
+  "category": "Animacje",
+  "size": [
+   866,
+   650
+  ],
+  "scale": 1,
+  "display_scale": 0.72,
+  "filter": "linear",
+  "frames": 28,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 13,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_die"
+  ],
+  "anchor": [
+   448,
+   602
+  ],
+  "figure_h": 531,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "śmierć: lewe skrzydło pęka, potem prawe, lotki i zębatki odpadają, spada na posadzkę (hit_frame) i zapada się w szatę, aureola toczy się i staje, światło gaśnie"
+ },
+ {
+  "id": "boss_fig_angel_nimbus_aura_die",
+  "file": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura_die.png",
+  "category": "Animacje",
+  "size": [
+   438,
+   332
+  ],
+  "scale": 1,
+  "display_scale": 1.44,
+  "filter": "linear",
+  "frames": 28,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 13,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_nimbus/boss_fig_angel_nimbus_aura.tres",
+  "animations": [
+   "boss_fig_angel_nimbus_aura_die"
+  ],
+  "anchor": [
+   214,
+   308
+  ],
+  "figure_h": 265.5,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/ (koncept autora nr 1, 29.12.2026)",
+  "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_die: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
+ }
+]

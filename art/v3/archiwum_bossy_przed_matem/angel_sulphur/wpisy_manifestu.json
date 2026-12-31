@@ -1,0 +1,278 @@
+[
+ {
+  "id": "boss_fig_angel_sulphur",
+  "file": "assets/sprites/v3/cellar/boss_fig_angel_sulphur.png",
+  "size": [
+   190,
+   137
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "Główny boss Braci Siarki, nazwa robocza (BossFigure): chodzący piec ze skrzydłami-klapami; taśmy _idle, _walk, _attack, _hit, _die. Jeszcze nie w data/bosses.json."
+ },
+ {
+  "id": "boss_fig_angel_sulphur_idle",
+  "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_idle.png",
+  "category": "Animacje",
+  "size": [
+   672,
+   500
+  ],
+  "scale": 1,
+  "display_scale": 0.8,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10.0,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres",
+  "animations": [
+   "boss_fig_angel_sulphur_idle"
+  ],
+  "anchor": [
+   352,
+   484
+  ],
+  "figure_h": 428.1,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "stanie: oddech pieca, klapy-miechy nabierają powietrza i zatrzaskują się jedna po drugiej, potem bucha para"
+ },
+ {
+  "id": "boss_fig_angel_sulphur_walk",
+  "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_walk.png",
+  "category": "Animacje",
+  "size": [
+   672,
+   500
+  ],
+  "scale": 1,
+  "display_scale": 0.8,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12.0,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres",
+  "animations": [
+   "boss_fig_angel_sulphur_walk"
+  ],
+  "anchor": [
+   352,
+   484
+  ],
+  "figure_h": 428.1,
+  "loop_px": 70.0,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "marsz: ciężkie kroki pod szatą (widać czubki żelaznych butów), osiad i zatrzask klap przy stąpnięciu, para i żar w rytmie kroku; stopa w podporze cofa się równo z marszem"
+ },
+ {
+  "id": "boss_fig_angel_sulphur_attack",
+  "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_attack.png",
+  "category": "Animacje",
+  "size": [
+   672,
+   500
+  ],
+  "scale": 1,
+  "display_scale": 0.8,
+  "filter": "linear",
+  "frames": 18,
+  "fps": 15.0,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 10,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres",
+  "animations": [
+   "boss_fig_angel_sulphur_attack"
+  ],
+  "anchor": [
+   352,
+   484
+  ],
+  "figure_h": 428.1,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "cios: klapy szeroko na sztorc, palenisko się otwiera, potem klapy zatrzaskują się jak miech, prawa ręka uderza, z brzucha bucha żar; hit_frame = uderzenie"
+ },
+ {
+  "id": "boss_fig_angel_sulphur_hit",
+  "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_hit.png",
+  "category": "Animacje",
+  "size": [
+   672,
+   500
+  ],
+  "scale": 1,
+  "display_scale": 0.8,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24.0,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres",
+  "animations": [
+   "boss_fig_angel_sulphur_hit"
+  ],
+  "anchor": [
+   352,
+   484
+  ],
+  "figure_h": 428.1,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "trafienie: odrzut, klapy zatrzaskują się i dzwonią, iskry z klatki"
+ },
+ {
+  "id": "boss_fig_angel_sulphur_die",
+  "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_die.png",
+  "category": "Animacje",
+  "size": [
+   672,
+   500
+  ],
+  "scale": 1,
+  "display_scale": 0.8,
+  "filter": "linear",
+  "frames": 28,
+  "fps": 14.0,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 17,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur.tres",
+  "animations": [
+   "boss_fig_angel_sulphur_die"
+  ],
+  "anchor": [
+   352,
+   484
+  ],
+  "figure_h": 428.1,
+  "cols": 14,
+  "status": "placeholder",
+  "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026 – ROBOCZE)",
+  "note": "śmierć: kraty pękają, klapy odpadają po kolei, osiada w szacie i wali się na bok (hit_frame), aureola odtacza się i kładzie, żar gaśnie, stos się kruszy"
+ }
+]
