@@ -1112,7 +1112,7 @@ SIDE_NIMBUS_NAME,NIMBUS Mutual,"NIMB, Towarzystwo Wzajemnej Łaski"
 SIDE_NIMBUS_SHORT,NIMBUS,NIMB
 SIDE_NIMBUS_SLOGAN,"Peace of mind, in easy instalments.",Spokój ducha w przystępnych ratach.
 SIDE_NIMBUS_REP,"Mr. Clement, District Client Guardian","pan Klemens, Rejonowy Opiekun Klienta"
-SIDE_SULPHUR_NAME,Sulphur & Sons,Siarka i Synowie
+SIDE_SULPHUR_NAME,Sulphur Brotherhood,Bractwo Siarki
 SIDE_SULPHUR_SHORT,SULPHUR,SIARKA
 SIDE_SULPHUR_SLOGAN,Take now. We'll talk.,"Dziś bierzesz, jutro pogadamy."
 SIDE_SULPHUR_REP,The Youngest Son (aged 600),Młodszy Syn (lat 600)
@@ -1223,7 +1223,7 @@ SIDE_VOID_1,"Moonlighting. ""{name}"" is hereby void. The fee stays where it is.
 SIDE_VOID_2,"Undevil does not share staff. ""{name}"" goes in the shredder.","Undevil nie dzieli się personelem. ""{name}"" idzie do niszczarki."
 SIDE_VOID_3,"Is this your signature? Not any more. ""{name}"" is void.","To pański podpis? Już nie. Umowa ""{name}"" przestaje obowiązywać."
 UI_ROUTE_EVENT_NIMBUS,NIMBUS,NIMB
-UI_ROUTE_EVENT_SULPHUR,Sulphur & Sons,Siarka i Synowie
+UI_ROUTE_EVENT_SULPHUR,Sulphur Brotherhood,Bractwo Siarki
 UI_TUT_ASK_YES,"Yes, train me","Tak, proszę szkolić"
 UI_TUT_ASK_NO,"No, I'll manage","Nie, dam radę"
 UI_TUT_APP_TITLE,SPEAKING TUBE,ROZMÓWNICA

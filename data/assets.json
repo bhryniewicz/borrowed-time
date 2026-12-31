@@ -18878,7 +18878,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "Boss losowy 2 na polu (BossFigure): chodzący piec z paleniskiem w brzuchu i kołami zaworów zamiast dłoni; taśmy _idle, _walk, _attack, _hit, _charge, _vent, _die."
     },
     {
@@ -18933,7 +18933,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "stanie: kocioł oddycha, żar faluje, komin dymi, ręce kołyszą się z opóźnieniem"
     },
     {
@@ -18990,7 +18990,7 @@
       "loop_px": 68.0,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "marsz w prawo: siada całym ciężarem na nogę, żar bucha przy stąpnięciu, ręce i komin spóźniają się za kotłem; stopa w podporze cofa się równo z marszem"
     },
     {
@@ -19037,7 +19037,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "cios: przysiad, oba koła nad głowę, łupnięcie w dół i w przód (hit_frame), wstrząs przez kocioł"
     },
     {
@@ -19076,7 +19076,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "trafienie: odrzut, krata odskakuje, żar bucha, wskazówka manometru skacze (żelazo – bez krwi)"
     },
     {
@@ -19119,7 +19119,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "zapowiedź pary: przysiada, drży, koła dociąga do brzucha; prowadzi scripts/ui/boss_fx/iron_stoker.gd"
     },
     {
@@ -19172,7 +19172,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "otwarty ruszt: 0–6 otwarcie (hit_frame = krata na oścież), 7–18 pętla, 19–21 zamknięcie; prowadzi scripts/ui/boss_fx/iron_stoker.gd"
     },
     {
@@ -19247,7 +19247,7 @@
       ],
       "figure_h": 344,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ --mat=mat_b2 (wygląd matowy 31.12.2026, próba; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/)",
       "note": "śmierć: przegrzanie, rozsadza kratę, kocioł wali się o posadzkę (hit_frame), komin, głowa, ręce i nogi odpadają, żar gaśnie, popiół"
     },
     {
@@ -30335,7 +30335,7 @@
       "display_scale": 1,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "futryna drzwi Siarka i Synowie, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
+      "note": "futryna drzwi Bractwo Siarki, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
     },
     {
       "id": "deal_hell_door_leaf",
@@ -30351,7 +30351,7 @@
       "display_scale": 1,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "skrzydło drzwi Siarka i Synowie: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
+      "note": "skrzydło drzwi Bractwo Siarki: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
     },
     {
       "id": "choice_battle_door_frame",
@@ -30537,7 +30537,7 @@
       "display_scale": 1,
       "status": "placeholder",
       "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
-      "note": "kantorek firmy Siarka i Synowie (scripts/ui/side_deal/)"
+      "note": "kantorek firmy Bractwo Siarki (scripts/ui/side_deal/)"
     },
     {
       "id": "deal_hell_rep",
@@ -30561,7 +30561,7 @@
         50,
         210
       ],
-      "note": "przedstawiciel Siarka i Synowie: klatka 0 uprzejmy, 1 urażony"
+      "note": "przedstawiciel Bractwo Siarki: klatka 0 uprzejmy, 1 urażony"
     },
     {
       "id": "deal_hell_paper",
@@ -30577,7 +30577,7 @@
       "display_scale": 1,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
-      "note": "druk umowy Siarka i Synowie bez tekstu; pola: side_deal_paper.gd"
+      "note": "druk umowy Bractwo Siarki bez tekstu; pola: side_deal_paper.gd"
     },
     {
       "id": "deal_hell_seal",
@@ -30595,7 +30595,7 @@
       "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
       "hit_frame": 1,
       "loop": false,
-      "note": "pieczęć Siarka i Synowie: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
+      "note": "pieczęć Bractwo Siarki: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
     },
     {
       "id": "boss_splash_boiler_warden",

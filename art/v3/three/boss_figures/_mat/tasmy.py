@@ -63,6 +63,9 @@ def straight(a):
 
 def wgraj():
     """Klatki do istniejących plików: rozmiar klatki, kolumny i `anchor` z manifestu, więc wpisy i .tres zostają bez zmian."""
+    brak = [f'{n}:{i}' for n, k in TAPES.items() for i in range(k) if not os.path.exists(f'{OUT}/kl/{n}_{i:02d}.png')]
+    if brak:
+        sys.exit(f'brakuje klatek, nic nie wgrane: {" ".join(brak)}')
     for n, k in TAPES.items():
         e = MAN[f'{ID}_{n}']
         (w, h), (ax, ay), f = e['size'], e['anchor'], f"{ROOT}/{e['file']}"
