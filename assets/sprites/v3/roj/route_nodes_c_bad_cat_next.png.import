@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dovki2beueimk"
-path="res://.godot/imported/sym_big_souls.png-0f41b715750371e8f12e73a0dbad1b4c.ctex"
+uid="uid://37vviqcdx2a"
+path="res://.godot/imported/route_nodes_c_bad_cat_next.png-68be05329f1ef3d578dbcc994024a53d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/reels/bonus/sym_big_souls.png"
-dest_files=["res://.godot/imported/sym_big_souls.png-0f41b715750371e8f12e73a0dbad1b4c.ctex"]
+source_file="res://assets/sprites/v3/roj/route_nodes_c_bad_cat_next.png"
+dest_files=["res://.godot/imported/route_nodes_c_bad_cat_next.png-68be05329f1ef3d578dbcc994024a53d.ctex"]
 
 [params]
 

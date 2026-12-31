@@ -81,7 +81,7 @@ func test_sheets_keep_away_from_the_right_edge() -> void:
 		assert_eq(sheets.size(), 3 if kind == "crystal" else 1, kind)
 		for t: Control in sheets:
 			var r: Rect2 = s.view.get_global_transform().affine_inverse() * t.get_global_rect()
-			assert_lte(r.end.x + EncounterBits.SHADOW.x, EncounterScreen.STAGE.x - 100.0, kind)
+			assert_lte(r.end.x + EncounterBits.SHADOW.x, EncounterScreen.FIELD.STAGE.x - 100.0, kind)
 			assert_gt(r.position.y, 150.0, kind)
 		Flow.stop()
 

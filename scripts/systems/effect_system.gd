@@ -675,13 +675,13 @@ func apply_life_start() -> Array[StringName]:
 	return applied
 
 
-## Efekty perka (zrodlo perk:<id>) – start zycia i nagroda po hordzie (PhaseReward). false = brak definicji.
+## Efekty perka na jego poziomie (zrodlo perk:<id>) – start zycia i nowy perk (perk_levels.gd). false = brak definicji.
 func apply_perk(id: StringName) -> bool:
 	var def := DB.get_def(&"perks", id) as PerkDef
 	if def == null:
 		_warn_once("perk:" + id, "EffectSystem: perk '%s' bez definicji w data/perks/ – pominiety" % id)
 		return false
-	for e in def.effects:
+	for e in def.at_level(Run.perk_level(id)).effects:
 		apply_effect(e, StringName("perk:%s" % id))
 	return true
 

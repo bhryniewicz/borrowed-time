@@ -290,6 +290,45 @@ function badEye() {
   ext(null, .5, .3, 'ink', 0, 0, 9, { shape: curve([[0, -7.4], [2.4, 0], [0, 7.4], [-2.4, 0]]) });
   for (const [x, y, l, w] of [[-9.4, 7.6, 11, 2.2], [5.6, 9.4, 13, 2.6]]) ext(null, 1, .9, 'red', x, y, 8, { t: 1.4, shape: curve([[-w * .7, -1.6], [w * .7, -1.6], [w * .6, l * .5], [w, l * .85], [0, l], [-w, l * .85], [-w * .6, l * .5]]) });
 }
+// Złe eventy w języku podkowy i mieczy (31.12.2026, druga tura): jedna gruba bryła, 1–2 metale paska, bez czerwieni i krwi; zło jest w kształcie.
+/** Zgasła świeca: gruby ogarek w mosiężnym lichtarzu, z knota idzie gruba smuga dymu. */
+function badCandle() {
+  tor(5, 1.9, 'gold', 17.4, 13.6, 2);
+  ext(null, 4, 1.6, 'cloth', 0, 0, 1, { t: 3, shape: shape([[-7.6, -4.4], [-3, -6], [2.6, -4], [7.6, -5.6], [7.6, 14], [-7.6, 14]]) });
+  ext(null, 1.4, 1, 'cloth', 0, 0, 7, { t: 1.4, shape: curve([[-7.4, -5], [-2, -6], [3, -4.4], [7.4, -5.4], [7.6, 1], [5.6, 4.6], [3.6, 1], [1, -.4], [-1.4, 5], [-3.6, 7.4], [-5.4, 4], [-7.6, 2]]) });
+  ext([[-1.2, -4.4], [-1.4, -9.4], [1.4, -9.4], [1.2, -4.4]], 2, .4, 'ink', 0, 0, 6);
+  const c = new T.CatmullRomCurve3([[0, -10], [4.6, -13], [2.6, -17], [-2.4, -20], [-.4, -25.4]].map(([x, y]) => new T.Vector3(x, y, 0)), false, 'centripetal'), L = [], R = [];
+  for (let i = 0; i <= 50; i++) { const k = i / 50, q = c.getPoint(k), d = c.getTangent(k), w = .7 + 2.7 * Math.sin(Math.PI * Math.min(1, .12 + k * .88)); L.push([q.x + d.y * w, q.y - d.x * w]); R.push([q.x - d.y * w, q.y + d.x * w]); }
+  ext([...L, ...R.reverse()], 2, .6, 'steel', 0, 0, 2, { t: 1.4 });
+  ext([[-17, 11.6], [17, 11.6], [14, 19.4], [-14, 19.4]], 6, 1.6, 'gold', 0, 0, 5, { t: 2.4 });
+}
+/** Pechowa podkowa: ta sama co dobra, ale z żelaza, odwrócona w dół i pęknięta na pół; jedna połowa opada. */
+function badHorseshoe() {
+  for (const s of [-1, 1]) {
+    const o = [], n = [], r = { r: [0, 0, s * .1] }, dx = s * 2.6, dy = s > 0 ? 1.6 : -.6;
+    for (let i = 0; i <= 24; i++) { const a = Math.PI * (.5 - .7 * i / 24), x = s * Math.cos(a), y = -Math.sin(a); o.push([x * 18, -1 + y * 18.6]); n.push([x * 9.6, -1 + y * 10.4]); }
+    ext([...o, [s * 13.6, 16.6], [s * 6.4, 16.6], ...n.reverse(), [2.4, -13.4], [-2.4, -16]], 3, 1.4, 'crown', dx, dy, 0, { t: 2.2, ...r });
+    ext([[s * 16.4, 13.6], [s * 17.4, 19.2], [s * 6.2, 19.2], [s * 7.2, 13.6]], 3, 1.2, 'crown', dx, dy, 2.4, r);
+    for (const a of [.02, .27]) { const q = Math.PI * a; ext(oct(-1.5, -2.2, 1.5, 2.2, .8), .5, .2, 'grip', dx + s * Math.cos(q) * 13.8, dy - 1 - Math.sin(q) * 14.4, 6, { r: [0, 0, -s * (Math.PI / 2 - q)] }); }
+  }
+}
+/** Kruk: czarny ptak złej wróżby z profilu, mosiężny dziób, siedzi na drągu. */
+function badRaven() {
+  ext([[-15, 17.4], [13, 17.4], [13, 21.6], [-15, 21.6]], 4, 1.4, 'horn', 0, 0, 0);
+  for (const x of [-4, 3]) ext([[x - 1.4, 10], [x + 1.4, 10], [x + 1.8, 18.6], [x - 2.4, 18.6]], 2, .6, 'gold', 0, 0, 4);
+  ext(null, 3, 2.4, 'gold', 0, 0, 0, { t: 2.4, shape: curve([[-8, -17], [-14, -16], [-20, -12], [-23.6, -5.6], [-17, -8], [-8, -7.4]]) });
+  ext(null, 4, 4, 'crown', 0, 0, 1, { t: 4, shape: curve([[-14, -11], [-11.6, -18], [-4.6, -21.4], [2.4, -18.6], [6, -11.6], [12.6, -3], [18.6, 7], [23, 18.4], [18, 17.4], [10, 13.4], [1, 14], [-7.4, 11], [-12.4, 4], [-13.2, -4]]) });
+  ext(null, 1.6, 1.8, 'crown', 0, 0, 8, { t: 2, shape: curve([[-4.4, -5.4], [2.6, -6], [10, 1.6], [18.4, 14.4], [9, 10.4], [1, 8.4], [-4.4, 2.6]]) });
+  ext([[-10.4, -14.6], [-3.4, -12.4], [-5, -9.8], [-8, -10.4]], .5, .2, 'ink', 0, 0, 9.4);
+}
+/** Czarny kot: sam łeb, spiczaste uszy, zmrużone mosiężne ślepia. */
+function badCat() {
+  ext(mirror([[0, -9.6], [6.4, -11], [15, -21], [18.6, -6], [18.4, 4], [13.4, 12.6], [6, 17.6], [0, 18.6]]), 3, 3, 'crown', 0, 0, 0, { t: 3.4 });
+  same(() => { for (const s of [-1, 1]) ext([[s * 10.4, -10.4], [s * 14, -15], [s * 15.4, -7.4]], .5, .2, 'ink', 0, 0, 6.2); });
+  for (const s of [-1, 1]) ext([[s * 2.8, 2.6], [s * 7, -2.6], [s * 14.6, -5], [s * 13.4, 1.4], [s * 8.6, 4.6]], .8, .4, 'gold', 0, 0, 6.6);
+  same(() => { for (const s of [-1, 1]) ext([[s * 8.8, -3.4], [s * 10.4, 0], [s * 9, 3.6], [s * 7.4, .4]], .4, .1, 'ink', 0, 0, 8); });
+  ext([[-2.8, 7.6], [2.8, 7.6], [0, 11.4]], .5, .2, 'ink', 0, 0, 6.6);
+}
 /** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
 function wager() {
   for (const s of [-1, 1]) horn([[s * 7, -5], [s * 14.6, -8.6], [s * 19.4, -14.4], [s * 16.4, -23]], 5.2, 'red', 0, .08);
@@ -349,6 +388,10 @@ else if (kind.startsWith('cap')) {
   if (kind === 'bad_gear') at(W / 2, mid + .6, .9, badGear);
   if (kind === 'bad_hourglass') at(W / 2, mid + .2, .84, badHourglass);
   if (kind === 'bad_eye') at(W / 2, mid + .4, .9, badEye);
+  if (kind === 'bad_candle') at(W / 2 - 1.4, mid + 4.2, .9, badCandle);
+  if (kind === 'bad_horseshoe') at(W / 2, mid + .8, .9, badHorseshoe);
+  if (kind === 'bad_raven') at(W / 2, mid + .4, .88, badRaven);
+  if (kind === 'bad_cat') at(W / 2, mid + 2.6, .94, badCat);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

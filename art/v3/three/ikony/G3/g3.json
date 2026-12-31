@@ -1,8 +1,8 @@
 [
   {"icon": "big_coin", "file": "assets/ui/reels/drum/sym_big_coin.png", "canvas": [129, 93], "box": [126, 93], "at": [-1, 0]},
   {"icon": "big_blood", "file": "assets/ui/reels/drum/sym_big_blood.png", "canvas": [129, 93], "box": [129, 93]},
-  {"icon": "big_souls", "file": "assets/ui/reels/drum/sym_big_souls.png", "canvas": [126, 87], "box": [126, 87],
-   "ramps": {"red": "leather", "green": "ember"}},
+  {"icon": "big_souls", "file": "assets/ui/reels/drum/sym_big_souls.png", "canvas": [129, 93], "box": [76, 89], "edge": 2,
+   "ramps": {"green": "ghost", "paper": "glint"}},
   {"icon": "big_sand", "file": "assets/ui/reels/drum/sym_big_sand.png", "canvas": [120, 93], "box": [120, 93],
    "ramps": {"paper": "dial"}},
   {"icon": "schematic", "file": "assets/ui/reels/drum/sym_schematic.png", "canvas": [126, 93], "box": [120, 87],

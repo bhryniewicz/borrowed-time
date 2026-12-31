@@ -41,8 +41,8 @@ const DONE := "done"
 const CURRENT := "current"
 const NEXT := "next"
 const LOCKED := "locked"
-## Ekrany bez paska (autor 29.12.2026): zakładki prawego panelu i ekrany decyzji („Co dalej?”, nagroda). Zostaje
-## w sali walki, na Sklepie i na przystankach firm.
+## Gdzie paska z sali nie ma (autor 29.12.2026): zakładki prawego panelu i ekrany decyzji. Zostaje w sali walki
+## i na przystankach firm; Sklep, spotkania i „Co dalej?” mają własny (RouteStop).
 const NO_BAR_TABS: Array[StringName] = [&"machines", &"alembic", &"journal"]
 const NO_BAR_PHASES: Array[StringName] = [PhaseSystem.REWARD, PhaseSystem.OFFER, PhaseSystem.CHOICE]
 const GATE := preload("res://scripts/ui/route/route_gate.gd")

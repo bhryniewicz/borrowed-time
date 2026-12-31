@@ -1,5 +1,8 @@
 {
   "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Numery części: patrz MAT.md, krok 2.",
+  "kadr": [486, 405, 227, 380],
+  "ciecie": {"od": "gory", "wys": 6.5},
+  "zar": {"sila": "heat", "faza": "flick", "rozgrzanie": 0},
   "bryla": {
     "scal": true,
     "gladz": {"mat": [2, 14], "ile": 8},

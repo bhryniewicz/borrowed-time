@@ -1,4 +1,5 @@
 # Żelazny palacz v4 – chodzący piec z ilustracji (28.12.2026, W GRZE: `boss_fig_iron_stoker*`)
+**W grze od 31.12.2026: wygląd matowy** – `mat.json` + `../_mat/`, instrukcja `../MAT.md`. Poprzedni wygląd (niżej): taśmy w `art/v3/archiwum_bossy_przed_matem/iron_stoker/`, render bez `--mat`.
 Postać, poza i barwy: `boss_splash_iron_stoker` (odbita w poziomie – taśmy gry patrzą w prawo); z małych demonów tylko kreska i cieniowanie.
 ```
 THREE_DIR=<pakiet three> [PX=64] ./render.sh <raw> [a:0 proba:0]

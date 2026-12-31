@@ -4,7 +4,7 @@
 # po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor` / `close_order`. Zegar stoi, dopóki nakładka
 # jest otwarta (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
 # Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
-# Wybór drzwi do następnej sali: nakładka `phase_choice` → ten sam wspólny ekran druków (ChoiceOffers.room)
+# Wybór drzwi do następnej sali: nakładka `phase_choice` → scena RoomChoiceScreen (druki: ChoiceOffers.room)
 # z `phase.choice.options`, decyzja `choice_pick`.
 # Po zejściu od razu sztandar nowego piętra – bez wyboru miejsca (FloorChoiceScreen) i bez Paktów.
 class_name PhaseOfferFlow
@@ -16,12 +16,13 @@ const ACTIONS := {&"stay": PhaseSystem.ACTION_STAY, &"descend": PhaseSystem.ACTI
 const PHOTO_FMT := "level_photo_%d_%d"
 const SIDE_DEAL := preload("res://scenes/screens/side_deal/side_deal_screen.tscn")
 const DEAL_SCREEN := preload("res://scripts/ui/side_deal/side_deal_screen.gd")
+const ROOMS := preload("res://scripts/ui/route/room_choice_screen.gd")
 const PHOTOS := 3  # zdjęcia na Krąg
 
 var screen := StayScreen.new()
 var reward := ChoiceFullscreen.new()
 var deals: DEAL_SCREEN = SIDE_DEAL.instantiate()
-var rooms := ChoiceFullscreen.new()
+var rooms := ROOMS.new()
 var _perks: Array = []  # id druków nagrody
 var _perk := ""
 var _door := -1
@@ -105,7 +106,7 @@ func _open_rooms(snap: Dictionary) -> void:
 	_door = -1
 	var phase: Dictionary = snap["phase"]
 	var hall := _photo(int(snap.get("circle", 1)), int(phase["depth"]))
-	rooms.open(ChoiceOffers.room_head(), (phase["choice"]["options"] as Array).map(
+	rooms.open({}, (phase["choice"]["options"] as Array).map(
 		func(o: Dictionary) -> Dictionary: return ChoiceOffers.room(o, hall)))
 
 

@@ -105,7 +105,7 @@ var state: StringName:
 ## Start zycia. opts: seed (brak = z zegara), difficulty (brak = pierwszy poziom),
 ## character, circle (brak – LevelSystem.circle; blokade postaci
 ## sprawdza begin_life), overrides {sciezka: wartosc} (DB.balance),
-## perks [id] – perki tego zycia (testy, symulacja).
+## perks [id], perk_levels {id: poziom} – perki tego zycia (testy, symulacja).
 ## Trwajace zycie jest najpierw konczone powodem &"restarted".
 func start_life(opts: Dictionary = {}) -> Dictionary:
 	if Run.is_alive:
@@ -139,6 +139,7 @@ func start_life(opts: Dictionary = {}) -> Dictionary:
 		"character": character,
 		"circle": circle,
 		"perks": opts.get("perks", []),
+		"perk_levels": opts.get("perk_levels", {}),
 	})
 	last_summary = {}
 	between_screen = &""
@@ -178,6 +179,7 @@ func end_life(reason: StringName = &"sand_out") -> Dictionary:
 	Run.is_alive = false
 	Run.end_reason = reason
 	Run.phase.release()
+	Run.jackpot.release()
 	Save.clear_run(&"life_ended")
 	EventBus.emit(&"life_ended", {
 		"life": Run.life_index, "reason": String(reason), "ticks": Run.tick_count,
@@ -246,6 +248,11 @@ func _actions_base() -> Array[Dictionary]:
 		_overlay_actions(only)
 		only.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
 		return only
+	# Jackpot bebna bonusowego: wybor perka – jak nakladka Kajdan.
+	if alive and Run.jackpot != null and Run.jackpot.is_open():
+		var cards := Run.jackpot.actions()
+		cards.append(_action(&"open_menu", KIND_MENU, {}, {}, true, &"", "ACTION_OPEN_MENU"))
+		return cards
 	# Petla pietra: wybor perka po hordzie i oferta zejscia – jak nakladka Kajdan.
 	if alive and Run.phase != null and Run.phase.overlay() != &"":
 		var offer := Run.phase.actions()
@@ -519,6 +526,8 @@ func _decide(action: Dictionary) -> Dictionary:
 			result = {"helper": int(listed["params"]["helper"])}
 		&"pick_shackle":
 			result = Run.years_sys.pick_shackle(StringName(str(listed["params"]["shackle"])))
+		&"jackpot_pick":
+			result = Run.jackpot.pick(int(listed["params"]["index"]))
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
@@ -618,12 +627,14 @@ func menu_json() -> Dictionary:
 	return GameMenu.to_json()
 
 
-## Biezaca nakladka: Kajdany (shackles), petla pietra (phase_reward, phase_offer, side_deal, boss_card,
-## phase_choice, encounter) albo "" – UI i boty.
+## Biezaca nakladka: Kajdany (shackles), jackpot automatu (jackpot), petla pietra (phase_reward, phase_offer,
+## side_deal, boss_card, phase_choice, encounter) albo "" – UI i boty.
 func overlay() -> StringName:
 	if not Run.is_alive or Run.years_sys == null:
 		return &""
-	return Run.years_sys.overlay() if Run.years_sys.overlay() != &"" else Run.phase.overlay()
+	if Run.years_sys.overlay() != &"":
+		return Run.years_sys.overlay()
+	return Hourglass.PAUSE_JACKPOT if Run.jackpot.is_open() else Run.phase.overlay()
 
 
 ## Stan dla botow i UI: {state, screen, overlay, run, meta, summary, share_track, actions} (API.md §4).
@@ -659,6 +670,7 @@ func _settle() -> Dictionary:
 		"survivors": Run.survivors.survivors_total if Run.survivors != null else 0,
 		"scales": String(Run.profile.scales_state()) if Run.profile != null else "even",
 		"perks": Run.perks.map(func(p: StringName) -> String: return String(p)),
+		"perk_levels": Run.perk_levels_json(),
 	}
 	_settle_m4(summary)
 	if Run.schematics != null:

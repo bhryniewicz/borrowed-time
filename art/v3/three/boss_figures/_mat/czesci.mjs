@@ -1,0 +1,8 @@
+// Spis części figury bossa do mat.json: THREE_DIR=<pakiet three> node czesci.mjs <katalog bossa> [--male]
+// Bez --male: zestawienie na materiał (ile części, średnice, wierzchołki). Z --male: każda część – numer, materiał, średnica, środek x,y [px taśmy od stóp], wierzchołki.
+import fs from 'node:fs'; import path from 'node:path'; import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url';
+registerHooks({ resolve: (s, c, next) => s === 'three' ? { url: pathToFileURL(path.join(process.env.THREE_DIR, 'build/three.module.js')).href, shortCircuit: true } : next(s, c) });
+const at = (f) => pathToFileURL(path.resolve(process.argv[2], f)).href, F = await import(at('figure.js')), R = await import(at('ruch.js')), L = F.build(...(F.REST || R.REST || R.rest('a'))).L;
+const T = L.map((m) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < m.pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], m.pos[i]); hi[i % 3] = Math.max(hi[i % 3], m.pos[i]); } return { nr: m.b[1], mat: m.b[0], d: Math.hypot(...[0, 1, 2].map((q) => hi[q] - lo[q])), x: (lo[0] + hi[0]) * 16, y: (lo[1] + hi[1]) * 16, v: m.pos.length / 3 }; });
+if (process.argv.includes('--male')) T.forEach((t) => console.log(t.nr, 'mat', t.mat, 'śr.', t.d.toFixed(2), 'środek', Math.round(t.x), Math.round(t.y), 'wierzch.', t.v));
+else for (const m of [...new Set(T.map((t) => t.mat))].sort((a, b) => a - b)) { const g = T.filter((t) => t.mat === m), r = (k, f = 0) => `${Math.min(...g.map((t) => t[k])).toFixed(f)}–${Math.max(...g.map((t) => t[k])).toFixed(f)}`; console.log('mat', m, '|', g.length, 'części | średnica', r('d', 2), '| wierzchołki', r('v'), '| numery', g.slice(0, 12).map((t) => t.nr).join(' '), g.length > 12 ? '…' : ''); }

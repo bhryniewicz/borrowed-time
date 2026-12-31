@@ -166,7 +166,7 @@ signal contract_signed(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal crystal_traded(payload: Dictionary)
 ## Odebrany dar: {depth, variant (porter|cleaner|courier|debtor|mentor), kind (blood|souls|scrap|item|crystal|perk),
-## amount, item, crystal, perk}.
+## amount, item, crystal, perk, level_from, level_to (poziomy perka; 0 → 1 = nowy, inne nagrody 0 i 0)}.
 @warning_ignore("unused_signal")
 signal gift_taken(payload: Dictionary)
 ## Zaklad diabla (stan walut juz zmieniony, zaraz po coin_tossed {place: wager}): {won, side, chance, currency
@@ -501,13 +501,24 @@ signal reels_spun(payload: Dictionary)
 ## {source "reels", free true}.
 @warning_ignore("unused_signal")
 signal reels_survivor_picked(payload: Dictionary)
+## Jackpot bebna bonusowego – otwarty wybor perka (pauza jackpot, akcje jackpot_pick {index}): {options: [{perk, kind
+## upgrade|new, level_from, level_to}], pending (wyborow czeka, lacznie z tym)}.
+@warning_ignore("unused_signal")
+signal jackpot_offered(payload: Dictionary)
+## {perk, kind, level_from, level_to, index, pending (zostalo)}; tuz przed nim perk_leveled.
+@warning_ignore("unused_signal")
+signal jackpot_picked(payload: Dictionary)
+## Nowy perk albo wyzszy poziom: {perk, kind upgrade|new, level_from (0 = nowy), level_to, source jackpot|gift|reward}.
+@warning_ignore("unused_signal")
+signal perk_leveled(payload: Dictionary)
 ## Start bonusu (tuz po reels_spun z bonus_triggered): {spin_n, trigger_sym, spins (darmowe spiny), fields (pola
 ## wielkiego bebna – ReelSystem.bonus_fields)}. Bonus czeka na pull_lever (bez kosztu).
 @warning_ignore("unused_signal")
 signal reels_bonus_started(payload: Dictionary)
 ## Rzut wielkim bebnem (ReelSystem.spin_bonus, pull_lever w trybie bonus; przed wyplata): {fields: [{idx, sym, res,
 ## amount, weight, chance, fallback}] (beben z chwili rzutu), field (wylosowany indeks), sym, res blood|souls|sand|
-## scrap|schematic|survivor, amount (piasek w s), ids (schematy), total: {blood, souls, scrap, sand (s),
+## scrap|schematic|survivor|perk, amount (piasek w s; perk = liczba wyborow), ids (schematy),
+## total: {blood, souls, scrap, sand (s),
 ## schematics: [id]}, jackpot (pole jackpot_sym), big (= jackpot, wielki pokaz), spins_left, spin_n, mode "bonus",
 ## grid: [sym], prizes: [{sym, res, amount, ids}] (zawsze jedna)}. spins_left 0 -> tryb normal. Schemat: zaraz potem
 ## schematic_bought {source "reels"}. survivor_pending i survivor_routed jak w reels_spun: pole Ocalonego (jeden

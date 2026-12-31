@@ -57,11 +57,11 @@ func test_every_node_has_its_picture() -> void:
 			assert_true(ROUTE.GATE.TINTS.has(k), k)
 
 
-## Dobry event to podkowa, zły – krwawe oko; pozostałe znaki (także dawna paczka) są zapasowe.
+## Dobry event to podkowa, zły – czarny kot; pozostałe znaki (także dawna paczka) są zapasowe.
 func test_event_signs_can_be_swapped() -> void:
 	var good := ROUTE.GATE.good_look
 	var bad := ROUTE.GATE.bad_look
-	assert_eq([good, bad], ["good_horseshoe", "bad_eye"])
+	assert_eq([good, bad], ["good_horseshoe", "bad_cat"])
 	assert_has(ROUTE.GATE.GOOD_LOOKS, "gift_parcel")
 	assert_has(ROUTE.GATE.BAD_LOOKS, "bad_warning")
 	for look: String in ROUTE.GATE.GOOD_LOOKS + ROUTE.GATE.BAD_LOOKS:
@@ -78,8 +78,8 @@ func test_event_signs_can_be_swapped() -> void:
 
 ## „?” zdradza tylko dobry i zły event, i dopiero po wejściu.
 func test_mystery_reveals_only_good_and_bad_events() -> void:
-	var signs := {"gift": "good_horseshoe", "saboteur": "bad_eye", "capsule_escape": "bad_eye",
-		"broken_drum": "bad_eye", "clockmaker": "bad_eye"}
+	var signs := {"gift": "good_horseshoe", "saboteur": "bad_cat", "capsule_escape": "bad_cat",
+		"broken_drum": "bad_cat", "clockmaker": "bad_cat"}
 	for room: String in signs:
 		var n := {"kind": "mystery", "mystery": true, "inside": "", "state": "next"}
 		assert_eq(ROUTE.node_id(n), &"route_mystery_next_violet", room)

@@ -46,6 +46,7 @@ func test_pick_applies_perk_then_offer() -> void:
 	assert_true(Flow.take_reward())
 	assert_gt(Run.effects.stat(&"salvage_scrap"), before)
 	assert_eq(Run.perks, [&"careful_hands"] as Array[StringName])
+	assert_eq(Run.perk_level(&"careful_hands"), 1)
 	assert_eq(Run.phase.phase, PhaseSystem.OFFER)
 	assert_eq(_names(), ["boss_killed", "reward_offered", "reward_picked", "descend_offered"])
 	assert_true(Hourglass.is_paused_by(Hourglass.PAUSE_PHASE_OFFER))

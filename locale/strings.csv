@@ -100,11 +100,11 @@ PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Ka
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
 PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Ectoplasm it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Ektoplazmy oraz +{n} Zaworów.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
-PERK_CHALK_OUTLINE_DESC,The first Machine you build each job costs no time.,Pierwsza Maszyna zbudowana w zleceniu nie kosztuje czasu.
+PERK_CHALK_OUTLINE_DESC,Machines you can build without paying time: {n} per job.,"Maszyny, które postawisz bez płacenia czasem: {n} na zlecenie."
 PERK_LONGER_QUEUE_NAME,LONGER QUEUE,DŁUŻSZY ZSYP
 PERK_LONGER_QUEUE_DESC,"The wall has +{n} ring, on top of the Crowd.","Ściana ma +{n} pierścień, ponad Tłum."
 PERK_RIPE_SINNERS_NAME,RED CROWD,CZERWONY TŁUM
-PERK_RIPE_SINNERS_DESC,The first Damned of every wave is Hardened (Blood only).,Pierwszy Potępiony każdej fali jest Zatwardziały (tylko Krew).
+PERK_RIPE_SINNERS_DESC,Hardened Damned (Blood only) at the front of every wave: {n}.,Zatwardziali Potępieni (tylko Krew) na czele każdej fali: {n}.
 PERK_RICHER_DAMNED_NAME,RICHER DAMNED,BOGATSI POTĘPIENI
 PERK_RICHER_DAMNED_DESC,Damned in a mask or a sack give {pct}% more loot.,Potępieni w masce lub w worku dają {pct}% więcej łupu.
 PERK_OPEN_DOOR_NAME,PALE CROWD,BLADY TŁUM
@@ -459,6 +459,7 @@ HUD_REEL_SURVIVOR_SOULS_FEW,NO ROOM FOR THE DEMON · +{n} ECTOPLASM,BRAK MIEJSCA
 HUD_REEL_SURVIVOR_SOULS_MANY,NO ROOM FOR THE DEMON · +{n} ECTOPLASM,BRAK MIEJSCA DLA DEMONA · +{n} EKTOPLAZMY
 WHY_REELS_DISABLED,SLOT MACHINE OFF,AUTOMAT WYŁĄCZONY
 WHY_REELS_SURVIVOR_PENDING,CHOOSE THE CAPTURED DEMON'S FATE,WYBIERZ LOS ZŁAPANEGO DEMONA
+WHY_JACKPOT_PENDING,CHOOSE A PERK FIRST,NAJPIERW WYBIERZ PERK
 ACTION_REELS_CLASS_POWER,Unleash the hood's power,Uwolnij moc kaptura
 WHY_NOT_CHARGED,NOT CHARGED,NIENAŁADOWANA
 WHY_REELS_BUSY,SLOT MACHINE BUSY,AUTOMAT ZAJĘTY
@@ -762,6 +763,7 @@ UI_BOMB_LOSS,−{n} s,−{n} s
 UI_MACHINE_OFF_FMT,{n} s,{n} s
 UI_MACHINE_SLOW_FMT,−{n}%,−{n}%
 ACTION_PICK_REWARD,Take this perk,Weź ten perk
+ACTION_JACKPOT_PICK,Take this card,Weź tę kartę
 WHY_BATTLE_MODE,BATTLE IS ON,TRWA WALKA
 WHY_NO_CHARGE,NO CHARGE,BRAK ŁADUNKU
 WHY_SPELL_SLOT_LOCKED,SLOT LOCKED: NEEDS AN ITEM OR A PERK,SLOT ZABLOKOWANY: POTRZEBNY PRZEDMIOT ALBO PERK
@@ -1268,7 +1270,6 @@ UI_ROUTE_MINI_BOSS,Mini-boss,Mini-boss
 UI_ROUTE_CHOICE,What next?,Co dalej?
 UI_ROUTE_BOSS,Boss,Boss
 ACTION_CHOICE_PICK,Take this door,Wybierz te drzwi
-UI_CHOICE_LINE,Choose the room you enter next.,"Wybierz pokój, do którego wejdziesz."
 UI_CHOICE_DOC_FMT,9-{n},9-{n}
 UI_CHOICE_NO_CREATURES,No creatures,Bez stworów
 UI_CHOICE_COUNT_FMT,Creatures: {n},Stwory: {n}

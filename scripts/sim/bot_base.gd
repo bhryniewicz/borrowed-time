@@ -144,11 +144,21 @@ func between_step() -> void:
 
 ## M9: wybor Kajdan – pierwsza karta z oferty (runner wola PIERWSZY po advance: nakladka pauzuje gre i blokuje akcje).
 func years_step() -> void:
+	jackpot_step()
 	for guard in OVERLAY_GUARD:
 		var picks := legal_of(&"pick_shackle") if Run.is_alive else ([] as Array[Dictionary])
 		if picks.is_empty():
 			return
 		decide(picks[0])
+
+
+## Jackpot bebna bonusowego: losowa karta (kazdy zalegly wybor otwiera sie osobno).
+func jackpot_step() -> void:
+	if not Run.is_alive or not Run.jackpot.is_open():
+		return
+	var cards := legal_of(Run.JackpotPick.ACTION)
+	if not cards.is_empty():
+		decide(cards[rng.randi_range(0, cards.size() - 1)])
 
 
 ## Petla pietra: naprawia Maszyny, ustawia stawke i kreci automatem bitewnym (battle_reserve), bierze
@@ -157,6 +167,7 @@ func years_step() -> void:
 func phase_step() -> void:
 	if not Run.is_alive:
 		return
+	jackpot_step()
 	_repair_step()
 	lever_step()
 	_stake_step()

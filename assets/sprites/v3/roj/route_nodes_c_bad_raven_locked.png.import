@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nvguy1snhyuk"
-path="res://.godot/imported/sym_big_blood.png-c1e824dbcb7da435b991e29787b99332.ctex"
+uid="uid://xnnpj7doqowg"
+path="res://.godot/imported/route_nodes_c_bad_raven_locked.png-ef1cab4bc8c09bae7c489be980271ddf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/reels/bonus/sym_big_blood.png"
-dest_files=["res://.godot/imported/sym_big_blood.png-c1e824dbcb7da435b991e29787b99332.ctex"]
+source_file="res://assets/sprites/v3/roj/route_nodes_c_bad_raven_locked.png"
+dest_files=["res://.godot/imported/route_nodes_c_bad_raven_locked.png-ef1cab4bc8c09bae7c489be980271ddf.ctex"]
 
 [params]
 

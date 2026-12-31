@@ -139,7 +139,7 @@ func test_bonus_spin_is_free_and_returns_to_normal() -> void:
 
 ## Jeden wielki beben (decyzja autora 24.12.2026): jeden rzut = jedna nagroda, dodana od razu.
 func test_one_throw_pays_exactly_one_prize() -> void:
-	for id: String in ["big_blood", "big_souls", "big_sand", "big_scrap", "jackpot"]:
+	for id: String in ["big_blood", "big_souls", "big_sand", "big_scrap"]:
 		DB.reset_overrides()
 		DB.balance.override("phase.reels_sand_mult", 1.0)
 		_only(id)
@@ -153,7 +153,7 @@ func test_one_throw_pays_exactly_one_prize() -> void:
 			"sand": DB.balance.ticks_to_s(Run.sand_ticks - before["sand"])}
 		for res: String in gained:
 			assert_eq(float(gained[res]), _amount(id) if res == r["res"] else 0.0, "%s: %s" % [id, res])
-		assert_eq(bool(r["jackpot"]), id == "jackpot")
+		assert_false(bool(r["jackpot"]))
 		assert_eq(r["big"], r["jackpot"])
 
 

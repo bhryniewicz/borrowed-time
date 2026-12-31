@@ -339,17 +339,18 @@ func test_gift_variant_from_seed() -> void:
 	assert_eq(seen.size(), 5, "kazda odmiana osiagalna w grze")
 
 
-func test_mentor_gives_a_perk() -> void:
+func test_mentor_gives_a_new_perk_when_nothing_to_upgrade() -> void:
 	for leave: bool in [false, true]:
 		_start(["gift"], _only(["mentor"]))
 		var had := Run.perks.duplicate()
 		var r: Dictionary = _met()["data"]["reward"]
-		assert_eq([_met()["data"]["variant"], r["kind"], r["level_from"], r["level_to"]], ["mentor", "perk", 1, 2])
+		assert_eq([_met()["data"]["variant"], r["kind"], r["level_from"], r["level_to"]], ["mentor", "perk", 0, 1])
 		assert_has(DB.balance.get_value("phase.reward.pool"), r["perk"])
 		assert_ne(tr(r["name_key"]), r["name_key"])
 		assert_true(_decide(LEAVE if leave else &"gift_take"))
 		assert_eq(Run.perks, had + [StringName(str(r["perk"]))])
 		assert_eq([_of("gift_taken").back()["variant"], _of("gift_taken").back()["perk"]], ["mentor", r["perk"]])
+		assert_eq([_of("gift_taken").back()["level_from"], _of("gift_taken").back()["level_to"]], [0, 1])
 		assert_false(PhaseReward.candidates().has(StringName(str(r["perk"]))), "horda nie da go drugi raz")
 		Flow.stop()
 

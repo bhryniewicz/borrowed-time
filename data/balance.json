@@ -668,7 +668,7 @@
      }
     },
     "gift": {
-     "_note": "Dar · ROBOCZE. variants: kogo gracz spotyka (weight = waga; reward perk = zamiast rewards daje perk z phase.reward.pool, a gdy nie ma czego dać, nie przychodzi); perk: poziomy pokazywane przy perku mentora (KONCEPT, autor 30.12.2026: ulepszenie z 1 na 2; poziomów perków jeszcze nie ma); rewards: wagi i kwoty od min do max co step; item: towar Sklepu z listy items (tylko te, które da się teraz przyznać), a gdy żadnego nie ma – kryształ crystal_fallback",
+     "_note": "Dar · ROBOCZE. variants: kogo gracz spotyka (weight = waga; reward perk = zamiast rewards podnosi posiadany perk o poziom, a gdy żadnego się nie da – daje nowy z phase.reward.pool; gdy nie ma i tego, nie przychodzi; decyzja autora 31.12.2026); rewards: wagi i kwoty od min do max co step; item: towar Sklepu z listy items (tylko te, które da się teraz przyznać), a gdy żadnego nie ma – kryształ crystal_fallback",
      "name_key": "UI_CHOICE_GIFT",
      "desc_key": "UI_CHOICE_GIFT_DESC",
      "variants": [
@@ -678,7 +678,6 @@
       {"id": "debtor", "weight": 1, "name_key": "ENCOUNTER_GIFT_DEBTOR_NAME", "desc_key": "ENCOUNTER_GIFT_DEBTOR_DESC"},
       {"id": "mentor", "weight": 1, "reward": "perk", "name_key": "ENCOUNTER_GIFT_MENTOR_NAME", "desc_key": "ENCOUNTER_GIFT_MENTOR_DESC"}
      ],
-     "perk": {"level_from": 1, "level_to": 2},
      "rewards": {
       "blood": {"weight": 40, "min": 30, "max": 60, "step": 5},
       "souls": {"weight": 28, "min": 8, "max": 15, "step": 1},
@@ -1079,12 +1078,17 @@
       "morph_out_s": 1.0
     },
     "bonus": {
-      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls|scrap (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
+      "_note": "Maszyna bonusowa (życzenie autora 16.12.2026) · ROBOCZE całość. Wyzwalacz (decyzja autora 22.12.2026): tylko trafiona linia 3× triggers.sym_line (czaszka; wild jej nie zastępuje, \"\" = wyłączone); waga czaszki 3,7 wg pomiaru Analityka 21.12 (4,6% obrotów bez wilda); wygrana płaci normalnie -> tryb bonus na `spins` darmowych spinów (0 = bonus wyłączony). Spin bonusowy (decyzja autora 24.12.2026 – jeden wielki bęben zamiast 3 bębnów z trójkami): pull_lever bez kosztu losuje jedno pole = jedną nagrodę (strumień Rng reels_bonus). drum: pola bębna w kolejności rysowania (id z symbols); waga nagrody (weight) dzieli się po równo na jej pola. res: blood|souls|scrap (Run.earn), sand (s piasku), schematic (amount = liczba darmowych odblokowań SchematicSystem.grant; brak kandydata -> fallback), perk (wybór perka – patrz jackpot; nie ma czego dać -> fallback). jackpot_sym = wielki pokaz. Pula i kwoty jak w dawnej rundzie, bez mnożników trójek – bonus płaci mniej niż dawniej, do decyzji autora.",
       "triggers": {
         "sym_line": "skull"
       },
       "spins": 1,
       "jackpot_sym": "jackpot",
+      "jackpot": {
+        "_note": "Wybór perka po jackpocie (jackpot_pick.gd): choices – najwięcej kart (co najmniej jedno ulepszenie i jeden nowy perk, gdy są możliwe); delay_s – ile mija od rzutu do otwarcia wyboru, gdy UI nie gra pokazu nagrody (piasek leci) · ROBOCZE",
+        "choices": 3,
+        "delay_s": 3.0
+      },
       "_note_show": "Pokaz nagrody (autor 30.12.2026: „2,5–3 sekundy max”): najdłuższy czas od wylotu z bębna do zniknięcia podpisu (s); tylko widok · ROBOCZE",
       "show_max_s": 3.0,
       "_note_weights": "Szansa pola = waga / suma wag; suma nie musi wynosić 100 (od 30.12.2026: 98) · ROBOCZE",
@@ -1135,9 +1139,13 @@
         {
           "id": "jackpot",
           "weight": 5,
-          "res": "blood",
-          "amount": 200,
-          "note": "TODO: docelowo ulepszenie posiadanego perka (decyzja autora 30.12.2026; przejęte po usuniętym super jackpocie). Perki nie mają jeszcze poziomów, więc płaci zastępczo monety · ROBOCZE"
+          "res": "perk",
+          "amount": 1,
+          "fallback": {
+            "res": "blood",
+            "amount": 200
+          },
+          "note": "Decyzja autora 31.12.2026: wybór ulepszenia posiadanego perka albo nowego perka (reels.bonus.jackpot); fallback, gdy nie ma czego dać · waga i kwota ROBOCZE"
         }
       ]
     },

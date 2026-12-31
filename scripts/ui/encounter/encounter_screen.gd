@@ -20,16 +20,11 @@ const VIEWS := {
 	"clockmaker": BAD,
 	"contracts": preload("res://scripts/ui/encounter/contracts_view.gd"),
 }
-const STAGE := Vector2(1920, 1080)
-const BG_FOCUS := Vector2(0.0, 0.5)  # pole węższe niż ilustracja: ucinany prawy brzeg, postać zostaje
-const ZOOM_FOCUS := Vector2(1.0, 0.5)  # `bg_zoom` widoku: powiększone tło przesuwa się w lewo
+const FIELD := preload("res://scripts/ui/encounter/full_field.gd")  # tło, treść na środku, sztandar
 const NAV: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev"]
 
 var kind := ""
 var view: Control
-var _field: Control
-var _bg: TextureRect
-var _stage: Control
 
 
 func _init() -> void:
@@ -44,41 +39,18 @@ func _ready() -> void:
 	if not VIEWS.has(kind):
 		return
 	view = VIEWS[kind].new()
-	_field = Control.new()
-	_field.name = "Field"
-	_field.clip_contents = true
-	_field.mouse_filter = Control.MOUSE_FILTER_STOP
-	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_field)
-	_bg = LevelPaper.art(UiAssets.texture(view.bg(met), Vector2i(STAGE)), Rect2())
-	_bg.name = "Background"
-	_field.add_child(_bg)
-	_stage = Control.new()
-	_stage.name = "Stage"
-	_stage.size = STAGE
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_field.add_child(_stage)
+	var field := FIELD.new(view.bg(met), view.title(met), view.bg_zoom if &"bg_zoom" in view else 1.0)
+	add_child(field)
 	view.name = "View"
-	view.size = STAGE
+	view.size = FIELD.STAGE
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.add_child(view)
+	field.stage.add_child(view)
 	view.build(self, met)
-	ScreenBanner.attach(_field, view.title(met))
-	_field.resized.connect(_center)
-	_center()
 
 
 ## Kontrakt PanelTabs: ekran bez prawego panelu.
 func full_screen() -> bool:
 	return true
-
-
-## Pole szersze albo wyższe niż projekt: treść na środku. Tło zawsze zakrywa całe pole; nadmiar ucinany wg BG_FOCUS.
-func _center() -> void:
-	var zoom: float = view.bg_zoom if &"bg_zoom" in view else 1.0
-	UiBits.cover(_bg, _field.size * zoom, BG_FOCUS)
-	_bg.position -= (_field.size * (zoom - 1.0) * ZOOM_FOCUS).round()
-	_stage.position = ((_field.size - STAGE) * 0.5).max(Vector2.ZERO).round()
 
 
 ## Akcje spotkania o tym id.

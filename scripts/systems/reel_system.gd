@@ -25,6 +25,8 @@
 # Po ostatnim spinie mode wraca do "normal".
 # Pole Ocalonego (res survivor, decyzja autora 29.12.2026): jeden symbol = to samo co linia 3× na zwyklym automacie –
 # ta sama sciezka _add_survivors -> survivor_pending -> reels_survivor_pick (po powrocie do trybu normal).
+# Jackpot (res perk, decyzja autora 31.12.2026): zamiast wyplaty wybor perka – ulepszenie posiadanego albo nowy
+# (jackpot_pick.gd, Run.jackpot); gdy nie ma czego dac, pole placi swoj fallback.
 # Zdarzenie reels_bonus_spun. Tryb przetrwa zapis zycia (pola skryptu -> SaveCodec).
 # Ocalony na bebnach (zyczenie autora 17.12.2026): linia 3× symbol z res "survivor" (reels.symbols, id survivor) =
 # wygrana {res survivor, amount = liczba Ocalonych} bez waluty; kazdy Ocalony czeka (survivor_pending) na wybor
@@ -59,6 +61,8 @@ const MODE_NORMAL := "normal"
 const MODE_BONUS := "bonus"
 ## Nagroda bonusu: darmowe odblokowanie schematu (SchematicSystem.grant, zrodlo reels).
 const RES_SCHEMATIC := "schematic"
+## Nagroda bonusu: wybor perka (amount = liczba wyborow; Run.jackpot).
+const RES_PERK := "perk"
 const ACTION_PULL: StringName = &"pull_lever"
 ## Flaga: UI pomija animacje automatu (przyszly perk; snapshot reels.skip_anim).
 const FLAG_SKIP_ANIM: StringName = &"reels_skip_anim"
@@ -79,7 +83,11 @@ const RES_SURVIVOR := "survivor"
 ## Linia listow gonczych (amount = liczba listow).
 const RES_WANTED := "wanted"
 const LINE_RES: Array[String] = [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCRAP, RES_SURVIVOR, RES_WANTED]
-const BONUS_RES: Array[String] = [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCRAP, RES_SCHEMATIC, RES_SURVIVOR]
+const BONUS_RES: Array[String] = [RES_BLOOD, RES_SOULS, RES_SAND, RES_SCRAP, RES_SCHEMATIC, RES_SURVIVOR, RES_PERK]
+## Dokladnosc szansy pola: krotki zapis dziesietny wraca z zapisu zycia bez zmiany.
+const CHANCE_STEP := 0.000001
+## Nagrody, ktorych moze zabraknac: pole ma wtedy fallback {res, amount}.
+const FALLBACK_RES: Array[String] = [RES_SCHEMATIC, RES_PERK]
 ## reels_spun.survivor_routed: Ocalony bez dostepnej opcji zamieniony na Dusze.
 const ROUTE_SOULS := "souls"
 ## Akcja wyboru losu Ocalonego z automatu i znane cele poza payouts (params.target); wlaczone: survivor_targets().
@@ -293,7 +301,7 @@ static func tier_of(wins: Array) -> int:
 
 
 ## {ok, why}: wlaczony automat i stac na koszt (ReelFuel.block; spin bonusowy darmowy);
-## w trybie normal czekajacy Ocalony (z dostepna opcja) blokuje wajche.
+## w trybie normal czekajacy wybor (_choice_first) blokuje wajche.
 func can_spin() -> Dictionary:
 	if not enabled():
 		return {"ok": false, "why": WHY_DISABLED}
@@ -301,12 +309,19 @@ func can_spin() -> Dictionary:
 		return {"ok": false, "why": BattleReelSystem.WHY_BATTLE_MODE}
 	if mode == MODE_BONUS:
 		return {"ok": true, "why": &""}
+	var why := _choice_first()
+	if why == &"":
+		why = ReelFuel.block(ReelFuel.cost(_free_now()))
+	return {"ok": why == &"", "why": why}
+
+
+## Wybor z poprzedniego krecenia, ktory trzyma wajche (&"" = zaden).
+func _choice_first() -> StringName:
 	if survivor_waiting():
-		return {"ok": false, "why": WHY_SURVIVOR_PENDING}
-	if Run.years_sys.visit.active():
-		return {"ok": false, "why": ControllerVisit.WHY_VISIT}
-	var poor := ReelFuel.block(ReelFuel.cost(_free_now()))
-	return {"ok": poor == &"", "why": poor}
+		return WHY_SURVIVOR_PENDING
+	if Run.jackpot.active():
+		return Run.JackpotPick.WHY_PENDING
+	return ControllerVisit.WHY_VISIT if Run.years_sys.visit.active() else &""
 
 
 ## Dispatch akcji automatu z GameAPI.decide (pull_lever -> spin, reels_survivor_pick -> pick_survivor,
@@ -528,7 +543,7 @@ func _pay(t: Dictionary) -> void:
 
 
 ## Akcje dla GameAPI.available_actions() (ksztalt GameAPI._action): pull_lever {}, cost {blood}
-## albo {sand_s} (reels.fuel); why reels_disabled | no_blood | no_sand.
+## albo {sand_s} (reels.fuel); why reels_disabled | no_blood | no_sand | jackpot_pending.
 ## Wolane tylko w trakcie zycia, poza nakladkami blokujacymi Piwnice.
 ## Przy survivor_pending > 0 dochodza akcje reels_survivor_pick {target} w kolejnosci survivor_targets() (koszt {};
 ## why jak w survivor_options, w trybie bonus reels_bonus_first; preview: _survivor_preview) –
@@ -822,25 +837,25 @@ static func bonus_drum_ids() -> Array[String]:
 
 
 ## Pola bebna do narysowania i losowania: [{idx, sym, res (BONUS_RES), amount (piasek w s),
-## weight, chance 0..1, fallback}]. fallback true = nagroda zastepcza (schemat bez kandydata) – res i amount juz
+## weight, chance 0..1, fallback}]. fallback true = nagroda zastepcza (brak schematu albo perka) – res i amount juz
 ## zastepcze, wiec pole pokazuje dokladnie to, co wyplaci.
 static func bonus_fields() -> Array:
 	var ids := bonus_drum_ids()
 	var out: Array = []
 	var total := 0.0
-	var no_schematic := schematic_candidates().is_empty()
+	var none := {RES_SCHEMATIC: schematic_candidates().is_empty(), RES_PERK: not Run.JackpotPick.possible()}
 	for i in ids.size():
 		var d := bonus_symbol_def(ids[i])
 		var w := maxf(0.0, float(d.get("weight", 0.0))) / ids.count(ids[i])
 		total += w
-		var fb := no_schematic and str(d.get("res", "")) == RES_SCHEMATIC
+		var fb := bool(none.get(str(d.get("res", "")), false))
 		var src: Dictionary = d.get("fallback", {}) if fb else d
 		var res := str(src.get("res", RES_BLOOD))
 		var amount := float(_prize(src))
 		out.append({"idx": i, "sym": ids[i], "res": res, "amount": amount if res == RES_SAND else roundi(amount),
 			"weight": w, "chance": 0.0, "fallback": fb})
 	for f: Dictionary in out:
-		f["chance"] = float(f["weight"]) / total if total > 0.0 else 0.0
+		f["chance"] = snappedf(float(f["weight"]) / total, CHANCE_STEP) if total > 0.0 else 0.0
 	return out
 
 
@@ -882,6 +897,11 @@ static func validate_bonus() -> Array[String]:
 			out.append("balance.json reels.bonus.drum: nagroda '%s' nie ma pola na bebnie" % id)
 		if not BONUS_RES.has(str(bonus_symbol_def(id).get("res", ""))):
 			out.append("balance.json reels.bonus.symbols: nieznane res nagrody '%s'" % id)
+		var fb: Dictionary = bonus_symbol_def(id).get("fallback", {})
+		if FALLBACK_RES.has(str(bonus_symbol_def(id).get("res", ""))) \
+				and (not _zero_total().has(str(fb.get("res", ""))) or float(fb.get("amount", 0)) <= 0.0):
+			out.append("balance.json reels.bonus.symbols: '%s' bez fallback {res: waluta, amount > 0}" % id)
+	out.append_array(Run.JackpotPick.validate())
 	return out
 
 
@@ -929,7 +949,7 @@ func spin_bonus() -> Dictionary:
 		amount = ids.size()
 	elif res == RES_SURVIVOR:
 		_add_survivors(int(amount), routed)
-	else:
+	elif total.has(res):
 		total[res] = amount
 	total["schematics"] = ids
 	bonus_spin_n += 1
@@ -949,6 +969,8 @@ func spin_bonus() -> Dictionary:
 	_pay(total)
 	for id: Variant in ids:
 		Run.schematics.grant(StringName(str(id)), SOURCE_WIN)
+	if res == RES_PERK:
+		Run.jackpot.request(int(amount))
 	return last_bonus.duplicate(true)
 
 

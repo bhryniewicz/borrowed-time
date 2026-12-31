@@ -1,14 +1,16 @@
 # Dar (spotkanie `gift`): ktos spotkany po drodze daje jedna rzecz za darmo. Kto (gift.variants) i co (gift.rewards) –
-# z wag, niezaleznie od siebie. Wyjatek: odmiana z polem reward "perk" (mentor) daje zawsze perk z puli nagrody po
-# hordzie (PhaseReward); gdy nie ma czego dac (pula pusta albo komplet perkow), nie jest losowana. KONCEPT (autor
-# 30.12.2026): mentor ma ulepszac perk z poziomu level_from na level_to – poziomow perkow jeszcze nie ma.
+# z wag, niezaleznie od siebie. Wyjatek: odmiana z polem reward "perk" (mentor; decyzja autora 31.12.2026) podnosi
+# losowy posiadany perk o poziom (perk_levels.gd), a gdy zadnego sie nie da – daje nowy z puli nagrody po hordzie
+# (PhaseReward) na poziomie 1 (level_from 0); gdy nie ma i tego, nie jest losowana.
 # Nagroda `item` to towar Sklepu z listy gift.items, ktory da sie teraz przyznac (bez zaplaty
 # i bez licznika zakupow); gdy zadnego nie ma – krysztal crystal_fallback.
 # data = {variant, name_key, desc_key, reward: {kind: blood|souls|scrap|item|crystal|perk, amount, item, crystal, perk,
-# level_from, level_to, name_key, desc_key, desc_args, icon_id}}; pola, ktore nie dotycza nagrody, sa puste (0).
+# level_from, level_to, name_key, desc_key, desc_args, icon_id; perk takze max_level, desc_args_from}}; pola, ktore nie
+# dotycza nagrody, sa puste (0).
 extends RefCounted
 
 const Route := preload("res://scripts/systems/floor_route.gd")
+const Levels := preload("res://scripts/systems/perk_levels.gd")
 const PATH := Route.ENCOUNTER_PATH + "gift."
 const STREAM := Route.ENCOUNTER_STREAM
 const ACTION: StringName = &"gift_take"
@@ -24,7 +26,9 @@ static func _value(key: String, default: Variant = 0) -> Variant:
 
 
 static func draw() -> Dictionary:
-	var perks := PhaseReward.grantable()
+	var perks := Levels.upgradable()
+	if perks.is_empty():
+		perks = PhaseReward.grantable()
 	var variants: Array = (_value("variants", []) as Array).filter(func(v: Dictionary) -> bool:
 		return not _gives_perk(v) or not perks.is_empty())
 	var who: Dictionary = Rng.pick_weighted(STREAM, variants, variants.map(func(v: Dictionary) -> float:
@@ -51,10 +55,8 @@ static func _reward(kind: String, amount: int) -> Dictionary:
 
 
 static func _perk(perks: Array[StringName]) -> Dictionary:
-	var def := DB.perk(perks[Rng.randi_range(STREAM, 0, perks.size() - 1)]) as PerkDef
-	return _reward(PERK, 1).merged({"perk": String(def.id), "level_from": int(_value("perk.level_from")),
-		"level_to": int(_value("perk.level_to")), "name_key": def.name_key, "desc_key": def.desc_key,
-		"desc_args": TextFmt.args(def.desc_args, def), "icon_id": String(def.icon_id)}, true)
+	return _reward(PERK, 1).merged(Levels.card(perks[Rng.randi_range(STREAM, 0, perks.size() - 1)]).merged(
+		{"kind": PERK}, true), true)
 
 
 ## Kwota od min do max, co step.
@@ -93,11 +95,12 @@ static func decide(data: Dictionary, _params: Dictionary) -> Dictionary:
 		CRYSTAL:
 			Run.add_crystal(StringName(str(r["crystal"])), int(r["amount"]), SOURCE)
 		PERK:
-			PhaseReward.grant(StringName(str(r["perk"])))
+			Levels.advance(StringName(str(r["perk"])), SOURCE)
 		_:
 			Run.earn(StringName(str(r["kind"])), int(r["amount"]), SOURCE)
 	EventBus.emit(&"gift_taken", {"depth": Run.phase.depth, "variant": data["variant"], "kind": r["kind"],
-		"amount": r["amount"], "item": r["item"], "crystal": r["crystal"], "perk": r["perk"]})
+		"amount": r["amount"], "item": r["item"], "crystal": r["crystal"], "perk": r["perk"],
+		"level_from": r["level_from"], "level_to": r["level_to"]})
 	return r.duplicate(true)
 
 
@@ -106,8 +109,6 @@ static func validate(where: String, keys: Dictionary) -> Array[String]:
 	var variants: Array = _value("variants", [])
 	if variants.all(_gives_perk):
 		out.append(where + ".variants: co najmniej jeden bez reward perk")
-	if int(_value("perk.level_from")) < 1 or int(_value("perk.level_to")) <= int(_value("perk.level_from")):
-		out.append(where + ".perk: 1 <= level_from < level_to")
 	for v: Dictionary in variants:
 		if float(v.get("weight", 0.0)) <= 0.0 or not str(v.get("reward", "")) in ["", PERK]:
 			out.append("%s.variants '%s': weight > 0, reward puste albo perk" % [where, v.get("id", "")])

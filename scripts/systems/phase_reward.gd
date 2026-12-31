@@ -1,15 +1,17 @@
 # Nagroda po wygranej hordzie (24.12.2026, FALA 2; pole PhaseSystem.reward): wybor 1 z phase.reward.choices perkow
 # (data/perks/) z puli phase.reward.pool, strumien Rng phase. Wybrany perk trafia do Run.perks i dziala od razu
-# (EffectSystem.apply_perk), wiec w puli sa tylko perki, ktore maja sens w srodku biegu (nie „na start”).
+# na poziomie 1 (perk_levels.gd), wiec w puli sa tylko perki, ktore maja sens w srodku biegu (nie „na start”).
 # Wolne miejsca (pula sie konczy, komplet phase.reward.max_perks) zajmuja wyplaty phase.reward.supplies: waluta od razu.
 # Bez oferty: nie ma ani perkow, ani wyplat. Zdarzenia: reward_offered, reward_picked.
 class_name PhaseReward
 extends RefCounted
 
+const Levels := preload("res://scripts/systems/perk_levels.gd")
 const ACTION_PICK: StringName = &"pick_reward"
 const KIND_PERK := "perk"
 const KIND_SUPPLY := "supply"
 const SOURCE_FMT := "reward:%s"
+const SOURCE_PERK: StringName = &"reward"
 
 ## Perki i wyplaty (id) do wyboru teraz ([] = nie ma oferty).
 var choices: Array[StringName] = []
@@ -32,12 +34,6 @@ static func grantable() -> Array[StringName]:
 	if Run.perks.size() >= int(DB.balance.get_value("phase.reward.max_perks", 0)):
 		return []
 	return candidates()
-
-
-## Daje perk w biegu: dziala od razu i do konca zycia.
-static func grant(id: StringName) -> void:
-	Run.perks.append(id)
-	Run.effects.apply_perk(id)
 
 
 ## Losuje oferte. false = nie ma czego dac.
@@ -75,7 +71,7 @@ func pick(id: StringName) -> void:
 	choices = []
 	var pay := supply(id)
 	if pay.is_empty():
-		grant(id)
+		Levels.advance(id, SOURCE_PERK)
 	else:
 		Run.earn(StringName(str(pay["currency"])), int(pay["amount"]), StringName(SOURCE_FMT % id))
 	EventBus.emit(&"reward_picked", {"id": String(id), "depth": Run.phase.depth, "wave": Run.phase.wave_idx + 1})
@@ -107,7 +103,7 @@ static func _card(id: StringName) -> Dictionary:
 
 ## Bledy phase.reward (DB.validate).
 static func validate() -> Array[String]:
-	var out: Array[String] = []
+	var out := Levels.validate()
 	for p: Variant in DB.balance.get_value("phase.reward.pool", []):
 		if DB.get_def(&"perks", StringName(str(p))) == null:
 			out.append("balance.json phase.reward.pool: nieznany perk '%s'" % p)

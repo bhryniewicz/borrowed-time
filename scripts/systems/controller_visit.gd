@@ -6,7 +6,8 @@
 # cos znaczy.
 # Kolejnosc: reels_spun (visit_cells) -> wyplata spinu -> controller_visit -> delay_s -> shackle_offer + screen_opened.
 #  - kilka symboli naraz albo wizyta w toku = jedna wizyta;
-#  - bonus z tego samego spinu, wybor Ocalonego, otwarta oferta i inne pauzy maja pierwszenstwo: wizyta czeka (QUEUED);
+#  - bonus z tego samego spinu, jackpot, wybor Ocalonego, otwarta oferta i inne pauzy maja pierwszenstwo:
+#    wizyta czeka (QUEUED);
 #  - pusta pula: controller_visit {offer: false} i shackle_skipped, bez wyboru;
 #  - spin bonusowy ma wlasny worek – kontrolera tam nie ma.
 # Druga droga (31.12.2026): kara decree w Dziale umow wzywa Kontrole bez symbolu – call_in(). Ten sam pokaz i oferta jak
@@ -145,7 +146,8 @@ func _blocked() -> bool:
 	if called:
 		return Hourglass.pause_reasons().any(func(r: StringName) -> bool:
 			return r != Hourglass.PAUSE_ENCOUNTER and r != Hourglass.PAUSE_WAVE_READY)
-	if Hourglass.is_blocked() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
+	if Hourglass.is_blocked() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM) \
+			or Run.jackpot.active():
 		return true
 	return Run.reels != null and (Run.reels.mode == ReelSystem.MODE_BONUS or Run.reels.survivor_waiting())
 

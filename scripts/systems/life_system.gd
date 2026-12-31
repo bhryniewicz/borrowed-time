@@ -78,7 +78,7 @@ func tick(_ticks: int = 1) -> void:
 	if not Run.is_alive or not Hourglass.is_out():
 		return
 	var ys := Run.years_sys
-	if ys != null and ys.overlay() != &"":
+	if ys != null and ys.overlay() != &"" or Run.jackpot.is_open():
 		return
 	if Run.phase.holds_clock():
 		return

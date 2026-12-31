@@ -1,4 +1,4 @@
-# Sonda „Co dalej?” (wspólny ekran druków ChoiceFullscreen + ChoiceOffers.room) w prawdziwej grze: zrzuty na raz.
+# Sonda „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room) w prawdziwej grze: zrzuty na raz.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 10
 #     --path . res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
 #     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek,znak] [--lang=pl|en] [--rm]

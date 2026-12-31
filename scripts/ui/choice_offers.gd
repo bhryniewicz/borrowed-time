@@ -1,5 +1,5 @@
 # ChoiceOffers – treść wspólnego ekranu wyboru (ChoiceFullscreen): nagłówek i druki dla wyborów z gry – perk, los
-# Ocalonego, nieprawidłowości (kara), drzwi do następnej sali („Co dalej?”).
+# Ocalonego, nieprawidłowości (kara); także druki drzwi do następnej sali („Co dalej?”, RoomChoiceScreen).
 # Tylko układa gotowe teksty i id grafik; nic nie liczy.
 class_name ChoiceOffers
 extends RefCounted
@@ -120,10 +120,6 @@ static func _decree_subject(c: Dictionary, art: StringName) -> StringName:
 
 
 # --- „Co dalej?” (przystanek `choice` na trasie piętra) ---
-
-static func room_head() -> Dictionary:
-	return {"title": _t("UI_ROUTE_CHOICE"), "line": _t("UI_CHOICE_LINE")}
-
 
 ## `o` – wpis z `run.phase.choice.options`, `hall` – id zdjęcia piętra (za drzwiami sali walki).
 static func room(o: Dictionary, hall: StringName) -> Dictionary:

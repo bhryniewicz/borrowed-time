@@ -10,7 +10,8 @@ const PLANS := [
 ]
 
 
-static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: int = SEED) -> void:
+static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: int = SEED,
+		opts: Dictionary = {}) -> void:
 	EventBus.disable_log()
 	GameAPI.max_ticks = 0
 	Meta.reset()
@@ -33,7 +34,7 @@ static func start(overrides: Dictionary = {}, plans: Array = PLANS, life_seed: i
 	o.merge(overrides, true)
 	if not o.has("phase.boss.random_hp"):  # losowy z konca pietra ma w testach tyle samo co mini
 		o["phase.boss.random_hp"] = o["phase.boss.mini_hp"]
-	GameAPI.start_life({"seed": life_seed, "overrides": o})
+	GameAPI.start_life({"seed": life_seed, "overrides": o}.merged(opts))
 
 
 static func stop() -> void:

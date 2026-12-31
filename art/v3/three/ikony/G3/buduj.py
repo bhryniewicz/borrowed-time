@@ -13,8 +13,10 @@ V3 = HERE.parents[2]
 sys.path[:0] = [str(V3), str(HERE.parent)]
 import gen_icons_painted as gi  # noqa: E402
 from capsule_ramps import RAMPS as CAPSULE  # noqa: E402
+from obwodka import edge  # noqa: E402
 
-gi.RAMPS["leather"] = [(0, "void"), (.10, "scab-deep"), (.22, "scab-dark"), (.42, "scab"), (.90, "blood")]
+gi.RAMPS["ghost"] = [(0, "panel"), (.07, "grace-dark"), (.24, "grace-dark+grace"), (.42, "grace")]  # duszek – jak w G4
+gi.RAMPS["glint"] = [(0, "bone")]
 gi.RAMPS["ember"] = [(0, "blood"), (.45, "alarm")]
 gi.RAMPS["dial"] = [(0, "flesh"), (.08, "bone-shade"), (.26, "bone")]
 gi.RAMPS.update(CAPSULE)  # złapany demon – jak w G1/build.py
@@ -30,5 +32,7 @@ shutil.copy(HERE.parent / "G1/g1.js", stage / "g1.js")
 for f in ("g3.js", "g3.json"):
     shutil.copy(HERE / f, stage / f)
 gi.SRC = stage
+plain = gi.finish
+gi.finish = lambda raw, job: edge(plain(raw, job), job)
 sys.argv.insert(1, "g3")
 gi.main()

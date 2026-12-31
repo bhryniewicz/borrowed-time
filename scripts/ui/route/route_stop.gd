@@ -3,10 +3,10 @@
 # autora 30.12.2026). Napis pod paskiem, jak iść dalej (autor 31.12.2026): od razu tylko na pierwszych
 # `ui.route_hint_times` takich przystankach w całej grze (Meta.full_stops), potem dopiero, gdy gracz może iść, a przez
 # `ui.route_hint_idle_s` s niczego nie rusza – wtedy zostaje do wyjścia.
-# Dokłada go PanelTabs; znika razem z ekranem. Tylko czyta `Run.phase`.
+# Dokłada go PanelTabs, a na „Co dalej?” RoomChoiceScreen (tam idzie się drzwiami, więc bez napisu); znika razem z ekranem. Tylko czyta `Run.phase`.
 extends Control
 
-const BAR := preload("res://scenes/ui/route/route_bar.tscn")
+const BAR := "res://scenes/ui/route/route_bar.tscn"  # bez preload: pasek → PanelTabs → RouteStop to pętla
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const GO_NEXT := preload("res://scripts/ui/route/go_next.gd")
 const Deal := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
@@ -14,8 +14,9 @@ const TITLE_W := 250.0  # szyld z lewej; tyle samo wolnego z prawej, żeby środ
 const HINT := Vector2(112, 30)  # y, wysokość
 const HINT_PX := 20
 
-var bar: ROUTE = BAR.instantiate()
+var bar: ROUTE = (load(BAR) as PackedScene).instantiate()
 var hint: Label
+var ride := true  # wózek podjeżdża z poprzedniego węzła
 var _t := 0.0
 var _taught := false  # gracz zna już przejście: napis tylko po bezczynności
 var _idle := 0.0  # s bez ruchu, odkąd można iść dalej
@@ -34,7 +35,7 @@ func _ready() -> void:
 	_add_hint()
 	add_child(HudMenuCorner.new())
 	_process(0.0)
-	if Run.phase != null and not Settings.reduce_motion:
+	if ride and Run.phase != null and not Settings.reduce_motion:
 		bar.arrive(Run.phase.to_json())
 
 

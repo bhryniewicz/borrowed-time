@@ -18,6 +18,7 @@ const RoomLayout := preload("res://scripts/systems/room_layout.gd")
 const SOURCE_BLOOD_TO_SAND: StringName = &"blood_to_sand"
 const Journal := preload("res://scripts/systems/journal_system.gd")
 const TutorialSystem := preload("res://scripts/systems/tutorial_system.gd")
+const JackpotPick := preload("res://scripts/systems/jackpot_pick.gd")
 
 var tick_count: int = 0
 ## Piasek w tickach – zmienia tylko Hourglass (add_sand/remove_sand/tick).
@@ -29,9 +30,11 @@ var run_seed: int = 0
 var life_index: int = 0
 var is_alive: bool = false
 var character: StringName = Meta.DEFAULT_CHARACTER
-## Perki TEGO zycia (data/perks/ – pula przyszlych perkow w biegu; miedzy zyciami nic nie zostaje). Na razie tylko
-## z opts startu (testy, symulacja) – wybor perka w biegu jest jeszcze makieta.
+## Perki TEGO zycia (data/perks/; miedzy zyciami nic nie zostaje): nagroda po hordzie, jackpot automatu, Mentor albo
+## opts startu (testy, symulacja: perks, perk_levels). Zmienia je tylko perk_levels.gd.
 var perks: Array[StringName] = []
+## Poziom perka: id -> int (brak wpisu przy posiadanym = 1). Czytaj przez perk_level().
+var perk_levels: Dictionary = {}
 ## Zamkniete rodziny pulapek (machines.locked_families) otwarte w tym zyciu – SchematicSystem.unlock_family.
 var families_unlocked: Array[StringName] = []
 var circle: int = 1
@@ -86,6 +89,8 @@ var traps: TrapSystem = null
 var battle: BattleReelSystem = null
 ## Automat 3×3 w prawym panelu (pull_lever; nie tickuje – poza systems, bez wplywu na gre).
 var reels: ReelSystem = null
+## Jackpot bebna bonusowego: wybor perka.
+var jackpot: JackpotPick = null
 ## Dziennik: statystyki zlecenia i bestiariusz (slucha EventBus, nie tickuje).
 var journal: Journal = null
 ## Samouczek: jedna instancja na caly czas gry (start() jej nie rusza, poza systems; tick na koncu, takze w pauzie).
@@ -116,6 +121,9 @@ func start(opts: Dictionary = {}) -> void:
 	families_unlocked = []
 	for p: Variant in opts.get("perks", []):
 		perks.append(StringName(str(p)))
+	perk_levels = {}
+	for p: Variant in opts.get("perk_levels", {}):
+		perk_levels[StringName(str(p))] = int(opts["perk_levels"][p])
 	character = StringName(str(opts.get("character", Meta.DEFAULT_CHARACTER)))
 	circle = clampi(int(opts.get("circle", 1)), 1, maxi(1, DB.circle_count()))
 	difficulty = Difficulty.resolve(StringName(str(opts.get("difficulty", ""))))
@@ -131,6 +139,7 @@ func start(opts: Dictionary = {}) -> void:
 	victims = VictimSystem.new(effects)
 	chute = ChuteSystem.new(victims, effects)
 	reels = ReelSystem.new()
+	jackpot = JackpotPick.new()
 	profile = RunProfile.new()
 	journal = Journal.new()
 	survivors = SurvivorSystem.new(effects)
@@ -139,8 +148,8 @@ func start(opts: Dictionary = {}) -> void:
 	machines = MachineSystem.new(floor_sys, effects)
 	counter = CounterSystem.new(effects)
 	schematics = SchematicSystem.new()
-	systems = [effects, years_sys, phase, side_deals, battle, chute, machines, traps, survivors, helpers, counter,
-		schematics, life]
+	systems = [effects, years_sys, jackpot, phase, side_deals, battle, chute, machines, traps, survivors, helpers,
+		counter, schematics, life]
 	is_alive = true
 
 
@@ -258,6 +267,11 @@ func take_crystal_general(id: StringName, target: StringName = &"schematic") -> 
 	return true
 
 
+## Poziom perka w tym zyciu (0 = gracz go nie ma).
+func perk_level(id: StringName) -> int:
+	return int(perk_levels.get(id, 1)) if perks.has(id) else 0
+
+
 ## Rodzina pulapek zamknieta w tym zyciu (nie da sie jej budowac).
 func is_family_locked(family: StringName) -> bool:
 	return (DB.balance.get_value("machines.locked_families", []) as Array).has(String(family)) \
@@ -328,6 +342,13 @@ func tick() -> void:
 		Save.on_tick()
 
 
+func perk_levels_json() -> Dictionary:
+	var out := {}
+	for id in perks:
+		out[String(id)] = perk_level(id)
+	return out
+
+
 func seconds() -> float:
 	return DB.balance.ticks_to_s(tick_count)
 
@@ -343,6 +364,8 @@ func snapshot() -> Dictionary:
 		"is_alive": is_alive,
 		"character": String(character),
 		"perks": perks.map(func(p: StringName) -> String: return String(p)),
+		"perk_levels": perk_levels_json(),
+		"perks_max": int(DB.balance.get_value("phase.reward.max_perks", 0)),
 		"circle": circle,
 		"difficulty": String(difficulty),
 		"end_reason": String(end_reason),
@@ -368,6 +391,7 @@ func snapshot() -> Dictionary:
 		"phase": phase.to_json() if phase != null else {"enabled": false},
 		"battle_reels": battle.to_json() if battle != null else {"enabled": false},
 		"reels": reels.to_json() if reels != null else {},
+		"jackpot": jackpot.to_json() if jackpot != null else {},
 		"profile": profile.to_json() if profile != null else {},
 		"journal": journal.to_json() if journal != null else {},
 		"survivors": survivors.survivors_json() if survivors != null else {},

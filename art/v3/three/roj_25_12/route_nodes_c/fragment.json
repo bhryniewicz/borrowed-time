@@ -1803,6 +1803,278 @@
     64,
     84
    ]
+  },
+  "bad_horseshoe_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_horseshoe_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_horseshoe_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_horseshoe_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_raven_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_raven_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_raven_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_raven_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_cat_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_cat_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_cat_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_cat_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_candle_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_candle_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_candle_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "bad_candle_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
   }
  },
  "layout": {

@@ -9,6 +9,7 @@ name_key = "PERK_QUARTZ_SEED_NAME"
 desc_key = "PERK_QUARTZ_SEED_DESC"
 desc_args = {"n": ["@effects.0.count", "int"]}
 effects = Array[Dictionary]([{"type": "add_crystal_start", "crystal": "quartz", "count": 1, "machines_only": true}])
+levels = {"effects.0.count": [1, 2, 3]}
 icon_id = &"icon_perk_quartz_seed"
 status = &"implemented"
 note = "perki/01 §2.2 · S4/S5 · add_crystal_start implemented M4 (potwierdzone Q-085, 2026-11-03) · ROBOCZE"

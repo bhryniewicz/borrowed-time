@@ -1403,17 +1403,17 @@
       "id": "reel_drum_big_souls",
       "file": "assets/ui/reels/drum/sym_big_souls.png",
       "size": [
-        126,
-        87
+        129,
+        93
       ],
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 27.12.2026)",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 31.12.2026: duszek z G1/g1.js)",
       "filter": "linear",
-      "accent": "bone",
-      "note": "pole wielkiego bębna bonusu: teczka z klamrą-czaszką. accent = token barwy błysku"
+      "accent": "grace",
+      "note": "pole wielkiego bębna bonusu: duszek (Ektoplazma = zawsze duszek, autor 31.12.2026). accent = token barwy błysku"
     },
     {
       "id": "reel_drum_big_sand",
@@ -2417,74 +2417,6 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/bonus_prizes/big_coin/ (preset mat_b2)",
       "note": "pokaz dużych monet: wielka moneta z czaszką wbija się na sztorc, wiruje, spod niej bije fontanna monet i spada w stos (fizyka). Gładki render, filtr liniowy; klatki przycięte – AtlasTexture.margin odtwarza płótno"
-    },
-    {
-      "id": "reel_sym_big_blood",
-      "file": "assets/ui/reels/bonus/sym_big_blood.png",
-      "size": [
-        90,
-        90
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "klatka 0 idle_big_blood → art/v3/gen_reel_bonus_assets.py",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "blood",
-      "note": "maszyna bonusowa: statyczny symbol nagrody; środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
-    },
-    {
-      "id": "reel_sym_big_souls",
-      "file": "assets/ui/reels/bonus/sym_big_souls.png",
-      "size": [
-        86,
-        86
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "klatka 0 idle_big_souls → art/v3/gen_reel_bonus_assets.py",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "grace",
-      "note": "maszyna bonusowa: statyczny symbol nagrody; środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
-    },
-    {
-      "id": "reel_sym_big_sand",
-      "file": "assets/ui/reels/bonus/sym_big_sand.png",
-      "size": [
-        78,
-        78
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "klatka 0 idle_big_sand → art/v3/gen_reel_bonus_assets.py",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "flesh",
-      "note": "maszyna bonusowa: statyczny symbol nagrody; środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
-    },
-    {
-      "id": "reel_sym_jackpot",
-      "file": "assets/ui/reels/bonus/sym_jackpot.png",
-      "size": [
-        94,
-        94
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "klatka 0 idle_jackpot → art/v3/gen_reel_bonus_assets.py",
-      "display_scale": 1,
-      "filter": "linear",
-      "accent": "alarm",
-      "note": "maszyna bonusowa: statyczny symbol nagrody; środek PNG = środek pola. accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów (17.12.2026)"
     },
     {
       "id": "cellar_chute_light",
@@ -12867,6 +12799,22 @@
       "status": "ok",
       "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_portier.webp); art/v3/gen_encounter_gifts.py",
       "note": "tło Daru – Portier: postać w budce lekko rozmyta, światło lampki w barwie poświaty (prośba autora)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_bg",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_portier.webp); art/v3/gen_encounter_gifts.py",
+      "note": "tło „Co dalej?” (scripts/ui/route/room_choice_screen.gd); ZASTĘPCZE: ten sam plik co encounter_gift_porter_bg, DO PODMIANY na własną ilustrację (postać po lewej, prawa strona pod druki)",
       "display_scale": 1.1477,
       "filter": "linear"
     },
@@ -29140,7 +29088,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): krwawe oko w kolczastych stalowych powiekach"
     },
     {
       "id": "route_bad_eye_current",
@@ -29156,7 +29104,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): krwawe oko w kolczastych stalowych powiekach"
     },
     {
       "id": "route_bad_eye_next",
@@ -29172,7 +29120,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): krwawe oko w kolczastych stalowych powiekach"
     },
     {
       "id": "route_bad_eye_locked",
@@ -29188,7 +29136,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): krwawe oko w kolczastych stalowych powiekach"
     },
     {
       "id": "route_bad_hourglass_done",
@@ -29381,6 +29329,262 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): druk rozdarty szponami"
+    },
+    {
+      "id": "route_bad_cat_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): czarny kot"
+    },
+    {
+      "id": "route_bad_cat_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): czarny kot"
+    },
+    {
+      "id": "route_bad_cat_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): czarny kot"
+    },
+    {
+      "id": "route_bad_cat_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_cat_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): czarny kot"
+    },
+    {
+      "id": "route_bad_raven_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): kruk"
+    },
+    {
+      "id": "route_bad_raven_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): kruk"
+    },
+    {
+      "id": "route_bad_raven_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): kruk"
+    },
+    {
+      "id": "route_bad_raven_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_raven_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): kruk"
+    },
+    {
+      "id": "route_bad_horseshoe_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta podkowa w dół"
+    },
+    {
+      "id": "route_bad_horseshoe_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta podkowa w dół"
+    },
+    {
+      "id": "route_bad_horseshoe_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta podkowa w dół"
+    },
+    {
+      "id": "route_bad_horseshoe_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_horseshoe_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta podkowa w dół"
+    },
+    {
+      "id": "route_bad_candle_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): zgasła świeca"
+    },
+    {
+      "id": "route_bad_candle_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): zgasła świeca"
+    },
+    {
+      "id": "route_bad_candle_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): zgasła świeca"
+    },
+    {
+      "id": "route_bad_candle_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_candle_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): zgasła świeca"
     },
     {
       "id": "route_wager_done",

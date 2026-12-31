@@ -62,7 +62,21 @@ def kuwahara(a, ok, r):
     return np.where(ok[..., None], out / best, a).astype(np.float32)
 
 
-def paint(b, cfg, P):
+def paint(b, cfg, P, hook=None):
+    full = b['part'].shape
+    ys, xs = np.nonzero(b['part'] > 0)
+    if not len(ys):
+        return np.zeros((full[0] // b['K'], full[1] // b['K'], 4), np.uint8)
+    pad = 12 * b['K']                                                      # liczymy tylko wycinek z figurą, wyrównany do px taśmy
+    y0, x0 = max(0, (ys.min() - pad) // b['K'] * b['K']), max(0, (xs.min() - pad) // b['K'] * b['K'])
+    y1, x1 = [min(f, a + -(-(m + pad - a) // b['K']) * b['K']) for f, a, m in ((full[0], y0, ys.max()), (full[1], x0, xs.max()))]
+    cut = _paint({k: v[y0:y1, x0:x1] if isinstance(v, np.ndarray) else v for k, v in b.items()}, cfg, P, hook)
+    out = np.zeros((full[0] // b['K'], full[1] // b['K'], 4), np.uint8)
+    out[y0 // b['K']:y1 // b['K'], x0 // b['K']:x1 // b['K']] = cut
+    return out
+
+
+def _paint(b, cfg, P, hook):
     K, m, part, z = b['K'], b['m'], b['part'], b['z'].astype(np.float32)
     ok = part > 0
     H, W = ok.shape
@@ -148,6 +162,8 @@ def paint(b, cfg, P):
         for i, p in enumerate(pr):
             c += (tony[i + 1] - tony[i]) * ss(p - sf, p + sf, v)[:, None]
         img[k] = c
+    if hook:                                                               # własny malunek bossa (symbole, twarz, cyfry): mat_hook.py, patrz MAT.md
+        img = hook(img, b, {n: grp == g for g, n in enumerate(names)}, hx)
     # łuna żaru na pobliskiej bryle: jeden płaski ton (dwa przy samym palenisku), nie gradient
     hot = cfg.get('luna_barwa')
     if hot and (glow.any() or 'heat' in b):

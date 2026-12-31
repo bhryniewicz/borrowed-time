@@ -186,36 +186,7 @@ export const ICONS = {
     c.poly(smooth([[14.4, 25.2], [20, 24.6], [25.6, 25.2], [24.4, 26.8], [21.6, 26.8], [20.8, 29], [19.8, 29], [19.4, 26.8], [15.8, 26.6]]), 0.2, { ramp: 'red', part: 14, h: 0.5, bevel: 0.25 });
   },
 
-  big_souls(k) {
-    const c = new Cells(k, 21, 15.3, 21);
-    c.tube([[15, 7.4], [15, 4.2], [16.4, 3], [21, 2.8], [25.6, 3], [27, 4.2], [27, 7.4]], 1.15, -1, { ramp: 'steel', part: 1 });
-    for (const x of [18.4, 21, 23.6]) c.tube([[x, 1.8, 0], [x, 2.8, 1.25], [x, 4, 0]], 0.22, -1, { ramp: 'steel', part: 1, tone: 0.5 });
-    for (const x of [15, 27]) c.box(x - 1.7, 6, x + 1.7, 7.6, 0, { ramp: 'steel', part: 2 });
-    const hide = (p) => ({ ramp: 'red', part: p, h: 3, bevel: 0.9, tone: 0.8 });
-    c.poly([[2, 7], [40, 7], [41, 8], [41, 17.6], [1, 17.6], [1, 8]], 0, hide(3));
-    c.poly([[1, 17.8], [41, 17.8], [41, 28], [40, 29], [2, 29], [1, 28]], 0, hide(4));
-    c.box(1.8, 7.5, 40.2, 8.6, 3.4, { ramp: 'cloth', part: 3, h: 0.3, bevel: 0.2, tone: 0.75 });  // lamówka u góry
-    for (let x = 4; x < 38.6; x += 1.5) for (const [y, p] of [[10, 3], [26.8, 4]])
-      c.box(x, y, x + 0.85, y + 0.36, 4, { ramp: 'cloth', part: p, h: 0.1, bevel: 0 });
-    for (const [x0, y0, x1, y1, p] of [[12.6, 21.4, 14, 24.2, 4], [28.4, 12, 29.4, 14.4, 3], [35.6, 20, 37.6, 22.6, 4], [4.2, 13, 5.4, 15.2, 3]])  // zadrapania
-      c.line(x0, y0, x1, y1, 0.36, 3.92, { ramp: 'red', part: p, tone: 1.5 });
-    for (const x of [9.5, 32.5]) {
-      const id = x < 20 ? 5 : 6;
-      c.box(x - 1.6, 6.8, x + 1.6, 29.2, 3.6, { ramp: 'cloth', part: id, h: 0.8, bevel: 0.45 });
-      for (const y of [22, 24, 26]) c.turn(x, y, 5, [[0, 0], [0.4, 0]], { ramp: 'ink', part: id });
-      c.poly(round(x - 2.6, 13.8, x + 2.6, 19.2, 0.8), 5, { ramp: 'bone', part: id + 2, h: 0.8, bevel: 0.35,
-        holes: [[[x - 1.4, 15.1], [x + 1.4, 15.1], [x + 1.4, 17.9], [x - 1.4, 17.9]]] });
-      c.box(x - 1.4, 15.1, x + 1.4, 17.9, 5, { ramp: 'ink', part: id + 2, bevel: 0, h: 0.1 });
-      c.box(x - 0.4, 14.6, x + 0.4, 16.6, 5.3, { ramp: 'bone', part: id + 2, bevel: 0.2, h: 0.5 });
-    }
-    [[1, 7, 1, 1], [41, 7, -1, 1], [1, 29, 1, -1], [41, 29, -1, -1]].forEach(([x, y, q, r], i) => {  // okute narożniki z nitem
-      c.poly([[x - q * 0.2, y + r * 0.6], [x + q * 0.6, y - r * 0.2], [x + q * 4.2, y - r * 0.2], [x + q * 3.6, y + r * 1.5], [x + q * 1.6, y + r * 3.4], [x - q * 0.2, y + r * 4.2]],
-        3.7, { ramp: 'bone', part: 9 + i, h: 0.8, bevel: 0.4 });
-      c.ball(x + q * 1.5, y + r * 1.5, 5, 0.45, { ramp: 'cloth', part: 9 + i, tone: 0.6 });
-    });
-    c.poly(ellipse(21, 17.8, 7, 7.3), 4, { ramp: 'ink', part: 14, h: 0.6, bevel: 0 });
-    skull(c, 21, 16.9, 7, 12.8);
-  },
+  big_souls: G1.soul,  // Ektoplazma = zawsze duszek (autor 31.12.2026; wcześniej czerwona teczka z czaszką)
 
   big_sand(k) {
     goldWatch(new Cells(k, 20.8, 15, 21));

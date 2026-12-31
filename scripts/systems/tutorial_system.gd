@@ -395,7 +395,7 @@ func _is_ready(s: Dictionary) -> bool:
 
 
 static func _reels_free() -> bool:
-	return Run.reels.mode != ReelSystem.MODE_BONUS and not Run.reels.survivor_waiting() \
+	return Run.reels.mode != ReelSystem.MODE_BONUS and not Run.reels.survivor_waiting() and not Run.jackpot.active() \
 		and not Run.years_sys.visit.active() and Run.years_sys.overlay() == &""
 
 

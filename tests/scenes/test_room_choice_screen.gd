@@ -1,9 +1,10 @@
-# „Co dalej?” na wspólnym ekranie druków (ChoiceFullscreen + ChoiceOffers.room): tyle druków, ile drzwi daje logika,
-# nazwa, opis i liczba stworów, malowane drzwi w zdjęciu, pieczątka → `choice_pick`, menu pauzy, teksty EN i PL.
+# „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (tło, sztandar, pasek trasy), druki
+# przy prawej krawędzi rzędu Pasera – tyle, ile drzwi daje logika; nazwa, opis i liczba stworów, malowane drzwi w zdjęciu, pieczątka → `choice_pick`, menu pauzy, teksty EN i PL.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const DEAL_DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
+const SCREEN := preload("res://scripts/ui/route/room_choice_screen.gd")
 const HALL := &"level_photo_1_1"
 const PATH := "phase.route.choice."
 const PLAN := [
@@ -65,11 +66,10 @@ func test_game_waits_for_the_player() -> void:
 	assert_eq(Run.phase.phase, PhaseSystem.CHOICE)
 
 
-func test_one_sheet_per_door_and_no_route_bar() -> void:
+func test_one_sheet_per_door() -> void:
 	for ids: Array in [["swarm", "elite"], ["swarm", "elite", "shop"]]:
 		var s := _open(ids)
 		assert_eq(s.state, ChoiceFullscreen.St.OPEN)
-		assert_string_contains(_texts(s), tr("UI_ROUTE_CHOICE"))
 		assert_eq(s.forms().size(), ids.size())
 		for i in ids.size():
 			var o: Dictionary = _options()[i]
@@ -79,7 +79,36 @@ func test_one_sheet_per_door_and_no_route_bar() -> void:
 			var count := tr("UI_CHOICE_COUNT_FMT").format({"n": o["count"]}).to_upper()
 			assert_eq(t.contains(count), int(o["count"]) > 0)
 			assert_false("{" in t)
-		assert_eq(s.find_children("*Route*", "", true, false), [], "bez paska trasy")
+
+
+func test_scene_looks_like_an_encounter() -> void:
+	for ids: Array in [["swarm", "elite"], ["swarm", "elite", "shop"]]:
+		var s := _open(ids)
+		var field := s.get_node("Field") as Control
+		assert_eq(field.size, s.size, "tło na cały ekran")
+		assert_eq((field.get_node("ScreenBanner") as ScreenBanner).title_key, "UI_ROUTE_CHOICE")
+		assert_true(UiAssets.has_file(SCREEN.BG))
+		var stop := s.get_node("RouteStop") as SCREEN.ROUTE_STOP
+		stop._process(0.0)
+		assert_true(stop.bar.visible)
+		assert_false(stop.hint.visible, "tu idzie się drzwiami, nie paskiem")
+		var row := s.forms()
+		assert_almost_eq((row.back().position.x + SCREEN.SHEET.BOX.x), SCREEN.SHEET.Bits.TRADE_RIGHT, 0.5)
+		for i in range(1, row.size()):
+			assert_gt(row[i].position.x, row[i - 1].position.x + SCREEN.SHEET.BOX.x)
+		_flow.drop()
+		assert_null(s._stop, "pasek znika z ekranem")
+
+
+## Powrót z menu pauzy: wózek nie podjeżdża drugi raz.
+func test_cart_rides_in_once() -> void:
+	var s := _open(["swarm", "elite"])
+	assert_true((s._stop as SCREEN.ROUTE_STOP).ride)
+	assert_true(Flow.act(&"open_menu"))
+	_flow.sync(Run.snapshot())
+	assert_true(Flow.act(&"resume"))
+	_flow.sync(Run.snapshot())
+	assert_false((s._stop as SCREEN.ROUTE_STOP).ride)
 
 
 func test_stamp_picks_the_door_and_the_stop_becomes_the_room() -> void:
@@ -144,7 +173,7 @@ func test_mystery_door_shows_the_sign_and_hides_the_room() -> void:
 
 
 func _check_sheet(offer: Dictionary, what: String) -> void:
-	var sheet := ChoiceSheet.new()
+	var sheet: ChoiceSheet = SCREEN.SHEET.new()
 	add_child_autofree(sheet)
 	sheet.setup(offer, 1)
 	assert_ne(str(offer["kind"]), "", what)

@@ -16,7 +16,8 @@ C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TO
 S = 8
 KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery",
          "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager", "good_horseshoe", "good_clover", "good_halo",
-         "bad_warning", "bad_skull", "bad_seal", "bad_claw", "bad_gear", "bad_hourglass", "bad_eye")
+         "bad_warning", "bad_skull", "bad_seal", "bad_claw", "bad_gear", "bad_hourglass", "bad_eye",
+         "bad_candle", "bad_horseshoe", "bad_raven", "bad_cat")
 WIDE = ("boss", "floor_boss")
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
@@ -64,6 +65,8 @@ ENAMEL["gift_palm"] = ENAMEL["gift_parcel"] = ENAMEL["gift_flame"] = ENAMEL["bat
 ENAMEL["good_horseshoe"] = ENAMEL["good_clover"] = ENAMEL["good_halo"] = ENAMEL["battle"]
 ENAMEL["bad_warning"] = ENAMEL["bad_skull"] = ENAMEL["bad_seal"] = ENAMEL["mini_boss"]
 ENAMEL["bad_claw"] = ENAMEL["bad_gear"] = ENAMEL["bad_hourglass"] = ENAMEL["bad_eye"] = ENAMEL["mini_boss"]
+for _k in ("bad_candle", "bad_horseshoe", "bad_raven", "bad_cat"):  # to samo neutralne pole co miecze, „?” i podkowa
+    ENAMEL[_k] = ENAMEL["battle"]
 ENAMEL["wager"] = [C["void-deep"], mid("void", "scab-dark", .5), mid("void-2", "scab-dark", .7), mid("scab-dark", "scab", .35)]
 VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 

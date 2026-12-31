@@ -1,0 +1,70 @@
+# Matowe figury bossów – jak przerobić kolejnego bossa
+
+Decyzja autora (31.12.2026): świat gry idzie w stronę **gładkich brył z konturem** – jak matowe pokazy bębna (`mat_b2`). Płaskie 3 tony, gruby
+ciemny kontur, bez nitów, łusek, faktury i połysku. Wzór gotowy: `iron_stoker_v4/mat.json`. **Ruch, liczba klatek, fps, kotwice, `figure_h`,
+`hit_frame` i nazwy plików zostają bez zmian** – zmienia się tylko bryła (uproszczona) i farba. `figure.js` i `ruch.js` nie ruszamy.
+
+## Narzędzia (`_mat/`, wspólne)
+
+| Plik | Co robi |
+| --- | --- |
+| `presets.json` | preset `mat_b2` dla figur: światło, progi tonów, grubości konturu, krawędź, łuna (px taśmy) |
+| `mat.js` | uproszczenie bryły: wyrzuca drobnicę, wygładza, pogrubia cienkie pręty (pola opisane w nagłówku) |
+| `bufory.mjs` | `figure.js` dowolnego bossa v4 → bufory; bez przeglądarki, bez `raster.c`; strzępy, `rip` i `dis` w dużych, gładkich plamach |
+| `mat_look.py` | farba: tony, żar, łuna, jasna krawędź, kontur |
+| `tasmy.py` | klatki → `<wynik>/kl/`, a z `--gra` → pliki gry |
+| `czesci.mjs`, `plansza.py` | spis części · plansza przed/po |
+
+Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd. (`iron_stoker_v4/tasmy.py --mat=mat_b2` tylko woła `_mat/tasmy.py`.)
+
+## Krok po kroku
+
+`B=art/v3/three/boss_figures/<boss>_v4`, `W=<własny katalog roboczy>`, `export THREE_DIR=<pakiet three>` (zawiera `build/three.module.js`).
+
+1. **Archiwum przed wszystkim:** `art/v3/archiwum_bossy_przed_matem/<boss>/` – `cp -p` całego `assets/anim/boss/<katalog>/`, sprite'a
+   `assets/sprites/v3/cellar/boss_fig_<boss>.png*` i `wpisy_manifestu.json` (wszystkie wpisy `boss_fig_<boss>*`). `.gdignore` jest w katalogu wyżej.
+   Boss z dodatkami (niżej) – także one.
+2. **Rozpoznaj części:** `node _mat/czesci.mjs $B` (na materiał), potem `--male` (każda część). Nazwy materiałów: `M` w `parts.js`,
+   rola i barwa: `look.json` + `paint.py`.
+3. **`$B/mat.json`** – skopiuj z `iron_stoker_v4` i zmień:
+   - `kadr` [szer., wys., stopy x, stopy y] – z tabeli niżej (kadr starych buforów, nie zawsze równy kadrowi taśmy);
+   - `bryla.wyrzuc` – nity (`srednica` do ok. 0.3), łuski i odpryski, drobne śruby, co drugi pręt; `zostaw` – wyjątki; `gladz` – kute i postrzępione bryły;
+     `grubiej` – wszystko, co na taśmie ma < 5 px (szprychy, kraty, łańcuchy, wskazówki), `o` ujemne = schować część, która wystaje spod innej;
+   - `grupy` – każdy materiał musi mieć grupę (inaczej błąd z listą). `mat` albo `czesci` (numery, ważniejsze niż `mat`), `tony` 3 barwy NA EKRANIE
+     cień/środek/światło, `krawedz` barwa jasnej krawędzi. Znaczniki: `razem` (cała grupa jeden obrys – dym, szmaty w wielu płatach), `zar` (świeci),
+     `luna` (oświetla sąsiadów barwami `luna_barwa`), `bez_konturu`, `bez_krawedzi`, `bez_luny`, `drobne` (nie sprzątaj skrawków), `jasniej` ±0.2;
+   - `sklej` [[nr, nr], …] – części, między którymi nie ma być linii; `skrawek_px` – mniejsze wystające kawałki przejmuje sąsiad;
+   - `zar` {`sila`, `faza`: nazwy pól pozy, `rozgrzanie`: numer kanału `a` wierzchołka} – tylko gdy boss je ma;
+   - `ciecie` {`wys`, `szpary` 0…1, `od`: "gory"} – rozpad i dziury w szatach;
+   - `preset` – nadpisanie pól `presets.json` tylko dla tego bossa (ostrożnie: rodzina ma wyglądać tak samo).
+   - Rysunek w kanałach (s, q) – symbole bębnów, twarz, cyfry, tablica: `$B/mat_hook.py` z `farba(img, b, grupy, hx)` → `img`
+     (float 0…1, rozdzielczość renderu; `b['c']` = 4 liczby `a`, `b['r']` położenie spoczynkowe, `grupy['nazwa']` maska). Bez hooka tych rysunków nie ma.
+4. **Barwy:** ta sama postać i te same akcenty co na ilustracji `boss_splash_<boss>`. Najciemniejszy ton dużej plamy nie ciemniejszy niż ok. `#2d2539`,
+   środkowy wyraźnie jaśniejszy od posadzki sali (ok. `#262330`); jedna rzecz gorąca/świecąca; zieleń tylko łaska i ektoplazma.
+5. **Próba:** `PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2 idle:0 walk:6 attack:<hit_frame> die:<środek>,<koniec>` i obejrzyj `kl/`
+   (także ×4). Szukaj: czarnych kropek (wystające części → `grubiej` ujemne / `skrawek_px`), prętów zjedzonych przez kontur (→ `grubiej`),
+   gąszczu linii (→ `wyrzuc`, `sklej`), plam w jednym tonie (→ `jasniej`).
+6. **Całość:** `DALEJ=1 PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2` (5–6 s na klatkę; po zmianie `mat.json` skasuj `kl/`).
+   Wypisze klatki dotykające brzegu kadru.
+7. **Do gry:** `python3 -B _mat/tasmy.py $B $W --gra` (rozmiar, kolumny i `anchor` bierze z manifestu; `.tres` i wpisy zostają), potem import Godota.
+   W `data/assets.json` zmień tylko `source` własnych wpisów.
+8. **Sprawdź:** `python3 -B _mat/plansza.py $B art/v3/archiwum_bossy_przed_matem/<boss> $W/przed_po.png idle:0 walk:6 attack:<hit> die:<n>`,
+   film: `tests/scenes/boss_film_probe.tscn -- --boss=<id> --hp=9000`, testy `test_boss_figure_art`, `test_boss_look`, `test_boss_fx_<boss>`, harness `grafika`.
+
+## Bossowie
+
+Sylwetka z `bufory.mjs` porównana z taśmą gry (idle 0, sama bryła bez uproszczeń): 0.93–0.99 = render gotowy do użycia.
+
+| Boss | `kadr` | Zgodność | Na co uważać |
+| --- | --- | --- | --- |
+| iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent` |
+| triple_seven | 576, 400, 288, 390 | 0.97 | symbole bębnów i napis: `mat_hook.py`; okna bębnów w `data/boss_fx/triple_seven.json` bez zmian |
+| angel_sulphur | 672, 500, 352, 484 | 0.93 | `die` w dwóch rzędach (`--gra` to czyta); szata i listwy klap |
+| angel_nimbus | 928, 672, 448, 624 | 0.94 | taśmy przycięte do własnych kadrów; aura `_aura_*` robiona osobno (`gra.py`, `aura.py`) – zdecyduj, czy ją uprościć |
+| bell_bailiff | 512, 416, 240, 396 | 0.95 | twarz i napis na tablicy: hook; `boss_fig_bell_bailiff_bell`, `boss_fx_bell_bailiff_*` w tym samym stylu |
+| distiller | 544, 460, 272, 424 | 0.99 | kolba: `flask()` w `paint.py` i mapa kolby (`fx.py`) pod shader – szkło musi pasować do klatek |
+| the_clog | 552, 400, 242, 384 | 0.99 | masa smoły: `razem`; dużo drobnych płatów |
+| turned_back | 544, 398, 272, 392 | 0.95 | wpis ma własny `look` (gain, gamma) – narzędzie to czyta; kolce `boss_fx_turned_back_*` w tym samym stylu |
+| overtime | 544, 366, 272, 340 | 0.68 | ciało to dym z `dym.py`, nie bryła (autor chciał mgłę, nie płaszcz): kłęby trzeba namalować matowo osobno, a wpis `smoke` włącza inny shader, bez konturu gry |
+| boiler_warden | 616, 449, 308, 386 | 0.69 | jak wyżej; maszyneria, ogień i latarnia są bryłą (`G.solid`) |
+| `boss_main`, `boss_mini` | – | – | źródło three jest, ale to pole odległości (SDF, `bossy/kit/`), nie siatki: brak numerów części i układu spoczynkowego, `bufory.mjs` ich nie czyta. Bufory (normalna, AO, materiał, głębia) wystarczą farbie po napisaniu przejściówki |
