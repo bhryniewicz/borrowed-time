@@ -68,6 +68,9 @@ var tutorial_asked: bool = false
 var tutorial_seen: bool = false
 ## Samouczek: gracz poprosil w Ustawieniach o powtorke – nastepna nowa gra znowu pyta (brak w zapisie = false).
 var tutorial_replay: bool = false
+## Zakonczone przystanki na pelnym ekranie (Sklep, spotkanie) we wszystkich zyciach – PhaseSystem przy wyjsciu; po
+## ui.route_hint_times napis pod paskiem trasy znika. Bez zmiany schematu: brak w zapisie = 0.
+var full_stops: int = 0
 
 
 func _init() -> void:
@@ -96,6 +99,7 @@ func reset() -> void:
 	tutorial_asked = false
 	tutorial_seen = false
 	tutorial_replay = false
+	full_stops = 0
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -127,6 +131,7 @@ func to_dict() -> Dictionary:
 		"tutorial_asked": tutorial_asked,
 		"tutorial_seen": tutorial_seen,
 		"tutorial_replay": tutorial_replay,
+		"full_stops": full_stops,
 	}
 
 
@@ -169,6 +174,7 @@ func load_from_dict(src: Dictionary) -> void:
 	tutorial_asked = bool(d.get("tutorial_asked", false))
 	tutorial_seen = bool(d.get("tutorial_seen", false))
 	tutorial_replay = bool(d.get("tutorial_replay", false))
+	full_stops = maxi(0, int(d.get("full_stops", 0)))
 
 
 func _load_main_bosses(d: Dictionary) -> void:

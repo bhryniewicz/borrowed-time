@@ -1,16 +1,18 @@
 # Dzial umow (dawna Godzina na kredyt): dodatkowy czas za JEDNA z kar umownych. Od 30.12.2026 (decyzja autora) to
 # spotkanie `contracts` w pokoju „?” (encounters/contracts.gd): bez oferty w sali, bez timera i bez zakladu o umorzenie.
 # Tu sa tylko reguly bez stanu: lista kar, czy gracza na kare stac, pobranie kary i doliczenie czasu.
-# Kary: blood (monety), crystal (najtanszy posiadany z zapasu ogolnego), shackle (losowe Kajdany zakladane od razu).
+# Kary: blood (monety), crystal (najtanszy posiadany z zapasu ogolnego), decree (31.12.2026: Kontrola i wybor
+# Rozporzadzenia; tu tylko warunek, wizyte wzywa encounters/contracts.gd).
 # Liczby: balance.json -> credit (ROBOCZE).
 class_name CreditSystem
 extends RefCounted
 
 const KIND_BLOOD: StringName = &"blood"
 const KIND_CRYSTAL: StringName = &"crystal"
-const KIND_SHACKLE: StringName = &"shackle"
-const KINDS: Array[StringName] = [KIND_BLOOD, KIND_CRYSTAL, KIND_SHACKLE]
+const KIND_DECREE: StringName = &"decree"
+const KINDS: Array[StringName] = [KIND_BLOOD, KIND_CRYSTAL, KIND_DECREE]
 const WHY_NO_CRYSTAL: StringName = &"no_crystal"
+const WHY_NO_DECREE: StringName = &"no_decree"
 const LABEL_PREFIX := "UI_CREDIT_TERM_"
 
 
@@ -48,16 +50,20 @@ static func term_why(t: Dictionary) -> StringName:
 			return &"" if Run.blood >= int(t.get("amount", 0)) else CounterSystem.WHY_NO_CURRENCY
 		KIND_CRYSTAL:
 			return &"" if crystal_for(t) != &"" else WHY_NO_CRYSTAL
-		KIND_SHACKLE:
-			return &"" if Run.years_sys.wearable().size() >= int(t.get("amount", 1)) else YearsSystem.WHY_NO_SHACKLE
+		KIND_DECREE:
+			if Run.years_sys.visit.active():
+				return ControllerVisit.WHY_VISIT
+			# zakonczenia pietra nie ma w ofercie w czasie spotkania, a tresc losuje sie tuz przed nim
+			return &"" if Run.years_sys.has_visit_offer(DecreeDef.END_FLOOR) else WHY_NO_DECREE
 	return CounterSystem.WHY_UNKNOWN
 
 
-## Pobiera kare `t` i dolicza czas. Zwraca {term, kind, amount, crystal ("" albo id), shackles, sand_s}.
+## Pobiera kare `t` (decree: nic, wybor przychodzi z Kontrola) i dolicza czas. Zwraca {term, kind, amount,
+## crystal ("" albo id), sand_s}.
 static func settle(t: Dictionary, source: StringName) -> Dictionary:
 	var kind := StringName(str(t.get("kind", "")))
 	var amount := int(t.get("amount", 0))
-	var out := {"term": str(t.get("id", "")), "kind": String(kind), "amount": amount, "crystal": "", "shackles": [],
+	var out := {"term": str(t.get("id", "")), "kind": String(kind), "amount": amount, "crystal": "",
 		"sand_s": sand_s()}
 	match kind:
 		KIND_BLOOD:
@@ -67,9 +73,6 @@ static func settle(t: Dictionary, source: StringName) -> Dictionary:
 			out["crystal"] = String(c)
 			for _i in amount:
 				Run.take_crystal_general(c, source)
-		KIND_SHACKLE:
-			for _i in amount:
-				(out["shackles"] as Array).append(String(Run.years_sys.wear_random(source)))
 	Hourglass.add_sand(DB.balance.s_to_ticks(sand_s()), source)
 	return out
 
@@ -96,6 +99,8 @@ static func validate(keys: Dictionary) -> Array[String]:
 			out.append("balance.json credit.terms '%s': brak klucza %s w strings.csv" % [id, label_key(d)])
 		if int(d.get("amount", 0)) <= 0:
 			out.append("balance.json credit.terms '%s': amount musi byc > 0" % id)
+		if kind == String(KIND_DECREE) and int(d.get("amount", 0)) != 1:
+			out.append("balance.json credit.terms '%s': decree to jeden wybor, amount musi byc 1" % id)
 		var cid := str(d.get("crystal_id", ""))
 		if cid != "" and DB.crystal(StringName(cid)) == null:
 			out.append("balance.json credit.terms '%s': brak krysztalu '%s'" % [id, cid])

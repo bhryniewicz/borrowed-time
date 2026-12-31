@@ -9,7 +9,8 @@
 #   saboteur, capsule_escape, broken_drum, clockmaker. Po decyzji: zdarzenie encounter_resolved.
 # Tresc losuje sie przy wejsciu (strumien encounter; rzut zakladu: wager) i siedzi w zwyklych slownikach (`data`,
 # `result`), wiec zapis w srodku spotkania niczego nie losuje od nowa. Zegar stoi (nakladka i pauza encounter).
-# Wyjscie zawsze wolne, takze przed decyzja: leave_encounter = przejscie dalej na pasku trasy (PlayWait.ADVANCE).
+# Wyjscie wolne takze przed decyzja: leave_encounter = przejscie dalej na pasku trasy (PlayWait.ADVANCE). Jedyny
+# wyjatek: umowa z kara decree czeka na wybor Rozporzadzenia (waiting).
 # Nieodebrany dar wpada wtedy sam, a zly event dzieje sie tak, jakby gracz go przyjal. Miejsca na
 # pietrze: FloorGen._put_encounters. Liczby: phase.route.encounters.
 extends RefCounted
@@ -84,8 +85,13 @@ func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if result.is_empty() and kind != "":
 		out.append_array(PARTS[kind].actions(data))
-	out.append(action(ACTION_LEAVE, {}, {}, &""))
+	out.append(action(ACTION_LEAVE, {}, {}, Contracts.WHY_PICK_DECREE if waiting() != "" else &""))
 	return out
+
+
+## Decyzja podjeta, ale spotkanie jeszcze na cos czeka: "decree" (wybor Rozporzadzenia) albo "".
+func waiting() -> String:
+	return Contracts.waiting(result) if kind == Route.CONTRACTS else ""
 
 
 static func action(id: StringName, params: Dictionary, cost: Dictionary, why: StringName) -> Dictionary:
@@ -98,6 +104,8 @@ func decide(params: Dictionary, id: StringName = &"") -> Dictionary:
 	result = PARTS[kind].decide(data, params.merged({"pay": id == Bad.ACTION_PAY}))
 	if Route.BAD.has(kind):
 		EventBus.emit(&"encounter_resolved", {"depth": Run.phase.depth, "kind": kind}.merged(result.duplicate(true)))
+	elif kind == Route.CONTRACTS:
+		Contracts.signed(result)
 	return result.duplicate(true)
 
 
@@ -112,8 +120,8 @@ func leave(p: PhaseSystem) -> void:
 
 ## Snapshot run.phase.encounter; kind "" = nie ma spotkania.
 func to_json() -> Dictionary:
-	return {"kind": kind, "source": source, "done": not result.is_empty(), "data": data.duplicate(true),
-		"result": result.duplicate(true)}
+	return {"kind": kind, "source": source, "done": not result.is_empty(), "waiting": waiting(),
+		"data": data.duplicate(true), "result": result.duplicate(true)}
 
 
 ## Bledy phase.route.encounters (DB.validate).

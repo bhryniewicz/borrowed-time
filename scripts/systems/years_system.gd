@@ -1,11 +1,11 @@
 # Oferta Rozporzadzen i dawnych Kajdan. Nazwa klasy, Run.years_sys i snapshot run.years_state zostaja (kontrakt UI).
-# Jedyny wyzwalacz oferty: symbol kontrolera na automacie (ControllerVisit w polu visit; wpis pending z source).
+# Jedyny wyzwalacz oferty: ControllerVisit w polu visit (symbol na automacie albo umowa; wpis pending z source).
 # Wybor 1 z kart w pauzie shackles; GameAPI.available_actions = tylko pick_shackle. Etapy Niepokoju od numeru fali
 # usuniete 26.12.2026 (stage zawsze 0).
 # Kajdany (data/shackles) sa w puli tylko przy years.shackles_offered (dzis false: karami sa Rozporzadzenia).
 # Rozporzadzenia (25.12.2026, DecreeDef): kary na tym, co gracz ma – pozycje oferty kontrolera obok dawnych Kajdan; ich
 # konkrety trzyma offer.decrees, wykonuje DecreeOffer. Blokada perka (blocks) trwa do nastepnego pietra.
-# Tagi oferty: balance.json → years.style_* / general_tags. Kajdany z Godziny na kredyt: wear_random().
+# Tagi oferty: balance.json → years.style_* / general_tags.
 class_name YearsSystem
 extends RefCounted
 
@@ -34,7 +34,7 @@ var offers_shown: int = 0
 ## Noszone Kajdany – id; log wyborow do metryk.
 var shackles: Array[StringName] = []
 var picks: Array[Dictionary] = []
-## Wizyta kontrolera (symbol na automacie).
+## Wizyta kontrolera (symbol na automacie albo umowa z kara decree).
 var visit: ControllerVisit = ControllerVisit.new()
 ## Ekran nakladki ogloszony przez screen_opened (Q-170).
 var _screen: StringName = &""
@@ -172,25 +172,10 @@ func wearable() -> Array[ShackleDef]:
 	return pool
 
 
-## Kontroler ma co wreczyc: dawne Kajdany albo wykonalna kara.
-func has_visit_offer() -> bool:
-	return not wearable().is_empty() or not DecreeOffer.roll(1, []).is_empty()
-
-
-## Zaklada od razu losowe Kajdany z puli (strumien shackles) – warunek Godziny na kredyt ->
-## shackle_picked {stage: 0, source}. &"" = pula pusta.
-func wear_random(source: StringName) -> StringName:
-	var pool := wearable()
-	if pool.is_empty():
-		return &""
-	var d := pool[Rng.randi_range(STREAM, 0, pool.size() - 1)]
-	_wear(d)
-	var row := {"shackle": String(d.id), "tag": String(d.tag), "stage": 0, "n": 0, "of": 0, "cards": [String(d.id)],
-		"in_style": styles().has(d.tag), "source": String(source),
-		"life_time_s": DB.balance.ticks_to_s(Run.life_time_ticks)}
-	picks.append(row)
-	EventBus.emit(&"shackle_picked", row.duplicate(true))
-	return d.id
+## Kontroler ma co wreczyc: dawne Kajdany albo wykonalna kara. Bez losowania (pyta o to takze lista akcji).
+## `skip` – rodzaj kary, ktory sie nie liczy.
+func has_visit_offer(skip: StringName = &"") -> bool:
+	return not wearable().is_empty() or DecreeOffer.possible(skip)
 
 
 ## Oferta Kajdan (L4, Q-166 p. 6): choices − 1 kart ze stylow (najwyzej style_cards_max najwiekszych; jeden styl –

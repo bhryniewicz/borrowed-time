@@ -183,6 +183,24 @@ func test_caption_is_short() -> void:
 	DB.reset_overrides()
 
 
+## Podpis = to, co naprawdę wpłynęło, na liczbach z danych (czas zaokrąglony do sekund jak zegar).
+func test_caption_matches_the_payout() -> void:
+	for d: Dictionary in DB.balance.get_value("reels.bonus.symbols", []):
+		var res := str(d["res"])
+		if not res in ["blood", "souls", "scrap", "sand"]:
+			continue
+		_drum().reset(Run.snapshot()["reels"])
+		var before := [Run.blood, Run.souls, Run.scrap, Hourglass.sand_s()]
+		var p := ReelBonusPrize.paid(_throw(str(d["id"])))
+		var i := ["blood", "souls", "scrap", "sand"].find(res)
+		var got: float = [Run.blood, Run.souls, Run.scrap, Hourglass.sand_s()][i] - before[i]
+		assert_gt(got, 0.0, res)
+		var shown := Hourglass.format_seconds(roundi(got)) if res == "sand" else UiBits.short_num(int(got))
+		assert_eq(ReelBonusPrizeCaption.what_text(p), "+" + shown, str(d["id"]))
+		gut.p("%s: %s, naprawdę %s" % [d["id"], ReelBonusPrizeCaption.what_text(p), got])
+		_run()
+
+
 func test_fallback_plays_the_resource_it_pays() -> void:
 	var p := {"sym": "schematic", "res": "blood", "amount": 60, "ids": [], "field": 0,
 		"fields": [{"sym": "schematic", "res": "blood", "amount": 60, "fallback": true}]}

@@ -2,8 +2,10 @@
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/encounter_probe.tscn -- --shots=<katalog> [--locale=pl|en]
 #     [--set=<nazwa>[,<nazwa>…]]
+#     [--stops=<ile pełnoekranowych przystanków gracz już przeszedł>]
 #     [--variant=porter|cleaner|courier|debtor|mentor] – jeden zrzut `dar_<odmiana>` z losową nagrodą
 # Zrzuty (CASES): każde spotkanie przed decyzją i po niej, pokój „?”, świecący przystanek przed spotkaniem.
+# --film-umowy (z --write-movie, 30 kl./s): Dział umów – klik w trzecią karę, stempel, Kontrola, wybór, stan po.
 # --film (z --write-movie, 30 kl./s): Zakład – klik w przystanek, znak monety, rzut, wynik, klik w następny przystanek;
 #   [--result=win|lose].
 extends "res://tests/scenes/phase_hud_probe.gd"
@@ -52,7 +54,10 @@ const CASES: Array[Array] = [
 	["umowy", "contracts", 5, OFFICE, "", {}],
 	["umowy_najechanie", "contracts", 5, OFFICE, "hover", {}],
 	["umowy_nie_stac", "contracts", 5, WALLET, "", {}],
-	["umowy_po", "contracts", 5, OFFICE, "take", {}],
+	["umowy_po_stemplu", "contracts", 5, OFFICE, "take", {}],
+	["umowy_syreny", "contracts", 5, OFFICE, "sirens", {}],
+	["umowy_wybor", "contracts", 5, OFFICE, "decree", {}],
+	["umowy_po", "contracts", 5, OFFICE, "decree_done", {}],
 ]
 const ALL_SIGNS: Array[String] = ["crystal", "gift", "wager"]
 const ROUTE := preload("res://scripts/systems/floor_route.gd")
@@ -63,13 +68,16 @@ const FILM_REST := Vector2(700, 1000)
 
 
 func _setup() -> void:
-	_arg.merge({"shots": "user://", "set": "", "locale": "pl", "result": "win"}, false)
+	_arg.merge({"shots": "user://", "set": "", "locale": "pl", "result": "win", "stops": "0"}, false)
+	Meta.full_stops = int(_arg["stops"])
 	TranslationServer.set_locale(str(_arg["locale"]))
 	for l: Node in get_tree().root.find_children("*", "Label", true, false):
 		if l.get_script() != null and str((l.get_script() as Script).resource_path).ends_with("debug_overlay.gd"):
 			(l as Label).hide()
 	_hud = get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
-	if "--film" in _flags:
+	if "--film-umowy" in _flags:
+		await _film_contracts()
+	elif "--film" in _flags:
 		await _film_wager()
 	else:
 		DirAccess.make_dir_recursive_absolute(str(_arg["shots"]))
@@ -170,11 +178,20 @@ func _case(c: Array) -> void:
 				await _wait(0.5)
 			if c[4] == "fight":
 				FLOW.act(PhaseSystem.ACTION_START_WAVE)
+		"sirens":
+			s.view.buttons[-1].press()
+			await _visit().fx.hit
+		"decree", "decree_done":
+			s.view.buttons[-1].press()
+			await _cards()
+			if c[4] == "decree_done":
+				_visit().choice().pick(1)
+				await _wait(1.0)
 		"toss", "win", "lose":
 			_rig(c[4] == "lose")
 			s.view.accept()
 	await _wait(0.6 if c[4] == "toss" else 0.0)
-	await _shot(c[0], 0.05 if c[4] == "toss" else 3.5)
+	await _shot(c[0], {"toss": 0.05, "sirens": 1.2}.get(c[4], 3.5))
 
 
 ## Wynik rzutu do pokazu (na druku zostaje prawdziwa szansa).
@@ -203,6 +220,34 @@ func _film_wager() -> void:
 	_target = FILM_REST
 	await _wait(3.5)
 	print("KADR koniec ", Engine.get_frames_drawn(), " ", Run.phase.phase)
+
+
+func _visit() -> ControllerVisitFlow:
+	return get_tree().root.find_child("ControllerVisitFlow", true, false) as ControllerVisitFlow
+
+
+## Czeka na wybór Rozporządzenia gotowy do kliknięcia.
+func _cards() -> void:
+	while _visit().choice() == null or _visit().choice().state != ChoiceFullscreen.St.OPEN:
+		await get_tree().process_frame
+
+
+func _film_contracts() -> void:
+	_cursor = ProbeCursor.add_to(self, FILM_REST)
+	_target = FILM_REST
+	_begin("contracts", 5, OFFICE, {})
+	await _wait(1.0)
+	FLOW.go_on()
+	await _wait(3.0)
+	print("KADR start ", Engine.get_frames_drawn())
+	await _press(_screen().view.buttons[-1])
+	_target = FILM_REST
+	await _cards()
+	await _wait(0.8)
+	await _press(_visit().choice().forms()[1])
+	_target = FILM_REST
+	await _wait(4.0)
+	print("KADR koniec ", Engine.get_frames_drawn(), " ", _screen() != null, " ", Run.phase.encounter.waiting())
 
 
 func _press(c: Control) -> void:

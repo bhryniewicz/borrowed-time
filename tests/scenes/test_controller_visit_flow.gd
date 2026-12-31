@@ -75,6 +75,14 @@ func test_empty_pool_has_no_cards() -> void:
 	assert_null(flow.choice())
 
 
+## Wczytane życie z otwartą ofertą: logika nie ogłasza ekranu drugi raz, kartki stoją od razu.
+func test_loaded_offer_shows_the_cards() -> void:
+	await _visit(2)
+	assert_null(flow.choice())
+	EventBus.emit(&"run_loaded", {})
+	assert_eq(flow.choice().forms().size(), 2)
+
+
 func test_wave_offer_is_not_ours() -> void:
 	Run.years_sys.pending.append({"stage": 1, "n": 1, "of": 1})
 	Run.years_sys._maybe_open()

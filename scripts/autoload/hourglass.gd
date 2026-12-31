@@ -9,7 +9,7 @@ extends Node
 ## D237 (14.11.2026): czas leci zawsze – ekrany decyzji (build, counter)
 ## nie pauzuja; zostaja nakladka Kajdan, menu, automat, pozyczka i debug.
 const PAUSE_REASONS: Array[StringName] = [
-	&"shackles", &"menu", &"debug", &"credit", &"reels_survivor_anim", &"floor_sign", &"phase_offer",
+	&"shackles", &"menu", &"debug", &"reels_survivor_anim", &"floor_sign", &"phase_offer",
 	&"phase_reward", &"transition", &"side_deal", &"tutorial", &"boss_card", &"clock_start", &"wave_ready",
 	&"phase_choice", &"boss_hold", &"encounter",
 ]
@@ -25,9 +25,6 @@ const PAUSE_PHASE_REWARD: StringName = &"phase_reward"
 const PAUSE_SIDE_DEAL: StringName = &"side_deal"
 ## Petla pietra: „Co dalej?” – wybor drzwi do nastepnej sali (RoomChoice).
 const PAUSE_PHASE_CHOICE: StringName = &"phase_choice"
-## Dawny ekran Dzialu umow: logika jej nie wklada. Trzyma ja jeszcze scripts/ui/credit_hour_screen.gd – usunac razem
-## z tym ekranem (i z PAUSE_REASONS).
-const PAUSE_CREDIT: StringName = &"credit"
 ## Petla pietra: spotkanie na trasie (EncounterSystem).
 const PAUSE_ENCOUNTER: StringName = &"encounter"
 ## Walka z bossem czeka na decyzje gracza (boss_abilities/_ctx.gd hold): krecenie automatem albo akcja boss_pass.

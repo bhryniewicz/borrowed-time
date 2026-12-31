@@ -105,7 +105,9 @@ func _ready() -> void:
 	_layer.name = "TabLayer"
 	_layer.layer = LAYER
 	add_child(_layer)
-	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: close())
+	EventBus.screen_opened.connect(func(_p: Dictionary) -> void:
+		if not _decree_here():
+			close())
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: close())
 	EventBus.encounter_opened.connect(_on_encounter)
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: close())
@@ -169,13 +171,18 @@ static func blocked() -> String:
 		return "dead"
 	if Run.screen() != &"":
 		return "screen"
-	if not GameAPI.overlay() in [&"", Hourglass.PAUSE_ENCOUNTER]:
+	if not GameAPI.overlay() in [&"", Hourglass.PAUSE_ENCOUNTER] and not _decree_here():
 		return "overlay"
 	if ReelNearMiss.secret or Run.reels == null:
 		return ""
 	if Run.reels.mode != ReelSystem.MODE_NORMAL or Run.reels.survivor_waiting():
 		return "reels"
 	return ""
+
+
+## Wybór Rozporządzenia po umowie: leży na ekranie spotkania, więc ten zostaje pod spodem.
+static func _decree_here() -> bool:
+	return stop_id() == ENCOUNTER and GameAPI.overlay() == YearsSystem.OVERLAY_PICK
 
 
 ## Otwiera ekran `id`; `args` trafiają do `setup`. Nic nie robi, gdy `blocked()` – inny ekran / nakładka / wybór ma

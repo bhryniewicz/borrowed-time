@@ -1,0 +1,371 @@
+[
+  {
+    "id": "boss_fig_iron_stoker",
+    "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker.png",
+    "size": [
+      129,
+      108
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "ok",
+    "filter": "linear",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "Boss losowy 2 na polu (BossFigure): chodzący piec z paleniskiem w brzuchu i kołami zaworów zamiast dłoni; taśmy _idle, _walk, _attack, _hit, _charge, _vent, _die."
+  },
+  {
+    "id": "boss_fig_iron_stoker_idle",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_idle.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 10.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_idle"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "stanie: kocioł oddycha, żar faluje, komin dymi, ręce kołyszą się z opóźnieniem"
+  },
+  {
+    "id": "boss_fig_iron_stoker_walk",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_walk.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 12.35,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_walk"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "loop_px": 68.0,
+    "walk_px_s": 35,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "marsz w prawo: siada całym ciężarem na nogę, żar bucha przy stąpnięciu, ręce i komin spóźniają się za kotłem; stopa w podporze cofa się równo z marszem"
+  },
+  {
+    "id": "boss_fig_iron_stoker_attack",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_attack.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 16,
+    "fps": 14.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 10,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_attack"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "cios: przysiad, oba koła nad głowę, łupnięcie w dół i w przód (hit_frame), wstrząs przez kocioł"
+  },
+  {
+    "id": "boss_fig_iron_stoker_hit",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_hit.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 24.0,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_hit"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "trafienie: odrzut, krata odskakuje, żar bucha, wskazówka manometru skacze (żelazo – bez krwi)"
+  },
+  {
+    "id": "boss_fig_iron_stoker_charge",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_charge.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 12,
+    "fps": 16.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_charge"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "zapowiedź pary: przysiada, drży, koła dociąga do brzucha; prowadzi scripts/ui/boss_fx/iron_stoker.gd"
+  },
+  {
+    "id": "boss_fig_iron_stoker_vent",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_vent.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 22,
+    "fps": 16.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 4,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_vent"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "otwarty ruszt: 0–6 otwarcie (hit_frame = krata na oścież), 7–18 pętla, 19–21 zamknięcie; prowadzi scripts/ui/boss_fx/iron_stoker.gd"
+  },
+  {
+    "id": "boss_fig_iron_stoker_die",
+    "file": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker_die.png",
+    "category": "Animacje",
+    "size": [
+      486,
+      405
+    ],
+    "scale": 1,
+    "display_scale": 0.7849,
+    "filter": "linear",
+    "frames": 28,
+    "fps": 14.0,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 11,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/iron_stoker/boss_fig_iron_stoker.tres",
+    "animations": [
+      "boss_fig_iron_stoker_die"
+    ],
+    "anchor": [
+      227,
+      380
+    ],
+    "figure_h": 344,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/ (chodzący piec z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "śmierć: przegrzanie, rozsadza kratę, kocioł wali się o posadzkę (hit_frame), komin, głowa, ręce i nogi odpadają, żar gaśnie, popiół"
+  }
+]

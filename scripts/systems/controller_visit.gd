@@ -9,6 +9,8 @@
 #  - bonus z tego samego spinu, wybor Ocalonego, otwarta oferta i inne pauzy maja pierwszenstwo: wizyta czeka (QUEUED);
 #  - pusta pula: controller_visit {offer: false} i shackle_skipped, bez wyboru;
 #  - spin bonusowy ma wlasny worek – kontrolera tam nie ma.
+# Druga droga (31.12.2026): kara decree w Dziale umow wzywa Kontrole bez symbolu – call_in(). Ten sam pokaz i oferta jak
+# od jednego kontrolera; bez delay_s, pauza spotkania jej nie wstrzymuje, bezpieczniki automatu sie nie licza.
 # Piasek leci od spinu do otwarcia oferty (decyzja autora 23.12.2026: animacje kosztuja czas), potem pauza shackles.
 # Umowy na boku (SideDealSystem): kazda wizyta uniewaznia jedna (on_controller) – tuz przed oferta, a przy pustej
 # puli od razu; ich podejrzenie podnosi wage symbolu.
@@ -21,6 +23,7 @@ extends RefCounted
 
 const SOURCE := "controller"
 const WHY_VISIT: StringName = &"controller_visit"
+const FROM_REELS: StringName = &"reels"
 const IDLE := "idle"
 const QUEUED := "queued"
 const SHOW := "show"
@@ -30,6 +33,8 @@ var phase: String = IDLE
 var cells: Array[int] = []
 var spin_n: int = 0
 var wait: int = 0
+## Kontrola wezwana umowa (call_in), a nie symbolem.
+var called: bool = false
 ## Bezpieczniki: krecenie ostatniej wizyty (-1 = nie bylo), krecenia zrobione przed tym pietrem, wizyty na pietrze.
 var last_spin: int = -1
 var floor_spin: int = 0
@@ -102,6 +107,24 @@ func request(at: Array[int], spin: int) -> void:
 	_try_begin()
 
 
+## Kontrola wezwana poza automatem (`from` = zrodlo w controller_visit). Bez animacji UI oferta otwiera sie od razu.
+## Wolajacy sprawdza active() i YearsSystem.has_visit_offer().
+func call_in(from: StringName) -> void:
+	cells = []
+	spin_n = Run.reels.spins
+	called = true
+	phase = SHOW
+	wait = 0
+	_announce(true, 0.0, from)
+	if not Hourglass.anim_running(Hourglass.PAUSE_CONTROLLER_ANIM):
+		_finish()
+
+
+func _announce(offer: bool, delay: float, from: StringName) -> void:
+	EventBus.emit(&"controller_visit", {"cells": cells.duplicate(), "spin_n": spin_n, "offer": offer,
+		"delay_s": delay, "source": String(from)})
+
+
 ## Wolane z YearsSystem.tick (takze w pauzie).
 func tick() -> void:
 	if phase == QUEUED:
@@ -117,7 +140,11 @@ func tick() -> void:
 
 ## Pauza (inna decyzja, menu; nie czekanie na PLAY), bonus (takze jego animacja) i Ocalony maja pierwszenstwo.
 ## Ocalony bez dostepnej opcji nie blokuje (nie ma czego wybrac).
+## Wezwana umowa trwa w spotkaniu, wiec jego pauza jej nie wstrzymuje (menu tak).
 func _blocked() -> bool:
+	if called:
+		return Hourglass.pause_reasons().any(func(r: StringName) -> bool:
+			return r != Hourglass.PAUSE_ENCOUNTER and r != Hourglass.PAUSE_WAVE_READY)
 	if Hourglass.is_blocked() or Hourglass.anim_running(Hourglass.PAUSE_REELS_BONUS_ANIM):
 		return true
 	return Run.reels != null and (Run.reels.mode == ReelSystem.MODE_BONUS or Run.reels.survivor_waiting())
@@ -130,8 +157,7 @@ func _try_begin() -> void:
 	var offer := Run.years_sys.has_visit_offer()
 	phase = SHOW if offer else IDLE
 	wait = DB.balance.s_to_ticks(delay)
-	EventBus.emit(&"controller_visit", {"cells": cells.duplicate(), "spin_n": spin_n, "offer": offer,
-		"delay_s": delay if offer else 0.0})
+	_announce(offer, delay if offer else 0.0, FROM_REELS)
 	if not offer:
 		Run.side_deals.on_controller()
 		EventBus.emit(&"shackle_skipped", {"stage": 0, "n": 1, "reason": "pool_empty", "source": SOURCE})
@@ -139,8 +165,9 @@ func _try_begin() -> void:
 
 func _finish() -> void:
 	phase = IDLE
+	called = false
 	Run.side_deals.on_controller()
-	Run.years_sys.open_visit_offer(cells.size())  # od tej chwili pauza shackles
+	Run.years_sys.open_visit_offer(maxi(1, cells.size()))  # od tej chwili pauza shackles
 
 
 ## Snapshot reels.visit.

@@ -28948,7 +28948,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): tablica ostrzegawcza z rogami"
     },
     {
       "id": "route_bad_warning_current",
@@ -28964,7 +28964,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): tablica ostrzegawcza z rogami"
     },
     {
       "id": "route_bad_warning_next",
@@ -28980,7 +28980,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): tablica ostrzegawcza z rogami"
     },
     {
       "id": "route_bad_warning_locked",
@@ -28996,7 +28996,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): tablica ostrzegawcza z rogami"
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): tablica ostrzegawcza z rogami"
     },
     {
       "id": "route_bad_skull_done",
@@ -29125,6 +29125,262 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): rozłamana pieczęć"
+    },
+    {
+      "id": "route_bad_eye_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_eye_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+    },
+    {
+      "id": "route_bad_eye_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_eye_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+    },
+    {
+      "id": "route_bad_eye_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_eye_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+    },
+    {
+      "id": "route_bad_eye_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_eye_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (wpięty): krwawe oko w kolczastych stalowych powiekach"
+    },
+    {
+      "id": "route_bad_hourglass_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_hourglass_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): stłuczona klepsydra, z której wylewa się krew"
+    },
+    {
+      "id": "route_bad_hourglass_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_hourglass_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): stłuczona klepsydra, z której wylewa się krew"
+    },
+    {
+      "id": "route_bad_hourglass_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_hourglass_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): stłuczona klepsydra, z której wylewa się krew"
+    },
+    {
+      "id": "route_bad_hourglass_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_hourglass_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): stłuczona klepsydra, z której wylewa się krew"
+    },
+    {
+      "id": "route_bad_gear_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_gear_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta zębatka z krwią"
+    },
+    {
+      "id": "route_bad_gear_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_gear_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta zębatka z krwią"
+    },
+    {
+      "id": "route_bad_gear_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_gear_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta zębatka z krwią"
+    },
+    {
+      "id": "route_bad_gear_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_gear_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): pęknięta zębatka z krwią"
+    },
+    {
+      "id": "route_bad_claw_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_claw_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): druk rozdarty szponami"
+    },
+    {
+      "id": "route_bad_claw_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_claw_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): druk rozdarty szponami"
+    },
+    {
+      "id": "route_bad_claw_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_claw_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): druk rozdarty szponami"
+    },
+    {
+      "id": "route_bad_claw_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_bad_claw_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); zły event (zapas): druk rozdarty szponami"
     },
     {
       "id": "route_wager_done",

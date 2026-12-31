@@ -252,6 +252,44 @@ function badSeal() {
     same(() => { ext([[s * 4.6, -1.6], [s * 12, -6.4], [s * 11.4, .4], [s * 7, 2.2]], .5, .2, 'ink', s * 3, s * 1.2, 7, { r: [0, 0, -s * .12] }); });
   }
 }
+/** Zły event D: druk firmy rozdarty trzema szponami; rany w papierze krwawią. */
+function badClaw() {
+  ext([[-16, -21], [9, -21], [16, -14], [16, 21], [10, 18.6], [5, 21.4], [-1, 18.8], [-6, 21], [-11, 18.4], [-16, 20.6]], 1.6, .8, 'light', 0, 0, 0);
+  ext([[9, -21], [16, -14], [9, -14]], .8, .4, 'horn', 0, 0, 3);                // zagięty róg
+  ext([[-11.6, -16.6], [3, -16.6], [3, -13.4], [-11.6, -13.4]], .4, .1, 'ink', 0, 0, 3);
+  for (const [x, y, k] of [[-9.6, -.6, .86], [.4, 1.6, 1.06], [10.6, 3, .86]])
+    ext(null, 1.2, .8, 'red', x, y, 6, { t: 1.6, s: [k * .8, k, 1], shape: curve([[8.6, -15.6], [5.8, -4], [2.6, 4], [-1.6, 10.4], [-7.6, 16.4], [-5.4, 7], [-2.8, -1], [1.6, -9]]) });
+  for (const [x, y, l] of [[-9.4, 7, 9], [1.8, 9, 9.6]]) ext(null, 1, .8, 'red', x, y, 6, { t: 1.6, shape: curve([[-1.4, -3], [1.4, -3], [1.2, l * .5], [1.9, l * .85], [0, l], [-1.9, l * .85], [-1.2, l * .5]]) });
+}
+/** Zły event E: zębatka pęknięta na dwie części, po stali spływa krew. */
+function badGear() {
+  const N = 8, out = (a) => { const f = ((a * N / (2 * Math.PI)) % 1 + 1) % 1; return f > .2 && f < .74 ? 20.6 : 15.4; };
+  const piece = (a0, a1, dx, dy, r) => {
+    const p = [], q = [];
+    for (let i = 0; i <= 160; i++) { const a = a0 + (a1 - a0) * i / 160; p.push([Math.cos(a) * out(a), Math.sin(a) * out(a)]); q.push([Math.cos(a) * 6.8, Math.sin(a) * 6.8]); }
+    const zig = (a, s) => [[11.6, .16], [9.4, -.12]].map(([k, d]) => [Math.cos(a + d * s) * k, Math.sin(a + d * s) * k]);
+    ext([...p, ...zig(a1, 1), ...q.reverse(), ...zig(a0, 1).reverse()], 3, 1, 'steel', dx, dy, 0, { t: 1.6, r: [0, 0, r] });
+  };
+  piece(-1.35, .95, 3, -1.4, -.1); piece(.95, 2 * Math.PI - 1.35, -1.2, .8, .02);
+  ext(null, 1, 1, 'red', -1.6, 0, 6, { t: 1.6, shape: curve([[-7.4, 3.6], [-4, 5.8], [0, 6.4], [4.4, 5], [6.6, 2.8], [7.4, 7], [5.2, 9.6], [4.4, 14], [2.6, 14], [2, 10.4], [.6, 11], [0, 19], [-2.2, 21.4], [-4.4, 19], [-4.4, 11.4], [-6.4, 10]]) });
+}
+/** Zły event F: stłuczona klepsydra – z dolnej bańki wylewa się krew zamiast piasku. */
+function badHourglass() {
+  ext([[-13, -16], [13, -16], [13, -10], [8.6, -4.6], [2.6, -.6], [2.6, 1.4], [6, 4], [3.6, 6.6], [7.6, 8.4], [3.4, 11.6], [6, 16], [-13, 16], [-13, 10.6], [-8.6, 5.2], [-2.6, 1.4], [-2.6, -.6], [-8.6, -4.6], [-13, -10]], 2, 1, 'light', 0, 0, 0);
+  ext([[-10, -9.6], [-4, -11], [4, -8.8], [10, -10.2], [7, -5.8], [1.3, -1.8], [1.1, 9], [-1.1, 9], [-1.3, -1.8], [-7, -5.8]], .8, .5, 'red', 0, 0, 4);
+  ext([[13.4, 3.4], [15, 9], [10.4, 7.6]], 1.4, .5, 'light', 0, 0, 2);
+  ext([[-17.4, -22], [17.4, -22], [17.4, -16], [-17.4, -16]], 6, 1, 'crown', 0, 0, 1);
+  ext([[-17.4, 16], [17.4, 16], [17.4, 22], [-17.4, 22]], 6, 1, 'crown', 0, 0, 1);
+  ext(null, 1.2, 1, 'red', 0, 0, 9, { t: 1.6, shape: curve([[-11.4, 16.4], [-9, 12], [-3, 8.6], [2, 8], [6.4, 11.4], [12, 13.8], [19.4, 14.6], [21.6, 18], [21.2, 23.6], [18.8, 25], [16.8, 22.4], [15, 19], [12, 19], [10.6, 22.4], [8.6, 22], [7.6, 18.4], [0, 17.2]]) });
+}
+/** Zły event G: przekrwione oko z pionową źrenicą w stalowych, kolczastych powiekach; płacze krwią. */
+function badEye() {
+  ext([[-23, 0], [-17.6, -6.6], [-17.4, -14.6], [-10.6, -11], [-7, -20], [-1.6, -12.6], [0, -12.8], [1.6, -12.6], [7, -20], [10.6, -11], [17.4, -14.6], [17.6, -6.6], [23, 0], [15.4, 8.4], [7, 12], [0, 13], [-7, 12], [-15.4, 8.4]], 2, 1.2, 'crown', 0, 0, 0, { t: 2 });
+  ext(null, 1, 1.4, 'light', 0, 0, 4, { t: 2, shape: curve([[-18, 0], [-10, -6.4], [0, -8.6], [10, -6.4], [18, 0], [10, 6.6], [0, 8.8], [-10, 6.6]]) });
+  disc(8.2, 1.6, 'red', 0, 0, 8); 
+  ext(null, .5, .3, 'ink', 0, 0, 9, { shape: curve([[0, -7.4], [2.4, 0], [0, 7.4], [-2.4, 0]]) });
+  for (const [x, y, l, w] of [[-9.4, 7.6, 11, 2.2], [5.6, 9.4, 13, 2.6]]) ext(null, 1, .9, 'red', x, y, 8, { t: 1.4, shape: curve([[-w * .7, -1.6], [w * .7, -1.6], [w * .6, l * .5], [w, l * .85], [0, l], [-w, l * .85], [-w * .6, l * .5]]) });
+}
 /** Zakład: wielka moneta z diabelską gębą, z której wyrastają czerwone rogi. */
 function wager() {
   for (const s of [-1, 1]) horn([[s * 7, -5], [s * 14.6, -8.6], [s * 19.4, -14.4], [s * 16.4, -23]], 5.2, 'red', 0, .08);
@@ -307,6 +345,10 @@ else if (kind.startsWith('cap')) {
   if (kind === 'bad_warning') at(W / 2, mid + 1.4, .84, badWarning);
   if (kind === 'bad_skull') at(W / 2, mid + 1.4, .92, badSkull);
   if (kind === 'bad_seal') at(W / 2, mid + .6, .9, badSeal);
+  if (kind === 'bad_claw') at(W / 2, mid + .8, .88, badClaw);
+  if (kind === 'bad_gear') at(W / 2, mid + .6, .9, badGear);
+  if (kind === 'bad_hourglass') at(W / 2, mid + .2, .84, badHourglass);
+  if (kind === 'bad_eye') at(W / 2, mid + .4, .9, badEye);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);

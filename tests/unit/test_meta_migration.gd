@@ -216,3 +216,16 @@ func test_old_wins_open_nothing() -> void:
 	assert_eq(CharacterSystem.marks_of(&"penitent"), ["clean"])
 	Meta.load_from_dict({"schema": 10, "character_goals": {"done_by_character": [1]}})
 	assert_eq(Meta.character_goals, {}, "zepsute pole znika")
+
+
+## Licznik przystankow na pelnym ekranie (napis pod paskiem trasy); stary zapis bez pola = 0.
+func test_full_stops_roundtrip() -> void:
+	Meta.full_stops = 4
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Meta.to_dict()))
+	Meta.reset()
+	assert_eq(Meta.full_stops, 0)
+	Meta.load_from_dict(d)
+	assert_eq(Meta.full_stops, 4)
+	d.erase("full_stops")
+	Meta.load_from_dict(d)
+	assert_eq(Meta.full_stops, 0)

@@ -67,6 +67,7 @@ func test_full_screen_and_the_panel_returns() -> void:
 	assert_gte(s._gear.position.y, stop.hint.get_rect().end.y)
 	assert_null(stop.find_child("Wallet", true, false), "zasobów nie widać")
 	stop.bar.gate.emit_signal(&"pressed")
+	assert_eq(Meta.full_stops, 1)
 	await wait_process_frames(2)
 	assert_eq(tabs.open_tab, &"")
 	assert_true(panel.visible, "panel wrócił")

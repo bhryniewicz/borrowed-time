@@ -13,10 +13,9 @@ const PICK: StringName = &"choice_pick"
 const PATH := "phase.route.choice."
 const FIRM := {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1}
 const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event",
-	"crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
-## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia) i Dzial umow (czegos na kare): takze
-## test_encounters.
-const MEETINGS := ["crystal", "gift", "wager", "saboteur", "broken_drum", "clockmaker"]
+	"crystal", "gift", "wager", "contracts", "saboteur", "broken_drum", "clockmaker"]
+## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia): test_encounters.
+const MEETINGS := ["crystal", "gift", "wager", "contracts", "saboteur", "broken_drum", "clockmaker"]
 ## Sala, drzwi zamiast drugiej sali, sala, horda; drugi plan tylko po to, zeby pierwsze pietro nie mialo bossa glownego.
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
@@ -227,7 +226,12 @@ func test_contracts_only_with_something_to_pay() -> void:
 	_open()
 	Run.crystals = {}
 	Run.blood = 0
+	var decrees: Dictionary = DB.defs[&"decrees"]
+	DB.defs[&"decrees"] = {}
 	assert_false(Choice.mystery_pool(Run.phase).has("contracts"))
+	DB.defs[&"decrees"] = decrees
+	assert_true(Choice.mystery_pool(Run.phase).has("contracts"), "Rozporzadzenie")
+	DB.defs[&"decrees"] = {}
 	Run.crystals = {&"quartz": 1}
 	assert_eq(Choice.mystery_pool(Run.phase)["contracts"], float(DB.balance.get_value(PATH + "mystery.weights.contracts")))
 	DB.balance.override(PATH + "mystery.weights", {"contracts": 1})

@@ -156,8 +156,9 @@ signal encounter_closed(payload: Dictionary)
 ## alembic_escaped; {} po wykupie), broken_drum: dud_next true, clockmaker: cut_s (0 po wykupie).
 @warning_ignore("unused_signal")
 signal encounter_resolved(payload: Dictionary)
-## Podpisana umowa w Dziale umow (kara pobrana, czas doliczony): {index, term, kind (blood|crystal|shackle), amount,
-## crystal ("" | id), shackles [id], sand_s, depth}. Odmowa: samo encounter_closed z used false.
+## Podpisana umowa w Dziale umow (kara pobrana, czas doliczony): {index, term, kind (blood|crystal|decree), amount,
+## crystal ("" | id), sand_s, depth}. Kara decree: zaraz potem controller_visit z source contracts.
+## Odmowa: samo encounter_closed z used false.
 @warning_ignore("unused_signal")
 signal contract_signed(payload: Dictionary)
 ## Wymiana u Pasera (po currency_changed albo crystal_spent i po crystal_gained): {index, pay
@@ -692,7 +693,8 @@ signal rings_shuffled(payload: Dictionary)
 # M9 – Lata, Niepokoj, Kajdany, Scena Demona, koniec gry, Ostatnia Szansa (API.md §3)
 ## Wizyta kontrolera (ControllerVisit; symbol na automacie, po reels_spun i wyplacie; przy bonusie albo Ocalonym z tego
 ## samego spinu – dopiero po nich): {cells (pola siatki 0–8), spin_n, offer (false = pula pusta, wyboru nie bedzie),
-## delay_s}. Piasek leci (animacja kosztuje czas); pauza dopiero z otwarciem wyboru: shackle_offer {source "controller",
+## delay_s, source (reels | contracts = kara z Dzialu umow: cells [], delay_s 0, trwa w pauzie encounter)}.
+## Piasek leci (animacja kosztuje czas); pauza dopiero z otwarciem wyboru: shackle_offer {source "controller",
 ## stage 0, decrees {id: konkret kary – DecreeOffer.build}} + screen_opened –
 ## po delay_s albo, gdy UI zglosi PAUSE_CONTROLLER_ANIM (push_pause), zaraz po pop_pause.
 @warning_ignore("unused_signal")

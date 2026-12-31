@@ -1,6 +1,8 @@
 # RouteStop – nakładka przystanku trasy na cały ekran (Sklep, spotkanie; autor 30.12.2026): pasek trasy (RouteBar) na
-# środku ekranu, wózek podjeżdża z poprzedniego węzła; pod paskiem jak iść dalej, w prawym górnym rogu przycisk menu;
-# zasobów nie widać (decyzja autora 30.12.2026).
+# środku ekranu, wózek podjeżdża z poprzedniego węzła; w prawym górnym rogu przycisk menu; zasobów nie widać (decyzja
+# autora 30.12.2026). Napis pod paskiem, jak iść dalej (autor 31.12.2026): od razu tylko na pierwszych
+# `ui.route_hint_times` takich przystankach w całej grze (Meta.full_stops), potem dopiero, gdy gracz może iść, a przez
+# `ui.route_hint_idle_s` s niczego nie rusza – wtedy zostaje do wyjścia.
 # Dokłada go PanelTabs; znika razem z ekranem. Tylko czyta `Run.phase`.
 extends Control
 
@@ -15,6 +17,8 @@ const HINT_PX := 20
 var bar: ROUTE = BAR.instantiate()
 var hint: Label
 var _t := 0.0
+var _taught := false  # gracz zna już przejście: napis tylko po bezczynności
+var _idle := 0.0  # s bez ruchu, odkąd można iść dalej
 
 
 func _init() -> void:
@@ -26,6 +30,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bar)
 	bar.pressed.connect(GO_NEXT.go)
+	_taught = Meta.full_stops >= int(DB.balance.get_value("ui.route_hint_times", 0))
 	_add_hint()
 	add_child(HudMenuCorner.new())
 	_process(0.0)
@@ -35,13 +40,27 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	bar.visible = ROUTE.allowed() and Run.is_alive and Run.phase != null
-	hint.visible = bar.visible
+	_sync_hint(delta)
 	if not bar.visible:
 		return
 	_t += delta
 	bar.max_w = size.x - TITLE_W * 2.0
 	bar.sync(Run.phase.to_json(), _t, delta)
 	bar.center_in(size.x)
+
+
+## Bez `GO_NEXT.allowed()` (umowa czeka na wybór Rozporządzenia, menu) i w trakcie animacji spotkania (`locked`) nie ma
+## dokąd iść.
+func _sync_hint(delta: float) -> void:
+	var can := bar.visible and GO_NEXT.allowed()
+	_idle = _idle + delta if can and not bar.gate.locked else 0.0
+	if _idle >= float(DB.balance.get_value("ui.route_hint_idle_s", 0.0)):
+		_taught = false
+	hint.visible = can and not _taught
+
+
+func _input(_e: InputEvent) -> void:
+	_idle = 0.0
 
 
 ## Jak wyjść – tuż pod paskiem trasy.

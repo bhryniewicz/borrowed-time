@@ -18,8 +18,10 @@ const COLS := [["ZALICZONY", 1, 2, false, false], ["BIEŻĄCY", 1, 1, false, fal
 const ROWS := [["Walka", "battle", ""], ["Sklep", "shop", ""], ["Pokój „?”", "mystery", ""],
 	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DOBRY – A\npodkowa\n(wpięta)", "gift", "good_horseshoe"],
 	["DOBRY – B\nkoniczyna", "gift", "good_clover"], ["DOBRY – C\npieczęć\nz aureolą", "gift", "good_halo"],
-	["ZŁY – A\nostrzeżenie\n(wpięty)", "saboteur", "bad_warning"], ["ZŁY – B\nczaszka", "saboteur", "bad_skull"],
-	["ZŁY – C\nzłamana\npieczęć", "saboteur", "bad_seal"]]
+	["ZŁY – A\nkrwawe oko\n(wpięty)", "saboteur", "bad_eye"],
+	["ZŁY\nklepsydra", "saboteur", "bad_hourglass"], ["ZŁY\nzębatka", "saboteur", "bad_gear"],
+	["ZŁY\nrozdarty druk", "saboteur", "bad_claw"], ["ZŁY\nostrzeżenie", "saboteur", "bad_warning"],
+	["ZŁY – B\nczaszka", "saboteur", "bad_skull"], ["ZŁY – C\nzłamana\npieczęć", "saboteur", "bad_seal"]]
 
 var _view := SubViewport.new()
 

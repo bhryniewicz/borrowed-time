@@ -3,9 +3,16 @@
 # (ChoiceFullscreen; tyle, ile kart w `run.years_state.offer.cards`), z nagłówkiem jak każdy wybór.
 # Od zdarzenia do kartek trzyma znacznik `Hourglass.PAUSE_CONTROLLER_ANIM` (piasek leci; oferta czeka na `forms_due`).
 # Wybór: pieczątka po kliknięciu → `pick_shackle`, gdy kartki zgasną. Przy pustej puli Kajdan samo wejście bez kartek.
+# Kontrola z Działu umów (`source` = contracts): ten sam pokaz i kartki nad pełnym ekranem spotkania – rusza, gdy
+# pieczątka na umowie już stoi (SIGN_S); pauza spotkania jej nie wstrzymuje, menu tak.
+# Wczytane życie z otwartą ofertą: same kartki, bez wejścia.
 # Oferty z progów fal otwiera jak dotąd Piwnica (ShacklePickScreen); ona też woła `open_cards()`, gdy `owns_offer()`.
 class_name ControllerVisitFlow
 extends Node
+
+const Contracts := preload("res://scripts/systems/encounters/contracts.gd")
+const SIGN_S := 0.8  # tyle widać podpisaną umowę przed syrenami
+const OWN_PAUSES: Array[StringName] = [Hourglass.PAUSE_ENCOUNTER, Hourglass.PAUSE_WAVE_READY]
 
 var grid: ReelGrid
 var fx: ControllerVisitFx
@@ -13,6 +20,8 @@ var fx: ControllerVisitFx
 var _cell := -1
 var _waiting := false  # wizyta zgłoszona, bębny jeszcze w ruchu
 var _offer := false
+var _signed := false  # wezwana umową, nie symbolem
+var _hold := 0.0
 var _layer: CanvasLayer
 var _choice: ChoiceFullscreen
 var _picked := ""
@@ -28,7 +37,10 @@ func _ready() -> void:
 	add_child(_layer)
 	EventBus.controller_visit.connect(_on_visit)
 	EventBus.life_started.connect(func(_p: Dictionary) -> void: reset())
-	EventBus.run_loaded.connect(func(_p: Dictionary) -> void: reset())
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void:
+		reset()
+		if owns_offer():
+			open_cards())
 	EventBus.life_ended.connect(func(_p: Dictionary) -> void: reset())
 
 
@@ -62,16 +74,28 @@ func _on_visit(p: Dictionary) -> void:
 	var cells: Array = p.get("cells", [])
 	_cell = int(cells[0]) if not cells.is_empty() else -1
 	_offer = bool(p.get("offer", false))
+	_signed = str(p.get("source", "")) == String(Contracts.SOURCE)
+	_hold = SIGN_S if _signed else 0.0
 	_waiting = true
 	if _offer and not Hourglass.anim_running(Hourglass.PAUSE_CONTROLLER_ANIM):
 		Hourglass.push_pause(Hourglass.PAUSE_CONTROLLER_ANIM)
 	fx.prepare()
 
 
-func _process(_delta: float) -> void:
-	if _waiting and not Hourglass.is_blocked() and (grid == null or not grid.busy()):
+func _process(delta: float) -> void:
+	if not _waiting or _held() or (grid != null and grid.busy()):
+		return
+	_hold -= delta
+	if _hold <= 0.0:
 		_waiting = false
 		fx.play(grid, _cell)
+
+
+## Inna decyzja albo menu ma pierwszeństwo; umowa trwa w spotkaniu, więc jego pauza się nie liczy.
+func _held() -> bool:
+	if not _signed:
+		return Hourglass.is_blocked()
+	return Hourglass.pause_reasons().any(func(r: StringName) -> bool: return not r in OWN_PAUSES)
 
 
 func _on_forms_due() -> void:

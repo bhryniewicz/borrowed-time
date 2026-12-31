@@ -1,14 +1,16 @@
 extends GutTest
 # Dzial umow (encounters/contracts.gd, autor 30.12.2026): spotkanie tylko pod „?” – dodatkowy czas za jedna z kar albo
-# odmowa bez skutkow, bez hazardu. Reguly samych kar: test_credit_system.
+# odmowa bez skutkow, bez hazardu. Kara decree wzywa Kontrole i trzyma spotkanie do wyboru Rozporzadzenia.
+# Reguly samych kar: test_credit_system.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Encounter := preload("res://scripts/systems/encounter_system.gd")
 const MYSTERY := "phase.route.choice.mystery.weights"
 const LEAVE: StringName = &"leave_encounter"
-const NAMES := ["encounter_closed", "contract_signed", "sand_added", "coin_tossed"]
-const SHACKLES := {"years.shackles_offered": true}
+const NAMES := ["encounter_closed", "contract_signed", "sand_added", "coin_tossed", "controller_visit",
+	"shackle_offer", "shackle_picked", "shackle_skipped"]
+const DECREE := 2  # indeks kary w credit.terms
 
 var rec: RefCounted
 var _floors: Dictionary
@@ -76,17 +78,17 @@ func _signable() -> Array:
 
 
 func test_contracts_content_shows_every_penalty() -> void:
-	_contracts({"blood": 250, "crystals": {"onyx": 1, "quartz": 1}}, SHACKLES)
+	_contracts({"blood": 250, "crystals": {"onyx": 1, "quartz": 1}})
 	var d: Dictionary = _met()["data"]
 	assert_eq(d["seconds"], CreditSystem.sand_s())
-	assert_eq(d["terms"].map(func(t: Dictionary) -> String: return t["kind"]), ["blood", "crystal", "shackle"])
+	assert_eq(d["terms"].map(func(t: Dictionary) -> String: return t["kind"]), ["blood", "crystal", "decree"])
 	assert_eq(d["terms"].map(func(t: Dictionary) -> bool: return t["affordable"]), [true, true, true])
 	assert_eq(d["terms"][1]["crystal"], "quartz", "przepadnie najtanszy")
 	for key: String in [d["name_key"], d["desc_key"]] + d["terms"].map(func(t: Dictionary) -> String:
 			return t["label_key"]):
 		assert_ne(tr(key), key)
 	assert_eq(_action_of(&"contracts_sign").map(func(a: Dictionary) -> Dictionary: return a["cost"]),
-		[{"blood": 250}, {"crystal": 1}, {"shackle": 1}])
+		[{"blood": 250}, {"crystal": 1}, {"decree": 1}])
 	assert_ne(tr("ACTION_CONTRACTS_SIGN"), "ACTION_CONTRACTS_SIGN")
 
 
@@ -94,27 +96,104 @@ func test_contracts_content_shows_every_penalty() -> void:
 func test_contracts_sign_each_penalty() -> void:
 	var gain := DB.balance.s_to_ticks(CreditSystem.sand_s())
 	for i in 3:
-		_contracts({"blood": 300, "crystals": {"quartz": 2}}, SHACKLES)
+		_contracts({"blood": 300, "crystals": {"quartz": 2}})
 		var sand := Run.sand_ticks
 		assert_true(_decide(&"contracts_sign", {"index": i}))
 		assert_eq(Run.sand_ticks - sand, gain)
-		assert_eq([Run.blood, Run.crystal_count(&"quartz"), Run.years_sys.shackles.size()],
-			[50 if i == 0 else 300, 1 if i == 1 else 2, 1 if i == 2 else 0])
+		assert_eq([Run.blood, Run.crystal_count(&"quartz")], [50 if i == 0 else 300, 1 if i == 1 else 2])
 		var told: Dictionary = _of("contract_signed").back()
 		assert_eq([told["index"], told["kind"], told["sand_s"]],
-			[i, ["blood", "crystal", "shackle"][i], CreditSystem.sand_s()])
-		assert_eq(_met()["result"]["shackles"], Run.years_sys.shackles.map(func(id: StringName) -> String:
-			return String(id)))
+			[i, ["blood", "crystal", "decree"][i], CreditSystem.sand_s()])
 		assert_eq(_of("sand_added").back()["source"], "contracts")
 		assert_eq(_action_of(&"contracts_sign"), [], "jeden podpis")
+		assert_eq(_met()["waiting"], "decree" if i == DECREE else "")
+		if i == DECREE:
+			assert_true(_pick_decree())
 		assert_true(_decide(LEAVE))
 		assert_true(_of("encounter_closed").back()["used"])
 		Flow.stop()
 	assert_eq(_of("coin_tossed"), [], "bez hazardu")
 
 
+func _offer() -> Dictionary:
+	return GameAPI.snapshot()["run"]["years_state"]["offer"]
+
+
+func _pick_decree() -> bool:
+	return _decide(&"pick_shackle", {"shackle": _offer()["cards"][0]["id"]})
+
+
+## Podpis od razu otwiera zwykla oferte kontrolera; spotkanie konczy sie dopiero po wyborze.
+func test_decree_opens_the_controller_offer() -> void:
+	_contracts({"blood": 300, "souls": 100, "scrap": 5, "crystals": {"quartz": 2}})
+	assert_true(_decide(&"contracts_sign", {"index": DECREE}))
+	var visit: Dictionary = _of("controller_visit").back()
+	assert_eq([visit["source"], visit["cells"], visit["offer"]], ["contracts", [], true])
+	assert_eq(_of("shackle_offer").size(), 1)
+	assert_eq([_offer()["source"], _offer()["cards"].size()], ["controller", ControllerVisit.choices_for(1)])
+	assert_eq(GameAPI.overlay(), &"shackles")
+	assert_eq([_action_of(&"pick_shackle").size(), _action_of(LEAVE)], [_offer()["cards"].size(), []])
+	assert_false(_offer()["cards"].any(func(c: Dictionary) -> bool: return c["id"] == "end_floor"))
+	assert_false(_decide(LEAVE), "najpierw wybor")
+	assert_false(GameAPI.snapshot()["run"]["phase"]["can_advance"])
+	var sand := Run.sand_ticks
+	GameAPI.advance(40)
+	assert_eq(Run.sand_ticks, sand, "zegar stoi")
+	assert_true(_pick_decree())
+	assert_eq(_of("shackle_picked").size(), 1)
+	assert_eq([_met()["kind"], _met()["done"], _met()["waiting"], _offer()], ["contracts", true, "", {}])
+	assert_eq(GameAPI.overlay(), Hourglass.PAUSE_ENCOUNTER)
+	assert_true(GameAPI.snapshot()["run"]["phase"]["can_advance"])
+	assert_true(_decide(LEAVE))
+	assert_eq(Run.phase.phase, PhaseSystem.BREAK)
+
+
+## Ekran gra wejscie kontrolera: oferta czeka na koniec pokazu mimo pauzy spotkania, menu ja wstrzymuje.
+func test_decree_waits_for_the_animation() -> void:
+	_contracts({"blood": 300})
+	var hold := func(_p: Dictionary) -> void: Hourglass.push_pause(Hourglass.PAUSE_CONTROLLER_ANIM)
+	EventBus.controller_visit.connect(hold)
+	assert_true(_decide(&"contracts_sign", {"index": DECREE}))
+	EventBus.controller_visit.disconnect(hold)
+	GameAPI.advance(40)
+	assert_eq([_of("shackle_offer").size(), _met()["waiting"]], [0, "decree"])
+	assert_eq(_action_of(LEAVE).map(func(a: Dictionary) -> Array: return [a["enabled"], a["why_disabled"]]),
+		[[false, &"pick_decree"]])
+	assert_false(GameAPI.snapshot()["run"]["phase"]["can_advance"])
+	assert_false(_decide(LEAVE))
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	_decide(&"open_menu")
+	Hourglass.pop_pause(Hourglass.PAUSE_CONTROLLER_ANIM)
+	GameAPI.advance(5)
+	assert_eq(_of("shackle_offer").size(), 0, "menu")
+	_decide(&"resume")
+	GameAPI.advance(1)
+	assert_eq(_of("shackle_offer").size(), 1)
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	GameAPI.advance(1)
+	assert_eq([_offer().is_empty(), _met()["waiting"]], [false, "decree"], "zapis w czasie pokazu")
+	assert_true(_pick_decree())
+	assert_true(_decide(LEAVE))
+
+
+## Bez wykonalnego Rozporzadzenia kary nie ma; pytanie o to niczego nie losuje.
+func test_decree_needs_an_offer() -> void:
+	_contracts({"blood": 300})
+	var rng := JSON.stringify(Rng.state())
+	for _i in 5:
+		GameAPI.available_actions()
+	assert_eq(JSON.stringify(Rng.state()), rng)
+	assert_eq(_signable()[DECREE], true)
+	(DB.defs[&"decrees"] as Dictionary).clear()
+	assert_eq(_action_of(&"contracts_sign")[DECREE]["why_disabled"], &"no_decree")
+	assert_eq(Encounter.Contracts.draw()["terms"][DECREE]["affordable"], false)
+	assert_false(_decide(&"contracts_sign", {"index": DECREE}))
+	for key: String in ["WHY_NO_DECREE", "WHY_PICK_DECREE", "WHY_CONTROLLER_VISIT"]:
+		assert_ne(tr(key), key)
+
+
 func test_contracts_refusal_costs_nothing() -> void:
-	_contracts({"blood": 300, "crystals": {"quartz": 1}}, SHACKLES)
+	_contracts({"blood": 300, "crystals": {"quartz": 1}})
 	var before := [_wallet(), Run.sand_ticks, Run.years_sys.shackles.size()]
 	assert_true(_decide(LEAVE))
 	assert_eq([_wallet(), Run.sand_ticks, Run.years_sys.shackles.size()], before)
@@ -124,21 +203,27 @@ func test_contracts_refusal_costs_nothing() -> void:
 
 func test_contracts_blocked_penalties_have_reasons() -> void:
 	_contracts({"blood": 249, "crystals": {"quartz": 1}})
+	(DB.defs[&"decrees"] as Dictionary).clear()
+	Run.phase.encounter.data = Encounter.Contracts.draw()
 	assert_eq(_signable(), [false, true, false])
 	assert_eq(_action_of(&"contracts_sign").map(func(a: Dictionary) -> StringName: return a["why_disabled"]),
-		[&"no_currency", &"", &"no_shackle"])
+		[&"no_currency", &"", &"no_decree"])
 	assert_eq(_met()["data"]["terms"].map(func(t: Dictionary) -> String: return t["why"]["key"]),
-		["WHY_NO_CURRENCY", "", "WHY_NO_SHACKLE"])
+		["WHY_NO_CURRENCY", "", "WHY_NO_DECREE"])
 	assert_false(_decide(&"contracts_sign", {"index": 0}))
 	assert_false(_met()["done"], "nieudana proba niczego nie zamyka")
 
 
 ## Gracz bez zadnej kary do wyboru nie trafia do Dzialu umow.
 func test_contracts_stay_away_when_nothing_can_be_paid() -> void:
-	_start(["mystery"], {MYSTERY: {"contracts": 1, "standard": 0.000001}})
-	assert_eq(Run.phase.phase, PhaseSystem.BREAK, "zwykla sala")
+	_start([])
+	for id: Variant in (DB.defs[&"decrees"] as Dictionary).keys():
+		if id != &"end_floor":
+			(DB.defs[&"decrees"] as Dictionary).erase(id)
+	assert_true(Run.years_sys.has_visit_offer(), "koniec pietra wrecza tylko automat")
 	assert_false(Encounter.can_open("contracts", []))
 	assert_eq(Encounter.Contracts.draw(), {})
+	assert_false(PhaseSystem.RoomChoice.mystery_pool(Run.phase).has("contracts"))
 	Run.blood = 250
 	assert_true(Encounter.can_open("contracts", []))
 	DB.balance.override("phase.time_sources", ["reels"])
@@ -161,8 +246,17 @@ func test_contracts_save_in_the_middle_and_bots() -> void:
 		assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
 		assert_true(JSON.stringify(Run.snapshot()) == before, "po wczytaniu")
 		Flow.stop()
+	for bot_seed in 12:
+		_contracts({"blood": 300, "crystals": {"quartz": 1}})
+		var picker := BotBase.new(bot_seed)
+		picker.contract_chance = 1.0
+		picker.encounter_step()
+		assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER)
+		Flow.stop()
+	assert_gt(_of("shackle_picked").size(), 0, "bot wybiera tez Rozporzadzenie")
 	for chance: float in [0.0, 1.0]:
 		_contracts({"blood": 300})
+		(DB.defs[&"decrees"] as Dictionary).clear()
 		var bot := BotBase.new(3)
 		bot.contract_chance = chance
 		bot.encounter_step()

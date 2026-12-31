@@ -37,6 +37,24 @@ static func roll(n: int, debuffs: Array[StringName]) -> Dictionary:
 	return out
 
 
+## Czy da sie zlozyc choc jeden druk z kara: warunki build() bez losowania. `skip` – rodzaj, ktory sie nie liczy.
+static func possible(skip: StringName = &"") -> bool:
+	return DB.all(&"decrees").any(func(d: DecreeDef) -> bool: return d.kind != skip and _can_build(d))
+
+
+static func _can_build(def: DecreeDef) -> bool:
+	match def.kind:
+		DecreeDef.BLOCK_PERK:
+			return not _perks().is_empty()
+		DecreeDef.TAKE_MACHINE:
+			return not _machines().is_empty()
+		DecreeDef.TAKE_CRYSTALS:
+			return _stock().size() + _worn().size() >= maxi(1, def.crystals_min)
+		DecreeDef.TAKE_CURRENCY:
+			return not _currency(def, true).is_empty()
+	return def.kind == DecreeDef.END_FLOOR and not _end_floor().is_empty()
+
+
 ## Wykonalna kara wg wag spoza grup `used` (dopisuje swoja) albo {}.
 static func _draw(used: Array[StringName], solo: bool, relaxed: bool) -> Dictionary:
 	var pool: Array = DB.all(&"decrees").filter(func(d: DecreeDef) -> bool:
@@ -127,8 +145,12 @@ static func validate(keys: Dictionary) -> Array[String]:
 
 # --- konkrety --------------------------------------------------------------------------------------------------
 
+static func _perks() -> Array:
+	return Run.perks.filter(PerkBlock.can_block)
+
+
 static func _perk() -> Dictionary:
-	var list: Array = Run.perks.filter(PerkBlock.can_block)
+	var list := _perks()
 	if list.is_empty():
 		return {}
 	var id: StringName = list[Rng.randi_range(STREAM, 0, list.size() - 1)]
@@ -137,10 +159,14 @@ static func _perk() -> Dictionary:
 
 
 ## Pulapki, ktore wolno rozebrac (can_dismantle: nie pracuje i nie jest ostatnia dzialajaca).
-static func _machine(def: DecreeDef) -> Dictionary:
-	var list: Array = Run.machines.instances.filter(func(m: MachineSystem.MachineInst) -> bool:
+static func _machines() -> Array:
+	return Run.machines.instances.filter(func(m: MachineSystem.MachineInst) -> bool:
 		return Run.machines.instances.size() > 1 and bool(Run.machines.can_dismantle(m.id)["ok"]) \
 			and DB.machine(m.def_id) != null)
+
+
+static func _machine(def: DecreeDef) -> Dictionary:
+	var list := _machines()
 	if list.is_empty():
 		return {}
 	var m: MachineSystem.MachineInst = list[0]
@@ -161,17 +187,27 @@ static func _price(m: MachineSystem.MachineInst) -> Array:
 	return [d.cost_blood + d.cost_souls, d.cost_scrap, d.cost_sand_s]
 
 
-## Najpierw zapas, potem krysztaly w pulapkach (w kazdej grupie losowe).
-static func _crystals(def: DecreeDef) -> Dictionary:
+static func _stock() -> Array:
 	var stock: Array = []
 	for d: Dictionary in [Run.crystals, Run.crystals_machines_only]:
 		for id: Variant in d:
 			for _i in int(d[id]):
 				stock.append({"crystal": str(id), "from": FROM_STOCK, "machine": -1})
+	return stock
+
+
+static func _worn() -> Array:
 	var worn: Array = []
 	for m in Run.machines.instances:
 		for id in m.crystals():
 			worn.append({"crystal": String(id), "from": FROM_MACHINE, "machine": m.id})
+	return worn
+
+
+## Najpierw zapas, potem krysztaly w pulapkach (w kazdej grupie losowe).
+static func _crystals(def: DecreeDef) -> Dictionary:
+	var stock := _stock()
+	var worn := _worn()
 	if stock.size() + worn.size() < def.crystals_min:
 		return {}
 	Rng.shuffle(STREAM, stock)

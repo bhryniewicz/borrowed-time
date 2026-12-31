@@ -127,5 +127,4 @@ func test_old_run_save_fields_ignored() -> void:
 func test_shackles_off_by_default() -> void:
 	DB.reset_overrides()
 	assert_true(ys.wearable().is_empty())
-	assert_eq(ys.wear_random(&"test"), &"")
 	assert_true(ys.has_visit_offer(), "kary zostaja")

@@ -1,6 +1,7 @@
 # Dział umów (tylko pod „?”; autor 30.12.2026: event zamiast karteczki w sali, bez hazardu): pełny ekran z urzędnikiem,
 # po prawej jeden druk (contracts_card.gd). Odmowa = wyjście paskiem trasy. Dane i akcje: run.phase.encounter,
-# `contracts_sign`.
+# `contracts_sign`. Kara `decree` wzywa Kontrolę: jej oprawę i wybór Rozporządzenia kładzie nad tym ekranem
+# ControllerVisitFlow, a pasek trasy puszcza dalej dopiero po wyborze (`run.phase.can_advance`).
 extends Control
 
 const Bits := preload("res://scripts/ui/encounter/encounter_bits.gd")

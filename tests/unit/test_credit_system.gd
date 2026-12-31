@@ -9,7 +9,6 @@ const SOURCE: StringName = &"contracts"
 
 func before_each() -> void:
 	Calm.apply()
-	DB.balance.override("years.shackles_offered", true)
 	EventBus.disable_log()
 	GameAPI.end_life(&"test")
 	Flow.reset_between()
@@ -38,7 +37,7 @@ func test_blood_takes_the_amount_and_adds_time() -> void:
 	var sand := Run.sand_ticks
 	var out := CreditSystem.settle(_term("blood"), SOURCE)
 	assert_eq([Run.blood, Run.sand_ticks - sand], [0, DB.balance.s_to_ticks(CreditSystem.sand_s())])
-	assert_eq([out["term"], out["amount"], out["crystal"], out["shackles"]], ["blood", need, "", []])
+	assert_eq([out["term"], out["amount"], out["crystal"]], ["blood", need, ""])
 
 
 func test_crystal_is_the_cheapest_owned() -> void:
@@ -50,13 +49,14 @@ func test_crystal_is_the_cheapest_owned() -> void:
 	assert_eq(Run.crystals, {&"onyx": 1})
 
 
-func test_shackle_worn_now() -> void:
-	var out := CreditSystem.settle(_term("shackle"), SOURCE)
-	assert_eq(Run.years_sys.shackles.size(), 1)
-	assert_eq(out["shackles"], [String(Run.years_sys.shackles[0])])
-	assert_eq(Run.years_sys.unrest_stage, 0, "etapy Niepokoju bez zmian")
-	DB.balance.override("years.shackles_offered", false)
-	assert_eq(CreditSystem.term_why(_term("shackle")), &"no_shackle", "pusta pula")
+func test_decree_only_when_one_can_be_issued() -> void:
+	Run.blood = 100
+	assert_eq(CreditSystem.term_why(_term("decree")), &"")
+	Run.years_sys.visit.phase = ControllerVisit.QUEUED
+	assert_eq(CreditSystem.term_why(_term("decree")), &"controller_visit", "jedna Kontrola naraz")
+	Run.years_sys.visit.phase = ControllerVisit.IDLE
+	(DB.defs[&"decrees"] as Dictionary).clear()
+	assert_eq(CreditSystem.term_why(_term("decree")), &"no_decree")
 
 
 func test_data_is_valid() -> void:

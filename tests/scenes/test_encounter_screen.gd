@@ -167,6 +167,42 @@ func _check_full(panel: SidePanelJ4, kind: String) -> void:
 	assert_true(panel.visible, "panel wrócił")
 
 
+## Napis pod paskiem trasy: od razu tylko na pierwszych przystankach w grze, potem po bezczynności – i zostaje.
+func test_route_hint_only_until_learned() -> void:
+	var times := int(DB.balance.get_value("ui.route_hint_times"))
+	var idle := float(DB.balance.get_value("ui.route_hint_idle_s"))
+	for passed: int in [times - 1, times]:
+		var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
+			{"kind": "wave", "count": 1, "stops": ["gift"], "template": "standard"},
+			{"kind": "horde", "count": 1, "stops": [], "template": ""}]
+		Flow.start({}, [plan, plan])
+		Meta.full_stops = passed
+		assert_true(Flow.until(PhaseSystem.CLEARED))
+		Flow.go_on()
+		await wait_process_frames(3)
+		var stop: Control = tabs._screen.get_node("RouteStop")
+		stop.set_process(false)
+		assert_eq(stop.hint.visible, passed < times, "po %d przystankach" % passed)
+		if passed == times:
+			stop.bar.gate.locked = true
+			stop._process(idle)
+			assert_false(stop.hint.visible, "trwa animacja – jeszcze nie ma dokąd iść")
+			stop.bar.gate.locked = false
+			stop._process(idle * 0.9)
+			stop._input(InputEventMouseMotion.new())
+			stop._process(idle * 0.9)
+			assert_false(stop.hint.visible, "ruch liczy od nowa")
+			stop._process(idle * 0.2)
+			assert_true(stop.hint.visible, "gracz stoi")
+			stop._input(InputEventMouseMotion.new())
+			stop._process(0.1)
+			assert_true(stop.hint.visible, "zostaje do wyjścia")
+		stop.bar.gate.emit_signal(&"pressed")
+		assert_eq(Meta.full_stops, passed + 1)
+		await wait_process_frames(2)
+		Flow.stop()
+
+
 func test_crystal_trade_too_expensive() -> void:
 	var s := await _meet("crystal", POOR)
 	for b: Button in s.view.buttons:
@@ -346,7 +382,8 @@ func test_contracts_show_the_time_and_the_penalties() -> void:
 	for i in s.view.buttons.size():
 		var f: Control = s.view.buttons[i]
 		var t: Dictionary = d["terms"][i]
-		assert_eq(f.count.text, str(int(t["amount"])))
+		assert_eq(f.count.text, tr("ENCOUNTER_CONTRACTS_DECREE") if t["kind"] == EncounterBits.DECREE
+			else str(int(t["amount"])))
 		assert_eq(f.available(), t["affordable"])
 		assert_eq(f.count.get_theme_color(&"font_color"), Pal.INK if t["affordable"] else Pal.BLOOD)
 		if not t["affordable"]:
@@ -365,6 +402,45 @@ func test_contracts_signed_by_the_stamp() -> void:
 	assert_eq(s.view.buttons[0].count.text, "−%d" % price)
 	assert_null(s.view.buttons[1].find_child("Stamp", true, false))
 	assert_false(s.view.buttons.any(func(b: Control) -> bool: return b.available()), "jeden podpis")
+
+
+## Trzecia kara: Kontrola z tą samą oprawą i kartkami co po symbolu, na ekranie umowy; pasek puszcza po wyborze.
+func test_contracts_decree_calls_the_controller_on_the_same_screen() -> void:
+	var flow := ControllerVisitFlow.new()
+	add_child_autofree(flow)
+	EventBus.screen_opened.connect(func(_p: Dictionary) -> void: flow.open_cards())  # w grze robi to Piwnica
+	watch_signals(flow.fx)
+	var s := await _meet("contracts")
+	var gate: Control = s.get_node("RouteStop").bar.gate
+	var field: Control = s.view.buttons[-1]
+	var sign_icon: TextureRect = autofree(EncounterBits.icon(EncounterBits.DECREE, "", 84.0, Vector2.ZERO))
+	assert_eq(field.icon.texture, sign_icon.texture)
+	field.press()
+	assert_eq(_met()["waiting"], "decree")
+	assert_eq(field.count.text, tr("ENCOUNTER_CONTRACTS_DECREE"), "bez minusa")
+	await wait_seconds(0.3)  # przystanek sprawdza stan co 0,2 s
+	assert_signal_not_emitted(flow.fx, "alarm", "najpierw widać pieczątkę")
+	assert_false(gate.visible)
+	assert_false(s.get_node("RouteStop").hint.visible)
+	await wait_for_signal(flow.fx.forms_due, 3.0)
+	assert_signal_emitted(flow.fx, "alarm")
+	GameAPI.advance(3)
+	await wait_process_frames(3)
+	assert_eq(tabs._screen, s, "ekran umowy zostaje pod kartkami")
+	var cards := flow.choice().forms()
+	assert_eq(cards.size(), 3)
+	assert_gte(cards[0].position.x, 0.0)
+	assert_lte(cards[2].position.x + ChoiceSheet.SIZE.x + ChoiceSheet.SHADOW.x, EncounterBits.SHEETS_RIGHT)
+	assert_false(gate.visible, "wybór czeka")
+	flow.choice().pick(1)
+	await wait_until(func() -> bool: return flow.choice() == null, 3.0)
+	await wait_seconds(0.3)
+	assert_eq(_met()["waiting"], "")
+	assert_eq(tabs._screen, s)
+	assert_true(gate.visible)
+	assert_true(s.get_node("RouteStop").hint.visible)
+	gate.emit_signal(&"pressed")
+	assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER)
 
 
 ## Pola Zakładu to ten sam komponent co na raporcie: ta sama wysokość, tusz i reakcja na najechanie.

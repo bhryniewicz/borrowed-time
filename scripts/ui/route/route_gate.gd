@@ -30,8 +30,10 @@ const HALOS := {"wager": Pal.BLOOD}
 ## dalsze to warianty zapasowe, na końcu dawne znaki Daru.
 const GOOD_LOOKS: Array[String] = ["good_horseshoe", "good_clover", "good_halo", "gift_parcel", "gift_palm",
 	"gift_flame"]
-## Znak złego eventu: tablica ostrzegawcza z rogami; dalsze zapasowe. Złe są tylko pod „?”, więc znak widać po odkryciu.
-const BAD_LOOKS: Array[String] = ["bad_warning", "bad_skull", "bad_seal"]
+## Znak złego eventu: krwawe oko w kolczastych stalowych powiekach (autor 31.12.2026: zamiast tablicy ostrzegawczej);
+## dalsze zapasowe. Złe są tylko pod „?”, więc znak widać po odkryciu.
+const BAD_LOOKS: Array[String] = ["bad_eye", "bad_hourglass", "bad_gear", "bad_claw", "bad_warning", "bad_skull",
+	"bad_seal"]
 const GOOD := "gift"
 const BAD := preload("res://scripts/systems/floor_route.gd").BAD
 const FIRMS := {"nimbus": Pal.VOLT, "sulphur": Pal.VOID_DEEP}

@@ -480,6 +480,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			release()
 			var met := encounter.kind
 			encounter.leave(self)
+			Meta.full_stops += 1
 			_visit_stops(met)
 		SideDeals.ACTION_DOOR:
 			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)
@@ -488,6 +489,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			Run.side_deals.announce_offer()
 			return chosen
 		ACTION_LEAVE_SHOP:
+			Meta.full_stops += 1
 			_visit_stops(Route.SHOP)
 		ACTION_ADVANCE:
 			_advance()

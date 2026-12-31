@@ -200,7 +200,7 @@
     "hour_vial_limit": 6
   },
   "credit": {
-    "_note": "Dział umów (CreditSystem; autor 30.12.2026: spotkanie contracts w pokoju „?” zamiast karteczki w sali, bez zakładu o umorzenie): sand_s dodatkowego czasu za jedną z kar terms, spełnianą od razu. terms: kind blood | crystal | shackle; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); shackle = losowe Kajdany od razu (przy years.shackles_offered false pula jest pusta i tej kary nie da się wybrać). Wszystkie liczby ROBOCZE",
+    "_note": "Dział umów (CreditSystem; autor 30.12.2026: spotkanie contracts w pokoju „?” zamiast karteczki w sali, bez zakładu o umorzenie): sand_s dodatkowego czasu za jedną z kar terms, spełnianą od razu. terms: kind blood | crystal | decree; crystal_id puste = najtańszy posiadany (tylko zapas ogólny); decree (autor 31.12.2026) = Kontrola i wybór Rozporządzenia jak po jednym kontrolerze na automacie (amount zawsze 1; nie da się wybrać, gdy nie ma żadnego wykonalnego Rozporządzenia). Wszystkie liczby ROBOCZE",
     "sand_s": 60,
     "terms": [
       {
@@ -215,8 +215,8 @@
         "crystal_id": ""
       },
       {
-        "id": "shackle",
-        "kind": "shackle",
+        "id": "decree",
+        "kind": "decree",
         "amount": 1
       }
     ]
@@ -425,6 +425,9 @@
     "route_next_light": 0.72,
     "_note_route_max": "Pasek trasy: najwyżej tyle przystanków widać naraz (autor 28.12.2026); dłuższa trasa przesuwa się razem z wózkiem, a brzeg z dalszym ciągiem blaknie",
     "route_max_visible": 10,
+    "_note_route_hint": "Napis pod paskiem trasy na pełnym ekranie (Sklep, spotkanie; autor 31.12.2026, scripts/ui/route/route_stop.gd) · ROBOCZE: route_hint_times – przez tyle pierwszych takich przystanków w całej grze widać go od razu (licznik Meta.full_stops), później dopiero po route_hint_idle_s sekundach bez żadnego ruchu, gdy można już iść dalej",
+    "route_hint_times": 3,
+    "route_hint_idle_s": 12,
     "_note_tutorial": "Samouczek (26.12.2026, scripts/ui/tutorial) · ROBOCZE: tutorial_char_s – pisanie jednej litery, tutorial_idle_s – po tylu sekundach bezczynności HR dorzuca zdanie, tutorial_line_s – jak długo ono wisi",
     "tutorial_char_s": 0.022,
     "tutorial_idle_s": 25,

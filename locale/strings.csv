@@ -274,6 +274,9 @@ UI_UNREST_FURIOUS,FURIOUS,FURIA
 UI_CONTINUE_CAPS,CONTINUE,DALEJ
 WHY_IS_FINAL,CANNOT BE BROKEN,NIE DO ZERWANIA
 WHY_NO_SHACKLE,NO SHACKLES,BRAK KAJDAN
+WHY_NO_DECREE,NO DIRECTIVE FITS YOU,BRAK ROZPORZĄDZENIA DLA CIEBIE
+WHY_PICK_DECREE,CHOOSE A DIRECTIVE FIRST,NAJPIERW WYBIERZ ROZPORZĄDZENIE
+WHY_CONTROLLER_VISIT,INSPECTION IN PROGRESS,TRWA KONTROLA
 WHY_ARMED,ARMED,UZBROJONA
 ACTION_PICK_SHACKLE,TAKE THIS ONE,BIORĘ TE
 CIRCLE_1_RULE,Survive every wave. The demon locks chains on you along the way.,Przetrwaj wszystkie fale. Demon po drodze zakłada ci Kajdany.
@@ -445,7 +448,7 @@ COUNTER_SOUL_WICK_DESC,"Burns {sand} of time out of a soul. {cost} Ectoplasm, ea
 COUNTER_SOUL_WICK_SAY,A soul burns longer than any candle.,Dusza pali się dłużej niż każda świeca.
 UI_CREDIT_TERM_BLOOD,{n} BLOOD,{n} KRWI
 UI_CREDIT_TERM_CRYSTAL,CRYSTAL ×{n},KRYSZTAŁ ×{n}
-UI_CREDIT_TERM_SHACKLE,RANDOM SHACKLES ×{n},LOSOWE KAJDANY ×{n}
+UI_CREDIT_TERM_DECREE,DIRECTIVE ×{n},ROZPORZĄDZENIE ×{n}
 UI_ALL_OR_NOTHING,ALL OR NOTHING,WSZYSTKO ALBO NIC
 ACTION_TROUGH_PICK,TAKE,WEŹ
 ACTION_TROUGH_DEEPEN,DEEPEN,POGŁĘB
@@ -1295,25 +1298,25 @@ ENCOUNTER_GIFT_PORTER_DESC,"This has been lying at the front desk since the last
 ENCOUNTER_GIFT_CLEANER_NAME,Cleaner,Sprzątaczka
 ENCOUNTER_GIFT_CLEANER_DESC,"The cleaner found this under a Machine, right next to its previous owner. The owner went in the bucket. This she washed, dried and kept in her apron. Nobody came asking, and she won't be mopping around it twice.","Sprzątaczka znalazła to pod Maszyną, tuż obok poprzedniego właściciela. Właściciel poszedł do wiadra, a to umyła, wysuszyła i nosiła w fartuchu. Nikt się nie zgłosił, a drugi raz ścierać wokół tego nie będzie."
 ENCOUNTER_GIFT_COURIER_NAME,Lost Courier,Zagubiony kurier
-ENCOUNTER_GIFT_COURIER_DESC,"The courier has been lost down here since they renumbered the floors. The addressee doesn't exist, the sender doesn't answer, and the parcel gets heavier every day. He has decided that you look like the addressee. Stamp the receipt and he can finally go home.","Kurier błądzi tu, odkąd zmieniono numery pięter. Adresat nie istnieje, nadawca nie odpowiada, a przesyłka robi się coraz cięższa. Uznał, że wyglądasz na adresata. Podbij odbiór, a wreszcie pójdzie do domu."
+ENCOUNTER_GIFT_COURIER_DESC,"The courier has been lost down here since they renumbered the floors. The addressee doesn't exist, the sender doesn't answer, and the parcel gets heavier every day. A company employee looks like the addressee to him. One stamped receipt and he goes home.","Kurier błądzi po piętrach od ostatniej zmiany numeracji. Adresat nie istnieje, nadawca nie odpowiada, a paczka z każdym dniem waży więcej. Pracownik firmy wygląda mu na adresata. Wystarczy podbić odbiór i pójdzie do domu."
 ENCOUNTER_GIFT_DEBTOR_NAME,Old Debtor,Stary dłużnik
-ENCOUNTER_GIFT_DEBTOR_DESC,"Long ago someone from your department lent him the fare home. The ticket turned out to be one way, but the debt stayed. He looked for the lender so long that he forgot the face. He is paying you instead and only wants a stamp to prove it.","Dawno temu ktoś z twojego działu pożyczył mu na bilet do domu. Bilet był w jedną stronę, ale dług został. Szukał wierzyciela tak długo, że zapomniał, jak wyglądał. Oddaje więc tobie i prosi tylko o pieczątkę."
+ENCOUNTER_GIFT_DEBTOR_DESC,"Long ago someone at the company lent him the fare home. The ticket turned out to be one way, but the debt stayed. The debtor looked for the lender so long that he forgot the face. So he is repaying the first employee he finds, as long as there is a stamp.","Dawno temu ktoś z firmy pożyczył mu na bilet do domu. Bilet był w jedną stronę, ale dług został. Dłużnik szukał wierzyciela tak długo, że zapomniał jego twarzy. Spłaci więc pierwszego pracownika z brzegu, byle z pieczątką."
 ENCOUNTER_GIFT_MENTOR_NAME,Mentor,Mentor
-ENCOUNTER_GIFT_MENTOR_DESC,The mentor has worked here longer than the building has stood. He watched you work for a while and sighed so hard the candles went out. He will show you once how it's done. After that he'll deny ever having met you.,"Mentor pracuje tu dłużej, niż stoi ten budynek. Chwilę patrzył, jak pracujesz, i westchnął tak, że zgasły świece. Pokaże ci raz, jak to się robi. Potem wyprze się, że cię zna."
+ENCOUNTER_GIFT_MENTOR_DESC,The mentor has worked here longer than the building has stood. He watched the work for a while and sighed so hard the candles went out. He will show once how it's done. After that he will deny the acquaintance.,"Mentor pracuje tu dłużej, niż stoi ten budynek. Chwilę przyglądał się pracy i westchnął tak, że zgasły świece. Raz pokaże, jak to się robi. Potem wyprze się tej znajomości."
 ENCOUNTER_GIFT_GET,YOU GET,DOSTAJESZ
 ENCOUNTER_GIFT_CODE_FMT,G-{n},D-{n}
 ENCOUNTER_WAGER_ACCEPT,Play,Gram
 ENCOUNTER_WAGER_REFUSE,Refuse,Odmawiam
 ENCOUNTER_WAGER_CODE,W-1,Z-1
-ENCOUNTER_WAGER_DESC,"He was already sitting there, as if the table were his. He says the company and he go back a long way. One coin, one toss: heads, he matches what you put down. Tails, he keeps it and thanks you for your time.","Już tam siedział, jakby stół był jego. Mówi, że zna się z firmą od dawna. Jedna moneta, jeden rzut: wypadnie twoje, dokłada drugie tyle. Wypadnie jego, zabiera i dziękuje za poświęcony czas."
+ENCOUNTER_WAGER_DESC,"He was already sitting there, as if the table were his. He says the company and he go back a long way. One coin toss: on a win he matches the stake, on a loss he keeps it. Either way he thanks the employee for their time.","Siedział już przy stole, jakby stół był jego. Twierdzi, że zna się z firmą od dawna. Jeden rzut monetą: przy wygranej dokłada drugie tyle, przy przegranej zabiera stawkę. W obu przypadkach dziękuje za poświęcony czas."
 ENCOUNTER_WAGER_WON,YOU WIN,WYGRANA
 ENCOUNTER_WAGER_LOST,YOU LOSE,PRZEGRANA
 ENCOUNTER_CRYSTAL_CODE_FMT,F-{n},P-{n}
 ENCOUNTER_FENCE_LORE_1,From lost property. Nobody came asking.,Z biura rzeczy znalezionych. Nikt o to nie pytał.
 ENCOUNTER_FENCE_LORE_2,The previous owner has no use for pockets any more.,Poprzedni właściciel nie potrzebuje już kieszeni.
 ENCOUNTER_FENCE_LORE_3,The company wrote it off as broken. It looks fine to me.,Firma spisała to jako stłuczkę. Jak widać: całe.
-ENCOUNTER_FENCE_LORE_4,It fell off a company cart. I happened to be behind it.,Spadło z firmowego wózka. Akurat szedłem za nim.
-ENCOUNTER_FENCE_LORE_5,The warehouse has a hole in the wall. I don't ask who made it.,"Magazyn ma dziurę w ścianie. Nie pytam, kto ją zrobił."
+ENCOUNTER_FENCE_LORE_4,It fell off a company cart. No witnesses.,Spadło z firmowego wózka. Świadków brak.
+ENCOUNTER_FENCE_LORE_5,The warehouse wall has a hole. Nobody asks who made it.,W ścianie magazynu jest dziura. Sprawcy nikt nie szuka.
 ENCOUNTER_FENCE_LORE_6,Stocktaking was on Tuesday. This turned up on Wednesday.,Inwentaryzacja była we wtorek. To znalazło się w środę.
 ENCOUNTER_CRYSTAL_N_FMT,{n} × {what},{n} × {what}
 ENCOUNTER_N_BLOOD_ONE,{n} coin,{n} monetę
@@ -1331,17 +1334,17 @@ ACTION_GIFT_TAKE,Take it,Odbierz
 ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą
 ACTION_LEAVE_ENCOUNTER,Walk on,Idź dalej
 ENCOUNTER_SABOTEUR_NAME,Saboteur,Sabotażysta
-ENCOUNTER_SABOTEUR_DESC,"He was pouring something from a small flask into your Machine and humming the company anthem. Asked for a pass, he showed the flask. The Machine swallowed it, burped and asked for nothing more. He left before you could read the label.","Dolewał coś z małej kolby do twojej Maszyny i nucił hymn firmy. Zapytany o przepustkę, pokazał kolbę. Maszyna przełknęła, beknęła i o nic więcej nie prosiła. Wyszedł, zanim zdążyłeś przeczytać etykietę."
+ENCOUNTER_SABOTEUR_DESC,"He was pouring something from a small flask into the Machine and humming the company anthem. Asked for a pass, he showed the flask. The Machine swallowed it, burped and asked for nothing more. He vanished before anyone could read the label.","Dolewał coś z małej kolby do Maszyny i nucił hymn firmy. Zapytany o przepustkę, pokazał kolbę. Maszyna przełknęła, beknęła i o nic więcej nie prosiła. Zniknął, zanim ktokolwiek przeczytał etykietę."
 ENCOUNTER_SABOTEUR_PENALTY,"One visitor, one empty flask. No damage found.","Jeden gość, jedna pusta kolba. Szkód nie stwierdzono."
 ENCOUNTER_CAPSULE_ESCAPE_NAME,Capsule Escape,Ucieczka z kapsuły
-ENCOUNTER_CAPSULE_ESCAPE_DESC,"Something is knocking on the Alembic, and it is knocking from the inside. The glass is already cracked. The guard can hold the lid down, but he doesn't do overtime for free.","Coś puka w Alembik i puka od środka. Szkło już pękło. Strażnik może przytrzymać pokrywę, ale za darmo nadgodzin nie robi."
-ENCOUNTER_CAPSULE_ESCAPE_PENALTY,Or you lose one random filled vessel.,Albo tracisz jedno losowe wypełnione naczynie.
+ENCOUNTER_CAPSULE_ESCAPE_DESC,"Something is knocking on the Alembic, and it is knocking from the inside. The glass is already cracked. The guard can hold the lid down. He does not do unpaid overtime, though.",Coś puka w Alembik i puka od środka. Na szkle jest już pęknięcie. Strażnik może przytrzymać pokrywę. Nadgodzin za darmo jednak nie robi.
+ENCOUNTER_CAPSULE_ESCAPE_PENALTY,Or one random filled vessel is lost.,Albo przepada jedno losowe wypełnione naczynie.
 ENCOUNTER_BROKEN_DRUM_NAME,Broken Drum,Zepsuty bęben
-ENCOUNTER_BROKEN_DRUM_DESC,"A drum fell off its axle, rolled down the corridor and stopped at your feet. Maintenance put it back with one screw and a prayer. They ask you not to expect much from the first spin.","Bęben spadł z osi, przetoczył się korytarzem i stanął ci pod nogami. Serwis założył go z powrotem na jedną śrubę i jedną modlitwę. Proszą, żeby po pierwszym kręceniu wiele nie oczekiwać."
-ENCOUNTER_BROKEN_DRUM_PENALTY,"It hits whichever machine you spin first, regular or battle. You still pay for the spin.","Dotyczy automatu, którym zakręcisz pierwszym: zwykłego albo bojowego. Za kręcenie i tak zapłacisz."
+ENCOUNTER_BROKEN_DRUM_DESC,"A drum fell off its axle, rolled down the corridor and stopped at an employee's feet. Maintenance put it back with one screw and a prayer. They ask that nobody expect much from the first spin.","Bęben spadł z osi, przetoczył się korytarzem i zatrzymał u stóp pracownika. Serwis założył go z powrotem na jedną śrubę i jedną modlitwę. Prosi, żeby po pierwszym kręceniu wiele nie oczekiwać."
+ENCOUNTER_BROKEN_DRUM_PENALTY,"Applies to the first machine spun, regular or battle. The spin is still charged.","Dotyczy pierwszego kręconego automatu, zwykłego lub bojowego. Za kręcenie i tak się płaci."
 ENCOUNTER_CLOCKMAKER_NAME,Crooked Clockmaker,Zegarmistrz-oszust
-ENCOUNTER_CLOCKMAKER_DESC,"He offered to clean your clock for free and gave it back lighter. He says it always weighed that much. The missing seconds are ticking in his pocket, and he will sell them back at a price that suits only him.","Zaproponował, że za darmo wyczyści ci zegar, i oddał go lżejszy. Twierdzi, że zawsze tyle ważył. Brakujące sekundy tykają mu w kieszeni, a odsprzeda je po cenie dobrej tylko dla niego."
-ENCOUNTER_CLOCKMAKER_PENALTY,Or the next floor starts with {n} s less.,Albo następne piętro zaczniesz z czasem krótszym o {n} s.
+ENCOUNTER_CLOCKMAKER_DESC,"He offered to clean a clock for free and gave it back lighter. He says it always weighed that much. The missing seconds are ticking in his pocket. He will gladly sell them back, at a price that suits only him.","Zaproponował darmowe czyszczenie zegara i oddał go lżejszy. Twierdzi, że zegar zawsze tyle ważył. Brakujące sekundy tykają mu w kieszeni. Chętnie je odsprzeda, po cenie dobrej tylko dla niego."
+ENCOUNTER_CLOCKMAKER_PENALTY,Or the next floor starts with {n} s less.,Albo następne piętro zaczyna się z czasem krótszym o {n} s.
 ENCOUNTER_BAD_CODE_FMT,B-{n},Z-{n}
 ENCOUNTER_BAD_PAY,BUYOUT,WYKUP
 ENCOUNTER_BAD_LOSS,LOSS,STRATA
@@ -1354,12 +1357,13 @@ ENCOUNTER_CAPSULE_ESCAPE_PAID,Paid. The lid is holding and everyone stays inside
 ENCOUNTER_CAPSULE_ESCAPE_LOST_FMT,Vessel no. {n} got away.,Uciekło naczynie nr {n}.
 ENCOUNTER_CAPSULE_ESCAPE_LOST_READY_FMT,Vessel no. {n} got away. With it: {what}.,Uciekło naczynie nr {n}. Razem z nim: {what}.
 ENCOUNTER_CLOCKMAKER_PAID,Paid. The seconds are back in your clock.,Zapłacone. Sekundy wróciły do twojego zegara.
-ENCOUNTER_CLOCKMAKER_LOST_FMT,The next floor starts with {n} s less.,Następne piętro zaczniesz z czasem krótszym o {n} s.
+ENCOUNTER_CLOCKMAKER_LOST_FMT,The next floor starts with {n} s less.,Następne piętro zaczyna się z czasem krótszym o {n} s.
 ENCOUNTER_CONTRACTS_NAME,Contracts Office,Dział umów
-ENCOUNTER_CONTRACTS_DESC,"The clerk found some spare time in the archive. It belonged to someone who no longer needs it. You can have it, but the penalty is paid now and there are no refunds. You may also leave without signing. The clerk will be disappointed, as always.","Urzędnik znalazł w archiwum trochę wolnego czasu. Należał do kogoś, kto już go nie potrzebuje. Możesz go dostać, ale karę płacisz od razu i bez zwrotów. Możesz też wyjść bez podpisu. Urzędnik będzie zawiedziony, jak zawsze."
+ENCOUNTER_CONTRACTS_DESC,"The clerk found some spare time in the archive, left by someone who no longer needs it. The time is there to take, the penalty is paid at once, no refunds. Leaving without signing is allowed. The clerk will be disappointed, as always.","Urzędnik znalazł w archiwum trochę wolnego czasu po kimś, komu już się nie przyda. Czas jest do wzięcia, kara płatna od razu, zwrotów brak. Można też wyjść bez podpisu. Urzędnik będzie zawiedziony, jak zawsze."
 ENCOUNTER_CONTRACTS_CODE,C-1,U-1
 ENCOUNTER_CONTRACTS_TIME,EXTRA TIME,DODATKOWY CZAS
 ENCOUNTER_CONTRACTS_PICK,PENALTY · PICK ONE,KARA · WYBIERZ JEDNĄ
+ENCOUNTER_CONTRACTS_DECREE,Inspection,Kontrola
 ENCOUNTER_CONTRACTS_SIGNED,SIGNED,PODPISANE
 ACTION_CONTRACTS_SIGN,Sign,Podpisz
 ACTION_ENCOUNTER_ACCEPT,Accept,Trudno

@@ -230,7 +230,9 @@ func encounter_step() -> void:
 	take.append_array(legal_of(PhaseSystem.Encounter.Bad.ACTION))
 	if not take.is_empty():
 		decide(take[0])
-	decide(legal_of(PhaseSystem.Encounter.ACTION_LEAVE)[0])
+	years_step()  # umowa z kara decree: wybor Rozporzadzenia
+	for a in legal_of(PhaseSystem.Encounter.ACTION_LEAVE):
+		decide(a)
 
 
 ## Automat przygotowawczy: Ocalony z poprzedniego krecenia dostaje losowa role, potem krecenia, na ktore stac.
