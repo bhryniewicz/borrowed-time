@@ -184,6 +184,8 @@ func _skip_to(phase: StringName, wave: int, depth: int) -> void:
 				GameAPI.decide({"id": PhaseSystem.ACTION_STAY if stay else PhaseSystem.ACTION_DESCEND})
 			PhaseSystem.EVENT:
 				GameAPI.decide({"id": "side_deal_decline"})
+			PhaseSystem.ENCOUNTER:
+				GameAPI.decide({"id": "leave_encounter"})
 			PhaseSystem.CHOICE:
 				GameAPI.decide({"id": "choice_pick", "params": {"index": 0}})
 			PhaseSystem.SHOP:
