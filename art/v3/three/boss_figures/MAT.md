@@ -36,7 +36,7 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
      `luna` (oświetla sąsiadów barwami `luna_barwa`), `bez_konturu`, `bez_krawedzi`, `bez_luny`, `drobne` (nie sprzątaj skrawków), `jasniej` ±0.2;
    - `sklej` [[nr, nr], …] – części, między którymi nie ma być linii; `skrawek_px` – mniejsze wystające kawałki przejmuje sąsiad;
    - `zar` {`sila`, `faza`: nazwy pól pozy, `rozgrzanie`: numer kanału `a` wierzchołka} – tylko gdy boss je ma;
-   - `ciecie` {`wys`, `szpary` 0…1, `od`: "gory", `pole`: nazwa pola pozy z rozpadem (domyślnie `dis`), `calosc`: true = rozpada się też to, co nie jest szmatą} – rozpad i dziury w szatach;
+   - `ciecie` {`wys`, `szpary` 0…1, `od`: "gory", `pole`: nazwa pola pozy z rozpadem (domyślnie `dis`), `calosc`: true = rozpada się też to, co nie jest szmatą, `rip` = mnożnik dziur z trafienia, `rip_bez` = materiały, których trafienie nie dziurawi} – rozpad i dziury w szatach;
    - `preset` – nadpisanie pól `presets.json` tylko dla tego bossa (ostrożnie: rodzina ma wyglądać tak samo).
    - Rysunek w kanałach (s, q) – symbole bębnów, twarz, cyfry, tablica: `$B/mat_hook.py` z `farba(img, b, grupy, hx)` → `img`
      (float 0…1, rozdzielczość renderu; `b['c']` = 4 liczby `a`, `b['r']` położenie spoczynkowe, `b['klatka']` = (taśma, numer), `grupy['nazwa']` maska). Bez hooka tych rysunków nie ma.
@@ -64,7 +64,7 @@ Sylwetka z `bufory.mjs` porównana z taśmą gry (idle 0, sama bryła bez uprosz
 | angel_nimbus | 928, 672, 448, 624 | 0.94 | taśmy przycięte do własnych kadrów; aura `_aura_*` robiona osobno (`gra.py`, `aura.py`) – zdecyduj, czy ją uprościć |
 | bell_bailiff | 512, 416, 240, 396 | 0.95 | twarz i napis na tablicy: hook; `boss_fig_bell_bailiff_bell`, `boss_fx_bell_bailiff_*` w tym samym stylu |
 | distiller | 544, 460, 272, 424 | 0.99 | kolba: `flask()` w `paint.py` i mapa kolby (`fx.py`) pod shader – szkło musi pasować do klatek |
-| the_clog | 552, 400, 242, 384 | 0.99 | masa smoły: `razem`; dużo drobnych płatów |
+| the_clog | 552, 400, 242, 384 | 0.99 | zrobiony (31.12.2026); przed `--gra` uruchom `the_clog_v4/mat_sprzataj.py <wynik>` (die 22–23 bez zatopionej dłoni); dziury z trafienia osłabia `ciecie.rip` / `rip_bez`; twarz, ikony i kałuża: `mat_fx.py` |
 | turned_back | 544, 398, 272, 392 | 0.95 | wpis ma własny `look` (gain, gamma) – narzędzie to czyta; kolce `boss_fx_turned_back_*` w tym samym stylu |
 | overtime | 544, 366, 272, 340 | 0.68 | ciało to dym z `dym.py`, nie bryła (autor chciał mgłę, nie płaszcz): kłęby trzeba namalować matowo osobno, a wpis `smoke` włącza inny shader, bez konturu gry |
 | boiler_warden | 616, 449, 308, 386 | 0.69 | jak wyżej; maszyneria, ogień i latarnia są bryłą (`G.solid`) |

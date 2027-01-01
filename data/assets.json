@@ -20505,7 +20505,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "Boss losowy 5 na polu (BossFigure): zakapturzony destylator z kolbą w brzuchu, pełznie całym ciałem po posadzce; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -20560,7 +20560,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "spoczynek: stoi podstawą na posadzce, fałdy leniwie falują; ciężki oddech góry, struga z dzioba kapie do kolby, wywar bulgocze, wąż pompuje, para z węża"
     },
     {
@@ -20616,7 +20616,7 @@
       "figure_h": 384,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "pełznięcie w prawo całym ciałem, jeden długi skok na pętlę: ciało wyciąga się i pochyla, przód podstawy i obie dłonie chwytają posadzkę, ciało kurczy się i garbi, kolba dojeżdża z bezwładnością, tył płaszcza dociąga; zostaje ślad śluzu; podstawa i dłoń nie ślizgają się przy walk_px_s"
     },
     {
@@ -20663,7 +20663,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "cios: podstawa zbiera się i wysuwa po posadzce, nabiera wywaru wężem, odchyla się i chlusta z dzioba łukiem w przód; hit_frame = struga trafia"
     },
     {
@@ -20702,7 +20702,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "trafienie: odrzut, płyn staje dęba, wywar pryska z kołnierza"
     },
     {
@@ -20757,7 +20757,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "śmierć: wywar kipi, szkło pęka i strzela (hit_frame), brzuch się wylewa, pusty płaszcz opada w stertę i niszczeje, zostaje aparatura w kałuży"
     },
     {
@@ -30769,7 +30769,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "Boss losowy 6 na polu (BossFigure): zapchana masa z oknem i zaworem; taśmy _idle, _walk, _attack, _hit, _die.",
       "filter": "linear"
     },
@@ -30825,7 +30825,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "spoczynek: ciśnienie wzbiera od dołu ku kapturowi i uchodzi ujściami, zawór się zacina i odskakuje, szlam kapie"
     },
     {
@@ -30881,7 +30881,7 @@
       "figure_h": 322,
       "walk_px_s": 45,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "pełznięcie w prawo: ręce na przemian sięgają, wbijają palce w posadzkę i ciągną, masa faluje i dojeżdża, twarze się kołyszą; dłoń nie ślizga się przy walk_px_s"
     },
     {
@@ -30928,7 +30928,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "cios: ciśnienie wzbiera, masa odchyla się i przewala w przód, z ujść bije szlam; hit_frame = wyrzut"
     },
     {
@@ -30967,7 +30967,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "trafienie: masa się rozrywa, bryzga szlamem i zrasta"
     },
     {
@@ -31022,7 +31022,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (masa z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "śmierć: ciśnienie rozsadza brzuch (klatka 8), masa spływa w kałużę, ręce toną; hit_frame = zawór pada na wierzch"
     },
     {
@@ -31278,7 +31278,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "twarz oderwana od bossa 6: klatki 0–11 marsz, 12–16 cios, 17 trafienie, 18–23 śmierć, 24 lot; stopy w (128, 186)"
     },
     {
@@ -31294,7 +31294,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "twarz bossa 6 przy wejściach, na pasku życia i w zapowiedzi"
     },
     {
@@ -31310,7 +31310,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_6/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "dobita twarz bossa 6 na pasku życia"
     },
     {
@@ -31326,7 +31326,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/bossy/boss_6/fx/fx.py (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "kałuża szlamu bossa 6 przy wejściu i pod Maszyną"
     },
     {
@@ -31470,7 +31470,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "szkło kolby bossa 5: puste i pełne; poziom kładzie shaders/boss_fx_distiller_flask.gdshader"
     },
     {
@@ -31486,7 +31486,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "dane dla shadera, nie obrazek: który punkt szkła widać na każdej klatce taśm bossa 5 (8 w rzędzie; miejsca w data/boss_fx/distiller.json)"
     },
     {
@@ -31502,7 +31502,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "ssawka na końcu węża bossa 5, otwór u góry"
     },
     {
@@ -31518,7 +31518,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "odcinek węża bossa 5, powtarza się w poziomie"
     },
     {
@@ -31534,7 +31534,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "oprawa kolby bossa 5 (kołnierz i brzeg szaty) przy pasku życia i nad głową; kula w środku, średnica 0,586 kadru"
     },
     {
@@ -31550,7 +31550,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "opar z ust bossa 5 przy zakrztuszeniu, w prawo"
     },
     {
@@ -31566,7 +31566,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/fx.py (figura z ilustracji autora, 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "rozbita pełna kolba bossa 5: odłamki i krople z (0,5; 0,42) kadru"
     },
     {

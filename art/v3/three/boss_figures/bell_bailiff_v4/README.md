@@ -20,4 +20,4 @@ THREE_DIR=… python3 -B mat_fx.py <wynik> --gra                                
 ```
 `mat.json` bryła i barwy · `mat_hook.py` łuna tablicy, światło twarzy (gaśnie z polem `dim`) · `mat_fx.py` `boss_fig_bell_bailiff_bell` (z bryły figury) i `boss_fx_bell_bailiff_*` (rysowane wprost).
 Lokalnie nadpisany tylko próg łuny (`preset.luna`): twarz jest mała i przy wspólnym progu nie oświetla niczego. Miejsca dzwonów w `data/boss_fx/bell_bailiff.json` bez zmian.
-Stary wygląd: `art/v3/archiwum_bossy_przed_matem/bell_bailiff/`; `paint.py`, `tasmy.py`, `dzwon.py` dalej go dają. `cloth`/`strips`: część strzępów schowana w `mat.json` (`wyrzuc`).
+Stary wygląd: `art/v3/archiwum_bossy_przed_matem/bell_bailiff/`; `paint.py`, `tasmy.py`, `dzwon.py` dalej go dają. Część strzępów schowana w `mat.json` (`wyrzuc`).

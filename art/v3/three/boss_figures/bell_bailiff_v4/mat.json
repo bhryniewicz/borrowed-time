@@ -7,7 +7,7 @@
     "wyrzuc": [
       {"czesci": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
       {"czesci": [83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 101, 102]},
-      {"czesci": [21, 22, 70, 72, 76, 51, 38]}
+      {"czesci": [70, 72, 76, 51, 38]}
     ],
     "grubiej": [
       {"mat": [13], "o": 0.02},
@@ -33,7 +33,7 @@
     "lancuch": {"mat": [13], "tony": ["#474152", "#777083", "#aca4b4"], "krawedz": "#d2cad6"},
     "twarz": {"mat": [8], "tony": ["#6fb544", "#a9e069", "#e6fbb4"], "zar": true, "luna": true, "srodek_px": 5, "plomien": 0.2, "bez_konturu": true},
     "krew": {"mat": [14], "tony": ["#7d1728", "#b52a3a", "#dc5058"], "drobne": true, "razem": true, "bez_konturu": true},
-    "glos": {"mat": [15], "tony": ["#ffdcb8"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true}
+    "glos": {"mat": [15], "tony": ["#ffc978"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true}
   },
   "preset": {"luna": [0.12, 0.24]},
   "skrawek_px": 40,

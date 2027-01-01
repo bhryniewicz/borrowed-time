@@ -10,3 +10,7 @@ THREE_DIR=… node punkty.mjs > data/boss_fx/the_clog.json                      
 idle 24 · walk 24 · attack 16 (cios 10) · hit 8 · die 24 (rozerwanie 8, zawór pada 16). Stopy (242, 384), plik liczony pod wspólne `ui.creature_look` (bez `look` we wpisie).
 Góra masy czyta pozę sprzed `lag` klatek (`q.late`). W śmierci masa się spłaszcza, a rury, okno, ujścia i ręce (`grp`) opadają sztywno. Liczba i siatka części musi być w każdej pozie ta sama.
 Chód (29.12.2026): dłonie trzymają posadzkę (`gripL/gripR`, układ figury), ramię obraca się i ciągnie jak smoła; `STEP` pasuje do `walk_px_s` 45. Cios, trafienie i śmierć liczą się od stałej `WAS` (dawny chód), więc zmiana chodu ich nie rusza.
+
+## Wygląd matowy (31.12.2026, teraz w grze)
+`mat.json` bryła i barwy; render i wgranie: `../MAT.md`, po renderze `mat_sprzataj.py <wynik>`. `mat_fx.py <katalog> [--gra]` = twarz, ikony i kałuża (`boss_fx_the_clog_*`).
+Poprzedni wygląd (malowany `paint.py`): `art/v3/archiwum_bossy_przed_matem/the_clog/`.
