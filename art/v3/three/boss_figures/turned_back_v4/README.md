@@ -12,3 +12,6 @@ Pliki gry są odkręcone od `look` (gain 1.35, gamma 0.78) z wpisu `boss_fig_tur
 Natura: odwrotna kolejność – obręcz i kolce ruszają pierwsze i ciągną go za plecy, głowa i wleczony rąbek zostają. Dół czyta pozę sprzed `lag` klatek.
 Atak: `ik` prowadzi dłoń na trzon kolca 0 (`grab`), `hold` + `hAng` = kolec w dłoni, `sz`/`front` = przed plecami, `smear` = smuga. Śmierć: `REL`/`LAND` w `figure.js` (kiedy wypada i gdzie ląduje każdy kolec), `fall` = opadnięcie pustego płaszcza (`sink`), obręcz odtacza się sama, `dis` = rozpad.
 Krew: `blood` = chwila wytrysku, 28 kropel z dziur po kolcach. Liczba i siatka części musi być w każdej pozie ta sama.
+
+## Wygląd matowy (1.01.2027, W GRZE)
+`mat.json`, `mat_hook.py`, `mat_sprzataj.py`, `mat_fx.py` – kolejność w `../MAT.md`. Poprzedni wygląd: `art/v3/archiwum_bossy_przed_matem/turned_back/`.

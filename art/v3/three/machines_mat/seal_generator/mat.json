@@ -1,0 +1,31 @@
+{
+  "id": "machine_seal_generator",
+  "kadr": [240, 240, 120, 236],
+  "bryla": {
+    "wyrzuc": [{"czesci": [20, 21, 22, 23, 28, 35, 40, 45, 50, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 70, 71, 72, 81, 82, 83, 84, 87, 109, 111, 112, 113]}, {"czesci": [117, 118, 119, 120, 121, 122, 123, 124, 125, 126]}, {"mat": [12]}],
+    "grubiej": [{"czesci": [34, 39, 44, 49], "o": 0.03}, {"czesci": [108], "o": 0.04}]
+  },
+  "grupy": {
+    "kamien":   {"mat": [2], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "zelazo":   {"mat": [1], "tony": ["#272430", "#3e3a48", "#5a5565"]},
+    "glowica":  {"czesci": [53, 54, 69, 74, 76, 103, 105], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "obrecze":  {"czesci": [52, 73, 30, 85, 102, 104, 96, 97, 98], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "rura":     {"czesci": [95, 106, 108], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "cyna":     {"mat": [3], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "matryca":  {"mat": [11], "tony": ["#3b3540", "#635a63", "#857a7f"]},
+    "tarcza":   {"mat": [7], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "czern":    {"mat": [8], "tony": ["#15121a"]},
+    "wskazowka": {"mat": [13], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
+    "plotno":   {"mat": [6], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "pieczec":  {"mat": [9], "drobne": true, "bez_krawedzi": true, "bez_luny": true, "tony": ["#3a1219"]},
+    "znak":     {"mat": [14], "razem": true, "zar": true, "bez_konturu": true, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "szklo":    {"mat": [4], "zar": true, "luna": true, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "zar":      {"mat": [5], "zar": true, "luna": true, "srodek_px": 5, "plomien": 0.3, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "blysk":    {"mat": [10, 20], "razem": true, "zar": true, "luna": true, "srodek_px": 3, "plomien": 0.1, "tony": ["#d3352a", "#ee7446", "#f6c39a"]},
+    "iskra":    {"mat": [21], "zar": true, "tony": ["#d3352a", "#ee7446", "#f6c39a"]}
+  },
+  "sklej": [[1, 2, 7], [3, 4], [5, 6], [8, 9, 10, 14], [11, 12, 13], [88, 89]],
+  "luna_barwa": ["#7c2a2a", "#b5402c"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

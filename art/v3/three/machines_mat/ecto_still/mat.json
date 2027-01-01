@@ -1,0 +1,29 @@
+{
+  "id": "machine_ecto_still",
+  "kadr": [240, 240, 120, 236],
+  "bryla": {
+    "grubiej": [{"mat": [22], "o": 0.035}]
+  },
+  "grupy": {
+    "kamien":  {"mat": [1], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "zelazo":  {"mat": [3], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "okucia":  {"mat": [4], "tony": ["#2f2c39", "#504b5c", "#726c7b"]},
+    "kociol":  {"mat": [5, 18], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "obrecze": {"mat": [6], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "rura":    {"mat": [17], "tony": ["#2d2a38", "#474352", "#676171"]},
+    "cyna":    {"mat": [22], "razem": true, "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "szklo":   {"mat": [8], "bez_luny": true, "bez_krawedzi": true, "tony": ["#1f171f", "#2a1c24", "#33222a"]},
+    "plyn":    {"mat": [7], "bez_luny": true, "bez_krawedzi": true, "tony": ["#5c151c", "#8a2026", "#a62b2c"]},
+    "bable":   {"mat": [9], "drobne": true, "bez_luny": true, "bez_konturu": true, "bez_krawedzi": true, "tony": ["#cf5a4c"]},
+    "tarcza":  {"mat": [10], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "czern":   {"mat": [11], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
+    "plotno":  {"mat": [12], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "ekto":    {"mat": [13], "razem": true, "drobne": true, "bez_luny": true, "tony": ["#3f7a4c", "#5f9f65", "#9ccb8f"]},
+    "opary":   {"mat": [20], "razem": true, "drobne": true, "bez_luny": true, "tony": ["#2c4f3b", "#44704f", "#6b9a6d"]},
+    "kropla":  {"mat": [21], "razem": true, "drobne": true, "bez_luny": true, "tony": ["#6fae73", "#a9d79b", "#e0edcb"]},
+    "zar":     {"mat": [14], "razem": true, "zar": true, "luna": true, "srodek_px": 7, "tony": ["#97191b", "#d3352a", "#ee7446"]}
+  },
+  "luna_barwa": ["#7c2a2a", "#b5402c"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

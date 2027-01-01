@@ -21478,11 +21478,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_mist_compressor.tres",
       "animations": [
         "idle",
@@ -21491,7 +21491,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
+      "source": "three.js: art/v3/three/machines_mat/mist_compressor/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/mist_compressor/)",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -21504,13 +21504,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/mist_compressor/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/mist_compressor/)",
       "note": "obrys celu"
     },
     {
@@ -21600,11 +21600,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_ecto_still.tres",
       "animations": [
         "idle",
@@ -21613,7 +21613,7 @@
       "fps": 10.0,
       "hit_frame": 6,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
+      "source": "three.js: art/v3/three/machines_mat/ecto_still/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/ecto_still/)",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -21626,13 +21626,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/ecto_still/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/ecto_still/)",
       "note": "obrys celu"
     },
     {
@@ -21661,11 +21661,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_seal_generator.tres",
       "animations": [
         "idle",
@@ -21674,7 +21674,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
+      "source": "three.js: art/v3/three/machines_mat/seal_generator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/seal_generator/)",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -21687,13 +21687,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/seal_generator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/seal_generator/)",
       "note": "obrys celu"
     },
     {
@@ -22599,10 +22599,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
+      "source": "three.js: art/v3/three/machines_mat/mist_compressor/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/mist_compressor/)",
       "note": "taśma idle"
     },
     {
@@ -22632,10 +22632,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_mist_compressor",
+      "source": "three.js: art/v3/three/machines_mat/mist_compressor/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/mist_compressor/)",
       "note": "taśma work"
     },
     {
@@ -22757,10 +22757,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
+      "source": "three.js: art/v3/three/machines_mat/ecto_still/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/ecto_still/)",
       "note": "taśma idle"
     },
     {
@@ -22790,10 +22790,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_ecto_still",
+      "source": "three.js: art/v3/three/machines_mat/ecto_still/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/ecto_still/)",
       "note": "taśma work"
     },
     {
@@ -22836,10 +22836,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
+      "source": "three.js: art/v3/three/machines_mat/seal_generator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/seal_generator/)",
       "note": "taśma idle"
     },
     {
@@ -22869,10 +22869,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_seal_generator",
+      "source": "three.js: art/v3/three/machines_mat/seal_generator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/seal_generator/)",
       "note": "taśma work"
     },
     {
@@ -22964,11 +22964,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_curse_splitter.tres",
       "animations": [
         "idle",
@@ -22977,7 +22977,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
+      "source": "three.js: art/v3/three/machines_mat/curse_splitter/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/curse_splitter/)",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -22990,13 +22990,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/curse_splitter/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/curse_splitter/)",
       "note": "obrys celu"
     },
     {
@@ -23055,10 +23055,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
+      "source": "three.js: art/v3/three/machines_mat/curse_splitter/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/curse_splitter/)",
       "note": "taśma idle"
     },
     {
@@ -23088,10 +23088,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_curse_splitter",
+      "source": "three.js: art/v3/three/machines_mat/curse_splitter/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/curse_splitter/)",
       "note": "taśma work"
     },
     {
