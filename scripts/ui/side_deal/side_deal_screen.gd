@@ -29,6 +29,13 @@ const REP := Vector2(520, 640)
 const REP_AT := {"nimbus": Vector2(50, 272), "sulphur": Vector2(50, 212)}
 const BOOTH := Vector2(1400, 1080)
 const BOOTH_X := {"nimbus": 0.0, "sulphur": -390.0}  # Siarka: ciemny środek boazerii za postacią
+# Ilustracja autora z postacią na całym ekranie (zamiast kantorka i wycinanej postaci). Kadr powiększony tak, żeby
+# głowa i ręce stały w wolnej lewej części, a blat kończył się nad stopką.
+const SCENE_BG := {"sulphur": &"deal_hell_bg"}
+const SCENE_AT := {"sulphur": Rect2(-237, -106, 2157, 1214)}
+const DESK := Rect2(0, 884, 626, 196)  # lada wycięta z kantorka: stoi przed ilustracją firmy (Bits.SKY)
+const NOTES := Rect2(1488, 892, 408, 166)  # tabliczka pod zdaniami stopki, gdy tło jest jasne
+const NOTES_DY := 16.0  # o tyle niżej stoi wtedy pierwsze zdanie
 const FADE_S := 0.2
 const REST_S := 1.7  # po pieczęci: czas na przeczytanie kwestii
 const REST_NO_S := 1.4
@@ -164,29 +171,27 @@ func _build_doors(list: Array) -> void:
 	doors.entered.connect(_enter)
 	_stage.add_child(doors)
 	_build_signed()
-	_build_foot()
+	_build_foot(str(list[0]["firm"]))
 
 
 ## Stopka obu kroków, w tych samych miejscach: wskaźnik Podejrzenia, wyjście i zasada jednego podpisu.
-func _build_foot() -> void:
+func _build_foot(firm: String) -> void:
 	meter = SuspicionMeter.new()
 	meter.position = METER_AT
 	_stage.add_child(meter)
 	meter.show_deals(_deals)
-	_out = Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, OUT)
+	var out := OUT
+	if Bits.SKY.has(firm):
+		_board("Notes", NOTES)
+		out.position.y += NOTES_DY
+	_out = Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, out)
 	_stage.add_child(_out)
 	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
 
 
 ## Tabliczka jak wskaźnik obok: umowy, które już obowiązują.
 func _build_signed() -> void:
-	var box := Control.new()
-	box.name = "Signed"
-	box.position = SIGNED.position
-	box.size = SIGNED.size
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.draw.connect(func() -> void: SuspicionMeter.draw_board(box))
-	_stage.add_child(box)
+	var box := _board("Signed", SIGNED)
 	box.add_child(LevelPaper.ink(tr("SIDE_UI_SIGNED_LIST"), 24, Pal.BONE, Rect2(20, 14, SIGNED.size.x - 40, 32)))
 	var names: Array = (_deals.get("signed", []) as Array).map(func(s: Dictionary) -> String:
 		return tr(str(s["name_key"])))
@@ -194,18 +199,25 @@ func _build_signed() -> void:
 		Rect2(20, 54, SIGNED.size.x - 40, 96)))
 
 
+## Ciemna tabliczka stopki pod napisy.
+func _board(id: String, r: Rect2) -> Control:
+	var box := Control.new()
+	box.name = id
+	box.position = r.position
+	box.size = r.size
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.draw.connect(func() -> void: SuspicionMeter.draw_board(box))
+	_stage.add_child(box)
+	return box
+
+
 func _build_offer(offer: Dictionary) -> void:
 	var list: Array = offer.get("deals", [])
 	_firm = str(list[0]["firm"])
-	var booth := UiAssets.texture(Bits.art(_firm, "booth"))
-	var x := float(BOOTH_X[_firm])
-	_stage.add_child(LevelPaper.art(booth, Rect2(Vector2(x, 0), BOOTH)))
-	if x < 0.0:  # ściana ciągnie się dalej w prawo odbiciem tego samego kantorka
-		var more := LevelPaper.art(booth, Rect2(Vector2(x + BOOTH.x, 0), BOOTH))
-		more.flip_h = true
-		_stage.add_child(more)
+	_build_back()
 	_rep = LevelPaper.art(null, Rect2(REP_AT[_firm], REP))
 	_rep.name = "Rep"
+	_rep.visible = not SCENE_BG.has(_firm)  # na ilustracji postać już siedzi za biurkiem
 	_stage.add_child(_rep)
 	_build_speech()
 	_talk(Bits.line(_firm, "GREET", _pick()) + "\n" + Bits.line(_firm, "PITCH", _pick() + 1))
@@ -219,7 +231,31 @@ func _build_offer(offer: Dictionary) -> void:
 		p.hovered.connect(func(_on: bool) -> void: _preview())
 		_stage.add_child(p)
 		papers.append(p)
-	_build_foot()
+	_build_foot(_firm)
+
+
+## Tło pod drukami: ilustracja z postacią, ilustracja świata firmy z ladą na dole albo kantorek firmy.
+func _build_back() -> void:
+	if SCENE_BG.has(_firm):
+		var bg := LevelPaper.art(UiAssets.texture(SCENE_BG[_firm]), SCENE_AT[_firm])
+		bg.name = "SceneBg"
+		_stage.add_child(bg)
+		return
+	var booth := UiAssets.texture(Bits.art(_firm, "booth"))
+	var sky := Bits.sky(_firm, Rect2(0, 0, 1920, 1080))
+	if sky != null:
+		_stage.add_child(sky)
+		var desk := AtlasTexture.new()
+		desk.atlas = booth
+		desk.region = DESK
+		_stage.add_child(LevelPaper.art(desk, DESK))
+		return
+	var x := float(BOOTH_X[_firm])
+	_stage.add_child(LevelPaper.art(booth, Rect2(Vector2(x, 0), BOOTH)))
+	if x < 0.0:  # ściana ciągnie się dalej w prawo odbiciem tego samego kantorka
+		var more := LevelPaper.art(booth, Rect2(Vector2(x + BOOTH.x, 0), BOOTH))
+		more.flip_h = true
+		_stage.add_child(more)
 
 
 ## Karteczka z kwestią; klin wskazuje mówiącego.

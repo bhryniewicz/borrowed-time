@@ -4,7 +4,7 @@
 # po stemplu i zgaszeniu ekranu decyzja `stay_floor` / `descend_floor` / `close_order`. Zegar stoi, dopóki nakładka
 # jest otwarta (PhaseSystem). Czego logika nie podaje (spodziewany łup, nazwa i zasada piętra), tego na kartach nie ma.
 # Oferta obcej korporacji: nakładka `side_deal` → ekran SideDealScreen (sam czyta stan i decyduje).
-# Wybór drzwi do następnej sali: nakładka `phase_choice` → scena RoomChoiceScreen (druki: ChoiceOffers.room)
+# Wybór portalu do następnej sali: nakładka `phase_choice` → scena RoomChoiceScreen (tabliczki: ChoiceOffers.room)
 # z `phase.choice.options`, decyzja `choice_pick`.
 # Jackpot wielkiego bębna: nakładka `jackpot` → te same druki (ChoiceOffers.jackpot) z `run.jackpot.options`,
 # decyzja `jackpot_pick`; otwiera się po powrocie zwykłej maszyny (znacznik ReelBonus), rezygnacji nie ma.
@@ -116,13 +116,11 @@ func _decide_reward() -> void:
 	_perk = ""
 
 
-## Drzwi w kolejności logiki: druk `i` to `index` w decyzji.
+## Portale w kolejności logiki: tabliczka `i` to `index` w decyzji.
 func _open_rooms(snap: Dictionary) -> void:
 	_door = -1
 	var phase: Dictionary = snap["phase"]
-	var hall := _photo(int(snap.get("circle", 1)), int(phase["depth"]))
-	rooms.open({}, (phase["choice"]["options"] as Array).map(
-		func(o: Dictionary) -> Dictionary: return ChoiceOffers.room(o, hall)))
+	rooms.open({}, (phase["choice"]["options"] as Array).map(ChoiceOffers.room))
 
 
 func _decide_room() -> void:

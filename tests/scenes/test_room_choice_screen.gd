@@ -1,12 +1,10 @@
-# „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (tło, sztandar, pasek trasy), druki
-# przy prawej krawędzi rzędu Pasera – tyle, ile drzwi daje logika;
-# nazwa, opis i liczba stworów, malowane drzwi w zdjęciu, pieczątka → `choice_pick`, menu pauzy, teksty EN i PL.
+# „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (tło, sztandar, pasek trasy), każda
+# opcja to portal ilustracji i tabliczka pod nim (znak pokoju z paska trasy, nazwa, opis, liczba stworów); klik w portal
+# albo tabliczkę, strzałki i Enter → stempel → wejście w portal → `choice_pick`; menu pauzy, teksty EN i PL.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
-const DEAL_DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const SCREEN := preload("res://scripts/ui/route/room_choice_screen.gd")
-const HALL := &"level_photo_1_1"
 const PATH := "phase.route.choice."
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
@@ -93,12 +91,90 @@ func test_scene_looks_like_an_encounter() -> void:
 		stop._process(0.0)
 		assert_true(stop.bar.visible)
 		assert_false(stop.hint.visible, "tu idzie się drzwiami, nie paskiem")
-		var row := s.forms()
-		assert_almost_eq((row.back().position.x + SCREEN.SHEET.BOX.x), SCREEN.SHEET.Bits.TRADE_RIGHT, 0.5)
-		for i in range(1, row.size()):
-			assert_gt(row[i].position.x, row[i - 1].position.x + SCREEN.SHEET.BOX.x)
+		_check_row(s)
 		_flow.drop()
 		assert_null(s._stop, "pasek znika z ekranem")
+
+
+## Portale i tabliczki: po jednym na opcję, tabliczka pod swoim portalem, nic nie nachodzi i nie wystaje.
+func _check_row(s: SCREEN) -> void:
+	s.set_anchors_preset(Control.PRESET_TOP_LEFT, true)
+	for px: Vector2 in [Vector2(1920, 1080), Vector2(1920, 1200), Vector2(1920, 1440)]:  # 16:9, 16:10, 4:3
+		s.size = px
+		_check_row_at(s)
+
+
+func _check_row_at(s: SCREEN) -> void:
+	var gates := s.portals.gates()
+	var row := s.forms()
+	assert_eq(gates.size(), row.size())
+	var screen := Rect2(Vector2.ZERO, s.size)
+	for i in row.size():
+		var slip := Rect2(row[i].position, SCREEN.SLIP.BOX)
+		var gate: Rect2 = (gates[i] as Control).get_rect()
+		assert_true(screen.encloses(slip) and screen.encloses(gate), "na ekranie")
+		assert_almost_eq(slip.get_center().x, s.portals.base_of(i).x, 1.0, "pod swoim portalem")
+		assert_gt(slip.position.y, gate.end.y, "nie zasłania portalu")
+		if i > 0:
+			assert_gt(slip.position.x, row[i - 1].position.x + SCREEN.SLIP.BOX.x)
+
+
+func test_one_option_has_the_middle_portal() -> void:
+	var s: SCREEN = _open(["swarm", "elite"])
+	s.drop()
+	s.open({}, [ChoiceOffers.room(_options()[0])])
+	assert_eq(s.portals.slot(0), 1)
+	_check_row(s)
+
+
+func test_portal_points_and_picks() -> void:
+	var s: SCREEN = _open(["swarm", "elite", "shop"])
+	var gate := s.portals.gates()[2] as Control
+	gate.mouse_entered.emit()
+	assert_eq(s._cursor, 2)
+	assert_eq(s.portals._cursor, 2)
+	gate.mouse_exited.emit()
+	assert_eq(s._cursor, -1)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	gate.gui_input.emit(click)
+	assert_eq(s.state, ChoiceFullscreen.St.PICK)
+	assert_eq(s._cursor, 2)
+
+
+func test_keys_move_between_portals_and_enter_picks() -> void:
+	var s: SCREEN = _open(["swarm", "elite"])
+	for at: int in [0, 1, 0]:
+		s._input(_press(&"ui_right"))
+		assert_eq(s.portals._cursor, at)
+	s._input(_press(&"ui_accept"))
+	assert_eq(s.state, ChoiceFullscreen.St.PICK)
+
+
+func _press(action: StringName) -> InputEventAction:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = true
+	return e
+
+
+## Bez „Ogranicz ruch”: po stemplu kadr wchodzi w portal, a decyzja zapada dopiero na końcu.
+func test_camera_enters_the_portal_before_the_decision() -> void:
+	var s: SCREEN = _open(["swarm", "elite"])
+	Settings.reduce_motion = false
+	var mat := (s.get_node(^"Field/Background") as TextureRect).material as ShaderMaterial
+	s._on_hit(1)
+	s._point(1)
+	s.state = ChoiceFullscreen.St.PICK
+	s._process(SCREEN.PORTALS.value("rest_s"))
+	assert_eq(s.state, ChoiceFullscreen.St.OUT)
+	s._process(SCREEN.PORTALS.value("enter_s") * 0.8)
+	assert_gt(float(mat.get_shader_parameter(&"zoom")), 1.5)
+	assert_gt(float(mat.get_shader_parameter(&"flood")), 0.3)
+	assert_eq(Run.phase.phase, PhaseSystem.CHOICE)
+	s._process(SCREEN.PORTALS.value("enter_s"))
+	assert_ne(Run.phase.phase, PhaseSystem.CHOICE)
 
 
 ## Powrót z menu pauzy: wózek nie podjeżdża drugi raz.
@@ -122,8 +198,7 @@ func test_stamp_picks_the_door_and_the_stop_becomes_the_room() -> void:
 	s.forms()[shop].chosen.emit()
 	assert_eq(s.state, ChoiceFullscreen.St.PICK)
 	assert_eq(Run.phase.phase, PhaseSystem.CHOICE, "decyzja dopiero po zgaszeniu ekranu")
-	s._process(ChoiceFullscreen.REST_S)
-	s._process(ChoiceFullscreen.OUT_S)
+	s._process(SCREEN.PORTALS.value("rest_s"))
 	assert_eq(Run.phase.phase, PhaseSystem.SHOP)
 	assert_eq(_kinds(), before, "na pasku dalej drzwi")
 	assert_eq(Run.phase.route_nodes()[1]["room"], "shop")
@@ -142,7 +217,7 @@ func test_menu_hides_and_brings_back() -> void:
 	assert_eq(s.forms().size(), 2)
 
 
-func test_every_room_has_its_picture_and_fits_in_both_languages() -> void:
+func test_every_room_has_its_sign_and_fits_in_both_languages() -> void:
 	var pool: Dictionary = DB.balance.get_value(PATH + "pool")
 	for loc: String in ["en", "pl"]:
 		TranslationServer.set_locale(loc)
@@ -150,10 +225,10 @@ func test_every_room_has_its_picture_and_fits_in_both_languages() -> void:
 			for firm: String in ["nimbus", "sulphur"] if pool[id]["kind"] == "event" else [""]:
 				var o: Dictionary = (pool[id] as Dictionary).merged({"index": 0, "id": id, "firm": firm,
 					"count": 88 if pool[id]["kind"] == "battle" else 0})
-				_check_sheet(ChoiceOffers.room(o, HALL), "%s %s %s" % [loc, id, firm])
+				_check_sheet(ChoiceOffers.room(o), "%s %s %s" % [loc, id, firm])
 
 
-## Drzwi „?”: znak na zamkniętym skrzydle i podpowiedź, bez pokoju za drzwiami, liczby stworów i nagrody.
+## Portal „?”: znak zapytania i podpowiedź, bez pokoju, liczby stworów i nagrody.
 func test_mystery_door_shows_the_sign_and_hides_the_room() -> void:
 	for loc: String in ["en", "pl"]:
 		TranslationServer.set_locale(loc)
@@ -165,24 +240,22 @@ func test_mystery_door_shows_the_sign_and_hides_the_room() -> void:
 		assert_string_contains(t, tr("UI_CHOICE_MYSTERY_DESC"))
 		assert_string_contains(t, tr("UI_CHOICE_COUNT_FMT").format({"n": "?"}).to_upper())
 		assert_false(t.contains(tr("UI_CHOICE_NO_CREATURES").to_upper()), "nie obiecuje pustego pokoju")
-		var offer := ChoiceOffers.room(o, HALL)
-		var files: Array = offer["layers"].map(func(l: Array) -> String:
-			var a := l[0] as AtlasTexture
-			return ((l[0] if a == null else a.atlas) as Texture2D).resource_path.get_file())
-		assert_eq(files, ["choice_mystery_door_leaf.png", "choice_mystery_door_frame.png"], "nic za drzwiami")
+		var offer := ChoiceOffers.room(o)
+		assert_string_starts_with(str(offer["sign"]), "route_mystery_current", "sam znak zapytania")
 		_check_sheet(offer, "%s mystery" % loc)
 
 
 func _check_sheet(offer: Dictionary, what: String) -> void:
-	var sheet: ChoiceSheet = SCREEN.SHEET.new()
+	var sheet: ChoiceSheet = SCREEN.SLIP.new()
 	add_child_autofree(sheet)
 	sheet.setup(offer, 1)
 	assert_ne(str(offer["kind"]), "", what)
-	for l: Array in offer["layers"]:
-		var tex := l[0] as AtlasTexture
-		assert_true(UiAssets.has(StringName(((l[0] if tex == null else tex.atlas) as Texture2D).resource_path
-			.get_file().get_basename().replace("-", "_"))), "%s: grafika z manifestu" % what)
-	assert_eq((offer["layers"].back() as Array)[1], Rect2(Vector2.ZERO, DEAL_DOORS.DOOR_ART), "futryna na wierzchu")
+	assert_true(UiAssets.has_file(offer["sign"]), "%s: znak z manifestu" % what)
+	for l: Label in sheet.find_children("*", "Label", true, false):
+		if l.name != &"Desc":
+			var f := l.get_theme_font(&"font")
+			assert_lte(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size(&"font_size")).x,
+				l.size.x, "%s: „%s” w polu" % [what, l.text])
 	var d := sheet.find_child("Desc", true, false) as Label
 	assert_true(ChoiceSheet.fits(d.get_theme_font(&"font"), d.text, d.get_theme_font_size(&"font_size"), d.size),
 		"%s: opis w polu" % what)

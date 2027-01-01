@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 W, H, K, TOP = 1920, 1080, 1.25, 160  # skala i pierwszy wiersz oryginału w kadrze
 
 src = Image.open(ROOT / "art/v3/src/char_screen_penitent_oryginal.png").convert("RGB")
@@ -23,4 +23,4 @@ for sigma, k in ((14, dist), (45, np.clip(dist * 1.6 - 0.6, 0, 1))):
 grain = np.random.default_rng(1).uniform(-0.5, 0.5, out.shape)  # bez pasów na gładkim rozmyciu
 grain[:, pad:] = 0
 Image.fromarray(np.uint8(np.clip(out + grain + 0.5, 0, 255))).save(
-    ROOT / "assets/sprites/characters/screen/char_screen_penitent.png", optimize=True)
+    ROOT / "art/v3/archiwum_postacie/char_screen_penitent.png", optimize=True)

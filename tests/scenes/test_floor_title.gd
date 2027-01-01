@@ -74,6 +74,19 @@ func test_descend_shows_the_title_at_once() -> void:
 	assert_true(_paused())
 
 
+## Piętro NIMB-u ma własną ilustrację (niebo); inne rodzaje pięter – dawne plansze.
+func test_floor_path_picks_the_art() -> void:
+	FLOW.start({})
+	var t := _hub.title
+	for path: String in PhaseSystem.FloorPath.kinds():
+		Run.phase.paths.walked.assign([path])
+		t.play({"to_depth": 6, "name": "UI_FLOOR_NAME_6", "seconds": 1.0})
+		assert_eq(t._art, HUB.CARD.SKIES.get(path, HUB.CARD.ARTS[2]), path)
+		assert_not_null(t._tapes.texture(t._art), path)
+	assert_eq(HUB.CARD.SKIES["nimbus"], &"floor_sky_nimbus")
+	t.drop()
+
+
 func test_ends_with_the_logic() -> void:
 	_descend()
 	var sand := Run.sand_ticks

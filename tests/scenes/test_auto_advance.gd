@@ -71,15 +71,10 @@ func test_every_encounter_has_a_rule() -> void:
 
 func test_moves_on_alone_only_after_the_result_was_shown() -> void:
 	for kind: String in EncounterScreen.VIEWS:
-		var s := await _meet(kind, {"phase.route.encounters.contracts.terms.decree.weight": 0.0001})
+		var s := await _meet(kind)
 		s._process(_s("delay_s") * 5.0)
 		assert_true(_here(), kind + ": bez wyboru nic się samo nie dzieje")
-		_choose(s)
-		if Run.phase.encounter.waiting() != "":
-			s._process(_s("delay_s") * 5.0)
-			assert_true(_here(), "umowa czeka na Rozporządzenie")
-			Flow.stop()
-			continue
+		_choose(s)  # umowa: pierwsza kara; z Kontrolą – test_encounter_screen
 		s._process(_s("delay_s") * 0.9)
 		assert_true(_here(), kind + ": wynik stoi na ekranie")
 		s._process(_s("delay_s") * 0.2)

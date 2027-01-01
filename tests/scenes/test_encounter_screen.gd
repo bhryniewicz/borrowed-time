@@ -492,8 +492,8 @@ func test_contracts_decree_calls_the_controller_on_the_same_screen() -> void:
 	assert_eq(_met()["waiting"], "")
 	assert_eq(tabs._screen, s)
 	assert_true(gate.visible)
-	assert_true(s.get_node("RouteStop").hint.visible)
-	gate.emit_signal(&"pressed")
+	assert_false(s.get_node("RouteStop").hint.visible, "gra zaraz pójdzie dalej sama")
+	await wait_until(func() -> bool: return Run.phase.phase != PhaseSystem.ENCOUNTER, 5.0)
 	assert_ne(Run.phase.phase, PhaseSystem.ENCOUNTER)
 
 

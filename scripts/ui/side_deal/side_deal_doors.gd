@@ -15,6 +15,7 @@ const AT := Vector2(498, 118)
 const FRAME := 8.0
 const BOOTH_AT := {"nimbus": Vector2(230, 20), "sulphur": Vector2(-63, 20)}
 const BOOTH := Vector2(1050, 810)
+const SKY_VIEW := Rect2(-61, 20, 1046, 589)  # wielkie okno katedry za przedstawicielem
 const REP := Rect2(254, 126, 416, 512)
 const LEAF := Rect2(246, 40, 432, 600)
 const OPEN_FRAMES := 5
@@ -48,9 +49,14 @@ func setup(doors: Array) -> void:
 		add_child(notice)
 
 
-## Tło ekranu: kantorek firmy i jego odbicie, przygaszone – drzwi zostają najjaśniejsze. Kładzie je ekran pod spodem.
+## Tło ekranu: ilustracja firmy w pełnym świetle (Bits.SKY) albo kantorek firmy i jego odbicie,
+## przygaszone – drzwi zostają najjaśniejsze. Kładzie je ekran pod spodem.
 static func backdrop(firm: String) -> Array[TextureRect]:
 	var out: Array[TextureRect] = []
+	var sky := Bits.sky(firm, Rect2(0, 0, 1920, 1080))
+	if sky != null:
+		out.append(sky)
+		return out
 	for flip: bool in [true, false]:
 		var t := LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")),
 			Rect2(Vector2(1920.0 - BACK.x if flip else 0.0, 0), BACK if flip else Vector2(960, BACK.y)))
@@ -132,7 +138,9 @@ func _door(d: Dictionary, at: Vector2) -> void:
 	view.modulate = CALM
 	room.add_child(view)
 	view.add_child(LevelPaper.rect(Rect2(Vector2.ZERO, DOOR), Pal.VOID_DEEP))
-	view.add_child(LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")), Rect2(BOOTH_AT[firm], BOOTH)))
+	var sky := Bits.sky(firm, SKY_VIEW)
+	view.add_child(sky if sky != null else LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")),
+		Rect2(BOOTH_AT[firm], BOOTH)))
 	view.add_child(LevelPaper.art(Bits.frame(Bits.art(firm, "rep"), Bits.POLITE), REP))
 	var leaf := LevelPaper.art(Bits.frame(Bits.art(firm, "door_leaf"), 0), LEAF)
 	leaf.name = "Leaf"

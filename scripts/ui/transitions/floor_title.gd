@@ -1,4 +1,5 @@
-# Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`, nazwa Kręgu (bez numeru) i numer
+# Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`
+# (na piętrach NIMB-u niebo, SKIES), nazwa Kręgu (bez numeru) i numer
 # piętra. Stoi od pierwszej klatki, tytuł dobija się jak stempel, na końcu plansza przenika w grę.
 #   play(p)  – zdarzenie `floor_transition`: pauzę piasku trzyma i zdejmuje logika, klik = `skip_transition`;
 #   start(p) – pierwsze piętro życia (tylko przy `start_title`): logika nie ma tu przejścia, więc pauzę
@@ -12,6 +13,10 @@ signal covered  # stary obraz zasłonięty – pora na nowe tło pola
 const TAPES := preload("res://scripts/ui/transitions/_tapes.gd")
 const STAGE := Vector2(1920, 1080)  # tło gaśnie na bokach do `void-deep`, więc szerszy ekran nie potrzebuje nic więcej
 const ARTS: Array[StringName] = [&"floorcard_a", &"floorcard_a_czerwony", &"floorcard_a_fioletowy"]  # piętra 1, 2, 3…
+const SKIES := {"nimbus": &"floor_sky_nimbus"}  # rodzaj piętra (run.phase.floor_path) → własna ilustracja
+const BAND := Rect2(0, 206, 1920, 296)  # pas pod napisami na jasnej ilustracji, na całą szerokość ekranu
+const BAND_A := 0.55
+const BAND_LINE := 3.0
 const TITLE := Rect2(300, 172, 1320, 200)
 const NUMBER := Rect2(560, 382, 800, 76)
 const TITLE_PX := 184
@@ -63,7 +68,10 @@ func active() -> bool:
 
 ## Wczytuje w tle planszę piętra `depth`.
 func prepare(depth: int) -> void:
-	var id := ARTS[posmod(depth - 1, ARTS.size())]
+	_load(ARTS[posmod(depth - 1, ARTS.size())])
+
+
+func _load(id: StringName) -> void:
 	if id != _art:
 		if _tapes != null:
 			_tapes.release()
@@ -116,7 +124,11 @@ func _open(p: Dictionary) -> void:
 		covered.emit()
 		return
 	var depth := int(p.get("to_depth", 1))
-	prepare(depth)
+	var sky: StringName = SKIES.get(Run.phase.paths.current() if Run.phase != null else "", &"")
+	if sky != &"":
+		_load(sky)
+	else:
+		prepare(depth)
 	_tapes.take()
 	_set_text(_title, ScreenBanner.title_case(LevelPaper.circle_name(str(p.get("name", "")))), TITLE_PX, TITLE_MIN)
 	_set_text(_number, ScreenBanner.title_case(tr("UI_FLOOR_NO_FMT").format({"n": depth})), NUMBER_PX, NUMBER_PX)
@@ -200,8 +212,22 @@ func _apply() -> void:
 
 
 func _draw_art() -> void:
-	if _tapes != null:
+	if _tapes == null:
+		return
+	if not SKIES.values().has(_art):
 		_tapes.draw(_stage, _art, Vector2.ZERO)
+		return
+	var tex := _tapes.texture(_art)
+	if tex == null:
+		return
+	var view := Rect2(-_stage.position / _stage.scale, size / _stage.scale)  # cały ekran w układzie sceny
+	var px := tex.get_size()
+	px *= maxf(view.size.x / px.x, view.size.y / px.y)
+	_stage.draw_texture_rect(tex, Rect2(view.get_center() - px * 0.5, px), false)
+	var band := Rect2(view.position.x, BAND.position.y, view.size.x, BAND.size.y)
+	_stage.draw_rect(band, Color(Pal.VOID_DEEP, BAND_A))
+	for y: float in [band.position.y, band.end.y - BAND_LINE]:
+		_stage.draw_rect(Rect2(band.position.x, y, band.size.x, BAND_LINE), Pal.VOID_DEEP)
 
 
 ## Obraz na wysokość ekranu, środek w środku.
@@ -209,6 +235,7 @@ func _fit() -> void:
 	var k := size.y / STAGE.y
 	_stage.scale = Vector2(k, k)
 	_stage.position = Vector2((size.x - STAGE.x * k) * 0.5, 0.0)
+	_stage.queue_redraw()
 
 
 static func _dress(l: Label, r: Rect2, col: Color, outline: int) -> void:

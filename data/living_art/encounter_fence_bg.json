@@ -69,7 +69,7 @@
         {"do": "rise", "every_s": 0.9, "event": "lure", "keys": "turn", "grow": [-0.8, 0]}]}
   ],
   "lights": [
-    {"at": [697, 540], "r": 30, "force": 1, "rgb": [140, 92, 205], "on": "crystal", "lit": ["head", "hand", "arm", "fingers"],
+    {"at": [697, 540], "r": 30, "force": 1, "rgb": [112, 92, 210], "on": "crystal", "lit": ["head", "hand", "arm", "fingers"],
       "motion": [{"light": 0.35}, {"do": "sway", "every_s": 3.3, "light": 0.14}, {"event": "lure", "keys": "blaze", "light": 1.25}]},
     {"at": [795, 478], "r": 30, "force": 0.6, "rgb": [95, 165, 90], "on": "lantern", "pace": 1.2},
     {"at": [352, 715], "r": 42, "force": 0.5, "rgb": [110, 70, 165], "lit": ["head", "fingers"],

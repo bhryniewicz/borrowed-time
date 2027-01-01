@@ -2,7 +2,7 @@
   "_note": "Projektor sigili: co kilka sekund iskra pełznie po posadzce do sąsiadów i stawia wokół nich obręcz; stała tarcza = fx_trap_shield · taśmy: art/v3/three/machine_attacks/tesla/sigil_projector/ · ROBOCZE",
   "aura": {"every_s": 4, "targets": "machines", "steps": [
     {"kind": "fly", "tape": "sigil_projector_iskra", "from": "base", "to": "feet", "time_s": 0.8, "layer": "ground", "motion_only": true},
-    {"kind": "place", "tape": "sigil_projector_obrecz", "at": "feet", "delay_s": 0.75, "layer": "ground", "after": true}
+    {"kind": "place", "tape": "sigil_projector_obrecz", "at": "feet", "delay_s": 0.75, "after": true}
   ]},
   "tapes": {
     "sigil_projector_iskra": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/sigil_projector_iskra.png", "frame_w": 64, "frame_h": 44, "frames": 6, "fps": 14, "anchor": [32, 32], "still": 0, "scale": 1, "filter": "linear"},

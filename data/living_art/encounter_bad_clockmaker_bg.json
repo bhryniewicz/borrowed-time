@@ -68,12 +68,14 @@
     {
       "name": "frame",
       "file": "frame",
+      "pivot": [1060, 398],
       "depth": 0.34,
       "motion": [{"event": "heave", "keys": "dim", "light": -0.15}]
     },
     {
       "name": "stones",
       "file": "stones",
+      "pivot": [1178, 782],
       "depth": 0.45,
       "motion": [{"event": "heave", "keys": "dim", "light": -0.25}]
     },
@@ -246,7 +248,7 @@
       "event": "heave",
       "delay_s": 1.28,
       "spread_s": 0.3,
-      "over": true,
+      "under": "hour",
       "seed": 3
     },
     {
@@ -260,7 +262,7 @@
       "event": "heave",
       "delay_s": 1.35,
       "spread_s": 0.5,
-      "over": true,
+      "under": "hour",
       "seed": 0
     }
   ],

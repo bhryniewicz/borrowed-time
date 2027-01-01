@@ -1,0 +1,13 @@
+{
+  "_opis": "Farba panelu: preset mat_b2 (światło i progi z boss_figures/_mat/presets.json). Długości w px ekranu: kontur taśmy Maszyny (3.0 / 2.0 px przy 240) = 1.5–2 px na ekranie. barwy = cień, środek, światło.",
+  "swiatlo": [-0.50, 0.66, 0.56], "podstawa": 0.10, "lampa": 0.92, "cien": 0.40, "ao": 0.42, "progi": [0.42, 0.69], "miekko": 0.03, "pedzel": 0.03, "pedzel_px": 46, "odcien": 0.055,
+  "cien_px": 46, "ao_px": [[4, 0.55], [14, 0.45]], "obrys_px": 2.3, "linia_px": 1.5, "skok": 9, "kontur": "#0d0b12", "krawedz": 0.10,
+  "barwy": {
+    "nic": ["#000000", "#000000", "#000000"], "fuga": ["#100e15", "#121018", "#14121a"],
+    "mur": ["#1a1821", "#23202b", "#2c2935"], "kamien": ["#24212c", "#393542", "#524c5d"],
+    "plyta": ["#26232e", "#3c3846", "#575163"], "plyta_hi": ["#37323f", "#575163", "#7a7284"], "plyta_dn": ["#1d1b24", "#2d2935", "#3c3745"], "plyta_off": ["#17151c", "#221f28", "#2c2833"],
+    "zelazo": ["#17161e", "#2b2a36", "#474655"], "bordo": ["#1f1219", "#391d26", "#502a32"], "ciemnia": ["#0c0a10", "#111016", "#16141c"], "kosc": ["#6d6560", "#8f867b", "#a89e90"],
+    "czern": ["#09080c", "#0a090d", "#0b0a0f"], "szklo": ["#0f0e14", "#171620", "#34333f"], "szata": ["#15131b", "#25222d", "#383441"], "mosiadz": ["#241d1e", "#3a302d", "#54463d"], "zielen": ["#1a3024", "#2c4f38", "#447052"], "rowek": ["#0e0c12", "#131118", "#1a1820"]
+  },
+  "odmiany": ["#5a5d70", "#64596e", "#6b5862", "#5f5d68"], "odmiana": 0.12
+}

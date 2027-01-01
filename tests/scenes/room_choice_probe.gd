@@ -2,12 +2,14 @@
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 10
 #     --path . res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
 #     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek,znak] [--lang=pl|en] [--rm]
-# trzy – sala, Sklep, oferta; dwoje – dwie sale; siarka – oferta drugiej firmy; najechanie – wskazany Sklep;
+# trzy – sala, Sklep, oferta; dwoje – dwie sale; jedne – jedna opcja (logika daje 2–3, tu sam ekran); siarka – oferta
+# drugiej firmy; najechanie – wskazany portal Sklepu;
 # wybor – pieczątka na Sklepie; premia – premia uznaniowa do porównania; samouczek – wtrącenie a_choice;
 # znak – jedne drzwi „?”.
 # Film (--write-movie zamiast --shots): --film-door=swarm|shop|event|mystery [--film-floor=<n>]
 # [--room=<co za „?”>] – fala przed „Co dalej?” →
 # wybór drzwi kursorem → pokój w miejscu klocka z drzwiami, kursor na pasku trasy → następny przystanek.
+# Krótki film: --film-portale – wjazd ekranu → kursor po portalach → klik w portal Sklepu → wejście w portal i roleta.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const ALL := "trzy,dwoje,siarka,najechanie,wybor,premia,samouczek"
@@ -21,6 +23,10 @@ func _setup() -> void:
 	await super._setup()
 	if _arg.has("film-door"):
 		await _film_door(str(_arg["film-door"]))
+		get_tree().quit()
+		return
+	if _flags.has("--film-portale"):
+		await _film_portals()
 		get_tree().quit()
 		return
 	DirAccess.make_dir_recursive_absolute(str(_arg["shots"]))
@@ -73,6 +79,9 @@ func _step(step: String) -> void:
 	match step:
 		"najechanie":
 			screen._point(shop)
+		"jedne":
+			screen.drop()
+			screen.open({}, [ChoiceOffers.room(Run.phase.choice.options[shop])])
 		"wybor":
 			screen.pick(shop)
 		"samouczek":
@@ -86,6 +95,27 @@ func _shot(file: String, after: float) -> void:
 	await _wait(after)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(str(_arg["shots"]).path_join(file + ".png"))
+
+
+func _film_portals() -> void:
+	_start("trzy")
+	_cursor = ProbeCursor.add_to(self, REST)
+	var rooms := (get_tree().root.find_child("PhaseOfferFlow", true, false) as PhaseOfferFlow).rooms
+	_skip_to(PhaseSystem.CHOICE, 1, 2)
+	while rooms.state != ChoiceFullscreen.St.OPEN:
+		await get_tree().process_frame
+	await _wait(2.6)
+	var shop := 0
+	for o: Dictionary in Run.phase.choice.options:
+		if o["kind"] == "shop":
+			shop = int(o["index"])
+	for i: int in range(rooms.forms().size()).filter(func(k: int) -> bool: return k != shop) + [shop]:
+		_target = rooms.portals.gates()[i].get_global_rect().get_center()
+		await _wait(1.5)
+	_mark("klik")
+	_click()
+	_target = REST
+	await _wait(3.4)
 
 
 func _film_door(id: String) -> void:

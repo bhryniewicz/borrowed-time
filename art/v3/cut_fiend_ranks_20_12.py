@@ -182,12 +182,20 @@ def cut(src: np.ndarray, fid: str) -> tuple[np.ndarray, np.ndarray]:
     return c[sl], fg[sl]
 
 
+def matte() -> set[str]:
+    """Pliki podmienione na wygląd matowy (art/v3/three/creatures_mat/) – nie nadpisujemy."""
+    man = json.loads((ROOT / "data/assets.json").read_text(encoding="utf-8"))["assets"]
+    return {Path(e["file"]).stem for e in man if "creatures_mat" in e.get("source", "")}
+
+
 def build_raw() -> None:
     """Czyste wycięcie: piksele autora 1:1."""
     src = np.asarray(Image.open(SRC).convert("RGB")).astype(np.float32)
     OUT.mkdir(parents=True, exist_ok=True)
     for fid in FIGS:
         im = place(*cut(src, fid), scale=1.0)
+        if fid in matte():
+            continue
         im.save(OUT / f"{fid}.png", optimize=True)
         print(f"{fid}: płótno {im.size}, obrys {im.getchannel('A').getbbox()}")
 
@@ -202,6 +210,8 @@ def build_all(prev: Path | None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for fid, (c, fg) in cuts.items():
         after = place(recolor(c, fg, tone_src, pal), fg)
+        if fid in matte():
+            continue
         after.save(OUT / f"{fid}.png")
         if prev:
             prev.mkdir(parents=True, exist_ok=True)

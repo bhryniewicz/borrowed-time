@@ -4,11 +4,10 @@
 # Oferta (ChoiceOffers): {doc, name, desc, photo, cut?, pixel?, enabled?, stamp?, kind?, level?, next_level?,
 # was_text?, will_text?, delta_text?, change?, gain?} – teksty z liczbami gotowe, druk nic nie liczy. `photo` – id z
 # manifestu, `cut` – kadr (ułamki), `pixel` – ikona na mgle; `pixel_fit` – ikona dowolnej wielkości na mgle, w całości
-# i w skali całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `layers` – zdjęcie złożone z warstw
-# [tekstura, Rect2 w px obrazka szerokości `layers_w`], przycięte do otworu od góry (drzwi „Co dalej?”); `kind` –
-# dopisek pod nazwą („NOWY PERK”); `gain` – duża kwota pod nazwą („+75”); `level` > 0 – ulepszenie: odcisk poziomu i
-# opis z obiema liczbami (`change` – ChoiceChange.changed) albo duże „było → będzie”; `stamp` – czyj odcisk zostaje po
-# wyborze (domyślnie znak firmy).
+# i w skali całkowitej, z małym znakiem `badge` w rogu (kary DecreeDef); `kind` – dopisek pod nazwą („NOWY PERK”);
+# `gain` – duża kwota pod nazwą („+75”); `level` > 0 – ulepszenie: odcisk poziomu i opis z obiema liczbami
+# (`change` – ChoiceChange.changed) albo duże „było → będzie”; `stamp` – czyj odcisk zostaje po wyborze (domyślnie
+# znak firmy).
 # Wskazanie: ramka pola pieczątki, inne druki przygaszone – odcisk dopiero po kliknięciu. Niedostępny: przygaszony,
 # w polu sam odcisk skreślenia, bez powodu (autor 24.12.2026).
 # Wybór: klik w dowolne miejsce druku; jedyna animacja to stempel – spada, w chwili uderzenia `hit`, druk ani drgnie.
@@ -166,9 +165,6 @@ func _place_tool() -> void:
 # --- treść ---
 
 func _fill_photo(to: Control) -> void:
-	if opt.has("layers"):
-		_fill_layers(to)
-		return
 	var id := StringName(str(opt.get("photo", "")))
 	if bool(opt.get("pixel_fit", false)):
 		to.add_child(LevelPaper.art(UiAssets.texture(FOG, Vector2i(PHOTO.size)), PHOTO))
@@ -195,17 +191,6 @@ func _fill_photo(to: Control) -> void:
 	var t := LevelPaper.art(cut, PIC)
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	to.add_child(t)
-
-
-## Warstwy od spodu, w skali szerokości otworu; co wystaje, tego nie widać.
-func _fill_layers(to: Control) -> void:
-	var box := _layer(PIC, "Layers")
-	box.clip_contents = true
-	to.add_child(box)
-	var k := PIC.size.x / float(opt["layers_w"])
-	for l: Array in opt["layers"]:
-		var r: Rect2 = l[1]
-		box.add_child(LevelPaper.art(l[0], Rect2(r.position * k, r.size * k)))
 
 
 ## Pole treści pliku (bez przezroczystych marginesów), zapamiętane po id.

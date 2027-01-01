@@ -1,10 +1,11 @@
 # Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Paser, Dar, Zakład diabła,
 # Przegrupowanie, a spod „?” także Dział umów i złe eventy. Ekran przystanku na pełnym ekranie
 # (projekt STAGE, prawy panel schowany): tło, sztandar, pasek trasy u góry (RouteStop dokłada go PanelTabs).
-# Treść rodzaju: VIEWS. Wyjście (autor 01.01.2027, zasady w `ui.auto_advance`, scripts/systems/play_wait.gd): po wyborze,
-# który kończy ekran, gra idzie dalej sama – `delay_s` po pokazaniu wyniku, a klik albo Enter to przyspiesza
-# (od `skip_after_s`, żeby stempel zdążył spaść). Gdzie wybór nie jest obowiązkowy – klik w świecący przystanek paska;
-# gdzie jest, przystanek przed nim nie świeci. Jedno i drugie to ta sama akcja (route/go_next.gd). Esc – menu pauzy, bo spotkanie nie wraca. Tło i sztandar podaje widok (`bg`, `title`);
+# Treść rodzaju: VIEWS. Wyjście (autor 01.01.2027, zasady: `ui.auto_advance`, scripts/systems/play_wait.gd): po
+# wyborze, który kończy ekran, gra idzie dalej sama – `delay_s` po pokazaniu wyniku, a klik albo Enter to
+# przyspiesza (od `skip_after_s`, żeby stempel zdążył spaść). Gdzie wybór nie jest obowiązkowy – klik w świecący
+# przystanek paska; gdzie jest, przystanek przed nim nie świeci. Jedno i drugie to ta sama akcja
+# (route/go_next.gd). Esc – menu pauzy, bo spotkanie nie wraca. Tło i sztandar podaje widok (`bg`, `title`);
 # postać na ilustracji stoi po lewej, druki po prawej.
 # Otwiera i zamyka go PanelTabs. Tylko czyta `Run.phase.encounter` i woła GameAPI.decide.
 class_name EncounterScreen

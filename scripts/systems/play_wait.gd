@@ -3,10 +3,11 @@
 #   wlasnego odliczania (autor 28.12.2026: jeden licznik, czas pietra) – koncza je tylko start_wave / start_horde /
 #   leave_shop / leave_encounter / advance_room.
 # Przejscie do nastepnego przystanku trasy (autor 30.12.2026) to osobna sprawa niz PLAY: ADVANCE, can_advance().
-# Kiedy gra idzie dalej sama (autor 01.01.2027; dane: ui.auto_advance.stops, jeden wiersz na rodzaj spotkania): required –
-#   bez wyboru nie ma wyjscia, wiec przystanek na pasku nie swieci (must_choose); after – po wyborze: auto = ekran po
-#   ui.auto_advance.delay_s sam wola advance_action (moves_on), click = gracz klika pasek. Sklep, sala i odmowa oferty
-#   firmy zawsze czekaja na klik (needs_click). To zasada dla ekranu: akcje i boty bez zmian, leave_encounter jest zawsze.
+# Kiedy gra idzie dalej sama (autor 01.01.2027; dane: ui.auto_advance.stops, wiersz na rodzaj spotkania):
+#   required – bez wyboru nie ma wyjscia, wiec przystanek na pasku nie swieci (must_choose);
+#   after – po wyborze: auto = ekran po ui.auto_advance.delay_s sam wola advance_action (moves_on), click = klik w pasek.
+#   Sklep, sala i odmowa oferty firmy zawsze czekaja na klik (needs_click). To zasada dla ekranu: akcje i boty bez
+#   zmian, leave_encounter jest zawsze.
 # phase.clock.runs_in_prep = false: zegar pietra wtedy stoi (pauza Hourglass.PAUSE_WAVE_READY; zakupy, budowa i automat
 #   dzialaja, bo to nie nakladka, a Alembik i efekty na czas stoja razem z zegarem). true: zegar leci dalej, wiec
 #   dlugie przygotowanie skraca czas na walke, a zero w przygotowaniu konczy zycie.

@@ -87,6 +87,17 @@ func test_numbers_are_on_the_paper() -> void:
 		Flow.stop()
 
 
+## Siarka: ilustracja autora z postacią na całym ekranie, bez wycinanej postaci na wierzchu.
+func test_sulphur_illustration() -> void:
+	var s := _offer("sulphur")
+	var bg := s.find_child("SceneBg", true, false) as TextureRect
+	assert_not_null(bg)
+	assert_eq(bg.texture, UiAssets.texture(&"deal_hell_bg"))
+	assert_true(Rect2(bg.position, bg.size).encloses(Rect2(0, 0, 1920, 1080)), "zakrywa ekran")
+	assert_false(s._rep.visible)
+	assert_true(UiAssets.has(&"deal_hell_bg_amber"))
+
+
 func test_sign_goes_through_logic() -> void:
 	var s := _offer("nimbus")
 	var id := str(s.papers[0].deal["id"])
@@ -185,3 +196,19 @@ func test_firm_sign_only_with_contracts() -> void:
 	Run.side_deals.on_controller()
 	h.sync(Run.side_deals.to_json())
 	assert_null(h.get_node_or_null("Sign_sulphur"))
+
+
+## NIMB ma za sobą niebo autora w obu krokach, a zdania stopki ciemną tabliczkę; Siarka bez zmian.
+func test_nimbus_stands_in_the_sky() -> void:
+	for firm: String in ["nimbus", "sulphur"]:
+		_start(firm)
+		var s := _screen()
+		for step in 2:
+			var sky := s._stage.get_node_or_null(^"Sky") as TextureRect
+			assert_eq(sky != null, firm == "nimbus", firm)
+			assert_eq(s._stage.get_node_or_null(^"Notes") != null, firm == "nimbus", firm)
+			if step == 0:
+				s._enter(firm)
+				s.sync(Run.snapshot())
+				await get_tree().process_frame
+		Flow.stop()

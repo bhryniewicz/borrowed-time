@@ -21,14 +21,17 @@ const R = new THREE.WebGLRenderer(); R.setPixelRatio(1);
 const U = { uCone: { value: 0 }, uStart: { value: null }, uView: { value: new THREE.Vector4() }, uPitch: { value: VIEW.pitch }, uLightA: { value: new THREE.Vector3() }, uLightB: { value: new THREE.Vector3() }, uReach: { value: new THREE.Vector2(1, 1) }, ...uniforms(THREE) };
 const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, vertexShader: 'in vec3 position; out vec2 uv0; void main(){uv0=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: LIB + GLSL + MAIN });
 const scene = new THREE.Scene(), cam = new THREE.Camera(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false; scene.add(quad);
+const PASY = 8;                                                             // kadr liczony pasami od dołu: mało pamięci naraz
 window.go = async (name, i, [W, H, AX, AY], K) => {
-  const t0 = performance.now(), tp = TAPES.find((x) => x.name === name), w = W * K, h = H * K, S = 32;
-  const T = new THREE.WebGLRenderTarget(w, h, { count: 2, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
-  U.uView.value.set(-AX / S, (AY - H) / S, (W - AX) / S, AY / S); pose(U, name, i / tp.frames, i); 
-  const P = new THREE.WebGLRenderTarget(w / 8, h / 8, { count: 2, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
-  U.uCone.value = 8 / K / S; U.uStart.value = null; R.setRenderTarget(P); R.clear(); R.render(scene, cam);
-  U.uCone.value = 0; U.uStart.value = P.textures[0]; R.setRenderTarget(T); R.clear(); R.render(scene, cam); P.dispose();
-  for (let k = 0; k < 2; k++) { const b = new Float32Array(w * h * 4); R.readRenderTargetPixels(T, 0, 0, w, h, b, undefined, k); for (let o = 0, n = 1 << 21; o < b.length; o += n) await fetch(`/save/${name}_${i}_${k}?${o}`, { method: 'POST', body: b.slice(o, o + n) }); }
-  T.dispose(); return Math.round(performance.now() - t0);
+  const t0 = performance.now(), tp = TAPES.find((x) => x.name === name), w = W * K, h = H * K / PASY, S = 32;
+  const rt = (x, y) => new THREE.WebGLRenderTarget(x, y, { count: 2, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
+  const T = rt(w, h), P = rt(w / 8, Math.ceil(h / 8)), b = new Float32Array(w * h * 4); pose(U, name, i / tp.frames, i);
+  const draw = (to) => { R.setRenderTarget(to); R.clear(); R.render(scene, cam); };
+  for (let s = 0; s < PASY; s++) {
+    const y = (AY - H) / S + (s * H) / PASY / S; U.uView.value.set(-AX / S, y, (W - AX) / S, y + H / PASY / S);
+    U.uCone.value = 9 / K / S; U.uStart.value = null; draw(P); U.uCone.value = 0; U.uStart.value = P.textures[0]; draw(T);
+    for (let k = 0; k < 2; k++) { R.readRenderTargetPixels(T, 0, 0, w, h, b, undefined, k); await fetch(`/save/${name}_${i}_${k}?${s}`, { method: 'POST', body: b }); }
+  }
+  T.dispose(); P.dispose(); return Math.round(performance.now() - t0);
 };
 window.ready = true;

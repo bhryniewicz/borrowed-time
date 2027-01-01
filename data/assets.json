@@ -2975,7 +2975,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "Stwór z fali, typ Średni: demon rangi Diabeł (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_medium_idle",
       "display_scale": 0.3278,
       "filter": "linear"
@@ -3016,7 +3016,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3050,7 +3050,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3087,7 +3087,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3128,7 +3128,7 @@
       "loop_px": 110.0,
       "walk_px_s": 70,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_medium (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -6100,7 +6100,7 @@
         "medium_idle"
       ],
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_medium (opis art/anim_v3/victim_idle.json)",
+      "source": "three.js: art/v3/three/creatures_mat/medium/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/medium/)",
       "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Średni = fiend_devil_3: diabeł ze skrzydłami"
     },
     {
@@ -6231,7 +6231,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "ilustracja autora 26.12.2026 (art/v3/src/char_screen_butcher_autor2.png), kadr 1500×844 od (0, 90) → 1920×1080, bez przemalowania",
+      "source": "ilustracja autora 01.01.2027 (art/v3/postacie_zrodla/char_screen_butcher_autor3.png) → art/v3/char_screen_autor3.py: kadr i globalna korekta barw",
       "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
       "filter": "linear",
       "display_scale": 1.0
@@ -6247,7 +6247,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "ilustracja autora 26.12.2026: art/v3/src/char_screen_penitent_oryginal.png → art/v3/char_screen_penitent.py (kadr i skala)",
+      "source": "ilustracja autora 01.01.2027 (art/v3/postacie_zrodla/char_screen_penitent_autor3.png) → art/v3/char_screen_autor3.py: kadr i globalna korekta barw",
       "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
       "filter": "linear",
       "display_scale": 1.0
@@ -13095,8 +13095,24 @@
       "filter": "linear"
     },
     {
+      "id": "floor_sky_nimbus",
+      "file": "assets/sprites/v3/route/floor_sky_nimbus.png",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "ilustracja autora, 1.01.2027 (plik bez zmian)",
+      "note": "niebo NIMB-u: plansza wejścia na piętro tej ścieżki (transitions/floor_title.gd) i tło oferty firmy (side_deal/)",
+      "display_scale": 1.1483,
+      "filter": "linear"
+    },
+    {
       "id": "room_choice_bg",
-      "file": "assets/sprites/v3/encounter/encounter_gift_porter.webp",
+      "file": "assets/sprites/v3/route/room_choice_portals.png",
       "size": [
         1672,
         941
@@ -13104,10 +13120,42 @@
       "scale": 1,
       "frames": 1,
       "category": "Lada",
-      "status": "placeholder",
-      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_portier.webp); art/v3/gen_encounter_gifts.py",
-      "note": "tło „Co dalej?” (scripts/ui/route/room_choice_screen.gd); ZASTĘPCZE: ten sam plik co encounter_gift_porter_bg, DO PODMIANY na własną ilustrację (postać po lewej, prawa strona pod druki)",
-      "display_scale": 1.1477,
+      "status": "ok",
+      "source": "ilustracja autora, 1.01.2027 (plik bez zmian)",
+      "note": "tło „Co dalej?” z trzema portalami (scripts/ui/route/room_choice_screen.gd)",
+      "display_scale": 1.1483,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_portals_mask",
+      "file": "assets/sprites/v3/route/room_choice_portals_mask.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "art/v3/gen_room_portals.py",
+      "note": "maska wnętrza portali dla shaders/room_portals.gdshader (R, G, B = lewy, środkowy, prawy)",
+      "display_scale": 2.2967,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_portals_near",
+      "file": "assets/sprites/v3/route/room_choice_portals_near.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "ok",
+      "source": "art/v3/gen_room_portals.py",
+      "note": "bliskość portalu dla shaders/room_portals.gdshader (poświata)",
+      "display_scale": 2.2967,
       "filter": "linear"
     },
     {
@@ -32552,6 +32600,38 @@
       "note": "pieczęć NIMB: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
     },
     {
+      "id": "deal_hell_bg",
+      "file": "assets/sprites/v3/encounter/sulphur_office.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.29,
+      "status": "ok",
+      "source": "ilustracja autora, 1.01.2027 (assets/sprites/v3/encounter/sulphur_office_autor.png); art/v3/gen_sulphur_office.py",
+      "note": "tło ekranu umów Bractwa Siarki z postacią (side_deal_screen.gd), barwy lekkie; wersja siarkowa: podmienić file na sulphur_office_amber.webp; przedtem deal_hell_booth + deal_hell_rep"
+    },
+    {
+      "id": "deal_hell_bg_amber",
+      "file": "assets/sprites/v3/encounter/sulphur_office_amber.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.29,
+      "status": "ok",
+      "source": "ilustracja autora, 1.01.2027 (assets/sprites/v3/encounter/sulphur_office_autor.png); art/v3/gen_sulphur_office.py",
+      "note": "wariant siarkowy tła deal_hell_bg (bordo i bursztynowy żar) – nieużywany, do podmiany"
+    },
+    {
       "id": "deal_hell_booth",
       "file": "assets/sprites/v3/roj/deal_hell_booth.png",
       "size": [
@@ -32565,7 +32645,7 @@
       "display_scale": 1,
       "status": "placeholder",
       "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
-      "note": "kantorek firmy Bractwo Siarki (scripts/ui/side_deal/)"
+      "note": "stary kantorek Bractwa Siarki: od 1.01.2027 tylko ekran drzwi (side_deal_doors.gd); ekran umów ma deal_hell_bg"
     },
     {
       "id": "deal_hell_rep",

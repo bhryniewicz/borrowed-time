@@ -3,7 +3,8 @@
   "strike": [
     {"kind": "beam", "tape": "wir_a", "grow_s": 0.12, "hold_s": 0.62, "reel_s": 0.26, "each": "target"},
     {"kind": "place", "tape": "chwyt_a", "delay_s": 0.1, "follow": true, "fit_h": 120},
-    {"kind": "place", "tape": "haust_zielen", "each": "cast", "at": "muzzle", "delay_s": 0.5, "after": true, "motion_only": true}
+    {"kind": "place", "tape": "haust_zielen", "each": "cast", "at": "muzzle", "delay_s": 0.5, "after": true, "motion_only": true},
+    {"kind": "script", "script": "resonance_cage", "each": "cast", "wait_s": 0.5}
   ],
   "tapes": {
     "wir_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/wir_a.png", "frame_w": 128, "frame_h": 48, "frames": 8, "fps": 20, "anchor": [0, 24], "still": 0, "scale": 1, "filter": "linear"},

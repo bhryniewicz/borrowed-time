@@ -841,7 +841,8 @@ def main() -> None:
     if ns.dry:
         (Path(ns.dry) / "meta.json").write_text(json.dumps(entries, ensure_ascii=False))
         return
-    if not ns.only and not ns.states:
+    mat = any("creatures_mat" in vi.man_entry(c).get("source", "") for c in desc)
+    if not ns.only and not ns.states and not mat:  # z matowymi lista byłaby niepełna – creature.tres zostaje
         for g, items in groups.items():
             write_tres(ROOT / f"assets/anim/{g}/creature.tres", items)
     if ns.manifest:

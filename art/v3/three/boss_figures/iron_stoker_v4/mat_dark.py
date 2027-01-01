@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import zlib
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +25,22 @@ import tasmy as T                                                          # noq
 
 ROOT, ID = L.ROOT, T.ID
 VAR = {k: v for k, v in json.load(open(HERE + '/mat_dark.json')).items() if k[0] != '_'}
+
+
+PAM = {}
+
+
+def pamiec(f):
+    """Oba warianty liczą tę samą geometrię: wynik dla tych samych tablic bierzemy z pamięci klatki."""
+    def g(*a):
+        k = (f.__name__, *[(zlib.crc32(np.ascontiguousarray(x)), x.shape) if isinstance(x, np.ndarray) else x for x in a])
+        if k not in PAM:
+            PAM[k] = f(*a)
+        return PAM[k].copy()
+    return g
+
+
+L.blur, L.vn = pamiec(L.blur), pamiec(L.vn)
 
 
 def cfg(v):
@@ -60,6 +77,7 @@ def job(b):
     J = json.load(open(d + '/meta.json'))
     for n, i in b:
         q = J['poza'][f'{n}_{i}']
+        PAM.clear()
         for name, v in VAR.items():
             a = L.z_plikow(f'{d}/{n}_{i}', T.W, T.H, J['px'] // 32, HEAT=q['heat'], FL=q['flick'])
             a['heat'] = a['c'][..., 0] * v['nagrzanie']                    # rozgrzane mankiety: słabiej niż palenisko
@@ -116,6 +134,6 @@ if __name__ == '__main__':
     if os.environ.get('DALEJ'):
         J = [(n, i) for n, i in J if not all(os.path.exists(f'{OUT}/{k}/kl/{n}_{i:02d}.png') for k in VAR)]
     with ProcessPoolExecutor(int(os.environ.get('N', 1))) as ex:
-        for r in ex.map(job, [J[k:k + 4] for k in range(0, len(J), 4)]):
+        for r in ex.map(job, [J[k:k + 2] for k in range(0, len(J), 2)]):
             if r:
                 print(r, flush=True)

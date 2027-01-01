@@ -4,6 +4,7 @@
 #   --firm=heaven|hell – czyje drzwi stoją (domyślnie jak --corp, bez niej NIMB)
 #   --step=doors|offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
 #   --deals=<id,id> – konkretne druki zamiast wylosowanych; --signed=<id,id> – umowy podpisane wcześniej
+#   --bg=<id> – inne tło ekranu umów z ilustracją (np. deal_hell_bg_amber)
 #   --coins=<n>; --lang=pl|en; --rm; --tip – przy hud: mysz na znaku firmy obok paska trasy
 extends Node
 
@@ -11,7 +12,8 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const FIRMS := {"heaven": "nimbus", "hell": "sulphur"}
 const MAX_STEPS := 4000
 
-var _arg := {"corp": "", "step": "", "deals": "", "signed": "", "firm": "", "coins": "4000", "lang": "pl"}
+var _arg := {"corp": "", "step": "", "deals": "", "signed": "", "firm": "", "coins": "4000", "lang": "pl",
+	"bg": ""}
 
 
 func _ready() -> void:
@@ -50,6 +52,8 @@ func _setup() -> void:
 	while flow.deals.papers.is_empty():
 		await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout
+	if _arg["bg"] != "":
+		(flow.deals.find_child("SceneBg", true, false) as TextureRect).texture = UiAssets.texture(StringName(_arg["bg"]))
 	match str(_arg["step"]):
 		"hover":
 			flow.deals.papers[-1].button.grab_focus()

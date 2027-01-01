@@ -1,6 +1,6 @@
 # Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce (zostaje szara linia),
 # w oczyszczonej sali jeszcze jej nie ma (wejścia losuje dopiero następna sala), wraca przed następną falą;
-# barwa wg piętra; linia leży na łukach, po których idą figury (road_curve.gd).
+# barwa wg piętra; linia leży na drodze, po której idą figury (road_curve.gd): kanciastej i zaokrąglonej.
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
@@ -11,6 +11,7 @@ const LAYOUT := preload("res://scripts/systems/room_layout.gd")
 const PLANS := [[{"kind": "wave", "count": 2}, {"kind": "horde", "count": 1}]]
 const MAX_OFF := 75.0  # px, przy nawrocie wejścia
 const MAX_TURN := 15.0  # stopni na 10 px drogi (łamana: 45–90)
+const HUG := 10.0  # px, końcówka wejścia położona na obchodzie
 const LONG := 5.0  # dłużej niż zapalanie i gaśnięcie
 
 var _roads: Node
@@ -111,7 +112,8 @@ func test_tint_goes_by_floor() -> void:
 		assert_eq(_glow.tint(), GLOW.TINTS[row[i % row.size()]], "piętro %d" % (i + 1))
 
 
-func test_line_lies_on_the_road_the_figures_walk() -> void:
+func test_line_lies_on_the_road_the_figures_walk(shape: String = use_parameters(["sharp", "round"])) -> void:
+	_use_shape(shape)
 	for l: Dictionary in DB.rooms["layouts"]:
 		_use_layout(str(l["id"]))
 		for p: Dictionary in Run.snapshot()["room"]["paths"]:
@@ -120,19 +122,26 @@ func test_line_lies_on_the_road_the_figures_walk() -> void:
 				var pts: PackedVector4Array = strip.mat.get_shader_parameter(&"pts")
 				var n := int(strip.mat.get_shader_parameter(&"count"))
 				var from := Vector2(strip.offset_left, strip.offset_top)  # `position` ukrytej jest nieaktualne
-				assert_lt(n, GLOW.STRIP.MAX_POINTS)
+				var rim := int(strip.mat.get_shader_parameter(&"rim"))
+				assert_lt(n + rim * 2, GLOW.STRIP.MAX_POINTS)
+				assert_eq(rim > 0, shape == "sharp", "kanciasta zna obchód obok")
 				assert_gt(minf(from.x, from.y), 0.0, "początek układu na ekranie, inaczej silnik pomija wstęgę")
 				var drawn := pts[n - 1].z - pts[0].z
 				assert_gt(drawn, LAYOUT.entry_len(id) * 0.5, "%s %s urwane" % [l["id"], id])
+				var zero := CURVE.join_at(id) - LAYOUT.entry_len(id)
 				for i in n:
-					var walked := CURVE.point_at(id, pts[i].z - pts[0].z)
-					assert_almost_eq(from + Vector2(pts[i].x, pts[i].y), walked, Vector2(0.5, 0.5))
+					if pts[i].z >= zero:  # przed zerem: kawałek spod progu drzwi
+						var walked := CURVE.point_at(id, pts[i].z - zero)
+						assert_almost_eq(from + Vector2(pts[i].x, pts[i].y), walked, Vector2(0.5, 0.5))
+				var end := from + Vector2(pts[n - 1].x, pts[n - 1].y)
+				assert_almost_eq(end, CURVE.loop_at(pts[n - 1].z), Vector2(1, 1), "dochodzi do obchodu")
 		assert_lt(int(_glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"count")), GLOW.STRIP.MAX_POINTS)
 
 
 ## Każdy układ i każde wejście: łuk zaczyna się w wylocie, nie skacze ani się nie załamuje, a od logiki (łamanej)
 ## odchodzi najwyżej o kawałek naroża; kolejne okrążenia idą po tym samym.
 func test_curve_is_smooth_and_stays_by_the_logic_road() -> void:
+	_use_shape("round")
 	for l: Dictionary in DB.rooms["layouts"]:
 		_use_layout(str(l["id"]))
 		for name: String in l["entries"]:
@@ -157,6 +166,30 @@ func test_curve_is_smooth_and_stays_by_the_logic_road() -> void:
 			var b := CURVE.loop_at(s)
 			turn = maxf(turn, absf((b - a).angle_to(CURVE.loop_at(s + 10.0) - b)))
 		assert_lt(rad_to_deg(turn), MAX_TURN, "%s: załamanie" % l["id"])
+
+
+## Kanciasta: figury i linia idą dokładnie po łamanej, po której liczy logika (poza końcówką wejścia położoną na
+## obchodzie), a narysowany obchód ma naroża tylko tam, gdzie ona.
+func test_sharp_road_is_the_logic_road() -> void:
+	_use_shape("sharp")
+	for l: Dictionary in DB.rooms["layouts"]:
+		_use_layout(str(l["id"]))
+		for name: String in l["entries"]:
+			var id := StringName(name)
+			var hugs := CURVE.entry_marks(id).size() > (l["entries"][name]["points"] as Array).size()
+			assert_eq(hugs, l["id"] == "stairs" and name == "e", "%s %s" % [l["id"], name])
+			var far := 0.0
+			for s in range(0, int(LAYOUT.entry_len(id) + LAYOUT.loop_len()) + 400, 5):
+				far = maxf(far, CURVE.point_at(id, s).distance_to(LAYOUT.point_at(id, s)))
+			assert_lt(far, HUG if hugs else 0.05, "%s %s" % [l["id"], name])
+		var n := int(_glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"count"))
+		assert_lt(n, LAYOUT.loop().size() + 2)
+
+
+## Kształt z danych (kopia liczb życia, nie plik) i sala zbudowana od nowa.
+func _use_shape(shape: String) -> void:
+	(DB.balance.get_value("ui.path_glow.curve") as Dictionary)["shape"] = shape
+	_glow.build(Run.snapshot()["room"])
 
 
 func _use_layout(id: String) -> void:

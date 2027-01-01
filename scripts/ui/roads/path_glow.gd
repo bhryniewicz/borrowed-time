@@ -9,6 +9,7 @@ extends Control
 const GATE := preload("res://scripts/ui/route/route_gate.gd")
 const CURVE := preload("res://scripts/ui/roads/road_curve.gd")
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
+const DOOR := preload("res://scripts/ui/roads/road_door.gd")
 const STRIP := preload("res://scripts/ui/roads/road_strip.gd")
 const SHADER := preload("res://shaders/path_glow.gdshader")
 const CONFIG := "ui.path_glow"
@@ -137,12 +138,18 @@ func _strip(id: String, points: PackedVector4Array, entry: bool, rim := PackedVe
 
 
 ## Wejście do miejsca, w którym zlewa się z obchodem. Miara kończy się tam, gdzie obchód ma punkt zejścia, więc
-## mienienie przechodzi bez skoku; poświata łuku gaśnie w miarę zbliżania, bo dalej świeci już obchód. Kanciasta dochodzi
-## pełna do samego obchodu – wspólne światło odejmuje shader.
+## mienienie przechodzi bez skoku; poświata łuku gaśnie w miarę zbliżania, bo dalej świeci już obchód. Kanciasta
+## dochodzi pełna do samego obchodu – wspólne światło odejmuje shader.
 func _entry(id: StringName, loop: PackedVector4Array) -> PackedVector4Array:
 	var out := PackedVector4Array()
 	var step := float(_d["curve"]["sample_px"])
 	var from := CURVE.join_at(id) - LAYOUT.entry_len(id)
+	if CURVE.sharp():
+		# nić wychodzi spod progu drzwi, gdy stoi on za początkiem drogi (bramy na górze)
+		var start := CURVE.point_at(id, 0.0)
+		var back := DOOR.threshold(String(id), start) - start
+		if back.dot(CURVE.point_at(id, step) - start) < 0.0:
+			out.append(_point(start + back, from - back.length(), 1.0))
 	for s in CURVE.entry_marks(id):
 		var at := CURVE.point_at(id, s)
 		if CURVE.sharp():

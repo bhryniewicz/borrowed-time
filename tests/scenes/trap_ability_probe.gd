@@ -7,8 +7,10 @@
 #   --with=a,b               sąsiedzi (domyślnie sin_archive,salt_pump); --crowd=4 --rings=5 --hp=3 (× życie)
 #   --attack=<obrażenia/s>   stwory biją; --hurt=0.5 życie pułapek; --broken=1 pierwszy sąsiad zepsuty
 #   --all                    działają umiejętności wszystkich pułapek; --boss – jeden stwór jest bossem; --rm --lang=pl
-#   --film=7                 film: obraz rysuje się dopiero LEAD_S przed odpaleniem (START = klatka filmu), koniec tyle
-#                            sekund gry po nim
+#   --film=7 --near=2        film: od LEAD_S przed odpaleniem (gdy przy pułapce albo jej sąsiadach idzie --near stworów)
+#                            do tylu sekund gry po nim
+#   --frames=<katalog>       klatki filmu jako 0000.jpg…; gotowe pomija, sam kończy po --budget=240 s zegara (ponów to
+#                            samo polecenie, aż wypisze KOMPLET) – dla maszyny, na której nagranie się nie mieści
 # Bez --sheet i --full: gra do --quit-after (film: --write-movie). Wypisuje zdarzenia umiejętności z numerem klatki.
 extends Node
 
@@ -30,6 +32,7 @@ var _shots: Array[Image] = []
 var _live := false
 var _film_t := 0.0
 var _lead := 0.0
+var _frame := 0  # klatka filmu
 
 
 func _ready() -> void:
@@ -53,7 +56,11 @@ func _ready() -> void:
 
 func _setup() -> void:
 	var trap := str(_o["trap"])
+	if _o.has("frames"):
+		RenderingServer.render_loop_enabled = false
 	var over := {"phase.traps.abilities": true, "phase.traps.abilities_only": [] if _o.has("all") else [trap]}
+	if _o.has("attack"):
+		over["phase.reach.enabled"] = false  # stwory biją, zamiast wyłączać i spowalniać
 	GameAPI.start_life({"seed": 5, "overrides": over})
 	Run.slots_total = 99
 	for m in Run.machines.instances.duplicate():
@@ -78,8 +85,6 @@ func _setup() -> void:
 	for s: FloorSign in get_tree().root.find_children("*", "FloorSign", true, false):
 		s.clear()
 	GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
-	if _o.has("film"):
-		RenderingServer.render_loop_enabled = false
 	_live = true
 	if _o.has("hurt"):
 		for m in Run.machines.instances:
@@ -97,10 +102,9 @@ func _process(delta: float) -> void:
 	if _cast_n < 0:
 		var a: ABILITY = Run.traps.field.abilities.get(_id, null)
 		if a != null and _o.has("film"):
-			a.progress = 0.0
-			a.ready = false
+			a.cooldown_until = Run.life_time_ticks + 1 if _lead < LEAD_S else 0
 		if a != null and Run.chute.waiting().size() >= int(_o["crowd"]) \
-				and (_lead > 0.0 or _standing()):
+				and (_lead > 0.0 or _standing() and (not _o.has("film") or _crowded(a))):
 			_arm(a, delta)
 		elif _n > GIVE_UP:
 			print("BRAK ODPALENIA po %d klatkach (nie ma umiejętności, celu albo --crowd za duże)" % _n)
@@ -108,20 +112,40 @@ func _process(delta: float) -> void:
 	elif _o.has("film"):
 		_film_t += delta
 		if _film_t >= float(_o["film"]):
+			print("KOMPLET %d klatek" % _frame)
 			get_tree().quit()
 	_shoot()
+	if _o.has("frames") and _lead > 0.0:
+		_save_frame()
 
 
 ## Film: sala już stoi, kamera rusza, umiejętność czeka jeszcze LEAD_S. Bez filmu – od razu.
 func _arm(a: ABILITY, delta: float) -> void:
 	if _o.has("film"):
 		if _lead == 0.0:
-			RenderingServer.render_loop_enabled = true
 			print("START klatka %d" % Engine.get_process_frames())
 		_lead += delta
 		if _lead < LEAD_S:
 			return
 	a.ready = true
+
+
+func _crowded(a: ABILITY) -> bool:
+	return a.creatures_near(a.near()).size() >= int(_o.get("near", 2))
+
+
+## Obraz liczy się tylko dla brakujących klatek (i dwóch przed nimi), reszta gry biegnie bez rysowania.
+func _save_frame() -> void:
+	var name_of := func(k: int) -> String: return "%s/%04d.jpg" % [_o["frames"], k]
+	var file: String = name_of.call(_frame)
+	_frame += 1
+	RenderingServer.render_loop_enabled = not FileAccess.file_exists(name_of.call(_frame + 2))
+	if FileAccess.file_exists(file):
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(file, 0.95)
+	if Time.get_ticks_msec() > 1000.0 * float(_o.get("budget", 240)):
+		get_tree().quit()
 
 
 ## Życie, ataki i boss na świeżo przybyłych.

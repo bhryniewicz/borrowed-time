@@ -1,0 +1,34 @@
+[
+  {
+    "id": "char_screen_butcher",
+    "file": "assets/sprites/characters/screen/char_screen_butcher.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "source": "ilustracja autora 26.12.2026 (art/v3/src/char_screen_butcher_autor2.png), kadr 1500×844 od (0, 90) → 1920×1080, bez przemalowania",
+    "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+    "filter": "linear",
+    "display_scale": 1.0
+  },
+  {
+    "id": "char_screen_penitent",
+    "file": "assets/sprites/characters/screen/char_screen_penitent.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "source": "ilustracja autora 26.12.2026: art/v3/src/char_screen_penitent_oryginal.png → art/v3/char_screen_penitent.py (kadr i skala)",
+    "note": "Ilustracja postaci na cały ekran (tło + postać): wybór postaci i plansza odblokowania (21.12.2026). Id z kodu: `char_screen_<id postaci>`.",
+    "filter": "linear",
+    "display_scale": 1.0
+  }
+]

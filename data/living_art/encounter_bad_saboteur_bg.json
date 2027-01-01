@@ -100,7 +100,7 @@
       "add": 1, "light": 1, "roam_px": 22},
     {"kind": "drop", "from": [768, 396, 0, 0], "to_y": 446, "size": [4, 12], "n": 1, "life_s": 2, "burst_s": 5, "at_s": 1,
       "alpha": 0.7},
-    {"kind": "glow", "from": [622, 578, 26, 3], "go": [30, -190], "fall": [20, 170], "size": [9, 4], "n": 9, "life_s": 0.9,
-      "event": "spike", "delay_s": 2.3, "spread_s": 0.35, "alpha": 0.4, "add": 1, "rgb": [235, 150, 60], "roam_px": 14, "under": "vat"}
+    {"kind": "glow", "from": [630, 578, 14, 3], "go": [14, -60], "size": [34, 90], "n": 3, "life_s": 1.4, "event": "spike",
+      "delay_s": 2.25, "spread_s": 0.3, "alpha": 0.3, "add": 1, "rgb": [235, 150, 60], "under": "flask"}
   ]
 }

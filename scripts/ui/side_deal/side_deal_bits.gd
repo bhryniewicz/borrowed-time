@@ -3,6 +3,8 @@
 extends RefCounted
 
 const ART := {"nimbus": "heaven", "sulphur": "hell"}
+## Ilustracja świata firmy na cały ekran (autor 1.01.2027: niebo NIMB-u); firma bez wpisu ma dawny kantorek.
+const SKY := {"nimbus": &"floor_sky_nimbus"}
 const ACCENT := {"nimbus": Pal.VOLT_DARK, "sulphur": Pal.SCAB}
 const LINES := 3  # wersji każdej kwestii (SIDE_<FIRMA>_<RODZAJ>_1…3)
 const POLITE := 0  # klatki portretu
@@ -21,6 +23,16 @@ static var _signs: Dictionary = {}
 ## Id grafiki firmy: `booth` | `rep` | `paper` | `seal`.
 static func art(firm: String, what: String) -> StringName:
 	return StringName("deal_%s_%s" % [ART.get(firm, "heaven"), what])
+
+
+## Ilustracja firmy zakrywająca `r` bez zniekształcenia; null = firma jej nie ma.
+static func sky(firm: String, r: Rect2) -> TextureRect:
+	if not SKY.has(firm):
+		return null
+	var t := LevelPaper.art(UiAssets.texture(SKY[firm]), r)
+	t.name = "Sky"
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	return t
 
 
 static func accent(firm: String) -> Color:
