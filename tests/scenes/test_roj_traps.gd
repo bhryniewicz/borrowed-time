@@ -54,7 +54,10 @@ func test_view_rests_and_strikes_once_per_event() -> void:
 		v.setup(_snap(d))
 		assert_true(v._anim.is_playing(&"idle"), String(d.id))
 		assert_eq(v.art_node().size, Vector2(120, 120), "piksel kratki = piksel ekranu")
-		assert_eq(v.art_node().texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST)
+		# matowe bryły (art/v3/three/machines_mat/) rysują się gładko, stare na kratce – filtr mówi manifest
+		var smooth := str(UiAssets.entry(d.art_id)["floor_filter"]) == "linear"
+		assert_eq(v.art_node().texture_filter,
+			CanvasItem.TEXTURE_FILTER_LINEAR if smooth else CanvasItem.TEXTURE_FILTER_NEAREST, String(d.id))
 		v.sync(_snap(d, {"state": "active", "working": true}))
 		if d.work_time_s <= 0.0 and d.effect != MachineView.ON_KILL:
 			assert_true(v._anim.is_playing(&"work"), "%s działa stale" % d.id)

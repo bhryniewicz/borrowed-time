@@ -1,6 +1,6 @@
 # AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
 # malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
-# alembik – pusty / z płynem rosnącym jak postęp / gotowy, świecący), w lewym górnym rogu sztandar
+# kapsuła – pusta / z mgłą rosnącą jak postęp / gotowa, z demonem wg stopnia destylacji), w lewym górnym rogu sztandar
 # ScreenBanner, w prawym górnym rząd tabliczek kryształów (AlembicStore). Prawy panel zostaje; warstwa PanelTabs (bez
 # własnej CanvasLayer). Szans nie pokazuje nigdzie (autor 24.12.2026).
 # Trzy naczynia są otwarte od początku życia, nic się nie kupuje (autor 29.12.2026).
@@ -45,7 +45,7 @@ var _slots: Array[AlembicSlot] = []
 var _geo: Dictionary = {}
 var _al: Dictionary = {}
 var _acts: Array = []
-var _chambers: Array = []  # znormalizowane: {idx, state, result, progress}
+var _chambers: Array = []  # znormalizowane: {idx, state, result, progress, level}
 var _live_t := 0.0
 var _dirty := false
 var _flow: AlembicDistillFlow = null
@@ -163,7 +163,8 @@ func _read_chambers() -> void:
 			st = "brewing"
 		_chambers.append({"idx": int(c.get("idx", c.get("index", i))), "state": st,
 			"result": str(c.get("result", "")),
-			"progress": float(c.get("progress", 0.0))})
+			"progress": float(c.get("progress", 0.0)),
+			"level": int((c.get("distill", {}) as Dictionary).get("level", 0))})
 	if _chambers.size() > CHAMBERS:
 		_chambers.resize(CHAMBERS)
 

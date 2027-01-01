@@ -59,6 +59,8 @@ class MachineInst:
 	## Zycie (MachineHealth).
 	var hp: float = 0.0
 	var hp_max: int = 0
+	## Poziom ulepszenia (machine_level.gd).
+	var level: int = 1
 	## Pulapka (TrapSystem): niewrazliwosc do ticku czasu zycia; id stworow ostatniego celu (promien, przytrzymanie).
 	var immune_until: int = 0
 	var fx_victims: Array[int] = []
@@ -104,7 +106,8 @@ class MachineInst:
 
 	func to_json() -> Dictionary:
 		return {
-			"id": id, "def": String(def_id), "family": String(family), "tier": tier, "cells": cells.duplicate(),
+			"id": id, "def": String(def_id), "family": String(family), "tier": tier,
+			"level": level, "cells": cells.duplicate(),
 			"state": String(state),
 			"work_total_s": DB.balance.ticks_to_s(work_total_ticks),
 			"work_left_s": DB.balance.ticks_to_s(work_left_ticks),

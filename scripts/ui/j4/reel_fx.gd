@@ -1,7 +1,7 @@
 # ReelFx – efekty łączące trafioną linię automatu (natywnie w Godocie; makieta v3: art/anim_v3/reels_src/symbols/kits
 # – efekty z flagą LINE_FX – oraz mock/fx/layer.py: cięcie `_slash`). Uproszczone
 # wersje wektorowe (antyaliasing – to efekt ilustracji, nie UI): krew – żyła z kapiącymi kroplami, dusza – dwie
-# splecione wstęgi, czaszka – pęknięcie, klepsydra –
+# splecione wstęgi, odcisk firmy (`skull`, bonus) – pociągnięcie tuszu, klepsydra –
 # struga ziaren, reszta – szyna z błyskiem, pieczęć – trójkąt (wielokąt) nici z okiem demona, ocalony – smuga łaski z
 # aureolami nad
 # polami i drobinami światła ulatującymi w górę (`grace` – zieleń łaski, tu właściwa). Kolor = barwa przewodnia
@@ -44,7 +44,7 @@ static func draw_line_fx(ci: CanvasItem, sym: String, pts: Array[Vector2], line:
 		"soul":
 			_ribbon(ci, path, tau, g, k, acc, big)
 		"skull":
-			_crack(ci, path, tau, g, k, acc, big)
+			_ink(ci, path, tau, g, k, acc, big)
 		"hourglass":
 			_sand(ci, path, tau, g, k, acc, big)
 		"survivor":
@@ -221,37 +221,26 @@ static func _ribbon(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, 
 		ci.draw_circle(p, 2.6, _a(lit(acc), k))
 
 
-static func _crack(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k: float, acc: Color, big: bool) -> void:
-	var total := _length(path)
-	var line := PackedVector2Array()
-	var i := 0
-	var d := 0.0
-	while d <= total * g:
-		var a: Array = _at(path, d)
-		var dir: Vector2 = a[1]
-		var j := (_hash(i, 5) - 0.5) * (9.0 if big else 7.0)
-		line.append((a[0] as Vector2) + Vector2(-dir.y, dir.x) * j)
-		d += 8.0
-		i += 1
+## Podwójna linia jak na pieczątce firmy (gruba i cienka) i krople tuszu po uderzeniu.
+static func _ink(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k: float, acc: Color, big: bool) -> void:
+	var line := _partial(path, g)
 	if line.size() < 2:
 		return
-	_poly(ci, line, _a(Pal.INK, k), 5.0, true)
-	_poly(ci, line, _a(acc, k), 2.2, true)
-	# odgałęzienia
-	for b in range(2, line.size() - 1, 4):
-		var p := line[b]
-		var dirb := Vector2.from_angle(_hash(b, 6) * TAU) * (6.0 + 6.0 * _hash(b, 7))
-		ci.draw_line(p, p + dirb, _a(Pal.INK, k), 3.0, true)
-		ci.draw_line(p, p + dirb, _a(acc, k), 1.2, true)
-	# odpryski kości po pęknięciu
+	var n := (path[path.size() - 1] - path[0]).normalized().orthogonal()
+	for r: Array in [[-2.0, 5.0 if big else 4.0], [5.0, 1.6]]:
+		var l := PackedVector2Array()
+		for p in line:
+			l.append(p + n * float(r[0]))
+		_poly(ci, l, _a(Pal.INK, k), float(r[1]) + 2.5, true)
+		_poly(ci, l, _a(acc, k), float(r[1]), true)
+	var total := _length(path)
 	for q in 6:
 		var a := tau - GROW_S - _hash(q, 8) * 0.2
 		if a < 0.0 or a > 0.6:
 			continue
 		var p0: Vector2 = _at(path, total * _hash(q, 9))[0]
 		var v := Vector2((_hash(q, 10) - 0.5) * 160.0, -90.0 - 60.0 * _hash(q, 11))
-		var p := p0 + v * a + Vector2(0, 300.0 * a * a)
-		ci.draw_rect(Rect2(p - Vector2(2, 2), Vector2(4, 3)), _a(acc, k * (1.0 - a / 0.6)))
+		ci.draw_circle(p0 + v * a + Vector2(0, 300.0 * a * a), 2.5, _a(acc, k * (1.0 - a / 0.6)))
 
 
 static func _rail(ci: CanvasItem, path: Array[Vector2], tau: float, g: float, k: float, acc: Color, big: bool) -> void:

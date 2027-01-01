@@ -17,6 +17,8 @@ const ROOMS := {"UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_F
 	"UI_FLOOR_NAME_7": "crypt", "UI_FLOOR_NAME_BOTTOM": "abyss"}
 ## Wersja plansz: "_v2" = niższa ściana i ostry obraz (29.12.2026), "" = dawne plansze (`room_floor_<x>`).
 const BOARD := "_v2"
+## Sale z nową planszą z three.js (1.01.2027, art/v3/three/rooms); bez wpisu – BOARD.
+const BOARD_OF := {"cellar": "_v3"}
 const EARLY: Array[String] = ["horde", "reward", "offer"]  # po tych fazach może być zjazd – obraz wczytuje się w tle
 
 var room := ROOM.new()
@@ -77,7 +79,7 @@ func show_floor(depth: int) -> void:
 
 ## Id planszy sali z data/assets.json; `part` = floor | wall.
 static func board(part: String, room_name: String) -> StringName:
-	return StringName("room_%s_%s%s" % [part, room_name, BOARD])
+	return StringName("room_%s_%s%s" % [part, room_name, BOARD_OF.get(room_name, BOARD)])
 
 
 static func room_of(depth: int) -> String:
@@ -101,6 +103,8 @@ func _on_loaded(_p: Dictionary) -> void:
 
 ## Skutki zaklęcia, które skończyło falę, mają najpierw wybrzmieć.
 func _on_room(p: Dictionary) -> void:
+	if TransitionLayer.covers_stop():
+		return  # z pełnej sceny do sali prowadzi roleta
 	_asks += 1
 	_waiting = _asks
 	var f := _play_room.bind(p, _asks)

@@ -1,12 +1,14 @@
 # RoomChoiceScreen – „Co dalej?” (autor 31.12.2026): wybór drzwi to taka sama scena na cały ekran jak spotkania na
 # trasie: ilustracja w tle, sztandar i pasek trasy (FullField, RouteStop), a po prawej 2–3 druki drzwi w rzędzie Pasera.
-# Wybór, stempel i klawisze – ChoiceFullscreen. Wejście i wyjście to wygaszenie jak na innych przystankach; druki stoją
-# od razu. Esc otwiera menu pauzy; po powrocie z menu nic nie wjeżdża drugi raz.
+# Wybór, stempel i klawisze – ChoiceFullscreen. Wejście i wyjście to roleta jak na innych przystankach
+# (StopShutter): druki wjeżdżają po jej otwarciu, a po stemplu odjeżdżają w prawo. Esc otwiera menu pauzy; po powrocie
+# z menu nic nie wjeżdża drugi raz.
 extends ChoiceFullscreen
 
 const FIELD := preload("res://scripts/ui/encounter/full_field.gd")
 const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const SHUTTER := preload("res://scripts/ui/transitions/stop_shutter.gd")
 const SHEET := preload("res://scripts/ui/route/room_sheet.gd")
 const TITLE := "UI_ROUTE_CHOICE"
 const BG := &"room_choice_bg"
@@ -23,19 +25,22 @@ func _ready() -> void:
 	var field := FIELD.new(BG, TITLE, BG_ZOOM)
 	add_child(field)
 	move_child(field, _dim.get_index())
-	closed.connect(_fade)
+	closed.connect(_roll)
 
 
 func open(head: Dictionary, offers: Array) -> void:
 	super(head, offers)
 	_ready_to_pick()
 	var here := "%d:%d:%d" % [Run.phase.get_instance_id(), Run.phase.depth, ROUTE.spot(Run.phase.route_nodes())]
+	var fresh := here != _seen
+	_seen = here
+	if fresh:
+		_roll()  # przed nowym paskiem: kopia rusza z miejsca starego
 	_stop = ROUTE_STOP.new()
-	_stop.ride = here != _seen
+	_stop.ride = fresh
 	add_child(_stop)
-	if here != _seen:
-		_seen = here
-		_fade()
+	if fresh and TransitionLayer.rolls():
+		TransitionLayer.instance.enter_full(self)
 
 
 func drop() -> void:
@@ -69,6 +74,17 @@ func _input(e: InputEvent) -> void:
 	super(e)
 
 
-func _fade() -> void:
+## Druki na ekranie (StopShutter).
+func stop_sheets() -> Array:
+	return _forms
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if state == St.OUT and TransitionLayer.rolls():
+		SHUTTER.slide_out(_forms, _t, size.x)
+
+
+func _roll() -> void:
 	if TransitionLayer.instance != null and is_instance_valid(TransitionLayer.instance):
-		TransitionLayer.instance.play_fade()
+		TransitionLayer.instance.play_full()

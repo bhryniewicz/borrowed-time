@@ -30,6 +30,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bar.on_stop = true
 	add_child(bar)
 	bar.pressed.connect(GO_NEXT.go)
 	_taught = Meta.full_stops >= int(DB.balance.get_value("ui.route_hint_times", 0))

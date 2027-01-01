@@ -71,6 +71,8 @@ var tutorial_replay: bool = false
 ## Zakonczone przystanki na pelnym ekranie (Sklep, spotkanie) we wszystkich zyciach – PhaseSystem przy wyjsciu; po
 ## ui.route_hint_times napis pod paskiem trasy znika. Bez zmiany schematu: brak w zapisie = 0.
 var full_stops: int = 0
+## Intro obejrzane albo pominiete (main.gd) – gra tylko przy pierwszej nowej grze. Brak w zapisie = false.
+var intro_seen: bool = false
 
 
 func _init() -> void:
@@ -100,6 +102,7 @@ func reset() -> void:
 	tutorial_seen = false
 	tutorial_replay = false
 	full_stops = 0
+	intro_seen = false
 	totals = {}
 	for key in TOTALS_KEYS:
 		totals[key] = 0
@@ -132,6 +135,7 @@ func to_dict() -> Dictionary:
 		"tutorial_seen": tutorial_seen,
 		"tutorial_replay": tutorial_replay,
 		"full_stops": full_stops,
+		"intro_seen": intro_seen,
 	}
 
 
@@ -175,6 +179,7 @@ func load_from_dict(src: Dictionary) -> void:
 	tutorial_seen = bool(d.get("tutorial_seen", false))
 	tutorial_replay = bool(d.get("tutorial_replay", false))
 	full_stops = maxi(0, int(d.get("full_stops", 0)))
+	intro_seen = bool(d.get("intro_seen", false))
 
 
 func _load_main_bosses(d: Dictionary) -> void:

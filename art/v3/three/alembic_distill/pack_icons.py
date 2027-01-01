@@ -123,7 +123,7 @@ def ink(kind, part, z, n, mats, glow=False):
 
 if __name__ == "__main__":
     raw = Path(sys.argv[1])
-    for kind, name in (("icon_go", "ico_go"), ("icon_take", "ico_take")):
+    for kind, name in (("icon_take", "ico_take"),):  # ico_go: od 01.01.2027 alembik_naczynia/gen_icons.py
         n = len(list(raw.glob(f"{kind}_id_*.png")))
         sheet = np.zeros((H * 3, W * n, 4), np.uint8)
         for i in range(n):

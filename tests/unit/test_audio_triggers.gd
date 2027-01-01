@@ -107,8 +107,10 @@ func test_screen_music() -> void:
 	EventBus.emit(&"screen_changed", {"id": "settings", "from": "cellar", "depth": 2})
 	assert_eq(hub.music_id, "cellar_loop", "ekran bez wpisu – muzyka bez zmian")
 	EventBus.emit(&"screen_changed", {"id": "main_menu", "from": "settings", "depth": 1})
+	assert_eq(hub.music_id, "menu_loop", "01.01.2027: menu ma wlasna petle")
+	EventBus.emit(&"screen_changed", {"id": "life_summary", "from": "cellar", "depth": 1})
 	assert_eq(hub.music_id, "silence")
-	assert_null((hub.get(&"_music") as AudioStreamPlayer).stream, "menu bez muzyki – poprzednia zdjeta")
+	assert_null((hub.get(&"_music") as AudioStreamPlayer).stream, "ekran bez muzyki – poprzednia zdjeta")
 
 
 # --- bulgot Alembiku (24.12.2026): petla ekranu ------------------------------------------------------------

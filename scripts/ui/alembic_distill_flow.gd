@@ -154,6 +154,9 @@ func _show() -> void:
 	_drum.ghost(1.0)
 	_drum.amount(int(_d["amount"]))
 	_panel.flash(Pal.GRACE)
+	if int(_d.get("level", 0)) > 0:  # udana ponowna destylacja: naczynie i ikona „destyluj” w wyższy stopień
+		_slot.charge(int(_d["level"]))
+		keys().level = int(_d["level"])
 	await _fx.reveal(str(_d["crystal"]), _drum.center())
 	_drum.ghost(0.0)
 

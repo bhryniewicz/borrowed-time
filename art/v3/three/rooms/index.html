@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+const s = new URLSearchParams(location.search).get('scene');
+try { const k = await import('./kit.js'); const m = await import(`./${s}.js`); window.api = k.start(m.build); window.ready = true; } catch (e) { window.failed = String(e.stack || e); }
+</script>

@@ -3,10 +3,12 @@
 # Użycie: godot --path . res://tests/scenes/trap_fight_probe.tscn --write-movie <out>.png --fixed-fps 10 \
 #   --quit-after 200 -- [--traps=a,b,c] [--hp=<mnożnik życia stworów>] [--rings=<n>] [--rm]
 # Zrzuty bez filmu: [--from=<klatka> --to=<klatka> --dir=<katalog>] – zapisuje tylko te klatki i kończy.
+# [--fx=<id Maszyny albo klasy>:<plik.json>] – atak z podanego pliku zamiast data/machine_attack_fx/.
 # Wypisuje `HIT <pułapka> <klatka taśmy> / <hit_frame>` przy każdym `trap_effect`.
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
+const LOOK := preload("res://scripts/ui/machine_attacks/_look.gd")
 const TRAPS := "fear_condenser,salt_pump,sacred_light,exorcism_bell,penance_clock,horn_crusher"
 
 var _o := {"traps": TRAPS, "hp": "1", "rings": "0"}
@@ -19,6 +21,9 @@ func _ready() -> void:
 	Save.enabled = false
 	Settings.persist = false
 	Settings.reduce_motion = _o.has("rm")
+	if _o.has("fx"):
+		var fx := str(_o["fx"])
+		LOOK.put(fx.get_slice(":", 0), JSON.parse_string(FileAccess.get_file_as_string(fx.get_slice(":", 1))))
 	var main := MAIN.instantiate()
 	(main.get_node("Debug") as CanvasLayer).visible = false
 	add_child(main)

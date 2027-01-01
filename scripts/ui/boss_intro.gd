@@ -1,6 +1,6 @@
 # BossIntro – zapowiedź bossa u góry pola gry (pętla piętra; uwagi autora 24.12.2026: „wstęp do tego, kto to jest”,
 # tylko na chwilę, mniejsze pismo i czaszki niż w makiecie). Po `boss_spawned` od razu jest na ekranie: malowany
-# sztandar gry (BannerCloth) z nazwą gotykiem i dwiema czaszkami z bębna; po HOLD_S chowa się za górną krawędź
+# sztandar gry (BannerCloth) z nazwą gotykiem i dwiema czaszkami; po HOLD_S chowa się za górną krawędź
 # i zostaje sam pasek życia bossa. Dopóki wisi, zastępuje pasek fal i pasek bossa (PhaseHud). Zegar nie staje.
 # Nazwa: `UI_BOSS_<ID>_NAME` (gdy logika poda własne id bossa), zapasowo `UI_BOSS_MINI_NAME` / `UI_BOSS_MAIN_NAME`
 # – ROBOCZE. Dźwięk: data/audio.json → triggers.boss_spawned. „Ogranicz ruch”: pojawia się i znika bez ruchu.
@@ -11,7 +11,7 @@ const SC := 1.4  # px ekranu na px grafiki tkaniny
 const TOP := 4.0
 const PX := 46
 const MIN_PX := 30
-const SKULL := &"reel_sym_skull"
+const SKULL := &"boss_intro_skull"
 const SKULL_PX := 44.0
 const SKULL_GAP := 14.0
 const PAD := 16.0  # od czaszek do strzępów

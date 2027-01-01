@@ -5,6 +5,8 @@
 #   [--still=1] [--hover=N] [--skip=<s>] [--hold=<s>] [--locale=pl] [--motion=reduced]
 #   --still  – od razu stan po powrocie do menu (bez nabicia); --hover=N – fokus na N-tym przycisku (0…)
 #   --audio=1 – z dźwiękiem (AudioHub + muzyka menu, do filmu); --snd=2 – drugi wariant sygnału startu i stempla
+#   --mouse=0 – mysz na środku (bez paralaksy), --mouse=1 – mysz powoli krąży po ekranie
+#   --clock=<s> – początek pętli ruchu tła (szew: 119)
 #   --skip   – klik pomijający po tylu sekundach; --hold – koniec po tylu sekundach (domyślnie 3)
 extends Node
 
@@ -13,6 +15,8 @@ const MENU := preload("res://scenes/screens/menu/main_menu.tscn")
 var _hold := 3.0
 var _skip := -1.0
 var _hover := -1
+var _mouse := -1
+var _t := 0.0
 
 
 func _ready() -> void:
@@ -29,6 +33,10 @@ func _ready() -> void:
 		elif a == "--snd=2":
 			MainMenuScreen.sfx_start = "menu_start_2"
 			MenuTitle.sfx_hit = "title_stamp_2"
+		elif a.begins_with("--mouse="):
+			_mouse = int(v)
+		elif a.begins_with("--clock="):
+			MenuBackdrop._clock = float(v)
 		elif a.begins_with("--hover="):
 			_hover = int(v)
 		elif a.begins_with("--skip="):
@@ -44,6 +52,17 @@ func _ready() -> void:
 	if AudioHub.instance != null:
 		AudioHub.instance.music_for("main_menu")
 	_run.call_deferred(m)
+
+
+## Udawana mysz: od środka ekranu w łagodną pętlę.
+func _process(delta: float) -> void:
+	if _mouse < 0:
+		return
+	_t += delta
+	var e := InputEventMouseMotion.new()
+	var far := 0.8 * smoothstep(3.0, 6.0, _t) * _mouse
+	e.position = Vector2(960, 540) * (Vector2.ONE + far * Vector2(sin(_t * 0.7), cos(_t * 0.45)))
+	Input.parse_input_event(e)
 
 
 func _run(m: MainMenuScreen) -> void:

@@ -223,8 +223,8 @@ func side_deal_step() -> void:
 		decide(no[0])
 
 
-## Spotkanie: dar, pierwsza dostepna wymiana albo zaklad (wager_chance), umowa (contract_chance), zly event:
-## wykup (bad_pay_chance) albo kara; potem dalej.
+## Spotkanie: dar, pierwsza dostepna wymiana albo zaklad (wager_chance), losowa opcja Przegrupowania, umowa
+## (contract_chance), zly event: wykup (bad_pay_chance) albo kara; potem dalej.
 func encounter_step() -> void:
 	if legal_of(PhaseSystem.Encounter.ACTION_LEAVE).is_empty():
 		return
@@ -232,6 +232,9 @@ func encounter_step() -> void:
 	var bet := legal_of(PhaseSystem.Encounter.Wager.ACTION)
 	if not bet.is_empty() and rng.randf() < wager_chance:
 		take.append(bet[0])
+	var breaks := legal_of(PhaseSystem.Encounter.Regroup.ACTION)
+	if not breaks.is_empty():
+		take.append(breaks[rng.randi_range(0, breaks.size() - 1)])
 	var deals := legal_of(PhaseSystem.Encounter.Contracts.ACTION)
 	if not deals.is_empty() and rng.randf() < contract_chance:
 		take.append(deals[rng.randi_range(0, deals.size() - 1)])

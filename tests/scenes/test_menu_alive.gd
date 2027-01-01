@@ -1,0 +1,51 @@
+extends GutTest
+# Ożywione tło menu (1.01.2027): ruch tylko w menu głównym; „Ogranicz ruch” = obraz bez materiału, jak plik;
+# ruch narasta od zera i nie rusza oryginału.
+
+
+func before_each() -> void:
+	Settings.reset()
+
+
+func after_each() -> void:
+	Settings.reset()
+
+
+func _backdrop(alive: bool) -> MenuBackdrop:
+	var b := MenuBackdrop.new()
+	b.alive = alive
+	add_child_autofree(b)
+	return b
+
+
+func _art(b: MenuBackdrop) -> TextureRect:
+	return b.get_node(^"Graveyard") as TextureRect
+
+
+func test_still_by_default() -> void:
+	var b := _backdrop(false)
+	assert_false(b.is_processing())
+	assert_null(_art(b).material)
+
+
+func test_moves_from_rest() -> void:
+	var b := _backdrop(true)
+	b._process(0.001)
+	var m := _art(b).material as ShaderMaterial
+	assert_not_null(m)
+	assert_lt(float(m.get_shader_parameter(&"amount")), 0.01, "start od nieruchomego obrazu")
+	b._process(60.0)
+	assert_eq(float(m.get_shader_parameter(&"amount")), 1.0)
+	assert_between(float(m.get_shader_parameter(&"loop")), 0.0, 1.0)
+	for k: StringName in [&"depth_map", &"sway_map", &"light_map", &"fog"]:
+		assert_not_null(m.get_shader_parameter(k), k)
+
+
+func test_reduce_motion_is_plain_picture() -> void:
+	var b := _backdrop(true)
+	b._process(5.0)
+	Settings.reduce_motion = true
+	b._process(0.1)
+	assert_null(_art(b).material)
+	assert_false((_art(b).get_node(^"Embers") as Control).visible)
+	assert_eq(_art(b).texture, UiAssets.texture(MenuBackdrop.STILL))

@@ -13,7 +13,7 @@
 # świat we wnętrzu (8,8) 1520×952 (skala tła WORLD_K = 1520 / 1425), tablica 424×48, NEXT WAVE w rogu pola,
 # prawy panel SidePanelJ4 (1548…1920). Napis PAUZA na polu usunięty 24.12.2026 – pauzę widać tylko jako menu.
 # 17.12.2026 (decyzja autora): na dole pola rząd kamiennych płytek ogólnych perków (PerkStrip: perki Blizn +
-# Kajdany). 24.12.2026 (autor): bez perków pasek jest pusty – zostaje sama teczka przedmiotów (GearFolder).
+# Kajdany). 24.12.2026 (autor): bez perków pasek jest pusty – bez teczki przedmiotów (usunięta 01.01.2027).
 # Piwnica v4 (przegląd 13.11 – Z05, Z06, Z10, Z14, Z22; Z07/Z09 – UI; D222, makieta ScreenCellar-v4 1:1): pole gry
 # do dołu ekranu (0,0) 1532×1080 w ramie 4 px `ink`, bez dolnego paska, schodów `LEVEL 2` i tablicy strefy; tło świata
 # `cellar_floor_v4` (skala świata ≈ 1 – pokrycie pola); słup 32 px z łańcuchem (J4Beam, x 1532) i panel-ściana 356 px;
@@ -43,6 +43,7 @@ const FIELD_TOAST_S := 3.0
 const PLAY_H := 1080.0  # Z01/Z05: wysokość PlayField w projekcie 1920×1080 (pole do dołu; rośnie przy wyższym ekranie)
 const SPELL_FX := preload("res://scripts/ui/j4/spell_fx/_hub.gd")  # efekty zaklęć automatu bitewnego (25.12)
 const ABILITY_FX := preload("res://scripts/ui/trap_abilities/_hub.gd")  # umiejętności pułapek (25.12)
+const MACHINE_ATTACKS := preload("res://scripts/ui/machine_attacks/_hub.gd")
 const BOSS_FX := preload("res://scripts/ui/boss_fx/_hub.gd")  # umiejętności bossów (28.12)
 const TRANSITIONS := preload("res://scripts/ui/transitions/_hub.gd")  # przejścia sal i pięter, tło piętra (25.12)
 const CLOCK_START := preload("res://scripts/ui/clock_start.gd")  # czas piętra: środek pola → licznik (27.12)
@@ -62,6 +63,7 @@ const POP_Y := -64  # `+n` Blizny nad Maszyną
 @onready var _overlay: Control = %Overlay
 
 var _trap_fx: TrapFx
+var _attack_fx: Control  # MACHINE_ATTACKS
 var _ability_fx: Control  # ABILITY_FX
 var _boss_fx: Control  # BOSS_FX
 var _roads := ROADS.new()
@@ -72,7 +74,6 @@ var _top_layer: Control  # ekrany pełnoekranowe nad prawym panelem (wybór Kajd
 var _helper_popup: HelperPopup = null  # M6
 var _phase_hud: PhaseHud  # pętla piętra: licznik fal, boss, start fali, „Co dalej?”
 var _perk_strip: PerkStrip
-var _gear: GearFolder  # teczka przedmiotów z lewej strony paska perków
 var _suspicion := SUSPICION.new()
 var _perk_sig := ""
 var _shackle_pick: Control = null  # M9: okno wyboru Kajdan
@@ -115,14 +116,12 @@ func _ready() -> void:
 	var bottom := $BottomLayer as Control
 	bottom.add_child(_perk_strip)
 	bottom.move_child(_perk_strip, 0)
-	_gear = GearFolder.new()
-	_gear.host = _top_layer
-	bottom.add_child(_gear)
 	bottom.add_child(_suspicion)
 	_place_perk_strip()
 	bottom.resized.connect(_place_perk_strip)
 	MachineSummonFx.attach(_world, _floor)  # 18.12: promień przywołania kupionej Maszyny (nad ścianą)
 	_trap_fx = TrapFx.attach(_world, _floor, _wall)  # 25.12: pioruny, wiązki i znaki pułapek na stworach
+	_attack_fx = MACHINE_ATTACKS.attach(_world, _floor, _wall)  # 01.01.2027: ataki wg klasy Maszyny
 	_ability_fx = ABILITY_FX.attach(_world, _floor, _wall)
 	_boss_fx = BOSS_FX.attach(_world, _floor, _wall, _phase_hud)
 	SPELL_FX.attach(self, _phase_hud, %SidePanel, %SidePanel, _floor, _wall)
@@ -186,6 +185,7 @@ func _process(delta: float) -> void:
 		_roads.sync(snap, delta)
 		_wall.sync(snap.get("chute", {}), delta)
 		_trap_fx.sync(snap)
+		_attack_fx.sync(snap)
 		_ability_fx.sync(snap)
 		_boss_fx.sync(snap, delta)
 		_sync_attackers((snap.get("phase", {}) as Dictionary).get("attackers", []))
@@ -285,11 +285,11 @@ func _on_scar_found(p: Dictionary) -> void:
 
 # --- pasek ogólnych perków (17.12.2026, zamiast Ręki) -------------------------------------------------------------
 
-## Pasek na dole pola, wyśrodkowany w polu gry, ale nie na teczce.
+## Pasek na dole pola, wyśrodkowany w polu gry.
 func _place_perk_strip() -> void:
 	var bottom := $BottomLayer as Control
 	var w := bottom.size.x - SidePanelJ4.frame_width()
-	_perk_strip.place(w, GearFolder.KEEP, GearFolder.KEEP_MIN)
+	_perk_strip.place(w)
 
 
 ## Płytki perków: perki biegu (`run.perks` → PerkDef) i noszone Kajdany (`run.years_state.shackles`); pusto – nic.

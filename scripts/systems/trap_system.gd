@@ -21,6 +21,7 @@ const Field := preload("res://scripts/systems/trap_abilities/field.gd")
 const TimeBomb := preload("res://scripts/systems/time_bomb.gd")
 const Wanted := preload("res://scripts/systems/wanted_letter.gd")
 const RoomLayout := preload("res://scripts/systems/room_layout.gd")
+const Level := preload("res://scripts/systems/machine_level.gd")
 const Reach := preload("res://scripts/systems/reach_effects.gd")
 const STREAM: StringName = &"traps"
 const SOURCE_PREFIX := "trap:"
@@ -139,10 +140,10 @@ static func in_range(m: MachineSystem.MachineInst, v: VictimSystem.VictimInst) -
 	return far <= 0.0 or RoomLayout.pos(v).distance_to(RoomLayout.nest_pos(m.cells[0])) <= far
 
 
-## Mnoznik krysztalow na obrazenia albo sile efektu (aura liczy tez tempo i druga szanse).
+## Mnoznik krysztalow i poziomu Maszyny na obrazenia albo sile efektu (aura liczy tez tempo i druga szanse).
 static func crystal_power(m: MachineSystem.MachineInst) -> float:
 	var def := def_of(m)
-	var out := 1.0 + m.crystal_value(&"trap_power_pct")
+	var out := 1.0 + m.crystal_value(&"trap_power_pct") + Level.power_add(m)
 	if MachineDef.AURAS.has(def.effect):
 		out *= (1.0 + m.crystal_value(&"trap_double_chance")) / m.crystal_value(&"trap_rate_mult", 1.0)
 	if not NEIGHBOR_EFFECTS.has(def.effect) and not TARGET_EFFECTS.has(def.effect):

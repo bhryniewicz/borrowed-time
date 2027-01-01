@@ -93,10 +93,16 @@ func test_blocked_nest_is_not_offered() -> void:
 	assert_eq(_build({"slot": 4})["result"]["why_disabled"], "nest_blocked")
 
 
-func test_wave_locks_the_purchase() -> void:
-	assert_true(Flow.until(&"wave"))
-	assert_false(_listed()["enabled"])
-	assert_false(_build({"slot": 5})["ok"])
+func test_horde_locks_the_purchase() -> void:
+	Flow.stop()
+	Flow.start({"phase.paths.enabled": true}, [[{"kind": "horde", "count": 2}]])
+	Run.schematics.grant(StringName(PUMP), &"debug")
+	Hourglass.add_sand(DB.balance.s_to_ticks(3600.0), &"test")
+	assert_true(_listed()["enabled"], "przed horda")
+	assert_true(Flow.until(PhaseSystem.HORDE))
+	var n := Run.machines.instances.size()
+	assert_eq(_build({"slot": 5})["result"]["why_disabled"], "battle_mode")
+	assert_eq(Run.machines.instances.size(), n)
 
 
 func test_move_lists_the_same_slots() -> void:

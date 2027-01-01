@@ -145,7 +145,11 @@ def main():
     for d in (OUT, ANIM):
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     new = []
+    mat = {a["id"] for a in json.loads((ROOT / "data/assets.json").read_text())["assets"] if "machines_mat" in a.get("source", "")}
     for tid, (fam, idle_fps, hit) in TRAPS.items():
+        if f"machine_{tid}" in mat:                 # wygląd matowy: pliki i wpisy prowadzi art/v3/three/machines_mat/
+            print("POMINIĘTA", tid, "– matowa")
+            continue
         strips = {k: f"{ROJ}/trap_v3_{tid}_{k}.png" for k in ("idle", "work")}
         still = f"{ROJ}/trap_v3_{tid}.png"
         why = bad([still, *strips.values()])

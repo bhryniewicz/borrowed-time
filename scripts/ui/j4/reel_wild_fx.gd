@@ -1,5 +1,5 @@
 # ReelWildFx – wygląd wilda automatu: Pieczęć (`seal`, decyzja autora 22.12.2026). Zastępuje każdy symbol oprócz
-# czaszki (symbol bonusu) – regułę liczy system (ReelWild, ReelSystem: wins[].wild_cells); UI tylko rysuje.
+# odcisku firmy (symbol bonusu, `skull`) – regułę liczy system (ReelWild, ReelSystem: wins[].wild_cells); UI tylko rysuje.
 #
 # Spoczynek: zwykła taśma `reel_idle_seal` (ReelGrid). Wygrana (ReelWinFx): pole Pieczęci dostaje to samo podświetlenie
 # i ramkę linii co inne pola, a na laku na ok. 0,6 s odciska się mały symbol, który Pieczęć zastępuje.

@@ -33,8 +33,8 @@ const CHAMFER := 7.0
 const SYM_SCALE := 0.88
 ## Dopasowanie pojedynczych symboli (razy SYM_SCALE): pieczęć jest szersza i pełniejsza niż reszta
 ## (autor 29.12.2026: „za duże”) – tu mniejsza, żeby na oko ważyła tyle samo;
-## zawór 1:1, bo to ikona licznika. Skala symbolu: `sym_scale`.
-const SYM_FIT := {"seal": 0.85, "scrap": 1.0 / SYM_SCALE}
+## zawór 1:1, bo to ikona licznika; odcisk firmy (bonus) 1:1, żeby napis był ostry. Skala symbolu: `sym_scale`.
+const SYM_FIT := {"seal": 0.85, "scrap": 1.0 / SYM_SCALE, "skull": 1.0 / SYM_SCALE}
 const LAYER_SIZE := Vector2(1920, 1080)  # rozmiar warstw tylko dla prostokąta widoczności
 const SEAM_HI := 2.0  # jasna faza nad płytką taśmy
 const SHUTTER := 0.72  # część klatki (60 fps) „otwartej migawki” – długość rozmycia
@@ -862,7 +862,7 @@ func _draw_anticipation() -> void:
 			_frame(int(l[q]), Pal.BONE_SHADE if on else Pal.FLESH_DARK, false)
 
 
-## Dwa symbole „zgodne” dla ramki oczekiwania (Pieczęć nie zastępuje czaszki) – tylko wygląd, wynik linii liczy system.
+## Dwa symbole „zgodne” dla ramki oczekiwania (Pieczęć nie zastępuje symbolu bonusu) – tylko wygląd, wynik linii liczy system.
 static func _same(a: String, b: String) -> bool:
 	return ReelWildFx.fits(a, b)
 

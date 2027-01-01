@@ -1,4 +1,4 @@
-# Mały wskaźnik Podejrzenia w Piwnicy (lewy dolny róg, nad teczką przedmiotów): „KONTROLA +N%” i pasek. Widać go tylko,
+# Mały wskaźnik Podejrzenia w Piwnicy (lewy dolny róg, nad paskiem perków): „KONTROLA +N%” i pasek. Widać go tylko,
 # gdy działają umowy na boku; w dymku lista umów, szansa na zakręcenie i umowa, która przepadnie. Gdy kontroler
 # unieważni umowę, na VOID_S sekund bez nakładek staje tu stempel „UMOWA UNIEWAŻNIONA” z jego kwestią.
 # Czyta run.side_deals, nic nie liczy.
@@ -8,7 +8,7 @@ const Bits := preload("res://scripts/ui/side_deal/side_deal_bits.gd")
 const SuspicionMeter := preload("res://scripts/ui/side_deal/side_deal_meter.gd")
 const SIZE := Vector2(236, 52)
 const LEFT := 24.0
-const BOTTOM := 140.0  # nad teczką (GearFolder)
+const BOTTOM := 140.0  # nad paskiem perków (PerkStrip)
 const BAR := Rect2(12, 33, 212, 9)
 const VOID_S := 6.0
 const VOID_W := 560.0

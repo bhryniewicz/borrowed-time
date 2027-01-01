@@ -1,0 +1,46 @@
+    {
+      "id": "form_gear",
+      "file": "assets/ui/form/form_gear.png",
+      "size": [
+        880,
+        720
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Druk „Wykaz wyposażenia” (GearSheet): pasek i kreska pod tytułem.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "form_gear_tall",
+      "file": "assets/ui/form/form_gear_tall.png",
+      "size": [
+        880,
+        1000
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Druk „Wykaz wyposażenia”, wyższy – dla wielu pozycji.",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "gear_folder",
+      "file": "assets/ui/hud/gear_folder.png",
+      "size": [
+        56,
+        58
+      ],
+      "scale": 2,
+      "frames": 3,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "note": "Aktówka przedmiotów obok paska perków (GearFolder); klatki: spoczynek, najechana, pusta. Pixel art, tokeny."
+    },

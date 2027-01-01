@@ -5,11 +5,15 @@
 # start – początek piętra; ride – wózek w drodze; mid – środek piętra 2; shop – otwarty Sklep; mini / boss – walka
 # z zaklęciami; tip – kursor nad węzłem. --old – dawny sztandar i pasek fal (`ui.route_bar` = false).
 # len9, len10, len14 – zmyślona trasa tej długości (z wyborem drzwi) na miejscu paska: początek, środek, koniec;
+# bosses – dwie trasy (koniec: boss piętra i boss) w kolejnych stanach, pod sobą; następny świeci.
 # slide14 – okno w połowie przesuwania.
 # Bez --shots gra zostaje otwarta.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const ALL := "start,ride,mid,shop,mini,boss,tip"
+const BOSS_ENDS: Array[String] = ["mini_boss", "boss"]
+const BOSS_HERE: Array[int] = [0, 1, 4, 5, 6]  # 6 – wszystko zaliczone
+const BOSS_ROW_H := 130.0
 const SPELLS: Array[String] = ["mark", "frenzy"]
 
 
@@ -126,6 +130,53 @@ func _length(n: int, at: Array, slide := false) -> void:
 		await _shot("%s%d_%d" % ["slide" if slide else "len", n, here], 0.3)
 	bar.queue_free()
 	_hud.route.self_modulate.a = 1.0
+
+
+func _step_bosses() -> void:
+	await _wait(1.2)
+	_hud.route.self_modulate.a = 0.0
+	var top := CanvasLayer.new()  # nad odliczaniem i podpowiedziami sali
+	top.layer = 100
+	add_child(top)
+	var back := ColorRect.new()
+	back.color = Pal.VOID_2
+	back.size = Vector2(_hud.size.x, BOSS_ROW_H * BOSS_HERE.size() + PhaseHud.ROUTE_TOP)
+	top.add_child(back)
+	for row in BOSS_HERE.size():
+		for side in BOSS_ENDS.size():
+			var route := _boss_route(BOSS_ENDS[side], BOSS_HERE[row])
+			var bar: PhaseHud.ROUTE = PhaseHud.ROUTE_BAR.instantiate()
+			top.add_child(bar)
+			bar.visible = true
+			bar.sync({"depth": 1, "route": route}, 0.0, 0.0)
+			bar.position = Vector2(40 + side * (bar.size.x + 30), PhaseHud.ROUTE_TOP + row * BOSS_ROW_H)
+			for i in route.size():
+				if route[i]["state"] == bar.NEXT:
+					_light_up(bar, i, route)
+	await _shot("bosses", 0.4)
+	top.queue_free()
+	_hud.route.self_modulate.a = 1.0
+
+
+func _light_up(bar: PhaseHud.ROUTE, i: int, route: Array) -> void:
+	var gate := bar.gate
+	gate._node = route[i]
+	gate._tex = UiAssets.texture(bar._node_id(i))
+	gate._over = bar.GATE.over_of(route[i], i == route.size() - 1)
+	gate._k = bar.SC
+	gate._t = bar.GATE.PULSE_S * 0.5
+	gate.position = bar.node_rect(i).position
+	gate.size = bar.node_rect(i).size
+	gate.visible = true
+
+
+func _boss_route(last: String, here: int) -> Array:
+	var kinds := ["battle", "mini_boss", "shop", "wager", "battle", last]
+	var out: Array = []
+	for i in kinds.size():
+		var st := "done" if i < here else ("current" if i == here else ("next" if i == here + 1 else "locked"))
+		out.append({"index": i, "kind": kinds[i], "state": st})
+	return out
 
 
 ## Trasa z `n` węzłów, wózek przy `here`: walki, a między nimi mini-boss, wybór drzwi, Sklep i oferta; na końcu boss.

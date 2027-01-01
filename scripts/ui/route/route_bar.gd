@@ -13,6 +13,7 @@
 # Pokój „?” (30.12.2026): zwykły przystanek trasy albo drzwi z „Co dalej?”, w które gracz wszedł w ciemno. Przed
 # wejściem ma znak „?”; w środku i po zaliczeniu zdradza tylko dobry albo zły event (`GATE.revealed`),
 # reszta to dalej „?”.
+# Bossowie (01.01.2027): wpięte znaki `GATE.mini_boss_look`, `floor_boss_look`, `boss_look`.
 # Eventy na trasie (30.12.2026): `crystal` – Paser, `gift` – dobry event (Dar, Mentor), `wager` – Zakład;
 # znak daje `GATE.sign_of`.
 # Tylko rysuje snapshot; grafiki `route_*` z data/assets.json.
@@ -34,9 +35,9 @@ const WAIT_S := 0.35  # najpierw wjeżdża pasek, potem rusza wózek
 const BLINK_S := 0.6
 const DIM := 0.86  # gdy czeka na start, bieżący węzeł lekko mruga
 const FMT := "route_%s_%s"
-const MINI := "mini_boss"
+const MINI := GATE.MINI_BOSS
 const MYSTERY := "mystery"
-const FLOOR_BOSS := "floor_boss"  # mini-boss na końcu trasy: okienko szerokie jak u bossa
+const FLOOR_BOSS := GATE.FLOOR_BOSS  # mini-boss na końcu trasy: okienko szerokie jak u bossa
 const DONE := "done"
 const CURRENT := "current"
 const NEXT := "next"
@@ -58,6 +59,7 @@ var ready_to_start := false:
 var max_w := INF
 
 var gate := GATE.new()
+var on_stop := false  # pasek pełnej sceny (RouteStop), nie sali
 
 var _route: Array = []
 var _depth := 0
@@ -83,6 +85,7 @@ func _init() -> void:
 	material = mat
 	gate.pressed.connect(pressed.emit)
 	add_child(gate)
+	add_to_group(&"route_bar")
 
 
 func _ready() -> void:
@@ -132,6 +135,14 @@ func sync(phase: Dictionary, t: float, delta: float) -> void:
 ## Miejsce paska w sali, na Sklepie i na ekranach drzwi (autor 29.12.2026): środek obszaru `w`, wysokość TOP.
 func center_in(w: float, dy := 0.0) -> void:
 	position = Vector2(roundf((w - size.x * scale.x) * 0.5), TOP + dy)
+
+
+## Kopia obrazu innego paska (StopShutter): trasa, wózek i przesunięcie; bez świecącego przystanku.
+func mirror(b: Control) -> void:
+	for k: StringName in [&"_route", &"_depth", &"_at", &"_x", &"_scroll", &"size", &"scale"]:
+		set(k, b.get(k))
+	_sync_edge()
+	queue_redraw()
 
 
 ## Nowy pasek od razu przy węźle poprzednim – pierwsze `sync` podjeżdża do bieżącego.
@@ -253,7 +264,8 @@ func current_rect() -> Rect2:
 func _sync_gate(delta: float) -> void:
 	for i in _route.size():
 		if str(_route[i]["state"]) == NEXT:
-			gate.sync(_route[i], node_rect(i), UiAssets.texture(_node_id(i)), SC, delta)
+			gate.sync(_route[i], node_rect(i), UiAssets.texture(_node_id(i)), SC, delta,
+				GATE.over_of(_route[i], i == _route.size() - 1))
 			return
 	gate.sync({}, Rect2(), null, SC, delta)
 
@@ -289,7 +301,7 @@ static func node_id(n: Dictionary, last := false) -> StringName:
 		return look if UiAssets.has(look) else StringName(plain)
 	var kind := str(n["kind"])
 	if last and kind == MINI:
-		return StringName(FMT % [FLOOR_BOSS, n["state"]])
+		return StringName(FMT % [GATE.sign_of(FLOOR_BOSS), n["state"]])
 	var firm := firm_of(n)
 	var own := StringName(FMT % ["event_" + firm, n["state"]])
 	return own if firm != "" and UiAssets.has(own) else StringName(FMT % [GATE.sign_of(kind), n["state"]])

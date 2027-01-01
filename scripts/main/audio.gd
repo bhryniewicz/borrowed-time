@@ -490,7 +490,8 @@ func _on_loop_event(_payload: Dictionary, id: String, kind: String) -> void:
 
 func _on_screen_changed(p: Dictionary) -> void:
 	var id := str(p.get("id", ""))
-	var track := phase_track_now() if id == str((DB.audio.get("phase_music", {}) as Dictionary).get("screen", "")) else ""
+	var game_screen := str((DB.audio.get("phase_music", {}) as Dictionary).get("screen", ""))
+	var track := phase_track_now() if id == game_screen else ""
 	if track != "":
 		play_music(track)
 	else:
@@ -521,7 +522,8 @@ static func is_game_music(id: String) -> bool:
 	if id == "" or pm.is_empty():
 		return false
 	var screen_loop := str((DB.audio.get("screen_music", {}) as Dictionary).get(str(pm.get("screen", "")), ""))
-	return id == screen_loop or id == str(pm.get("boss", "")) or (pm.get("phases", {}) as Dictionary).values().has(id)
+	var by_phase: Array = (pm.get("phases", {}) as Dictionary).values()
+	return id == screen_loop or id == str(pm.get("boss", "")) or by_phase.has(id)
 
 
 ## Czy tlo zakladki nie wycisza tej petli (music.<id>.over_beds).

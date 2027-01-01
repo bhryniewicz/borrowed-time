@@ -35,6 +35,8 @@ const GROUP_MAIN := &"main"
 const TUTORIAL_HUB := "res://scripts/ui/tutorial/_hub.gd"
 ## Kurs udzialow nad sztandarem raportu, ktory zostaje pod spodem (z_index ScreenBanner).
 const SHARE_TRACK_Z := 20
+## Intro (nakladka): raz na profil, przy pierwszej nowej grze, nad gotowym pytaniem o szkolenie / wyborem pracownika.
+const INTRO := preload("res://scripts/ui/intro/intro_film.gd")
 
 @onready var router: ScreenRouter = $ScreenRouter
 
@@ -153,6 +155,19 @@ func _on_screen_opened(p: Dictionary) -> void:
 		_show_share_track()
 	elif FLOW_SCREENS.has(id):
 		_show_flow(id, p)
+	if (id == Run.TutorialSystem.SCREEN_ASK or id == GameAPI.SCREEN_CHARACTER_SELECT) and INTRO.wanted():
+		play_intro()
+
+
+func play_intro() -> void:
+	if has_node(^"Intro"):
+		return
+	var film := INTRO.new()
+	film.name = "Intro"
+	film.closing.connect(func() -> void:
+		Meta.intro_seen = true
+		Save.save_meta())
+	add_child(film)
 
 
 func _on_screen_closed(p: Dictionary) -> void:

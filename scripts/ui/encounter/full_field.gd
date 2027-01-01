@@ -3,6 +3,7 @@
 # Pasek trasy i menu to osobna nakładka RouteStop.
 extends Control
 
+const LIVING := preload("res://scripts/ui/living_art.gd")  # ruch ilustracji z ui.living_art.pictures
 const STAGE := Vector2(1920, 1080)
 const BG_FOCUS := Vector2(0.0, 0.5)  # pole węższe niż ilustracja: ucinany prawy brzeg, postać zostaje
 const ZOOM_FOCUS := Vector2(1.0, 0.5)  # `zoom`: powiększone tło przesuwa się w lewo
@@ -21,6 +22,7 @@ func _init(bg: StringName, title: String, zoom := 1.0) -> void:
 	_bg = LevelPaper.art(UiAssets.texture(bg, Vector2i(STAGE)), Rect2())
 	_bg.name = "Background"
 	add_child(_bg)
+	LIVING.attach(_bg, bg)
 	stage.name = "Stage"
 	stage.size = STAGE
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE

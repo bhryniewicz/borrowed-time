@@ -16,7 +16,7 @@
 # nieklikalne); wracają pod obudową w czasie powrotu.
 # Nagroda bonusu nie pokazuje się na panelu wcale (autor 30.12.2026): liczniki wracają od razu z nowym stanem,
 # zegar dolicza wygrany czas jednym odświeżeniem po wyjściu z bonusu.
-# Pamięć: taśmy przemiany i stempla wczytywane w tle od chwili zdarzenia z czaszkami (wynik znany przed pokazem);
+# Pamięć: taśmy przemiany i stempla wczytywane w tle od chwili zdarzenia z symbolami bonusu (wynik znany przed pokazem);
 # zwalniane po użyciu (ReelBonusFrames.release).
 # Piasek LECI przez cały bonus (decyzja autora 23.12.2026: animacje kosztują czas). `Hourglass.PAUSE_REELS_BONUS_ANIM`
 # to tylko znacznik „animacja trwa” (Hourglass.anim_running) od wyzwolenia do końca powrotu: czeka na niego wizyta

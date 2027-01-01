@@ -101,7 +101,7 @@ func test_places_and_limits() -> void:
 			if here.any(func(k: String) -> bool: return here.count(k) > 1):
 				bad.append("seed %d pietro %d: dwa razy to samo %s" % [s, depth, here])
 	assert_eq(bad, [] as Array[String])
-	assert_eq(kinds.size(), 3)
+	assert_eq(kinds.size(), Route.OPEN.size())
 	assert_false(Route.BAD.any(func(k: String) -> bool: return kinds.has(k)), "zle eventy tylko pod „?”")
 	assert_false(kinds.has("contracts"), "Dzial umow tylko pod „?”")
 

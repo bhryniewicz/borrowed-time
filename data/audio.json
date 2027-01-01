@@ -3209,7 +3209,7 @@
     "paper_out": {
       "file": "res://assets/sfx/v6/paper_out.wav",
       "bus": "SFX",
-      "volume_db": -11,
+      "volume_db": -13,
       "status": "placeholder",
       "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
     }
@@ -3745,7 +3745,18 @@
     "crystal_gained": "crystal_gain",
     "crystal_destroyed": "crystal_break",
     "borrowed_minute_used": "borrowed_minute",
-    "menu_opened": "menu_open"
+    "menu_opened": "menu_open",
+    "screen_closed": {
+      "by": "id",
+      "map": {
+        "side_deal": "paper_out",
+        "tutorial_ask": "paper_out",
+        "shackle_pick": "paper_out",
+        "life_summary": "paper_out",
+        "share_track": "paper_out",
+        "character_unlock": "paper_out"
+      }
+    }
   },
   "ui_sounds": [
     "ui_click",

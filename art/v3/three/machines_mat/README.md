@@ -1,0 +1,74 @@
+# Matowe Maszyny (pułapki) – jak przerobić kolejną
+
+Decyzja autora (01.01.2027): Maszyny na próbę „takimi właśnie bryłami” jak matowi bossowie. Pilot: `salt_pump/`. Farba, uproszczenie bryły
+i preset `mat_b2` są wspólne z bossami: `../boss_figures/_mat/` (pola `mat.json` opisuje `../boss_figures/MAT.md`). Tu jest tylko to, czego bossowie nie mają.
+**Bez zmian zostają:** id, 6 klatek `idle` i 8 `work`, fps, `hit_frame`, `muzzle`, `turns`, płótno 240×240 (obrys 248×248), nazwy plików i `.tres`.
+
+| Plik | Co robi |
+| --- | --- |
+| `_wspolne/scena.mjs` | stara scena `roj_25_12/trap_v3_<id>/scene.js` (nietykana) → części `L` dla `_mat/bufory.mjs`; łapie scenę i kamerę z pierwszego `render()`, więc kadr i pozy są dokładnie te same |
+| `_wspolne/three_atrapa.mjs` | `three` z atrapą renderera – działa bez przeglądarki |
+| `_wspolne/tasmy.py` | render klatek, archiwum, wgranie (taśmy, sprite, obrys), wpisy manifestu, plansza |
+| `_wspolne/wejscia.mjs` | gotowe wywołania klatek i numery materiałów wszystkich pozostałych scen |
+| `<id>/figure.js` | jak scena maszyny rysuje klatkę, numery materiałów, poprawki części |
+| `<id>/mat.json` | co wyrzucić i pogrubić, grupy i barwy |
+| `<id>/ruch.js` | nazwy i liczby klatek taśm (czyta je `_mat/tasmy.py`) |
+
+## Kolejność
+
+```
+export THREE_DIR=<pakiet three>      # zawiera build/three.module.js i examples/jsm
+cd art/v3/three/machines_mat; W=<własny katalog roboczy>; M="python3 -B _wspolne/tasmy.py <id>"
+$M --archiwum                                    # najpierw: pliki, .import i wpisy → art/v3/archiwum_maszyny_przed_matem/<id>/
+node ../boss_figures/_mat/czesci.mjs <id> --male # spis części: numer, materiał, średnica, środek
+$M $W idle:0 work:<hit_frame>                    # próba, ok. 5 s na klatkę; obejrzyj $W/kl/ ×1 (120 px) i ×3
+$M $W                                            # wszystkie 14 klatek (DALEJ=1 pomija gotowe; po zmianie mat.json skasuj $W/kl)
+$M $W --gra && $M --manifest                     # pliki gry; filtr `linear` i źródło (świeży odczyt, tylko własne wpisy)
+godot --headless --path . --import               # przez wspólną blokadę
+$M $W --plansza=<przed_po.png>
+```
+
+Testy: `tests/scenes/test_roj_traps.gd`, `test_machine_damage_fx.gd`, `test_ui_blood_motion.gd`, `test_cellar_v4.gd`, harness `grafika`.
+
+## figure.js
+
+Skopiuj z `salt_pump/` i dopasuj do sceny (jak ją woła `render.mjs` maszyny):
+- wejście do sceny bierz gotowe: `import { WEJSCIA } from '../_wspolne/wejscia.mjs'` i `{ ...WEJSCIA.<id>, kadr: [120, 236], zaokraglij, zmien, zar }`.
+- `zaokraglij: { promień: [materiały] }` – pudełka dostają miękkie krawędzie (promień w jednostkach sceny, mniej więcej px ekranu).
+- `zmien(mesh, mat, tasma, i)` – skala lub położenie drobiazgów; `false` usuwa.
+- `zar(tasma, i)` – siła żaru i faza płomienia klatki (1 = spoczynek, 1.5 = cios).
+
+## Barwy i bryła – ustalenia z pilota
+
+- Maszyna ma 120 px na ekranie, ponad dwa razy mniej niż boss: zostaje 8–12 dużych części. Nity, szwy, łańcuchy, krzyżulce, żebra, znaki na proporcach – `wyrzuc`.
+  Pręty i rury poniżej 6 px taśmy – `grubiej` 0.03–0.05 (jednostka = 32 px taśmy).
+- Posadzka na ekranie to ok. `#3d3a50` (szpary prawie czarne), więc Maszynę odcina kontur i jasna góra, nie sam ton. Duża bryła: środkowy ton ok. `#4c485a`, światło do `#6e687b`; obręcze i kołnierze przygaszone bordo
+  `#351c24 / #5a2b33 / #7a4044`; kamień `#2b2833 / #433e4b / #5d5664`; proporzec `#4a151d / #731f28 / #8f2c31`.
+- Jasne tylko akcenty: żar, światła, tarcze, sól/kość, prąd (`volt`), ektoplazma (`grace`). Jedna świecąca rzecz na Maszynę.
+- Miniatury `icon_machine_<id>` (pixel art UI), karty i tusz schematów to osobne rysunki – nie ruszamy. Zniszczenie (`trap_dmg_*`) i umiejętności są nakładkami z kodu.
+- `art/v3/roj_traps_wire.py` pomija Maszyny, których źródłem w manifeście jest `machines_mat`.
+
+## Maszyny
+
+Wszystkie 16 ma bryłę three.js: `../roj_25_12/trap_v3_<id>/scene.js`. „Zgodność” – sylwetka z tej drogi a taśma w grze (część wspólna / suma,
+idle 0 i work 5, 240×240, bez uproszczeń). Stary obrys dodawał 1 kratkę dookoła, więc ok. 0.9 = komplet; mniej = brakuje efektu, który `pack.py`
+domalowywał w 2D. Takie efekty trzeba odtworzyć matowo (`<id>/mat_hook.py` na bryle albo dodatkowa bryła w scenie) i dalej mają wypaść w tej samej klatce.
+
+| Maszyna | `hit_frame` | Zgodność | Na co uważać |
+| --- | --- | --- | --- |
+| salt_pump | 4 | – | **zrobiona** (pilot) |
+| horn_crusher | 5 | 0.93 / 0.92 | sypki stos rogów i łańcuch – w kilka brył; wpis `machine_hd_*` idzie razem |
+| exorcism_bell | 2 | 0.89 / 0.89 | cztery łańcuchy i dwie zębatki to gąszcz – zostaw najwyżej po jednej; `muzzle` |
+| relic_mill | 5 | 0.89 / 0.89 | prosta; zielona roślina na tacy to nie łaska – przygaś |
+| fear_condenser | 5 | 0.85 / 0.84 | scena ma JEDNĄ pozę: proporzec, łańcuch, wskazówka, pioruny i poziom w kryształach są w `pack.py` (tabela klatek na dole) – trzeba dopisać w `zmien` i hooku; `muzzle` |
+| sacred_light | 5 | 0.87 / 0.82 | iskry i łuk prądu z `pack.py`; `muzzle`, `turns`, wpis `machine_hd_*` |
+| sigil_projector | 4 | 0.87 / 0.85 | snop światła z `pack.py`, iskry w scenie; `mat` daje numer części (ok. 125), grupy po `czesci` |
+| penance_clock | 6 | 0.90 / 0.90 | tarcza zegara: cyfry do wyrzucenia, same kreski; pozy przez adres strony (obsłużone) |
+| resonance_cage | 4 | 0.85 / 0.85 | duch i zielone światło są w scenie, poświata pierścieni w `pack.py`; dużo cienkich pierścieni – `grubiej` |
+| mist_compressor | 5 | 0.92 / 0.86 | kłęby mgły z `pack.py`; `mat` daje numer części (99) |
+| soul_separator | 4 | 0.88 / 0.89 | duch jest bryłą; znaki na pierścieniach – do wyrzucenia |
+| ecto_still | 6 | 0.84 / 0.82 | opary nad kotłem z `pack.py` – matowe kłęby |
+| seal_generator | 5 | 0.91 / 0.91 | szklany walec ze światłem – jedna grupa `zar` |
+| cleansing_furnace | 3 | 0.90 / 0.89 | płomień, dym i fala proporca z `pack.py`; cegły to ok. 180 części – `razem` |
+| curse_splitter | 5 | 0.94 / 0.94 | trzy zegary i rząd dźwigni: mniej, większe; czerwony łuk nad tarczą – sprawdź `frames.json` |
+| sin_archive | 5 | 0.92 / 0.91 | kartoteka: szuflady i karty zlać w większe bloki |

@@ -196,11 +196,6 @@ static func _at(c: CanvasItem, r: Rect2) -> Rect2:
 	return c.get_global_transform() * r if c.is_visible_in_tree() else Rect2()
 
 
-## Teczka przedmiotów w rogu pola (nie jest celem, tylko nie wolno jej zasłonić).
-func bag() -> Array[Rect2]:
-	return _node(cellar.get(&"_gear") as Control if cellar != null else null)
-
-
 ## Pasek trasy (albo sztandar) u góry pola.
 func top_bar() -> Array[Rect2]:
 	var bar := hud().route if hud() != null else null

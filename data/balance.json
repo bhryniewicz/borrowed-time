@@ -316,8 +316,9 @@
     "_note": "M12 · kamień §5–7 · mechaniki/ustawienia_i_zapis.md §5: tylko odtwarzanie (logika gry tego nie czyta) – pool_size 16 odtwarzaczy SFX, throttle_ms 50 (ten sam dźwięk najwyżej co 50 ms), crossfade_steps 4 i crossfade_s 1 (muzyka przechodzi skokami głośności w 4 krokach, bez krzywych), pitch_var 0.05 (domyślna wariacja wysokości ±5%, własny RNG audio poza strumieniami gry) · ROBOCZE",
     "pool_size": 16,
     "throttle_ms": 50,
-    "crossfade_steps": 4,
-    "crossfade_s": 1.0,
+    "crossfade_steps": 0,
+    "crossfade_s": 1.5,
+    "_music_note": "01.01.2027 (autor: soundtrack) · crossfade_s 1.5 – czas płynnego przenikania pętli muzyki (menu / sala / fala / boss / eventy; stała moc), crossfade_steps 0 = płynnie (> 0 = dawne skoki głośności, było 4 w 1 s). Głośności pętli: data/audio.json → music.<id>.volume_db (muzyka ciszej od efektów), która pętla kiedy: phase_music i screen_music tamże · ROBOCZE",
     "pitch_var": 0.05
   },
   "demon": {
@@ -384,6 +385,12 @@
       "wave_line": {"width_px": 2.0, "color": "STEEL_DARK", "alpha": 0.8},
       "curve": {"smooth_px": 170, "sample_px": 8, "tolerance_px": 0.2}
     },
+    "road_doors": {
+      "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości), breaches – true przywraca pod drzwiami dawne wyrwy",
+      "fps": 14,
+      "shift_px": {"e": [-46, 14], "w": [56, 14], "w_edge": [6, 14], "s1": [0, -2], "s2": [0, -2]},
+      "breaches": false
+    },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",
       "enabled": true,
@@ -391,6 +398,17 @@
       "fade_s": 0.6,
       "stamp_delay_s": 0.3,
       "skip_s": 0.12
+    },
+    "intro": {
+      "_note": "Intro przy pierwszej nowej grze (01.01.2027, scripts/ui/intro/intro_film.gd) · ROBOCZE: enabled false = od razu wybór pracownika; shots – ujęcia po kolei [id, sekundy] (ruch w ujęciu ma stałe chwile, więc dłużej = dłuższa końcówka); cut_s – ściemnienie między ujęciami; end_s – zgaśnięcie na końcu; still_fade_s – to samo przy „Ogranicz ruch”; skip_s – zgaśnięcie po pominięciu; guard_s – tyle od startu klawisz jeszcze nie pomija (podwójny klik w menu); reveal_s – odsłonięcie gry",
+      "enabled": true,
+      "shots": [["rampage", 4.8], ["arrival", 4.2], ["suction", 5.2], ["capture", 5.2], ["delivery", 5.2], ["title", 2.8]],
+      "cut_s": 0.14,
+      "end_s": 0.6,
+      "still_fade_s": 0.6,
+      "skip_s": 0.25,
+      "guard_s": 0.4,
+      "reveal_s": 0.4
     },
     "clock_start": {
       "_note": "Start zegara piętra (autor 27.12.2026, scripts/systems/floor_clock.gd) · ROBOCZE: zegar stoi od wejścia na piętro do końca animacji czasu (środek ekranu → licznik). enabled false = rusza zaraz po planszy; seconds – długość animacji; guard_seconds – tyle ponad nią czeka logika, gdyby UI nie zawołało start_floor_clock. Animacja (scripts/ui/clock_start.gd): pop_seconds – wbicie czasu na środek, hold_seconds – od pojawienia do startu lotu (reszta seconds to lot), flash_seconds – błysk licznika po lądowaniu",
@@ -418,6 +436,28 @@
       "_note": "Wejście menu po planszy studia (26.12.2026, scripts/ui/main_menu_screen.gd) · ROBOCZE: lead_s – ile ciemnego biura z końcówką sygnału startu przed lotem znaku (było 1 s czerni + 1,9 s)",
       "lead_s": 0.3
     },
+    "menu_anim": {
+      "_note": "Lekko ożywiona ilustracja menu głównego (1.01.2027, scripts/ui/menu_backdrop.gd, shaders/menu_alive.gdshader) · ROBOCZE: on false = nieruchomy obraz; loop_s – pętla bez szwu; fade_s – rozruch ruchu; look_px – przesunięcie najbliższych miejsc za myszą, drift_px / drift_s – powolny ruch kadru, push – oddech zbliżenia; sway – chorągwie i żyrandol, clerk – oddech urzędników, flame – języki świec (px i s); candle / window / mist / dust / vignette – siła migotania świec, światła okien, mgły, kurzu i winiety; embers – iskier na świecę",
+      "on": true,
+      "loop_s": 120,
+      "fade_s": 2.5,
+      "look_px": [9, 5],
+      "look_ease": 2.5,
+      "drift_px": [3.5, 2.0],
+      "drift_s": 17,
+      "push": 0.004,
+      "sway_px": 4.5,
+      "sway_s": 7.5,
+      "clerk_px": [1.4, 2.6],
+      "clerk_s": 5,
+      "flame_px": 2.2,
+      "candle": 0.28,
+      "window": 0.2,
+      "mist": 0.34,
+      "dust": 0.12,
+      "vignette": 0.06,
+      "embers": 3
+    },
     "_note_low_time": "Autor 25.12.2026: tyle sekund piętra przed końcem cyfry licznika w panelu są czerwone i tykają co sekundę (30 albo 60 – na razie 30)",
     "low_time_seconds": 30,
     "_note_route": "Pasek trasy piętra u góry pola (25.12.2026, scripts/ui/route/route_bar.gd): route_bar true = pasek z węzłami trasy zamiast dawnego sztandaru piętra i paska fal (false = wracają); route_slide_s – przesunięcie znacznika „tu jesteś”; route_next_light – jasność węzła „następny” (1 = jak bieżący) · ROBOCZE",
@@ -426,6 +466,19 @@
     "route_next_light": 0.72,
     "_note_route_max": "Pasek trasy: najwyżej tyle przystanków widać naraz (autor 28.12.2026); dłuższa trasa przesuwa się razem z wózkiem, a brzeg z dalszym ciągiem blaknie",
     "route_max_visible": 10,
+    "stop_shutter": {
+      "_note": "Żelazna roleta między pełnymi scenami trasy (01.01.2027, scripts/ui/transitions/stop_shutter.gd) · ROBOCZE, sam obraz, w s: lead_s – ile druki odjeżdżają, zanim ruszą płyty (tylko wyjście ze sceny); close_s – zamykanie, hold_s – zamknięta (pod nią zmienia się scena), open_s – otwieranie; cast_after_s – od początku otwierania do wjazdu sztandaru i druków; banner_s, sheet_s – wjazd sztandaru i jednego druku, sheet_gap_s – odstęp między drukami; out_s, out_gap_s – odjazd druków. „Ogranicz ruch” – zamiast rolety krótkie przenikanie",
+      "lead_s": 0.1,
+      "close_s": 0.25,
+      "hold_s": 0.08,
+      "open_s": 0.3,
+      "cast_after_s": 0.14,
+      "banner_s": 0.25,
+      "sheet_s": 0.32,
+      "sheet_gap_s": 0.07,
+      "out_s": 0.2,
+      "out_gap_s": 0.03
+    },
     "_note_route_hint": "Napis pod paskiem trasy na pełnym ekranie (Sklep, spotkanie; autor 31.12.2026, scripts/ui/route/route_stop.gd) · ROBOCZE: route_hint_times – przez tyle pierwszych takich przystanków w całej grze widać go od razu (licznik Meta.full_stops), później dopiero po route_hint_idle_s sekundach bez żadnego ruchu, gdy można już iść dalej",
     "route_hint_times": 3,
     "route_hint_idle_s": 12,
@@ -517,7 +570,45 @@
     "char_unlock_enter_s": 0.8,
     "char_unlock_enter_px": 24,
     "_note_blood_skin": "25.12.2026 (autor: Krew → monety): wygląd waluty `blood` w UI (CurrencySkin) – coins = monety i złoto, blood = dawna kropla i czerwień. Id waluty w logice bez zmian; napisy: locale/skins/<skórka>.csv nadpisuje locale/strings.csv przy starcie (TextSkin).",
-    "blood_skin": "coins"
+    "blood_skin": "coins",
+    "living_art": {
+      "_note": "1.01.2027 (autor: próba – ożywić jedną ilustrację eventu, dalej ta sama grafika) · LivingArt (scripts/ui/living_art.gd). loop_s: długość pętli bez szwu; fade_s: narastanie ruchu od obrazu nieruchomego; look_px/drift_px: paralaksa za myszą i powolny dryf; push: o tyle rosną najbliższe miejsca; *_px: wychylenia (px ilustracji), *_s: okresy; flow: płynięcie namalowanej mgły; pictures: ilustracje z mapami – sparks [x, y, promień, siła], eyes [x, y, pół szer., pół wys.], vents [x, y, długość, kąt w rad], air_at: punkt obrazu, z którego brana jest barwa pary i bąbelków. Wpis ilustracji może nadpisać każdą liczbę.",
+      "on": true,
+      "loop_s": 60,
+      "fade_s": 1.5,
+      "look_px": [7, 4],
+      "look_ease": 2.5,
+      "drift_px": [2.5, 1.2],
+      "drift_s": 15,
+      "push": 0.006,
+      "breath_px": 2.4,
+      "breath_s": 5,
+      "sway_px": 1.6,
+      "sway_s": 10,
+      "twitch_px": 4,
+      "twitch_s": 7.5,
+      "flow_px": 44,
+      "flow_s": 7.5,
+      "mist": 0.34,
+      "mist_back": 0.24,
+      "glow": 0.07,
+      "glow_s": 6,
+      "shafts": 0.3,
+      "bubbles": 0.24,
+      "eye_glow": 0.7,
+      "blink_s": 10,
+      "steam": 0.5,
+      "steam_s": 20,
+      "pictures": {
+        "encounter_bad_escape_bg": {
+          "maps": "encounter_bad_escape",
+          "air_at": [700, 760],
+          "sparks": [[583, 235, 14, 0.45]],
+          "eyes": [[477.5, 310, 8, 6], [513.5, 317, 6.5, 5]],
+          "vents": [[786, 300, 190, -0.5]]
+        }
+      }
+    }
   },
   "debug": {
     "_note": "Akcje debug_* (F1/F2, F7 +50 Blizn). Nie balans – tylko narzędzie.",
@@ -572,7 +663,7 @@
     "battle_locks": ["counter", "build", "crystal", "survivor", "distill"],
     "break_locks": ["counter", "distill"],
     "break_lock_phases": ["wave"],
-    "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability", "contracts"],
+    "time_sources": ["reels", "battle_reels", "boss_kill", "boss_surplus", "boss_ability", "contracts", "regroup"],
     "reels_sand_mult": 1.0,
     "descend_offers_max": 2,
     "decision_pauses": true,
@@ -637,7 +728,7 @@
      "route": {"chance": 0.15, "max_per_floor": 2, "gap": 1},
      "name_key": "UI_CHOICE_MYSTERY",
      "desc_key": "UI_CHOICE_MYSTERY_DESC",
-     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2, "crystal": 1, "gift": 12, "wager": 1, "contracts": 3, "bad": 8},
+     "weights": {"standard": 2, "swarm": 2, "trickle": 2, "elite": 3, "mini_boss": 3, "shop": 2, "event": 2, "crystal": 1, "gift": 12, "wager": 1, "regroup": 1, "contracts": 3, "bad": 8},
      "mini_boss": {"name_key": "UI_ROUTE_MINI_BOSS", "desc_key": "UI_CHOICE_MINI_BOSS_DESC"}
     }
    },
@@ -652,7 +743,7 @@
     "chance": 0.35,
     "max_per_floor": 1,
     "max_same_per_floor": 1,
-    "weights": {"crystal": 3, "gift": 0.5, "wager": 2},
+    "weights": {"crystal": 3, "gift": 0.5, "wager": 2, "regroup": 2},
     "crystal": {
      "_note": "Paser · ROBOCZE. offers: ile wymian, każda za co innego i za inny kryształ; pay_weights: czym się płaci (crystal = swap_count takich samych kryształów za jeden rzadszy, tylko gdy gracz je ma); crystal_weights: co można dostać; prices: cena kryształu w każdej walucie (Kwarc w Sklepie kosztuje 75 monet)",
      "name_key": "UI_CHOICE_CRYSTAL",
@@ -697,6 +788,26 @@
      "pct_min": 0.3,
      "pct_max": 0.7,
      "win_chance": 0.5
+    },
+    "regroup": {
+     "_note": "Przegrupowanie (autor 01.01.2027: przerwa przy Maszynach, jedna z trzech kart) · ROBOCZE wszystkie liczby, niezmierzone. options: trzy różne z wag; service naprawia wszystko do pełna, upgrade podnosi poziom losowej Maszyny (phase.machine_level), rest dodaje seconds do zegara piętra; fallback: co daje opcja, gdy nie ma czego naprawić albo ulepszyć; supplies: kwoty od min do max co step, bez rodzaju danego już jako fallback",
+     "name_key": "UI_CHOICE_REGROUP",
+     "desc_key": "UI_CHOICE_REGROUP_DESC",
+     "story_key": "ENCOUNTER_REGROUP_DESC",
+     "options": {
+      "service": {"weight": 3, "name_key": "ENCOUNTER_REGROUP_SERVICE_NAME", "desc_key": "ENCOUNTER_REGROUP_SERVICE_DESC",
+       "fallback": {"kind": "scrap", "amount": 2, "desc_key": "ENCOUNTER_REGROUP_SERVICE_NONE"}},
+      "upgrade": {"weight": 3, "name_key": "ENCOUNTER_REGROUP_UPGRADE_NAME", "desc_key": "ENCOUNTER_REGROUP_UPGRADE_DESC",
+       "fallback": {"kind": "crystal", "crystal": "quartz", "amount": 1, "desc_key": "ENCOUNTER_REGROUP_UPGRADE_NONE"}},
+      "supplies": {"weight": 3, "name_key": "ENCOUNTER_REGROUP_SUPPLIES_NAME", "desc_key": "ENCOUNTER_REGROUP_SUPPLIES_DESC"},
+      "rest": {"weight": 2, "seconds": 20, "name_key": "ENCOUNTER_REGROUP_REST_NAME", "desc_key": "ENCOUNTER_REGROUP_REST_DESC"}
+     },
+     "supplies": [
+      {"kind": "blood", "weight": 3, "min": 40, "max": 70, "step": 5},
+      {"kind": "souls", "weight": 3, "min": 10, "max": 18, "step": 1},
+      {"kind": "scrap", "weight": 3, "min": 2, "max": 3, "step": 1},
+      {"kind": "crystal", "crystal": "quartz", "weight": 1, "min": 1, "max": 1, "step": 1}
+     ]
     },
     "contracts": {
      "_note": "Dział umów, tylko w pokoju „?” (waga: choice.mystery.weights). Czas i kary: sekcja credit. Nie przychodzi, gdy gracza nie stać na żadną karę",
@@ -840,6 +951,7 @@
     },
     "_note_hp": "Życie Maszyn (wersja próbna, autor 25.12.2026) · ROBOCZE. machine_hp: base + per_tier × (tier − 1). Atak stworów (punkty na sekundę): attack i boss_attack w data/floors.json. repair: naprawa do pełna, tylko w fazach phases; cost: składnik (scrap = Zawory, blood, souls) → {hp_per_unit, min}, cena = max(min, ceil(brakujące życie / hp_per_unit)); 25 = ta sama cena co dawne 0,04 Złomu za punkt. Wszystkie Maszyny zepsute w fali albo hordzie = przegrana (machines_destroyed)",
     "machine_hp": {"base": 100, "per_tier": 50},
+    "machine_level": {"_note": "Poziom pojedynczej Maszyny (machine_level.gd; na razie tylko z Przegrupowania) · ROBOCZE, niezmierzone. max: najwyższy poziom (każda zaczyna od 1); power_pct, hp_pct: o tyle siły i pełnego życia dodaje każdy kolejny", "max": 4, "power_pct": 0.2, "hp_pct": 0.2},
     "repair": {"cost": {"scrap": {"hp_per_unit": 25, "min": 1}}, "phases": ["prep_start", "cleared", "break", "horde_ready"]},
     "reward": {
       "_note": "Wybór perka po wygranej hordzie (PhaseReward) · ROBOCZE. pool: tylko perki działające od razu w środku biegu (bez „na start”, pomocników, Gniazd i dolewek czasu). max_perks: najwyżej tyle perków na bieg (autor 31.12.2026: 8)",

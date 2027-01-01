@@ -1,0 +1,9 @@
+{
+  "_opis": "Kadr taśm (px świata): w, h, stopy fx, fy = próg bramy / środek klapy; klatki – otwarcie 0…1; w pliku × gestosc",
+  "gestosc": 2, "probki": 3,
+  "otwarcie": [0, 0.16, 0.4, 0.68, 0.9, 1],
+  "top": {"w": 200, "h": 164, "fx": 100, "fy": 132},
+  "left": {"w": 184, "h": 180, "fx": 72, "fy": 136},
+  "right": {"w": 184, "h": 180, "fx": 112, "fy": 136},
+  "bottom": {"w": 208, "h": 128, "fx": 104, "fy": 84}
+}

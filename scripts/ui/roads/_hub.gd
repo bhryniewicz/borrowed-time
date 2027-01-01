@@ -1,5 +1,6 @@
 # Drogi i zapowiedź fali w Piwnicy (27.12.2026, pętla piętra z drogami): na posadzce świetlna trasa (path_glow,
-# 29.12.2026), wyrwy (entry_view), a nad światem tabliczki przy wejściach (wave_sign). Trasa świeci, gdy horda stoi
+# 29.12.2026), drzwi na początku każdej drogi (road_door, 01.01.2027; dawne wyrwy entry_view wracają przełącznikiem
+# `ui.road_doors.breaches`), a nad światem okienka ze stworami przy drzwiach (wave_sign). Trasa świeci, gdy horda stoi
 # (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia i obchód; w walce zostaje cienka szara
 # linia.
 # Czyta `run.room`, `run.phase.incoming` i `run.chute.rings` ze snapshotu; bez dróg (puste `run.room`) nic nie rysuje.
@@ -7,6 +8,7 @@ extends Node
 
 const GLOW := preload("res://scripts/ui/roads/path_glow.gd")
 const ENTRY := preload("res://scripts/ui/roads/entry_view.gd")
+const DOOR := preload("res://scripts/ui/roads/road_door.gd")
 const SIGN := preload("res://scripts/ui/roads/wave_sign.gd")
 const BREACH := "breach"
 const FIELD_H := 1080.0
@@ -19,6 +21,7 @@ var _ground := Control.new()
 var _signs := Control.new()
 var _glow := GLOW.new()
 var _entries: Dictionary = {}  # id -> ENTRY
+var _doors: Dictionary = {}  # id -> DOOR
 var _boards: Dictionary = {}  # id -> SIGN
 var _walked: Dictionary = {}  # wejścia trwającej fali; zapowiedź gubi te, którymi wszyscy już weszli
 var _sig := ""
@@ -68,8 +71,9 @@ func sync(snap: Dictionary, delta: float) -> void:
 	for id: String in _boards:
 		var kind := str(boss.get("kind", "")) if str(boss.get("path_id", "")) == id else ""
 		(_boards[id] as SIGN).sync(active.get(id, {}), kind, now)
+		var here := active.has(id)
+		(_doors[id] as DOOR).sync((here and now) or near.has(id), delta)
 		if _entries.has(id):
-			var here := active.has(id)
 			(_entries[id] as ENTRY).sync(here and not now, (here and now) or near.has(id), kind != "", delta)
 
 
@@ -103,18 +107,24 @@ func _near_entry(rings: Array) -> Dictionary:
 
 
 func _build(room: Dictionary) -> void:
-	for hole: Node in _entries.values():
-		hole.queue_free()
+	for n: Node in _entries.values() + _doors.values():
+		n.queue_free()
 	UiBits.clear(_signs)
 	_entries.clear()
+	_doors.clear()
 	_boards.clear()
 	_glow.build(room)
 	if room.is_empty():
 		return
+	var breaches := bool(DB.balance.get_value(DOOR.CONFIG + ".breaches", false))
 	for p: Dictionary in room["paths"]:
 		var id := str(p["path_id"])
 		var start := Vector2(float(p["points"][0][0]), float(p["points"][0][1]))
-		if str(p["look"]) == BREACH:
+		var door := DOOR.new()
+		_ground.add_child(door)
+		door.setup(id, start)
+		_doors[id] = door
+		if breaches and str(p["look"]) == BREACH:
 			var hole := ENTRY.new()
 			_ground.add_child(hole)
 			hole.position = start
@@ -122,9 +132,9 @@ func _build(room: Dictionary) -> void:
 		var board := SIGN.new()
 		_signs.add_child(board)
 		board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		board.setup(id, _to_field(start), _signs.size.y / FIELD_H)
+		board.setup(id, _to_field() * DOOR.rect_of(id, start), _signs.size.y / FIELD_H)
 		_boards[id] = board
 
 
-func _to_field(p: Vector2) -> Vector2:
-	return _signs.get_global_transform().affine_inverse() * (_world.get_global_transform() * p)
+func _to_field() -> Transform2D:
+	return _signs.get_global_transform().affine_inverse() * _world.get_global_transform()

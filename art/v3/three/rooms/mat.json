@@ -1,0 +1,29 @@
+{
+  "_opis": "Farba sal w stylu mat_b2 (te same światło i tony co boss_figures/_mat/presets.json), ale o stopień spokojniejsza niż figury: cieńszy i słabszy kontur, tony bliżej siebie. Długości w px kadru 1548×1080. barwy = cień, środek, światło na ekranie. Sala nadpisuje pola w <sala>.json.",
+  "ziarno": 5,
+  "ton": {"podstawa": 0.08, "lampa": 0.70, "ao": 0.55, "pedzel": 0.10, "pedzel_px": 30, "plama": 0.035, "odcien": 0.09, "progi": [0.34, 0.66], "miekko": 0.07, "gladko_px": 1.6, "pod_sciana": 0.20, "gora": 0.16},
+  "ao_skala": 0.55, "ao": [[5, 0.5], [16, 0.5], [44, 0.45]],
+  "barwy": {
+    "fuga": ["#121017", "#16131b", "#1b1720"],
+    "posadzka": ["#24212c", "#33303d", "#403c4a"],
+    "mur": ["#1f1b27", "#2e2a37", "#3e3947"],
+    "ciosy": ["#24212d", "#393543", "#4d4857"],
+    "stopnie": ["#1d1c25", "#2b2a34", "#3a3944"],
+    "zelazo": ["#15141b", "#282833", "#454654"],
+    "rura": ["#21181e", "#3b282d", "#5a4040"],
+    "mosiadz": ["#3a2a22", "#66503a", "#8d7350"],
+    "zawor": ["#33121a", "#5c1d24", "#822e2e"],
+    "czern": ["#0e0c12", "#110f16", "#15121a"],
+    "zar": ["#571a1a", "#96362a", "#c46a3c"],
+    "lampa": ["#c9803f", "#eab266", "#f6d79a"],
+    "zielen": ["#0e1714", "#14241e", "#1b3329"],
+    "drewno": ["#241920", "#3f2a2c", "#5a3e3a"],
+    "wegiel": ["#111016", "#1e1d26", "#343340"],
+    "papier": ["#5d554c", "#7f7566", "#9c907b"]
+  },
+  "odmiany": ["#5a5d70", "#64596e", "#6b5862", "#5f5d68", "#585f6c"], "odmiana": 0.42,
+  "plamy": [], "zuzycie": {"ile": 420, "srodek": 0.4}, "pekniecia": 0.3,
+  "kontur": {"barwa": "#0e0c13", "linia_px": 1.3, "obrys_px": 2.0, "skok": 26, "sila": 0.9, "sila_posadzka": 0.7},
+  "swiatlo": {"mnoz": 1.5, "dodaj": 0.10, "luna": 0.9, "stopnie": [[0.16, 0.22], [0.36, 0.30], [0.58, 0.40]]},
+  "spokoj": 0.12, "winieta": {"sila": 0.55, "px": 170}, "jasnosc": 1.0, "szyld": "UNDEVIL INC."
+}

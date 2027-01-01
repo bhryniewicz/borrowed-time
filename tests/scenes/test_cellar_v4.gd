@@ -212,7 +212,7 @@ func test_cellar_has_no_demon_and_no_stats_tip() -> void:
 	assert_eq(niche.tooltip_text, "", "bez dymka ze statystykami przy bębnach")
 
 
-## Autor 24.12.2026: bieg bez perków = pusty dół ekranu; zostaje sama teczka przedmiotów.
+## Autor 24.12.2026: bieg bez perków = pusty dół ekranu; 01.01.2027: bez teczki przedmiotów.
 func test_cellar_start_without_perks_shows_no_tiles() -> void:
 	Save.enabled = false
 	GameAPI.start_life({"seed": 3})
@@ -222,7 +222,7 @@ func test_cellar_start_without_perks_shows_no_tiles() -> void:
 	var strip := cellar.find_children("*", "PerkStrip", true, false)[0] as PerkStrip
 	assert_eq(Run.perks.size(), 0)
 	assert_eq(strip.tiles().size(), 0, "0 kamieni perków")
-	assert_true((cellar.find_children("*", "GearFolder", true, false)[0] as Control).visible, "teczka zostaje")
+	assert_null(cellar.find_child("GearFolder", true, false), "teczki nie ma")
 
 
 func test_panel_tabs_three_stone_buttons() -> void:

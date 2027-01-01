@@ -1,9 +1,10 @@
 # AlembicDistillKeys – jedyne dwa przyciski panelu destylacji, obok siebie we wnęce pod zegarem (autor 24.12.2026:
 # „takie same jak taby”): te same kamienne tabliczki co zakładki głównego panelu – arkusz `panel_tab_stones` i układ
-# `_tab_stone` ze slotów ramy, wiersze i ruch jak w PanelTabButton. Ikony: dłoń (bierz) i mały alembik z ekranu Alembiku
-# (destyluj), three.js → art/v3/three/alembic_distill/pack_icons.py; arkusz: kolumny = klatki, wiersze = spoczynek
-# (szara), wskazana, niedostępna. Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku).
-# Wskazana ożywa: dłoń zaciska się, w alembiku bulgocze i kapie, w rowku zapala się
+# `_tab_stone` ze slotów ramy, wiersze i ruch jak w PanelTabButton. Ikony: dłoń (bierz; three.js →
+# art/v3/three/alembic_distill/pack_icons.py) i kapsuła z demonem (destyluj; art/v3/three/alembik_naczynia/gen_icons.py);
+# arkusz: kolumny = klatki, wiersze = spoczynek (szara), wskazana, niedostępna; kapsuła ma taką trójkę na każdy stopień
+# naczynia (`level` – im dalej, tym demon większy i bliżej wyrwania). Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku).
+# Wskazana ożywa: dłoń zaciska się, demon w kapsule się kołysze, mgła faluje, w rowku zapala się
 # pasek. Bez napisów i bez dymków (autor 30.12.2026). W czasie losowania niedostępne.
 # Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
 # AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień i kolor ikony.
@@ -24,6 +25,12 @@ const BAR: Array[Color] = [Pal.BONE_SHADE, Pal.GRACE]  # pasek w rowku wskazanej
 const LOOPS: Array = [[0, 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 4, 3, 2, 1, 0, 0, 0], [0, 1, 2, 3, 4, 5, 6, 7]]
 const LOOP_FPS: Array[float] = [14.0, 9.0]
 const PRESS_S := 0.16
+const GO_TIERS := 4  # stopnie kapsuły w arkuszu (`AlembicSlot.TIERS`)
+
+var level := 0:  # udane ponowne destylacje – wygląd kapsuły
+	set(v):
+		level = v
+		_keys[1].tier = clampi(v, 0, GO_TIERS - 1)
 
 var _on := false
 var _cursor := -1
@@ -120,6 +127,11 @@ class Pad:
 			lit = v
 			_look()
 
+	var tier := 0:
+		set(v):
+			tier = v
+			_look()
+
 	var _i := 0
 	var _id := ""
 	var _down := 0.0
@@ -198,7 +210,7 @@ class Pad:
 		if _icon == null:
 			return
 		var ic := AlembicDistillKeys.ICON_SIZE
-		var from := Vector2(_frame, {"idle": 0, "hover": 1, "down": 1, "off": 2}[st]) * ic
+		var from := Vector2(_frame, {"idle": 0, "hover": 1, "down": 1, "off": 2}[st] + tier * 3) * ic
 		var pos := Vector2(size.x * 0.5, AlembicDistillKeys.ICON_Y + dy) - ic * 0.5
 		draw_texture_rect_region(_icon, Rect2(pos.round(), ic), Rect2(from, ic))
 

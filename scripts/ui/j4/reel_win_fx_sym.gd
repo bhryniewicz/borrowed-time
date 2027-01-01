@@ -7,8 +7,8 @@
 # Powrót do „każdy symbol ma swoją animację” (autor 19.12.2026 – jak dawne taśmy `win_<sym>` z reels_win.py, ale
 # gładko): każdy symbol ma własny RUCH (nie tylko części), własne zabarwienie płytki (`tint`), barwę poświaty
 # i ramki (`glow`) oraz cząstki. Krew – kropla pęcznieje i pęka, krew zalewa płytkę i cieknie; dusza – szamocze się
-# w polu z powidokami w zielonym ogniu; czaszka – płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną,
-# pęka, lecą kości; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
+# w polu z powidokami w zielonym ogniu; odcisk firmy (`skull` – symbol bonusu, 01.01.2027) – stempel
+# wali w pole, rozbryzg tuszu, litery się żarzą; zegarek (`hourglass`, 24.12.2026) – drży, podskakuje,
 # wskazówki wirują, kilka małych zegarków rozrzuconych po polu wlatuje w tarczę; złapany demon (`survivor`,
 # 30.12.2026) – spada z góry do kapsuły; jedyny pokaz z taśmą Animatora (`st.tape`: `reel_win_survivor[_big][_over]`,
 # źródła art/v3/three/ikony/G1/kapsula/).
@@ -22,8 +22,12 @@ const K := preload("res://scripts/ui/j4/reel_win_fx_kit.gd")
 const OWN := ["blood", "soul", "skull", "hourglass", "survivor"]
 const ID_BEAM := &"reel_winfx_fx_glow"
 const ID_RAYS := &"reel_winfx_sym_jackpot_rays"
-## wysokość szczęki czaszki (część tekstury symbolu od dołu, 0..1)
-const JAW_SPLIT := 0.72
+## stempel bonusu (s od trafienia pola): uderzenie, odbicie, koniec lotu w górę; px – wysokość lotu, spód gumy
+const STAMP_HIT := 0.12
+const STAMP_LIFT := 0.24
+const STAMP_GONE := 0.46
+const STAMP_FLY := 104.0
+const STAMP_FOOT := 20.0
 ## zegarek: małe zegarki pojawiają się tyle s po trafieniu (taśma `stream`)
 const FEW_T0 := 0.16
 ## demon w kapsule: chwile taśmy `reel_win_survivor` (s) – plusk, zatrzaśnięcie pokrywy
@@ -42,7 +46,7 @@ static func has_parts(sym: String) -> bool:
 
 
 static func _first_part(sym: String) -> String:
-	return {"blood": "drips", "soul": "trail", "skull": "eyes",
+	return {"blood": "drips", "soul": "trail", "skull": "glow",
 		"hourglass": "dial", "survivor": "halo"}.get(sym, "")
 
 
@@ -64,12 +68,12 @@ static func _strip(id: StringName, t: float, st := {}) -> Dictionary:
 
 ## Barwa poświaty i ramki trafionego pola (tokeny Pal).
 static func glow_color(sym: String) -> Color:
-	return {"blood": CurrencySkin.color(), "soul": Pal.GRACE_DARK, "skull": Pal.BONE_SHADE,
+	return {"blood": CurrencySkin.color(), "soul": Pal.GRACE_DARK, "skull": Pal.ALARM,
 		"hourglass": Pal.FLESH, "scrap": Pal.BLOOD, "wanted": Pal.ALARM, "survivor": Pal.GRACE}.get(sym, Pal.BLOOD)
 
 
 ## Stan pola: {off, rot, sc: Vector2, flash, back: [cmd], front: [cmd], glow: Color, tint: [Color, siła 0..1,
-## od dołu?], jaw: px (czaszka – szczęka), ghosts: [[off, alfa]] (dusza – powidoki),
+## od dołu?], ghosts: [[off, alfa]] (dusza – powidoki),
 ## tape: symbol gra taśmą `reel_win_<sym>` (demon)}; `big` – mocna wygrana.
 static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 	var sym := CurrencySkin.look(p_sym)
@@ -77,7 +81,7 @@ static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 	var s := 1.0 + (0.0 if rm else K.punch(a, 0.0, amp, 0.08) + 0.03 * K.heartbeat(a))
 	var st := {"off": Vector2.ZERO, "rot": 0.0, "sc": Vector2(s, s), "flash": 0.0 if rm else 0.45 * K.punch(a, 0.0, 0.75,
 		0.06), "back": [], "front": [], "crack": -1.0, "glow": glow_color(p_sym), "tint": [Color(Pal.VOID, 0.0), 0.0],
-		"jaw": 0.0, "ghosts": []}
+		"ghosts": []}
 	if not has_parts(sym):
 		return st
 	var ps := 1.25 if big else 1.0
@@ -137,20 +141,27 @@ static func state(p_sym: String, a: float, big: bool, rm: bool) -> Dictionary:
 						var u := K.seg(a, w0, w0 + 0.5)
 						var ws := lerpf(0.8, 1.9, K.out_cubic(u)) * ps
 						front.append(_cmd(pid(sym, "wail"), Pal.GRACE, 0.5 * (1.0 - u), Vector2(0, up), Vector2(ws, ws)))
-		"skull":  # płytka gaśnie, czaszka kłapie szczęką (śmiech), oczodoły płoną, pęka, lecą kości
-			var ch := K.seg(a, 0.08, 0.13) * (1.0 - K.seg(a, 0.85, 1.05))
-			var ph := absf(sin((a - 0.08) * TAU * 3.2))
-			st["jaw"] = 3.0 if rm else (8.0 if big else 6.0) * ph * ch
+		"skull":  # odcisk firmy (bonus): stempel spada, dociska, odbija się; drgnięcie ramki, rozbryzg, żar liter
+			var hit := 0.0 if rm else K.punch(a, STAMP_HIT, 1.0, 0.08)
 			if not rm:
-				st["off"] = Vector2(0, -3.0 * ph * ch)
-				st["rot"] = deg_to_rad(4.0) * sin((a - 0.08) * TAU * 1.6) * ch
-			st["tint"] = [Pal.VOID_DEEP, 0.55 * K.out_cubic(K.seg(t, 0.0, 0.15))]
-			var ea := K.out_expo(K.seg(t, 0.0, 0.2)) * (0.8 + 0.2 * K.heartbeat(t))
-			var hot := 0.0 if rm else K.punch(a, 0.2, 1.0, 0.12)
-			front.append(_cmd(pid(sym, "eyes"), Pal.ALARM.lerp(Pal.BONE_SHADE, clampf(hot, 0.0, 1.0)), ea,
-				Vector2(0, -4.0 * ph * ch if not rm else 0.0), pv))
-			st["crack"] = 1.0 if rm else K.out_expo(K.seg(a, 0.22, 0.5))
-			st["crack_ember"] = 0.0 if rm else exp(-maxf(0.0, a - 0.22) / 0.5)
+				var k := 0.22 if big else 0.15
+				st["sc"] = Vector2(1.0 + k * hit, 1.0 - 0.7 * k * hit) * (1.0 + 0.03 * K.heartbeat(a))
+				st["rot"] = deg_to_rad(5.0 if big else 3.5) * sin((a - STAMP_HIT) * 42.0) * hit
+				st["flash"] = maxf(float(st["flash"]) * 0.5, 0.35 * hit)
+			st["tint"] = [Pal.VOID_DEEP, 0.6 * K.out_cubic(K.seg(t, 0.0, STAMP_HIT))]
+			st["splat"] = 1.0 if rm else K.out_expo(K.seg(a, STAMP_HIT, 0.35))
+			st["splat_a"] = 0.5 if rm else 1.0 - 0.7 * K.smooth(K.seg(a, 0.4, 1.1))
+			st["splat_ember"] = 0.0 if rm else exp(-maxf(0.0, a - STAMP_HIT) / 0.25)
+			var lit := K.seg(t, STAMP_HIT, STAMP_HIT + 0.02) * (0.65 + 0.35 * K.heartbeat(t))
+			front.append(_cmd(pid(sym, "glow"), Pal.ALARM.lerp(Pal.BONE_SHADE, clampf(0.9 * hit, 0.0, 1.0)), lit,
+				Vector2.ZERO, st["sc"], float(st["rot"])))
+			var down := 0.0
+			if not rm and a < STAMP_GONE:
+				down = pow(K.seg(a, 0.0, STAMP_HIT), 2.0) * (1.0 - K.smooth(K.seg(a, STAMP_LIFT, STAMP_GONE)))
+				front.append(_cmd(pid(sym, "tool"), Color.WHITE, 1.0, Vector2(0, STAMP_FOOT - STAMP_FLY * (1.0 - down)),
+					Vector2(1.0 + 0.10 * hit, 1.0 - 0.14 * hit)))
+			front.append(_cmd(pid(sym, "halo"), Pal.ALARM, lit * (0.4 + 0.6 * hit) * (1.0 - 0.8 * down), Vector2.ZERO,
+				st["sc"], float(st["rot"])))
 		"hourglass":  # zegarek: drży, podskakuje, wskazówki wirują, po polu rozrzucone małe zegarki wlatują w tarczę
 			var few := pid(sym, "stream_big" if big else "stream")
 			if rm:
@@ -208,9 +219,10 @@ static func bursts(sym: String, big: bool) -> Array:
 			out.append(_b(0.3, &"wisp", 16 * m, Vector2.UP, 0.7, Vector2(40, 140), Vector2(0.8, 1.6), Vector2(3, 6),
 				Vector2(0, -36)))
 		"skull":
-			out.append(_b(0.12, &"shard", 14 * m, Vector2.UP, PI, Vector2(220, 520), Vector2(0.4, 0.8), Vector2(6, 10)))
-			out.append(_b(0.2, &"ember", 10 * m, Vector2.UP, 0.6, Vector2(40, 160), Vector2(0.6, 1.2), Vector2(3, 6),
-				Vector2(0, -6)))
+			out.append(_b(STAMP_HIT, &"blood", 22 * m, Vector2.UP, PI, Vector2(160, 460), Vector2(0.35, 0.8), Vector2(3, 6),
+				Vector2(0, 14), Vector2(32, 3)))
+			out.append(_b(STAMP_LIFT, &"ember", 12 * m, Vector2.UP, 0.7, Vector2(40, 180), Vector2(0.6, 1.2), Vector2(3, 6),
+				Vector2(0, 4), Vector2(32, 10)))
 		"hourglass":
 			out.append(_b(0.5, &"spark", 10 * m, Vector2.UP, 1.2, Vector2(150, 400), Vector2(0.15, 0.4), Vector2(8, 14),
 				Vector2(0, -30)))

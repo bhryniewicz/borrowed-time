@@ -88,7 +88,7 @@ var _scroll: PerkScroll
 var _hold := 0.0
 var _stone: Texture2D
 var _field_w := 0.0
-var _left_keep := EDGE_KEEP  # miejsce teczki przedmiotów z lewej (GearFolder)
+var _left_keep := EDGE_KEEP  # wolne miejsce z lewej
 var _keep_min := EDGE_KEEP  # …a gdy płytki by się nakładały, tyle wystarczy
 var _sig := ""
 ## `&"bottom"` (rząd na dole pola) albo `&"side"` (kolumna przy prawej krawędzi pola) – zmiana przez `set_layout`.
@@ -424,7 +424,7 @@ func _layout() -> void:
 	if n > 1:
 		gap = minf(floorf((room - n * tw) / (n - 1)), GAP)
 	var w := n * tw + maxi(0, n - 1) * gap
-	var x0 := maxf(keep, roundf((fw - w) * 0.5))  # środek pola, ale za teczką
+	var x0 := maxf(keep, roundf((fw - w) * 0.5))  # środek pola, ale za wolnym miejscem z lewej
 	var y0 := h - BOTTOM_PAD - TILE.y - OUTLINE * 2.0
 	for i in n:
 		var t := _tiles[i]

@@ -1,4 +1,4 @@
-# GearItems – co gracz ma przy sobie ze Sklepu, gotowe do pokazania (teczka, druk „Wykaz wyposażenia”, kafelki
+# GearItems – co gracz ma przy sobie ze Sklepu, gotowe do pokazania (kafelki GearShelf
 # w Sklepie). Tylko czyta stan, nic nie liczy. Wpis: {id, icon_id, name, desc, count, limit, scope}.
 # Przedmiot = towar z data/counter_items.json, który zostaje i działa:
 #   - stały mod (`stat_mod`, Puszczanie Krwi): sztuki z `Run.counter.uses`, działa do końca zlecenia;

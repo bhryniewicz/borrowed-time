@@ -1,14 +1,14 @@
 # Trasa pietra (25.12.2026; pole PhaseSystem.route): wezly wyprowadzone z planu fal + przystanki Sklepu
 # (phase.route.shop_before). Sama trasa nic nie zmienia w walkach; do zapisu ida tylko klucz i numer wezla (zdarzenia).
-#   wezel: {index (od 0), kind: battle|mini_boss|shop|event|choice|mystery|crystal|gift|wager|boss,
+#   wezel: {index (od 0), kind: battle|mini_boss|shop|event|choice|mystery|crystal|gift|wager|regroup|boss,
 #   state: done|current|next|locked, wave (od 1; shop i event – fala, przed ktora stoja; takze spotkania),
 #   count (stwory bez bossa; przystanki 0),
 #   firm (event: firma tego pietra – FloorFirm, znana od wejscia; inne ""), door (event: ta sama
 #   firma, gdy gracz wszedl w drzwi; "" = jeszcze nie albo ominal; inne ""),
 #   template (szablon sali z FloorGen; inne ""), room (choice: pokoj, ktory gracz tu wybral –
 #   battle|shop|event; "" = jeszcze nie; mystery = za drzwiami „?”; inne ""), mystery (true = widok zawsze rysuje „?”),
-#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event|crystal|gift|wager|contracts albo zly event (BAD) – dla
-#   logiki i dziennika; "" = gracz jeszcze nie wszedl)}.
+#   inside (co jest w pokoju „?”: battle|mini_boss|shop|event|crystal|gift|wager|regroup|contracts albo zly event –
+#   dla logiki i dziennika; "" = gracz jeszcze nie wszedl)}.
 # Uklad: losowy (FloorGen – pole stops wpisu planu) albo staly (shop_before, event.before).
 # current = wezel, ktory trwa albo na ktory czekamy (przygotowania, przerwa); next = jeden nastepny; dalsze locked.
 # Na REWARD, OFFER, CLEARED i po wygranej current nie ma: oczyszczony wezel jest done. Czy na next mozna teraz przejsc:
@@ -23,8 +23,8 @@
 # Przystanek MYSTERY (kind mystery, pokoj „?” na trasie; tylko z pola stops): tez jeden wezel z pokojem, ale bez
 # wyboru – pokoj losuje sie przy wejsciu (RoomChoice.enter_mystery). kind i room sa mystery przed wejsciem, w srodku
 # i po nim (autor 30.12.2026: znak „?” nigdy sie nie zmienia); tak samo room po wejsciu w drzwi „?” na choice.
-# Spotkania CRYSTAL, GIFT, WAGER (EncounterSystem, phase.route.encounters; z pola stops albo z pokoju „?”): przystanek
-# bez walki przed mala sala, zegar stoi, konczy je akcja leave_encounter. Zle eventy (BAD) i Dzial umow
+# Spotkania CRYSTAL, GIFT, WAGER, REGROUP (EncounterSystem, phase.route.encounters; z pola stops albo z pokoju „?”):
+# przystanek bez walki przed mala sala, zegar stoi, konczy je akcja leave_encounter. Zle eventy (BAD) i Dzial umow
 # (CONTRACTS) sa takimi samymi spotkaniami, ale tylko w pokoju „?”: wezel trasy nigdy nie ma ich
 # rodzaju, najwyzej pole inside.
 extends RefCounted
@@ -44,13 +44,14 @@ const MYSTERY_STREAM: StringName = &"mystery"
 const CRYSTAL := "crystal"
 const GIFT := "gift"
 const WAGER := "wager"
+const REGROUP := "regroup"
 const SABOTEUR := "saboteur"
 const CAPSULE_ESCAPE := "capsule_escape"
 const BROKEN_DRUM := "broken_drum"
 const CLOCKMAKER := "clockmaker"
 const CONTRACTS := "contracts"
 ## Spotkania, ktore moga stac jawnie na trasie.
-const OPEN: Array[String] = [CRYSTAL, GIFT, WAGER]
+const OPEN: Array[String] = [CRYSTAL, GIFT, WAGER, REGROUP]
 ## Zle eventy: tylko w pokoju „?” (autor 30.12.2026).
 const BAD: Array[String] = [SABOTEUR, CAPSULE_ESCAPE, BROKEN_DRUM, CLOCKMAKER]
 ## Wszystkie spotkania (EncounterSystem). Dzial umow (CONTRACTS, autor 30.12.2026) tez jest tylko pod „?”, ale nie jest

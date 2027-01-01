@@ -7,6 +7,7 @@ PERK_SLOW_GRAINS_NAME,GOLD WATCH,ZŁOTY ZEGAREK
 PERK_SLOW_GRAINS_DESC,Every {n} Coins earned adds {s} s on the clock (counts toward the kill limit).,Każde {n} zdobytych monet dokłada {s} s na zegarku (wlicza się do limitu zabójstw).
 PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Coins and Ectoplasm it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconych monet i Ektoplazmy oraz +{n} Zaworów.
 PERK_RIPE_SINNERS_DESC,Hardened Damned (Coins only) at the front of every wave: {n}.,Zatwardziali Potępieni (tylko monety) na czele każdej fali: {n}.
+PERK_PURCHASING_RULE_DESC,Prices in Coins and Ectoplasm are {pct}% lower.,Ceny w monetach i Ektoplazmie są niższe o {pct}%.
 PERK_STEADY_HAND_DESC,"Helper class bonuses (Executioner Coins, Confessor Trial points) are {pct}% stronger.","Premie klasowe pomocników (monety Kata, punkty Próby Spowiednika) są {pct}% silniejsze."
 COUNTER_DISCOUNT_DESC,+{sand} on the clock for {pct}% of your coins (at least {min}); +{step}% each time.,+{sand} na zegarku za {pct}% twoich monet (min. {min}); +{step}% za każdym razem.
 COUNTER_BLOODLETTING_NAME,BRIBE,ŁAPÓWKA

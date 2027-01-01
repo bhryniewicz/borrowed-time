@@ -85,6 +85,33 @@ func test_event_signs_can_be_swapped() -> void:
 	ROUTE.GATE.bad_look = bad
 
 
+## Bossowie: domyślnie zestaw bestii, każdy znak do zmiany jedną wartością; znak wychodzący na ramkę ma `_over`.
+func test_boss_signs_can_be_swapped() -> void:
+	var gate := ROUTE.GATE
+	var was := [gate.mini_boss_look, gate.floor_boss_look, gate.boss_look]
+	assert_eq(was, ["mini_boss_beast", "floor_boss_beast", "boss_beast"], "wpięte znaki z jednego zestawu")
+	assert_eq(gate.MINI_BOSS_LOOKS.size(), gate.BOSS_LOOKS.size())
+	assert_eq(gate.FLOOR_BOSS_LOOKS.size(), gate.BOSS_LOOKS.size())
+	for i in gate.BOSS_LOOKS.size():
+		gate.mini_boss_look = gate.MINI_BOSS_LOOKS[i]
+		gate.floor_boss_look = gate.FLOOR_BOSS_LOOKS[i]
+		gate.boss_look = gate.BOSS_LOOKS[i]
+		for s in STATES:
+			var mini := {"kind": "mini_boss", "state": s}
+			var ids := [ROUTE.node_id(mini), ROUTE.node_id(mini, true), ROUTE.node_id({"kind": "boss", "state": s})]
+			var looks := [gate.mini_boss_look, gate.floor_boss_look, gate.boss_look]
+			for k in ids.size():
+				assert_eq(ids[k], StringName(ROUTE.FMT % [looks[k], s]))
+				assert_true(UiAssets.has(ids[k]), ids[k])
+			assert_eq(UiAssets.texture(ids[1]).get_size(), UiAssets.texture(ids[2]).get_size(), "szerokie okienko")
+			assert_null(gate.over_of(mini))
+			assert_not_null(gate.over_of(mini, true), gate.floor_boss_look)
+			assert_not_null(gate.over_of({"kind": "boss", "state": s}), gate.boss_look)
+	gate.mini_boss_look = was[0]
+	gate.floor_boss_look = was[1]
+	gate.boss_look = was[2]
+
+
 ## „?” zdradza tylko dobry i zły event, i dopiero po wejściu.
 func test_mystery_reveals_only_good_and_bad_events() -> void:
 	var signs := {"gift": "good_horseshoe", "saboteur": "bad_cat", "capsule_escape": "bad_cat",
@@ -146,7 +173,7 @@ func test_mini_boss_at_the_end_has_the_wide_window() -> void:
 		var last := ROUTE.node_id(n, true)
 		assert_true(UiAssets.has(last), last)
 		assert_ne(last, ROUTE.node_id(n), s)
-		assert_eq(UiAssets.texture(last).get_size(), UiAssets.texture(StringName(ROUTE.FMT % ["boss", s])).get_size())
+		assert_eq(UiAssets.texture(last).get_size(), UiAssets.texture(ROUTE.node_id({"kind": "boss", "state": s})).get_size())
 
 
 ## Wybrany pokój rozgrywa się w miejscu „Co dalej?”: klocek z drzwiami zostaje, trasa się nie wydłuża (autor).

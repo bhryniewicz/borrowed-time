@@ -73,6 +73,11 @@ func _init() -> void:
 	tooltip_text = ""
 	for sig: Signal in [mouse_entered, mouse_exited, button_down, button_up]:
 		sig.connect(queue_redraw)
+	# Dźwięk kamienia (01.01.2027): najechanie i wciśnięcie – zablokowana zakładka milczy.
+	mouse_entered.connect(func() -> void:
+		if not disabled:
+			AudioHub.play("ui_hover"))
+	button_down.connect(func() -> void: AudioHub.play("stone_press"))
 	_signal = TabSignal.new()
 	add_child(_signal)
 

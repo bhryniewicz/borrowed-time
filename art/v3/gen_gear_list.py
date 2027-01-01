@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Wykaz wyposażenia (24.12.2026, wybór autora: teczka obok paska perków + druk) – ROBOCZE (status `placeholder`).
+"""Wykaz wyposażenia (24.12.2026, wybór autora: teczka obok paska perków + druk) – ARCHIWUM: teczka usunięta z gry 01.01.2027.
 
-  form    assets/ui/form/form_gear.png       880×720   druk: pasek i kreska pod tytułem (do 6 pozycji)
-          assets/ui/form/form_gear_tall.png  880×1000  ten sam druk, wyższy (więcej pozycji)
+  form    art/v3/archiwum_teczka/form_gear.png       880×720   druk: pasek i kreska pod tytułem (do 6 pozycji)
+          art/v3/archiwum_teczka/form_gear_tall.png  880×1000  ten sam druk, wyższy (więcej pozycji)
           Teksty, ikony i linijki pozycji rysuje gra (GearSheet).
-  folder  assets/ui/hud/gear_folder.png      3 klatki 56×58 (na ekranie ×2, Nearest): spoczynek, najechana
+  folder  art/v3/archiwum_teczka/gear_folder.png      3 klatki 56×58 (na ekranie ×2, Nearest): spoczynek, najechana
           (kartki wyżej), pusta. Skórzana aktówka z klamrami i pieczęcią firmy. Pixel art, tylko tokeny palety; liczbę na tabliczce pisze gra (GearFolder).
 
 Użycie: python3 art/v3/gen_gear_list.py [form folder]   |   … board <plik.png>  (plansza 3 propozycji ×4)
@@ -27,7 +27,7 @@ def build_form() -> None:
     import gen_char_forms as cf
     for name, (w, h, seed) in FORMS.items():
         img = cf.sheet(w, h, seed, lambda d, x1=w - 22: cf.rule(d, TITLE_Y, cf.X0, x1), band=BAND, wear=0.26)
-        img.save(ROOT / f"assets/ui/form/{name}.png", optimize=True)
+        img.save(ROOT / f"art/v3/archiwum_teczka/{name}.png", optimize=True)
 
 
 def c(name: str) -> tuple:
@@ -177,7 +177,7 @@ def tape(draw) -> Image.Image:
 
 
 def build_folder() -> None:
-    out = ROOT / "assets/ui/hud/gear_folder.png"
+    out = ROOT / "art/v3/archiwum_teczka/gear_folder.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     tape(PROPOSALS[0]).save(out, optimize=True)
 

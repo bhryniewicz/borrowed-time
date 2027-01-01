@@ -1,7 +1,7 @@
 # Plansza znaków paska trasy: każdy przystanek we wszystkich stanach, ×4, rysowany przez RouteBar i RouteGate.
 #   LP_NATIVE_VECTOR_WIDTH=256 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . res://tests/scenes/route_signs_probe.tscn -- --out=<plik.png>
-#     [--only=mini_boss,boss] (tylko te rodzaje)
+#     [--only=mini_boss,floor_boss,boss] (tylko te rodzaje) [--bosses=skull] (zestaw znaków bossów)
 extends Node
 
 const BAR := preload("res://scenes/ui/route/route_bar.tscn")
@@ -16,7 +16,9 @@ const FONT_PX := 32
 const COLS := [["ZALICZONY", 1, 2, false, false], ["BIEŻĄCY", 1, 1, false, false],
 	["NASTĘPNY\n(trwa walka)", 1, 0, false, false], ["NASTĘPNY\n(świeci, klik)", 1, 0, true, false],
 	["POD KURSOREM", 1, 0, true, true], ["DALSZY", 2, 0, false, false]]
-const ROWS := [["Walka", "battle", ""], ["MINI-BOSS", "mini_boss", ""], ["BOSS", "boss", ""],
+const FLOOR := "floor_boss"  # mini-boss na końcu trasy
+const ROWS := [["Walka", "battle", ""], ["MINI-BOSS", "mini_boss", ""], ["BOSS\nPIĘTRA", FLOOR, ""],
+	["BOSS", "boss", ""],
 	["CO DALEJ?", "choice", ""], ["Sklep", "shop", ""],
 	["Pokój „?”", "mystery", ""],
 	["KRYSZTAŁARZ", "crystal", ""], ["ZAKŁAD", "wager", ""], ["DOBRY – A\npodkowa\n(wpięta)", "gift", "good_horseshoe"],
@@ -40,6 +42,11 @@ func _ready() -> void:
 		elif a.begins_with("--only="):
 			var only := a.trim_prefix("--only=").split(",")
 			_rows = ROWS.filter(func(row: Array) -> bool: return row[1] in only)
+		elif a.begins_with("--bosses="):
+			var tail := "_" + a.trim_prefix("--bosses=")
+			ROUTE.GATE.mini_boss_look = "mini_boss" + tail
+			ROUTE.GATE.floor_boss_look = FLOOR + tail
+			ROUTE.GATE.boss_look = "boss" + tail
 	Settings.persist = false
 	Settings.reduce_motion = true
 	var step := CELL * ZOOM + Vector2.ONE * GAP
@@ -75,9 +82,9 @@ func _cell(row: Array, col: Array, at: Vector2) -> void:
 		ROUTE.GATE.bad_look = row[2]
 	var spot := int(col[1])
 	var route: Array = []
-	for i in 4:
+	for i in spot + 1 if row[1] == FLOOR else 4:
 		var st := "done" if i < col[2] else ("current" if i == col[2] else ("next" if i == col[2] + 1 else "locked"))
-		var kind: String = row[1] if i == spot else "battle"
+		var kind: String = row[1].replace(FLOOR, ROUTE.MINI) if i == spot else "battle"
 		route.append({"index": i, "kind": kind, "mystery": kind == "mystery", "state": st})
 	var bar: ROUTE = BAR.instantiate()
 	clip.add_child(bar)
@@ -90,6 +97,7 @@ func _cell(row: Array, col: Array, at: Vector2) -> void:
 		var gate := bar.gate
 		gate._node = route[spot]
 		gate._tex = UiAssets.texture(bar._node_id(spot))
+		gate._over = ROUTE.GATE.over_of(route[spot], spot == route.size() - 1)
 		gate._k = ROUTE.SC
 		gate.position = box.position
 		gate.size = box.size

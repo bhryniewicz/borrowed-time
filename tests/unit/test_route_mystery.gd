@@ -14,9 +14,9 @@ const PICK: StringName = &"choice_pick"
 const PATH := "phase.route.choice."
 const FIRM := {"phase.route.event.enabled": true, "phase.route.firms.from_floor": 1}
 const ROOMS := ["standard", "swarm", "trickle", "elite", "mini_boss", "shop", "event",
-	"crystal", "gift", "wager", "contracts", "saboteur", "broken_drum", "clockmaker"]
+	"crystal", "gift", "wager", "regroup", "contracts", "saboteur", "broken_drum", "clockmaker"]
 ## Pokoje z faza spotkania; ucieczka z kapsuly (potrzebuje pelnego naczynia): test_encounters.
-const MEETINGS := ["crystal", "gift", "wager", "contracts", "saboteur", "broken_drum", "clockmaker"]
+const MEETINGS := ["crystal", "gift", "wager", "regroup", "contracts", "saboteur", "broken_drum", "clockmaker"]
 ## Sala, drzwi zamiast drugiej sali, sala, horda; drugi plan tylko po to, zeby pierwsze pietro nie mialo bossa glownego.
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},

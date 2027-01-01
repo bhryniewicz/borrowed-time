@@ -217,13 +217,14 @@ func repair_slot(slot: int) -> Dictionary:
 	return {}
 
 
-## Efekt machines_repair_all: uszkodzone do pelna, zepsute wracaja do pracy z czescia `revive` pelnego zycia.
+## Efekt machines_repair_all (i Przegrupowanie, `by` regroup): uszkodzone do pelna, zepsute wracaja do pracy
+## z czescia `revive` pelnego zycia.
 ## false = nie bylo czego naprawic.
-func repair_all(revive: float = 1.0) -> bool:
+func repair_all(revive: float = 1.0, by: StringName = BY_SPELL) -> bool:
 	var any := false
 	for m in Run.machines.instances:
 		if points(m) < m.hp_max:
-			_repair(m, BY_SPELL, {}, revive if is_broken(m) else 1.0)
+			_repair(m, by, {}, revive if is_broken(m) else 1.0)
 			any = true
 	return any
 

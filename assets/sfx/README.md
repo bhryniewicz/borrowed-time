@@ -56,3 +56,14 @@ Robocze, nikt ich jeszcze nie odsłuchał.
   `…_v3` – klucze bez zmian), kolejna linia (`reel_line_step`), doliczenie do licznika (`reel_count_tick`), wielki
   strzał (`reel_big_shot`), wielki bęben bonusu (`reel_drum_spin`, `reel_drum_stop`). Czasy zgrania – w docstringu.
   Bez wpisu zostały: `v3/reel_win_tier_2.wav`, `v3/reel_win_tier_3.wav`, `v3/reel_big_shot.wav`.
+
+## Zdarzenia bez dźwięku – zestaw v6 (01.01.2027)
+
+Autor: „dodaj do wszystkich rzeczy dźwięki i zobaczymy, jak to wyjdzie”. Robocze, nikt ich jeszcze nie odsłuchał.
+`python3 tools/audio/gen_event_sfx.py [id…] [--list]` → `v6/` (96 plików; klocki, pogłos i normalizacja jak `ui/`):
+sala (start i koniec fali, zapłata, śmierć stwora, kradzież czasu, bomby, dym, bójka), bossowie (wejście, trafienie,
+śmierć, zapowiedź, osobny dźwięk każdej umiejętności – `triggers.boss_ability_fired`, nieznana gra `boss_ability`),
+eventy (wejście per rodzaj – `triggers.encounter_opened`, wymiana, odbiór, podpis, złe eventy), drzwi, umowy na boku,
+Sklep, Alembik, piętra, `sand_out` (koniec czasu – wcześniej wpis bez pliku), dziennik, samouczek, wózek trasy.
+Wszystko wpięte danymi (`data/audio.json → triggers`), bez zmian w ekranach; gęste zdarzenia mają `gap_ms` / `max_voices`.
+Test: `tests/unit/test_audio_soundtrack.gd` (każdy klucz `AudioHub.play` z kodu i każdy trigger ma plik).

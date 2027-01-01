@@ -1,0 +1,7 @@
+{
+  "_note": "Wspólne ataki Maszyn (scripts/ui/machine_attacks/) · ROBOCZE. max_lag_s: najpóźniejszy pierwszy dotyk celu po zdarzeniu (obrażenia padają od razu), still_s: ile stoi klatka przy „Ogranicz ruch”, beam_extra_s: promień bez hold_s trzyma się tyle dłużej niż do następnego uderzenia, fallback_h: wysokość celu, którego figury już nie ma",
+  "max_lag_s": 0.2,
+  "still_s": 0.5,
+  "beam_extra_s": 0.12,
+  "fallback_h": 120
+}

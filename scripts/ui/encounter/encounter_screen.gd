@@ -53,6 +53,11 @@ func full_screen() -> bool:
 	return true
 
 
+## Druki na ekranie (StopShutter).
+func stop_sheets() -> Array:
+	return view.get_children() if view != null else []
+
+
 ## Akcje spotkania o tym id.
 func actions(id: StringName) -> Array:
 	return GameAPI.available_actions().filter(func(a: Dictionary) -> bool: return a["id"] == id)

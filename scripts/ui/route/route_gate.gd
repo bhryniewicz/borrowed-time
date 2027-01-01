@@ -37,6 +37,17 @@ const BAD_LOOKS: Array[String] = ["bad_cat", "bad_raven", "bad_horseshoe", "bad_
 	"bad_gear", "bad_claw", "bad_warning", "bad_skull", "bad_seal"]
 ## Znak Zakładu: automat trzybębnowy (autor 31.12.2026); zapas – przechylona moneta z rogami.
 const WAGER_LOOKS: Array[String] = ["wager", "wager_coin"]
+## Znaki bossów (autor 01.01.2027: „dodaj więcej ikon bossów, są średnie”). Zestawy: ten sam przyrostek na trzech
+## listach – `_beast` bestie (łapa → byk → paszcza, wpięty), `_skull` czaszki, `_helm` hełmy, `_shade` cienie;
+## bez przyrostka dawne znaki. `floor_boss` to mini-boss, który kończy piętro.
+const MINI_BOSS_LOOKS: Array[String] = ["mini_boss_beast", "mini_boss_skull", "mini_boss_helm", "mini_boss_shade",
+	"mini_boss"]
+const FLOOR_BOSS_LOOKS: Array[String] = ["floor_boss_beast", "floor_boss_skull", "floor_boss_helm",
+	"floor_boss_shade", "floor_boss"]
+const BOSS_LOOKS: Array[String] = ["boss_beast", "boss_skull", "boss_helm", "boss_shade", "boss"]
+const MINI_BOSS := "mini_boss"
+const FLOOR_BOSS := "floor_boss"
+const BOSS := "boss"
 const GOOD := "gift"
 const WAGER := "wager"
 const BAD := preload("res://scripts/systems/floor_route.gd").BAD
@@ -51,13 +62,8 @@ const METAL_GLINT := 1.0  # biały błysk na górnych okuciach
 const METAL_IN := 1.2  # o tyle ramka leży głębiej niż zwykła (jest grubsza)
 const METAL_DARK := 4  # tyle pierścieni poświaty przy ramce jest czarnych, dalsze są stalowe
 const METAL_DARK_A := 0.85
-## Części bossa wystające z okienka: róg (drugi to odbicie) i korona; bez kursora leżą na ramce. Px pliku.
-const HORN: Array[Vector2] = [Vector2(23, 70), Vector2(21.5, 61), Vector2(22.5, 50), Vector2(26, 38), Vector2(32.5, 28),
-	Vector2(36, 24), Vector2(39, 25), Vector2(39, 28), Vector2(37, 34), Vector2(35, 42),
-	Vector2(34.5, 51), Vector2(36.5, 61), Vector2(41, 70)]
-const CROWN: Array[Vector2] = [Vector2(54, 67), Vector2(52.5, 58), Vector2(53, 55), Vector2(55, 54), Vector2(66.5, 62),
-	Vector2(75, 52), Vector2(79, 47), Vector2(81, 47), Vector2(85, 52), Vector2(93, 62), Vector2(105, 54),
-	Vector2(107, 55), Vector2(107, 58), Vector2(106, 67)]
+## Sam znak bossa z konturem (`route_<znak>_over`): wychodzi poza okienko, więc leży na ramce i rośnie z nią.
+const OVER := "route_%s_over"
 const LOOK_GOLD := "gold"
 const LOOK_VIOLET := "violet"
 const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akceptacji (fiolet ametystu z Alembiku)
@@ -65,16 +71,20 @@ const VIOLET := Color("a462d2")  # zastępczy, decyzja autora; do palety po akce
 ## Wygląd pokoju „?” na pasku – znak (RouteBar.node_id) i ramka: fiolet (autor 30.12.2026);
 ## LOOK_GOLD to stary wariant.
 static var mystery_look := LOOK_VIOLET
-## Wpięte znaki (z GOOD_LOOKS, BAD_LOOKS i WAGER_LOOKS).
+## Wpięte znaki, każdy ze swojej listy `*_LOOKS`.
 static var good_look := GOOD_LOOKS[0]
 static var bad_look := BAD_LOOKS[0]
 static var wager_look := WAGER_LOOKS[0]
+static var mini_boss_look := MINI_BOSS_LOOKS[0]
+static var floor_boss_look := FLOOR_BOSS_LOOKS[0]
+static var boss_look := BOSS_LOOKS[0]
 
 ## Ekran już wychodzi: przystanek nie reaguje.
 var locked := false
 
 var _node := {}
 var _tex: Texture2D
+var _over: Texture2D
 var _k := 1.0  # px ekranu na px pliku
 var _open := false
 var _seen := ""
@@ -105,13 +115,20 @@ static func halo(n: Dictionary) -> Color:
 	return HALOS.get(n["kind"], tint(n))
 
 
-## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, dobry i zły event
-## oraz Zakład – wpięty znak.
+## Rodzaj przystanku → rysunek na pasku (`route_<znak>_<stan>`): zwykle ta sama nazwa, dobry i zły event,
+## Zakład oraz bossowie – wpięty znak.
 static func sign_of(kind: String) -> String:
-	if kind == GOOD:
-		return good_look
-	if kind == WAGER:
-		return wager_look
+	match kind:
+		GOOD:
+			return good_look
+		WAGER:
+			return wager_look
+		MINI_BOSS:
+			return mini_boss_look
+		FLOOR_BOSS:
+			return floor_boss_look
+		BOSS:
+			return boss_look
 	return bad_look if kind in BAD else kind
 
 
@@ -120,6 +137,13 @@ static func sign_of(kind: String) -> String:
 static func revealed(n: Dictionary) -> bool:
 	var inside := str(n.get("inside", ""))
 	return n["state"] in ["done", "current"] and (inside == GOOD or inside in BAD)
+
+
+## Znak bossa na ramkę; null – przystanek mieści się w okienku.
+static func over_of(n: Dictionary, last := false) -> Texture2D:
+	var kind := str(n["kind"])
+	var id := StringName(OVER % sign_of(FLOOR_BOSS if last and kind == MINI_BOSS else kind))
+	return UiAssets.texture(id) if UiAssets.has(id) else null
 
 
 static func is_metal(n: Dictionary) -> bool:
@@ -131,8 +155,8 @@ static func _firm(n: Dictionary) -> String:
 	return door if door != "" else str(n.get("firm", ""))
 
 
-## Co klatkę z RouteBar: węzeł „następny” ({} – nie ma), jego miejsce, obraz i skala pliku.
-func sync(n: Dictionary, at: Rect2, tex: Texture2D, k: float, delta: float) -> void:
+## Co klatkę z RouteBar: węzeł „następny” ({} – nie ma), jego miejsce, obraz, skala pliku i znak na ramkę.
+func sync(n: Dictionary, at: Rect2, tex: Texture2D, k: float, delta: float, over: Texture2D = null) -> void:
 	_poll -= delta
 	var now := "%s|%s" % [n.get("index", -1), GoNext.action()]
 	if now != _seen or _poll <= 0.0:
@@ -146,6 +170,7 @@ func sync(n: Dictionary, at: Rect2, tex: Texture2D, k: float, delta: float) -> v
 		return
 	_node = n
 	_tex = tex
+	_over = over
 	_k = k
 	position = at.position
 	size = at.size
@@ -196,10 +221,8 @@ func _draw() -> void:
 	_piece(_cut(box, CUT * _k))
 	_ring(ring, Pal.VOID, FRAME + 3.0)
 	_ring(ring, col.darkened(FRAME_LOW * (1.0 - glow())), FRAME)
-	if _node["kind"] == "boss" and _grow < 1.0:
-		for part: Array in [HORN, HORN.map(func(p: Vector2) -> Vector2: return Vector2(_tex.get_width() - p.x, p.y)),
-				CROWN]:
-			_piece(Transform2D.IDENTITY.scaled(Vector2.ONE * _k) * PackedVector2Array(part), 1.0 - _grow)
+	if _over != null:
+		draw_texture_rect(_over, Rect2(Vector2.ZERO, _over.get_size() * _k), false)
 
 
 ## Czarna ramka: chłodna stalowa poświata, w niej czarna, a na niej czerń między dwoma stalowymi rantami
@@ -231,11 +254,11 @@ func _metal(box: Rect2, frame: Rect2, a: float, step: float) -> void:
 
 
 ## Wycinek rysunku przystanku w pełnym świetle; `pts` – px paska.
-func _piece(pts: PackedVector2Array, a := 1.0) -> void:
+func _piece(pts: PackedVector2Array) -> void:
 	var uv := PackedVector2Array()
 	for p in pts:
 		uv.append(p / _k / _tex.get_size())
-	draw_colored_polygon(pts, Color(Color.WHITE, a), uv, _tex)
+	draw_colored_polygon(pts, Color.WHITE, uv, _tex)
 
 
 func _ring(r: Rect2, col: Color, w: float) -> void:

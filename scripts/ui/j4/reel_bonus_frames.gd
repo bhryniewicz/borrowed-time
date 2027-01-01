@@ -1,6 +1,6 @@
 # ReelBonusFrames – taśmy maszyny bonusowej (przemiana, komunikat, nagrody) po id wpisu z data/assets.json
 # (`spriteframes`, `animations`). Ładowanie leniwe w tle (ResourceLoader.load_threaded_request) od chwili, gdy UI zna
-# wynik (trafione 3 czaszki / wynik spinu bonusowego); `get_sf` dociąga synchronicznie, gdy wątek nie zdążył;
+# wynik (trafione 3 stemple firmy / wynik spinu bonusowego); `get_sf` dociąga synchronicznie, gdy wątek nie zdążył;
 # `release` zwalnia pliki po użyciu (taśmy przemiany i komunikatu to ok. 60 MB tekstur każde).
 # Klatka w chwili `t` liczona z czasów klatek SpriteFrames (`duration` w tikach, `speed` = fps) – oś czasu jest
 # w ReelBonusTime, nic nie gra samo (zgodnie z nagraniem --write-movie co do klatki).

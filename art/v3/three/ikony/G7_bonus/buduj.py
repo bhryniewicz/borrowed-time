@@ -116,4 +116,5 @@ def main():
     press(empty, tilt(d, 6, .93), 53).save(work / "D.png")
 
 
-main()
+if __name__ == "__main__":
+    main()

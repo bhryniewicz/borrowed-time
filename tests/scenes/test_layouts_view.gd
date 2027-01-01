@@ -76,7 +76,7 @@ func test_boards_stay_off_nests_and_the_loop() -> void:
 			for n: int in [4, 6]:
 				var b := ROADS.SIGN.new()
 				roads._signs.add_child(b)
-				b.setup(id, Vector2(700, 500), roads._signs.size.y / ROADS.FIELD_H)
+				b.setup(id, Rect2(), roads._signs.size.y / ROADS.FIELD_H)
 				var kinds := ["light", "medium", "heavy", "contrite", "hardened", "timebomb"].slice(0, n)
 				b.sync({"kinds": kinds.map(func(k: String) -> Dictionary: return {"weight": k, "count": 9})}, "", false)
 				var r := field * b.rect()

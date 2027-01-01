@@ -142,7 +142,7 @@ signal choice_picked(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal room_mystery_revealed(payload: Dictionary)
 ## Spotkanie na trasie (EncounterSystem; po phase_changed encounter, zegar stoi): {depth, wave,
-## kind (crystal|gift|wager; tylko mystery: contracts|saboteur|capsule_escape|broken_drum|clockmaker),
+## kind (crystal|gift|wager|regroup; tylko mystery: contracts|saboteur|capsule_escape|broken_drum|clockmaker),
 ## source (route|mystery),
 ## data [jak snapshot run.phase.encounter.data]}.
 @warning_ignore("unused_signal")
@@ -169,6 +169,15 @@ signal crystal_traded(payload: Dictionary)
 ## amount, item, crystal, perk, level_from, level_to (poziomy perka; 0 → 1 = nowy, inne nagrody 0 i 0)}.
 @warning_ignore("unused_signal")
 signal gift_taken(payload: Dictionary)
+## Przegrupowanie, korzysc juz dana (po machine_repaired, machine_leveled, currency_changed, crystal_gained albo
+## sand_added): {depth, option (service|upgrade|supplies|rest), kind (repair|upgrade|blood|souls|scrap|crystal|time),
+## amount, fallback (zamiennik), machine (-1 = zadna), def, level_from, level_to, crystal}. Bez wyboru: samo
+## encounter_closed z used false.
+@warning_ignore("unused_signal")
+signal regroup_picked(payload: Dictionary)
+## Maszyna o poziom wyzej (machine_level.gd): {machine, def, level_from, level_to, hp, hp_max, source}.
+@warning_ignore("unused_signal")
+signal machine_leveled(payload: Dictionary)
 ## Zaklad diabla (stan walut juz zmieniony, zaraz po coin_tossed {place: wager}): {won, side, chance, currency
 ## (blood|souls|scrap|crystal), amount, crystals {id: ile}, have (stan przed), pct, depth}.
 @warning_ignore("unused_signal")
@@ -193,7 +202,7 @@ signal prep_started(payload: Dictionary)
 ## Gra zaczela albo przestala czekac na PLAY (takze zmiana fazy w trakcie czekania; po phase_changed): {waiting, action
 ## (start_wave | start_horde | leave_shop | leave_encounter | advance_room | ""), next ({} |
 ## {kind: wave | horde | boss | room, entry: wave | mini | main | shop | event | choice | mystery | crystal | gift |
-## wager, wave, waves, count}), phase, depth}. To samo co snapshot run.phase.play.
+## wager | regroup, wave, waves, count}), phase, depth}. To samo co snapshot run.phase.play.
 @warning_ignore("unused_signal")
 signal play_wait_changed(payload: Dictionary)
 ## Przygotowanie przed zwykla fala, po advance_room, bez limitu: {depth, wave (nastepna), waves}.
@@ -214,8 +223,8 @@ signal wave_planned(payload: Dictionary)
 @warning_ignore("unused_signal")
 signal wave_cleared(payload: Dictionary)
 ## Wylosowany uklad pietra (FloorGen; na starcie zycia, raz na pietro): {depth, waves, battles, mini (numer fali), shops
-## [numer fali, przed ktora stoja], events, choices i mysteries [tak samo], encounters {crystal, gift, wager: tak samo},
-## templates [na wpis, "" = horda], counts [stwory na wpis]}.
+## [numer fali, przed ktora stoja], events, choices i mysteries [tak samo], encounters {crystal, gift, wager, regroup:
+## tak samo}, templates [na wpis, "" = horda], counts [stwory na wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
 ## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.

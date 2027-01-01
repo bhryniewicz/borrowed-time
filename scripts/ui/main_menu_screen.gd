@@ -61,6 +61,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bd := MenuBackdrop.new()
 	bd.name = "Backdrop"
+	bd.alive = true
 	add_child(bd)
 	_backdrop = bd
 	_build_title()

@@ -5,6 +5,7 @@
 extends Control
 
 const MAX_POINTS := 256  # jak w shaderze
+const INSIDE := 64.0
 
 var mat := ShaderMaterial.new()
 
@@ -24,7 +25,8 @@ func setup(shader: Shader, points: PackedVector4Array, reach: float, cell: float
 	var box := Rect2(points[0].x, points[0].y, 0.0, 0.0)
 	for p in points:
 		box = box.expand(Vector2(p.x, p.y))
-	position = box.grow(reach).position.floor()
+	# silnik pomija siatkę trójkątów, gdy jej początek układu leży poza ekranem (wejścia z lewej krawędzi) – stąd próg
+	position = box.grow(reach).position.floor().max(Vector2(INSIDE, INSIDE))
 	var near := {}  # kratka -> numery odcinków, rosnąco
 	for i in range(1, points.size()):
 		var a := Vector2(points[i - 1].x, points[i - 1].y) - position
@@ -48,8 +50,6 @@ func setup(shader: Shader, points: PackedVector4Array, reach: float, cell: float
 	mat.set_shader_parameter(&"pts", points)
 	mat.set_shader_parameter(&"count", count)
 	material = mat
-	# silnik nie liczy obrysu siatki trójkątów: bez tego droga zaczynająca się za krawędzią ekranu znikała cała
-	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, Rect2(Vector2.ZERO, box.grow(reach + cell).size))
 
 
 func _draw() -> void:

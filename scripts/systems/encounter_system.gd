@@ -4,6 +4,7 @@
 #   crystal – Paser: kilka wymian „oddajesz X, dostajesz krysztal”, najwyzej jedna (encounters/crystal_trade.gd);
 #   gift – ktos daje jedna rzecz za darmo (encounters/gift.gd);
 #   wager – diabel stawia czesc jednej z walut gracza na rzut moneta (encounters/wager.gd);
+#   regroup – Przegrupowanie: przerwa przy Maszynach, jedna z trzech korzysci za darmo (encounters/regroup.gd);
 #   contracts – Dzial umow, tylko w pokoju „?”: dodatkowy czas za jedna z kar albo odmowa (encounters/contracts.gd);
 #   zle eventy, tylko w pokoju „?” (Route.BAD; wspolne akcje encounter_accept i encounter_pay: encounters/bad_event.gd):
 #   saboteur, capsule_escape, broken_drum, clockmaker. Po decyzji: zdarzenie encounter_resolved.
@@ -19,6 +20,7 @@ const Route := preload("res://scripts/systems/floor_route.gd")
 const CrystalTrade := preload("res://scripts/systems/encounters/crystal_trade.gd")
 const Gift := preload("res://scripts/systems/encounters/gift.gd")
 const Wager := preload("res://scripts/systems/encounters/wager.gd")
+const Regroup := preload("res://scripts/systems/encounters/regroup.gd")
 const Bad := preload("res://scripts/systems/encounters/bad_event.gd")
 const Saboteur := preload("res://scripts/systems/encounters/saboteur.gd")
 const CapsuleEscape := preload("res://scripts/systems/encounters/capsule_escape.gd")
@@ -34,7 +36,7 @@ const FROM_MYSTERY := "mystery"
 ## Rodzaj -> czesc z draw() ({} = nie ma czego zaproponowac), actions(data), decide(data, params) i ACTION.
 const PARTS := {Route.CRYSTAL: CrystalTrade, Route.GIFT: Gift, Route.WAGER: Wager, Route.SABOTEUR: Saboteur,
 	Route.CAPSULE_ESCAPE: CapsuleEscape, Route.BROKEN_DRUM: BrokenDrum, Route.CLOCKMAKER: Clockmaker,
-	Route.CONTRACTS: Contracts}
+	Route.CONTRACTS: Contracts, Route.REGROUP: Regroup}
 
 ## Rodzaj trwajacego spotkania ("" = zadne).
 var kind: String = ""

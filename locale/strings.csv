@@ -96,7 +96,7 @@ PERK_FIFTH_SLOT_DESC,+{n} SLOT at the start of every job.,+{n} SLOT na start ka�
 PERK_SCRAP_STASH_NAME,VALVE STASH,SKRYTKA ZAWORÓW
 PERK_SCRAP_STASH_DESC,Every job starts with {n} Valves.,Każde zlecenie zaczyna się z {n} Zaworów.
 PERK_QUARTZ_SEED_NAME,QUARTZ SEED,ZIARNO KWARCU
-PERK_QUARTZ_SEED_DESC,Every job starts with {n} Quartz to fit into a Machine.,Każde zlecenie zaczyna się z Kwarcem ({n}) do wpięcia w Maszynę.
+PERK_QUARTZ_SEED_DESC,Quartz to fit into Machines: {n} per job.,Kwarc do wpięcia w Maszyny: {n} na zlecenie.
 PERK_CAREFUL_HANDS_NAME,SALVAGE RIGHT,PRAWO ZŁOMU
 PERK_CAREFUL_HANDS_DESC,"Dismantling a Machine returns {pct}% of the Blood and Ectoplasm it cost, and +{n} Valves.",Rozbiórka Maszyny zwraca {pct}% zapłaconej Krwi i Ektoplazmy oraz +{n} Zaworów.
 PERK_CHALK_OUTLINE_NAME,CHALK RITE,RYSUNEK KREDĄ
@@ -112,7 +112,7 @@ PERK_OVERTIME_CLAUSE_DESC,The pause between Machine hits is {pct}% shorter.,Prze
 PERK_MANAGEMENT_PARAGRAPH_NAME,PARAGRAPH ON MANAGEMENT,PARAGRAF O KIEROWNICTWIE
 PERK_MANAGEMENT_PARAGRAPH_DESC,Bosses take {pct}% more damage.,Bossowie dostają o {pct}% większe obrażenia.
 PERK_PURCHASING_RULE_NAME,PURCHASING RULE,PRAWO ZAKUPÓW
-PERK_PURCHASING_RULE_DESC,Prices in Coins and Ectoplasm are {pct}% lower.,Ceny w monetach i Ektoplazmie są niższe o {pct}%.
+PERK_PURCHASING_RULE_DESC,Prices in Blood and Ectoplasm are {pct}% lower.,Ceny we Krwi i Ektoplazmie są niższe o {pct}%.
 PERK_EXPRESS_PROCEDURE_NAME,EXPRESS PROCEDURE,TRYB PRZYSPIESZONY
 PERK_EXPRESS_PROCEDURE_DESC,The Alembic takes {pct}% less time to distil.,Alembik potrzebuje o {pct}% mniej czasu na destylację.
 PERK_SPARE_FORMS_NAME,SPARE FORMS,ZAPASOWE DRUKI
@@ -492,8 +492,6 @@ HUD_REEL_PRIZE_WHAT_SCHEMATIC_FMT,SCHEMATIC: {name},SCHEMAT: {name}
 HUD_LEVER_COST_FMT,Pull the lever · costs {t},Pociągnij wajchę · koszt {t}
 HUD_LEVER_COST_COINS_FMT,Pull the lever · cost in coins: {n},Pociągnij wajchę · koszt w monetach: {n}
 HUD_REEL_BONUS_NAME,SCATTER BONUS,SCATTER BONUS
-UI_GEAR_TITLE,EQUIPMENT LIST,WYKAZ WYPOSAŻENIA
-UI_GEAR_NO,W-1,W-1
 UI_GEAR_SCOPE_FLOOR,For this floor,Na to piętro
 UI_GEAR_SCOPE_LIFE,Until the job ends,Do końca zlecenia
 UI_GEAR_OWNED_FMT,You have {n} of {max},Masz {n} z {max}
@@ -942,8 +940,6 @@ BOSS_TURNED_BACK_AIM_TRAP,Spike hits the trap in place {n} in {s} s,Za {s} s kol
 BOSS_TURNED_BACK_AIM_EMPTY,Spike hits empty place {n} in {s} s,Za {s} s kolec trafi w puste miejsce {n}
 BOSS_TURNED_BACK_MARK_AIM,{n} · {s} s,{n} · {s} s
 BOSS_TURNED_BACK_NEXT,{s} s,{s} s
-UI_ROAD_KIND_FMT,"Coming this way: {name} × {n}","Tędy przyjdą: {name} × {n}"
-UI_ROAD_WAITING_FMT,"Still outside: {name} × {n}","Jeszcze nie weszli: {name} × {n}"
 UI_BOSS_CARD_HINT,Click to go in,"Kliknij, żeby wejść"
 DECREE_BLOCK_PERK_NAME,SUSPENDED PRIVILEGE,ZAWIESZENIE UPRAWNIEŃ
 DECREE_BLOCK_PERK_DESC,Suspended until the end of the floor: {perk}.,Zawieszone do końca piętra: {perk}.
@@ -1106,7 +1102,7 @@ TUT_START_HORDE,"When everything is set, press START CLEANING at the top of the 
 TUT_REWARD,"A bonus for the horde. Pick one, it lasts until the job ends.","Premia za hordę. Wybierz jedną, działa do końca zlecenia."
 TUT_OFFER,"Stay for more pay or go down. Below you get new time, and the old time is lost.","Zostajesz po kolejne wypłaty albo schodzisz niżej. Na dole masz nowy czas, stary przepada."
 TUT_RULES,You lose when time runs out or every trap breaks. The main boss on the last floor has its own watch.,Przegrana to koniec czasu albo wszystkie pułapki zepsute. Główny boss ma na dole własny zegarek.
-TUT_A_BONUS,"Three skulls, a bonus. Pull the lever, this spin is free.","Trzy czaszki, czyli bonus. Pociągnij wajchę, to kręcenie jest darmowe."
+TUT_A_BONUS,"Three company stamps, a bonus. Pull the lever, this spin is free.","Trzy stemple firmy, czyli bonus. Pociągnij wajchę, to kręcenie jest darmowe."
 TUT_A_SURVIVOR,"A captured demon. Send him to the Alembic, where crystals for traps are made. You can also trade him for coins or Ectoplasm.","Złapany demon. Wyślij go do Alembiku, tam powstają kryształy do pułapek. Możesz go też wymienić na monety albo Ektoplazmę."
 TUT_A_SPELL,"Chamber full, spell cast. Keep spinning if you can afford it.","Komora pełna, zaklęcie poszło. Kręć dalej, jeśli starcza Ektoplazmy."
 TUT_A_REPAIR,The demons are damaging a trap. Repair it with Valves once the hall is empty.,"Demony psują pułapkę. Naprawisz ją Zaworami, gdy sala będzie pusta."
@@ -1312,6 +1308,8 @@ UI_CHOICE_GIFT,A gift,Dar
 UI_CHOICE_GIFT_DESC,"No fight. Someone has something for you.","Bez walki. Ktoś ma coś dla ciebie."
 UI_CHOICE_WAGER,The Devil's wager,Zakład diabła
 UI_CHOICE_WAGER_DESC,"No fight. The Devil wants to flip a coin.","Bez walki. Diabeł chce rzucić monetą."
+UI_CHOICE_REGROUP,Regroup,Przegrupowanie
+UI_CHOICE_REGROUP_DESC,"No fight. A technical break by the Machines.","Bez walki. Przerwa techniczna przy Maszynach."
 ENCOUNTER_GIFT_PORTER_NAME,Doorman,Portier
 ENCOUNTER_GIFT_PORTER_DESC,"This has been lying at the front desk since the last change of management. The doorman opened it on duty, closed it on duty and entered it in the book as ""nothing"". The book is full now. So it goes to the first person who came in without a complaint.","To leży na portierni od ostatniej zmiany zarządu. Portier otworzył to służbowo, zamknął służbowo i wpisał do zeszytu jako „nic”. Zeszyt się skończył, więc oddaje to pierwszej osobie, która przyszła bez skargi."
 ENCOUNTER_GIFT_CLEANER_NAME,Cleaner,Sprzątaczka
@@ -1352,6 +1350,18 @@ ACTION_CRYSTAL_TRADE_TAKE,Trade,Wymień
 ACTION_GIFT_TAKE,Take it,Odbierz
 ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą
 ACTION_LEAVE_ENCOUNTER,Walk on,Idź dalej
+ACTION_REGROUP_PICK,Choose,Wybierz
+ENCOUNTER_REGROUP_DESC,"The Machines have stopped for a technical break. By the rulebook it was due a hundred years ago. A serviceman is sitting on his toolbox, finishing a sandwich. He has time for one job, then his shift ends.","Maszyny stanęły na przerwę techniczną. Według regulaminu należała się sto lat temu. Serwisant siedzi na skrzynce z narzędziami i kończy kanapkę. Zdąży zrobić jedną rzecz, potem schodzi ze zmiany."
+ENCOUNTER_REGROUP_SERVICE_NAME,Service,Serwis
+ENCOUNTER_REGROUP_SERVICE_DESC,"Every damaged Machine back to full health, broken ones too. To repair: {n}.","Wszystkie uszkodzone Maszyny wracają do pełnego życia, także zepsute. Do naprawy: {n}."
+ENCOUNTER_REGROUP_SERVICE_NONE,Nothing to repair. The serviceman leaves his spare valves: {n}.,Nie ma czego naprawiać. Serwisant zostawia zapasowe zawory: {n}.
+ENCOUNTER_REGROUP_UPGRADE_NAME,Upgrade,Ulepszenie
+ENCOUNTER_REGROUP_UPGRADE_DESC,This Machine gains {p}% power and {h}% health for good.,Ta Maszyna zyskuje na stałe {p}% siły i {h}% życia.
+ENCOUNTER_REGROUP_UPGRADE_NONE,No Machine to upgrade. The serviceman hands over a crystal from his box.,Nie ma Maszyny do ulepszenia. Serwisant oddaje kryształ ze skrzynki.
+ENCOUNTER_REGROUP_SUPPLIES_NAME,Allotment,Przydział
+ENCOUNTER_REGROUP_SUPPLIES_DESC,Delivered by mistake. Nobody will fill in the return form.,Dostarczono przez pomyłkę. Nikt nie wypełni formularza zwrotu.
+ENCOUNTER_REGROUP_REST_NAME,Rest,Odpoczynek
+ENCOUNTER_REGROUP_REST_DESC,The break goes on the company's time. {n} s more on the floor clock.,Przerwa idzie na koszt firmy. Zegar piętra dostaje {n} s.
 ENCOUNTER_SABOTEUR_NAME,Saboteur,Sabotażysta
 ENCOUNTER_SABOTEUR_DESC,"He was pouring something from a small flask into the Machine and humming the company anthem. Asked for a pass, he showed the flask. The Machine swallowed it, burped and asked for nothing more. He vanished before anyone could read the label.","Dolewał coś z małej kolby do Maszyny i nucił hymn firmy. Zapytany o przepustkę, pokazał kolbę. Maszyna przełknęła, beknęła i o nic więcej nie prosiła. Zniknął, zanim ktokolwiek przeczytał etykietę."
 ENCOUNTER_SABOTEUR_PENALTY,"One visitor, one empty flask. No damage found.","Jeden gość, jedna pusta kolba. Szkód nie stwierdzono."
@@ -1428,3 +1438,11 @@ UI_JOURNAL_DAMAGE,Damage,Obrażenia
 UI_JOURNAL_CASTS_FMT,cast ×{n},rzucone ×{n}
 UI_JOURNAL_NO_MACHINES,No machine stands yet.,Nie stoi jeszcze żadna Maszyna.
 UI_JOURNAL_NO_SPELLS,No spell cast yet.,Nie padło jeszcze żadne zaklęcie.
+UI_INTRO_SKIP,Any key skips,Dowolny klawisz pomija
+UI_INTRO_CAPTION_1,The tenant refuses to leave.,Lokator nie chce się wyprowadzić.
+UI_INTRO_CAPTION_2,So somebody called the company.,Więc ktoś zadzwonił po firmę.
+UI_INTRO_CAPTION_3,From now on he is raw material.,Od teraz to surowiec.
+UI_INTRO_PAPER_TITLE,JOB ORDER,ZLECENIE
+UI_INTRO_PAPER_1,"Item: demon, 1 pc.","Towar: demon, 1 szt."
+UI_INTRO_PAPER_2,Method: suction,Metoda: ssanie
+UI_INTRO_PAPER_3,Status: collected,Status: odebrany

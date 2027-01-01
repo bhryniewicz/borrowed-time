@@ -410,3 +410,33 @@ func test_leaving_mid_game_keeps_the_crystal() -> void:
 func _visible_children(n: Control) -> Array:
 	return n.get_children().filter(func(c: CanvasItem) -> bool: return c.visible).map(
 		func(c: Node) -> String: return str(c.name))
+
+
+## Stopień naczynia (autor 01.01.2027): każda udana ponowna destylacja pokazuje inny wiersz arkusza, od trzeciej ostatni.
+func test_vessel_look_follows_the_distill_level() -> void:
+	var al := _screen(&"quartz")
+	var slot := _slot(al)
+	for level in [0, 1, 2, 3, 7]:
+		Run.survivors.cauldrons[0].level = level
+		al.refresh()
+		assert_eq(slot._row(), AlembicSlot.ROW_READY + mini(level, AlembicSlot.TIERS - 1), "stopień %d" % level)
+	var sheet := UiAssets.texture(&"alembic_still")
+	assert_eq(sheet.get_width() % AlembicSlot.FRAMES, 0)
+	assert_eq(sheet.get_height() % (AlembicSlot.ROW_READY + AlembicSlot.TIERS), 0)
+	GameAPI.decide({"id": "alembic_collect", "params": {"cauldron": 0}})
+	al.refresh()
+	assert_eq(slot._row(), 0, "odebrane – puste")
+
+
+func test_won_distillation_raises_vessel_and_key() -> void:
+	_odds(1.0)
+	var al := _screen(&"quartz")
+	await _start(al)
+	assert_eq(_slot(al)._tier, 0)
+	_press(al, "more")
+	await wait_until(func() -> bool: return al._flow == null or _slot(al)._tier == 1, 12.0)
+	if al._flow == null:
+		pass_test("wypadł najlepszy kryształ – naczynie od razu puste")
+		return
+	assert_eq(_slot(al)._tier, 1, "naczynie w wyższym stopniu")
+	assert_eq(al._flow.keys().key("more").tier, 1, "ikona klawisza też")

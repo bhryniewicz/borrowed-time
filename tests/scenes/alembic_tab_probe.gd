@@ -2,8 +2,10 @@
 # zakładkę → stan mieszany (gotowa / warzy się / pusta) → klik gotowej przegrody → Esc. Ocaleni na Progu
 # podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
 # `--still=start|one|mixed` – stały stan do zrzutu: start (początek życia: trzy puste naczynia), one (jedno zajęte)
-# albo mixed (gotowa / warzy się / pusta); `--do=hover|click` – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
+# albo mixed (gotowa / warzy się / pusta); `--do=hover|click` (albo `tab` – bez otwierania Alembiku) – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
 # `--still=levels` – trzy naczynia w toku: 15, 50 i 85%.
+# `--still=tiers --tiers=1,0,3` – gotowe naczynia (środek, lewa, prawa) po tylu udanych ponownych destylacjach;
+#   b = warzy się w 60%, e = puste.
 # `--still=brew` – film: jedna komora warzy w przyspieszeniu do gotowej, najechanie, odbiór.
 # `--win=quartz|garnet|onyx|opal` – wynik gotowego naczynia (podstawiony tylko w sondzie), `--still=win` – film: gotowe
 # naczynie, najechanie, wydobycie; `--stock=n` – zapas kryształów na start, `--all` – po jednym każdym.
@@ -23,6 +25,7 @@ var _at := 0
 var _win := ""
 var _stock := 1
 var _all := false
+var _tiers: PackedStringArray = ["1", "0", "2"]
 var _rush := false  # przyspieszone warzenie (film)
 
 
@@ -40,6 +43,8 @@ func _ready() -> void:
 			_win = a.get_slice("=", 1)
 		elif a.begins_with("--stock="):
 			_stock = int(a.get_slice("=", 1))
+		elif a.begins_with("--tiers="):
+			_tiers = a.get_slice("=", 1).split(",")
 		elif a == "--all":
 			_all = true
 		elif a.begins_with("--glint="):
@@ -63,6 +68,8 @@ func _ready() -> void:
 		elif _still == "win":
 			_steps = [[0.2, "still"], [0.5, "click_tab"], [1.6, "hover", target], [2.1, "click", target], [2.3, "away"],
 				[5.4, "quit"]]
+		elif _do == "tab":  # Alembik zamknięty – sam rząd zakładek
+			_steps = [[0.2, "still"]]
 		elif _do == "store":
 			_steps.append([2.2, "hover", "Store_%s" % (_win if _win != "" else "garnet")])
 		elif _do != "":
@@ -128,6 +135,19 @@ func _make_still() -> void:
 		return
 	if _still == "brew":
 		sv.brew(sv.spawn(15))
+		return
+	if _still == "tiers":
+		var spots: Array[int] = []
+		for i in _tiers.size():
+			spots.append(sv.brew(sv.spawn(15)))
+			var c := sv.cauldrons[spots[i]]
+			c.left_ticks = int(c.total_ticks * 0.4) if _tiers[i] == "b" else 1
+		sv.tick(1)
+		for i in _tiers.size():
+			if _tiers[i] == "e":
+				sv.cauldrons[spots[i]].clear()
+			elif _tiers[i] != "b":
+				sv.cauldrons[spots[i]].level = int(_tiers[i])
 		return
 	if _still == "levels":
 		for left: float in [0.5, 0.85, 0.15]:  # środek, lewa, prawa

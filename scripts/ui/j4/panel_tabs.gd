@@ -34,7 +34,7 @@
 # resztę akcji), a Esc otwiera menu pauzy. Menu pauzy leży pod warstwą zakładek, więc ta na ten czas znika.
 # PEŁNY EKRAN (30.12.2026): ekran z metodą `full_screen() -> bool` zwracającą true sam rysuje cały ekran; PanelTabs
 # chowa wtedy panel (`full_screen_changed`), pasek trasy przystanku staje na środku ekranu razem z podpowiedzią,
-# zasobami i menu (RouteStop), a przejście to wygaszenie zamiast kraty. Przy menu pauzy i po wyjściu panel wraca.
+# zasobami i menu (RouteStop), a przejście to roleta zamiast kraty. Przy menu pauzy i po wyjściu panel wraca.
 # Panel z przyciskami zostaje widoczny obok każdej innej zakładki (ekran zakładki kończy się na krawędzi ramy).
 class_name PanelTabs
 extends Control
@@ -212,6 +212,7 @@ func open(id: StringName, args := {}) -> void:
 	_transition(id, _full or was_full)
 	if id in [SHOP, ENCOUNTER]:
 		node.add_child(ROUTE_STOP.new())
+		_enter_full(node)
 	_screen = node
 	_sync_full()
 	open_tab = id
@@ -264,7 +265,7 @@ func close() -> void:
 	if _screen == null:
 		return
 	var id := open_tab
-	_transition(id, _full)  # łapie jeszcze narysowany ekran zakładki
+	_transition(id, _full, _screen)  # łapie jeszcze narysowany ekran zakładki
 	_free_screen()
 	refresh()
 	tab_closed.emit(id)
@@ -273,7 +274,7 @@ func close() -> void:
 func _free_screen() -> void:
 	if _screen != null:
 		_new_in(open_tab)  # stan z chwili wyjścia = widziany
-		if is_instance_valid(_screen) and not _screen.is_queued_for_deletion():
+		if is_instance_valid(_screen) and not _screen.is_queued_for_deletion() and _screen.get_parent() == _layer:
 			_screen.queue_free()
 		_screen = null
 		AudioHub.set_tab_bed("")
@@ -290,13 +291,19 @@ func _sync_full() -> void:
 		full_screen_changed.emit(on)
 
 
-func _transition(id: StringName, full: bool) -> void:
+## `leaving` – pełna scena, którą roleta może przejąć i zwolnić sama.
+func _transition(id: StringName, full: bool, leaving: Control = null) -> void:
 	if TransitionLayer.instance == null or not is_instance_valid(TransitionLayer.instance):
 		return
 	if full:
-		TransitionLayer.instance.play_fade()
+		TransitionLayer.instance.play_full(leaving if is_instance_valid(leaving) else null)
 	else:
 		TransitionLayer.instance.play_for("tab_%s" % String(id))
+
+
+func _enter_full(scene: Control) -> void:
+	if TransitionLayer.instance != null and is_instance_valid(TransitionLayer.instance):
+		TransitionLayer.instance.enter_full(scene)
 
 
 func _process(delta: float) -> void:

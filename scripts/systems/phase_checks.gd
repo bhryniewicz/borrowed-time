@@ -33,6 +33,7 @@ static func validate() -> Array[String]:
 		out.append("balance.json phase.floor_time_s: 0 < min <= max")
 	out.append_array(PhaseReward.validate())
 	out.append_array(MachineHealth.validate())
+	out.append_array(TrapSystem.Level.validate())
 	out.append_array(PhaseSystem.Moves.validate())
 	out.append_array(PhaseSystem.BossCard.validate())
 	out.append_array(PhaseSystem.FloorClock.validate())

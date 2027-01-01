@@ -3,9 +3,11 @@
 // zapamiętuje scenę i kamerę z pierwszego `render()`. Instrukcja: ../README.md.
 //   export const { build, REST } = await maszyna(new URL('…/scene.js', import.meta.url), { klatka, mat, zaokraglij, zmien, zar, kadr });
 //   klatka(api, tasma, i)  uruchamia rysowanie klatki tak jak render.mjs maszyny; api = eksporty scene.js + window
+//   przebieg               ile pierwszych `render()` pominąć (np. 1, gdy scena najpierw rysuje mapę cienia)
 //   mat(mesh)              numer materiału (liczba > 0) albo 0 = pomiń część
 //   zaokraglij             { promień: [materiały] } – pudełka (BoxGeometry) dostają miękkie krawędzie
 //   zmien(mesh, mat, t, i) opcjonalnie: własna poprawka części (skala, położenie); zwraca false = część znika
+//   przed()                opcjonalnie: przygotowanie przed wczytaniem scene.js (np. globalThis.location)
 //   zar(tasma, i)          opcjonalnie: { zar, faza } klatki (siła żaru, faza płomienia) → mat.json "zar"
 //   kadr                   [stopy x, stopy y] w px taśmy, takie same jak w mat.json; taśma ma 240×240
 import { registerHooks } from 'node:module';
@@ -23,12 +25,12 @@ async function zaokraglacz() {
 }
 
 export async function maszyna(url, o) {
-  const api = { ...(await import(url.href)), window: globalThis, ...(globalThis.api || {}) }, okragle = o.zaokraglij ? await zaokraglacz() : null;
+  const api = { ...(o.przed?.(), await import(url.href)), window: globalThis, ...(globalThis.api || {}) }, okragle = o.zaokraglij ? await zaokraglacz() : null;
   const [AX, AY] = o.kadr, memo = new Map(), spis = new Map();             // spis: klucz części → { nr, wzór } wspólny dla wszystkich klatek
-  function klatka(tasma, i) {
+  async function klatka(tasma, i) {
     const id = `${tasma}:${i}`; if (memo.has(id)) return memo.get(id);
-    globalThis.__zlap = null;
-    try { o.klatka(api, tasma, i); } catch (e) { if (!globalThis.__zlap) throw e; }   // po złapaniu sceny reszta (canvas, piksele) nie ma znaczenia
+    globalThis.__zlap = null; globalThis.__pomin = o.przebieg || 0;
+    try { await o.klatka(api, tasma, i); } catch (e) { if (!globalThis.__zlap) throw e; }   // po złapaniu sceny reszta (canvas, piksele) nie ma znaczenia
     const [sc, cam] = globalThis.__zlap; sc.updateMatrixWorld(true); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
     const licz = {}, out = new Map(), s = PX * cam.zoom / (cam.right - cam.left) / J, v = new THREE.Vector3(), nm = new THREE.Matrix3(), mv = new THREE.Matrix4();
     sc.traverse((m) => {
@@ -46,18 +48,18 @@ export async function maszyna(url, o) {
       const idx = g.index ? Array.from(g.index.array) : undefined; if (!spis.has(k)) spis.set(k, { nr: spis.size + 1, n, mt, idx, pos, nrm });
       out.set(k, { pos, nrm, idx, a: new Float32Array(n * 4), b: [mt, spis.get(k).nr] });
     });
-    // głębia: środek sceny w zerze, żeby progi cienia i konturu znaczyły to samo co u bossów
     memo.set(id, out); return out;
   }
-  const z0 = (() => { let a = 1e9, b = -1e9; for (const m of klatka('idle', 0).values()) for (let q = 2; q < m.pos.length; q += 3) { a = Math.min(a, m.pos[q]); b = Math.max(b, m.pos[q]); } return (a + b) / 2; })();
-  for (const [t, n] of Object.entries(o.tasmy || { idle: 6, work: 8 })) for (let i = 0; i < n; i++) klatka(t, i);   // pełny spis części przed pierwszym użyciem
+  // głębia: środek sceny w zerze, żeby progi cienia i konturu znaczyły to samo co u bossów
+  await klatka('idle', 0); const z0 = (() => { let a = 1e9, b = -1e9; for (const m of memo.get('idle:0').values()) for (let q = 2; q < m.pos.length; q += 3) { a = Math.min(a, m.pos[q]); b = Math.max(b, m.pos[q]); } return (a + b) / 2; })();
+  for (const [t, n] of Object.entries(o.tasmy || { idle: 6, work: 8 })) for (let i = 0; i < n; i++) await klatka(t, i);   // pełny spis części przed pierwszym użyciem
   const przesun = (p) => { const r = p.slice(); for (let q = 2; q < r.length; q += 3) r[q] -= z0; return r; };
   /** Lista ma w każdej klatce te same części w tej samej kolejności; część nieobecna jest ściągnięta do punktu. */
   function build(tasma, i) {
-    const K = klatka(tasma, i), rest = tasma === 'spoczynek';
+    const K = memo.get(`${tasma}:${i}`), rest = tasma === 'spoczynek';
     const L = [...spis].map(([k, S]) => { const m = K.get(k); return m ? { ...m, pos: przesun(m.pos) } : rest ? { pos: przesun(S.pos), nrm: S.nrm, idx: S.idx, a: new Float32Array(S.n * 4), b: [S.mt, S.nr] } : { pos: new Float32Array(S.n * 3).fill(-99), nrm: S.nrm, idx: S.idx, a: new Float32Array(S.n * 4), b: [S.mt, S.nr] }; });
     return { L, q: o.zar ? o.zar(tasma, i) : {} };
   }
-  memo.set('spoczynek:0', klatka('idle', 0));
+  memo.set('spoczynek:0', memo.get('idle:0'));
   return { build, REST: ['spoczynek', 0] };
 }

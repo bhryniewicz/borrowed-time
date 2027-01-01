@@ -1,6 +1,7 @@
 # Film przejść między pełnymi scenami trasy (01.01.2027, scripts/ui/transitions/stop_shutter.gd) w prawdziwej grze.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --write-movie <plik.avi> --fixed-fps 30 res://tests/scenes/stop_shutter_probe.tscn -- [--trasa=paser|drzwi] [--rm]
+#   --trasa=zapis [--shots=<katalog>] (bez --write-movie) – wczytanie zapisu w środku Daru: scena stoi od razu, bez rolety
 # paser: sala → Paser → sala; drzwi: Dar → wybór drzwi → Sklep → sala. Wypisuje KADR z numerem klatki każdego przejścia.
 extends "res://tests/scenes/encounter_probe.gd"
 
@@ -26,12 +27,30 @@ func _setup() -> void:
 				await _next("drzwi_sklep", rooms.forms()[i])
 		await _wait(1.2)
 		await _next("sklep_sala", _gate())
+	elif _arg["trasa"] == "zapis":
+		await _from_save()
 	else:
 		_life(["crystal"])
 		await _next("sala_paser", _hud.route.gate)
 		await _next("paser_sala", _gate())
 	print("KADR koniec ", Engine.get_frames_drawn(), " ", Run.phase.phase)
 	get_tree().quit()
+
+
+func _from_save() -> void:
+	_life(["gift"])
+	FLOW.go_on()
+	await _wait(2.5)
+	var saved := Save.run_to_dict()
+	GameMenu.suspend()
+	await _wait(0.8)
+	GameMenu.resume_from_save(saved)
+	var layer := TransitionLayer.instance
+	for i in 6:
+		await RenderingServer.frame_post_draw
+		if i in [2, 5]:
+			get_viewport().get_texture().get_image().save_png("%s/zapis_%d.png" % [_arg["shots"], i])
+		print("KADR zapis ", i, " roleta=", layer._shutter.active(), " scena=", _screen() != null)
 
 
 ## Oczyszczona pierwsza sala, za nią `stops` i zwykłe sale; za drzwiami zawsze jest Sklep.

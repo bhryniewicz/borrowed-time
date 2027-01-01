@@ -2143,6 +2143,992 @@
     64,
     84
    ]
+  },
+  "mini_boss_skull_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_skull_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_skull_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_skull_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "floor_boss_skull_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_skull_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_skull_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_skull_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_skull_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_skull_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_skull_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_skull_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_skull_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_skull_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "mini_boss_helm_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_helm_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_helm_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_helm_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "floor_boss_helm_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_helm_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_helm_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_helm_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_helm_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_helm_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_helm_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_helm_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_helm_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_helm_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "mini_boss_beast_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_beast_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_beast_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_beast_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "floor_boss_beast_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_beast_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_beast_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_beast_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_beast_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_beast_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_beast_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_beast_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_beast_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_beast_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "mini_boss_shade_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_done.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_shade_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_current.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_shade_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_next.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "mini_boss_shade_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_locked.png",
+   "size": [
+    128,
+    168
+   ],
+   "game_size": [
+    64,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    64,
+    84
+   ]
+  },
+  "floor_boss_shade_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_shade_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_shade_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_shade_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_shade_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_shade_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_done.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_shade_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_current.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_shade_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_next.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_shade_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_locked.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_shade_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "floor_boss_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
+  },
+  "boss_over": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_boss_over.png",
+   "size": [
+    160,
+    168
+   ],
+   "game_size": [
+    80,
+    84
+   ],
+   "display_scale": 0.5,
+   "filter": "linear",
+   "pivot": [
+    80,
+    84
+   ]
   }
  },
  "layout": {

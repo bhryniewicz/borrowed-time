@@ -48,7 +48,7 @@ var _t := 0.0
 var _lines: Array[Dictionary] = []  # {sh, strong, a, b, hits, slash, masks, t_last}
 var _cells: Dictionary = {}  # pole → {ts: [chwile trafień], sym, strong}
 var _fired: Dictionary = {}
-var _masks: Dictionary = {}  # pole → [pęknięcie, żar] (czaszka)
+var _masks: Dictionary = {}  # pole → [tusz, żar] (rozbryzg stempla bonusu)
 var _layers: Dictionary = {}  # warstwy wspólne: glow, frame, smoke
 var _hold: Node2D  # węzły: cięcia, pęknięcia
 var _parts: ReelWinFxParts  # cząstki linii (iskry cięcia)
@@ -379,13 +379,13 @@ func _tick_cells(rm: bool) -> void:
 					cp.burst(bu["kind"], c - grid.cell_rect(cell).position + (bu["off"] as Vector2), int(bu["n"]),
 						bu["dir"], float(bu["spread"]), bu["vel"], bu["life"], bu["size"], bu["box"])
 		if sym == "skull" and ReelWinFxSym.has_parts(sym):
-			_skull_crack(cell, c, a, bool(cs["strong"]), rm)
+			_stamp_splat(cell, c, a, bool(cs["strong"]), rm)
 
 
-func _skull_crack(cell: int, c: Vector2, a: float, big: bool, rm: bool) -> void:
+func _stamp_splat(cell: int, c: Vector2, a: float, big: bool, rm: bool) -> void:
 	if not _masks.has(cell):
-		var m := ReelWinFxMask.make(ReelWinFxSym.pid("skull", "crack"))
-		var e := ReelWinFxMask.make(ReelWinFxSym.pid("skull", "crack"), true)
+		var m := ReelWinFxMask.make(ReelWinFxSym.pid("skull", "splat"))
+		var e := ReelWinFxMask.make(ReelWinFxSym.pid("skull", "splat"), true)
 		if m == null:
 			_masks[cell] = []
 			return
@@ -393,7 +393,7 @@ func _skull_crack(cell: int, c: Vector2, a: float, big: bool, rm: bool) -> void:
 		var sym_i := ((_cell_fx[cell]["layers"] as Dictionary)["front_mix"] as Control).get_index()
 		for n: ReelWinFxMask in [m, e]:
 			n.position = c - grid.cell_rect(cell).position  # współrzędne okna pola
-			n.scale = Vector2.ONE * (1.25 if big else 1.0)
+			n.scale = Vector2.ONE * (1.1 if big else 1.0)
 			clip.add_child(n)
 			clip.move_child(n, sym_i)
 		e.tint = Pal.ALARM
@@ -403,10 +403,11 @@ func _skull_crack(cell: int, c: Vector2, a: float, big: bool, rm: bool) -> void:
 		return
 	var st := ReelWinFxSym.state("skull", a, big, rm)
 	var env := _env()
-	(ms[0] as ReelWinFxMask).set_progress(float(st["crack"]))
-	(ms[0] as ReelWinFxMask).alpha = env
-	(ms[1] as ReelWinFxMask).set_progress(float(st["crack"]))
-	(ms[1] as ReelWinFxMask).alpha = env * float(st.get("crack_ember", 0.0))
+	(ms[0] as ReelWinFxMask).set_progress(float(st["splat"]))
+	(ms[0] as ReelWinFxMask).tint = Pal.BLOOD.lerp(Pal.SCAB, clampf(a / 0.8, 0.0, 1.0))
+	(ms[0] as ReelWinFxMask).alpha = env * float(st["splat_a"])
+	(ms[1] as ReelWinFxMask).set_progress(float(st["splat"]))
+	(ms[1] as ReelWinFxMask).alpha = env * float(st["splat_ember"])
 
 
 ## Ostatnie trafienie pola do chwili `_t` (przed pierwszym – pierwsze).
@@ -484,13 +485,13 @@ func _draw_cell_layer(n: String, l: Control, cell: int) -> void:
 				return
 			for g: Array in st["ghosts"]:
 				_draw_symbol(l, sym, c, g[0], float(st["rot"]), st["sc"], Color(Pal.GRACE, float(g[1]) * env))
-			_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], Color.WHITE, float(st["jaw"]))
+			_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], Color.WHITE)
 		"sil":
 			if float(st["flash"]) > 0.01:
 				var hot := Color(Pal.BONE, float(st["flash"]))
 				if tape and grid.draw_win_tape(l, sym, bool(cs["strong"]), false, a, c, hot):
 					return
-				_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], hot, float(st["jaw"]))
+				_draw_symbol(l, sym, c, st["off"], float(st["rot"]), st["sc"], hot)
 		"back_mix", "back_add", "front_mix", "front_add":
 			if n == "front_mix" and tape:  # demon w locie, dym i krople – nad symbolem i sąsiednimi polami
 				grid.draw_win_tape(l, sym, bool(cs["strong"]), true, a, c)
@@ -524,21 +525,13 @@ func _draw_wild_layer(n: String, l: Control, cell: int, cs: Dictionary, a: float
 			ReelWildFx.draw_flash(l, c, st, full, float(ln["flash"]) * env)
 
 
-## Symbol pola; `jaw` > 0 – dolna część tekstury (szczęka czaszki, od ReelWinFxSym.JAW_SPLIT) opuszczona o tyle px.
-func _draw_symbol(l: Control, sym: String, c: Vector2, off: Vector2, rot: float, sc: Vector2, col: Color,
-		jaw := 0.0) -> void:
+## Symbol pola przesunięty, obrócony i przeskalowany wokół środka `c`.
+func _draw_symbol(l: Control, sym: String, c: Vector2, off: Vector2, rot: float, sc: Vector2, col: Color) -> void:
 	var tex := grid.sym_texture(sym)
 	if tex == null:
 		return
-	var ts := tex.get_size()
 	l.draw_set_transform(c + off, rot, sc)
-	if jaw <= 0.05:
-		l.draw_texture(tex, -ts * 0.5, col)
-	else:
-		var sy := roundf(ts.y * ReelWinFxSym.JAW_SPLIT)
-		l.draw_texture_rect_region(tex, Rect2(-ts * 0.5, Vector2(ts.x, sy)), Rect2(0, 0, ts.x, sy), col)
-		l.draw_texture_rect_region(tex, Rect2(-ts * 0.5 + Vector2(0, sy + jaw), Vector2(ts.x, ts.y - sy)),
-			Rect2(0, sy, ts.x, ts.y - sy), col)
+	l.draw_texture(tex, -tex.get_size() * 0.5, col)
 	l.draw_set_transform(Vector2.ZERO)
 
 

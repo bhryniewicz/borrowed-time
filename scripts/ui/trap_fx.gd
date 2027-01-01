@@ -3,12 +3,16 @@
 # nad głowami.
 # Uderzenia ze zdarzenia `trap_effect` (cele stoją jeszcze na pierścieniach, także ci, których ten cios zabije), stany
 # stworów (`weakened`, `slowed`, `held`) i Maszyn (`shielded`, `immune`) ze snapshotu. Pliki, klatki, tempo i kotwice:
-# wpisy `fx_trap_*` manifestu (art/v3/roj_traps_wire.py), wylot – `muzzle` Maszyny. Filtr Nearest.
+# wpisy `fx_trap_*` manifestu (art/v3/roj_traps_wire.py), wylot – `muzzle` Maszyny. Filtr z wpisu: każda warstwa ma
+# bliźniaka z filtrem liniowym (matowe podmiany).
+# Maszyna z własnym atakiem (`strike` w data/machine_attack_fx/) nie dostaje stąd uderzenia – rysuje je
+# scripts/ui/machine_attacks/_hub.gd; stany i znaki zostają tutaj.
 # Warstwy: ten węzeł nad ścianą i stworami, `_back` za stworami i Maszynami, `_ground` pod Maszynami.
 # „Ogranicz ruch” – każdy efekt stoi na klatce `still`. Nic nie liczy.
 class_name TrapFx
 extends Control
 
+const LOOK := preload("res://scripts/ui/machine_attacks/_look.gd")
 const ID := "fx_trap_%s"
 const BOLT_REACH := 232.0  # px klatki od startu do celu łuku
 const BOLT_THIN := Vector2(0.6, 1.0)  # granice grubości łuku
@@ -37,6 +41,7 @@ var _shots: Array[Shot] = []
 var _beams: Dictionary = {}  # id Maszyny → {victim, to, left}
 var _back := Control.new()
 var _ground := Control.new()
+var _smooth: Array[Control] = []  # bliźniaki warstw: ten węzeł, _back, _ground
 var _t := 0.0
 var _on := false  # trwa fala albo horda
 var _victims: Array = []
@@ -63,8 +68,17 @@ func _init() -> void:
 		c.size = AREA  # węzeł bez rozmiaru wypada z rysowania pod FieldClip
 	_back.name = "TrapFxBack"
 	_ground.name = "TrapFxGround"
-	_back.draw.connect(_draw_back)
-	_ground.draw.connect(_draw_ground)
+	var paint: Array[Callable] = [_draw_over, _draw_back, _draw_ground]
+	for i in paint.size():
+		var layer: Control = [self, _back, _ground][i]
+		var twin := Control.new()
+		twin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		twin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		twin.size = AREA
+		layer.add_child(twin)
+		_smooth.append(twin)
+		for c: Control in [layer, twin]:
+			c.draw.connect(paint[i].bind(c))
 
 
 func _ready() -> void:
@@ -90,7 +104,7 @@ func beams() -> int:
 
 func _on_effect(p: Dictionary) -> void:
 	var v := floor_view.view(int(p.get("machine", -1)))
-	if v == null:
+	if v == null or LOOK.has_part(str(v.machine.get("def", "")), str(v.machine.get("family", "")), &"strike"):
 		return
 	var boxes: Array[Rect2] = []
 	for id: Variant in p.get("victims", []):
@@ -168,17 +182,19 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	_back.queue_redraw()
 	_ground.queue_redraw()
+	for c in _smooth:
+		c.queue_redraw()
 
 
 # --- rysunek -------------------------------------------------------------------------------------------------------
 
-func _draw() -> void:
-	_draw_shields(self, &"immune")
+func _draw_over(ci: Control) -> void:
+	_draw_shields(ci, &"immune")
 	for d: Dictionary in _victims:
-		_draw_marks(d)
+		_draw_marks(ci, d)
 	for id: int in _beams:
-		_draw_beam(floor_view.view(id).muzzle_point(), _beams[id]["to"])
-	_draw_shots(self, false)
+		_draw_beam(ci, floor_view.view(id).muzzle_point(), _beams[id]["to"])
+	_draw_shots(ci, false)
 
 
 ## Stała osłona Projektora świeci zza Maszyny (nie zasłania jej), krótka niewrażliwość – przed nią.
@@ -191,24 +207,24 @@ func _draw_shields(ci: Control, kind: StringName) -> void:
 			_strip(ci, kind, v.position + MachineView.SIZE * 0.5 - Vector2(0, SHIELD_UP), _loop(kind))
 
 
-func _draw_ground() -> void:
-	_draw_shields(_ground, &"shield")
-	_draw_shots(_ground, true)
+func _draw_ground(ci: Control) -> void:
+	_draw_shields(ci, &"shield")
+	_draw_shots(ci, true)
 
 
-func _draw_back() -> void:
+func _draw_back(ci: Control) -> void:
 	for d: Dictionary in _victims:
 		var r := wall.victim_box(int(d["id"]))
 		if bool(d.get("held", false)) and r.has_area():
-			_strip(_back, &"cage_back", _feet(r), _loop(&"cage_back"))
+			_strip(ci, &"cage_back", _feet(r), _loop(&"cage_back"))
 
 
-func _draw_marks(d: Dictionary) -> void:
+func _draw_marks(ci: Control, d: Dictionary) -> void:
 	var r := wall.victim_box(int(d["id"]))
 	if not r.has_area():
 		return
 	if bool(d.get("held", false)):
-		_strip(self, &"cage_front", _feet(r), _loop(&"cage_front"))
+		_strip(ci, &"cage_front", _feet(r), _loop(&"cage_front"))
 	var marks: Array[StringName] = []
 	if bool(d.get("weakened", false)):
 		marks.append(&"weak")
@@ -217,7 +233,7 @@ func _draw_marks(d: Dictionary) -> void:
 	var w := float(UiAssets.entry(&"fx_trap_weak")["size"][0]) + MARK_GAP
 	for i in marks.size():
 		var x := r.get_center().x + (i - (marks.size() - 1) * 0.5) * w
-		_strip(self, marks[i], Vector2(x, r.position.y - MARK_GAP), 0)
+		_strip(ci, marks[i], Vector2(x, r.position.y - MARK_GAP), 0)
 
 
 func _draw_shots(ci: Control, ground: bool) -> void:
@@ -228,37 +244,39 @@ func _draw_shots(ci: Control, ground: bool) -> void:
 		if Settings.reduce_motion:
 			i = int(_entry(s.kind)["still"])
 		if s.kind == &"bolt":
-			_draw_bolt(s, i)
+			_draw_bolt(ci, s, i)
 		else:
 			_strip(ci, s.kind, s.at, i)
 
 
-func _draw_bolt(s: Shot, i: int) -> void:
+func _draw_bolt(ci: Control, s: Shot, i: int) -> void:
 	var d := s.to - s.at
 	var k := d.length() / BOLT_REACH
-	draw_set_transform(s.at, d.angle(), Vector2(k, clampf(k, BOLT_THIN.x, BOLT_THIN.y)))
-	_strip(self, &"bolt", Vector2.ZERO, i)
-	draw_set_transform(Vector2.ZERO)
+	ci.draw_set_transform(s.at, d.angle(), Vector2(k, clampf(k, BOLT_THIN.x, BOLT_THIN.y)))
+	_strip(ci, &"bolt", Vector2.ZERO, i)
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 ## Wiązka: kafel powtarzany wzdłuż drogi, ostatni przycięty, na końcu trafienie.
-func _draw_beam(from: Vector2, to: Vector2) -> void:
+func _draw_beam(ci: Control, from: Vector2, to: Vector2) -> void:
 	var tex := UiAssets.texture(&"fx_trap_beam")
 	var h := float(_entry(&"beam")["size"][1])
 	var i := _loop(&"beam")
-	var left := from.distance_to(to)
-	draw_set_transform(from, (to - from).angle())
+	var left := from.distance_to(to) if _mine(ci, &"beam") else 0.0
+	ci.draw_set_transform(from, (to - from).angle())
 	var x := 0.0
 	while left > 0.0:
 		var w := minf(TILE, left)
-		draw_texture_rect_region(tex, Rect2(x, -h * 0.5, w, h), Rect2(TILE * i, 0, w, h))
+		ci.draw_texture_rect_region(tex, Rect2(x, -h * 0.5, w, h), Rect2(TILE * i, 0, w, h))
 		x += w
 		left -= w
-	draw_set_transform(Vector2.ZERO)
-	_strip(self, &"beam_hit", to, _loop(&"beam_hit"))
+	ci.draw_set_transform(Vector2.ZERO)
+	_strip(ci, &"beam_hit", to, _loop(&"beam_hit"))
 
 
 func _strip(ci: Control, kind: StringName, at: Vector2, i: int) -> void:
+	if not _mine(ci, kind):
+		return
 	var e := _entry(kind)
 	var sz := Vector2(float(e["size"][0]), float(e["size"][1]))
 	var k := float(e["scale"])
@@ -266,6 +284,11 @@ func _strip(ci: Control, kind: StringName, at: Vector2, i: int) -> void:
 	var pos := (at - Vector2(float(e["anchor"][0]), float(e["anchor"][1])) * k).round()
 	ci.draw_texture_rect_region(UiAssets.texture(StringName(ID % kind)), Rect2(pos, sz * k),
 		Rect2(Vector2(sz.x * f, 0), sz))
+
+
+## Grafikę o filtrze liniowym rysuje bliźniak warstwy, resztę – sama warstwa.
+static func _mine(ci: Control, kind: StringName) -> bool:
+	return (str(_entry(kind).get("filter", "")) == "linear") == (ci.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR)
 
 
 func _loop(kind: StringName) -> int:

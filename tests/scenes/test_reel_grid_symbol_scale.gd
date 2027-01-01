@@ -15,6 +15,7 @@ func before_each() -> void:
 func test_seal_is_smaller_than_other_symbols() -> void:
 	assert_lt(ReelGrid.sym_scale("seal"), ReelGrid.SYM_SCALE)
 	assert_almost_eq(ReelGrid.sym_scale("scrap"), 1.0, 0.001, "ikona licznika 1:1")
+	assert_almost_eq(ReelGrid.sym_scale("skull"), 1.0, 0.001, "odcisk firmy 1:1 (ostry napis)")
 	for id: String in ["wanted", "hourglass", "soul", "survivor", "bolt", "repair"]:
 		assert_eq(ReelGrid.sym_scale(id), ReelGrid.SYM_SCALE, id)
 

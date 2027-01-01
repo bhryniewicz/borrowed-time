@@ -185,7 +185,7 @@ def paint(d, state, mark=None):
             rgb = np.where(inner[..., None], rgb * .94, rgb)
         elif state == "done":                                             # zielone pole i ten sam znak w zieleni
             t = np.clip(lit * .85 + small * .1, 0, 1)
-            dark = np.isin(m, (8, 18, 23, 31)) & d["sym"]
+            dark = np.isin(m, (8, 18, 23, 31) + ((9,) if name.endswith("_shade") else ())) & d["sym"]
             rgb[plate] = tone(SEEN_PLATE, np.clip(lit * .8 + big * .4, 0, 1)[plate])
             rgb[d["sym"]] = tone(SEEN, np.clip(t * .55 + (rgb @ LUM) / 255 * .55, 0, 1)[d["sym"]])
             rgb[dark] = C["void"]

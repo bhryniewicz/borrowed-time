@@ -21,9 +21,9 @@ const cache = {};
 /** Matowa farba w 4 tonach. o: emit (świeci, 0…1), rim (światło krawędzi), grain (nierówność granic), two (obie strony). */
 export function mat(color, o = {}) {
   const key = color + JSON.stringify(o); if (cache[key]) return cache[key];
-  return cache[key] = new THREE.ShaderMaterial({ side: o.two ? THREE.DoubleSide : THREE.FrontSide, uniforms: { ...U, col: { value: C(color) }, emit: { value: o.emit ?? 0 }, rim: { value: o.rim ?? 0.5 }, grain: { value: o.grain ?? 0.22 }, gs: { value: o.gs ?? 7 } }, vertexShader: VERT,
+  return cache[key] = new THREE.ShaderMaterial({ side: o.back ? THREE.BackSide : o.two ? THREE.DoubleSide : THREE.FrontSide, uniforms: { ...U, col: { value: C(color) }, emit: { value: o.emit ?? 0 }, rim: { value: o.rim ?? 0.5 }, grain: { value: o.grain ?? 0.22 }, gs: { value: o.gs ?? 7 } }, vertexShader: VERT,
     fragmentShader: `${NOISE} uniform vec4 lp[${MAXL}]; uniform vec3 lc[${MAXL}]; uniform vec3 col, amb, fog; uniform vec2 fogK, mist; uniform float emit, rim, grain, gs; varying vec3 N, W; varying float d;
-    void main(){ vec3 n = normalize(N), v = normalize(cameraPosition - W); if (!gl_FrontFacing) n = -n; vec3 L = vec3(0.); float edge = pow(1. - clamp(dot(n, v), 0., 1.), 2.2);
+    void main(){ vec3 n = normalize(N), v = normalize(cameraPosition - W); if (!gl_FrontFacing) n = -n; vec3 L = vec3(0.); float edge = pow(1. - clamp(dot(n, v), 0., 1.), 1.9);
       for (int i = 0; i < ${MAXL}; i++) { vec3 q = lp[i].xyz - W; float r = length(q); q /= r; float a = 1. / (1. + pow(r / lp[i].w, 2.) * 3.); float nl = dot(n, q);
         float back = clamp(-dot(v, q) * 1.3 + .1, 0., 1.);
         L += lc[i] * a * (max(0., nl) + rim * 2.4 * edge * back * smoothstep(-.35, .5, nl)); }
@@ -61,7 +61,9 @@ export const chain = (x, y, z, P, r, k = 0.03) => { let d = 1e9; for (let i = 0;
 /** Pole f(x,y,z) w pudle lo…hi, oczko s → siatka (surface nets) z gładkimi normalnymi. */
 export function mesh(f, lo, hi, s) {
   const n = [0, 1, 2].map((i) => Math.ceil((hi[i] - lo[i]) / s) + 1), [a, b] = n, F = new Float32Array(n[0] * n[1] * n[2]), id = (i, j, k) => i + a * (j + b * k), idx = new Int32Array(F.length).fill(-1), P = [], T = [];
-  for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < a; i++) F[id(i, j, k)] = f(lo[0] + i * s, lo[1] + j * s, lo[2] + k * s);
+  const B = 5, far = B * s * 1.35;  // daleko od powierzchni całe kostki bez liczenia
+  for (let K = 0; K < n[2]; K += B) for (let J = 0; J < b; J += B) for (let I = 0; I < a; I += B) { const c = f(lo[0] + (I + 2) * s, lo[1] + (J + 2) * s, lo[2] + (K + 2) * s), skip = Math.abs(c) > far;
+    for (let k = K; k < Math.min(K + B, n[2]); k++) for (let j = J; j < Math.min(J + B, b); j++) for (let i = I; i < Math.min(I + B, a); i++) F[id(i, j, k)] = skip ? c : f(lo[0] + i * s, lo[1] + j * s, lo[2] + k * s); }
   const E = []; for (let u = 0; u < 8; u++) for (let q = 0; q < 3; q++) if (!(u >> q & 1)) E.push([u, u | 1 << q]);
   for (let k = 0; k < n[2] - 1; k++) for (let j = 0; j < n[1] - 1; j++) for (let i = 0; i < a - 1; i++) {
     let m = 0; const v = []; for (let u = 0; u < 8; u++) { v[u] = F[id(i + (u & 1), j + (u >> 1 & 1), k + (u >> 2))]; if (v[u] < 0) m |= 1 << u; }

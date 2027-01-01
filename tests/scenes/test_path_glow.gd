@@ -121,14 +121,16 @@ func test_line_lies_on_the_road_the_figures_walk() -> void:
 				var n := int(strip.mat.get_shader_parameter(&"count"))
 				var from := Vector2(strip.offset_left, strip.offset_top)  # `position` ukrytej jest nieaktualne
 				assert_lt(n, GLOW.STRIP.MAX_POINTS)
-				assert_gt(pts[n - 1].z - pts[0].z, LAYOUT.entry_len(id) * 0.5, "%s %s urwane" % [l["id"], id])
+				assert_gt(minf(from.x, from.y), 0.0, "początek układu na ekranie, inaczej silnik pomija wstęgę")
+				var drawn := pts[n - 1].z - pts[0].z
+				assert_gt(drawn, LAYOUT.entry_len(id) * 0.5, "%s %s urwane" % [l["id"], id])
 				for i in n:
 					var walked := CURVE.point_at(id, pts[i].z - pts[0].z)
 					assert_almost_eq(from + Vector2(pts[i].x, pts[i].y), walked, Vector2(0.5, 0.5))
 		assert_lt(int(_glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"count")), GLOW.STRIP.MAX_POINTS)
 
 
-## Każdy układ i każde wejście: łuk zaczyna się w wylocie, nigdzie nie skacze ani się nie załamuje, a od logiki (łamanej)
+## Każdy układ i każde wejście: łuk zaczyna się w wylocie, nie skacze ani się nie załamuje, a od logiki (łamanej)
 ## odchodzi najwyżej o kawałek naroża; kolejne okrążenia idą po tym samym.
 func test_curve_is_smooth_and_stays_by_the_logic_road() -> void:
 	for l: Dictionary in DB.rooms["layouts"]:

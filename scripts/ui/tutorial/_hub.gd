@@ -28,7 +28,7 @@ const POLL_S := 0.1
 const WAIT_MAX := 9.0
 const BYE_S := 5.0
 const ASIDE_S := 1.0
-const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy i teczki
+const NESTS_WEIGHT := 4  # gniazda ważniejsze od paska trasy
 const NEST_ROOM := 24.0
 ## Czynności, które nie są pomyłką w kroku.
 const NEUTRAL: Array[String] = ["open_menu", "resume", "main_menu", "quit", "schematics_mark_seen", "noop",
@@ -311,7 +311,7 @@ func _place(kind: String, names: Array, spots: Array[Rect2]) -> void:
 	if key == _spot and live.mode == LIVE_MODE.MINI:
 		return
 	_spot = key
-	live.mini(_area(names), _soft(names) + targets.bag())
+	live.mini(_area(names), _soft(names))
 
 
 ## Pole gry; przy ekranach wyboru – cały ekran, na raporcie – pod sztandarem.
@@ -333,7 +333,6 @@ func _soft(names: Array, spots: Array[Rect2] = []) -> Array[Rect2]:
 		if not PanelTabs.is_open():
 			for i in NESTS_WEIGHT:
 				room.append_array(targets.nests_keep())
-			room.append_array(targets.bag())
 			room.append_array(targets.top_bar())
 			room.append_array(targets.signs())
 	if TARGETS.PLACE.placing():

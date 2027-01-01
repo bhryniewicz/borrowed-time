@@ -8,4 +8,4 @@ python3 pack.py /tmp/raw <katalog>      # <ikona>.png 288×96: spoczynek, najech
 ```
 
 Rysunek jak ikony zakładek panelu (piksel 1:1, kontur 2 px, tokeny) – funkcje z `../alembic_distill/pack_icons.py`.
-W grze zostaje na razie `gear_folder` (`art/v3/gen_gear_list.py`).
+Teczka (`gear_folder`) usunięta z gry 01.01.2027 – `art/v3/archiwum_teczka/`.

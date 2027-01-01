@@ -474,7 +474,7 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			_visit_stops(Route.CHOICE)
 			return room
 		Encounter.CrystalTrade.ACTION, Encounter.Gift.ACTION, Encounter.Wager.ACTION, Encounter.Bad.ACTION, \
-				Encounter.Bad.ACTION_PAY, Encounter.Contracts.ACTION:
+				Encounter.Bad.ACTION_PAY, Encounter.Contracts.ACTION, Encounter.Regroup.ACTION:
 			return encounter.decide(params, id)
 		Encounter.ACTION_LEAVE:
 			release()

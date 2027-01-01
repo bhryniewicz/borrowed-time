@@ -766,6 +766,23 @@
       "id": "reel_sym_skull",
       "file": "assets/ui/reels/sym_skull.png",
       "size": [
+        84,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "display_scale": 1,
+      "filter": "linear",
+      "accent": "alarm",
+      "note": "automat 3×3: symbol BONUSU – odcisk firmy UNDEVIL INC. (decyzja autora 01.01.2027; id i klucz logiki `skull` bez zmian, czaszka w art/v3/archiwum_symbol_bonusu_czaszka/); środek PNG = środek pola; na bębnie 1:1 (ReelGrid.SYM_FIT). accent = nazwa tokena palety (UiAssets.token_color) – barwa efektów linii i reakcji maszyny"
+    },
+    {
+      "id": "boss_intro_skull",
+      "file": "assets/ui/boss_intro_skull.png",
+      "size": [
         82,
         82
       ],
@@ -773,11 +790,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
+      "source": "dawny symbol bębna (art/v3/archiwum_symbol_bonusu_czaszka/sym_skull.png, 27.12.2026)",
       "display_scale": 1,
       "filter": "linear",
-      "accent": "bone",
-      "note": "automat 3×3: symbol bębna; środek PNG = środek pola (zgodny z kotwicą taśm reel_idle_/reel_win_ 210,210). accent = nazwa tokena palety (kod: UiAssets.token_color → Pal.*) – barwa efektów linii i reakcji maszyny (17.12.2026)"
+      "note": "czaszka po bokach nazwy bossa na sztandarze (BossIntro); osobny plik od 01.01.2027, gdy symbol bonusu na bębnie zmienił się w odcisk firmy"
     },
     {
       "id": "reel_sym_key",
@@ -1050,7 +1066,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_side_panel_tabs.py (24.12.2026, z pikseli ramy v6)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "display_scale": 1,
       "filter": "nearest",
       "note": "ikona zakładki w spoczynku na kamiennej tabliczce: szara, brzeg od światła `flesh`"
@@ -1066,7 +1082,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_side_panel_tabs.py (24.12.2026, z pikseli ramy v6)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "display_scale": 1,
       "filter": "nearest",
       "note": "ikona zakładki w spoczynku na kamiennej tabliczce: szara, brzeg od światła `flesh`"
@@ -1124,7 +1140,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – zwykły; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1138,7 +1154,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – najechany / wciśnięty / fokus; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1152,7 +1168,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – nieaktywny; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1166,7 +1182,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – komora gotowa (marked); pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1180,7 +1196,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_panel_tab_mono.py (22.12.2026, z arkuszy generatora; jednokolorowe szare)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "note": "ikona zakładki ALEMBIC w łuku prawego panelu v6 (PanelTabButton) – komora gotowa, najechany; pixel art 21 tokenów, alfa 0/255, Nearest ×2"
     },
     {
@@ -1709,9 +1725,40 @@
       "show": {
         "fly": 0.28,
         "accent": "grace-dark",
-        "shake": [["hit", 4, 0.16]],
+        "shake": [
+          [
+            "hit",
+            4,
+            0.16
+          ]
+        ],
         "win": "big_souls",
-        "cues": [["alembic_glass", "snap", 0, 6], ["machine_acid_vat_hit", "hit", 0, 3], ["alembic_land", "lid", 0, 3], ["loot_souls", "out", 0, 0]]
+        "cues": [
+          [
+            "alembic_glass",
+            "snap",
+            0,
+            6
+          ],
+          [
+            "machine_acid_vat_hit",
+            "hit",
+            0,
+            3
+          ],
+          [
+            "alembic_land",
+            "lid",
+            0,
+            3
+          ],
+          [
+            "loot_souls",
+            "out",
+            0,
+            0
+          ]
+        ]
       },
       "spriteframes": "assets/anim/reels_drum_prize/survivor.tres",
       "animations": [
@@ -1747,7 +1794,13 @@
       },
       "show": {
         "accent": "blood",
-        "shake": [["hit", 6, 0.22]]
+        "shake": [
+          [
+            "hit",
+            6,
+            0.22
+          ]
+        ]
       },
       "spriteframes": "assets/anim/reels_drum_prize/big_blood.tres",
       "animations": [
@@ -7822,8 +7875,8 @@
         "win_skull"
       ],
       "status": "placeholder",
-      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "source": "v3: art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = stempel uderza w pole, rozbryzg tuszu. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_skull_over",
@@ -7903,8 +7956,8 @@
         "win_skull_over"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw skull: płytka gaśnie i pęka, czaszka klapie szczęką (śmiech), pierścień i promienie uderzenia, lecą kości i zęby; generator art/anim_v3/reels_win.py",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_skull. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "source": "v3: art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_skull. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = stempel uderza w pole, rozbryzg tuszu. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_skull_big",
@@ -7992,8 +8045,8 @@
         "win_skull_big"
       ],
       "status": "placeholder",
-      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "source": "v3: art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pole: win_under (płytka) + symbol; gra chowa statyczny reel_sym_skull na czas pokazu. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = stempel uderza w pole, rozbryzg tuszu. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_win_skull_big_over",
@@ -8073,8 +8126,8 @@
         "win_skull_big_over"
       ],
       "status": "placeholder",
-      "source": "v3: makieta automatu v3 (zatwierdzona 16.12.2026) – zestaw skull: płytka gaśnie i pęka, czaszka klapie szczęką (śmiech), pierścień i promienie uderzenia, lecą kości i zęby; generator art/anim_v3/reels_win.py",
-      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_skull_big. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = cios – biała płytka, pęknięcia (A_). Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
+      "source": "v3: art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). nakładka NAD wszystkimi polami: efekty wychodzące poza pole (win_over); start razem z win_skull_big. Pokaz 2,0 s (jedna linia); przy kilku liniach (1,5 s) speed_scale = 1.333. hit_frame = stempel uderza w pole, rozbryzg tuszu. Efekty linii/planszy rysuje gra natywnie (art/anim_v3/reels_win.py, raport animatora 16.12.2026). „Ogranicz ruch”: klatka 0 = symbol w spoczynku, pominąć taśmę i od razu wynik."
     },
     {
       "id": "reel_idle_skull",
@@ -8095,25 +8148,25 @@
       "fps": 100,
       "loop": true,
       "durations": [
-        367,
-        10,
-        10,
-        70,
-        5,
-        5,
-        5,
-        60,
-        7,
-        9,
+        446,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
         6,
-        8,
-        7,
-        9,
         6,
-        8,
-        30,
-        14,
-        14
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
       ],
       "hit_frame": null,
       "gore": "none",
@@ -8122,7 +8175,7 @@
         "idle_skull"
       ],
       "status": "placeholder",
-      "source": "v3: ruch: art/anim_v3/reels_symbole.py przez G1/tasmy.py; rysunki art/v3/three/ikony/G1/rysunki (27.12.2026 – dokładne ikony)",
+      "source": "v3: art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
       "note": "płótno 420x480 px gry, środek okna pola w (210, 210); klatki przycięte w atlas – AtlasTexture.margin odtwarza płótno; filtr liniowy, display_scale 1 (skala gry 519/869 już w pliku). pętla spoczynku (klatka 0 = symbol bazowy); start w losowym miejscu pętli, żeby pola nie mrugały razem. „Ogranicz ruch”: stała klatka 0."
     },
     {
@@ -12074,16 +12127,16 @@
       "note": "maska „krzyczącej twarzy” – echo wyrwane z ducha (skala 1 → 2,2, zanik); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
     },
     {
-      "id": "reel_winfx_sym_skull_eyes",
-      "file": "assets/anim/reels_winfx/sym/skull_eyes.png",
+      "id": "reel_winfx_sym_skull_glow",
+      "file": "assets/anim/reels_winfx/sym/skull_glow.png",
       "category": "Animacje",
       "size": [
-        80,
-        60
+        84,
+        84
       ],
       "anchor": [
-        40.0,
-        30.0
+        42.0,
+        42.0
       ],
       "scale": 1,
       "display_scale": 1,
@@ -12095,23 +12148,51 @@
       },
       "layer": "winfx",
       "blend": "mix",
-      "tint": "alarm (rdzeń) / blood (poświata add)",
+      "tint": "alarm → bone-shade",
       "symbol": "skull",
       "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "oczodoły czaszki – rozpalenie (rdzeń mix alarm → bone-shade, poświata tej samej maski rozmyta add); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+      "source": "art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "odcisk bonusu: żar liter i ramki po uderzeniu stempla; zaczep = środek pola bębna."
     },
     {
-      "id": "reel_winfx_sym_skull_crack",
-      "file": "assets/anim/reels_winfx/sym/skull_crack.png",
+      "id": "reel_winfx_sym_skull_halo",
+      "file": "assets/anim/reels_winfx/sym/skull_halo.png",
       "category": "Animacje",
       "size": [
-        80,
-        80
+        100,
+        100
       ],
       "anchor": [
-        40.0,
-        44.0
+        50.0,
+        50.0
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "place": {
+        "space": "screen",
+        "pos": "README wygrane_v2"
+      },
+      "layer": "winfx",
+      "blend": "add",
+      "tint": "alarm",
+      "symbol": "skull",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "poświata rozżarzonego odcisku; zaczep = środek pola bębna."
+    },
+    {
+      "id": "reel_winfx_sym_skull_splat",
+      "file": "assets/anim/reels_winfx/sym/skull_splat.png",
+      "category": "Animacje",
+      "size": [
+        92,
+        92
+      ],
+      "anchor": [
+        46.0,
+        46.0
       ],
       "scale": 1,
       "display_scale": 1,
@@ -12123,11 +12204,40 @@
       },
       "layer": "winfx",
       "blend": "mix",
-      "tint": "ink (szczelina) / alarm (żar)",
-      "channels": "R=order A=coverage",
+      "tint": "scab (tusz) / alarm (żar)",
+      "symbol": "skull",
       "status": "placeholder",
-      "source": "v3: szkic wygranych v2 – gładkie tekstury ruszane kodem i shaderami 18.12.2026; art/anim_v3/reels_bonus_src/wygrane_v2/README.md",
-      "note": "pęknięcie czaszki od czoła ku oczodołowi; R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna. Gładka ilustracja w tokenach palety (wyjątek autora 18.12.2026), filtr liniowy. Kontrakt: README wygrane_v2."
+      "source": "art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "rozbryzg tuszu spod gumy wokół odcisku; R = kolejność odsłaniania 0..1, A = pokrycie (RGB to dane); zaczep = środek pola bębna.",
+      "channels": "R=order A=coverage"
+    },
+    {
+      "id": "reel_winfx_sym_skull_tool",
+      "file": "assets/anim/reels_winfx/sym/skull_tool.png",
+      "category": "Animacje",
+      "size": [
+        66,
+        89
+      ],
+      "anchor": [
+        33.0,
+        89.0
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "filter": "linear",
+      "frames": 1,
+      "place": {
+        "space": "screen",
+        "pos": "README wygrane_v2"
+      },
+      "layer": "winfx",
+      "blend": "mix",
+      "tint": "biały (własne barwy)",
+      "symbol": "skull",
+      "status": "placeholder",
+      "source": "art/v3/three/ikony/G8_stempel_bonusu/stempel.py (01.01.2027 – odcisk UNDEVIL INC. zamiast czaszki)",
+      "note": "stempel firmy, który wali w pole przy wygranej; z assets/ui/stamp/undevil_stamp_tool.png w tokenach palety; zaczep = środek spodu gumy."
     },
     {
       "id": "reel_winfx_sym_hourglass_stream",
@@ -12896,6 +13006,54 @@
       "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_ucieczka.webp); art/v3/gen_encounter_bad.py",
       "note": "tło złego eventu – Ucieczka z kapsuły: zieleń lekko przygaszona (prośba autora)",
       "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_depth",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "mapa ożywienia ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm ruchu, B szkło",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_move",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "mapa ożywienia ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_light",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "mapa ożywienia ilustracji (LivingArt): R mgła w szkle, G mgła w tle, B poświata tła",
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
@@ -14095,52 +14253,6 @@
       "display_scale": 1.0
     },
     {
-      "id": "form_gear",
-      "file": "assets/ui/form/form_gear.png",
-      "size": [
-        880,
-        720
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Druk „Wykaz wyposażenia” (GearSheet): pasek i kreska pod tytułem.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "form_gear_tall",
-      "file": "assets/ui/form/form_gear_tall.png",
-      "size": [
-        880,
-        1000
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Druk „Wykaz wyposażenia”, wyższy – dla wielu pozycji.",
-      "filter": "linear",
-      "display_scale": 1.0
-    },
-    {
-      "id": "gear_folder",
-      "file": "assets/ui/hud/gear_folder.png",
-      "size": [
-        56,
-        58
-      ],
-      "scale": 2,
-      "frames": 3,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_gear_list.py (proceduralnie, 24.12.2026 – ROBOCZE)",
-      "note": "Aktówka przedmiotów obok paska perków (GearFolder); klatki: spoczynek, najechana, pusta. Pixel art, tokeny."
-    },
-    {
       "id": "form_level_1",
       "file": "assets/ui/form/form_level_1.png",
       "size": [
@@ -14320,33 +14432,33 @@
       "id": "alembic_still",
       "file": "assets/sprites/v3/alembic_room/alembic-still.png",
       "size": [
-        384,
-        3496
-      ],
-      "scale": 2,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "mały alembik w komorze: siatka klatek 96×92 px (×2) – kolumny 0–3 bąbelki, wiersze 0 pusta, 1–36 poziom płynu = postęp, 37 gotowa; tnie AlembicSlot",
-      "filter": "nearest",
-      "display_scale": 2.0
-    },
-    {
-      "id": "alembic_still_glow",
-      "file": "assets/sprites/v3/alembic_room/alembic-still-glow.png",
-      "size": [
-        480,
-        480
+        1728,
+        3036
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
       "status": "placeholder",
-      "source": "art/v3/gen_alembic_still.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "poświata małego alembiku (blend ADD), schodki 8 px",
-      "filter": "nearest",
-      "display_scale": 1.0
+      "source": "art/v3/three/alembik_naczynia (three.js) → post.py (01.01.2027 – ROBOCZE)",
+      "note": "małe naczynie w komorze – kapsuła z demonem: siatka klatek 288×276 px (na ekranie 192×184): kolumny 0–5 pętla mgły, wiersze 0 pusta, 1–6 poziom mgły = postęp, 7–10 gotowa po 0, 1, 2, 3+ ponownych destylacjach; składa AlembicSlot (shaders/alembic_vessel)",
+      "filter": "linear",
+      "display_scale": 0.66667
+    },
+    {
+      "id": "alembic_still_glow",
+      "file": "assets/sprites/v3/alembic_room/alembic-still-glow.png",
+      "size": [
+        240,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/three/alembik_naczynia (three.js) → post.py (01.01.2027 – ROBOCZE)",
+      "note": "poświata za małym naczyniem (blend ADD)",
+      "filter": "linear",
+      "display_scale": 2.0
     },
     {
       "id": "menu_office",
@@ -14363,6 +14475,54 @@
       "note": "Tło menu głównego: biuro firmy – zakapturzeni urzędnicy przy biurkach.",
       "display_scale": 1.0,
       "filter": "linear"
+    },
+    {
+      "id": "menu_office_depth",
+      "file": "assets/sprites/v3/menu/menu-office-depth.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/menu_anim/gen_menu_masks.py",
+      "note": "mapa ruchu tła menu (shaders/menu_alive.gdshader): R głębia (jasne = bliżej), G faza świecy, B język płomienia",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "menu_office_sway",
+      "file": "assets/sprites/v3/menu/menu-office-sway.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/menu_anim/gen_menu_masks.py",
+      "note": "mapa ruchu tła menu (shaders/menu_alive.gdshader): R wychylenie chorągwi i żyrandola, G oddech urzędników, B faza ruchu",
+      "filter": "linear",
+      "display_scale": 2.0
+    },
+    {
+      "id": "menu_office_light",
+      "file": "assets/sprites/v3/menu/menu-office-light.png",
+      "size": [
+        960,
+        540
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/menu_anim/gen_menu_masks.py",
+      "note": "mapa ruchu tła menu (shaders/menu_alive.gdshader): R blask świec, G światło okien, B mgła",
+      "filter": "linear",
+      "display_scale": 2.0
     },
     {
       "id": "ui_arrow_fwd",
@@ -16043,10 +16203,10 @@
       "frames": 8,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/alembic_distill (three.js) → icons.js → pack_icons.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/alembik_naczynia/gen_icons.py (01.01.2027 – kapsuła z demonem)",
       "display_scale": 1.0,
       "filter": "nearest",
-      "note": "Tabliczka „destyluj” (AlembicDistillKeys): mały alembik z ekranu Alembiku bulgocze. Arkusz 8×3: kolumny = klatki, wiersze = spoczynek, wskazana, niedostępna."
+      "note": "Tabliczka „destyluj” (AlembicDistillKeys): kapsuła z demonem. Arkusz 8×12: kolumny = klatki, wiersze = 4 stopnie naczynia × (spoczynek, wskazana, niedostępna)."
     },
     {
       "id": "controller_slam",
@@ -21193,11 +21353,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_salt_pump.tres",
       "animations": [
         "idle",
@@ -21206,7 +21366,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
+      "source": "three.js: art/v3/three/machines_mat/salt_pump/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/salt_pump/)",
       "note": "pułapka, rodzina mech",
       "muzzle": [
         54,
@@ -21223,13 +21383,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/salt_pump/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/salt_pump/)",
       "note": "obrys celu"
     },
     {
@@ -22235,10 +22395,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
+      "source": "three.js: art/v3/three/machines_mat/salt_pump/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/salt_pump/)",
       "note": "taśma idle"
     },
     {
@@ -22268,10 +22428,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_salt_pump",
+      "source": "three.js: art/v3/three/machines_mat/salt_pump/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/salt_pump/)",
       "note": "taśma work"
     },
     {
@@ -24950,6 +25110,44 @@
       "status": "placeholder",
       "source": "art/v3/gen_room_boards_v2.py",
       "note": "pas niższej ściany (górne 310 wierszy), piętro „Piwnica Zakładowa”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_cellar)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
+      "id": "room_floor_cellar_v3",
+      "file": "assets/sprites/v3/cellar/room_cellar_v3.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/kotlownia.js (three.js) → mat.py; README tamże",
+      "note": "kotłownia-loch firmy, mat_b2 (1.01.2027), piętro 1; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „cellar” = plansza v2)"
+    },
+    {
+      "id": "room_wall_cellar_v3",
+      "file": "assets/sprites/v3/cellar/room_cellar_v3.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/kotlownia.js (three.js) → mat.py; README tamże",
+      "note": "kotłownia-loch firmy, mat_b2 (1.01.2027), piętro 1; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „cellar” = plansza v2)",
       "region": [
         0,
         0,
@@ -29649,6 +29847,934 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
+    },
+    {
+      "id": "route_mini_boss_beast_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_beast_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_beast_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_beast_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_beast_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_beast_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_beast_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_beast_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_beast_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_beast_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_beast_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_beast_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_beast_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_beast_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_beast_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_beast_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_beast_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw bestie (łapa, byk, paszcza) – wpięty; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_skull_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_skull_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_skull_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_skull_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_skull_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_skull_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_skull_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_skull_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_skull_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_skull_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_skull_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw czaszki – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_skull_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_skull_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_skull_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_skull_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw czaszki – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_skull_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_skull_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw czaszki – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_helm_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_helm_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_helm_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_helm_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_helm_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_helm_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_helm_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_helm_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_helm_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_helm_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_helm_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw hełmy – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_helm_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_helm_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_helm_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_helm_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw hełmy – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_helm_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_helm_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw hełmy – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_shade_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_shade_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_shade_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_mini_boss_shade_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_mini_boss_shade_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik mini_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_shade_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_shade_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_shade_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_shade_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_shade_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_shade_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw cienie – zapas; przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_shade_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_done.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_shade_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_current.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_shade_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_next.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_shade_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_locked.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "znak bossa, zestaw cienie – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_shade_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_shade_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; znak bossa, zestaw cienie – zapas; przełącznik boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_floor_boss_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_floor_boss_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; dawny znak bossa (zapas), przełącznik floor_boss_look w scripts/ui/route/route_gate.gd"
+    },
+    {
+      "id": "route_boss_over",
+      "file": "assets/sprites/v3/roj/route_nodes_c_boss_over.png",
+      "size": [
+        160,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "sam znak na świecącą ramkę; dawny znak bossa (zapas), przełącznik boss_look w scripts/ui/route/route_gate.gd"
     },
     {
       "id": "route_wager_coin_done",
@@ -34514,6 +35640,242 @@
       "filter": "linear"
     },
     {
+      "id": "road_door_top",
+      "file": "assets/sprites/v3/cellar/road_doors/road_door_top.png",
+      "size": [
+        400,
+        328
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "anchor": [
+        200,
+        264
+      ],
+      "box": [
+        -63,
+        -118,
+        126,
+        128
+      ],
+      "display_scale": 0.5,
+      "source": "art/v3/three/road_doors/",
+      "note": "drzwi drogi stworów: klatka 0 zamknięte, 5 otwarte; anchor = próg, box = obrys zamkniętych (px świata)",
+      "filter": "linear"
+    },
+    {
+      "id": "road_door_left",
+      "file": "assets/sprites/v3/cellar/road_doors/road_door_left.png",
+      "size": [
+        368,
+        360
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "anchor": [
+        144,
+        272
+      ],
+      "box": [
+        -50,
+        -116,
+        96,
+        150
+      ],
+      "display_scale": 0.5,
+      "source": "art/v3/three/road_doors/",
+      "note": "drzwi drogi stworów: klatka 0 zamknięte, 5 otwarte; anchor = próg, box = obrys zamkniętych (px świata)",
+      "filter": "linear"
+    },
+    {
+      "id": "road_door_right",
+      "file": "assets/sprites/v3/cellar/road_doors/road_door_right.png",
+      "size": [
+        368,
+        360
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "anchor": [
+        224,
+        272
+      ],
+      "box": [
+        -46,
+        -116,
+        96,
+        150
+      ],
+      "display_scale": 0.5,
+      "source": "art/v3/three/road_doors/",
+      "note": "drzwi drogi stworów: klatka 0 zamknięte, 5 otwarte; anchor = próg, box = obrys zamkniętych (px świata)",
+      "filter": "linear"
+    },
+    {
+      "id": "road_door_bottom",
+      "file": "assets/sprites/v3/cellar/road_doors/road_door_bottom.png",
+      "size": [
+        416,
+        256
+      ],
+      "scale": 1,
+      "frames": 6,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "anchor": [
+        208,
+        168
+      ],
+      "box": [
+        -60,
+        -26,
+        120,
+        64
+      ],
+      "display_scale": 0.5,
+      "source": "art/v3/three/road_doors/",
+      "note": "drzwi drogi stworów: klatka 0 zamknięte, 5 otwarte; anchor = próg, box = obrys zamkniętych (px świata)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_light",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_demon_2.png",
+      "size": [
+        136,
+        126
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        4,
+        20,
+        136,
+        126
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_light",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_medium",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_devil_3.png",
+      "size": [
+        150,
+        139
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        27,
+        0,
+        150,
+        139
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_medium",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_heavy",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_archdevil_2.png",
+      "size": [
+        144,
+        134
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        6,
+        0,
+        144,
+        134
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_heavy",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_contrite",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_imp_3.png",
+      "size": [
+        132,
+        123
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        10,
+        84,
+        132,
+        123
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_contrite",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_hardened",
+      "file": "assets/sprites/v3/cellar/fiends/fiend_prince_2.png",
+      "size": [
+        150,
+        139
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        12,
+        0,
+        150,
+        139
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_hardened",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
+      "id": "wave_window_timebomb",
+      "file": "assets/sprites/v3/cellar/victim_timebomb.png",
+      "size": [
+        172,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "region": [
+        10,
+        0,
+        172,
+        160
+      ],
+      "display_scale": 0.38,
+      "source": "wycinek victim_timebomb",
+      "note": "okienko zapowiedzi fali przy drzwiach drogi (scripts/ui/roads/wave_sign.gd)",
+      "filter": "linear"
+    },
+    {
       "id": "icons_waves_light_next",
       "file": "assets/sprites/v3/roj/icons_waves_light_next.png",
       "size": [
@@ -35710,6 +37072,1096 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "głębia ilustracji do paralaksy (jasne = bliżej)"
+    },
+    {
+      "id": "intro_s1_bg",
+      "file": "assets/sprites/v3/intro/intro_s1_bg.webp",
+      "category": "Tła",
+      "size": [
+        2112,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_s1_body",
+      "file": "assets/sprites/v3/intro/intro_s1_body.webp",
+      "category": "Tła",
+      "size": [
+        413,
+        628
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        849,
+        266
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_s1_armR",
+      "file": "assets/sprites/v3/intro/intro_s1_armR.webp",
+      "category": "Tła",
+      "size": [
+        284,
+        335
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        703,
+        223
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_s1_armL",
+      "file": "assets/sprites/v3/intro/intro_s1_armL.webp",
+      "category": "Tła",
+      "size": [
+        335,
+        275
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1124,
+        299
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_s1_face",
+      "file": "assets/sprites/v3/intro/intro_s1_face.webp",
+      "category": "Tła",
+      "size": [
+        86,
+        61
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1013,
+        441
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_s1_fg",
+      "file": "assets/sprites/v3/intro/intro_s1_fg.webp",
+      "category": "Tła",
+      "size": [
+        1966,
+        387
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        146,
+        801
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "armR": [
+          930,
+          503
+        ],
+        "armL": [
+          1182,
+          503
+        ],
+        "eyes": [
+          1056,
+          458
+        ],
+        "window": [
+          1056,
+          553
+        ]
+      }
+    },
+    {
+      "id": "intro_chair_a",
+      "file": "assets/sprites/v3/intro/intro_chair_a.webp",
+      "category": "Tła",
+      "size": [
+        266,
+        436
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        133,
+        97
+      ],
+      "canvas": [
+        620,
+        620
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4"
+    },
+    {
+      "id": "intro_s2_fg",
+      "file": "assets/sprites/v3/intro/intro_s2_fg.webp",
+      "category": "Tła",
+      "size": [
+        1500,
+        722
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        544,
+        466
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "far": [
+          1056,
+          834
+        ],
+        "near": [
+          1004,
+          986
+        ]
+      }
+    },
+    {
+      "id": "intro_s3_pal",
+      "file": "assets/sprites/v3/intro/intro_s3_pal.webp",
+      "category": "Tła",
+      "size": [
+        369,
+        492
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        603
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
+    },
+    {
+      "id": "intro_s3_hose",
+      "file": "assets/sprites/v3/intro/intro_s3_hose.webp",
+      "category": "Tła",
+      "size": [
+        484,
+        398
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 10,
+      "at": [
+        113,
+        695
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
+    },
+    {
+      "id": "intro_s3_demon",
+      "file": "assets/sprites/v3/intro/intro_s3_demon.webp",
+      "category": "Tła",
+      "size": [
+        874,
+        844
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1238,
+        168
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
+    },
+    {
+      "id": "intro_s3_fg",
+      "file": "assets/sprites/v3/intro/intro_s3_fg.webp",
+      "category": "Tła",
+      "size": [
+        117,
+        250
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1995,
+        938
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_bg",
+      "file": "assets/sprites/v3/intro/intro_s4_bg.webp",
+      "category": "Tła",
+      "size": [
+        2112,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_back",
+      "file": "assets/sprites/v3/intro/intro_s4_back.webp",
+      "category": "Tła",
+      "size": [
+        456,
+        527
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        828,
+        319
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_demonA",
+      "file": "assets/sprites/v3/intro/intro_s4_demonA.webp",
+      "category": "Tła",
+      "size": [
+        418,
+        546
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        848,
+        333
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_demonB",
+      "file": "assets/sprites/v3/intro/intro_s4_demonB.webp",
+      "category": "Tła",
+      "size": [
+        418,
+        546
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        846,
+        333
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_front",
+      "file": "assets/sprites/v3/intro/intro_s4_front.webp",
+      "category": "Tła",
+      "size": [
+        604,
+        848
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        770,
+        263
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s4_lid",
+      "file": "assets/sprites/v3/intro/intro_s4_lid.webp",
+      "category": "Tła",
+      "size": [
+        920,
+        336
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 5,
+      "at": [
+        767,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "tl": [
+          831,
+          323
+        ],
+        "br": [
+          1279,
+          840
+        ],
+        "top": [
+          1056,
+          -113
+        ]
+      }
+    },
+    {
+      "id": "intro_s5_bg",
+      "file": "assets/sprites/v3/intro/intro_s5_bg.webp",
+      "category": "Tła",
+      "size": [
+        2760,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2760,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "lane": [
+          1380,
+          1118
+        ],
+        "back": [
+          1380,
+          1080
+        ],
+        "press": [
+          1929,
+          843
+        ],
+        "head": [
+          1925,
+          580
+        ],
+        "down": [
+          1928,
+          788
+        ],
+        "fire": [
+          391,
+          772
+        ]
+      }
+    },
+    {
+      "id": "intro_s5_press",
+      "file": "assets/sprites/v3/intro/intro_s5_press.webp",
+      "category": "Tła",
+      "size": [
+        371,
+        469
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1715,
+        136
+      ],
+      "canvas": [
+        2760,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "lane": [
+          1380,
+          1118
+        ],
+        "back": [
+          1380,
+          1080
+        ],
+        "press": [
+          1929,
+          843
+        ],
+        "head": [
+          1925,
+          580
+        ],
+        "down": [
+          1928,
+          788
+        ],
+        "fire": [
+          391,
+          772
+        ]
+      }
+    },
+    {
+      "id": "intro_s5_fg",
+      "file": "assets/sprites/v3/intro/intro_s5_fg.webp",
+      "category": "Tła",
+      "size": [
+        144,
+        377
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        1990,
+        0
+      ],
+      "canvas": [
+        2760,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "lane": [
+          1380,
+          1118
+        ],
+        "back": [
+          1380,
+          1080
+        ],
+        "press": [
+          1929,
+          843
+        ],
+        "head": [
+          1925,
+          580
+        ],
+        "down": [
+          1928,
+          788
+        ],
+        "fire": [
+          391,
+          772
+        ]
+      }
+    },
+    {
+      "id": "intro_cart",
+      "file": "assets/sprites/v3/intro/intro_cart.webp",
+      "category": "Tła",
+      "size": [
+        845,
+        735
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 12,
+      "at": [
+        74,
+        149
+      ],
+      "canvas": [
+        1000,
+        900
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4"
+    },
+    {
+      "id": "intro_escort",
+      "file": "assets/sprites/v3/intro/intro_escort.webp",
+      "category": "Tła",
+      "size": [
+        605,
+        806
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 12,
+      "at": [
+        312,
+        63
+      ],
+      "canvas": [
+        1000,
+        900
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4"
+    },
+    {
+      "id": "intro_s2_dark",
+      "file": "assets/sprites/v3/intro/intro_s2_dark.webp",
+      "category": "Tła",
+      "size": [
+        2112,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "far": [
+          1056,
+          834
+        ],
+        "near": [
+          1004,
+          986
+        ]
+      }
+    },
+    {
+      "id": "intro_s2_lit",
+      "file": "assets/sprites/v3/intro/intro_s2_lit.webp",
+      "category": "Tła",
+      "size": [
+        2112,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "far": [
+          1056,
+          834
+        ],
+        "near": [
+          1004,
+          986
+        ]
+      }
+    },
+    {
+      "id": "intro_s2_door",
+      "file": "assets/sprites/v3/intro/intro_s2_door.webp",
+      "category": "Tła",
+      "size": [
+        449,
+        533
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 5,
+      "at": [
+        828,
+        324
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "far": [
+          1056,
+          834
+        ],
+        "near": [
+          1004,
+          986
+        ]
+      }
+    },
+    {
+      "id": "intro_walka",
+      "file": "assets/sprites/v3/intro/intro_walka.webp",
+      "category": "Tła",
+      "size": [
+        573,
+        796
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 12,
+      "at": [
+        131,
+        58
+      ],
+      "canvas": [
+        760,
+        860
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4"
+    },
+    {
+      "id": "intro_walkb",
+      "file": "assets/sprites/v3/intro/intro_walkb.webp",
+      "category": "Tła",
+      "size": [
+        464,
+        786
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 12,
+      "at": [
+        148,
+        66
+      ],
+      "canvas": [
+        760,
+        860
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4"
+    },
+    {
+      "id": "intro_s3_bg",
+      "file": "assets/sprites/v3/intro/intro_s3_bg.webp",
+      "category": "Tła",
+      "size": [
+        2112,
+        1188
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        0,
+        0
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
+    },
+    {
+      "id": "intro_s3_guy",
+      "file": "assets/sprites/v3/intro/intro_s3_guy.webp",
+      "category": "Tła",
+      "size": [
+        464,
+        499
+      ],
+      "scale": 1,
+      "filter": "linear",
+      "display_scale": 1.0,
+      "frames": 1,
+      "at": [
+        496,
+        568
+      ],
+      "canvas": [
+        2112,
+        1188
+      ],
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/intro/ (render.mjs, finish.py)",
+      "note": "warstwa intra; `at` – miejsce na płótnie `canvas` (kadr 1920×1080 z zapasem na ruch kamery), klatki w rzędach po 4",
+      "points": {
+        "mouth": [
+          910,
+          653
+        ],
+        "demon": [
+          1632,
+          538
+        ]
+      }
     }
   ]
 }

@@ -297,6 +297,7 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 		"ACTION_OPEN_BUILD"))
 	out.append(_action(&"close_screen", KIND_SCREEN, {}, {}, open, &"" if open else WHY_NO_SCREEN,
 		"ACTION_CLOSE_SCREEN"))
+	var free := {}  # liczba miejsc → wolne sloty
 	for def: Resource in DB.all(&"machines"):
 		var md := def as MachineDef
 		if md == null or not (Run.machines.is_unlocked(md) or Run.is_family_locked(md.family)):
@@ -311,7 +312,10 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
 			"work_time_s": md.work_time_s, "crystal_slots": Run.machines.crystal_slots_of(md), "built": built,
 			"desc_args": TextFmt.args(md.desc_args, md)}.merged(TrapSystem.def_json(md))
-		a["slots"] = Run.floor_sys.free_slots(Run.machines.floor_cells(md))
+		var need := Run.machines.floor_cells(md)
+		if not free.has(need):
+			free[need] = Run.floor_sys.free_slots(need)
+		a["slots"] = (free[need] as Array).duplicate()
 		out.append(a)
 	for m in Run.machines.instances:
 		var cd := Run.machines.can_dismantle(m.id)
@@ -537,7 +541,8 @@ func _decide(action: Dictionary) -> Dictionary:
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
 				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", \
 				&"close_order", &"choice_pick", &"crystal_trade_take", &"gift_take", &"wager_accept", \
-				&"encounter_accept", &"encounter_pay", &"contracts_sign", &"leave_encounter":
+				&"encounter_accept", &"encounter_pay", &"contracts_sign", &"regroup_pick", \
+				&"leave_encounter":
 			result = Run.phase.decide(id, listed["params"])
 		&"battle_pull", &"battle_set_stake", &"battle_cast": result = Run.battle.decide(id, listed["params"])
 		&"open_menu", &"resume", &"main_menu", &"quit", &"continue_run", &"abandon_run":

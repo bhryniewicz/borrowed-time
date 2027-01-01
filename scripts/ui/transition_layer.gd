@@ -17,8 +17,9 @@
 # cichszy stuk (`ui_lock`). Ogranicz ruch: zrzut pola gaśnie w 0,12 s (bez kraty, wstrząsu i iskier). Kierunek:
 # `tab_<id>` – przełącznik (jedna zakładka naraz); drugie wywołanie w tej samej klatce tylko podmienia kierunek
 # (zamknięcie jednej zakładki + otwarcie innej = jedno wejście).
-# Ekran na cały ekran (PanelTabs `full_screen`, 30.12.2026): `play_fade` – zrzut starego obrazu gaśnie na całej
-# szerokości, bez kraty (ROBOCZE: autor zrobi własną animację); „Ogranicz ruch” – krócej (GATE_FADE_S).
+# Pełne sceny trasy (PanelTabs `full_screen`, RoomChoiceScreen; 01.01.2027): `play_full` / `enter_full` – żelazna roleta
+# na cały ekran (transitions/stop_shutter.gd); „Ogranicz ruch” – zrzut starego obrazu gaśnie w GATE_FADE_S. Pierwsza
+# scena po wczytaniu zapisu stoi od razu.
 class_name TransitionLayer
 extends CanvasLayer
 
@@ -31,7 +32,7 @@ const GATE_SHADER := preload("res://shaders/cellar_gate.gdshader")
 const GATE_IN := [0.13, 0.035, 0.245]
 const GATE_OUT := [0.1, 0.03, 0.15]
 const GATE_FADE_S := 0.12
-const FULL_FADE_S := 0.3
+const SHUTTER := preload("res://scripts/ui/transitions/stop_shutter.gd")
 const GATE_SFX := {true: "shackle_pick", false: "ui_lock"}
 ## Wstrząs po stuknięciu (px na kolejne klatki 60 fps).
 const SHAKE := [Vector2(0, 3), Vector2(-2, -2), Vector2(2, 1), Vector2(-1, 0), Vector2(0, 1)]
@@ -70,6 +71,8 @@ var _g_t := 0.0
 var _g_in := true
 var _g_fade := false
 var _g_full := false  # wygaszenie całego ekranu zamiast kraty
+var _shutter := SHUTTER.new()
+var _loaded := ""  # przystanek z wczytanego zapisu: jego scena nie wjeżdża
 var _g_ph: Array = GATE_IN
 var _g_frame := -1
 var _g_hit := false
@@ -102,12 +105,16 @@ func _ready() -> void:
 	_anim.frame_changed.connect(_on_frame)
 	_anim.animation_finished.connect(_finish)
 	_finish()
+	add_child(_shutter)
+	EventBus.run_loaded.connect(func(_p: Dictionary) -> void:
+		_shutter.finish()
+		_loaded = _spot())
 	EventBus.screen_opened.connect(func(p: Dictionary) -> void: play_for(str(p.get("id", "")), 1))
 	EventBus.screen_closed.connect(func(p: Dictionary) -> void: play_for(str(p.get("id", "")), 0))
 
 
 func active() -> bool:
-	return _anim.visible or _gate.visible
+	return _anim.visible or _gate.visible or _shutter.active()
 
 
 ## Przejście dla ekranu `id` (brak w mapie / ruch ograniczony / trwa inne przejście → nic).
@@ -161,10 +168,41 @@ func play_gate(opening: bool, full := false) -> bool:
 	return true
 
 
-## Wejście na pełny ekran i wyjście z niego: stary obraz gaśnie na całej szerokości.
-func play_fade() -> bool:
+## Zmiana pełnej sceny trasy. `leaving` – stara scena do przejęcia (zwolni ją roleta; true = przejęta), null – ostatnia
+## klatka ekranu.
+func play_full(leaving: Control = null) -> bool:
 	_tab_open.clear()
-	return play_gate(true, true)
+	var loaded := _loaded
+	_loaded = ""
+	if loaded != "" and loaded == _spot():
+		return false
+	if not rolls() or not Run.is_alive:  # wyjście do menu i koniec życia to nie jazda po trasie
+		play_gate(true, true)
+		return false
+	_end_gate()
+	_shutter.play(leaving)
+	return leaving != null
+
+
+## Nowa pełna scena pod roletą: jej druki wjadą po otwarciu.
+func enter_full(scene: Control) -> void:
+	_shutter.enter(scene)
+
+
+## Czy pełne sceny zmienia roleta (inaczej krótkie przenikanie albo nic).
+static func rolls() -> bool:
+	return enabled and not Settings.reduce_motion and DisplayServer.get_name() != "headless" \
+		and instance != null and is_instance_valid(instance)
+
+
+## Czy to przejście pokazuje już roleta: wychodzimy z pełnej sceny, więc sala nie wjeżdża drugi raz.
+static func covers_stop() -> bool:
+	return rolls() and (PanelTabs.open_id() in [PanelTabs.SHOP, PanelTabs.ENCOUNTER] or instance._shutter.closing())
+
+
+static func _spot() -> String:
+	var p := Run.phase
+	return "" if p == null else "%s:%d:%d" % [p.phase, p.depth, p.wave_idx]
 
 
 func _set_gate_dir(opening: bool) -> void:
@@ -174,7 +212,7 @@ func _set_gate_dir(opening: bool) -> void:
 
 
 func _fade_s() -> float:
-	return FULL_FADE_S if _g_full and not Settings.reduce_motion else GATE_FADE_S
+	return GATE_FADE_S
 
 
 func _gate_dur() -> float:
