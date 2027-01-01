@@ -371,6 +371,57 @@
   },
   "spellfx_blame_jolt": {
    "jasne": 0.3
+  },
+  "spellfx_bomb_body": {
+   "zamien": {
+    "#94602f": "#5b3a28",
+    "#c99247": "#94602f",
+    "#ecc27a": "#c99247"
+   }
+  },
+  "spellfx_bomb_fall": {
+   "zamien": {
+    "#94602f": "#5b3a28",
+    "#c99247": "#94602f",
+    "#ecc27a": "#c99247"
+   }
+  },
+  "spellfx_bomb_gear": {
+   "zamien": {
+    "#94602f": "#5b3a28",
+    "#c99247": "#94602f",
+    "#ecc27a": "#c99247"
+   }
+  },
+  "spellfx_bomb_lie_gear": {
+   "zamien": {
+    "#94602f": "#5b3a28",
+    "#c99247": "#94602f",
+    "#ecc27a": "#c99247"
+   },
+   "zanik": true
+  },
+  "spellfx_blast_fly": {
+   "zamien": {
+    "#94602f": "#5b3a28",
+    "#c99247": "#94602f",
+    "#ecc27a": "#c99247"
+   }
+  },
+  "spellfx_rat_lie_folder": {
+   "zanik": true
+  },
+  "spellfx_rat_lie_tie": {
+   "zanik": true
+  },
+  "spellfx_rat_lie_card": {
+   "zanik": true
+  },
+  "spellfx_bomb_lie_cog": {
+   "zanik": true
+  },
+  "spellfx_bomb_lie_spring": {
+   "zanik": true
   }
  }
 }

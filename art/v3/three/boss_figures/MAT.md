@@ -58,10 +58,10 @@ Sylwetka z `bufory.mjs` porównana z taśmą gry (idle 0, sama bryła bez uprosz
 
 | Boss | `kadr` | Zgodność | Na co uważać |
 | --- | --- | --- | --- |
-| iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent` |
+| iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent`; para: `mat_fx.py --gra`, kontur całej chmury rysuje `scripts/ui/boss_fx/iron_stoker.gd`; mgiełka: pole `mat` w sekcji `mist` (`shaders/boss_mist_mat.gdshader`, może go użyć każdy boss) |
 | triple_seven | 576, 400, 288, 390 | 0.97 | **zrobiony** (`mat_hook.py`, `poza.mjs` = pola pozy z tablicami, `mat_fx.py` = znaki umiejętności rysowane wprost; `grubiej` dla kul z `surf` ma znak odwrotny); symbole bębnów i napis: `mat_hook.py`; okna bębnów w `data/boss_fx/triple_seven.json` bez zmian |
 | angel_sulphur | 672, 500, 352, 484 | – | zrobiony (31.12.2026); przed `--gra` uruchom `angel_sulphur_v4/mat_sprzataj.py <wynik>`; klapy i wyrzut żaru maluje `mat_hook.py`; `a` ma 6 liczb na wierzchołek – `bufory.mjs` to przelicza |
-| angel_nimbus | 928, 672, 448, 624 | 0.94 | taśmy przycięte do własnych kadrów; aura `_aura_*` robiona osobno (`gra.py`, `aura.py`) – zdecyduj, czy ją uprościć |
+| angel_nimbus | 928, 672, 448, 624 | 0.94 | **zrobiony** (31.12.2026, źródło w `angel_nimbus_v4/mat/`); po `--gra`: `mat/piorun.py` (pioruny jako łamane kliny, rysowane na gotowych taśmach) i `mat/aura.py` (dwa przygaszone stopnie; gra aury nie rysuje) – 1.01.2027 |
 | bell_bailiff | 512, 416, 240, 396 | 0.95 | **zrobiony** (1.01.2027); łuna tablicy i światło twarzy: `mat_hook.py`; dzwon z piersi i dzwony umiejętności: `mat_fx.py`; miejsca dzwonów w `data/boss_fx/bell_bailiff.json` bez zmian |
 | distiller | 544, 460, 272, 424 | 0.99 | zrobiony (01.01.2027); wnętrze kolby: `mat_hook.py`; przed `--gra` uruchom `distiller_v4/mat_sprzataj.py <wynik>` (die 19–23: dłonie); mapa kolby i efekty: `mat_fx.py <wynik>/fx --gra` – po każdej zmianie brył lub póz; `ciecie.calosc` zjada kałużę i odłamki |
 | the_clog | 552, 400, 242, 384 | 0.99 | zrobiony (31.12.2026); przed `--gra` uruchom `the_clog_v4/mat_sprzataj.py <wynik>` (die 22–23 bez zatopionej dłoni); dziury z trafienia osłabia `ciecie.rip` / `rip_bez`; twarz, ikony i kałuża: `mat_fx.py` |

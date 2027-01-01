@@ -198,7 +198,7 @@ class Scales:
 				for y in PIP_ROWS.size():
 					var r := Rect2(from + Vector2(PIP_ROWS[y].x, y * PX), Vector2(PIP_ROWS[y].y, PX))
 					if pass_i == 0:
-						c.dot(self, r.grow(PX), Pal.VOID)
+						draw_rect(r.grow(PX), Pal.VOID)
 					elif i < lit:
 						draw_rect(r, Pal.BONE if y == 0 else Pal.STEEL)
 					else:

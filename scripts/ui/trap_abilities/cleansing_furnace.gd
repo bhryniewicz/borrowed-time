@@ -6,6 +6,7 @@
 # Taśmy i czasy: data/trap_ability_fx/cleansing_furnace.json.
 extends "res://scripts/ui/trap_abilities/_base.gd"
 
+const SHAPES := preload("res://scripts/ui/trap_abilities/_ctx.gd")
 const SEAR := 9  # iskry oparzenia
 
 var _zone: Circle
@@ -200,7 +201,7 @@ class Circle:
 			if k > u or k < fade or edge != Vector2.ZERO and i < SKIP:
 				continue
 			var at := (from + d * k + side * (float(i * 7 % 5) - 2.0) * 2.0).snapped(Vector2.ONE * 2.0)
-			ctx.dot(ci, Rect2(at - Vector2(6, 4), Vector2(12, 8)), Pal.VOID)
+			SHAPES.dot(ci, Rect2(at - Vector2(6, 4), Vector2(12, 8)), Pal.VOID)
 			var head := u < 1.0 and u - k < 0.15
 			var hot := head or (i + beat) % 4 == 0
-			ctx.dot(ci, Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.BONE if head else (Pal.ALARM if hot else Pal.SCAB))
+			SHAPES.dot(ci, Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.BONE if head else (Pal.ALARM if hot else Pal.SCAB))

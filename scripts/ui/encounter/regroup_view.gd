@@ -5,10 +5,10 @@ extends Control
 
 const Card := preload("res://scripts/ui/encounter/regroup_card.gd")
 const Regroup := preload("res://scripts/systems/encounters/regroup.gd")
-const Bits := Card.Bits
+const Bits := preload("res://scripts/ui/encounter/encounter_bits.gd")
 const BG := &"regroup_bg"
-const STORY := Rect2(108, 776, 600, 196)
-const STORY_IN := Rect2(34, 54, 532, 128)  # napis na kartce
+const STORY := Rect2(108, 776, 600, 212)
+const STORY_IN := Rect2(34, 54, 532, 132)  # napis na kartce
 const STORY_PX := 22
 
 var buttons: Array[Control] = []

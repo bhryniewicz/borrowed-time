@@ -5,7 +5,7 @@ barw z palety figur, ciemny kontur, bez ditheru, ziarna i poświaty.
   python3 fx_mat.py <katalog wyników> [id …]      próba (czyta pliki z ARCH, a gdy ich tam nie ma – z gry)
   python3 fx_mat.py --gra [id …]                  zapis do gry; stary plik najpierw do ARCH
 Lista taśm i odstępstwa: fx_mat.json (sig – wygładzenie barw w px sztuki, k – ile barw, kontur – px, aureola – barwa jednej
-płaskiej obwódki światła, jasne – próg światła: ciemniejsza poświata odpada, obierz – false = nie zdejmuj dawnego obrysu, prad – jądra zimne zamiast kremowych, rodzina – tylko te barwy, stopnie – barwy od najciemniejszej wprost, zawin – kafel poziomy, prog – próg sylwetki, brzeg – wygładzenie sylwetki, ciecie – jej próg, ciemniej – mnożnik jasności)."""
+płaskiej obwódki światła, jasne – próg światła: ciemniejsza poświata odpada, obierz – false = nie zdejmuj dawnego obrysu, prad – jądra zimne zamiast kremowych, rodzina – tylko te barwy, zanik – kształt z 1. klatki, dalej tylko krycie, stopnie – barwy od najciemniejszej wprost, zawin – kafel poziomy, prog – próg sylwetki, brzeg – wygładzenie sylwetki, ciecie – jej próg, ciemniej – mnożnik jasności)."""
 import json
 import os
 import shutil
@@ -197,6 +197,10 @@ def tasma(src, W, H, o):
     out = np.zeros(im.shape, np.float32)
     for y in range(0, im.shape[0], H):
         for x in range(0, im.shape[1], W):
+            if o.get('zanik') and (x or y):                                  # rzecz leży i znika: kształt z 1. klatki, krycie z gęstości kratki
+                ile = (im[y:y + H, x:x + W, 3] > 99).sum() / max(1, (im[:H, :W, 3] > 99).sum())
+                out[y:y + H, x:x + W] = out[:H, :W] * min(1., round(ile * 8) / 8)
+                continue
             out[y:y + H, x:x + W] = klatka(im[y:y + H, x:x + W], p, cen, na, o, W, H)
     a = out[..., 3:]
     c = np.where(a > 0, out[..., :3] / np.maximum(a, 1e-4), 0)

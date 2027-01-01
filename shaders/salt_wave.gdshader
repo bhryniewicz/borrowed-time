@@ -42,9 +42,9 @@ float over(float v, float at_v) {
 float lumps(vec2 p, float cell, float r_px, float share) {
 	vec2 c = floor(p / cell);
 	float k = hash(c + 3.0);
-	vec2 mid = (c + 0.3 + 0.4 * vec2(hash(c), hash(c + 19.0))) * cell;
+	vec2 spot = (c + 0.3 + 0.4 * vec2(hash(c), hash(c + 19.0))) * cell;
 	float r = k < share ? r_px * (0.6 + 0.8 * hash(c + 41.0)) : -2.0;
-	return 1.0 - smoothstep(r - 0.7, r + 0.7, length(p - mid));
+	return 1.0 - smoothstep(r - 0.7, r + 0.7, length(p - spot));
 }
 
 void fragment() {
@@ -75,7 +75,7 @@ void fragment() {
 		float lit = on * 0.8 + streak * 0.4 - max(p.y, 0.0) / radius * 0.1;
 		vec3 c = mix(low.rgb, mid.rgb, over(lit, 0.45));
 		c = mix(c, high.rgb, over(lit, 0.88));
-		if (on * top_px < 2.5 || (1.0 - on) * top_px < 2.5) {
+		if ((on == 0.0 && r > front + 4.5) || (1.0 - on) * top_px < 2.5) {
 			c = edge.rgb;
 		}
 		col = vec4(c, smoothstep(0.0, 0.45, power));

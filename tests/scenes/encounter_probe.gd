@@ -19,7 +19,8 @@ const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
 ## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
 ## „room” wyjście aż do sali („fight” i start walki),
 ## „take” decyzja (pierwsze pole), „yield” – godzę się na stratę, „win” / „lose” rzut), nadpisania
-## (`variant`, `reward` – odmiana i nagroda Daru; `hurt` – ile Maszyn uszkodzonych, `level_max` – ich najwyższy poziom; `perks` – posiadane perki z poziomami)
+## (`variant`, `reward` – odmiana i nagroda Daru;
+## `hurt` – ile Maszyn uszkodzonych, `level_max` – ich najwyższy poziom; `perks` – posiadane perki z poziomami)
 const CASES: Array[Array] = [
 	["paser", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
 	["paser_nie_stac", "crystal", 7, POOR, "", {}],

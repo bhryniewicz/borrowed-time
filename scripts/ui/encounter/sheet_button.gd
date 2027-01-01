@@ -14,6 +14,7 @@ const OFF_DIM := 0.42
 
 var _body: Control
 var _field: Rect2
+var _taken := false  # wybrany druk: zostaje jasny, także gdy kursor zjedzie
 var _plain := false  # kartka bez pola stempla: nie przycisk
 
 
@@ -50,15 +51,15 @@ func _init(r: Rect2, code: String, field: Rect2, off := false) -> void:
 func _light() -> void:
 	var on := not disabled and (is_hovered() or has_focus())
 	_body.position.y = -LIFT if on else 0.0
-	_body.modulate = LevelPaper.shade(0.0 if on else (OFF_DIM if disabled else REST_DIM))
+	_body.modulate = LevelPaper.shade(0.0 if on or _taken else (OFF_DIM if disabled else REST_DIM))
 
 
 ## Decyzja zapadła: na wzięty druk spada stempel, niewzięty gaśnie; żadnego nie można już kliknąć.
 func close(taken: bool, still: bool) -> void:
 	disabled = true
+	_taken = taken
 	focus_mode = FOCUS_NONE
 	mouse_default_cursor_shape = CURSOR_ARROW
 	_light()
 	if taken:
-		_body.modulate = Color.WHITE
 		Bits.stamp(_body, &"undevil_stamp", _field.grow(STAMP_GROW), still)

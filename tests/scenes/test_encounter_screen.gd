@@ -132,18 +132,21 @@ func test_regroup_by_clicking_the_card() -> void:
 		assert_eq(card.find_child("Title", true, false).text, tr(o["name_key"]))
 		assert_eq(card.find_child("About", true, false).text, tr(o["desc_key"]).format(o["desc_args"]))
 		if o["kind"] == "upgrade":
-			assert_eq(card.find_child("Machine", true, false).text, tr(o["machine_name_key"]))
+			assert_eq(card.find_child("Machine", true, false).text,
+				ScreenBanner.title_case(tr(o["machine_name_key"])))
 			for n: int in [o["level_from"], o["level_to"]]:
 				assert_eq(card.find_child("Level_%d" % n, true, false).text,
 					tr("UI_PERK_PICK_LEVEL_FMT").format({"n": n}))
 		else:
-			assert_eq(card.find_child("Get", true, false).text, card.get_text(o))
+			assert_eq(card.find_child("Get", true, false).text, card.value_text(o))
 	assert_false(_texts(s.view).contains("ENCOUNTER_"), "wszystkie napisy przetłumaczone")
 	s.view.buttons[1].pressed.emit()
 	assert_eq(_met()["result"], d["options"][1])
 	for i in 3:
 		assert_eq(s.view.buttons[i].find_child("Stamp", true, false) != null, i == 1)
 	assert_true(s.view.buttons.all(func(b: Button) -> bool: return b.disabled), "jeden wybór")
+	s.view.buttons[1].mouse_exited.emit()
+	assert_gt(s.view.buttons[1]._body.modulate.v, s.view.buttons[0]._body.modulate.v, "wybrany druk zostaje jasny")
 	tabs.close()
 	await wait_process_frames(3)
 	s = tabs._screen as EncounterScreen
