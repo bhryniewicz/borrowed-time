@@ -102,7 +102,8 @@ func _process(delta: float) -> void:
 	if _cast_n < 0:
 		var a: ABILITY = Run.traps.field.abilities.get(_id, null)
 		if a != null and _o.has("film"):
-			a.cooldown_until = Run.life_time_ticks + 1 if _lead < LEAD_S else 0
+			a.cooldown_until = Run.life_time_ticks + 20 if _lead < LEAD_S else 0
+			a.progress = a.need() * lerpf(0.7, 0.99, minf(1.0, _lead / LEAD_S))
 		if a != null and Run.chute.waiting().size() >= int(_o["crowd"]) \
 				and (_lead > 0.0 or _standing() and (not _o.has("film") or _crowded(a))):
 			_arm(a, delta)

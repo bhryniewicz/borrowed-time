@@ -19805,9 +19805,9 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
-      "filter": "nearest"
+      "filter": "linear"
     },
     {
       "id": "boss_main_idle",
@@ -19845,7 +19845,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -19884,7 +19884,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -19918,7 +19918,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -19955,7 +19955,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -20000,7 +20000,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {

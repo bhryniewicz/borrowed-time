@@ -39,12 +39,6 @@ function gothic() { // ostrołuk: lewe ramię = łuk o środku na linii pięt
   if (A && S !== 'walka') band(R - 31, R - 43, 1, -28, -2, 'kamien', 0, .3);
   const d = A ? 27 : 33; slab([[259, 30 - d], [259 + d * .86, 30], [259, 30 + d], [259 - d * .86, 30]], -20, 26, 'kamien', 7, { v: .6 });
 }
-function hood(x, y, s, wide) { // kaptur: spiczasta kopuła materiału, pusta twarz w ostrołuku, ramiona
-  const tip = (a, k) => 1 + k * Math.pow(Math.max(0, Math.cos(a)), 5), low = (a) => 1 + .16 * Math.max(0, -Math.cos(a));
-  sheet((u, t) => { const a = (u - .5) * Math.PI, w = 40 + wide * Math.sqrt(t), c = Math.cos(a); return [x + Math.sin(a) * w * s, y + (28 + 54 * t - 9 * c * (1 - t)) * s, -10 + 16 * c + 3 * Math.cos(u * 15) * t]; }, 'szata', { v: -.3, zf: 6 });
-  sheet((u, t) => { const a = (u - .5) * 2 * Math.PI, r = .56 + .44 * t, k = Math.sqrt(Math.max(0, 1 - Math.pow((r - .56) / .44, 2))); return [x + Math.sin(a) * 51 * r * s * low(a), y - Math.cos(a) * 50 * r * s * tip(a, .34) + 4 * s, 8 + 28 * k * s + 3 * Math.cos(a * 4 + .8) * t]; }, 'szata', { zf: 30, v: .2 });
-  slab(Array.from({ length: 64 }, (_, i) => { const a = i / 32 * Math.PI; return [x + Math.sin(a) * 31 * s * low(a), y + 4 * s - Math.cos(a) * 30 * s * tip(a, .42)]; }), 0, 27 * s + 3, 'czern', .5, { zf: 30 });
-}
 const NUM = { 1: 'I', 2: 'II', 3: 'III', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI' };
 function numeral(n, cx, cy, a, z) {
   const W = { I: 6.5, V: 13, X: 12 }, t = [...NUM[n]], w = t.reduce((s, c) => s + W[c], 0), id = gid(), h = 9.5, k = 1.9; let x = -w / 2;
@@ -82,7 +76,7 @@ function battle() {
   cells();
   // nisza kaptura i mostek z lampkami
   plane(circle(259, 113, 66), 0, 'ciemnia'); if (A) for (let i = 0; i < 9; i++) arc(259, 113, 61, 83, i * 40 - 19.3, i * 40 + 19.3, -10, 22, 'kamien', 5, { v: rnd(-.8, .8) }); else { ring(259, 113, 60, 88, -10, 24, 'kamien', 8, { v: .2 }); }
-  hood(259, 116, .84, 34); box(172, 175, 346, 196, 4, 34, A ? 'kamien' : 'zelazo', 5, { c: 5, v: .2 });
+  box(172, 175, 346, 196, 4, 34, A ? 'kamien' : 'zelazo', 5, { c: 5, v: .2 });
   // bańki i podstawy
   mir((m) => {
     const x = m(47); tube([[x, 616, 6], [x, 590, 6], [m(66), 566, 2], [m(92), 552, -4]], A ? 9 : 11, 'zelazo', {}); 
@@ -93,7 +87,7 @@ function battle() {
   plate(95, 690, 424, 806, 11, 15, 8); plate(159, 605, 360, 682, 11, 13, 17); crank(462, 533);
 }
 function prep() {
-  wall(); pillar(-20, 1000); gothic(); hood(259, 124, .95, 66);
+  wall(); pillar(-20, 1000); gothic();
   mir((m) => {
     const x = m(83), z = 18;
     if (A) { lathe(x, [[0, 42], [20, 112], [22, 118], [0, 118]], z, 'kamien', { seg: 4, phi: 0.35, v: .5 }); ball(x, 45, 4.5, z, 'kamien', { v: .5 }); lathe(x, [[0, 116], [25, 118], [29, 126], [25, 135], [0, 136]], z, 'kamien', { v: .2 }); }

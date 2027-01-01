@@ -1,6 +1,6 @@
 # ChoiceOffers – treść wspólnego ekranu wyboru (ChoiceFullscreen): nagłówek i druki dla wyborów z gry – perk, los
-# Ocalonego, jackpot, nieprawidłowości (kara); także tabliczki portali do następnej sali („Co dalej?”, RoomChoiceScreen).
-# Tylko układa gotowe teksty i id grafik; nic nie liczy.
+# Ocalonego, jackpot, nieprawidłowości (kara); także tabliczki portali do następnej sali („Co dalej?”,
+# RoomChoiceScreen). Tylko układa gotowe teksty i id grafik; nic nie liczy.
 class_name ChoiceOffers
 extends RefCounted
 
