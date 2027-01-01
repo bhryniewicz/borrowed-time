@@ -1,6 +1,7 @@
 # Sonda dróg i zapowiedzi fali (27.12.2026): wszystkie sale piętro po piętrze, plan fali z zapowiedzią i ta sama fala
 # w walce. godot --path . res://tests/scenes/roads_probe.tscn --write-movie X.avi --fixed-fps 10 --
 #   --shots=<katalog> [--only=plan|fight] [--rooms=cellar,abyss] [--machines=12] [--lang=pl|en] [--kind=main] [--rm]
+#   [--full]  każdym wejściem idą wszystkie rodzaje
 #   [--layouts=ring,eight,…]  kolejne sale w kolejnych układach (domyślnie układ wylosowany na piętro)
 # Zapisuje `<sala>_plan.png`, `<sala>_fight.png` (i `<sala>_fight2.png` po kilku sekundach) i kończy.
 extends Node
@@ -54,13 +55,16 @@ func _room(id: String) -> void:
 			node = get_tree().root.find_child("Floor", true, false).find_child(str(t).capitalize(), true, false)
 		node.call("set_art", ROOMS_HUB.board(t, id))
 	var e := Run.phase.entry()
-	e["count"] = COUNT
+	var full: bool = _arg.has("full")
+	var count := 18 if full else COUNT
+	e["count"] = count
 	for k in ["spawns", "paths", "boss_path"]:
 		e.erase(k)
 	WAVES.ensure(e, str(_arg["kind"]), false)
 	var kinds := ["light", "medium", "heavy", "contrite", "hardened", "timebomb"]
-	for i in COUNT:
-		e["spawns"][i] = {"weight": kinds[i % kinds.size()], "path_id": e["paths"][(i / 2 + i % 2 * int(i > 9)) % 3]}
+	for i in count:
+		e["spawns"][i] = {"weight": kinds[i % kinds.size()], "path_id": e["paths"][i / 6 if full \
+			else (i / 2 + i % 2 * int(i > 9)) % 3]}
 	if str(_arg["only"]) != "fight":
 		await _wait(0.8)
 		await _shot(id + "_plan")

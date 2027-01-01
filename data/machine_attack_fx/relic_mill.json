@@ -1,0 +1,13 @@
+{
+  "_note": "Aura: ostrze i opiłki lecą łukiem do sąsiadów, dwa ostrza ostrzą się nad nimi. ROBOCZE",
+  "tapes": {
+    "mill_blade_spin": {"texture": "res://assets/sprites/v3/machine_attacks/mech/mill_blade_spin.png", "frame_w": 56, "frame_h": 56, "frames": 8, "fps": 20, "anchor": [28, 28], "still": 0, "scale": 1, "filter": "linear"},
+    "mill_blade_sliver": {"texture": "res://assets/sprites/v3/machine_attacks/mech/mill_blade_sliver.png", "frame_w": 56, "frame_h": 56, "frames": 4, "fps": 16, "anchor": [28, 28], "still": 0, "scale": 1, "filter": "linear"},
+    "sharpen_cross": {"texture": "res://assets/sprites/v3/machine_attacks/mech/sharpen_cross.png", "frame_w": 120, "frame_h": 104, "frames": 10, "fps": 14, "anchor": [60, 48], "still": 4, "scale": 1, "filter": "linear"}
+  },
+  "aura": {"every_s": 4.5, "targets": "machines", "steps": [
+    {"kind": "fly", "tape": "mill_blade_spin", "from": "body", "to": "head", "to_off": [0, 14], "time_s": 0.5, "arc_px": 60, "step_s": 0.08},
+    {"kind": "fly", "tape": "mill_blade_sliver", "from": "body", "to": "head", "to_off": [0, 14], "time_s": 0.5, "arc_px": 44, "delay_s": 0.08, "step_s": 0.08},
+    {"kind": "place", "tape": "sharpen_cross", "at": "head", "from_off": [0, 14], "delay_s": 0.48, "step_s": 0.08}
+  ]}
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "fx_trap_cage_back",
+    "file": "assets/sprites/v3/roj/fx_cage_hold_back.png",
+    "size": [
+      128,
+      160
+    ],
+    "scale": 1,
+    "frames": 8,
+    "fps": 10,
+    "anchor": [
+      64,
+      138
+    ],
+    "still": 0,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "display_scale": 1.0,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/",
+    "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+  },
+  {
+    "id": "fx_trap_cage_front",
+    "file": "assets/sprites/v3/roj/fx_cage_hold_front.png",
+    "size": [
+      128,
+      160
+    ],
+    "scale": 1,
+    "frames": 8,
+    "fps": 10,
+    "anchor": [
+      64,
+      138
+    ],
+    "still": 0,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "display_scale": 1.0,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/",
+    "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+  }
+]

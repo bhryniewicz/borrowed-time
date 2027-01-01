@@ -1,0 +1,13 @@
+{
+  "_note": "Serce dzwonu jak wahadło, brązowa obręcz po posadzce, kamyki podskakują przy stworach. ROBOCZE",
+  "tapes": {
+    "bell_clapper_swing": {"texture": "res://assets/sprites/v3/machine_attacks/mech/bell_clapper_swing.png", "frame_w": 112, "frame_h": 84, "frames": 10, "fps": 14, "anchor": [56, 16], "still": 2, "scale": 1, "filter": "linear"},
+    "bell_ring_hoop": {"texture": "res://assets/sprites/v3/machine_attacks/mech/bell_ring_hoop.png", "frame_w": 760, "frame_h": 400, "frames": 10, "cols": 5, "fps": 15, "anchor": [380, 200], "still": 5, "scale": 1, "filter": "linear"},
+    "pebbles_hop": {"texture": "res://assets/sprites/v3/machine_attacks/mech/pebbles_hop.png", "frame_w": 96, "frame_h": 56, "frames": 8, "fps": 16, "anchor": [48, 46], "still": 2, "scale": 1, "filter": "linear"}
+  },
+  "strike": [
+    {"kind": "place", "tape": "bell_clapper_swing", "each": "cast", "at": "body", "from_off": [-16, 4]},
+    {"kind": "place", "tape": "bell_ring_hoop", "each": "cast", "at": "base", "from_off": [0, -8], "layer": "ground", "fade_s": 0.1},
+    {"kind": "place", "tape": "pebbles_hop", "at": "feet", "from_off": [0, 2], "delay_s": 0.1, "step_s": 0.02, "fit_h": 130, "fit_max": 1.8}
+  ]
+}

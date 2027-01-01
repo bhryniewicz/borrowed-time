@@ -1,0 +1,13 @@
+{
+  "_note": "Zegar pokuty: pierścień pola z kreskami tarczy zegara rozchodzi się po posadzce skokami wskazówki, na kostkach stworów zamykają się ogniwa prądu · taśmy: art/v3/three/machine_attacks/tesla/penance_clock/ · ROBOCZE",
+  "aura": {"every_s": 5, "targets": "victims", "steps": [
+    {"kind": "place", "tape": "penance_clock_pole", "each": "cast", "at": "base", "layer": "ground"},
+    {"kind": "place", "tape": "penance_clock_ogniwa_tyl", "at": "feet", "delay_s": 0.4, "step_s": 0.03, "layer": "back", "follow": true, "after": true, "fit_h": 130, "fit_max": 2.2},
+    {"kind": "place", "tape": "penance_clock_ogniwa_przod", "at": "feet", "delay_s": 0.4, "step_s": 0.03, "follow": true, "after": true, "fit_h": 130, "fit_max": 2.2}
+  ]},
+  "tapes": {
+    "penance_clock_pole": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/penance_clock_pole.png", "frame_w": 380, "frame_h": 150, "frames": 14, "cols": 10, "fps": 10, "anchor": [190, 75], "still": 6, "scale": 1, "filter": "linear"},
+    "penance_clock_ogniwa_tyl": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/penance_clock_ogniwa_tyl.png", "frame_w": 80, "frame_h": 46, "frames": 10, "fps": 10, "anchor": [40, 24], "still": 4, "scale": 1, "filter": "linear"},
+    "penance_clock_ogniwa_przod": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/penance_clock_ogniwa_przod.png", "frame_w": 80, "frame_h": 46, "frames": 10, "fps": 10, "anchor": [40, 24], "still": 4, "scale": 1, "filter": "linear"}
+  }
+}

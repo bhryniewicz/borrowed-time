@@ -2,7 +2,7 @@
 # rodzinę; ostatni kamień – pieczęć zablokowana (przygaszony).
 # Użycie: godot --path . res://tests/scenes/trap_families_probe.tscn --write-movie <out>.png --fixed-fps 5 \
 #   --quit-after 5 [-- opcja]
-# `-- --icons` – 16 miniatur `icon_machine_<id>` ×1 (ShopTarget) i ×3 oraz karty schematów `schem_card_<id>`;
+# `-- --icons` – 16 miniatur `icon_machine_<id>` ×1 (ShopTarget) i ×3;
 # `-- --ink=<id>` – prawdziwy pokaz wygranej schematu (ReelBonusPrize) z rysunkiem tuszem, --quit-after 12.
 extends Control
 
@@ -42,9 +42,6 @@ func _icons() -> void:
 				var ic := UiAssets.boxed(it[0], Vector2.ONE * float(it[2]))
 				ic.position = at + it[1]
 				add_child(ic)
-			var card := UiAssets.sprite(StringName("schem_card_%s" % d.id))
-			card.position = at + Vector2(0, 190)
-			add_child(card)
 			var l := UiBits.label(tr(d.name_key), &"LabelLabel")
 			l.position = at + Vector2(0, 158)
 			add_child(l)

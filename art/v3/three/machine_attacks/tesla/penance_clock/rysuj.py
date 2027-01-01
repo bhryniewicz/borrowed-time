@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../_kit'))
 from three_mat import most      # noqa: E402
 
-OGN = dict(n=10, fps=10, kadr=(80, 40), anchor=(40, 24), still=4)
+OGN = dict(n=10, fps=10, kadr=(80, 46), anchor=(40, 24), still=4)
 TASMY = {
     'pole': dict(n=14, fps=10, kadr=(380, 150), anchor=(190, 75), still=6),
     'ogniwa_tyl': OGN, 'ogniwa_przod': OGN,

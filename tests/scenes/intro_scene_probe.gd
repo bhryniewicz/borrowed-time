@@ -2,13 +2,14 @@
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path . \
 #   res://tests/scenes/intro_scene_probe.tscn --write-movie <out>.avi --fixed-fps 30 -- \
 #   --stills=<katalog> [--at=suction:2.6,capture:5] – zamiast filmu PNG z podanych chwil (bez --at: kadry `still`)
-#   [--locale=pl] [--motion=reduced] [--only=suction] [--skip=<s>] [--audio=1]
+#   [--locale=pl] [--motion=reduced] [--from=suction] [--to=capture] [--skip=<s>] [--audio=1]
 extends Node
 
 const FILM := preload("res://scripts/ui/intro/intro_film.gd")
 
 var _skip := -1.0
-var _only := ""
+var _from := ""
+var _to := ""
 var _dir := ""
 var _at: Array = []  # ["ujęcie:sekunda"]
 var _film: FILM
@@ -23,8 +24,10 @@ func _ready() -> void:
 			Settings.reduce_motion = true
 		elif a == "--audio=1":
 			add_child(AudioHub.new())
-		elif a.begins_with("--only="):
-			_only = v
+		elif a.begins_with("--from="):
+			_from = v
+		elif a.begins_with("--to="):
+			_to = v
 		elif a.begins_with("--stills="):
 			_dir = v
 		elif a.begins_with("--at="):
@@ -40,13 +43,15 @@ func _ready() -> void:
 		_film.set_process(false)
 		_stills.call_deferred()
 		return
-	if _only != "":
-		_film._list = _film._list.filter(func(s: Array) -> bool: return str(s[0]) == _only)
-		_film._i = -1
-		_film._next()
+	if _from != "":
+		while _film.shot_id() != _from:
+			_film._next()
+		_film._age = 9.0
 
 
 func _process(delta: float) -> void:
+	if _to != "" and _film._i > 0 and str(_film._list[_film._i - 1][0]) == _to:
+		get_tree().quit()
 	if _skip > 0.0:
 		_skip -= delta
 		if _skip <= 0.0:

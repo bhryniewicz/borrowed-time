@@ -10,7 +10,7 @@ function rysuj(t, i, K) {
       const a = (tyl ? 1 : -1) * (PI / 2) + s * 1.28 * (tyl ? -1 : 1), p = v(Math.cos(a) * 30, Math.sin(a) * 9 + (i > 2 && i < 8 ? (R() - .5) * 2.4 : 0)), g = 3.3 * (1 - zan * .4), b = Math.atan2(Math.cos(a) * 9, -Math.sin(a) * 30);
       const e = Array.from({ length: 21 }, (_, j) => { const w = j / 20 * 2 * PI, x = Math.cos(w) * 8.2, y = Math.sin(w) * (q % 2 ? 2 : 5.6); return v(p.x + x * Math.cos(b) - y * Math.sin(b), p.y + x * Math.sin(b) + y * Math.cos(b), q % 2 ? 6 : 0); });
       K.rura(e, g, tyl ? PRZYGASZONY : PRAD, q + 1); if (q % 2) K.pret(v(e[0].x, e[0].y, 14), v(e[10].x, e[10].y, 14), 1.5, 1.5, tyl ? PRAD : RDZEN, q + 1); } }
-  if (t === 'znak') { const c = v(0, 14); K.bryla(new THREE.CylinderGeometry(9, 9, 4, 32).rotateX(PI / 2).translate(0, 14, 0), TARCZA, 1); K.rura(luk(v(0, 14, 3), 10.6, [0, 0, 0]), 3.1, PRAD, 2);
-    K.pret(v(0, 14, 8), v(0, 20, 8), 1.4, 1.4, CZERN, 3); K.pret(v(0, 14, 8), v(4.6, 12, 8), 1.4, 1.4, CZERN, 3); K.kula(v(0, 14, 8), 1.4, CZERN, 3); }
+  if (t === 'znak') { const c = v(0, 14); K.bryla(new THREE.CylinderGeometry(9, 9, 4, 32).rotateX(PI / 2).translate(0, 14, 0), TARCZA, 1); K.rura(luk(v(0, 14, 3), 11.2, [0, 0, 0]), 2.7, PRAD, 2);
+    K.pret(v(0, 14, 8), v(0, 20, 8), 1.1, 1.1, CZERN, 1); K.pret(v(0, 14, 8), v(4.6, 12, 8), 1.1, 1.1, CZERN, 1); K.kula(v(0, 14, 8), 1.4, CZERN, 1); }
 }
 export const { REST, build } = scena(rysuj);

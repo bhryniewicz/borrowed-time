@@ -1,0 +1,15 @@
+{
+  "_note": "Bryła soli z katapulty i odłamki do każdego celu, rozpad, kopczyk na posadzce. ROBOCZE",
+  "tapes": {
+    "salt_lump_big": {"texture": "res://assets/sprites/v3/machine_attacks/mech/salt_lump_big.png", "frame_w": 64, "frame_h": 64, "frames": 6, "fps": 24, "anchor": [32, 32], "still": 0, "scale": 1, "filter": "linear"},
+    "salt_lump_small": {"texture": "res://assets/sprites/v3/machine_attacks/mech/salt_lump_small.png", "frame_w": 64, "frame_h": 64, "frames": 4, "fps": 24, "anchor": [32, 32], "still": 0, "scale": 1, "filter": "linear"},
+    "salt_burst_hit": {"texture": "res://assets/sprites/v3/machine_attacks/mech/salt_burst_hit.png", "frame_w": 160, "frame_h": 136, "frames": 8, "fps": 16, "anchor": [80, 60], "still": 2, "scale": 0.85, "filter": "linear"},
+    "salt_pile_heap": {"texture": "res://assets/sprites/v3/machine_attacks/mech/salt_pile_heap.png", "frame_w": 80, "frame_h": 56, "frames": 12, "fps": 8, "anchor": [40, 42], "still": 4, "scale": 1, "filter": "linear"}
+  },
+  "strike": [
+    {"kind": "fly", "tape": "salt_lump_big", "each": "cast", "time_s": 0.16, "arc_px": 70},
+    {"kind": "fly", "tape": "salt_lump_small", "time_s": 0.18, "arc_px": 105},
+    {"kind": "place", "tape": "salt_burst_hit", "at": "chest", "delay_s": 0.15, "fit_h": 130, "fit_max": 1.8},
+    {"kind": "place", "tape": "salt_pile_heap", "at": "feet", "from_off": [0, 4], "delay_s": 0.4, "layer": "ground", "after": true, "fit_h": 130, "fit_max": 1.8}
+  ]
+}

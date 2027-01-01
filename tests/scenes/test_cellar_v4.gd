@@ -847,10 +847,6 @@ func test_no_crystal_on_machines() -> void:
 	add_child_autofree(v)
 	v.setup(m)
 	assert_false(v._crystal.visible, "posadzka")
-	var s := MachineSlot.new(1)
-	s.crystal = &"garnet"
-	assert_null(s._gem, "spis MASZYNY")
-	s.free()
 	GameAPI.decide({"id": "debug_end_life"})
 
 

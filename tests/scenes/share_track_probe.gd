@@ -2,22 +2,20 @@
 # Dane przykładowe: tests/fixtures/share_track_sample.gd (progi nie są balansem gry).
 # Użycie: xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path . \
 #   res://tests/scenes/share_track_probe.tscn --write-movie <out>.png --fixed-fps 5 --quit-after 3 -- \
-#   [--shares=N] [--seen=M] [--pick=K] [--scroll=auto] [--locale=pl] [--motion=reduced] [--variant=b] [--layout=old]
+#   [--shares=N] [--seen=M] [--pick=K] [--scroll=auto] [--locale=pl] [--motion=reduced] [--variant=b]
 #   --seen   – ostatnio widziany kurs (bez niego = shares, czyli bez animacji wejścia)
 #   --variant – a: sam druk na cały ekran, b: druk z ilustracją i kwitem
-#   --layout=old – poprzedni koncept (wersja 1, pliki share_track_*_v1.gd)
 #   --pick   – wskazany kamień 1…27 (karta)
 #   --scroll=0…1 – kadr w tym miejscu toru
 #   --scroll=auto – po wejściu przewija oś na początek i do końca, potem zamyka sondę
 extends Node
 
 const SCREEN := preload("res://scenes/screens/share_track/share_track.tscn")
-const OLD := preload("res://scenes/screens/share_track/share_track_v1.tscn")
 const SAMPLE := preload("res://tests/fixtures/share_track_sample.gd")
 const HOLD_S := 1.0
 const PAN_S := 7.0
 
-var _screen: Control  # ShareTrackScreen albo ShareTrackScreenV1
+var _screen: Control  # ShareTrackScreen
 
 
 func _ready() -> void:
@@ -36,10 +34,6 @@ func _ready() -> void:
 				cfg["seen"] = int(v)
 			"--pick":
 				pick = int(v)
-			"--layout":
-				if v == "old":
-					scene = OLD
-					cfg["track"] = SAMPLE.make_flat()
 			"--variant":
 				cfg["variant"] = v
 			"--scroll":

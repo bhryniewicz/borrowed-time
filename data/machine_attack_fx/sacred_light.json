@@ -1,0 +1,10 @@
+{
+  "_note": "Generator światła sakralnego: równa wiązka lampy łukowej – prosty rdzeń, skręcona nić plazmy, żarząca się plamka na celu · taśmy: art/v3/three/machine_attacks/tesla/sacred_light/ · ROBOCZE",
+  "strike": [
+    {"kind": "beam", "tape": "sacred_light_wiazka", "tip": "sacred_light_plamka", "grow_s": 0.08, "reel_s": 0.08}
+  ],
+  "tapes": {
+    "sacred_light_wiazka": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/sacred_light_wiazka.png", "frame_w": 96, "frame_h": 32, "frames": 8, "fps": 16, "anchor": [0, 16], "still": 0, "scale": 1, "filter": "linear"},
+    "sacred_light_plamka": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/sacred_light_plamka.png", "frame_w": 52, "frame_h": 52, "frames": 8, "fps": 16, "anchor": [26, 26], "still": 0, "scale": 1, "filter": "linear"}
+  }
+}

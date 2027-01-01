@@ -1,0 +1,12 @@
+{
+  "_note": "Żelazne szczęki na łańcuchu: wylot, zwarcie na stworze, odpryski rogów, zwinięcie (scripts/ui/machine_attacks/horn_crusher.gd). ROBOCZE",
+  "tapes": {
+    "jaw_snap": {"texture": "res://assets/sprites/v3/machine_attacks/mech/jaw_snap.png", "frame_w": 112, "frame_h": 112, "frames": 5, "fps": 20, "anchor": [56, 56], "still": 3, "scale": 1, "filter": "linear"},
+    "chain_link": {"texture": "res://assets/sprites/v3/machine_attacks/mech/chain_link.png", "frame_w": 48, "frame_h": 48, "frames": 2, "fps": 1, "anchor": [24, 24], "still": 0, "scale": 1, "filter": "linear"},
+    "horn_chips_burst": {"texture": "res://assets/sprites/v3/machine_attacks/mech/horn_chips_burst.png", "frame_w": 128, "frame_h": 128, "frames": 8, "fps": 16, "anchor": [64, 64], "still": 2, "scale": 1, "filter": "linear"}
+  },
+  "strike": [
+    {"kind": "script", "script": "horn_crusher", "each": "cast", "out_s": 0.15, "grip_s": 0.24, "reel_s": 0.3, "link_px": 13, "sag_px": 26, "fit_h": 130, "fit_max": 1.8},
+    {"kind": "place", "tape": "horn_chips_burst", "each": "cast", "at": "chest", "delay_s": 0.15, "fit_h": 130, "fit_max": 1.8}
+  ]
+}

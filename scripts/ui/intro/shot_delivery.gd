@@ -3,9 +3,9 @@ extends "res://scripts/ui/intro/intro_stage.gd"
 
 const FRAMES := 12
 const CYCLE_S := 1.0
-const SPEED := 224.0  # px płótna na sekundę (stopy i koła się nie ślizgają)
-const CART_K := 0.668
-const ESCORT_K := 0.625
+const SPEED := 213.0  # px płótna na sekundę (stopy i koła się nie ślizgają)
+const CART_K := 0.635
+const ESCORT_K := 0.60
 const FEET := Vector2(500, 863)
 const HITS: Array[float] = [0.9, 2.5, 4.1]
 const DROP_PX := 150.0
@@ -61,9 +61,10 @@ func apply(t: float) -> void:
 	cam(Vector2(lerpf(400.0, -395.0, seg(t, -0.4, seconds + 0.2)), -34.0) + hit, 1.0)
 	nudge(_press, Vector2(0, DROP_PX * drop - 30.0))
 	var x := 560.0 + SPEED * t
-	_place(_cart, Vector2(x, _lane_b.y), CART_K, t, 0)
-	_place(_escort, Vector2(x + 430.0, _lane_b.y - (_lane.y - _lane_b.y) * 0.75), ESCORT_K, t, 4)
-	_ecto.position = spot(Vector2(x + 119.0, _lane_b.y - 262.0))
+	var y := _lane_b.y - (_lane.y - _lane_b.y) * 0.7
+	_place(_cart, Vector2(x, y), CART_K, t, 0)
+	_place(_escort, Vector2(x + 410.0, y - 22.0), ESCORT_K, t, 4)
+	_ecto.position = spot(Vector2(x + 113.0, y - 249.0))
 	_fire.position = spot(point(&"intro_s5_bg", "fire"))
 	_fire.modulate.a = 0.75 + 0.2 * sin(t * 9.0) * sin(t * 5.3)
 	_red.position = spot(point(&"intro_s5_bg", "press"))

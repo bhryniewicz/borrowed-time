@@ -1,0 +1,17 @@
+{
+  "_note": "Kompresor mgły (działa stale): co kilka sekund wciąga kielichem trzy smugi mgły z twarzami. from_off/to_off [-38, -17] = kielich na figurze · ROBOCZE",
+  "aura": {
+    "every_s": 3.6,
+    "targets": "machines",
+    "steps": [
+      {"kind": "fly", "tape": "mgielka_a", "each": "cast", "from": "muzzle", "from_off": [-175, -62], "to": "muzzle", "to_off": [-38, -17], "time_s": 0.86, "delay_s": 0, "arc_px": 26, "ease": 1.5, "turn": true, "layer": "over"},
+      {"kind": "fly", "tape": "mgielka_a", "each": "cast", "from": "muzzle", "from_off": [-168, 58], "to": "muzzle", "to_off": [-38, -17], "time_s": 0.86, "delay_s": 0.22, "arc_px": -22, "ease": 1.5, "turn": true, "layer": "over"},
+      {"kind": "fly", "tape": "mgielka_a", "each": "cast", "from": "muzzle", "from_off": [70, -112], "to": "muzzle", "to_off": [-38, -17], "time_s": 0.86, "delay_s": 0.45, "arc_px": 42, "ease": 1.5, "turn": true, "layer": "back"},
+      {"kind": "place", "tape": "haust_mgla", "each": "cast", "at": "muzzle", "from_off": [-38, -17], "delay_s": 0.78},
+      {"kind": "place", "tape": "haust_mgla", "each": "cast", "at": "muzzle", "from_off": [-38, -17], "delay_s": 1.25}
+    ]
+  },
+  "tapes": {
+    "mgielka_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/mgielka_a.png", "frame_w": 112, "frame_h": 56, "frames": 12, "fps": 14, "anchor": [84, 28], "still": 4, "scale": 1, "filter": "linear"}
+  }
+}

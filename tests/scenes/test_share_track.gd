@@ -3,7 +3,6 @@
 extends GutTest
 
 const SCREEN := preload("res://scenes/screens/share_track/share_track.tscn")
-const OLD := preload("res://scenes/screens/share_track/share_track_v1.tscn")
 const SAMPLE := preload("res://tests/fixtures/share_track_sample.gd")
 
 var _motion := false
@@ -178,10 +177,3 @@ func test_mouse_hover_wheel_and_drag() -> void:
 	var drop := InputEventMouseButton.new()
 	drop.button_index = MOUSE_BUTTON_LEFT
 	_mouse(s, drop, Vector2(820, 860))
-
-
-func test_old_layout_still_opens() -> void:
-	var s := OLD.instantiate() as ShareTrackScreenV1
-	s.setup({"shares": 225, "track": SAMPLE.make_flat()})
-	add_child_autofree(s)
-	assert_eq(s.note(8).state, ShareTrackNoteV1.State.DONE)

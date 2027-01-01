@@ -1,0 +1,15 @@
+{
+  "_note": "Separator dusz: wąż z kielichem przysysa się do stwora, pod stopami kręci się lej, duszek wyrwany z ciała leci do zbiornika · ROBOCZE",
+  "strike": [
+    {"kind": "beam", "tape": "waz_a", "tip": "ssawka_a", "grow_s": 0.14, "hold_s": 0.72, "reel_s": 0.2},
+    {"kind": "place", "tape": "lej_a", "at": "feet", "layer": "ground", "hold_s": 0.75, "fade_s": 0.15},
+    {"kind": "fly", "tape": "duszek_a", "from": "chest", "to": "muzzle", "time_s": 0.42, "delay_s": 0.3, "arc_px": 34, "turn": true, "ease": 1.3, "after": true},
+    {"kind": "place", "tape": "haust_zielen", "at": "muzzle", "delay_s": 0.68, "after": true, "motion_only": true}
+  ],
+  "tapes": {
+    "waz_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/waz_a.png", "frame_w": 96, "frame_h": 34, "frames": 6, "fps": 18, "anchor": [0, 17], "still": 0, "scale": 1, "filter": "linear"},
+    "ssawka_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/ssawka_a.png", "frame_w": 72, "frame_h": 72, "frames": 6, "fps": 18, "anchor": [50, 36], "still": 0, "scale": 1, "filter": "linear"},
+    "lej_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/lej_a.png", "frame_w": 136, "frame_h": 56, "frames": 6, "fps": 16, "anchor": [68, 28], "still": 2, "scale": 1, "filter": "linear"},
+    "duszek_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/duszek_a.png", "frame_w": 128, "frame_h": 64, "frames": 8, "fps": 19, "anchor": [92, 32], "still": 3, "scale": 1, "filter": "linear"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "Kondensator strachu: wyładowanie pierścieniami z cewki, gruby łuk skacze po kolejnych celach, iskry sypią się na posadzkę · taśmy: art/v3/three/machine_attacks/tesla/fear_condenser/ · ROBOCZE",
+  "strike": [
+    {"kind": "place", "tape": "fear_condenser_pierscien", "each": "cast", "at": "muzzle"},
+    {"kind": "span", "tape": ["fear_condenser_luk_a", "fear_condenser_luk_b", "fear_condenser_luk_c"], "from": "prev", "to": "chest", "step_s": 0.07, "thin": [0.6, 1.0]},
+    {"kind": "place", "tape": "fear_condenser_trafienie", "at": "chest", "delay_s": 0.05, "step_s": 0.07, "fit_h": 150, "fit_max": 1.6}
+  ],
+  "tapes": {
+    "fear_condenser_luk_a": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/fear_condenser_luk_a.png", "frame_w": 240, "frame_h": 72, "frames": 5, "fps": 16, "anchor": [6, 36], "still": 1, "scale": 1, "filter": "linear"},
+    "fear_condenser_luk_b": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/fear_condenser_luk_b.png", "frame_w": 240, "frame_h": 72, "frames": 5, "fps": 16, "anchor": [6, 36], "still": 1, "scale": 1, "filter": "linear"},
+    "fear_condenser_luk_c": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/fear_condenser_luk_c.png", "frame_w": 240, "frame_h": 72, "frames": 5, "fps": 16, "anchor": [6, 36], "still": 1, "scale": 1, "filter": "linear"},
+    "fear_condenser_pierscien": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/fear_condenser_pierscien.png", "frame_w": 136, "frame_h": 96, "frames": 6, "fps": 16, "anchor": [68, 48], "still": 2, "scale": 1, "filter": "linear"},
+    "fear_condenser_trafienie": {"texture": "res://assets/sprites/v3/machine_attacks/tesla/fear_condenser_trafienie.png", "frame_w": 120, "frame_h": 128, "frames": 9, "fps": 16, "anchor": [60, 52], "still": 1, "scale": 1, "filter": "linear"}
+  }
+}

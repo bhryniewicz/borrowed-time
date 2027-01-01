@@ -1,4 +1,4 @@
-"""Generator światła sakralnego: równa wiązka lampy łukowej – prosty jasny rdzeń i dwie skręcone nici plazmy – oraz żarząca się plamka na celu."""
+"""Generator światła sakralnego: równa wiązka lampy łukowej – prosty jasny rdzeń i skręcona nić plazmy – oraz żarząca się plamka na celu."""
 import os
 import sys
 

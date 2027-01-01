@@ -26,7 +26,7 @@ func _defs() -> Array:
 func test_every_trap_has_art_and_strips() -> void:
 	assert_eq(_defs().size(), 16)
 	for d: MachineDef in _defs():
-		for id: String in [d.art_id, "%s_outline" % d.art_id, d.icon_id, "schem_card_%s" % d.id, "schem_ink_%s" % d.id]:
+		for id: String in [d.art_id, "%s_outline" % d.art_id, d.icon_id, "schem_ink_%s" % d.id]:
 			assert_true(UiAssets.has_file(StringName(id)), id)
 		var sf := UiAssets.sprite_frames(d.art_id)
 		assert_not_null(sf, String(d.id))

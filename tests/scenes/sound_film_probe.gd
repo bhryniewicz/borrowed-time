@@ -1,14 +1,14 @@
 # Film z dźwiękiem (01.01.2027, ścieżka dźwiękowa i nowe efekty): sala w przygotowaniu → PLAY, fala → zapłata →
 # dalej trasą do eventu (Dar) → odbiór → wyjście. Movie Maker zapisuje miks dźwięku do AVI (bez --audio-driver Dummy).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path .
-#     res://tests/scenes/sound_film_probe.tscn --write-movie <avi> --fixed-fps 30 -- [--prep=<s>] [--wave=<s>]
+#     res://tests/scenes/sound_film_probe.tscn --write-movie <avi> --fixed-fps <fps> -- [--fps=<fps>] [--prep=<s>] [--wave=<s>]
 extends "res://tests/scenes/boss_r1_probe.gd"
 
 const GIFT := preload("res://scripts/systems/encounters/gift.gd")
 
 
 func _run() -> void:
-	_o.merge({"prep": "5", "wave": "14"})
+	_o.merge({"prep": "5", "wave": "14", "fps": "30"})
 	var plan: Array[Dictionary] = [{"kind": "wave", "count": 7}, {"kind": "wave", "count": 4, "stops": ["gift"]},
 		{"kind": "horde", "count": 3}]
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
@@ -58,6 +58,6 @@ func _run() -> void:
 
 func _say(what: String) -> void:
 	var hub := AudioHub.instance
-	print("FILM %6.2f %-16s faza=%s muzyka=%s dzwieki=%s" % [Engine.get_frames_drawn() / 30.0, what,
+	print("FILM %6.2f %-16s faza=%s muzyka=%s dzwieki=%s" % [Engine.get_frames_drawn() / float(_o["fps"]), what,
 		Run.phase.phase if Run.is_alive else &"", hub.music_id if hub != null else "-",
 		hub.last_ids.slice(-6) if hub != null else []])

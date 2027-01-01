@@ -9,8 +9,7 @@
 #   [--horda] – film: horda z kilkoma kręceniami, każde z linią innego zaklęcia (HORDA_SPELLS)
 #   [--boss=mini|main] – sama walka z bossem kończącym piętro (mini) albo zlecenie (main): zapowiedź → walka → stempel;
 #     [--boss-clock=limit|keep] – osobny czas na bossa (domyślnie) albo walka z tym, co zostało na zegarze;
-#     [--boss-hp=<n>] [--lose] – życie bossa; za mało czasu → raport; [--watch=1] – próba zegarka-tarczy (BossWatch);
-#     [--quit=<s>] – koniec po s od wejścia bossa
+#     [--boss-hp=<n>] [--lose] – życie bossa; za mało czasu → raport; [--quit=<s>] – koniec po s od wejścia bossa
 #   [--victims=contrite,light,…] – po wejściu w fazę dostawia pod pierścienie te typy stworów
 #   [--variant=old|a|b] – prawy panel w walce (`ui.battle_panel.variant`)
 #   [--film] – start fali → przerwa → horda z kręceniem → perk → „Co dalej?” → zejście
@@ -37,7 +36,7 @@ const REST := Vector2(1180, 700)
 const CURSOR_K := 7.0
 
 var _arg := {"phase": "prep_start", "wave": "1", "depth": "1", "machines": "4", "perks": "0", "lang": "pl", "cast": "",
-	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "watch": "0", "quit": "0", "victims": "",
+	"limit": "0", "boss": "", "boss-clock": "limit", "boss-hp": "6", "quit": "0", "victims": "",
 	"variant": ""}
 var _flags: Array[String] = []
 var _hud: PhaseHud
@@ -91,8 +90,6 @@ func _setup() -> void:
 	_hud = get_tree().root.find_child("PhaseHud", true, false) as PhaseHud
 	for id: StringName in PhaseReward.candidates().slice(0, int(_arg["perks"])):
 		Run.perks.append(id)
-	if _arg["watch"] == "1":
-		BossWatch.attach(_hud)
 	if _arg["boss"] != "":
 		_boss()
 	elif film:

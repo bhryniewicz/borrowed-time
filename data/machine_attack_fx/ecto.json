@@ -1,0 +1,7 @@
+{
+  "_note": "Klasa ecto (widmowa): wspólne taśmy – łyk przy wlocie zbiornika. Ruch zawsze DO Maszyny (ssanie). Źródła: art/v3/three/machine_attacks/ecto/ · ROBOCZE",
+  "tapes": {
+    "haust_zielen": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/haust_zielen.png", "frame_w": 76, "frame_h": 76, "frames": 6, "fps": 16, "anchor": [38, 38], "still": 1, "scale": 1, "filter": "linear"},
+    "haust_mgla": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/haust_mgla.png", "frame_w": 76, "frame_h": 76, "frames": 6, "fps": 16, "anchor": [38, 38], "still": 1, "scale": 1, "filter": "linear"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_note": "Klatka rezonansu: skręcona wiązka ssąca łapie stwora, trzy ramiona wiru zaciskają się na nim, potem stoi w obręczach (fx_trap_cage_*) · ROBOCZE",
+  "strike": [
+    {"kind": "beam", "tape": "wir_a", "grow_s": 0.12, "hold_s": 0.62, "reel_s": 0.26, "each": "target"},
+    {"kind": "place", "tape": "chwyt_a", "delay_s": 0.1, "follow": true, "fit_h": 120},
+    {"kind": "place", "tape": "haust_zielen", "each": "cast", "at": "muzzle", "delay_s": 0.5, "after": true, "motion_only": true}
+  ],
+  "tapes": {
+    "wir_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/wir_a.png", "frame_w": 128, "frame_h": 48, "frames": 8, "fps": 20, "anchor": [0, 24], "still": 0, "scale": 1, "filter": "linear"},
+    "chwyt_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/chwyt_a.png", "frame_w": 168, "frame_h": 168, "frames": 8, "fps": 20, "anchor": [84, 84], "still": 3, "scale": 1, "filter": "linear"}
+  }
+}

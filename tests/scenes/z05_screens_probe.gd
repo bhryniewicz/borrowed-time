@@ -1,6 +1,5 @@
 # Zrzuty kontrolne Piwnicy v4 (Grafik, przegląd 13.11 – Z05, Z06, Z07-UI, Z09-UI, Z10, Z14, Z22): prawdziwa gra
-# (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (fala na sali),
-# `tips` (rząd małych walut z podpowiedziami-nazwami pokazanymi na zrzucie – nakładka sondy, jak `.tip` makiety),
+# (main.tscn), stan przez GameAPI. Stany: `cellar` (start), `full` (fala na sali).
 # Bez zapisu Meta i ustawień.
 # Użycie: godot --path . --resolution 1920x1080 res://tests/scenes/z01_capture.tscn -- --probe=z05 --state=full
 #   --out=<plik>.png
@@ -29,7 +28,7 @@ func _setup() -> void:
 	Run.earn(&"blood", 485, &"probe")
 	Run.earn(&"souls", 120, &"probe")
 	Run.earn(&"scrap", 5, &"probe")
-	if _state in ["full", "tips"]:
+	if _state == "full":
 		GameAPI.decide({"id": PhaseSystem.ACTION_START_WAVE})
 		var guard := 0
 		while Run.chute.waiting().is_empty() and guard < 40:
@@ -37,25 +36,3 @@ func _setup() -> void:
 			guard += 1
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var cellar := get_tree().root.find_child("Cellar", true, false)
-	if _state == "tips" and cellar != null:
-		_show_tips(cellar)
-
-
-## Podpowiedzi małych walut na zrzucie: plakietka `bone` z nazwą pod każdą (tekst = tooltip_text plakietki).
-func _show_tips(cellar: Node) -> void:
-	var res := cellar.find_child("Resources", true, false) as ResourceRowJ4
-	if res == null:
-		return
-	var k := 0
-	for b: Control in res.chips():  # rama 19.11: obszary slotów chip1…chip4 (bez plakietek J4Box)
-		var c := b as Control
-		if c.tooltip_text == "":
-			continue
-		var tip := J4Box.make([[Pal.INK, 3]], Pal.BONE, 3, Vector4(8, 3, 8, 3))
-		tip.add_child(J4Bits.label(c.tooltip_text, &"LabelLabel", Pal.VOID))
-		tip.top_level = true
-		c.add_child(tip)
-		tip.reset_size()
-		tip.global_position = c.global_position + Vector2(roundf((c.size.x - tip.size.x) * 0.5), c.size.y + 10 + (k % 2) * 34)
-		k += 1

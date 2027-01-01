@@ -1,0 +1,15 @@
+{
+  "_note": "Destylator ektoplazmy: pęcherz z kotła leci łukiem do uszkodzonej sąsiadki, pęka i zalewa ją łatą, drugi mały pęka obok. from_off [-12, -2] = kocioł na figurze. Co 1 s, więc małe · ROBOCZE",
+  "strike": [
+    {"kind": "fly", "tape": "babel_a", "from": "muzzle", "from_off": [-12, -2], "to": "chest", "to_off": [4, -6], "time_s": 0.19, "arc_px": 38},
+    {"kind": "place", "tape": "latka_duza", "from_off": [4, -6], "delay_s": 0.18, "after": true},
+    {"kind": "fly", "tape": "babel_maly", "from": "muzzle", "from_off": [-12, -2], "to": "chest", "to_off": [-24, 20], "time_s": 0.26, "delay_s": 0.1, "arc_px": 54, "after": true},
+    {"kind": "place", "tape": "latka_mala", "from_off": [-24, 20], "delay_s": 0.35, "after": true, "motion_only": true}
+  ],
+  "tapes": {
+    "babel_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/babel_a.png", "frame_w": 48, "frame_h": 44, "frames": 4, "fps": 16, "anchor": [26, 22], "still": 0, "scale": 1, "filter": "linear"},
+    "babel_maly": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/babel_a.png", "frame_w": 48, "frame_h": 44, "frames": 4, "fps": 16, "anchor": [26, 22], "still": 0, "scale": 0.62, "filter": "linear"},
+    "latka_duza": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/latka_duza.png", "frame_w": 88, "frame_h": 92, "frames": 11, "fps": 15, "anchor": [44, 38], "still": 3, "scale": 1, "filter": "linear"},
+    "latka_mala": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/latka_mala.png", "frame_w": 44, "frame_h": 44, "frames": 5, "fps": 16, "anchor": [22, 22], "still": 1, "scale": 1, "filter": "linear"}
+  }
+}
