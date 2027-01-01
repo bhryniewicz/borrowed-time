@@ -31,7 +31,7 @@ const CORNERS = [[-66, -50], [66, -50], [-66, 50], [66, 50]];
 
 function floor() {                           // posadzka zasłania wszystko pod sobą poza otworem i uszami kotew
   const s = new T.Shape([[-400, -400], [400, -400], [400, 400], [-400, 400]].map((p) => new T.Vector2(...p))), q = new T.Path();
-  q.absarc(0, 0, M.HOLE, 0, Math.PI * 2, true); s.holes.push(q);
+  q.absarc(0, 0, M.HOLE + 6, 0, Math.PI * 2, true); s.holes.push(q);   // brzeg pod obręczą, nie na jej krawędzi
   for (const [x, z] of CORNERS) { const e = new T.Path(); e.absarc(x, z, 8, 0, Math.PI * 2, true); s.holes.push(e); }
   const g = new T.ShapeGeometry(s, 64); g.rotateX(-Math.PI / 2); g.scale(1, 1, -1); add(g, 'posadzka');
 }
@@ -62,7 +62,7 @@ function spark(x, y, z, v, age, life, r) {
 function flash(f, front) {                   // biały obrys obręczy: od uderzenia rozchodzi się i cieńczeje
   const u = (f - HIT) / 5; if (u < 0 || u >= 1) return;
   const r = 84 + 26 * (1 - (1 - u) ** 2), w = 4.6 * (1 - u) ** 0.8;
-  const g = new T.TorusGeometry(r, w, 8, 60, Math.PI); g.rotateX(front ? Math.PI / 2 : -Math.PI / 2); g.scale(1, 0.5, 1); add(g, 'blysk', [0, 2, 0], { id: 950 });
+  const g = new T.TorusGeometry(r, w, 8, 60, Math.PI + 0.1); g.rotateZ(-0.05); g.rotateX(front ? Math.PI / 2 : -Math.PI / 2); g.scale(1, 0.5, 1); add(g, 'blysk', [0, 2, 0], { id: 950 });
 }
 
 function back(f) {
@@ -74,7 +74,7 @@ function back(f) {
   cyl(M.HOLE, -232, -230, 'szyb');
   const dx = M.lidOpen(f), dy = -M.lidDrop(f);
   if (dx < 71) for (const s of [-1, 1]) {    // połówki klapy z żebrem i uchwytem
-    const q = new T.Shape(); q.absarc(0, 0, M.HOLE - 1, s > 0 ? -Math.PI / 2 : Math.PI / 2, s > 0 ? Math.PI / 2 : Math.PI * 1.5); q.closePath();
+    const q = new T.Shape(); q.absarc(0, 0, M.HOLE - 3.5, s > 0 ? -Math.PI / 2 : Math.PI / 2, s > 0 ? Math.PI / 2 : Math.PI * 1.5); q.closePath();
     slab(q, dy - 6, dy + 1, 'klapa', { x: s * (dx + 0.6) });
     const b = new T.Shape([[9, -46], [17, -46], [17, 46], [9, 46]].map(([p, r]) => new T.Vector2(s * p, r))); slab(b, dy, dy + 5, 'pas', { x: s * dx });
     for (const z of [-16, 16]) { const w = new T.Shape([[30, z - 4], [50, z - 4], [50, z + 4], [30, z + 4]].map(([p, r]) => new T.Vector2(s * p, r))); slab(w, dy, dy + 4, 'krata', { x: s * dx }); }

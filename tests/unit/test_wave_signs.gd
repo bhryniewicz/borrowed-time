@@ -1,5 +1,6 @@
-# Drzwi dróg (road_door.gd) i okienka zapowiedzi fali (scripts/ui/roads/wave_sign.gd): w każdej sali i każdym układzie gniazd, przy każdej
-# liczbie rodzajów, przed falą i w walce mieszczą się w polu, nie leżą na gniazdach, drzwiach ani na sobie.
+# Drzwi dróg (road_door.gd) i okienka zapowiedzi fali (scripts/ui/roads/wave_sign.gd): w każdej sali i każdym układzie
+# gniazd, przy każdej liczbie rodzajów, przed falą i w walce mieszczą się w polu, nie leżą na gniazdach, drzwiach ani
+# na sobie.
 extends GutTest
 
 const SIGN := preload("res://scripts/ui/roads/wave_sign.gd")

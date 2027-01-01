@@ -7,6 +7,8 @@ Plansza to samo tło: **gniazda Maszyn, drogi, drzwi, wyrwy i stwory rysuje gra*
 | --- | --- |
 | `kit.js` | kamera, bufory i klocki: `ashlar` (mur), `arch`, `niche`, `pillar`, `slabs` (posadzka), `pipe`, `valve`, `chain`, `lamp`, `furnace`, `floorGrate`, `portcullis`, `porch` (obudowa drzwi), `plate` (szyld), `barrel`, `lump` |
 | `kotlownia.js` | sala 1 „kotłownia-loch firmy” (sala `cellar`, piętro 1) |
+| `archiwum.js` | sala 2 „archiwum-piwnica aktowa” (sala `archive`, piętra 2 i 6) |
+| `kit_archiwum.js` | dodatkowe klocki: `bay` (wnęka), `cage` (regał za kratą), `binders`, `drawers` (kartoteka), `pendant` (lampa biurowa), `station` (poczta pneumatyczna), `rails` + `bend` + `buffer` (szyny), `cart`, `carton`, `desk`, `sheets` |
 | `render.mjs` | Chromium bez okna → `idm`, `nrm`, `dep`, `lit` + `meta.json` |
 | `mat.py` | bufory → plansza; `mat.json` = farba wspólna, `<sala>.json` = plamy i nadpisania sali |
 

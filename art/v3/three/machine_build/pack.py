@@ -22,8 +22,11 @@ os.makedirs(BUF + '/kl', exist_ok=True)
 
 def farba(layer, f):
     a, b = [np.fromfile(f'{BUF}/{layer}_{f:02d}_{i}.f32', np.float32).reshape(H * K, W * K, 4)[::-1] for i in range(2)]
-    return ML.paint(dict(n=a[..., :3].copy(), m=np.round(a[..., 3]).astype(int), r=b[..., :2].copy(), z=b[..., 2].copy(),
-                         part=np.round(b[..., 3]).astype(int), K=K), CFG, P)
+    m = np.round(a[..., 3]).astype(int)
+    o = ML.paint(dict(n=a[..., :3].copy(), m=m, r=b[..., :2].copy(), z=b[..., 2].copy(), part=np.round(b[..., 3]).astype(int), K=K), CFG, P)
+    w = (m == META['mat']['blysk']).reshape(H, K, W, K).mean((1, 3))[..., None]   # błysk bez ciemnego brzegu: dwie połówki łączą się bez szwu
+    o[..., :3] = np.where(w > 0, np.round(o[..., :3] * (1 - w) + 255 * w), o[..., :3])
+    return o
 
 
 have = sorted({int(x[5:7]) for x in os.listdir(BUF) if x.startswith('back_') and x.endswith('_0.f32')})
@@ -57,12 +60,12 @@ for L in ('back', 'front'):
         e.update(lift=META['lift'], hole=META['hole'], note='wbudowanie Maszyny, warstwa POD nią; anchor = środek gniazda; lift = wysokość podestu (px gry) na klatkę, hole = promień otworu; scripts/ui/machine_build_fx.gd')
     else:
         e['note'] = 'wbudowanie Maszyny, warstwa NAD nią: przednie kotwy, iskry, para, błysk'
-    line = json.dumps(e, ensure_ascii=False)
-    old = re.search(r'^([ \t]*)\{"id": "%s".*\}(,?)$' % idn, txt, re.M)
+    block = '    ' + json.dumps(e, ensure_ascii=False, indent=2).replace('\n', '\n    ')
+    old = re.search(r'^    \{\n      "id": "%s",.*?^    \}' % idn, txt, re.M | re.S)
     if old:
-        txt = txt[:old.start()] + old[1] + line + old[2] + txt[old.end():]
+        txt = txt[:old.start()] + block + txt[old.end():]
     else:
-        at = re.search(r'^([ \t]*)\{"id": "nest_pad",', txt, re.M)
-        txt = txt[:at.start()] + at[1] + line + ',\n' + txt[at.start():]
+        at = txt.index('    {\n      "id": "nest_pad",')
+        txt = txt[:at] + block + ',\n' + txt[at:]
 json.loads(txt)
 open(man, 'w', encoding='utf-8').write(txt)

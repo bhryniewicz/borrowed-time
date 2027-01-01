@@ -72,7 +72,7 @@ class Mat(Dym):
         nz = 1 / np.sqrt(1 + nx * nx + ny * ny)
         lam = (.50 * nx + .66 * ny + .56) * nz
         T = .5 * lam + .22 + blur(T, 4) * .6 - np.clip(blur(h, 6) - h, 0, 4) * D['szpary'] + .16 * (1 - sm(40, 150, y))
-        T, Z = blur(T, 1.3), blur(E, 1.5) * 1.7
+        T, Z = blur(T, D['ton_gladko']), blur(E, 1.5) * 1.7
         for px, py, r, sila in s.swiatla(tape, i):                          # zielone światło: bok kłębu zwrócony do ognia i latarni
             dx, dy = px / K - x, py / K - y
             e = np.hypot(dx, dy) + 1
@@ -89,6 +89,16 @@ class Mat(Dym):
         return f, T, Z, np.hypot(d[..., 0], d[..., 1]), zyw
 
 
+def plamy(m):
+    """Maska tonu bez cętek: wyspy i dziurki mniejsze niż plama_px (px² taśmy) znikają."""
+    m = m.astype(np.uint8)
+    for pelne in (1, 0):
+        b = (m == pelne).astype(np.uint8)
+        _, lab, st, _ = cv2.connectedComponentsWithStats(b, connectivity=4)
+        m[(st[:, cv2.CC_STAT_AREA] < D['plama_px'] * S * S)[lab] & (b > 0)] = 1 - pelne
+    return m > 0
+
+
 def dym(M, tape, i):
     """Barwa i maska dymu w S× taśmy."""
     c, T, Z, d, zyw = M.pola(tape, i)
@@ -101,8 +111,8 @@ def dym(M, tape, i):
         sil[(st[:, cv2.CC_STAT_AREA] < px * S * S)[lab] & (b > 0)] = 1 - pelne
     hole = (d < 1) & (zyw > .3) & (sil > 0)
     img = np.zeros((*sil.shape, 3), np.float32)
-    ton = sum((T > p).astype(int) for p in D['progi'])
-    ziel = Z > D['zielen_prog']
+    ton = sum(plamy(T > p).astype(int) for p in D['progi'])
+    ziel = plamy(Z > D['zielen_prog'])
     for tony, k in ((D['tony'], ~ziel), (D['zielen'], ziel)):
         img[k] = np.stack([hx(x) for x in tony])[ton[k]]
     img = blur(img, .35 * S)

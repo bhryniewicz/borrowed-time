@@ -95,6 +95,7 @@ var _lock := Lock.new()
 
 func _ready() -> void:
 	name = "StopShutter"
+	process_priority = 1  # po żywym pasku: kopia ma wózek z tej samej klatki
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR

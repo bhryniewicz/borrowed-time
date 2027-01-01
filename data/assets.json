@@ -12902,7 +12902,7 @@
       "category": "Lada",
       "status": "placeholder",
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
-      "note": "mapa ożywienia ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm ruchu, B szkło",
+      "note": "mapa ożywienia ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm ruchu (0 oddech, 0.5 węże), B szkło",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -12935,6 +12935,118 @@
       "status": "placeholder",
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
       "note": "mapa ożywienia ilustracji (LivingArt): R mgła w szkle, G mgła w tle, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_plate",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja bez głowy, przedramienia i łapy, pod nimi domalowana mgła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_hand",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_hand.png",
+      "size": [
+        272,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek: łapa",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_arm",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_arm.png",
+      "size": [
+        180,
+        180
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek: przedramię",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_head",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_head.png",
+      "size": [
+        220,
+        220
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek: głowa z rogami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_rig",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_rig.png",
+      "size": [
+        1672,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): mapa stawów: lewa połowa palec i zgięcia, prawa udział łapy, ramienia, głowy",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): mapa dymu: R w szkle, G poza szkłem",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_escape_puffs",
+      "file": "assets/sprites/v3/encounter/encounter_bad_escape_puffs.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_escape.py",
+      "note": "ożywienie ilustracji (LivingArt): 4 kłęby dymu (2 × 2)",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -14296,7 +14408,7 @@
     },
     {
       "id": "menu_office",
-      "file": "assets/sprites/v3/menu/menu-office.png",
+      "file": "assets/sprites/v3/menu/menu-office-gold.png",
       "size": [
         1920,
         1080
@@ -14305,7 +14417,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/src/menu_biuro_autor.webp (grafika autora, 22.12.2026; powiększona do 1920×1080)",
+      "source": "art/v3/menu_anim/gen_menu_gold.py ← assets/sprites/v3/menu/menu-office.png (art/v3/src/menu_biuro_autor.webp, grafika autora, 22.12.2026; świece przebarwione na złoto 1.01.2027)",
       "note": "Tło menu głównego: biuro firmy – zakapturzeni urzędnicy przy biurkach.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -16500,7 +16612,7 @@
       "source": "art/v3/gen_bonus_signs.py --word (24.12.2026)",
       "display_scale": 1.0,
       "filter": "linear",
-      "note": "Odcisk wejścia w bonus: ramka i mały bęben w osi, dolny pas wolny – nazwę w środku linii i kreski po bokach rysuje gra (BonusStampInk)."
+      "note": "Odcisk wejścia w bonus: ramka i mały bęben w osi z odciskiem UNDEVIL INC. w oknie (symbol bonusu, 01.01.2027; poprzedni z czaszką w art/v3/archiwum_symbol_bonusu_czaszka/), dolny pas wolny – nazwę w środku linii i kreski po bokach rysuje gra (BonusStampInk)."
     },
     {
       "id": "bonus_stamp_ink",
@@ -24392,6 +24504,44 @@
       ]
     },
     {
+      "id": "room_floor_archive_v3",
+      "file": "assets/sprites/v3/cellar/room_archive_v3.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/archiwum.js (three.js) → mat.py; README tamże",
+      "note": "archiwum-piwnica aktowa, mat_b2 (1.01.2027), piętra 2 i 6; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „archive” = plansza v2)"
+    },
+    {
+      "id": "room_wall_archive_v3",
+      "file": "assets/sprites/v3/cellar/room_archive_v3.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/archiwum.js (three.js) → mat.py; README tamże",
+      "note": "archiwum-piwnica aktowa, mat_b2 (1.01.2027), piętra 2 i 6; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „archive” = plansza v2)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
       "id": "room_floor_archive_v2",
       "file": "assets/sprites/v3/cellar/room_archive_v2.webp",
       "size": [
@@ -31592,7 +31742,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "latarnia bossa 1: zapowiedź zapalenia, wiersz przy pasku bossa, opis przed PLAY"
     },
     {
@@ -31608,7 +31758,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "latarnia bossa 1 zgaszona"
     },
     {
@@ -31624,7 +31774,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z ilustracji, wariant B, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "zgaszona latarnia nakładana na świecącą w ręku figury, gdy umiejętność ją zgasi"
     },
     {
@@ -31752,7 +31902,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "koło zaworu bossa 1 na pułapce; numer rysuje kod w piaście"
     },
     {
@@ -32296,14 +32446,8 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
-      "note": "Boss losowy na polu (BossFigure): widmo z dymu z litą latarnią i maszynerią; taśmy _idle, _walk, _attack, _hit, _die.",
-      "smoke": {
-        "grain": 2.0,
-        "steps": 6,
-        "tones": 12,
-        "warp_px": 3.0
-      }
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "note": "Boss losowy na polu (BossFigure): widmo z dymu (matowa chmura z konturem) z latarnią i maszynerią; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
       "id": "boss_fig_boiler_warden_idle",
@@ -32357,7 +32501,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "zawis: ciało z dymu wiruje, gęstnieje i rzednie; latarnia buja się, koło zaworu i manometry pracują"
     },
     {
@@ -32413,7 +32557,7 @@
       "figure_h": 362,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "lot w prawo: przód zwarty, dym ciągnie się ogonem z tyłu, latarnia spóźnia się za ręką"
     },
     {
@@ -32460,7 +32604,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "cios: dym zbiera się i wyrzuca trójpalczasty szpon w stronę celu, zamach latarnią; hit_frame = uderzenie"
     },
     {
@@ -32499,7 +32643,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "trafienie: cios rozrywa dym na boki, postać prawie znika i zbiera się z powrotem (bez krwi)"
     },
     {
@@ -32554,7 +32698,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "śmierć: koło zaworu i maszyneria spadają, dym rozwiewa się od dołu, latarnia uderza o posadzkę (hit_frame), przewraca się i gaśnie"
     },
     {

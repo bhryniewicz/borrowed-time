@@ -1,0 +1,27 @@
+{
+  "_opis": "Archiwum-piwnica aktowa (piętra 2 i 6). Chłodniej niż kotłownia: stal i zgaszona zieleń. plamy: [x, y, promień x, promień y, siła, barwa] w px kadru; #4d4d4d = bez zmiany, ciemniejsza = wilgoć albo atrament, czerwona = stara krew. Nazwy materiałów z kit.js mają tu inne role – patrz kit_archiwum.js.",
+  "barwy": {
+    "fuga": ["#0f1416", "#13191b", "#182022"],
+    "posadzka": ["#1f262b", "#2c353a", "#394349"],
+    "mur": ["#1a2026", "#272f36", "#353f46"],
+    "ciosy": ["#20272c", "#313b41", "#444f55"],
+    "zelazo": ["#12171b", "#242c31", "#414c51"],
+    "rura": ["#211f19", "#413d2e", "#645d45"],
+    "mosiadz": ["#33291e", "#5c4c35", "#83704c"],
+    "zielen": ["#17201f", "#263331", "#384a45"],
+    "wegiel": ["#161c26", "#263040", "#39465a"],
+    "stopnie": ["#20272a", "#384245", "#525d5c"],
+    "zawor": ["#2a141a", "#47202a", "#632f34"],
+    "drewno": ["#272019", "#43382c", "#5f503d"],
+    "papier": ["#47473b", "#626252", "#7f7d69"],
+    "zar": ["#2a4437", "#466a53", "#7d9c76"],
+    "lampa": ["#a99a5c", "#d6c98d", "#f0e8bd"]
+  },
+  "odmiany": ["#566264", "#5b6562", "#5a5f68", "#545f5c", "#62625f"],
+  "odmiana": 0.4, "pekniecia": 0.14, "jasnosc": 0.95,
+  "zuzycie": {"ile": 340}, "swiatlo": {"mnoz": 1.2, "dodaj": 0.07},
+  "plamy": [
+    [590, 905, 74, 22, 0.42, "#452229"], [520, 262, 70, 18, 0.5, "#452229"], [70, 640, 50, 20, 0.4, "#452229"],
+    [860, 300, 120, 28, 0.35, "#2f383c"], [1180, 620, 120, 34, 0.25, "#333c40"], [300, 1010, 130, 28, 0.35, "#2f383c"], [420, 560, 96, 30, 0.2, "#343d40"]
+  ]
+}

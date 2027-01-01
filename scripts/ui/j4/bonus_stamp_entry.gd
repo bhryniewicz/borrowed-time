@@ -1,5 +1,5 @@
 # BonusStampEntry – wejście w bonus na polu gry (autor 24.12.2026: stempel z wariantu A z nazwą bonusu): cień
-# rośnie → żelazny stempel wali w środek pola → wybuch spod gumy → odcisk bębna z czaszką i nazwą bonusu.
+# rośnie → żelazny stempel wali w środek pola → wybuch spod gumy → odcisk bębna ze znakiem firmy i nazwą bonusu.
 # Reżyseruje ReelBonus: `charge(t)` w czasie skróconego pokazu wygranej (t < 0 – sekundy do uderzenia), `start_blast()`
 # w chwili uderzenia (= start przemiany panelu), `start(at)` bez stempla („Ogranicz ruch”, wczytany zapis), `leave()`
 # po pociągnięciu wajchy. Oś `_t`: s od uderzenia.

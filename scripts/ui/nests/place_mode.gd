@@ -1,7 +1,8 @@
 # Wskazywanie gniazda (autor 27.12.2026: „klikamy Maszynę, wychodzimy na ekran główny i pokazujemy, na który slot
 # chcemy ją kupić”). `build(machine)` – po pieczątce w spisie, `move(inst)` – z druku stojącej Maszyny. Wolne gniazda
-# mają białą poświatę (01.01.2027), duch Maszyny skacze do gniazda pod kursorem, wokół niego koło zasięgu (`range_px`, 0 = cała sala), nad nim
-# karteczka z kosztem. Klik w gniazdo = `build_machine` / `move_machine` ze `slot`; odmowa pokazuje powód z logiki.
+# mają białą poświatę (01.01.2027), duch Maszyny skacze do gniazda pod kursorem, wokół niego koło zasięgu
+# (`range_px`, 0 = cała sala), nad nim karteczka z kosztem. Klik w gniazdo = `build_machine` / `move_machine` ze `slot`;
+# odmowa pokazuje powód z logiki.
 # Rezygnacja bez kosztu: Esc, prawy przycisk, klik obok gniazda (także w panel), start fali, inny ekran, koniec życia.
 # Strzałki wskazują gniazdo, Enter stawia; Enter, Spacja i PLAY nie ruszają w tym czasie fali ani automatu, bo węzeł
 # leży na całym ekranie i sam bierze klawisze. Zegara nie zatrzymuje.

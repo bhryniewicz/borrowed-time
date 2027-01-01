@@ -4,6 +4,7 @@ extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const SHUTTER := preload("res://scripts/ui/transitions/stop_shutter.gd")
+const STOP := preload("res://scripts/ui/route/route_stop.gd")
 const STEP := 1.0 / 30.0
 
 
@@ -116,3 +117,15 @@ func test_bar_starts_where_the_hidden_one_was() -> void:
 	_s.play(_scene())
 	assert_eq(_s._bar_from, Vector2(700, 16))
 	assert_true(_s._bar.visible)
+
+
+## Drzwi i pokój za nimi to jeden węzeł: wózek dojechał do drzwi, więc w Sklepie już stoi.
+func test_cart_does_not_ride_twice_to_the_same_stop() -> void:
+	assert_true(Flow.until(PhaseSystem.SHOP))
+	var rides: Array[bool] = []
+	for _i in 2:
+		var stop: Control = STOP.new()
+		add_child_autofree(stop)
+		stop._process(0.0)
+		rides.append(stop.bar.riding())
+	assert_eq(rides, [true, false] as Array[bool])

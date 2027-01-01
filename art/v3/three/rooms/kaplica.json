@@ -1,0 +1,22 @@
+{
+  "_opis": "Zdesakralizowana kaplica-krypta (piętro 5). Te same jasności co kotłownia, barwa winno-brązowa. Materiały w innej roli niż w kotłowni: rura = cegła zamurowań, wegiel = ryt na płytach i ciemne kostki, zielen = kość (czaszki, mozaika), zawor i drewno = kostki mozaiki, papier = stary wosk.",
+  "ziarno": 9,
+  "barwy": {
+    "fuga": ["#140e11", "#181114", "#1d1518"],
+    "posadzka": ["#281f22", "#392d2f", "#473a3a"],
+    "mur": ["#22191d", "#34272a", "#463538"],
+    "ciosy": ["#291f23", "#413236", "#584547"],
+    "rura": ["#25161a", "#3c2327", "#543335"],
+    "mosiadz": ["#33271f", "#4d3b2a", "#665039"],
+    "wegiel": ["#1c1518", "#241b1e", "#2c2225"],
+    "zielen": ["#40352f", "#5b4d42", "#756452"],
+    "zawor": ["#29141a", "#411c23", "#552930"],
+    "drewno": ["#20171a", "#2f2124", "#3a2a2c"],
+    "papier": ["#4a3e35", "#6b5a49", "#877360"]
+  },
+  "odmiany": ["#6b5c5c", "#735e58", "#70565f", "#625c62", "#665a66"],
+  "plamy": [
+    [702, 312, 84, 20, 0.5, "#4e2029"], [742, 326, 40, 12, 0.45, "#4e2029"], [1210, 1050, 84, 20, 0.45, "#4e2029"], [90, 470, 50, 16, 0.4, "#4e2029"],
+    [1110, 236, 90, 22, 0.45, "#3e3838"], [70, 800, 70, 54, 0.4, "#3e3838"], [520, 1046, 150, 28, 0.4, "#3e3838"], [1020, 900, 130, 34, 0.25, "#3e3838"]
+  ]
+}

@@ -10,6 +10,7 @@ const VIEW := Vector2(300, 112)  # wycinek
 const AT := Vector2(150, 74)  # gniazdo w wycinku
 const TEXT_W := 330.0
 const GAP := 14
+const LIGHT := 0.62  # wycinek jest jaśniejszy od sali – pełna poświata zlewa się w białą plamę
 
 var _glow := GLOW.new()
 
@@ -19,9 +20,7 @@ func setup(site: Dictionary) -> void:
 	name = "SiteCard"
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var style := UiTip.panel()
-	add_theme_stylebox_override(&"panel", style.get_theme_stylebox(&"panel"))
-	style.free()
+	theme_type_variation = &"PanelTooltip"  # papier UiTip – pod pismo tuszem
 	var row := UiBits.hbox(GAP)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
@@ -80,7 +79,7 @@ static func _put(w: Control, tex: Texture2D, r: Rect2, filter: int) -> void:
 
 
 func _process(delta: float) -> void:
-	_glow.ease_to(1.0, true, 1.0 if Settings.reduce_motion else minf(1.0, delta * 7.0), delta)
+	_glow.ease_to(LIGHT, true, 1.0 if Settings.reduce_motion else minf(1.0, delta * 7.0), delta)
 
 
 func _gui_input(e: InputEvent) -> void:

@@ -22,6 +22,8 @@ var _t := 0.0
 var _taught := false  # gracz zna już przejście: napis tylko po bezczynności
 var _idle := 0.0  # s bez ruchu, odkąd można iść dalej
 
+static var _last := ""  # węzeł, do którego wózek już dojechał: drzwi i Sklep za nimi to to samo miejsce trasy
+
 
 func _init() -> void:
 	name = "RouteStop"
@@ -37,8 +39,17 @@ func _ready() -> void:
 	_add_hint()
 	add_child(HudMenuCorner.new())
 	_process(0.0)
-	if ride and Run.phase != null and not Settings.reduce_motion:
+	if Run.phase == null:
+		return
+	var here := spot_key()
+	if ride and here != _last and not Settings.reduce_motion:
 		bar.arrive(Run.phase.to_json())
+	_last = here
+
+
+## Miejsce na trasie w tym życiu (RoomChoiceScreen pyta o to samo).
+static func spot_key() -> String:
+	return "%d:%d:%d" % [Run.phase.get_instance_id(), Run.phase.depth, ROUTE.spot(Run.phase.route_nodes())]
 
 
 func _process(delta: float) -> void:

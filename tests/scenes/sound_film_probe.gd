@@ -1,7 +1,8 @@
 # Film z dźwiękiem (01.01.2027, ścieżka dźwiękowa i nowe efekty): sala w przygotowaniu → PLAY, fala → zapłata →
 # dalej trasą do eventu (Dar) → odbiór → wyjście. Movie Maker zapisuje miks dźwięku do AVI (bez --audio-driver Dummy).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --path .
-#     res://tests/scenes/sound_film_probe.tscn --write-movie <avi> --fixed-fps <fps> -- [--fps=<fps>] [--prep=<s>] [--wave=<s>]
+#     res://tests/scenes/sound_film_probe.tscn --write-movie <avi> --fixed-fps <fps>
+#     -- [--fps=<fps>] [--prep=<s>] [--wave=<s>]
 extends "res://tests/scenes/boss_r1_probe.gd"
 
 const GIFT := preload("res://scripts/systems/encounters/gift.gd")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ZNAKI STEMPLA WEJŚCIA W BONUS (25.12.2026; w grze tylko `drum`, reszta to odrzucone propozycje) – rodzina A z gen_stamp_signs.py: ramka 2,06:1 + piktogram, bez słów.
 
-  drum    wielki bęben: jedno okno z czaszką między dwiema wskazówkami (dokładnie to, w co zamienia się automat),
+  drum    wielki bęben: jedno okno z odciskiem firmy (symbol bonusu; do 31.12.2026 czaszka) między dwiema wskazówkami (dokładnie to, w co zamienia się automat),
   crown   czaszka w koronie z rogami (rekord × czaszki, które wyzwalają bonus),
   sack    worek ze znakiem zapytania (nieznana nagroda),
   three   trzy czaszki, środkowa największa (układ, który wyzwala bonus).
@@ -40,7 +40,20 @@ def face(a, x, y, k=1.0, v=255):
     a.poly([p(40, -226), p(66, -176), p(48, -150), p(84, -104), p(34, -146), p(50, -176)], 255 - v)
 
 
-def drum():
+def firm(a, x, y, deg=7.0):
+    """Symbol bonusu z bębna (od 01.01.2027): odcisk UNDEVIL INC. w ramce, lekko ukośny – wycięty w tuszu."""
+    b = s.Art()
+    b.rect(x - 316, y - 168, x + 316, y + 168)
+    b.rect(x - 290, y - 142, x + 290, y + 142, 0)
+    b.text("UNDEVIL", (x - 268, y - 120, x + 268, y + 22))
+    b.rect(x - 268, y + 48, x + 44, y + 80)
+    b.rect(x - 268, y + 98, x + 44, y + 116)
+    b.text("INC.", (x + 68, y + 46, x + 268, y + 118))
+    a.im.paste(0, mask=b.im.rotate(deg, Image.BICUBIC, center=(x * s.S, y * s.S)))
+    a.d = s.ImageDraw.Draw(a.im)
+
+
+def drum(skull=False):
     a = s.Art()
     # bęben z boku: dwie tarcze, między nimi trzy pola – środkowe pełne z wyciętą czaszką, skrajne ścięte
     for q in (-1, 1):
@@ -51,7 +64,10 @@ def drum():
     a.poly([(352, 40), (1048, 40), (1064, 104), (336, 104)])
     a.poly([(352, 660), (1048, 660), (1064, 596), (336, 596)])
     a.rect(330, 132, 1070, 568)
-    face(a, 700, 344, 0.86, 0)
+    if not skull:
+        firm(a, 700, 350)
+        return a
+    face(a, 700, 344, 0.86, 0)  # dawny znak (do 31.12.2026)
     for q in (-1, 1):
         a.poly([(700 + q * 272, 290), (700 + q * 312, 350), (700 + q * 272, 410), (700 + q * 232, 350)], 0)
     return a
@@ -100,11 +116,21 @@ def to_im(rgb, al):
     return Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
-def word_parts():
+def plate():
     # pole znaku: y 67…407 px pliku; bęben (188 px wysokości) dokładnie w osi odcisku, nad linią z nazwą
     g.sign_mask = lambda W, H, q: s.fit(drum(), W, H, (W * 0.1, H * 0.196, W * 0.9, H * 0.593))
-    to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_stamp_plate.png", optimize=True)
+    rgb, al = g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)
+    rgb2, al2 = g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.1)  # w oknie bębna prawie bez przetarć:
+    y, x = np.mgrid[0:474, 0:960]  # plama nie może zjeść liter firmy
+    k = np.clip(np.minimum(np.minimum(x - 372, 588 - x), np.minimum(y - 112, 262 - y)) / 14, 0, 1)
+    al = np.asarray(al) * (1 - k) + np.asarray(al2) * k
+    k = k[..., None]
+    to_im(np.asarray(rgb) * (1 - k) + np.asarray(rgb2) * k, al).save(OUT / "bonus_stamp_plate.png", optimize=True)
     print("plate")
+
+
+def word_parts():
+    plate()
     g.sign_mask = lambda W, H, q: np.ones((H, W), np.float32)
     to_im(*g.imprint(960, 474, (7, 7, 953, 467), True, 85, g.INK_DARK, 0.7)).save(OUT / "bonus_stamp_ink.png", optimize=True)
     print("ink")

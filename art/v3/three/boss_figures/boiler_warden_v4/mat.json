@@ -26,7 +26,7 @@
   "luna_barwa": ["#3f7f62", "#62ab7c"],
   "preset": {"luna_px": 12, "luna_sila": 0.5},
   "dym": {
-    "klebow": 300, "gesciej": 1.2, "promien": 2.0, "kaptur_k": 0.85, "ciag": 0.5, "glebia": 9, "gladko": 2.2, "szpary": 0.08,
+    "klebow": 300, "gesciej": 1.2, "promien": 2.0, "kaptur_k": 0.85, "ciag": 0.5, "glebia": 9, "gladko": 3.2, "ton_gladko": 2.6, "plama_px": 260, "szpary": 0.05,
     "prog": 0.3, "okruch_px": 420, "dziura_px": 260, "obrys_px": 3.0,
     "tony": ["#2e3050", "#454a70", "#67759a", "#97abb9"], "progi": [0.34, 0.52, 0.72],
     "zielen": ["#2c5a50", "#428065", "#67ad80", "#a3dfa6"], "zielen_prog": 0.6, "zasieg": 1.15,

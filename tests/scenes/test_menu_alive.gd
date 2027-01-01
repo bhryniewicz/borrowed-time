@@ -49,3 +49,28 @@ func test_reduce_motion_is_plain_picture() -> void:
 	assert_null(_art(b).material)
 	assert_false((_art(b).get_node(^"Embers") as Control).visible)
 	assert_eq(_art(b).texture, UiAssets.texture(MenuBackdrop.STILL))
+
+
+func test_lamps_are_gold_and_flags_stay_red() -> void:
+	var im := UiAssets.texture(MenuBackdrop.STILL).get_image()
+	for f in MenuBackdrop.FLAMES:
+		var c := im.get_pixel(int(f.x), int(f.y) + 5)
+		assert_gt(c.g - c.b, 0.1, "świeca %d złota" % int(f.x))
+	var flag := im.get_pixel(826, 380)
+	assert_gt(flag.r - flag.g, 0.2, "chorągiew czerwona")
+
+
+func test_events_come_and_go() -> void:
+	var keep := MenuBackdrop._clock
+	for key: String in ["gust", "blink", "passer", "sheet"]:
+		var a: Array = DB.balance.get_value("ui.menu_anim." + key)
+		MenuBackdrop._clock = float(a[2]) + float(a[1]) * 0.5
+		assert_almost_eq(MenuBackdrop._event(key), 0.5, 0.01, key)
+		MenuBackdrop._clock = float(a[2]) + float(a[1]) + 0.1
+		assert_eq(MenuBackdrop._event(key), -1.0, key)
+	MenuBackdrop._clock = keep
+
+
+func test_embers_stay_off_the_menu_text() -> void:
+	var q := MenuBackdrop._quiet()
+	assert_true(q.encloses(Rect2(820, 404, 280, 420)), "strefa napisów: %s" % q)

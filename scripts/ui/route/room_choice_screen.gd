@@ -7,7 +7,6 @@ extends ChoiceFullscreen
 
 const FIELD := preload("res://scripts/ui/encounter/full_field.gd")
 const ROUTE_STOP := preload("res://scripts/ui/route/route_stop.gd")
-const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const SHUTTER := preload("res://scripts/ui/transitions/stop_shutter.gd")
 const SHEET := preload("res://scripts/ui/route/room_sheet.gd")
 const TITLE := "UI_ROUTE_CHOICE"
@@ -31,7 +30,7 @@ func _ready() -> void:
 func open(head: Dictionary, offers: Array) -> void:
 	super(head, offers)
 	_ready_to_pick()
-	var here := "%d:%d:%d" % [Run.phase.get_instance_id(), Run.phase.depth, ROUTE.spot(Run.phase.route_nodes())]
+	var here := ROUTE_STOP.spot_key()
 	var fresh := here != _seen
 	SHUTTER.shift(get_node(^"Field/ScreenBanner"), 0.0)  # odjechał przy poprzednich drzwiach
 	_seen = here
