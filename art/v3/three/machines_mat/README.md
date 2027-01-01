@@ -57,13 +57,13 @@ domalowywał w 2D. Takie efekty trzeba odtworzyć matowo (`<id>/mat_hook.py` na 
 | Maszyna | `hit_frame` | Zgodność | Na co uważać |
 | --- | --- | --- | --- |
 | salt_pump | 4 | – | **zrobiona** (pilot) |
-| horn_crusher | 5 | 0.93 / 0.92 | sypki stos rogów i łańcuch – w kilka brył; wpis `machine_hd_*` idzie razem |
+| horn_crusher | 5 | – | **zrobiona** (1.01.2027); stos = jeden kopiec i 6 kawałków gruzu, bez łańcucha leja; `figure.js` nadaje role (`ROLA`) po kształcie i miejscu części; żar pod walcami: `mat_hook.py`; wpis `machine_hd_*` idzie razem |
 | exorcism_bell | 2 | 0.89 / 0.89 | cztery łańcuchy i dwie zębatki to gąszcz – zostaw najwyżej po jednej; `muzzle` |
 | relic_mill | 5 | 0.89 / 0.89 | prosta; zielona roślina na tacy to nie łaska – przygaś |
-| fear_condenser | 5 | 0.85 / 0.84 | scena ma JEDNĄ pozę: proporzec, łańcuch, wskazówka, pioruny i poziom w kryształach są w `pack.py` (tabela klatek na dole) – trzeba dopisać w `zmien` i hooku; `muzzle` |
+| fear_condenser | 5 | – | **zrobiona** (01.01.2027); scena ma jedną pozę, więc proporzec, łańcuch, wskazówka, płomienie, wyładowania i dym to bryły dokładane w `figure.js` w klatkach ze starego `pack.py`; poziom strachu w kryształach i odblask prądu: `mat_hook.py` |
 | sacred_light | 5 | 0.87 / 0.82 | iskry i łuk prądu z `pack.py`; `muzzle`, `turns`, wpis `machine_hd_*` |
 | sigil_projector | 4 | 0.87 / 0.85 | **zrobiona** (01.01.2027); numer części → materiał: tabela `MAT` w `figure.js`; snop i łuki cewki to bryły dokładane tam do złapanej sceny (wzór dla innych efektów z `pack.py`), znak w soczewce i tony snopa: `mat_hook.py` |
-| penance_clock | 6 | 0.90 / 0.90 | tarcza zegara: cyfry do wyrzucenia, same kreski; pozy przez adres strony (obsłużone) |
+| penance_clock | 6 | – | **zrobiona** (1.01.2027); łuki prądu (mat 11) pogrubione w `zmien` ×3.1, bo cieńsze giną w skali gry; rozjaśnienie cewki, kuli i szkła przy ciosie: `mat_hook.py` |
 | resonance_cage | 4 | – | **zrobiona** (1.01.2027); żar, zieleń, światło latarni, twarz duszka i rozbłysk pierścieni: `mat_hook.py`; każda część ma własny numer `mat` – używaj go zamiast `czesci`, bo `zmien` z `false` przesuwa numery części |
 | mist_compressor | 5 | 0.92 / 0.86 | kłęby mgły z `pack.py`; `mat` daje numer części (99) |
 | soul_separator | 4 | 0.88 / 0.89 | duch jest bryłą; znaki na pierścieniach – do wyrzucenia |

@@ -21022,11 +21022,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_exorcism_bell.tres",
       "animations": [
         "idle",
@@ -21035,7 +21035,7 @@
       "fps": 10.0,
       "hit_frame": 2,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
+      "source": "three.js: art/v3/three/machines_mat/exorcism_bell/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/exorcism_bell/)",
       "note": "pułapka, rodzina mech",
       "muzzle": [
         120,
@@ -21052,13 +21052,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/exorcism_bell/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/exorcism_bell/)",
       "note": "obrys celu"
     },
     {
@@ -22046,10 +22046,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
+      "source": "three.js: art/v3/three/machines_mat/exorcism_bell/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/exorcism_bell/)",
       "note": "taśma idle"
     },
     {
@@ -22079,10 +22079,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_exorcism_bell",
+      "source": "three.js: art/v3/three/machines_mat/exorcism_bell/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/exorcism_bell/)",
       "note": "taśma work"
     },
     {
@@ -32004,7 +32004,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_8/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "kolec wyrwany z pleców bossa 8; ostrze na dole"
     },
     {
@@ -32020,7 +32020,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_8/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "obręcz bossa 8 na oznaczonym gnieździe (shaders/boss_fx_turned_back_ring.gdshader)"
     },
     {
@@ -32036,7 +32036,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/bossy/boss_8/fx/fx.py (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "pęknięcia posadzki pod kolcem bossa 8"
     },
     {
@@ -32228,7 +32228,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/bossy/boss_8/fx/fx.py (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "gruz przed kolcem bossa 8"
     },
     {
@@ -32248,7 +32248,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "Boss losowy 8 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -32303,7 +32303,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "spoczynek: ciężki oddech, kolce wysuwają się po kolei; raz na pętlę kark drga, jakby chciał się odwrócić"
     },
     {
@@ -32359,7 +32359,7 @@
       "figure_h": 346,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "chód tyłem, kulawy: obręcz i kolce ciągną go pierwsze, głowa i wleczony płaszcz zostają z tyłu"
     },
     {
@@ -32406,7 +32406,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "cios: sięga za siebie, wyrywa kolec z pleców, dźga nim i wbija go sobie z powrotem; hit_frame = pchnięcie"
     },
     {
@@ -32445,7 +32445,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "trafienie: wygina się, kolce drgają w ranach, krew, płaszcz pęka i się zbiera"
     },
     {
@@ -32500,7 +32500,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
       "note": "śmierć: kolce wypadają jeden po drugim, pusty płaszcz opada (hit_frame = o posadzkę), obręcz się odtacza, wszystko się rozsypuje"
     },
     {

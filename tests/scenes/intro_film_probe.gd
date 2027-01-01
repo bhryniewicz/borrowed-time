@@ -34,8 +34,9 @@ func _run() -> void:
 			_log("druk szkolenia")
 			await _wait(2.2)
 			await _shot("2_szkolenie")
-			await _press(ask.choices[1])
-			_log("klik NIE")
+			if is_instance_valid(ask):  # druk z poprzedniego kliku właśnie znika
+				await _press(ask.choices[1])
+				_log("klik NIE")
 			await _wait(0.5)
 		cs = _find(CharacterSelectScreen) as CharacterSelectScreen
 		await _wait(0.1)

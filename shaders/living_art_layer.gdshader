@@ -111,7 +111,7 @@ void fragment() {
 	float own = 1.0;
 	if (finger >= 0) {
 		vec2 part = textureLod(rig_map, src / art_px * vec2(0.5, 1.0), 0.0).rg;
-		own = max(step(abs(part.r * 255.0 / 40.0 - float(finger)), 0.5), step(part.g, 0.06)); // szew dłoni na zakładkę
+		own = max(step(abs(part.r * 255.0 / 40.0 - float(finger)), 0.5), step(part.g, 0.02)); // szew dłoni na zakładkę
 	}
 	COLOR = vec4(col, art.a * own);
 }

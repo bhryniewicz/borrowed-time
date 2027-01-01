@@ -475,7 +475,7 @@ class _Host:
 			return
 		_pending.append({"id": int(p.get("machine", -1)), "family": StringName(str(p.get("family", "")))})
 
-	func _process(_d: float) -> void:
+	func _process(d: float) -> void:
 		if _pending.is_empty() or floor_view == null:
 			return
 		for i in range(_pending.size() - 1, -1, -1):
@@ -483,14 +483,29 @@ class _Host:
 			var v := floor_view.view(int(q["id"]))
 			if v == null:
 				continue
-			_pending.remove_at(i)
 			if build_fx != null:
-				_build(v)
+				_hide(v)
+				q["wait"] = float(q.get("wait", 0.0)) + d
+				if not _covered() or float(q["wait"]) >= WAIT_MAX_S:
+					_pending.remove_at(i)
+					_build(v)
 				continue
+			_pending.remove_at(i)
 			var fx := MachineSummonFx.new()
 			add_child(fx)
 			fx.start(v, q["family"], get_viewport_rect().position.y)
 			_fx[int(q["id"])] = fx
+
+	## Krata zamykanej zakładki jeszcze zasłania salę.
+	func _covered() -> bool:
+		var tl := TransitionLayer.instance
+		return is_instance_valid(tl) and tl.active()
+
+	## Maszyna czeka ukryta – na odsłonięcie sali i na koniec wbudowania.
+	func _hide(v: MachineView) -> void:
+		if not _builds.has(v.machine_id):
+			_builds[v.machine_id] = null
+			v.art_node().self_modulate.a = 0.0
 
 	## Wbudowanie: `play(punkt podstawy w układzie warstwy, id definicji)`, Maszyna czeka ukryta do `finished`.
 	func _build(v: MachineView) -> void:
@@ -498,7 +513,6 @@ class _Host:
 		var mid := v.machine_id
 		add_child(fx)
 		_builds[mid] = fx
-		v.art_node().self_modulate.a = 0.0
 		fx.connect(&"finished", _show.bind(mid), CONNECT_ONE_SHOT)
 		get_tree().create_timer(BUILD_MAX_S).timeout.connect(_show.bind(mid))
 		var foot := v.get_global_transform() * Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)

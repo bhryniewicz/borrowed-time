@@ -2,7 +2,7 @@
 # tylko od zegara pętli, więc pętla nie ma szwu. Źródło: {from: [x, y, rozrzut x, rozrzut y], go: [x, y] droga (px),
 # size: [początek, koniec], n: ile kłębów naraz, life_s, alpha, light: jasność, out: 0…1 ile widać poza szkłem,
 # burst_s: 0 = stale, inaczej co ile sekund wybuch trwający `life_s`, over: true = przed postacią}.
-extends Control
+extends Node2D
 
 const SHADER := preload("res://shaders/living_art_smoke.gdshader")
 const SHEET := 2  # kłęby w pliku: 2 × 2
@@ -13,12 +13,14 @@ var _loop_s := 60.0
 var _force := 0.0
 var _sources: Array
 var _tex: Texture2D
+var _points: PackedVector2Array
+var _colors: PackedColorArray
+var _uvs: PackedVector2Array
 
 
 func _init(tex: Texture2D, sources: Array, uniforms: Dictionary) -> void:
 	_tex = tex
 	_sources = sources
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
@@ -35,7 +37,11 @@ func show_at(clock: float, loop_s: float, force: float, flash: float) -> void:
 	queue_redraw()
 
 
+## Wszystkie kłęby jedną siatką. Węzeł to Node2D: Control o rozmiarze 0 nie rysuje się wcale.
 func _draw() -> void:
+	_points.clear()
+	_colors.clear()
+	_uvs.clear()
 	for s in _sources.size():
 		var src: Dictionary = _sources[s]
 		var life := float(src["life_s"])
@@ -50,6 +56,13 @@ func _draw() -> void:
 			var u := fmod(t, every) / life
 			if u < 1.0:
 				_puff(src, u, float(s * 97 + i * 13) + floorf(t / every) * 7.0)
+	if _points.is_empty():
+		return
+	var order := PackedInt32Array()
+	for q in range(0, _points.size(), 4):
+		order.append_array([q, q + 1, q + 2, q, q + 2, q + 3])
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), order, _points, _colors, _uvs,
+		PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
 
 
 func _puff(src: Dictionary, u: float, key: float) -> void:
@@ -71,9 +84,9 @@ func _puff(src: Dictionary, u: float, key: float) -> void:
 	var y := x.orthogonal() * -1.0
 	var cell := Vector2(floorf(a * SHEET), floorf(c * SHEET)) / SHEET
 	var step := Vector2.ONE / SHEET
-	draw_primitive(PackedVector2Array([at - x - y, at + x - y, at + x + y, at - x + y]),
-		PackedColorArray([col, col, col, col]),
-		PackedVector2Array([cell, cell + Vector2(step.x, 0), cell + step, cell + Vector2(0, step.y)]), _tex)
+	_points.append_array([at - x - y, at + x - y, at + x + y, at - x + y])
+	_colors.append_array([col, col, col, col])
+	_uvs.append_array([cell, cell + Vector2(step.x, 0), cell + step, cell + Vector2(0, step.y)])
 
 
 static func _hash(v: float) -> float:

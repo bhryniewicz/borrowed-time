@@ -23,6 +23,6 @@ void fragment() {
 	vec3 here = textureLod(plate, at, 0.0).rgb;
 	// kłąb: cień spodu i światło wierzchu, zmieszane z barwą miejsca, żeby siedział w obrazie
 	vec3 lit = air * mix(0.55, 1.25, smoothstep(0.15, 0.8, puff.r)) * tint.r;
-	lit = mix(lit, here * (0.6 + puff.r), 0.3) + air * flash * 0.35;
+	lit = mix(lit, here * (0.7 + puff.r), 0.4) + air * flash * 0.35;
 	COLOR = vec4(lit, puff.a * tint.a * max(room.r, room.g * tint.g));
 }

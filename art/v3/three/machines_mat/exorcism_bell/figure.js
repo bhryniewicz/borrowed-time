@@ -86,7 +86,7 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_ex
     if (r === N.obrecz && g.radiusTop) s.set(1.15, 1.4, 1.15);
     if (r === N.warga) { const dol = m.position.y < -30; s.set(1, 1, dol ? 1.5 : 1.3); }
     if (r === N.zebatka) {
-      if (m.geometry.type === 'ExtrudeGeometry') { m.geometry = kolo(12.6, 10, 4); }
+      if (m.geometry.type === 'ExtrudeGeometry') { m.geometry = kolo(10.2, 9, 4); m.parent.position.y = 90; }
       else { const x = m.parent.position.x; if (x === 31.5) s.set(2.1, 1, 2.1); else if (x === 33) s.set(3.1, .9, 3.1); else s.set(1.7, 1.1, 1.7); }
     }
     if (r === N.lancuch) { s.set(1.65, 2.05, 1.7); m.rotation.y = 0; }

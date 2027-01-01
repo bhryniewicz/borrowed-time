@@ -35,7 +35,7 @@ var _pic: TextureRect
 var _mat := ShaderMaterial.new()
 var _look := Vector2.ZERO
 var _parts: Dictionary[String, ShaderMaterial] = {}  # arm, head, hand0…hand5 (łapa to siatka na palec)
-var _smoke: Array[Control] = []
+var _smoke: Array[Node2D] = []
 
 
 func _init(pic: TextureRect, values: Dictionary) -> void:
