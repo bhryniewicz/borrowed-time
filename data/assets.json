@@ -21101,11 +21101,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_sacred_light.tres",
       "animations": [
         "idle",
@@ -21114,7 +21114,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
+      "source": "three.js: art/v3/three/machines_mat/sacred_light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sacred_light/)",
       "note": "pułapka, rodzina tesla",
       "muzzle": [
         156,
@@ -21132,13 +21132,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/sacred_light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sacred_light/)",
       "note": "obrys celu"
     },
     {
@@ -21151,10 +21151,10 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
+      "source": "three.js: art/v3/three/machines_mat/sacred_light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sacred_light/)",
       "note": "pułapka, rodzina tesla; duży kadr"
     },
     {
@@ -21244,11 +21244,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_penance_clock.tres",
       "animations": [
         "idle",
@@ -21257,7 +21257,7 @@
       "fps": 10.0,
       "hit_frame": 6,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
+      "source": "three.js: art/v3/three/machines_mat/penance_clock/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/penance_clock/)",
       "note": "pułapka, rodzina tesla"
     },
     {
@@ -21270,13 +21270,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/penance_clock/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/penance_clock/)",
       "note": "obrys celu"
     },
     {
@@ -22171,10 +22171,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
+      "source": "three.js: art/v3/three/machines_mat/sacred_light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sacred_light/)",
       "note": "taśma idle"
     },
     {
@@ -22204,10 +22204,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sacred_light",
+      "source": "three.js: art/v3/three/machines_mat/sacred_light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sacred_light/)",
       "note": "taśma work"
     },
     {
@@ -22329,10 +22329,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
+      "source": "three.js: art/v3/three/machines_mat/penance_clock/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/penance_clock/)",
       "note": "taśma idle"
     },
     {
@@ -22362,10 +22362,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_penance_clock",
+      "source": "three.js: art/v3/three/machines_mat/penance_clock/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/penance_clock/)",
       "note": "taśma work"
     },
     {
