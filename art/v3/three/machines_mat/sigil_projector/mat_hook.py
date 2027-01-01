@@ -21,8 +21,9 @@ def farba(img, b, grupy, hx):
     f = grupy['snop']
     if f.any():
         gl = cv2.GaussianBlur(cv2.distanceTransform(f.astype(np.uint8), cv2.DIST_L2, 5), (0, 0), 1.2 * b['K']) / b['K']
+        sk = min(1, gl.max() / 13)                                # mały kłąb też ma jasny środek
         for px, kol in SNOP:
-            img[f & (gl >= px)] = hx(kol)
+            img[f & (gl >= px * sk)] = hx(kol)
     m, r = grupy['soczewka'], b['r']
     if not m.any():
         return img

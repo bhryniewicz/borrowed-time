@@ -20768,11 +20768,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_horn_crusher.tres",
       "animations": [
         "idle",
@@ -20781,7 +20781,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
+      "source": "three.js: art/v3/three/machines_mat/horn_crusher/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/horn_crusher/)",
       "note": "pułapka, rodzina mech"
     },
     {
@@ -20794,13 +20794,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/horn_crusher/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/horn_crusher/)",
       "note": "obrys celu"
     },
     {
@@ -20813,10 +20813,10 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
+      "source": "three.js: art/v3/three/machines_mat/horn_crusher/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/horn_crusher/)",
       "note": "pułapka, rodzina mech; duży kadr"
     },
     {
@@ -20975,11 +20975,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_relic_mill.tres",
       "animations": [
         "idle",
@@ -20988,7 +20988,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
+      "source": "three.js: art/v3/three/machines_mat/relic_mill/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/relic_mill/)",
       "note": "pułapka, rodzina mech"
     },
     {
@@ -21001,13 +21001,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/relic_mill/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/relic_mill/)",
       "note": "obrys celu"
     },
     {
@@ -21036,11 +21036,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_fear_condenser.tres",
       "animations": [
         "idle",
@@ -21049,7 +21049,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
+      "source": "three.js: art/v3/three/machines_mat/fear_condenser/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/fear_condenser/)",
       "note": "pułapka, rodzina tesla",
       "muzzle": [
         120,
@@ -21066,13 +21066,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/fear_condenser/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/fear_condenser/)",
       "note": "obrys celu"
     },
     {
@@ -21183,11 +21183,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
       "animations": [
         "idle",
@@ -21196,7 +21196,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+      "source": "three.js: art/v3/three/machines_mat/sigil_projector/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sigil_projector/)",
       "note": "pułapka, rodzina tesla"
     },
     {
@@ -21209,13 +21209,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/sigil_projector/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sigil_projector/)",
       "note": "obrys celu"
     },
     {
@@ -21305,11 +21305,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_resonance_cage.tres",
       "animations": [
         "idle",
@@ -21318,7 +21318,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
+      "source": "three.js: art/v3/three/machines_mat/resonance_cage/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/resonance_cage/)",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -21331,13 +21331,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/resonance_cage/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/resonance_cage/)",
       "note": "obrys celu"
     },
     {
@@ -21776,10 +21776,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
+      "source": "three.js: art/v3/three/machines_mat/horn_crusher/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/horn_crusher/)",
       "note": "taśma idle"
     },
     {
@@ -21809,10 +21809,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_horn_crusher",
+      "source": "three.js: art/v3/three/machines_mat/horn_crusher/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/horn_crusher/)",
       "note": "taśma work"
     },
     {
@@ -22013,10 +22013,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
+      "source": "three.js: art/v3/three/machines_mat/relic_mill/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/relic_mill/)",
       "note": "taśma idle"
     },
     {
@@ -22046,10 +22046,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_relic_mill",
+      "source": "three.js: art/v3/three/machines_mat/relic_mill/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/relic_mill/)",
       "note": "taśma work"
     },
     {
@@ -22092,10 +22092,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
+      "source": "three.js: art/v3/three/machines_mat/fear_condenser/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/fear_condenser/)",
       "note": "taśma idle"
     },
     {
@@ -22125,10 +22125,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_fear_condenser",
+      "source": "three.js: art/v3/three/machines_mat/fear_condenser/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/fear_condenser/)",
       "note": "taśma work"
     },
     {
@@ -22250,10 +22250,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+      "source": "three.js: art/v3/three/machines_mat/sigil_projector/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sigil_projector/)",
       "note": "taśma idle"
     },
     {
@@ -22283,10 +22283,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+      "source": "three.js: art/v3/three/machines_mat/sigil_projector/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sigil_projector/)",
       "note": "taśma work"
     },
     {
@@ -22408,10 +22408,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
+      "source": "three.js: art/v3/three/machines_mat/resonance_cage/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/resonance_cage/)",
       "note": "taśma idle"
     },
     {
@@ -22441,10 +22441,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_resonance_cage",
+      "source": "three.js: art/v3/three/machines_mat/resonance_cage/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/resonance_cage/)",
       "note": "taśma work"
     },
     {

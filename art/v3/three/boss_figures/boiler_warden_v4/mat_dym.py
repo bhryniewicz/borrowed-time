@@ -16,7 +16,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE + '/../_mat', HERE]
 import mat_look
-from dym import Dym, H, K, N1, N2, RUCH, TAU, W, key, sm
+from dym import Dym, H, K, RUCH, W, key, sm
 
 CFG = json.load(open(HERE + '/mat.json'))
 D, P, hx = CFG['dym'], mat_look.preset('mat_b2', CFG), mat_look.hx
@@ -27,68 +27,89 @@ blur = lambda a, s: cv2.GaussianBlur(a.astype(np.float32), (0, 0), s)
 
 
 class Mat(Dym):
+    def __init__(s, raw):
+        super().__init__(raw)
+        p, ok = s.poz('idle', 0)[:, :2], ~(((s.mat == 4) & (s.y0 < 150)) | (s.mat == 12))
+        s.nr, d = [], np.where(ok, 1e9, -1)                                 # kłęby rysowane: równo rozsiane po ciele, zawsze te same
+        gest = np.where(s.y0 < 165, D['gesciej'], 1.)                       # kaptur, barki i ręce drobniej niż suknia
+        while len(s.nr) < D['klebow']:
+            k = int(np.argmax(d * gest))
+            s.nr.append(k)
+            d = np.where(ok, np.minimum(d, np.hypot(*(p - p[k]).T)), -1)
+        s.id = {float(s.r1[k]): k for k in s.nr}
+
     def pola(s, tape, i):
-        """Gładkie pola klatki w kratce 2 px: krycie, ton, zieleń, pustka kaptura (jak Dym.klatka, ze spokojniejszymi pasmami)."""
-        C, T, Z = s.pole(tape, i)
-        n, h = len(s.P[tape]), i / RUCH[tape]['zycie'] * TAU
-        yy, xx = np.mgrid[0:H + 40, 0:W + 40].astype(np.float32)
-        luz = 1 - sm(.35, .95, blur(C, 4))
-        at = lambda N, f, a, b: N[((yy * f + b) % 512).astype(int) & 511, ((xx * f + a) % 512).astype(int) & 511] - .5
-        ax = at(N1, 1.3, 26 * np.cos(h), 26 * np.sin(h)) * 15
-        ay = at(N2, 1.3, 26 * np.cos(h + 1) + 90, 26 * np.sin(h + 1)) * 13
-        k = .18 + .95 * luz
-        C, T, Z = (cv2.remap(m, xx + blur(ax * k, 2), yy + blur(ay * k, 2), cv2.INTER_LINEAR)[20:20 + H, 20:20 + W] for m in (C, T, Z))
-        yy, xx = yy[:H, :W], xx[:H, :W]
-        C, T, Z = s.pasma(tape, i, n, h, xx, yy, C, T, Z)
-        ra = np.minimum.reduce([xx, W - 1 - xx, yy, H - 1 - yy])            # przed brzegiem kadru dym się kończy
-        C, T, Z = (m * sm(3, 16, ra) for m in (C, T, Z))
-        g = D['gladko']
-        c = blur(C, g)
-        T = blur(T, g) / np.maximum(c, .06)
-        k = (s.mat == 4) & (s.y0 < 150)                                     # pustka: elipsa przez kłęby wnętrza kaptura
-        p = s.poz(tape, i)[k][:, :2] / K
-        m = p.mean(0)
-        w, V = np.linalg.eigh(np.cov((p - m).T))
-        d = np.stack([xx - m[0], yy - m[1]], -1) @ V / (np.sqrt(w) * (2.15, 2.0))
-        d = np.hypot(d[..., 0], d[..., 1])
-        x, y = (int(np.clip(v, 8, 200)) for v in m)
-        zyw = float(np.clip(C[y - 8:y + 8, x - 8:x + 8].mean() * 1.5 - .15, 0, 1)) * (key(i, (9, 1), (13.5, 0)) if tape == 'die' else 1)
-        gy, gx = np.gradient(blur(C, 2.5))
-        for x, y, r, sila in s.swiatla(tape, i):                            # zielony odblask latarni i ognia
-            dx, dy = x / K - xx, y / K - yy
+        """Pola klatki w kratce 2 px: wypukłość chmury h, krycie F, ton, zieleń; do tego pustka kaptura."""
+        o = np.array([q for q in s.kleby(tape, i) if float(np.float32(q[10])) in s.id or len(q) and q[8] > .2], np.float32)
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        F, h, T, w, E = np.zeros((H, W)), np.full((H, W), -30.), np.zeros((H, W)), np.full((H, W), 1e-3), np.zeros((H, W))
+        for o_ in o:
+            cx, cy, z, r, dl, kat, a, ton, zie = o_[:9]
+            szpon = zie > .2
+            r = r / K * (1.3 if szpon else D['promien'] * (D['kaptur_k'] if s.y0[s.id[float(np.float32(o_[10]))]] < 150 else 1)) * np.clip(a / (.35 if szpon else .5), 0, 1) ** .5
+            if r < 2:
+                continue
+            cx, cy, dl = cx / K, cy / K, 1 + (dl - 1) * D['ciag']
+            R = int(r * dl * 1.3) + 2
+            q = np.s_[max(0, int(cy) - R):max(0, int(cy) + R + 1), max(0, int(cx) - R):max(0, int(cx) + R + 1)]
+            dx, dy, c, n = x[q] - cx, y[q] - cy, np.cos(kat), np.sin(kat)
+            if not dx.size:
+                continue
+            u, v = (dx * c + dy * n) / dl, -dx * n + dy * c
+            v = v * (1 + .55 * (dl - 1) * np.clip(u / r, 0, 1))             # smuga zwęża się ku końcowi
+            b = 1 - (u * u + v * v) / (r * r)
+            F[q] += np.clip(b + .25, 0, None) ** 2
+            g = np.where(b > 0, r * np.sqrt(np.clip(b, 0, 1)) + z * D['glebia'], -30)
+            k = np.exp(np.clip((g - h[q]) / 1.6, -30, 30))                  # miękkie maksimum: sąsiednie kłęby zlewają się w grzbiety
+            k = k / (1 + k)
+            h[q] = np.maximum(h[q], g) + .8 * np.exp(-np.abs(g - h[q]) / 1.6) * (g > -30) * (h[q] > -30)
+            T[q], E[q] = T[q] * (1 - k) + ton * k, E[q] * (1 - k) + zie * k
+        ra = np.minimum.reduce([x, W - 1 - x, y, H - 1 - y])                # przed brzegiem kadru dym się kończy
+        F = F * sm(2, 12, ra)
+        f = blur(F, 1.)
+        h = blur(np.maximum(h, -14), D['gladko'])
+        ny, nx = np.gradient(h)
+        nz = 1 / np.sqrt(1 + nx * nx + ny * ny)
+        lam = (.50 * nx + .66 * ny + .56) * nz
+        T = .5 * lam + .22 + blur(T, 4) * .6 - np.clip(blur(h, 6) - h, 0, 4) * D['szpary'] + .16 * (1 - sm(40, 150, y))
+        T, Z = blur(T, 1.3), blur(E, 1.5) * 1.7
+        for px, py, r, sila in s.swiatla(tape, i):                          # zielone światło: bok kłębu zwrócony do ognia i latarni
+            dx, dy = px / K - x, py / K - y
             e = np.hypot(dx, dy) + 1
-            f = np.exp(-(e * K / r) ** 2) * sila
-            ku = np.clip(-(gx * dx + gy * dy) / e * 9, -.5, 1)
-            Z, T = Z + f * (.75 + .5 * ku), T + f * (.20 + .22 * ku)
-        by, bx = np.gradient(blur(C, 7))
-        T = T + np.clip((bx * .6 + by * .8) * 6, -.16, .22)                  # światło z góry-lewej na całej bryle chmury
-        return c, T, blur(Z, g), d, zyw
+            g = np.exp(-(e * K / (r * D['zasieg'])) ** 2) * sila
+            ku = np.clip(-(nx * dx + ny * dy) / e * nz * .9 + .35 * nz, 0, 1)
+            Z, T = Z + g * (.25 + 1.1 * ku), T + g * .45 * ku
+        k = (s.mat == 4) & (s.y0 < 150)                                     # pustka: elipsa przez kłęby wnętrza kaptura
+        p = s.poz(tape, i - .12 * RUCH[tape]['zycie'])[k][:, :2] / K    # kłęby kaptura spóźniają się tak samo
+        m = p.mean(0) + np.float32(D['pustka_xy']) / K
+        w_, V = np.linalg.eigh(np.cov((p - m).T))
+        d = np.stack([x - m[0], y - m[1]], -1) @ V / (np.sqrt(w_) * D['pustka_k'])
+        X, Y = (int(np.clip(v, 8, 200)) for v in m)
+        zyw = float(np.clip(f[Y - 6:Y + 6, X - 6:X + 6].mean() * 1.2 - .2, 0, 1)) * (key(i, (9, 1), (13.5, 0)) if tape == 'die' else 1)
+        return f, T, Z, np.hypot(d[..., 0], d[..., 1]), zyw
 
 
 def dym(M, tape, i):
-    """RGBA dymu i maska „przed metalem”, w S× taśmy."""
+    """Barwa i maska dymu w S× taśmy."""
     c, T, Z, d, zyw = M.pola(tape, i)
     up = lambda a: cv2.resize(a.astype(np.float32), (TW * S, (TH + 1) * S), interpolation=cv2.INTER_CUBIC)[:TH * S]
     c, T, Z, d = up(c), up(T), up(Z), up(d)
     sil = (c > D['prog']).astype(np.uint8)
-    for a, px in ((sil, D['okruch_px']), (None, D['dziura_px'])):            # bez okruchów i bez dziurek
-        b = sil if a is not None else 1 - sil
+    for pelne, px in ((1, D['okruch_px']), (0, D['dziura_px'])):            # bez okruchów i bez dziurek
+        b = (sil == pelne).astype(np.uint8)
         _, lab, st, _ = cv2.connectedComponentsWithStats(b, connectivity=4)
-        small = (st[:, cv2.CC_STAT_AREA] < px * S * S)[lab] & (b > 0)
-        sil[small] = 0 if a is not None else 1
-    hole = (d < zyw * 1.02) & (zyw > .3)
-    sil |= hole.astype(np.uint8)
+        sil[(st[:, cv2.CC_STAT_AREA] < px * S * S)[lab] & (b > 0)] = 1 - pelne
+    hole = (d < 1) & (zyw > .3) & (sil > 0)
     img = np.zeros((*sil.shape, 3), np.float32)
     ton = sum((T > p).astype(int) for p in D['progi'])
-    for tony, k in ((D['tony'], Z <= D['zielen_progi'][0]), (D['zielen'], Z > D['zielen_progi'][0])):
+    ziel = Z > D['zielen_prog']
+    for tony, k in ((D['tony'], ~ziel), (D['zielen'], ziel)):
         img[k] = np.stack([hx(x) for x in tony])[ton[k]]
     img = blur(img, .35 * S)
     dist = cv2.distanceTransform(sil, cv2.DIST_L2, 5)
     gr = cv2.dilate(dist, mat_look.disk(int(D['obrys_px'] * S * 1.5)))
-    ink = dist < np.minimum(D['obrys_px'] * S, gr * .5)
-    rim = (d < zyw * 1.02 + .16) & (zyw > .3)
-    img[ink | (rim & ~hole)] = hx(P['kontur'])
     img[hole] = hx(D['pustka'])
+    img[dist < np.minimum(D['obrys_px'] * S, gr * .5)] = hx(P['kontur'])
     return img, sil
 
 

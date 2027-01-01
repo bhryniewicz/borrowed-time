@@ -19,6 +19,7 @@
 # Logicznie Maszyna stoi od razu (to tylko widok). Gdy uderzy w trakcie (`trap_effect`), efekt przeskakuje do wygaszenia
 # (Maszyna od razu cała) – gra się nie blokuje. Przy rozbiórce i nowym życiu efekt znika. Nie gra przy Maszynie
 # startowej (`free`), wczytaniu zapisu (brak `machine_built`) ani po śmierci.
+# 01.01.2027: gdy jest animacja wbudowania (BUILD_FX, osobny komponent), po zakupie gra ona zamiast promienia.
 # Losowość iskier – deterministyczny skrót `_h` (bez randi/randf). Kolory tylko Pal (lerp/alfa). Nic nie liczy.
 class_name MachineSummonFx
 extends Control
@@ -29,6 +30,8 @@ const DIM_SHADER := preload("res://shaders/summon_dim.gdshader")
 const DISSOLVE_SHADER := preload("res://shaders/summon_dissolve.gdshader")
 const SMOKE_SHADER := preload("res://shaders/reel_winfx_smoke.gdshader")
 
+const BUILD_FX := "res://scripts/ui/machine_build_fx.gd"
+const BUILD_MAX_S := 4.0  # Maszyna nie może zostać ukryta, gdyby `finished` nie przyszło
 const STRIKE_S := 0.25  # koniec zapowiedzi – rdzeń rusza z góry
 const IMPACT_S := 0.33  # rdzeń dotyka posadzki
 const OPEN_S := 0.45  # kolumna na pełnej szerokości
@@ -453,10 +456,14 @@ class _Host:
 	var floor_view: FloorView
 	var _pending: Array[Dictionary] = []
 	var _fx: Dictionary = {}  # machine id → MachineSummonFx
+	var _builds: Dictionary = {}  # machine id → animacja wbudowania (BUILD_FX)
+	var build_fx: GDScript = null
 
 	func _ready() -> void:
 		name = "SummonFx"
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if ResourceLoader.exists(BUILD_FX):
+			build_fx = load(BUILD_FX) as GDScript
 		EventBus.machine_built.connect(_on_built)
 		EventBus.trap_effect.connect(func(p: Dictionary) -> void: _fast(int(p.get("machine", -1))))
 		EventBus.machine_dismantled.connect(func(p: Dictionary) -> void: _drop(int(p.get("machine", -1))))
@@ -477,10 +484,36 @@ class _Host:
 			if v == null:
 				continue
 			_pending.remove_at(i)
+			if build_fx != null:
+				_build(v)
+				continue
 			var fx := MachineSummonFx.new()
 			add_child(fx)
 			fx.start(v, q["family"], get_viewport_rect().position.y)
 			_fx[int(q["id"])] = fx
+
+	## Wbudowanie: `play(punkt podstawy w układzie warstwy, id definicji)`, Maszyna czeka ukryta do `finished`.
+	func _build(v: MachineView) -> void:
+		var fx: Node = build_fx.new()
+		var mid := v.machine_id
+		add_child(fx)
+		_builds[mid] = fx
+		v.art_node().self_modulate.a = 0.0
+		fx.connect(&"finished", _show.bind(mid), CONNECT_ONE_SHOT)
+		get_tree().create_timer(BUILD_MAX_S).timeout.connect(_show.bind(mid))
+		var foot := v.get_global_transform() * Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)
+		fx.call(&"play", get_global_transform().affine_inverse() * foot, StringName(str(v.machine.get("def", ""))))
+
+	func _show(mid: int) -> void:
+		if not _builds.has(mid):
+			return
+		var fx: Variant = _builds[mid]
+		_builds.erase(mid)
+		if is_instance_valid(fx):
+			(fx as Node).queue_free()
+		var v := floor_view.view(mid)
+		if v != null:
+			v.art_node().self_modulate.a = 1.0
 
 	## Efekt dla Maszyny (testy, sonda); null – brak.
 	func fx_for(machine_id: int) -> MachineSummonFx:
@@ -491,6 +524,7 @@ class _Host:
 		return _pending.size()
 
 	func _fast(mid: int) -> void:
+		_show(mid)
 		var f := fx_for(mid)
 		if f != null:
 			f.finish_fast()
@@ -499,6 +533,7 @@ class _Host:
 				_pending.remove_at(i)
 
 	func _drop(mid: int) -> void:
+		_show(mid)
 		var f := fx_for(mid)
 		if f != null:
 			f.queue_free()
@@ -506,6 +541,8 @@ class _Host:
 
 	func _clear() -> void:
 		_pending.clear()
+		for mid: int in _builds.keys():
+			_show(mid)
 		for f: Variant in _fx.values():
 			if is_instance_valid(f):
 				(f as Node).queue_free()

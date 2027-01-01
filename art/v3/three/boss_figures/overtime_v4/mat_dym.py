@@ -21,12 +21,12 @@ T = {'idle': (24, 10, 1), 'walk': (24, 12, 1), 'attack': (16, 14, 0), 'hit': (8,
 WIATR = {'idle': (-20, 44), 'walk': (-95, 22), 'attack': (-40, 20), 'hit': (-30, 20), 'die': (-12, 30)}              # px taśmy/s dla oderwanych obłoczków (y w górę)
 # skupisko = jeden obiekt dla konturu: numer części w buforze, materiał (grupa w mat.json), płaty, mnożnik promienia
 SKUPISKA = {
-    'tyl': (201, 20, [13, 14, 15, 16], 1.0), 'tyl_g': (202, 20, [12], .95),
-    'pod_l': (203, 21, [17, 18, 19, 20], 1.05), 'pod_p': (204, 21, [29, 30, 31], 1.05),
-    'smugi': (205, 20, [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], 1.7), 'dalekie': (206, 21, [70, 71, 72, 73, 74], 1.7),
-    'tors_l': (207, 22, [38, 39], 1.0), 'tors_p': (208, 22, [40], 1.0),
+    'tyl': (201, 20, [13, 14, 15, 16], 1.25), 'tyl_g': (202, 20, [12], .95),
+    'pod_l': (203, 21, [17, 19, 20], 1.25), 'pod_p': (204, 21, [29, 31], 1.35),
+    'smugi': (205, 20, [41, 43, 45, 47, 49, 51], 1.9), 'dalekie': (206, 21, [70, 71, 72, 73, 74], 1.9),
+    'tors_l': (207, 22, [38], 1.3), 'tors_p': (208, 22, [40], 1.3),
     'ramie_l': (209, 23, [26], 1.0), 'ramie_p': (210, 23, [37], 1.0),
-    'bark_l': (211, 23, [82], .95), 'bark_p': (212, 23, [83], .95), 'kaptur': (213, 24, [84], 1.0)}
+    'bark_l': (211, 23, [82], 1.05), 'bark_p': (212, 23, [83], 1.1), 'kaptur': (213, 24, [84], 1.0)}
 GLADKIE = {84}                                                             # jeden rząd gęstych kul = gładka bryła
 OBLOKI = [(13, .97), (14, .97), (15, .97), (16, .97), (17, .95), (18, .97), (18, .8), (19, .97), (20, .97), (29, .97), (30, .95), (31, .97), (38, .97), (40, .97)]
 h1 = lambda *a: float(np.modf(abs(np.sin(sum(x * k for x, k in zip(a, (12.9898, 78.233, 37.719, 9.131))) + 1.7) * 43758.5453))[0])
@@ -74,9 +74,9 @@ class Dym:
                 w0 = np.linalg.norm(r0[:, 2, :2] - r0[:, 0, :2], axis=1) / 2
                 dl = np.linalg.norm(np.diff(r0[:, 1, :2], axis=0), axis=1).sum()
                 gl = p in GLADKIE
-                rzedy = [0.] if gl or w0.max() < .3 else [-.68, 0., .68]
-                sr = np.mean(w0) * (1. if len(rzedy) == 1 else .55) * mn
-                m = max(5, int(round(dl / max(sr * (.35 if gl else .62 if len(rzedy) == 1 else .95), .09))))
+                rzedy = [0.] if gl or w0.max() < .3 else [-.45, .45]
+                sr = np.mean(w0) * mn
+                m = max(5, int(round(dl / max(sr * (.35 if gl else 1.15 if len(rzedy) == 1 else 1.5), .09))))
                 for c, v in enumerate(rzedy):
                     for j in range(m + 1):
                         fl = 0 if gl else (faza if petla else i / 24) * (1 if name == 'walk' else -1)      # jedno miejsce na pętlę: w locie dym zostaje w tyle, w zawisie idzie w górę
@@ -85,23 +85,24 @@ class Dym:
                             continue
                         a = s.at(k, p, u)
                         w = np.linalg.norm(a[2, :2] - a[0, :2]) / 2
+                        wr = w if len(rzedy) == 1 else max(w, .8 * w0.max() * ss(.35, .8, u)) * (1 + .25 * ss(.5, .95, u))      # dół się kłębi zamiast zwężać
                         e = np.minimum(1, (u * m + .35) / 1.1) * np.minimum(1, ((1 - u) * m + .2) / 1.3)      # końce rodzą się i znikają bez skoku
                         x = u * m
                         if len(rzedy) == 1:
-                            r = w * mn * (1 if gl else 1 + .22 * falka(x, p))
+                            r = wr * mn * (1 if gl else 1.12 + .32 * falka(x, p))
                         else:
-                            r = w * mn * (.56 if v == 0 else .46) * (1 + .34 * falka(x, p * 3 + c)) * (1 - .25 * ss(.7, 1, u))
-                            r = max(r, .2)
+                            r = wr * mn * .86 * (1 + .38 * falka(x, p * 3 + c))
+                            r = max(r, .26)
                         r *= (1 if gl else e) * (1 + (0 if gl else .07) * np.sin(TAU * faza + h1(p, c) * 6.3 + u * 7))
                         t = v * .5 + .5
                         pt = a[0] * (1 - t) + a[2] * t if v else a[1]
-                        z = a[1][2] - .25 * abs(v) - .18 * r
+                        z = a[1][2] - .12 * abs(v) - .1 * r - (.2 if gl else 0)
                         per = (a[2, :2] - a[0, :2]) / max(2 * w, 1e-3)
                         ry = np.array([r0[int(u * 30), 1, 0] + v * w0[int(u * 30)], r0[int(u * 30), 1, 1]])
-                        o.append([pt[0], pt[1], z, r, .42, *(per * v), cz, mat, *ry, h1(p, c, round(x - fl))])
+                        o.append([pt[0], pt[1], z, r, .3, *(per * v), cz, mat, *ry, .75 * h1(p, round((x - fl) / 3)) + .25 * h1(p, c, round(x - fl))])
         # obłoczki: rodzą się na końcach płatów w dawnej pozie, odpływają z wiatrem, maleją
         obieg = 2 if petla else 1
-        for c in range(3):
+        for c in range(2):
             for b, (p, u) in enumerate(OBLOKI):
                 if petla:
                     wiek = (faza * obieg + h1(b, c, 5)) % 1
@@ -114,7 +115,7 @@ class Dym:
                 wx, wy = WIATR[name]
                 x = a[0] + (wx * ile * (.7 + .6 * h1(b, c)) + 7 * np.sin(wiek * 5 + b)) / 32
                 y = a[1] + (wy * ile * (.5 + .9 * h1(b, c, 2)) - 4) / 32
-                r = (.20 + .20 * h1(b, c, 3)) * np.sin(np.pi * min(1, wiek * .92 + .08) ** .6)
+                r = (.30 + .26 * h1(b, c, 3)) * np.sin(np.pi * min(1, wiek * .92 + .08) ** .6)
                 if r > .07:
                     for d, (dx, dy, f) in enumerate(((0, 0, 1), (-.85, .25, .66), (.8, -.1, .55))):         # obłoczek = trzy sklejone kule
                         o.append([x + dx * r, y + dy * r, a[2] - .5, r * f, .42, 0, 0, 220 + b * 3 + c, 21, x + 3, y, h1(b, c, 7)])
@@ -122,7 +123,7 @@ class Dym:
         return s.zdarzenie(K, name, i, q)
 
     def zdarzenie(s, K, name, i, q):
-        x, y, los = K[:, 0] * 32 + AX, AY - K[:, 1] * 32, K[:, 11]
+        x, y, los = K[:, 0] * 32 + AX, AY - K[:, 1] * 32, np.where(K[:, 7] == 213, .45, K[:, 11])
         if name in ('hit', 'die'):
             dx, dy = x - 285, y - (150 if name == 'hit' else 190)
             d = np.hypot(dx, dy) + 1
@@ -135,12 +136,15 @@ class Dym:
                 g = 26 * ss(0, 1, kk) * (.5 + los) + 12 * max(0, 1 - i / 4)
                 sk = 1 - ss(0, .85, kk)
                 y -= 46 * ss(0, 1.2, kk) * (.4 + los)
+            if name == 'hit':                                                # kaptur tylko się odchyla
+                kap = K[:, 7] == 213
+                g, sk = np.where(kap, g * .35, g), np.where(kap, .5 + .5 * sk, sk)
             x, y = x + dx / d * g, y + dy / d * g
             K[:, 3] *= sk
         for a, lim in ((x, W), (y, H)):                                       # brzeg kadru niczego nie ucina
             K[:, 3] = np.minimum(K[:, 3], np.maximum(0, np.minimum(a, lim - a) - 5) / 32)
         K[:, 0], K[:, 1] = (x - AX) / 32, (AY - y) / 32
-        return K[K[:, 3] > .06]
+        return K[K[:, 3] > .18]
 
     def dolej(s, b, name, i):
         """Kule do buforów: normalna, głębia, część, materiał; lite części zostają tam, gdzie są bliżej."""
@@ -159,7 +163,7 @@ class Dym:
             zz = zc + sp * r * nz
             k = (d2 < 1) & (zz > z[box])
             z[box][k] = zz[k]
-            N = np.stack(np.broadcast_arrays(dx * .75 + bx * .55, dy * .75 + by * .55 + .05, nz * .8 + .25), -1)[k]
+            N = np.stack(np.broadcast_arrays(dx * .66 + bx * .7, dy * .66 + by * .7 + .05, nz * .8 + .25), -1)[k]
             b['n'][box][k] = N / np.linalg.norm(N, axis=1, keepdims=True)
             b['part'][box][k], b['m'][box][k] = int(cz), int(mat)
             b['r'][box][k] = np.stack(np.broadcast_arrays(rx + dx * r, ry + dy * r), -1)[k]

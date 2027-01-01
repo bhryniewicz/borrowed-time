@@ -57,7 +57,7 @@ function klatka(api, t, i) {
   // manometr: wskazówka z tabeli starej taśmy
   const [hx, hy] = HAND[t][i], l = Math.hypot(hx, hy), a = Math.atan2(-hy, hx), h = dodaj(plyta([[-1.6, -.95], [5, -.5], [5, .5], [-1.6, .95]], 0, .6), N.wskazowka); h.position.set(0, 90.5, 9.6); h.rotation.z = a; void l;
   // płomienie nad płytą: pięć pełnych języków, niskie pod ostrzami kryształów
-  [[-16, 10], [-8.8, 7], [0, 14], [8.8, 6.5], [16, 9]].forEach(([x, w], k) => { const H = w * OGIEN[t][i] * (1 + .16 * (Math.sin(ph + k * 2.2) - Math.sin(k * 2.2))), s = (Math.sin(k * 1.7 - ph) - Math.sin(k * 1.7)) * .9 + (k % 2 ? 1 : -1), c = new THREE.Shape(); c.moveTo(x - 5, 22.4); c.bezierCurveTo(x - 5.4, 22.4 + H * .5, x - 1.4, 22.4 + H * .55, x + s, 22.4 + H); c.bezierCurveTo(x + 2.2, 22.4 + H * .6, x + 5.6, 22.4 + H * .5, x + 5, 22.4); dodaj(new THREE.ExtrudeGeometry(c, { depth: 1, bevelEnabled: false }).translate(0, 0, 3 + k % 2), N.plomien); });
+  [[-14, 10], [-8, 7], [0, 14], [8, 6.5], [14, 9]].forEach(([x, w], k) => { const H = w * OGIEN[t][i] * (1 + .16 * (Math.sin(ph + k * 2.2) - Math.sin(k * 2.2))), s = (Math.sin(k * 1.7 - ph) - Math.sin(k * 1.7)) * .9 + (k % 2 ? 1 : -1), c = new THREE.Shape(); c.moveTo(x - 5, 22.4); c.bezierCurveTo(x - 5.4, 22.4 + H * .5, x - 1.4, 22.4 + H * .55, x + s, 22.4 + H); c.bezierCurveTo(x + 2.2, 22.4 + H * .6, x + 5.6, 22.4 + H * .5, x + 5, 22.4); dodaj(new THREE.ExtrudeGeometry(c, { depth: 1, bevelEnabled: false }).translate(0, 0, 3 + k % 2), N.plomien); });
   wyladowania(t, i);
 }
 const zwoje = new WeakMap();

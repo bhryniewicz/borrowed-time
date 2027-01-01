@@ -7,7 +7,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POZY = {f['name']: f for f in json.load(open(HERE + '/../../roj_25_12/trap_v3_resonance_cage/frames.json'))}
-SZKLO = (('#4a1219', '#7d1b22'), ('#16281b', '#2c5233'))                    # tło szkła: brzeg, środek – żar | zieleń
+SZKLO = (('#4a1219', '#7d1b22'), ('#1c3624', '#35613e'))                    # tło szkła: brzeg, środek – żar | zieleń
 OGIEN = (('#bb2a25', '#e25638', '#f2b98c'), ('#3f7a46', '#6fae6c', '#b9e0a8'))
 SWIATLO = (('#6b2329', '#96322e'), ('#35573b', '#5a8a5a'))                  # światło na bryle: słabe, mocne
 ROZBLYSK = ('#4f8f54', '#86c183', '#c3e8b4')
@@ -45,7 +45,7 @@ def farba(img, b, grupy, hx):
                 img[m & strefa] = hx(OGIEN[k][i])
     # światło latarni: na ściankach zwróconych do szkła, dwa płaskie stopnie
     bryla = (b['part'] > 0) & ~szklo
-    for g in ('duch', 'oczy', 'plotno', 'zar'):
+    for g in ('duch', 'plotno', 'zar'):
         bryla &= ~grupy[g]
     d = np.hypot(gx, gy)
     n = b['n']
@@ -53,7 +53,7 @@ def farba(img, b, grupy, hx):
     for k, sila in enumerate((1 - green, green * (1 + .5 * f['flash']))):
         e = lico * sila * (1 + .1 * pulse) * np.clip(1.25 - d / 90, 0, 1)
         for p, c, w in ((.2, SWIATLO[k][0], .6), (.5, SWIATLO[k][1], .7)):
-            m = bryla & (e > p)
+            m = bryla & (e > p) & ~(grupy['bordo'] & (k == 1))             # zieleń na bordo dawała brąz
             img[m] = img[m] * (1 - w) + hx(c) * w
     # rezonans: w klatce ciosu oba pierścienie stają się światłem
     if f['flash']:
@@ -63,4 +63,10 @@ def farba(img, b, grupy, hx):
             q1, q2 = np.quantile(j, [.25, .7]) if m.any() else (0, 0)
             c = np.where((j > q2)[:, None], hx(ROZBLYSK[2]), np.where((j > q1)[:, None], hx(ROZBLYSK[1]), hx(ROZBLYSK[0])))
             img[m] = img[m] * (1 - w) + c * w
+    # duszek: trzy duże owale (oczy i usta), na ciosie szerzej otwarte
+    if f['ghost']:
+        s, e = f['ghost'], f['eye']
+        for x, y, rx_, ry_ in ((-5.2, 5.5, 2.7, 3.7), (5.2, 5.5, 2.7, 3.7), (0, -4, 2.5, 3.1)):
+            m = grupy['duch'] & (np.hypot((gx - x * s) / (rx_ * s * (.5 + .5 * e)), (gy - 1.96 * f['gy'] + 3.2 - y * s) / (ry_ * s * e)) < 1)
+            img[m] = hx('#122016')
     return img

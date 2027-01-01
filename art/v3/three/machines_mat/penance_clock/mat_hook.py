@@ -9,7 +9,7 @@ def farba(img, b, grupy, hx):
     s = SWIATLO.get(tuple(b['klatka']), 0)
     if not s:
         return img
-    for n in ('cewka', 'prad'):
+    for n in ('cewka', 'prad', 'szklo'):
         m = grupy[n]
         img[m] += (hx('#b9dbf7') - img[m]) * (.5 if n == 'prad' else .38) * s
     luk = grupy['luk'] | grupy['cewka']

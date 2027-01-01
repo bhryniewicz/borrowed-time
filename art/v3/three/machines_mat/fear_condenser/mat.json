@@ -14,8 +14,8 @@
     "lancuch":  {"mat": [9], "tony": ["#2f2c39", "#504b5c", "#726c7b"]},
     "tarcza":   {"mat": [6, 10], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
     "wskazowka": {"mat": [15], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
-    "zar":      {"mat": [7, 11], "zar": true, "luna": true, "razem": true, "srodek_px": 7, "tony": ["#97191b", "#d3352a", "#ee7446"]},
-    "dym":      {"mat": [14], "razem": true, "tony": ["#3c3947", "#57525f", "#716b76"]},
+    "zar":      {"mat": [7, 11], "zar": true, "luna": true, "razem": true, "srodek_px": 7, "tony": ["#7d1a1c", "#bf2f27", "#e66a3e"]},
+    "dym":      {"mat": [14], "razem": true, "bez_konturu": true, "bez_luny": true, "tony": ["#57525f", "#78727e", "#918a94"]},
     "prad":     {"mat": [12], "razem": true, "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true, "tony": ["#3f86d6"]},
     "rdzen":    {"mat": [13], "razem": true, "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true, "tony": ["#e6ecf0"]}
   },

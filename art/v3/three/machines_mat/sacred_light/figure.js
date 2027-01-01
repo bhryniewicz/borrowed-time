@@ -5,7 +5,7 @@ import { maszyna } from '../_wspolne/scena.mjs';
 import { WEJSCIA } from '../_wspolne/wejscia.mjs';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), W = WEJSCIA.sacred_light;
 const ZAR = { idle: [.9, .9, .97, 1.05, .97, .9], work: [.95, 1, 1.05, 1.12, 1.25, 1.5, 1.25, 1.05] };
-const SNOP = [0, 0, 0, 0, 0, 1, .78, .42], GRUBY = [0, 0, 0, 0, 0, 1, .7, .36];   // długość i grubość snopa; cios = 5
+const SNOP = [0, 0, 0, 0, 0, 1, .62, .3], GRUBY = [0, 0, 0, 0, 0, 1, .85, .5];   // długość i grubość snopa; cios = 5
 // numery materiałów dobudówek: 20 snop, 21 rdzeń snopa, 22 łuk prądu
 const fx = (g, m) => { const o = new THREE.Mesh(g, { uniforms: { id: { value: { x: m / 255 } } }, side: 2 }); o.fx = true; return o; };
 const los = (s) => () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };

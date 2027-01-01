@@ -16,7 +16,7 @@
     "cewka":     {"mat": [4], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
     "tarcza":    {"mat": [11], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
     "czern":     {"czesci": [89], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
-    "plotno":    {"mat": [8], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "plotno":    {"mat": [8], "jasniej": 0.2, "tony": ["#4a151d", "#731f28", "#8f2c31"]},
     "czasza":    {"mat": [5], "tony": ["#1d3350"], "bez_luny": true, "bez_krawedzi": true},
     "soczewka1": {"czesci": [54], "tony": ["#3c74b4"], "bez_luny": true, "bez_krawedzi": true},
     "soczewka2": {"czesci": [62], "tony": ["#3c74b4"], "bez_luny": true, "bez_krawedzi": true},

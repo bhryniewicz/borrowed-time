@@ -862,7 +862,8 @@ func _draw_anticipation() -> void:
 			_frame(int(l[q]), Pal.BONE_SHADE if on else Pal.FLESH_DARK, false)
 
 
-## Dwa symbole „zgodne” dla ramki oczekiwania (Pieczęć nie zastępuje symbolu bonusu) – tylko wygląd, wynik linii liczy system.
+## Dwa symbole „zgodne” dla ramki oczekiwania (Pieczęć nie zastępuje symbolu bonusu) – tylko wygląd,
+## wynik linii liczy system.
 static func _same(a: String, b: String) -> bool:
 	return ReelWildFx.fits(a, b)
 

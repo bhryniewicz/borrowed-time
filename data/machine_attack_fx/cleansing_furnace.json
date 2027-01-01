@@ -8,6 +8,6 @@
   "strike": [
     {"kind": "fly", "tape": "zelazo_lot", "from": "muzzle", "from_off": [10, 12], "to": "feet", "time_s": 0.15, "arc_px": 34, "turn": true},
     {"kind": "place", "tape": "pietno_slad", "at": "feet", "delay_s": 0.14, "layer": "ground", "fit_h": 130, "fit_max": 2.2},
-    {"kind": "place", "tape": "pietno_plomien", "at": "feet", "from_off": [0, 6], "delay_s": 0.15, "fit_h": 130, "fit_max": 2.2, "motion_only": true}
+    {"kind": "place", "tape": "pietno_plomien", "at": "feet", "follow": true, "from_off": [0, 6], "delay_s": 0.15, "fit_h": 130, "fit_max": 2.2, "motion_only": true}
   ]
 }

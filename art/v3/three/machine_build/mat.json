@@ -1,0 +1,18 @@
+{
+  "_opis": "Farba gniazda budowy (boss_figures/_mat/mat_look.py, preset mat_b2). Barwy na ekranie, długości w px taśmy (1,5 px = 1 px gry).",
+  "preset": {"obrys_px": 2.4, "linia_px": 1.8, "styk_px": 1.3, "krawedz_px": 1.4, "pedzel": 0.07},
+  "skrawek_px": 10, "okruch_px": 8,
+  "grupy": {
+    "obrecz": {"mat": [1], "tony": ["#35313e", "#4b4655", "#67616f"], "krawedz": "#8a8490"},
+    "szyb": {"mat": [2], "tony": ["#100e15", "#17141d", "#221d29"], "bez_krawedzi": true},
+    "klapa": {"mat": [3], "tony": ["#302c38", "#433e4b", "#57515f"], "krawedz": "#7b7482"},
+    "podest": {"mat": [4], "tony": ["#3a3540", "#524c59", "#6c6571"], "krawedz": "#8f8792"},
+    "krata": {"mat": [11], "tony": ["#1c1922", "#26222d", "#302b37"], "bez_krawedzi": true},
+    "sruba": {"mat": [5], "tony": ["#4d4855", "#736c78", "#9a919a"], "krawedz": "#b9afb2"},
+    "kotwa": {"mat": [6], "tony": ["#45404d", "#68616d", "#8d858f"], "krawedz": "#b9afb2"},
+    "pas": {"mat": [7], "tony": ["#46222a", "#672f35", "#854142"], "krawedz": "#a35a55"},
+    "para": {"mat": [8], "tony": ["#77717f", "#9a939d", "#bdb5b8"], "krawedz": "#d3cac9", "razem": true},
+    "iskra": {"mat": [9], "tony": ["#e08a3c", "#ffd27a", "#fff3d6"], "zar": true, "bez_konturu": true, "srodek_px": 2},
+    "blysk": {"mat": [10], "tony": ["#f4ece0", "#ffffff"], "zar": true, "bez_konturu": true, "srodek_px": 2}
+  }
+}

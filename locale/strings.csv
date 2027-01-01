@@ -1085,7 +1085,7 @@ TUT_HELLO,"Good morning, Kunegunda Stempel, HR. We clear demons out of other peo
 TUT_CLOCK,"This is your watch for the whole floor. It never stops, not even between waves, and at zero the job is over.","To zegarek na całe piętro. Idzie cały czas, także między falami, a przy zerze zlecenie się kończy."
 TUT_LEVER,"The slot machine is our finance department. Pull the lever, one spin costs {cost} coins.","Automat to nasz dział finansów. Pociągnij wajchę, jedno kręcenie kosztuje {cost} monet."
 TUT_SYMBOLS,"Three matching symbols in a line pay: across, down or diagonal. Coins, Ectoplasm and a bit of time.","Płacą trzy takie same symbole w linii: poziomo, pionowo, na ukos. Monety, Ektoplazma i trochę czasu."
-TUT_BUILD,"One trap is not much. Open the MACHINES tab, the trap permits are there.","Jedna pułapka to mało. Otwórz zakładkę MASZYNY, tam leżą pozwolenia na pułapki."
+TUT_BUILD,"One trap is not much. Click an empty nest or open the MACHINES tab, the trap permits are there.","Jedna pułapka to mało. Kliknij puste gniazdo albo otwórz zakładkę MASZYNY, tam leżą pozwolenia na pułapki."
 TUT_BUILD_PERMIT,Click a trap permit to stamp it. The price is above the stamp field.,"Kliknij druk pułapki, by go podbić. Cena stoi nad polem pieczątki."
 TUT_BUILD_NEST,"Now click a glowing nest. The circle shows how far the trap reaches.","Teraz kliknij świecące gniazdo. Koło pokazuje zasięg pułapki."
 TUT_FAMILIES,"Mechanical traps hit, Tesla zaps and shields, Spectral ones hold. Seals need the kit from the Shop.","Mechaniczne biją, Tesla razi i osłania, Widmowe trzymają. Pieczęcie otwiera zestaw ze Sklepu."
@@ -1414,9 +1414,11 @@ UI_SKILL_MISSING_TIP_FMT,"The other part is missing: {part}. With both parts, yo
 WHY_NO_NEST,NO NEST HERE,TU NIE MA GNIAZDA
 WHY_NEST_TAKEN,NEST TAKEN,GNIAZDO ZAJĘTE
 WHY_NEST_BLOCKED,NEST BLOCKED BY THE BOSS,GNIAZDO ZABLOKOWAŁ BOSS
-UI_NEST_PICK_FMT,Pick a nest: {name},Wskaż gniazdo: {name}
+UI_NEST_PICK_FMT,Pick a place: {name},Wybierz miejsce: {name}
 UI_NEST_MOVE_FMT,Move to another nest: {name},Przenieś do innego gniazda: {name}
 UI_NEST_HELP,"Click a nest to place it. Esc, right button or a click elsewhere cancels, nothing is paid.","Klik w gniazdo stawia Maszynę. Esc, prawy przycisk albo klik obok: rezygnacja bez kosztu."
+UI_NEST_FOR_PLACE,Pick a Machine for this place,Wybierz Maszynę dla tego miejsca
+UI_NEST_FOR_PLACE_HELP,"Stamp a permit to buy it and place it here. Esc, right button or a click on this picture cancels.","Podbij druk, a Maszyna stanie tutaj. Esc, prawy przycisk albo klik w ten obrazek: rezygnacja."
 UI_NEST_FREE,FREE,ZA DARMO
 UI_NEST_NEAR_FMT,Traps in range: {n},Pułapek w zasięgu: {n}
 UI_NEST_WHOLE_ROOM,Works on the whole room,Działa na całą salę

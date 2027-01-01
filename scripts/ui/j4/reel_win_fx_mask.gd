@@ -1,4 +1,5 @@
-# ReelWinFxMask – jedna część-maska „wygranych v2” odsłaniana kanałem R (pęknięcia `fx_crack_*`, rozbryzg tuszu stempla bonusu;
+# ReelWinFxMask – jedna część-maska „wygranych v2” odsłaniana kanałem R (pęknięcia `fx_crack_*`, rozbryzg tuszu
+# stempla bonusu;
 # kontrakt art/anim_v3/reels_bonus_src/wygrane_v2/README.md): tekstura po id z data/assets.json, barwa = token Pal
 # (`tint`), `progress` 0..1 (R ≤ progress widoczne), mieszanie mix albo add (żar w szczelinie).
 class_name ReelWinFxMask

@@ -3745,7 +3745,12 @@
     "crystal_gained": "crystal_gain",
     "crystal_destroyed": "crystal_break",
     "borrowed_minute_used": "borrowed_minute",
-    "menu_opened": "menu_open",
+    "menu_opened": {
+      "sound": "menu_open",
+      "where": {
+        "kind": "pause"
+      }
+    },
     "screen_closed": {
       "by": "id",
       "map": {

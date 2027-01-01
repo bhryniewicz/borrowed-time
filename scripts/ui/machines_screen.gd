@@ -7,6 +7,9 @@
 # Klik w druk = stempel i dopiero po nim `place_requested`: zakładka się zamyka, a gracz wskazuje gniazdo w sali
 # (nests/place_mode.gd – tam pada `build_machine` i płaci się koszt; potem przywołanie MachineSummonFx).
 # Nie stać – czerwona liczba w cenie, po kliku czerwona obwódka.
+# 01.01.2027: z pustego gniazda w sali (`setup({"slot": i, "site": …})`, nests/_hub.gd) – spis „dla tego miejsca”: nad
+# drukami wycinek posadzki z gniazdem (nests/site_card.gd), a pieczątka od razu kupuje i stawia w tym gnieździe.
+# Prawy przycisk, Esc albo klik w wycinek – rezygnacja bez kosztu.
 # Karteczka „stoi: n” na zdjęciu otwiera kartę stojącej sztuki (MachinePanel) – osobny
 # ekran: strzałki po stojących, a powrót, Esc i rozbiórka zamykają wszystko do Piwnicy, nie do spisu.
 # Najechanie: dymek z opisem i liczbami w wolnym pasie nad rzędem (nie zasłania sąsiednich druków).
@@ -32,6 +35,7 @@ signal place_requested(machine: StringName)  # podbity druk: wskaż gniazdo
 signal move_requested(inst: int)  # PRZENIEŚ na druku stojącej
 
 const FAMS: Array[StringName] = MachineDef.FAMILIES  # rodziny pułapek (25.12.2026)
+const SITE_CARD := preload("res://scripts/ui/nests/site_card.gd")
 const BG_ID := &"machines_room_bg"
 const MAX_SLOTS := 4  # najwyżej tyle Maszyn naraz (autor 26.12.2026)
 const SLOT_GAP := 36.0
@@ -44,6 +48,7 @@ const TIP_PAD := 15.0
 const TIP_GAP := 10.0
 const TITLE_END := Vector2(304, ScreenBanner.TOP_Y + 90)  # sztandar nazwy ekranu – wyższy dymek staje obok niego
 const RARE_S := 1.0
+const SITE_TOP := 18.0
 const DWELL_S := 0.2  # kursor przelatujący nad drukami nie otwiera dymka
 const DIM_A := 0.5
 const NEW_FADE_S := 0.6
@@ -57,6 +62,8 @@ const POOR: Array[StringName] = [&"no_sand", &"no_blood", &"no_souls", &"no_scra
 ## ostatnio otwarty rodzaj Maszyny i – gdy otwarto stojącą – numer sztuki (-1: karta rodzaju)
 var focus := &""
 var focus_inst := -1
+## gniazdo wybrane w sali przed wejściem (-1 – najpierw Maszyna, potem miejsce)
+var target := -1
 
 var _field: Control
 var _slots: Control
@@ -65,6 +72,8 @@ var _stones: MachineFamilyStones
 var _title: ScreenBanner
 var _panel: MachinePanel
 var _card_only := false  # wejście z posadzki prosto na kartę – spisu gracz nie widział
+var _site := {}
+var _site_card: SITE_CARD
 var _open_at := {}  # panel do otwarcia po pierwszym ułożeniu (setup z `machine`)
 var _family: StringName = FAMS[0]  # wybrana kategoria
 var _kinds: Dictionary = {}  # machine id → MachinePermit (tylko wybrana kategoria)
@@ -90,6 +99,8 @@ var _nt := 0.0
 
 
 func setup(args: Dictionary) -> void:
+	target = int(args.get("slot", -1))
+	_site = args.get("site", {})
 	var m := StringName(str(args.get("machine", "")))
 	if DB.machine(m) != null:
 		_family = (DB.machine(m) as MachineDef).family
@@ -136,6 +147,11 @@ func _ready() -> void:
 	_stones.enter()
 	_slots = _layer("Slots")
 	_title = ScreenBanner.attach(_field, "SCREEN_TITLE_MACHINES")  # sztandar nazwy ekranu (lewy górny róg)
+	if target >= 0:
+		_site_card = SITE_CARD.new()
+		_site_card.setup(_site)
+		_site_card.cancelled.connect(_drop_site)
+		_field.add_child(_site_card)
 	_field.resized.connect(func() -> void:
 		_sig = ""
 		_dirty = true)
@@ -157,7 +173,20 @@ func close() -> void:
 	close_requested.emit()
 
 
+## Rezygnacja z wybranego miejsca: nic nie zapłacone, wracamy do sali.
+func _drop_site() -> void:
+	if _stamping == &"" and panel() == null:
+		AudioHub.play("ui_back")
+		close()
+
+
 func _input(e: InputEvent) -> void:
+	var b := e as InputEventMouseButton
+	if b != null and b.pressed and b.button_index == MOUSE_BUTTON_RIGHT and target >= 0 and panel() == null \
+			and is_visible_in_tree():  # druki same biorą mysz, więc prawy przycisk łapiemy tutaj
+		get_viewport().set_input_as_handled()
+		_drop_site()
+		return
 	if e.is_action_pressed(&"ui_cancel") and not e.is_echo() and is_visible_in_tree():
 		get_viewport().set_input_as_handled()
 		if _stamping != &"":  # stempel już spada – za chwilę i tak zamknie zakładkę
@@ -415,7 +444,10 @@ func finish_stamp() -> void:
 	_stamping = &""
 	_read()
 	var go := can_build(id)
-	if go and Run.floor_sys.nested:
+	if go and target >= 0 and (_acts[id]["slots"] as Array).has(target):
+		go = bool(GameAPI.decide({"id": "build_machine",
+			"params": {"machine": String(id), "slot": target}}).get("ok", false))
+	elif go and Run.floor_sys.nested:  # także gdy wybrane gniazdo w tym czasie przepadło – gracz wskaże inne
 		place_requested.emit(id)
 	elif go:
 		go = SchemBits.build_machine(_acts[id])
@@ -459,6 +491,8 @@ func _open_panel(id: StringName, inst: int, from: Rect2) -> void:
 	_panel.step_requested.connect(step)
 	_panel.move_requested.connect(_on_move)
 	_title.visible = false  # prześwitywałby przez poszarpany koniec sztandaru panelu
+	if _site_card != null:
+		_site_card.visible = false
 	_panel.open(_field.size, panel_data(focus, focus_inst), from)
 
 
@@ -525,6 +559,9 @@ func family_tab(fam: StringName) -> Control:
 func _fill(move := true) -> void:
 	_stones.position = Vector2(roundf((_field.size.x - _stones.size.x) * 0.5),
 		_field.size.y - STONES_BOTTOM - CharStoneRow.row_height())
+	if _site_card != null:
+		_site_card.reset_size()
+		_site_card.position = Vector2(maxf(TITLE_END.x, (_field.size.x - _site_card.size.x) * 0.5), SITE_TOP).round()
 	var shown := "%s|%s" % [_family, str(_field.size)]
 	if shown != _shown:
 		var turned := _shown != "" and _shown.get_slice("|", 0) != String(_family)

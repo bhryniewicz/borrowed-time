@@ -388,7 +388,7 @@
     "road_doors": {
       "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy",
       "fps": 14,
-      "shift_px": {"nw": [0, -16], "n": [0, -16], "n1": [0, -16], "n2": [0, -16], "ne": [0, -16],
+      "shift_px": {"nw": [0, -16], "n": [0, -22], "n1": [0, -16], "n2": [0, -16], "ne": [0, -16],
         "e": [-46, 14], "w": [56, -4], "w_edge": [6, -14], "s1": [0, -2], "s2": [0, -2]},
       "breaches": false
     },

@@ -9,7 +9,8 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_pe
   // drobnica w skali gry: trzy grubsze zwoje cewki zamiast czterech, kreski tarczy i wskazówki szersze, łuki prądu grubsze
   zmien: (m, mt) => {
     if (mt === 16) { const k = Math.round((m.position.y - 108.5) / 3.1); if (k > 2) return false; m.position.y = 109.3 + k * 4.2; m.scale.set(1.05, 1.05, 1.45); }
-    if (mt === 6 && m.geometry.type === 'BoxGeometry' && m.parent.type !== 'Group') m.scale.x = 1.3;
+    if (mt === 6 && m.geometry.type === 'BoxGeometry' && m.parent.type !== 'Group') m.scale.x = m.geometry.parameters.width > 2 ? 1.3 : 1.8;
+    if (mt === 1 && m.position.y === 10) { m.position.y = 9; m.scale.y = 1.33; }   // stopień wchodzi w cokół, żeby linia styku była gładka
     if (mt === 11 && m.geometry.type === 'CylinderGeometry') m.scale.set(1.9, 1, 1.9);
   },
   zar: (t, i) => ({ zar: (ZAR[t] || [1])[i], faza: i / (t === 'work' ? 8 : 6) }),

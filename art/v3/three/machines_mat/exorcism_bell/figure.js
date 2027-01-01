@@ -67,7 +67,7 @@ function iskry([sc, cam], t, i) {
   const g = new THREE.Group(); g.position.copy(P); g.quaternion.copy(cam.quaternion); sc.add(g);
   const dodaj = (geo, x, y, z, nowy) => { const m = new THREE.Mesh(geo, null); m.userData = { nowy }; m.position.set(x, y, z); g.add(m); };
   const kula = (x, y, r) => dodaj(new THREE.SphereGeometry(r, 12, 9), x, y, 2, N.iskra);
-  if (i === 2) { dodaj(gwiazda(12, 4, 7), 0, 0, 0, N.iskra); dodaj(gwiazda(7, 2.6, 7), 0, 0, 2, N.blysk); [[12, 7, 1.7], [14, -4, 2], [7, -13, 1.8]].forEach((q) => kula(...q)); }
+  if (i === 2) { dodaj(gwiazda(13, 5.6, 7), 0, 0, 0, N.iskra); dodaj(gwiazda(8, 3.2, 7), 0, 0, 2, N.blysk); [[12, 7, 1.7], [11, -12, 1.9], [2, -15, 1.7]].forEach((q) => kula(...q)); }
   else [[9, 2, 1.9], [15, -6, 1.6], [7, -12, 1.8]].forEach((q) => kula(...q));
 }
 
@@ -79,7 +79,7 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_ex
   zaokraglij: { 1.4: [N.cokol], 1.6: [N.skrzynia, N.podest, N.belka], 1.3: [N.slup, N.tyl], 1: [N.obrecz, N.drzwi, N.cyna] },
   zmien: (m, r) => {
     const g = m.geometry.parameters || {}, s = m.scale;
-    if (r === N.cokol) s.set(1.005, 1, 1);
+    if (r === N.cokol) { s.set(1.005, 1, 1); if (g.width > 85) { s.y = .84; m.position.y = 4.05; } }   // dolny stopień: kontur mieści się w płótnie
     if (r === N.dach && !FLAT.has(m.geometry)) { m.geometry = m.geometry.toNonIndexed(); m.geometry.computeVertexNormals(); FLAT.add(m.geometry); s.x *= 1.14; s.z *= 1.14; }
     if (r === N.obrecz && g.width === 74) s.y = 1.5;
     if (r === N.obrecz && g.width === 9) s.set(1.1, 1.35, 1.1);

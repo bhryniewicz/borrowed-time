@@ -62,7 +62,7 @@ domalowywał w 2D. Takie efekty trzeba odtworzyć matowo (`<id>/mat_hook.py` na 
 | relic_mill | 5 | 0.89 / 0.89 | prosta; zielona roślina na tacy to nie łaska – przygaś |
 | fear_condenser | 5 | 0.85 / 0.84 | scena ma JEDNĄ pozę: proporzec, łańcuch, wskazówka, pioruny i poziom w kryształach są w `pack.py` (tabela klatek na dole) – trzeba dopisać w `zmien` i hooku; `muzzle` |
 | sacred_light | 5 | 0.87 / 0.82 | iskry i łuk prądu z `pack.py`; `muzzle`, `turns`, wpis `machine_hd_*` |
-| sigil_projector | 4 | 0.87 / 0.85 | snop światła z `pack.py`, iskry w scenie; `mat` daje numer części (ok. 125), grupy po `czesci` |
+| sigil_projector | 4 | 0.87 / 0.85 | **zrobiona** (01.01.2027); numer części → materiał: tabela `MAT` w `figure.js`; snop i łuki cewki to bryły dokładane tam do złapanej sceny (wzór dla innych efektów z `pack.py`), znak w soczewce i tony snopa: `mat_hook.py` |
 | penance_clock | 6 | 0.90 / 0.90 | tarcza zegara: cyfry do wyrzucenia, same kreski; pozy przez adres strony (obsłużone) |
 | resonance_cage | 4 | 0.85 / 0.85 | duch i zielone światło są w scenie, poświata pierścieni w `pack.py`; dużo cienkich pierścieni – `grubiej` |
 | mist_compressor | 5 | 0.92 / 0.86 | kłęby mgły z `pack.py`; `mat` daje numer części (99) |

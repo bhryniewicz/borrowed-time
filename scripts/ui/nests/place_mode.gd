@@ -1,6 +1,6 @@
 # Wskazywanie gniazda (autor 27.12.2026: „klikamy Maszynę, wychodzimy na ekran główny i pokazujemy, na który slot
 # chcemy ją kupić”). `build(machine)` – po pieczątce w spisie, `move(inst)` – z druku stojącej Maszyny. Wolne gniazda
-# się żarzą, duch Maszyny skacze do gniazda pod kursorem, wokół niego koło zasięgu (`range_px`, 0 = cała sala), nad nim
+# mają białą poświatę (01.01.2027), duch Maszyny skacze do gniazda pod kursorem, wokół niego koło zasięgu (`range_px`, 0 = cała sala), nad nim
 # karteczka z kosztem. Klik w gniazdo = `build_machine` / `move_machine` ze `slot`; odmowa pokazuje powód z logiki.
 # Rezygnacja bez kosztu: Esc, prawy przycisk, klik obok gniazda (także w panel), start fali, inny ekran, koniec życia.
 # Strzałki wskazują gniazdo, Enter stawia; Enter, Spacja i PLAY nie ruszają w tym czasie fali ani automatu, bo węzeł
@@ -14,6 +14,8 @@ const BUILD := &"build_machine"
 const MOVE := &"move_machine"
 const POLL_S := 0.2
 const GRAB := Rect2(-78, -132, 156, 166)  # pole gniazda względem jego punktu: obręcz i bryła nad nią (px świata)
+## w tej fazie nie wolno stawiać – wskazywanie się kończy
+const PHASE_WHY: Array[String] = [String(PhaseSystem.WHY_WRONG_PHASE), String(BattleReelSystem.WHY_BATTLE_MODE)]
 const PAD := Rect2(-66, -24, 132, 48)
 const FOOT := Vector2(64, 126)  # podstawa bryły w płótnie 128 px (MachineView.V6_FOOT)
 const BODY_H := 124.0
@@ -209,7 +211,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_poll -= delta
 	if _poll <= 0.0:
 		_read()
-		if _action.is_empty() or str(_action.get("why_disabled", "")) == String(PhaseSystem.WHY_WRONG_PHASE) \
+		if _action.is_empty() or str(_action.get("why_disabled", "")) in PHASE_WHY \
 				or _kind == MOVE and not (snap.get("machines", []) as Array).any(
 					func(m: Dictionary) -> bool: return int(m["id"]) == _inst):
 			cancel()
@@ -376,7 +378,7 @@ func _input(e: InputEvent) -> void:
 	elif dir != Vector2.ZERO:
 		_step(dir)
 	elif ok:
-		if e.is_pressed() and not e.is_echo() and k != null and k.keycode != KEY_SPACE and _over >= 0:
+		if e.is_pressed() and not e.is_echo() and (k == null or k.keycode != KEY_SPACE) and _over >= 0:
 			confirm()
 	else:
 		return
@@ -436,9 +438,9 @@ func _sync_tip(free: bool) -> void:
 	if _why != "":
 		lines.append([_why, true])
 	elif _over >= 0 and not free:
-		lines.append([tr("WHY_NEST_TAKEN"), true])
+		lines.append([tr("WHY_NEST_TAKEN" if _nests.is_taken(_over) else "WHY_NEST_BLOCKED"), true])
 	elif _over >= 0 and _supports():
-		var n := _near().filter(func(i: int) -> bool: return i != _from and not _nests.is_free(i)).size()
+		var n := _near().filter(func(i: int) -> bool: return i != _from and _nests.is_taken(i)).size()
 		lines.append([tr("UI_NEST_NEAR_FMT").format({"n": n}), n == 0])
 	elif _over >= 0 and radius() <= 0.0:
 		lines.append([tr("UI_NEST_WHOLE_ROOM"), false])

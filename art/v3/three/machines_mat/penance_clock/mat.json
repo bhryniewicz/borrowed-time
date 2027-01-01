@@ -21,6 +21,7 @@
     "plotno":   {"mat": [9], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
     "cewka":    {"mat": [16], "tony": ["#1d3357", "#2f588c", "#4b82ba"]},
     "prad":     {"mat": [17, 18], "tony": ["#275290", "#4a8acb", "#7fb6ea"]},
+    "szklo":    {"czesci": [88], "tony": ["#21426f", "#37689d", "#5a92c8"]},
     "luk":      {"mat": [11], "razem": true, "drobne": true, "bez_krawedzi": true, "tony": ["#8fc2f0", "#b9dbf7", "#dcecf7"]},
     "zar":      {"mat": [8], "zar": true, "luna": true, "srodek_px": 7, "tony": ["#97191b", "#d3352a", "#ee7446"]}
   },
