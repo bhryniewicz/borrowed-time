@@ -248,24 +248,45 @@ export const ICONS = {
     goldWatch(new Cells(k, 20.8, 15, 21));
   },
 
-  schematic(k) {  // sam rysunek – bez noża i krwi (autor 29.12.2026)
-    const c = new Cells(k, 22, 15, 22);
-    const edge = [[3, 6.2], [9, 5.6], [9.6, 6], [16, 4.9], [22, 4.4], [22.7, 5], [30, 3.7], [36.5, 3.2], [37, 8], [38, 8.6], [38.4, 14], [39.2, 14.6], [40, 23.4],
-      [36, 23.2], [33, 24], [32.4, 28.6], [24, 28.8], [23.4, 28.2], [16, 28.6], [6.4, 28], [6, 21], [5, 20.4], [4.6, 13], [3.8, 12.4]];
-    c.poly(edge, 0, { ramp: 'paper', part: 1, h: 0.5, bevel: 0.3 });
-    c.poly([[33.2, 24], [36, 23.2], [40.2, 23.6], [36.4, 27.2], [32.4, 28.8]], 0.6, { ramp: 'cloth', part: 2, h: 0.6, bevel: 0.5, tone: 0.55 });  // zawinięty róg
-    c.line(35, 24.6, 33.8, 27.4, 0.36, 2, { ramp: 'cloth', part: 2, tone: 0.5 });
-    const d = (x0, y0, x1, y1, w = 0.4, ramp = 'cloth', tone = 0.8) => c.line(x0, y0, x1, y1, w, 0.85, { ramp, part: 1, tone });
-    for (const l of [[6, 9.6, 13, 8.8], [6, 11, 11.4, 10.4], [6.4, 12.6, 9.6, 12.2], [7.4, 22.4, 13.4, 22.6], [7.4, 24, 15, 24.2], [7.6, 25.6, 12.4, 25.8],
-      [28.6, 6.6, 33.6, 5.8], [28.8, 8, 35, 7.2], [34.4, 16, 37.4, 15.6], [34.6, 17.6, 37.4, 17.2], [34.8, 19.2, 36.8, 18.9]]) d(...l);
-    d(22, 5.8, 22, 28, 0.34); d(9.4, 17, 34, 17, 0.34);  // osie i wymiar
-    d(31.2, 9.4, 31.2, 12.4, 0.34); d(30.4, 9.4, 32, 9.4, 0.34);
-    const teeth = [];
-    for (let i = 0; i < 10; i++) for (const [o, r] of [[-0.27, 7.5], [-0.19, 9.3], [0.19, 9.3], [0.27, 7.5]]) teeth.push([22 + r * Math.cos((i / 10) * TAU + o + 0.3), 17 + r * Math.sin((i / 10) * TAU + o + 0.3)]);
-    c.poly(teeth, 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 5.5)], tone: 1 });
-    c.poly(ellipse(22, 17, 3), 0.9, { ramp: 'grey', part: 1, h: 0.05, bevel: 0.02, holes: [ellipse(22, 17, 1.3)] });
-    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.6; c.line(22 + 2.8 * Math.cos(a), 17 + 2.8 * Math.sin(a), 22 + 5.8 * Math.cos(a), 17 + 5.8 * Math.sin(a), 0.9, 0.9, { ramp: 'grey', part: 1 }); }
-    c.ring(22, 17, 0.95, 6.5, 0.16, { ramp: 'cloth', part: 1 });
+  schematic(k) {  // druk firmy jak w pokazie wygranej: czerwony nagłówek, rysunek Maszyny z wymiarami, pieczęć (autor 01.01.2027)
+    const c = new Cells(k, 0, 0, 22);
+    const turn = (a, x0 = 0, y0 = 0) => ([x, y]) => [x0 + (x - x0) * Math.cos(a) - (y - y0) * Math.sin(a), y0 + (x - x0) * Math.sin(a) + (y - y0) * Math.cos(a)];
+    const tilt = turn(-0.1);  // cały arkusz lekko ukośnie
+    const P = (pts, z, o = {}) => c.poly(pts.map(tilt), z, { h: 0.05, bevel: 0, part: 1, ...o, holes: (o.holes ?? []).map((l) => l.map(tilt)) });
+    const L = (x0, y0, x1, y1, w, z, o) => {
+      const l = Math.hypot(x1 - x0, y1 - y0), a = -(y1 - y0) / l * w / 2, b = (x1 - x0) / l * w / 2;
+      P([[x0 + a, y0 + b], [x1 + a, y1 + b], [x1 - a, y1 - b], [x0 - a, y0 - b]], z, o);
+    };
+    const B = (x0, y0, x1, y1, z, o) => P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z, o);
+    const pale = { ramp: 'cloth', tone: 0.8 }, pen = { ramp: 'grey' }, red = { ramp: 'red' };
+    // arkusz: brzegi lekko poszarpane, cień przy dolnej krawędzi
+    P([[-19.6, -12.6], [-8, -12.9], [-7.4, -12.5], [6, -12.8], [19.5, -12.5], [19.8, -3], [19.3, -2.4], [19.7, 12.6], [9, 12.9], [8.4, 12.5], [-5, 12.8],
+      [-19.5, 12.5], [-19.8, 4], [-19.3, 3.4]], 0, { ramp: 'paper', h: 0.5, bevel: 0.3 });
+    P([[-19.2, 11.5], [19.3, 11.5], [19.3, 12.3], [-19.2, 12.3]], 0.84, { ramp: 'paper', tone: 0.6 });
+    P([[7, 12.3], [19.3, -1], [19.3, 12.3]], 0.84, { ramp: 'paper', tone: 0.6 });
+    // nagłówek: pasek i „napis” z kresek
+    B(-18.2, -11.4, 18.2, -6.6, 0.9, { ...red, part: 2 });
+    for (const [x0, x1] of [[-16.6, -13.4], [-12.6, -10.6], [-9.8, -5.6], [12.4, 16.6]]) B(x0, -9.6, x1, -8.2, 1, { ramp: 'bone', part: 2, tone: 1.4 });
+    // rysunek Maszyny: piła tarczowa na skrzyni, grube kreski ołówka
+    const teeth = (r, R, n) => Array.from({ length: n }, (_, i) => [[R, i], [r, i + 0.3]]).flat().map(([q, i]) => [-6.4 + q * Math.cos(i / n * TAU), 2.9 + q * Math.sin(i / n * TAU)]);
+    P(teeth(5.5, 7.2, 12), 0.9, { ...pen, holes: [ellipse(-6.4, 2.9, 4.1)] });
+    P(ellipse(-6.4, 2.4, 1.6), 0.9, pen);
+    B(-14.6, 5, 1.8, 11, 1, pen);
+    B(-13.5, 6.1, 0.7, 9.9, 1.1, { ramp: 'paper' });
+    L(-11.8, 8, -6.2, 8, 0.9, 1.2, pen);
+    P(ellipse(-2.4, 8, 1.4), 1.2, pen);
+    // wymiary: nad tarczą i z lewej
+    const dim = { ...red, tone: 0.9 };
+    L(-13.6, -5.2, 0.8, -5.2, 0.5, 1, dim); L(-13.6, -6, -13.6, -4.2, 0.6, 1, dim); L(0.8, -6, 0.8, -4.2, 0.6, 1, dim);
+    L(-16.8, -4, -16.8, 11, 0.5, 1, dim); L(-17.8, -4, -15.8, -4, 0.6, 1, dim); L(-17.8, 11, -15.8, 11, 0.6, 1, dim);
+    // opis z prawej: same kreski
+    for (const [y, x] of [[-4.4, 16.6], [-2.2, 14], [0, 17.2]]) L(5, y, x, y, 0.75, 1, pale);
+    // pieczęć: ramka i słupki zamiast liter, przybita krzywo
+    const st = turn(-0.1, 11, 6.6), S = (pts, z, o = {}) => P(pts.map(st), z, { ...red, ...o, holes: (o.holes ?? []).map((l) => l.map(st)) });
+    const q = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    S(q(3.6, 2.2, 18.4, 11), 1.1, { holes: [q(4.7, 3.3, 17.3, 9.9)] });
+    for (const [x0, x1] of [[5.7, 7.3], [8.1, 9.1], [9.9, 11.7], [12.5, 13.5], [14.3, 16.3]]) S(q(x0, 4.3, x1, 7.3), 1.1);
+    S(q(5.7, 8.1, 12.6, 8.9), 1.1); S(q(13.6, 8.1, 16.3, 8.9), 1.1);
   },
 
   jackpot(k) {

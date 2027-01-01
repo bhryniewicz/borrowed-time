@@ -2,6 +2,7 @@
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     res://tests/scenes/path_glow_probe.tscn --write-movie <avi> --fixed-fps 30 -- [--tint=green|blue|violet|gold]
 #     [--shots=<katalog>] [--room=<sala>] [--layout=<uklad>] [--rm]
+#     [--fight_s=<s>] chwila kadru walki, [--life=<n>] ×życie stworów (obejdą całą salę)
 # Z `--shots`: kadry <barwa>_plan.png i <barwa>_walka.png. Bez: film – postój, klik PLAY, trasa gaśnie, koniec fali,
 # trasa wraca (klatki `ZNAK` do cięcia).
 extends "res://tests/scenes/roads_full_probe.gd"
@@ -12,7 +13,8 @@ const READY_S := 60.0
 
 
 func _run() -> void:
-	_o.merge({"tint": "green", "room": "cellar", "layout": "ring"})
+	_o.merge({"tint": "green", "room": "cellar", "layout": "ring", "fight_s": "3.5", "life": "1"})
+	EventBus.victim_arrived.connect(_toughen)
 	DB.floors = DB.floors.merged({"plans": [PLAN.duplicate(true)], "generator": false}, true)
 	for key: String in DB.rooms["by_floor_name"]:
 		DB.rooms["by_floor_name"][key] = _o["room"]
@@ -34,7 +36,7 @@ func _run() -> void:
 	await _wait(0.1 if _o["shots"] != "" else 4.0)
 	await _play()
 	_mark("fala")
-	await _wait(3.5)
+	await _wait(float(_o["fight_s"]))
 	await _shot("%s_walka" % _o["tint"])
 	if _o["shots"] == "":
 		await _until(func() -> bool: return Run.phase.phase != PhaseSystem.WAVE, WAVE_MAX_S)
@@ -42,3 +44,10 @@ func _run() -> void:
 		await _wait(6.0)
 		_mark("koniec")
 	get_tree().quit()
+
+
+func _toughen(p: Dictionary) -> void:
+	var v := Run.chute.victim_at_ring(int(p["id"]))
+	if v != null:
+		v.hp_max *= int(_o["life"])
+		v.hp = v.hp_max

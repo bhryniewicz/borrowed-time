@@ -1,13 +1,16 @@
 # Świetlna trasa stworów (scripts/ui/roads/path_glow.gd): świeci, gdy horda stoi, gaśnie w walce (zostaje szara linia),
 # w oczyszczonej sali jeszcze jej nie ma (wejścia losuje dopiero następna sala), wraca przed następną falą;
-# barwa wg piętra; łamane te same, po których idą stwory.
+# barwa wg piętra; linia leży na łukach, po których idą figury (road_curve.gd).
 extends GutTest
 
 const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const GLOW := preload("res://scripts/ui/roads/path_glow.gd")
+const CURVE := preload("res://scripts/ui/roads/road_curve.gd")
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
 const PLANS := [[{"kind": "wave", "count": 2}, {"kind": "horde", "count": 1}]]
+const MAX_OFF := 75.0  # px, przy nawrocie wejścia
+const MAX_TURN := 15.0  # stopni na 10 px drogi (łamana: 45–90)
 const LONG := 5.0  # dłużej niż zapalanie i gaśnięcie
 
 var _roads: Node
@@ -95,7 +98,7 @@ func test_reduced_motion_swaps_at_once() -> void:
 	assert_true(FLOW.until(PhaseSystem.WAVE))
 	_sync(0.01)
 	assert_false(_glow.lit(GLOW.LOOP_ID))
-	assert_eq((_glow._lines[GLOW.LOOP_ID] as Line2D).modulate.a, 1.0)
+	assert_eq(_glow._line_levels[GLOW.LOOP_ID], 1.0)
 
 
 func test_tint_goes_by_floor() -> void:
@@ -108,18 +111,55 @@ func test_tint_goes_by_floor() -> void:
 		assert_eq(_glow.tint(), GLOW.TINTS[row[i % row.size()]], "piętro %d" % (i + 1))
 
 
-func test_line_lies_on_the_road_the_creatures_walk() -> void:
+func test_line_lies_on_the_road_the_figures_walk() -> void:
+	for l: Dictionary in DB.rooms["layouts"]:
+		_use_layout(str(l["id"]))
+		for p: Dictionary in Run.snapshot()["room"]["paths"]:
+			var id := StringName(str(p["path_id"]))
+			for strip: GLOW.STRIP in [_glow._strips[str(id)], _glow._lines[str(id)]]:
+				var pts: PackedVector4Array = strip.mat.get_shader_parameter(&"pts")
+				var n := int(strip.mat.get_shader_parameter(&"count"))
+				var from := Vector2(strip.offset_left, strip.offset_top)  # `position` ukrytej jest nieaktualne
+				assert_lt(n, GLOW.STRIP.MAX_POINTS)
+				assert_gt(pts[n - 1].z - pts[0].z, LAYOUT.entry_len(id) * 0.5, "%s %s urwane" % [l["id"], id])
+				for i in n:
+					var walked := CURVE.point_at(id, pts[i].z - pts[0].z)
+					assert_almost_eq(from + Vector2(pts[i].x, pts[i].y), walked, Vector2(0.5, 0.5))
+		assert_lt(int(_glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"count")), GLOW.STRIP.MAX_POINTS)
+
+
+## Każdy układ i każde wejście: łuk zaczyna się w wylocie, nigdzie nie skacze ani się nie załamuje, a od logiki (łamanej)
+## odchodzi najwyżej o kawałek naroża; kolejne okrążenia idą po tym samym.
+func test_curve_is_smooth_and_stays_by_the_logic_road() -> void:
+	for l: Dictionary in DB.rooms["layouts"]:
+		_use_layout(str(l["id"]))
+		for name: String in l["entries"]:
+			var id := StringName(name)
+			assert_almost_eq(CURVE.point_at(id, -5.0), LAYOUT.point_at(id, 0.0), Vector2(0.01, 0.01), name)
+			var last := CURVE.point_at(id, 0.0)
+			var end := LAYOUT.entry_len(id) + LAYOUT.loop_len()
+			var far := 0.0
+			var jump := 0.0
+			for s in range(5, int(end) + 400, 5):
+				var at := CURVE.point_at(id, s)
+				far = maxf(far, at.distance_to(LAYOUT.point_at(id, s)))
+				jump = maxf(jump, at.distance_to(last))
+				last = at
+			assert_lt(far, MAX_OFF, "%s %s: daleko od łamanej" % [l["id"], name])
+			assert_lt(jump, 5.5, "%s %s: skok" % [l["id"], name])
+			assert_almost_eq(CURVE.point_at(id, end + 300.0), CURVE.point_at(id, end + 300.0 + LAYOUT.loop_len()),
+				Vector2(0.1, 0.1))
+		var turn := 0.0
+		for s in range(0, int(LAYOUT.loop_len()), 10):
+			var a := CURVE.loop_at(s - 10.0)
+			var b := CURVE.loop_at(s)
+			turn = maxf(turn, absf((b - a).angle_to(CURVE.loop_at(s + 10.0) - b)))
+		assert_lt(rad_to_deg(turn), MAX_TURN, "%s: załamanie" % l["id"])
+
+
+func _use_layout(id: String) -> void:
+	Run.phase.layout = id
 	_sync()
-	var room: Dictionary = Run.snapshot()["room"]
-	for p: Dictionary in room["paths"]:
-		var id := StringName(str(p["path_id"]))
-		var strip := _glow._strips[str(id)] as ColorRect
-		var mat := strip.material as ShaderMaterial
-		var pts: PackedVector2Array = mat.get_shader_parameter(&"pts")
-		var at: PackedFloat32Array = mat.get_shader_parameter(&"at")
-		for i in int(mat.get_shader_parameter(&"count")):
-			var walked := LAYOUT.point_at(id, at[i] - at[0])
-			assert_almost_eq(strip.position + pts[i], walked, Vector2(0.5, 0.5))
 
 
 func test_reduced_motion_stops_the_flow() -> void:
@@ -135,4 +175,4 @@ func test_reduced_motion_stops_the_flow() -> void:
 
 
 func _shimmer() -> float:
-	return (_glow._strips[GLOW.LOOP_ID].material as ShaderMaterial).get_shader_parameter(&"shimmer")
+	return _glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"shimmer")

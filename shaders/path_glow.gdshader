@@ -1,16 +1,17 @@
-// Świetlna trasa stworów (29.12.2026, scripts/ui/roads/path_glow.gd): cienka neonowa nić wzdłuż łamanej i miękka
+// Świetlna trasa stworów (29.12.2026, scripts/ui/roads/path_glow.gd): cienka neonowa nić wzdłuż zaokrąglonej drogi i miękka
 // poświata na kamieniu. Kierunek marszu pokazuje samo mienienie: dwie warstwy fal jasności płyną wzdłuż drogi, drobna
-// dwa razy szybciej. Wierzchołki w px prostokąta węzła. `flow` – ile px fale już przepłynęły; wszystko powtarza się co
+// dwa razy szybciej. Punkty w px węzła; siatkę kratek daje
+// road_strip.gd, UV to miejsce w px, a kolor wierzchołka – dwa zakresy odcinków, które do kratki sięgają. `plain` – sama
+// szara linia fali, bez poświaty i ruchu. `flow` – ile px fale już przepłynęły; wszystko powtarza się co
 // `loop_len`, więc obchód nie ma szwu, a wejście wpływa w niego bez skoku.
 shader_type canvas_item;
 render_mode blend_premul_alpha, unshaded;
 
-const int MAX_POINTS = 24;
+const int MAX_POINTS = 256;
 
-uniform vec2 pts[MAX_POINTS];
-uniform float at[MAX_POINTS];
+uniform vec4 pts[MAX_POINTS]; // x, y, przebyta droga, siła poświaty (gaśnie, gdy wejście zbliża się do obchodu)
 uniform int count = 0;
-uniform vec2 rect_px;
+uniform bool plain = false;
 uniform float loop_len = 1000.0;
 uniform float flow = 0.0;
 uniform vec4 tint : source_color;
@@ -43,7 +44,7 @@ float ring_noise(float u, float cell, float seed) {
 }
 
 // światło jednego miejsca drogi: x – barwa, y – jasna nić, z – krycie
-vec3 light_at(float d, float along) {
+vec3 light_at(float d, float along, float glow) {
 	float wave = smoothstep(0.15, 0.85, ring_noise(along - flow, wave_px, 7.0));
 	float spark = smoothstep(0.2, 0.9, ring_noise(along - flow * 2.0, spark_px, 31.0));
 	float gleam = wave * 0.6 + spark * (0.15 + wave * 0.25);
@@ -53,56 +54,67 @@ vec3 light_at(float d, float along) {
 	float fade = 1.0 - smoothstep(halo_w * 0.5, halo_w, d);
 	float close = exp(-d / near_w) * near * lit;
 	float wide = exp(-3.5 * d * d / (halo_w * halo_w)) * halo * mix(1.0, lit, 0.6);
-	float light = (close + wide) * fade;
+	float light = (close + wide) * fade * glow;
 	float white = clamp(thread * 0.8, 0.0, 1.0);
 	return vec3(light, white, max(light * shade, white));
 }
 
+varying flat vec4 spans;
+
+void vertex() {
+	spans = COLOR;
+}
+
+// odległość między dwoma miejscami drogi, także przez szew obchodu
+float apart(float a, float b) {
+	return abs(mod(a - b + loop_len * 0.5, loop_len) - loop_len * 0.5);
+}
+
 void fragment() {
-	vec2 p = UV * rect_px - 0.5; // nić leży na środku piksela: prosta ma 1 px, nie dwa półjasne
-	// najbliższy odcinek i drugi najbliższy, który z nim nie sąsiaduje (obchód krzyżuje się sam ze sobą)
-	vec2 near_d = vec2(1e6);
-	vec2 along = vec2(0.0);
-	ivec2 who = ivec2(-9);
-	for (int i = 1; i < count; i++) {
-		vec2 a = pts[i - 1];
-		vec2 ab = pts[i] - a;
-		float len = max(length(ab), 0.001);
-		vec2 dir = ab / len;
-		float t = clamp(dot(p - a, dir), 0.0, len);
-		float d = distance(p, a + dir * t);
-		if (d < near_d.x) {
-			if (abs(i - who.x) > 1) {
-				near_d.y = near_d.x;
-				along.y = along.x;
-				who.y = who.x;
+	vec2 p = UV - 0.5; // nić leży na środku piksela: prosta ma 1 px, nie dwa półjasne
+	ivec4 r = ivec4(round(spans));
+	int first = r.y - r.x + 1;
+	int total = min(first + max(r.w - r.z + 1, 0), count);
+	// najbliższe miejsce i drugie, dalekie od niego po drodze (obchód krzyżuje się sam ze sobą): d², droga, poświata
+	vec3 best = vec3(1e9, 0.0, 0.0);
+	vec3 other = vec3(1e9, 0.0, 0.0);
+	for (int j = 0; j < total; j++) {
+		int i = j < first ? r.x + j : r.z + j - first;
+		vec4 a = pts[i - 1];
+		vec4 ab = pts[i] - a;
+		vec2 ap = p - a.xy;
+		float t = clamp(dot(ap, ab.xy) / max(dot(ab.xy, ab.xy), 0.0001), 0.0, 1.0);
+		vec2 off = ap - ab.xy * t;
+		vec3 here = vec3(dot(off, off), a.z + ab.z * t, a.w + ab.w * t);
+		if (here.x < best.x) {
+			if (apart(here.y, best.y) > halo_w * 2.0) {
+				other = best;
 			}
-			near_d.x = d;
-			along.x = at[i - 1] + t;
-			who.x = i;
-		} else if (d < near_d.y && abs(i - who.x) > 1) {
-			near_d.y = d;
-			along.y = at[i - 1] + t;
-			who.y = i;
+			best = here;
+		} else if (here.x < other.x && apart(here.y, best.y) > halo_w * 2.0) {
+			other = here;
 		}
 	}
-	if (near_d.x > halo_w) {
-		discard;
+	float d = sqrt(best.x);
+	if (plain) {
+		COLOR = vec4(tint.rgb, 1.0) * clamp(core_w * 0.5 + 0.5 - d, 0.0, 1.0) * tint.a * level;
+	} else {
+		if (d > halo_w) {
+			discard;
+		}
+		vec3 l = light_at(d, best.y, best.z);
+		if (other.x < halo_w * halo_w) {
+			l = max(l, light_at(sqrt(other.x), other.y, other.z));
+		}
+		float ends = 1.0;
+		if (mouth > 0.0) {
+			ends *= smoothstep(0.0, mouth, best.y - pts[0].z);
+		}
+		if (join > 0.0) {
+			ends *= smoothstep(0.0, join, pts[count - 1].z - best.y);
+		}
+		float power = level * ends;
+		vec3 c = tint.rgb * l.x * (1.0 - l.y * 0.65) + core.rgb * l.y;
+		COLOR = vec4(c * power, clamp(l.z, 0.0, 1.0) * power);
 	}
-	vec3 l = light_at(near_d.x, along.x);
-	int w = who.y;
-	if (near_d.y < halo_w && w > 0 && abs(w - who.x) > 1 && abs(w - who.x) < count - 2) {
-		l = max(l, light_at(near_d.y, along.y));
-	}
-
-	float ends = 1.0;
-	if (mouth > 0.0) {
-		ends *= smoothstep(0.0, mouth, along.x - at[0]);
-	}
-	if (join > 0.0) {
-		ends *= smoothstep(0.0, join, at[count - 1] - along.x);
-	}
-	float power = level * ends;
-	vec3 c = tint.rgb * l.x * (1.0 - l.y * 0.65) + core.rgb * l.y;
-	COLOR = vec4(c * power, clamp(l.z, 0.0, 1.0) * power);
 }

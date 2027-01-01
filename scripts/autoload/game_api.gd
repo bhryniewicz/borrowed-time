@@ -290,6 +290,7 @@ func _between_actions(out: Array[Dictionary]) -> void:
 
 
 ## M2: open_build, close_screen, build_machine (kazda definicja), dismantle i move_machine (kazda Maszyna).
+## build_machine i move_machine maja `slots`: miejsca, ktore mozna podac w params.slot (bez slot – pierwsze z nich).
 func _floor_actions(out: Array[Dictionary]) -> void:
 	var open := Run.screen() != &""
 	out.append(_action(&"open_build", KIND_SCREEN, {}, {}, not open, WHY_SCREEN_OPEN if open else &"",
@@ -310,6 +311,7 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 		a["preview"] = {"family": String(md.family), "tier": md.tier, "slot_size": md.slot_size,
 			"work_time_s": md.work_time_s, "crystal_slots": Run.machines.crystal_slots_of(md), "built": built,
 			"desc_args": TextFmt.args(md.desc_args, md)}.merged(TrapSystem.def_json(md))
+		a["slots"] = Run.floor_sys.free_slots(Run.machines.floor_cells(md))
 		out.append(a)
 	for m in Run.machines.instances:
 		var cd := Run.machines.can_dismantle(m.id)
@@ -321,8 +323,10 @@ func _floor_actions(out: Array[Dictionary]) -> void:
 	if Run.floor_sys.nested:
 		for m2 in Run.machines.instances:
 			var cv := Run.machines.can_move(m2.id)
-			out.append(_action(&"move_machine", KIND_BUILD, {"machine": m2.id}, {}, bool(cv["ok"]), cv["why"],
-				"ACTION_MOVE_MACHINE"))
+			var a3 := _action(&"move_machine", KIND_BUILD, {"machine": m2.id}, {}, bool(cv["ok"]), cv["why"],
+				"ACTION_MOVE_MACHINE")
+			a3["slots"] = Run.floor_sys.free_slots()
+			out.append(a3)
 
 
 ## M4: sklep (buy_counter per pozycja – bez ekranu Lady od 21.12.2026; Szal – per Maszyna),
@@ -391,7 +395,7 @@ func _slot_why(id: StringName, params: Dictionary) -> StringName:
 	if not params.has("slot") or not (id == &"build_machine" or id == &"move_machine"):
 		return &""
 	var slot: Variant = params["slot"]
-	if not (slot is int or slot is float):
+	if not (slot is int or slot is float) or float(slot) != floorf(float(slot)):
 		return MachineSystem.WHY_NO_NEST
 	var need := 1
 	if id == &"build_machine":

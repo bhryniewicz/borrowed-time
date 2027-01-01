@@ -10,7 +10,8 @@
 #   kamieni”; miejsce ikony, ceny i odstęp dalej z shop-slot-frame.json) – na środku, pod ladą: półka z
 #   `Run.snapshot().counter.items` (`shelf_size` towarów, zależnie od piętra, z puli `data/counter_items.json`; reset
 #   i odnowienie losują nowe – autor 22.12.2026). Bez zakładek, bez stronicowania, bez schematów (te – tylko z bonusu
-#   automatu). Na płycie ikona towaru, w rowku zakładki cena ikoną waluty i liczbą (F9). Stany płyty jak u zakładek:
+#   automatu). Na płycie ikona towaru, pod nią cena wprost na kamieniu (autor 01.01.2027: bez
+#   czarnego prostokąta) – ikona waluty i liczba z cienkim obrysem `ink` (F9). Stany płyty jak u zakładek:
 #   zwykła, najechana (jaśniejsza), wciśnięta = wykupione (BOUGHT), ciemna = niedostępne; brak środków – liczba
 #   `alarm`; zablokowane i wykupione – ikona przygaszona (`DIM`) i kłódka przy cenie;
 # - najechanie: poświata kamieni (CharStoneRow, `bone`) ZA płytą + jaśniejsza płyta i druczek firmowy
@@ -65,6 +66,7 @@ const RESET_SPIN_S := 0.6  # pełny obrót po kliknięciu
 const WHY_USED := "reset_used"  # reset zużyty na tym piętrze
 const USED_TINT := 0.6
 const USED_LOCK := Vector2(24, 28)
+const PRICE_OUTLINE := 2  # obrys liczb ceny – czytelne wprost na kamieniu
 const BOUGHT: Array[String] = ["limit", "sold_out"]
 ## Przygaszenie zamkniętego towaru (mnożnik koloru – token `flesh-dark`).
 const DIM := Pal.FLESH_DARK
@@ -428,17 +430,16 @@ static func _draw_halo(halo: Control) -> void:
 		halo.draw_style_box(sb, Rect2(Vector2.ZERO, halo.size).grow(CharStoneRow.GLOW_PAD))
 
 
-## Kamień, płyta z rowkiem na cenę i poświata w skali rzędu.
+## Kamień, płyta i poświata w skali rzędu.
 func _fit_slot(s: Dictionary) -> void:
 	var fr := s["frame"] as SLAB
 	(s["halo"] as Control).size = _stone()
 	fr.size = _stone()
-	fr.groove = _groove()
 	(s["ctrl"] as Control).size = _stone()
 
 
-## Rowek płyty = miejsce ceny.
-func _groove() -> Rect2:
+## Miejsce ceny na kamieniu.
+func _price_rect() -> Rect2:
 	var pq: Array = _geo["plaque"]
 	return Rect2((Vector2(pq[0], pq[1]) * _k).round(), (Vector2(pq[2], pq[3]) * _k).round())
 
@@ -457,15 +458,15 @@ func _art(it: Dictionary, wr: Rect2) -> Control:
 	return icon
 
 
-## Kładzie cenę na plakietce kamienia (towary i reset – ten sam układ).
+## Kładzie cenę na kamieniu (towary i reset – ten sam układ).
 func _add_price(slot: Control, it: Dictionary) -> void:
 	var price := _plaque(it)
-	price.position = _groove().position
-	price.size = _groove().size
+	price.position = _price_rect().position
+	price.size = _price_rect().size
 	slot.add_child(price)
 
 
-## Plakietka ramki: cena ikonami walut i liczbami; zablokowane – kłódka przy cenie.
+## Cena ikonami walut i liczbami; zablokowane – kłódka przy cenie.
 func _plaque(it: Dictionary) -> Control:
 	var box := HBoxContainer.new()
 	box.name = "Price"
@@ -487,7 +488,7 @@ func _plaque(it: Dictionary) -> Control:
 		box.add_child(_shadowed(tr("UI_PRICE_FREE"), &"LabelLabel", Pal.BONE))
 		return box
 	# jedna waluta – ikona 24 + BT Elite 24; kilka walut – ikony 14
-	# + BT Elite 16, od trzech walut w dwóch linijkach (żeby zmieściły się na kamiennej plakietce)
+	# + BT Elite 16, od trzech walut w dwóch linijkach (żeby zmieściły się na kamieniu)
 	var small := pairs.size() > 1
 	var lines: Array[HBoxContainer] = [box]
 	if pairs.size() > 2:
@@ -544,9 +545,11 @@ static func _shadowed(text: String, variation: StringName, color: Color) -> Labe
 	l.uppercase = true
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.add_theme_color_override(&"font_outline_color", Pal.INK)
+	l.add_theme_constant_override(&"outline_size", PRICE_OUTLINE)
 	l.add_theme_color_override(&"font_shadow_color", Pal.INK)
-	l.add_theme_constant_override(&"shadow_offset_x", 2)
-	l.add_theme_constant_override(&"shadow_offset_y", 2)
+	l.add_theme_constant_override(&"shadow_offset_x", 1)
+	l.add_theme_constant_override(&"shadow_offset_y", 1)
 	return l
 
 

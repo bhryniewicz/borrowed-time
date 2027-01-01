@@ -240,7 +240,7 @@ func floor_cells(def: MachineDef) -> int:
 func slot_error(slot: int, need: int = 1) -> StringName:
 	if slot < 0 or slot >= floor_sys.size():
 		return WHY_NO_NEST
-	if Run.phase != null and Run.phase.ability.ctx.is_nest_blocked(slot):
+	if floor_sys.is_blocked(slot):
 		return WHY_NEST_BLOCKED
 	return WHY_NEST_TAKEN if floor_sys.find_place(need, slot).is_empty() else &""
 
@@ -281,7 +281,7 @@ func build(def_id: StringName, free_build: bool = false, slot: int = NO_SLOT) ->
 		Meta.machines_known.append(def.id)
 	EventBus.emit(&"machine_built", {
 		"machine": m.id, "def": String(def.id), "family": String(def.family), "tier": def.tier,
-		"cells": place.duplicate(), "free": free_build, "cost": cost, "slots_used": Run.slots_used,
+		"slot": place[0], "cells": place.duplicate(), "free": free_build, "cost": cost, "slots_used": Run.slots_used,
 		"slots_total": Run.slots_total, "slot_size": def.slot_size,
 	})
 	return m

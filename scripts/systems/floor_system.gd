@@ -86,9 +86,22 @@ func find_place(slot_size: int, at: int = FREE) -> Array[int]:
 	return []
 
 
+## Miejsca, ktore gracz moze teraz wskazac dla Maszyny o slot_size (wolne i niezablokowane przez bossa).
+func free_slots(slot_size: int = 1) -> Array[int]:
+	var out: Array[int] = []
+	for i in size():
+		if not _place_at(i, slot_size).is_empty():
+			out.append(i)
+	return out
+
+
+func is_blocked(i: int) -> bool:
+	return Run.phase != null and Run.phase.ability.ctx.is_nest_blocked(i)
+
+
 ## Gniazdo miesci kazda Maszyne; na siatce liczy sie ksztalt.
 func _place_at(i: int, slot_size: int) -> Array[int]:
-	if Run.phase != null and Run.phase.ability.ctx.is_nest_blocked(i):
+	if is_blocked(i):
 		return []
 	if nested:
 		if cells[i] != FREE:
@@ -130,12 +143,12 @@ func to_json() -> Dictionary:
 	var out: Array = []
 	for i in cells.size():
 		var p := cell_to_px(i)
-		var d := {"index": i, "x": p.x, "y": p.y, "machine": cells[i]}
+		var d := {"index": i, "x": p.x, "y": p.y, "machine": cells[i], "blocked": is_blocked(i)}
 		if nested:
 			var base := RoomLayout.nest_pos(i)
 			d.merge({"nest": str(RoomLayout.nests()[i]["id"]), "base_x": base.x, "base_y": base.y})
 		out.append(d)
-	return {"cols": cols, "rows": rows, "cells": out, "free": free_count(),
+	return {"cols": cols, "rows": rows, "cells": out, "free": free_count(), "free_slots": free_slots(),
 		"slot_max": max_slots()}
 
 

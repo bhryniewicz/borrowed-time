@@ -1,13 +1,10 @@
 // Podmalówki G6 (30.12.2026): nowe symbole automatów – list gończy (bębny 3×3), sterta zaworów
 // (wielki bęben bonusu). Zawór na bębnach 3×3 to ikona licznika (G4, icon_scrap.png). Klocki: /kit.js, komórki: /g3.js (G3).
 import * as THREE from 'three';
-import { mirror, smooth } from '/kit.js';
+import { smooth } from '/kit.js';
 import { Cells } from '/g3.js';
 
 const TAU = Math.PI * 2;
-// znak firmy: czaszka z rogami i trzema zębami (jak na monecie, icons_painted/coin.js)
-const SKULL = mirror([[0, 0.22], [0.22, 0.23], [0.35, 0.29], [0.40, 0.44], [0.41, 0.64], [0.52, 0.56], [0.58, 0.36], [0.54, 0.14],
-  [0.43, 0.02], [0.42, -0.18], [0.34, -0.29], [0.27, -0.33], [0.26, -0.58], [0.16, -0.60], [0.16, -0.42], [0.07, -0.42], [0.07, -0.60], [0, -0.60]]);
 const RED = { ramp: 'red' }, STEEL = { ramp: 'steel' };
 
 /** Koło zaworu jak w ikonie waluty (osiem garbów, cztery szprychy, stalowa nakrętka), pełna bryła: przód = +z grupy. */
@@ -52,8 +49,9 @@ export const ICONS = {
     g.add(seal);
     const wax = Array.from({ length: 120 }, (_, i) => { const a = i / 120 * TAU, r = 0.40 + 0.012 * Math.cos(5 * a + 1); return [r * Math.cos(a), r * Math.sin(a)]; });
     k.plate(wax, { to: seal, ramp: 'red', part: 7, h: 0.06, bevel: 0.07 });
-    const head = SKULL.map(([x, y]) => [x * 0.43, y * 0.43]), eye = [[0.045, -0.055], [0.045, 0.045], [0.155, 0.065], [0.155, -0.055]];
-    k.plate(head, { to: seal, ramp: 'bone', part: 7, h: 0.01, bevel: 0, pos: [0, -0.01, 0.14], tone: 1.3, holes: [eye, eye.map(([x, y]) => [-x, y]).reverse()] });
+    // wytłoczenie ton w ton: wgłębiony pierścień, bez znaku – druk ma już rogatą sylwetkę (autor 1.01.2027)
+    const ring = (r) => Array.from({ length: 96 }, (_, i) => [r * Math.cos(i / 96 * TAU), r * Math.sin(i / 96 * TAU)]);
+    k.plate(ring(0.285), { to: seal, ramp: 'red', part: 7, h: 0.01, bevel: 0, pos: [0, 0, 0.14], tone: 0.45, holes: [ring(0.215).reverse()] });
     k.plate(smooth([[-0.02, 0.90], [0.10, 0.80], [0.16, 0.70], [0.06, 0.74], [-0.03, 0.82]]), o(8, 0.10, { ramp: 'cloth', tone: 0.5 }));  // cień gwoździa
     k.ball(0.135, { to: g, ramp: 'steel', part: 9, pos: [-0.02, 0.90, 0.25], tone: 1.1 });
   },

@@ -6,8 +6,12 @@
 # Zasady: pula balance.audio.pool_size odtwarzaczy SFX, ten sam dzwiek najwyzej co audio.throttle_ms, wlasny
 # RandomNumberGenerator (wariacja wysokosci) – nie rusza strumieni Rng gry; brakujacy plik = cisza bez bledu;
 # glosnosci = szyny Master/Music/SFX/Clock (Settings.apply_audio;
-# Clock – tykniecie konca czasu, Z18). Muzyka: przejscie skokami glosnosci w
-# audio.crossfade_steps krokach (bez krzywych). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
+# Clock – tykniecie konca czasu, Z18). Spec: docs/mechaniki/ustawienia_i_zapis.md §5.
+# Sciezka dzwiekowa (01.01.2027, autor: soundtrack): plynne przenikanie petli przez audio.crossfade_s (stala moc;
+# audio.crossfade_steps > 0 = dawne skoki glosnosci). Muzyka wg fazy gry: audio.json -> phase_music (faza PhaseSystem
+# -> petla, boss na sali -> petla bossa) – zmienia sie tylko, gdy gra muzyka rozgrywki; rozstrzygane raz na klatke
+# (phase_changed i boss_started z jednego ticku daja jedno przejscie). music.<id>.over_beds: petla gra takze pod
+# tlem zakladki (eventy, Sklep).
 # Tla zakladek (24.12.2026, autor: „tylko te dzwieki, zadne inne”): audio.json -> tab_beds.loops zakladka -> petla
 # (MASZYNY kuznia, SKLEP szepty, ALEMBIK bulgot). PanelTabs zglasza zakladke (set_tab_bed); na czas zakladki z tlem
 # muzyka gry cichnie do zera w tab_beds.fade_s i wraca po wyjsciu (gra dalej pod spodem – nie startuje od nowa).
@@ -23,6 +27,8 @@ const PITCH_SEED := 1
 const MUTE_DB := -80.0
 ## Warunki stanu dla petli (audio.json -> loop_triggers.<id>.while). "" = zawsze.
 const LOOP_CONDITIONS: Array[String] = ["", "alarm"]
+## Zdarzenia, po ktorych petla fazy moze byc inna (phase_music).
+const PHASE_EVENTS: Array[StringName] = [&"phase_changed", &"boss_started", &"boss_killed", &"run_loaded"]
 
 ## Biezaca instancja (main.gd); null = brak dzwieku (testy scen, headless).
 static var instance: AudioHub = null
@@ -44,8 +50,14 @@ var _next_player: int = 0
 var _voices: Dictionary = {}
 var _music: AudioStreamPlayer = null
 var _music_old: AudioStreamPlayer = null
-var _fade_step: int = 0
-var _fade_acc: float = 0.0
+## Postep przenikania [s] i czy juz skonczone.
+var _fade_t: float = 0.0
+var _fade_done: bool = true
+## Glosnosc (liniowo) schodzacej petli w chwili zmiany i czy tlo zakladki jej nie wycisza (over_beds).
+var _old_from: float = 0.0
+var _old_over: bool = false
+## Faza albo boss sie zmienily – petla fazy do ustalenia w tej klatce.
+var _phase_dirty: bool = false
 var _music_held: bool = false
 ## Glosnosc muzyki z przejscia [dB] – przed wyciszeniem zakladki (_duck).
 var _music_db: float = MUTE_DB
@@ -98,6 +110,9 @@ func _ready() -> void:
 	EventBus.screen_changed.connect(_on_screen_changed)
 	EventBus.quit_requested.connect(_on_quit_requested)
 	EventBus.menu_closed.connect(_on_menu_closed)
+	for ev2: StringName in PHASE_EVENTS:
+		EventBus.connect(ev2, _on_phase_event)
+		_connections.append({"signal": ev2, "callable": _on_phase_event})
 	_connect_loops()
 
 
@@ -267,19 +282,24 @@ func _free_player() -> int:
 func play_music(id: String) -> void:
 	if id == music_id:
 		return
+	var was := music_id
 	music_id = id
 	var m: Variant = (DB.audio.get("music", {}) as Dictionary).get(id, null)
 	var stream: AudioStream = _stream(str((m as Dictionary).get("file", ""))) if m is Dictionary else null
-	_music_old.stop()
-	if _music.playing and _audible:
-		_music_old.stream = _music.stream
-		_old_db = _music_db
-		_music_old.volume_db = _music.volume_db
-		_music_old.play(_music.get_playback_position())
+	# Druga zmiana, zanim poprzednia petla zdazyla wejsc (jeszcze niema): schodzaca gra dalej, podmiana tylko nowej.
+	if _music_db > MUTE_DB or _fade_done:
+		_music_old.stop()
+		if _music.playing and _audible:
+			_music_old.stream = _music.stream
+			_old_db = _music_db
+			_old_from = db_to_linear(_music_db)
+			_old_over = over_beds(was)
+			_music_old.volume_db = _music.volume_db
+			_music_old.play(_music.get_playback_position())
+		_fade_t = 0.0
 	_music.stop()
 	_music.stream = stream
-	_fade_step = 0
-	_fade_acc = 0.0
+	_fade_done = false
 	if stream != null:
 		_music_db = MUTE_DB
 		_music.volume_db = MUTE_DB
@@ -469,10 +489,62 @@ func _on_loop_event(_payload: Dictionary, id: String, kind: String) -> void:
 
 
 func _on_screen_changed(p: Dictionary) -> void:
-	music_for(str(p.get("id", "")))
+	var id := str(p.get("id", ""))
+	var track := phase_track_now() if id == str((DB.audio.get("phase_music", {}) as Dictionary).get("screen", "")) else ""
+	if track != "":
+		play_music(track)
+	else:
+		music_for(id)
+
+
+# --- muzyka wg fazy gry (phase_music) -------------------------------------------------------------------------
+
+## Petla dla fazy (czysta – testy): boss na sali w fazie z boss_phases -> phase_music.boss, inaczej phases[faza];
+## "" = faza bez wpisu (muzyka bez zmian).
+static func phase_track(phase: String, boss: bool) -> String:
+	var pm: Dictionary = DB.audio.get("phase_music", {})
+	if boss and pm.has("boss") and (pm.get("boss_phases", []) as Array).has(phase):
+		return str(pm["boss"])
+	return str((pm.get("phases", {}) as Dictionary).get(phase, ""))
+
+
+## Petla biezacej fazy trwajacego zycia ("" = poza zyciem albo faza bez wpisu). Tylko odczyt stanu gry.
+static func phase_track_now() -> String:
+	if not Run.is_alive or Run.phase == null:
+		return ""
+	return phase_track(String(Run.phase.phase), Run.phase.boss_kind != &"")
+
+
+## Czy `id` to muzyka rozgrywki: petla ekranu gry (screen_music[phase_music.screen]) albo ktoras z phase_music.
+static func is_game_music(id: String) -> bool:
+	var pm: Dictionary = DB.audio.get("phase_music", {})
+	if id == "" or pm.is_empty():
+		return false
+	var screen_loop := str((DB.audio.get("screen_music", {}) as Dictionary).get(str(pm.get("screen", "")), ""))
+	return id == screen_loop or id == str(pm.get("boss", "")) or (pm.get("phases", {}) as Dictionary).values().has(id)
+
+
+## Czy tlo zakladki nie wycisza tej petli (music.<id>.over_beds).
+static func over_beds(id: String) -> bool:
+	var m: Variant = (DB.audio.get("music", {}) as Dictionary).get(id, null)
+	return m is Dictionary and bool((m as Dictionary).get("over_beds", false))
+
+
+func _on_phase_event(_p: Dictionary) -> void:
+	_phase_dirty = true
+
+
+## Ustawia petle biezacej fazy – tylko gdy gra muzyka rozgrywki (menu, podsumowanie i ekrany bez muzyki zostaja).
+func apply_phase_music() -> void:
+	_phase_dirty = false
+	var track := phase_track_now()
+	if track != "" and is_game_music(music_id):
+		play_music(track)
 
 
 func _process(delta: float) -> void:
+	if _phase_dirty:
+		apply_phase_music()
 	_step_fade(delta)
 	_step_duck(delta)
 
@@ -518,35 +590,37 @@ func _step_duck(delta: float) -> void:
 	var to := 0.0 if bed_tab != "" else 1.0
 	var fade_s := float((DB.audio.get("tab_beds", {}) as Dictionary).get("fade_s", 0.0))
 	_duck = move_toward(_duck, to, delta / fade_s) if fade_s > 0.0 else to
-	_music.volume_db = _ducked(_music_db)
+	_music.volume_db = _music_db if over_beds(music_id) else _ducked(_music_db)
 	if _music_old.playing:
-		_music_old.volume_db = _ducked(_old_db)
+		_music_old.volume_db = _old_db if _old_over else _ducked(_old_db)
 
 
 func _ducked(db: float) -> float:
 	return maxf(MUTE_DB, db + linear_to_db(_duck)) if _duck > 0.0 else MUTE_DB
 
 
+## Przenikanie petli: nowa rosnie, stara cichnie ze stala moca (sin / cos) przez audio.crossfade_s.
+## audio.crossfade_steps > 0 – postep skokami (dawny wyglad „bez krzywych”).
 func _step_fade(delta: float) -> void:
-	var steps := maxi(1, int(DB.balance.get_value("audio.crossfade_steps", 1)))
-	if _fade_step >= steps or _music_held:
+	if _fade_done or _music_held:
 		return
-	_fade_acc += delta
-	var step_s := float(DB.balance.get_value("audio.crossfade_s", 0.0)) / steps
-	if _fade_acc < step_s:
-		return
-	_fade_acc = 0.0
-	_fade_step += 1
+	_fade_t += delta
+	var total := float(DB.balance.get_value("audio.crossfade_s", 0.0))
+	var k := clampf(_fade_t / total, 0.0, 1.0) if total > 0.0 else 1.0
+	var steps := int(DB.balance.get_value("audio.crossfade_steps", 0))
+	if steps > 0:
+		k = floorf(k * steps + 0.0001) / steps
 	var target := 0.0
 	var m: Variant = (DB.audio.get("music", {}) as Dictionary).get(music_id, null)
 	if m is Dictionary:
 		target = float((m as Dictionary).get("volume_db", 0.0))
-	var k := float(_fade_step) / steps
-	_music_db = lerpf(MUTE_DB, target, k) if k < 1.0 else target
+	_music_db = maxf(MUTE_DB, target + linear_to_db(sin(k * PI * 0.5))) if k > 0.0 else MUTE_DB
 	if _music_old.playing:
-		_old_db = lerpf(_old_db, MUTE_DB, k)
-		if k >= 1.0:
-			_music_old.stop()
+		_old_db = maxf(MUTE_DB, linear_to_db(_old_from * cos(k * PI * 0.5))) if k < 1.0 else MUTE_DB
+	if k >= 1.0:
+		_music_db = target
+		_music_old.stop()
+		_fade_done = true
 
 
 func _stream(path: String) -> AudioStream:

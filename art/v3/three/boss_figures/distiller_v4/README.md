@@ -18,3 +18,4 @@ Dół szaty czyta pozę sprzed `lag` klatek; plamy farby i strzępy są liczone 
 Szkło, strugę, bąble i osad maluje taśma; shader kolby dokłada wywar do poziomu umiejętności, pęknięcia i blask. Mapa niesie przechył płynu z klatki.
 Wywar = neon ektoplazmy z panelu bojowego (rampa `ECT`, `../../panel_bojowy_a2/pack.py`): `look.json` (rampy 10, 13, 15, 16, `glass`, `glow`) i `color` w `data/boss_fx/distiller.json`. Ta sama zieleń na ilustracji: `art/v3/boss_splash/kolba_5.py`, potem medalion (`../../boss_bar/medals.py`).
 Śmierć: do pęknięcia (klatki 0–8) shader podnosi wywar od poziomu z walki po szyjkę, więc nie ma skoku na poziom z taśmy.
+**Obecny wygląd w grze: matowy** (`mat.json`, `mat_hook.py`, `mat_sprzataj.py`, `mat_fx.py`; instrukcja `../MAT.md`). Powyższe dotyczy starego wyglądu, zachowanego w `art/v3/archiwum_bossy_przed_matem/distiller/`.

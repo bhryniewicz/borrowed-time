@@ -3,7 +3,7 @@
 import * as T from 'three';
 T.ColorManagement.enabled = false;
 const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
-const W = { boss: 80, floor_boss: 80, link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || 64, HH = kind === 'here' ? 24 : H;
+const W = { link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || (/^(floor_)?boss/.test(kind) ? 80 : 64), HH = kind === 'here' ? 24 : H;
 const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, wood: 12,
   red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29, fur: 30, ear: 31 };
 const scene = new T.Scene(), meshes = [];
@@ -341,6 +341,124 @@ function wagerCoin() {
   ext(null, 1, .8, 'gold', 0, 0, 6.4, { shape: oval(9, 13) });
   ext([[0, -8.4], [4, 0], [0, 8.4], [-4, 0]], .6, .3, 'grip', 0, 0, 8.6, { r: [0, 0, -.34] });
 }
+// ---------------------------------------------------------------- bossowie, 4 zestawy (01.01.2027): ten sam motyw rośnie mini-boss → boss piętra → boss
+const eyes = (p, mat, z, x = 0, y = 0) => same(() => { for (const s of [-1, 1]) ext(p.map(([a, b]) => [s * a, b]), .6, .2, mat, x, y, z); });
+const sides = (pts, r, mat, z, e) => { for (const s of [-1, 1]) horn(pts.map(([x, y]) => [s * x, y]), r, mat, z, e); };
+const fang = (x, y, w, l, z, mat = 'bone') => ext([[x - w, y], [x + w, y], [x + w * .5, y + l * .62], [x, y + l], [x - w * .5, y + l * .62]], 1, .8, mat, 0, 0, z, { t: 1.4 });
+/** CZASZKI 1: mała czaszka bez żuchwy, jeden róg cały, drugi ułamany. */
+function skullMini() {
+  horn([[-7, -7], [-14.6, -8.6], [-19, -14.4], [-17, -23]], 5.4, 'horn', 1, .1);
+  horn([[7, -7], [12.4, -8], [16.4, -11.4]], 5.2, 'horn', 1, .66);
+  ext(null, 2, 4, 'bone', 0, 0, 3, { t: 4, shape: curve(mirror([[0, -14], [9.6, -12.6], [15, -5.4], [14.4, 3], [10, 7.6], [9, 15.6], [5, 18.4], [0, 18.6]])) });
+  eyes([[2, 3.4], [3.4, -3], [12, -5], [12.6, 1], [8.4, 5]], 'ink', 9.4);
+  ext([[0, 6.4], [2.8, 11], [-2.8, 11]], .5, .1, 'ink', 0, 0, 9.4);
+  same(() => { for (const x of [-4, 0, 4]) ext([[x - .9, 13.4], [x + .9, 13.4], [x + .9, 19], [x - .9, 19]], .5, 0, 'ink', 0, 0, 9.4); });
+}
+/** CZASZKI 2: długa czaszka byka, szerokie rogi na cały kafel, żar w oczodołach. */
+function skullFloor() {
+  sides([[6, -10], [17, -9.4], [26.4, -12.6], [31, -20], [29.4, -28.4]], 6.4, 'horn', 1, .06);
+  ext(mirror([[0, -16], [9, -15.4], [15.4, -8.6], [13, -.6], [8.4, 5], [7.6, 13], [9.4, 18], [6, 22.4], [0, 22.4]]), 3, 3.6, 'bone', 0, 0, 4, { t: 4 });
+  eyes([[3.4, 1], [4, -5], [12.4, -9], [12, -2.4], [8, 1.6]], 'ink', 11);
+  eyes([[5.6, -.8], [6, -4], [10.8, -6.2], [10, -2.6]], 'eye', 12);
+  eyes([[1.4, 18.4], [1.8, 11.4], [5.4, 15.4], [5, 18.6]], 'ink', 11);
+}
+/** CZASZKI 3: płonąca czaszka – ogień i rogi wychodzą ponad kafel, płomień w oczodołach. */
+function skullBoss() {
+  ext(null, 2, 2, 'red', 0, 0, -1, { t: 3, shape: curve([[-17, 4], [-20, -8], [-16.4, -17], [-17.4, -27], [-10.6, -21], [-9, -33], [-3.4, -38], [-1.6, -47], [4.6, -39], [8.4, -30], [11.4, -35.6], [14, -27], [13.4, -21], [17.6, -24], [20, -9], [17, 4]]) });
+  ext(null, 1, 1.4, 'gold', 0, 0, 5, { t: 2, shape: curve([[-12, -6], [-13, -16], [-9, -14.6], [-6.6, -24], [-1.6, -28.6], [-.4, -36], [4, -28], [5.6, -21], [9, -24], [10.4, -15.4], [13, -16.6], [12, -6]]) });
+  sides([[9, -6], [20, -4.4], [29.4, -9], [34, -19], [32.6, -30], [28, -38]], 6.8, 'horn', 6, .06);
+  ext(mirror([[0, -15], [10, -14.4], [16, -8], [16.4, 1], [13, 7.6], [11.6, 18.6], [7.6, 22.6], [0, 22.6]]), 2, 4, 'bone', 0, 0, 9, { t: 4.4 });
+  eyes([[2, 4.4], [3, -1.6], [13.6, -7.4], [13.4, 2], [8.6, 6.4]], 'ink', 15.6);
+  eyes([[4.4, 3], [6.4, -1], [12.6, -5.6], [11, 1.4], [8, 4.2]], 'eye', 16.6);
+  ext([[0, 6.4], [3, 11.6], [-3, 11.6]], .5, .1, 'ink', 0, 0, 15.6);
+  same(() => { ext([[-8, 14], [8, 14], [7.4, 19.6], [-7.4, 19.6]], .5, 0, 'ink', 0, 0, 15.6); for (const x of [-4, 0, 4]) ext([[x - 1.2, 13.6], [x + 1.2, 13.6], [x + 1.2, 20], [x - 1.2, 20]], .4, 0, 'bone', 0, 0, 16.4); });
+}
+/** HEŁMY 1: rogata przyłbica ze stali, w szczelinie żar. */
+function helmMini() {
+  sides([[9, -7], [15.4, -8.6], [19.4, -14], [18, -22.6]], 5, 'horn', 0, .08);
+  ext(mirror([[0, -17], [8, -15.4], [14, -8.4], [14.6, 6], [11, 14.4], [0, 20.6]]), 3, 3.4, 'steel', 0, 0, 2, { t: 4 });
+  ext(mirror([[0, 2.6], [4, .8], [13, -4.6], [13, .6], [4.4, 5.6], [0, 6.6]]), .6, .2, 'ink', 0, 0, 9.2);
+  eyes([[3.6, 4], [4.4, 1.8], [11.6, -2.4], [11, .6]], 'eye', 10.2);
+  same(() => { for (const s of [-1, 1]) for (const x of [3.2, 7.6]) ext([[s * x - .9, 9.6], [s * x + .9, 9], [s * x + .7, 15 - x * .3], [s * x - .7, 15.4 - x * .3]], .5, 0, 'ink', 0, 0, 9.2); });
+}
+/** HEŁMY 2: hełm z grzebieniem płomieni i ostrymi policzkami. */
+function helmFloor() {
+  ext(null, 2, 2.4, 'red', 0, 0, -1, { t: 3.4, shape: curve([[-9, -8], [-17, -15], [-25, -16.4], [-20.6, -21], [-22, -28.4], [-13.6, -26.4], [-9.4, -34], [-3.4, -29], [2, -37], [6.4, -29.4], [13.4, -33], [14, -25.6], [22.4, -27], [20.4, -20], [25, -15.6], [16.4, -14], [9, -8]]) });
+  ext(mirror([[0, -17], [9.4, -15.4], [16, -8], [17.4, 4], [15, 17.6], [8.4, 22.6], [5, 12], [0, 9.6]]), 3, 3.4, 'steel', 0, 0, 3, { t: 4 });
+  ext(mirror([[0, 8], [4, 5], [6.4, 11.4], [9, 22], [0, 20]]), 2, .4, 'ink', 0, 0, 1);
+  eyes([[2.6, 3.6], [4, .6], [14.6, -5], [13.8, 1.4], [9, 5]], 'ink', 10);
+  eyes([[5, 2.8], [5.8, 1.4], [13, -2.4], [12, .6], [8.8, 3]], 'eye', 11);
+  ext([[-3, -20.6], [3, -20.6], [3.4, -4], [2.4, 11.6], [0, 15], [-2.4, 11.6], [-3.4, -4]], 2, 1.2, 'gold', 0, 0, 10, { t: 1.8 });
+}
+/** HEŁMY 3: czarny hełm władcy – korona wkuta w żelazo, wielkie rogi ponad kafel, zębata krata. */
+function helmBoss() {
+  sides([[9, -8], [20, -6], [29.6, -11], [34, -21], [32, -32], [26, -41]], 7.2, 'horn', 2, .06);
+  ext(mirror([[0, -18], [11, -16.6], [17.4, -9], [18.4, 5], [14.6, 16], [6, 23], [0, 24]]), 3, 3.6, 'grip', 0, 0, 6, { t: 4.4 });
+  ext([[-16.4, -7.4], [-19, -25], [-10.4, -18.6], [0, -33], [10.4, -18.6], [19, -25], [16.4, -7.4], [0, -4.4]], 2, 1.5, 'gold', 0, 0, 12, { t: 2 });
+  ext([[0, -20], [3.6, -14], [0, -8], [-3.6, -14]], .8, .5, 'eye', 0, 0, 16);
+  eyes([[2.6, 5.4], [4, 1.6], [15.4, -3.8], [14.4, 3.4], [9.4, 7]], 'eye', 14.4);
+  same(() => { for (const x of [-7.6, 0, 7.6]) ext([[x - 2.2, 11], [x + 2.2, 11], [x * .9, 19.4 - Math.abs(x) * .2]], .8, .3, 'steel', 0, 0, 14.4); });
+}
+/** BESTIE 1: szponiasta łapa. */
+function beastMini() {
+  const toes = [[-11, 3, -15, -6, -1], [0, 0, 0, -11, 0], [11, 3, 15, -6, 1]];
+  for (const [x0, y0, x1, y1, s] of toes) {
+    horn([[x1 - s * .6, y1 - 2], [x1 + s * 2.4, y1 - 8], [x1 + (s || .4) * 1.4, y1 - 15]], 3.9, 'bone', 7, .08);
+    horn([[x0 * .6, 8], [x0, y0], [x1, y1]], 6, 'skin', 3, .8);
+  }
+  ext(null, 2, 4, 'skin', 0, 0, 2, { t: 5, shape: curve(mirror([[0, -1], [8, 0], [13.4, 5], [13, 13], [8, 19.4], [0, 20]])) });
+  ext(null, .6, 1, 'leather', 0, 0, 10, { t: 1.2, shape: curve(mirror([[0, 4.4], [5, 6], [7.4, 11], [4.4, 14.4], [0, 13.4]])) });
+}
+/** BESTIE 2: łeb byka z kółkiem w nosie. */
+function beastFloor() {
+  sides([[8, -10], [19, -9], [27.4, -13], [30.6, -21.4], [26, -30]], 6.8, 'horn', 1, .06);
+  for (const s of [-1, 1]) ext([[s * 12, -5], [s * 22, -5], [s * 24, -1], [s * 17, 3.4], [s * 11, 1]], 2, 1.4, 'skin', 0, 0, 1);
+  ext(mirror([[0, -17], [9.6, -16], [15, -9], [14, 1], [11, 8], [0, 12]]), 3, 3.6, 'skin', 0, 0, 4, { t: 4 });
+  ext(null, 3, 3, 'cloth', 0, 0, 6, { t: 4, shape: curve(mirror([[0, 3.6], [8, 4.6], [12.4, 10], [10, 17], [0, 19]])) });
+  eyes([[3, -1.6], [12.4, -8.4], [12, -2], [7.4, 1]], 'glow', 11.4);
+  eyes([[3, 11.4], [5, 8], [8.6, 9], [7.4, 12.6]], 'ink', 13);
+  tor(5, 1.7, 'gold', 0, 17.6, 14);
+}
+/** BESTIE 3: wielka paszcza na cały kafel – kły ponad ramą, ślepia i rogi u góry. */
+function beastBoss() {
+  sides([[14, -22], [24, -23.4], [31, -30], [30, -40], [25, -46]], 6.4, 'horn', -1, .06);
+  ext(mirror([[0, -25], [13, -29], [26, -25], [34, -12], [35, 6], [28, 20], [15, 26], [0, 27]]), 2, 4, 'skin', 0, 0, 1, { t: 5 });
+  eyes([[4.6, -12.6], [8, -17.4], [23, -23.4], [22, -15], [14, -11.4]], 'ink', 8);
+  eyes([[8.6, -13.6], [11, -16.6], [21, -20.6], [19.6, -15.2], [14, -13]], 'gold', 9);
+  ext(mirror([[0, -5], [10, -6.4], [22, -10], [29, -6], [28.4, 7], [21, 17], [10, 21], [0, 21.6]]), .6, .6, 'ink', 0, 0, 8);
+  ext(null, .6, 1.6, 'eye', 0, 0, 8.8, { shape: curve(mirror([[0, 9.4], [7, 10], [12, 14], [9, 18.4], [0, 19]])) });
+  for (const [x, w, l] of [[0, 3.4, 9], [8.6, 3.6, 11], [19.4, 5, 20]]) for (const s of x ? [-1, 1] : [1]) fang(s * x, -7.4 - x * .1, w, l, 11);
+  for (const [x, l] of [[4.6, 9], [13, 12]]) for (const s of [-1, 1]) ext([[s * x - 3.4, 22.6 - x * .2], [s * x + 3.4, 22.6 - x * .3], [s * x + 1.6, 22 - l * .6], [s * x, 22 - l], [s * x - 1.6, 22 - l * .6]], 1, .8, 'bone', 0, 0, 10, { t: 1.4 });
+}
+/** CIENIE 1: czarny diablik z jednym wielkim okiem. */
+const slit = (x, y, k, z) => { ext(null, .8, .6, 'eye', x, y, z, { shape: curve([[-9 * k, 0], [-4.6 * k, -5.4 * k], [0, -6.8 * k], [4.6 * k, -5.4 * k], [9 * k, 0], [4.6 * k, 5.4 * k], [0, 6.8 * k], [-4.6 * k, 5.4 * k]]) }); ext([[0, -6 * k], [2.1 * k, 0], [0, 6 * k], [-2.1 * k, 0]], .5, .1, 'ink', x, y, z + 1.6); };
+function shadeMini() {
+  sides([[8, -8], [14.6, -10], [18, -15.4], [16.4, -23]], 5, 'horn', 0, .08);
+  ext(null, 3, 3.4, 'fur', 0, 0, 2, { t: 4, shape: curve(mirror([[0, -14], [10, -12.4], [16, -4.4], [15, 7], [9, 15.4], [0, 18.4]])) });
+  slit(0, 1.6, 1.2, 9.4);
+}
+/** CIENIE 2: ten sam czarny łeb, większy, dwoje ślepi i zębaty uśmiech. */
+function shadeFloor() {
+  sides([[10, -8], [21, -7], [29, -12], [31.4, -21], [27, -30]], 6.8, 'horn', 0, .06);
+  ext(null, 3, 3.4, 'fur', 0, 0, 2, { t: 4, shape: curve(mirror([[0, -15], [11, -15.4], [19, -7], [19, 6], [12, 17.4], [0, 22]])) });
+  eyes([[2.6, 2], [6, -3.4], [16.4, -8.4], [15.6, .4], [9, 4.4]], 'eye', 9.4);
+  same(() => { ext(mirror([[0, 9.4], [6, 8.4], [13, 5.8], [9, 12.6], [0, 16.4]]), .6, .2, 'bone', 0, 0, 9.4); });
+  same(() => { for (const x of [-6, -2, 2, 6]) ext([[x - .6, 7], [x + .6, 7], [x + .5, 17], [x - .5, 17]], .5, 0, 'ink', 0, 0, 10.4); });
+}
+/** CIENIE 3: władca – troje oczu, złota korona i rogi ponad kaflem. */
+function shadeBoss() {
+  sides([[10, -8], [22, -6], [31, -11.4], [35, -22], [32.6, -33], [27, -42]], 7.2, 'horn', 0, .06);
+  ext(null, 3, 3.4, 'fur', 0, 0, 2, { t: 4, shape: curve(mirror([[0, -19], [13, -18], [21, -8], [20.6, 7], [13, 19], [0, 24]])) });
+  ext([[-14.6, -15], [-18.4, -33], [-8.6, -25.4], [0, -40], [8.6, -25.4], [18.4, -33], [14.6, -15], [0, -11.6]], 2, 1.5, 'gold', 0, 0, 9, { t: 2 });
+  slit(0, -5.6, .74, 9.6);
+  eyes([[2.6, 7], [6, 2], [17.4, -3.4], [16.6, 5], [9.6, 9]], 'eye', 9.4);
+  same(() => { ext(mirror([[0, 13], [6, 12], [12.6, 9.8], [9, 16.4], [0, 20]]), .6, .2, 'bone', 0, 0, 9.4); });
+  same(() => { for (const x of [-6, -2, 2, 6]) ext([[x - .6, 11], [x + .6, 11], [x + .5, 21], [x - .5, 21]], .5, 0, 'ink', 0, 0, 10.4); });
+}
+const BOSSES = { mini_boss_skull: [1.6, .94, skullMini], floor_boss_skull: [1, 1.04, skullFloor], boss_skull: [0, 1.02, skullBoss],
+  mini_boss_helm: [1.4, .94, helmMini], floor_boss_helm: [2, 1, helmFloor], boss_helm: [0, 1.02, helmBoss],
+  mini_boss_beast: [2.6, .9, beastMini], floor_boss_beast: [1, 1.04, beastFloor], boss_beast: [1, 1, beastBoss],
+  mini_boss_shade: [1.8, .94, shadeMini], floor_boss_shade: [1, 1.02, shadeFloor], boss_shade: [0, 1.02, shadeBoss] };
 // ---------------------------------------------------------------- złożenie
 const GAP = .82, MY = 47.75;                                           // okienko mniejsze od listwy: widoczny odstęp dookoła
 function windowed(w, boss) {
@@ -373,6 +491,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'mini_boss') at(W / 2, mid + 1.4, .94, imp);
   if (kind === 'floor_boss') at(W / 2, mid - .2, 1.06, ram);
   if (kind === 'boss') at(W / 2, mid + 1, 1.06, king);
+  if (BOSSES[kind]) at(W / 2, mid + BOSSES[kind][0], BOSSES[kind][1], BOSSES[kind][2]);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
   if (kind === 'choice') at(W / 2, mid + 1.2, .92, doors);

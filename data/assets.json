@@ -1442,10 +1442,10 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 29.12.2026)",
+      "source": "art/v3/three/ikony/G3/buduj.py (three.js + malowanie, 01.01.2027)",
       "filter": "linear",
       "accent": "bone-shade",
-      "note": "pole wielkiego bębna bonusu, lot symbolu i podpis pokazu: sam rysunek maszyny, bez noża i krwi (autor 29.12.2026). accent = token barwy błysku"
+      "note": "pole wielkiego bębna bonusu, lot symbolu i podpis pokazu: druk firmy jak w pokazie wygranej – czerwony nagłówek, rysunek Maszyny z wymiarami, pieczęć; napisy jako kreski (autor 01.01.2027). accent = token barwy błysku"
     },
     {
       "id": "reel_drum_survivor",
@@ -20220,7 +20220,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "Boss losowy 4 na polu (BossFigure): rogaty z trzema dzwonami i sztandarem; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -20236,7 +20236,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "dzwon na piersi Komornika (nakładka boss_fx): klatka 0 – bije, 1 – pęknięty; zawieszenie w (24, 6)"
     },
     {
@@ -20291,7 +20291,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "stanie: ciężki oddech, dzwony kołyszą się same i spóźniają jeden za drugim, szpony drgają"
     },
     {
@@ -20348,7 +20348,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "marsz: wali się z nogi na nogę pod szatą, osiada po każdym kroku; dzwony, łańcuch i tablica spóźniają się za barkami; dół szaty w podporze cofa się równo z marszem"
     },
     {
@@ -20395,7 +20395,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "cios: ciężar w tył, ręka z łańcuchem w górę, zwala się całą masą w przód; dzwony szarpią w tył i biją; hit_frame = uderzenie"
     },
     {
@@ -20434,7 +20434,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "trafienie: odrzut, krew, dzwony odskakują i wracają"
     },
     {
@@ -20489,7 +20489,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "śmierć: dzwony urywają się od dołu i spadają, światło twarzy gaśnie, szata zapada się pusta, tablica spada (hit_frame = o posadzkę) i staje za nim jak nagrobek"
     },
     {
@@ -31342,7 +31342,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "dzwon bossa 4: klatki 0–8 wychył od lewej do prawej (4 = pion), 9 = pęknięty; zawieszenie w (160, 28)"
     },
     {
@@ -31358,7 +31358,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "dzwon bossa 4 w zapowiedzi przed PLAY"
     },
     {
@@ -31374,7 +31374,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/bossy/boss_4/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "pęknięty dzwon bossa 4 (uciszenie) w zapowiedzi przed PLAY"
     },
     {

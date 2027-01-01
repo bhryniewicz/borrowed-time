@@ -1,7 +1,8 @@
 # StoneSlab – kamienna płyta zakładek prawego panelu (arkusz `panel_tab_stones`) w dowolnym rozmiarze (autor
 # 31.12.2026: „takie kamienie, gdzie są wszędzie – popatrz na taby na ekranie przygotowania”). Ta sama tekstura i te
-# same wiersze stanów co PanelTabButton, piksele 1:1: rogi bez zmian, krawędzie i środek rozciągnięte. Rowek
-# zakładki rysuje się osobno (`groove`) – w Sklepie leży w nim cena. Geometria: `_tab_stone` z side-panel-slots.json.
+# same wiersze stanów co PanelTabButton, piksele 1:1: rogi bez zmian, krawędzie i środek rozciągnięte. Ciemny rowek
+# zakładki jest pominięty (autor 01.01.2027: w Sklepie bez czarnego prostokąta, cena wprost na kamieniu). Geometria:
+# `_tab_stone` z side-panel-slots.json.
 extends Control
 
 const ROW_IDLE := PanelTabButton.ROW_IDLE
@@ -10,7 +11,7 @@ const ROW_DOWN := PanelTabButton.ROW_DOWN
 const ROW_OFF := PanelTabButton.ROW_OFF
 const OUTLINE := 2.0  # obrys płyty poza `face`
 const EDGE := 3.0  # róg płyty = ścięcie + tyle brzegu
-const GROOVE_EDGE := 1.0
+const GROOVE_EDGE := 1.0  # brzeg rowka w arkuszu
 const SHADOW := Vector2(4, 4)
 
 ## stan w spoczynku (ROW_*); najechanie i wciśnięcie zmieniają tylko płytę dostępną
@@ -25,11 +26,6 @@ var lit := false:
 var down := false:
 	set(v):
 		down = v
-		queue_redraw()
-## rowek (px płyty); pusty – bez rowka
-var groove := Rect2():
-	set(v):
-		groove = v
 		queue_redraw()
 
 
@@ -58,11 +54,11 @@ func shown_row() -> int:
 
 
 func _draw() -> void:
-	paint(self, Rect2(Vector2.ZERO, size), shown_row(), groove)
+	paint(self, Rect2(Vector2.ZERO, size), shown_row())
 
 
 ## Rysuje płytę `r` ze stanem `state` na dowolnym węźle.
-static func paint(on: CanvasItem, r: Rect2, state: int, slot := Rect2()) -> void:
+static func paint(on: CanvasItem, r: Rect2, state: int) -> void:
 	var m := SidePanelSlots.meta("_tab_stone", {}) as Dictionary
 	var tex := UiAssets.texture(PanelTabButton.STONES)
 	if tex == null or m.is_empty():
@@ -77,11 +73,6 @@ static func paint(on: CanvasItem, r: Rect2, state: int, slot := Rect2()) -> void
 	on.draw_colored_polygon(CharStoneRow._chamfer(Rect2(r.position + SHADOW, r.size), cut), Pal.INK)
 	# dolny pas zaczyna się pod rowkiem, środek kończy się nad nim – rowka w płycie nie ma
 	_nine(on, tex, r, src, [k, k, k, src.end.y - bar.end.y - GROOVE_EDGE], bar.position.y - GROOVE_EDGE)
-	if slot.has_area():
-		var g := GROOVE_EDGE
-		_nine(on, tex, Rect2(r.position + slot.position, slot.size), bar, [g, g, g, g], bar.end.y - g)
-		on.draw_texture_rect_region(tex, Rect2(r.position + Vector2(slot.position.x, slot.end.y), Vector2(slot.size.x, g)),
-			Rect2(bar.position.x + g, bar.end.y, bar.size.x - g * 2.0, g))
 
 
 ## 9 pól; `w` – brzegi [lewy, górny, prawy, dolny], `mid` – y źródła, na którym kończy się środek.

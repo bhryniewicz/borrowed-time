@@ -8,6 +8,7 @@
 extends Control
 
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
+const CURVE := preload("res://scripts/ui/roads/road_curve.gd")
 const STEAM := &"boss_fx_iron_stoker_steam"
 const SHUT_ICON := &"icon_lock_closed"
 const SLOW_ICON := &"icon_state_slow"
@@ -326,18 +327,9 @@ func _machines_near(at: Vector2) -> Array:
 
 ## Miejsce kręgu na obchodzie przed PLAY; „Ogranicz ruch”: początek obchodu.
 func _ghost_step(delta: float) -> Vector2:
-	var pts := LAYOUT.loop()
 	if not Settings.reduce_motion:
 		_ghost += GHOST_PX_S * delta
-	var left := fposmod(_ghost, maxf(1.0, LAYOUT.loop_len()))
-	for i in pts.size():
-		var a := Vector2(pts[i][0], pts[i][1])
-		var b := Vector2(pts[(i + 1) % pts.size()][0], pts[(i + 1) % pts.size()][1])
-		var d := a.distance_to(b)
-		if left <= d and d > 0.0:
-			return a.lerp(b, left / d)
-		left -= d
-	return Vector2(pts[0][0], pts[0][1])
+	return CURVE.loop_at(_ghost)
 
 
 # --- przy pasku bossa --------------------------------------------------------------------------------------------

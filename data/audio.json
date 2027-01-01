@@ -56,12 +56,12 @@
       "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
     },
     "sand_out": {
-      "file": "res://assets/sfx/v2/sand_out.wav",
+      "file": "res://assets/sfx/v6/sand_out.wav",
       "bus": "SFX",
-      "volume_db": -6,
+      "volume_db": -5,
       "pitch_var": 0.05,
-      "status": "missing",
-      "note": "21.12.2026: wyrzucony (brzmienie pikselowe/chiptune) – stary plik w assets/sfx/_nieuzywane/; nowego pliku v2 jeszcze nie ma = cisza (wygenerowanie v2/<id>.wav włączy dźwięk)"
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
     },
     "machine_acid_vat_work": {
       "file": "res://assets/sfx/v3/machine_acid_vat_work.wav",
@@ -2499,6 +2499,719 @@
       "max_voices": 1,
       "gap_ms": 400,
       "note": "25.12.2026 (v5, trap_common) – stłumiony mały dzwon i cień szeptu"
+    },
+    "wave_start": {
+      "file": "res://assets/sfx/v6/wave_start.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "wave_clear": {
+      "file": "res://assets/sfx/v6/wave_clear.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "wave_pay": {
+      "file": "res://assets/sfx/v6/wave_pay.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "horde_ready": {
+      "file": "res://assets/sfx/v6/horde_ready.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "creature_die": {
+      "file": "res://assets/sfx/v6/creature_die.wav",
+      "bus": "SFX",
+      "volume_db": -16,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 90,
+      "max_voices": 2
+    },
+    "machine_struck": {
+      "file": "res://assets/sfx/v6/machine_struck.wav",
+      "bus": "Machines",
+      "volume_db": -15,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 160,
+      "max_voices": 2
+    },
+    "time_stolen": {
+      "file": "res://assets/sfx/v6/time_stolen.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 400
+    },
+    "time_bomb_blast": {
+      "file": "res://assets/sfx/v6/time_bomb_blast.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "machine_disrupt": {
+      "file": "res://assets/sfx/v6/machine_disrupt.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "cage_lock": {
+      "file": "res://assets/sfx/v6/cage_lock.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "cage_open": {
+      "file": "res://assets/sfx/v6/cage_open.wav",
+      "bus": "SFX",
+      "volume_db": -13,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "hall_bomb_place": {
+      "file": "res://assets/sfx/v6/hall_bomb_place.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "hall_bomb_tick": {
+      "file": "res://assets/sfx/v6/hall_bomb_tick.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 300,
+      "max_voices": 1
+    },
+    "hall_bomb_blast": {
+      "file": "res://assets/sfx/v6/hall_bomb_blast.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "hall_smoke": {
+      "file": "res://assets/sfx/v6/hall_smoke.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "hall_brawl": {
+      "file": "res://assets/sfx/v6/hall_brawl.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "brawl_hit": {
+      "file": "res://assets/sfx/v6/brawl_hit.wav",
+      "bus": "SFX",
+      "volume_db": -15,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 220,
+      "max_voices": 2
+    },
+    "shared_blame": {
+      "file": "res://assets/sfx/v6/shared_blame.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "bounty_start": {
+      "file": "res://assets/sfx/v6/bounty_start.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "bounty_end": {
+      "file": "res://assets/sfx/v6/bounty_end.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "machine_stall": {
+      "file": "res://assets/sfx/v6/machine_stall.wav",
+      "bus": "Machines",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 300
+    },
+    "boss_enter": {
+      "file": "res://assets/sfx/v6/boss_enter.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "boss_hit": {
+      "file": "res://assets/sfx/v6/boss_hit.wav",
+      "bus": "SFX",
+      "volume_db": -13,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 180,
+      "max_voices": 2
+    },
+    "boss_die": {
+      "file": "res://assets/sfx/v6/boss_die.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "boss_warn": {
+      "file": "res://assets/sfx/v6/boss_warn.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 400
+    },
+    "boss_ability": {
+      "file": "res://assets/sfx/v6/boss_ability.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 250
+    },
+    "boss_heal": {
+      "file": "res://assets/sfx/v6/boss_heal.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 400
+    },
+    "boss_teleport": {
+      "file": "res://assets/sfx/v6/boss_teleport.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "boss_shield_on": {
+      "file": "res://assets/sfx/v6/boss_shield_on.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "boss_shield_off": {
+      "file": "res://assets/sfx/v6/boss_shield_off.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "nest_block": {
+      "file": "res://assets/sfx/v6/nest_block.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "chamber_drain": {
+      "file": "res://assets/sfx/v6/chamber_drain.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "boss_bell_ring": {
+      "file": "res://assets/sfx/v6/boss_bell_ring.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_bell_mute": {
+      "file": "res://assets/sfx/v6/boss_bell_mute.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_lamp_on": {
+      "file": "res://assets/sfx/v6/boss_lamp_on.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_lamp_out": {
+      "file": "res://assets/sfx/v6/boss_lamp_out.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_valve": {
+      "file": "res://assets/sfx/v6/boss_valve.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_valve_stop": {
+      "file": "res://assets/sfx/v6/boss_valve_stop.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_choke": {
+      "file": "res://assets/sfx/v6/boss_choke.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_flask_break": {
+      "file": "res://assets/sfx/v6/boss_flask_break.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_sip": {
+      "file": "res://assets/sfx/v6/boss_sip.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_grate_open": {
+      "file": "res://assets/sfx/v6/boss_grate_open.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_grate_close": {
+      "file": "res://assets/sfx/v6/boss_grate_close.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_hot": {
+      "file": "res://assets/sfx/v6/boss_hot.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_face_tear": {
+      "file": "res://assets/sfx/v6/boss_face_tear.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_face_die": {
+      "file": "res://assets/sfx/v6/boss_face_die.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_face_return": {
+      "file": "res://assets/sfx/v6/boss_face_return.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_sludge": {
+      "file": "res://assets/sfx/v6/boss_sludge.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_slot_spin": {
+      "file": "res://assets/sfx/v6/boss_slot_spin.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_slot_raise": {
+      "file": "res://assets/sfx/v6/boss_slot_raise.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_spike_drive": {
+      "file": "res://assets/sfx/v6/boss_spike_drive.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "boss_spike_rip": {
+      "file": "res://assets/sfx/v6/boss_spike_rip.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "enc_open": {
+      "file": "res://assets/sfx/v6/enc_open.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_fence": {
+      "file": "res://assets/sfx/v6/enc_fence.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_gift": {
+      "file": "res://assets/sfx/v6/enc_gift.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_wager": {
+      "file": "res://assets/sfx/v6/enc_wager.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_contracts": {
+      "file": "res://assets/sfx/v6/enc_contracts.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_saboteur": {
+      "file": "res://assets/sfx/v6/enc_saboteur.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_capsule": {
+      "file": "res://assets/sfx/v6/enc_capsule.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_drum": {
+      "file": "res://assets/sfx/v6/enc_drum.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_clockmaker": {
+      "file": "res://assets/sfx/v6/enc_clockmaker.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_bad_resolve": {
+      "file": "res://assets/sfx/v6/enc_bad_resolve.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "enc_leave": {
+      "file": "res://assets/sfx/v6/enc_leave.wav",
+      "bus": "SFX",
+      "volume_db": -13,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "crystal_trade": {
+      "file": "res://assets/sfx/v6/crystal_trade.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "gift_take": {
+      "file": "res://assets/sfx/v6/gift_take.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "contract_sign": {
+      "file": "res://assets/sfx/v6/contract_sign.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "doors_offer": {
+      "file": "res://assets/sfx/v6/doors_offer.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "deal_decline": {
+      "file": "res://assets/sfx/v6/deal_decline.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "deal_void": {
+      "file": "res://assets/sfx/v6/deal_void.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "suspicion": {
+      "file": "res://assets/sfx/v6/suspicion.wav",
+      "bus": "SFX",
+      "volume_db": -13,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 600
+    },
+    "choice_offer": {
+      "file": "res://assets/sfx/v6/choice_offer.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "mystery_reveal": {
+      "file": "res://assets/sfx/v6/mystery_reveal.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "shop_restock": {
+      "file": "res://assets/sfx/v6/shop_restock.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 300
+    },
+    "alembic_start": {
+      "file": "res://assets/sfx/v6/alembic_start.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "alembic_escape": {
+      "file": "res://assets/sfx/v6/alembic_escape.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "descend_offer": {
+      "file": "res://assets/sfx/v6/descend_offer.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "depth_unlock": {
+      "file": "res://assets/sfx/v6/depth_unlock.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "reward_offer": {
+      "file": "res://assets/sfx/v6/reward_offer.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "perk_pick": {
+      "file": "res://assets/sfx/v6/perk_pick.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "perk_level": {
+      "file": "res://assets/sfx/v6/perk_level.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 250
+    },
+    "route_cart": {
+      "file": "res://assets/sfx/v6/route_cart.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 300
+    },
+    "wanted_post": {
+      "file": "res://assets/sfx/v6/wanted_post.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "wanted_arrive": {
+      "file": "res://assets/sfx/v6/wanted_arrive.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "scar_found": {
+      "file": "res://assets/sfx/v6/scar_found.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "journal_new": {
+      "file": "res://assets/sfx/v6/journal_new.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 500
+    },
+    "tutorial_step": {
+      "file": "res://assets/sfx/v6/tutorial_step.wav",
+      "bus": "SFX",
+      "volume_db": -14,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "tutorial_done": {
+      "file": "res://assets/sfx/v6/tutorial_done.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "character_unlock": {
+      "file": "res://assets/sfx/v6/character_unlock.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "family_unlock": {
+      "file": "res://assets/sfx/v6/family_unlock.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "decree_expire": {
+      "file": "res://assets/sfx/v6/decree_expire.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "crystal_gain": {
+      "file": "res://assets/sfx/v6/crystal_gain.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "crystal_break": {
+      "file": "res://assets/sfx/v6/crystal_break.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
+      "gap_ms": 200
+    },
+    "borrowed_minute": {
+      "file": "res://assets/sfx/v6/borrowed_minute.wav",
+      "bus": "SFX",
+      "volume_db": -8,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "menu_open": {
+      "file": "res://assets/sfx/v6/menu_open.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "paper_out": {
+      "file": "res://assets/sfx/v6/paper_out.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
     }
   },
   "music": {
@@ -2513,10 +3226,41 @@
       "volume_db": -8,
       "status": "placeholder",
       "note": "21.12.2026: muzyka rozgrywki – PRÓBA A (tools/audio/gen_music.py). Przełącznik: próba B = res://assets/music/game_loop_b.ogg"
+    },
+    "menu_loop": {
+      "file": "res://assets/music/menu_loop.ogg",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_soundtrack.py) · menu"
+    },
+    "prep_loop": {
+      "file": "res://assets/music/prep_loop.ogg",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_soundtrack.py) · sala, przygotowanie"
+    },
+    "battle_loop": {
+      "file": "res://assets/music/battle_loop.ogg",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_soundtrack.py) · fala"
+    },
+    "boss_loop": {
+      "file": "res://assets/music/boss_loop.ogg",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_soundtrack.py) · boss"
+    },
+    "event_loop": {
+      "file": "res://assets/music/event_loop.ogg",
+      "volume_db": -11,
+      "over_beds": true,
+      "status": "placeholder",
+      "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_soundtrack.py) · eventy, Sklep, wybór sali. over_beds: gra też pod tłem zakładki (tab_beds nie wycisza tej pętli)"
     }
   },
   "screen_music": {
-    "main_menu": "silence",
+    "main_menu": "menu_loop",
     "credits": "silence",
     "cellar": "cellar_loop",
     "counter": "silence",
@@ -2525,6 +3269,30 @@
     "share_track": "silence",
     "character_unlock": "silence",
     "character_select": "silence"
+  },
+  "phase_music": {
+    "_note": "01.01.2027 (autor: soundtrack) · muzyka wg fazy gry. Działa tylko, gdy gra muzyka rozgrywki (pętla ekranu `screen` z screen_music albo któraś z tej mapy) – w menu i na podsumowaniu fazy niczego nie zmieniają. phases: faza PhaseSystem → pętla (faza bez wpisu = bez zmian). boss: pętla na czas walki z bossem (boss na sali w fazie z boss_phases). Przejście: balance audio.crossfade_s. Wejście na ekran `screen` w trakcie życia od razu bierze pętlę fazy.",
+    "screen": "cellar",
+    "boss": "boss_loop",
+    "boss_phases": [
+      "wave",
+      "horde"
+    ],
+    "phases": {
+      "prep_start": "prep_loop",
+      "break": "prep_loop",
+      "horde_ready": "prep_loop",
+      "cleared": "prep_loop",
+      "offer": "prep_loop",
+      "reward": "prep_loop",
+      "wave": "battle_loop",
+      "horde": "battle_loop",
+      "boss_card": "boss_loop",
+      "shop": "event_loop",
+      "event": "event_loop",
+      "choice": "event_loop",
+      "encounter": "event_loop"
+    }
   },
   "triggers": {
     "sand_out": "sand_out",
@@ -2700,6 +3468,7 @@
       }
     ],
     "wave_started": [
+      "wave_start",
       {
         "with_trap": "curse_splitter",
         "sound": "machine_curse_splitter_work"
@@ -2741,6 +3510,9 @@
       {
         "with_trap": "sigil_projector",
         "sound": "machine_sigil_projector_hit"
+      },
+      {
+        "sound": "machine_struck"
       }
     ],
     "battle_reels_spun": [
@@ -2763,6 +3535,9 @@
       }
     ],
     "enemy_killed": [
+      {
+        "sound": "creature_die"
+      },
       {
         "with_trap": "relic_mill",
         "sound": "machine_relic_mill_hit"
@@ -2845,7 +3620,132 @@
           "sin_archive": "trap_seal_ready"
         }
       }
-    ]
+    ],
+    "wave_cleared": "wave_clear",
+    "wave_paid": "wave_pay",
+    "horde_ready": "horde_ready",
+    "time_stolen": "time_stolen",
+    "time_bomb_exploded": "time_bomb_blast",
+    "machine_disrupted": "machine_disrupt",
+    "creature_jailed": "cage_lock",
+    "creature_released": "cage_open",
+    "hall_bomb_placed": "hall_bomb_place",
+    "hall_bomb_ticked": "hall_bomb_tick",
+    "hall_bomb_exploded": "hall_bomb_blast",
+    "hall_smoke_started": "hall_smoke",
+    "hall_brawl_started": "hall_brawl",
+    "hall_brawl_hit": "brawl_hit",
+    "shared_blame_started": "shared_blame",
+    "kill_bounty_started": "bounty_start",
+    "kill_bounty_ended": "bounty_end",
+    "machine_stalled": "machine_stall",
+    "boss_started": "boss_enter",
+    "boss_hit": "boss_hit",
+    "boss_killed": "boss_die",
+    "boss_ability_announced": "boss_warn",
+    "boss_healed": "boss_heal",
+    "boss_teleported": "boss_teleport",
+    "boss_shield_changed": [
+      {
+        "sound": "boss_shield_on",
+        "where": {
+          "on": true
+        }
+      },
+      {
+        "sound": "boss_shield_off",
+        "where": {
+          "on": false
+        }
+      }
+    ],
+    "nest_blocked": "nest_block",
+    "battle_chamber_drained": "chamber_drain",
+    "boss_ability_fired": {
+      "by": "ability",
+      "map": {
+        "bell_rung": "boss_bell_ring",
+        "bells_silenced": "boss_bell_mute",
+        "light_on": "boss_lamp_on",
+        "light_dim": "boss_lamp_out",
+        "light_out": "boss_lamp_out",
+        "valve_closed": "boss_valve",
+        "valve_stopped": "boss_valve_stop",
+        "choke": "boss_choke",
+        "flask_broken": "boss_flask_break",
+        "sip": "boss_sip",
+        "heal": "boss_heal",
+        "grate_opened": "boss_grate_open",
+        "grate_closed": "boss_grate_close",
+        "hot": "boss_hot",
+        "face_torn": "boss_face_tear",
+        "face_entered": "boss_face_return",
+        "face_killed": "boss_face_die",
+        "face_returned": "boss_face_return",
+        "faces_gone": "boss_face_die",
+        "sludge": "boss_sludge",
+        "spin": "boss_slot_spin",
+        "raised": "boss_slot_raise",
+        "spike_driven": "boss_spike_drive",
+        "spike_ripped": "boss_spike_rip"
+      },
+      "default": "boss_ability"
+    },
+    "encounter_opened": {
+      "by": "kind",
+      "map": {
+        "crystal": "enc_fence",
+        "gift": "enc_gift",
+        "wager": "enc_wager",
+        "contracts": "enc_contracts",
+        "saboteur": "enc_saboteur",
+        "capsule_escape": "enc_capsule",
+        "broken_drum": "enc_drum",
+        "clockmaker": "enc_clockmaker"
+      },
+      "default": "enc_open"
+    },
+    "encounter_resolved": {
+      "by": "kind",
+      "map": {
+        "saboteur": "enc_bad_resolve",
+        "capsule_escape": "enc_bad_resolve",
+        "broken_drum": "enc_bad_resolve",
+        "clockmaker": "enc_bad_resolve"
+      }
+    },
+    "encounter_closed": "enc_leave",
+    "crystal_traded": "crystal_trade",
+    "gift_taken": "gift_take",
+    "contract_signed": "contract_sign",
+    "event_doors_offered": "doors_offer",
+    "side_deal_declined": "deal_decline",
+    "side_deal_voided": "deal_void",
+    "suspicion_changed": "suspicion",
+    "choice_offered": "choice_offer",
+    "room_mystery_revealed": "mystery_reveal",
+    "counter_restocked": "shop_restock",
+    "alembic_started": "alembic_start",
+    "alembic_escaped": "alembic_escape",
+    "descend_offered": "descend_offer",
+    "depth_unlocked": "depth_unlock",
+    "reward_offered": "reward_offer",
+    "jackpot_picked": "perk_pick",
+    "perk_leveled": "perk_level",
+    "route_node_entered": "route_cart",
+    "wanted_posted": "wanted_post",
+    "wanted_arrived": "wanted_arrive",
+    "scar_found": "scar_found",
+    "journal_discovered": "journal_new",
+    "tutorial_step": "tutorial_step",
+    "tutorial_done": "tutorial_done",
+    "character_unlocked": "character_unlock",
+    "family_unlocked": "family_unlock",
+    "decree_expired": "decree_expire",
+    "crystal_gained": "crystal_gain",
+    "crystal_destroyed": "crystal_break",
+    "borrowed_minute_used": "borrowed_minute",
+    "menu_opened": "menu_open"
   },
   "ui_sounds": [
     "ui_click",

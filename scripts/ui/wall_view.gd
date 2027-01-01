@@ -7,8 +7,8 @@
 # (Z07, D204) – bez nóg w Zsypie i `CHUTE FULL`.
 # M7: klik Zsypu → ChuteTip (Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
-# 27.12.2026 (drogi): stwory z `path_id` w snapshocie idą po drodze – pozycja z `x, y` wygładzona między krokami logiki
-# (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
+# 27.12.2026 (drogi): stwory z `path_id` w snapshocie idą po drodze – pozycja z `dist` na łuku (roads/road_curve.gd,
+# 01.01.2027), wygładzona między krokami logiki (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
 # Zabity (`enemy_killed`) ginie tam, gdzie stał; reszta znika od razu.
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`).
 class_name WallView
@@ -16,6 +16,7 @@ extends Control
 
 const TRACK := preload("res://scripts/ui/walk_track.gd")
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
+const CURVE := preload("res://scripts/ui/roads/road_curve.gd")
 const SIDE := Vector2(14, 8)  # rozsunięcie stworów na drodze (px w obie strony)
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const TIME_BOMB_TAG := preload("res://scripts/ui/time_bomb_tag.gd")
@@ -242,8 +243,15 @@ func _step_clock(delta: float) -> bool:
 
 func _walk(vid: int, v: Dictionary, side: Vector2, ticked: bool, delta: float) -> TRACK:
 	var t: TRACK = _tracks.get_or_add(vid, TRACK.new())
-	t.step(Vector2(float(v["x"]), float(v["y"])) + side, ticked, _tick_u, delta)
+	t.step(_spot(v) + side, ticked, _tick_u, delta)
 	return t
+
+
+## Stopy na zaokrąglonej drodze (obraz); logika dalej liczy po łamanej.
+static func _spot(v: Dictionary) -> Vector2:
+	if v.has("dist") and LAYOUT.on():
+		return CURVE.point_at(StringName(str(v["path_id"])), float(v["dist"]))
+	return Vector2(float(v["x"]), float(v["y"]))
 
 
 ## Następny odrzut tego stwora ruszy dopiero po `s` (chwila, w której efekt go dosięga).
@@ -320,7 +328,7 @@ static func ring_feet(ring: int) -> Vector2:
 	var v: VictimSystem.VictimInst = rings[ring] if ring >= 0 and ring < rings.size() else null
 	if v == null or v.path_id == &"":
 		return lane().get_center()
-	return LAYOUT.pos(v) + (side_of(v.id) if v.boss == &"" else Vector2.ZERO)
+	return CURVE.point_at(v.path_id, v.dist) + (side_of(v.id) if v.boss == &"" else Vector2.ZERO)
 
 
 ## Tykacz: plakietka z czasem, który zabiera jeden jego cios w Maszynę.

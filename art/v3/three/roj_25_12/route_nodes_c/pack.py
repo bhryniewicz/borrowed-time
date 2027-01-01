@@ -18,7 +18,9 @@ KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice",
          "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager", "good_horseshoe", "good_clover", "good_halo",
          "bad_warning", "bad_skull", "bad_seal", "bad_claw", "bad_gear", "bad_hourglass", "bad_eye",
          "bad_candle", "bad_horseshoe", "bad_raven", "bad_cat", "wager_coin")
-WIDE = ("boss", "floor_boss")
+BOSS_SETS = ("skull", "helm", "beast", "shade")  # zestawy znaków bossów: ten sam motyw na trzech szczeblach
+KINDS += tuple(f"{k}_{s}" for s in BOSS_SETS for k in ("mini_boss", "floor_boss", "boss"))
+WIDE = tuple(k for k in KINDS if k.startswith(("boss", "floor_boss")))
 STATES = ("done", "current", "next", "locked")
 mid = lambda a, b, t=.5: C[a] * (1 - t) + C[b] * t
 IRON = [C["void"], C["void-2"], C["panel"], mid("panel", "ash-light", .6), C["ash-light"], mid("ash-light", "steel-dark", .55)]
@@ -69,6 +71,10 @@ ENAMEL["bad_warning"] = ENAMEL["bad_skull"] = ENAMEL["bad_seal"] = ENAMEL["dark"
 ENAMEL["bad_claw"] = ENAMEL["bad_gear"] = ENAMEL["bad_hourglass"] = ENAMEL["bad_eye"] = ENAMEL["dark"]
 for _k in ("bad_candle", "bad_horseshoe", "bad_raven", "bad_cat"):  # to samo neutralne pole co miecze, „?” i podkowa
     ENAMEL[_k] = ENAMEL["battle"]
+for _s in BOSS_SETS:  # szczeble: pole neutralne, ciemna czerwień, pełna czerwień
+    ENAMEL[f"mini_boss_{_s}"] = ENAMEL["battle"]
+    ENAMEL[f"floor_boss_{_s}"] = [C["void"], mid("void-2", "scab-deep"), mid("scab-deep", "scab-dark", .6), C["scab-dark"]]
+    ENAMEL[f"boss_{_s}"] = ENAMEL["boss"]
 ENAMEL["wager"] = ENAMEL["wager_coin"] = ENAMEL["battle"]
 VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 
@@ -191,7 +197,7 @@ def paint(d, state, mark=None):
             shift = np.roll(d["sym"], (int(1.5 * S), int(1.1 * S)), (0, 1))
             lip = np.clip((1.7 - deep) / .6, 0, 1) * d["sym"] * np.where(shift, .3, 1)
             rgb = blend(rgb, mid("steel", "bone", .2), lip)
-            if (m == 30).any():                                           # ślepia kota: przygaszone złoto
+            if name == "bad_cat":                                         # ślepia kota: przygaszone złoto
                 rgb[m == 11] = mid("void", "gold-dark", .75)
         if state in ("current", "next") and (m == 30).any():
             rgb = fur_light(d, rgb, state, plate)
@@ -226,6 +232,16 @@ def paint(d, state, mark=None):
                 free = (m[zone] != 1) | (y[zone] < 20) | (y[zone] > 72)
                 rgb[zone] = blend(rgb[zone], prof[:, None], np.where(free, f[None], 0))
     return down(rgb, a)
+
+
+def over(d):
+    """Sam znak bossa (stan next) z konturem – gra kładzie go na świecącej ramce, bo wychodzi poza okienko."""
+    im = paint(d, "next")
+    k = S // 2
+    cut = nd.binary_dilation(d["sym"], structure=disk(1.15)).astype(float).reshape(d["h"] // k, k, d["w"] // k, k).mean((1, 3))
+    px = np.asarray(im).copy()
+    px[..., 3] = (px[..., 3] * cut).round()
+    return Image.fromarray(px)
 
 
 def window(d):
@@ -271,6 +287,8 @@ def main():
         d = build(raw, k)
         for s in STATES:
             save(paint(d, s), f"{k}_{s}")
+        if k in WIDE:
+            save(over(d), f"{k}_over")
         for s in VIOLET_STATES if k == "mystery" else ():
             save(paint(d, s, VIOLET), f"mystery_{s}_violet")
     for k in [k for k in ("link", "cap_l", "cap_r", "here") if not only or k in only]:
