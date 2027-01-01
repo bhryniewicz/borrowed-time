@@ -5,7 +5,7 @@
 # _light: R mgła w szkle i G mgła w tle, które płyną (0 przy konturach), B poświata mgły i snopów w tle
 # Demon jest rozcięty na wycinki (mocniejszy ruch, 1.01.2027): _plate to ilustracja bez głowy, przedramienia i łapy
 # z domalowaną mgłą, _head/_arm/_hand to wycinki z przezroczystością; złożone w spoczynku dają oryginał.
-# _rig  : lewa połowa R palec (nr·40), G zgięcie nasady, B zgięcie dalszego kolanka; prawa R łapa, G ramię, B głowa
+# _rig  : lewa połowa R palec (nr·40), G luz nasady, B luz kolanka (0 = zrośnięte z dłonią); prawa R łapa, G ramię, B głowa
 # _smoke: gdzie widać kłęby – R w szkle, G poza szkłem; _puffs: 4 malowane kłęby dymu
 import sys
 
@@ -187,7 +187,7 @@ cols = columns(fill_in(art_f, hole), hole)
 mist = mist + (cols - mist) * (smooth(640, 672, X) * (1 - 0.5 * smooth(740, 770, X)))[..., None]
 mist = cv2.GaussianBlur(mist, (0, 0), 2.5)
 k = np.maximum(hole, blur(hole, 3))
-k = np.maximum(k * smooth(580, 632, X), blur(solid_cut(HAND_CUT, 9), 2) * (Y > 440))[..., None]
+k = np.maximum(k * smooth(580, 632, X), blur(solid_cut(HAND_CUT, 9), 2))[..., None]
 plate = art_f * (1 - k) + mist * (1 + strokes(0.022)) * k
 # za głową: mgła nad linią barków, pod nią ciemny tors
 head_hole = solid_cut(HEAD_CUT, 13) * (Y < 352)
@@ -221,7 +221,7 @@ hand_rgb = np.minimum(hand_rgb, fill_in(art_f, 1 - np.float32(cv2.erode(np.uint8
 arm_rgb, arm_a = matte(ARM_CUT, mist)
 arm_rgb = np.where((hand_a[..., None] > 0.5) & (X[..., None] > 556), fill_in(art_f, np.maximum(
     1 - np.float32(arm_a > 0.9), np.float32(hand_a > 0.05))), arm_rgb)  # pod łapą ciągnie się przedramię
-arm_a = arm_a * smooth(548, 578, X) * (1 - smooth(660, 684, X))
+arm_a = arm_a * smooth(548, 578, X) * (1 - smooth(660, 684, X)) * (1 - smooth(408, 430, Y) * (1 - smooth(600, 640, X)))
 head_rgb, head_a = matte(HEAD_CUT, sky)
 head_a = head_a * (1 - smooth(346, 392, Y))
 plate = np.clip(plate, 0, 255)
@@ -233,21 +233,13 @@ print("zlozenie a oryginal: srednio %.2f, najwiecej %.0f w %s" % (gap.mean(), ga
 plate = np.uint8(plate + 0.5)
 
 # --- szkielet łapy ---
-gaps = np.stack([line_dist(f) for f in FINGERS])
-finger = np.argmin(gaps, 0)
-bend = np.zeros((2, H, W), np.float32)
-for i, f in enumerate(FINGERS):
-    for j in (0, 1):
-        a, b = np.float32(f[j]), np.float32(f[j + 1])
-        d = (b - a) / np.linalg.norm(b - a)
-        along = (X - a[0]) * d[0] + (Y - a[1]) * d[1]
-        if j:  # zgięcie na dwusiecznej kolanka
-            d = d + (a - np.float32(f[0])) / np.linalg.norm(a - np.float32(f[0]))
-            d /= np.linalg.norm(d)
-            along = (X - a[0]) * d[0] + (Y - a[1]) * d[1]
-        bend[j] = np.where(finger == i, smooth(-9, 11, along), bend[j])
-bend[1] = np.minimum(bend[1], bend[0])
-rig = np.hstack([np.dstack([finger * 40.0, bend[0] * 255, bend[1] * 255]),
+finger = np.argmin(np.stack([line_dist(f) for f in FINGERS]), 0)
+solid = cv2.dilate(np.uint8(hand_a > 0.5), np.ones((3, 3), np.uint8))
+loose = []
+for same in (np.where(finger == 3, 2, finger), finger):  # w litej dłoni palce rozchodzą się łagodnie; 2 i 3 mają wspólną nasadę
+    seam = (cv2.erode(np.uint8(same), np.ones((3, 3), np.uint8)) != same) & (solid > 0)
+    loose.append(smooth(0, 18, cv2.distanceTransform(np.uint8(~seam), cv2.DIST_L2, 5)))
+rig = np.hstack([np.dstack([finger * 40.0, loose[0] * 255, loose[1] * 255]),
                  np.dstack([np.full((H, W), 255.0), smooth(545, 655, X) * 255, (1 - smooth(318, 392, Y)) * 255])])
 
 # --- kłęby: cztery plamy dymu, jasne od góry, z poszarpanym brzegiem ---

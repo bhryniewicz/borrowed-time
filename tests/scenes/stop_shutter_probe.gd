@@ -1,7 +1,9 @@
 # Film przejść między pełnymi scenami trasy (01.01.2027, scripts/ui/transitions/stop_shutter.gd) w prawdziwej grze.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     --write-movie <plik.avi> --fixed-fps 30 res://tests/scenes/stop_shutter_probe.tscn -- [--trasa=paser|drzwi] [--rm]
-#   --trasa=zapis [--shots=<katalog>] (bez --write-movie) – wczytanie zapisu w środku Daru: scena stoi od razu, bez rolety
+#     --write-movie <plik.avi> --fixed-fps 30 res://tests/scenes/stop_shutter_probe.tscn
+#     -- [--trasa=paser|drzwi] [--rm]
+#   --trasa=zapis [--shots=<katalog>] (bez --write-movie) – wczytanie zapisu w środku Daru:
+#     scena stoi od razu, bez rolety
 # paser: sala → Paser → sala; drzwi: Dar → wybór drzwi → Sklep → sala. Wypisuje KADR z numerem klatki każdego przejścia.
 extends "res://tests/scenes/encounter_probe.gd"
 

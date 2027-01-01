@@ -23,14 +23,14 @@ export function build() {
   // --- poczta pneumatyczna: magistrala górą i stacja nadawcza
   K.pipe([V(-60, 206, 34), V(1640, 206, 34)], 10, 'rura', { fl: 118 });
   K.pipe([V(-60, 232, 30), V(1640, 232, 30)], 8, 'zelazo', { fl: 170 });
-  A.station(751, { y: 66 });
+  A.station(745, { y: 66 });
 
   // --- lampy, szyld, druki, biurko
   A.pendant(306, 142, 46, { r: 440, k: 1.0 });
   A.pendant(904, 158, 50, { r: 430, k: 0.95 });
   A.pendant(1312, 150, 50, { r: 380, k: 0.7 });
   K.plate(306, 50, 104, 29);
-  for (const [x, y, r] of [[860, 92, 0.05], [890, 98, -0.07], [946, 90, 0.09]]) { const m = K.plane(24, 32, 'papier', { p: V(x, y, 8), v: -0.2 }); m.rotation.z = r; K.mark('druk', [V(x - 12, y + 16, 8), V(x + 12, y + 16, 8), V(x + 12, y - 16, 8), V(x - 12, y - 16, 8)]); }
+  for (const [x, y, r] of [[852, 126, 0.05], [954, 116, -0.07]]) { const m = K.plane(24, 32, 'papier', { p: V(x, y, 8), v: -0.2 }); m.rotation.z = r; K.mark('druk', [V(x - 12, y + 16, 8), V(x + 12, y + 16, 8), V(x + 12, y - 16, 8), V(x - 12, y - 16, 8)]); }
   A.desk(904, 18);
 
   // --- posadzka: równe, ciemne płyty urzędowe
@@ -43,7 +43,7 @@ export function build() {
   A.cart(150, z0);
   // brzegi: pudła, kartki, blacha, kratka
   A.carton(1020, 0, 44, 46, 34, 40); A.carton(812, 0, 52, 40, 26, 34);
-  A.sheets(606, 50, 2, 24); A.sheets(338, 166, 2, 30);
+  A.sheets(652, 52, 2, 20); A.sheets(338, 166, 2, 30);
   K.floorGrate(560, 48, 74, 28, { bars: 6, bar: 2.6, rim: 5 });
   for (const [X, Y, w, h, d] of [[34, 372, 50, 38, 46], [24, 434, 42, 30, 40], [30, 850, 50, 36, 46]]) { const p = at(X, Y); A.carton(p.x - w / 2, 0, p.z - d / 2, w, h, d); }
   for (const [X, Y, n] of [[40, 300, 5], [22, 760, 5], [1330, 330, 4], [330, 196, 3]]) { const p = at(X, Y); for (let i = 0; i < n; i++) K.lump(p.x + K.rnd(-24, 24), 2, p.z + K.rnd(-14, 14), K.rnd(3, 7), 'ciosy'); }

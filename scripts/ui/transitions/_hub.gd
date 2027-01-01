@@ -18,7 +18,7 @@ const ROOMS := {"UI_FLOOR_NAME_1": "cellar", "UI_FLOOR_NAME_2": "archive", "UI_F
 ## Wersja plansz: "_v2" = niższa ściana i ostry obraz (29.12.2026), "" = dawne plansze (`room_floor_<x>`).
 const BOARD := "_v2"
 ## Sale z nową planszą z three.js (1.01.2027, art/v3/three/rooms); bez wpisu – BOARD.
-const BOARD_OF := {"cellar": "_v3", "archive": "_v3"}
+const BOARD_OF := {"cellar": "_v3", "archive": "_v3", "chapel": "_v3", "boiler": "_v3"}
 const EARLY: Array[String] = ["horde", "reward", "offer"]  # po tych fazach może być zjazd – obraz wczytuje się w tle
 
 var room := ROOM.new()

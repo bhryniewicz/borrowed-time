@@ -40,11 +40,26 @@ func test_all_tapes_play_on_one_figure() -> void:
 	assert_between(int(hit["hit_frame"]), 1, int(hit["frames"]) - 1)
 
 
+## Pierwsza figura z pola bossów, która w manifeście ma `smoke`; "" – żadna.
+func _smoke_art() -> String:
+	for b: Dictionary in DB.bosses:
+		var art := str(b.get("figure", ""))
+		if art != "" and UiAssets.entry(art).has("smoke"):
+			return art
+	return ""
+
+
 func test_only_smoke_figures_use_the_smoke_shader() -> void:
 	_fig.enter({"kind": "main"})
 	assert_eq(_fig._mat.shader, LOOK.SHADER, "zwykły boss ma czytelność jak stwory")
 	_fig.enter({"figure": String(ART), "kind": "mini"})
-	var smoke: Dictionary = UiAssets.entry(ART)["smoke"]
+	assert_eq(_fig._mat.shader, LOOK.SHADER, "matowa figura bez pola smoke: kontur jak reszta")
+	var art := _smoke_art()
+	if art.is_empty():  # wszyscy bossowie już w macie
+		return
+	_fig.enter({"figure": art, "kind": "mini"})
+	assert_eq(_fig._mat.shader, BossFigure.SMOKE, "widmo z dymu: bez konturu")
+	var smoke: Dictionary = UiAssets.entry(art)["smoke"]
 	assert_almost_eq(float(_fig._mat.get_shader_parameter(&"steps")), float(smoke["steps"]), 0.01)
 	_fig._process(BossFigure.REST_S + 0.01)
 	_fig._process(0.05)
@@ -65,7 +80,6 @@ func test_size_is_like_main_boss() -> void:
 func test_walk_attack_hit_die() -> void:
 	_fig.enter({"figure": String(ART), "kind": "mini"})
 	assert_eq(_fig._tape.state, &"idle")
-	assert_eq((_fig._sprite.material as ShaderMaterial).shader, BossFigure.SMOKE, "widmo z dymu: bez konturu")
 	_fig.walk_to(Vector2(600, 500), 5.0, -1.0)
 	_fig._process(0.1)
 	assert_eq(_fig._tape.state, &"walk")

@@ -95,9 +95,10 @@ func _build_motion() -> void:
 	for i in FLAMES.size():
 		wicks.append(Vector4(FLAMES[i].x, FLAMES[i].y, FLAMES[i].z, PHASES[i]))
 	_mat.set_shader_parameter(&"flames", wicks)
-	var text := _quiet()
-	var mid := text.get_center()
-	_mat.set_shader_parameter(&"quiet", Vector4(mid.x, mid.y, text.size.x * 0.5, text.size.y * 0.5))
+	for k: String in ["quiet", "quiet_logo"]:
+		var box := _quiet(k)
+		var mid := box.get_center()
+		_mat.set_shader_parameter(StringName(k), Vector4(mid.x, mid.y, box.size.x * 0.5, box.size.y * 0.5))
 	_sparks = Control.new()
 	_sparks.name = "Embers"
 	_sparks.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -126,8 +127,8 @@ static func _pair(key: String) -> Vector2:
 
 
 ## Napisy menu (px ekranu 1920×1080): iskry, kurz i kartka omijają to miejsce.
-static func _quiet() -> Rect2:
-	var a: Array = DB.balance.get_value(CFG + "quiet", [0.0, 0.0, 0.0, 0.0])
+static func _quiet(key := "quiet") -> Rect2:
+	var a: Array = DB.balance.get_value(CFG + key, [0.0, 0.0, 0.0, 0.0])
 	return Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
 
 

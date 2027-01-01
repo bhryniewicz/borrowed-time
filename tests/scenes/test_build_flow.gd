@@ -136,3 +136,32 @@ func test_list_first_lights_free_nests_and_buys_on_click() -> void:
 	assert_eq(Run.machines.instances[-1].cells, [4] as Array[int])
 	_nests.sync(Run.snapshot(), 0.1)
 	assert_eq(_nests.view._pads[5]["glow"].power(), 0.0, "po kupnie gaśnie")
+
+
+## Po zakupie gra wbudowanie (machine_build_fx.gd): Maszyna czeka ukryta i wraca po nim, a gdy zadziała wcześniej – od
+## razu. Maszyna startowa stoi bez animacji.
+func test_bought_machine_is_built_in_and_shows_up() -> void:
+	var host := _cellar.find_child("SummonFx", true, false)
+	assert_not_null(host.get(&"build_fx"), "komponent wbudowania")
+	assert_eq(_art(0).self_modulate.a, 1.0, "startowa bez animacji")
+	for early: bool in [false, true]:
+		_nests.mode.build(BELL)
+		_nests.mode._point(5 if early else 4)
+		_nests.mode.confirm()
+		for i in 5:  # do pierwszej klatki animacji – na wolnej maszynie parę klatek to już jej koniec
+			if (host.get(&"_builds") as Dictionary).is_empty():
+				await get_tree().process_frame
+		var fx: Variant = (host.get(&"_builds") as Dictionary).get(Run.machines.instances[-1].id)
+		assert_not_null(fx)
+		assert_eq(_art(-1).self_modulate.a, 0.0, "w czasie budowy rysuje ją animacja")
+		if early:
+			EventBus.emit(&"trap_effect", {"machine": Run.machines.instances[-1].id})
+		else:
+			await wait_for_signal((fx as Node).get(&"finished"), 4.0)
+		assert_eq(_art(-1).self_modulate.a, 1.0)
+		await wait_process_frames(2)
+		assert_false(is_instance_valid(fx), "animacja znika")
+
+
+func _art(i: int) -> CanvasItem:
+	return (_cellar.find_child("Floor", true, false) as FloorView).view(Run.machines.instances[i].id).art_node()

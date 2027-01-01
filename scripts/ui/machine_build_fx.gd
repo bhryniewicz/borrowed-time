@@ -51,8 +51,9 @@ func play(slot_position: Vector2, machine_id: String) -> void:
 	_count = mini(int(e.get("frames", 0)), _lift.size())
 	_hit = int(e.get("hit_frame", 0))
 	_squash = DB.balance.get_value(CFG + "squash", [])
-	_len = _cfg("reduced_s" if _reduced or _count == 0 else "duration_s", 0.5)
-	_reduced = _reduced or _count == 0  # brak taśm: sam błysk
+	if _count == 0 or UiAssets.sprite_frames(BACK) == null or UiAssets.sprite_frames(FRONT) == null:
+		_reduced = true  # brak taśm: sam błysk
+	_len = _cfg("reduced_s" if _reduced else "duration_s", 0.5)
 	if not _reduced:
 		_add_tape(BACK, e)
 	else:
@@ -101,7 +102,7 @@ func _step() -> void:
 func _pose(lift: float, sy: float) -> void:
 	if _body == null:
 		return
-	_body.visible = frame > 0
+	_body.visible = lift > float(_lift[0])  # klapa jeszcze zamknięta
 	_body.position = _rest - Vector2(0, lift)
 	_body.scale = Vector2(2.0 - sy, sy)
 	_mat.set_shader_parameter(&"sink", maxf(0.0, -lift))
@@ -153,7 +154,7 @@ func _add_machine(machine_id: String, hole: float) -> void:
 	move_child(_outline, _body.get_index())
 	_rest = _body.position
 	_outline.set_meta(&"rest", _outline.position)
-	_outline.self_modulate = Pal.BONE
+	_outline.self_modulate = Color.WHITE
 	_outline.visible = false
 	_mat.shader = CLIP
 	_mat.set_shader_parameter(&"foot", -_rest)
@@ -161,18 +162,20 @@ func _add_machine(machine_id: String, hole: float) -> void:
 	_mat.set_shader_parameter(&"centre", Vector2(0, -NEST.SINK - RIM))
 	_mat.set_shader_parameter(&"dim", _cfg("shaft_dim", 0.5))
 	_mat.set_shader_parameter(&"shade", Pal.VOID)
-	_mat.set_shader_parameter(&"light", Pal.BONE)
+	_mat.set_shader_parameter(&"light", Color.WHITE)
 	_body.material = _mat
 
 
 func _sprite(id: StringName) -> TextureRect:
-	var r := UiAssets.sprite(id)
+	var r := TextureRect.new()
+	r.texture = UiAssets.texture(id)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiAssets.apply_filter(r, id)
 	var e := UiAssets.entry(_art)
 	var px := float(e.get("display_scale", 1.0)) * float(e.get("floor_scale", 1.0))
 	var ts := Vector2(r.texture.get_size()) * float(e.get("display_scale", 1.0))
 	var pad := (ts - Vector2.ONE * MachineView.V6_FRAME) * 0.5
 	var base := MachineView.V6_BASE - Vector2(MachineView.SIZE.x * 0.5, MachineView.SIZE.y)
-	r.custom_minimum_size = Vector2.ZERO
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.size = (Vector2(r.texture.get_size()) * px).round()
 	r.position = (base - (MachineView.V6_FOOT + pad) * float(e.get("floor_scale", 1.0))).round()

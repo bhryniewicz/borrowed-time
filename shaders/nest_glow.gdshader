@@ -34,7 +34,7 @@ void fragment() {
 	float h = (foot - p.y) / mix(74.0, 128.0, hot);
 	float veil = inside * smoothstep(0.0, 0.1, h) * pow(clamp(1.0 - h, 0.0, 1.0), 2.0);
 	veil *= 0.34 + 0.5 * u * u + 0.3 * (wave(u * 7.0 + t * 0.35 + 40.0) - 0.5);
-	float a = rim * mix(0.5, 0.95, hot) + pool * mix(0.75, 1.3, hot) + veil * mix(0.5, 0.85, hot);
+	float a = rim * mix(0.5, 0.95, hot) + pool * mix(0.75, 0.8, hot) + veil * mix(0.5, 0.85, hot);
 	vec2 edge = min(UV, 1.0 - UV) * rect_px;  // nic nie urywa się na krawędzi prostokąta
 	a *= smoothstep(0.0, 18.0, min(edge.x, edge.y));
 	COLOR = vec4(tint.rgb, clamp(a * power, 0.0, 1.0));

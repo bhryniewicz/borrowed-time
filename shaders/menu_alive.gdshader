@@ -35,6 +35,7 @@ uniform vec2 sheet_at = vec2(0.0); // lecąca kartka: środek (px)
 uniform vec4 sheet_axes = vec4(1.0, 0.0, 0.0, 1.0); // jej boki (px)
 uniform float sheet_a = 0.0;
 uniform vec4 quiet = vec4(0.0); // napisy menu (px ekranu: środek, pół rozmiaru) – tu nic nie lata
+uniform vec4 quiet_logo = vec4(0.0); // tak samo znak firmy (kurz)
 uniform vec3 gold : source_color = vec3(0.78, 0.62, 0.32);
 
 const vec2 ART = vec2(1920.0, 1080.0);
@@ -80,7 +81,7 @@ float shaft(vec2 p, float x0, float x1, float y0, float cross_) {
 float figure(vec2 p) {
 	float head = length((p - vec2(0.0, 215.0)) / vec2(36.0, 48.0));
 	float w = mix(30.0, 84.0, smoothstep(235.0, 340.0, p.y));
-	float body = max(abs(p.x) / w, (330.0 - p.y) / 90.0);
+	float body = max(abs(p.x) / w, (296.0 - p.y) / 90.0);
 	return 1.0 - smoothstep(0.72, 1.12, min(head, body));
 }
 
@@ -103,6 +104,8 @@ void fragment() {
 	vec3 col = art;
 	vec2 away = abs(scr - quiet.xy) - quiet.zw;
 	float open_air = smoothstep(0.0, 50.0, max(away.x, away.y));
+	away = abs(scr - quiet_logo.xy) - quiet_logo.zw;
+	open_air *= smoothstep(0.0, 30.0, max(away.x, away.y));
 
 	// mgła: dwie warstwy w przeciwne strony, kłęby jaśniejsze niż przerwy
 	vec2 q = px / 1080.0;
@@ -172,7 +175,7 @@ void fragment() {
 	float soft = 0.13;
 	vec2 inside = vec2(1.0) - smoothstep(vec2(1.0 - soft), vec2(1.0 + soft), abs(k));
 	float face = 0.88 + 0.12 * k.y * sign(area) + 0.08 * k.x;
-	vec3 paper = (vec3(0.3, 0.31, 0.3) + BEAM * ray * 0.4 + gold * lm.r * 0.3) * face;
+	vec3 paper = (vec3(0.3, 0.31, 0.3) + BEAM * (ray * 0.5 + lm.g * 0.35) + gold * lm.r * 0.3) * face;
 	col = mix(col, paper, inside.x * inside.y * sheet_a * open_air);
 
 	vec2 c2 = UV - 0.5;

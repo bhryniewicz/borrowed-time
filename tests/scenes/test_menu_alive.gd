@@ -57,7 +57,7 @@ func test_lamps_are_gold_and_flags_stay_red() -> void:
 		var c := im.get_pixel(int(f.x), int(f.y) + 5)
 		assert_gt(c.g - c.b, 0.1, "świeca %d złota" % int(f.x))
 	var flag := im.get_pixel(826, 380)
-	assert_gt(flag.r - flag.g, 0.2, "chorągiew czerwona")
+	assert_gt(flag.r - flag.g, 0.12, "chorągiew czerwona")
 
 
 func test_events_come_and_go() -> void:

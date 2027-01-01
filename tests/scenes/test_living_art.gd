@@ -25,9 +25,14 @@ func test_every_picture_has_maps_and_moves() -> void:
 		add_child_autofree(field)
 		var pic: TextureRect = field.get_node(^"Background")
 		assert_not_null(pic.material)
+		var living: Control = pic.get_node(^"LivingArt")
+		assert_true(living.visible)
+		for part in ["Arm", "Head", "Hand0"]:
+			assert_not_null((living.get_node(part) as MeshInstance2D).texture, part)
 		Settings.reduce_motion = true
 		await wait_process_frames(2)
 		assert_null(pic.material, "ogranicz ruch: sam plik")
+		assert_false(living.visible, "ogranicz ruch: bez łapy, głowy i dymu")
 		Settings.reduce_motion = false
 
 

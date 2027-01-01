@@ -1,4 +1,5 @@
 # Dozorca kotłowni v4 – duch-cień z ilustracji (w grze od 29.12.2026, wariant b)
+**W grze od 1.01.2027: wersja matowa** (`mat.json`, `mat_dym.py`, `mat_fx.py`, opis w `../MAT.md`): ten sam ruch i kłęby, ale ciało to kryjąca chmura w 4 tonach z konturem, bez pola `smoke`. Strojenie: pole `dym` w `mat.json` (`klebow`, `promien`, `gladko`, `ton_gladko`, `plama_px`); `--dym` liczy bez ponownego renderu części litych. Dalszy opis dotyczy wersji z mgły (`tasmy.py`), zapisanej w `art/v3/archiwum_bossy_przed_matem/boiler_warden/`; powrót = pliki i `wpisy_manifestu.json` z archiwum (razem z `smoke`).
 Postać i barwy: `boss_splash_boiler_warden`; z małych demonów tylko kreska i cieniowanie. **Ciało z dymu (29.12.2026, uwaga autora „to ma być latająca mgła, a nie kaptur”)**, lite zostają: maszyneria, ogień w piersi z kołyską, latarnia. Stara, płócienna wersja: git, przed 29.12.
 ```
 THREE_DIR=<pakiet three> [PX=96] [JOBS=3] python3 tasmy.py <wynik> [idle walk:0,12 lamp …]   # taśmy 616×449, stopy (308, 386); lamp = sama zgaszona latarnia

@@ -422,6 +422,7 @@ func test_machine_buy_closes_tab_and_starts_summon_fx() -> void:
 	await get_tree().process_frame
 	var host := cellar.find_child("SummonFx", true, false)
 	assert_not_null(host, "warstwa przywołań w świecie Piwnicy")
+	host.set(&"build_fx", null)  # 01.01.2027: promień to zapas, gdy nie ma wbudowania (to – test_build_flow.gd)
 	assert_null(host.call(&"fx_for", Run.machines.instances[0].id), "Maszyna startowa – bez promienia")
 	var tabs := cellar.find_children("*", "PanelTabs", true, false)[0] as PanelTabs
 	tabs.open(&"machines")

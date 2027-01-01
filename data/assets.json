@@ -24618,6 +24618,44 @@
       ]
     },
     {
+      "id": "room_floor_boiler_v3",
+      "file": "assets/sprites/v3/cellar/room_boiler_v3.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/odlewnia.js (three.js) → mat.py; README tamże",
+      "note": "odlewnia-piec, mat_b2 (1.01.2027), piętro 3; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „boiler” = plansza v2)"
+    },
+    {
+      "id": "room_wall_boiler_v3",
+      "file": "assets/sprites/v3/cellar/room_boiler_v3.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/odlewnia.js (three.js) → mat.py; README tamże",
+      "note": "odlewnia-piec, mat_b2 (1.01.2027), piętro 3; kadr jak v2, bez wrysowanych gniazd; wybiera transitions/_hub.gd BOARD_OF (usunięcie wpisu „boiler” = plansza v2)",
+      "region": [
+        0,
+        0,
+        3096,
+        310
+      ]
+    },
+    {
       "id": "room_floor_crypt_v2",
       "file": "assets/sprites/v3/cellar/room_crypt_v2.webp",
       "size": [
@@ -24654,6 +24692,38 @@
         3096,
         310
       ]
+    },
+    {
+      "id": "room_floor_chapel_v3",
+      "file": "assets/sprites/v3/cellar/room_chapel_v3.webp",
+      "size": [
+        3096,
+        2160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/kaplica.js (three.js) → mat.py; README tamże",
+      "note": "plansza sali „kaplica-krypta” (piętro „Kaplica Zakładowa”) bez gniazd Maszyn; wybiera transitions/_hub.gd BOARD_OF"
+    },
+    {
+      "id": "room_wall_chapel_v3",
+      "file": "assets/sprites/v3/cellar/room_chapel_v3.webp",
+      "size": [
+        3096,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 0.50318,
+      "status": "ok",
+      "source": "art/v3/three/rooms/kaplica.js (three.js) → mat.py; README tamże",
+      "note": "ściana (górne 310 wierszy) tej samej planszy"
     },
     {
       "id": "room_floor_chapel_v2",
@@ -35522,6 +35592,101 @@
       "source": "wycinek victim_timebomb (zegar w piersi)",
       "note": "tabliczka zapowiedzi fali; brak osobnej ikony",
       "filter": "linear"
+    },
+    {
+      "id": "machine_build_back",
+      "file": "assets/anim/machine_build/machine_build_back.webp",
+      "size": [
+        450,
+        345
+      ],
+      "scale": 1,
+      "frames": 34,
+      "cols": 6,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 21,
+      "category": "Animacje",
+      "spriteframes": "assets/anim/machine_build/machine_build_back.tres",
+      "animations": [
+        "build"
+      ],
+      "anchor": [
+        225,
+        237
+      ],
+      "display_scale": 0.666667,
+      "filter": "linear",
+      "gore": "none",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/machine_build/ (mat_b2)",
+      "lift": [
+        -129.9,
+        -129.9,
+        -129.9,
+        -129.9,
+        -129.9,
+        -129.9,
+        -126.7,
+        -110,
+        -81.5,
+        -55.9,
+        -41.9,
+        -29.7,
+        -19.4,
+        -10.7,
+        -3.8,
+        1.5,
+        5.1,
+        7.2,
+        7.8,
+        8.7,
+        6.5,
+        0,
+        -2.6,
+        -0.9,
+        1.3,
+        0.4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hole": 66,
+      "note": "wbudowanie Maszyny, warstwa POD nią; anchor = środek gniazda; lift = wysokość podestu (px gry) na klatkę, hole = promień otworu; scripts/ui/machine_build_fx.gd"
+    },
+    {
+      "id": "machine_build_front",
+      "file": "assets/anim/machine_build/machine_build_front.webp",
+      "size": [
+        450,
+        345
+      ],
+      "scale": 1,
+      "frames": 34,
+      "cols": 6,
+      "fps": 30,
+      "loop": false,
+      "hit_frame": 21,
+      "category": "Animacje",
+      "spriteframes": "assets/anim/machine_build/machine_build_front.tres",
+      "animations": [
+        "build"
+      ],
+      "anchor": [
+        225,
+        237
+      ],
+      "display_scale": 0.666667,
+      "filter": "linear",
+      "gore": "none",
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/machine_build/ (mat_b2)",
+      "note": "wbudowanie Maszyny, warstwa NAD nią: przednie kotwy, iskry, para, błysk"
     },
     {
       "id": "nest_pad",

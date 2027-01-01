@@ -2,7 +2,7 @@
 #   HOME=<własny> GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . res://tests/scenes/room_art_probe.tscn --write-movie <avi> --fixed-fps 10
 #     -- --shots=<kat> [--boards=room_floor_cellar_v2,room_floor_cellar_v3] [--boss=iron_stoker] [--depth=1]
-#        [--layout=ring] [--at=<s od wejścia bossa>]
+#        [--layout=ring] [--at=<s od wejścia bossa>] [--floor=2] (sala i jej wejścia jak na tym piętrze; 2 = archiwum)
 # Plansza po zmianie pliku bez importu: --file=<png|webp> (ostatnia z listy `boards` dostaje ten obraz).
 extends "res://tests/scenes/nests_probe.gd"
 
@@ -11,9 +11,9 @@ const TRAP_AT := {3: &"fear_condenser", 1: &"salt_pump", 4: &"relic_mill", 8: &"
 
 
 func _run() -> void:
-	_o.merge({"boards": "room_floor_cellar_v2", "boss": "iron_stoker", "layout": "ring", "at": "7", "file": ""})
+	_o.merge({"boards": "room_floor_cellar_v2", "boss": "iron_stoker", "layout": "ring", "at": "7", "file": "", "floor": "1"})
 	DB.floors = DB.floors.merged({"plans": [[{"kind": "horde", "count": 9, "attack": 1, "boss_attack": 1.0}]],
-		"generator": false}, true)
+		"generator": false, "name_keys": ["UI_FLOOR_NAME_" + str(_o["floor"])]}, true)
 	GameAPI.start_life({"seed": 11, "overrides": {"phase.paths.layout": _o["layout"], "phase.route.random": false,
 		"phase.route.shop_every_floors": 0, "phase.route.event.enabled": false, "phase.boss_card.enabled": false,
 		"phase.boss.mini_hp": 9000, "phase.boss.random_hp": 9000}})

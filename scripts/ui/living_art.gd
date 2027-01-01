@@ -18,7 +18,7 @@ const NUMBERS: Array[String] = ["loop_s", "breath_px", "breath_s", "sway_px", "s
 	"mist_back", "glow", "glow_s", "shafts", "bubbles", "ripple_px", "eye_glow", "blink_s"]
 const POINTS := {"sparks": 4, "eyes": 4}  # listy [x, y, …] w px ilustracji i ich miejsca w shaderze
 const PARTS := {"arm": Vector3(0, 1, 0), "head": Vector3(0, 0, 1), "hand": Vector3(1, 0, 0)}  # kanał mapy rig
-const CELL := 3.0  # oczko siatki wycinka (px ilustracji)
+const CELL := 5.0  # oczko siatki wycinka (px ilustracji)
 # uderzenie w szkło: chwile (s) od początku zamachu
 const WIND := 0.9
 const HIT := 1.02
@@ -34,7 +34,7 @@ var _set: Dictionary
 var _pic: TextureRect
 var _mat := ShaderMaterial.new()
 var _look := Vector2.ZERO
-var _parts: Dictionary[String, ShaderMaterial] = {}
+var _parts: Dictionary[String, ShaderMaterial] = {}  # arm, head, hand0…hand5 (łapa to siatka na palec)
 var _smoke: Array[Control] = []
 
 
@@ -68,7 +68,11 @@ func _ready() -> void:
 	_mat.set_shader_parameter(&"hit_at", _pair("hit_at"))
 	_add_smoke(false)
 	for part: String in PARTS:
-		_add_part(part)
+		if part != "hand":
+			_add_part(part)
+			continue
+		for i in (_set["fingers"] as Array).size():
+			_add_part(part, i)
 	_add_smoke(true)
 	_process(0.0)
 
@@ -90,7 +94,7 @@ func _fill(mat: ShaderMaterial) -> void:
 		mat.set_shader_parameter(StringName(k), at)
 
 
-func _add_part(part: String) -> void:
+func _add_part(part: String, finger := -1) -> void:
 	var box: Array = _set["parts"][part]
 	var mesh := PlaneMesh.new()
 	mesh.orientation = PlaneMesh.FACE_Z
@@ -107,17 +111,18 @@ func _add_part(part: String) -> void:
 	mat.set_shader_parameter(&"depth", float(_set["head_depth" if part == "head" else "hand_depth"]))
 	if part != "head":
 		mat.set_shader_parameter(&"eyes", PackedVector4Array([Vector4(), Vector4(), Vector4(), Vector4()]))
-	var at := PackedVector4Array()
-	for f: Array in _set["fingers"]:
-		at.append(Vector4(f[0], f[1], f[2], f[3]))
-	mat.set_shader_parameter(&"joints", at)
+	if finger >= 0:
+		var f: Array = _set["fingers"][finger]
+		mat.set_shader_parameter(&"finger", finger)
+		mat.set_shader_parameter(&"joints", Vector4(f[0], f[1], f[2], f[3]))
+		mat.set_shader_parameter(&"tip", Vector2(f[4], f[5]))
 	var node := MeshInstance2D.new()
-	node.name = part.capitalize()
+	node.name = part.capitalize() + ("" if finger < 0 else str(finger))
 	node.mesh = mesh
 	node.texture = _map(part)
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	node.material = mat
-	_parts[part] = mat
+	_parts[part if finger < 0 else part + str(finger)] = mat
 	add_child(node)
 
 
@@ -183,16 +188,17 @@ func _pose_hand() -> void:
 	var at := _pair("wrist")
 	var pose := Transform2D(0.0, at + go * amount) * Transform2D(deg_to_rad(deg) * amount,
 		Vector2.ONE * lerpf(1.0, grow, amount), 0.0, Vector2.ZERO) * Transform2D(0.0, -at)
-	_put("hand", pose)
 	_put("arm", pose)
-	var curl := PackedVector2Array()
-	for f: Array in _set["fingers"]:
+	var fingers: Array = _set["fingers"]
+	for i in fingers.size():
+		var way := float(fingers[i][6])
+		var late := float(fingers[i][7])
 		# powolne zaciśnięcie po wyciągnięciu, palec po palcu, i drobny niepokój
-		var wave := 0.5 - 0.5 * cos(TAU * (clock / _every("reach_s") - 0.22 - float(f[5])))
-		var grip := lerpf(-0.35, 1.0, pow(wave, 1.5)) + 0.12 * sin(TAU * (clock / _every("fidget_s") + float(f[5]) * 3.0))
+		var wave := 0.5 - 0.5 * cos(TAU * (clock / _every("reach_s") - 0.22 - late))
+		var grip := lerpf(-0.35, 1.0, pow(wave, 1.5)) + 0.12 * sin(TAU * (clock / _every("fidget_s") + late * 3.0))
 		grip = lerpf(grip, -0.7 * slam + 0.45 * wind + 1.5 * rake, away)
-		curl.append(_pair("curl_deg") * grip * float(f[4]) * amount * PI / 180.0)
-	_parts["hand"].set_shader_parameter(&"curl", curl)
+		_put("hand%d" % i, pose)
+		_parts["hand%d" % i].set_shader_parameter(&"curl", _pair("curl_deg") * deg_to_rad(grip * way * amount))
 
 
 func _pose_head() -> void:

@@ -60,6 +60,7 @@ export function pendant(x, y, z = 44, { r = 400, k = 1, hex = '#d0b67c', R = 30 
 /** Stacja poczty pneumatycznej: rura z góry, głowica z klapą, półka z tubami. */
 export function station(x, { top = 300, y = 62, z = 30 } = {}) {
   K.pipe([V(x, top, z), V(x, y + 40, z)], 10, 'rura', { fl: 62 });
+  for (const q of [194, y + 48]) K.rod(V(x, q - 4, z), V(x, q + 4, z), 14.5, 'mosiadz', { v: 0 });
   K.box(x - 20, y, -4, x + 20, y + 44, z + 14, 'zelazo', 4, { v: 0.2 });
   K.box(x - 13, y + 8, z + 12, x + 13, y + 34, z + 17, 'mosiadz', 2.5, { v: 0 });
   K.rod(V(x - 9, y + 13, z + 19), V(x + 9, y + 13, z + 19), 2, 'zelazo', { v: 0.6 });

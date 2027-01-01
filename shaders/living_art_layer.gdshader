@@ -5,7 +5,7 @@ shader_type canvas_item;
 
 uniform sampler2D depth_map : filter_linear, repeat_disable;
 uniform sampler2D move_map : filter_linear, repeat_disable;
-uniform sampler2D rig_map : filter_nearest, repeat_disable; // lewa połowa: palec, zgięcia; prawa: łapa, ramię, głowa
+uniform sampler2D rig_map : filter_nearest, repeat_disable; // lewa połowa: palec, luz w stawach; prawa: łapa, ramię, głowa
 uniform vec2 art_px = vec2(1672.0, 941.0);
 uniform vec4 box; // miejsce wycinka na ilustracji
 uniform vec3 follow = vec3(1.0, 0.0, 0.0); // który kanał prawej połowy rig_map
@@ -18,8 +18,10 @@ uniform float breath_s = 5.0;
 uniform float loop = 0.0;
 uniform float loop_s = 60.0;
 uniform float amount = 0.0;
-uniform vec4 joints[6]; // nasada palca, dalsze kolanko
-uniform vec2 curl[6]; // zgięcie w nich (rad)
+uniform int finger = -1; // łapa: każdy palec (z przyległą dłonią) to osobna siatka; -1 = wycinek bez palców
+uniform vec4 joints; // nasada palca, dalsze kolanko
+uniform vec2 tip;
+uniform vec2 curl = vec2(0.0); // zgięcie w nich (rad)
 uniform vec2 air_at = vec2(0.0);
 uniform sampler2D plate : filter_linear, repeat_disable;
 uniform vec4 eyes[4]; // x, y, pół szerokości, pół wysokości
@@ -30,11 +32,10 @@ uniform float flash = 0.0;
 
 const float ZERO = 128.0 / 255.0;
 const float BLINK = 0.28; // s
-const vec2 TORN = vec2(2.6, 3.6); // rozciągnięcie, przy którym błonka między palcami znika
+const vec2 BEND = vec2(-9.0, 11.0); // px wzdłuż palca, na których staw się zgina
 
 varying vec2 exact;
 varying vec2 snapped;
-varying vec2 bent;
 
 float turns(float every) {
 	return max(1.0, round(loop_s / every));
@@ -57,17 +58,19 @@ void vertex() {
 	vec3 dm = textureLod(depth_map, uv, 0.0).rgb;
 	vec3 mm = textureLod(move_map, uv, 0.0).rgb;
 	vec2 p = px;
-	if (follow.x > 0.5) {
-		int i = clamp(int(bones.r * 255.0 / 40.0 + 0.5), 0, 5);
-		p = spin(p, joints[i].zw, curl[i].y * bones.b);
-		p = spin(p, joints[i].xy, curl[i].x * bones.g);
+	if (finger >= 0) {
+		vec2 near = normalize(joints.zw - joints.xy);
+		vec2 bow = normalize(near + normalize(tip - joints.zw));
+		float root = smoothstep(BEND.x, BEND.y, dot(px - joints.xy, near)) * bones.g;
+		float knee = min(smoothstep(BEND.x, BEND.y, dot(px - joints.zw, bow)) * bones.b, root);
+		p = spin(p, joints.zw, curl.y * knee);
+		p = spin(p, joints.xy, curl.x * root);
 	}
 	p = mix(p, (pose * vec3(p, 1.0)).xy, w);
 	float d = mix(dm.r, depth, w);
 	p += (look * (d - 0.4) + (px - art_px * 0.5) * push * d) * amount;
 	p += (mm.rg - ZERO) * 2.0 * breath_px * (0.5 + 0.5 * wave(breath_s, -mm.b)) * amount;
 	VERTEX = p;
-	bent = p;
 	// projekt przyciąga wierzchołki do pełnych pikseli; zgięta siatka drżałaby, więc UV dostaje z powrotem resztę
 	exact = (MODEL_MATRIX * vec4(p, 0.0, 1.0)).xy;
 	snapped = floor(exact + 0.5);
@@ -105,12 +108,10 @@ void fragment() {
 		}
 	}
 	col += air * flash * 0.07;
-	// między rozchodzącymi się palcami siatka się naciąga – tam nie ma skóry, tylko mgła
-	mat2 rest = mat2(dFdx(UV) * box.zw, dFdy(UV) * box.zw);
-	float torn = 0.0;
-	if (abs(determinant(rest)) > 0.0001) {
-		mat2 pull = mat2(dFdx(bent), dFdy(bent)) * inverse(rest);
-		torn = smoothstep(TORN.x, TORN.y, dot(pull[0], pull[0]) + dot(pull[1], pull[1])) * step(0.5, follow.x);
+	float own = 1.0;
+	if (finger >= 0) {
+		vec2 part = textureLod(rig_map, src / art_px * vec2(0.5, 1.0), 0.0).rg;
+		own = max(step(abs(part.r * 255.0 / 40.0 - float(finger)), 0.5), step(part.g, 0.06)); // szew dłoni na zakładkę
 	}
-	COLOR = vec4(col, art.a * (1.0 - torn));
+	COLOR = vec4(col, art.a * own);
 }
