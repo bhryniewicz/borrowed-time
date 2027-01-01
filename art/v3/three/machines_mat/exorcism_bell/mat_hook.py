@@ -5,7 +5,7 @@ import numpy as np
 
 GLOW = [1, 1, 4, 3, 3, 2, 2, 1]
 ZNAK = ['#3b1820', '#7a1f24', '#b02a28', '#dc4630', '#f6b48c']
-LUNA = [(), (), ((5, .35),), ((9, .30), (4, .35)), ((15, .30), (8, .40))]      # (zasięg w px taśmy, krycie)
+LUNA = [(), (), ((5, .35),), ((7, .28), (3, .30)), ((11, .30), (5, .35))]      # (zasięg w px taśmy, krycie)
 
 
 def farba(img, b, grupy, hx):

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { WEJSCIA } from '../_wspolne/wejscia.mjs';
 import { maszyna } from '../_wspolne/scena.mjs';
 // własne numery materiałów = grupy w mat.json
-const N = { slup: 1, tyl: 2, belka: 3, dach: 4, obrecz: 5, cokol: 6, skrzynia: 7, rura: 8, dzwon: 9, warga: 10, znak: 11, serce: 12, zebatka: 13, lancuch: 14, zar: 15, czern: 16, plotno: 17, cyna: 18, drazek: 19, blysk: 20, iskra: 21, drzwi: 22 };
+const N = { slup: 1, tyl: 2, belka: 3, dach: 4, obrecz: 5, cokol: 6, skrzynia: 7, rura: 8, dzwon: 9, warga: 10, znak: 11, serce: 12, zebatka: 13, lancuch: 14, zar: 15, czern: 16, plotno: 17, cyna: 18, drazek: 19, blysk: 20, iskra: 21, drzwi: 22, podest: 23 };
 const ZAR = { idle: [1, 1.05, 1.12, 1.18, 1.12, 1.05], work: [1, 1.15, 1.4, 1.35, 1.25, 1.18, 1.1, 1.05] };
 const blisko = (a, b, e = .06) => Math.abs(a - b) < e;
 
@@ -36,7 +36,7 @@ function rola(m) {
   }
   if (typ === 'SphereGeometry') return blisko(g.radius, 5) ? N.serce : N.cyna;
   // pudełka
-  if (w === 72) return N.skrzynia;
+  if (w === 72) return N.podest;
   if (w === 6.5) return p.z > 0 ? N.slup : N.tyl;
   if (w === 11 || (w === 9 && h === 3) || w === 9.5) return p.z > 0 ? (w === 11 ? N.slup : N.obrecz) : N.tyl;
   if (w === 16) return N.belka;
@@ -63,12 +63,12 @@ function gwiazda(R, r, n) {
 /** iskry z wargi dzwonu: błysk w klatce uderzenia (2), rozlot w następnej (3) */
 function iskry([sc, cam], t, i) {
   if (t !== 'work' || (i !== 2 && i !== 3)) return;
-  const sw = -.42, c = Math.cos(sw), s = Math.sin(sw), P = new THREE.Vector3(19 * c + 39 * s, 87 + 20 * s - 39 * c, 30);   // warga trafiona w klatce 2
+  const sw = -.42, c = Math.cos(sw), s = Math.sin(sw), P = new THREE.Vector3(19 * c + 39 * s + 10, 89 + 20 * s - 39 * c, 30);   // warga trafiona w klatce 2
   const g = new THREE.Group(); g.position.copy(P); g.quaternion.copy(cam.quaternion); sc.add(g);
   const dodaj = (geo, x, y, z, nowy) => { const m = new THREE.Mesh(geo, null); m.userData = { nowy }; m.position.set(x, y, z); g.add(m); };
   const kula = (x, y, r) => dodaj(new THREE.SphereGeometry(r, 12, 9), x, y, 2, N.iskra);
   if (i === 2) { dodaj(gwiazda(12, 4, 7), 0, 0, 0, N.iskra); dodaj(gwiazda(7, 2.6, 7), 0, 0, 2, N.blysk); [[12, 7, 1.7], [14, -4, 2], [7, -13, 1.8]].forEach((q) => kula(...q)); }
-  else [[9, 2, 1.9], [15, -6, 1.6], [7, -12, 1.8], [-3, -16, 1.4]].forEach((q) => kula(...q));
+  else [[9, 2, 1.9], [15, -6, 1.6], [7, -12, 1.8]].forEach((q) => kula(...q));
 }
 
 const FLAT = new WeakSet();
@@ -76,10 +76,10 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_ex
   kadr: [120, 236],
   klatka: (a, t, i) => { try { WEJSCIA.exorcism_bell.klatka(a, t, i); } catch (e) { if (!globalThis.__zlap) throw e; } iskry(globalThis.__zlap, t, i); },
   mat: rola,
-  zaokraglij: { 1.4: [N.cokol], 1.6: [N.skrzynia, N.belka], 1.3: [N.slup, N.tyl], 1: [N.obrecz, N.drzwi, N.cyna] },
+  zaokraglij: { 1.4: [N.cokol], 1.6: [N.skrzynia, N.podest, N.belka], 1.3: [N.slup, N.tyl], 1: [N.obrecz, N.drzwi, N.cyna] },
   zmien: (m, r) => {
     const g = m.geometry.parameters || {}, s = m.scale;
-    if (r === N.cokol) s.set(1.012, 1, 1.05);
+    if (r === N.cokol) s.set(1.005, 1, 1);
     if (r === N.dach && !FLAT.has(m.geometry)) { m.geometry = m.geometry.toNonIndexed(); m.geometry.computeVertexNormals(); FLAT.add(m.geometry); s.x *= 1.14; s.z *= 1.14; }
     if (r === N.obrecz && g.width === 74) s.y = 1.5;
     if (r === N.obrecz && g.width === 9) s.set(1.1, 1.35, 1.1);
@@ -89,8 +89,8 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_ex
       if (m.geometry.type === 'ExtrudeGeometry') { m.geometry = kolo(12.6, 10, 4); }
       else { const x = m.parent.position.x; if (x === 31.5) s.set(2.1, 1, 2.1); else if (x === 33) s.set(3.1, .9, 3.1); else s.set(1.7, 1.1, 1.7); }
     }
-    if (r === N.lancuch) { s.set(1.5, 2.05, 1.7); m.rotation.y = 0; }
-    if (r === N.serce && g.radius) s.setScalar(1.25);
+    if (r === N.lancuch) { s.set(1.65, 2.05, 1.7); m.rotation.y = 0; }
+    if (r === N.serce && g.radius) s.setScalar(1.05);
     if (r === N.cyna && g.radiusBottom === 1.9) s.set(1.45, 1.1, 1.45);                       // sterczyny narożne
     if (r === N.cyna && g.radius === 2.6) s.setScalar(1.25);
     if (r === N.zar && g.radiusTop) s.set(1.3, 1, 1.3);

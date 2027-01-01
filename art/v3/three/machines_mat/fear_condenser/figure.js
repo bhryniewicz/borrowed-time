@@ -18,8 +18,8 @@ const plyta = (pts, z, d = 1.2) => new THREE.ExtrudeGeometry(new THREE.Shape(pts
 /** wyładowanie: gruba łamana wstęga zwężona na końcach, błękit z jasnym rdzeniem */
 function piorun(kratki, w, z = 16, konce = [.35, .35]) {
   const p = kratki.map((q) => pt(q, z)), n = p.length;
-  const wst = (s) => { const L = [], R = []; p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), t = i === 0 ? konce[0] : i === n - 1 ? konce[1] : 1, h = w * s * t; L.push([q[0] - d[1] / l * h, q[1] + d[0] / l * h]); R.unshift([q[0] + d[1] / l * h, q[1] - d[0] / l * h]); }); return [...L, ...R]; };
-  dodaj(plyta(wst(1), z), N.prad); dodaj(plyta(wst(.45), z), N.rdzen, 3);
+  const wst = (s) => { const L = [], R = []; p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), t = i === 0 ? konce[0] : i === n - 1 ? konce[1] : 1, h = w * 1.45 * s * t; L.push([q[0] - d[1] / l * h, q[1] + d[0] / l * h]); R.unshift([q[0] + d[1] / l * h, q[1] - d[0] / l * h]); }); return [...L, ...R]; };
+  dodaj(plyta(wst(1), z), N.prad); dodaj(plyta(wst(.42), z), N.rdzen, 3);
 }
 /** rozbłysk: gwiazda o grubych ramionach */
 function gwiazda([c, r], R, n, z = 18, sp = .6, f = .3) {
@@ -28,7 +28,7 @@ function gwiazda([c, r], R, n, z = 18, sp = .6, f = .3) {
 }
 function drut(s, lo, hi) {
   const c = new THREE.CatmullRomCurve3(DRUT.map(([x, y, z]) => new THREE.Vector3(s * x, y, z)), false, 'centripetal'), q = c.getPoints(80).filter((v) => Math.abs(v.x) >= lo && Math.abs(v.x) <= hi), k = new THREE.CatmullRomCurve3(q.filter((_, i) => i % 6 === 0 || i === q.length - 1));
-  dodaj(new THREE.TubeGeometry(k, 24, 2.7, 10), N.prad, 4); dodaj(new THREE.TubeGeometry(k, 24, 1.2, 8), N.rdzen, 8);
+  dodaj(new THREE.TubeGeometry(k, 24, 2.7, 10), N.prad, 4); dodaj(new THREE.TubeGeometry(k, 24, 1.1, 8), N.rdzen, 8);
 }
 function wyladowania(t, i) {
   if (t === 'idle') { if (i === 2) gwiazda([15, 57], 4.2, 4, 14, 1); if (i === 5) gwiazda([103.5, 57], 4.2, 4, 14, 1); return; }
@@ -37,13 +37,13 @@ function wyladowania(t, i) {
   if (i === 3) for (const s of [-1, 1]) { drut(s, 35, 42); const c = 59.5 + s * 43; piorun([[c, 56], [c + s * 4, 53], [c + s * 3, 49.5], [c + s * 7, 46]], 1.5, 18, [1, .2]); }
   if (i === 4) { for (const s of [-1, 1]) drut(s, 18, 33); piorun([[51, 53], [55, 56.5], [59, 51.5], [63, 58], [69, 55]], 1.7); for (const x of [49, 70]) piorun([[x, 80], [x + 1.5, 84], [x - 1, 88]], 1.5, 16, [1, .2]); }
   if (i === 5) {
-    piorun([[43, 46], [51, 53], [50, 58], [57.5, 60], [59, 51], [63, 65], [66, 57], [70, 61], [77, 69]], 2.3, 20);
-    piorun([[51, 55], [55.5, 49], [54, 44]], 1.5, 19, [1, .2]); piorun([[68, 60], [72, 54], [77, 52]], 1.5, 19, [1, .2]);
-    for (const [x, d] of [[49.5, 1], [69.5, -1]]) { piorun([[x, 78], [x + d * 2.5, 83], [x - d * 1, 86.5], [x + d * 1.5, 92]], 2.1, 19, [.6, 1]); gwiazda([x + d * 1.5, 91], 8.5, 6, 21, .62); }
+    piorun([[42, 46], [56, 60], [62.5, 51], [78, 67]], 2.4, 20);
+    piorun([[49, 53], [47, 60], [49, 67]], 1.5, 19, [1, .2]); piorun([[70, 58], [73, 52], [71, 46]], 1.5, 19, [1, .2]);
+    for (const [x, d] of [[49.5, 1], [69.5, -1]]) { piorun([[x, 78], [x + d * 2.5, 83], [x - d * 1, 86.5], [x + d * 1.5, 92]], 2.1, 19, [.6, 1]); gwiazda([x + d * 1.5, 91], 9, 5, 21, .62); }
     for (const s of [-1, 1]) { const c = 59.5 + s * 46; piorun([[c, 59], [c + s * 4, 57], [c + s * 5, 53.5], [c + s * 9, 50]], 1.7, 18, [1, .2]); piorun([[c, 62], [c + s * 5, 62], [c + s * 6, 66], [c + s * 10, 67]], 1.5, 18, [1, .2]); }
   }
-  if (i === 6) { piorun([[47, 49], [51, 53], [50, 57]], 1.5); piorun([[57, 59], [59.5, 53.5], [62.5, 61]], 1.5); piorun([[68, 60], [71, 62.5], [75, 67]], 1.5); for (const x of [50, 69]) gwiazda([x, 91], 3.8, 4, 19, .8); }
-  if (i >= 6) { const up = (i - 6) * 9, m = i === 6 ? 1 : .78; for (const [c, r, R] of [[60, 76, 4.6], [57, 69.5, 3.8], [61.5, 64, 3]]) { const [x, yy, z] = pt([c, r - up], 9); dodaj(new THREE.SphereGeometry(R * m, 20, 14).translate(x, yy, z), N.dym); } }
+  if (i === 6) { piorun([[47, 49], [51, 53.5], [50, 58]], 1.5, 16, [.2, .6]); piorun([[56.5, 60], [59.5, 52.5], [63, 60]], 1.5, 16, [.2, .2]); piorun([[68, 60], [71, 62.5], [75, 67]], 1.5); for (const x of [50, 69]) gwiazda([x, 91], 3.8, 4, 19, .8); }
+  if (i >= 6) { const up = (i - 6) * 9, m = i === 6 ? 1 : .78; for (const [c, r, R] of [[59.5, 76, 6.4], [56.5, 68, 5.2], [62, 62, 4.2]]) { const [x, yy, z] = pt([c, r - up], -4); dodaj(new THREE.SphereGeometry(R * m, 20, 14).translate(x, yy, z), N.dym); } }
 }
 function klatka(api, t, i) {
   try { globalThis.shoot(); } catch (e) { if (!globalThis.__zlap) throw e; }
@@ -56,8 +56,8 @@ function klatka(api, t, i) {
   for (let k = 0; k < 3; k++) { const e = dodaj(new THREE.TorusGeometry(2.5, 1.05, 10, 20), 9); e.position.set(48 + fala((k + .7) / 3, am[1], .4), 83.3 - k * 7, 1 + k % 2 * .6); e.scale.set(k % 2 ? .55 : 1, 1.5, 1); }
   // manometr: wskazówka z tabeli starej taśmy
   const [hx, hy] = HAND[t][i], l = Math.hypot(hx, hy), a = Math.atan2(-hy, hx), h = dodaj(plyta([[-1.6, -.95], [5, -.5], [5, .5], [-1.6, .95]], 0, .6), N.wskazowka); h.position.set(0, 90.5, 9.6); h.rotation.z = a; void l;
-  // płomienie nad płytą: pięć pełnych języków
-  [[-13.5, 6], [-7, 9], [0, 12], [7, 8], [13.5, 5]].forEach(([x, w], k) => { const H = w * OGIEN[t][i] * (1 + .16 * (Math.sin(ph + k * 2.2) - Math.sin(k * 2.2))), s = (Math.sin(k * 1.7 - ph) - Math.sin(k * 1.7)) * .9 + (k % 2 ? 1 : -1), c = new THREE.Shape(); c.moveTo(x - 3.6, 22.6); c.bezierCurveTo(x - 4.2, 22.6 + H * .45, x - .6, 22.6 + H * .5, x + s, 23 + H); c.bezierCurveTo(x + 1.6, 22.6 + H * .6, x + 4.4, 22.6 + H * .45, x + 3.6, 22.6); dodaj(new THREE.ExtrudeGeometry(c, { depth: 1, bevelEnabled: false }).translate(0, 0, 13 + k % 2), N.plomien); });
+  // płomienie nad płytą: pięć pełnych języków, niskie pod ostrzami kryształów
+  [[-16, 10], [-8.8, 7], [0, 14], [8.8, 6.5], [16, 9]].forEach(([x, w], k) => { const H = w * OGIEN[t][i] * (1 + .16 * (Math.sin(ph + k * 2.2) - Math.sin(k * 2.2))), s = (Math.sin(k * 1.7 - ph) - Math.sin(k * 1.7)) * .9 + (k % 2 ? 1 : -1), c = new THREE.Shape(); c.moveTo(x - 5, 22.4); c.bezierCurveTo(x - 5.4, 22.4 + H * .5, x - 1.4, 22.4 + H * .55, x + s, 22.4 + H); c.bezierCurveTo(x + 2.2, 22.4 + H * .6, x + 5.6, 22.4 + H * .5, x + 5, 22.4); dodaj(new THREE.ExtrudeGeometry(c, { depth: 1, bevelEnabled: false }).translate(0, 0, 3 + k % 2), N.plomien); });
   wyladowania(t, i);
 }
 const zwoje = new WeakMap();
