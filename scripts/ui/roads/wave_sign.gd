@@ -105,7 +105,7 @@ func _in_row(n: int) -> int:
 ## Okienko: figura stwora za ciemną ramką; nazwa w dymku.
 func _window(id: StringName, title: String, creature: bool) -> Control:
 	var px := (CELL * (SMALL_K if _small else 1.0)).round()
-	var pane := SchemBits.box(Pal.PANEL if creature else Pal.SCAB_DARK, 1, Vector4.ZERO, Pal.VOID)
+	var pane := SchemBits.box(Pal.ASH_LIGHT if creature else Pal.SCAB_DARK, 1, Vector4.ZERO, Pal.VOID)
 	pane.custom_minimum_size = px
 	pane.mouse_filter = Control.MOUSE_FILTER_PASS
 	pane.tooltip_text = title

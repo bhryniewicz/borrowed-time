@@ -1,0 +1,4 @@
+{"kadr": [128, 64, 92, 32], "bryla": {"scal": true}, "preset": {"obrys_px": 2.2, "linia_px": 1.5, "krawedz_px": 1.3, "pedzel": 0.05, "malarsko_px": 0.8}, "skrawek_px": 3,
+ "grupy": {"cialo": {"mat": [1], "tony": ["#3a6650", "#6aa878", "#a6d6a2"], "krawedz": "#dcf3d2"}, "rece": {"mat": [2], "tony": ["#3a6650", "#6aa878", "#a6d6a2"], "krawedz": "#dcf3d2"},
+  "twarz": {"mat": [3], "tony": ["#16201f"], "bez_konturu": true, "bez_krawedzi": true, "drobne": true}},
+ "tasmy": {"a": {"n": 8, "fps": 19, "anchor": [92, 32], "still": 3}}}

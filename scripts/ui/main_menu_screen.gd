@@ -114,7 +114,8 @@ func _build_title() -> void:
 		AudioHub.play(MenuTitle.sfx_hit)
 		return
 	_intro = true
-	_backdrop.modulate = Color.WHITE.lerp(Pal.VOID_DEEP, INTRO_DIM)  # już pierwsza klatka ciemna (bez błysku po planszy)
+	# już pierwsza klatka ciemna (bez błysku po planszy)
+	_backdrop.modulate = Color.WHITE.lerp(Pal.VOID_DEEP, INTRO_DIM)
 	var lead := clampf(float(DB.balance.get_value("ui.menu_intro.lead_s", 0.0)), 0.0, LEAD_FILE_S)
 	_logo.stamp(lead)
 	AudioHub.hold_music(true)

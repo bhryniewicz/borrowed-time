@@ -1,0 +1,10 @@
+{"kadr": [160, 160, 80, 80],
+ "skrawek_px": 3,
+ "preset": {"obrys_px": 2.4, "styk_px": 0.4, "linia_px": 1.6},
+ "grupy": {
+  "papier": {"mat": [1], "tony": ["#8a756c", "#c4b09c", "#e0d0ba"], "krawedz": "#f3e7d3"},
+  "druk": {"mat": [3], "tony": ["#6e4a48"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true},
+  "wstazki": {"mat": [4], "tony": ["#4a0f18", "#7d1b25", "#9c2b30"]},
+  "lak": {"mat": [5], "tony": ["#4a0f18", "#8f1f28", "#c23a38"], "krawedz": "#e8776a"},
+  "znak": {"mat": [6], "tony": ["#a8323a", "#d9584c", "#ef8a72"], "drobne": true, "bez_konturu": true}},
+ "tasmy": {"petla": {"n": 8, "fps": 7, "anchor": [80, 80], "still": 0}}}

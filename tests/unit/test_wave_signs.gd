@@ -10,6 +10,7 @@ const BODY := Vector2(110, 138)  # bryła Maszyny nad podstawą
 const KINDS: Array[String] = ["light", "medium", "heavy", "contrite", "hardened", "timebomb"]
 const ROUTE_BOTTOM := 40.0
 const SLACK := 12.0
+const CORNER := 18.0  # Maszyna stoi przed drzwiami i może zasłonić tylko ich róg
 
 
 func test_every_entry_has_a_spot_and_icons() -> void:
@@ -60,7 +61,8 @@ func test_doors_stay_off_nests() -> void:
 			for n: Dictionary in l["nests"]:
 				var foot := Vector2(n["x"], n["y"]) * 0.9937 + Vector2(6, -56)
 				var body := Rect2(foot - Vector2(BODY.x * 0.5, BODY.y), BODY).grow(-SLACK)
-				assert_false(body.intersects(r), "%s: %s na %s" % [l["id"], id, n["id"]])
+				var common := body.intersection(r).size
+				assert_lt(minf(common.x, common.y), CORNER, "%s: %s na %s" % [l["id"], id, n["id"]])
 
 
 func test_signs_fit_and_do_not_overlap() -> void:

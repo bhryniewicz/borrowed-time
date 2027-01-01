@@ -66,7 +66,7 @@ scene('s3', { w: W, h: H, cam: c3, light: L3, pts: { mouth: () => mouth3(), demo
   guy: (g) => guy3(g), pal(g) { const p = worker(g, { step: 0.5, hunch: 1, armR: [[-0.44, 1.08, 0.22], [-0.30, 0.94, 0.58]], armL: [[0.44, 1.08, 0.22], [0.30, 0.94, 0.58]] }); p.position.set(-3.95, 0, 0.25); p.rotation.y = 0.85; p.rotateX(0.10);
     const c = capsule(g, { lid: 1.15, inside: '#24382a' }); c.g.position.set(-3.30, 0.70, 0.95); c.g.rotation.y = 0.15; },
   ...Object.fromEntries([-1, 0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`hose${i + 1}`, hose(i)])),
-  demon(g) { const d = demon(g, { arms: [[[-1.20, 2.25, 0.45], [-1.55, 2.95, 0.8], [0.1, 1, 0.1]], [[1.25, 2.35, 0.15], [1.75, 3.05, 0.35], [0.45, 1, 0.1]]], maw: 0.24 }); d.g.position.set(...DEM3); d.g.rotation.set(0, -0.55, -0.10); d.g.scale.setScalar(0.98); },
+  demon(g) { const d = demon(g, { arms: [[[-1.20, 2.25, 0.45], [-1.55, 2.95, 0.8], [0.1, 1, 0.1]], [[1.15, 1.80, 0.40], [1.22, 2.62, 0.85], [0.15, 1, 0.1]]], maw: 0.24 }); d.g.position.set(...DEM3); d.g.rotation.set(0, -0.55, -0.10); d.g.scale.setScalar(0.98); },
   fg(g) { const t = table(g, 1.5); t.position.set(3.0, 0.1, 3.9); t.rotation.set(0.2, -0.4, 1.75); const c = chair(g, true); c.position.set(-3.0, -0.1, 4.1); c.rotation.set(-1.4, 0.7, 0.4); } } });
 function mouth3() { const s = new THREE.Scene(), p = group(s); p.position.set(-1.72, 0, 0.35); p.rotation.set(0, 1.22, 0); p.rotateX(-0.10); const v = group(p); v.position.set(0.05, 1.34, 0.42); v.rotation.x = -0.20; s.updateMatrixWorld(true); return new THREE.Vector3(0, 0, 0.95).applyMatrix4(v.matrixWorld).toArray(); }
 // 4. Kapsuła z bliska.

@@ -8,7 +8,8 @@
 # M7: klik Zsypu → ChuteTip (Tłum). Z08 (D220): puste mocowania bez cen `RING n` –
 # kucie pierścieni tylko w Ladzie; `ring_forged {index}` → nowy pierścień wbija się w ścianę z iskrami (RingForgeFx).
 # 27.12.2026 (drogi): stwory z `path_id` w snapshocie idą po drodze – pozycja z `dist` na łuku (roads/road_curve.gd,
-# 01.01.2027), wygładzona między krokami logiki (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
+# 01.01.2027), wygładzona między krokami logiki (walk_track.gd) i rozsunięta na boki wg id, w warstwie Maszyn
+# (FloorView.sort_by_feet). `RING_X` zostaje bez drogi.
 # Zabity (`enemy_killed`) ginie tam, gdzie stał; reszta znika od razu.
 # M8: kolejka przyzwań z kart (`chute.summons`) – plakietka `SUMMONED · HARDENED ×n` (krawędź `alarm`).
 class_name WallView

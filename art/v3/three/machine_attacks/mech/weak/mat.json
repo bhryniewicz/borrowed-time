@@ -1,0 +1,119 @@
+{
+ "id": "weak",
+ "kadr": [
+  48,
+  48,
+  24,
+  24
+ ],
+ "tasmy": {
+  "mark": {
+   "n": 1,
+   "fps": 1,
+   "anchor": [
+    24,
+    38
+   ],
+   "still": 0
+  }
+ },
+ "bryla": {},
+ "grupy": {
+  "zelazo": {
+   "mat": [
+    1
+   ],
+   "tony": [
+    "#2b2835",
+    "#4b4657",
+    "#716a7b"
+   ]
+  },
+  "stal": {
+   "mat": [
+    2
+   ],
+   "tony": [
+    "#4a4555",
+    "#7b7482",
+    "#a89fa6"
+   ]
+  },
+  "bordo": {
+   "mat": [
+    3
+   ],
+   "tony": [
+    "#421c25",
+    "#6f2c35",
+    "#93464a"
+   ]
+  },
+  "rog": {
+   "mat": [
+    4
+   ],
+   "tony": [
+    "#7d6460",
+    "#b8998b",
+    "#dcc4b0"
+   ],
+   "drobne": true
+  },
+  "sol": {
+   "mat": [
+    5
+   ],
+   "tony": [
+    "#8c7b78",
+    "#c3b1a5",
+    "#e6d9ca"
+   ],
+   "drobne": true
+  },
+  "braz": {
+   "mat": [
+    6
+   ],
+   "tony": [
+    "#553524",
+    "#8b5d3a",
+    "#bd8e5a"
+   ],
+   "drobne": true
+  },
+  "kamien": {
+   "mat": [
+    7
+   ],
+   "tony": [
+    "#35313f",
+    "#5c5667",
+    "#837b87"
+   ],
+   "drobne": true
+  },
+  "pyl": {
+   "mat": [
+    8
+   ],
+   "razem": true,
+   "tony": [
+    "#a08f89",
+    "#c3b1a5",
+    "#d9cabc"
+   ]
+  }
+ },
+ "preset": {
+  "obrys_px": 1.8,
+  "linia_px": 1.2,
+  "styk_px": 0.84,
+  "krawedz_px": 1.08,
+  "gladko_px": 1.4,
+  "pedzel": 0.06,
+  "malarsko_px": 1.0
+ },
+ "skrawek_px": 4,
+ "okruch_px": 4
+}

@@ -35,6 +35,7 @@ func build() -> void:
 	_chair = Sprite2D.new()
 	_chair.texture = tex(&"intro_chair_a")
 	_chair.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_chair.modulate = Color(0.85, 0.42, 0.42)  # czerwone światło kadru
 	add_child(_chair)
 	_fg = layer(&"intro_s1_fg", 1.7)
 
@@ -80,8 +81,8 @@ func apply(t: float) -> void:
 	# krzesło leci w widza
 	var f := seg(t, SMASH_AT, SMASH_AT + 0.95)
 	_chair.visible = f > 0.0 and f < 1.0
-	_chair.position = Vector2(560, 690).lerp(Vector2(150, 1090), f * f) - Vector2(0, 330.0 * sin(f * PI * 0.8))
-	_chair.scale = Vector2.ONE * lerpf(0.30, 2.6, f * f)
-	_chair.rotation = -7.5 * f
+	_chair.position = Vector2(520, 720).lerp(Vector2(260, 980), f * f) - Vector2(0, 260.0 * sin(f * PI * 0.8))
+	_chair.scale = Vector2.ONE * lerpf(0.34, 3.6, f * f)
+	_chair.rotation = -6.0 * f
 	_embers.modulate.a = lit
 	show_embers(_embers, t)

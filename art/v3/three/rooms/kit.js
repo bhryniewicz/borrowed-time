@@ -220,6 +220,21 @@ export function furnace(x, y, r, z = -10) {
   light(V(x, y, z + 50), r * 7, 0.5, '#a83a24');
 }
 
+/** Przedsionek: kamienna obudowa drzwi, które gra stawia na początku drogi (scripts/ui/roads/road_door.gd). `p` = środek progu
+ *  (`at(x, y)`), otwór w × h – odrobinę mniejszy od drzwi, więc drzwi go zakrywają, a bez nich zostaje ciemne przejście. */
+export function porch(p, w = 112, h = 138, { jamb = 30, lid = 26 } = {}) {
+  const X = p.x, Z = p.z, a = w / 2, b = a + jamb;
+  plane(w + 10, h + 10, 'czern', { p: V(X, h / 2, Z - 34), soft: true });
+  for (const sg of [-1, 1]) {
+    for (let y = 0; y < h - 2;) { const k = Math.min(rnd(34, 48), h - y), q = [X + sg * a, X + sg * (b + rnd(-2, 2))].sort((m, n) => m - n); face(chip(rect(q[0], y + 1.5, q[1], y + k - 1.5), 4, 0.15), Z - 40, Z + rnd(-1, 2), 'ciosy', 4.5); y += k; }
+    for (let z = -10; z < Z - 42; z += 62) box(X + sg * (a + jamb / 2) - jamb / 2, 0, z, X + sg * (a + jamb / 2) + jamb / 2, h, Math.min(z + 60, Z - 42), 'mur', 4);
+    face(chip(rect(X + sg * b - 20, 0, X + sg * b + 20, 18), 4, 0.1), Z - 46, Z + 8, 'ciosy', 4);
+  }
+  for (const [l, r] of [[-b - 9, -b * 0.34], [-b * 0.34, b * 0.34], [b * 0.34, b + 9]]) face(chip(rect(X + l + 1.5, h, X + r - 1.5, h + lid), 4, 0.1), Z - 44, Z + 7, 'ciosy', 5); // nadproże
+  for (let z = -8; z < Z - 46;) { const d = Math.min(rnd(52, 78), Z - 46 - z); for (const [l, r] of rnd() < 0.5 ? [[-b - 6, 6], [6, b + 6]] : [[-b - 6, b + 6]]) flat(chip(rect(X + l + 1.5, z + 1.5, X + r - 1.5, z + d - 1.5), 5, 0.2), h + 4, h + lid - 5, 'mur', 4); z += d; }
+  return h + lid - 5;
+}
+
 /** Tabliczka na ścianie; napis dokłada mat.py wg znacznika `napis`. */
 export function plate(x, y, w, h, z = 8, mat = 'mosiadz') {
   face(chip(rect(x - w / 2, y - h / 2, x + w / 2, y + h / 2), 5, 0), 0, z, mat, 2.5, { v: 0 });

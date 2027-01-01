@@ -1,4 +1,5 @@
-# Sonda posiadanych przedmiotów: sala (bez teczki) i kafelki w Sklepie (GearShelf) na prawdziwej grze (main.tscn). Bez zapisu.
+# Sonda posiadanych przedmiotów: sala (bez teczki) i kafelki w Sklepie (GearShelf) na prawdziwej
+# grze (main.tscn). Bez zapisu.
 # Użycie: godot --path . res://tests/scenes/gear_list_probe.tscn --fixed-fps 60 [--write-movie <out>.avi] -- \
 #   [--items=n] [--locale=en] [--perks=n] [--shots=<katalog>]
 #   --items=n – tyle przykładowych przedmiotów (z puli Sklepu); brak – prawdziwy stan gry (kupione przez GameAPI);

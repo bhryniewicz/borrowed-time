@@ -1,0 +1,11 @@
+{"kadr": [88, 132, 44, 112],
+ "grupy": {
+  "lak": {"mat": [1], "tony": ["#4a0f18", "#8f1f28", "#c23a38"], "krawedz": "#e8776a"},
+  "zelazo": {"mat": [2], "tony": ["#2f2b39", "#524c5f", "#7c7588"], "krawedz": "#aaa2b2"},
+  "obrecz": {"mat": [3], "tony": ["#4b3130", "#80584a", "#ae8467"], "krawedz": "#d6b08c"},
+  "raczka": {"mat": [4], "tony": ["#3a1a21", "#692e35", "#934b49"], "krawedz": "#c07a6d"}},
+ "tasmy": {
+  "spada": {"n": 1, "fps": 1, "anchor": [44, 112], "still": 0},
+  "odbity": {"n": 9, "fps": 18, "anchor": [44, 112], "still": 0},
+  "urzad": {"n": 1, "fps": 1, "anchor": [44, 112], "still": 0},
+  "urzad_odbity": {"n": 7, "fps": 18, "anchor": [44, 112], "still": 0}}}

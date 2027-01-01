@@ -93,10 +93,12 @@ func test_graphics_and_texts_are_ready() -> void:
 	var keys: Array = FILM.CAPTIONS.values()
 	keys.append_array(["UI_INTRO_SKIP", "UI_INTRO_PAPER_TITLE", "UI_INTRO_PAPER_1", "UI_INTRO_PAPER_2",
 		"UI_INTRO_PAPER_3"])
+	var old := TranslationServer.get_locale()
 	for loc: String in ["en", "pl"]:
-		var tr_obj := TranslationServer.get_translation_object(loc)
+		TranslationServer.set_locale(loc)
 		for k: String in keys:
-			assert_ne(String(tr_obj.get_message(k)), "", "%s %s" % [loc, k])
+			assert_ne(tr(k), k, loc)
+	TranslationServer.set_locale(old)
 
 
 func test_reduced_motion_shows_still_frames() -> void:

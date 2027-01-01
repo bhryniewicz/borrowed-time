@@ -1,12 +1,12 @@
-# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi małe naczynie – żelazna kapsuła w obręczach, za szkłem
-# zielona mgła i czarna sylwetka demona (wzorzec autora 01.01.2027; art/v3/three/alembik_naczynia/; do tego dnia pikselowa
-# kolba – art/v3/archiwum_alembik_naczynia/). Położenie z assets/sprites/v3/alembic_room/alembic-room.json. Bez
-# przycisków – klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
+# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi małe naczynie – żelazna kapsuła w obręczach,
+# za szkłem zielona mgła i czarna sylwetka demona (wzorzec autora 01.01.2027; art/v3/three/alembik_naczynia/;
+# wcześniej pikselowa kolba – art/v3/archiwum_alembik_naczynia/). Położenie z alembic-room.json. Bez przycisków –
+# klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
 #  - `empty`   – ciemne szkło, bez poświaty,
 #  - `brewing` – poziom mgły = postęp, w niej rosnący cień, słaba poświata, linia dookoła (AlembicTimer),
-#  - `ready`   – pełna poświata i demon; `level` (udane ponowne destylacje) wybiera stopień 0…3: demon większy i
-#                wścieklejszy, dłoń na szkle, pęknięcia, łańcuchy, dłoń na zewnątrz. Poświata stoi za naczyniem i pulsuje
-#                (PULSE_S), z zaworu idą iskry; wskazane świeci mocniej, klik odbiera (AlembicWinFx).
+#  - `ready`   – pełna poświata i demon; `level` (udane ponowne destylacje) wybiera stopień 0…3: demon większy
+#                i wścieklejszy, dłoń na szkle, pęknięcia, łańcuchy, dłoń na zewnątrz. Poświata stoi za naczyniem
+#                i pulsuje (PULSE_S), z zaworu idą iskry; wskazane świeci mocniej, klik odbiera (AlembicWinFx).
 # `charge(level)` – udana destylacja na oczach gracza: wstrząs, rozbłysk i przejście w wyższy stopień.
 # Klatki mgły przenikają się w shaderze (alembic_vessel); „Ogranicz ruch” – stoi. Nic nie liczy.
 class_name AlembicSlot
@@ -183,7 +183,8 @@ func _draw_motes() -> void:
 		var x := (AlembicWinFx.rnd(i, 2.0) - 0.5) * (24.0 + 60.0 * u) + sin(u * 9.0 + i) * 6.0
 		var at := from + Vector2(x, 12.0 - MOTE_RISE * u)
 		var col := Pal.BONE if u < 0.25 else (Pal.GRACE if u < 0.7 else Pal.GRACE_DARK)
-		_motes.draw_circle(at, MOTE_PX * (1.7 if i % 3 == 0 else 1.0) * (1.0 - 0.6 * u), Color(col, 1.0 - u * u), true, -1.0, true)
+		var r := MOTE_PX * (1.7 if i % 3 == 0 else 1.0) * (1.0 - 0.6 * u)
+		_motes.draw_circle(at, r, Color(col, 1.0 - u * u), true, -1.0, true)
 
 
 ## Zielony żar (0…1) przy wydobyciu (AlembicWinFx).
@@ -207,7 +208,8 @@ func _process(delta: float) -> void:
 		_motes.queue_redraw()
 		_timer.pulse(_pulse())
 	if not Settings.reduce_motion:
-		_mist = fposmod(_mist + delta * (MIST_FPS.x + MIST_FPS.y * (_tier if _state() == "ready" else 0)), float(FRAMES))
+		var speed := MIST_FPS.x + (MIST_FPS.y * _tier if _state() == "ready" else 0.0)
+		_mist = fposmod(_mist + delta * speed, float(FRAMES))
 	if _charge < 1.0:
 		_charge = minf(1.0, _charge + delta / CHARGE_S)
 		var k := 1.0 - _charge

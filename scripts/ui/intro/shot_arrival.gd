@@ -25,7 +25,7 @@ func build() -> void:
 	_dark = layer(&"intro_s2_dark")
 	_lit = layer(&"intro_s2_lit")
 	_doors = layer(&"intro_s2_door")
-	_flare = glow(Color(Pal.BONE, 0.75), 1100.0)
+	_flare = glow(Color(Pal.BONE, 0.5), 1100.0)
 	for id: StringName in [&"intro_walkb", &"intro_walka"]:
 		var e := UiAssets.entry(id)
 		var s := Sprite2D.new()
@@ -53,7 +53,7 @@ func apply(t: float) -> void:
 	cue(t, OPEN_AT + 0.7, "intro_steps")
 	cam(Vector2(-22.0 + 9.0 * t, 4.0) + shake(t, OPEN_AT, 16.0), 1.0 + 0.013 * t)
 	var u := seg(t, OPEN_AT, OPEN_AT + 0.34)
-	_doors.frame = mini(4, int(out_c(u) * 4.99))
+	_doors.frame = mini(3, int(out_c(u) * 3.99))
 	_lit.modulate.a = soft(t, OPEN_AT, OPEN_AT + 0.22)
 	_doors.modulate = Color.WHITE
 	var door := (_far + Vector2(0, -240))
@@ -66,7 +66,7 @@ func apply(t: float) -> void:
 	_walk(_men[0], t, z - 0.55, 0.50, 5)
 	# demon: oddycha, przy otwarciu drzwi odrzuca go w bok
 	var jolt := out_c(seg(t, OPEN_AT + 0.05, OPEN_AT + 0.45))
-	nudge(_fg, Vector2(70.0 * jolt + 10.0 * t, 8.0 * sin(t * 3.0) - 22.0 * jolt))
+	nudge(_fg, Vector2(-250.0 + 46.0 * jolt - 6.0 * t, 8.0 * sin(t * 3.0) - 22.0 * jolt))
 
 
 ## Idący `side` metrów od osi kadru, na głębokości `z`.

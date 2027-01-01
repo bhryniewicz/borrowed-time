@@ -1,0 +1,3 @@
+{"kadr": [112, 56, 84, 28], "bryla": {"scal": true}, "preset": {"obrys_px": 1.8, "linia_px": 1.3, "krawedz_px": 1.2, "pedzel": 0.05, "malarsko_px": 0.8}, "skrawek_px": 3,
+ "grupy": {"mgla": {"mat": [1], "tony": ["#47555a", "#788d88", "#aebfb2"], "krawedz": "#cfdccc", "razem": true}, "twarz": {"mat": [2], "tony": ["#1a2223"], "bez_konturu": true, "bez_krawedzi": true, "drobne": true}},
+ "tasmy": {"a": {"n": 12, "fps": 14, "anchor": [84, 28], "still": 4}}}

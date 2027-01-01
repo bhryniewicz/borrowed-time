@@ -17,6 +17,7 @@ func build() -> void:
 	_red = glow(Color(Pal.ALARM, 0.35), 1700.0)
 	_embers = embers(40, Color(Pal.ALARM, 0.8))
 	_logo = MenuTitle.new()
+	_logo.name = "Logo"
 	_logo.scale = Vector2.ONE * LOGO_K
 	add_child(_logo)
 	_logo.stamp(0.35)

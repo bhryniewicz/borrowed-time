@@ -1,0 +1,46 @@
+[
+  {
+    "id": "fx_trap_slow",
+    "file": "assets/sprites/v3/roj/fx_slow_mark.png",
+    "size": [
+      24,
+      24
+    ],
+    "scale": 1,
+    "frames": 1,
+    "fps": 1,
+    "anchor": [
+      12,
+      24
+    ],
+    "still": 0,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "display_scale": 1.0,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/",
+    "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+  },
+  {
+    "id": "fx_trap_shield",
+    "file": "assets/sprites/v3/roj/fx_sigil_shield.png",
+    "size": [
+      160,
+      160
+    ],
+    "scale": 1,
+    "frames": 8,
+    "fps": 7,
+    "anchor": [
+      80,
+      80
+    ],
+    "still": 0,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "display_scale": 1.0,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/",
+    "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+  }
+]

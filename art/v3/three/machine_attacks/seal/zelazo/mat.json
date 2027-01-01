@@ -1,0 +1,9 @@
+{"kadr": [84, 52, 72, 26],
+ "zar": {"sila": "heat", "faza": "flick"},
+ "luna_barwa": ["#b8432f", "#f07a40"],
+ "preset": {"obrys_px": 2.2, "linia_px": 1.5, "luna_px": 7},
+ "grupy": {
+  "pret": {"mat": [1], "tony": ["#3a3542", "#625b6d", "#8f879a"], "krawedz": "#b9b0c0"},
+  "uchwyt": {"mat": [2], "tony": ["#3a1a21", "#692e35", "#934b49"]},
+  "zar": {"mat": [3], "tony": ["#cc3a2c", "#f0703a", "#ffc070"], "zar": true, "luna": true, "srodek_px": 3}},
+ "tasmy": {"lot": {"n": 2, "fps": 16, "anchor": [68, 26], "still": 0}}}

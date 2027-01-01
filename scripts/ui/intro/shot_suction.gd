@@ -96,8 +96,8 @@ func apply(t: float) -> void:
 	var on := soft(t, ON_AT, ON_AT + 0.5)
 	var off := soft(t, IN_AT + 0.15, IN_AT + 0.7)
 	var hum := on * (1.0 - off)
-	cam(Vector2(30.0 - 13.0 * t, 0) + shake(t, IN_AT, 22.0, 0.45) + shake(t, GULP_AT, 9.0),
-			1.0 + 0.045 * soft(t, GO_AT - 0.4, IN_AT))
+	cam(Vector2(8.0 - 3.0 * t, 0) + shake(t, IN_AT, 22.0, 0.45) + shake(t, GULP_AT, 9.0),
+			0.935 + 0.045 * soft(t, GO_AT - 0.4, IN_AT))
 	var grip := soft(t, GRIP_AT, GRIP_AT + 0.5)
 	var tug := 0.5 + 0.5 * sin(t * 7.0)
 	var s := 0.16 * grip * (0.65 + 0.35 * tug) + 0.90 * pow(seg(t, GO_AT, IN_AT), 1.5)

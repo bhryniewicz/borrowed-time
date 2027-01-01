@@ -24489,7 +24489,7 @@
     },
     {
       "id": "fx_trap_immune",
-      "file": "assets/sprites/v3/roj/fx_sigil_shield_immune.png",
+      "file": "assets/sprites/v3/machine_attacks/seal/tasma_petla.png",
       "size": [
         160,
         160
@@ -24503,11 +24503,11 @@
       ],
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/",
-      "note": "efekt pułapki (scripts/ui/trap_fx.gd)"
+      "source": "three.js: art/v3/three/machine_attacks/seal/tasma",
+      "note": "stan „niewrażliwa” (scripts/ui/trap_fx.gd): taśma z pieczęcią"
     },
     {
       "id": "trans_room_doors_side_open",
@@ -37456,7 +37456,7 @@
       "file": "assets/sprites/v3/intro/intro_s3_demon.webp",
       "category": "Tła",
       "size": [
-        874,
+        852,
         844
       ],
       "scale": 1,

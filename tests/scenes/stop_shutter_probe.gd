@@ -24,8 +24,7 @@ func _setup() -> void:
 		var rooms: ChoiceFullscreen = _hud.offer.rooms
 		for i in rooms.forms().size():
 			if Run.phase.choice.options[i]["kind"] == "shop":
-				await _next("drzwi_sklep", rooms.forms()[i])
-		await _wait(1.2)
+				await _next("drzwi_sklep", rooms.forms()[i], 1.1)
 		await _next("sklep_sala", _gate())
 	elif _arg["trasa"] == "zapis":
 		await _from_save()
@@ -33,7 +32,7 @@ func _setup() -> void:
 		_life(["crystal"])
 		await _next("sala_paser", _hud.route.gate)
 		await _next("paser_sala", _gate())
-	print("KADR koniec ", Engine.get_frames_drawn(), " ", Run.phase.phase)
+	print("KADR koniec ", Engine.get_process_frames(), " ", Run.phase.phase)
 	get_tree().quit()
 
 
@@ -77,11 +76,20 @@ func _gate() -> Control:
 	return get_tree().root.find_children("RouteStop", "", true, false).back().bar.gate
 
 
-func _next(tag: String, c: Control) -> void:
-	await _wait(SEE_S - 1.0)
+## Poza samym przejściem i dojazdem kursora obraz stoi (nie jest rysowany): programowy OpenGL jest wolny.
+func _next(tag: String, c: Control, longer := 0.0) -> void:
+	await _still(SEE_S - 1.0)
 	_target = c.get_global_rect().get_center()
-	await _wait(1.0)
-	print("KADR ", tag, " ", Engine.get_frames_drawn())
+	await _still(0.7)
+	await _wait(0.3)
+	print("KADR ", tag, " ", Engine.get_process_frames())
 	_click()
 	_target = FILM_REST
-	await _wait(SEE_S)
+	await _wait(1.5 + longer)
+	await _still(SEE_S - 1.5)
+
+
+func _still(s: float) -> void:
+	RenderingServer.render_loop_enabled = false
+	await _wait(s)
+	RenderingServer.render_loop_enabled = true

@@ -1,0 +1,13 @@
+{
+  "grupy": {
+    "prad":   {"mat": [1], "tony": ["#2c5588", "#4a88c6", "#7db4e2"], "krawedz": "#a9d2ee"},
+    "rdzen":  {"mat": [2], "tony": ["#e4f1f4"], "bez_krawedzi": true, "drobne": true},
+    "cichy":  {"mat": [3], "tony": ["#213b5e", "#33608f", "#5288b8"], "krawedz": "#6fa3cd"},
+    "stal":   {"mat": [4], "tony": ["#35323f", "#5a5566", "#8b8794"]},
+    "tarcza": {"mat": [5], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "czern":  {"mat": [6], "tony": ["#15121a"], "drobne": true, "bez_konturu": true}
+  },
+  "poswiata": "#275290", "poswiata_px": 4, "poswiata_sila": 0.34,
+  "skrawek_px": 0, "okruch_px": 4,
+  "preset": {"obrys_px": 2.0, "linia_px": 1.5, "styk_px": 1.0, "krawedz_px": 1.1, "pedzel": 0, "ao": 0.25, "gladko_px": 1.0, "malarsko_px": 0.8}
+}

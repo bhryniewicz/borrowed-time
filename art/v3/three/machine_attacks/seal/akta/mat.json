@@ -1,0 +1,11 @@
+{"kadr": [72, 80, 36, 40],
+ "skrawek_px": 3,
+ "preset": {"obrys_px": 2.4, "linia_px": 1.5},
+ "grupy": {
+  "papier": {"mat": [1], "tony": ["#8a756c", "#c9b6a2", "#e6d8c4"], "krawedz": "#f6ecda"},
+  "zakladka": {"mat": [2], "tony": ["#6d2a30", "#983b3d", "#b9534e"]},
+  "druk": {"mat": [3], "tony": ["#5d4a4b"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true},
+  "odcisk": {"mat": [4], "tony": ["#a8232b", "#c9302f"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true}},
+ "tasmy": {
+  "karta": {"n": 10, "fps": 16, "anchor": [36, 40], "still": 9},
+  "lot": {"n": 8, "fps": 16, "anchor": [36, 40], "still": 0}}}

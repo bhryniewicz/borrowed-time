@@ -412,7 +412,8 @@ func _visible_children(n: Control) -> Array:
 		func(c: Node) -> String: return str(c.name))
 
 
-## Stopień naczynia (autor 01.01.2027): każda udana ponowna destylacja pokazuje inny wiersz arkusza, od trzeciej ostatni.
+## Stopień naczynia (autor 01.01.2027): każda udana ponowna destylacja pokazuje inny wiersz arkusza, od trzeciej
+## ostatni.
 func test_vessel_look_follows_the_distill_level() -> void:
 	var al := _screen(&"quartz")
 	var slot := _slot(al)

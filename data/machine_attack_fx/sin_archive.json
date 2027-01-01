@@ -1,0 +1,15 @@
+{
+  "_note": "Po śmierci stwora: wyskakuje karta jego akt, datownik przybija „zamknięte”, karta wraca łukiem do szuflady. ROBOCZE",
+  "tapes": {
+    "stempel_urzad": {"texture": "res://assets/sprites/v3/machine_attacks/seal/stempel_urzad.png", "frame_w": 88, "frame_h": 132, "frames": 1, "fps": 1, "anchor": [44, 112], "still": 0, "scale": 1, "filter": "linear"},
+    "stempel_urzad_odbity": {"texture": "res://assets/sprites/v3/machine_attacks/seal/stempel_urzad_odbity.png", "frame_w": 88, "frame_h": 132, "frames": 7, "fps": 18, "anchor": [44, 112], "still": 0, "scale": 1, "filter": "linear"},
+    "akta_karta": {"texture": "res://assets/sprites/v3/machine_attacks/seal/akta_karta.png", "frame_w": 72, "frame_h": 80, "frames": 10, "fps": 16, "anchor": [36, 40], "still": 9, "scale": 1, "filter": "linear"},
+    "akta_lot": {"texture": "res://assets/sprites/v3/machine_attacks/seal/akta_lot.png", "frame_w": 72, "frame_h": 80, "frames": 8, "fps": 16, "anchor": [36, 40], "still": 0, "scale": 1, "filter": "linear"}
+  },
+  "kill": [
+    {"kind": "place", "tape": "akta_karta", "at": "chest"},
+    {"kind": "fly", "tape": "stempel_urzad", "from": "chest", "from_off": [6, -80], "to": "chest", "to_off": [6, 20], "delay_s": 0.13, "time_s": 0.12, "ease": 1.8},
+    {"kind": "place", "tape": "stempel_urzad_odbity", "at": "chest", "from_off": [6, 20], "delay_s": 0.25, "fade_s": 0.1, "motion_only": true},
+    {"kind": "fly", "tape": "akta_lot", "from": "chest", "to": "body", "delay_s": 0.62, "time_s": 0.45, "arc_px": 60, "ease": 1.3}
+  ]
+}

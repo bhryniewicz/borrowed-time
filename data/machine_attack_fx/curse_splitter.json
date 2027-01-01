@@ -1,0 +1,12 @@
+{
+  "_note": "Aura: wstęga klątwy napina się między Rozdzielaczem a sąsiadami, na końcu małe pieczęcie. ROBOCZE",
+  "tapes": {
+    "wstega_napina": {"texture": "res://assets/sprites/v3/machine_attacks/seal/wstega_napina.png", "frame_w": 96, "frame_h": 34, "frames": 16, "fps": 10, "anchor": [0, 17], "still": 10, "scale": 1, "filter": "linear"},
+    "pieczec_mala": {"texture": "res://assets/sprites/v3/machine_attacks/seal/pieczec_mala.png", "frame_w": 96, "frame_h": 64, "frames": 10, "fps": 12, "anchor": [48, 34], "still": 5, "scale": 1, "filter": "linear"}
+  },
+  "aura": {"every_s": 4.5, "targets": "machines", "steps": [
+    {"kind": "beam", "tape": "wstega_napina", "from": "base", "from_off": [0, -16], "to": "feet", "to_off": [0, -6], "hold_s": 1.6, "grow_s": 0.28, "reel_s": 0.25, "layer": "ground"},
+    {"kind": "place", "tape": "pieczec_mala", "at": "base", "from_off": [0, 4], "each": "cast", "hold_s": 1.55, "fade_s": 0.15},
+    {"kind": "place", "tape": "pieczec_mala", "at": "feet", "from_off": [0, 4], "delay_s": 0.26, "fade_s": 0.15}
+  ]}
+}

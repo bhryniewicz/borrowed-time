@@ -2,7 +2,8 @@
 # zakładkę → stan mieszany (gotowa / warzy się / pusta) → klik gotowej przegrody → Esc. Ocaleni na Progu
 # podstawieni przez SurvivorSystem (tylko sonda, bez zapisu).
 # `--still=start|one|mixed` – stały stan do zrzutu: start (początek życia: trzy puste naczynia), one (jedno zajęte)
-# albo mixed (gotowa / warzy się / pusta); `--do=hover|click` (albo `tab` – bez otwierania Alembiku) – dodatkowo ruch na komorze `--at=<nr>` (domyślnie 0).
+# albo mixed (gotowa / warzy się / pusta); `--do=hover|click` (albo `tab` – bez otwierania Alembiku) – dodatkowo ruch
+# na komorze `--at=<nr>` (domyślnie 0).
 # `--still=levels` – trzy naczynia w toku: 15, 50 i 85%.
 # `--still=tiers --tiers=1,0,3` – gotowe naczynia (środek, lewa, prawa) po tylu udanych ponownych destylacjach;
 #   b = warzy się w 60%, e = puste.

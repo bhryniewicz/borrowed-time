@@ -22,7 +22,7 @@
     "papier": ["#5d554c", "#7f7566", "#9c907b"]
   },
   "odmiany": ["#5a5d70", "#64596e", "#6b5862", "#5f5d68", "#585f6c"], "odmiana": 0.42,
-  "plamy": [], "zuzycie": {"ile": 420, "srodek": 0.4}, "pekniecia": 0.3,
+  "plamy": [], "zuzycie": {"ile": 420, "srodek": 0.4}, "pekniecia": 0.22,
   "kontur": {"barwa": "#0e0c13", "linia_px": 1.3, "obrys_px": 2.0, "skok": 26, "sila": 0.9, "sila_posadzka": 0.7},
   "swiatlo": {"mnoz": 1.5, "dodaj": 0.10, "luna": 0.9, "stopnie": [[0.16, 0.22], [0.36, 0.30], [0.58, 0.40]]},
   "spokoj": 0.12, "winieta": {"sila": 0.55, "px": 170}, "jasnosc": 1.0, "szyld": "UNDEVIL INC."

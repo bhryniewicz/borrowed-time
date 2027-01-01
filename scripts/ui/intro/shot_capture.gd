@@ -23,7 +23,7 @@ var _t := 0.0
 
 
 func build() -> void:
-	_bg = layer(&"intro_s4_bg", 0.45)
+	_bg = layer(&"intro_s4_bg", 0.15)
 	_tl = point(&"intro_s4_bg", "tl")
 	_br = point(&"intro_s4_bg", "br")
 	_glow = glow(Color(Pal.GRACE, 0.5), 1500.0)
@@ -50,7 +50,7 @@ func apply(t: float) -> void:
 	cue(t, PAPER_AT, "intro_paper")
 	cue(t, STAMP_AT, "intro_stamp")
 	var aside := soft(t, PAPER_AT - 0.1, PAPER_AT + 0.6)
-	cam(Vector2(-330.0 * aside, -6.0) + shake(t, LID_AT, 24.0) + shake(t, STAMP_AT, 14.0, 0.3), 1.0 + 0.01 * t)
+	cam(Vector2(-330.0 * aside, -6.0) + shake(t, LID_AT, 24.0) + shake(t, STAMP_AT, 14.0, 0.3), 0.91 + 0.008 * t)
 	_bg.modulate = Color(0.62, 0.62, 0.66)
 	# uderzenia w szkło: kapsuła podskakuje, łapy na zmianę
 	var rig := Vector2.ZERO
@@ -101,7 +101,7 @@ func _draw_ooze() -> void:
 	var line := pts.duplicate()
 	pts.append(b)
 	pts.append(Vector2(a.x, b.y))
-	_ooze.draw_colored_polygon(pts, Color(Pal.GRACE_DARK, 0.34))
+	_ooze.draw_colored_polygon(pts, Color(Pal.GRACE_DARK, 0.2))
 	_ooze.draw_polyline(line, Color(Pal.GRACE, 0.8), 6.0, true)
 	for i2 in 16:
 		var y := fposmod(rnd(i2, 2) - _t * (0.25 + 0.35 * rnd(i2, 3)), 1.0)

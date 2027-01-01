@@ -1,0 +1,4 @@
+{"kadr": [72, 72, 50, 36], "bryla": {"scal": true}, "preset": {"obrys_px": 2.2, "linia_px": 1.5, "krawedz_px": 1.3, "pedzel": 0.05, "malarsko_px": 0.8},
+ "grupy": {"kielich": {"mat": [1], "tony": ["#35333f", "#5d5a69", "#8f8c98"]}, "warga": {"mat": [2], "tony": ["#2b2a33", "#45434f", "#656271"]}, "opaska": {"mat": [3], "tony": ["#4a1b20", "#7d2a2d", "#a5484a"]},
+  "ekto": {"mat": [4], "tony": ["#1d2b27", "#22382f", "#2f5140"], "bez_krawedzi": true}, "jadro": {"mat": [5], "tony": ["#3d6b50", "#6aa878", "#b9e2b2"], "krawedz": "#dcf3d2"}},
+ "tasmy": {"a": {"n": 6, "fps": 18, "anchor": [50, 36]}}}

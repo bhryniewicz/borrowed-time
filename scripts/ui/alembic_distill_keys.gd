@@ -1,13 +1,14 @@
 # AlembicDistillKeys – jedyne dwa przyciski panelu destylacji, obok siebie we wnęce pod zegarem (autor 24.12.2026:
 # „takie same jak taby”): te same kamienne tabliczki co zakładki głównego panelu – arkusz `panel_tab_stones` i układ
 # `_tab_stone` ze slotów ramy, wiersze i ruch jak w PanelTabButton. Ikony: dłoń (bierz; three.js →
-# art/v3/three/alembic_distill/pack_icons.py) i kapsuła z demonem (destyluj; art/v3/three/alembik_naczynia/gen_icons.py);
-# arkusz: kolumny = klatki, wiersze = spoczynek (szara), wskazana, niedostępna; kapsuła ma taką trójkę na każdy stopień
-# naczynia (`level` – im dalej, tym demon większy i bliżej wyrwania). Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku).
-# Wskazana ożywa: dłoń zaciska się, demon w kapsule się kołysze, mgła faluje, w rowku zapala się
-# pasek. Bez napisów i bez dymków (autor 30.12.2026). W czasie losowania niedostępne.
-# Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór – decyzję wykonuje
-# AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień i kolor ikony.
+# art/v3/three/alembic_distill/pack_icons.py) i kapsuła z demonem (destyluj;
+# art/v3/three/alembik_naczynia/gen_icons.py); arkusz: kolumny = klatki, wiersze = spoczynek (szara), wskazana,
+# niedostępna; kapsuła ma taką trójkę na każdy stopień naczynia (`level` – im dalej, tym demon większy i bliżej
+# wyrwania). Odstęp i osadzenie we wnęce też jak w zakładkach (bez kolumny pośrodku). Wskazana ożywa: dłoń zaciska
+# się, demon w kapsule się kołysze, mgła faluje, w rowku zapala się pasek. Bez napisów i bez dymków (autor
+# 30.12.2026). W czasie losowania niedostępne. Klik, klawisze 1 / 2 albo strzałki i zatwierdzenie. Sam wygląd i wybór
+# – decyzję wykonuje AlembicDistillFlow (`chosen`). „Ogranicz ruch” – bez unoszenia i klatek, zmienia się tylko kamień
+# i kolor ikony.
 class_name AlembicDistillKeys
 extends Control
 

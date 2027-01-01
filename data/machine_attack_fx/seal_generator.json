@@ -1,0 +1,15 @@
+{
+  "_note": "Żelazny stempel spada przy osłanianej Maszynie, zostaje odcisk w laku; taśma z drukiem = stan fx_trap_immune. ROBOCZE",
+  "tapes": {
+    "stempel_spada": {"texture": "res://assets/sprites/v3/machine_attacks/seal/stempel_spada.png", "frame_w": 88, "frame_h": 132, "frames": 1, "fps": 1, "anchor": [44, 112], "still": 0, "scale": 1, "filter": "linear"},
+    "stempel_odbity": {"texture": "res://assets/sprites/v3/machine_attacks/seal/stempel_odbity.png", "frame_w": 88, "frame_h": 132, "frames": 9, "fps": 18, "anchor": [44, 112], "still": 0, "scale": 1, "filter": "linear"},
+    "pieczec_rozlew": {"texture": "res://assets/sprites/v3/machine_attacks/seal/pieczec_rozlew.png", "frame_w": 96, "frame_h": 64, "frames": 6, "fps": 14, "anchor": [48, 34], "still": 5, "scale": 1, "filter": "linear"},
+    "pieczec_stoi": {"texture": "res://assets/sprites/v3/machine_attacks/seal/pieczec_stoi.png", "frame_w": 96, "frame_h": 64, "frames": 1, "fps": 1, "anchor": [48, 34], "still": 0, "scale": 1, "filter": "linear"}
+  },
+  "strike": [
+    {"kind": "fly", "tape": "stempel_spada", "from": "feet", "from_off": [-50, -136], "to": "feet", "to_off": [-50, 14], "time_s": 0.14, "ease": 1.8},
+    {"kind": "place", "tape": "pieczec_rozlew", "at": "feet", "from_off": [-50, 14], "delay_s": 0.14, "layer": "ground", "motion_only": true},
+    {"kind": "place", "tape": "stempel_odbity", "at": "feet", "from_off": [-50, 14], "delay_s": 0.14, "fade_s": 0.12, "motion_only": true},
+    {"kind": "place", "tape": "pieczec_stoi", "at": "feet", "from_off": [-50, 14], "delay_s": 0.56, "hold_s": 2.4, "fade_s": 0.4, "layer": "ground", "after": true}
+  ]
+}
