@@ -9,7 +9,7 @@
   "tapes": {
     "babel_a": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/babel_a.png", "frame_w": 48, "frame_h": 44, "frames": 4, "fps": 16, "anchor": [26, 22], "still": 0, "scale": 1, "filter": "linear"},
     "babel_maly": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/babel_a.png", "frame_w": 48, "frame_h": 44, "frames": 4, "fps": 16, "anchor": [26, 22], "still": 0, "scale": 0.62, "filter": "linear"},
-    "latka_duza": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/latka_duza.png", "frame_w": 88, "frame_h": 92, "frames": 11, "fps": 15, "anchor": [44, 38], "still": 3, "scale": 1, "filter": "linear"},
+    "latka_duza": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/latka_duza.png", "frame_w": 88, "frame_h": 92, "frames": 11, "fps": 15, "anchor": [44, 38], "still": 3, "scale": 0.72, "filter": "linear"},
     "latka_mala": {"texture": "res://assets/sprites/v3/machine_attacks/ecto/latka_mala.png", "frame_w": 44, "frame_h": 44, "frames": 5, "fps": 16, "anchor": [22, 22], "still": 1, "scale": 1, "filter": "linear"}
   }
 }

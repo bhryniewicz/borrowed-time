@@ -1,9 +1,11 @@
-// Świetlna trasa stworów (29.12.2026, scripts/ui/roads/path_glow.gd): cienka neonowa nić wzdłuż zaokrąglonej drogi i miękka
+// Świetlna trasa stworów (29.12.2026, scripts/ui/roads/path_glow.gd): cienka neonowa nić wzdłuż drogi stworów i miękka
 // poświata na kamieniu. Kierunek marszu pokazuje samo mienienie: dwie warstwy fal jasności płyną wzdłuż drogi, drobna
 // dwa razy szybciej. Punkty w px węzła; siatkę kratek daje
 // road_strip.gd, UV to miejsce w px, a kolor wierzchołka – dwa zakresy odcinków, które do kratki sięgają. `plain` – sama
 // szara linia fali, bez poświaty i ruchu. `flow` – ile px fale już przepłynęły; wszystko powtarza się co
 // `loop_len`, więc obchód nie ma szwu, a wejście wpływa w niego bez skoku.
+// `sharp` – droga kanciasta: bierze najjaśniejsze z bliskich odcinków, więc na narożu światło się nie dodaje ani nie
+// rwie; wejście odejmuje to, co w tym miejscu daje już obchód (`rim`), i dochodzi do niego pełną nicią.
 shader_type canvas_item;
 render_mode blend_premul_alpha, unshaded;
 
@@ -11,6 +13,8 @@ const int MAX_POINTS = 256;
 
 uniform vec4 pts[MAX_POINTS]; // x, y, przebyta droga, siła poświaty (gaśnie, gdy wejście zbliża się do obchodu)
 uniform int count = 0;
+uniform int rim = 0; // ile odcinków sąsiedniej wstęgi leży w `pts` za punktem `count` (pary końców)
+uniform bool sharp = false;
 uniform bool plain = false;
 uniform float loop_len = 1000.0;
 uniform float flow = 0.0;
@@ -70,15 +74,44 @@ float apart(float a, float b) {
 	return abs(mod(a - b + loop_len * 0.5, loop_len) - loop_len * 0.5);
 }
 
+// kanciasta: światło albo krycie farby (`plain`, w x) od jednego odcinka
+vec3 segment_at(vec2 p, vec4 a, vec4 b, float from) {
+	vec4 ab = b - a;
+	float t = clamp(dot(p - a.xy, ab.xy) / max(dot(ab.xy, ab.xy), 0.0001), 0.0, 1.0);
+	float d = distance(p, a.xy + ab.xy * t);
+	if (plain) {
+		return vec3(clamp(core_w * 0.5 + 0.5 - d, 0.0, 1.0), 0.0, 0.0);
+	}
+	if (d > halo_w) {
+		return vec3(0.0);
+	}
+	float along = a.z + ab.z * t;
+	return light_at(d, along, 1.0) * (mouth > 0.0 ? smoothstep(0.0, mouth, along - from) : 1.0);
+}
+
+vec3 sharp_at(vec2 p, int first, int total, ivec4 r) {
+	vec3 mine = vec3(0.0);
+	for (int j = 0; j < total; j++) {
+		int i = j < first ? r.x + j : r.z + j - first;
+		mine = max(mine, segment_at(p, pts[i - 1], pts[i], pts[0].z));
+	}
+	vec3 theirs = vec3(0.0);
+	for (int j = 0; j < rim; j++) {
+		theirs = max(theirs, segment_at(p, pts[count + j * 2], pts[count + j * 2 + 1], -1e6));
+	}
+	return max(mine - theirs, vec3(0.0));
+}
+
 void fragment() {
 	vec2 p = UV - 0.5; // nić leży na środku piksela: prosta ma 1 px, nie dwa półjasne
 	ivec4 r = ivec4(round(spans));
 	int first = r.y - r.x + 1;
 	int total = min(first + max(r.w - r.z + 1, 0), count);
+	vec3 edgy = sharp ? sharp_at(p, first, total, r) : vec3(0.0);
 	// najbliższe miejsce i drugie, dalekie od niego po drodze (obchód krzyżuje się sam ze sobą): d², droga, poświata
 	vec3 best = vec3(1e9, 0.0, 0.0);
 	vec3 other = vec3(1e9, 0.0, 0.0);
-	for (int j = 0; j < total; j++) {
+	for (int j = 0; j < (sharp ? 0 : total); j++) {
 		int i = j < first ? r.x + j : r.z + j - first;
 		vec4 a = pts[i - 1];
 		vec4 ab = pts[i] - a;
@@ -97,17 +130,17 @@ void fragment() {
 	}
 	float d = sqrt(best.x);
 	if (plain) {
-		COLOR = vec4(tint.rgb, 1.0) * clamp(core_w * 0.5 + 0.5 - d, 0.0, 1.0) * tint.a * level;
+		COLOR = vec4(tint.rgb, 1.0) * (sharp ? edgy.x : clamp(core_w * 0.5 + 0.5 - d, 0.0, 1.0)) * tint.a * level;
 	} else {
-		if (d > halo_w) {
+		if (!sharp && d > halo_w) {
 			discard;
 		}
-		vec3 l = light_at(d, best.y, best.z);
+		vec3 l = sharp ? edgy : light_at(d, best.y, best.z);
 		if (other.x < halo_w * halo_w) {
 			l = max(l, light_at(sqrt(other.x), other.y, other.z));
 		}
 		float ends = 1.0;
-		if (mouth > 0.0) {
+		if (mouth > 0.0 && !sharp) {
 			ends *= smoothstep(0.0, mouth, best.y - pts[0].z);
 		}
 		if (join > 0.0) {

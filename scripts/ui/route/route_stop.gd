@@ -63,10 +63,11 @@ func _process(delta: float) -> void:
 	bar.center_in(size.x)
 
 
-## Bez `GO_NEXT.allowed()` (umowa czeka na wybór Rozporządzenia, menu) i w trakcie animacji spotkania (`locked`) nie ma
+## Tylko tam, gdzie dalej idzie się klikiem (`PlayWait.needs_click`): przed obowiązkowym wyborem i gdy gra zaraz
+## przejdzie sama, napisu nie ma. Bez `GO_NEXT.allowed()` (umowa czeka na wybór Rozporządzenia, menu) i w trakcie animacji spotkania (`locked`) nie ma
 ## dokąd iść.
 func _sync_hint(delta: float) -> void:
-	var can := bar.visible and GO_NEXT.allowed()
+	var can := bar.visible and GO_NEXT.allowed() and Run.phase.play.needs_click()
 	_idle = _idle + delta if can and not bar.gate.locked else 0.0
 	if _idle >= float(DB.balance.get_value("ui.route_hint_idle_s", 0.0)):
 		_taught = false

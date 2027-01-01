@@ -479,8 +479,8 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 		Encounter.ACTION_LEAVE:
 			release()
 			var met := encounter.kind
+			Meta.full_stops += int(play.needs_click())
 			encounter.leave(self)
-			Meta.full_stops += 1
 			_visit_stops(met)
 		SideDeals.ACTION_DOOR:
 			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)

@@ -14,13 +14,15 @@ var _spans: PackedColorArray = []
 var _uvs: PackedVector2Array = []
 
 
-## `points`: x, y, przebyta droga, siła poświaty 0–1; `reach` – zasięg światła w px, `cell` – bok kratki.
-func setup(shader: Shader, points: PackedVector4Array, reach: float, cell: float) -> void:
+## `points`: x, y, przebyta droga, siła poświaty 0–1; `reach` – zasięg światła w px, `cell` – bok kratki; `rim` – pary
+## końców odcinków innej wstęgi, która świeci obok (obchód): gdzie ona już świeci, ta dokłada tylko brakującą resztę.
+func setup(shader: Shader, points: PackedVector4Array, reach: float, cell: float, rim := PackedVector4Array()) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	points = points.duplicate()  # ta sama tablica idzie do neonu i do szarej linii
-	if points.size() > MAX_POINTS:
-		push_warning("road_strip: %d punktów, limit %d" % [points.size(), MAX_POINTS])
+	if points.size() + rim.size() > MAX_POINTS:
+		push_warning("road_strip: %d punktów, limit %d" % [points.size() + rim.size(), MAX_POINTS])
+		rim = []
 		points = points.slice(0, MAX_POINTS)
 	var box := Rect2(points[0].x, points[0].y, 0.0, 0.0)
 	for p in points:
@@ -42,13 +44,15 @@ func setup(shader: Shader, points: PackedVector4Array, reach: float, cell: float
 			_cells.append(at + k * cell)
 			_uvs.append(at + k * cell)
 			_spans.append(span)
+	var count := points.size()
+	points.append_array(rim)
 	for i in points.size():
 		points[i] -= Vector4(position.x, position.y, 0.0, 0.0)
-	var count := points.size()
 	points.resize(MAX_POINTS)
 	mat.shader = shader
 	mat.set_shader_parameter(&"pts", points)
 	mat.set_shader_parameter(&"count", count)
+	mat.set_shader_parameter(&"rim", rim.size() / 2)
 	material = mat
 
 

@@ -28,7 +28,7 @@ window.go = async (name, i, [W, H, AX, AY], K) => {
   const P = new THREE.WebGLRenderTarget(w / 8, h / 8, { count: 2, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
   U.uCone.value = 8 / K / S; U.uStart.value = null; R.setRenderTarget(P); R.clear(); R.render(scene, cam);
   U.uCone.value = 0; U.uStart.value = P.textures[0]; R.setRenderTarget(T); R.clear(); R.render(scene, cam); P.dispose();
-  for (let k = 0; k < 2; k++) { const b = new Float32Array(w * h * 4); R.readRenderTargetPixels(T, 0, 0, w, h, b, undefined, k); await fetch(`/save/${name}_${i}_${k}`, { method: 'POST', body: b.buffer }); }
+  for (let k = 0; k < 2; k++) { const b = new Float32Array(w * h * 4); R.readRenderTargetPixels(T, 0, 0, w, h, b, undefined, k); for (let o = 0, n = 1 << 21; o < b.length; o += n) await fetch(`/save/${name}_${i}_${k}?${o}`, { method: 'POST', body: b.slice(o, o + n) }); }
   T.dispose(); return Math.round(performance.now() - t0);
 };
 window.ready = true;

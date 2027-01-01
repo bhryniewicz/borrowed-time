@@ -239,7 +239,7 @@ def main() -> None:
         (ROOT / grp["out_dir"]).mkdir(parents=True, exist_ok=True)
         png = f"{grp['out_dir']}/{cid}_idle.png"
         items = groups.setdefault(gname, [])
-        if args.only and cid not in args.only:
+        if (args.only and cid not in args.only) or "creatures_mat" in man_entry(cid).get("source", ""):  # wygląd matowy: pliki prowadzi art/v3/three/creatures_mat/
             if (ROOT / png).exists():  # .tres zawsze z kompletem taśm grupy
                 _, m = build_frames(ch, dflt)
                 items.append((cid, png, m))

@@ -364,7 +364,7 @@
       "wanted": {"edge_color": "GOLD", "edge_px": 2.0, "edge_alpha": 1.0, "edge_low": 1.0, "halo_alpha": 0.6}
     },
     "path_glow": {
-      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie i zostaje cienka szara linia bez poświaty (30.12.2026, decyzja autora): wave_line – width_px, color (token Pal), alpha. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo, w jakim fale jasności płyną w stronę marszu (drobne iskrzenie dwa razy szybciej); core_w – szerokość jasnej nici w px; near_w / near – zasięg i siła żaru tuż przy nici; halo_w / halo – zasięg i siła szerokiej poświaty; wave_px / spark_px – długość fali i drobnego iskrzenia; shimmer – siła mienienia (0 = świeci równo, jak przy „Ogranicz ruch”); shade – krycie poświaty; brightness – całość; core_white – ile bieli w nici; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie neonu (fade_out_s także pojawianie się i znikanie szarej linii); curve (01.01.2027, decyzja autora: drogi zaokrąglone; scripts/ui/roads/road_curve.gd, tylko obraz linii i figur) – smooth_px: jak szeroko zaokrąglone naroża, sample_px: gęstość próbek łuku, tolerance_px: dokładność rysunku",
+      "_note": "Świetlna trasa stworów (29.12.2026, decyzja autora; scripts/ui/roads/path_glow.gd, shaders/path_glow.gdshader) · ROBOCZE, sam obraz: linia światła na posadzce, gdy horda stoi (przed każdą falą); w walce gaśnie i zostaje cienka szara linia bez poświaty (30.12.2026, decyzja autora): wave_line – width_px, color (token Pal), alpha. floors – barwa na kolejnych piętrach (green, blue, violet, gold), po ostatniej od początku; speed_px_s – tempo, w jakim fale jasności płyną w stronę marszu (drobne iskrzenie dwa razy szybciej); core_w – szerokość jasnej nici w px; near_w / near – zasięg i siła żaru tuż przy nici; halo_w / halo – zasięg i siła szerokiej poświaty; wave_px / spark_px – długość fali i drobnego iskrzenia; shimmer – siła mienienia (0 = świeci równo, jak przy „Ogranicz ruch”); shade – krycie poświaty; brightness – całość; core_white – ile bieli w nici; mouth_px / join_px – rozbieg przy wylocie i wygaszenie przy obchodzie; fade_in_s / fade_out_s – zapalanie i gaśnięcie neonu (fade_out_s także pojawianie się i znikanie szarej linii); curve (scripts/ui/roads/road_curve.gd, tylko obraz linii i figur) – shape: sharp = kanciasta, dokładnie po łamanej z data/rooms.json (01.01.2027, decyzja autora), round = zaokrąglona jak wcześniej; dla sharp: snap_px – końcówka wejścia biegnąca bliżej obchodu kładzie się na nim, sharp_mouth_px – rozbieg przy drzwiach; dla round: smooth_px: jak szeroko zaokrąglone naroża, sample_px: gęstość próbek łuku, tolerance_px: dokładność rysunku",
       "floors": ["green", "blue", "violet", "gold"],
       "speed_px_s": 95,
       "core_w": 1.2,
@@ -383,7 +383,8 @@
       "fade_in_s": 0.7,
       "fade_out_s": 0.3,
       "wave_line": {"width_px": 2.0, "color": "STEEL_DARK", "alpha": 0.8},
-      "curve": {"smooth_px": 170, "sample_px": 8, "tolerance_px": 0.2}
+      "curve": {"shape": "sharp", "snap_px": 10, "sharp_mouth_px": 24,
+        "smooth_px": 170, "sample_px": 8, "tolerance_px": 0.2}
     },
     "road_doors": {
       "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy",
@@ -511,6 +512,22 @@
       "sheet_gap_s": 0.07,
       "out_s": 0.2,
       "out_gap_s": 0.03
+    },
+    "auto_advance": {
+      "_note": "Przechodzenie dalej na trasie (autor 01.01.2027: po obowiązkowym wyborze gra idzie sama, gdzie indziej klik w pasek trasy; scripts/systems/play_wait.gd) · ROBOCZE. delay_s – ile wynik stoi na ekranie, zanim gra przejdzie dalej; skip_after_s – od kiedy klik albo Enter to przyspiesza. stops: rodzaj spotkania → required: true = bez wyboru nie ma wyjścia (przystanek na pasku nie świeci), false = można wyjść klikiem bez wyboru; after: auto = po wyborze gra idzie sama, click = gracz klika pasek. Zakład: odmowa jest polem na karcie. Poza tabelą: Sklep, oczyszczona sala i odmowa oferty firmy – klik; podpis umowy firmy, wybór drzwi, perk, zejście i karta bossa – zawsze same",
+      "delay_s": 2.2,
+      "skip_after_s": 0.5,
+      "stops": {
+        "gift": {"required": true, "after": "auto"},
+        "regroup": {"required": true, "after": "auto"},
+        "wager": {"required": true, "after": "auto"},
+        "saboteur": {"required": true, "after": "auto"},
+        "capsule_escape": {"required": true, "after": "auto"},
+        "broken_drum": {"required": true, "after": "auto"},
+        "clockmaker": {"required": true, "after": "auto"},
+        "contracts": {"required": false, "after": "auto"},
+        "crystal": {"required": false, "after": "auto"}
+      }
     },
     "_note_route_hint": "Napis pod paskiem trasy na pełnym ekranie (Sklep, spotkanie; autor 31.12.2026, scripts/ui/route/route_stop.gd) · ROBOCZE: route_hint_times – przez tyle pierwszych takich przystanków w całej grze widać go od razu (licznik Meta.full_stops), później dopiero po route_hint_idle_s sekundach bez żadnego ruchu, gdy można już iść dalej",
     "route_hint_times": 3,

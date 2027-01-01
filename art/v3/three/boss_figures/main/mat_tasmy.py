@@ -23,8 +23,8 @@ os.makedirs(OUT + '/kl', exist_ok=True)
 J = [(p[0], i) for a in only or N for p in [a.split(':')] for i in (map(int, p[1].split(',')) if len(p) > 1 else range(N[p[0]]))]
 if not only:
     J = [(n, i) for n, i in J if not os.path.exists(f'{OUT}/kl/{n}_{i:02d}.png')]
-for k in range(0, len(J), 4):
-    b, d = J[k:k + 4], OUT + '/raw'
+for k in range(0, len(J), 2):
+    b, d = J[k:k + 2], OUT + '/raw'
     print(subprocess.run(['node', B + '/mat/render.mjs', d, *[f'{n}:{i}' for n, i in b]], check=True, env={**os.environ, 'K': str(K)}, stdout=subprocess.PIPE, text=True).stdout.replace('\n', ' '), flush=True)
     for n, i in b:
         q = [np.fromfile(f'{d}/{n}_{i}_{x}.f32', np.float32).reshape(H * K, W * K, 4)[::-1] for x in (0, 1)]

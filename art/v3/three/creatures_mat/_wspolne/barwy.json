@@ -1,0 +1,11 @@
+{
+ "_note": "Barwy NA EKRANIE przydzielone z góry (1.01.2027). cialo = cień, środek, światło; ubranie = szmaty, szata, błona; akcent = jedna jasna rzecz. Zieleń tylko łaska, niebieski prąd tylko Tesla, czerwień tylko krew.",
+ "rodzaje": {
+  "light": {"cialo": ["#66501f", "#b8923f", "#e6c874"], "ubranie": ["#383644", "#5e5b6c", "#8b8799"], "akcent": "#f0e4cc"},
+  "medium": {"cialo": ["#3b4a60", "#66829b", "#a0bac8"], "ubranie": ["#5a4630", "#8e7148", "#b99a66"], "akcent": "#f0e4cc"},
+  "heavy": {"cialo": ["#55301f", "#9a5734", "#cf8d5c"], "ubranie": ["#2f3545", "#525c70", "#818ca0"], "akcent": "#e6cf9a"},
+  "contrite": {"cialo": ["#77727c", "#b3adb2", "#e6dfdc"], "ubranie": ["#4a4038", "#7c6c5a", "#a8967c"], "akcent": "#ffc15a"},
+  "hardened": {"cialo": ["#5c3549", "#a2647c", "#d79cab"], "ubranie": ["#5c3549", "#a2647c", "#d79cab"], "akcent": "#f0e4cc"},
+  "timebomb": {"cialo": ["#3f4135", "#6b6d57", "#9c9d80"], "ubranie": ["#4a3a2c", "#806548", "#ad8f66"], "akcent": "#f3e6c8"}
+ }
+}

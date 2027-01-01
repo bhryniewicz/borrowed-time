@@ -1,0 +1,22 @@
+{
+ "_note": "Matowy wygląd Średniego (../README.md). Barwy NA EKRANIE: cień, środek, światło.",
+ "id": "victim_medium",
+ "kadr": [448, 256, 224, 248],
+ "ciecie": {"pole": "dis", "od": "gory", "calosc": true, "wys": 2.6, "dis_bez": [11, 12, 13]},
+ "grupy": {
+  "cialo": {"mat": [1], "tony": ["#3b4a60", "#66829b", "#a0bac8"], "krawedz": "#cbdde4"},
+  "tyl": {"mat": [2], "tony": ["#303d51", "#4b6279", "#71899c"], "krawedz": "#9fb6c4"},
+  "kopyta": {"mat": [3], "tony": ["#25222f", "#45414f", "#6d6875"], "krawedz": "#9a94a0"},
+  "czaszka": {"mat": [4], "tony": ["#8a7a72", "#cdbba6", "#f0e4cc"], "krawedz": "#fff6e2"},
+  "blona": {"mat": [5], "tony": ["#2e3c52", "#445a72", "#617b92"], "krawedz": "#8ba3b6"},
+  "kosci": {"mat": [6], "tony": ["#3f4555", "#656e80", "#959fac"], "krawedz": "#c0c8d0"},
+  "rogi": {"mat": [14], "tony": ["#6a5f5c", "#a59684", "#d4c5aa"], "krawedz": "#efe2c6"},
+  "szmata": {"mat": [7], "tony": ["#5a4630", "#8e7148", "#b99a66"], "krawedz": "#d8bf8c"},
+  "pas": {"mat": [8], "tony": ["#3a3542", "#686170", "#9b93a0"], "krawedz": "#c4bcc6"},
+  "oko": {"mat": [9], "tony": ["#f09a3c", "#ffc15a", "#ffe29a"], "zar": true, "srodek_px": 3, "bez_konturu": true},
+  "oczodol": {"mat": [10], "tony": ["#14101a"], "bez_krawedzi": true},
+  "krew": {"mat": [11], "tony": ["#6a141c", "#a3262a", "#d0504a"], "krawedz": "#e58a7c", "razem": true, "drobne": true},
+  "kaluza": {"mat": [12], "tony": ["#5c141c", "#8a2024", "#8a2024"], "krawedz": "#b8463e", "razem": true, "drobne": true},
+  "popiol": {"mat": [13], "tony": ["#2f2b38", "#4f4a58", "#777180"], "drobne": true}
+ }
+}

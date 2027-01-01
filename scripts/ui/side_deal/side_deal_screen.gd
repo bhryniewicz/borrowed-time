@@ -39,6 +39,7 @@ var papers: Array[Paper] = []
 var meter: SuspicionMeter
 var decline: Control  # wyjście bez podpisu: przystanek na pasku trasy
 var _stage: Control
+var _out: Label  # zdanie o pasku trasy; po decyzji ekran wychodzi sam, więc znika
 var _route: ROUTE
 var _rep: TextureRect
 var _speech: Label
@@ -172,7 +173,8 @@ func _build_foot() -> void:
 	meter.position = METER_AT
 	_stage.add_child(meter)
 	meter.show_deals(_deals)
-	_stage.add_child(Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, OUT))
+	_out = Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, OUT)
+	_stage.add_child(_out)
 	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
 
 
@@ -292,6 +294,7 @@ func _lock() -> void:
 	_leaving = true
 	get_viewport().gui_release_focus()
 	_route.gate.locked = true
+	_out.visible = false
 	for p in papers:
 		p.lock()
 	if at_doors():

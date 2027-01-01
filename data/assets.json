@@ -14074,8 +14074,8 @@
       "id": "encounter_bad_clockmaker_frame",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_frame.png",
       "size": [
-        136,
-        393
+        135,
+        308
       ],
       "scale": 1,
       "frames": 1,
@@ -14086,18 +14086,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        949,
-        189,
-        136,
-        393
+        950,
+        246,
+        135,
+        308
       ]
     },
     {
       "id": "encounter_bad_clockmaker_stones",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_stones.png",
       "size": [
-        463,
-        391
+        408,
+        340
       ],
       "scale": 1,
       "frames": 1,
@@ -14108,10 +14108,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        969,
-        550,
-        463,
-        391
+        980,
+        601,
+        408,
+        340
       ]
     },
     {
@@ -14210,8 +14210,8 @@
       "id": "encounter_bad_clockmaker_hour",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_hour.png",
       "size": [
-        259,
-        212
+        255,
+        209
       ],
       "scale": 1,
       "frames": 1,
@@ -14224,16 +14224,16 @@
       "art_box": [
         557,
         331,
-        259,
-        212
+        255,
+        209
       ]
     },
     {
       "id": "encounter_bad_clockmaker_minute",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_minute.png",
       "size": [
-        435,
-        237
+        431,
+        230
       ],
       "scale": 1,
       "frames": 1,
@@ -14245,17 +14245,17 @@
       "filter": "linear",
       "art_box": [
         479,
-        181,
-        435,
-        237
+        188,
+        431,
+        230
       ]
     },
     {
       "id": "encounter_bad_clockmaker_torso",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_torso.png",
       "size": [
-        436,
-        414
+        433,
+        411
       ],
       "scale": 1,
       "frames": 1,
@@ -14267,17 +14267,17 @@
       "filter": "linear",
       "art_box": [
         141,
-        336,
-        436,
-        414
+        339,
+        433,
+        411
       ]
     },
     {
       "id": "encounter_bad_clockmaker_arm_low",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_arm_low.png",
       "size": [
-        197,
-        221
+        193,
+        209
       ],
       "scale": 1,
       "frames": 1,
@@ -14288,10 +14288,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        482,
-        407,
-        197,
-        221
+        483,
+        410,
+        193,
+        209
       ]
     },
     {

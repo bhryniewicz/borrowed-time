@@ -812,6 +812,9 @@ def main() -> None:
     for cid, d in desc.items():
         if ns.only and cid not in ns.only:
             continue
+        if "creatures_mat" in vi.man_entry(cid).get("source", "") and not ns.dry:  # wygląd matowy: pliki prowadzi art/v3/three/creatures_mat/
+            print("POMINIĘTY", cid, "– matowy")
+            continue
         r = Rig(cid, d)
         grp = "boss" if cid.startswith("boss") else "victim"
         out = Path(ns.dry) if ns.dry else ROOT / "assets/anim" / grp

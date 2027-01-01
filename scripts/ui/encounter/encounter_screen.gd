@@ -1,8 +1,10 @@
 # Spotkanie na trasie piętra (faza `encounter`; autor 30.12.2026): Paser, Dar, Zakład diabła,
 # Przegrupowanie, a spod „?” także Dział umów i złe eventy. Ekran przystanku na pełnym ekranie
 # (projekt STAGE, prawy panel schowany): tło, sztandar, pasek trasy u góry (RouteStop dokłada go PanelTabs).
-# Treść rodzaju: VIEWS. Wyjście: klik w świecący przystanek paska
-# (route/go_next.gd); Esc – menu pauzy, bo spotkanie nie wraca. Tło i sztandar podaje widok (`bg`, `title`);
+# Treść rodzaju: VIEWS. Wyjście (autor 01.01.2027, zasady w `ui.auto_advance`, scripts/systems/play_wait.gd): po wyborze,
+# który kończy ekran, gra idzie dalej sama – `delay_s` po pokazaniu wyniku, a klik albo Enter to przyspiesza
+# (od `skip_after_s`, żeby stempel zdążył spaść). Gdzie wybór nie jest obowiązkowy – klik w świecący przystanek paska;
+# gdzie jest, przystanek przed nim nie świeci. Jedno i drugie to ta sama akcja (route/go_next.gd). Esc – menu pauzy, bo spotkanie nie wraca. Tło i sztandar podaje widok (`bg`, `title`);
 # postać na ilustracji stoi po lewej, druki po prawej.
 # Otwiera i zamyka go PanelTabs. Tylko czyta `Run.phase.encounter` i woła GameAPI.decide.
 class_name EncounterScreen
@@ -26,6 +28,7 @@ const NAV: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &
 
 var kind := ""
 var view: Control
+var _rest := 0.0  # s od pokazania wyniku
 
 
 func _init() -> void:
@@ -78,13 +81,44 @@ func leave() -> void:
 	GO_NEXT.go()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if view == null:
+		return
 	var stop := get_node_or_null(^"RouteStop")
-	if stop != null and view != null:
-		stop.bar.gate.locked = view.busy()
+	if stop != null:
+		stop.bar.gate.locked = view.busy() or Run.phase.play.must_choose()
+	_rest = _rest + delta if _leaves_alone() else 0.0
+	if _rest >= _auto_s("delay_s"):
+		leave()
+
+
+static func _auto_s(key: String) -> float:
+	return float(DB.balance.get_value("ui.auto_advance." + key, 0.0))
+
+
+## Wynik już stoi, a gracz nie ma tu nic więcej do zrobienia. Menu i wybór Rozporządzenia liczą czas od nowa.
+func _leaves_alone() -> bool:
+	return is_visible_in_tree() and not view.busy() and Run.is_alive and Run.phase.play.moves_on() and GO_NEXT.allowed()
+
+
+## Klik albo Enter w czasie pokazywania wyniku; menu i pasek trasy mają własną reakcję.
+func _hurries(e: InputEvent) -> bool:
+	if _rest < _auto_s("skip_after_s") or not _leaves_alone():
+		return false
+	var b := e as InputEventMouseButton
+	if b == null:
+		return e.is_action_pressed(&"ui_accept") and get_viewport().gui_get_focus_owner() == null
+	var over := get_viewport().gui_get_hovered_control()
+	var stop := get_node_or_null(^"RouteStop")
+	return b.pressed and b.button_index == MOUSE_BUTTON_LEFT \
+		and (over == null or stop == null or not stop.is_ancestor_of(over))
 
 
 func _input(e: InputEvent) -> void:
+	if view != null and _hurries(e):
+		get_viewport().set_input_as_handled()
+		leave()
+		return
 	if view == null or not view.busy() or GameAPI.menu_open:
 		return
 	if e is InputEventKey or e is InputEventJoypadButton:

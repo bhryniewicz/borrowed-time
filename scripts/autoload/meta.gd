@@ -68,7 +68,8 @@ var tutorial_asked: bool = false
 var tutorial_seen: bool = false
 ## Samouczek: gracz poprosil w Ustawieniach o powtorke – nastepna nowa gra znowu pyta (brak w zapisie = false).
 var tutorial_replay: bool = false
-## Zakonczone przystanki na pelnym ekranie (Sklep, spotkanie) we wszystkich zyciach – PhaseSystem przy wyjsciu; po
+## Przystanki na pelnym ekranie, z ktorych gracz wyszedl klikiem w pasek trasy (Sklep, spotkanie opuszczone bez
+## wyboru: PlayWait.needs_click), we wszystkich zyciach – PhaseSystem przy wyjsciu; po
 ## ui.route_hint_times napis pod paskiem trasy znika. Bez zmiany schematu: brak w zapisie = 0.
 var full_stops: int = 0
 ## Intro obejrzane albo pominiete (main.gd) – gra tylko przy pierwszej nowej grze. Brak w zapisie = false.

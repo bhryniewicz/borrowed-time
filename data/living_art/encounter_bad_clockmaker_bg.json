@@ -2,9 +2,9 @@
   "_note": "Zegarmistrz: demon powoli kręci wskazówkami, zegar cyka co sekundę, koła idą skokami; co 15 s demon odchyla się i szarpie wskazówki w dół, a mechanizm odbija je ząb po zębie. Łapy trzymają wskazówki: ich deg/px wyliczone z obrotu torsu i wskazówek (zmiana jednego = przelicz drugie). Pola: art/v3/living_art/README.md; wycinki: gen_encounter_bad_clockmaker.py.",
   "maps": "encounter_bad_clockmaker",
   "air_at": [640, 610],
-  "glow": 0.24,
-  "mist": 0.5,
-  "shafts": 0.5,
+  "glow": 0.15,
+  "mist": 0.32,
+  "shafts": 0.4,
   "events": {
     "heave": {
       "every_s": 15,
@@ -37,6 +37,7 @@
     ],
     "away": [[0, 0], [0.5, 1], [4.6, 1], [5.6, 0]],
     "strain": [[0.3, 0], [0.9, 0.5], [1.3, 1], [2.6, 1], [3.2, 0]],
+    "dim": [[1.28, 0], [1.32, 1], [1.9, 0]],
     "blaze": [[1.24, 0], [1.32, 1], [2.6, 0.25], [3.4, 0]],
     "knock": [[0, 0], [0.07, 1], [0.16, 0.55], [0.24, 0.8], [0.5, 0.8], [0.9, 0]]
   },
@@ -47,23 +48,42 @@
       "file": "gear_up",
       "parent": "gear_up_tilt",
       "pivot": [1060, 398],
-      "motion": [{"do": "tick", "every_s": 20, "steps": 20, "deg": 360}, {"event": "heave", "keys": "pull", "deg": 40}]
+      "motion": [
+        {"do": "tick", "every_s": 20, "steps": 20, "deg": 360},
+        {"event": "heave", "keys": "pull", "deg": 40},
+        {"event": "heave", "keys": "dim", "light": -0.15}
+      ]
     },
     {
       "name": "gear_low",
       "file": "gear_low",
       "pivot": [1178, 782],
       "depth": 0.38,
-      "motion": [{"do": "tick", "every_s": 30, "steps": 30, "deg": -360}, {"event": "heave", "keys": "pull", "deg": -30}]
+      "motion": [
+        {"do": "tick", "every_s": 30, "steps": 30, "deg": -360},
+        {"event": "heave", "keys": "pull", "deg": -30},
+        {"event": "heave", "keys": "dim", "light": -0.15}
+      ]
     },
-    {"name": "frame", "file": "frame", "depth": 0.34},
-    {"name": "stones", "file": "stones", "depth": 0.45},
+    {
+      "name": "frame",
+      "file": "frame",
+      "depth": 0.34,
+      "motion": [{"event": "heave", "keys": "dim", "light": -0.15}]
+    },
+    {
+      "name": "stones",
+      "file": "stones",
+      "depth": 0.45,
+      "motion": [{"event": "heave", "keys": "dim", "light": -0.25}]
+    },
     {
       "name": "hour",
       "file": "hour",
       "pivot": [579, 352],
       "depth": 0.48,
       "motion": [
+        {"do": "hold", "light": -0.08},
         {"do": "sway", "every_s": 10, "deg": 4, "hush": ["heave", "away"]},
         {"event": "beat", "keys": "knock", "deg": 1.2, "hush": ["heave", "away"]},
         {"event": "heave", "keys": "pull", "deg": 13}
@@ -75,6 +95,7 @@
       "pivot": [579, 352],
       "depth": 0.48,
       "motion": [
+        {"do": "hold", "light": -0.08},
         {"do": "sway", "every_s": 10, "deg": 5, "hush": ["heave", "away"]},
         {"event": "beat", "keys": "knock", "deg": 2.2, "hush": ["heave", "away"]},
         {"event": "heave", "keys": "pull", "deg": 19},
@@ -217,11 +238,11 @@
     {
       "from": [590, 352, 50, 40],
       "go": [90, -120],
-      "size": [30, 150],
-      "n": 14,
-      "life_s": 3.2,
-      "alpha": 0.42,
-      "light": 1.1,
+      "size": [40, 150],
+      "n": 12,
+      "life_s": 2.8,
+      "alpha": 0.26,
+      "light": 1.0,
       "event": "heave",
       "delay_s": 1.28,
       "spread_s": 0.3,
@@ -231,10 +252,10 @@
     {
       "from": [740, 190, 170, 70],
       "go": [10, 220],
-      "size": [30, 120],
-      "n": 14,
-      "life_s": 3.6,
-      "alpha": 0.34,
+      "size": [30, 110],
+      "n": 12,
+      "life_s": 3.0,
+      "alpha": 0.22,
       "light": 0.8,
       "event": "heave",
       "delay_s": 1.35,
@@ -274,15 +295,16 @@
       "over": true
     },
     {
-      "kind": "glow",
-      "from": [600, 360, 14, 14],
-      "go": [150, -60],
-      "fan_deg": 150,
-      "fall": [0, 170],
-      "size": [9, 4],
+      "kind": "spark",
+      "stretch": 1.5,
+      "from": [590, 340, 46, 40],
+      "go": [130, -70],
+      "fan_deg": 170,
+      "fall": [0, 190],
+      "size": [5, 2],
       "n": 26,
-      "life_s": 1.3,
-      "alpha": 0.8,
+      "life_s": 1.2,
+      "alpha": 0.55,
       "add": 1,
       "rgb": [150, 235, 205],
       "event": "heave",

@@ -7,6 +7,7 @@ const PATH := "phase.route.encounters."
 const Route := preload("res://scripts/systems/floor_route.gd")
 const MYSTERY := "phase.route.choice.mystery.weights"
 const EncounterBits := preload("res://scripts/ui/encounter/encounter_bits.gd")
+const CLICKED: Array[String] = ["crystal", "contracts"]  # bez wyboru wychodzi się klikiem w pasek
 const RICH := 900
 const POOR := 1
 
@@ -62,7 +63,7 @@ func test_opens_alone_with_the_route_bar_and_leaves_by_it() -> void:
 		assert_eq(s.kind, kind)
 		var gate: Control = s.get_node("RouteStop").bar.gate
 		await wait_process_frames(2)
-		assert_true(gate.visible, kind + ": świeci następny przystanek")
+		assert_eq(gate.visible, kind in CLICKED, kind + ": przystanek świeci tylko tam, gdzie się go klika")
 		tabs.open(&"machines")
 		assert_eq(tabs.open_tab, PanelTabs.ENCOUNTER, "zakładki czekają")
 		assert_true(tabs.button(&"machines").disabled)
@@ -188,7 +189,7 @@ func _check_full(panel: SidePanelJ4, kind: String) -> void:
 	var bar: Control = stop.bar
 	assert_almost_eq(bar.position.x + bar.size.x * bar.scale.x * 0.5, s.size.x * 0.5, 1.0)
 	assert_eq(stop.hint.text, tr("ENCOUNTER_GO_ROUTE"))
-	assert_true(stop.hint.visible)
+	assert_eq(stop.hint.visible, kind in CLICKED, kind)
 	assert_null(stop.find_child("Wallet", true, false), "zasobów nie widać")
 	assert_not_null(stop.get_node_or_null("MenuCorner"))
 	GameAPI.decide({"id": "open_menu"})
@@ -209,7 +210,7 @@ func test_route_hint_only_until_learned() -> void:
 	var idle := float(DB.balance.get_value("ui.route_hint_idle_s"))
 	for passed: int in [times - 1, times]:
 		var plan := [{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
-			{"kind": "wave", "count": 1, "stops": ["gift"], "template": "standard"},
+			{"kind": "wave", "count": 1, "stops": ["crystal"], "template": "standard"},
 			{"kind": "horde", "count": 1, "stops": [], "template": ""}]
 		Flow.start({}, [plan, plan])
 		Meta.full_stops = passed

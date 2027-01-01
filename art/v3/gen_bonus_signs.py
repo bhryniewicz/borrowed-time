@@ -65,7 +65,7 @@ def drum(skull=False):
     a.poly([(352, 660), (1048, 660), (1064, 596), (336, 596)])
     a.rect(330, 132, 1070, 568)
     if not skull:
-        firm(a, 700, 350)
+        firm(a, 700, 350, 0.0)  # na dużym stemplu znak równo (autor 01.01.2027); ukos tylko na bębnach
         return a
     face(a, 700, 344, 0.86, 0)  # dawny znak (do 31.12.2026)
     for q in (-1, 1):

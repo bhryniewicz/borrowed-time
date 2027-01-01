@@ -3,6 +3,10 @@
 #   wlasnego odliczania (autor 28.12.2026: jeden licznik, czas pietra) – koncza je tylko start_wave / start_horde /
 #   leave_shop / leave_encounter / advance_room.
 # Przejscie do nastepnego przystanku trasy (autor 30.12.2026) to osobna sprawa niz PLAY: ADVANCE, can_advance().
+# Kiedy gra idzie dalej sama (autor 01.01.2027; dane: ui.auto_advance.stops, jeden wiersz na rodzaj spotkania): required –
+#   bez wyboru nie ma wyjscia, wiec przystanek na pasku nie swieci (must_choose); after – po wyborze: auto = ekran po
+#   ui.auto_advance.delay_s sam wola advance_action (moves_on), click = gracz klika pasek. Sklep, sala i odmowa oferty
+#   firmy zawsze czekaja na klik (needs_click). To zasada dla ekranu: akcje i boty bez zmian, leave_encounter jest zawsze.
 # phase.clock.runs_in_prep = false: zegar pietra wtedy stoi (pauza Hourglass.PAUSE_WAVE_READY; zakupy, budowa i automat
 #   dzialaja, bo to nie nakladka, a Alembik i efekty na czas stoja razem z zegarem). true: zegar leci dalej, wiec
 #   dlugie przygotowanie skraca czas na walke, a zero w przygotowaniu konczy zycie.
@@ -10,6 +14,9 @@
 extends RefCounted
 
 const KEY_RUNS := "phase.clock.runs_in_prep"
+const AUTO_PATH := "ui.auto_advance."
+const AFTER_AUTO := "auto"
+const AFTER_CLICK := "click"
 const KIND_WAVE := "wave"
 const KIND_HORDE := "horde"
 const KIND_BOSS := "boss"
@@ -67,6 +74,29 @@ func can_advance() -> bool:
 		and GameAPI.overlay() == Run.phase.overlay() and Run.phase.encounter.waiting() == ""
 
 
+static func _rule(kind: String) -> Dictionary:
+	return DB.balance.get_value(AUTO_PATH + "stops." + kind, {})
+
+
+## Spotkanie czeka na obowiazkowy wybor: paskiem trasy sie z niego nie wychodzi.
+func must_choose() -> bool:
+	var met := Run.phase.encounter
+	return Run.phase.phase == PhaseSystem.ENCOUNTER and met.result.is_empty() \
+		and bool(_rule(met.kind).get("required", false))
+
+
+## Wybor zapadl i nic wiecej nie ma tu do zrobienia: ekran sam przejdzie dalej (czy juz wolno: can_advance()).
+func moves_on() -> bool:
+	var met := Run.phase.encounter
+	return Run.phase.phase == PhaseSystem.ENCOUNTER and not met.result.is_empty() \
+		and str(_rule(met.kind).get("after", AFTER_CLICK)) == AFTER_AUTO
+
+
+## Stad idzie sie dalej tylko klikiem w pasek trasy.
+func needs_click() -> bool:
+	return not must_choose() and not moves_on()
+
+
 ## {waiting, action (id akcji PLAY, "" = teraz nie ma), next}. next = {} bez akcji, inaczej {kind: wave | horde
 ## (mini-boss) | boss (glowny) | room (wyjscie ze Sklepu, ze spotkania albo z oproznionej sali),
 ## entry: wave | mini | main (wpis planu, ktory przyjdzie), wave (numer od 1), waves, count}. Z oproznionej sali na
@@ -99,4 +129,12 @@ static func validate() -> Array[String]:
 	var out: Array[String] = []
 	if not DB.balance.get_value(KEY_RUNS, null) is bool:
 		out.append("balance.json %s: true albo false" % KEY_RUNS)
+	var delay := float(DB.balance.get_value(AUTO_PATH + "delay_s", 0.0))
+	var skip := float(DB.balance.get_value(AUTO_PATH + "skip_after_s", -1.0))
+	if delay <= 0.0 or skip < 0.0 or skip > delay:
+		out.append("balance.json %sdelay_s > 0 i 0 <= skip_after_s <= delay_s" % AUTO_PATH)
+	for kind in PhaseSystem.Route.ENCOUNTERS:
+		var rule := _rule(kind)
+		if not rule.get("required", null) is bool or not rule.get("after", "") in [AFTER_AUTO, AFTER_CLICK]:
+			out.append("balance.json %sstops.%s: required true|false, after auto|click" % [AUTO_PATH, kind])
 	return out

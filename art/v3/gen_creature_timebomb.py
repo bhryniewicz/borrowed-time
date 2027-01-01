@@ -315,6 +315,9 @@ def main() -> None:
     if PREVIEW and FAST:
         Image.fromarray(base, "RGBA").save(Path(PREVIEW) / "sprite.png")
         return
+    man = json.loads((ROOT / "data/assets.json").read_text(encoding="utf-8"))["assets"]
+    if any(e["id"] == "victim_timebomb" and "creatures_mat" in e.get("source", "") for e in man):  # wygląd matowy: pliki prowadzi art/v3/three/creatures_mat/
+        raise SystemExit("Tykacz jest matowy – nic nie nadpisuję")
     Image.fromarray(base, "RGBA").save(ROOT / "assets/sprites/v3/cellar/victim_timebomb.png")
     idle = idle_frames()
     assert np.array_equal(np.asarray(idle[0]), base), "klatka 0 ≠ sprite statyczny"

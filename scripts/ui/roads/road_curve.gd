@@ -1,14 +1,18 @@
-# Zaokrąglona droga stworów (decyzja autora 01.01.2027): jedno miejsce, z którego bierze ją i rysunek trasy
-# (path_glow.gd), i pozycje figur (wall_view.gd). Sam obraz – logika (czas, kolejność, zasięg) dalej liczy po łamanej
-# z RoomLayout. Punkt na łuku to średnia ważona łamanej w oknie ±`smooth_px` wokół tej samej przebytej drogi: proste
+# Kształt drogi stworów: jedno miejsce, z którego bierze go i rysunek trasy (path_glow.gd), i pozycje figur
+# (wall_view.gd). Sam obraz – logika (czas, kolejność, zasięg) zawsze liczy po łamanej z RoomLayout.
+# `shape` w danych: „sharp” (decyzja autora 01.01.2027) – kanciasta, ta sama łamana co w logice; wejście, które pod sam
+# koniec biegnie tuż obok obchodu (do `snap_px`), kładzie się na nim, żeby nie było dwóch linii. „round” – zaokrąglona,
+# jak wcześniej; punkt na łuku to średnia ważona łamanej w oknie ±`smooth_px` wokół tej samej przebytej drogi: proste
 # zostają co do piksela, naroża robią się okrągłe, a wejście wpływa w obchód po stycznej, w stronę marszu.
 # Liczby: balance.json `ui.path_glow.curve`.
 extends RefCounted
 
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
 const CONFIG := "ui.path_glow.curve"
+const SHARP := "sharp"
 
 static var _for: Dictionary = {}  # układ, z którego policzono tabele
+static var _sharp := false
 static var _smooth := 0.0
 static var _step := 8.0
 static var _ring: Dictionary = {}  # obchód: points, at, len
@@ -17,9 +21,18 @@ static var _loop_h := 1.0
 static var _entries: Dictionary = {}  # id wejścia -> {len, join, h, arc}: łuk wejścia aż do zlania z obchodem
 
 
-## Miejsce na łuku po przebyciu `dist` px od wejścia – odpowiednik LAYOUT.point_at.
+## Droga kanciasta (dokładnie łamana), nie zaokrąglona.
+static func sharp() -> bool:
+	_prepare()
+	return _sharp
+
+
+## Miejsce po przebyciu `dist` px od wejścia – odpowiednik LAYOUT.point_at.
 static func point_at(path_id: StringName, dist: float) -> Vector2:
 	var e := _entry(path_id)
+	if _sharp:
+		var total := float(e["len"])
+		return _along(e["line"], maxf(dist, 0.0)) if dist <= total else loop_at(float(e["join"]) + dist - total)
 	var arc: PackedVector2Array = e["arc"]
 	if dist <= 0.0:
 		return arc[0]
@@ -29,9 +42,11 @@ static func point_at(path_id: StringName, dist: float) -> Vector2:
 	return loop_at(float(e["join"]) + dist - float(e["len"]))
 
 
-## Miejsce na łuku obchodu, `s` px od jego pierwszego punktu.
+## Miejsce na obchodzie, `s` px od jego pierwszego punktu.
 static func loop_at(s: float) -> Vector2:
 	_prepare()
+	if _sharp:
+		return _along(_ring, fposmod(s, float(_ring["len"])))
 	var u := fposmod(s, float(_ring["len"])) / _loop_h
 	var i := int(u)
 	return _loop[i % _loop.size()].lerp(_loop[(i + 1) % _loop.size()], u - i)
@@ -42,9 +57,21 @@ static func loop_len() -> float:
 	return float(_ring["len"])
 
 
-## Tyle px drogi od wejścia łuk ma już wspólny z obchodem.
+## Tyle px drogi od wejścia droga ma już wspólny przebieg z obchodem.
 static func merge_len(path_id: StringName) -> float:
-	return float(_entry(path_id)["len"]) + _smooth
+	return float(_entry(path_id)["len"]) + (0.0 if _sharp else _smooth)
+
+
+## Miejsca (px drogi), przez które trzeba poprowadzić rysunek obchodu: naroża albo próbki łuku, od 0 do końca.
+static func loop_marks() -> PackedFloat32Array:
+	_prepare()
+	return _ring["at"] if _sharp else _even(float(_ring["len"]))
+
+
+## To samo dla wejścia, aż do zlania z obchodem.
+static func entry_marks(path_id: StringName) -> PackedFloat32Array:
+	var e := _entry(path_id)
+	return e["line"]["at"] if _sharp else _even(merge_len(path_id))
 
 
 ## Miejsce obchodu (px od jego pierwszego punktu), w którym kończy się wejście.
@@ -58,14 +85,18 @@ static func _prepare() -> void:
 	var cfg: Dictionary = DB.balance.get_value(CONFIG, {})
 	var smooth := maxf(1.0, float(cfg.get("smooth_px", 1.0)))
 	var step := maxf(1.0, float(cfg.get("sample_px", 8.0)))
-	if is_same(_for, LAYOUT.layout()) and smooth == _smooth and step == _step:
+	var hard := str(cfg.get("shape", "")) == SHARP
+	if is_same(_for, LAYOUT.layout()) and hard == _sharp and smooth == _smooth and step == _step:
 		return
 	_for = LAYOUT.layout()
+	_sharp = hard
 	_smooth = smooth
 	_step = step
 	_entries.clear()
 	var raw := LAYOUT.loop()
 	_ring = _line(raw + [raw[0]])
+	if _sharp:
+		return
 	var n := maxi(3, ceili(float(_ring["len"]) / step))
 	_loop_h = float(_ring["len"]) / n
 	var side := _side(_loop_h)
@@ -83,6 +114,9 @@ static func _entry(path_id: StringName) -> Dictionary:
 	var line := _line(def["points"])
 	var total := float(line["len"])
 	var join := float((_ring["at"] as PackedFloat32Array)[int(def["join"])])
+	if _sharp:
+		_entries[path_id] = {"len": total, "join": join, "line": _snapped(line)}
+		return _entries[path_id]
 	var n := maxi(1, ceili((total + _smooth) / _step))
 	var h := (total + _smooth) / n
 	var side := _side(h)
@@ -94,6 +128,41 @@ static func _entry(path_id: StringName) -> Dictionary:
 		base.append(at if i >= side else 2.0 * start - at)  # przed wejściem odbicie: łuk zaczyna się w wylocie
 	_entries[path_id] = {"len": total, "join": join, "h": h, "arc": _smoothed(base, side)}
 	return _entries[path_id]
+
+
+static func _even(total: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	for i in ceili(total / _step) + 1:
+		out.append(minf(i * _step, total))
+	return out
+
+
+## Ostatni odcinek wejścia, który od pewnego miejsca biegnie tuż obok obchodu (do `snap_px`), wchodzi na obchód w tym
+## miejscu i dalej leży na nim. Długość drogi zostaje ta sama, więc figury nie gubią kroku.
+static func _snapped(line: Dictionary) -> Dictionary:
+	var near := float(DB.balance.get_value(CONFIG + ".snap_px", 0.0))
+	var points: PackedVector2Array = line["points"]
+	var at: PackedFloat32Array = line["at"]
+	var total := float(line["len"])
+	var s := total
+	while s - _step > at[-2] and _ring_point(_along(line, s - _step)).distance_to(_along(line, s - _step)) < near:
+		s -= _step
+	if total - s < near * 4.0:  # zwykłe dojście pod kątem
+		return line
+	points.insert(points.size() - 1, _ring_point(_along(line, s)))
+	at.insert(at.size() - 1, s)
+	return {"points": points, "at": at, "len": total}
+
+
+## Najbliższe miejsce obchodu.
+static func _ring_point(p: Vector2) -> Vector2:
+	var points: PackedVector2Array = _ring["points"]
+	var best := points[0]
+	for i in range(1, points.size()):
+		var q := Geometry2D.get_closest_point_to_segment(p, points[i - 1], points[i])
+		if p.distance_squared_to(q) < p.distance_squared_to(best):
+			best = q
+	return best
 
 
 static func _side(h: float) -> int:

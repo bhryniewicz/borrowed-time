@@ -87,17 +87,39 @@ STONES = P.poly([(1224, 646), (1232, 632), (1250, 618), (1290, 604), (1420, 560)
                  (1012, 826), (1040, 832), (1062, 842), (1110, 850), (1130, 840), (1160, 833), (1208, 842),
                  (1211, 820), (1222, 808), (1250, 800), (1248, 770), (1250, 752), (1262, 745), (1288, 744),
                  (1289, 720), (1283, 690), (1286, 656), (1262, 652), (1240, 648)])
-P.layers.append(("stones", P.art.copy(), blur(STONES, 1.6)))
-P.layers.append(("frame", P.art.copy(), blur(FRAME, 1.6)))
+def only_by(x, y, rx, ry):
+    """Zasłona sięga tylko tam, gdzie chodzi koło, i gaśnie na boki – jej reszta nie odcina się przy rozbłysku."""
+    return 1 - smooth(1.0, 1.3, np.hypot((P.X - x) / rx, (P.Y - y) / ry))
+
+
+P.layers.append(("stones", P.art.copy(), blur(STONES, 1.6) * only_by(1178, 782, 158, 158)))
+P.layers.append(("frame", P.art.copy(), blur(FRAME, 1.6) * only_by(1060, 398, 94, 116)))
+
+
+def no_mist(px=12):
+    """Obrys bywa szerszy od sylwetki: skrawki jasnej mgły z brzegu wycinka zostają na płycie."""
+    name, rgb, a = P.layers[-1]
+    under, art = (cv2.cvtColor(np.uint8(i), cv2.COLOR_BGR2GRAY).astype(np.float32) for i in (P.plate, P.art))
+    chip = smooth(0.6, 0.78, art / np.maximum(under, 1)) * smooth(36, 46, under)
+    P.layers[-1] = (name, rgb, a * (1 - chip * (1 - kit.inner(np.float32(a > 0.5), px))))
+
 
 # --- wycinki od najbliższego ---
 TOR, HUB = P.poly(TORSO), P.poly(MINUTE, HOUR)
 P.cut("head", HEAD, avoid=BODY, behind=TOR)
 P.cut("arm_up", ARM_UP, avoid=np.maximum(BODY, HUB), behind=np.maximum(TOR, HUB))
 P.cut("arm_low", ARM_LOW, avoid=np.maximum(BODY, HUB), behind=np.maximum(TOR, HUB))
+no_mist()
 P.cut("torso", TORSO, avoid=np.maximum.reduce([BODY, HUB, FLOOR]))
+no_mist()
 P.cut("minute", MINUTE, avoid=P.poly(HOUR), behind=P.poly(HOUR), guide="columns")
+no_mist()
+# czubek w spoczynku ginie w ramie zegara; przy obrocie widać go całego, więc jest zaostrzony
+TAPER = P.poly([(480, 180), (835, 180), (850, 204), (880, 199), (904, 197), (882, 213), (852, 241), (835, 300), (835, 420),
+                (480, 420)])
+P.layers[-1] = P.layers[-1][:2] + (P.layers[-1][2] * blur(TAPER, 1.5),)
 P.cut("hour", HOUR, guide="columns")
+no_mist()
 # okruchy między wycinkami: wszystko ciemniejsze od mgły wokół w środku tarczy
 LUM = cv2.cvtColor(np.uint8(P.plate), cv2.COLOR_BGR2GRAY).astype(np.float32)
 CRUMBS = P.poly([(372, 360), (640, 330), (720, 480), (640, 640), (552, 640), (522, 560), (470, 500), (372, 420)])
@@ -142,15 +164,17 @@ gear("gear_up", 1060, 398, 0.8, 112, 92, 41, 12, -82.0, tone(1105, 400), tone(10
 
 # --- mapy ---
 LUM = blur(cv2.cvtColor(np.uint8(P.plate), cv2.COLOR_BGR2GRAY), 3)
-DIAL = np.float32(RAD < 1.5) * (1 - BODY) * (1 - FLOOR) * (P.X < 905)
-SOLID = np.maximum.reduce([BODY, FLOOR, FRAME, STONES, P.poly([(560, 800), (1672, 800), (1672, 941), (560, 941)])])
+LOW = P.poly([(120, 556), (200, 545), (300, 520), (420, 540), (520, 610), (560, 690), (640, 820), (640, 941), (0, 941)])
+DIAL = np.float32(RAD < 1.5) * (1 - LOW) * (1 - FLOOR) * (P.X < 905)
+SOLID = np.maximum.reduce([LOW, FLOOR, FRAME, STONES, P.poly([(560, 800), (1672, 800), (1672, 941), (560, 941)])])
 P.depth(0.2, 0.42, [(0.34, P.poly([(900, 0), (1060, 250), (1070, 640), (960, 700), (880, 620), (940, 380), (760, 0)])),
                     (0.34, FRAME), (0.45, STONES), (0.55, BODY), (0.8, FLOOR),
                     (0.8, P.poly([(0, 700), (270, 720), (290, 810), (700, 850), (980, 850), (980, 941), (0, 941)]))])
 P.glow(DIAL * smooth(42, 75, LUM))
-inside = np.float32(RAD < 0.9) * (1 - BODY)
+inside = np.float32(RAD < 0.9) * (1 - LOW)
 P.mist(up=np.maximum(inside, DIAL * 0.8), side=np.float32(P.X > 1060) * smooth(26, 42, LUM),
        hold=[SOLID, P.poly([(1400, 200), (1672, 140), (1672, 520), (1400, 520)])])
-P.shine(1 - SOLID)
+P.shine((1 - SOLID) * smooth(1080, 1260, P.X) * smooth(150, 230, np.hypot((P.X - 1030) / 0.9, P.Y - 400))
+        * smooth(165, 260, np.hypot(P.X - 1178, P.Y - 782)))
 P.smoke_room((STONES, 0.5), (FLOOR, 0.9), (BODY, 0.25), (np.float32(P.X > 1180), 0.45))
 P.save(OUT)
