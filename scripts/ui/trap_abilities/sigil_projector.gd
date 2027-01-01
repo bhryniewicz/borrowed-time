@@ -120,9 +120,8 @@ static func _jolt(ctx: RefCounted, at: Vector2) -> void:
 				_zap(ctx, ci, points[k], points[k + 1], px, Pal.BONE if u < 0.35 else Pal.VOLT), "over", 0.0, 0.2)
 
 
-## Odcinek z klocków 2 px (bez wygładzania).
+## Gładki odcinek z okrągłymi końcami.
 static func _zap(ctx: RefCounted, ci: Control, from: Vector2, to: Vector2, px: float, tint: Color) -> void:
-	var n := maxi(1, int(from.distance_to(to) / 2.0))
-	for i in n + 1:
-		var p: Vector2 = ctx.snapped2(from.lerp(to, float(i) / n))
-		ci.draw_rect(Rect2(p - Vector2(px, px) * 0.5, Vector2(px, px)), tint)
+	ci.draw_line(from, to, tint, px, true)
+	for p: Vector2 in [from, to]:
+		ctx.dot(ci, Rect2(p - Vector2(px, px) * 0.5, Vector2(px, px)), tint)

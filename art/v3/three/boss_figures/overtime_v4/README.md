@@ -1,4 +1,9 @@
 # Pan Nadgodzina v4 – istota z dymu (29.12.2026, w grze: `boss_fig_overtime*`)
+**W grze od 1.01.2027: wersja matowa** (kłęby z konturem, `../MAT.md`). Opis niżej dotyczy wersji z mgły (archiwum: `art/v3/archiwum_bossy_przed_matem/overtime/`; powrót = pliki + pole `smoke` z `wpisy_manifestu.json`).
+```
+THREE_DIR=<pakiet three> PX=128 DALEJ=1 python3 -B mat_dym.py <wynik>     # kłęby na kotwicach z kleby.mjs + lite części → kl/
+python3 -B mat_sprzataj.py <wynik> ; python3 -B ../_mat/tasmy.py . <wynik> --gra ; python3 -B mat_fx.py <katalog> --gra     # potem import Godota
+```
 Ciało = kłębiący się dym, lite są tylko zegar, wahadło, zębatki i końce szponów. Poza i barwy: `boss_splash_overtime`. Wersja w litym płaszczu: git `ce9010e`.
 ```
 THREE_DIR=<pakiet three> PX=64 N=3 python3 bufory.py <wynik> [idle walk:0,6 …]   # bryła → źródło dymu + pomalowane atrybuty (powtórka tylko po zmianie bryły lub ruchu)

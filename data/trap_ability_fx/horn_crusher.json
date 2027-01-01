@@ -4,17 +4,17 @@
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_horn_crusher_cast.png",
       "frame_w": 240, "frames": 8, "fps": 14, "anchor": [120, 134], "hit_frame": 2,
-      "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "press": {
       "texture": "res://assets/sprites/v3/roj/ability_horn_crusher_press.png",
       "frame_w": 288, "frames": 11, "fps": 14, "anchor": [144, 88], "hit_frame": 4,
-      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "cracks": {
       "texture": "res://assets/sprites/v3/roj/ability_horn_crusher_cracks.png",
       "frame_w": 48, "frames": 8, "fps": 8, "anchor": [24, 34], "hit_frame": 0,
-      "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"
+      "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "linear"
     }
   },
   "params": {

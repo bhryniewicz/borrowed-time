@@ -195,7 +195,7 @@ sky = fill_in(art_f, np.maximum(head_hole, poly(SHOULDERS) + np.float32(Y > 335)
 neck = fill_in(art_f, np.maximum(head_hole, 1 - poly(SHOULDERS) * (Y > 306)))
 line = blur(poly(SHOULDERS), 3)[..., None]
 behind = (sky * (1 - line) + neck * line) * (1 + strokes(0.022))
-k = (head_hole * (1 - smooth(322, 350, Y)))[..., None]
+k = (head_hole * (1 - smooth(300, 324, Y)))[..., None]
 plate = plate * (1 - k) + behind * k
 
 
@@ -223,7 +223,9 @@ arm_rgb = np.where((hand_a[..., None] > 0.5) & (X[..., None] > 556), fill_in(art
     1 - np.float32(arm_a > 0.9), np.float32(hand_a > 0.05))), arm_rgb)  # pod łapą ciągnie się przedramię
 arm_a = arm_a * smooth(548, 578, X) * (1 - smooth(660, 684, X)) * (1 - smooth(408, 430, Y) * (1 - smooth(600, 640, X)))
 head_rgb, head_a = matte(HEAD_CUT, sky)
-head_a = head_a * (1 - smooth(346, 392, Y))
+# broda rozpływa się w torsie, bez krawędzi, którą zdradziłby dym za głową
+chin = 1 - smooth(0.5, 1, np.hypot((X - 480) / 60, (Y - 318) / 52))
+head_a = head_a * np.maximum(chin * (Y < 380), 1 - smooth(318, 334, Y))
 plate = np.clip(plate, 0, 255)
 rest = plate.copy()
 for rgb, al in ((arm_rgb, arm_a), (head_rgb, head_a), (hand_rgb, hand_a)):
@@ -304,6 +306,7 @@ cut("arm", arm_rgb, arm_a, (520, 300, 180, 180))
 cut("head", head_rgb, head_a, (360, 190, 220, 220))
 save("rig", [rig[..., 0], rig[..., 1], rig[..., 2]])
 room = blur(np.float32(glass > 0.5) * smooth(0, 10, inside), 3)
+room *= 1 - 0.85 * blur(body, 12) * (1 - smooth(385, 470, Y))  # barki i ramię zostają czytelną sylwetką
 save("smoke", [room * 255, blur(1 - 0.75 * np.maximum(frame, base), 12) * 255, room * 0])
 maps = [save("depth", [depth * 255, rhythm * 255, shine * 255]),
         save("move", [move[..., 0] * 127 + 128, move[..., 1] * 127 + 128, phase * 255]),

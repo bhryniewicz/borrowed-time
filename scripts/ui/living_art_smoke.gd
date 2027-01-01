@@ -6,7 +6,7 @@ extends Node2D
 
 const SHADER := preload("res://shaders/living_art_smoke.gdshader")
 const SHEET := 2  # kłęby w pliku: 2 × 2
-const SPREAD := 0.45  # część życia kłębu, na którą rozkłada się wybuch
+const SPREAD := 0.7  # część życia kłębu, na którą rozkłada się wybuch
 
 var _at := 0.0
 var _loop_s := 60.0

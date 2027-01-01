@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ability_ecto_still_level",
+    "file": "assets/sprites/v3/roj/ability_ecto_still_level.png",
+    "size": [
+      24,
+      52
+    ],
+    "scale": 1,
+    "frames": 6,
+    "filter": "nearest",
+    "category": "Animacje",
+    "status": "placeholder",
+    "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+  }
+]

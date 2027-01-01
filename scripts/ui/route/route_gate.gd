@@ -23,7 +23,8 @@ const HOVER_K := 1.18
 const HOVER_S := 0.09
 ## Rodzaj przystanku → kolor ramki; oferta – kolor firmy (FIRMS).
 const TINTS := {"battle": Pal.ALARM, "mini_boss": Pal.BLOOD, "boss": Pal.BLOOD, "shop": Pal.GOLD, "choice": Pal.BONE,
-	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE, "crystal": VIOLET, "gift": Pal.GRACE, "wager": Pal.GOLD}
+	"mystery": Pal.GOLD, "event": Pal.BONE_SHADE, "crystal": VIOLET, "gift": Pal.GRACE, "wager": Pal.GOLD,
+	"regroup": Pal.STEEL}
 ## Poświata w innym kolorze niż ramka: Zakład ma złotą ramkę w czerwonej łunie (samo złoto to Sklep, czerwień – walka).
 const HALOS := {"wager": Pal.BLOOD}
 ## Znak dobrego eventu (Dar, Mentor): złota podkowa zamiast paczki (autor 30.12.2026: „zmień z prezentu na coś innego”);

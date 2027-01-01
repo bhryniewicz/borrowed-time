@@ -3,15 +3,15 @@
   "tapes": {
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_cast.png",
-      "frame_w": 320, "frame_h": 208, "frames": 10, "fps": 14, "anchor": [160, 144], "hit_frame": 3, "still": 4, "scale": 1, "layer": "under", "loop": false, "filter": "nearest"
+      "frame_w": 320, "frame_h": 208, "frames": 10, "fps": 14, "anchor": [160, 144], "hit_frame": 3, "still": 4, "scale": 1, "layer": "under", "loop": false, "filter": "linear"
     },
     "fog": {
       "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_fog.png",
-      "frame_w": 288, "frame_h": 168, "frames": 12, "fps": 7, "anchor": [144, 104], "hit_frame": 0, "still": 0, "scale": 1, "layer": "under", "loop": true, "filter": "nearest"
+      "frame_w": 288, "frame_h": 168, "frames": 12, "fps": 7, "anchor": [144, 104], "hit_frame": 0, "still": 0, "scale": 1, "layer": "under", "loop": true, "filter": "linear"
     },
     "wisp": {
       "texture": "res://assets/sprites/v3/roj/ability_mist_compressor_wisp.png",
-      "frame_w": 144, "frame_h": 104, "frames": 10, "fps": 8, "anchor": [72, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"
+      "frame_w": 144, "frame_h": 104, "frames": 10, "fps": 8, "anchor": [72, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "linear"
     }
   },
   "params": {

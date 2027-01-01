@@ -17,7 +17,7 @@ S = 8
 KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery",
          "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager", "good_horseshoe", "good_clover", "good_halo",
          "bad_warning", "bad_skull", "bad_seal", "bad_claw", "bad_gear", "bad_hourglass", "bad_eye",
-         "bad_candle", "bad_horseshoe", "bad_raven", "bad_cat", "wager_coin")
+         "bad_candle", "bad_horseshoe", "bad_raven", "bad_cat", "wager_coin", "regroup")
 BOSS_SETS = ("skull", "helm", "beast", "shade")  # zestawy znaków bossów: ten sam motyw na trzech szczeblach
 KINDS += tuple(f"{k}_{s}" for s in BOSS_SETS for k in ("mini_boss", "floor_boss", "boss"))
 WIDE = tuple(k for k in KINDS if k.startswith(("boss", "floor_boss")))
@@ -75,7 +75,7 @@ for _s in BOSS_SETS:  # szczeble: pole neutralne, ciemna czerwień, pełna czerw
     ENAMEL[f"mini_boss_{_s}"] = ENAMEL["battle"]
     ENAMEL[f"floor_boss_{_s}"] = [C["void"], mid("void-2", "scab-deep"), mid("scab-deep", "scab-dark", .6), C["scab-dark"]]
     ENAMEL[f"boss_{_s}"] = ENAMEL["boss"]
-ENAMEL["wager"] = ENAMEL["wager_coin"] = ENAMEL["battle"]
+ENAMEL["regroup"] = ENAMEL["wager"] = ENAMEL["wager_coin"] = ENAMEL["battle"]
 VIOLET_STATES = ("current", "next")  # done jest zielony, locked szary – wspólne ze złotym
 
 

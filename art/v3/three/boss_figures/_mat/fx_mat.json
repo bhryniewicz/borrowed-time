@@ -1,0 +1,376 @@
+{
+ "grupy": [
+  {
+   "nazwa": "trafienia pułapek (trap_fx.gd)",
+   "id": [
+    "fx_trap_salt",
+    "fx_trap_bell",
+    "fx_trap_soul"
+   ]
+  },
+  {
+   "nazwa": "prąd i światło",
+   "id": [
+    "fx_trap_bolt",
+    "fx_trap_bolt_hit",
+    "fx_trap_beam",
+    "fx_trap_beam_hit"
+   ],
+   "pola": {
+    "aureola": "#234a7c",
+    "k": 4,
+    "jasne": 0.62,
+    "sig": 0.7,
+    "kontur": 1.5,
+    "tusz": "#101a33",
+    "prad": true,
+    "zamien": {
+     "#b3aeb8": "#dcf0fb",
+     "#8f8c9b": "#78b3e0",
+     "#6b6878": "#3b78b8"
+    }
+   }
+  },
+  {
+   "nazwa": "wyrwy przy wejściach, też bossa (entry_view.gd)",
+   "id": [
+    "fx_wave_entry_warn",
+    "fx_wave_entry_open",
+    "fx_wave_entry_loop",
+    "fx_wave_entry_close",
+    "fx_wave_entry_boss",
+    "fx_wave_entry_boss2_loop",
+    "fx_wave_entry_boss2_close"
+   ],
+   "pola": {
+    "k": 10,
+    "sig": 1.1
+   }
+  },
+  {
+   "nazwa": "zniszczona Maszyna (machine_damage_fx.gd)",
+   "id": [
+    "trap_dmg_spark",
+    "trap_dmg_wreck",
+    "trap_dmg_debris"
+   ]
+  },
+  {
+   "nazwa": "umiejętności pułapek na sali (trap_abilities/)",
+   "id": [
+    "fx_ability_cleansing_furnace_cast",
+    "fx_ability_cleansing_furnace_ring",
+    "fx_ability_cleansing_furnace_end",
+    "fx_ability_cleansing_furnace_burn",
+    "fx_ability_curse_splitter_cast",
+    "fx_ability_curse_splitter_mirror",
+    "fx_ability_curse_splitter_ray",
+    "fx_ability_curse_splitter_shatter",
+    "ability_ecto_still_level",
+    "ability_ecto_still_cast",
+    "ability_ecto_still_pour",
+    "ability_ecto_still_patch",
+    "ability_ecto_still_steam",
+    "fx_ability_exorcism_bell_cast",
+    "fx_ability_exorcism_bell_wave",
+    "fx_ability_exorcism_bell_hit",
+    "ability_fear_condenser_cast",
+    "ability_fear_condenser_arc",
+    "ability_fear_condenser_hit",
+    "fx_ability_horn_crusher_cast",
+    "fx_ability_horn_crusher_press",
+    "fx_ability_horn_crusher_cracks",
+    "ability_mist_compressor_cast",
+    "ability_mist_compressor_fog",
+    "ability_mist_compressor_wisp",
+    "ability_penance_clock_cast",
+    "ability_penance_clock_dial",
+    "ability_penance_clock_wave",
+    "ability_relic_mill_cast",
+    "ability_relic_mill_fly",
+    "ability_relic_mill_armor",
+    "ability_relic_mill_shed",
+    "ability_resonance_cage_grab",
+    "ability_resonance_cage_wisp",
+    "ability_resonance_cage_cell",
+    "ability_resonance_cage_open",
+    "fx_ability_sacred_light_cast",
+    "ability_salt_pump_cast",
+    "fx_ability_seal_generator_rise",
+    "fx_ability_seal_generator_wall",
+    "fx_ability_seal_generator_shatter",
+    "fx_ability_sigil_projector_cast",
+    "fx_ability_sigil_projector_line",
+    "fx_ability_sigil_projector_lamp",
+    "fx_ability_sin_archive_cast",
+    "fx_ability_sin_archive_card",
+    "fx_ability_sin_archive_on",
+    "fx_ability_sin_archive_seal",
+    "fx_ability_sin_archive_off",
+    "fx_ability_sin_archive_stamp",
+    "ability_soul_separator_rip",
+    "ability_soul_separator_soul",
+    "ability_soul_separator_splash"
+   ],
+   "pola": {
+    "k": 7
+   }
+  },
+  {
+   "nazwa": "zaklęcia automatu na sali, bez taśm panelu (j4/spell_fx/)",
+   "id": [
+    "spellfx_blast_fly",
+    "spellfx_blast_trail",
+    "spellfx_blast_hit",
+    "spellfx_blood_rain_fly",
+    "spellfx_blood_rain_hit",
+    "spellfx_blood_rain_mark",
+    "spellfx_blood_rain_floor",
+    "spellfx_bolt_fly",
+    "spellfx_bolt_burst",
+    "spellfx_bolt_strike",
+    "spellfx_bolt_strike2",
+    "spellfx_bolt_scorch",
+    "spellfx_storm_brain_a",
+    "spellfx_storm_brain_b",
+    "spellfx_storm_brain_c",
+    "spellfx_storm_charge",
+    "spellfx_storm_drip",
+    "spellfx_storm_splat",
+    "spellfx_frenzy_fly",
+    "spellfx_frenzy_hit",
+    "spellfx_frenzy_spark",
+    "spellfx_mark_fly",
+    "spellfx_mark_hit",
+    "spellfx_mark_over",
+    "spellfx_overtime_hit",
+    "spellfx_rat_claw_a",
+    "spellfx_rat_claw_b",
+    "spellfx_rat_brawl",
+    "spellfx_rat_slash",
+    "spellfx_rat_folder",
+    "spellfx_rat_tie",
+    "spellfx_rat_card",
+    "spellfx_rat_lie_folder",
+    "spellfx_rat_lie_tie",
+    "spellfx_rat_lie_card",
+    "spellfx_repair_fly",
+    "spellfx_repair_shard",
+    "spellfx_repair_hit",
+    "spellfx_blame_stamp",
+    "spellfx_blame_seal",
+    "spellfx_blame_link",
+    "spellfx_blame_cuff",
+    "spellfx_blame_jolt",
+    "spellfx_bomb_body",
+    "spellfx_bomb_fall",
+    "spellfx_bomb_land",
+    "spellfx_bomb_warn",
+    "spellfx_bomb_boom",
+    "spellfx_bomb_dust",
+    "spellfx_bomb_gear",
+    "spellfx_bomb_cog",
+    "spellfx_bomb_spring",
+    "spellfx_bomb_lie_gear",
+    "spellfx_bomb_lie_cog",
+    "spellfx_bomb_lie_spring",
+    "spellfx_bomb_scorch",
+    "spellfx_bomb_jolt"
+   ],
+   "pola": {
+    "k": 7
+   }
+  }
+ ],
+ "osobno": {
+  "fx_trap_beam": {
+   "zawin": true
+  },
+  "ability_fear_condenser_arc": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "zawin": true,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "ability_fear_condenser_hit": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_bolt_burst": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_bolt_strike": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_bolt_strike2": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_storm_charge": {
+   "aureola": "#234a7c",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 5,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_bolt_fly": {
+   "aureola": "#2f5a43",
+   "jasne": 0.55,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#14231c",
+   "k": 5
+  },
+  "trap_dmg_spark": {
+   "aureola": "#234a7c",
+   "jasne": 0.7,
+   "sig": 0.7,
+   "kontur": 1.5,
+   "tusz": "#101a33",
+   "k": 6,
+   "prad": true,
+   "zamien": {
+    "#b3aeb8": "#dcf0fb",
+    "#8f8c9b": "#78b3e0",
+    "#6b6878": "#3b78b8"
+   }
+  },
+  "spellfx_bomb_boom": {
+   "k": 6,
+   "sig": 2.2
+  },
+  "trap_dmg_wreck": {
+   "k": 6,
+   "sig": 1.6,
+   "obierz": false
+  },
+  "fx_trap_salt": {
+   "rysuj": "sol"
+  },
+  "fx_wave_entry_warn": {
+   "sig": 0.75,
+   "brzeg": 0.6
+  },
+  "ability_fear_condenser_cast": {
+   "prad": true
+  },
+  "fx_ability_sigil_projector_cast": {
+   "prad": true
+  },
+  "fx_ability_sigil_projector_line": {
+   "prad": true
+  },
+  "fx_ability_sigil_projector_lamp": {
+   "prad": true
+  },
+  "spellfx_bolt_scorch": {
+   "prad": true
+  },
+  "spellfx_frenzy_fly": {
+   "jasne": 0.42,
+   "prad": true
+  },
+  "spellfx_frenzy_hit": {
+   "jasne": 0.42,
+   "prad": true
+  },
+  "spellfx_frenzy_spark": {
+   "jasne": 0.42,
+   "prad": true
+  },
+  "ability_mist_compressor_cast": {
+   "stopnie": [
+    "#24453a",
+    "#2f5a43",
+    "#4b8a62",
+    "#79bd86"
+   ],
+   "sig": 1.9,
+   "brzeg": 1.4
+  },
+  "ability_mist_compressor_fog": {
+   "stopnie": [
+    "#24453a",
+    "#2f5a43",
+    "#4b8a62",
+    "#79bd86"
+   ],
+   "sig": 1.9,
+   "brzeg": 1.4
+  },
+  "ability_mist_compressor_wisp": {
+   "stopnie": [
+    "#24453a",
+    "#2f5a43",
+    "#4b8a62",
+    "#79bd86"
+   ],
+   "sig": 1.9,
+   "brzeg": 1.4
+  },
+  "spellfx_storm_splat": {
+   "jasne": 0.2
+  },
+  "spellfx_blame_jolt": {
+   "jasne": 0.3
+  }
+ }
+}

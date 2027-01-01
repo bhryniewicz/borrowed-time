@@ -229,6 +229,7 @@ func _canvas(id: String, draw_with: Callable) -> Control:
 	var c := Control.new()
 	c.name = id
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	c.size = (hub.field_box().field as Rect2).size  # bez rozmiaru wypada z rysowania pod FieldClip
 	c.draw.connect(draw_with)
 	return c

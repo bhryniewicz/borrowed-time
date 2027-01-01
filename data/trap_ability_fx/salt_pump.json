@@ -4,7 +4,7 @@
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_salt_pump_cast.png",
       "frame_w": 240, "frame_h": 160, "frames": 8, "fps": 14, "anchor": [120, 68], "hit_frame": 2,
-      "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 2, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     }
   },
   "params": {

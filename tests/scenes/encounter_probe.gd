@@ -14,11 +14,12 @@ const FLOW := preload("res://tests/fixtures/phase_flow.gd")
 const WALLET := {"blood": 180, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
 const RICH := {"blood": 640, "souls": 24, "scrap": 3, "crystals": {}}
 const OFFICE := {"blood": 640, "souls": 24, "scrap": 3, "crystals": {"quartz": 2, "amethyst": 1}}
+const FULL_REGROUP := {"regroup.options.rest.weight": 0.0001, "hurt": 2}
 const POOR := {"blood": 30, "souls": 24, "scrap": 0, "crystals": {}}
 ## nazwa zrzutu, przystanek, seed, portfel, co robi gracz („” nic, „hover” kursor na karcie, „leave” wyjście,
 ## „room” wyjście aż do sali („fight” i start walki),
 ## „take” decyzja (pierwsze pole), „yield” – godzę się na stratę, „win” / „lose” rzut), nadpisania
-## (`variant`, `reward` – odmiana i nagroda Daru; `perks` – posiadane perki z poziomami)
+## (`variant`, `reward` – odmiana i nagroda Daru; `hurt` – ile Maszyn uszkodzonych, `level_max` – ich najwyższy poziom; `perks` – posiadane perki z poziomami)
 const CASES: Array[Array] = [
 	["paser", "crystal", 5, WALLET, "", {"crystal.pay_weights.crystal": 900}],
 	["paser_nie_stac", "crystal", 7, POOR, "", {}],
@@ -40,6 +41,11 @@ const CASES: Array[Array] = [
 	["zaklad_rzut", "wager", 5, WALLET, "toss", {"wager.currencies": ["blood"]}],
 	["zaklad_wynik_wygrana", "wager", 5, WALLET, "win", {"wager.currencies": ["blood"]}],
 	["zaklad_wynik_przegrana", "wager", 5, WALLET, "lose", {"wager.currencies": ["blood"]}],
+	["ekran", "regroup", 5, WALLET, "", FULL_REGROUP],
+	["najechanie", "regroup", 5, WALLET, "hover_mid", FULL_REGROUP],
+	["po_wyborze", "regroup", 5, WALLET, "take_mid", FULL_REGROUP],
+	["regroup_reszta", "regroup", 5, WALLET, "", {"regroup.options.upgrade.weight": 0.0001, "hurt": 1}],
+	["regroup_zamienniki", "regroup", 5, WALLET, "", {"regroup.options.rest.weight": 0.0001, "level_max": 1}],
 	["znak_zapytania", "mystery", 5, WALLET, "", {}],
 	["sabotazysta", "saboteur", 5, WALLET, "", {}],
 	["sabotazysta_po", "saboteur", 5, WALLET, "take", {}],
@@ -60,11 +66,12 @@ const CASES: Array[Array] = [
 	["umowy_wybor", "contracts", 5, OFFICE, "decree", {}],
 	["umowy_po", "contracts", 5, OFFICE, "decree_done", {}],
 ]
-const ALL_SIGNS: Array[String] = ["crystal", "gift", "wager"]
+const ALL_SIGNS: Array[String] = ["crystal", "gift", "wager", "regroup"]
 const ROUTE := preload("res://scripts/systems/floor_route.gd")
 const HIDDEN: Array[String] = ROUTE.BAD + [ROUTE.CONTRACTS]  # tylko pod „?”
 const VESSELS := 2  # zajęte naczynia Alembiku
 const PATH := "phase.route.encounters."
+const HURT_TO := 0.3  # życie uszkodzonych Maszyn (`hurt`: ile ich jest)
 const FILM_REST := Vector2(700, 1000)
 
 
@@ -132,6 +139,10 @@ func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary,
 	var opts := {}
 	for k: String in over:
 		match k:
+			"hurt":
+				pass  # po oczyszczeniu sali
+			"level_max":
+				all["phase.machine_level.max"] = over[k]
 			"perks":
 				opts = {"perks": over[k].keys(), "perk_levels": over[k]}
 			"variant":
@@ -147,6 +158,8 @@ func _begin(stop: String, life_seed: int, wallet: Dictionary, over: Dictionary,
 	while Run.phase.phase != PhaseSystem.CLEARED:
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
+	for m: MachineSystem.MachineInst in Run.machines.instances.slice(0, int(over.get("hurt", 0))):
+		m.hp = m.hp_max * HURT_TO
 	Run.blood = int(wallet["blood"])
 	Run.souls = int(wallet["souls"])
 	Run.scrap = int(wallet["scrap"])
@@ -171,9 +184,11 @@ func _case(c: Array) -> void:
 					break
 		"yield":
 			s.view.buttons[1].emit_signal(&"pressed")
-		"hover", "hover_last":
+		"take_mid":
+			s.view.buttons[1].emit_signal(&"pressed")
+		"hover", "hover_mid", "hover_last":
 			_cursor = ProbeCursor.add_to(self, FILM_REST)
-			_target = s.view.buttons[0 if c[4] == "hover" else -1].get_global_rect().get_center() + Vector2(60, 40)
+			_target = s.view.buttons[{"hover": 0, "hover_mid": 1}.get(c[4], -1)].get_global_rect().get_center() + Vector2(60, 40)
 		"leave":
 			FLOW.act(PhaseSystem.Encounter.ACTION_LEAVE)
 		"room", "fight":

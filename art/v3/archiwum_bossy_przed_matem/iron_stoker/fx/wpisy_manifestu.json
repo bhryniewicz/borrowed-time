@@ -1,0 +1,18 @@
+[
+ {
+  "id": "boss_fx_iron_stoker_steam",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_iron_stoker_steam.png",
+  "size": [
+   1536,
+   256
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 6,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/boss_figures/iron_stoker_v4/fx_steam.py (28.12.2026 – ROBOCZE)",
+  "note": "sześć malowanych kłębów pary bossa 2"
+ }
+]

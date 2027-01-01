@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Matowa aura anioła (taśmy boss_fig_angel_nimbus_aura_*): dwa płaskie, gładkie stopnie wokół sylwetki zamiast trzech poszarpanych.
-python3 -B aura.py <wynik z kl/>   → podmienia pliki aury; rozmiar, kolumny, anchor i nazwy z manifestu, siła i faza z ruch.js."""
+python3 -B aura.py <roboczy z piorun.py> [--gra]   → taśmy aury do <roboczy>, z --gra także do gry (kl/ = klatki bez piorunów); rozmiar, kolumny, anchor i nazwy z manifestu, siła i faza z ruch.js."""
 import json
 import os
 import subprocess
@@ -13,7 +13,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(HERE + '/../../../../../..')
 ID, AX, AY = 'boss_fig_angel_nimbus', 448, 624
-STOPNIE = [(22, (194, 212, 240), 66), (9, (236, 243, 253), 168)]   # zasięg w px taśmy, barwa, krycie
+STOPNIE = [(22, (74, 92, 142), 92), (9, (128, 152, 196), 150)]   # zasięg w px taśmy, barwa, krycie; przygaszony błękit szaty (1.01.2027), nie biel
 MAN = {a['id']: a for a in json.load(open(ROOT + '/data/assets.json'))['assets'] if a['id'].startswith(ID)}
 JS = "import('./ruch.js').then((m) => { const o = {}; for (const t of m.TAPES) o[t.name] = Array.from({ length: t.frames }, (_, i) => m.pose(t.name, i).aura); console.log(JSON.stringify(o)); })"
 MOC = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS], cwd=HERE, check=True, capture_output=True, text=True).stdout)
@@ -45,5 +45,6 @@ for n, moce in MOC.items():
         if pad[..., 3].sum() > c[..., 3].sum() + 1:
             print(f'{n}:{i} aura przycięta o {pad[..., 3].sum() / c[..., 3].sum() - 1:.2%}')
         P[i // cols * h:i // cols * h + h, i % cols * w:i % cols * w + w] = c.round()
-    Image.fromarray(P).save(f)
+    for cel in [f'{sys.argv[1]}/{os.path.basename(f)}'] + ([f] if '--gra' in sys.argv else []):
+        Image.fromarray(P).save(cel)
     print(n, 'ok')

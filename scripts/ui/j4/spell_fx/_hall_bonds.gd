@@ -111,6 +111,7 @@ func _build() -> void:
 	_web = Control.new()
 	_web.name = "BlameWeb"
 	_web.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_web.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_web.size = (hub.field_box().field as Rect2).size  # bez rozmiaru wypada z rysowania pod FieldClip
 	_web.draw.connect(_draw_web)
 	hub._low.add_child(_web)

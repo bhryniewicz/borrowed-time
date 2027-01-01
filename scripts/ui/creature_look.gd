@@ -1,4 +1,4 @@
-# Czytelność stworów na posadzce: wspólny materiał stwora i bossa (shaders/creature.gdshader) i miękki cień pod nogami.
+# Czytelność stworów na posadzce: wspólny materiał stwora i bossa (shaders/creature.gdshader) i płaski cień pod nogami.
 # Jasność i cień: data/balance.json → ui.creature_look; kontur (jeden dla wszystkich) → ui.creature_outline.
 # Nic się tu nie rusza, więc „Ogranicz ruch” nie ma wpływu.
 extends RefCounted
@@ -65,13 +65,16 @@ static func open_windows(m: ShaderMaterial, at: Array[Vector4]) -> void:
 	m.set_shader_parameter(&"windows", out)
 
 
-## Miękki cień: `half` = połowa szerokości, stopy w (0,0) węzła.
+## Płaski cień w dwóch stopniach (świat w macie, 1.01.2027): `half` = połowa szerokości, stopy w (0,0) węzła.
 static func draw_shadow(c: CanvasItem, half: float) -> void:
 	if _shadow == null:
 		_shadow = GradientTexture2D.new()
 		_shadow.gradient = Gradient.new()
-		_shadow.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-		_shadow.gradient.colors = PackedColorArray([Color(Pal.INK, 1.0), Color(Pal.INK, 0.72), Color(Pal.INK, 0.0)])
+		_shadow.gradient.offsets = PackedFloat32Array([0.0, 0.66, 0.69, 0.96, 1.0])
+		_shadow.gradient.colors = PackedColorArray([Color(Pal.INK, 0.8), Color(Pal.INK, 0.8),
+			Color(Pal.INK, 0.42), Color(Pal.INK, 0.42), Color(Pal.INK, 0.0)])
+		_shadow.width = 256
+		_shadow.height = 256
 		_shadow.fill = GradientTexture2D.FILL_RADIAL
 		_shadow.fill_from = Vector2(0.5, 0.5)
 		_shadow.fill_to = Vector2(1.0, 0.5)

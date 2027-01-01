@@ -142,15 +142,15 @@ class Scales:
 					var w := 4.0 if i < 3 else (6.0 if i < 6 else 8.0)
 					var r := Rect2(c.snapped2(tip - dir * i * 5.0) - Vector2(w, w) * 0.5, Vector2(w, w))
 					if pass_i == 0:
-						ci.draw_rect(r.grow(PX), Pal.VOID)
+						c.dot(ci, r.grow(PX), Pal.VOID)
 					else:
-						ci.draw_rect(r, Pal.BONE if i < 4 else Pal.STEEL)
+						c.dot(ci, r, Pal.BONE if i < 4 else Pal.STEEL)
 			return
 		var k := (u - 0.6) / 0.4
 		for i in 6:
 			var at: Vector2 = c.snapped2(to + Vector2.from_angle(TAU * i / 6.0 + 0.4) * (8.0 + 22.0 * k))
-			ci.draw_rect(Rect2(at - Vector2(4, 4), Vector2(8, 8)), Pal.VOID)
-			ci.draw_rect(Rect2(at - Vector2(2, 2), Vector2(4, 4)), Pal.ALARM if i % 2 == 0 else Pal.BONE)
+			c.dot(ci, Rect2(at - Vector2(4, 4), Vector2(8, 8)), Pal.VOID)
+			c.dot(ci, Rect2(at - Vector2(2, 2), Vector2(4, 4)), Pal.ALARM if i % 2 == 0 else Pal.BONE)
 
 	func _process(delta: float) -> void:
 		_t += delta
@@ -198,7 +198,7 @@ class Scales:
 				for y in PIP_ROWS.size():
 					var r := Rect2(from + Vector2(PIP_ROWS[y].x, y * PX), Vector2(PIP_ROWS[y].y, PX))
 					if pass_i == 0:
-						draw_rect(r.grow(PX), Pal.VOID)
+						c.dot(self, r.grow(PX), Pal.VOID)
 					elif i < lit:
 						draw_rect(r, Pal.BONE if y == 0 else Pal.STEEL)
 					else:

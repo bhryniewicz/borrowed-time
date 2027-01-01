@@ -1,0 +1,138 @@
+{
+ "_note": "Matowy wygląd (../../MAT.md). Osobny podkatalog, bo bryła lotek jest prostowana w figure.js obok. Barwy NA EKRANIE, 3 tony: cień, środek, światło.",
+ "id": "boss_fig_angel_nimbus",
+ "kadr": [928, 672, 448, 624],
+ "ciecie": {
+  "wys": 11,
+  "szpary": 0
+ },
+ "zar": {
+  "sila": "dim"
+ },
+ "bryla": {
+  "wyrzuc": [
+   {
+    "czesci": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]
+   },
+   {
+    "czesci": [19, 21, 23, 25, 27, 29, 92, 94, 96, 98, 100, 102]
+   },
+   {
+    "czesci": [10, 12, 14, 16, 83, 85, 87, 89]
+   },
+   {
+    "czesci": [47, 49, 51, 53, 120, 122, 124, 126]
+   },
+   {
+    "czesci": [161, 162, 163, 164, 165, 170, 171, 240, 245, 246, 247, 258]
+   }
+  ],
+  "grubiej": [{"czesci": [68, 69, 70, 71, 72, 141, 142, 143, 188, 198], "o": 0.04}]
+ },
+ "grupy": {
+  "szata": {
+   "mat": [1],
+   "tony": ["#30385f", "#4d6190", "#7a97bb"],
+   "krawedz": "#a9c3d6",
+   "jasniej": 0.08
+  },
+  "szal": {
+   "mat": [2, 12],
+   "tony": ["#4c6488", "#86a4bd", "#c9dbe3"],
+   "krawedz": "#eef6f8"
+  },
+  "tyl": {
+   "mat": [3],
+   "tony": ["#292b4c", "#38426a", "#52648d"],
+   "krawedz": "#7f97b8",
+   "jasniej": 0.12
+  },
+  "czern": {
+   "mat": [4],
+   "tony": ["#12111f"],
+   "bez_krawedzi": true,
+   "bez_luny": true
+  },
+  "twarz": {
+   "mat": [15],
+   "tony": ["#1a1d38", "#28325a", "#3b4b78"],
+   "bez_krawedzi": true,
+   "bez_luny": true
+  },
+  "dlon": {
+   "mat": [5],
+   "tony": ["#444a6a", "#8391ab", "#c2cfd8"]
+  },
+  "lotki": {
+   "mat": [9],
+   "tony": ["#343862", "#515d92", "#7d8dbd"],
+   "krawedz": "#a3b4d8",
+   "jasniej": 0.27
+  },
+  "pokrywy": {
+   "mat": [10],
+   "tony": ["#3a4270", "#6071a4", "#93a5cd"],
+   "krawedz": "#c0cfe8",
+   "jasniej": 0.12
+  },
+  "stal": {
+   "mat": [6, 7],
+   "tony": ["#474c66", "#7a8199", "#b3bccb"],
+   "krawedz": "#dde4ea"
+  },
+  "mosiadz": {
+   "mat": [14],
+   "tony": ["#4d3b44", "#8b6f66", "#c6a688"],
+   "krawedz": "#ead2b0"
+  },
+  "ciemne": {
+   "mat": [11],
+   "tony": ["#363149", "#57506d", "#7f7893"],
+   "krawedz": "#a9a2ba"
+  },
+  "piorun": {
+   "czesci": [206, 208, 210, 212, 214, 215, 216, 218, 220, 222, 223, 224, 225, 226, 227, 228],
+   "tony": ["#74b8f8"],
+   "drobne": true,
+   "bez_konturu": true,
+   "bez_krawedzi": true,
+   "bez_luny": true
+  },
+  "piorun_srodek": {
+   "czesci": [207, 209, 211, 213, 217, 219, 221],
+   "tony": ["#f4fbff"],
+   "drobne": true,
+   "bez_konturu": true,
+   "bez_krawedzi": true,
+   "bez_luny": true
+  },
+  "blask": {
+   "mat": [8, 16],
+   "tony": ["#2c4a9c", "#4f9cf2", "#a8dcff"],
+   "zar": true,
+   "luna": true,
+   "srodek_px": 7,
+   "plomien": 0.0
+  },
+  "rdzen": {
+   "mat": [13],
+   "tony": ["#3a5aa8", "#f4fbff", "#f4fbff"],
+   "zar": true,
+   "luna": true,
+   "srodek_px": 4,
+   "plomien": 0.0,
+   "bez_konturu": true
+  },
+  "oczy": {
+   "czesci": [252, 253, 254, 255],
+   "tony": ["#2c4a9c", "#bfe6ff", "#f4fbff"],
+   "zar": true,
+   "srodek_px": 1.5,
+   "plomien": 0.0,
+   "bez_konturu": true
+  }
+ },
+ "sklej": [[185, 186, 187], [195, 196, 197]],
+ "skrawek_px": 24,
+ "luna_barwa": ["#3f6cc0", "#74b4f4"]
+}

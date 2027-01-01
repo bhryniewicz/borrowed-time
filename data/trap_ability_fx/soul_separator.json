@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "soul": {
       "texture": "res://assets/sprites/v3/roj/ability_soul_separator_soul.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "over",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "splash": {
       "texture": "res://assets/sprites/v3/roj/ability_soul_separator_splash.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

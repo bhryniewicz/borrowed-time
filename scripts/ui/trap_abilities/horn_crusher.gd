@@ -91,9 +91,8 @@ static func _chips(ctx: RefCounted, at: Vector2, reach: float, s: float, count: 
 			if u > 0.7:
 				px = Vector2(4, 4)
 			var r := Rect2(ctx.snapped2(at + start + off), px)
-			ci.draw_rect(r.grow(2), Pal.VOID)
-			ci.draw_rect(r, Pal.STEEL if i % 3 != 1 else Pal.ALARM)
-			ci.draw_rect(Rect2(r.position + Vector2(0, px.y - 2), Vector2(px.x, 2)), Pal.STEEL_DARK))
+			ctx.dot(ci, r.grow(2), Pal.VOID)
+			ctx.dot(ci, r, Pal.STEEL if i % 3 != 1 else Pal.ALARM))
 
 
 ## Od odpalenia do zwarcia szczęk.

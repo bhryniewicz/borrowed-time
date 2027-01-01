@@ -79,7 +79,7 @@ func test_sheets_keep_away_from_the_right_edge() -> void:
 	for kind: String in EncounterScreen.VIEWS:
 		var s := await _meet(kind)
 		var sheets := s.view.find_children("Sheet", "TextureRect", true, false)
-		assert_eq(sheets.size(), 3 if kind == "crystal" else 1, kind)
+		assert_eq(sheets.size(), {"crystal": 3, "regroup": 4}.get(kind, 1), kind)
 		for t: Control in sheets:
 			var r: Rect2 = s.view.get_global_transform().affine_inverse() * t.get_global_rect()
 			assert_lte(r.end.x + EncounterBits.SHADOW.x, EncounterScreen.FIELD.STAGE.x - 100.0, kind)
@@ -116,6 +116,38 @@ func test_crystal_trade_by_clicking_the_card() -> void:
 	for i: int in [1, 2]:
 		assert_null(s.view.buttons[i].find_child("Stamp", true, false))
 	assert_true(s.view.buttons.all(func(b: Button) -> bool: return b.disabled), "jedna wymiana")
+
+
+## Przegrupowanie: trzy druki z historyjką obok; każdy pokazuje, co gracz dostaje, klik w druk = wybór i stempel.
+func test_regroup_by_clicking_the_card() -> void:
+	var s := await _meet("regroup")
+	var d: Dictionary = _met()["data"]
+	assert_eq((s.find_child("ScreenBanner", true, false) as ScreenBanner).title_key, d["name_key"])
+	assert_true(UiAssets.has_file(s.view.bg(_met())))
+	assert_eq(s.view.find_child("Story", true, false).text, tr(d["desc_key"]))
+	assert_eq(s.view.buttons.size(), 3)
+	for i in 3:
+		var o: Dictionary = d["options"][i]
+		var card: Button = s.view.buttons[i]
+		assert_eq(card.find_child("Title", true, false).text, tr(o["name_key"]))
+		assert_eq(card.find_child("About", true, false).text, tr(o["desc_key"]).format(o["desc_args"]))
+		if o["kind"] == "upgrade":
+			assert_eq(card.find_child("Machine", true, false).text, tr(o["machine_name_key"]))
+			for n: int in [o["level_from"], o["level_to"]]:
+				assert_eq(card.find_child("Level_%d" % n, true, false).text,
+					tr("UI_PERK_PICK_LEVEL_FMT").format({"n": n}))
+		else:
+			assert_eq(card.find_child("Get", true, false).text, card.get_text(o))
+	assert_false(_texts(s.view).contains("ENCOUNTER_"), "wszystkie napisy przetłumaczone")
+	s.view.buttons[1].pressed.emit()
+	assert_eq(_met()["result"], d["options"][1])
+	for i in 3:
+		assert_eq(s.view.buttons[i].find_child("Stamp", true, false) != null, i == 1)
+	assert_true(s.view.buttons.all(func(b: Button) -> bool: return b.disabled), "jeden wybór")
+	tabs.close()
+	await wait_process_frames(3)
+	s = tabs._screen as EncounterScreen
+	assert_not_null(s.view.buttons[1].find_child("Stamp", true, false), "po wczytaniu wynik stoi")
 
 
 func _click(c: Control) -> void:

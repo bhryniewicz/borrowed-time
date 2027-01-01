@@ -5,6 +5,9 @@
 # Otwarcie: taśma `vent` – ruszt odchyla się na zawiasie, z brzucha bucha para i stoi w kręgu do zamknięcia; nad głową
 # mnożnik obrażeń i sekundy. Obok paska bossa: ruszt i para, na pasku kreska progu życia. Stan tylko ze snapshotu.
 # „Ogranicz ruch”: pozy i para stoją w miejscu.
+# Wygląd matowy (1.01.2027): para to jedna płaska chmura – najpierw kontur wszystkich kłębów, potem same kłęby, a krycie
+# ma cała warstwa (CanvasGroup), nie pojedynczy kłąb; żar w równych stopniach.
+# Poprzedni wygląd: art/v3/archiwum_bossy_przed_matem/iron_stoker/fx/.
 extends Control
 
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
@@ -36,8 +39,11 @@ const GOLDEN := 2.399963
 const FADE_IN := 9.0  # 1/s
 const FADE_OUT := 1.6
 const FLAT := 0.94
-const UNDER_A := 0.7
+const UNDER_A := 0.72
 const OVER_A := 0.36
+const JET_A := 0.92
+const INK_W := 3.5  # kontur chmury
+const INK := Color(0.17, 0.13, 0.19)  # mnoży barwy kłębu do koloru konturu
 const MIST_LEFT := 0.3  # tyle dymu wokół figury zostaje, gdy stoi w swojej parze
 const BODY_CLEAR := Vector2(130, 230)
 const EMBER := Color(1.0, 0.42, 0.2)  # żar z ilustracji bossa
@@ -74,14 +80,18 @@ var _ground := Control.new()
 var _light := Control.new()
 var _hud := Control.new()
 var _glow := GradientTexture2D.new()
+var _clouds := {}  # &"under", &"over", &"jet" → CanvasGroup z warstwą do rysowania
 
 
 func _init() -> void:
 	name = "BossFxIronStoker"
 	_hud.name = "BossFxIronStokerHud"
 	_glow.gradient = Gradient.new()
-	_glow.gradient.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-	_glow.gradient.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.3), Color(1, 1, 1, 0)])
+	_glow.width = 512
+	_glow.height = 512
+	_glow.gradient.offsets = PackedFloat32Array([0.0, 0.42, 0.43, 0.7, 0.71, 0.98, 0.99])
+	_glow.gradient.colors = PackedColorArray([Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.45),
+		Color(1, 1, 1, 0.45), Color(1, 1, 1, 0.2), Color(1, 1, 1, 0.2), Color(1, 1, 1, 0)])
 	_glow.fill = GradientTexture2D.FILL_RADIAL
 	_glow.fill_from = Vector2(0.5, 0.5)
 	_glow.fill_to = Vector2(1.0, 0.5)
@@ -91,7 +101,10 @@ func _init() -> void:
 	for c: Control in [self, _ground, _light, _hud]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiAssets.linear(c)
-	_ground.draw.connect(_draw_ground)
+	_cloud_layer(&"under", _ground, func(c: Control) -> void: _draw_cloud(c, false))
+	_cloud_layer(&"over", self, func(c: Control) -> void: _draw_cloud(c, true))
+	_cloud_layer(&"jet", self, _draw_jet)
+	_ground.draw.connect(_draw_rim)
 	_light.draw.connect(_draw_light)
 	_hud.draw.connect(_draw_hud)
 
@@ -100,8 +113,11 @@ func setup(layer: Control) -> void:
 	_hub = layer
 	for c: Control in [self, _ground, _light]:
 		c.size = TrapFx.AREA
+	for g: CanvasGroup in _clouds.values():
+		(g.get_child(0) as Control).size = TrapFx.AREA
 	_hub.under.add_child(_ground)
 	add_child(_light)
+	move_child(_light, 0)  # żar pod parą: kłęby zachowują swoje tony
 	_light.show_behind_parent = true
 	_hub.hud.add_child(_hud)
 	EventBus.boss_ability_fired.connect(_on_fired)
@@ -142,6 +158,12 @@ func update(snap: Dictionary) -> void:
 	_hud.visible = _alive and _hub.hud.boss.visible
 	for c: Control in [self, _ground, _light, _hud]:
 		c.queue_redraw()
+	(_clouds[&"under"] as CanvasGroup).self_modulate.a = UNDER_A * _a
+	(_clouds[&"over"] as CanvasGroup).self_modulate.a = OVER_A * _a
+	(_clouds[&"jet"] as CanvasGroup).self_modulate.a = JET_A
+	for g: CanvasGroup in _clouds.values():
+		g.visible = _a > 0.0
+		(g.get_child(0) as Control).queue_redraw()
 
 
 func _on_fired(p: Dictionary) -> void:
@@ -196,11 +218,38 @@ func _hash(i: int, k: float) -> float:
 	return fposmod(sin(i * k) * 43758.5453, 1.0)
 
 
-func _puff(c: Control, i: int, at: Vector2, px: float, a: float) -> void:
+## Warstwa chmury za rysunkiem `parent` (tabliczki i krąg zostają na wierzchu).
+func _cloud_layer(id: StringName, parent: Control, paint: Callable) -> void:
+	var g := CanvasGroup.new()
+	g.name = "Steam_%s" % id
+	g.show_behind_parent = true
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiAssets.linear(c)
+	c.draw.connect(paint.bind(c))
+	g.add_child(c)
+	parent.add_child(g)
+	_clouds[id] = g
+
+
+## Kłęby [nr, środek, px] jako jedna chmura: kontur pod wszystkimi, dalsze (wyżej) pod bliższymi.
+func _paint(c: Control, puffs: Array[Array]) -> void:
+	puffs.sort_custom(func(a: Array, b: Array) -> bool: return (a[1] as Vector2).y < (b[1] as Vector2).y)
 	var tex := UiAssets.texture(STEAM)
 	var side := tex.get_height()
-	c.draw_texture_rect_region(tex, Rect2(at - Vector2(px, px) * 0.5, Vector2(px, px)),
-		Rect2(side * (i % VARIANTS), 0, side, side), Color(1, 1, 1, a))
+	for ink: bool in [true, false]:
+		for p in puffs:
+			var px := float(p[2])
+			if px < INK_W * 4.0:
+				continue
+			var box := Rect2((p[1] as Vector2) - Vector2(px, px) * 0.5, Vector2(px, px))
+			var from := Rect2(side * (int(p[0]) % VARIANTS), 0, side, side)
+			if not ink:
+				c.draw_texture_rect_region(tex, box, from)
+				continue
+			for k in 8:
+				box.position = (p[1] as Vector2) - Vector2(px, px) * 0.5 + Vector2.from_angle(TAU * k / 8.0) * INK_W
+				c.draw_texture_rect_region(tex, box, from, INK)
 
 
 ## Kłęby w kręgu pary: `over` – co trzeci, nad Maszynami i rzadszy, reszta na posadzce pod nimi.
@@ -209,6 +258,7 @@ func _draw_cloud(c: Control, over: bool) -> void:
 		return
 	var reach := float(_s.get("steam_px", 0.0))
 	var burst := 1.0 - exp(-_e * 3.2)
+	var puffs: Array[Array] = []
 	for i in PUFFS:
 		if (i % 3 == 0) != over:
 			continue
@@ -216,18 +266,20 @@ func _draw_cloud(c: Control, over: bool) -> void:
 		var px := lerpf(PUFF_PX.x, PUFF_PX.y, u) * (0.8 + 0.4 * _hash(i, 78.23))
 		var far := (reach - px * 0.12) * sqrt((i + 0.5) / PUFFS) * (0.8 + 0.2 * u) * burst  # równo w całym kręgu
 		var at := _feet + Vector2.from_angle(i * GOLDEN + u * 0.35) * Vector2(1.0, FLAT) * far + Vector2(0, -26.0 * u)
-		var a := smoothstep(0.0, 0.16, u) * (1.0 - smoothstep(0.55, 1.0, u)) * _a
+		var k := smoothstep(0.0, 0.16, u) * (1.0 - smoothstep(0.55, 1.0, u))  # rodzi się i znika rozmiarem, nie kryciem
 		if over:  # boss zostaje czytelny, para zasłania tylko jego otoczenie
-			a *= OVER_A * smoothstep(BODY_CLEAR.x, BODY_CLEAR.y, at.distance_to(_feet + Vector2(0, -110)))
-		_puff(c, i, at, px, a if over else a * UNDER_A)
+			k *= smoothstep(BODY_CLEAR.x, BODY_CLEAR.y, at.distance_to(_feet + Vector2(0, -110)))
+		puffs.append([i, at, px * k])
+	_paint(c, puffs)
 
 
 ## Strumień z brzucha: pierwsze buchnięcie dalekie i gęste, potem krótsze kłęby.
-func _draw_jet() -> void:
+func _draw_jet(c: Control) -> void:
 	if _phase != OPEN or _left() < CLOSING / FPS:
 		return
 	var from := _feet + BELLY * Vector2(_face, 1.0)
 	var push := 1.0 if _e < JET_S * 1.6 else 0.62
+	var puffs: Array[Array] = []
 	for i in JETS:
 		var t := _e - i * JET_S / JETS
 		if t < 0.0:
@@ -236,12 +288,8 @@ func _draw_jet() -> void:
 		var go := 1.0 - (1.0 - u) * (1.0 - u)
 		var fan := (_hash(i, 21.7) - 0.5) * 1.0 + 0.95
 		var at := from + Vector2(_face * cos(fan), sin(fan)) * JET_PX * push * go
-		_puff(self, i + 2, at, lerpf(34.0, 150.0, go), smoothstep(0.0, 0.12, u) * (1.0 - u) * 0.85)
-
-
-func _draw_ground() -> void:
-	_draw_rim()
-	_draw_cloud(_ground, false)
+		puffs.append([i + 2, at, lerpf(34.0, 150.0, go) * smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.45, 1.0, u))])
+	_paint(c, puffs)
 
 
 ## Żar: przed otwarciem rośnie w brzuchu, przy otwartym ruszcie świeci na posadzkę.
@@ -251,11 +299,11 @@ func _draw_light() -> void:
 	var k := 1.0 if _phase == OPEN else 0.45 * _done() / maxf(0.1, float(_s["phase_s"]))
 	var belly := _feet + BELLY * Vector2(_face, 1.0)
 	var r := HEAT_R * (0.6 + 0.4 * k)
-	_light.draw_texture_rect(_glow, Rect2(belly - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(EMBER, 0.32 * k))
+	_light.draw_texture_rect(_glow, Rect2(belly - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(EMBER, 0.26 * k))
 	if _phase == OPEN:
 		var spot := Vector2(HEAT_R * 1.3, HEAT_R * 0.55)
 		_light.draw_texture_rect(_glow, Rect2(_feet + Vector2(_face * 90.0, 6.0) - spot, spot * 2.0), false,
-			Color(EMBER, 0.42))
+			Color(EMBER, 0.24))
 
 
 # --- krąg i tabliczki --------------------------------------------------------------------------------------------
@@ -278,8 +326,6 @@ func _draw_rim() -> void:
 
 
 func _draw() -> void:
-	_draw_cloud(self, true)
-	_draw_jet()
 	if _planned:
 		var near := _machines_near(_ghost_at)
 		_draw_tags(near, slow_for(near.size()))

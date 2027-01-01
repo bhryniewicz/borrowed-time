@@ -4,7 +4,7 @@
 import { maszyna } from '../_wspolne/scena.mjs';
 const THREE = await import('three');
 const { PI, sin, cos, max, min, abs, hypot } = Math;
-const N = { opary: 20, kropla: 21, cyna: 22, korpus: 23 }, HIT = 6;       // numery ponad materiały starej sceny (1–18)
+const N = { opary: 20, kropla: 21, cyna: 22, kolo: 23 }, HIT = 6;       // numery ponad materiały starej sceny (1–18)
 const ZAR = { idle: [1, 1.06, 1.12, 1.16, 1.12, 1.06], work: [1.1, 1.15, 1.2, 1.28, 1.36, 1.44, 1.5, 1.25] };
 let sc0;
 
@@ -45,8 +45,11 @@ const rola = (m) => {
   if (id === 1 || id === 2 || id === 15 || id === 16 || id === 12) return 0;   // stare bloki, krzyż i proporzec – zastąpione
   if (id === 4 && g.type === 'SphereGeometry' && R.radius < 2) return 0;       // nity
   if (id === 11 && R.width === 1) return 0;                                    // kreski zegara
+  if (process.env.ECTO_KOLBA && p.x > 0) { if (id === 9) return 0; if (id === 7) return 8; }   // kolba.py: ciecz i bąble dużej kolby maluje wtedy mat_hook.py
   if (id === 9) return R.radius < 1.15 ? 0 : 9;
-  if (id === 6 && (hypot(p.x - 14.5, p.y - 31) < 1 || g.type === 'TorusGeometry' || (g.type === 'TubeGeometry') || (p.x === 20 && p.y === 100))) return N.cyna;   // zegar i koło zaworu
+  if (id === 6 && hypot(p.x - 14.5, p.y - 31) < 1) return N.cyna;              // obręcz zegara
+  if (id === 6 && (g.type === 'TorusGeometry' || g.type === 'TubeGeometry')) return N.kolo;   // koło zaworu: barwne, bo na tle szarej rury szprychy ginęły
+  if (p.x === 20 && p.y === 100) return 0;                                     // kołnierz i piasta za kołem
   if (id === 4 && hypot(p.x - 14.5, p.y - 31) < 1) return 3;
   return id;
 };
@@ -59,8 +62,8 @@ export const { build, REST } = await maszyna(new URL('../../roj_25_12/trap_v3_ec
   zmien: (m, mt, t) => {
     if (m.userData.moja) return; const p = m.position, R = m.geometry.parameters || {}, T = m.geometry.type;
     if (R.radiusTop === 1.15) { const L = p.x < 0, cx = L ? -45 : 33, r = L ? 6.2 : 9.4; if (p.z < (L ? 2 : 0)) return false; p.x = cx + Math.sign(p.x - cx) * (r + 1.6); p.z = L ? 2 : 0; m.scale.set(1.6, 1, 1.6); }   // dwa grubsze pręty po bokach kolby
-    if (mt === N.cyna && (T === 'TubeGeometry' || (T === 'TorusGeometry' && p.x === 20))) { const s = 1.5; m.scale.setScalar(s); if (T === 'TubeGeometry') p.set(20 * (1 - s), 100 * (1 - s), 8 * (1 - s)); }
-    if (mt === 11) m.scale.set(1.35, 1.9, 1);
+    if (mt === N.kolo) { const s = 1.65; m.scale.setScalar(s); if (T === 'TubeGeometry') p.set(20 * (1 - s), 100 * (1 - s), 8 * (1 - s)); }
+    if (mt === 11) m.scale.set(1.25, 1.5, 1);
     if (mt === 9) { const s = max(1.2, 2 / R.radius), lustro = p.x > 0 ? (t === 'work' ? 51 : 46) : t === 'work' ? 40 : 37; m.scale.setScalar(s); p.y = min(p.y, lustro - R.radius * s - 1.6); }
     if (mt === 14) m.scale.setScalar(1.45);
     if (mt === 6 && R.height < 4) m.scale.y = max(1, 3 / R.height);                 // kołnierze szersze

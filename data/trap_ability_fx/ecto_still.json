@@ -4,27 +4,27 @@
     "level": {
       "texture": "res://assets/sprites/v3/roj/ability_ecto_still_level.png",
       "frame_w": 24, "frame_h": 52, "frames": 6, "fps": 14, "anchor": [-22, 72], "hit_frame": 5,
-      "still": 5, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+      "still": 5, "scale": 1, "layer": "mid", "loop": false, "filter": "linear"
     },
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_ecto_still_cast.png",
       "frame_w": 192, "frame_h": 192, "frames": 10, "fps": 14, "anchor": [96, 180], "hit_frame": 3,
-      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "pour": {
       "texture": "res://assets/sprites/v3/roj/ability_ecto_still_pour.png",
       "frame_w": 200, "frame_h": 96, "frames": 10, "fps": 14, "anchor": [0, 66], "hit_frame": 3,
-      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "patch": {
       "texture": "res://assets/sprites/v3/roj/ability_ecto_still_patch.png",
       "frame_w": 160, "frame_h": 176, "frames": 12, "fps": 14, "anchor": [80, 152], "hit_frame": 2,
-      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 4, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "steam": {
       "texture": "res://assets/sprites/v3/roj/ability_ecto_still_steam.png",
       "frame_w": 192, "frame_h": 176, "frames": 10, "fps": 12, "anchor": [96, 156], "hit_frame": 2,
-      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     }
   },
   "params": {

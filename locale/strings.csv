@@ -1352,6 +1352,8 @@ ACTION_WAGER_ACCEPT,Flip the coin,Rzuć monetą
 ACTION_LEAVE_ENCOUNTER,Walk on,Idź dalej
 ACTION_REGROUP_PICK,Choose,Wybierz
 ENCOUNTER_REGROUP_DESC,"The Machines have stopped for a technical break. By the rulebook it was due a hundred years ago. A serviceman is sitting on his toolbox, finishing a sandwich. He has time for one job, then his shift ends.","Maszyny stanęły na przerwę techniczną. Według regulaminu należała się sto lat temu. Serwisant siedzi na skrzynce z narzędziami i kończy kanapkę. Zdąży zrobić jedną rzecz, potem schodzi ze zmiany."
+ENCOUNTER_REGROUP_CODE_FMT,T-{n},T-{n}
+ENCOUNTER_REGROUP_SERVICE_GET,Full health,Pełne życie
 ENCOUNTER_REGROUP_SERVICE_NAME,Service,Serwis
 ENCOUNTER_REGROUP_SERVICE_DESC,"Every damaged Machine back to full health, broken ones too. To repair: {n}.","Wszystkie uszkodzone Maszyny wracają do pełnego życia, także zepsute. Do naprawy: {n}."
 ENCOUNTER_REGROUP_SERVICE_NONE,Nothing to repair. The serviceman leaves his spare valves: {n}.,Nie ma czego naprawiać. Serwisant zostawia zapasowe zawory: {n}.

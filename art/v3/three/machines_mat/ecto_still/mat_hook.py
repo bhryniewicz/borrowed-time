@@ -1,7 +1,33 @@
 """Kolby i kocioł Destylatora (../../boss_figures/MAT.md, krok 3): lustro płynu, blik szkła i błysk ektoplazmy przy ciosie – płaskie plamy."""
+import os
+
 import numpy as np
 
 CIOS = {6: ('#7dbb7c', '#b4dfa4', '#e6f2d2'), 7: ('#549058', '#7bb878', '#b4dba4')}
+
+KOLBA = os.environ.get('ECTO_KOLBA')                                       # poziom 0…5 zielonej cieczy w dużej kolbie (kolba.py)
+BABLE = ((-.3, .2, 2.4), (.34, .42, 3.2), (-.1, .62, 2.2), (.3, .8, 2.6))  # x −1…1, wysokość 0…1, promień px taśmy
+
+
+def destylat(img, m, u, xx, yy, K, hx):
+    """Kolba z ładunkiem umiejętności: puste szkło, słupek zielonej cieczy, przy pełnej jaśniej."""
+    n, ys, xs = int(KOLBA), *np.nonzero(m)
+    y0, y1, c = ys.min() + 4 * K, ys.max(), (xs.min() + xs.max()) / 2
+    lustro = y1 - (y1 - y0) * n / 5
+    ciemny, srodek, jasny = [hx(q) for q in (('#3f7f4c', '#66ad6b', '#d3ecc0') if n == 5 else ('#2f5f3d', '#4a8a57', '#9ccb8f'))]
+    rdzen = np.abs(u + .1) < .66
+    img[m] = hx('#18211f')
+    img[m & rdzen] = hx('#22302b')
+    if n:
+        pod = m & (yy > lustro)
+        img[pod] = ciemny
+        img[pod & rdzen] = srodek
+        for bu, h, r in BABLE:
+            by = y1 - h * (y1 - y0)
+            if by > lustro + 5 * K:
+                img[pod & (np.hypot(xx - c - bu * (xs.max() - xs.min()) / 2, yy - by) < r * K)] = jasny
+        img[m & (np.abs(yy - lustro) < 1.8 * K)] = jasny
+    img[m & (np.abs(u + .58) < .1) & (yy > ys.min() + 9 * K) & (yy < ys.min() + (y1 - ys.min()) * .55)] = hx('#8f9a90')
 
 
 def farba(img, b, grupy, hx):
@@ -13,6 +39,11 @@ def farba(img, b, grupy, hx):
     for lewa in (True, False):
         strona = (rx < 0) == lewa
         plyn, szklo = grupy['plyn'] & strona, grupy['szklo'] & strona
+        if KOLBA is not None and not lewa and (plyn | szklo).any():
+            m = plyn | szklo
+            xs = np.nonzero(m)[1]
+            destylat(img, m, (xx - (xs.min() + xs.max()) / 2) / max(xs.max() - xs.min(), 1) * 2, xx, yy, K, hx)
+            continue
         if not plyn.any() or not szklo.any():
             continue
         m = plyn | szklo

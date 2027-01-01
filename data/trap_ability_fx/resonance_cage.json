@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "wisp": {
       "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_wisp.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "over",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "cell": {
       "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_cell.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "over",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "open": {
       "texture": "res://assets/sprites/v3/roj/ability_resonance_cage_open.png",
@@ -67,7 +67,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

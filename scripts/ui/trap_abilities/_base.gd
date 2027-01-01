@@ -42,7 +42,7 @@ func zone_view(_ctx: RefCounted, _z: Dictionary) -> Control:
 	return ZONE.new()
 
 
-## Pikselowy rozbłysk: promienie i pierścień z klocków w barwie rodziny.
+## Płaski rozbłysk: kliny z ciemnym brzegiem w barwie rodziny.
 static func burst(ctx: RefCounted, at: Vector2, k := 1.0, delay := 0.0) -> void:
 	var light: Color = ctx.color
 	var dark: Color = ctx.color_dark
@@ -51,6 +51,5 @@ static func burst(ctx: RefCounted, at: Vector2, k := 1.0, delay := 0.0) -> void:
 			var dir := Vector2.from_angle(TAU * i / RAYS)
 			var r := (14.0 + 66.0 * sqrt(u)) * k * (1.0 if i % 2 == 0 else 0.7)
 			var px := snappedf(lerpf(10.0, 2.0, u) * (0.6 + 0.4 * k), 2.0)
-			ci.draw_rect(Rect2(ctx.snapped2(at + dir * r) - Vector2(px, px) * 0.5, Vector2(px, px)), dark)
-			ci.draw_rect(Rect2(ctx.snapped2(at + dir * r * 0.72) - Vector2(px, px) * 0.5, Vector2(px, px)),
-				light if u < 0.7 else dark), "over", delay, 0.35)
+			ctx.wedge(ci, at + dir * r * 0.55, at + dir * (r + 6.0), px + 4.0, dark)
+			ctx.wedge(ci, at + dir * r * 0.6, at + dir * r, px, light if u < 0.7 else dark), "over", delay, 0.35)

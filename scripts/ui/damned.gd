@@ -19,6 +19,7 @@ const SCALE := 3
 const FIG_ZOOM := 1.39
 const LOOK := preload("res://scripts/ui/creature_look.gd")
 const TAPE := preload("res://scripts/ui/figure_tape.gd")
+const SHAPES := preload("res://scripts/ui/trap_abilities/_ctx.gd")
 const ATTACK_S := 0.9  # jeden zamach
 ## Klatki zamachu: do kiedy (część ATTACK_S), przechył (°), krok w stronę Maszyny (px).
 const ATTACK: Array[Vector3] = [Vector3(0.45, 0, 0), Vector3(0.62, -9, -6), Vector3(0.7, 20, 18),
@@ -379,10 +380,11 @@ func _paint(flash := ATTACK_FLASH) -> void:
 ## Trzy rysy pazurów po skosie.
 func _draw_claw() -> void:
 	for k in 3:
-		for i in int(CLAW / CLAW_U):
-			var at := Vector2(k * 9.0 - i * 1.5 + 6.0, i * CLAW_U - CLAW * 0.5 + k * 3.0).snapped(Vector2.ONE * CLAW_U)
-			_claw.draw_rect(Rect2(at, Vector2(CLAW_U * (2.0 if i > 1 and i < 6 else 1.0), CLAW_U)),
-				Pal.BONE if k == 1 else Pal.ALARM)
+		var mid := Vector2(k * 9.0 + 6.0 - CLAW / CLAW_U * 0.75, k * 3.0)
+		var half := Vector2(-CLAW / CLAW_U * 0.75, CLAW * 0.5)
+		for w: Array in [[CLAW_U * 3.0, Pal.VOID], [CLAW_U * 1.6, Pal.BONE if k == 1 else Pal.ALARM]]:
+			for end: Vector2 in [half, -half]:
+				SHAPES.wedge(_claw, mid, mid + end, w[0], w[1])
 
 
 ## Cienki pasek nad głową, dopiero gdy stwór oberwał; stwór z listu gończego ma nad nim list.

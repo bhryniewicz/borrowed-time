@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "line": {
       "texture": "res://assets/sprites/v3/roj/ability_sigil_projector_line.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "under",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "lamp": {
       "texture": "res://assets/sprites/v3/roj/ability_sigil_projector_lamp.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "mid",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

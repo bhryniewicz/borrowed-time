@@ -8,7 +8,7 @@ const CELLAR := preload("res://scenes/cellar/cellar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
 const STATES: Array[String] = ["done", "current", "next", "locked"]
 const KINDS: Array[String] = ["battle", "mini_boss", "shop", "event", "choice", "mystery", "crystal", "gift",
-	"wager", "boss"]
+	"wager", "regroup", "boss"]
 const PLAN := [{"kind": "wave", "count": 1}, {"kind": "wave", "count": 1}, {"kind": "horde", "count": 1}]
 const LONG_S := 10.0
 const MAX_STEPS := 400

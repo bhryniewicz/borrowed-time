@@ -70,9 +70,9 @@ func _on_killed(p: Dictionary, ref: WeakRef) -> void:
 				var px := 10.0 - 2.0 * i
 				var r := Rect2(at - Vector2(px, px) * 0.5, Vector2(px, px))
 				if pass_i == 0:
-					ci.draw_rect(r.grow(2.0), Pal.VOID)
+					ctx.dot(ci, r.grow(2.0), Pal.VOID)
 				else:
-					ci.draw_rect(r, Pal.BONE if i == 0 else (Pal.GRACE if i < 3 else Pal.GRACE_DARK)))
+					ctx.dot(ci, r, Pal.BONE if i == 0 else (Pal.GRACE if i < 3 else Pal.GRACE_DARK)))
 
 
 static func _points(id: int) -> int:

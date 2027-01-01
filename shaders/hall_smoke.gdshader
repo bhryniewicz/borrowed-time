@@ -2,6 +2,7 @@
 // kłęby z szumu wykrzywionego szumem, światło z góry, gęściej przy krawędziach sali niż w środku (`middle`).
 // Rozlewa się od krawędzi prostokąta (`front`), rzednie rozrywając się na strzępy (`thin`). Barwy z uniformów (Pal).
 // `veil` – ledwie widoczny pas przy stopach stworów zamiast całej posadzki.
+// 1.01.2027: płaskie tony i kłęby bez ziarna (mat).
 shader_type canvas_item;
 
 uniform sampler2D noise : repeat_enable, filter_linear;
@@ -18,6 +19,13 @@ uniform float horizon = 90.0; // px miękkiego brzegu u góry
 uniform float middle = 0.6; // krycie w środku sali względem krawędzi
 uniform bool veil = false;
 
+// Płaskie stopnie z gładkim brzegiem (mat): `n` tonów zamiast przejścia.
+float flat_steps(float v, float n) {
+	float x = v * n;
+	float w = max(fwidth(x), 0.002);
+	return clamp((floor(x) + smoothstep(1.0 - w, 1.0, fract(x))) / n, 0.0, 1.0);
+}
+
 float n1(vec2 p) {
 	return texture(noise, p).r;
 }
@@ -25,7 +33,7 @@ float n1(vec2 p) {
 float paint(vec2 p) {
 	vec2 w = vec2(n1(p * 0.45 + vec2(t * 0.016, 0.31)), n1(p * 0.45 + vec2(0.67, -t * 0.013))) - 0.5;
 	p += w * 0.2 + vec2(t * 0.022, -t * 0.012);
-	return n1(p) * 0.8 + n1(p * 2.2 + w * 0.6) * 0.2;
+	return n1(p) * 0.94 + n1(p * 1.6 + w * 0.6) * 0.06; // duże, okrągłe kłęby bez drobnicy
 }
 
 void fragment() {
@@ -44,6 +52,8 @@ void fragment() {
 	}
 	float body = smoothstep(0.12 + thin * 0.55, 0.78 + thin * 0.3, n) * reach * top * (1.0 - thin * thin);
 	body *= mix(1.0, middle, smoothstep(0.05, 0.5, far));
+	body = flat_steps(clamp(body * 1.25, 0.0, 1.0), 3.0);
+	lit = flat_steps(lit, 3.0);
 	vec3 col = mix(c_dark.rgb, mix(c_mid.rgb, c_light.rgb, lit * 0.45), lit);
 	COLOR = vec4(col, clamp(body, 0.0, 1.0) * alpha * COLOR.a);
 }

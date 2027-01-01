@@ -4,22 +4,22 @@
     "cast": {
       "texture": "res://assets/sprites/v3/roj/ability_relic_mill_cast.png",
       "frame_w": 192, "frame_h": 160, "frames": 10, "fps": 14, "anchor": [96, 144], "hit_frame": 3,
-      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"
+      "still": 3, "scale": 1, "layer": "over", "loop": false, "filter": "linear"
     },
     "fly": {
       "texture": "res://assets/sprites/v3/roj/ability_relic_mill_fly.png",
       "frame_w": 64, "frame_h": 48, "frames": 6, "fps": 12, "anchor": [32, 24], "hit_frame": 0,
-      "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "nearest"
+      "still": 0, "scale": 1, "layer": "over", "loop": true, "filter": "linear"
     },
     "armor": {
       "texture": "res://assets/sprites/v3/roj/ability_relic_mill_armor.png",
       "frame_w": 160, "frame_h": 144, "frames": 10, "fps": 14, "anchor": [80, 130], "hit_frame": 6,
-      "still": 9, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+      "still": 9, "scale": 1, "layer": "mid", "loop": false, "filter": "linear"
     },
     "shed": {
       "texture": "res://assets/sprites/v3/roj/ability_relic_mill_shed.png",
       "frame_w": 160, "frame_h": 144, "frames": 9, "fps": 12, "anchor": [80, 130], "hit_frame": 1,
-      "still": 8, "scale": 1, "layer": "mid", "loop": false, "filter": "nearest"
+      "still": 8, "scale": 1, "layer": "mid", "loop": false, "filter": "linear"
     }
   },
   "params": {

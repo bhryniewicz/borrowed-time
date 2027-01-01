@@ -178,6 +178,26 @@ func ground() -> Rect2:
 	return hub.ground_rect()
 
 
+## Gładka grudka w miejscu dawnego klocka: koło albo pastylka w prostokącie `r`.
+static func dot(ci: CanvasItem, r: Rect2, c: Color) -> void:
+	var w := minf(r.size.x, r.size.y) * 0.5
+	var half := (r.size * 0.5 - Vector2(w, w)).max(Vector2.ZERO)
+	var mid := r.get_center()
+	if half != Vector2.ZERO:
+		ci.draw_line(mid - half, mid + half, c, w * 2.0, true)
+		ci.draw_circle(mid - half, w, c, true, -1.0, true)
+	ci.draw_circle(mid + half, w, c, true, -1.0, true)
+
+
+## Gładki klin od `a` (szerokość `w`) do szpica `b`.
+static func wedge(ci: CanvasItem, a: Vector2, b: Vector2, w: float, c: Color) -> void:
+	var side := (b - a).orthogonal().normalized() * w * 0.5
+	var p := PackedVector2Array([a + side, b, a - side])
+	ci.draw_colored_polygon(p, c)
+	p.append(p[0])
+	ci.draw_polyline(p, c, 1.0, true)
+
+
 static func snapped2(v: Vector2) -> Vector2:
 	return v.snapped(Vector2.ONE * GRID)
 

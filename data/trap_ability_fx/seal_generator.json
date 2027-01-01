@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "under",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "wall": {
       "texture": "res://assets/sprites/v3/roj/ability_seal_generator_wall.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "under",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "shatter": {
       "texture": "res://assets/sprites/v3/roj/ability_seal_generator_shatter.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "card": {
       "texture": "res://assets/sprites/v3/roj/ability_sin_archive_card.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "over",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "on": {
       "texture": "res://assets/sprites/v3/roj/ability_sin_archive_on.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "seal": {
       "texture": "res://assets/sprites/v3/roj/ability_sin_archive_seal.png",
@@ -67,7 +67,7 @@
       "scale": 1,
       "layer": "over",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "off": {
       "texture": "res://assets/sprites/v3/roj/ability_sin_archive_off.png",
@@ -84,7 +84,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "stamp": {
       "texture": "res://assets/sprites/v3/roj/ability_sin_archive_stamp.png",
@@ -101,7 +101,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

@@ -12827,6 +12827,22 @@
       "filter": "linear"
     },
     {
+      "id": "regroup_bg",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_sprzataczka.webp); art/v3/gen_encounter_gifts.py",
+      "note": "tło Przegrupowania (spotkanie `regroup`): scripts/ui/encounter/regroup_view.gd; ZASTĘPCZE: ten sam plik co encounter_gift_cleaner_bg, DO PODMIANY przez autora (serwisant po lewej, prawa strona pod druki)",
+      "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_gift_courier_bg",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier.webp",
       "size": [
@@ -17315,7 +17331,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza body (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17338,7 +17354,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza fall (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17361,7 +17377,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza land (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17384,7 +17400,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza warn (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17407,7 +17423,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza boom (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17430,7 +17446,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza dust (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17453,7 +17469,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza gear (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17476,7 +17492,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza cog (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17499,7 +17515,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza spring (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17522,7 +17538,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza lie_gear (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17545,7 +17561,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza lie_cog (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17568,7 +17584,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza lie_spring (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17591,7 +17607,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza scorch (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17614,7 +17630,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia time_bomb, faza jolt (data/spell_fx/time_bomb.json)"
     },
     {
@@ -17660,7 +17676,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza claw_a (data/spell_fx/rat_race.json)"
     },
     {
@@ -17683,7 +17699,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza claw_b (data/spell_fx/rat_race.json)"
     },
     {
@@ -17706,7 +17722,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza brawl (data/spell_fx/rat_race.json)"
     },
     {
@@ -17729,7 +17745,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza slash (data/spell_fx/rat_race.json)"
     },
     {
@@ -17752,7 +17768,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza folder (data/spell_fx/rat_race.json)"
     },
     {
@@ -17775,7 +17791,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza tie (data/spell_fx/rat_race.json)"
     },
     {
@@ -17798,7 +17814,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza card (data/spell_fx/rat_race.json)"
     },
     {
@@ -17821,7 +17837,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza lie_folder (data/spell_fx/rat_race.json)"
     },
     {
@@ -17844,7 +17860,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza lie_tie (data/spell_fx/rat_race.json)"
     },
     {
@@ -17867,7 +17883,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia rat_race, faza lie_card (data/spell_fx/rat_race.json)"
     },
     {
@@ -17890,7 +17906,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia shared_blame, faza stamp (data/spell_fx/shared_blame.json)"
     },
     {
@@ -17913,7 +17929,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia shared_blame, faza seal (data/spell_fx/shared_blame.json)"
     },
     {
@@ -17936,7 +17952,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia shared_blame, faza link (data/spell_fx/shared_blame.json)"
     },
     {
@@ -17959,7 +17975,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia shared_blame, faza cuff (data/spell_fx/shared_blame.json)"
     },
     {
@@ -17982,7 +17998,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia shared_blame, faza jolt (data/spell_fx/shared_blame.json)"
     },
     {
@@ -18005,7 +18021,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza brain_a (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18028,7 +18044,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza brain_b (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18051,7 +18067,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza brain_c (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18074,7 +18090,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza charge (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18097,7 +18113,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza drip (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18120,7 +18136,7 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/spellfx_unlock/ (28.12.2026 – ROBOCZE)",
       "display_scale": 1,
-      "filter": "nearest",
+      "filter": "linear",
       "note": "efekt zaklęcia brainstorm, faza splat (data/spell_fx/brainstorm.json)"
     },
     {
@@ -18952,8 +18968,8 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/iron_stoker_v4/fx_steam.py (28.12.2026 – ROBOCZE)",
-      "note": "sześć malowanych kłębów pary bossa 2"
+      "source": "art/v3/three/boss_figures/iron_stoker_v4/mat_fx.py (wygląd matowy 1.01.2027 – ROBOCZE; poprzedni: art/v3/archiwum_bossy_przed_matem/iron_stoker/fx/)",
+      "note": "sześć płaskich kłębów pary bossa 2"
     },
     {
       "id": "boss_fig_iron_stoker_die",
@@ -19708,16 +19724,8 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
-      "note": "Boss losowy 3 na polu (BossFigure): istota z dymu z litym zegarem w piersi (shaders/boss_smoke.gdshader); taśmy _idle, _walk, _attack, _hit, _die.",
-      "smoke": {
-        "grain": 2,
-        "steps": 6,
-        "tones": 12,
-        "warp_px": 3,
-        "rise": 26,
-        "dense": 1.2
-      }
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "note": "Boss losowy 3 na polu (BossFigure): postać z matowych kłębów z litym zegarem w piersi, wspólny shader i kontur gry; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
       "id": "boss_fig_overtime_idle",
@@ -19771,7 +19779,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "zawis: dym unosi się i wolno wiruje, postać gęstnieje i rzednie, wahadło chodzi, wskazówki idą"
     },
     {
@@ -19827,7 +19835,7 @@
       "figure_h": 335,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "lot w prawo: przód zwarty, dym ciągnie się długim ogonem za postacią"
     },
     {
@@ -19874,7 +19882,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "cios: dym zbiera się i wyrzuca pasmo za wskazówką wysuniętą z tarczy; hit_frame = cięcie"
     },
     {
@@ -19913,7 +19921,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "trafienie: cios rozrywa dym na boki, zegar zostaje, dym zbiera się z powrotem (bez krwi)"
     },
     {
@@ -19968,7 +19976,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "śmierć: dym rozwiewa się do końca, wahadło, zegar i zębatki spadają lite (hit_frame = o posadzkę)"
     },
     {
@@ -21539,11 +21547,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_soul_separator.tres",
       "animations": [
         "idle",
@@ -21552,7 +21560,7 @@
       "fps": 10.0,
       "hit_frame": 4,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
+      "source": "three.js: art/v3/three/machines_mat/soul_separator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/soul_separator/)",
       "note": "pułapka, rodzina ecto"
     },
     {
@@ -21565,13 +21573,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/soul_separator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/soul_separator/)",
       "note": "obrys celu"
     },
     {
@@ -21722,11 +21730,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_cleansing_furnace.tres",
       "animations": [
         "idle",
@@ -21735,7 +21743,7 @@
       "fps": 10.0,
       "hit_frame": 3,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
+      "source": "three.js: art/v3/three/machines_mat/cleansing_furnace/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/cleansing_furnace/)",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -21748,13 +21756,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/cleansing_furnace/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/cleansing_furnace/)",
       "note": "obrys celu"
     },
     {
@@ -22678,10 +22686,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
+      "source": "three.js: art/v3/three/machines_mat/soul_separator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/soul_separator/)",
       "note": "taśma idle"
     },
     {
@@ -22711,10 +22719,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_soul_separator",
+      "source": "three.js: art/v3/three/machines_mat/soul_separator/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/soul_separator/)",
       "note": "taśma work"
     },
     {
@@ -22915,10 +22923,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
+      "source": "three.js: art/v3/three/machines_mat/cleansing_furnace/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/cleansing_furnace/)",
       "note": "taśma idle"
     },
     {
@@ -22948,10 +22956,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_cleansing_furnace",
+      "source": "three.js: art/v3/three/machines_mat/cleansing_furnace/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/cleansing_furnace/)",
       "note": "taśma work"
     },
     {
@@ -23104,11 +23112,11 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
       "animations": [
         "idle",
@@ -23117,7 +23125,7 @@
       "fps": 10.0,
       "hit_frame": 5,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+      "source": "three.js: art/v3/three/machines_mat/sin_archive/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sin_archive/)",
       "note": "pułapka, rodzina seal"
     },
     {
@@ -23130,13 +23138,13 @@
       "scale": 1,
       "frames": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "style": "v6",
       "display_scale": 0.533333,
       "floor_scale": 0.9375,
-      "floor_filter": "nearest",
+      "floor_filter": "linear",
       "status": "ok",
-      "source": "art/v3/roj_traps_wire.py",
+      "source": "three.js: art/v3/three/machines_mat/sin_archive/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sin_archive/)",
       "note": "obrys celu"
     },
     {
@@ -23195,10 +23203,10 @@
       "animations": [
         "idle"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+      "source": "three.js: art/v3/three/machines_mat/sin_archive/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sin_archive/)",
       "note": "taśma idle"
     },
     {
@@ -23228,10 +23236,10 @@
       "animations": [
         "work"
       ],
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "ok",
-      "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+      "source": "three.js: art/v3/three/machines_mat/sin_archive/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/sin_archive/)",
       "note": "taśma work"
     },
     {
@@ -23587,7 +23595,7 @@
       ],
       "still": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23609,7 +23617,7 @@
       ],
       "still": 1,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23631,7 +23639,7 @@
       ],
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23653,7 +23661,7 @@
       ],
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23675,7 +23683,7 @@
       ],
       "still": 2,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23697,7 +23705,7 @@
       ],
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -23807,7 +23815,7 @@
       ],
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "ok",
       "source": "three.js: art/v3/three/roj_25_12/",
@@ -26778,7 +26786,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
@@ -26802,7 +26810,7 @@
       "hit_frame": 0,
       "still": 2,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
@@ -26826,7 +26834,7 @@
       "hit_frame": 1,
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blast/",
@@ -26874,7 +26882,7 @@
       "hit_frame": 0,
       "still": 4,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
@@ -26898,7 +26906,7 @@
       "hit_frame": 0,
       "still": 5,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
@@ -26922,7 +26930,7 @@
       "hit_frame": 2,
       "still": 5,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
@@ -26946,7 +26954,7 @@
       "hit_frame": 2,
       "still": 5,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_blood_rain/",
@@ -27018,7 +27026,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
@@ -27042,7 +27050,7 @@
       "hit_frame": 1,
       "still": 2,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
@@ -27066,7 +27074,7 @@
       "hit_frame": 2,
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
@@ -27090,7 +27098,7 @@
       "hit_frame": 2,
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
@@ -27114,7 +27122,7 @@
       "hit_frame": 0,
       "still": 2,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_bolt/",
@@ -27162,7 +27170,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
@@ -27186,7 +27194,7 @@
       "hit_frame": 1,
       "still": 4,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
@@ -27210,7 +27218,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_frenzy/",
@@ -27258,7 +27266,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
@@ -27282,7 +27290,7 @@
       "hit_frame": 1,
       "still": 5,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
@@ -27306,7 +27314,7 @@
       "hit_frame": 0,
       "still": 3,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_mark/",
@@ -27378,7 +27386,7 @@
       "hit_frame": 4,
       "still": 7,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_overtime/",
@@ -27426,7 +27434,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
@@ -27450,7 +27458,7 @@
       "hit_frame": 0,
       "still": 0,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
@@ -27474,7 +27482,7 @@
       "hit_frame": 2,
       "still": 6,
       "category": "Maszyny",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/spellfx_repair/",
@@ -29303,6 +29311,70 @@
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
       "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Zakład: automat trzybębnowy"
+    },
+    {
+      "id": "route_regroup_done",
+      "file": "assets/sprites/v3/roj/route_nodes_c_regroup_done.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Przegrupowanie: klucz płaski na zębatce"
+    },
+    {
+      "id": "route_regroup_current",
+      "file": "assets/sprites/v3/roj/route_nodes_c_regroup_current.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Przegrupowanie: klucz płaski na zębatce"
+    },
+    {
+      "id": "route_regroup_next",
+      "file": "assets/sprites/v3/roj/route_nodes_c_regroup_next.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Przegrupowanie: klucz płaski na zębatce"
+    },
+    {
+      "id": "route_regroup_locked",
+      "file": "assets/sprites/v3/roj/route_nodes_c_regroup_locked.png",
+      "size": [
+        128,
+        168
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "HUD",
+      "filter": "linear",
+      "display_scale": 0.45,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+      "note": "pasek trasy piętra (scripts/ui/route/route_bar.gd); Przegrupowanie: klucz płaski na zębatce"
     },
     {
       "id": "route_mini_boss_beast_done",
@@ -32164,7 +32236,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/overtime_v4/mat_fx.py (matowy znak rysowany wprost, 01.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "tarcza zegara bossa 3: znak nad głową i światło na posadzce; oś w środku kadru, dwunasta u góry"
     },
     {
@@ -32180,7 +32252,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/overtime_v4/mat_fx.py (matowy znak rysowany wprost, 01.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "wskazówka zegara bossa 3 na dwunastej; oś w środku kadru"
     },
     {
@@ -32196,7 +32268,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/overtime_v4/mat_fx.py (matowy znak rysowany wprost, 01.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "wahadło bossa 3; zawieszenie w (192, 8)"
     },
     {
@@ -32212,7 +32284,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+      "source": "art/v3/three/boss_figures/overtime_v4/mat_fx.py (matowy znak rysowany wprost, 01.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/overtime/)",
       "note": "zegar bossa 3 w zapowiedzi przed PLAY"
     },
     {
@@ -32987,7 +33059,7 @@
       "fps": 14,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
@@ -33005,7 +33077,7 @@
       "fps": 10,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
@@ -33023,7 +33095,7 @@
       "fps": 12,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
@@ -33041,7 +33113,7 @@
       "fps": 10,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_cleansing_furnace",
@@ -33059,7 +33131,7 @@
       "fps": 14,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
@@ -33077,7 +33149,7 @@
       "fps": 10,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
@@ -33095,7 +33167,7 @@
       "fps": 18,
       "hit_frame": 2,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
@@ -33113,7 +33185,7 @@
       "fps": 14,
       "hit_frame": 1,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_curse_splitter",
@@ -33128,10 +33200,10 @@
       ],
       "scale": 1,
       "frames": 6,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
-      "source": "art/v3/three/roj_25_12/ability_ecto_still/"
+      "source": "three.js: art/v3/three/machines_mat/ecto_still/kolba.py (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_maszyny_przed_matem/ecto_still/)"
     },
     {
       "id": "ability_ecto_still_cast",
@@ -33142,7 +33214,7 @@
       ],
       "scale": 1,
       "frames": 10,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_ecto_still/"
@@ -33156,7 +33228,7 @@
       ],
       "scale": 1,
       "frames": 10,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_ecto_still/"
@@ -33170,7 +33242,7 @@
       ],
       "scale": 1,
       "frames": 12,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_ecto_still/"
@@ -33184,7 +33256,7 @@
       ],
       "scale": 1,
       "frames": 10,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_ecto_still/"
@@ -33201,7 +33273,7 @@
       "fps": 12,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
@@ -33219,7 +33291,7 @@
       "fps": 12,
       "hit_frame": 1,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
@@ -33237,7 +33309,7 @@
       "fps": 14,
       "hit_frame": 2,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_exorcism_bell",
@@ -33260,7 +33332,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
     },
@@ -33281,7 +33353,7 @@
       ],
       "loop": true,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
     },
@@ -33302,7 +33374,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_fear_condenser/"
     },
@@ -33318,7 +33390,7 @@
       "fps": 14,
       "hit_frame": 2,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
@@ -33336,7 +33408,7 @@
       "fps": 14,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
@@ -33354,7 +33426,7 @@
       "fps": 8,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_horn_crusher",
@@ -33369,7 +33441,7 @@
       ],
       "scale": 1,
       "frames": 10,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
@@ -33383,7 +33455,7 @@
       ],
       "scale": 1,
       "frames": 12,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
@@ -33397,7 +33469,7 @@
       ],
       "scale": 1,
       "frames": 10,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_mist_compressor/"
@@ -33419,7 +33491,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_penance_clock/"
     },
@@ -33440,7 +33512,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_penance_clock/"
     },
@@ -33461,7 +33533,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_penance_clock/"
     },
@@ -33482,7 +33554,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_relic_mill/"
     },
@@ -33503,7 +33575,7 @@
       ],
       "loop": true,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_relic_mill/"
     },
@@ -33524,7 +33596,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_relic_mill/"
     },
@@ -33545,7 +33617,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_relic_mill/"
     },
@@ -33566,7 +33638,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
     },
@@ -33587,7 +33659,7 @@
       ],
       "loop": true,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
     },
@@ -33608,7 +33680,7 @@
       ],
       "loop": true,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
     },
@@ -33629,7 +33701,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_resonance_cage/"
     },
@@ -33645,7 +33717,7 @@
       "fps": 14,
       "hit_frame": 5,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sacred_light",
@@ -33660,7 +33732,7 @@
       ],
       "scale": 1,
       "frames": 8,
-      "filter": "nearest",
+      "filter": "linear",
       "category": "Animacje",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_salt_pump/"
@@ -33677,7 +33749,7 @@
       "fps": 14,
       "hit_frame": 3,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
@@ -33695,7 +33767,7 @@
       "fps": 6,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
@@ -33713,7 +33785,7 @@
       "fps": 14,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_seal_generator",
@@ -33735,7 +33807,7 @@
       ],
       "hit_frame": 3,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
@@ -33757,7 +33829,7 @@
       ],
       "hit_frame": 3,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
@@ -33779,7 +33851,7 @@
       ],
       "hit_frame": 2,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sigil_projector",
@@ -33797,7 +33869,7 @@
       "fps": 14,
       "hit_frame": 4,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33815,7 +33887,7 @@
       "fps": 16,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33833,7 +33905,7 @@
       "fps": 14,
       "hit_frame": 3,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33851,7 +33923,7 @@
       "fps": 7,
       "hit_frame": 0,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33869,7 +33941,7 @@
       "fps": 14,
       "hit_frame": 1,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33887,7 +33959,7 @@
       "fps": 14,
       "hit_frame": 3,
       "category": "Efekty",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/ability_sin_archive",
@@ -33910,7 +33982,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_soul_separator/"
     },
@@ -33931,7 +34003,7 @@
       ],
       "loop": true,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_soul_separator/"
     },
@@ -33952,7 +34024,7 @@
       ],
       "loop": false,
       "category": "Animacje",
-      "filter": "nearest",
+      "filter": "linear",
       "status": "placeholder",
       "source": "art/v3/three/roj_25_12/ability_soul_separator/"
     },
@@ -35913,7 +35985,7 @@
         56
       ],
       "gore": "none",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "placeholder",
       "source": "three.js: art/v3/three/trap_damage/ (29.12.2026 – ROBOCZE)",
@@ -35938,7 +36010,7 @@
         224
       ],
       "gore": "none",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "placeholder",
       "source": "three.js: art/v3/three/trap_damage/ (29.12.2026 – ROBOCZE)",
@@ -35963,7 +36035,7 @@
         60
       ],
       "gore": "none",
-      "filter": "nearest",
+      "filter": "linear",
       "display_scale": 0.533333,
       "status": "placeholder",
       "source": "three.js: art/v3/three/trap_damage/ (29.12.2026 – ROBOCZE)",
@@ -36118,7 +36190,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "zawis: ciężkie machnięcie skrzydeł z falą od barku do końcówek, ciało unosi się po uderzeniu, szata i łańcuchy spóźnione, zębatki i aureola się kręcą, kryształ pulsuje"
     },
     {
@@ -36173,7 +36245,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_idle: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -36229,7 +36301,7 @@
       "figure_h": 531,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "lot: pochylony w kierunku ruchu, mocniejsze uderzenia skrzydeł, szata ciągnie się z tyłu; tempo walk_px_s = 35"
     },
     {
@@ -36285,7 +36357,7 @@
       "figure_h": 265.5,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_walk: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -36336,7 +36408,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "cios: laska w górę razem ze skrzydłami, piorun się ładuje, uderzenie w dół – piorun z zębatki laski bije w posadzkę (hit_frame)"
     },
     {
@@ -36387,7 +36459,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_attack: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -36426,7 +36498,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "trafienie: odrzut, skrzydła rozrzucone i zaraz łapią powietrze, kryształ przygasa"
     },
     {
@@ -36465,7 +36537,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_hit: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -36524,7 +36596,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "śmierć: lewe skrzydło pęka, potem prawe, lotki i zębatki odpadają, spada na posadzkę (hit_frame) i zapada się w szatę, aureola toczy się i staje, światło gaśnie"
     },
     {
@@ -36583,7 +36655,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_die: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {

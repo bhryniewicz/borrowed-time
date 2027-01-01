@@ -85,22 +85,14 @@ static func _fade(u: float) -> float:
 	return 1.0 - floorf(u * STEPS) / STEPS
 
 
-## Linia z klocków 2 px; klocki nie zachodzą na siebie, więc krycie jest równe.
+## Gładka linia o równym kryciu.
 static func _line(ci: Control, a: Vector2, b: Vector2, thick: float, c: Color) -> void:
-	var d := b - a
-	var n := int(maxf(absf(d.x), absf(d.y)) / PX)
-	var side := Vector2(PX, thick) if absf(d.x) >= absf(d.y) else Vector2(thick, PX)
-	for i in n:
-		ci.draw_rect(Rect2((a + d * (float(i) / n)).snapped(Vector2.ONE * PX) - (side * 0.5).floor(), side), c)
+	if a.distance_to(b) >= PX:
+		ci.draw_line(a, b, c, thick, true)
 
 
 static func _disc(ci: Control, at: Vector2, r: float, c: Color) -> void:
-	var step := PX * 2.0
-	var y := -r
-	while y < r:
-		var half := snappedf(sqrt(maxf(0.0, r * r - (y + PX) * (y + PX))), step)
-		ci.draw_rect(Rect2(at.x - half, at.y + snappedf(y, step), half * 2.0, step), c)
-		y += step
+	ci.draw_circle(at, r, c, true, -1.0, true)
 
 
 ## Pysk stwora: stwory są zwrócone w prawo, więc głowa jest trochę na prawo od środka (ułamki wysokości).

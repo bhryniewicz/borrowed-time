@@ -29,7 +29,7 @@ static func _send(ci: Control, u: float, ctx: RefCounted, from: Vector2, to: Vec
 		var k := clampf(u - i * 0.035, 0.0, 1.0)
 		var at: Vector2 = ctx.snapped2(from.lerp(to, k) - Vector2(0, 40.0 * sin(PI * k)))
 		var w := 8.0 if i < 3 else (6.0 if i < 6 else 4.0)
-		ci.draw_rect(Rect2(at - Vector2(w, w) * 0.5, Vector2(w, w)), Pal.ALARM if i < 5 else Pal.SCAB)
+		ctx.dot(ci, Rect2(at - Vector2(w, w) * 0.5, Vector2(w, w)), Pal.ALARM if i < 5 else Pal.SCAB)
 		if i == 0:
 			ci.draw_rect(Rect2(at - Vector2(14, 4), Vector2(28, 8)), Pal.VOID)
 			ci.draw_rect(Rect2(at - Vector2(4, 14), Vector2(8, 28)), Pal.VOID)
@@ -167,8 +167,8 @@ class Mirror:
 		for i in 5:
 			var dir := _spark_dir.rotated((i - 2) * 0.55)
 			var p: Vector2 = ctx.snapped2(from + dir * (4.0 + 16.0 * k))
-			draw_rect(Rect2(p - Vector2(4, 4), Vector2(8, 8)), Pal.VOID)
-			draw_rect(Rect2(p - Vector2(2, 2), Vector2(4, 4)), Pal.BONE if i % 2 == 0 else Pal.ALARM)
+			ctx.dot(self, Rect2(p - Vector2(4, 4), Vector2(8, 8)), Pal.VOID)
+			ctx.dot(self, Rect2(p - Vector2(2, 2), Vector2(4, 4)), Pal.BONE if i % 2 == 0 else Pal.ALARM)
 
 	## Czas działania: czerwona szyna u stóp osłanianej pułapki zbiega się do środka.
 	func _rail() -> void:

@@ -61,6 +61,8 @@ func tape(phase: String, at: Vector2, opts := {}) -> TAPE:
 		t.texture = load(file) as Texture2D
 	elif file != "":
 		push_warning("spell_fx: brak pliku %s" % file)
+	if str(c.get("filter", "")) == "linear":  # taśmy w macie
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	t.frame_size = Vector2(float(c.get("frame_w", 1)), float(c.get("frame_h", 1)))
 	t.frames = maxi(1, int(c.get("frames", 1)))
 	t.cols = int(c.get("cols", 0))

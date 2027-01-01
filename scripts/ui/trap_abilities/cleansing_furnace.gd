@@ -61,8 +61,8 @@ func _sear(ctx: RefCounted, g: Dictionary) -> void:
 			var up := r.size.y * (0.1 + 0.55 * u * (0.5 + 0.5 * float(i * 7 % SEAR) / SEAR))
 			var px := 4.0 if u < 0.6 else 2.0
 			var at: Vector2 = ctx.snapped2(Vector2(r.get_center().x + side, r.end.y - up))
-			ci.draw_rect(Rect2(at - Vector2(2, 2), Vector2(px + 4, px + 4)), Pal.VOID)
-			ci.draw_rect(Rect2(at, Vector2(px, px)), Pal.BONE if i % 3 == 0 and u < 0.5 else Pal.ALARM))
+			ctx.dot(ci, Rect2(at - Vector2(2, 2), Vector2(px + 4, px + 4)), Pal.VOID)
+			ctx.dot(ci, Rect2(at, Vector2(px, px)), Pal.BONE if i % 3 == 0 and u < 0.5 else Pal.ALARM))
 
 
 static func _strike_s(ctx: RefCounted) -> float:
@@ -150,10 +150,10 @@ class Circle:
 			var at: Vector2 = ctx.snapped2(c + Vector2.from_angle(a) * r)
 			var lit := far <= part and part > 0.0
 			var tall := 4.0 if lit and (i * 7 + beat) % 5 == 0 else 0.0  # tu i ówdzie języczek ognia
-			draw_rect(Rect2(at - Vector2(6, 4 + tall), Vector2(12, 8 + tall)), Pal.VOID)
-			draw_rect(Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.ALARM if lit else Pal.SCAB_DARK)
+			ctx.dot(self, Rect2(at - Vector2(6, 4 + tall), Vector2(12, 8 + tall)), Pal.VOID)
+			ctx.dot(self, Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.ALARM if lit else Pal.SCAB_DARK)
 			if tall > 0.0:
-				draw_rect(Rect2(at - Vector2(2, 2 + tall), Vector2(4, tall)), Pal.BLOOD)
+				ctx.dot(self, Rect2(at - Vector2(2, 2 + tall), Vector2(4, tall)), Pal.BLOOD)
 
 	func _light(id: int, g: Dictionary) -> void:
 		if _spots.has(id):
@@ -200,7 +200,7 @@ class Circle:
 			if k > u or k < fade or edge != Vector2.ZERO and i < SKIP:
 				continue
 			var at := (from + d * k + side * (float(i * 7 % 5) - 2.0) * 2.0).snapped(Vector2.ONE * 2.0)
-			ci.draw_rect(Rect2(at - Vector2(6, 4), Vector2(12, 8)), Pal.VOID)
+			ctx.dot(ci, Rect2(at - Vector2(6, 4), Vector2(12, 8)), Pal.VOID)
 			var head := u < 1.0 and u - k < 0.15
 			var hot := head or (i + beat) % 4 == 0
-			ci.draw_rect(Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.BONE if head else (Pal.ALARM if hot else Pal.SCAB))
+			ctx.dot(ci, Rect2(at - Vector2(4, 2), Vector2(8, 4)), Pal.BONE if head else (Pal.ALARM if hot else Pal.SCAB))

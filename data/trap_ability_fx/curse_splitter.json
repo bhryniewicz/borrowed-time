@@ -16,7 +16,7 @@
       "scale": 1,
       "layer": "mid",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "mirror": {
       "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_mirror.png",
@@ -33,7 +33,7 @@
       "scale": 1,
       "layer": "mid",
       "loop": true,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "ray": {
       "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_ray.png",
@@ -50,7 +50,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "shatter": {
       "texture": "res://assets/sprites/v3/roj/ability_curse_splitter_shatter.png",
@@ -67,7 +67,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

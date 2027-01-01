@@ -1,0 +1,110 @@
+[
+  {
+    "id": "machine_sin_archive",
+    "file": "assets/sprites/v3/roj/trap_v3_sin_archive.png",
+    "size": [
+      240,
+      240
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "style": "v6",
+    "display_scale": 0.533333,
+    "floor_scale": 0.9375,
+    "floor_filter": "nearest",
+    "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+    "animations": [
+      "idle",
+      "work"
+    ],
+    "fps": 10.0,
+    "hit_frame": 5,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+    "note": "pułapka, rodzina seal"
+  },
+  {
+    "id": "machine_sin_archive_idle",
+    "file": "assets/sprites/v3/roj/trap_v3_sin_archive_idle.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "frames": 6,
+    "fps": 5,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "gore": "full",
+    "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+    "animations": [
+      "idle"
+    ],
+    "filter": "nearest",
+    "display_scale": 0.533333,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+    "note": "taśma idle"
+  },
+  {
+    "id": "machine_sin_archive_work",
+    "file": "assets/sprites/v3/roj/trap_v3_sin_archive_work.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "frames": 8,
+    "fps": 10.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 5,
+    "gore": "full",
+    "spriteframes": "assets/anim/roj_traps/trap_sin_archive.tres",
+    "animations": [
+      "work"
+    ],
+    "filter": "nearest",
+    "display_scale": 0.533333,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sin_archive",
+    "note": "taśma work"
+  },
+  {
+    "id": "machine_sin_archive_outline",
+    "file": "assets/sprites/v3/roj_gra/trap_sin_archive_outline.png",
+    "size": [
+      248,
+      248
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "style": "v6",
+    "display_scale": 0.533333,
+    "floor_scale": 0.9375,
+    "floor_filter": "nearest",
+    "status": "ok",
+    "source": "art/v3/roj_traps_wire.py",
+    "note": "obrys celu"
+  }
+]

@@ -13,7 +13,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "wave": {
       "texture": "res://assets/sprites/v3/roj/ability_exorcism_bell_wave.png",
@@ -27,7 +27,7 @@
       "scale": 2,
       "layer": "under",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     },
     "hit": {
       "texture": "res://assets/sprites/v3/roj/ability_exorcism_bell_hit.png",
@@ -41,7 +41,7 @@
       "scale": 1,
       "layer": "over",
       "loop": false,
-      "filter": "nearest"
+      "filter": "linear"
     }
   },
   "params": {

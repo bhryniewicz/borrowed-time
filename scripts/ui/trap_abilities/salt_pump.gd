@@ -101,8 +101,8 @@ static func _spray(ci: Control, u: float, ctx: RefCounted, t: Dictionary) -> voi
 		var d := Vector2(side * (r.size.x * 0.4 + far * 0.7 * u), low + (-far * 3.0 * u + far * 2.6 * u * u) * lift)
 		var px := 6.0 if u < 0.6 and i % 3 != 0 else 4.0
 		var at: Vector2 = ctx.snapped2(from + d)
-		ci.draw_rect(Rect2(at + Vector2(-2, 2), Vector2(px, px)), Pal.STEEL_DARK)  # cień grudki zamiast obrysu
-		ci.draw_rect(Rect2(at, Vector2(px, px - 2.0)), Pal.BONE if i % 2 == 0 else Pal.STEEL)
+		ctx.dot(ci, Rect2(at, Vector2(px, px)).grow(2.0), Pal.VOID)
+		ctx.dot(ci, Rect2(at, Vector2(px, px)), Pal.BONE if i % 2 == 0 else Pal.STEEL)
 
 
 ## Wał soli na posadzce: biegnie, opada przy brzegu, potem kruszeje nalot.
@@ -231,7 +231,7 @@ class Shove:
 				var wobble := 2.0 * float((i * 3 + victim + int(side)) % 3 - 1)
 				var at: Vector2 = ctx.snapped2(feet + Vector2(side * GROOVE + wobble, -i * GROOVE_STEP))
 				var w := GROOVE_W + 2.0 * float((i + victim) % 3)
-				draw_rect(Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
+				ctx.dot(self, Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
 				draw_rect(Rect2(at + Vector2(-w * 0.5 if i % 2 == 0 else w * 0.5, 2), Vector2(4, 2)), Pal.STEEL_DARK)
 
 	## Dwie bruzdy od miejsca, w którym stał, do tego, w które go cofnęło.
@@ -247,5 +247,5 @@ class Shove:
 			for i in n:
 				var at: Vector2 = ctx.snapped2(from + way.normalized() * i * GROOVE_STEP + across * side)
 				var w := GROOVE_W + 2.0 * float((i + victim) % 3)
-				draw_rect(Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
+				ctx.dot(self, Rect2(at - Vector2(w * 0.5, 0), Vector2(w, 4)), Pal.VOID_2)
 				draw_rect(Rect2(at + Vector2(-w * 0.5 if i % 2 == 0 else w * 0.5, 2), Vector2(4, 2)), Pal.STEEL_DARK)

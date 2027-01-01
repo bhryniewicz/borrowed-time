@@ -6,6 +6,7 @@ extends "res://scripts/ui/trap_abilities/_base.gd"
 
 const FLOOR_FLAT := 2.0  # posadzka w skrócie: droga w pionie liczy się podwójnie (kręgi 2:1)
 const RING_PX := 4.0
+const RING_STEPS := 6  # odcinków na łuk
 const RING_GAPS: Array[float] = [0.0, 26.0, 64.0]  # o ile px za czołem biegną kolejne kręgi
 const RING_ARC := 44.0  # długość łuku między przerwami
 
@@ -52,17 +53,19 @@ static func _far(ci: Control, u: float, ctx: RefCounted, at: Vector2) -> void:
 		if r < ctx.param("far_from"):
 			continue
 		var tint := Pal.STEEL if k == 0 and part < 0.75 else Pal.STEEL_DARK
-		var n := int(TAU * r / RING_PX / 1.5)
 		var arcs := int(TAU * r / RING_ARC)
-		for i in n:
-			var arc := i * arcs / n
+		for arc in arcs:
 			if (arc * 7 + k * 3) % 10 < int(part * 9.0):
 				continue
-			var way := Vector2.from_angle(TAU * i / n) * (r + RING_PX * (arc % 2))
-			var p: Vector2 = ctx.snapped2(at + way / Vector2(1.0, FLOOR_FLAT))
-			if field.has_point(p):
-				ci.draw_rect(Rect2(p, Vector2(RING_PX, RING_PX)), tint)
-				ci.draw_rect(Rect2(p + Vector2(0, RING_PX), Vector2(RING_PX, 2)), Pal.VOID)
+			var line := PackedVector2Array()
+			for i in RING_STEPS + 1:
+				var p := at + Vector2.from_angle(TAU * (arc + 0.92 * i / RING_STEPS) / arcs) * (r + RING_PX * (arc % 2)) \
+					/ Vector2(1.0, FLOOR_FLAT)
+				if field.has_point(p):
+					line.append(p)
+			if line.size() > 1:
+				ci.draw_polyline(line, Pal.VOID, RING_PX + 4.0, true)
+				ci.draw_polyline(line, tint, RING_PX, true)
 
 
 ## Od odpalenia do klatki uderzenia serca dzwonu.

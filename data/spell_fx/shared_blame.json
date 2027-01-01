@@ -1,10 +1,10 @@
 {
   "tapes": {
-    "stamp": {"file": "res://assets/sprites/v3/roj/spellfx_blame_stamp.png", "frame_w": 416, "frame_h": 836, "frames": 18, "cols": 6, "fps": 20, "anchor": [208, 740], "hit_frame": 5, "still": 8, "scale": 1, "layer": "board", "blend": "mix"},
-    "seal": {"file": "res://assets/sprites/v3/roj/spellfx_blame_seal.png", "frame_w": 304, "frame_h": 176, "frames": 8, "cols": 4, "fps": 10, "anchor": [152, 88], "hit_frame": 0, "still": 2, "scale": 1, "layer": "ground", "blend": "mix"},
-    "link": {"file": "res://assets/sprites/v3/roj/spellfx_blame_link.png", "frame_w": 40, "frame_h": 40, "frames": 64, "cols": 16, "fps": 1, "anchor": [20, 20], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix"},
-    "cuff": {"file": "res://assets/sprites/v3/roj/spellfx_blame_cuff.png", "frame_w": 112, "frame_h": 64, "frames": 2, "cols": 2, "fps": 1, "anchor": [56, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix"},
-    "jolt": {"file": "res://assets/sprites/v3/roj/spellfx_blame_jolt.png", "frame_w": 160, "frame_h": 160, "frames": 9, "cols": 9, "fps": 18, "anchor": [80, 88], "hit_frame": 0, "still": 1, "scale": 1, "layer": "board", "blend": "mix"}
+    "stamp": {"file": "res://assets/sprites/v3/roj/spellfx_blame_stamp.png", "frame_w": 416, "frame_h": 836, "frames": 18, "cols": 6, "fps": 20, "anchor": [208, 740], "hit_frame": 5, "still": 8, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"},
+    "seal": {"file": "res://assets/sprites/v3/roj/spellfx_blame_seal.png", "frame_w": 304, "frame_h": 176, "frames": 8, "cols": 4, "fps": 10, "anchor": [152, 88], "hit_frame": 0, "still": 2, "scale": 1, "layer": "ground", "blend": "mix", "filter": "linear"},
+    "link": {"file": "res://assets/sprites/v3/roj/spellfx_blame_link.png", "frame_w": 40, "frame_h": 40, "frames": 64, "cols": 16, "fps": 1, "anchor": [20, 20], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix", "filter": "linear"},
+    "cuff": {"file": "res://assets/sprites/v3/roj/spellfx_blame_cuff.png", "frame_w": 112, "frame_h": 64, "frames": 2, "cols": 2, "fps": 1, "anchor": [56, 32], "hit_frame": 0, "still": 0, "scale": 1, "layer": "ground", "blend": "mix", "filter": "linear"},
+    "jolt": {"file": "res://assets/sprites/v3/roj/spellfx_blame_jolt.png", "frame_w": 160, "frame_h": 160, "frames": 9, "cols": 9, "fps": 18, "anchor": [80, 88], "hit_frame": 0, "still": 1, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"}
   },
   "params": {
     "seal_at": [

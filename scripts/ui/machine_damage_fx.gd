@@ -51,6 +51,7 @@ func _init() -> void:
 	_skin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_skin.material = _mat
 	_fx.name = "Fx"
+	_fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # taśmy w macie
 	_fx.draw.connect(_draw_fx)
 	_sign.name = "Sign"
 	_sign.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

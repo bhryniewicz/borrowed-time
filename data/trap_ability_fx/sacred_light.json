@@ -1,7 +1,7 @@
 {
   "_note": "Efekt umiejętności OŚLEPIENIE (scripts/ui/trap_abilities/sacred_light.gd) · ROBOCZE. params: czasy w s; *_r, ray_from, ray_len w px świata; ray_part – długość kreski jako część drogi; still_alpha – siła przy „Ogranicz ruch”; eyes_*, boss_eyes_* – ułamek wysokości stwora",
   "tapes": {
-    "cast": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_cast.png", "frame_w": 192, "frames": 10, "fps": 20, "anchor": [96, 80], "hit_frame": 5, "still": 5, "scale": 1, "layer": "over", "loop": false, "filter": "nearest"}
+    "cast": {"texture": "res://assets/sprites/v3/roj/ability_sacred_light_cast.png", "frame_w": 192, "frames": 10, "fps": 20, "anchor": [96, 80], "hit_frame": 5, "still": 5, "scale": 1, "layer": "over", "loop": false, "filter": "linear"}
   },
   "params": {"glow_r": 84, "glow_alpha": 0.3, "glow_s": 0.25, "rays": 16, "ray_from": 44, "ray_len": 190, "ray_part": 0.4, "ray_s": 0.3, "ray_alpha": 0.75, "beam_s": 0.25, "beam_alpha": 0.8, "glint_r": 14, "glint_s": 0.3, "glint_delay_s": 0.05, "still_alpha": 0.5, "eyes_side": 0.08, "eyes_down": 0.17, "boss_eyes_side": 0.22, "boss_eyes_down": 0.22, "boss_scale": 2}
 }

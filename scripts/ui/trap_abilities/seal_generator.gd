@@ -47,8 +47,8 @@ static func _chips(ci: Control, u: float, ctx: RefCounted, at: Vector2) -> void:
 		var d := Vector2.from_angle(TAU * i / CHIPS + 0.4) * 34.0 * sqrt(u) + Vector2(0, 18.0 * u * u)
 		var px := 6.0 if u < 0.5 else 4.0
 		var at_px: Vector2 = ctx.snapped2(at + d)
-		ci.draw_rect(Rect2(at_px - Vector2(2, 2), Vector2(px + 4, px + 4)), Pal.VOID)
-		ci.draw_rect(Rect2(at_px, Vector2(px, px)), Pal.STEEL if i % 3 != 0 else Pal.ALARM)
+		ctx.dot(ci, Rect2(at_px - Vector2(2, 2), Vector2(px + 4, px + 4)), Pal.VOID)
+		ctx.dot(ci, Rect2(at_px, Vector2(px, px)), Pal.STEEL if i % 3 != 0 else Pal.ALARM)
 
 
 class Wall:
@@ -190,10 +190,10 @@ class Wall:
 	## Cios: jasne cięcie w poprzek pieczęci.
 	func _spark(foot: Vector2) -> void:
 		var at := foot - Vector2(12, SPARK_Y)
-		for i in 7:
-			draw_rect(Rect2(at + Vector2(i * 4.0, i * 4.0), Vector2(6, 4)), Pal.BONE)
+		ctx.wedge(self, at + Vector2(14, 14), at, 6.0, Pal.BONE)
+		ctx.wedge(self, at + Vector2(13, 13), at + Vector2(30, 28), 6.0, Pal.BONE)
 		for d: Vector2 in [Vector2(-8, 4), Vector2(26, 6), Vector2(-4, 22), Vector2(30, 32)]:
-			draw_rect(Rect2(at + d, Vector2(4, 4)), Pal.ALARM)
+			ctx.dot(self, Rect2(at + d, Vector2(4, 4)), Pal.ALARM)
 
 	## Czas działania: czerwona szyna u podstawy zbiega się do środka ściany.
 	func _rail() -> void:

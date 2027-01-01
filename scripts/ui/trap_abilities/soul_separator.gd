@@ -76,4 +76,4 @@ func _thread(ctx: RefCounted, from: Vector2, to: Vector2) -> void:
 				var k := float(i) / n
 				var at: Vector2 = ctx.snapped2(from.lerp(to, k) + Vector2(sag * sin(k * TAU), 0))
 				var tint := Pal.VOID if pass_i == 0 else (Pal.BONE if i > b - 3 else Pal.GRACE)
-				ci.draw_rect(Rect2(at - Vector2(px, px) * 0.5, Vector2(px, px)), tint))
+				ctx.dot(ci, Rect2(at - Vector2(px, px) * 0.5, Vector2(px, px)), tint))

@@ -1,11 +1,11 @@
 {
   "tapes": {
-    "brain_a": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_a.png", "frame_w": 336, "frame_h": 224, "frames": 8, "cols": 4, "fps": 9, "anchor": [168, 112], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
-    "brain_b": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_b.png", "frame_w": 288, "frame_h": 192, "frames": 8, "cols": 4, "fps": 9, "anchor": [144, 96], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
-    "brain_c": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_c.png", "frame_w": 224, "frame_h": 160, "frames": 8, "cols": 4, "fps": 9, "anchor": [112, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
-    "charge": {"file": "res://assets/sprites/v3/roj/spellfx_storm_charge.png", "frame_w": 240, "frame_h": 240, "frames": 14, "cols": 7, "fps": 15, "anchor": [120, 192], "hit_frame": 1, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"},
-    "drip": {"file": "res://assets/sprites/v3/roj/spellfx_storm_drip.png", "frame_w": 48, "frame_h": 64, "frames": 6, "cols": 6, "fps": 12, "anchor": [24, 40], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix"},
-    "splat": {"file": "res://assets/sprites/v3/roj/spellfx_storm_splat.png", "frame_w": 112, "frame_h": 64, "frames": 9, "cols": 9, "fps": 12, "anchor": [56, 40], "hit_frame": 0, "still": 3, "scale": 1, "layer": "ground", "blend": "mix"}
+    "brain_a": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_a.png", "frame_w": 336, "frame_h": 224, "frames": 8, "cols": 4, "fps": 9, "anchor": [168, 112], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"},
+    "brain_b": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_b.png", "frame_w": 288, "frame_h": 192, "frames": 8, "cols": 4, "fps": 9, "anchor": [144, 96], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"},
+    "brain_c": {"file": "res://assets/sprites/v3/roj/spellfx_storm_brain_c.png", "frame_w": 224, "frame_h": 160, "frames": 8, "cols": 4, "fps": 9, "anchor": [112, 80], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"},
+    "charge": {"file": "res://assets/sprites/v3/roj/spellfx_storm_charge.png", "frame_w": 240, "frame_h": 240, "frames": 14, "cols": 7, "fps": 15, "anchor": [120, 192], "hit_frame": 1, "still": 3, "scale": 1, "layer": "ground", "blend": "mix", "filter": "linear"},
+    "drip": {"file": "res://assets/sprites/v3/roj/spellfx_storm_drip.png", "frame_w": 48, "frame_h": 64, "frames": 6, "cols": 6, "fps": 12, "anchor": [24, 40], "hit_frame": 0, "still": 0, "scale": 1, "layer": "board", "blend": "mix", "filter": "linear"},
+    "splat": {"file": "res://assets/sprites/v3/roj/spellfx_storm_splat.png", "frame_w": 112, "frame_h": 64, "frames": 9, "cols": 9, "fps": 12, "anchor": [56, 40], "hit_frame": 0, "still": 3, "scale": 1, "layer": "ground", "blend": "mix", "filter": "linear"}
   },
   "params": {
     "clouds": [

@@ -8,10 +8,13 @@
 #   puff_px – wielkość kłębów; rise – px/s w górę; spin – rad/s krążenia;
 #   trail – jaka część mgły zostaje na sali za idącym bossem; lag_s, lag_max – spóźnienie (s, px);
 #   grain – px kratki; steps – progi krycia; thick_s – jak szybko gęstnieje; fade_s – rozwiewanie po śmierci.
+#   mat – true: płaskie, okrągłe kłęby z konturem (shaders/boss_mist_mat.gdshader) zamiast szumu z rastrem.
+#   shader – własny shader mgły bossa z tymi samymi polami (ścieżka res://), zamiast wspólnego.
 # `thicken()` woła skrypt efektów bossa (np. pełna kolba). „Ogranicz ruch”: nieruchoma mgła, bez spóźniania.
 extends Control
 
 const SHADER := preload("res://shaders/boss_mist.gdshader")
+const SHADER_MAT := preload("res://shaders/boss_mist_mat.gdshader")
 const DATA := "res://data/boss_fx/%s.json"
 const STILL_T := 7.0  # klatka przy „Ogranicz ruch”
 const PLAIN: Array[String] = ["density", "base", "puff_px", "rise", "spin", "trail", "grain", "steps", "tint",
@@ -55,7 +58,9 @@ func setup(cfg: Dictionary, px: Vector2) -> void:
 	var box := Rect2(-side, -reach.y * 1.3, side * 2.0, reach.y * 1.6)
 	for front: bool in [false, true]:
 		var m := ShaderMaterial.new()
-		m.shader = SHADER
+		m.shader = SHADER_MAT if bool(cfg.get("mat", false)) else SHADER
+		if cfg.has("shader"):
+			m.shader = load(str(cfg["shader"])) as Shader
 		m.set_shader_parameter(&"noise", _tile())
 		for k: String in ["shade", "body", "light"]:
 			m.set_shader_parameter(StringName("c_" + k), Color(str(cfg[k])))

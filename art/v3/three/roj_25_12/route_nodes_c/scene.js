@@ -341,6 +341,19 @@ function wagerCoin() {
   ext(null, 1, .8, 'gold', 0, 0, 6.4, { shape: oval(9, 13) });
   ext([[0, -8.4], [4, 0], [0, 8.4], [-4, 0]], .6, .3, 'grip', 0, 0, 8.6, { r: [0, 0, -.34] });
 }
+/** Przegrupowanie: mosiężna zębatka, a na niej na ukos gruby klucz płaski – przerwa przy Maszynach. */
+function regroup() {
+  const N = 8, p = [];
+  for (let i = 0; i < N; i++) for (const [d, r] of [[-.3, 15.2], [-.2, 20.6], [.2, 20.6], [.3, 15.2]]) { const a = Math.PI * 2 * (i + .5) / N + d; p.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  ext(p, 3, 1.4, 'gold', 0, 0, 0, { t: 2 });
+  disc(8.6, .8, 'ink', 0, 0, 5.4);
+  const jaw = [[4.2, -27], [10, -22.6], [11.4, -14.6], [8, -8.4], [4.4, -5.4], [4.4, 11]];
+  const left = jaw.map(([x, y]) => [-x, y]);
+  const ring = []; for (let i = 0; i <= 28; i++) { const a = .55 + (Math.PI * 2 - 1.1) * i / 28; ring.push([Math.sin(a) * 8.6, 18 - Math.cos(a) * 8.6]); }
+  const turn = { r: [0, 0, -.78] };
+  ext([...jaw, ...ring, ...left.reverse(), [-4.2, -18], [0, -14.8], [4.2, -18]], 3, 1.6, 'steel', 0, 0, 8, { t: 2, ...turn });
+  disc(3.9, .8, 'ink', -18 * Math.sin(.78), 18 * Math.cos(.78), 14);
+}
 // ---------------------------------------------------------------- bossowie, 4 zestawy (01.01.2027): ten sam motyw rośnie mini-boss → boss piętra → boss
 const eyes = (p, mat, z, x = 0, y = 0) => same(() => { for (const s of [-1, 1]) ext(p.map(([a, b]) => [s * a, b]), .6, .2, mat, x, y, z); });
 const sides = (pts, r, mat, z, e) => { for (const s of [-1, 1]) horn(pts.map(([x, y]) => [s * x, y]), r, mat, z, e); };
@@ -518,6 +531,7 @@ else if (kind.startsWith('cap')) {
   if (kind === 'bad_horseshoe') at(W / 2, mid + .8, .9, badHorseshoe);
   if (kind === 'bad_raven') at(W / 2, mid + .4, .88, badRaven);
   if (kind === 'bad_cat') at(W / 2, mid + 2.6, .94, badCat);
+  if (kind === 'regroup') at(W / 2, mid + .8, .84, regroup);
   if (kind.startsWith('event_')) at(W / 2, mid + 2.4, .86, () => firmDoor(kind === 'event_sulphur'));
   const g = new T.Group();
   for (const m of scene.children.filter((q) => !old.has(q))) g.add(m);
