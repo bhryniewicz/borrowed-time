@@ -12763,6 +12763,306 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_fence_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_fence_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_fence_move",
+      "file": "assets/sprites/v3/encounter/encounter_fence_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_fence_light",
+      "file": "assets/sprites/v3/encounter/encounter_fence_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_fence_depth",
+      "file": "assets/sprites/v3/encounter/encounter_fence_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_fence_hour",
+      "file": "assets/sprites/v3/encounter/encounter_fence_hour.png",
+      "size": [
+        95,
+        114
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        999,
+        117,
+        95,
+        114
+      ]
+    },
+    {
+      "id": "encounter_fence_minute",
+      "file": "assets/sprites/v3/encounter/encounter_fence_minute.png",
+      "size": [
+        171,
+        138
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        947,
+        180,
+        171,
+        138
+      ]
+    },
+    {
+      "id": "encounter_fence_charm",
+      "file": "assets/sprites/v3/encounter/encounter_fence_charm.png",
+      "size": [
+        49,
+        65
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        345,
+        589,
+        49,
+        65
+      ]
+    },
+    {
+      "id": "encounter_fence_chain",
+      "file": "assets/sprites/v3/encounter/encounter_fence_chain.png",
+      "size": [
+        73,
+        109
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        365,
+        464,
+        73,
+        109
+      ]
+    },
+    {
+      "id": "encounter_fence_lantern",
+      "file": "assets/sprites/v3/encounter/encounter_fence_lantern.png",
+      "size": [
+        88,
+        189
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        746,
+        375,
+        88,
+        189
+      ]
+    },
+    {
+      "id": "encounter_fence_fingers",
+      "file": "assets/sprites/v3/encounter/encounter_fence_fingers.png",
+      "size": [
+        72,
+        54
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        525,
+        684,
+        72,
+        54
+      ]
+    },
+    {
+      "id": "encounter_fence_head",
+      "file": "assets/sprites/v3/encounter/encounter_fence_head.png",
+      "size": [
+        138,
+        171
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        470,
+        455,
+        138,
+        171
+      ]
+    },
+    {
+      "id": "encounter_fence_arm",
+      "file": "assets/sprites/v3/encounter/encounter_fence_arm.png",
+      "size": [
+        77,
+        115
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        628,
+        597,
+        77,
+        115
+      ]
+    },
+    {
+      "id": "encounter_fence_hand",
+      "file": "assets/sprites/v3/encounter/encounter_fence_hand.png",
+      "size": [
+        85,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        650,
+        542,
+        85,
+        92
+      ]
+    },
+    {
+      "id": "encounter_fence_crystal",
+      "file": "assets/sprites/v3/encounter/encounter_fence_crystal.png",
+      "size": [
+        51,
+        87
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        671,
+        498,
+        51,
+        87
+      ]
+    },
+    {
+      "id": "encounter_fence_plate",
+      "file": "assets/sprites/v3/encounter/encounter_fence_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_fence.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_wager_bg",
       "file": "assets/sprites/v3/encounter/encounter_wager.webp",
       "size": [
@@ -12891,6 +13191,240 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_bad_saboteur_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_saboteur_move",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_saboteur_light",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_saboteur_depth",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_saboteur_spokes",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_spokes.png",
+      "size": [
+        104,
+        105
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1134,
+        517,
+        104,
+        105
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_chain",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_chain.png",
+      "size": [
+        99,
+        218
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        613,
+        126,
+        99,
+        218
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_vial",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_vial.png",
+      "size": [
+        55,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        288,
+        576,
+        55,
+        84
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_flask",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_flask.png",
+      "size": [
+        64,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        576,
+        461,
+        64,
+        108
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_arm",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_arm.png",
+      "size": [
+        177,
+        115
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        464,
+        434,
+        177,
+        115
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_head",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_head.png",
+      "size": [
+        107,
+        107
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        460,
+        364,
+        107,
+        107
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_vat",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_vat.png",
+      "size": [
+        239,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        531,
+        560,
+        239,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_saboteur_plate",
+      "file": "assets/sprites/v3/encounter/encounter_bad_saboteur_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_saboteur.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_bad_escape_bg",
       "file": "assets/sprites/v3/encounter/encounter_bad_escape.webp",
       "size": [
@@ -12984,7 +13518,13 @@
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
       "note": "ożywienie ilustracji (LivingArt): wycinek: łapa",
       "display_scale": 1.0,
-      "filter": "linear"
+      "filter": "linear",
+      "art_box": [
+        540,
+        320,
+        272,
+        240
+      ]
     },
     {
       "id": "encounter_bad_escape_arm",
@@ -13000,7 +13540,13 @@
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
       "note": "ożywienie ilustracji (LivingArt): wycinek: przedramię",
       "display_scale": 1.0,
-      "filter": "linear"
+      "filter": "linear",
+      "art_box": [
+        520,
+        300,
+        180,
+        180
+      ]
     },
     {
       "id": "encounter_bad_escape_head",
@@ -13016,13 +13562,19 @@
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
       "note": "ożywienie ilustracji (LivingArt): wycinek: głowa z rogami",
       "display_scale": 1.0,
-      "filter": "linear"
+      "filter": "linear",
+      "art_box": [
+        360,
+        190,
+        220,
+        220
+      ]
     },
     {
       "id": "encounter_bad_escape_rig",
       "file": "assets/sprites/v3/encounter/encounter_bad_escape_rig.png",
       "size": [
-        1672,
+        836,
         470
       ],
       "scale": 1,
@@ -13030,7 +13582,7 @@
       "category": "Lada",
       "status": "placeholder",
       "source": "art/v3/living_art/gen_encounter_bad_escape.py",
-      "note": "ożywienie ilustracji (LivingArt): mapa stawów: lewa połowa palec i zgięcia, prawa udział łapy, ramienia, głowy",
+      "note": "ożywienie ilustracji (LivingArt): mapa stawów: R palec, G luz nasady, B luz kolanka",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -13067,6 +13619,38 @@
       "filter": "linear"
     },
     {
+      "id": "living_art_bits",
+      "file": "assets/sprites/v3/living_art/living_art_bits.png",
+      "size": [
+        512,
+        256
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/kit.py",
+      "note": "wspólne dla ożywionych ilustracji (LivingArt): drobiny 4 × 2: pyłek, iskra, kropla, rozprysk, 2 kartki, popiół, poświata",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "living_art_puffs",
+      "file": "assets/sprites/v3/living_art/living_art_puffs.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/kit.py",
+      "note": "wspólne dla ożywionych ilustracji (LivingArt): 4 malowane kłęby dymu, 2 × 2",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_bad_drum_bg",
       "file": "assets/sprites/v3/encounter/encounter_bad_drum.webp",
       "size": [
@@ -13083,6 +13667,394 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_bad_drum_streak2",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_streak2.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        837,
+        651,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel2b",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel2b.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        837,
+        651,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel2a",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel2a.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        837,
+        651,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_streak1",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_streak1.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        696,
+        639,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel1b",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel1b.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        696,
+        639,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel1a",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel1a.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        696,
+        639,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_streak0",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_streak0.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        546,
+        620,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel0b",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel0b.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        546,
+        620,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_reel0a",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_reel0a.png",
+      "size": [
+        104,
+        210
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        546,
+        620,
+        104,
+        210
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_drum_move",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_drum_light",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_drum_depth",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_drum_tail",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_tail.png",
+      "size": [
+        112,
+        139
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        354,
+        374,
+        112,
+        139
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_head",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_head.png",
+      "size": [
+        189,
+        186
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        669,
+        176,
+        189,
+        186
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_arm",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_arm.png",
+      "size": [
+        172,
+        91
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        500,
+        257,
+        172,
+        91
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_hammer",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_hammer.png",
+      "size": [
+        202,
+        209
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        459,
+        74,
+        202,
+        209
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_fore",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_fore.png",
+      "size": [
+        83,
+        164
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        493,
+        169,
+        83,
+        164
+      ]
+    },
+    {
+      "id": "encounter_bad_drum_plate",
+      "file": "assets/sprites/v3/encounter/encounter_bad_drum_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_drum.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_bad_clockmaker_bg",
       "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker.webp",
       "size": [
@@ -13096,6 +14068,312 @@
       "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_zegarmistrz.webp); art/v3/gen_encounter_bad.py",
       "note": "tło złego eventu – Zegarmistrz oszust: ogon usunięty, tarcza zielono-niebieska (prośba autora)",
       "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_clockmaker_frame",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_frame.png",
+      "size": [
+        136,
+        393
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        949,
+        189,
+        136,
+        393
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_stones",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_stones.png",
+      "size": [
+        463,
+        391
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        969,
+        550,
+        463,
+        391
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_clockmaker_light",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_clockmaker_depth",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_bad_clockmaker_gear_up",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_gear_up.png",
+      "size": [
+        243,
+        243
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        940,
+        277,
+        243,
+        243
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_gear_low",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_gear_low.png",
+      "size": [
+        320,
+        322
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1017,
+        619,
+        320,
+        322
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_hour",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_hour.png",
+      "size": [
+        259,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        557,
+        331,
+        259,
+        212
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_minute",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_minute.png",
+      "size": [
+        435,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        479,
+        181,
+        435,
+        237
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_torso",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_torso.png",
+      "size": [
+        436,
+        414
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        141,
+        336,
+        436,
+        414
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_arm_low",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_arm_low.png",
+      "size": [
+        197,
+        221
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        482,
+        407,
+        197,
+        221
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_arm_up",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_arm_up.png",
+      "size": [
+        148,
+        155
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        452,
+        367,
+        148,
+        155
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_head",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_head.png",
+      "size": [
+        172,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        332,
+        267,
+        172,
+        172
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_front",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_front.png",
+      "size": [
+        483,
+        752
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        949,
+        189,
+        483,
+        752
+      ]
+    },
+    {
+      "id": "encounter_bad_clockmaker_plate",
+      "file": "assets/sprites/v3/encounter/encounter_bad_clockmaker_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_bad_clockmaker.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
@@ -14485,6 +15763,38 @@
       "note": "mapa ruchu tła menu (shaders/menu_alive.gdshader): R blask świec, G światło okien, B mgła",
       "filter": "linear",
       "display_scale": 2.0
+    },
+    {
+      "id": "menu_office_plate",
+      "file": "assets/sprites/v3/menu/menu-office-plate.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/menu_anim/gen_menu_parts.py",
+      "note": "tło menu z domalowanym tłem pod wyciętymi częściami (shaders/menu_alive.gdshader)",
+      "filter": "linear",
+      "display_scale": 1.0
+    },
+    {
+      "id": "menu_office_parts",
+      "file": "assets/sprites/v3/menu/menu-office-parts.png",
+      "size": [
+        512,
+        512
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/menu_anim/gen_menu_parts.py",
+      "note": "atlas wyciętych części tła menu: koło przy oknie, głowy i ręce urzędników, pieczątka, pióro (MenuBackdrop.PARTS)",
+      "filter": "linear",
+      "display_scale": 1.0
     },
     {
       "id": "ui_arrow_fwd",
@@ -18237,9 +19547,9 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
-      "filter": "nearest"
+      "filter": "linear"
     },
     {
       "id": "boss_mini_idle",
@@ -18277,7 +19587,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -18316,7 +19626,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -18350,7 +19660,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -18387,7 +19697,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -18432,7 +19742,7 @@
       "loop_px": 100.0,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {

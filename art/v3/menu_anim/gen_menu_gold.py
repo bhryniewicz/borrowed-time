@@ -8,6 +8,7 @@ import numpy as np
 from gen_menu_masks import CANDLES, DIR, H, W, X, Y, blur, smooth
 
 GOLD = np.array([1.0, 0.66, 0.24], np.float32)  # odcień światła (R, G, B) – Pal.GOLD rozgrzane do świecy
+SOFT = 4.0  # px: rozmycie świecy i płomienia
 HALO = 0.12  # dołożona poświata, żeby świece naprawdę świeciły na złoto
 
 
@@ -42,6 +43,11 @@ def main():
         art.append(v + (1 - np.clip(v, 0, 1)) * halo * GOLD[c])
     noise = np.random.default_rng(1).random((H, W), np.float32) - 0.5  # poświata bez pasków
     im = np.stack(art[::-1], -1) * 255 + (noise * np.clip(halo * 40, 0, 1))[..., None]
+    # świece tak samo zamglone jak reszta obrazu (autor: „muszą być bardziej rozmazane”)
+    haze = blur(im, SOFT)
+    for x, top, base, reach, k in CANDLES:
+        near = np.exp(-((X - x) / 30) ** 4 - ((Y - (top + base) / 2 + 4) / 34) ** 4)[..., None]
+        im = im * (1 - near) + haze * near
     cv2.imwrite(DIR + "menu-office-gold.png", np.uint8(np.clip(np.round(im), 0, 255)))
 
 

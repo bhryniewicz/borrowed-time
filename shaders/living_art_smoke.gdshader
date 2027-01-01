@@ -2,10 +2,11 @@
 // R jasność, G ile wolno poza szkło, A krycie.
 shader_type canvas_item;
 
-uniform sampler2D smoke_map : filter_linear, repeat_disable; // R w szkle, G poza szkłem
+uniform sampler2D smoke_map : filter_linear, repeat_disable; // R pełno, G razy `out` źródła
 uniform sampler2D plate : filter_linear, repeat_disable;
 uniform vec2 art_px = vec2(1672.0, 941.0);
 uniform vec2 air_at = vec2(0.0);
+uniform vec4 own_air = vec4(0.0); // rgb, a = 1: własna barwa zamiast pobranej z obrazu
 uniform float flash = 0.0;
 
 varying vec2 at;
@@ -18,7 +19,7 @@ void vertex() {
 
 void fragment() {
 	vec4 puff = texture(TEXTURE, UV);
-	vec3 air = textureLod(plate, air_at / art_px, 0.0).rgb;
+	vec3 air = mix(textureLod(plate, air_at / art_px, 0.0).rgb, own_air.rgb, own_air.a);
 	vec2 room = texture(smoke_map, at).rg;
 	vec3 here = textureLod(plate, at, 0.0).rgb;
 	// kłąb: cień spodu i światło wierzchu, zmieszane z barwą miejsca, żeby siedział w obrazie

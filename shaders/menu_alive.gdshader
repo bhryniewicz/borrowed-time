@@ -3,10 +3,17 @@
 // Mapy: art/v3/menu_anim/gen_menu_masks.py. Liczby: balance.json → ui.menu_anim.
 shader_type canvas_item;
 
+const int PARTS = 15;
+
 uniform sampler2D depth_map : filter_linear, repeat_disable; // głębia, faza świecy, język płomienia
 uniform sampler2D sway_map : filter_linear, repeat_disable; // tkaniny, oddech, faza
 uniform sampler2D light_map : filter_linear, repeat_disable; // świece, okna, mgła
 uniform sampler2D fog : filter_linear, repeat_enable;
+uniform sampler2D plate : filter_linear, repeat_disable; // ta sama ilustracja z tłem domalowanym pod częściami
+uniform sampler2D parts : filter_linear, repeat_disable; // wycięte części: koło, głowy, ręce z papierami
+uniform vec4 part_box[PARTS]; // miejsce na ilustracji: x, y, szer., wys. (px)
+uniform vec4 part_at[PARTS]; // róg w atlasie x, y; oś obrotu x, y (px)
+uniform vec4 part_pose[PARTS]; // cos i sin obrotu, przesunięcie x, y (px)
 uniform float loop = 0.0;
 uniform float loop_s = 120.0;
 uniform float amount = 0.0;
@@ -26,11 +33,11 @@ uniform vec2 pan = vec2(0.0); // przesunięcie całego kadru (px)
 uniform float over = 0.0; // zapas kadru (ułamek)
 uniform vec4 flames[4]; // knot świecy x, y (px), wielkość, faza
 uniform float flame_h = 34.0; // wysokość dorysowanego języka ognia (px)
+uniform float flame_lit = 0.75; // jasność języka ognia
 uniform float halo = 0.2; // pulsująca poświata świec
 uniform float beam = 0.1; // smugi światła z okien
 uniform float gust = 0.0; // podmuch: −1…1, kładzie płomienie i tkaniny
 uniform vec2 dim_lamp = vec2(-1.0, 0.0); // która świeca mruga, jak mocno
-uniform vec2 passer = vec2(-999.0, 0.0); // cień za oknem: x (px), siła
 uniform vec2 sheet_at = vec2(0.0); // lecąca kartka: środek (px)
 uniform vec4 sheet_axes = vec4(1.0, 0.0, 0.0, 1.0); // jej boki (px)
 uniform float sheet_a = 0.0;
@@ -64,7 +71,7 @@ float speck(vec2 px, float size, float seed) {
 	vec2 at = vec2(a, b) * 0.5 + 0.25 + 0.16 * vec2(wave(11.0, a), wave(8.0, b));
 	float r = length(fract(g) - at) * size;
 	float lit = max(0.0, 0.35 + 0.65 * wave(5.0 + 4.0 * a, b));
-	return step(0.3, hash(id + 3.1)) * lit * (1.0 - smoothstep(0.2, 1.7 + 2.2 * b * b, r));
+	return step(0.3, hash(id + 3.1)) * lit * 0.45 * (1.0 - smoothstep(0.0, 3.5 + 3.5 * b * b, r));
 }
 
 // smuga z okna: równoległobok w dół w prawo, rozmyty coraz mocniej, z cieniami szprosów
@@ -77,12 +84,21 @@ float shaft(vec2 p, float x0, float x1, float y0, float cross_) {
 		* smoothstep(-0.25, 0.25, down) * (1.0 - smoothstep(0.35, 1.0, down));
 }
 
-// przechodzień za szybą: kaptur i barki
-float figure(vec2 p) {
-	float head = length((p - vec2(0.0, 215.0)) / vec2(36.0, 48.0));
-	float w = mix(30.0, 84.0, smoothstep(235.0, 340.0, p.y));
-	float body = max(abs(p.x) / w, (296.0 - p.y) / 90.0);
-	return 1.0 - smoothstep(0.72, 1.12, min(head, body));
+// ilustracja z częściami ustawionymi w pozach: sztywny obrót wokół osi, bez rozciągania
+vec3 scene(vec2 at) {
+	vec3 col = texture(plate, at / ART).rgb;
+	vec2 size = vec2(textureSize(parts, 0));
+	for (int i = 0; i < PARTS; i++) {
+		vec4 pose = part_pose[i];
+		vec2 d = at - part_at[i].zw - pose.zw;
+		vec2 q = vec2(d.x * pose.x + d.y * pose.y, d.y * pose.x - d.x * pose.y) + part_at[i].zw - part_box[i].xy;
+		if (q.x < 0.5 || q.y < 0.5 || q.x > part_box[i].z - 0.5 || q.y > part_box[i].w - 0.5) {
+			continue;
+		}
+		vec4 c = textureLod(parts, (q + part_at[i].xy) / size, 0.0);
+		col = mix(col, c.rgb, c.a);
+	}
+	return col;
 }
 
 void fragment() {
@@ -100,7 +116,7 @@ void fragment() {
 	vec2 rim = min(px, ART - px);
 	off *= smoothstep(0.0, EDGE, rim.x) * smoothstep(0.0, EDGE, rim.y) * amount;
 	vec2 at = px - off; // to miejsce ilustracji
-	vec3 art = texture(TEXTURE, at / ART).rgb;
+	vec3 art = scene(at);
 	vec3 col = art;
 	vec2 away = abs(scr - quiet.xy) - quiet.zw;
 	float open_air = smoothstep(0.0, 50.0, max(away.x, away.y));
@@ -115,22 +131,18 @@ void fragment() {
 	haze *= haze < 0.0 ? 0.4 : 1.0; // przerwy nie robią czarnych dziur
 	col += (col + AIR) * haze * mist * lm.b;
 
-	// okna: za szybą suną chmury i czasem ktoś przechodzi, światło oddycha
+	// okna: za szybą suną chmury, światło oddycha
 	float cloud = texture(fog, q * vec2(0.55, 0.3) + vec2(-loop * 6.0, 0.3)).r - 0.5;
-	float shade = figure(vec2(at.x - passer.x, at.y)) * passer.y;
 	float sky = 1.0 + window_light * (cloud * 2.2 + 0.35 * wave(9.0, 0.0));
 	col *= mix(1.0, max(sky, 0.25), lm.g);
 
 	// smugi z okien kładą się w głąb sali
 	float ray = shaft(px, 340.0, 386.0, 300.0, 0.0) + shaft(px, 468.0, 606.0, 300.0, 0.35);
-	ray *= max(sky, 0.2) * (1.0 - 0.4 * passer.y * step(300.0, passer.x) * step(passer.x, 640.0));
+	ray *= max(sky, 0.2);
 	ray *= 0.75 + 0.5 * texture(fog, q * vec2(1.2, 0.7) + vec2(loop * 2.0, -loop)).r;
 	col += BEAM * ray * beam;
-	// cień tylko w świetle okna, nigdy jaśniejszy od tego, co już ciemne (szprosy, sprzęty przed oknem)
-	float pane = smoothstep(325.0, 345.0, at.x) * (1.0 - smoothstep(600.0, 620.0, at.x)) * (1.0 - smoothstep(440.0, 560.0, at.y));
-	col = mix(col, min(col, vec3(0.1, 0.14, 0.125)), 0.85 * shade * pane);
 
-	// świece: każda miga własnym rytmem, poświata razem z nią; języki ognia dorysowane na knotach
+	// świece: każda miga własnym rytmem, poświata razem z nią; ogień to miękka plama bez krawędzi, jak w zamglonej ilustracji
 	float f = 0.4 * wave(1.9, dm.g) + 0.3 * wave(0.83, dm.g * 2.0) + 0.3 * wave(0.37, dm.g * 5.0);
 	float warm = clamp((art.r - art.b) * 6.0, 0.0, 1.0);
 	float lit = 1.0;
@@ -145,13 +157,14 @@ void fragment() {
 		float beat = 0.45 * wave(1.3, c.w) + 0.3 * wave(0.61, c.w * 3.0) + 0.25 * wave(0.29, c.w * 7.0);
 		float out_ = float(i) == dim_lamp.x ? dim_lamp.y : 0.0;
 		float h = flame_h * c.z * (1.0 + 0.28 * beat - 0.3 * abs(gust)) * (1.0 - 0.75 * out_);
-		float t = clamp(-d.y / h, 0.0, 1.0);
-		float lean = h * (0.16 * wave(1.7, c.w * 2.0) + 0.1 * wave(0.53, c.w - t * 0.5) + 0.5 * gust) * t * sqrt(t);
-		float w = h * 0.25 * (sqrt(t + 0.03) * (1.0 - t) * 2.2 + 0.02);
-		float x = abs(d.x - lean);
-		float body = (1.0 - smoothstep(w * 0.35, w + 1.5, x)) * step(-h, d.y) * smoothstep(5.0, 0.0, d.y);
-		float core = body * (1.0 - smoothstep(0.0, w * 0.75 + 0.5, x)) * (1.0 - smoothstep(0.3, 0.9, t));
-		fire = max(fire, (gold * 1.25 * body + vec3(0.25, 0.3, 0.28) * core) * (1.0 - 0.5 * out_));
+		float up = -d.y / h;
+		float t = clamp(up, 0.0, 1.0);
+		float lean = h * (0.16 * wave(1.7, c.w * 2.0) + 0.1 * wave(0.53, c.w - t * 0.5) + 0.3 * gust) * t * sqrt(t);
+		float x = (d.x - lean) / (3.0 + h * mix(0.3, 0.2, t));
+		float y = (up - 0.38) / 0.42;
+		float body = exp(-x * x - y * y * (y > 0.0 ? 0.9 : 1.3));
+		float aura = exp(-dot(d + vec2(-lean, h * 0.4), d + vec2(-lean, h * 0.4)) / (h * h * 0.75));
+		fire += (gold * (flame_lit * body + 0.3 * aura) + vec3(0.08, 0.09, 0.06) * body * body) * (1.0 - 0.7 * out_);
 		float reach = 62.0 * c.z;
 		float glow = exp(-r2 / (2.0 * reach * reach)) + 0.6 * exp(-r2 / (2.0 * 400.0 * c.z * c.z));
 		col += gold * glow * halo * c.z * (0.5 + 0.75 * beat) * (1.0 - out_);
@@ -159,7 +172,7 @@ void fragment() {
 	}
 	col *= 1.0 + lm.r * warm * candle * f;
 	col *= mix(1.0, lit, warm);
-	col = max(col, fire);
+	col = 1.0 - (1.0 - clamp(col, 0.0, 1.0)) * (1.0 - min(fire, vec3(0.95)));
 
 	// kurz widać tylko w świetle
 	float motes = speck(px + look * 1.5, CELL, 1.0) + speck(px + look * 2.5 + 31.0, CELL * 1.5, 2.0);

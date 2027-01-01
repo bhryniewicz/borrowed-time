@@ -1,0 +1,81 @@
+{
+  "_note": "Ucieczka z kapsuły: dym kłębi się w szkle i wylewa, demon powoli sięga, palec po palcu zaciska łapę, co 15 s uderza w szkło i zjeżdża pazurami. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_bad_escape.py.",
+  "maps": "encounter_bad_escape",
+  "air_at": [700, 760],
+  "bubbles": 0.3,
+  "events": {
+    "strike": {"every_s": 15, "at_s": 6, "hits_s": [1.02], "shake_px": 7, "flash": 1.3, "flash_px": 150,
+      "at_px": [735, 430], "ripple_px": 12},
+    "flare": {"every_s": 15, "at_s": 1.5}
+  },
+  "curves": {
+    "away": [[0, 0], [0.9, 1], [2.7, 1], [4.3, 0]],
+    "wind": [[0, 0], [0.81, 1], [0.9, 1], [1.02, 0]],
+    "slam": [[0.9, 0], [1.02, 1], [2.7, 1], [4.3, 0]],
+    "rake": [[1.3, 0], [2.3, 1], [2.7, 1], [4.3, 0]],
+    "scrape": [[1.3, 0], [2.3, 1], [2.7, 0]],
+    "lunge": [[0.45, 0], [1.02, 1], [2.7, 1], [4.9, 0]]
+  },
+  "motions": {
+    "finger": [
+      {"do": "hold", "bend": [-4.55, -8.4], "hush": ["strike", "away"]},
+      {"do": "rise", "every_s": 7.5, "phase": -0.22, "pow": 1.5, "bend": [17.55, 32.4], "hush": ["strike", "away"]},
+      {"do": "sway", "every_s": 2.4, "late": -3, "bend": [1.56, 2.88], "hush": ["strike", "away"]},
+      {"do": "hold", "event": "strike", "keys": "wind", "pow": 2, "bend": [5.85, 10.8]},
+      {"do": "hold", "event": "strike", "keys": "slam", "pow": 2, "bend": [-9.1, -16.8]},
+      {"do": "hold", "event": "strike", "keys": "rake", "pow": 2, "bend": [19.5, 36]}
+    ]
+  },
+  "layers": [
+    {
+      "name": "arm", "file": "arm", "pivot": [650, 420], "hinge": [545, 420, 655, 420], "depth": 0.9,
+      "motion": [
+        {"do": "rise", "every_s": 7.5, "px": [26, -8], "deg": -7, "grow": 0.07, "hush": ["strike", "away"]},
+        {"do": "rise", "every_s": 5, "phase": 0.25, "px": [0, -5.6]},
+        {"do": "hold", "event": "strike", "keys": "wind", "px": [-22.8, 2.4], "deg": 9},
+        {"do": "hold", "event": "strike", "keys": "slam", "px": [38, -4], "deg": -9, "grow": 0.07},
+        {"do": "hold", "event": "strike", "keys": "rake", "px": [-10, 34], "deg": 13},
+        {"do": "sway", "every_s": 0.0909, "event": "strike", "keys": "scrape", "px": [0, 1.2]}
+      ]
+    },
+    {
+      "name": "head", "file": "head", "pivot": [482, 345], "hinge": [480, 392, 480, 318], "depth": 0.6,
+      "eyes": [[477.5, 310, 8, 6], [513.5, 317, 6.5, 5]],
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "deg": 2.625, "hush": ["strike", "lunge"]},
+        {"do": "sway", "every_s": 3.75, "phase": 0.159, "deg": 0.875, "hush": ["strike", "lunge"]},
+        {"do": "sway", "every_s": 7.5, "phase": -0.0955, "px": [4, 0]},
+        {"do": "rise", "every_s": 3.75, "phase": 0.25, "px": [0, 2]},
+        {"do": "hold", "event": "strike", "keys": "lunge", "px": [12, 7], "deg": 5, "eyes": 1},
+        {"do": "hold", "event": "flare", "keys": [[0, 0], [0.5, 1], [0.9, 1], [2.2, 0]], "eyes": 1}
+      ]
+    },
+    {"name": "finger0", "file": "hand", "piece": 0, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[684, 388], [704, 367], [726, 348]], "late": 0.0},
+    {"name": "finger1", "file": "hand", "piece": 1, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[716, 405], [752, 400], [788, 445]], "late": 0.06},
+    {"name": "finger2", "file": "hand", "piece": 2, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[738, 436], [742, 474], [728, 540]], "late": 0.12},
+    {"name": "finger3", "file": "hand", "piece": 3, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[738, 436], [758, 470], [777, 519]], "late": 0.12},
+    {"name": "finger4", "file": "hand", "piece": 4, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[682, 462], [683, 490], [664, 527]], "late": 0.18, "gain": -1},
+    {"name": "finger5", "file": "hand", "piece": 5, "parent": "arm", "attach": [662, 420], "motion": "finger",
+      "chain": [[622, 430], [588, 443], [571, 478]], "late": 0.24, "gain": -1}
+  ],
+  "lights": [{"at": [583, 235], "r": 14, "force": 0.45}],
+  "smoke": [
+    {"from": [480, 800, 210, 50], "go": [20, -430], "size": [90, 190], "n": 16, "life_s": 10, "alpha": 0.5, "light": 1.0,
+      "out": 0, "seed": 0},
+    {"from": [430, 560, 220, 160], "go": [-30, -330], "size": [70, 140], "n": 9, "life_s": 12, "alpha": 0.34, "light": 0.72,
+      "out": 0, "seed": 1},
+    {"from": [560, 850, 130, 20], "go": [60, -260], "size": [60, 150], "n": 7, "life_s": 7.5, "alpha": 0.42, "light": 1.05,
+      "out": 0.5, "seed": 0, "over": true},
+    {"from": [735, 640, 8, 190], "go": [230, -170], "size": [40, 170], "n": 18, "life_s": 8.6, "alpha": 0.42, "light": 0.88,
+      "out": 1, "seed": 2},
+    {"from": [700, 850, 50, 12], "go": [330, 10], "size": [60, 190], "n": 13, "life_s": 10, "alpha": 0.42, "light": 0.82,
+      "out": 1, "seed": 1, "over": true},
+    {"from": [784, 300, 3, 3], "go": [200, -130], "size": [14, 90], "n": 16, "life_s": 2.8, "burst_s": 5, "alpha": 0.34,
+      "light": 0.95, "out": 1, "seed": 3}
+  ]
+}

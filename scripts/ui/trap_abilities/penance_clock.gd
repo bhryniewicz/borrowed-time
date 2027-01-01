@@ -20,18 +20,21 @@ void vertex() {
 	at = VERTEX;
 }
 void fragment() {
-	vec2 q = floor(at / 6.0) * 6.0 + 3.0;
-	float d = length((q - center) * vec2(1.0, 2.0));
-	if (d > front) {
+	float d = length((at - center) * vec2(1.0, 2.0));
+	float aa = max(fwidth(d), 0.01);
+	float back = front - d;
+	if (back < -aa) {
 		discard;
 	}
 	vec3 c = textureLod(screen_tex, SCREEN_UV, 0.0).rgb;
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
 	vec3 g = mix(mix(vec3(l), c, keep), pale.rgb, 0.14);
-	float back = front - d;
-	float band = step(back, 12.0) * 0.8 + step(12.0, back) * step(back, 60.0) * 0.28
-		+ step(60.0, back) * step(back, 150.0) * 0.12;
-	COLOR = vec4(mix(g, bright.rgb, band), 1.0);
+	// czoło jak farba w macie: ciemny kontur, przygaszony jasny pas, dwa płaskie stopnie
+	vec3 col = mix(g, bright.rgb, 0.08 * (1.0 - smoothstep(150.0 - aa, 150.0 + aa, back)));
+	col = mix(col, mix(g, bright.rgb, 0.2), 1.0 - smoothstep(60.0 - aa, 60.0 + aa, back));
+	col = mix(col, mix(g, bright.rgb, 0.5), 1.0 - smoothstep(14.0 - aa, 14.0 + aa, back));
+	col = mix(col, g * 0.2, 1.0 - smoothstep(5.0 - aa, 5.0 + aa, back));
+	COLOR = vec4(col, smoothstep(-aa, aa, back));
 }
 """
 ## Szarość figury: wyblakły ekran przycięty do sylwetki stwora (alfa jego tekstury), jaśniejszy niż posadzka za nim.
@@ -324,7 +327,6 @@ class Stopped:
 
 	func _arrow(at: Vector2, col: Color) -> void:
 		var half := (ARROW_W - 1) * 0.5
-		for pass_i in 2:
-			for i in ARROW_W:
-				var b := Rect2(at + Vector2((i - half) * PX - PX * 0.5, absf(i - half) * PX), Vector2(PX, PX * 2.0))
-				draw_rect(b.grow(2.0) if pass_i == 0 else b, Pal.VOID if pass_i == 0 else col)
+		var tip := PackedVector2Array([at + Vector2(-half, half) * PX, at, at + Vector2(half, half) * PX])
+		draw_polyline(tip, Pal.VOID, PX * 2.0 + 3.0, true)
+		draw_polyline(tip, col, PX * 1.4, true)

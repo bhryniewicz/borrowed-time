@@ -1,0 +1,102 @@
+{
+  "_note": "Sabotażysta: buja kolbą nad kadzią, co 15 s podnosi ją, wstrząsa, wsadza do kadzi – bucha para, maszyna drży, on odskakuje i trzęsie się ze śmiechu. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_bad_saboteur.py.",
+  "maps": "encounter_bad_saboteur",
+  "air_at": [555, 560],
+  "breath_px": 6,
+  "sway_px": 6,
+  "sway_s": 6,
+  "flow_px": 70,
+  "flow_s": 6,
+  "eye_glow": 0.7,
+  "mist": 0.45,
+  "mist_back": 0.35,
+  "events": {
+    "spike": {"every_s": 15, "at_s": 5, "hits_s": [2.3], "shake_px": 7, "flash": 0.8, "at_px": [620, 560], "flash_px": 130, "ripple_px": 8}
+  },
+  "curves": {
+    "away": [[0, 0], [0.7, 1], [5.6, 1], [7.2, 0]],
+    "raise": [[0, 0], [0.8, 1], [1.95, 1.15], [2.25, 0]],
+    "jiggle": [[0.7, 0], [0.9, 1], [1.7, 1], [1.9, 0]],
+    "dip": [[2.0, 0], [2.3, 1], [2.75, 1], [3.1, 0]],
+    "recoil": [[2.4, 0], [3.0, 1], [5.4, 0.85], [7.0, 0]],
+    "laugh": [[3.1, 0], [3.5, 1], [5.0, 1], [5.9, 0]],
+    "rattle": [[2.25, 0], [2.4, 1], [5.5, 0.35], [8.5, 0]]
+  },
+  "layers": [
+    {"name": "spokes", "file": "spokes", "pivot": [1191, 571], "depth": 0.5,
+      "motion": [
+        {"do": "sway", "every_s": 12, "deg": 50},
+        {"do": "sway", "every_s": 0.15, "event": "spike", "keys": "rattle", "deg": 3}
+      ]},
+    {"name": "chain", "file": "chain", "pivot": [661, 104], "hinge": [661, 108, 661, 165], "depth": 0.4,
+      "chain": [[661, 150], [661, 205], [661, 262], [661, 325]],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 3.5, "bend": [1.5, 1.5, 2]},
+        {"do": "sway", "every_s": 1.67, "event": "spike", "keys": "rattle", "deg": 3, "bend": [2, 3, 5]}
+      ]},
+    {"name": "vial", "file": "vial", "pivot": [326, 590], "depth": 0.55, "hinge": [328, 584, 322, 602],
+      "motion": [
+        {"do": "sway", "every_s": 3, "deg": 6},
+        {"do": "sway", "every_s": 0.5, "event": "spike", "keys": "laugh", "deg": 7}
+      ]},
+    {"name": "arm", "file": "arm", "pivot": [485, 492], "hinge": [472, 496, 538, 488], "depth": 0.55,
+      "chain": [[556, 480], [626, 464]], "soft": [-14, 14],
+      "motion": [
+        {"do": "rise", "every_s": 6, "deg": -7, "bend": [-10], "hush": ["spike", "away"]},
+        {"do": "sway", "every_s": 2.5, "deg": 1, "bend": [2.5], "hush": ["spike", "away"]},
+        {"event": "spike", "keys": "raise", "deg": -8, "bend": [-17]},
+        {"do": "sway", "every_s": 0.2, "event": "spike", "keys": "jiggle", "deg": 1, "bend": [4]},
+        {"event": "spike", "keys": "dip", "deg": 11, "bend": [13]},
+        {"event": "spike", "keys": "recoil", "deg": -10, "bend": [-20], "px": [-6, 0]},
+        {"do": "sway", "every_s": 0.24, "event": "spike", "keys": "laugh", "px": [0, -3], "bend": [2.5]}
+      ]},
+    {"name": "flask", "file": "flask", "parent": "arm", "attach": [608, 476], "pivot": [610, 482], "depth": 0.55,
+      "breath_at": [606, 468],
+      "motion": [
+        {"do": "rise", "every_s": 6, "deg": 13, "hush": ["spike", "away"]},
+        {"do": "sway", "every_s": 2.5, "phase": -0.12, "deg": 9, "hush": ["spike", "away"]},
+        {"event": "spike", "keys": "raise", "deg": 18},
+        {"do": "sway", "every_s": 0.2, "phase": -0.2, "event": "spike", "keys": "jiggle", "deg": 11},
+        {"event": "spike", "keys": "dip", "deg": -18},
+        {"event": "spike", "keys": "recoil", "deg": 22},
+        {"do": "sway", "every_s": 0.48, "event": "spike", "keys": "laugh", "deg": 6}
+      ]},
+    {"name": "head", "file": "head", "pivot": [494, 440], "hinge": [482, 458, 508, 408], "depth": 0.55,
+      "eyes": [[536, 431, 4.5, 4.5]], "eye_rgb": [225, 190, 150],
+      "motion": [
+        {"do": "roam", "every_s": 7.5, "deg": 4, "px": [3, 2], "hush": ["spike", "away"]},
+        {"do": "rise", "every_s": 6, "phase": -0.06, "deg": -4, "hush": ["spike", "away"]},
+        {"event": "spike", "keys": "raise", "deg": -8, "px": [3, -3], "eyes": 0.5},
+        {"event": "spike", "keys": "dip", "deg": 5, "px": [5, 3], "eyes": 1},
+        {"event": "spike", "keys": "recoil", "deg": -15, "px": [-7, -2], "eyes": 0.6},
+        {"do": "sway", "every_s": 0.24, "phase": 0.2, "event": "spike", "keys": "laugh", "deg": 2, "px": [0, -3]}
+      ]},
+    {"name": "vat", "file": "vat", "depth": 0.55}
+  ],
+  "lights": [
+    {"at": [607, 540], "r": 20, "force": 0.5, "halo": 0.35, "rgb": [235, 135, 35], "on": "flask",
+      "motion": [{"light": 0.06}, {"do": "rise", "every_s": 3, "light": 0.16}, {"event": "spike", "keys": "jiggle", "light": 0.9},
+        {"event": "spike", "keys": "dip", "light": 1}]}
+  ],
+  "smoke": [
+    {"from": [965, 880, 170, 25], "go": [50, -290], "size": [80, 180], "n": 15, "life_s": 10, "alpha": 0.42, "light": 0.8},
+    {"from": [380, 700, 130, 130], "go": [20, -330], "size": [70, 150], "n": 9, "life_s": 12, "alpha": 0.3, "light": 0.8},
+    {"from": [672, 590, 45, 6], "go": [25, -250], "size": [26, 105], "n": 14, "life_s": 6, "alpha": 0.4, "light": 0.95,
+      "under": "flask", "out": 1},
+    {"from": [650, 590, 42, 6], "go": [95, -320], "size": [34, 130], "n": 22, "life_s": 4, "alpha": 0.45, "light": 1.1,
+      "event": "spike", "delay_s": 2.3, "spread_s": 0.9, "under": "flask"},
+    {"from": [695, 590, 30, 5], "go": [90, -240], "size": [30, 100], "n": 8, "life_s": 3.4, "alpha": 0.36, "light": 1,
+      "event": "spike", "delay_s": 2.35, "spread_s": 0.7, "under": "vat"},
+    {"from": [768, 392, 3, 3], "go": [-120, -50], "size": [10, 60], "n": 12, "life_s": 2.4, "burst_s": 7.5, "at_s": 2,
+      "alpha": 0.34, "light": 0.9},
+    {"from": [560, 905, 420, 15], "go": [110, -70], "size": [80, 180], "n": 14, "life_s": 12, "alpha": 0.32, "light": 0.55, "over": true}
+  ],
+  "bits": [
+    {"kind": "dust", "from": [620, 400, 330, 330], "go": [40, -130], "size": [3, 4], "n": 26, "life_s": 9, "alpha": 0.4,
+      "add": 1, "light": 1, "roam_px": 22},
+    {"kind": "drop", "from": [768, 396, 0, 0], "to_y": 446, "size": [4, 12], "n": 1, "life_s": 2, "burst_s": 5, "at_s": 1,
+      "alpha": 0.7},
+    {"kind": "glow", "from": [622, 578, 26, 3], "go": [30, -190], "fall": [20, 170], "size": [9, 4], "n": 9, "life_s": 1.3,
+      "event": "spike", "delay_s": 2.3, "spread_s": 0.35, "alpha": 0.4, "add": 1, "rgb": [235, 150, 60], "roam_px": 14, "under": "vat"}
+  ]
+}

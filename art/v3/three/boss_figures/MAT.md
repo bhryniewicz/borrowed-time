@@ -52,13 +52,20 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
 8. **Sprawdź:** `python3 -B _mat/plansza.py $B art/v3/archiwum_bossy_przed_matem/<boss> $W/przed_po.png idle:0 walk:6 attack:<hit> die:<n>`,
    film: `tests/scenes/boss_film_probe.tscn -- --boss=<id> --hp=9000`, testy `test_boss_figure_art`, `test_boss_look`, `test_boss_fx_<boss>`, harness `grafika`.
 
+## Mgła wokół bossa
+
+Sekcja `mist` w `data/boss_fx/<boss>.json`, pole `shader`: `res://shaders/boss_mist_plume.gdshader` – smugi kłębów i wał przy posadzce, trzy płaskie
+tony z konturem. Od odbioru 1.01.2027 używają go wszyscy matowi bossowie poza `angel_nimbus` (`mat: true`, drugi shader: `boss_mist_mat`, z przodu wygląda jak bańki).
+Ton środkowy ok. `#43…` w barwie bossa, światło o jeden stopień wyżej; `alpha` 0.68, `front_alpha` 0.6, `base` 0.8. Stare sekcje:
+`art/v3/archiwum_bossy_przed_matem/wspolne/fx/mgla_przed_odbiorem_1_01.json`.
+
 ## Bossowie
 
 Sylwetka z `bufory.mjs` porównana z taśmą gry (idle 0, sama bryła bez uproszczeń): 0.93–0.99 = render gotowy do użycia.
 
 | Boss | `kadr` | Zgodność | Na co uważać |
 | --- | --- | --- | --- |
-| iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent`; para: `mat_fx.py --gra`, kontur całej chmury rysuje `scripts/ui/boss_fx/iron_stoker.gd`; mgiełka: pole `mat` w sekcji `mist` (`shaders/boss_mist_mat.gdshader`, może go użyć każdy boss) |
+| iron_stoker | 486, 405, 227, 380 | – | zrobiony (pilot); taśmy dodatkowe `charge`, `vent`; para: `mat_fx.py --gra`, kontur całej chmury rysuje `scripts/ui/boss_fx/iron_stoker.gd`; mgła: patrz niżej |
 | triple_seven | 576, 400, 288, 390 | 0.97 | **zrobiony** (`mat_hook.py`, `poza.mjs` = pola pozy z tablicami, `mat_fx.py` = znaki umiejętności rysowane wprost; `grubiej` dla kul z `surf` ma znak odwrotny); symbole bębnów i napis: `mat_hook.py`; okna bębnów w `data/boss_fx/triple_seven.json` bez zmian |
 | angel_sulphur | 672, 500, 352, 484 | – | zrobiony (31.12.2026); przed `--gra` uruchom `angel_sulphur_v4/mat_sprzataj.py <wynik>`; klapy i wyrzut żaru maluje `mat_hook.py`; `a` ma 6 liczb na wierzchołek – `bufory.mjs` to przelicza |
 | angel_nimbus | 928, 672, 448, 624 | 0.94 | **zrobiony** (31.12.2026, źródło w `angel_nimbus_v4/mat/`); po `--gra`: `mat/piorun.py` (pioruny jako łamane kliny, rysowane na gotowych taśmach) i `mat/aura.py` (dwa przygaszone stopnie; gra aury nie rysuje) – 1.01.2027 |

@@ -1,48 +1,61 @@
 # LivingArt – ożywia ilustrację w dowolnym TextureRect, nie zmieniając samego obrazu (autor 1.01.2027: „spróbujmy
-# zanimować jedną z grafik na eventy”, potem „żeby dym był bardziej animowany, żeby potwór ruszał ręką”).
-# Obraz porusza shaders/living_art.gdshader z map `<mapy>_depth/_move/_light`; części postaci (`parts`: ramię, głowa,
-# łapa) to wycinki nad domalowanym tłem `<mapy>_plate`, zginane przez living_art_layer.gdshader; dym rysuje
-# living_art_smoke.gd. Następna ilustracja = jej mapy i wycinki (generator w art/v3/living_art/) i wpis
-# w balance.json → ui.living_art.pictures; wpis może nadpisać każdą liczbę wspólną.
-#   LivingArt.attach(obraz, &"encounter_bad_escape_bg")  – null, gdy ilustracja nie ma wpisu albo ruch jest wyłączony
+# zanimować jedną z grafik na eventy”, potem: wszystkie eventy w tym samym stylu). Każda ilustracja ma własny plik
+# data/living_art/<id ilustracji>.json (pola: art/v3/living_art/README.md), który nadpisuje wspólne liczby
+# balance.json → ui.living_art, oraz własne mapy i wycinki `<maps>_…` z generatora art/v3/living_art/gen_<nazwa>.py.
+# Obraz porusza shaders/living_art.gdshader, wycinki postaci i przedmiotów (`layers`) living_art_layer.gd nad
+# domalowanym tłem `<maps>_plate`, dym living_art_smoke.gd, drobiny living_art_bits.gd.
+#   LivingArt.attach(obraz, &"encounter_bad_escape_bg")  – null, gdy ilustracja nie ma pliku albo ruch jest wyłączony
 # „Ogranicz ruch”: obraz bez materiału i bez warstw, dokładnie jak plik. Nic nie liczy, nie czyta stanu gry.
 extends Control
 
 const SHADER := preload("res://shaders/living_art.gdshader")
-const LAYER := preload("res://shaders/living_art_layer.gdshader")
+const MOVES := preload("res://scripts/ui/living_art_moves.gd")
+const LAYER := preload("res://scripts/ui/living_art_layer.gd")
 const SMOKE := preload("res://scripts/ui/living_art_smoke.gd")
+const BITS := preload("res://scripts/ui/living_art_bits.gd")
 const CFG := "ui.living_art"
+const DIR := "res://data/living_art/%s.json"
 const FOG := &"boss_splash_fog"
-const MAPS: Array[String] = ["depth", "move", "light", "plate", "rig", "smoke", "puffs", "hand", "arm", "head"]
-const NUMBERS: Array[String] = ["loop_s", "breath_px", "breath_s", "sway_px", "sway_s", "flow_px", "flow_s", "mist",
-	"mist_back", "glow", "glow_s", "shafts", "bubbles", "ripple_px", "eye_glow", "blink_s"]
-const POINTS := {"sparks": 4, "eyes": 4}  # listy [x, y, …] w px ilustracji i ich miejsca w shaderze
-const PARTS := {"arm": Vector3(0, 1, 0), "head": Vector3(0, 0, 1), "hand": Vector3(1, 0, 0)}  # kanał mapy rig
-const CELL := 5.0  # oczko siatki wycinka (px ilustracji)
-# uderzenie w szkło: chwile (s) od początku zamachu
-const WIND := 0.9
-const HIT := 1.02
-const SCRATCH := Vector2(1.3, 2.3)
-const BACK := Vector2(2.7, 4.3)
+const PUFFS := &"living_art_puffs"  # wspólne kłęby, gdy ilustracja nie ma własnych
+const BITS_SHEET := &"living_art_bits"
+## Mapa, której ilustracja nie ma, to jednolity kolor: nic się nie rusza, dym widać wszędzie.
+const NEUTRAL: Dictionary[String, Color] = {"depth": Color(0.4, 0.0, 0.0), "move": Color8(128, 128, 0),
+	"light": Color(0.0, 0.0, 0.0), "smoke": Color(1.0, 1.0, 1.0), "rig": Color(0.0, 1.0, 1.0)}
+const NUMBERS: Array[String] = ["loop_s", "breath_px", "breath_s", "sway_px", "sway_s", "flame_px", "flame_s",
+	"flow_px", "flow_s", "mist", "mist_back", "glow", "glow_s", "shafts", "bubbles", "eye_glow", "blink_s"]
+const LIGHTS := 8  # miejsca w shaderze obrazu; w wycinku LAYER_LIGHTS
+const LAYER_LIGHTS := 4
+const EYES := 4
+const HALO := 0.35
+## Migotanie świecy, gdy światło nie ma własnego `motion`: [okres, siła], i stały dodatek.
+const CANDLE: Array[Vector2] = [Vector2(1.3, 0.36), Vector2(0.47, 0.24), Vector2(0.19, 0.2)]
+const CANDLE_BASE := 0.25
 
 ## Zegar wspólny: po powrocie na ekran ruch idzie dalej.
 static var clock := 0.0
+static var _blank: Dictionary[String, Texture2D] = {}
 
 ## Siła ruchu narasta od 0, więc na wejściu nic nie przeskakuje.
 var amount := 0.0
-var _set: Dictionary
+## Sekundy od wejścia na ekran (wskazówki i koła ruszają z namalowanego miejsca).
+var age := 0.0
+## Dane ilustracji scalone ze wspólnymi.
+var cfg: Dictionary
+var layers: Array[LAYER] = []
 var _pic: TextureRect
 var _mat := ShaderMaterial.new()
+var _moves: MOVES
 var _look := Vector2.ZERO
-var _parts: Dictionary[String, ShaderMaterial] = {}  # arm, head, hand0…hand5 (łapa to siatka na palec)
-var _smoke: Array[Node2D] = []
+var _emitters: Array[SMOKE] = []
+var _sources: Array[Dictionary] = []
 
 
 func _init(pic: TextureRect, values: Dictionary) -> void:
 	name = "LivingArt"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pic = pic
-	_set = values
+	cfg = values
+	_moves = MOVES.new(values)
 
 
 ## Ustawia zegar pętli (sondy).
@@ -50,12 +63,27 @@ static func seek(s: float) -> void:
 	clock = s
 
 
+## Dane ilustracji z jej pliku scalone ze wspólnymi; {} = ilustracja nieruchoma.
+static func config(id: StringName) -> Dictionary:
+	var path := DIR % id
+	if not FileAccess.file_exists(path):
+		return {}
+	var own: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not own is Dictionary:
+		push_warning("LivingArt: błąd w %s" % path)
+		return {}
+	var out: Dictionary = (DB.balance.get_value(CFG, {}) as Dictionary).merged(own, true)
+	out["maps"] = str(out.get("maps", String(id).trim_suffix("_bg")))
+	return out
+
+
 static func attach(pic: TextureRect, id: StringName) -> Node:
-	var all: Dictionary = DB.balance.get_value(CFG, {})
-	var own: Variant = (all.get("pictures", {}) as Dictionary).get(String(id))
-	if not bool(all.get("on", false)) or not own is Dictionary:
+	if not bool(DB.balance.get_value(CFG + ".on", false)):
 		return null
-	var n := new(pic, all.merged(own, true))
+	var values := config(id)
+	if values.is_empty():
+		return null
+	var n := new(pic, values)
 	pic.add_child(n)
 	return n
 
@@ -65,15 +93,12 @@ func _ready() -> void:
 	_fill(_mat)
 	_mat.set_shader_parameter(&"light_map", _map("light"))
 	_mat.set_shader_parameter(&"fog", UiAssets.texture(FOG))
-	_mat.set_shader_parameter(&"hit_at", _pair("hit_at"))
-	_add_smoke(false)
-	for part: String in PARTS:
-		if part != "hand":
-			_add_part(part)
-			continue
-		for i in (_set["fingers"] as Array).size():
-			_add_part(part, i)
-	_add_smoke(true)
+	for k: String in ["flow_up", "flow_side"]:
+		_mat.set_shader_parameter(StringName(k), _pair(k))
+	for values: Dictionary in cfg.get("layers", []):
+		_add_emitters(str(values["name"]))
+		_add_layer(values)
+	_add_emitters("")
 	_process(0.0)
 
 
@@ -85,56 +110,75 @@ func _fill(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter(&"art_px", _pic.texture.get_size())
 	mat.set_shader_parameter(&"air_at", _pair("air_at"))
 	for k in NUMBERS:
-		mat.set_shader_parameter(StringName(k), float(_set[k]))
-	for k: String in POINTS:
-		var at := PackedVector4Array()
-		for p: Array in _set.get(k, []):
-			at.append(Vector4(p[0], p[1], p[2], p[3]))
-		at.resize(POINTS[k])
-		mat.set_shader_parameter(StringName(k), at)
+		mat.set_shader_parameter(StringName(k), float(cfg[k]))
 
 
-func _add_part(part: String, finger := -1) -> void:
-	var box: Array = _set["parts"][part]
-	var mesh := PlaneMesh.new()
-	mesh.orientation = PlaneMesh.FACE_Z
-	mesh.size = Vector2(box[2], box[3])
-	mesh.subdivide_width = int(box[2] / CELL)
-	mesh.subdivide_depth = int(box[3] / CELL)
-	mesh.center_offset = Vector3(box[0] + box[2] * 0.5, box[1] + box[3] * 0.5, 0.0)
-	var mat := ShaderMaterial.new()
-	mat.shader = LAYER
-	_fill(mat)
-	mat.set_shader_parameter(&"rig_map", _map("rig"))
-	mat.set_shader_parameter(&"box", Vector4(box[0], box[1], box[2], box[3]))
-	mat.set_shader_parameter(&"follow", PARTS[part])
-	mat.set_shader_parameter(&"depth", float(_set["head_depth" if part == "head" else "hand_depth"]))
-	if part != "head":
-		mat.set_shader_parameter(&"eyes", PackedVector4Array([Vector4(), Vector4(), Vector4(), Vector4()]))
-	if finger >= 0:
-		var f: Array = _set["fingers"][finger]
-		mat.set_shader_parameter(&"finger", finger)
-		mat.set_shader_parameter(&"joints", Vector4(f[0], f[1], f[2], f[3]))
-		mat.set_shader_parameter(&"tip", Vector2(f[4], f[5]))
-	var node := MeshInstance2D.new()
-	node.name = part.capitalize() + ("" if finger < 0 else str(finger))
-	node.mesh = mesh
-	node.texture = _map(part)
-	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	node.material = mat
-	_parts[part if finger < 0 else part + str(finger)] = mat
+func _add_layer(values: Dictionary) -> void:
+	var node := LAYER.new(values, layer(str(values.get("parent", ""))), cfg.get("motions", {}), float(cfg["depth"]))
+	layers.append(node)
+	add_child(node)
+	if not values.has("file"):
+		return
+	var id := StringName("%s_%s" % [cfg["maps"], values["file"]])
+	_fill(node.mat)
+	node.show_art(UiAssets.texture(id), values.get("box", UiAssets.entry(id).get("art_box", [])), _map("rig"))
+	var eyes := PackedVector4Array()
+	for e: Array in values.get("eyes", []):
+		eyes.append(Vector4(e[0], e[1], e[2], e[3]))
+	eyes.resize(EYES)
+	node.mat.set_shader_parameter(&"eyes", eyes)
+	if values.has("eye_rgb"):
+		node.mat.set_shader_parameter(&"eye_tint", _tint(values["eye_rgb"]))
+
+
+## Wycinek po nazwie z pliku danych; null, gdy go nie ma.
+func layer(id: String) -> LAYER:
+	for l in layers:
+		if str(l.layer["name"]) == id:
+			return l
+	return null
+
+
+## Źródła dymu i drobin rysowane pod wycinkiem `under`; "" = nad wszystkimi.
+## Źródło bez `under` i `over` – za pierwszym wycinkiem.
+func _add_emitters(under: String) -> void:
+	var first := layers.is_empty() and under != ""
+	for list: String in ["smoke", "bits"]:
+		var all: Array = cfg.get(list, [])
+		for i in all.size():
+			var src: Dictionary = all[i]
+			var place := "" if bool(src.get("over", false)) else str(src.get("under", "*"))
+			if place == under or (place == "*" and (first or (cfg.get("layers", []) as Array).is_empty())):
+				_add_emitter(list, src, int(src.get("seed", i)))
+
+
+func _add_emitter(list: String, src: Dictionary, index: int) -> void:
+	var uniforms := {&"smoke_map": _map("smoke"), &"plate": _map("plate"), &"art_px": _pic.texture.get_size(),
+		&"air_at": _vec(src.get("air_at", cfg["air_at"]))}
+	if src.has("rgb"):
+		uniforms[&"own_air"] = _tint(src["rgb"])
+	var node: SMOKE
+	if list == "bits":
+		node = BITS.new(UiAssets.texture(BITS_SHEET), src, index, _moves, uniforms)
+	else:
+		var own := StringName("%s_puffs" % cfg["maps"])
+		node = SMOKE.new(UiAssets.texture(own if UiAssets.has_file(own) else PUFFS), src, index, _moves, uniforms)
+	_emitters.append(node)
+	_sources.append(src)
 	add_child(node)
 
 
-func _add_smoke(over: bool) -> void:
-	var own := (_set["smoke"] as Array).filter(func(s: Dictionary) -> bool: return bool(s.get("over", false)) == over)
-	_smoke.append(SMOKE.new(_map("puffs"), own, {&"smoke_map": _map("smoke"), &"plate": _map("plate"),
-		&"art_px": _pic.texture.get_size(), &"air_at": _pair("air_at")}))
-	add_child(_smoke[-1])
-
-
 func _map(tag: String) -> Texture2D:
-	return UiAssets.texture(StringName("%s_%s" % [_set["maps"], tag]))
+	var id := StringName("%s_%s" % [cfg["maps"], tag])
+	if UiAssets.has_file(id):
+		return UiAssets.texture(id)
+	if tag == "plate":
+		return _pic.texture  # nic nie jest wycięte
+	if not _blank.has(tag):
+		var img := Image.create(2, 2, false, Image.FORMAT_RGB8)
+		img.fill(NEUTRAL[tag])
+		_blank[tag] = ImageTexture.create_from_image(img)
+	return _blank[tag]
 
 
 func _process(delta: float) -> void:
@@ -145,91 +189,121 @@ func _process(delta: float) -> void:
 		return
 	_pic.material = _mat
 	scale = _pic.size / _pic.texture.get_size()
-	var loop_s := float(_set["loop_s"])
+	var loop_s := float(cfg["loop_s"])
 	clock = fposmod(clock + delta, loop_s)
-	amount = minf(amount + delta / maxf(float(_set["fade_s"]), 0.01), 1.0)
+	age += delta
+	_moves.clock = clock
+	_moves.age = age
+	amount = minf(amount + delta / maxf(float(cfg["fade_s"]), 0.01), 1.0)
 	var view := _pic.get_viewport_rect().size
 	var mouse := (_pic.get_viewport().get_mouse_position() / view * 2.0 - Vector2.ONE).clampf(-1.0, 1.0)
-	_look = _look.lerp(-mouse, 1.0 - exp(-delta * float(_set["look_ease"])))
-	var turn := TAU * clock / _every("drift_s")
-	var drift := Vector2(sin(turn), sin(turn * 2.0 + 0.8)) * _pair("drift_px")
-	var age := _strike() - HIT
-	var flash := 0.0
-	if age >= 0.0:
-		flash = float(_set["flash"]) * exp(-age * 3.4) * minf(age * 30.0, 1.0)
-		drift += Vector2(sin(age * 61.0), cos(age * 47.0)) * float(_set["shake_px"]) * exp(-age * 7.0)
-	for mat: ShaderMaterial in [_mat] + _parts.values():
+	_look = _look.lerp(-mouse, 1.0 - exp(-delta * float(cfg["look_ease"])))
+	var turn := TAU * clock / _moves.every(float(cfg["drift_s"]))
+	var look := _look * _pair("look_px") + Vector2(sin(turn), sin(turn * 2.0 + 0.8)) * _pair("drift_px")
+	var hit := _hits()
+	look += hit["shake"]
+	var flash := float(hit["flash"]) * amount
+	for l in layers:
+		l.pose(_moves, amount)
+	var mats: Array[ShaderMaterial] = [_mat]
+	mats.append_array(layers.map(func(l: LAYER) -> ShaderMaterial: return l.mat))
+	for mat in mats:
 		mat.set_shader_parameter(&"loop", clock / loop_s)
 		mat.set_shader_parameter(&"amount", amount)
-		mat.set_shader_parameter(&"look", _look * _pair("look_px") + drift)
-		mat.set_shader_parameter(&"push", float(_set["push"]) * (0.5 - 0.5 * cos(turn)))
-		mat.set_shader_parameter(&"flash", flash * amount)
-	_mat.set_shader_parameter(&"hit_age", age)
-	for s in _smoke:
-		s.call(&"show_at", clock, loop_s, float(_set["smoke_force"]) * smoothstep(0.0, 1.0, amount), flash * amount)
-	_pose_hand()
-	_pose_head()
+		mat.set_shader_parameter(&"look", look)
+		mat.set_shader_parameter(&"push", float(cfg["push"]) * (0.5 - 0.5 * cos(turn)))
+		mat.set_shader_parameter(&"flash", flash)
+	_light_up()
+	for i in _emitters.size():
+		var shift := Vector2.ZERO
+		if _sources[i].has("on"):
+			var from := _emitters[i].source_at()
+			shift = layer(_sources[i]["on"]).carry_at(from) * from - from
+		_emitters[i].show_at(float(cfg["smoke_force"]) * smoothstep(0.0, 1.0, amount), flash, shift * amount)
 
 
-## Łapa: powoli sięga i cofa się, palce się zaciskają; co `strike_s` zamach, uderzenie w szkło i zjazd pazurami.
-func _pose_hand() -> void:
-	var s := _strike()
-	var away := smoothstep(0.0, WIND, s) * (1.0 - smoothstep(BACK.x, BACK.y, s))
-	var wind := smoothstep(0.0, WIND * 0.9, s) * (1.0 - smoothstep(WIND, HIT, s))
-	var slam := smoothstep(WIND, HIT, s) * (1.0 - smoothstep(BACK.x, BACK.y, s))
-	var rake := smoothstep(SCRATCH.x, SCRATCH.y, s) * (1.0 - smoothstep(BACK.x, BACK.y, s))
-	var reach := (0.5 - 0.5 * cos(TAU * clock / _every("reach_s"))) * (1.0 - away)
-	var tremble := sin(clock * TAU * 11.0) * rake * (1.0 - smoothstep(SCRATCH.y, BACK.x, s))
-	var breath := Vector2(0.0, -0.8 * float(_set["breath_px"]) * (0.5 + 0.5 * sin(TAU * clock / _every("breath_s"))))
-	var go := _pair("reach_px") * reach + _pair("hit_px") * (slam - wind * 0.6) + _pair("rake_px") * rake + breath
-	go += Vector2(0.0, tremble * 1.2)
-	var deg := float(_set["reach_deg"]) * reach + float(_set["hit_deg"]) * (slam - wind) + float(_set["rake_deg"]) * rake
-	var grow := 1.0 + float(_set["reach_grow"]) * maxf(reach, slam)
-	var at := _pair("wrist")
-	var pose := Transform2D(0.0, at + go * amount) * Transform2D(deg_to_rad(deg) * amount,
-		Vector2.ONE * lerpf(1.0, grow, amount), 0.0, Vector2.ZERO) * Transform2D(0.0, -at)
-	_put("arm", pose)
-	var fingers: Array = _set["fingers"]
-	for i in fingers.size():
-		var way := float(fingers[i][6])
-		var late := float(fingers[i][7])
-		# powolne zaciśnięcie po wyciągnięciu, palec po palcu, i drobny niepokój
-		var wave := 0.5 - 0.5 * cos(TAU * (clock / _every("reach_s") - 0.22 - late))
-		var grip := lerpf(-0.35, 1.0, pow(wave, 1.5)) + 0.12 * sin(TAU * (clock / _every("fidget_s") + late * 3.0))
-		grip = lerpf(grip, -0.7 * slam + 0.45 * wind + 1.5 * rake, away)
-		_put("hand%d" % i, pose)
-		_parts["hand%d" % i].set_shader_parameter(&"curl", _pair("curl_deg") * deg_to_rad(grip * way * amount))
+## Uderzenia zdarzeń: wstrząs kadru i rozbłysk sumują się, krąg i plama światła idą z ostatniego.
+func _hits() -> Dictionary:
+	var out := {"shake": Vector2.ZERO, "flash": 0.0}
+	var last := -1.0
+	for id: String in _moves.events:
+		var e: Dictionary = _moves.events[id]
+		var t := _moves.since_hit(id)
+		if t < 0.0:
+			continue
+		out["flash"] += float(e.get("flash", 0.0)) * exp(-t * 3.4) * minf(t * 30.0, 1.0)
+		out["shake"] += Vector2(sin(t * 61.0), cos(t * 47.0)) * float(e.get("shake_px", 0.0)) * exp(-t * 7.0)
+		if e.has("at_px") and (last < 0.0 or t < last):
+			last = t
+			_mat.set_shader_parameter(&"hit_at", _vec(e["at_px"]))
+			_mat.set_shader_parameter(&"flash_px", float(e.get("flash_px", 150.0)))
+			_mat.set_shader_parameter(&"ripple_px", float(e.get("ripple_px", 0.0)))
+	_mat.set_shader_parameter(&"hit_age", last)
+	return out
 
 
-func _pose_head() -> void:
-	var s := _strike()
-	var lunge := smoothstep(WIND * 0.5, HIT, s) * (1.0 - smoothstep(BACK.x, BACK.y + 0.6, s))
-	var turn := TAU * clock / _every("head_s")
-	var deg := float(_set["head_deg"]) * (0.75 * sin(turn) + 0.25 * sin(turn * 2.0 + 1.0)) * (1.0 - lunge)
-	deg += float(_set["lunge_deg"]) * lunge
-	var go := _pair("head_px") * Vector2(sin(turn - 0.6), 0.5 + 0.5 * sin(turn * 2.0)) + _pair("lunge_px") * lunge
-	var at := _pair("neck")
-	_put("head", Transform2D(deg_to_rad(deg) * amount, at + go * amount) * Transform2D(0.0, -at))
-	var f := fposmod(clock - float(_set["flare_at"]), _every("flare_s"))
-	var flare := smoothstep(0.0, 0.5, f) * (1.0 - smoothstep(0.9, 2.2, f))
-	_parts["head"].set_shader_parameter(&"flare", maxf(flare, lunge))
+## Źródła światła: świeci tło wokół (i wycinki z `lit`), a światło przyczepione do wycinka (`on`) jedzie z nim.
+func _light_up() -> void:
+	var on_art: Array[Array] = []
+	var on_layer: Dictionary[String, Array] = {}
+	var all: Array = cfg.get("lights", [])
+	for i in all.size():
+		var s: Dictionary = all[i]
+		var at := _vec(s["at"])
+		var power := float(s["force"]) * _level(s, i)
+		var halo := HALO * float(s.get("halo", 1.0))
+		var tint := Color(0, 0, 0, 2.0) if s.get("rgb") is String else _tint(s.get("rgb", []))
+		var own := str(s.get("on", ""))
+		var now := at
+		if own != "":
+			now = layer(own).carry_at(at) * at
+			on_layer.get_or_add(own, []).append([Vector4(at.x, at.y, s["r"], power), tint, Vector2(halo, 1.0)])
+		on_art.append([Vector4(now.x, now.y, s["r"], power), tint, Vector2(halo, 0.0 if own != "" else 1.0)])
+		for id: String in s.get("lit", []):
+			on_layer.get_or_add(id, []).append([Vector4(now.x, now.y, s["r"], power), tint, Vector2(halo, 0.0)])
+	_put_lights(_mat, on_art, LIGHTS)
+	for id in on_layer:
+		_put_lights(layer(id).mat, on_layer[id], LAYER_LIGHTS)
 
 
-func _put(part: String, pose: Transform2D) -> void:
-	_parts[part].set_shader_parameter(&"pose", Basis(Vector3(pose.x.x, pose.x.y, 0.0),
-		Vector3(pose.y.x, pose.y.y, 0.0), Vector3(pose.origin.x, pose.origin.y, 1.0)))
+func _level(s: Dictionary, index: int) -> float:
+	var out := CANDLE_BASE
+	if s.has("motion"):
+		out = 0.0
+		for m: Dictionary in s["motion"]:
+			out += float(m.get("light", 1.0)) * _moves.value(m)
+		return out
+	var pace := float(s.get("pace", 1.0))
+	for i in CANDLE.size():
+		out += CANDLE[i].y * sin(TAU * (clock / _moves.every(CANDLE[i].x / pace) + index * 0.37 * (i + 1)))
+	return out
 
 
-## Sekundy od początku zamachu (uderzenie co `strike_s`, pierwsze w `strike_at` sekundzie pętli).
-func _strike() -> float:
-	return fposmod(clock - float(_set["strike_at"]), _every("strike_s"))
+static func _put_lights(mat: ShaderMaterial, rows: Array, places: int) -> void:
+	var lights := PackedVector4Array()
+	var tints := PackedVector4Array()
+	var kinds := PackedVector2Array()
+	for r: Array in rows:
+		var c: Color = r[1]
+		lights.append(r[0])
+		tints.append(Vector4(c.r, c.g, c.b, c.a))
+		kinds.append(r[2])
+	lights.resize(places)
+	tints.resize(places)
+	kinds.resize(places)
+	mat.set_shader_parameter(&"lights", lights)
+	mat.set_shader_parameter(&"light_tint", tints)
+	mat.set_shader_parameter(&"light_kind", kinds)
 
 
-## Okres wyrównany tak, by w pętli mieścił się całą liczbę razy.
-func _every(key: String) -> float:
-	var loop_s := float(_set["loop_s"])
-	return loop_s / maxf(roundf(loop_s / float(_set[key])), 1.0)
+## [r, g, b] w 0–255 jak w programie graficznym; puste = barwa pary (a = 0).
+static func _tint(rgb: Array) -> Color:
+	return Color(rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0, 1.0) if rgb.size() == 3 else Color(0, 0, 0, 0)
 
 
 func _pair(key: String) -> Vector2:
-	return Vector2(_set[key][0], _set[key][1])
+	return _vec(cfg[key])
+
+
+static func _vec(v: Array) -> Vector2:
+	return Vector2(v[0], v[1])

@@ -1,38 +1,49 @@
-# Kłęby dymu ożywionej ilustracji (LivingArt): malowane plamy płyną od źródła w górę, rosną i rzedną. Układ zależy
-# tylko od zegara pętli, więc pętla nie ma szwu. Źródło: {from: [x, y, rozrzut x, rozrzut y], go: [x, y] droga (px),
-# size: [początek, koniec], n: ile kłębów naraz, life_s, alpha, light: jasność, out: 0…1 ile widać poza szkłem,
-# burst_s: 0 = stale, inaczej co ile sekund wybuch trwający `life_s`, over: true = przed postacią}.
+# Kłęby dymu ożywionej ilustracji (LivingArt): malowane plamy płyną od źródła, rosną i rzedną. Jeden węzeł = jedno
+# źródło z listy `smoke`. Układ zależy tylko od zegara pętli, więc pętla nie ma szwu. Pola: art/v3/living_art/README.md.
+# living_art_bits.gd (kurz, iskry, krople, kartki) dziedziczy rozkład w czasie, a rysuje co innego.
 extends Node2D
 
 const SHADER := preload("res://shaders/living_art_smoke.gdshader")
+const MOVES := preload("res://scripts/ui/living_art_moves.gd")
 const SHEET := 2  # kłęby w pliku: 2 × 2
 const SPREAD := 0.7  # część życia kłębu, na którą rozkłada się wybuch
 
-var _at := 0.0
-var _loop_s := 60.0
+var _src: Dictionary
+var _seed := 0.0
 var _force := 0.0
-var _sources: Array
+var _shift := Vector2.ZERO  # o tyle przesunęło się źródło przyczepione do wycinka (`on`)
+var _moves: MOVES
 var _tex: Texture2D
 var _points: PackedVector2Array
 var _colors: PackedColorArray
 var _uvs: PackedVector2Array
 
 
-func _init(tex: Texture2D, sources: Array, uniforms: Dictionary) -> void:
+func _init(tex: Texture2D, source: Dictionary, index: int, moves: MOVES, uniforms: Dictionary) -> void:
 	_tex = tex
-	_sources = sources
+	_src = source
+	_seed = index * 97.0
+	_moves = moves
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
+	mat.shader = _shader()
 	for k: StringName in uniforms:
 		mat.set_shader_parameter(k, uniforms[k])
 	material = mat
 
 
-func show_at(clock: float, loop_s: float, force: float, flash: float) -> void:
-	_at = clock
-	_loop_s = loop_s
+func _shader() -> Shader:
+	return SHADER
+
+
+## `from` źródła w px ilustracji (bez rozrzutu).
+func source_at() -> Vector2:
+	return Vector2(_src["from"][0], _src["from"][1])
+
+
+func show_at(force: float, flash: float, shift := Vector2.ZERO) -> void:
 	_force = force
+	_shift = shift
 	(material as ShaderMaterial).set_shader_parameter(&"flash", flash)
 	queue_redraw()
 
@@ -42,20 +53,10 @@ func _draw() -> void:
 	_points.clear()
 	_colors.clear()
 	_uvs.clear()
-	for s in _sources.size():
-		var src: Dictionary = _sources[s]
-		var life := float(src["life_s"])
-		var burst := float(src.get("burst_s", 0.0))
-		var every := _loop_s / maxf(roundf(_loop_s / (burst if burst > 0.0 else life)), 1.0)
-		if burst <= 0.0:
-			life = every
-		var n := int(src["n"])
-		for i in n:
-			var lag := float(i) / n * (life * SPREAD if burst > 0.0 else life)
-			var t := fposmod(_at - lag, _loop_s)
-			var u := fmod(t, every) / life
-			if u < 1.0:
-				_puff(src, u, float(s * 97 + i * 13) + floorf(t / every) * 7.0)
+	if _src.has("event"):
+		_burst_of_event()
+	else:
+		_steady()
 	if _points.is_empty():
 		return
 	var order := PackedInt32Array()
@@ -65,6 +66,31 @@ func _draw() -> void:
 		PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
 
 
+func _steady() -> void:
+	var life := float(_src["life_s"])
+	var burst := float(_src.get("burst_s", 0.0))
+	var every := _moves.every(burst if burst > 0.0 else life)
+	if burst <= 0.0:
+		life = every
+	var n := int(_src["n"])
+	for i in n:
+		var lag := float(i) / n * (life * SPREAD if burst > 0.0 else life)
+		var t := fposmod(_moves.clock - lag - float(_src.get("at_s", 0.0)), _moves.loop_s)
+		var u := fmod(t, every) / life
+		if u < 1.0:
+			_puff(_src, u, _seed + i * 13.0 + floorf(t / every) * 7.0)
+
+
+## Wybuch `delay_s` po początku zdarzenia, rozłożony na `spread_s`.
+func _burst_of_event() -> void:
+	var t := _moves.since(_src["event"]) - float(_src.get("delay_s", 0.0))
+	var n := int(_src["n"])
+	for i in n:
+		var u := (t - float(i) / n * float(_src.get("spread_s", 0.15))) / float(_src["life_s"])
+		if u >= 0.0 and u < 1.0:
+			_puff(_src, u, _seed + i * 13.0)
+
+
 func _puff(src: Dictionary, u: float, key: float) -> void:
 	var from: Array = src["from"]
 	var go: Array = src["go"]
@@ -72,14 +98,15 @@ func _puff(src: Dictionary, u: float, key: float) -> void:
 	var a := _hash(key)
 	var b := _hash(key + 0.37)
 	var c := _hash(key + 0.71)
-	var k := 1.0 - pow(1.0 - u, 1.6) if float(src.get("burst_s", 0.0)) > 0.0 else u
+	var k := 1.0 - pow(1.0 - u, 1.6) if src.has("event") or float(src.get("burst_s", 0.0)) > 0.0 else u
 	var at := Vector2(from[0] + (a - 0.5) * 2.0 * from[2], from[1] + (b - 0.5) * 2.0 * from[3])
 	at += Vector2(go[0], go[1]) * k * lerpf(0.75, 1.2, c)
+	at += _shift * (1.0 - u)
 	var r := lerpf(big[0], big[1], k) * lerpf(0.75, 1.25, b)
 	at += Vector2(sin(u * TAU * 0.9 + a * TAU), 0.35 * cos(u * TAU * 0.7 + c * TAU)) * r * 0.35
 	var turn := (a - 0.5) + (b - 0.5) * u * 2.4
 	var fade := smoothstep(0.0, 0.22, u) * (1.0 - smoothstep(0.45, 1.0, u))
-	var col := Color(float(src["light"]), float(src["out"]), 0.0, float(src["alpha"]) * fade * _force)
+	var col := Color(float(src.get("light", 1.0)), float(src.get("out", 1.0)), 0.0, float(src["alpha"]) * fade * _force)
 	var x := Vector2.from_angle(turn) * r
 	var y := x.orthogonal() * -1.0
 	var cell := Vector2(floorf(a * SHEET), floorf(c * SHEET)) / SHEET

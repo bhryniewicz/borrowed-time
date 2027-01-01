@@ -1,0 +1,21 @@
+{
+  "_note": "Matowy wygląd (../MAT.md, README.md). Barwy NA EKRANIE: cień, środek, światło. `mat` – numery z figure.js, 14 = żarząca się krawędź rozpadu.",
+  "id": "boss_main",
+  "kadr": [864, 352, 432, 350],
+  "grupy": {
+    "szata": {"mat": [1], "tony": ["#30273f", "#4f4263", "#766789"], "krawedz": "#a99bb8"},
+    "peleryna": {"mat": [11], "tony": ["#3d3350", "#665a7b", "#9589a6"], "krawedz": "#c4bacf"},
+    "mrok": {"mat": [2], "tony": ["#15101a"], "bez_krawedzi": true, "drobne": true},
+    "skora": {"mat": [3], "tony": ["#6b4657", "#a67c84", "#d3aea9"], "krawedz": "#ecd2c8"},
+    "pas": {"mat": [4], "tony": ["#2d2838", "#463f54", "#6a6279"]},
+    "oczy": {"mat": [5], "tony": ["#ff7a2c", "#ffb04c", "#ffd98a"], "zar": true, "srodek_px": 3, "plomien": 0.2},
+    "czerwien": {"mat": [6], "tony": ["#6b1826", "#ab2e38", "#d55450"], "krawedz": "#f08a78"},
+    "stula": {"mat": [7], "tony": ["#8d727b", "#c9b0aa", "#efdcc8"], "krawedz": "#fbf0de"},
+    "blona": {"mat": [8], "tony": ["#3a1f3c", "#55304f", "#74455f"], "krawedz": "#8f5a70"},
+    "kosc": {"mat": [9], "tony": ["#7a1c29", "#ba3638", "#e26553"], "krawedz": "#f7a184"},
+    "szpony": {"mat": [10], "tony": ["#2f2637", "#54485c", "#85778a"], "drobne": true},
+    "krew": {"mat": [12], "tony": ["#7a1220", "#a91c2b", "#d23a3e"], "razem": true, "drobne": true},
+    "zar": {"mat": [14], "tony": ["#cc3a2c", "#f0703a", "#ffc070"], "zar": true, "razem": true, "srodek_px": 3, "bez_konturu": true}
+  },
+  "skrawek_px": 30
+}

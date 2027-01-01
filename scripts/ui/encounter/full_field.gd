@@ -3,7 +3,7 @@
 # Pasek trasy i menu to osobna nakładka RouteStop.
 extends Control
 
-const LIVING := preload("res://scripts/ui/living_art.gd")  # ruch ilustracji z ui.living_art.pictures
+const LIVING := preload("res://scripts/ui/living_art.gd")  # ruch ilustracji, która ma plik data/living_art/<id>.json
 const STAGE := Vector2(1920, 1080)
 const BG_FOCUS := Vector2(0.0, 0.5)  # pole węższe niż ilustracja: ucinany prawy brzeg, postać zostaje
 const ZOOM_FOCUS := Vector2(1.0, 0.5)  # `zoom`: powiększone tło przesuwa się w lewo

@@ -5,7 +5,7 @@
 # _light: R mgła w szkle i G mgła w tle, które płyną (0 przy konturach), B poświata mgły i snopów w tle
 # Demon jest rozcięty na wycinki (mocniejszy ruch, 1.01.2027): _plate to ilustracja bez głowy, przedramienia i łapy
 # z domalowaną mgłą, _head/_arm/_hand to wycinki z przezroczystością; złożone w spoczynku dają oryginał.
-# _rig  : lewa połowa R palec (nr·40), G luz nasady, B luz kolanka (0 = zrośnięte z dłonią); prawa R łapa, G ramię, B głowa
+# _rig  : R palec (nr·40, pole `piece`), G luz nasady, B luz kolanka (0 = zrośnięte z dłonią)
 # _smoke: gdzie widać kłęby – R w szkle, G poza szkłem; _puffs: 4 malowane kłęby dymu
 import sys
 
@@ -47,7 +47,7 @@ BACK = [
 HOSES = [[(730, 0), (750, 90), (820, 190), (950, 235), (1080, 215), (1180, 150), (1260, 70), (1300, 0)],
          [(1110, 160), (1190, 210), (1290, 255), (1420, 262), (1540, 235), (1610, 200)],
          [(1322, 0), (1335, 130), (1380, 210), (1440, 250)]]
-# palce: nasada, dalsze kolanko, pazur – te same punkty co ui.living_art.pictures.*.fingers
+# palce: nasada, dalsze kolanko, pazur – te same punkty co `chain` w data/living_art/encounter_bad_escape_bg.json
 FINGERS = [[(684, 388), (704, 367), (726, 348)], [(716, 405), (752, 400), (788, 445)],
            [(738, 436), (742, 474), (728, 540)], [(738, 436), (758, 470), (777, 519)],
            [(682, 462), (683, 490), (664, 527)], [(622, 430), (588, 443), (571, 478)]]
@@ -241,8 +241,7 @@ loose = []
 for same in (np.where(finger == 3, 2, finger), finger):  # w litej dłoni palce rozchodzą się łagodnie; 2 i 3 mają wspólną nasadę
     seam = (cv2.erode(np.uint8(same), np.ones((3, 3), np.uint8)) != same) & (solid > 0)
     loose.append(smooth(0, 18, cv2.distanceTransform(np.uint8(~seam), cv2.DIST_L2, 5)))
-rig = np.hstack([np.dstack([finger * 40.0, loose[0] * 255, loose[1] * 255]),
-                 np.dstack([np.full((H, W), 255.0), smooth(545, 655, X) * 255, (1 - smooth(318, 392, Y)) * 255])])
+rig = np.dstack([finger * 40.0, loose[0] * 255, loose[1] * 255])
 
 # --- kłęby: cztery plamy dymu, jasne od góry, z poszarpanym brzegiem ---
 PUFF = 256

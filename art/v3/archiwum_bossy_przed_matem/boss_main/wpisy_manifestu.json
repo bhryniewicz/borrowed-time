@@ -1,0 +1,212 @@
+[
+  {
+    "id": "boss_main",
+    "file": "assets/sprites/v3/cellar/boss_main.png",
+    "size": [
+      164,
+      101
+    ],
+    "scale": 4,
+    "display_scale": 4,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
+    "filter": "nearest"
+  },
+  {
+    "id": "boss_main_idle",
+    "file": "assets/anim/boss/boss_main_idle.png",
+    "category": "Animacje",
+    "size": [
+      672,
+      327
+    ],
+    "scale": 1,
+    "display_scale": 1.3333,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/creature.tres",
+    "animations": [
+      "boss_main_idle"
+    ],
+    "anchor": [
+      336,
+      327
+    ],
+    "figure_h": 303,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "boss_main_die",
+    "file": "assets/anim/boss/boss_main_die.png",
+    "category": "Animacje",
+    "size": [
+      840,
+      333
+    ],
+    "scale": 1,
+    "display_scale": 1.3333,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 10,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 4,
+    "gore": "blood",
+    "spriteframes": "assets/anim/boss/creature.tres",
+    "animations": [
+      "boss_main_die"
+    ],
+    "anchor": [
+      420,
+      333
+    ],
+    "figure_h": 303,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "boss_main_hit",
+    "file": "assets/anim/boss/boss_main_hit.png",
+    "category": "Animacje",
+    "size": [
+      672,
+      327
+    ],
+    "scale": 1,
+    "display_scale": 1.3333,
+    "filter": "linear",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "blood",
+    "spriteframes": "assets/anim/boss/creature.tres",
+    "animations": [
+      "boss_main_hit"
+    ],
+    "anchor": [
+      336,
+      327
+    ],
+    "figure_h": 303,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "boss_main_attack",
+    "file": "assets/anim/boss/boss_main_attack.png",
+    "category": "Animacje",
+    "size": [
+      720,
+      348
+    ],
+    "scale": 1,
+    "display_scale": 1.3333,
+    "filter": "linear",
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/creature.tres",
+    "animations": [
+      "boss_main_attack"
+    ],
+    "anchor": [
+      360,
+      348
+    ],
+    "figure_h": 303,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "boss_main_walk",
+    "file": "assets/anim/boss/boss_main_walk.png",
+    "category": "Animacje",
+    "size": [
+      672,
+      327
+    ],
+    "scale": 1,
+    "display_scale": 1.3333,
+    "filter": "linear",
+    "frames": 12,
+    "fps": 7.2,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/creature.tres",
+    "animations": [
+      "boss_main_walk"
+    ],
+    "anchor": [
+      336,
+      327
+    ],
+    "figure_h": 303,
+    "loop_px": 70.0,
+    "walk_px_s": 35,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/boss_figures/main/ (SDF -> farba bossy/kit/toy.py -> pack_same.py, 29.12.2026 – ROBOCZE)",
+    "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+  }
+]

@@ -93,7 +93,7 @@ def main():
         sway = np.maximum(sway, k * down * side)
     lamp = np.hypot((X - 1438) / 158, (Y - 165) / 60)
     lamp = np.maximum(1 - smooth(1.0, 1.45, lamp), smooth(0, 130, Y) * (1 - smooth(120, 170, Y)) * (1 - smooth(110, 165, abs(X - 1438))))
-    sway = np.maximum(sway, 0.7 * lamp)
+    sway = np.maximum(sway, 0.3 * lamp)  # ledwo – żeby nie kołysał się jak dzwon
 
     people = []
     for x, top, base, half, k in CLERKS:

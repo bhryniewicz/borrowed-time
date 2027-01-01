@@ -1,0 +1,212 @@
+[
+ {
+  "id": "boss_mini",
+  "file": "assets/sprites/v3/cellar/boss_mini.png",
+  "size": [
+   76,
+   93
+  ],
+  "scale": 3,
+  "display_scale": 3,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
+  "filter": "nearest"
+ },
+ {
+  "id": "boss_mini_idle",
+  "file": "assets/anim/boss/boss_mini_idle.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_idle"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_die",
+  "file": "assets/anim/boss/boss_mini_die.png",
+  "category": "Animacje",
+  "size": [
+   528,
+   306
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 10,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "hit_frame": 4,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_die"
+  ],
+  "anchor": [
+   264,
+   306
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_hit",
+  "file": "assets/anim/boss/boss_mini_hit.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 3,
+  "fps": 12,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_hit"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_attack",
+  "file": "assets/anim/boss/boss_mini_attack.png",
+  "category": "Animacje",
+  "size": [
+   400,
+   320
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   2,
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "hit_frame": 3,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_attack"
+  ],
+  "anchor": [
+   200,
+   320
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_walk",
+  "file": "assets/anim/boss/boss_mini_walk.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 12,
+  "fps": 6.5,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_walk"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "loop_px": 100.0,
+  "walk_px_s": 45,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/mini/ (bryła three.js + farba toy.py, 29.12.2026, ROBOCZE; wzór: bosscard_mini_boss)",
+  "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+ }
+]

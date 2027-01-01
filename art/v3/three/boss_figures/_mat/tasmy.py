@@ -29,7 +29,7 @@ HOOK = None
 if os.path.exists(BOSS + '/mat_hook.py'):
     sys.path.insert(0, BOSS)
     from mat_hook import farba as HOOK
-TAPES = {n: int(f) for n, f in re.findall(r"name: '(\w+)', frames: (\d+)", open(BOSS + '/ruch.js').read()) if f'{ID}_{n}' in MAN}
+TAPES = {n: int(f) for n, f in re.findall(r"name: '(\w+)', frames: (\d+)", open(next(f for f in (BOSS + '/ruch.js', BOSS + '/figure.js') if os.path.exists(f))).read()) if f'{ID}_{n}' in MAN}
 
 
 def job(b):

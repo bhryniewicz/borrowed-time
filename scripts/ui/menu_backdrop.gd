@@ -8,7 +8,11 @@
 # paralaksa za myszą), a nad świecami lecą iskry. Liczby: balance.json → ui.menu_anim. Ustawienia itp. – obraz stoi.
 # 1.01.2027, 2. podejście (autor: „większe animacje”, „lampy żółte zamiast czerwonych”): świece są złote w samym pliku
 # (art/v3/menu_anim/gen_menu_gold.py), więc także w Ustawieniach i Twórcach; ruch wyraźny: języki ognia, smugi z okien,
-# gęsta mgła, płynący kadr i rzadkie zdarzenia (podmuch, mrugnięcie świecy, cień za oknem, lecąca kartka).
+# gęsta mgła, płynący kadr i rzadkie zdarzenia (podmuch, mrugnięcie świecy, lecąca kartka).
+# 1.01.2027, 3. podejście (autor: świece „bardziej rozmazane”, „ten dzwon z tyłu jest zły”, „zegar”, „ludki niech coś
+# robią”): cień za oknem usunięty; ogień i iskry to miękkie plamy; koło przy oknie tyka jak zegar, a urzędnicy pracują –
+# wycięte części (PARTS, art/v3/menu_anim/gen_menu_parts.py) obracają się sztywno wokół stawów, tło jest pod nimi
+# domalowane. Ruchy: ui.menu_anim.moves. Druga kartka leci po prawej stronie.
 # „Ogranicz ruch”: obraz bez materiału, dokładnie jak plik.
 # Nic nie liczy, nie czyta stanu gry.
 class_name MenuBackdrop
@@ -29,12 +33,30 @@ const FLAMES: Array[Vector4] = [
 const PHASES: Array[float] = [0.05, 0.42, 0.79, 0.21]
 const DEPTH_REST := 0.3  # ta głębia stoi w miejscu (shader: dm.r - 0.3)
 const EMBER_S := 4.0
-## Kartka: skąd i dokąd leci, pół boków (px ilustracji).
-const SHEET_FROM := Vector2(640, 330)
-const SHEET_TO := Vector2(250, 1010)
+## Kartki: zdarzenie, skąd i dokąd leci (px ilustracji), bujnięć po drodze; pół boków kartki.
+const SHEETS: Array[Dictionary] = [
+	{"key": "sheet", "from": Vector2(640, 330), "to": Vector2(250, 1010), "rocks": 2.5},
+	{"key": "sheet_2", "from": Vector2(1230, 420), "to": Vector2(1560, 1000), "rocks": 2.0},
+]
 const SHEET_HALF := Vector2(20, 27)
-## Cień za oknem idzie między tymi x.
-const PASS_X := Vector2(210, 740)
+## Wycięte części od tyłu do przodu (wypisuje gen_menu_parts.py): ruch, miejsce na ilustracji, róg w atlasie, oś.
+const PARTS: Array[Dictionary] = [
+	{"id": &"ring", "box": Rect2(428, 400, 126, 129), "at": Vector2(0, 0), "pivot": Vector2(490.5, 465.5)},
+	{"id": &"quill", "box": Rect2(681, 657, 71, 82), "at": Vector2(126, 0), "pivot": Vector2(694, 722)},
+	{"id": &"w_head", "box": Rect2(620, 614, 70, 65), "at": Vector2(197, 0), "pivot": Vector2(655, 676)},
+	{"id": &"e_head", "box": Rect2(971, 650, 72, 61), "at": Vector2(267, 0), "pivot": Vector2(1004, 706)},
+	{"id": &"stamp", "box": Rect2(1399, 700, 65, 57), "at": Vector2(339, 0), "pivot": Vector2(1408, 714)},
+	{"id": &"f_head", "box": Rect2(1359, 661, 55, 43), "at": Vector2(404, 0), "pivot": Vector2(1386, 700)},
+	{"id": &"a_arm", "box": Rect2(546, 670, 78, 77), "at": Vector2(0, 129), "pivot": Vector2(558, 727)},
+	{"id": &"a_head", "box": Rect2(467, 597, 92, 83), "at": Vector2(78, 129), "pivot": Vector2(515, 672)},
+	{"id": &"c_arm", "box": Rect2(1165, 687, 75, 66), "at": Vector2(170, 129), "pivot": Vector2(1230, 740)},
+	{"id": &"c_head", "box": Rect2(1203, 622, 76, 65), "at": Vector2(245, 129), "pivot": Vector2(1246, 686)},
+	{"id": &"d_arm", "box": Rect2(1581, 703, 80, 60), "at": Vector2(321, 129), "pivot": Vector2(1590, 748)},
+	{"id": &"d_head", "box": Rect2(1515, 631, 87, 82), "at": Vector2(401, 129), "pivot": Vector2(1550, 705)},
+	{"id": &"b_arm", "box": Rect2(848, 757, 114, 125), "at": Vector2(0, 212), "pivot": Vector2(922, 890)},
+	{"id": &"b_arm", "box": Rect2(893, 827, 64, 84), "at": Vector2(114, 212), "pivot": Vector2(922, 890)},
+	{"id": &"b_head", "box": Rect2(698, 660, 157, 123), "at": Vector2(178, 212), "pivot": Vector2(785, 785)},
+]
 
 ## Zegar pętli wspólny dla całej gry – po powrocie do menu ruch idzie dalej.
 static var _clock := 0.0
@@ -85,8 +107,20 @@ func _build_motion() -> void:
 	for m: String in ["depth", "sway", "light"]:
 		_mat.set_shader_parameter(StringName(m + "_map"), UiAssets.texture(StringName("%s_%s" % [STILL, m])))
 	_mat.set_shader_parameter(&"fog", UiAssets.texture(FOG))
-	for k: String in ["loop_s", "sway_px", "sway_s", "clerk_s", "flame_px", "flame_h", "candle", "halo", "mist", "dust",
-			"beam", "over", "vignette"]:
+	_mat.set_shader_parameter(&"plate", UiAssets.texture(&"menu_office_plate"))
+	_mat.set_shader_parameter(&"parts", UiAssets.texture(&"menu_office_parts"))
+	var boxes: Array[Vector4] = []
+	var spots: Array[Vector4] = []
+	for part in PARTS:
+		var box := part.box as Rect2
+		var at := part.at as Vector2
+		var pivot := part.pivot as Vector2
+		boxes.append(Vector4(box.position.x, box.position.y, box.size.x, box.size.y))
+		spots.append(Vector4(at.x, at.y, pivot.x, pivot.y))
+	_mat.set_shader_parameter(&"part_box", boxes)
+	_mat.set_shader_parameter(&"part_at", spots)
+	for k: String in ["loop_s", "sway_px", "sway_s", "clerk_s", "flame_px", "flame_h", "flame_lit", "candle", "halo",
+			"mist", "dust", "beam", "over", "vignette"]:
 		_mat.set_shader_parameter(StringName(k), _num(k))
 	_mat.set_shader_parameter(&"window_light", _num("window"))
 	_mat.set_shader_parameter(&"clerk_px", _pair("clerk_px"))
@@ -103,8 +137,9 @@ func _build_motion() -> void:
 	_sparks.name = "Embers"
 	_sparks.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var soft := Gradient.new()
-	soft.set_color(0, Color.WHITE)
-	soft.set_color(1, Color(Color.WHITE, 0.0))
+	soft.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+	soft.colors = PackedColorArray([Color.WHITE, Color(Color.WHITE, 0.72), Color(Color.WHITE, 0.28),
+		Color(Color.WHITE, 0.06), Color(Color.WHITE, 0.0)])
 	_dot = GradientTexture2D.new()
 	_dot.gradient = soft
 	_dot.width = 32
@@ -171,6 +206,7 @@ func _process(delta: float) -> void:
 	_zoom_in = 1.0 / maxf(1.0 - over * _amount, 0.01)
 	_pan = pan * _amount
 	_pose_events()
+	_pose_parts()
 	_mat.set_shader_parameter(&"look", _shift)
 	_mat.set_shader_parameter(&"push", _num("push") * (0.5 - 0.5 * cos(turn)))
 	_sparks.queue_redraw()
@@ -186,21 +222,70 @@ func _pose_events() -> void:
 		deep = maxf(0.6 * smoothstep(0.0, 0.1, p) * (1.0 - smoothstep(0.15, 0.3, p)),
 			smoothstep(0.35, 0.45, p) * (1.0 - smoothstep(0.6, 1.0, p)))
 	_mat.set_shader_parameter(&"dim_lamp", Vector2(BLINK_LAMP, deep))
-	p = _event("passer")
-	_mat.set_shader_parameter(&"passer", Vector2(lerpf(PASS_X.x, PASS_X.y, p), 1.0 if p >= 0.0 else 0.0))
-	p = _event("sheet")
+	_mat.set_shader_parameter(&"sheet_a", 0.0)
+	for sheet in SHEETS:
+		p = _event(str(sheet.key))
+		if p >= 0.0:
+			_pose_sheet(p, sheet)
+
+
+func _pose_sheet(p: float, sheet: Dictionary) -> void:
 	_mat.set_shader_parameter(&"sheet_a", smoothstep(0.0, 0.1, p) * (1.0 - smoothstep(0.85, 1.0, p)))
-	if p < 0.0:
-		return
 	# liść na wietrze: w bok i w dół na przemian, kartka kładzie się w stronę lotu
-	var rock := sin(p * TAU * 2.5)
-	var at := SHEET_FROM.lerp(SHEET_TO, p) + Vector2(rock * 95.0, absf(rock) * -34.0)
-	var ang := 0.8 * cos(p * TAU * 2.5) + 0.55
+	var swing := p * TAU * float(sheet.rocks)
+	var rock := sin(swing)
+	var at := (sheet.from as Vector2).lerp(sheet.to as Vector2, p) + Vector2(rock * 95.0, absf(rock) * -34.0)
+	var ang := 0.8 * cos(swing) + 0.55
 	var flip := cos(p * TAU * 1.5 + 0.6)
 	var ax := Vector2.from_angle(ang) * SHEET_HALF.x
 	var ay := Vector2.from_angle(ang + PI * 0.5) * SHEET_HALF.y * flip
 	_mat.set_shader_parameter(&"sheet_at", at)
 	_mat.set_shader_parameter(&"sheet_axes", Vector4(ax.x, ax.y, ay.x, ay.y))
+
+
+## Koło tyka, urzędnicy pracują: każda część obraca się i przesuwa sztywno wokół swojej osi.
+func _pose_parts() -> void:
+	var poses: Array[Vector4] = []
+	for part in PARTS:
+		var move := _tick() if part.id == &"ring" else _move(part.id)
+		var ang := deg_to_rad(move.x)
+		poses.append(Vector4(cos(ang), sin(ang), move.y, move.z))
+	_mat.set_shader_parameter(&"part_pose", poses)
+
+
+## Koło zegara: skok o stały kąt [co ile s, stopnie, jak długo trwa skok, przeskok ponad cel], potem stoi.
+static func _tick() -> Vector3:
+	var a: Array = DB.balance.get_value(CFG + "ring_tick", [1.0, 0.0, 1.0, 0.0])
+	var beat := _clock / maxf(float(a[0]), 0.1)
+	var t := minf(fposmod(beat, 1.0) * float(a[0]) / maxf(float(a[2]), 0.01), 1.0)
+	var go := smoothstep(0.0, 0.55, t) + float(a[3]) * sin(clampf((t - 0.4) / 0.6, 0.0, 1.0) * PI)
+	return Vector3(fposmod((floorf(beat) + go) * float(a[1]), 360.0), 0.0, 0.0)
+
+
+## Gest urzędnika: (stopnie, px w prawo, px w dół). Dane: every / at – co ile s i kiedy pierwszy raz, keys – klatki
+## [s, stopnie, x, y], shake – drżenie [stopnie, razy na s, od, do].
+static func _move(id: StringName) -> Vector3:
+	var m: Dictionary = DB.balance.get_value(CFG + "moves." + id, {})
+	var keys: Array = m.get("keys", [])
+	if keys.is_empty():
+		return Vector3.ZERO
+	var loop_s := maxf(_num("loop_s"), 1.0)
+	var every := loop_s / maxf(roundf(loop_s / maxf(float(m.every), 1.0)), 1.0)
+	var t := fposmod(_clock - float(m.at), every)
+	var out := Vector3.ZERO
+	var last: Array = [0.0, 0.0, 0.0, 0.0]
+	for k: Array in keys:
+		var a := Vector3(float(last[1]), float(last[2]), float(last[3]))
+		var b := Vector3(float(k[1]), float(k[2]), float(k[3]))
+		out = a.lerp(b, smoothstep(float(last[0]), maxf(float(k[0]), float(last[0]) + 0.001), t))
+		if t < float(k[0]):
+			break
+		last = k
+	var s: Array = m.get("shake", [])
+	if s.size() == 4 and t > float(s[2]) and t < float(s[3]):
+		var fade := smoothstep(0.0, 0.25, t - float(s[2])) * smoothstep(0.0, 0.25, float(s[3]) - t)
+		out.x += sin((t - float(s[2])) * TAU * float(s[1])) * float(s[0]) * fade
+	return out
 
 
 ## Iskry ze świec: każda leci własnym torem, gaśnie w górze; całkowita liczba lotów na pętlę.
@@ -209,6 +294,7 @@ func _draw_embers() -> void:
 	var n := int(_num("embers"))
 	var rise := _num("ember_rise")
 	var px := _num("ember_px")
+	var glow := _num("ember_lit")
 	var text := _quiet()
 	_sparks.draw_set_transform(ART_SIZE * 0.5 * (1.0 - _zoom_in) + _pan * _zoom_in, 0.0, Vector2.ONE * _zoom_in)
 	for c in FLAMES.size():
@@ -223,14 +309,13 @@ func _draw_embers() -> void:
 			var up := rise * at.z * p * (0.6 + 0.16 * fposmod(id * 1.3, 4.0))
 			var pos := Vector2(at.x + bend, at.y - 24.0 * at.z - up) + move
 			var a := smoothstep(0.0, 0.08, p) * pow(1.0 - p, 1.2) * _amount
-			a *= 0.75 + 0.25 * sin(_clock * 11.0 + id * 1.9)
+			a *= 0.75 + 0.25 * sin(_clock * TAU / loop_s * 60.0 + id * 1.9)
 			var gap := (pos - text.get_center()).abs() - text.size * 0.5
 			a *= smoothstep(0.0, 40.0, maxf(gap.x, gap.y))
 			if a < 0.01:
 				continue
 			var r := px * at.z * (0.6 + 0.4 * fposmod(id * 0.77, 1.0)) * (1.0 - 0.5 * p)
-			_spark(pos, r * 5.0, Color(Pal.GOLD, a * 0.3))
-			_spark(pos, r * 1.9, Color(Pal.GOLD.lerp(Pal.BONE, 0.35 * (1.0 - p)), a))
+			_spark(pos, r, Color(Pal.GOLD, a * glow))
 
 
 func _spark(at: Vector2, r: float, c: Color) -> void:

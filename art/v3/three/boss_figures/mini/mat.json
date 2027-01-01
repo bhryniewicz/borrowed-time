@@ -1,0 +1,21 @@
+{
+  "_opis": "Matowy mini-boss (mat_b2). Numery części: nagłówek mat_sdf.js. Klatki: _mat/sdf.py, do gry: _mat/tasmy.py --gra.",
+  "id": "boss_mini",
+  "kadr": [528, 328, 264, 320],
+  "grupy": {
+    "tulow": {"mat": [1], "tony": ["#3b2b47", "#67496a", "#997591"], "krawedz": "#cda9bb", "jasniej": 0.13},
+    "cialo": {"mat": [2, 3, 4, 5, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], "tony": ["#3b2b47", "#67496a", "#997591"], "krawedz": "#cda9bb"},
+    "twarz": {"mat": [6], "tony": ["#6e4f58", "#ae8a86", "#e3c7b2"], "krawedz": "#f5e2cf"},
+    "rogi": {"mat": [7, 8], "tony": ["#5f4a52", "#9d8279", "#d5bca3"], "krawedz": "#efdcc4"},
+    "oczy": {"mat": [9], "tony": ["#7a2a1c", "#ff8a2c", "#ffc24a", "#fff0a0"], "zar": true, "srodek_px": 3, "bez_konturu": true},
+    "mrok": {"mat": [10], "tony": ["#15101a"], "bez_krawedzi": true, "bez_luny": true, "drobne": true, "bez_konturu": true},
+    "kly": {"mat": [11], "tony": ["#cfb49d", "#f0dcc4"], "drobne": true, "bez_krawedzi": true, "bez_konturu": true},
+    "blona": {"mat": [12], "tony": ["#52111f", "#8a1c31", "#b2324a"], "krawedz": "#d8606c"},
+    "kosci_skrzydla": {"mat": [13], "tony": ["#6d1727", "#a92a3f", "#d65360"], "krawedz": "#ee8a86"},
+    "szata": {"mat": [14, 15, 16, 17], "tony": ["#651425", "#ab263b", "#d84a55"], "krawedz": "#f08a84"},
+    "klamra": {"mat": [18], "tony": ["#6f5b5c", "#a89184", "#dcc9ae"]},
+    "pazury": {"mat": [19, 20, 21, 22], "tony": ["#8d7470", "#cbb19b", "#efdcc4"], "drobne": true, "jasniej": 0.22},
+    "krew": {"mat": [23, 24], "tony": ["#5c0f1e", "#8f1a2f", "#bd3044"], "drobne": true, "bez_krawedzi": true}
+  },
+  "okruch_px": 30
+}

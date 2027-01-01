@@ -1,0 +1,294 @@
+{
+  "_note": "Zegarmistrz: demon powoli kręci wskazówkami, zegar cyka co sekundę, koła idą skokami; co 15 s demon odchyla się i szarpie wskazówki w dół, a mechanizm odbija je ząb po zębie. Łapy trzymają wskazówki: ich deg/px wyliczone z obrotu torsu i wskazówek (zmiana jednego = przelicz drugie). Pola: art/v3/living_art/README.md; wycinki: gen_encounter_bad_clockmaker.py.",
+  "maps": "encounter_bad_clockmaker",
+  "air_at": [640, 610],
+  "glow": 0.24,
+  "mist": 0.5,
+  "shafts": 0.5,
+  "events": {
+    "heave": {
+      "every_s": 15,
+      "at_s": 5,
+      "hits_s": [1.3],
+      "shake_px": 7,
+      "flash": 1.1,
+      "at_px": [579, 352],
+      "flash_px": 190,
+      "ripple_px": 10
+    },
+    "beat": {"every_s": 1, "at_s": 0}
+  },
+  "curves": {
+    "pull": [
+      [0, 0],
+      [0.9, -0.35],
+      [1.08, -0.38],
+      [1.3, 1],
+      [1.42, 0.84],
+      [1.56, 1],
+      [2.7, 0.96],
+      [2.82, 0.74],
+      [3.3, 0.74],
+      [3.42, 0.5],
+      [3.9, 0.5],
+      [4.02, 0.26],
+      [4.5, 0.26],
+      [4.64, 0]
+    ],
+    "away": [[0, 0], [0.5, 1], [4.6, 1], [5.6, 0]],
+    "strain": [[0.3, 0], [0.9, 0.5], [1.3, 1], [2.6, 1], [3.2, 0]],
+    "blaze": [[1.24, 0], [1.32, 1], [2.6, 0.25], [3.4, 0]],
+    "knock": [[0, 0], [0.07, 1], [0.16, 0.55], [0.24, 0.8], [0.5, 0.8], [0.9, 0]]
+  },
+  "layers": [
+    {"name": "gear_up_tilt", "pivot": [1060, 398], "depth": 0.3, "motion": [{"do": "hold", "grow": [-0.2, 0]}]},
+    {
+      "name": "gear_up",
+      "file": "gear_up",
+      "parent": "gear_up_tilt",
+      "pivot": [1060, 398],
+      "motion": [{"do": "tick", "every_s": 20, "steps": 20, "deg": 360}, {"event": "heave", "keys": "pull", "deg": 40}]
+    },
+    {
+      "name": "gear_low",
+      "file": "gear_low",
+      "pivot": [1178, 782],
+      "depth": 0.38,
+      "motion": [{"do": "tick", "every_s": 30, "steps": 30, "deg": -360}, {"event": "heave", "keys": "pull", "deg": -30}]
+    },
+    {"name": "frame", "file": "frame", "depth": 0.34},
+    {"name": "stones", "file": "stones", "depth": 0.45},
+    {
+      "name": "hour",
+      "file": "hour",
+      "pivot": [579, 352],
+      "depth": 0.48,
+      "motion": [
+        {"do": "sway", "every_s": 10, "deg": 4, "hush": ["heave", "away"]},
+        {"event": "beat", "keys": "knock", "deg": 1.2, "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "deg": 13}
+      ]
+    },
+    {
+      "name": "minute",
+      "file": "minute",
+      "pivot": [579, 352],
+      "depth": 0.48,
+      "motion": [
+        {"do": "sway", "every_s": 10, "deg": 5, "hush": ["heave", "away"]},
+        {"event": "beat", "keys": "knock", "deg": 2.2, "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "deg": 19},
+        {"do": "roam", "every_s": 0.12, "event": "heave", "keys": "strain", "deg": 0.5}
+      ]
+    },
+    {
+      "name": "torso",
+      "file": "torso",
+      "pivot": [400, 700],
+      "hinge": [330, 720, 420, 470],
+      "depth": 0.55,
+      "motion": [
+        {"do": "rise", "every_s": 5, "px": [0, -5]},
+        {"do": "sway", "every_s": 10, "deg": -1.4, "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "deg": -4.5},
+        {"do": "roam", "every_s": 0.14, "event": "heave", "keys": "strain", "px": [1.6, 1.2]}
+      ]
+    },
+    {
+      "name": "head",
+      "file": "head",
+      "parent": "torso",
+      "attach": [412, 420],
+      "pivot": [410, 405],
+      "hinge": [408, 432, 412, 372],
+      "motion": [
+        {"do": "roam", "every_s": 6, "deg": 5, "px": [4, 2], "hush": ["heave", "away"]},
+        {"do": "sway", "every_s": 10, "phase": 0.1, "deg": 4, "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "deg": -11, "px": [-5, 2]},
+        {"do": "roam", "every_s": 0.16, "event": "heave", "keys": "strain", "deg": 1.6}
+      ]
+    },
+    {
+      "name": "arm_low",
+      "file": "arm_low",
+      "parent": "torso",
+      "attach": [528, 572],
+      "pivot": [528, 572],
+      "hinge": [505, 585, 562, 530],
+      "motion": [
+        {"do": "rise", "every_s": 5, "px": [0, 3.5]},
+        {"do": "sway", "every_s": 10, "px": [-5.4, 5.5], "deg": 2.51, "hush": ["heave", "away"]},
+        {"event": "beat", "keys": "knock", "px": [-1.4, 1.3], "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "px": [-18.5, 15.7], "deg": 7.76}
+      ]
+    },
+    {
+      "name": "arm_up",
+      "file": "arm_up",
+      "parent": "torso",
+      "attach": [480, 464],
+      "pivot": [480, 464],
+      "hinge": [462, 462, 530, 452],
+      "motion": [
+        {"do": "rise", "every_s": 5, "px": [0, 5]},
+        {"do": "sway", "every_s": 10, "px": [1.1, -0.9], "deg": 2.39, "hush": ["heave", "away"]},
+        {"event": "heave", "keys": "pull", "px": [4.6, -3.1], "deg": 6.19}
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [579, 352],
+      "r": 46,
+      "force": 0.9,
+      "rgb": [120, 215, 190],
+      "lit": ["minute", "hour", "arm_up", "arm_low", "head"],
+      "motion": [{"event": "heave", "keys": "blaze", "light": 1}]
+    },
+    {"at": [1352, 388], "r": 46, "force": 0.3, "pace": 0.6},
+    {"at": [1262, 596], "r": 36, "force": 0.26, "pace": 0.7},
+    {"at": [108, 596], "r": 30, "force": 0.3, "pace": 0.8}
+  ],
+  "smoke": [
+    {
+      "from": [640, 730, 150, 40],
+      "go": [40, -420],
+      "size": [80, 180],
+      "n": 15,
+      "life_s": 10,
+      "alpha": 0.42,
+      "light": 1,
+      "under": "hour",
+      "seed": 0
+    },
+    {
+      "from": [250, 560, 110, 60],
+      "go": [60, -330],
+      "size": [70, 150],
+      "n": 9,
+      "life_s": 11,
+      "alpha": 0.36,
+      "light": 0.95,
+      "under": "hour",
+      "seed": 1
+    },
+    {
+      "from": [620, 800, 260, 24],
+      "go": [170, -150],
+      "size": [80, 190],
+      "n": 14,
+      "life_s": 10,
+      "alpha": 0.36,
+      "light": 0.8,
+      "over": true,
+      "seed": 2
+    },
+    {
+      "from": [1010, 720, 90, 40],
+      "go": [90, -330],
+      "size": [60, 170],
+      "n": 10,
+      "life_s": 10,
+      "alpha": 0.3,
+      "light": 0.7,
+      "under": "gear_low",
+      "seed": 3
+    },
+    {
+      "from": [1352, 392, 26, 6],
+      "go": [30, -260],
+      "size": [40, 140],
+      "n": 9,
+      "life_s": 7,
+      "alpha": 0.4,
+      "light": 0.75,
+      "seed": 1
+    },
+    {
+      "from": [1262, 606, 16, 6],
+      "go": [40, -190],
+      "size": [30, 110],
+      "n": 8,
+      "life_s": 6,
+      "alpha": 0.4,
+      "light": 0.75,
+      "seed": 2
+    },
+    {
+      "from": [590, 352, 50, 40],
+      "go": [90, -120],
+      "size": [30, 150],
+      "n": 14,
+      "life_s": 3.2,
+      "alpha": 0.42,
+      "light": 1.1,
+      "event": "heave",
+      "delay_s": 1.28,
+      "spread_s": 0.3,
+      "over": true,
+      "seed": 3
+    },
+    {
+      "from": [740, 190, 170, 70],
+      "go": [10, 220],
+      "size": [30, 120],
+      "n": 14,
+      "life_s": 3.6,
+      "alpha": 0.34,
+      "light": 0.8,
+      "event": "heave",
+      "delay_s": 1.35,
+      "spread_s": 0.5,
+      "over": true,
+      "seed": 0
+    }
+  ],
+  "bits": [
+    {
+      "kind": "dust",
+      "from": [560, 420, 330, 300],
+      "go": [40, -120],
+      "size": [3, 3],
+      "n": 46,
+      "life_s": 9,
+      "alpha": 0.5,
+      "add": 0.6,
+      "light": 1.5,
+      "roam_px": 40,
+      "over": true
+    },
+    {
+      "kind": "dust",
+      "from": [700, 120, 230, 60],
+      "go": [10, 300],
+      "fall": [0, 260],
+      "size": [4, 2],
+      "n": 40,
+      "life_s": 2.8,
+      "alpha": 0.8,
+      "light": 0.7,
+      "event": "heave",
+      "delay_s": 1.3,
+      "spread_s": 0.9,
+      "roam_px": 8,
+      "over": true
+    },
+    {
+      "kind": "glow",
+      "from": [600, 360, 14, 14],
+      "go": [150, -60],
+      "fan_deg": 150,
+      "fall": [0, 170],
+      "size": [9, 4],
+      "n": 26,
+      "life_s": 1.3,
+      "alpha": 0.8,
+      "add": 1,
+      "rgb": [150, 235, 205],
+      "event": "heave",
+      "delay_s": 1.28,
+      "spread_s": 0.35,
+      "over": true
+    }
+  ]
+}
