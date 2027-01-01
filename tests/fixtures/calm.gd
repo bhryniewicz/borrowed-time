@@ -6,7 +6,7 @@ extends RefCounted
 
 const FLOOR_S := 600.0
 const SOURCES := ["reels", "battle_reels", "boss_kill", "boss_surplus", "kill", "perk", "counter", "crystal",
-	"contracts", "card", "blood_to_sand", "test"]
+	"contracts", "regroup", "card", "blood_to_sand", "test"]
 
 
 static func apply(floor_s: float = FLOOR_S) -> void:
