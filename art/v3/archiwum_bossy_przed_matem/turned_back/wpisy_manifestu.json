@@ -1,0 +1,338 @@
+[
+  {
+    "id": "boss_fx_turned_back_spike",
+    "file": "assets/sprites/v3/cellar/boss_fx_turned_back_spike.png",
+    "size": [
+      128,
+      515
+    ],
+    "scale": 1,
+    "display_scale": 0.5,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "filter": "linear",
+    "source": "three.js: art/v3/three/bossy/boss_8/fx/ (28.12.2026 – ROBOCZE)",
+    "note": "kolec wyrwany z pleców bossa 8; ostrze na dole"
+  },
+  {
+    "id": "boss_fx_turned_back_ring",
+    "file": "assets/sprites/v3/cellar/boss_fx_turned_back_ring.png",
+    "size": [
+      400,
+      200
+    ],
+    "scale": 1,
+    "display_scale": 0.5,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "filter": "linear",
+    "source": "three.js: art/v3/three/bossy/boss_8/fx/ (28.12.2026 – ROBOCZE)",
+    "note": "obręcz bossa 8 na oznaczonym gnieździe (shaders/boss_fx_turned_back_ring.gdshader)"
+  },
+  {
+    "id": "boss_fx_turned_back_crack",
+    "file": "assets/sprites/v3/cellar/boss_fx_turned_back_crack.png",
+    "size": [
+      420,
+      210
+    ],
+    "scale": 1,
+    "display_scale": 0.5,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "filter": "linear",
+    "source": "art/v3/three/bossy/boss_8/fx/fx.py (28.12.2026 – ROBOCZE)",
+    "note": "pęknięcia posadzki pod kolcem bossa 8"
+  },
+  {
+    "id": "boss_fx_turned_back_rubble",
+    "file": "assets/sprites/v3/cellar/boss_fx_turned_back_rubble.png",
+    "size": [
+      180,
+      84
+    ],
+    "scale": 1,
+    "display_scale": 0.5,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "filter": "linear",
+    "source": "art/v3/three/bossy/boss_8/fx/fx.py (28.12.2026 – ROBOCZE)",
+    "note": "gruz przed kolcem bossa 8"
+  },
+  {
+    "id": "boss_fig_turned_back",
+    "look": {
+      "gain": 1.35,
+      "gamma": 0.78
+    },
+    "file": "assets/sprites/v3/cellar/boss_fig_turned_back.png",
+    "size": [
+      97,
+      116
+    ],
+    "scale": 1,
+    "display_scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "ok",
+    "filter": "linear",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "Boss losowy 8 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die."
+  },
+  {
+    "id": "boss_fig_turned_back_idle",
+    "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_idle.png",
+    "category": "Animacje",
+    "size": [
+      544,
+      398
+    ],
+    "scale": 1,
+    "display_scale": 0.8382,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+    "animations": [
+      "boss_fig_turned_back_idle"
+    ],
+    "anchor": [
+      272,
+      392
+    ],
+    "figure_h": 346,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "spoczynek: ciężki oddech, kolce wysuwają się po kolei; raz na pętlę kark drga, jakby chciał się odwrócić"
+  },
+  {
+    "id": "boss_fig_turned_back_walk",
+    "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_walk.png",
+    "category": "Animacje",
+    "size": [
+      544,
+      398
+    ],
+    "scale": 1,
+    "display_scale": 0.8382,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+    "animations": [
+      "boss_fig_turned_back_walk"
+    ],
+    "anchor": [
+      272,
+      392
+    ],
+    "figure_h": 346,
+    "walk_px_s": 35,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "chód tyłem, kulawy: obręcz i kolce ciągną go pierwsze, głowa i wleczony płaszcz zostają z tyłu"
+  },
+  {
+    "id": "boss_fig_turned_back_attack",
+    "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_attack.png",
+    "category": "Animacje",
+    "size": [
+      544,
+      398
+    ],
+    "scale": 1,
+    "display_scale": 0.8382,
+    "filter": "linear",
+    "frames": 16,
+    "fps": 14,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 9,
+    "gore": "blood",
+    "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+    "animations": [
+      "boss_fig_turned_back_attack"
+    ],
+    "anchor": [
+      272,
+      392
+    ],
+    "figure_h": 346,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "cios: sięga za siebie, wyrywa kolec z pleców, dźga nim i wbija go sobie z powrotem; hit_frame = pchnięcie"
+  },
+  {
+    "id": "boss_fig_turned_back_hit",
+    "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_hit.png",
+    "category": "Animacje",
+    "size": [
+      544,
+      398
+    ],
+    "scale": 1,
+    "display_scale": 0.8382,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 24,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "blood",
+    "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+    "animations": [
+      "boss_fig_turned_back_hit"
+    ],
+    "anchor": [
+      272,
+      392
+    ],
+    "figure_h": 346,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "trafienie: wygina się, kolce drgają w ranach, krew, płaszcz pęka i się zbiera"
+  },
+  {
+    "id": "boss_fig_turned_back_die",
+    "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_die.png",
+    "category": "Animacje",
+    "size": [
+      544,
+      398
+    ],
+    "scale": 1,
+    "display_scale": 0.8382,
+    "filter": "linear",
+    "frames": 24,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 13,
+    "gore": "blood",
+    "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+    "animations": [
+      "boss_fig_turned_back_die"
+    ],
+    "anchor": [
+      272,
+      392
+    ],
+    "figure_h": 346,
+    "status": "ok",
+    "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (figura z ilustracji autora, kierunek zatwierdzony 28.12.2026)",
+    "note": "śmierć: kolce wypadają jeden po drugim, pusty płaszcz opada (hit_frame = o posadzkę), obręcz się odtacza, wszystko się rozsypuje"
+  }
+]

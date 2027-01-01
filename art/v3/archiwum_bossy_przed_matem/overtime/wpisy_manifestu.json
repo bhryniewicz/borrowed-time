@@ -1,0 +1,342 @@
+[
+ {
+  "id": "boss_fig_overtime",
+  "file": "assets/sprites/v3/cellar/boss_fig_overtime.png",
+  "size": [
+   177,
+   119
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "Boss losowy 3 na polu (BossFigure): istota z dymu z litym zegarem w piersi (shaders/boss_smoke.gdshader); taśmy _idle, _walk, _attack, _hit, _die.",
+  "smoke": {
+   "grain": 2,
+   "steps": 6,
+   "tones": 12,
+   "warp_px": 3,
+   "rise": 26,
+   "dense": 1.2
+  }
+ },
+ {
+  "id": "boss_fig_overtime_idle",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_idle.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_idle"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "zawis: dym unosi się i wolno wiruje, postać gęstnieje i rzednie, wahadło chodzi, wskazówki idą"
+ },
+ {
+  "id": "boss_fig_overtime_walk",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_walk"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "lot w prawo: przód zwarty, dym ciągnie się długim ogonem za postacią"
+ },
+ {
+  "id": "boss_fig_overtime_attack",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_attack.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_attack"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "cios: dym zbiera się i wyrzuca pasmo za wskazówką wysuniętą z tarczy; hit_frame = cięcie"
+ },
+ {
+  "id": "boss_fig_overtime_hit",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_hit.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_hit"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "trafienie: cios rozrywa dym na boki, zegar zostaje, dym zbiera się z powrotem (bez krwi)"
+ },
+ {
+  "id": "boss_fig_overtime_die",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_die.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 17,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_die"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/overtime_v4/ (istota z dymu, prośba autora 29.12.2026 – pierwsza iteracja)",
+  "note": "śmierć: dym rozwiewa się do końca, wahadło, zegar i zębatki spadają lite (hit_frame = o posadzkę)"
+ },
+ {
+  "id": "boss_fx_overtime_dial",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_overtime_dial.png",
+  "size": [
+   384,
+   384
+  ],
+  "scale": 1,
+  "display_scale": 0.33,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "tarcza zegara bossa 3: znak nad głową i światło na posadzce; oś w środku kadru, dwunasta u góry"
+ },
+ {
+  "id": "boss_fx_overtime_hand",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_overtime_hand.png",
+  "size": [
+   384,
+   384
+  ],
+  "scale": 1,
+  "display_scale": 0.37,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "wskazówka zegara bossa 3 na dwunastej; oś w środku kadru"
+ },
+ {
+  "id": "boss_fx_overtime_pend",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_overtime_pend.png",
+  "size": [
+   384,
+   384
+  ],
+  "scale": 1,
+  "display_scale": 0.36,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "wahadło bossa 3; zawieszenie w (192, 8)"
+ },
+ {
+  "id": "boss_fx_overtime_icon",
+  "file": "assets/sprites/v3/boss_fx/boss_fx_overtime_icon.png",
+  "size": [
+   96,
+   96
+  ],
+  "scale": 1,
+  "display_scale": 0.3,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_3/fx/ (28.12.2026 – ROBOCZE)",
+  "note": "zegar bossa 3 w zapowiedzi przed PLAY"
+ }
+]

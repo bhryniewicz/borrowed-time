@@ -1,0 +1,356 @@
+[
+ {
+  "id": "boss_fx_boiler_warden_lantern",
+  "file": "assets/sprites/v3/boss_fx/boiler_warden_lantern.png",
+  "size": [
+   122,
+   240
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+  "note": "latarnia bossa 1: zapowiedź zapalenia, wiersz przy pasku bossa, opis przed PLAY"
+ },
+ {
+  "id": "boss_fx_boiler_warden_lantern_out",
+  "file": "assets/sprites/v3/boss_fx/boiler_warden_lantern_out.png",
+  "size": [
+   122,
+   240
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+  "note": "latarnia bossa 1 zgaszona"
+ },
+ {
+  "id": "boss_fx_boiler_warden_lantern_dark",
+  "file": "assets/sprites/v3/boss_fx/boiler_warden_lantern_dark.png",
+  "size": [
+   91,
+   168
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "ok",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z ilustracji, wariant B, kierunek zatwierdzony 28.12.2026)",
+  "note": "zgaszona latarnia nakładana na świecącą w ręku figury, gdy umiejętność ją zgasi"
+ },
+ {
+  "id": "boss_fx_boiler_warden_valve",
+  "file": "assets/sprites/v3/boss_fx/boiler_warden_valve.png",
+  "size": [
+   234,
+   234
+  ],
+  "scale": 1,
+  "display_scale": 0.5,
+  "frames": 1,
+  "category": "Interfejs",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/bossy/boss_1_fx/ (28.12.2026 – ROBOCZE)",
+  "note": "koło zaworu bossa 1 na pułapce; numer rysuje kod w piaście"
+ },
+ {
+  "id": "boss_fx_boiler_warden_pool",
+  "file": "assets/sprites/v3/boss_fx/boiler_warden_pool.png",
+  "size": [
+   640,
+   640
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Ekrany",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/bossy/boss_1_fx/pool.py (28.12.2026 – ROBOCZE)",
+  "note": "krąg światła latarni na posadzce; plik = średnica kręgu × 1,12"
+ },
+ {
+  "id": "boss_fig_boiler_warden",
+  "file": "assets/sprites/v3/cellar/boss_fig_boiler_warden.png",
+  "size": [
+   120,
+   116
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "Boss losowy na polu (BossFigure): widmo z dymu z litą latarnią i maszynerią; taśmy _idle, _walk, _attack, _hit, _die.",
+  "smoke": {
+   "grain": 2.0,
+   "steps": 6,
+   "tones": 12,
+   "warp_px": 3.0
+  }
+ },
+ {
+  "id": "boss_fig_boiler_warden_idle",
+  "file": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden_idle.png",
+  "category": "Animacje",
+  "size": [
+   616,
+   449
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden.tres",
+  "animations": [
+   "boss_fig_boiler_warden_idle"
+  ],
+  "anchor": [
+   308,
+   386
+  ],
+  "figure_h": 362,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "zawis: ciało z dymu wiruje, gęstnieje i rzednie; latarnia buja się, koło zaworu i manometry pracują"
+ },
+ {
+  "id": "boss_fig_boiler_warden_walk",
+  "file": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden_walk.png",
+  "category": "Animacje",
+  "size": [
+   616,
+   449
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden.tres",
+  "animations": [
+   "boss_fig_boiler_warden_walk"
+  ],
+  "anchor": [
+   308,
+   386
+  ],
+  "figure_h": 362,
+  "walk_px_s": 45,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "lot w prawo: przód zwarty, dym ciągnie się ogonem z tyłu, latarnia spóźnia się za ręką"
+ },
+ {
+  "id": "boss_fig_boiler_warden_attack",
+  "file": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden_attack.png",
+  "category": "Animacje",
+  "size": [
+   616,
+   449
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden.tres",
+  "animations": [
+   "boss_fig_boiler_warden_attack"
+  ],
+  "anchor": [
+   308,
+   386
+  ],
+  "figure_h": 362,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "cios: dym zbiera się i wyrzuca trójpalczasty szpon w stronę celu, zamach latarnią; hit_frame = uderzenie"
+ },
+ {
+  "id": "boss_fig_boiler_warden_hit",
+  "file": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden_hit.png",
+  "category": "Animacje",
+  "size": [
+   616,
+   449
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden.tres",
+  "animations": [
+   "boss_fig_boiler_warden_hit"
+  ],
+  "anchor": [
+   308,
+   386
+  ],
+  "figure_h": 362,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "trafienie: cios rozrywa dym na boki, postać prawie znika i zbiera się z powrotem (bez krwi)"
+ },
+ {
+  "id": "boss_fig_boiler_warden_die",
+  "file": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden_die.png",
+  "category": "Animacje",
+  "size": [
+   616,
+   449
+  ],
+  "scale": 1,
+  "display_scale": 0.8011,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 15,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_boiler_warden/boss_fig_boiler_warden.tres",
+  "animations": [
+   "boss_fig_boiler_warden_die"
+  ],
+  "anchor": [
+   308,
+   386
+  ],
+  "figure_h": 362,
+  "status": "placeholder",
+  "source": "three.js + dym.py: art/v3/three/boss_figures/boiler_warden_v4/ (widmo z dymu, uwaga autora 29.12.2026)",
+  "note": "śmierć: koło zaworu i maszyneria spadają, dym rozwiewa się od dołu, latarnia uderza o posadzkę (hit_frame), przewraca się i gaśnie"
+ }
+]

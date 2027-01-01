@@ -1,0 +1,110 @@
+[
+  {
+    "id": "machine_sigil_projector",
+    "file": "assets/sprites/v3/roj/trap_v3_sigil_projector.png",
+    "size": [
+      240,
+      240
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "style": "v6",
+    "display_scale": 0.533333,
+    "floor_scale": 0.9375,
+    "floor_filter": "nearest",
+    "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+    "animations": [
+      "idle",
+      "work"
+    ],
+    "fps": 10.0,
+    "hit_frame": 4,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+    "note": "pułapka, rodzina tesla"
+  },
+  {
+    "id": "machine_sigil_projector_idle",
+    "file": "assets/sprites/v3/roj/trap_v3_sigil_projector_idle.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "frames": 6,
+    "fps": 5,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "gore": "full",
+    "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+    "animations": [
+      "idle"
+    ],
+    "filter": "nearest",
+    "display_scale": 0.533333,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+    "note": "taśma idle"
+  },
+  {
+    "id": "machine_sigil_projector_work",
+    "file": "assets/sprites/v3/roj/trap_v3_sigil_projector_work.png",
+    "category": "Animacje",
+    "size": [
+      240,
+      240
+    ],
+    "frames": 8,
+    "fps": 10.0,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 4,
+    "gore": "full",
+    "spriteframes": "assets/anim/roj_traps/trap_sigil_projector.tres",
+    "animations": [
+      "work"
+    ],
+    "filter": "nearest",
+    "display_scale": 0.533333,
+    "status": "ok",
+    "source": "three.js: art/v3/three/roj_25_12/trap_v3_sigil_projector",
+    "note": "taśma work"
+  },
+  {
+    "id": "machine_sigil_projector_outline",
+    "file": "assets/sprites/v3/roj_gra/trap_sigil_projector_outline.png",
+    "size": [
+      248,
+      248
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Maszyny",
+    "filter": "nearest",
+    "style": "v6",
+    "display_scale": 0.533333,
+    "floor_scale": 0.9375,
+    "floor_filter": "nearest",
+    "status": "ok",
+    "source": "art/v3/roj_traps_wire.py",
+    "note": "obrys celu"
+  }
+]

@@ -1,11 +1,11 @@
 # Plansze sal z three.js (mat_b2)
 
 three.js daje bryły i bufory, `mat.py` kładzie farbę: trzy płaskie tony, kontur cieńszy niż u figur, ciepłe plamy lamp, pęknięcia, winieta.
-Plansza to samo tło: **gniazda Maszyn, drogi, wyrwy i stwory rysuje gra** – niczego takiego tu nie wrysowujemy.
+Plansza to samo tło: **gniazda Maszyn, drogi, drzwi, wyrwy i stwory rysuje gra** – niczego takiego tu nie wrysowujemy.
 
 | Plik | Co robi |
 | --- | --- |
-| `kit.js` | kamera, bufory i klocki: `ashlar` (mur), `arch`, `niche`, `pillar`, `slabs` (posadzka), `pipe`, `valve`, `chain`, `lamp`, `furnace`, `floorGrate`, `portcullis`, `plate` (szyld), `barrel`, `lump` |
+| `kit.js` | kamera, bufory i klocki: `ashlar` (mur), `arch`, `niche`, `pillar`, `slabs` (posadzka), `pipe`, `valve`, `chain`, `lamp`, `furnace`, `floorGrate`, `portcullis`, `porch` (obudowa drzwi), `plate` (szyld), `barrel`, `lump` |
 | `kotlownia.js` | sala 1 „kotłownia-loch firmy” (sala `cellar`, piętro 1) |
 | `render.mjs` | Chromium bez okna → `idm`, `nrm`, `dep`, `lit` + `meta.json` |
 | `mat.py` | bufory → plansza; `mat.json` = farba wspólna, `<sala>.json` = plamy i nadpisania sali |
@@ -32,7 +32,7 @@ Zmiana samej barwy albo plam: tylko `mat.py` (bufory zostają). Liczba „strefa
 | --- | --- |
 | x > 1400 | pod prawym panelem – niewidoczne, nic ważnego |
 | y 0–170 | ściana; x 370–1030, y 0–80 zasłania pasek bossa, x 1050–1330, y 20–110 jego znaki; przed falą x 490–910, y 25–190 przycisk startu |
-| x 236–362, y 30–150 | zawsze odsłonięte – tu szyld |
+| x 262–350, y 30–150 | zawsze odsłonięte – tu szyld |
 | x 60–1360, y 300–1000 | **strefa gry**: same płyty, pęknięcia i plamy bez jasnych barw; gniazda wszystkich sześciu układów |
 | x 20–140, y 955–1070 | teczka przedmiotów |
 | brzegi (x < 50, pas y 180–240, dół od y 1000) | detal: kratki, gruz, rury, beczki |
@@ -40,8 +40,9 @@ Zmiana samej barwy albo plam: tylko `mat.py` (bufory zostają). Liczba „strefa
 
 ## Kolejna sala
 
-1. Wejścia z `data/rooms.json` `rooms.<sala>.paths`: `door` trzeba narysować (środki w kadrze: nw 152,255 · n 705,285 · n1 412,250 · n2 1000,250 · ne 1250,255),
-   `edge` = zostaw wolny brzeg, `breach` = nic nie rysuj, wyrwę kładzie gra.
+1. Wejścia z `data/rooms.json` `rooms.<sala>.paths`. **Drzwi stawia gra** (`scripts/ui/roads/road_door.gd`), w tle jest tylko ich kamienna obudowa:
+   `porch(at(x, y))`, progi w kadrze: nw 152,263 · n 705,293 · n1 412,258 · n2 1000,258 · ne 1250,263 (początek drogi − 24 px z `ui.road_doors.shift_px`, plus kilka px).
+   Boczne (e, w) i dolne (s1, s2): zostaw pustą posadzkę. Obudowa sięga do ściany i zasłania ok. 200 px muru – tam nie dawaj łuków ani szyldu.
 2. Skopiuj `kotlownia.js`, zmień `setSeed`, otwory (`arch` zwraca test do `holes` – **przed** `ashlar`), filary, klocki, lampy. Kolejność wywołań zmienia losowanie.
 3. Skopiuj `kotlownia.json`: `plamy` oraz pola z `mat.json` do nadpisania (np. `barwy.posadzka`, `odmiany`). Tony posadzki zostaw blisko `#24212c / #33303d / #403c4a`:
    figury muszą być jaśniejsze albo mieć mocniejszy kontur.

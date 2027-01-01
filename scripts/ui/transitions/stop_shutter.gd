@@ -145,7 +145,7 @@ func play(leaving: Control) -> void:
 		_drop_old_scene(leaving)
 		return
 	finish()
-	var was := _live_bar()
+	var was := _live_bar(true)
 	_bar_from = was.get_global_transform().origin if was != null else Vector2.ZERO
 	_bar_k = was.scale if was != null else Vector2.ONE
 	_bar.visible = was != null
@@ -283,12 +283,16 @@ func _move_bar() -> void:
 	_bar.position = Vector2(roundf(lerpf(_bar_from.x, live.get_global_transform().origin.x, k)), live.TOP)
 
 
-## Pasek widoczny na ekranie: z pełnej sceny, a bez niej – z sali.
-func _live_bar() -> Control:
+## Pasek widoczny na ekranie: z pełnej sceny, a bez niej – z sali. `leaving` – także z drzwi, które właśnie zniknęły.
+func _live_bar(leaving := false) -> Control:
 	var out: Control = null
 	for b: Control in get_tree().get_nodes_in_group(ROUTE_GROUP):
 		if b.is_visible_in_tree() and not b.is_queued_for_deletion() and (out == null or b.on_stop or not out.on_stop):
 			out = b
+	if out == null and leaving:
+		for b: Control in get_tree().get_nodes_in_group(ROUTE_GROUP):
+			if b.on_stop:
+				out = b
 	return out
 
 
@@ -330,14 +334,15 @@ func _move_cast(t: float) -> void:
 func _move_leaving() -> void:
 	if not is_instance_valid(_leaving):
 		return
-	var banner := _banner(_leaving)
+	slide_out(_leaving, _t, size.x)
+
+
+## Odjazd ze sceny: sztandar w lewo, druki w prawo, od prawego; `t` – s od początku.
+static func slide_out(scene: Control, t: float, width: float) -> void:
+	var banner := _banner(scene)
 	if banner != null:
-		shift(banner, -banner.size.x * pow(clampf(_t / maxf(0.01, s_of("out_s")), 0.0, 1.0), 2.0))
-	slide_out(sheets(_leaving), _t, size.x)
-
-
-## Odjazd druków w prawo, od prawego; `t` – s od początku.
-static func slide_out(list: Array, t: float, width: float) -> void:
+		shift(banner, -banner.size.x * pow(clampf(t / maxf(0.01, s_of("out_s")), 0.0, 1.0), 2.0))
+	var list := sheets(scene)
 	for i in list.size():
 		var wait := s_of("out_gap_s") * (list.size() - 1 - i)
 		var k := clampf((t - wait) / maxf(0.01, s_of("out_s")), 0.0, 1.0)

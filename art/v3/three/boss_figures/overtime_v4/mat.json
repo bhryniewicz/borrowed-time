@@ -1,0 +1,35 @@
+{
+  "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE, 3 tony: cień, środek, światło. Ciało z kłębów: mat_dym.py (materiały 20–24); płaty figure.js są tylko ich kotwicą, dlatego wszystkie są w `wyrzuc`.",
+  "kadr": [544, 366, 272, 340],
+  "zar": {"sila": "dim"},
+  "ciecie": {"wys": 11, "szpary": 0, "rip_bez": [2, 4, 5, 12]},
+  "bryla": {
+    "wyrzuc": [
+      {"mat": [1, 3]},
+      {"mat": [2, 4], "wierzch": [0, 1000]},
+      {"czesci": [12, 27, 28, 39, 82, 83, 84]},
+      {"czesci": [1, 3, 7, 8, 89, 90, 93, 94, 100, 101, 102]},
+      {"czesci": [104, 105, 107, 108, 110, 111, 113, 114]}
+    ],
+    "grubiej": [{"mat": [12], "o": 0.05}, {"mat": [5], "o": 0.05}, {"czesci": [5, 6, 9, 10, 11], "o": 0.035}, {"czesci": [88, 91], "o": 0.045}, {"czesci": [92], "o": 0.03}, {"czesci": [117, 118], "o": 0.035}, {"czesci": [119], "o": 0.015}, {"czesci": [103, 106, 109, 112], "o": 0.03}]
+  },
+  "grupy": {
+    "tyl": {"mat": [20], "tony": ["#25264a", "#343864", "#4a5288"], "krawedz": "#6673ac"},
+    "pod": {"mat": [21], "tony": ["#2c2e56", "#414777", "#5d69a3"], "krawedz": "#7f8dc6"},
+    "tors": {"mat": [22], "tony": ["#2f315b", "#494f84", "#6875b0"], "krawedz": "#8c9ad0"},
+    "ramiona": {"mat": [23], "tony": ["#353866", "#535c94", "#7988c2"], "krawedz": "#a3b1de"},
+    "kaptur": {"mat": [24, 2], "tony": ["#353866", "#535c94", "#7988c2"], "krawedz": "#a3b1de"},
+    "wnetrze": {"mat": [4], "tony": ["#12111f"], "bez_krawedzi": true, "bez_luny": true},
+    "dlonie": {"mat": [5, 12], "tony": ["#59608c", "#98a1c6", "#d3d9ea"], "krawedz": "#eef1f8"},
+    "zebatki": {"mat": [6], "tony": ["#3a3d60", "#5b6089", "#8288ad"], "krawedz": "#a9afcd", "bez_luny": true},
+    "srebro": {"mat": [7], "tony": ["#6c7296", "#a3abc8", "#d6dcea"], "krawedz": "#f0f3fa", "bez_luny": true},
+    "swiatlo": {"mat": [8], "tony": ["#6b9af0", "#a5c8ff", "#dfedff"], "zar": true, "luna": true, "srodek_px": 5, "plomien": 0.1, "drobne": true},
+    "soczewka": {"mat": [9], "tony": ["#1f2a5c", "#2f4486", "#4a6cbc"], "bez_luny": true},
+    "tarcza": {"mat": [10], "tony": ["#1b1d38"], "bez_krawedzi": true, "bez_luny": true},
+    "werk": {"mat": [11], "tony": ["#2c3462"], "bez_krawedzi": true, "bez_luny": true, "bez_konturu": true},
+    "ciecie": {"mat": [13], "tony": ["#6b9af0", "#a5c8ff", "#dfedff"], "zar": true, "luna": true, "srodek_px": 6}
+  },
+  "sklej": [[213, 86, 87], [115, 116]],
+  "skrawek_px": 40,
+  "luna_barwa": ["#4059a8", "#6f97e6"]
+}

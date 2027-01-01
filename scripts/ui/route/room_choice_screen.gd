@@ -33,6 +33,7 @@ func open(head: Dictionary, offers: Array) -> void:
 	_ready_to_pick()
 	var here := "%d:%d:%d" % [Run.phase.get_instance_id(), Run.phase.depth, ROUTE.spot(Run.phase.route_nodes())]
 	var fresh := here != _seen
+	SHUTTER.shift(get_node(^"Field/ScreenBanner"), 0.0)  # odjechał przy poprzednich drzwiach
 	_seen = here
 	if fresh:
 		_roll()  # przed nowym paskiem: kopia rusza z miejsca starego
@@ -82,7 +83,7 @@ func stop_sheets() -> Array:
 func _process(delta: float) -> void:
 	super(delta)
 	if state == St.OUT and TransitionLayer.rolls():
-		SHUTTER.slide_out(_forms, _t, size.x)
+		SHUTTER.slide_out(self, _t, size.x)
 
 
 func _roll() -> void:

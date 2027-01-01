@@ -1,0 +1,31 @@
+{
+  "id": "machine_sigil_projector",
+  "kadr": [240, 240, 120, 236],
+  "bryla": {
+    "grubiej": [{"mat": [8], "o": 0.012}, {"mat": [24], "o": 0.035}, {"mat": [25], "o": 0.03}, {"mat": [12], "o": 0.03}, {"mat": [16], "o": 0.02}]
+  },
+  "grupy": {
+    "kamien":   {"mat": [1], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "beben":    {"mat": [2, 5], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "zelazo":   {"mat": [3, 24, 25], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "obrecze":  {"mat": [4], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "luk":      {"mat": [6], "razem": true, "tony": ["#2f2c39", "#504b5c", "#726c7b"]},
+    "dziura":   {"mat": [7], "tony": ["#15121a", "#1b1822", "#221f2b"]},
+    "kolo":     {"mat": [8], "razem": true, "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "tuba":     {"mat": [11], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "warga":    {"mat": [12, 14, 21], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "gardziel": {"mat": [13], "bez_luny": true, "tony": ["#17141d", "#211e2a", "#2f2b3a"]},
+    "soczewka": {"mat": [15], "bez_luny": true, "tony": ["#18304d", "#1e3b5f", "#264a75"]},
+    "cewka":    {"mat": [16], "tony": ["#1d3b63", "#315f95", "#4f86c2"]},
+    "iskra":    {"mat": [17], "tony": ["#5f93c8", "#9fc0de", "#dbe3e6"]},
+    "plotno":   {"mat": [18], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "tarcza":   {"mat": [19], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "czern":    {"mat": [20], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
+    "zar":      {"mat": [9, 10], "zar": true, "luna": true, "srodek_px": 9, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "snop":     {"mat": [22], "zar": true, "razem": true, "bez_konturu": true, "srodek_px": 7, "plomien": 0.25, "tony": ["#2f629c", "#5c97d6", "#b9d5ea"]},
+    "luki":     {"mat": [23], "zar": true, "razem": true, "bez_konturu": true, "srodek_px": 2, "plomien": 0.1, "tony": ["#6fa6dc", "#cfe1ee"]}
+  },
+  "luna_barwa": ["#7c2a2a", "#b5402c"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

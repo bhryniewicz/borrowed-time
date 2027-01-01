@@ -9,12 +9,15 @@ const GIFT := preload("res://scripts/systems/encounters/gift.gd")
 
 func _run() -> void:
 	_o.merge({"prep": "5", "wave": "14", "fps": "30"})
+	if _o.has("mute"):  # diagnoza: ten sam film bez odtwarzania (logika dźwięku działa dalej)
+		AudioHub.instance._release_players()
+		AudioHub.instance._audible = false
 	var plan: Array[Dictionary] = [{"kind": "wave", "count": 7}, {"kind": "wave", "count": 4, "stops": ["gift"]},
 		{"kind": "horde", "count": 3}]
 	DB.floors = DB.floors.merged({"plans": [plan], "generator": false}, true)
 	GameAPI.start_life({"seed": 11, "overrides": {"phase.paths.layout": "ring", "phase.route.random": false,
 		"phase.route.shop_every_floors": 0, "phase.route.event.enabled": false, "phase.boss_card.enabled": false,
-		"phase.route.encounters.max_same_per_floor": 9}})
+		"phase.route.encounters.max_same_per_floor": 9, "phase.transitions.start_title": _o.has("title")}})
 	_panel = get_tree().root.find_children("*", "SidePanelJ4", true, false)[0]
 	_nests = get_tree().root.find_child("Cellar", true, false).get_node(^"Nests")
 	for at: int in TRAP_AT:

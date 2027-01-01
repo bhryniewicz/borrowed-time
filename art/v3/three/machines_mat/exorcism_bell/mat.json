@@ -1,0 +1,34 @@
+{
+  "id": "machine_exorcism_bell",
+  "kadr": [240, 240, 120, 236],
+  "bryla": {
+    "wyrzuc": [],
+    "grubiej": [{"mat": [11], "o": 0.03}, {"mat": [8], "o": 0.04}]
+  },
+  "grupy": {
+    "slup":     {"mat": [1], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "tyl":      {"mat": [2], "tony": ["#1f1d27", "#2e2b38", "#3f3b4a"]},
+    "belka":    {"mat": [3], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "dach":     {"mat": [4], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "obrecze":  {"mat": [5, 10], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "cokol":    {"mat": [6], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "skrzynia": {"mat": [7], "tony": ["#292633", "#3d3948", "#565162"]},
+    "drzwi":    {"mat": [22], "tony": ["#211f29", "#35313e", "#4c4757"]},
+    "rura":     {"mat": [8], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "dzwon":    {"mat": [9], "tony": ["#3f3b49", "#6b6573", "#958d91"]},
+    "znak":     {"mat": [11], "tony": ["#3b1820"], "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true, "drobne": true},
+    "serce":    {"mat": [12], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "zebatka":  {"mat": [13], "tony": ["#2f2c39", "#504b5c", "#726c7b"]},
+    "lancuch":  {"mat": [14], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "cyna":     {"mat": [18], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "drazek":   {"mat": [19], "tony": ["#211f29", "#35313e", "#4c4757"]},
+    "plotno":   {"mat": [17], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "czern":    {"mat": [16], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
+    "zar":      {"mat": [15], "zar": true, "luna": true, "srodek_px": 7, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "iskry":    {"mat": [21], "drobne": true, "bez_krawedzi": true, "tony": ["#d3352a", "#d3352a", "#ee7446"]},
+    "blysk":    {"mat": [20], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "tony": ["#f0d9c0"]}
+  },
+  "luna_barwa": ["#7c2a2a", "#b5402c"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

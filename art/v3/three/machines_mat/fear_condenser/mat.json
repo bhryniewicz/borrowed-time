@@ -1,0 +1,25 @@
+{
+  "id": "machine_fear_condenser",
+  "kadr": [240, 240, 120, 236],
+  "bryla": { "wyrzuc": [{"czesci": [2, 3, 4, 5, 8, 9, 11, 12, 16, 17, 18, 19, 20, 21, 33, 43, 49, 50, 51, 52, 55, 58, 59, 60, 95, 96]}],
+    "grubiej": [{"czesci": [81, 92], "o": 0.03}, {"czesci": [53, 54, 56, 57], "o": 0.025}] },
+  "grupy": {
+    "zelazo":   {"mat": [1], "tony": ["#2b2835", "#474352", "#676171"]},
+    "obrecze":  {"czesci": [28, 30, 35, 38, 40, 45, 62, 67], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "kamien":   {"mat": [2], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "krysztal": {"mat": [3], "tony": ["#26304a", "#3a4c70", "#587298"]},
+    "stal":     {"mat": [4], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "plotno":   {"mat": [5], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "czern":    {"mat": [8], "tony": ["#1b2942", "#27406a"]},
+    "lancuch":  {"mat": [9], "tony": ["#2f2c39", "#504b5c", "#726c7b"]},
+    "tarcza":   {"mat": [6, 10], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "wskazowka": {"mat": [15], "tony": ["#15121a"], "drobne": true, "bez_konturu": true},
+    "zar":      {"mat": [7, 11], "zar": true, "luna": true, "razem": true, "srodek_px": 7, "tony": ["#97191b", "#d3352a", "#ee7446"]},
+    "dym":      {"mat": [14], "razem": true, "tony": ["#3c3947", "#57525f", "#716b76"]},
+    "prad":     {"mat": [12], "razem": true, "drobne": true, "bez_krawedzi": true, "bez_luny": true, "tony": ["#3f86d6"]},
+    "rdzen":    {"mat": [13], "razem": true, "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true, "tony": ["#e6ecf0"]}
+  },
+  "luna_barwa": ["#6e2630", "#a53a2e"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

@@ -1,0 +1,33 @@
+{
+  "_note": "Matowy wygląd (../MAT.md). Barwy NA EKRANIE. Tu tylko części lite (maszyneria, ogień z kołyską, latarnia); ciało z dymu maluje mat_dym.py z pola `dym`.",
+  "kadr": [616, 449, 308, 386],
+  "zar": {"sila": "dim"},
+  "bryla": {
+    "scal": true,
+    "wyrzuc": [
+      {"czesci": [44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,172,173,174,175,176,177,178,179,180,181,182,183,184,185]},
+      {"czesci": [6,7,8,9,10,14,15,16,17,18,19,20,21,26,28,29,30,31,32,34,36,39,43,165,166,167,168,169,170,171,109,157,159,161,163]}
+    ],
+    "grubiej": [{"czesci": [1], "o": 0.03}, {"czesci": [2,3,4], "o": 0.06}, {"czesci": [33,38], "o": 0.05}, {"czesci": [107,108,110], "o": 0.05}, {"czesci": [148,149,150,151], "o": 0.03}, {"czesci": [153], "o": 0.03}, {"czesci": [41,42,137], "o": 0.03}]
+  },
+  "grupy": {
+    "metal": {"mat": [6], "tony": ["#2f3047", "#525872", "#8791a6"], "krawedz": "#b9c6cc"},
+    "srebro": {"mat": [7], "tony": ["#565f78", "#8d9bac", "#c3d0cf"], "krawedz": "#dde6de"},
+    "tarcza": {"mat": [14], "tony": ["#7f9a97", "#b4c9bd", "#d6e5d6"], "bez_luny": true},
+    "ciemne": {"mat": [11], "tony": ["#25263a", "#3d4159", "#5f6880"], "krawedz": "#8791a6"},
+    "wskazowka": {"mat": [4], "tony": ["#14131d"], "drobne": true, "bez_krawedzi": true, "bez_luny": true},
+    "szklo": {"mat": [9], "tony": ["#1f4a3c", "#2f6b50", "#438a63"], "bez_krawedzi": true, "bez_luny": true},
+    "ogien": {"mat": [8], "tony": ["#5cb87a", "#92dc9a"], "zar": true, "luna": true, "srodek_px": 5, "plomien": 0.2},
+    "rdzen": {"mat": [13], "tony": ["#d3f7c4", "#f2ffe4"], "zar": true, "srodek_px": 4, "bez_konturu": true, "plomien": 0.1}
+  },
+  "sklej": [[104, 103, 105, 106], [146, 147], [140, 141], [142, 143, 144], [156, 158], [160, 162, 164], [22, 23]],
+  "skrawek_px": 40,
+  "luna_barwa": ["#3f7f62", "#62ab7c"],
+  "preset": {"luna_px": 12, "luna_sila": 0.5},
+  "dym": {
+    "prog": 0.34, "gladko": 2.0, "okruch_px": 130, "dziura_px": 160,
+    "tony": ["#2e3050", "#454a70", "#67759a", "#97abb9"], "progi": [0.30, 0.47, 0.66],
+    "zielen": ["#2c5a50", "#428065", "#67ad80", "#a3dfa6"], "zielen_progi": [0.34],
+    "pustka": "#0d0b14", "obrys_px": 3.0
+  }
+}

@@ -104,3 +104,15 @@ func test_new_life_cuts_it() -> void:
 func test_reduced_motion_and_headless_do_not_roll() -> void:
 	assert_false(TransitionLayer.rolls())
 	assert_false(TransitionLayer.covers_stop())
+
+
+## Wyjście z drzwi: ich pasek jest już schowany, a kopia i tak rusza z jego miejsca.
+func test_bar_starts_where_the_hidden_one_was() -> void:
+	var bar: Control = (load(SHUTTER.BAR) as PackedScene).instantiate()
+	bar.on_stop = true
+	add_child_autofree(bar)
+	bar.position = Vector2(700, 16)
+	bar.visible = false
+	_s.play(_scene())
+	assert_eq(_s._bar_from, Vector2(700, 16))
+	assert_true(_s._bar.visible)
