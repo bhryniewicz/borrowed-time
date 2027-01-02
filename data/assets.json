@@ -14441,6 +14441,196 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_gift_mentor_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_mentor_move",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_mentor_light",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_mentor_depth",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_mentor_head",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_head.png",
+      "size": [
+        218,
+        189
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        429,
+        326,
+        218,
+        189
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_arm_r",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_arm_r.png",
+      "size": [
+        197,
+        329
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        608,
+        539,
+        197,
+        329
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_arm_l",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_arm_l.png",
+      "size": [
+        210,
+        332
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        241,
+        520,
+        210,
+        332
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_hand_r",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_r.png",
+      "size": [
+        118,
+        119
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        725,
+        521,
+        118,
+        119
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_hand_l",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_l.png",
+      "size": [
+        110,
+        118
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        243,
+        502,
+        110,
+        118
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_plate",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_plate.webp",
+      "size": [
+        1671,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "shop_bg",
       "file": "assets/sprites/v3/encounter/shop_bg.webp",
       "size": [

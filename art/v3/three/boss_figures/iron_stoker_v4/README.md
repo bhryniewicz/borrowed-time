@@ -20,3 +20,9 @@ python3 pokaz.py <wynik> <kadr sali>                                  # klatki.p
 `dx lift` przesunięcie · `bx` samo ciało nad stopami · `lean` pochył całej góry · `squat` 0–1.3 ugięcie nóg · `body` kocioł nad biodrami · `head [skręt, pochył]` · `chim` komin · `armN armF` barki w bok (N = ręka od strony marszu) · `upN upF` ręka w przód i w górę · `elbN elbF` łokcie w bok, `benN benF` w przód · `whN whF` obrót kół · `legN legF [krok px, uniesienie px]` · `heat` żar 0–1.7 · `flick` faza płomieni (pętla 0–1) · `door` krata na zawiasie · `needle` manometr · `smoke puff` faza i siła dymu · `spark` iskry i kapanie.
 Śmierć: `fall` części oderwane (body, chim, head, armN/F, legN/F: x, y, r; opadają najwyżej do podłogi), `shed` czas odpadania łusek, `dis` kruszenie w popiół.
 `REST` = poza, z której liczona jest farba. Liczba i siatka części musi być w każdej pozie ta sama.
+
+## Mroczne warianty (próba, 1.01.2027)
+
+`mat_dark.json` (nakładka barw na `mat.json`) i `mat_dark.py`: ta sama bryła i ruch, korpus z sadzy, jasne tylko żar i oczy; `dark1` ciemny,
+`dark2` bardzo ciemny (render PX=64). Pliki `assets/anim/boss/iron_stoker_dark1|2/`, wpisy `boss_fig_iron_stoker_dark1|2*`. Włącza je pole `figure`
+wiersza `iron_stoker` w `data/bosses.json`; domyślnie zostaje `boss_fig_iron_stoker`. Podgląd: `tests/scenes/stoker_dark_probe.tscn`.

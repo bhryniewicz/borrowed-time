@@ -1,0 +1,104 @@
+{
+  "_note": "Dar: sprzątaczka. Powoli myje posadzkę mopem; co 15 s unosi mop, dwa razy stuka nim o podłogę, zerka na gracza i szoruje szybciej. Od stuknięcia podskakuje wózek, dzwoni łańcuch, w piecu bucha ogień. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_gift_cleaner.py.",
+  "maps": "encounter_gift_cleaner",
+  "air_at": [345, 480],
+  "breath_px": 6,
+  "glow": 0.3,
+  "mist": 0.5,
+  "events": {
+    "thump": {"every_s": 15, "at_s": 5, "hits_s": [1.1, 1.8], "shake_px": 6, "flash": 0.8, "flash_px": 150, "at_px": [868, 405],
+      "ripple_px": 0}
+  },
+  "curves": {
+    "away": [[0, 0], [0.7, 1], [9, 1], [10.5, 0]],
+    "lift": [[0, 0], [0.75, 1], [0.95, 1], [1.1, 0], [1.25, 0], [1.55, 0.62], [1.65, 0.62], [1.8, 0]],
+    "stand": [[0, 0], [0.75, 1], [3.8, 1], [5, 0]],
+    "squash": [[1.07, 0], [1.14, 1], [1.5, 0.1], [1.77, 0], [1.84, 0.8], [2.5, 0]],
+    "jolt": [[1.08, 0], [1.16, 1], [1.45, 0.25], [1.78, 0.2], [1.86, 0.8], [3.2, 0]],
+    "ring": [[1.1, 0], [1.3, 0.7], [1.8, 0.6], [2.1, 1], [3.5, 0.6], [7, 0]],
+    "nod": [[0.2, 0], [0.95, 0.8], [1.15, 1], [1.5, 0.7], [1.85, 1], [2.3, 0]],
+    "look": [[1.9, 0], [2.6, 1], [4.3, 1], [5.4, 0]],
+    "scrub": [[4.4, 0], [5.2, 1], [8.6, 1], [10.2, 0]],
+    "blaze": [[1.05, 0], [1.14, 0.8], [1.7, 0.3], [1.84, 1], [2.6, 0.45], [5, 0]]
+  },
+  "layers": [
+    {"name": "banner", "file": "banner", "pivot": [210, 0], "depth": 0.3, "cloth": {"pin": [210, 10, 210, 250], "px": [13, 3], "every_s": 5, "waves": 0.7}},
+    {"name": "chain", "file": "chain", "pivot": [391, -20], "depth": 0.35, "soft": [-14, 14],
+      "chain": [[390, 72], [385, 146], [380, 216], [376, 284], [375, 350]],
+      "motion": [
+        {"do": "sway", "every_s": 6, "deg": 2.2, "bend": [0.8, 1.2, 1.6, 2.4]},
+        {"do": "sway", "every_s": 1.5, "event": "thump", "keys": "ring", "deg": 1.2, "bend": [1.5, -2.5, 4, -7]}]},
+    {"name": "cart", "file": "cart", "pivot": [925, 868], "depth": 0.55,
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "px": [6, 0], "deg": 0.35},
+        {"event": "thump", "keys": "jolt", "px": [7, -9], "deg": 0.9},
+        {"do": "sway", "every_s": 0.25, "event": "thump", "keys": "jolt", "deg": 0.25}]},
+    {"name": "towel", "file": "towel", "parent": "cart", "attach": [935, 590], "pivot": [935, 580], "hinge": [935, 578, 935, 640],
+      "cloth": {"pin": [935, 590, 935, 745], "px": [7, 2], "every_s": 3.75, "waves": 0.45},
+      "motion": [{"do": "sway", "every_s": 1.2, "event": "thump", "keys": "ring", "deg": 4}]},
+    {"name": "elbow", "file": "elbow", "pivot": [690, 390], "hinge": [684, 372, 726, 450], "depth": 0.55,
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.05, "deg": 2.6, "px": [2, 0], "hush": ["thump", "stand"]},
+        {"event": "thump", "keys": "lift", "deg": -4.5, "px": [0, -4]},
+        {"event": "thump", "keys": "look", "deg": -3}]},
+    {"name": "head", "file": "head", "pivot": [604, 322], "hinge": [590, 350, 610, 268], "depth": 0.57,
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": -0.08, "deg": 4, "px": [4, 0], "hush": ["thump", "stand"]},
+        {"do": "roam", "every_s": 7.5, "deg": 2.5, "px": [3, 2], "hush": ["thump", "stand"]},
+        {"event": "thump", "keys": "nod", "deg": 6, "px": [3, 6]},
+        {"event": "thump", "keys": "look", "deg": -9, "px": [7, -7]}]},
+    {"name": "arm", "file": "arm", "pivot": [466, 372], "hinge": [462, 318, 446, 392], "depth": 0.56, "breath_at": [470, 400],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 4, "px": [4, 0], "hush": ["thump", "away"]},
+        {"do": "rise", "every_s": 5, "phase": 0.25, "px": [0, -7], "hush": ["thump", "away"]},
+        {"event": "thump", "keys": "lift", "pow": 2, "deg": 9, "px": [-3, -16]},
+        {"do": "sway", "every_s": 1.25, "event": "thump", "keys": "scrub", "deg": 4, "px": [5, -3]}]},
+    {"name": "mop", "file": "mop", "parent": "arm", "attach": [466, 400], "pivot": [482, 372], "depth": 0.56, "breath_at": [470, 400],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": -9, "hush": ["thump", "away"]},
+        {"event": "thump", "keys": "lift", "pow": 2, "px": [-2, -26], "deg": -9},
+        {"event": "thump", "keys": "stand", "deg": 2},
+        {"do": "sway", "every_s": 1.25, "event": "thump", "keys": "scrub", "deg": -9}]},
+    {"name": "mophead", "file": "mophead", "parent": "mop", "attach": [562, 770], "pivot": [562, 776], "hinge": [562, 764, 562, 792],
+      "depth": 0.56, "breath_at": [470, 400], "cloth": {"pin": [562, 785, 562, 868], "px": [6, 0], "every_s": 2.5, "waves": 0.3},
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": -0.14, "deg": 13, "hush": ["thump", "away"]},
+        {"do": "sway", "every_s": 1.25, "phase": -0.14, "event": "thump", "keys": "scrub", "deg": 14},
+        {"event": "thump", "keys": "lift", "grow": [-0.22, 0.12], "deg": 4},
+        {"event": "thump", "keys": "squash", "grow": [0.2, -0.12]}]},
+    {"name": "hand", "file": "hand", "parent": "arm", "attach": [466, 400], "pivot": [480, 374], "hinge": [456, 416, 476, 386],
+      "depth": 0.56, "breath_at": [470, 400],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": -5, "hush": ["thump", "away"]},
+        {"event": "thump", "keys": "lift", "pow": 2, "px": [-2, -26], "deg": -4},
+        {"do": "sway", "every_s": 1.25, "event": "thump", "keys": "scrub", "deg": -5}]}
+  ],
+  "lights": [
+    {"at": [842, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "pace": 1, "lit": ["elbow", "head"], "halo": 0.8},
+    {"at": [896, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "pace": 1.3, "lit": ["cart", "towel"], "halo": 0.8},
+    {"at": [868, 430], "r": 95, "force": 0.7, "rgb": [84, 120, 185], "lit": ["elbow", "head", "cart"],
+      "motion": [{"event": "thump", "keys": "blaze", "light": 1}]}
+  ],
+  "smoke": [
+    {"from": [350, 560, 40, 60], "go": [20, -400], "size": [60, 140], "n": 11, "life_s": 9, "alpha": 0.42, "light": 1.05, "seed": 0},
+    {"from": [760, 820, 70, 30], "go": [-20, -420], "size": [80, 170], "n": 14, "life_s": 9, "alpha": 0.42, "rgb": [84, 110, 160], "seed": 1},
+    {"from": [905, 552, 40, 6], "go": [-34, -230], "size": [24, 100], "n": 12, "life_s": 6, "alpha": 0.42, "rgb": [96, 124, 172], "seed": 2},
+    {"from": [650, 130, 20, 10], "go": [-90, -140], "size": [26, 120], "n": 10, "life_s": 4, "burst_s": 7.5, "at_s": 2, "alpha": 0.4,
+      "rgb": [84, 106, 126], "seed": 3},
+    {"from": [420, 905, 380, 18], "go": [170, -80], "size": [90, 190], "n": 16, "life_s": 11, "alpha": 0.42, "rgb": [58, 70, 104], "over": true,
+      "seed": 1},
+    {"from": [520, 866, 60, 6], "go": [-90, -70], "size": [30, 120], "n": 8, "life_s": 2.8, "event": "thump", "delay_s": 1.1, "spread_s": 0.25,
+      "alpha": 0.42, "rgb": [84, 98, 138], "over": true, "seed": 2},
+    {"from": [590, 866, 50, 6], "go": [110, -60], "size": [30, 120], "n": 8, "life_s": 2.8, "event": "thump", "delay_s": 1.8, "spread_s": 0.25,
+      "alpha": 0.42, "rgb": [84, 98, 138], "over": true, "seed": 0}
+  ],
+  "bits": [
+    {"kind": "dust", "from": [520, 480, 420, 340], "go": [40, -80], "size": [3, 3], "n": 26, "life_s": 9, "alpha": 0.35, "light": 1.5, "roam_px": 20},
+    {"kind": "dust", "from": [555, 862, 60, 4], "go": [-60, -150], "fall": [0, 190], "size": [5, 4], "n": 14, "life_s": 0.9, "event": "thump",
+      "delay_s": 1.1, "spread_s": 0.06, "alpha": 0.8, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 1},
+    {"kind": "dust", "from": [555, 862, 60, 4], "go": [70, -130], "fall": [0, 170], "size": [5, 4], "n": 14, "life_s": 0.9, "event": "thump",
+      "delay_s": 1.8, "spread_s": 0.06, "alpha": 0.8, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 2},
+    {"kind": "glow", "from": [868, 470, 50, 10], "go": [-30, -190], "size": [9, 4], "n": 14, "life_s": 2.4, "event": "thump", "delay_s": 1.15,
+      "spread_s": 1, "alpha": 0.45, "add": 1, "rgb": [110, 150, 215], "roam_px": 26}
+  ]
+}

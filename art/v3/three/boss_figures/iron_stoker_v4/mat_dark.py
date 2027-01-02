@@ -63,7 +63,7 @@ def blask(v):
         on = (b['part'] > 0) & ~grupy['oczy'] & ~grupy['ogien']
         for px, s in zip(E['blask_px'][::-1], E['sila'][::-1]):
             a = L.cv2.dilate(k, L.disk(int(px * b['K'])))
-            a = (L.blur(a, .5 * b['K']) * s * on)[..., None]
+            a = (L.blur(a, .5 * b['K']) * s * min(1., b['HEAT']) * on)[..., None]   # gaśnie razem z paleniskiem
             img = img * (1 - a) + hx(E['barwa']) * a
         return img
     return hook

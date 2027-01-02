@@ -35,6 +35,19 @@ func test_figure_plays_ability_pose() -> void:
 	assert_ne(fig._tape.state, &"vent", "po umiejętności wraca do chodu i stania")
 
 
+## Próbne mroczne wyglądy (1.01.2027): te same taśmy co zwykły; zmienia je tylko pole `figure` w data/bosses.json.
+func test_dark_looks_match_the_usual_tapes() -> void:
+	for look: String in ["%s_dark1" % ART, "%s_dark2" % ART]:
+		assert_eq(BossFigure.art_of({"id": "iron_stoker", "figure": look, "kind": "mini"}), StringName(look))
+		for s: String in ["idle", "walk", "attack", "hit", "charge", "vent", "die"]:
+			var usual := UiAssets.entry("%s_%s" % [ART, s])
+			var dark := UiAssets.entry("%s_%s" % [look, s])
+			for key: String in ["size", "frames", "fps", "anchor", "figure_h", "hit_frame", "display_scale"]:
+				assert_eq(dark[key], usual[key], "%s %s %s" % [look, s, key])
+			var fr := UiAssets.sprite_frames(dark["id"])
+			assert_eq(fr.get_frame_count(UiAssets.anim_name(dark["id"])), int(usual["frames"]), "%s %s" % [look, s])
+
+
 func test_slow_matches_ability_data() -> void:
 	var cfg := DB.boss_ability("iron_stoker")
 	assert_almost_eq(FX.slow_for(1), float(cfg["steam_slow_pct"]), 0.001)

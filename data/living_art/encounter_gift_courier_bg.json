@@ -1,0 +1,120 @@
+{
+  "_note": "Kurier: paczka z każdą chwilą ciąży mu bardziej (plecak osiada, kark się ugina), co 15 s przysiada i podrzuca ją na barkach – bele podskakują, lądują z hukiem, sypie się kurz, wylatują listy, a łańcuchy brzęczą; potem odprowadza je wzrokiem. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_gift_courier.py.",
+  "maps": "encounter_gift_courier",
+  "air_at": [585, 440],
+  "sway_px": 7,
+  "sway_s": 6,
+  "breath_px": 7,
+  "mist": 0.5,
+  "glow": 0.2,
+  "events": {
+    "hitch": {"every_s": 15, "at_s": 5, "hits_s": [1.5], "shake_px": 7, "flash": 0.35, "flash_px": 190, "at_px": [300, 420]}
+  },
+  "curves": {
+    "sag": [[0, 1], [1.1, 0], [3.5, 0], [14.6, 1]],
+    "crouch": [[0, 0], [0.75, 1], [0.95, 1], [1.2, 0]],
+    "heave": [[0.9, 0], [1.16, 1], [1.5, 0]],
+    "fly": [[0.95, 0], [1.24, 1], [1.5, 0]],
+    "roll": [[1.0, 0], [1.34, 1], [1.64, 0], [1.78, 0.3], [1.94, 0]],
+    "land": [[1.46, 0], [1.56, 1], [1.78, -0.3], [2.05, 0.12], [2.4, 0]],
+    "away": [[0, 0], [0.6, 1], [6.2, 1], [7.4, 0]],
+    "follow": [[1.9, 0], [2.7, 1], [5.2, 1], [6.8, 0]],
+    "rattle": [[1.48, 0], [1.7, 1], [3, 0.6], [6.5, 0]]
+  },
+  "motions": {
+    "body": [
+      {"do": "sway", "every_s": 7.5, "deg": 1.3, "px": [2, 0], "hush": ["hitch", "away"]},
+      {"event": "hitch", "keys": "sag", "deg": -0.7, "px": [0, 5]},
+      {"event": "hitch", "keys": "crouch", "deg": 2.2, "px": [3, 17]},
+      {"event": "hitch", "keys": "heave", "deg": -2.2, "px": [-2, -13]},
+      {"event": "hitch", "keys": "land", "deg": -0.8, "px": [0, 9]}
+    ]
+  },
+  "layers": [
+    {"name": "loop", "file": "loop", "pivot": [625, 130], "hinge": [620, 175, 620, 262], "depth": 0.42,
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 3, "px": [3, 0]},
+        {"do": "sway", "every_s": 0.79, "event": "hitch", "keys": "rattle", "deg": 2.2, "px": [0, 2]}]},
+    {"name": "chain", "file": "chain", "pivot": [699, 240], "hinge": [699, 240, 699, 275], "depth": 0.42,
+      "cloth": {"pin": [699, 240, 699, 386], "px": [5, 0], "every_s": 3.33, "waves": 0.4},
+      "motion": [
+        {"do": "sway", "every_s": 4.3, "phase": 0.3, "deg": 5},
+        {"do": "sway", "every_s": 1.5, "event": "hitch", "keys": "rattle", "deg": 7}]},
+    {"name": "hang", "file": "hang", "pivot": [822, -30], "depth": 0.5,
+      "motion": [
+        {"do": "sway", "every_s": 6, "deg": 2.4},
+        {"do": "sway", "every_s": 1.875, "event": "hitch", "keys": "rattle", "deg": 2.6}]},
+    {"name": "waist", "pivot": [440, 720], "depth": 0.56, "motion": "body"},
+    {"name": "roll", "file": "roll", "parent": "waist", "attach": [330, 400], "pivot": [340, 320], "breath_at": [330, 350],
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "phase": -0.1, "deg": 2, "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "sag", "deg": -3, "px": [-3, 7]},
+        {"event": "hitch", "keys": "crouch", "px": [0, 4]},
+        {"event": "hitch", "keys": "roll", "deg": 8, "px": [0, -38]}]},
+    {"name": "pack", "file": "pack", "parent": "waist", "attach": [330, 400], "pivot": [350, 400], "breath_at": [330, 350],
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "phase": -0.08, "deg": 1.4, "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "sag", "deg": -3.4, "px": [-5, 9]},
+        {"event": "hitch", "keys": "crouch", "deg": -1.5, "px": [0, 5]},
+        {"event": "hitch", "keys": "fly", "deg": 5, "px": [3, -27]},
+        {"event": "hitch", "keys": "land", "px": [-1, 5], "grow": [0.02, -0.035]}]},
+    {"name": "torso", "file": "torso", "pivot": [440, 720], "hinge": [440, 735, 440, 615], "depth": 0.56, "motion": "body"},
+    {"name": "scarf", "file": "scarf", "parent": "torso", "attach": [456, 430], "pivot": [456, 410], "hinge": [456, 408, 456, 445],
+      "cloth": {"pin": [456, 410, 456, 520], "px": [7, 2], "every_s": 3.75, "waves": 0.4},
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 2.5},
+        {"event": "hitch", "keys": "fly", "deg": -5, "grow": [0, -0.12]},
+        {"event": "hitch", "keys": "land", "deg": 3, "grow": [0, 0.05]}]},
+    {"name": "head", "file": "head", "parent": "torso", "attach": [456, 430], "pivot": [454, 396], "hinge": [455, 414, 455, 350],
+      "motion": [
+        {"do": "roam", "every_s": 9, "deg": 6, "px": [5, 2], "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "sag", "deg": 3, "px": [3, 5]},
+        {"event": "hitch", "keys": "crouch", "deg": 7, "px": [4, 7]},
+        {"event": "hitch", "keys": "heave", "deg": -6, "px": [-2, -4]},
+        {"event": "hitch", "keys": "land", "deg": 4, "px": [1, 6]},
+        {"event": "hitch", "keys": "follow", "deg": 9, "px": [9, 4]}]},
+    {"name": "hand_l", "file": "hand_l", "parent": "torso", "attach": [380, 430], "pivot": [356, 352], "hinge": [352, 348, 374, 392],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 2.5, "px": [0, 2], "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "crouch", "px": [0, -7]},
+        {"event": "hitch", "keys": "fly", "deg": 5, "px": [2, 15]},
+        {"event": "hitch", "keys": "land", "px": [0, 4]}]},
+    {"name": "hand_r", "file": "hand_r", "parent": "torso", "attach": [535, 430], "pivot": [532, 360], "hinge": [532, 362, 534, 400],
+      "motion": [
+        {"do": "sway", "every_s": 6, "phase": 0.3, "deg": -2.5, "px": [0, 2], "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "crouch", "px": [0, -7]},
+        {"event": "hitch", "keys": "fly", "deg": -4, "px": [-2, 13]},
+        {"event": "hitch", "keys": "land", "px": [0, 4]}]}
+  ],
+  "lights": [
+    {"at": [1198, 275], "r": 46, "force": 0.5, "rgb": "art", "pace": 0.5, "halo": 0.7},
+    {"at": [1046, 135], "r": 30, "force": 0.5, "rgb": "art", "pace": 0.6, "halo": 0.7},
+    {"at": [1357, 405], "r": 34, "force": 0.5, "rgb": "art", "pace": 0.45, "halo": 0.7},
+    {"at": [1460, 485], "r": 34, "force": 0.5, "rgb": "art", "pace": 0.55, "halo": 0.7},
+    {"at": [1135, 610], "r": 60, "force": 0.35, "rgb": "art", "pace": 0.4, "halo": 0.6},
+    {"at": [172, 400], "r": 60, "force": 0.35, "rgb": "art", "pace": 0.4, "halo": 0.6}
+  ],
+  "smoke": [
+    {"from": [660, 800, 110, 40], "go": [-30, -380], "size": [80, 180], "n": 14, "life_s": 10, "alpha": 0.42, "light": 0.95, "seed": 0},
+    {"from": [210, 620, 70, 40], "go": [20, -330], "size": [60, 130], "n": 9, "life_s": 10, "alpha": 0.4, "light": 1, "seed": 1},
+    {"from": [560, 350, 190, 80], "go": [70, -170], "size": [70, 140], "n": 8, "life_s": 12, "alpha": 0.32, "light": 0.95, "seed": 3},
+    {"from": [650, 862, 90, 12], "go": [360, -10], "size": [60, 180], "n": 14, "life_s": 10, "alpha": 0.42, "light": 0.72, "seed": 2},
+    {"from": [560, 905, 420, 14], "go": [170, -70], "size": [80, 170], "n": 14, "life_s": 11, "alpha": 0.3, "light": 0.42, "over": true,
+      "seed": 1},
+    {"from": [490, 372, 5, 5], "go": [95, 22], "size": [9, 46], "n": 7, "life_s": 2.6, "burst_s": 5, "at_s": 2.4, "alpha": 0.4, "light": 0.8,
+      "out": 1, "on": "head", "over": true, "seed": 3},
+    {"from": [270, 330, 80, 30], "go": [-26, -120], "size": [24, 110], "n": 12, "life_s": 3.6, "event": "hitch", "delay_s": 1.48,
+      "spread_s": 0.25, "alpha": 0.5, "light": 0.75, "over": true, "seed": 2},
+    {"from": [450, 850, 130, 8], "go": [40, -70], "size": [30, 130], "n": 12, "life_s": 3.6, "event": "hitch", "delay_s": 1.5,
+      "spread_s": 0.25, "alpha": 0.5, "light": 0.8, "over": true, "seed": 0}
+  ],
+  "bits": [
+    {"kind": "paper", "from": [325, 285, 40, 8], "go": [300, -190], "fall": [60, 560], "size": [13, 13], "n": 6, "life_s": 5.5,
+      "event": "hitch", "delay_s": 1.25, "spread_s": 0.5, "alpha": 0.95, "rgb": [176, 190, 150], "turns": 0.7, "flips": 2.5,
+      "roam_px": 26, "over": true},
+    {"kind": "dust", "from": [270, 400, 90, 130], "go": [-10, 60], "fall": [0, 190], "size": [3, 3], "n": 26, "life_s": 2.8,
+      "event": "hitch", "delay_s": 1.5, "spread_s": 0.3, "alpha": 0.6, "light": 1.1, "roam_px": 8, "over": true},
+    {"kind": "dust", "from": [520, 480, 360, 300], "go": [60, -80], "size": [3, 3], "n": 30, "life_s": 9, "alpha": 0.4, "light": 1.4,
+      "roam_px": 20}
+  ]
+}

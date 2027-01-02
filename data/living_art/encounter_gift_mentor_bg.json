@@ -1,0 +1,91 @@
+{
+  "_note": "Dar: Mentor. Zakapturzona postać przed witrażem oddycha, kołysze kapturem i rozłożonymi rękami; co 15 s unosi obie dłonie: nad nimi zapala się światło, witraże rozbłyskują po kolei, mgła bucha na boki. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_gift_mentor.py.",
+  "maps": "encounter_gift_mentor",
+  "air_at": [245, 640],
+  "breath_px": 7,
+  "breath_s": 5,
+  "mist": 0.5,
+  "mist_back": 0.5,
+  "shafts": 0.6,
+  "glow": 0.3,
+  "glow_s": 6,
+  "events": {
+    "gift": {"every_s": 15, "at_s": 5, "hits_s": [1.75], "shake_px": 5, "flash": 0.45, "at_px": [555, 300], "flash_px": 170, "ripple_px": 8}
+  },
+  "curves": {
+    "away": [[0, 0], [0.7, 1], [5.2, 1], [6.6, 0]],
+    "dip": [[0, 0], [0.9, 1], [1.4, 0]],
+    "raise": [[0.9, 0], [1.75, 1.08], [2.2, 1], [4.3, 0.94], [6.2, 0]],
+    "bow": [[0, 0], [1.0, 1], [1.5, 0.9], [1.9, 0]],
+    "look": [[1.3, 0], [2.0, 1], [4.4, 1], [6.2, 0]],
+    "blaze": [[1.1, 0], [1.7, 0.35], [1.85, 1], [2.6, 0.7], [4.3, 0.55], [6.2, 0]],
+    "pane_a": [[1.6, 0], [1.9, 1], [3.0, 0.5], [5.6, 0]],
+    "pane_b": [[1.95, 0], [2.3, 1], [3.5, 0.5], [6.1, 0]],
+    "pane_c": [[2.3, 0], [2.7, 1], [4.0, 0.5], [6.6, 0]]
+  },
+  "motions": {
+    "arm": [
+      {"do": "sway", "every_s": 7.5, "deg": 3.2, "px": [0, -2], "hush": ["gift", "away"]},
+      {"do": "sway", "every_s": 4.3, "phase": 0.3, "deg": 1.2, "hush": ["gift", "away"]},
+      {"event": "gift", "keys": "dip", "deg": -4.5},
+      {"event": "gift", "keys": "raise", "deg": 14},
+      {"do": "sway", "every_s": 1.5, "event": "gift", "keys": "look", "deg": 0.7}
+    ],
+    "hand": [
+      {"do": "sway", "every_s": 5, "phase": 0.2, "deg": 6, "bend": [7], "hush": ["gift", "away"]},
+      {"event": "gift", "keys": "dip", "deg": -8, "bend": [-10]},
+      {"event": "gift", "keys": "raise", "deg": 12, "bend": [9]},
+      {"do": "sway", "every_s": 1.25, "event": "gift", "keys": "look", "bend": [4]}
+    ]
+  },
+  "layers": [
+    {"name": "head", "file": "head", "pivot": [545, 492], "hinge": [545, 505, 541, 425], "depth": 0.55,
+      "motion": [
+        {"do": "roam", "every_s": 8, "deg": 4.5, "px": [5, 2], "hush": ["gift", "away"]},
+        {"do": "rise", "every_s": 6, "phase": 0.2, "px": [0, 5], "deg": 2, "hush": ["gift", "away"]},
+        {"event": "gift", "keys": "bow", "px": [-5, 15], "deg": -5},
+        {"event": "gift", "keys": "look", "px": [4, -9], "deg": 3.5}]},
+    {"name": "arm_l", "file": "arm_l", "pivot": [412, 612], "hinge": [425, 770, 335, 650], "depth": 0.56, "motion": "arm"},
+    {"name": "arm_r", "file": "arm_r", "pivot": [650, 628], "hinge": [640, 780, 732, 665], "depth": 0.56, "motion": "arm", "gain": -1, "late": 0.12},
+    {"name": "hand_l", "file": "hand_l", "parent": "arm_l", "attach": [312, 580], "pivot": [310, 574], "hinge": [326, 584, 296, 562], "depth": 0.56,
+      "chain": [[296, 558], [264, 540]], "motion": "hand"},
+    {"name": "hand_r", "file": "hand_r", "parent": "arm_r", "attach": [762, 600], "pivot": [764, 594], "hinge": [748, 604, 778, 582], "depth": 0.56,
+      "chain": [[780, 578], [814, 562]], "motion": "hand", "gain": -1, "late": 0.12}
+  ],
+  "lights": [
+    {"at": [280, 500], "r": 26, "force": 0.9, "halo": 0.9, "rgb": [176, 150, 205], "on": "hand_l", "lit": ["hand_l", "arm_l", "head"],
+      "motion": [{"light": 0.12}, {"do": "sway", "every_s": 3.3, "light": 0.08}, {"event": "gift", "keys": "blaze", "light": 1.2}]},
+    {"at": [800, 524], "r": 26, "force": 0.9, "halo": 0.9, "rgb": [176, 150, 205], "on": "hand_r", "lit": ["hand_r", "arm_r", "head"],
+      "motion": [{"light": 0.12}, {"do": "sway", "every_s": 3.75, "phase": 0.4, "light": 0.08}, {"event": "gift", "keys": "blaze", "light": 1.2}]},
+    {"at": [580, 205], "r": 62, "force": 0.6, "rgb": [112, 64, 138],
+      "motion": [{"light": 0.25}, {"do": "sway", "every_s": 6, "light": 0.3}, {"event": "gift", "keys": "pane_a", "light": 1.1}]},
+    {"at": [205, 215], "r": 52, "force": 0.55, "rgb": [84, 124, 96],
+      "motion": [{"light": 0.2}, {"do": "sway", "every_s": 5, "phase": 0.3, "light": 0.3}, {"event": "gift", "keys": "pane_b", "light": 1}]},
+    {"at": [190, 440], "r": 60, "force": 0.55, "rgb": [110, 66, 134],
+      "motion": [{"light": 0.2}, {"do": "sway", "every_s": 7.5, "phase": 0.6, "light": 0.3}, {"event": "gift", "keys": "pane_b", "light": 1}]},
+    {"at": [955, 410], "r": 56, "force": 0.5, "rgb": [78, 112, 86],
+      "motion": [{"light": 0.2}, {"do": "sway", "every_s": 6, "phase": 0.5, "light": 0.3}, {"event": "gift", "keys": "pane_b", "light": 1}]},
+    {"at": [960, 610], "r": 56, "force": 0.5, "rgb": [106, 62, 132],
+      "motion": [{"light": 0.2}, {"do": "sway", "every_s": 5, "phase": 0.1, "light": 0.3}, {"event": "gift", "keys": "pane_b", "light": 1}]},
+    {"at": [1195, 630], "r": 44, "force": 0.45, "rgb": [110, 56, 132],
+      "motion": [{"light": 0.2}, {"do": "sway", "every_s": 7.5, "phase": 0.2, "light": 0.3}, {"event": "gift", "keys": "pane_c", "light": 0.8}]}
+  ],
+  "smoke": [
+    {"from": [245, 790, 40, 50], "go": [-30, -330], "size": [60, 150], "n": 13, "life_s": 10, "alpha": 0.42, "seed": 0},
+    {"from": [840, 820, 70, 40], "go": [70, -330], "size": [70, 170], "n": 14, "life_s": 11, "alpha": 0.42, "air_at": [830, 680], "seed": 1},
+    {"from": [560, 480, 200, 40], "go": [20, -230], "size": [60, 150], "n": 10, "life_s": 10, "alpha": 0.26, "air_at": [350, 500], "seed": 2},
+    {"from": [500, 925, 520, 16], "go": [150, -130], "size": [90, 190], "n": 18, "life_s": 11, "alpha": 0.5, "rgb": [72, 60, 88], "over": true, "seed": 3},
+    {"from": [285, 540, 14, 8], "go": [-110, -150], "size": [26, 130], "n": 9, "life_s": 4.5, "event": "gift", "delay_s": 1.7, "spread_s": 1.1,
+      "alpha": 0.45, "rgb": [150, 128, 176], "seed": 1},
+    {"from": [795, 565, 14, 8], "go": [120, -140], "size": [26, 130], "n": 9, "life_s": 4.5, "event": "gift", "delay_s": 1.8, "spread_s": 1.1,
+      "alpha": 0.45, "rgb": [150, 128, 176], "seed": 2}
+  ],
+  "bits": [
+    {"kind": "glow", "from": [275, 490, 26, 22], "go": [20, -190], "size": [15, 7], "n": 16, "life_s": 3.2, "event": "gift", "delay_s": 1.6,
+      "spread_s": 2.2, "alpha": 0.45, "add": 1, "rgb": [178, 142, 214], "roam_px": 34, "over": true},
+    {"kind": "glow", "from": [805, 510, 26, 22], "go": [-20, -190], "size": [15, 7], "n": 16, "life_s": 3.2, "event": "gift", "delay_s": 1.7,
+      "spread_s": 2.2, "alpha": 0.45, "add": 1, "rgb": [178, 142, 214], "roam_px": 34, "over": true, "seed": 1},
+    {"kind": "glow", "from": [540, 700, 430, 180], "go": [30, -190], "size": [11, 7], "n": 18, "life_s": 9, "alpha": 0.28, "add": 1,
+      "rgb": [150, 120, 180], "roam_px": 26, "seed": 2}
+  ]
+}
