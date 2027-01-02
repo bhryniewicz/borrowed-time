@@ -3721,7 +3721,7 @@
     "crystal_traded": "crystal_trade",
     "gift_taken": "gift_take",
     "contract_signed": "contract_sign",
-    "event_doors_offered": "doors_offer",
+    "side_deal_offered": "doors_offer",
     "side_deal_declined": "deal_decline",
     "side_deal_voided": "deal_void",
     "suspicion_changed": "suspicion",

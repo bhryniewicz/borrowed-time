@@ -33,16 +33,12 @@ func side_deal_step() -> void:
 	if Run.phase.phase != PhaseSystem.EVENT:
 		return
 	var mode := str(params.get("deals", "never"))
-	var doors := legal_of(PhaseSystem.SideDeals.ACTION_DOOR)
-	if not doors.is_empty() and mode != "never":
-		var pick: Array = doors.filter(func(a: Dictionary) -> bool:
-			return mode == "all" or str(a["params"]["door"]) == mode)
-		if not pick.is_empty():
-			decide(pick[deal_rng.randi_range(0, pick.size() - 1)])
 	var no := legal_of(PhaseSystem.SideDeals.ACTION_DECLINE)
 	if no.is_empty():
 		return
 	var deals := legal_of(PhaseSystem.SideDeals.ACTION_ACCEPT)
+	if not mode in ["never", "all", Run.side_deals.firm]:  # tryb = firma: podpisuje tylko u niej
+		deals = []
 	if mode != "never" and not deals.is_empty():
 		decide(deals[deal_rng.randi_range(0, deals.size() - 1)])
 	else:

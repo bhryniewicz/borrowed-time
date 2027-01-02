@@ -6,7 +6,7 @@ extends Control
 const DASHES := 40
 const DASH := 0.6
 const RIM_W := 4.0
-const MARK_UP := Vector2(0, -150)
+const MARK := Vector2(48, 45)  # środek znaku w układzie MachineView (jak MachineStateTag)
 const ICON := 34.0
 const PAD := 7.0
 
@@ -83,7 +83,7 @@ func _draw() -> void:
 		if v == null or _told.is_empty():
 			continue
 		var side := ICON + PAD * 2.0
-		var box := Rect2((v.position + MARK_UP - Vector2(side, side) * 0.5).round(), Vector2(side, side))
+		var box := Rect2((v.position + MARK - Vector2(side, side) * 0.5).round(), Vector2(side, side))
 		draw_rect(box, Pal.VOID)
 		draw_rect(box.grow(-1.0), Pal.GOLD)
 		draw_rect(box.grow(-3.0), Pal.VOID_2)

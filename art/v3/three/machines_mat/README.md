@@ -44,6 +44,9 @@ Skopiuj z `salt_pump/` i dopasuj do sceny (jak ją woła `render.mjs` maszyny):
   Pręty i rury poniżej 6 px taśmy – `grubiej` 0.03–0.05 (jednostka = 32 px taśmy).
 - Posadzka na ekranie to ok. `#3d3a50` (szpary prawie czarne), więc Maszynę odcina kontur i jasna góra, nie sam ton. Duża bryła: środkowy ton ok. `#4c485a`, światło do `#6e687b`; obręcze i kołnierze przygaszone bordo
   `#351c24 / #5a2b33 / #7a4044`; kamień `#2b2833 / #433e4b / #5d5664`; proporzec `#4a151d / #731f28 / #8f2c31`.
+- Ażurowa Maszyna (dużo prętów i cieni: Kruszarka, Młyn) ginie przy barwach z pilota – dostaje tony o stopień wyżej i w `preset` mocniejszą krawędź (`krawedz` 0.75–0.8,
+  `krawedz_px` 2), wzór: `horn_crusher/mat.json`. Średnia jasność bryły na taśmie: cel 48–59 (0…255), Kruszarka przed rozjaśnieniem miała 40.
+  Wersje sprzed 2.01.2027: `art/v3/archiwum_maszyny_przed_matem/rozjasnienie_02_01/`.
 - Jasne tylko akcenty: żar, światła, tarcze, sól/kość, prąd (`volt`), ektoplazma (`grace`). Jedna świecąca rzecz na Maszynę.
 - Miniatury `icon_machine_<id>` (pixel art UI), karty i tusz schematów to osobne rysunki – nie ruszamy. Zniszczenie (`trap_dmg_*`) i umiejętności są nakładkami z kodu.
 - `art/v3/roj_traps_wire.py` pomija Maszyny, których źródłem w manifeście jest `machines_mat`.
@@ -57,9 +60,9 @@ domalowywał w 2D. Takie efekty trzeba odtworzyć matowo (`<id>/mat_hook.py` na 
 | Maszyna | `hit_frame` | Zgodność | Na co uważać |
 | --- | --- | --- | --- |
 | salt_pump | 4 | – | **zrobiona** (pilot) |
-| horn_crusher | 5 | – | **zrobiona** (1.01.2027); stos = jeden kopiec i 6 kawałków gruzu, bez łańcucha leja; `figure.js` nadaje role (`ROLA`) po kształcie i miejscu części; żar pod walcami: `mat_hook.py`; wpis `machine_hd_*` idzie razem |
+| horn_crusher | 5 | – | **zrobiona** (1.01.2027); stos = jeden kopiec i 6 kawałków gruzu, bez łańcucha leja; `figure.js` nadaje role (`ROLA`) po kształcie i miejscu części; żar pod walcami: `mat_hook.py`; wpis `machine_hd_*` idzie razem; rozjaśniona 2.01.2027 (wyżej) |
 | exorcism_bell | 2 | 0.89 / 0.89 | **zrobiona** (1.01.2027); części rozpoznaje `rola()` w `figure.js` (materiał + kształt + położenie); została jedna zębatka i jedno pasmo ogniw; iskry uderzenia to bryły dokładane do sceny (`iskry()`), rozpalanie znaku: `mat_hook.py`; `muzzle` bez zmian |
-| relic_mill | 5 | 0.89 / 0.89 | **zrobiona** (1.01.2027); pył i iskry z `pack.py` to bryły dokładane w `figure.js` (`dodatki`), bez hooka; zęby kół i kamienie podmienione na prostsze w `zmien`; zioła przygaszone |
+| relic_mill | 5 | 0.89 / 0.89 | **zrobiona** (1.01.2027); pył i iskry z `pack.py` to bryły dokładane w `figure.js` (`dodatki`), bez hooka; zęby kół i kamienie podmienione na prostsze w `zmien`; zioła przygaszone; rozjaśniony 2.01.2027 (wyżej) |
 | fear_condenser | 5 | – | **zrobiona** (01.01.2027); scena ma jedną pozę, więc proporzec, łańcuch, wskazówka, płomienie, wyładowania i dym to bryły dokładane w `figure.js` w klatkach ze starego `pack.py`; poziom strachu w kryształach i odblask prądu: `mat_hook.py` |
 | sacred_light | 5 | 0.87 / 0.82 | **zrobiona** (1.01.2027); łuki prądu, snop z błyskiem i fala proporca to bryły dokładane w `figure.js`; ładunek w szkłach, kondensatorze i cewce: `mat_hook.py` |
 | sigil_projector | 4 | 0.87 / 0.85 | **zrobiona** (01.01.2027); numer części → materiał: tabela `MAT` w `figure.js`; snop i łuki cewki to bryły dokładane tam do złapanej sceny (wzór dla innych efektów z `pack.py`), znak w soczewce i tony snopa: `mat_hook.py` |

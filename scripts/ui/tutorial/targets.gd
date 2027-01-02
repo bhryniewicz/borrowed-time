@@ -7,7 +7,6 @@ const SCREENS: Array[String] = ["forms", "reward", "offer", "report"]
 const ICONS_UP := 54.0  # ikony walut nad liczbami (należą do ramy, nie do węzła)
 const FIELD: Array[String] = ["plaque", "route", "play", "floor", "wall"]  # zasłania je otwarta zakładka
 const MAX_EACH := 2  # tyle obrysów, gdy krok ma jedną nazwę; przy kilku – po jednym
-const DOORS := preload("res://scripts/ui/side_deal/side_deal_doors.gd")
 const ROUTE_DONE := ":done"
 const NESTS_MAX := 3  # tyle wolnych gniazd naraz przy stawianiu Maszyny
 const PLACE := preload("res://scripts/ui/nests/place_mode.gd")
@@ -115,9 +114,6 @@ func _choices() -> Array[Rect2]:
 			for f in c.forms():
 				if f.available():
 					out.append(f.get_global_rect())
-	for n: Node in cellar.find_children("Doors", "Control", true, false):
-		if n is DOORS and (n as DOORS).is_visible_in_tree():
-			out.append_array((n as DOORS).leaves())
 	return out
 
 
@@ -329,11 +325,7 @@ static func clickable(root: Node, skip: Node, forms := false, only_forms := fals
 			continue
 		var c := n as Control
 		var l := n as Label
-		if c is DOORS and only_forms:
-			out.append(c.get_global_rect())
-		elif c is DOORS and forms:
-			out.append_array((c as DOORS).keep_clear())
-		elif only_forms and not c is ChoiceSheet:
+		if only_forms and not c is ChoiceSheet:
 			pass
 		elif forms and l != null and l.text != "":
 			out.append(_words(l))

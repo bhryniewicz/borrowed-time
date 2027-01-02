@@ -1,5 +1,5 @@
 # Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`
-# (na piętrach NIMB-u niebo, SKIES, i własne nazwy pięter – LevelPaper.floor_name), nazwa Kręgu (bez numeru) i numer
+# (na piętrach NIMB-u niebo, Piekła – brama, SKIES; własne nazwy pięter – LevelPaper.floor_name), nazwa Kręgu i numer
 # piętra. Stoi od pierwszej klatki, tytuł dobija się jak stempel, na końcu plansza przenika w grę.
 #   play(p)  – zdarzenie `floor_transition`: pauzę piasku trzyma i zdejmuje logika, klik = `skip_transition`;
 #   start(p) – pierwsze piętro życia (tylko przy `start_title`): logika nie ma tu przejścia, więc pauzę
@@ -13,8 +13,10 @@ signal covered  # stary obraz zasłonięty – pora na nowe tło pola
 const TAPES := preload("res://scripts/ui/transitions/_tapes.gd")
 const STAGE := Vector2(1920, 1080)  # tło gaśnie na bokach do `void-deep`, więc szerszy ekran nie potrzebuje nic więcej
 const ARTS: Array[StringName] = [&"floorcard_a", &"floorcard_a_czerwony", &"floorcard_a_fioletowy"]  # piętra 1, 2, 3…
-const SKIES := {"nimbus": &"floor_sky_nimbus"}  # rodzaj piętra (run.phase.floor_path) → własna ilustracja
-const BAND := Rect2(0, 206, 1920, 296)  # pas pod napisami na jasnej ilustracji, na całą szerokość ekranu
+# rodzaj piętra (run.phase.floor_path) → własna ilustracja autora na cały ekran
+const SKIES := {"nimbus": &"floor_sky_nimbus", "hell": &"floor_gate_hell"}
+const BANDED: Array[StringName] = [&"floor_sky_nimbus"]  # jasne ilustracje: pas pod napisami
+const BAND := Rect2(0, 206, 1920, 296)  # na całą szerokość ekranu
 const BAND_A := 0.55
 const BAND_LINE := 3.0
 const TITLE := Rect2(300, 172, 1320, 200)
@@ -224,6 +226,8 @@ func _draw_art() -> void:
 	var px := tex.get_size()
 	px *= maxf(view.size.x / px.x, view.size.y / px.y)
 	_stage.draw_texture_rect(tex, Rect2(view.get_center() - px * 0.5, px), false)
+	if not BANDED.has(_art):
+		return
 	var band := Rect2(view.position.x, BAND.position.y, view.size.x, BAND.size.y)
 	_stage.draw_rect(band, Color(Pal.VOID_DEEP, BAND_A))
 	for y: float in [band.position.y, band.end.y - BAND_LINE]:

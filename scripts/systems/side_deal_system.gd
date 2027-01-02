@@ -1,7 +1,7 @@
 # Oferta obcej korporacji = przystanek `event` na trasie pietra (26.12.2026; koncepcja: pokoj eventowy). PhaseSystem
-# wola open() przed wejsciem w faze EVENT. Najpierw drzwi (balance side_deals.doors): jedne, firmy tego pietra
-# (FloorFirm); choose_event_door {door} losuje jej druki (powrotu nie ma). Potem gracz podpisuje
-# najwyzej jeden druk (side_deal_accept {id}) albo odmawia za darmo (side_deal_decline, takze przy drzwiach).
+# wola open() przed wejsciem w faze EVENT: od razu druki firmy tego pietra (FloorFirm; autor 2.01.2027: jeden ekran,
+# bez kroku z drzwiami). Gracz podpisuje najwyzej jeden druk (side_deal_accept {id}) albo odmawia za darmo
+# (side_deal_decline).
 # Efekty druku ida przez EffectSystem ze zrodlem deal:<id>.
 # Podejrzenie = suma ryzyka aktywnych umow (sufit side_deals.risk_cap_pct); mnozy wage symbolu kontrolera na automacie
 # (visit_mult, ReelSystem.symbol_weights). Kazda wizyta kontrolera (ControllerVisit) wola on_controller(): uniewaznia
@@ -18,9 +18,6 @@ const SOURCE_PREFIX := "deal:"
 const STREAM: StringName = &"side_deal"
 const ACTION_ACCEPT: StringName = &"side_deal_accept"
 const ACTION_DECLINE: StringName = &"side_deal_decline"
-const ACTION_DOOR: StringName = &"choose_event_door"
-const STAGE_DOOR := "door"
-const STAGE_OFFER := "offer"
 const WHY_NO_CURRENCY: StringName = &"no_currency"
 const REQ_DAMAGED := "damaged_machine"
 const REQUIRES: Array[String] = [REQ_DAMAGED]
@@ -29,8 +26,6 @@ const PCT := 100.0
 ## Biezaca oferta (puste = nie ma): id drukow, firma i pietro.
 var offered: Array[String] = []
 var firm: String = ""
-## Drzwi czekajace na wejscie: jedne, {firm}; [] = nie ma (po wejsciu i poza przystankiem).
-var doors: Array[Dictionary] = []
 var depth: int = 0
 ## Aktywne umowy po kolei: {id, firm, risk_pct, annullable, depth}.
 var signed: Array[Dictionary] = []
@@ -76,35 +71,16 @@ static func _num(key: String) -> float:
 
 # --- oferta ----------------------------------------------------------------------------------------------------
 
-## Przystanek firmy `who` (FloorFirm): stawia jej drzwi, a przy doors.enabled = false od razu losuje druki.
+## Przystanek firmy `who` (FloorFirm): losuje jej druki.
 ## false = nie ma czego zaproponowac (przystanek jest wtedy pomijany).
 func open(floor_depth: int, who: String) -> bool:
 	offered = []
-	doors = []
 	firm = who
 	depth = floor_depth
-	if _pool(who).is_empty():
-		return false
-	if bool(DB.balance.get_value("side_deals.doors.enabled", false)):
-		doors.append({"firm": who})
-	else:
-		_draw()
-	return true
-
-
-func _draw() -> void:
-	var pool := _pool(firm)
+	var pool := _pool(who)
 	for _i in mini(int(_num("shown")), pool.size()):
 		offered.append(str(pool.pop_at(Rng.randi_range(STREAM, 0, pool.size() - 1))))
-
-
-## Wejscie w drzwi: druki tej firmy. `wave` – fala, przed ktora stoi przystanek.
-func choose_door(who: String, wave: int) -> Dictionary:
-	doors = []
-	firm = who
-	_draw()
-	EventBus.emit(&"event_door_chosen", {"depth": depth, "door": who, "wave": wave})
-	return {"door": who, "offers": offered.duplicate()}
+	return not offered.is_empty()
 
 
 ## Firma ma jeszcze druk, ktory da sie zaproponowac zawsze (bez warunku requires).
@@ -146,22 +122,15 @@ static func _feasible(what: String) -> bool:
 	return true
 
 
-## Po wejsciu w faze EVENT: phase_changed -> event_doors_offered (bez drzwi: side_deal_offered) -> screen_opened.
+## Po wejsciu w faze EVENT: phase_changed -> side_deal_offered -> screen_opened.
 func announce() -> void:
-	if doors.is_empty():
-		announce_offer()
-	else:
-		EventBus.emit(&"event_doors_offered", {"depth": depth, "doors": doors.duplicate(true), "suspicion": suspicion()})
+	EventBus.emit(&"side_deal_offered", {"depth": depth, "firm": firm, "offers": offered.duplicate(),
+		"suspicion": suspicion()})
 	EventBus.emit(&"screen_opened", {"id": String(SCREEN), "machine": ""})
 
 
-func announce_offer() -> void:
-	EventBus.emit(&"side_deal_offered", {"depth": depth, "firm": firm, "offers": offered.duplicate(),
-		"suspicion": suspicion()})
-
-
 func is_open() -> bool:
-	return not offered.is_empty() or not doors.is_empty()
+	return not offered.is_empty()
 
 
 func is_signed(id: String) -> bool:
@@ -174,10 +143,6 @@ func actions() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not is_open():
 		return out
-	for d in doors:
-		var door := _action(ACTION_DOOR, {"door": d["firm"]}, {}, &"")
-		door["preview"] = door_json(d)
-		out.append(door)
 	for id in offered:
 		var o := offer_def(id)
 		var why := _why(o)
@@ -208,8 +173,7 @@ func accept(id: String) -> Dictionary:
 
 
 func decline() -> Dictionary:
-	EventBus.emit(&"side_deal_declined", {"depth": depth, "firm": firm, "offers": offered.duplicate(),
-		"stage": STAGE_OFFER if doors.is_empty() else STAGE_DOOR})
+	EventBus.emit(&"side_deal_declined", {"depth": depth, "firm": firm, "offers": offered.duplicate()})
 	_close()
 	return {}
 
@@ -217,7 +181,6 @@ func decline() -> Dictionary:
 func _close() -> void:
 	offered = []
 	firm = ""
-	doors = []
 	EventBus.emit(&"screen_closed", {"id": String(SCREEN)})
 
 
@@ -327,21 +290,8 @@ func offer_json(id: String) -> Dictionary:
 	}
 
 
-## Drzwi dla UI: ile drukow za nimi, ryzyko i szansa kontroli po jednym podpisie, klucze tekstow firmy.
-## open i why: stale wartosci dla ekranu drzwi (zamknietych juz nie ma).
-func door_json(d: Dictionary) -> Dictionary:
-	var who := str(d["firm"])
-	var risk := risk_of(who)
-	var out := firm_def(who).duplicate()
-	out.erase("id")
-	out.merge({"firm": who, "open": true, "why": "", "deals": mini(_pool(who).size(), int(_num("shown"))),
-		"risk_pct": risk, "suspicion_after": suspicion(risk), "chance_before": controller_chance(suspicion()),
-		"chance_after": controller_chance(suspicion(risk))})
-	return out
-
-
 ## Snapshot run.side_deals. ally = z kim gracz trzyma, bound = firma tego przebiegu ("" = jeszcze zadna) – FloorFirm.
-## offer {} i doors [] = nic nie czeka na decyzje; doors [jedne] = najpierw wejscie w drzwi.
+## offer {} = nic nie czeka na decyzje.
 func to_json() -> Dictionary:
 	var offer := {}
 	if not offered.is_empty():
@@ -350,7 +300,7 @@ func to_json() -> Dictionary:
 	for s in signed:
 		list.append(s.merged({"name_key": str(offer_def(str(s["id"])).get("name_key", ""))}))
 	return {
-		"doors": doors.map(door_json), "offer": offer, "signed": list, "voided": voided.duplicate(), "suspicion": suspicion(),
+		"offer": offer, "signed": list, "voided": voided.duplicate(), "suspicion": suspicion(),
 		"suspicion_cap": _num("risk_cap_pct"), "controller_chance": controller_chance(suspicion()),
 		"controller_allowed": Run.years_sys.visit.allowed(), "at_risk": at_risk(),
 		"ally": FloorFirm.ally(), "bound": FloorFirm.bound(),

@@ -208,11 +208,8 @@ func choice_step() -> void:
 		decide(doors[rng.randi_range(0, doors.size() - 1)])
 
 
-## Oferta obcej korporacji: przy side_deal_chance > 0 losowe otwarte drzwi i podpis z ta szansa, inaczej odmowa.
+## Oferta obcej korporacji: podpis z szansa side_deal_chance, inaczej odmowa.
 func side_deal_step() -> void:
-	var doors := legal_of(PhaseSystem.SideDeals.ACTION_DOOR) if side_deal_chance > 0.0 else ([] as Array[Dictionary])
-	if not doors.is_empty():
-		decide(doors[rng.randi_range(0, doors.size() - 1)])
 	var no := legal_of(PhaseSystem.SideDeals.ACTION_DECLINE)
 	if no.is_empty():
 		return

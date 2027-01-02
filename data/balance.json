@@ -514,7 +514,7 @@
       "out_gap_s": 0.03
     },
     "auto_advance": {
-      "_note": "Przechodzenie dalej na trasie (autor 01.01.2027: po obowiązkowym wyborze gra idzie sama, gdzie indziej klik w pasek trasy; scripts/systems/play_wait.gd) · ROBOCZE. delay_s – ile wynik stoi na ekranie, zanim gra przejdzie dalej; skip_after_s – od kiedy klik albo Enter to przyspiesza. stops: rodzaj spotkania → required: true = bez wyboru nie ma wyjścia (przystanek na pasku nie świeci), false = można wyjść klikiem bez wyboru; after: auto = po wyborze gra idzie sama, click = gracz klika pasek. Zakład: odmowa jest polem na karcie. Poza tabelą: Sklep, oczyszczona sala i odmowa oferty firmy – klik; podpis umowy firmy, wybór drzwi, perk, zejście i karta bossa – zawsze same",
+      "_note": "Przechodzenie dalej na trasie (autor 01.01.2027: po obowiązkowym wyborze gra idzie sama, gdzie indziej klik w pasek trasy; scripts/systems/play_wait.gd) · ROBOCZE. delay_s – ile wynik stoi na ekranie, zanim gra przejdzie dalej; skip_after_s – od kiedy klik albo Enter to przyspiesza. stops: rodzaj spotkania → required: true = bez wyboru nie ma wyjścia (przystanek na pasku nie świeci), false = można wyjść klikiem bez wyboru; after: auto = po wyborze gra idzie sama, click = gracz klika pasek. Zakład: odmowa jest polem na karcie. Poza tabelą: Sklep, oczyszczona sala i odmowa oferty firmy – klik; podpis umowy firmy, perk, zejście i karta bossa – zawsze same",
       "delay_s": 2.2,
       "skip_after_s": 0.5,
       "stops": {
@@ -685,10 +685,6 @@
   "side_deals": {
     "_note": "Umowy na boku (SideDealSystem, 26.12.2026) · ROBOCZE; risk_pct 50/100 po pomiarze Analityka (autor 26.12, było 15/30). shown: ile druków kładzie firma. risk_pct: o ile procent jeden podpis podnosi wagę symbolu kontrolera na automacie, risk_cap_pct: sufit sumy z aktywnych umów. one_firm_per_run (autor 28.12.2026): po pierwszym podpisie do końca przebiegu stoi już tylko ta firma; false = druga może wrócić, a szansę przechyla phase.route.firms.step",
     "one_firm_per_run": true,
-    "doors": {
-      "_note": "Drzwi na przystanku eventowym · ROBOCZE. enabled: najpierw drzwi firmy piętra (choose_event_door), potem jej druki; false = od razu druki. Która firma: phase.route.firms",
-      "enabled": true
-    },
     "shown": 3,
     "risk_pct": {
       "nimbus": 50,

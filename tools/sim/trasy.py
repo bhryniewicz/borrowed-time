@@ -80,9 +80,8 @@ def metrics(log: Path, summary: dict) -> dict:
             visits += 1
         elif n == "shackle_picked":
             decrees.append(p["shackle"])
-        elif n == "event_doors_offered":
-            doors_seen += 1
         elif n == "side_deal_offered":
+            doors_seen += 1  # przystanek firmy (dawniej drzwi): nazwa pola zostaje dla starych zestawień
             offers_seen.update(p["offers"])
         elif n == "side_deal_accepted":
             deals.append({"id": p["id"], "firm": p["firm"], "depth": p["depth"], "at_s": now, "voided": False})

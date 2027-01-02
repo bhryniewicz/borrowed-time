@@ -3,16 +3,13 @@
 extends RefCounted
 
 const ART := {"nimbus": "heaven", "sulphur": "hell"}
-## Ilustracja świata firmy na cały ekran (autor 1.01.2027: niebo NIMB-u); przed nią stoi wycinana postać.
-const SKY := {"nimbus": &"floor_sky_nimbus"}
-## Ilustracja autora z postacią firmy (Bractwo: rogata postać za biurkiem) – bez wycinanej postaci na wierzchu.
-## Kadr ekranu powiększony tak, żeby głowa i ręce stały w wolnej lewej części, a blat kończył się nad stopką.
-const SCENE := {"sulphur": &"deal_hell_bg"}
-const SCENE_AT := {"sulphur": Rect2(-237, -106, 2157, 1214)}
+## Ilustracja autora z przedstawicielem firmy na cały ekran (NIMB: zakapturzona postać w aureoli w katedrze,
+## Bractwo: rogata postać za biurkiem). Kadr powiększony tak, żeby głowa i ręce stały w wolnej lewej części.
+const SCENE := {"nimbus": &"deal_heaven_bg", "sulphur": &"deal_hell_bg"}
+const SCENE_AT := {"nimbus": Rect2(-237, -106, 2157, 1214), "sulphur": Rect2(-237, -106, 2157, 1214)}
+const LIGHT := {"nimbus": true}  # jasna ilustracja: zdania stopki leżą na tabliczce
 const ACCENT := {"nimbus": Pal.VOLT_DARK, "sulphur": Pal.SCAB}
 const LINES := 3  # wersji każdej kwestii (SIDE_<FIRMA>_<RODZAJ>_1…3)
-const POLITE := 0  # klatki portretu
-const UPSET := 1
 const HEAD_PX := 16  # nagłówek pola i pasek druku
 const HEAD_H := 20.0
 const TEXT_PX := 21
@@ -24,26 +21,14 @@ static var _frames: Dictionary = {}
 static var _signs: Dictionary = {}
 
 
-## Id grafiki firmy: `booth` | `rep` (tylko firma bez SCENE) | `paper` | `seal` | `door_leaf` | `door_frame`.
+## Id grafiki firmy: `paper` | `seal`.
 static func art(firm: String, what: String) -> StringName:
 	return StringName("deal_%s_%s" % [ART.get(firm, "heaven"), what])
 
 
-## Ilustracja firmy zakrywająca `r` bez zniekształcenia; null = firma jej nie ma.
-static func sky(firm: String, r: Rect2) -> TextureRect:
-	if not SKY.has(firm):
-		return null
-	var t := LevelPaper.art(UiAssets.texture(SKY[firm]), r)
-	t.name = "Sky"
-	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	return t
-
-
-## Ilustracja firmy z postacią w kadrze `r` (domyślnie kadr ekranu); null = firma jej nie ma.
-static func scene(firm: String, r := Rect2()) -> TextureRect:
-	if not SCENE.has(firm):
-		return null
-	var t := LevelPaper.art(UiAssets.texture(SCENE[firm]), r if r.has_area() else SCENE_AT[firm])
+## Ilustracja firmy z postacią w kadrze ekranu.
+static func scene(firm: String) -> TextureRect:
+	var t := LevelPaper.art(UiAssets.texture(SCENE[firm]), SCENE_AT[firm])
 	t.name = "SceneBg"
 	return t
 

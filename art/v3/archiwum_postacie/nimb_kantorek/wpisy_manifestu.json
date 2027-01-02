@@ -1,0 +1,42 @@
+[
+  {
+    "id": "deal_heaven_booth",
+    "file": "assets/sprites/v3/roj/deal_heaven_booth.png",
+    "size": [
+      1400,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+    "note": "kantorek firmy NIMB (scripts/ui/side_deal/)"
+  },
+  {
+    "id": "deal_heaven_rep",
+    "file": "assets/sprites/v3/roj/deal_heaven_rep.png",
+    "size": [
+      520,
+      640
+    ],
+    "scale": 1,
+    "frames": 2,
+    "category": "Postacie",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
+    "animations": [
+      "idle",
+      "upset"
+    ],
+    "place": [
+      50,
+      272
+    ],
+    "note": "przedstawiciel NIMB: klatka 0 uprzejmy, 1 urażony"
+  }
+]

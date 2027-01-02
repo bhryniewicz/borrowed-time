@@ -1,0 +1,66 @@
+[
+  {
+    "id": "deal_heaven_door_frame",
+    "file": "assets/sprites/v3/roj/deal_heaven_door_frame.png",
+    "size": [
+      924,
+      850
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+    "note": "futryna drzwi NIMB, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
+  },
+  {
+    "id": "deal_heaven_door_leaf",
+    "file": "assets/sprites/v3/roj/deal_heaven_door_leaf.png",
+    "size": [
+      432,
+      600
+    ],
+    "scale": 1,
+    "frames": 5,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+    "note": "skrzydło drzwi NIMB: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
+  },
+  {
+    "id": "deal_hell_door_frame",
+    "file": "assets/sprites/v3/roj/deal_hell_door_frame.png",
+    "size": [
+      924,
+      850
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+    "note": "futryna drzwi Bractwo Siarki, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
+  },
+  {
+    "id": "deal_hell_door_leaf",
+    "file": "assets/sprites/v3/roj/deal_hell_door_leaf.png",
+    "size": [
+      432,
+      600
+    ],
+    "scale": 1,
+    "frames": 5,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/event_doors/",
+    "note": "skrzydło drzwi Bractwo Siarki: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
+  }
+]

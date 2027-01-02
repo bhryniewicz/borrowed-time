@@ -34,7 +34,7 @@
 # Trasa i Sklep jako przystanek: FloorRoute (pole route). Faza SHOP stoi przed wpisem planu (wave_idx = ten wpis),
 #   bez limitu; leave_shop -> room_transition i zwykly dalszy ciag (BREAK albo HORDE_READY).
 # Oferta obcej korporacji (SideDealSystem, phase.route.event): faza EVENT tak samo przed wpisem, ale to decyzja –
-#   nakladka i pauza side_deal; najpierw drzwi (choose_event_door), potem side_deal_accept
+#   nakladka i pauza side_deal; od razu druki firmy pietra: side_deal_accept
 #   albo side_deal_decline -> Sklep, jesli stoi tu tez, albo sala.
 # „Co dalej?” (RoomChoice, pole choice, faza CHOICE; phase.route.choice): przystanek przed mala sala, nakladka i pauza
 #   phase_choice; choice_pick {index} wstawia wybrany pokoj w miejsce tej sali, w tym samym wezle trasy.
@@ -482,12 +482,6 @@ func decide(id: StringName, params: Dictionary = {}) -> Dictionary:
 			Meta.full_stops += int(play.needs_click())
 			encounter.leave(self)
 			_visit_stops(met)
-		SideDeals.ACTION_DOOR:
-			var chosen := Run.side_deals.choose_door(str(params["door"]), wave_idx + 1)
-			plan[wave_idx]["door"] = chosen["door"]
-			route.sync(route_nodes(), depth)
-			Run.side_deals.announce_offer()
-			return chosen
 		ACTION_LEAVE_SHOP:
 			Meta.full_stops += 1
 			_visit_stops(Route.SHOP)

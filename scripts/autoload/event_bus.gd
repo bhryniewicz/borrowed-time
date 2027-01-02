@@ -227,14 +227,7 @@ signal wave_cleared(payload: Dictionary)
 ## tak samo}, templates [na wpis, "" = horda], counts [stwory na wpis]}.
 @warning_ignore("unused_signal")
 signal floor_generated(payload: Dictionary)
-## Przystanek event, najpierw drzwi firmy pietra: {depth, doors [jedne: {firm}], suspicion (%)}.
-@warning_ignore("unused_signal")
-signal event_doors_offered(payload: Dictionary)
-## Gracz wszedl w drzwi (potem route_changed – poza drzwiami z „Co dalej?” – i side_deal_offered): {depth, door
-## (firma), wave}.
-@warning_ignore("unused_signal")
-signal event_door_chosen(payload: Dictionary)
-## Druki obcej korporacji (SideDealSystem, przystanek event, po wejsciu w drzwi): {depth, firm,
+## Druki obcej korporacji (SideDealSystem, przystanek event): {depth, firm,
 ## offers [id], suspicion (%)}.
 @warning_ignore("unused_signal")
 signal side_deal_offered(payload: Dictionary)

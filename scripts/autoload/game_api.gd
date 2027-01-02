@@ -539,7 +539,7 @@ func _decide(action: Dictionary) -> Dictionary:
 		&"pull_lever", &"reels_survivor_pick", &"reels_class_power": result = Run.reels.decide(id, listed["params"])
 		&"start_wave", &"start_horde", &"stay_floor", &"descend_floor", &"pick_reward", &"repair_machine", \
 				&"debug_skip_phase", &"skip_transition", &"start_floor_clock", &"leave_shop", &"advance_room", \
-				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", &"choose_event_door", \
+				&"boss_card_done", &"boss_pass", &"side_deal_accept", &"side_deal_decline", \
 				&"close_order", &"choice_pick", &"crystal_trade_take", &"gift_take", &"wager_accept", \
 				&"encounter_accept", &"encounter_pay", &"contracts_sign", &"regroup_pick", \
 				&"leave_encounter":

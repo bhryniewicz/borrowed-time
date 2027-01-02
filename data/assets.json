@@ -13106,7 +13106,7 @@
       "category": "Ekrany",
       "status": "ok",
       "source": "ilustracja autora, 1.01.2027 (plik bez zmian)",
-      "note": "niebo NIMB-u: plansza wejścia na piętro tej ścieżki (transitions/floor_title.gd) i tło oferty firmy (side_deal/)",
+      "note": "niebo NIMB-u: plansza wejścia na piętro tej ścieżki (transitions/floor_title.gd); ekran umów firmy ma od 2.01.2027 deal_heaven_bg",
       "display_scale": 1.1483,
       "filter": "linear"
     },
@@ -15964,9 +15964,9 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "TYMCZASOWO: char_screen_clockmaker odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
-      "note": "Tło podsumowania po wygranej; DO PODMIANY: ilustracja dyrektora działu (zadowolony), postać w lewej połowie kadru.",
+      "status": "ok",
+      "source": "ilustracja autora, 22.12.2026 (plik bez zmian, nie przemalowywać)",
+      "note": "Tło podsumowania po wygranej: tłum zakapturzonych pracowników wiwatuje z rękami w górze przy ladzie. UWAGA: art/v3/gen_summary_art.py zapisuje summary-bg-win.png i nadpisałby ilustrację – nie uruchamiać dla teł.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -15980,9 +15980,9 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "TYMCZASOWO: char_screen_butcher odbity i rozmyty (art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE))",
-      "note": "Tło podsumowania po przegranej; DO PODMIANY: ilustracja dyrektora działu (niezadowolony), postać w lewej połowie kadru.",
+      "status": "ok",
+      "source": "ilustracja autora, 22.12.2026 (plik bez zmian, nie przemalowywać)",
+      "note": "Tło podsumowania po przegranej: szef krzyczy zza biurka na klęczącego pracownika. UWAGA: art/v3/gen_summary_art.py zapisuje summary-bg-fail.png i nadpisałby ilustrację – nie uruchamiać dla teł.",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -16634,9 +16634,9 @@
       "scale": 1,
       "frames": 1,
       "category": "Ekrany",
-      "status": "placeholder",
-      "source": "v3: art/v3/gen_credit_hour.py (proceduralnie, 22.12.2026 – ROBOCZE)",
-      "note": "Tło Działu umów (event „?”, scripts/ui/encounter/contracts_view.gd): zakapturzony urzędnik z pieczątką; postać po lewej, prawa strona pod druk.",
+      "status": "ok",
+      "source": "ilustracja autora, 22.12.2026 (plik bez zmian, nie przemalowywać)",
+      "note": "Tło Działu umów (event „?”, scripts/ui/encounter/contracts_view.gd): zakapturzony urzędnik z pieczątką; postać po lewej, prawa strona pod druk. UWAGA: art/v3/gen_credit_hour.py zapisuje credit-hour-bg.png i nadpisałby ilustrację – nie uruchamiać.",
       "filter": "linear",
       "display_scale": 1.0
     },
@@ -35090,70 +35090,6 @@
       "note": "czekanie na pociągnięcie: iskry na gałce wajchy"
     },
     {
-      "id": "deal_heaven_door_frame",
-      "file": "assets/sprites/v3/roj/deal_heaven_door_frame.png",
-      "size": [
-        924,
-        850
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "futryna drzwi NIMB, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
-    },
-    {
-      "id": "deal_heaven_door_leaf",
-      "file": "assets/sprites/v3/roj/deal_heaven_door_leaf.png",
-      "size": [
-        432,
-        600
-      ],
-      "scale": 1,
-      "frames": 5,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "skrzydło drzwi NIMB: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
-    },
-    {
-      "id": "deal_hell_door_frame",
-      "file": "assets/sprites/v3/roj/deal_hell_door_frame.png",
-      "size": [
-        924,
-        850
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "futryna drzwi Bractwo Siarki, otwór przezroczysty (scripts/ui/side_deal/side_deal_doors.gd)"
-    },
-    {
-      "id": "deal_hell_door_leaf",
-      "file": "assets/sprites/v3/roj/deal_hell_door_leaf.png",
-      "size": [
-        432,
-        600
-      ],
-      "scale": 1,
-      "frames": 5,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/event_doors/",
-      "note": "skrzydło drzwi Bractwo Siarki: 0 zamknięte … 4 otwarte; pod futryną w (246, 40)"
-    },
-    {
       "id": "choice_battle_door_frame",
       "file": "assets/sprites/v3/roj/choice_battle_door_frame.png",
       "size": [
@@ -35250,46 +35186,6 @@
       "note": "zamknięte skrzydło ze świecącym „?”, jedna klatka (nic za nim nie widać); pod futryną w (246, 40); druki „Co dalej?” (ChoiceOffers.room)"
     },
     {
-      "id": "deal_heaven_booth",
-      "file": "assets/sprites/v3/roj/deal_heaven_booth.png",
-      "size": [
-        1400,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
-      "note": "kantorek firmy NIMB (scripts/ui/side_deal/)"
-    },
-    {
-      "id": "deal_heaven_rep",
-      "file": "assets/sprites/v3/roj/deal_heaven_rep.png",
-      "size": [
-        520,
-        640
-      ],
-      "scale": 1,
-      "frames": 2,
-      "category": "Postacie",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
-      "animations": [
-        "idle",
-        "upset"
-      ],
-      "place": [
-        50,
-        272
-      ],
-      "note": "przedstawiciel NIMB: klatka 0 uprzejmy, 1 urażony"
-    },
-    {
       "id": "deal_heaven_paper",
       "file": "assets/sprites/v3/roj/deal_heaven_paper.png",
       "size": [
@@ -35324,6 +35220,38 @@
       "note": "pieczęć NIMB: 0 lak, 1 docisk, 2 odcisk (stan końcowy)"
     },
     {
+      "id": "deal_heaven_bg",
+      "file": "assets/sprites/v3/encounter/nimbus_office.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.29,
+      "status": "ok",
+      "source": "ilustracja autora, 2.01.2027 (assets/sprites/v3/encounter/nimbus_office_autor.png); art/v3/gen_nimbus_hell_art.py",
+      "note": "ilustracja NIMB-u: niebieska katedra we mgle, po lewej zakapturzona postać w aureoli (pan Klemens). Tło jedynego ekranu oferty firmy (side_deal_screen.gd; kadr: side_deal_bits.gd SCENE_AT). Barwy: globalnie mniej nasycenia, cień w chłodny fiolet; kształty bez zmian. Dawny kantorek, wycinana postać i drzwi: art/v3/archiwum_postacie/"
+    },
+    {
+      "id": "floor_gate_hell",
+      "file": "assets/sprites/v3/route/floor_gate_hell.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "filter": "linear",
+      "display_scale": 1.1483,
+      "status": "ok",
+      "source": "ilustracja autora, 2.01.2027 (assets/sprites/v3/route/floor_gate_hell_autor.png); art/v3/gen_nimbus_hell_art.py",
+      "note": "brama piekła z łańcuchami i schodami w dymie: plansza wejścia na piętro ścieżki Piekła (transitions/floor_title.gd SKIES). Barwy: czerwień przygaszona w wino/bordo, cień w chłodny fiolet; kształty bez zmian"
+    },
+    {
       "id": "deal_hell_bg",
       "file": "assets/sprites/v3/encounter/sulphur_office_amber.webp",
       "size": [
@@ -35337,7 +35265,7 @@
       "display_scale": 1.29,
       "status": "ok",
       "source": "ilustracja autora, 1.01.2027 (assets/sprites/v3/encounter/sulphur_office_autor.png); art/v3/gen_sulphur_office.py",
-      "note": "ilustracja Bractwa Siarki z rogatą postacią, wersja siarkowa (bordo i bursztynowy żar; wybór autora 2.01.2027): tło ekranu umów (side_deal_screen.gd) oraz tło i widok za drzwiami na ekranie drzwi (side_deal_doors.gd); kadry w side_deal_bits.gd SCENE_AT i side_deal_doors.gd SCENE_VIEW. Wersja lekka: deal_hell_bg_light. Dawny kantorek i postać: art/v3/archiwum_postacie/bractwo_kantorek/"
+      "note": "ilustracja Bractwa Siarki z rogatą postacią, wersja siarkowa (bordo i bursztynowy żar; wybór autora 2.01.2027): tło jedynego ekranu oferty firmy (side_deal_screen.gd; kadr: side_deal_bits.gd SCENE_AT). Wersja lekka: deal_hell_bg_light. Dawny kantorek, postać i drzwi: art/v3/archiwum_postacie/"
     },
     {
       "id": "deal_hell_bg_light",
