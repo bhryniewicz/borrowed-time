@@ -2,5 +2,13 @@
  "boss_fig_boiler_warden.png": "b7e600862127d4b5438bc0aa8e0631f742c34f4d6cf7a79d04bb5f1f6bc91c00",
  "boss_fig_boiler_warden_ciemny.png": "04e5b527ce10acbeeb74b57c691c62b909892b33a5b0780e4b19f2b9d1ae20d6",
  "boss_fig_boiler_warden_ciemny_idle.png": "edd37ce386f168597a817334111fd5e2782dbeadf54740f4f6f449e88ef4cd5c",
- "boss_fig_boiler_warden_ciemny_walk.png": "10db4dd0eee461fff6f73707aeaa6ba511a1c00e78a7efc15c79ffa00daff736"
+ "boss_fig_boiler_warden_ciemny_walk.png": "10db4dd0eee461fff6f73707aeaa6ba511a1c00e78a7efc15c79ffa00daff736",
+ "boss_fig_boiler_warden_idle.png": "e9d6033f5f053fffd12aac2bbccab77a53c5b3a6a5864f391799fe96ab13ece7",
+ "boss_fig_boiler_warden_walk.png": "d6cf985b1efe8e31cc322bf92a8a25f27dae5cc11cae54c700356009e8d37797",
+ "boss_fig_boiler_warden_attack.png": "1c45be56b8fd2cdbd2106b6b06b0b6cf5c65426227ba71af017a974da8da7c8c",
+ "boss_fig_boiler_warden_hit.png": "a07a981876ecf94cae50e043f43580b7213af9af31c96e6816655af4fa3012e9",
+ "boss_fig_boiler_warden_die.png": "87217b6521a473a0dbb258a0a06a10924e5aee131cfe4ea39772b052a79c8903",
+ "boiler_warden_lantern.png": "15e60ae377a7426291537f42a1ba0e6b20cf1cd792903a601237204ca030fb74",
+ "boiler_warden_lantern_out.png": "142357dfc9c7e4b0f8d9b319a9f82a0f7df7c9414a4e793fd5ee48829b62724f",
+ "boiler_warden_lantern_dark.png": "dad3393e7f37b13394e82dba1cc642b124af943bc46e56463b2df5ddb714b80c"
 }

@@ -1,0 +1,407 @@
+[
+ {
+  "id": "boss_fig_triple_seven",
+  "no_flip": true,
+  "file": "assets/sprites/v3/cellar/boss_fig_triple_seven.png",
+  "size": [
+   172,
+   115
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "Boss losowy 7 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die.",
+  "filter": "linear"
+ },
+ {
+  "id": "boss_fig_triple_seven_ciemny",
+  "no_flip": true,
+  "file": "assets/sprites/v3/cellar/boss_fig_triple_seven_ciemny.png",
+  "size": [
+   172,
+   115
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+  "filter": "linear"
+ },
+ {
+  "id": "boss_fig_triple_seven_ciemny_idle",
+  "file": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny_idle.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny.tres",
+  "animations": [
+   "boss_fig_triple_seven_ciemny_idle"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_triple_seven_ciemny_walk",
+  "file": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny_walk.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny.tres",
+  "animations": [
+   "boss_fig_triple_seven_ciemny_walk"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_triple_seven_idle",
+  "file": "assets/anim/boss/triple_seven/boss_fig_triple_seven_idle.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/triple_seven/triple_seven.tres",
+  "animations": [
+   "boss_fig_triple_seven_idle"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "ciężki oddech na sprężynach, prawy bęben kręci się i staje, lampki, mrugnięcia"
+ },
+ {
+  "id": "boss_fig_triple_seven_walk",
+  "file": "assets/anim/boss/triple_seven/boss_fig_triple_seven_walk.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/triple_seven/triple_seven.tres",
+  "animations": [
+   "boss_fig_triple_seven_walk"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "kolebie się z krawędzi na krawędź i siada z hukiem, bębny przeskakują od wstrząsu; ruch symetryczny (no_flip)"
+ },
+ {
+  "id": "boss_fig_triple_seven_attack",
+  "file": "assets/anim/boss/triple_seven/boss_fig_triple_seven_attack.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 20,
+  "fps": 16,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 11,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/triple_seven/triple_seven.tres",
+  "animations": [
+   "boss_fig_triple_seven_attack"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "cios: dźwignia w dół, bieg bębnów, podskok; hit_frame = 777, uderzenie o posadzkę i wypłata żetonów"
+ },
+ {
+  "id": "boss_fig_triple_seven_hit",
+  "file": "assets/anim/boss/triple_seven/boss_fig_triple_seven_hit.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/triple_seven/triple_seven.tres",
+  "animations": [
+   "boss_fig_triple_seven_hit"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "trafienie: szarpnięcie, bębny wybite z zapadek, kapelusz podskakuje"
+ },
+ {
+  "id": "boss_fig_triple_seven_die",
+  "file": "assets/anim/boss/triple_seven/boss_fig_triple_seven_die.png",
+  "category": "Animacje",
+  "size": [
+   576,
+   400
+  ],
+  "scale": 1,
+  "display_scale": 0.816,
+  "filter": "linear",
+  "frames": 28,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 15,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/triple_seven/triple_seven.tres",
+  "animations": [
+   "boss_fig_triple_seven_die"
+  ],
+  "anchor": [
+   288,
+   390
+  ],
+  "figure_h": 352.3,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+  "note": "śmierć: rozbieg i wybuch, bębny, belka, kula i kapelusz odpadają, skrzynia siada w harmonijkę (hit_frame = o posadzkę), popiół"
+ }
+]

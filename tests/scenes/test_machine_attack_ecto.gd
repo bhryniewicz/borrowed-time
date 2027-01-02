@@ -1,64 +1,52 @@
-# Klatka rezonansu (scripts/ui/machine_attacks/resonance_cage.gd): cel bez figury w chwili uderzenia dostaje wiązkę,
-# gdy figura się pojawi, i tylko raz.
+# Ataki Maszyn na stworze, który w chwili uderzenia nie ma jeszcze figury (wejście na salę): hub czeka na figurę
+# i gra raz, zamiast gubić efekt. Dane: Klatka rezonansu, Kruszarka rogów.
 extends GutTest
 
-const WAIT := preload("res://scripts/ui/machine_attacks/resonance_cage.gd")
-const LOOK := preload("res://scripts/ui/machine_attacks/_look.gd")
+const HUB := preload("res://scripts/ui/machine_attacks/_hub.gd")
+const VICTIM := 7
 
 
-class FakeHub:
-	extends Control
-	var floor_view: FloorView
+class LateWall:
+	extends WallView
 	var seen := false
-	var casts: Array = []
-	var _machines: Array = [{"id": 1, "fx_victims": [7]}]
 
-	func victims(ids: Array) -> Array:
-		return ids.map(func(id: Variant) -> Dictionary: return {"victim": id}) if seen else []
-
-	func cast(_v: MachineView, part: StringName, steps: Array, goals: Array) -> void:
-		casts.append([part, steps, goals])
+	func victim_box(_id: int) -> Rect2:
+		return Rect2(600, 200, 60, 120) if seen else Rect2()
 
 
-func _wait(hub: FakeHub, targets: Array) -> Control:
-	var cfg: Dictionary = LOOK.of("resonance_cage", "ecto")
-	var step: Dictionary = (cfg["strike"] as Array).filter(
-		func(s: Dictionary) -> bool: return s["kind"] == "script")[0]
-	var n: Control = WAIT.new()
-	n.cast = {"hub": hub, "machine": 1, "targets": targets, "step": step, "cfg": cfg, "still": false}
-	hub.add_child(n)
-	n.set_process(false)
-	return n
-
-
-func _hub() -> FakeHub:
-	var hub := FakeHub.new()
-	hub.floor_view = FloorView.new()
-	hub.floor_view._views[1] = (load("res://scenes/ui/components/machine_view.tscn") as PackedScene).instantiate()
-	autofree(hub.floor_view._views[1])
-	autofree(hub.floor_view)
-	add_child_autofree(hub)
-	return hub
+func _stage(def: String, family: String) -> Control:
+	var v := (load("res://scenes/ui/components/machine_view.tscn") as PackedScene).instantiate() as MachineView
+	add_child_autofree(v)
+	v.setup({"id": 1, "def": def, "family": family, "state": "idle", "working": false, "speed": 1.0, "interval_s": 1.0})
+	var h := HUB.new()
+	h.floor_view = FloorView.new()
+	h.floor_view._views[1] = v
+	h.wall = LateWall.new()
+	for n: Node in [h.floor_view, h.wall, h._back, h._ground]:
+		autofree(n)
+	add_child_autofree(h)
+	h.set_process(false)
+	return h
 
 
 func test_waits_for_figure() -> void:
-	var hub := _hub()
-	var n := _wait(hub, [])
-	n._process(0.03)
-	assert_eq(hub.casts.size(), 0, "jeszcze nie ma kogo łapać")
-	hub.seen = true
-	n._process(0.03)
-	n._process(0.03)
-	assert_eq(hub.casts.size(), 1, "raz")
-	var kinds: Array = hub.casts[0][1].map(func(s: Dictionary) -> String: return s["kind"])
-	assert_eq(kinds, ["beam", "place"], "tylko kroki na celu")
-	assert_eq(hub.casts[0][2][0]["victim"], 7)
+	for id: Array in [["resonance_cage", "ecto"], ["horn_crusher", "mech"]]:
+		var h := _stage(id[0], id[1])
+		h._on_effect({"machine": 1, "victims": [VICTIM]})
+		h._process(0.03)
+		assert_eq(h.pieces().size(), 0, "%s: jeszcze nie ma kogo trafić" % id[0])
+		h.wall.seen = true
+		h._process(0.03)
+		var n: int = h.pieces().size()
+		assert_gt(n, 1, id[0])
+		h._process(0.03)
+		assert_eq(h.pieces().size(), n, "%s: raz" % id[0])
 
 
-func test_visible_target_or_timeout_ends() -> void:
-	var hub := _hub()
-	assert_true(_wait(hub, [{"victim": 7}]).is_queued_for_deletion(), "cel był widoczny od razu")
-	var n := _wait(hub, [])
-	n._process(10.0)
-	assert_true(n.is_queued_for_deletion(), "nikt się nie pojawił")
-	assert_eq(hub.casts.size(), 0)
+func test_gives_up_after_wait() -> void:
+	var h := _stage("horn_crusher", "mech")
+	h._on_effect({"machine": 1, "victims": [VICTIM]})
+	h._process(10.0)
+	h.wall.seen = true
+	h._process(0.03)
+	assert_eq(h.pieces().size(), 0)

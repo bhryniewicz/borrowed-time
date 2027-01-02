@@ -20743,7 +20743,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
       "filter": "linear"
     },
@@ -20759,7 +20759,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
       "filter": "linear"
     },
@@ -20799,7 +20799,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -20844,7 +20844,7 @@
       "loop_px": 100.0,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -20883,7 +20883,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -20922,7 +20922,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -20956,7 +20956,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -20993,7 +20993,7 @@
       ],
       "figure_h": 279,
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -21038,7 +21038,7 @@
       "loop_px": 100.0,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+      "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -21053,7 +21053,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
       "filter": "linear"
     },
@@ -21069,7 +21069,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
       "filter": "linear"
     },
@@ -21109,7 +21109,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -21154,7 +21154,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -21193,7 +21193,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -21232,7 +21232,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -21266,7 +21266,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -21303,7 +21303,7 @@
       ],
       "figure_h": 303,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -21348,7 +21348,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
+      "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -22615,7 +22615,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 7 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die.",
       "filter": "linear"
     },
@@ -22632,7 +22632,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
       "filter": "linear"
     },
@@ -22688,7 +22688,7 @@
       ],
       "figure_h": 352.3,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -22744,7 +22744,7 @@
       "figure_h": 352.3,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -22799,7 +22799,7 @@
       ],
       "figure_h": 352.3,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "ciężki oddech na sprężynach, prawy bęben kręci się i staje, lampki, mrugnięcia"
     },
     {
@@ -22855,7 +22855,7 @@
       "figure_h": 352.3,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "kolebie się z krawędzi na krawędź i siada z hukiem, bębny przeskakują od wstrząsu; ruch symetryczny (no_flip)"
     },
     {
@@ -22906,7 +22906,7 @@
       ],
       "figure_h": 352.3,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: dźwignia w dół, bieg bębnów, podskok; hit_frame = 777, uderzenie o posadzkę i wypłata żetonów"
     },
     {
@@ -22945,7 +22945,7 @@
       ],
       "figure_h": 352.3,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: szarpnięcie, bębny wybite z zapadek, kapelusz podskakuje"
     },
     {
@@ -23004,7 +23004,7 @@
       ],
       "figure_h": 352.3,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
+      "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: rozbieg i wybuch, bębny, belka, kula i kapelusz odpadają, skrzynia siada w harmonijkę (hit_frame = o posadzkę), popiół"
     },
     {
@@ -23020,7 +23020,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Główny boss Braci Siarki, nazwa robocza (BossFigure): chodzący piec ze skrzydłami-klapami; taśmy _idle, _walk, _attack, _hit, _die. Jeszcze nie w data/bosses.json."
     },
     {
@@ -23036,7 +23036,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23091,7 +23091,7 @@
       ],
       "figure_h": 428.1,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23148,7 +23148,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23203,7 +23203,7 @@
       ],
       "figure_h": 428.1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "stanie: oddech pieca, klapy-miechy nabierają powietrza i zatrzaskują się jedna po drugiej, potem bucha para"
     },
     {
@@ -23260,7 +23260,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "marsz: ciężkie kroki pod szatą (widać czubki żelaznych butów), osiad i zatrzask klap przy stąpnięciu, para i żar w rytmie kroku; stopa w podporze cofa się równo z marszem"
     },
     {
@@ -23309,7 +23309,7 @@
       ],
       "figure_h": 428.1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: klapy szeroko na sztorc, palenisko się otwiera, potem klapy zatrzaskują się jak miech, prawa ręka uderza, z brzucha bucha żar; hit_frame = uderzenie"
     },
     {
@@ -23348,7 +23348,7 @@
       ],
       "figure_h": 428.1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: odrzut, klapy zatrzaskują się i dzwonią, iskry z klatki"
     },
     {
@@ -23408,7 +23408,7 @@
       "figure_h": 428.1,
       "cols": 14,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/angel_sulphur_v4/ (z ilustracji autora, wariant A, 29.12.2026; matowy wygląd mat_b2 31.12.2026 – ROBOCZE) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: kraty pękają, klapy odpadają po kolei, osiada w szacie i wali się na bok (hit_frame), aureola odtacza się i kładzie, żar gaśnie, stos się kruszy"
     },
     {
@@ -23424,7 +23424,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 3 na polu (BossFigure): postać z matowych kłębów z litym zegarem w piersi, wspólny shader i kontur gry; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -23440,7 +23440,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23495,7 +23495,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23551,7 +23551,7 @@
       "figure_h": 335,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23606,7 +23606,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "zawis: dym unosi się i wolno wiruje, postać gęstnieje i rzednie, wahadło chodzi, wskazówki idą"
     },
     {
@@ -23662,7 +23662,7 @@
       "figure_h": 335,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "lot w prawo: przód zwarty, dym ciągnie się długim ogonem za postacią"
     },
     {
@@ -23709,7 +23709,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: dym zbiera się i wyrzuca pasmo za wskazówką wysuniętą z tarczy; hit_frame = cięcie"
     },
     {
@@ -23748,7 +23748,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: cios rozrywa dym na boki, zegar zostaje, dym zbiera się z powrotem (bez krwi)"
     },
     {
@@ -23803,7 +23803,7 @@
       ],
       "figure_h": 335,
       "status": "placeholder",
-      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+      "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: dym rozwiewa się do końca, wahadło, zegar i zębatki spadają lite (hit_frame = o posadzkę)"
     },
     {
@@ -23819,7 +23819,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 4 na polu (BossFigure): rogaty z trzema dzwonami i sztandarem; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -23835,7 +23835,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23890,7 +23890,7 @@
       ],
       "figure_h": 360,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23947,7 +23947,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -23963,7 +23963,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "dzwon na piersi Komornika (nakładka boss_fx): klatka 0 – bije, 1 – pęknięty; zawieszenie w (24, 6)"
     },
     {
@@ -24018,7 +24018,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "stanie: ciężki oddech, dzwony kołyszą się same i spóźniają jeden za drugim, szpony drgają"
     },
     {
@@ -24075,7 +24075,7 @@
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "marsz: wali się z nogi na nogę pod szatą, osiada po każdym kroku; dzwony, łańcuch i tablica spóźniają się za barkami; dół szaty w podporze cofa się równo z marszem"
     },
     {
@@ -24122,7 +24122,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: ciężar w tył, ręka z łańcuchem w górę, zwala się całą masą w przód; dzwony szarpią w tył i biją; hit_frame = uderzenie"
     },
     {
@@ -24161,7 +24161,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: odrzut, krew, dzwony odskakują i wracają"
     },
     {
@@ -24216,7 +24216,7 @@
       ],
       "figure_h": 360,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: dzwony urywają się od dołu i spadają, światło twarzy gaśnie, szata zapada się pusta, tablica spada (hit_frame = o posadzkę) i staje za nim jak nagrobek"
     },
     {
@@ -24232,7 +24232,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 5 na polu (BossFigure): zakapturzony destylator z kolbą w brzuchu, pełznie całym ciałem po posadzce; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -24248,7 +24248,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -24303,7 +24303,7 @@
       ],
       "figure_h": 384,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -24359,7 +24359,7 @@
       "figure_h": 384,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -24414,7 +24414,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "spoczynek: stoi podstawą na posadzce, fałdy leniwie falują; ciężki oddech góry, struga z dzioba kapie do kolby, wywar bulgocze, wąż pompuje, para z węża"
     },
     {
@@ -24470,7 +24470,7 @@
       "figure_h": 384,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "pełznięcie w prawo całym ciałem, jeden długi skok na pętlę: ciało wyciąga się i pochyla, przód podstawy i prawa dłoń chwytają posadzkę (lewa ręka cały czas uniesiona, 2.01.2027), ciało kurczy się i garbi, kolba dojeżdża z bezwładnością, tył płaszcza dociąga; zostaje ślad śluzu; podstawa i dłoń nie ślizgają się przy walk_px_s"
     },
     {
@@ -24517,7 +24517,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: podstawa zbiera się i wysuwa po posadzce, nabiera wywaru wężem, odchyla się i chlusta z dzioba łukiem w przód; hit_frame = struga trafia"
     },
     {
@@ -24556,7 +24556,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: odrzut, płyn staje dęba, wywar pryska z kołnierza"
     },
     {
@@ -24611,7 +24611,7 @@
       ],
       "figure_h": 384,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: wywar kipi, szkło pęka i strzela (hit_frame), brzuch się wylewa, pusty płaszcz opada w stertę i niszczeje, zostaje aparatura w kałuży"
     },
     {
@@ -35709,7 +35709,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 6 na polu (BossFigure): zapchana masa z oknem i zaworem; taśmy _idle, _walk, _attack, _hit, _die.",
       "filter": "linear"
     },
@@ -35725,7 +35725,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
       "filter": "linear"
     },
@@ -35781,7 +35781,7 @@
       ],
       "figure_h": 322,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -35837,7 +35837,7 @@
       "figure_h": 322,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -35892,7 +35892,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "spoczynek: ciśnienie wzbiera od dołu ku kapturowi i uchodzi ujściami, zawór się zacina i odskakuje, szlam kapie"
     },
     {
@@ -35948,7 +35948,7 @@
       "figure_h": 322,
       "walk_px_s": 45,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "pełznięcie w prawo: ręce na przemian sięgają, wbijają palce w posadzkę i ciągną, masa faluje i dojeżdża, twarze się kołyszą; dłoń nie ślizga się przy walk_px_s"
     },
     {
@@ -35995,7 +35995,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: ciśnienie wzbiera, masa odchyla się i przewala w przód, z ujść bije szlam; hit_frame = wyrzut"
     },
     {
@@ -36034,7 +36034,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: masa się rozrywa, bryzga szlamem i zrasta"
     },
     {
@@ -36089,7 +36089,7 @@
       ],
       "figure_h": 322,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: ciśnienie rozsadza brzuch (klatka 8), masa spływa w kałużę, ręce toną; hit_frame = zawór pada na wierzch"
     },
     {
@@ -36393,7 +36393,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "latarnia bossa 1: zapowiedź zapalenia, wiersz przy pasku bossa, opis przed PLAY"
     },
     {
@@ -36409,7 +36409,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "latarnia bossa 1 zgaszona"
     },
     {
@@ -36425,7 +36425,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "zgaszona latarnia nakładana na świecącą w ręku figury, gdy umiejętność ją zgasi"
     },
     {
@@ -36441,7 +36441,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "twarz oderwana od bossa 6: klatki 0–11 marsz, 12–16 cios, 17 trafienie, 18–23 śmierć, 24 lot; stopy w (128, 186)"
     },
     {
@@ -36489,7 +36489,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
+      "source": "art/v3/three/boss_figures/the_clog_v4/mat_fx.py (matowe tony z konturem, 31.12.2026; kształt z art/v3/three/bossy/boss_6/fx/; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "kałuża szlamu bossa 6 przy wejściu i pod Maszyną"
     },
     {
@@ -36505,7 +36505,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
+      "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "dzwon bossa 4: klatki 0–8 wychył od lewej do prawej (4 = pion), 9 = pęknięty; zawieszenie w (160, 28)"
     },
     {
@@ -36585,7 +36585,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "kolec wyrwany z pleców bossa 8; ostrze na dole"
     },
     {
@@ -36633,7 +36633,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "szkło kolby bossa 5: puste i pełne; poziom kładzie shaders/boss_fx_distiller_flask.gdshader"
     },
     {
@@ -36681,7 +36681,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "odcinek węża bossa 5, powtarza się w poziomie"
     },
     {
@@ -36697,7 +36697,7 @@
       "category": "Interfejs",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026)",
+      "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, mat_fx.py – matowy wygląd mat_b2, 31.12.2026) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "oprawa kolby bossa 5 (kołnierz i brzeg szaty) przy pasku życia i nad głową; kula w środku, średnica 0,586 kadru"
     },
     {
@@ -36829,7 +36829,7 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy 8 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -36849,7 +36849,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -36904,7 +36904,7 @@
       ],
       "figure_h": 346,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -36960,7 +36960,7 @@
       "figure_h": 346,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -37015,7 +37015,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "spoczynek: ciężki oddech, kolce wysuwają się po kolei; raz na pętlę kark drga, jakby chciał się odwrócić"
     },
     {
@@ -37071,7 +37071,7 @@
       "figure_h": 346,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "chód tyłem, kulawy: obręcz i kolce ciągną go pierwsze, głowa i wleczony płaszcz zostają z tyłu"
     },
     {
@@ -37118,7 +37118,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: sięga za siebie, wyrywa kolec z pleców, dźga nim i wbija go sobie z powrotem; hit_frame = pchnięcie"
     },
     {
@@ -37157,7 +37157,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: wygina się, kolce drgają w ranach, krew, płaszcz pęka i się zbiera"
     },
     {
@@ -37212,7 +37212,7 @@
       ],
       "figure_h": 346,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+      "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: kolce wypadają jeden po drugim, pusty płaszcz opada (hit_frame = o posadzkę), obręcz się odtacza, wszystko się rozsypuje"
     },
     {
@@ -37228,7 +37228,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Boss losowy na polu (BossFigure): widmo z dymu (matowa chmura z konturem) z latarnią i maszynerią; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
@@ -37244,7 +37244,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -37299,7 +37299,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -37355,7 +37355,7 @@
       "figure_h": 362,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -37410,7 +37410,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "zawis: ciało z dymu wiruje, gęstnieje i rzednie; latarnia buja się, koło zaworu i manometry pracują"
     },
     {
@@ -37466,7 +37466,7 @@
       "figure_h": 362,
       "walk_px_s": 45,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "lot w prawo: przód zwarty, dym ciągnie się ogonem z tyłu, latarnia spóźnia się za ręką"
     },
     {
@@ -37513,7 +37513,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: dym zbiera się i wyrzuca trójpalczasty szpon w stronę celu, zamach latarnią; hit_frame = uderzenie"
     },
     {
@@ -37552,7 +37552,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: cios rozrywa dym na boki, postać prawie znika i zbiera się z powrotem (bez krwi)"
     },
     {
@@ -37607,7 +37607,7 @@
       ],
       "figure_h": 362,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
+      "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: koło zaworu i maszyneria spadają, dym rozwiewa się od dołu, latarnia uderza o posadzkę (hit_frame), przewraca się i gaśnie"
     },
     {
@@ -40902,7 +40902,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Główny boss NIMB-u na polu (BossFigure), jeszcze poza data/bosses.json: skrzydlaty anioł z aureolą-zębatką, unosi się nad posadzką; taśmy _idle, _walk, _attack, _hit, _die i biała aura pod figurą: _aura_<taśma>."
     },
     {
@@ -40918,7 +40918,7 @@
       "category": "Postacie",
       "status": "placeholder",
       "filter": "linear",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -40973,7 +40973,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -41029,7 +41029,7 @@
       "figure_h": 531,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
@@ -41084,7 +41084,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "zawis: ciężkie machnięcie skrzydeł z falą od barku do końcówek, ciało unosi się po uderzeniu, szata i łańcuchy spóźnione, zębatki i aureola się kręcą, kryształ pulsuje"
     },
     {
@@ -41139,7 +41139,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_idle: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -41195,7 +41195,7 @@
       "figure_h": 531,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "lot: pochylony w kierunku ruchu, mocniejsze uderzenia skrzydeł, szata ciągnie się z tyłu; tempo walk_px_s = 35"
     },
     {
@@ -41251,7 +41251,7 @@
       "figure_h": 265.5,
       "walk_px_s": 35,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_walk: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -41302,7 +41302,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "cios: laska w górę razem ze skrzydłami, piorun się ładuje, uderzenie w dół – piorun z zębatki laski bije w posadzkę (hit_frame)"
     },
     {
@@ -41353,7 +41353,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_attack: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -41392,7 +41392,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "trafienie: odrzut, skrzydła rozrzucone i zaraz łapią powietrze, kryształ przygasa"
     },
     {
@@ -41431,7 +41431,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_hit: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {
@@ -41490,7 +41490,7 @@
       ],
       "figure_h": 531,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "śmierć: lewe skrzydło pęka, potem prawe, lotki i zębatki odpadają, spada na posadzkę (hit_frame) i zapada się w szatę, aureola toczy się i staje, światło gaśnie"
     },
     {
@@ -41549,7 +41549,7 @@
       ],
       "figure_h": 265.5,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/)",
+      "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, pioruny piorun.py i przygaszona aura aura.py 1.01.2027; wcześniejsze w art/v3/archiwum_bossy_przed_matem/angel_nimbus/ i …/fx/) · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)",
       "note": "biała aura POD figurą do taśmy boss_fig_angel_nimbus_die: ta sama klatka i to samo tempo, pół rozdzielczości (figure_h już to liczy); gra jeszcze jej nie rysuje"
     },
     {

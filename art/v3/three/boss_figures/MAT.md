@@ -12,6 +12,7 @@ ciemny kontur, bez nitów, łusek, faktury i połysku. Wzór gotowy: `iron_stoke
 | `mat.js` | uproszczenie bryły: wyrzuca drobnicę, wygładza, pogrubia cienkie pręty (pola opisane w nagłówku) |
 | `bufory.mjs` | `figure.js` dowolnego bossa v4 → bufory; bez przeglądarki, bez `raster.c`; strzępy, `rip` i `dis` w dużych, gładkich plamach |
 | `mat_look.py` | farba: tony, żar, łuna, jasna krawędź, kontur |
+| `ciemniej.py` | ciemna tonacja gotowych taśm i dodatków (starsi bossowie); siła i świecące akcenty: tabela `BOSS` |
 | `tasmy.py` | klatki → `<wynik>/kl/`, a z `--gra` → pliki gry |
 | `czesci.mjs`, `plansza.py` | spis części · plansza przed/po |
 
@@ -40,8 +41,10 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
    - `preset` – nadpisanie pól `presets.json` tylko dla tego bossa (ostrożnie: rodzina ma wyglądać tak samo).
    - Rysunek w kanałach (s, q) – symbole bębnów, twarz, cyfry, tablica: `$B/mat_hook.py` z `farba(img, b, grupy, hx)` → `img`
      (float 0…1, rozdzielczość renderu; `b['c']` = 4 liczby `a`, `b['r']` położenie spoczynkowe, `b['klatka']` = (taśma, numer), `grupy['nazwa']` maska). Bez hooka tych rysunków nie ma.
-4. **Barwy:** ta sama postać i te same akcenty co na ilustracji `boss_splash_<boss>`. Najciemniejszy ton dużej plamy nie ciemniejszy niż ok. `#2d2539`,
-   środkowy wyraźnie jaśniejszy od posadzki sali (ok. `#262330`); jedna rzecz gorąca/świecąca; zieleń tylko łaska i ektoplazma.
+4. **Barwy – ciemna tonacja (decyzja autora 2.01.2027):** ta sama postać i akcenty co na ilustracji `boss_splash_<boss>`, ale ciało głębokie i ciemne.
+   Duże plamy: cień ok. `#1c1422`–`#241a2c` (fiolet w czerń), środek ok. `#342a42`–`#4b1a2c`, światło ok. `#544762`–`#722a3c`; czerwień to wino, nie cegła.
+   Średnia jasność figury na ekranie 40–50 (dymne do 60), a jasna jest tylko jedna rzecz świecąca (oczy, żar, kolba, latarnia, bębny) – ona i jasna
+   krawędź trzymają sylwetkę. Zieleń tylko łaska i ektoplazma. Wzór: `iron_stoker_v4/mat.json` (bordo). **Nowe figury maluj od razu tak.**
 5. **Próba:** `PX=128 python3 -B _mat/tasmy.py $B $W --mat=mat_b2 idle:0 walk:6 attack:<hit_frame> die:<środek>,<koniec>` i obejrzyj `kl/`
    (także ×4). Szukaj: czarnych kropek (wystające części → `grubiej` ujemne / `skrawek_px`), prętów zjedzonych przez kontur (→ `grubiej`),
    gąszczu linii (→ `wyrzuc`, `sklej`), plam w jednym tonie (→ `jasniej`).
@@ -49,6 +52,8 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
    Wypisze klatki dotykające brzegu kadru.
 7. **Do gry:** `python3 -B _mat/tasmy.py $B $W --gra` (rozmiar, kolumny i `anchor` bierze z manifestu; `.tres` i wpisy zostają), potem import Godota.
    W `data/assets.json` zmień tylko `source` własnych wpisów.
+   Starsi bossowie (wszyscy poza Palaczem) mają w `mat.json` jaśniejsze barwy, a do gry idą przez przelicznik: po każdym `--gra` uruchom
+   `python3 -B _mat/ciemniej.py --gra <id figury>` (np. `boss_fig_the_clog`; jasny oryginał sam odkłada do `art/v3/archiwum_bossy_jasne/`).
 8. **Sprawdź:** `python3 -B _mat/plansza.py $B art/v3/archiwum_bossy_przed_matem/<boss> $W/przed_po.png idle:0 walk:6 attack:<hit> die:<n>`,
    film: `tests/scenes/boss_film_probe.tscn -- --boss=<id> --hp=9000`, testy `test_boss_figure_art`, `test_boss_look`, `test_boss_fx_<boss>`, harness `grafika`.
 

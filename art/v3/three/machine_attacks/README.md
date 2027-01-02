@@ -24,6 +24,7 @@ Zmieniamy tylko obraz: obrażenia, zasięg, czasy, `hit_frame`, dźwięki i figu
 Plik Maszyny → czego w nim brak, z pliku klasy (`tapes` się sumują) → bez `strike` zostaje stary efekt z `TrapFx`. Pola pliku:
 
 - `strike` – kroki po zdarzeniu `trap_effect` (klatka `hit_frame` Maszyny). Cele: trafione stwory w kolejności uderzenia, a przy naprawie i pieczęciach – Maszyny.
+  Gdy żaden trafiony stwór nie ma jeszcze figury (uderzenie w chwili wejścia), hub czeka na nią do `figure_wait_s` (`_wspolne.json`).
 - `kill` – kroki po śmierci dowolnego stwora (nie od zaklęcia); cel = zabity. Dla sin_archive.
 - `aura` – `{"every_s": 3, "targets": "machines" | "victims", "steps": [...]}` dla Maszyn działających stale (sigil_projector, penance_clock, relic_mill,
   mist_compressor, curse_splitter). Te Maszyny nie mają `trap_effect`. Ma być cicho: co 3–5 s, mało i nisko.

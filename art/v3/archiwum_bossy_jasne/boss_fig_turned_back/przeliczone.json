@@ -1,0 +1,12 @@
+{
+ "boss_fig_turned_back.png": "c02040a5dab207e10ef3dc38e90e5f58151444c0954d012895a36e3ebcb253b4",
+ "boss_fig_turned_back_ciemny.png": "40257540201146dc6080259e59a99975363a4bef518df384e945c801ad15774e",
+ "boss_fig_turned_back_ciemny_idle.png": "2311b51dded92d64bb1f4f94fd91c2f9660303e8e5145ca4ece9cfbedccdc3b2",
+ "boss_fig_turned_back_ciemny_walk.png": "ad0bd8a27067cf9fd6841970f37bcf6070c0c76c6136b1f3ccae3ac69ea19f5d",
+ "boss_fig_turned_back_idle.png": "4518772856c0347e66dac13ed33d42d3a1408080d03fd079b0757a53cb850e8f",
+ "boss_fig_turned_back_walk.png": "3105c22c938d606ccb6cb3194d971e7d92583707e58893d1bcb61b30f3b0b23b",
+ "boss_fig_turned_back_attack.png": "58454d8933cb60ca4469292e415eddcec3fb4836ad373ee6e9dcf26491e26171",
+ "boss_fig_turned_back_hit.png": "ab902189c03c447903b0aa79aa0bf7955e6b691b4290a3c954b88738e279b965",
+ "boss_fig_turned_back_die.png": "68de5eaaee09a8b5dfdd26954c57b69132f15320e16b9ddbc12feff08ded3005",
+ "boss_fx_turned_back_spike.png": "4c03da807c045a13ce455edf2619f8f724e8628babb2031d702eb761fd1f8b92"
+}

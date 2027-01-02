@@ -51,6 +51,7 @@ export const build = (t, i) => { const G = S.build(t, i); if (t === 'die' && i >
 
 /** Leżąca ręka w głębi i kałuża wystawałyby za kadr taśmy: upadek kończy się trochę bliżej środka. */
 function poza(t, i, K) {
+  if (t === 'idle') return { ...K, bells: [[[1, 0, 0], [0, 1, 1]]] };                          // kadr stania kończy się tuż nad dzwonami: garb oddycha pod nimi
   const d = t !== 'die' ? 0 : i === 3 ? -14 : i > 3 ? -34 : 0; if (!d) return K;
   return Object.fromEntries(Object.entries(K).map(([p, ms]) => [p, ms.map(([a, b]) => [[a[0], a[1], a[2] + d], b])]));
 }

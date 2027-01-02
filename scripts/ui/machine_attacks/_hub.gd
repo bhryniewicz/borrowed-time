@@ -15,6 +15,7 @@ var _back := Control.new()
 var _ground := Control.new()
 var _beams: Dictionary = {}  # klucz promienia → węzeł
 var _wait: Dictionary = {}  # id Maszyny → s do następnego tchnienia aury
+var _late: Array[Dictionary] = []  # uderzenia, których cel nie ma jeszcze figury: {machine, victims, left}
 var _machines: Array = []
 var _on := false
 var _n := 0  # numer uderzenia: kolejne warianty taśm
@@ -54,6 +55,7 @@ func clear() -> void:
 			n.queue_free()
 	_beams.clear()
 	_wait.clear()
+	_late.clear()
 	sync({})
 
 
@@ -72,6 +74,9 @@ func _on_effect(p: Dictionary) -> void:
 	var steps: Array = _cfg(v).get("strike", [])
 	if steps.is_empty():
 		return
+	if _unseen(p):
+		_late.append({"machine": v.machine_id, "victims": p["victims"], "left": LOOK.common("figure_wait_s")})
+		return
 	var targets := victims(p.get("victims", []))
 	for id: Variant in p.get("machines", []):
 		targets.append(machine_geom(int(id)))
@@ -79,6 +84,22 @@ func _on_effect(p: Dictionary) -> void:
 	if not targets.is_empty():
 		v.aim((targets[0]["chest"] as Vector2).x)
 	cast(v, &"strike", steps, targets)
+
+
+## Stwór trafiony w chwili wejścia na salę nie ma jeszcze figury – uderzenie czeka na nią w _play_late.
+func _unseen(p: Dictionary) -> bool:
+	return not (p.get("victims", []) as Array).is_empty() and victims(p["victims"]).is_empty()
+
+
+func _play_late(delta: float) -> void:
+	var list := _late
+	_late = []
+	for p in list:
+		p["left"] = float(p["left"]) - delta
+		if not _unseen(p):
+			_on_effect(p)
+		elif float(p["left"]) > 0.0:
+			_late.append(p)
 
 
 func _on_killed(p: Dictionary) -> void:
@@ -165,6 +186,7 @@ func _process(delta: float) -> void:
 		elif not _on or floor_view.view(n.machine) == null:
 			n.queue_free()
 			_beams.erase(key)
+	_play_late(delta)
 	if Settings.reduce_motion:
 		return
 	for m: Dictionary in _machines:

@@ -147,9 +147,9 @@ export function build(name, i) {
   // mokry ślad: łaty śluzu przyklejone do posadzki, zostają w tyle i wysychają
   G.ctl.bend = null; G.ctl.post = null; G.ctl.worm = null; for (let k = 0; k < 5; k++) { const u = wrap(q.slu + k / 5), r = q.slime * Math.min(1, (1 - u) * 1.5) * (.62 + .2 * S(k * 2.2)); G.pool(M.pool, r > .05 ? [-4.3 - STEP * u, -.02 - .10 * (k % 2), -2.4] : OFF, r, .13 * r + .02, k); }
   // ================= wąż do ust w lewej dłoni: z dzioba przez pięść i luzem w szatę (ostatnia część, żeby numery reszty zostały) =================
-  const wl = t3(WL), go = W ? W(wl[0], wl[1]) : wl, hp = (x, y) => { const p = t3(P(x, y)); return [p[0] + go[0] - wl[0], p[1] + go[1] - wl[1]]; }, wp = (x, y) => { const p = P(x, y); return W ? W(p[0], p[1]) : p; };
-  const m0 = nd(P(868, 130)), mo = W ? W(m0[0], m0[1]) : m0, loose = 1 - q.grip, drop = (p, k) => [p[0] + (mo[0] - 1.2 - p[0]) * loose * .6, p[1] + (mo[1] - 3.4 - k - p[1]) * loose];   // puszczony wąż zwisa z dzioba
-  const a0 = drop(hp(530, 234), 0), a1 = drop(hp(484, 226), .4), a2 = drop(hp(438, 232), .8), e0 = wp(700, 520), e1 = wp(610, 500), sag = .62 + .55 * q.hose * .5 + .25 * (1 - Math.min(1, (a0[0] - mo[0]) / -4.4)), sw = .22 * S(q.ph - 1.2) + .3 * q.hose;
+  const wl = t3(WL), go = W ? W(wl[0], wl[1]) : wl, hp = (x, y) => { const p = t3(P(x, y)); return [p[0] + go[0] - wl[0], p[1] + go[1] - wl[1]]; }, wp = (x, y) => { const p = P(x, y); return W ? W(p[0], p[1]) : p.slice(0, 2); };
+  const m0 = nd(P(868, 130)), mo = W ? W(m0[0], m0[1]) : m0.slice(0, 2), loose = 1 - q.grip, drop = (p, k) => [p[0] + (mo[0] - 1.2 - p[0]) * loose * .6, p[1] + (mo[1] - 3.4 - k - p[1]) * loose];   // puszczony wąż zwisa z dzioba
+  const a0 = drop(hp(530, 234), 0), a1 = drop(hp(484, 226), .4), a2 = drop(hp(438, 232), .8), e0 = wp(660, 490), e1 = wp(604, 480), sag = .62 + .55 * q.hose * .5 + .25 * (1 - Math.min(1, (a0[0] - mo[0]) / -4.4)), sw = .22 * S(q.ph - 1.2) + .3 * q.hose;
   const mid = (u, d) => [mo[0] + (a0[0] - mo[0]) * u, mo[1] + (a0[1] - mo[1]) * u - sag * d];
   const tube = [[...mo, 1.95], [mo[0] - .30, mo[1] - .30, 2.0], [...mid(.28, .95), 1.75], [...mid(.52, 1.12), 1.55], [...mid(.78, .62), 1.2], [...a0, .72], [...a1, .62], [...a2, .45], [a2[0] - .42, a2[1] - .55, -.1], [a2[0] - .42 + sw * .5, a2[1] - 1.5, -.7], [(a2[0] + e1[0]) / 2 - .2 + sw, (a2[1] - 1.5 + e1[1]) / 2 - .75, -1.2], [e1[0], e1[1] - .2, -1.5], [...e0, -1.75]];
   G.ctl.bend = null; G.ctl.worm = null; G.ctl.piv = null; G.ctl.post = POST;

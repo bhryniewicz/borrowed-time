@@ -87,3 +87,5 @@ Stare generatory (`creature_states.py`, `victim_idle.py`, `gen_creature_timebomb
 ## Stan
 
 - medium – **zrobiony** (pilot, 1.01.2027).
+- contrite – **zrobiony** (2.01.2027); zamach (attack 1) i leżenie (die 4–7) mają własne pozy w `figure.js` → `poza`, bo dawna lalka stała tam na głowie.
+- hardened – **zrobiony** (2.01.2027); poły, upadek i leżąca szata: `poza` w `hardened/figure.js`, miękkie zgięcia: `miekko` w jego `pozy.json`.

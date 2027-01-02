@@ -1,0 +1,397 @@
+[
+ {
+  "id": "boss_fig_overtime",
+  "file": "assets/sprites/v3/cellar/boss_fig_overtime.png",
+  "size": [
+   177,
+   119
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "Boss losowy 3 na polu (BossFigure): postać z matowych kłębów z litym zegarem w piersi, wspólny shader i kontur gry; taśmy _idle, _walk, _attack, _hit, _die."
+ },
+ {
+  "id": "boss_fig_overtime_ciemny",
+  "file": "assets/sprites/v3/cellar/boss_fig_overtime_ciemny.png",
+  "size": [
+   177,
+   119
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_overtime_ciemny_idle",
+  "file": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny_idle.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny.tres",
+  "animations": [
+   "boss_fig_overtime_ciemny_idle"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_overtime_ciemny_walk",
+  "file": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny.tres",
+  "animations": [
+   "boss_fig_overtime_ciemny_walk"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_overtime_idle",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_idle.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_idle"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "zawis: dym unosi się i wolno wiruje, postać gęstnieje i rzednie, wahadło chodzi, wskazówki idą"
+ },
+ {
+  "id": "boss_fig_overtime_walk",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_walk"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "lot w prawo: przód zwarty, dym ciągnie się długim ogonem za postacią"
+ },
+ {
+  "id": "boss_fig_overtime_attack",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_attack.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_attack"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "cios: dym zbiera się i wyrzuca pasmo za wskazówką wysuniętą z tarczy; hit_frame = cięcie"
+ },
+ {
+  "id": "boss_fig_overtime_hit",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_hit.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_hit"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "trafienie: cios rozrywa dym na boki, zegar zostaje, dym zbiera się z powrotem (bez krwi)"
+ },
+ {
+  "id": "boss_fig_overtime_die",
+  "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_die.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   366
+  ],
+  "scale": 1,
+  "display_scale": 0.8881,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 14,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 17,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime.tres",
+  "animations": [
+   "boss_fig_overtime_die"
+  ],
+  "anchor": [
+   272,
+   340
+  ],
+  "figure_h": 335,
+  "status": "placeholder",
+  "source": "three.js + kłęby: art/v3/three/boss_figures/overtime_v4/ (mat_dym.py, mat.json; matowa bryła mat_b2, 01.01.2027; poprzednia wersja z mgły: art/v3/archiwum_bossy_przed_matem/overtime/)",
+  "note": "śmierć: dym rozwiewa się do końca, wahadło, zegar i zębatki spadają lite (hit_frame = o posadzkę)"
+ }
+]

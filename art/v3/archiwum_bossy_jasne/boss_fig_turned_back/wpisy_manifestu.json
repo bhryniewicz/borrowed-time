@@ -1,0 +1,421 @@
+[
+ {
+  "id": "boss_fig_turned_back",
+  "look": {
+   "gain": 1.35,
+   "gamma": 0.78
+  },
+  "file": "assets/sprites/v3/cellar/boss_fig_turned_back.png",
+  "size": [
+   97,
+   116
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "ok",
+  "filter": "linear",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "Boss losowy 8 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die."
+ },
+ {
+  "id": "boss_fig_turned_back_ciemny",
+  "look": {
+   "gain": 1.35,
+   "gamma": 0.78
+  },
+  "file": "assets/sprites/v3/cellar/boss_fig_turned_back_ciemny.png",
+  "size": [
+   97,
+   116
+  ],
+  "scale": 1,
+  "display_scale": 1,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_turned_back_ciemny_idle",
+  "file": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny_idle.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny.tres",
+  "animations": [
+   "boss_fig_turned_back_ciemny_idle"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_turned_back_ciemny_walk",
+  "file": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny.tres",
+  "animations": [
+   "boss_fig_turned_back_ciemny_walk"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "walk_px_s": 35,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_fig_turned_back_idle",
+  "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_idle.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+  "animations": [
+   "boss_fig_turned_back_idle"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "spoczynek: ciężki oddech, kolce wysuwają się po kolei; raz na pętlę kark drga, jakby chciał się odwrócić"
+ },
+ {
+  "id": "boss_fig_turned_back_walk",
+  "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_walk.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+  "animations": [
+   "boss_fig_turned_back_walk"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "walk_px_s": 35,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "chód tyłem, kulawy: obręcz i kolce ciągną go pierwsze, głowa i wleczony płaszcz zostają z tyłu"
+ },
+ {
+  "id": "boss_fig_turned_back_attack",
+  "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_attack.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 16,
+  "fps": 14,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 9,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+  "animations": [
+   "boss_fig_turned_back_attack"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "cios: sięga za siebie, wyrywa kolec z pleców, dźga nim i wbija go sobie z powrotem; hit_frame = pchnięcie"
+ },
+ {
+  "id": "boss_fig_turned_back_hit",
+  "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_hit.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 24,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+  "animations": [
+   "boss_fig_turned_back_hit"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "trafienie: wygina się, kolce drgają w ranach, krew, płaszcz pęka i się zbiera"
+ },
+ {
+  "id": "boss_fig_turned_back_die",
+  "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_die.png",
+  "category": "Animacje",
+  "size": [
+   544,
+   398
+  ],
+  "scale": 1,
+  "display_scale": 0.8382,
+  "filter": "linear",
+  "frames": 24,
+  "fps": 12,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 13,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back.tres",
+  "animations": [
+   "boss_fig_turned_back_die"
+  ],
+  "anchor": [
+   272,
+   392
+  ],
+  "figure_h": 346,
+  "status": "ok",
+  "source": "three.js: art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "śmierć: kolce wypadają jeden po drugim, pusty płaszcz opada (hit_frame = o posadzkę), obręcz się odtacza, wszystko się rozsypuje"
+ },
+ {
+  "id": "boss_fx_turned_back_spike",
+  "file": "assets/sprites/v3/cellar/boss_fx_turned_back_spike.png",
+  "size": [
+   128,
+   515
+  ],
+  "scale": 1,
+  "display_scale": 0.5,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "filter": "linear",
+  "source": "art/v3/three/boss_figures/turned_back_v4/ (matowe bryły z konturem, mat_b2: mat_fx.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/turned_back/)",
+  "note": "kolec wyrwany z pleców bossa 8; ostrze na dole"
+ }
+]
