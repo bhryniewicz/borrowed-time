@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy20d82oc2y53"
-path="res://.godot/imported/boss_live_overtime_claws.png-b1a3f5e5260c1e098629434b3b54455a.ctex"
+uid="uid://hampeva0qpc1"
+path="res://.godot/imported/boss_live_overtime_claws_r.png-80b2257201791402f7596af94ec84138.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/boss_splash/boss_live_overtime_claws.png"
-dest_files=["res://.godot/imported/boss_live_overtime_claws.png-b1a3f5e5260c1e098629434b3b54455a.ctex"]
+source_file="res://assets/sprites/v3/boss_splash/boss_live_overtime_claws_r.png"
+dest_files=["res://.godot/imported/boss_live_overtime_claws_r.png-80b2257201791402f7596af94ec84138.ctex"]
 
 [params]
 

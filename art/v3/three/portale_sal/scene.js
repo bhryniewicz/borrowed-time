@@ -61,7 +61,7 @@ function arch(w, hs, post, deep, grid) {
   }
   const k = step * 0.56;
   add(slab(wedge(R - 4, R + post + 5, Math.PI / 2 - k, Math.PI / 2 + k), deep + 8, 3.4), 'jasny', V(0, hs, 0));
-  add(box(w + 2 * post + 12, 6, deep + 16, 2.2), 'stopien', V(0, 0, 4));
+  add(box(w + 2 * post + 12, 6, deep + 10, 2.2), 'stopien', V(0, 0, 1));
   const o = R + 5;
   mist([[-o, -4], [o, -4], ...round(o, 0, Math.PI, hs)], V(0, 3, -deep * 0.22), null, (hs + R) / 2, grid);
   glowAt = V(0, hs * 0.55, 3);
@@ -81,7 +81,7 @@ function pool(r0, r1, grid) {
 
 const SIDE = 42;
 const KINDS = {
-  top: (g) => arch(82, 56, 17, 26, g),
+  top: (g) => { root.position.z = -6; arch(82, 56, 17, 26, g); }, // cofnięty: w układzie diamond gniazdo stoi tuż pod nim
   left: (g) => { root.rotation.y = SIDE * RAD; arch(68, 60, 14, 22, g); },
   right: (g) => { root.rotation.y = -SIDE * RAD; root.position.x = -4; /* od prawego brzegu pola */ arch(68, 60, 14, 22, g); },
   bottom: (g) => pool(44, 59, g),

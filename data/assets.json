@@ -36862,6 +36862,50 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_live_overtime_claws_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_overtime_claws_r.png",
+      "size": [
+        128,
+        147
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_overtime.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1237,
+        596,
+        128,
+        147
+      ]
+    },
+    {
+      "id": "boss_live_overtime_claws_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_overtime_claws_l.png",
+      "size": [
+        162,
+        142
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_overtime.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        348,
+        506,
+        162,
+        142
+      ]
+    },
+    {
       "id": "boss_live_overtime_rig",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_rig.png",
       "size": [
@@ -36967,7 +37011,7 @@
       "id": "boss_live_overtime_gear_e",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_gear_e.png",
       "size": [
-        94,
+        95,
         95
       ],
       "scale": 1,
@@ -36979,9 +37023,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        1229,
+        1228,
         230,
-        94,
+        95,
         95
       ]
     },
@@ -37011,8 +37055,8 @@
       "id": "boss_live_overtime_gear_c",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_gear_c.png",
       "size": [
-        68,
-        73
+        73,
+        75
       ],
       "scale": 1,
       "frames": 1,
@@ -37024,16 +37068,16 @@
       "filter": "linear",
       "art_box": [
         1059,
-        313,
-        68,
-        73
+        312,
+        73,
+        75
       ]
     },
     {
       "id": "boss_live_overtime_gear_b",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_gear_b.png",
       "size": [
-        64,
+        62,
         66
       ],
       "scale": 1,
@@ -37045,9 +37089,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        679,
+        681,
         232,
-        64,
+        62,
         66
       ]
     },
@@ -37055,8 +37099,8 @@
       "id": "boss_live_overtime_gear_a",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_gear_a.png",
       "size": [
-        117,
-        122
+        120,
+        119
       ],
       "scale": 1,
       "frames": 1,
@@ -37067,10 +37111,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        550,
-        161,
-        117,
-        122
+        546,
+        163,
+        120,
+        119
       ]
     },
     {
@@ -37099,8 +37143,8 @@
       "id": "boss_live_overtime_arm_r",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_arm_r.png",
       "size": [
-        124,
-        77
+        153,
+        81
       ],
       "scale": 1,
       "frames": 1,
@@ -37113,16 +37157,16 @@
       "art_box": [
         1187,
         573,
-        124,
-        77
+        153,
+        81
       ]
     },
     {
       "id": "boss_live_overtime_arm_l",
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_arm_l.png",
       "size": [
-        165,
-        86
+        178,
+        100
       ],
       "scale": 1,
       "frames": 1,
@@ -37133,32 +37177,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        398,
+        385,
         455,
-        165,
-        86
-      ]
-    },
-    {
-      "id": "boss_live_overtime_claws",
-      "file": "assets/sprites/v3/boss_splash/boss_live_overtime_claws.png",
-      "size": [
-        1017,
-        236
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/living_art/gen_boss_live_overtime.py",
-      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "art_box": [
-        348,
-        506,
-        1017,
-        236
+        178,
+        100
       ]
     },
     {
@@ -37166,7 +37188,7 @@
       "file": "assets/sprites/v3/boss_splash/boss_live_overtime_pendulum.png",
       "size": [
         147,
-        208
+        217
       ],
       "scale": 1,
       "frames": 1,
@@ -37178,9 +37200,9 @@
       "filter": "linear",
       "art_box": [
         860,
-        499,
+        490,
         147,
-        208
+        217
       ]
     },
     {
@@ -41792,9 +41814,9 @@
       ],
       "box": [
         -66,
-        -112,
+        -115,
         132,
-        128
+        125
       ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
@@ -41819,8 +41841,8 @@
       "box": [
         -51,
         -106,
-        108,
-        137
+        104,
+        135
       ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
@@ -41843,10 +41865,10 @@
         272
       ],
       "box": [
-        -60,
+        -56,
         -106,
-        108,
-        137
+        104,
+        135
       ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",

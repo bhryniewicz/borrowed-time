@@ -8,6 +8,16 @@ extends "res://tests/scenes/boss_view_probe.gd"
 var _n := 0
 
 
+## Programowy OpenGL jest wolny: przygotowanie bez rysowania i bez zrzutów.
+func _run() -> void:
+	RenderingServer.render_loop_enabled = false
+	await super()
+
+
+func _snap(_name: String) -> void:
+	pass
+
+
 func _fight() -> void:
 	_o.merge({"every": "2", "march": "3", "after": "5"})
 	get_tree().process_frame.disconnect(_hold)  # boss idzie sam

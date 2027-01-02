@@ -53,16 +53,21 @@ P.cut("hands_hm", HAND_UP, kind="glow", grow=4, soft=1.5, strokes=0.01)
 bob = np.maximum(P.disc(933, 633, 61), P.poly(ROD))
 P.cut("pendulum", bob, edge=0, feather=2.5, avoid=P.poly([(840, 560), (868, 560), (850, 720), (820, 720)]))
 arm_l, arm_r = P.poly(HAND_L), P.poly(HAND_R)
-P.cut("claws", np.maximum(arm_l * P.poly(ZONE_L), arm_r * P.poly(ZONE_R)), edge=2,
-      behind=np.maximum(arm_l * (1 - P.poly(ZONE_L)), arm_r * (1 - P.poly(ZONE_R))))
-P.pieces("claws", [[(405, 528), (374, 552), (361, 592)], [(412, 548), (391, 590), (401, 636)],
-                   [(425, 548), (425, 588), (449, 619)], [(482, 545), (482, 577), (481, 608)],
-                   [(1312, 619), (1335, 638), (1352, 674)], [(1305, 634), (1322, 664), (1321, 700), (1311, 731)],
-                   [(1265, 632), (1272, 648), (1263, 663)]])
+# dłoń wchodzi kawałek pod szpony, żeby między nimi nie było kreski
+palm_l, palm_r = arm_l * grown(1 - P.poly(ZONE_L), 14), arm_r * grown(1 - P.poly(ZONE_R), 14)
+P.cut("claws_l", arm_l * P.poly(ZONE_L), edge=2, behind=palm_l)
+P.cut("claws_r", arm_r * P.poly(ZONE_R), edge=2, behind=palm_r)
+# każda dłoń to osobny plik (szew jednej nie może jechać z palcami drugiej), a mapa części jest jedna: lewa i prawa połowa
+P.pieces("claws_l", [[(405, 528), (374, 552), (361, 592)], [(412, 548), (391, 590), (401, 636)],
+                     [(425, 548), (425, 588), (449, 619)], [(482, 545), (482, 577), (481, 608)]])
+rig_l = P.rig
+P.pieces("claws_r", [[(1312, 619), (1335, 638), (1352, 674)], [(1305, 634), (1322, 664), (1321, 700), (1311, 731)],
+                     [(1265, 632), (1272, 648), (1263, 663)]])
+P.rig = np.where(P.X[..., None] < 836, rig_l, P.rig)
 sleeves = P.poly([(505, 524), (560, 500), (600, 440), (720, 420), (720, 640), (520, 640)],
                  [(1060, 500), (1190, 570), (1196, 640), (1225, 640), (1225, 760), (1060, 760)])
-P.cut("arm_l", arm_l * (1 - P.poly(ZONE_L)), avoid=sleeves, edge=2)
-P.cut("arm_r", arm_r * (1 - P.poly(ZONE_R)), avoid=sleeves, edge=2)
+P.cut("arm_l", palm_l, avoid=sleeves, edge=2)
+P.cut("arm_r", palm_r, avoid=sleeves, edge=2)
 SHOULDERS = P.poly([(700, 330), (780, 232), (852, 226), (870, 262), (968, 270), (1050, 330), (1050, 400), (700, 400)])
 P.cut("hood", HOOD, behind=SHOULDERS, edge=2)
 for name, (x, y, r) in GEARS.items():

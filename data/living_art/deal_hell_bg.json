@@ -39,8 +39,8 @@
     {"from": [1010, 268, 12, 6], "go": [170, -220], "size": [34, 140], "n": 11, "life_s": 8, "alpha": 0.45, "rgb": [48, 32, 42], "seed": 4},
     {"from": [480, 800, 360, 22], "go": [190, -60], "size": [80, 180], "n": 14, "life_s": 12, "alpha": 0.26, "rgb": [70, 46, 58], "seed": 5, "over": true},
     {"from": [1180, 780, 300, 30], "go": [-130, -90], "size": [70, 180], "n": 12, "life_s": 12, "alpha": 0.3, "rgb": [82, 50, 60], "seed": 6, "over": true},
-    {"from": [476, 472, 4, 3], "go": [-70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.42, "rgb": [104, 76, 82], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 7, "over": true},
-    {"from": [500, 472, 4, 3], "go": [70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.42, "rgb": [104, 76, 82], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 8, "over": true}
+    {"from": [476, 472, 4, 3], "go": [-70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.28, "rgb": [96, 70, 78], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 7, "over": true},
+    {"from": [500, 472, 4, 3], "go": [70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.28, "rgb": [96, 70, 78], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 8, "over": true}
   ],
   "bits": [
     {"kind": "spark", "from": [260, 620, 160, 60], "go": [70, -460], "size": [3, 1.5], "n": 20, "life_s": 6, "alpha": 0.9, "add": 1, "rgb": [245, 170, 70], "roam_px": 30, "seed": 0},

@@ -1,5 +1,6 @@
 # Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`
-# (na piętrach NIMB-u niebo, Piekła – brama, SKIES; własne nazwy pięter – LevelPaper.floor_name), nazwa Kręgu i numer
+# (na piętrach NIMB-u niebo, Piekła – brama, SKIES; z plikiem data/living_art/<id>.json obraz żyje – LivingArt;
+# własne nazwy pięter – LevelPaper.floor_name), nazwa Kręgu i numer
 # piętra. Stoi od pierwszej klatki, tytuł dobija się jak stempel, na końcu plansza przenika w grę.
 #   play(p)  – zdarzenie `floor_transition`: pauzę piasku trzyma i zdejmuje logika, klik = `skip_transition`;
 #   start(p) – pierwsze piętro życia (tylko przy `start_title`): logika nie ma tu przejścia, więc pauzę
@@ -11,6 +12,7 @@ extends Control
 signal covered  # stary obraz zasłonięty – pora na nowe tło pola
 
 const TAPES := preload("res://scripts/ui/transitions/_tapes.gd")
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const STAGE := Vector2(1920, 1080)  # tło gaśnie na bokach do `void-deep`, więc szerszy ekran nie potrzebuje nic więcej
 const ARTS: Array[StringName] = [&"floorcard_a", &"floorcard_a_czerwony", &"floorcard_a_fioletowy"]  # piętra 1, 2, 3…
 # rodzaj piętra (run.phase.floor_path) → własna ilustracja autora na cały ekran
@@ -35,6 +37,7 @@ const SOUND := "transition_portcullis_slam"
 
 var _tapes: TAPES
 var _art: StringName = &""
+var _live: TextureRect  # ożywiona ilustracja pod napisami; null = plansza rysuje sam plik
 var _t := -1.0
 var _s := 1.8
 var _fold := -1.0
@@ -78,7 +81,10 @@ func _load(id: StringName) -> void:
 		if _tapes != null:
 			_tapes.release()
 		_art = id
-		_tapes = TAPES.new([id] as Array[StringName])
+		var ids: Array[StringName] = [id]
+		if not Settings.reduce_motion:
+			ids.append_array(LIVING.art_ids(id))
+		_tapes = TAPES.new(ids)
 	_tapes.prepare()
 
 
@@ -113,6 +119,7 @@ func drop() -> void:
 	_fold = -1.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hide()
+	_still()
 	_release()
 	if _tapes != null:
 		_tapes.release()
@@ -132,6 +139,7 @@ func _open(p: Dictionary) -> void:
 	else:
 		prepare(depth)
 	_tapes.take()
+	_enliven()
 	_set_text(_title, ScreenBanner.title_case(LevelPaper.floor_name(depth, str(p.get("name", "")))), TITLE_PX, TITLE_MIN)
 	_set_text(_number, ScreenBanner.title_case(tr("UI_FLOOR_NO_FMT").format({"n": depth})), NUMBER_PX, NUMBER_PX)
 	_t = 0.0
@@ -213,8 +221,40 @@ func _apply() -> void:
 	modulate.a = clampf((_s - _t) / OUT_S, 0.0, 1.0)
 
 
+## Ilustracja z danymi ruchu: żywy obraz pod napisami, od razu w pełnym ruchu (plansza stoi krótko) i zawsze od tej
+## samej chwili pętli (`enter_s`).
+func _enliven() -> void:
+	_still()
+	if Settings.reduce_motion or _tapes.texture(_art) == null:
+		return
+	var pic := LevelPaper.art(_tapes.texture(_art), _cover())
+	var living := LIVING.attach(pic, _art) as LIVING
+	if living == null:
+		pic.free()
+		return
+	LIVING.seek(float(living.cfg.get("enter_s", 0.0)))
+	living.amount = 1.0
+	_live = pic
+	_stage.add_child(pic)
+	_stage.move_child(pic, 0)
+
+
+func _still() -> void:
+	if _live != null:
+		_live.queue_free()
+		_live = null
+
+
+## Cały ekran w układzie sceny: ilustracja przycięta do niego, środek w środku.
+func _cover() -> Rect2:
+	var view := Rect2(-_stage.position / _stage.scale, size / _stage.scale)
+	var px := _tapes.texture(_art).get_size()
+	px *= maxf(view.size.x / px.x, view.size.y / px.y)
+	return Rect2(view.get_center() - px * 0.5, px)
+
+
 func _draw_art() -> void:
-	if _tapes == null:
+	if _tapes == null or _live != null:
 		return
 	if not SKIES.values().has(_art):
 		_tapes.draw(_stage, _art, Vector2.ZERO)
@@ -223,9 +263,7 @@ func _draw_art() -> void:
 	if tex == null:
 		return
 	var view := Rect2(-_stage.position / _stage.scale, size / _stage.scale)  # cały ekran w układzie sceny
-	var px := tex.get_size()
-	px *= maxf(view.size.x / px.x, view.size.y / px.y)
-	_stage.draw_texture_rect(tex, Rect2(view.get_center() - px * 0.5, px), false)
+	_stage.draw_texture_rect(tex, _cover(), false)
 	if not BANDED.has(_art):
 		return
 	var band := Rect2(view.position.x, BAND.position.y, view.size.x, BAND.size.y)
@@ -239,6 +277,9 @@ func _fit() -> void:
 	var k := size.y / STAGE.y
 	_stage.scale = Vector2(k, k)
 	_stage.position = Vector2((size.x - STAGE.x * k) * 0.5, 0.0)
+	if _live != null:
+		_live.position = _cover().position
+		_live.size = _cover().size
 	_stage.queue_redraw()
 
 
