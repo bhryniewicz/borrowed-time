@@ -1183,20 +1183,8 @@ SIDE_HEAD_CONTRACT_GAIN,+{pct}% damage to bosses until the end of the job.,+{pct
 SIDE_HEAD_CONTRACT_PRICE,{pct}% less trap damage.,O {pct}% mniejsze obrażenia pułapek.
 ACTION_SIDE_DEAL_ACCEPT,Sign the side contract,Podpisz umowę na boku
 ACTION_SIDE_DEAL_DECLINE,Decline the offer,Odmów
-ACTION_CHOOSE_EVENT_DOOR,Open the door,Otwórz drzwi
-SIDE_DOOR_TITLE,A side door,Boczne drzwi
-SIDE_DOOR_SKIP,Walk past,Omiń
-SIDE_DOOR_DEALS_FMT,Contracts: {n},Umowy: {n}
-SIDE_DOOR_TERMS,TERMS,WARUNKI
-SIDE_DOOR_REP,SEEING YOU TODAY,PRZYJMUJE
-SIDE_DOOR_NOTICE_CODE,Z-7,Z-7
-SIDE_DOOR_NOTICE_TITLE,Work for rivals,Praca u konkurencji
-SIDE_DOOR_NOTICE_BODY,"An inspector may void a side contract. The perk goes, the fee stays gone.","Kontroler może unieważnić umowę na boku. Korzyść przepada, opłata nie wraca."
 SIDE_NIMBUS_CODE_FMT,L-{n},Ł-{n}
 SIDE_SULPHUR_CODE_FMT,S-{n},S-{n}
-SIDE_DOOR_NIMBUS_HINT,You pay up front. The perks are mild and come without a catch.,Płacisz z góry. Korzyści są spokojne i bez haczyków.
-SIDE_DOOR_SULPHUR_HINT,"Nothing up front. You get more, but every contract has a catch.","Z góry nie płacisz nic. Dostajesz więcej, ale każda umowa ma haczyk."
-SIDE_DOOR_CHANCE_FMT,after one signature: {a}% -> {b}% per spin,po jednym podpisie: {a}% -> {b}% na zakręcenie
 SIDE_NIMBUS_GREET_1,We are delighted to inform you that we can promise nothing.,"Z przyjemnością informujemy, że niczego nie możemy obiecać."
 SIDE_NIMBUS_GREET_2,Good day. You look like someone who is not insured.,Dzień dobry. Wygląda pan na kogoś bez polisy.
 SIDE_NIMBUS_GREET_3,A moment of your time? We will not be giving it back.,"Chwileczkę? Uprzedzam, że jej nie oddamy."
@@ -1233,7 +1221,6 @@ SIDE_UI_GET,YOU GET,DOSTAJESZ
 SIDE_UI_PAY,YOU PAY,PŁACISZ
 SIDE_UI_PAID,PAID,ZAPŁACONO
 SIDE_UI_CATCH,THE CATCH,HACZYK
-SIDE_UI_SIGNED_NONE,None yet.,Jeszcze żadnej.
 SIDE_UI_SIGN,SIGN,PODPISZ
 SIDE_UI_GO_ROUTE,"Not signing? Click the glowing stop on the route bar above.","Bez podpisu? Kliknij świecący przystanek na pasku trasy u góry."
 SIDE_UI_DECLINE,DECLINE,ODMÓW
@@ -1293,7 +1280,7 @@ TUT_A_BONUS_IDLE,"Free, as in no charge. Rare here, do use it.","Darmowe, czyli 
 TUT_A_SURVIVOR_IDLE,The captured demon is waiting. Trauma leave is not available.,Złapany demon czeka. Urlop po przejściach nie przysługuje.
 TUT_A_DECREE_IDLE,The inspector does not leave on his own. I have tried.,Kontroler sam nie wyjdzie. Próbowałam.
 UI_TUT_FORM_NO,K-1,K-1
-TUT_A_EVENT,"A rival firm is poaching our staff. You can enter or walk past, but every signature attracts an inspection.","Obca firma podbiera nam ludzi. Można wejść albo ominąć, a każdy podpis przyciąga kontrolę."
+TUT_A_EVENT,"A rival firm is poaching our staff. You can sign or walk past, but every signature attracts an inspection.","Obca firma podbiera nam ludzi. Można podpisać albo ominąć, a każdy podpis przyciąga kontrolę."
 TUT_A_CHOICE,"Here you choose where to go next: a fight, the Shop or a company offer. It replaces the next room.","Tu wybiera się, dokąd dalej: sala walki, Sklep albo oferta firmy. Wybrany pokój zastępuje następną salę."
 TUT_A_CHOICE_IDLE,The doors will wait. The form has no deadline.,Drzwi poczekają. Druk nie ma terminu.
 TUT_A_EVENT_IDLE,I did not see this. Take your time.,Ja tego nie widziałam. Proszę się nie spieszyć.

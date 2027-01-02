@@ -9,7 +9,7 @@ func _step_event() -> void:
 	for n: Dictionary in Run.phase.to_json()["route"]:
 		if n["kind"] == "event":
 			firm = str(n["firm"])
-	print("FIRMA ", firm, " ", GameAPI.decide({"id": "choose_event_door", "params": {"door": firm}}))
+	print("FIRMA ", firm)
 	await _shot("event_in_" + firm, 3.0)
 	GameAPI.decide({"id": "side_deal_decline"})
 	await _wait(4.0)

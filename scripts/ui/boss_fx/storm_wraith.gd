@@ -1,4 +1,5 @@
-# Inkasent prądu (boss losowy 9) – wygląd umiejętności; logika i pola stanu: scripts/systems/boss_abilities/storm_wraith.gd.
+# Inkasent prądu (boss losowy 9) – wygląd umiejętności. Logika i pola stanu:
+# scripts/systems/boss_abilities/storm_wraith.gd.
 # Na razie wspólny prosty widok; efekty dokłada Grafik.
 extends "res://scripts/ui/boss_fx/_basic.gd"
 

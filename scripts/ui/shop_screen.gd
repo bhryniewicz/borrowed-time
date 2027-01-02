@@ -5,6 +5,7 @@
 #
 # UKŁAD (px projektu STAGE; na szerszym albo wyższym oknie treść stoi na środku):
 # - tło `shop_bg` (ilustracja autora: kupiec w kapturze za ladą, półki, kapsuły) zakrywa cały ekran (BG_FOCUS);
+#   kupca, lampę i okazy rusza LivingArt (data/living_art/shop_bg.json);
 # - sztandar nazwy ekranu `ScreenBanner` „SKLEP” w lewym górnym rogu;
 # - JEDEN rząd kamiennych płyt StoneSlab – tych samych co zakładki prawego panelu (autor 31.12.2026: zamiast „dziwnych
 #   kamieni”; miejsce ikony, ceny i odstęp dalej z shop-slot-frame.json) – na środku, pod ladą: półka z
@@ -36,6 +37,7 @@ extends Control
 signal close_requested
 
 const SLAB := preload("res://scripts/ui/stone_slab.gd")
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const GEO_PATH := "res://assets/sprites/v3/shop/shop-slot-frame.json"
 const STAGE := Vector2(1920, 1080)
 const BG_FOCUS := Vector2(0.5, 0.5)
@@ -117,6 +119,7 @@ func _ready() -> void:
 	_bg = LevelPaper.art(UiAssets.texture(&"shop_bg"), Rect2())
 	_bg.name = "Background"
 	_field.add_child(_bg)
+	LIVING.attach(_bg, &"shop_bg")
 	_stage = Control.new()
 	_stage.name = "Stage"
 	_stage.size = STAGE

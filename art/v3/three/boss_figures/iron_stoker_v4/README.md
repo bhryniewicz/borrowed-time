@@ -21,9 +21,7 @@ python3 pokaz.py <wynik> <kadr sali>                                  # klatki.p
 Śmierć: `fall` części oderwane (body, chim, head, armN/F, legN/F: x, y, r; opadają najwyżej do podłogi), `shed` czas odpadania łusek, `dis` kruszenie w popiół.
 `REST` = poza, z której liczona jest farba. Liczba i siatka części musi być w każdej pozie ta sama.
 
-## Mroczne warianty (próba, 2.01.2027)
+## Barwy: bordo (decyzja autora 2.01.2027)
 
-`mat_dark.json` (nakładka barw na `mat.json`) i `mat_dark.py`: ta sama bryła i ruch. `dark1` – sadza, jasne tylko żar i oczy; `bordo` – barwy
-obecnego Palacza w ciemnym winie, głębsze cienie (render PX=64). Pliki `assets/anim/boss/iron_stoker_<wariant>/`, wpisy
-`boss_fig_iron_stoker_<wariant>*`. Włącza je pole `figure` wiersza `iron_stoker` w `data/bosses.json`; domyślnie zostaje
-`boss_fig_iron_stoker`. Podgląd: `tests/scenes/stoker_dark_probe.tscn`. Pozostali bossowie: `_mat/ciemniej.py` (przeliczenie gotowych taśm).
+`mat.json` maluje Palacza w ciemnym winie z fioletowo-czarnym cieniem; jasne są tylko żar i oczy (poświata na twarzy: `mat_hook.py`). Jasny,
+ceglany wygląd z 31.12.2026 leży w `art/v3/archiwum_bossy_jasne/boss_fig_iron_stoker/` (taśmy, sprite, para, dawny `mat.json`).

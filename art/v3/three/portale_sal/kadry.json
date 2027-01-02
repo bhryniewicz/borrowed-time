@@ -1,0 +1,8 @@
+{
+  "_opis": "Kadr (px świata) jak ../road_doors/kadry.json: w, h, stopy fx, fy = próg łuku / środek portalu w posadzce; plik × gestosc; siatka = ile px świata obejmuje 0…1 współrzędnych mgły",
+  "gestosc": 2, "probki": 3, "siatka": 160,
+  "top": {"w": 200, "h": 164, "fx": 100, "fy": 132},
+  "left": {"w": 184, "h": 180, "fx": 72, "fy": 136},
+  "right": {"w": 184, "h": 180, "fx": 112, "fy": 136},
+  "bottom": {"w": 208, "h": 128, "fx": 104, "fy": 84}
+}

@@ -1,8 +1,5 @@
 {
  "boss_main.png": "13ac895fc8335d09ecaa94a868db43520ad6e9ffb6a1c289a3dc1f16f4c21d51",
- "boss_main_ciemny.png": "8a2a14ff929aa388bb173f6b29f84094ebf213a73a8392dc005824d184f74fe6",
- "boss_main_ciemny_idle.png": "6a19c5ae5d73783bf5a433c67bbb63117b39c31ba65d0ca759b235f63e8136ea",
- "boss_main_ciemny_walk.png": "16ffffb9545965ed032411ee3ee7f12fd2e056d7add23eaa9b342026c193634c",
  "boss_main_idle.png": "cb7e84537af93767831548c58836a7a97785ebc4b4f71257c2c0c2c7224e61e8",
  "boss_main_die.png": "1354f44a93daf24351b5c730dd00e1d520a2d56691460bd3e6f81310993648ab",
  "boss_main_hit.png": "7fe92c22eec1d0dd350c4eb98742cc2eeecf67a9fce6e6b848d10beba36bec8f",

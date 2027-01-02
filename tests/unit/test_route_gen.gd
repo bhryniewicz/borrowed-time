@@ -1,14 +1,14 @@
 extends GutTest
-# Losowa trasa pietra (FloorGen) i drzwi oferty na boku (choose_event_door): determinizm, reguly ukladu, szablony sal,
-# wybor drzwi, przelacznik stalego ukladu, zapis, boty.
+# Losowa trasa pietra (FloorGen) i przystanek oferty na boku (od razu druki firmy pietra): determinizm,
+# reguly ukladu, szablony sal, przelacznik stalego ukladu, zapis, boty.
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Gen := preload("res://scripts/systems/floor_gen.gd")
 const Route := preload("res://scripts/systems/floor_route.gd")
-const NAMES := ["floor_generated", "event_doors_offered", "event_door_chosen", "side_deal_offered",
+const NAMES := ["floor_generated", "side_deal_offered",
 	"side_deal_declined", "route_changed", "screen_opened", "screen_closed", "wave_started", "victim_arrived"]
-const DOOR: StringName = &"choose_event_door"
+const ACCEPT: StringName = &"side_deal_accept"
 const DECLINE: StringName = &"side_deal_decline"
 const SEEDS := 200
 const DEPTHS := 5
@@ -44,10 +44,6 @@ func _event(overrides: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
 
 func _of(event: String) -> Array:
 	return rec.call(&"of", event)
-
-
-func _choose(door: String) -> Dictionary:
-	return GameAPI.decide({"id": DOOR, "params": {"door": door}})
 
 
 func _deals() -> Dictionary:
@@ -229,58 +225,36 @@ func test_validate() -> void:
 
 # --- drzwi -----------------------------------------------------------------------------------------------------
 
-func test_doors_then_deals_of_that_firm() -> void:
+## Autor 2.01.2027: przystanek firmy to jeden ekran – od razu druki firmy pietra, bez kroku z drzwiami.
+func test_stop_opens_with_deals_of_the_floor_firm() -> void:
 	_event()
 	var ids: Array = GameAPI.available_actions().map(func(a: Dictionary) -> StringName: return a["id"])
-	assert_eq(ids, [DOOR, DECLINE, &"open_menu"])
-	assert_eq(_deals()["offer"], {})
-	var doors: Array = _deals()["doors"]
-	assert_eq(doors.map(func(d: Dictionary) -> Array: return [d["firm"], d["open"], d["deals"], int(d["risk_pct"])]),
-		[["sulphur", true, 3, 100]])
-	assert_eq(_of("event_doors_offered")[0]["doors"], [{"firm": "sulphur"}])
-	assert_false(bool(_choose("nimbus")["ok"]), "drugiej firmy tu nie ma")
-	assert_eq(_of("side_deal_offered").size(), 0)
-	assert_eq(_of("screen_opened").back()["id"], "side_deal")
-	var sand := Run.sand_ticks
-	assert_true(bool(_choose("sulphur")["ok"]))
-	GameAPI.advance(200)
-	assert_eq(Run.sand_ticks, sand, "zegar dalej stoi")
-	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
-	assert_eq(_of("event_door_chosen"), [{"depth": 1, "door": "sulphur", "wave": 2}])
+	assert_eq(ids, [ACCEPT, ACCEPT, ACCEPT, DECLINE, &"open_menu"])
+	assert_false(_deals().has("doors"), "kroku z drzwiami nie ma")
+	assert_false(bool(GameAPI.decide({"id": "choose_event_door", "params": {"door": "sulphur"}})["ok"]))
+	assert_eq(_of("side_deal_offered").size(), 1)
 	assert_eq(_of("side_deal_offered")[0]["firm"], "sulphur")
-	assert_eq(_deals()["doors"], [])
+	assert_eq(_of("screen_opened").back()["id"], "side_deal")
 	var deals: Array = _deals()["offer"]["deals"]
 	assert_eq(deals.map(func(d: Dictionary) -> String: return d["firm"]), ["sulphur", "sulphur", "sulphur"])
-	assert_false(bool(_choose("sulphur")["ok"]), "bez powrotu do drzwi")
-	assert_true(Flow.act(DECLINE))
-	assert_eq(_of("side_deal_declined")[0]["stage"], "offer")
-	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
-	var node: Dictionary = Run.phase.route_nodes()[1]
-	assert_eq([node["kind"], node["state"], node["door"]], ["event", "done", "sulphur"])
-
-
-func test_walk_past_doors() -> void:
-	_event()
+	var sand := Run.sand_ticks
+	GameAPI.advance(200)
+	assert_eq(Run.sand_ticks, sand, "zegar stoi")
+	assert_eq(Run.phase.phase, PhaseSystem.EVENT)
 	assert_true(Flow.act(DECLINE))
 	assert_eq(Run.phase.phase, PhaseSystem.HORDE_READY)
 	assert_false(Hourglass.is_paused())
-	assert_eq(_of("side_deal_declined")[0]["stage"], "door")
-	assert_eq(_of("event_door_chosen").size(), 0)
 	assert_eq(_of("screen_closed").back()["id"], "side_deal")
-	assert_eq(Run.phase.route_nodes()[1]["door"], "")
-	assert_eq(_deals()["doors"], [])
+	var node: Dictionary = Run.phase.route_nodes()[1]
+	assert_eq([node["kind"], node["state"], node["firm"]], ["event", "done", "sulphur"])
 
 
-func test_state_with_doors_survives_codec() -> void:
+func test_state_at_the_stop_survives_codec() -> void:
 	_event()
-	for door: String in ["", "sulphur"]:
-		if door != "":
-			assert_true(bool(_choose(door)["ok"]))
-		var before := JSON.stringify(Run.snapshot())
-		var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
-		assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
-		assert_eq(JSON.stringify(Run.snapshot()), before)
-	assert_eq(Run.phase.route_nodes()[1]["door"], "sulphur")
+	var before := JSON.stringify(Run.snapshot())
+	var copy: Dictionary = JSON.parse_string(JSON.stringify(Save.run_to_dict()))
+	assert_true(bool(GameAPI.resume_from_save(copy)["ok"]))
+	assert_eq(JSON.stringify(Run.snapshot()), before)
 
 
 func test_generated_floors_survive_save() -> void:
@@ -291,14 +265,14 @@ func test_generated_floors_survive_save() -> void:
 	assert_eq(JSON.stringify(Run.phase.floor_plans), before)
 
 
-func test_bots_pass_doors() -> void:
+func test_bots_pass_the_stop() -> void:
 	var bot := BotBase.new()
 	_event()
 	bot.phase_step()
-	assert_eq(_of("event_door_chosen").size(), 0, "domyslnie omija")
+	assert_eq(Run.side_deals.signed.size(), 0, "domyslnie omija")
 	assert_ne(Run.phase.phase, PhaseSystem.EVENT)
-	bot.side_deal_chance = 0.0001
+	bot.side_deal_chance = 1.0
 	_event()
 	bot.phase_step()
-	assert_eq(_of("event_door_chosen").size(), 1)
+	assert_eq(Run.side_deals.signed.size(), 1)
 	assert_ne(Run.phase.phase, PhaseSystem.EVENT)

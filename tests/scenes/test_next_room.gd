@@ -117,13 +117,11 @@ func test_shop_by_route() -> void:
 
 
 
-func test_offer_by_route_at_doors_and_papers() -> void:
+func test_offer_by_route_at_papers() -> void:
 	await _until(PhaseSystem.EVENT)
 	var s := _deal()
-	assert_true(s._route.gate.visible, "przy drzwiach")
-	s._enter("nimbus")
 	await wait_process_frames(3)
-	assert_false(s.at_doors())
+	assert_false(s.papers.is_empty())
 	assert_true(s._route.gate.visible, "przy drukach")
 	_click(s._route.gate)
 	await wait_process_frames(2)

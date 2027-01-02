@@ -28,7 +28,7 @@ func after_each() -> void:
 func _start(overrides: Dictionary = {}, life_seed: int = Flow.SEED) -> void:
 	# Oferta przed 2. wpisem = zaraz po pierwszej fali.
 	Flow.start({"phase.route.event.enabled": true, "phase.route.event.before": [2],
-		"side_deals.doors.enabled": false, "phase.route.firms.from_floor": 1}.merged(overrides, true),
+		"phase.route.firms.from_floor": 1}.merged(overrides, true),
 		Flow.PLANS, life_seed)
 
 

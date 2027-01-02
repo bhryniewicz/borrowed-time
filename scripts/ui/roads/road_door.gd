@@ -3,15 +3,27 @@
 # wejść. Taśmy `road_door_<strona>` (data/assets.json, art/v3/three/road_doors/): klatka 0 zamknięte, ostatnia otwarte,
 # `anchor` = próg, `box` = obrys zamkniętych drzwi. Liczby: balance.json `ui.road_doors`. „Ogranicz ruch”: od razu stan
 # końcowy.
+# PRÓBA 02.01.2027: `ui.road_doors.style` = portals stawia zamiast drzwi portale z mgłą (road_portal.gd).
 extends Control
 
 const CONFIG := "ui.road_doors"
 const SIDES := {"e": "right", "w": "left", "w_edge": "left", "s1": "bottom", "s2": "bottom"}
 const TOP := "top"
+const PORTALS := "portals"
+const PORTAL_SCRIPT := "res://scripts/ui/roads/road_portal.gd"
 
 var _art := &""
 var _frame := 0
 var _t := 0.0
+
+
+## Wejście w wybranym wyglądzie: drzwi albo portal.
+static func create() -> Control:
+	return (load(PORTAL_SCRIPT) as GDScript).new() if portals() else new()
+
+
+static func portals() -> bool:
+	return str(DB.balance.get_value(CONFIG + ".style", "gates")) == PORTALS
 
 
 ## `id` – wejście, `start` – początek drogi (px świata Piwnicy).
@@ -31,7 +43,7 @@ static func threshold(id: String, start: Vector2) -> Vector2:
 
 
 static func art_of(id: String) -> StringName:
-	return StringName("road_door_%s" % SIDES.get(id, TOP))
+	return StringName("%s_%s" % ["road_portal" if portals() else "road_door", SIDES.get(id, TOP)])
 
 
 ## Obrys zamkniętych drzwi tego wejścia (px świata).
@@ -44,7 +56,8 @@ func is_open() -> bool:
 	return _frame == _last()
 
 
-func sync(open: bool, delta: float) -> void:
+## `_next` – fala dopiero przyjdzie tym wejściem, `_wave` – trwa fala (rozróżnia je tylko portal).
+func sync(open: bool, delta: float, _next := false, _wave := false) -> void:
 	var goal := _last() if open else 0
 	if _frame == goal:
 		_t = 0.0

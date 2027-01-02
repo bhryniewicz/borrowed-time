@@ -42,7 +42,7 @@ def job(b):
         q = J['poza'][f'{n}_{i}']
         a = mat_look.z_plikow(f'{d}/{n}_{i}', W, H, J['px'] // 32, HEAT=q.get(Z.get('sila'), 1.), FL=q.get(Z.get('faza'), 0.), klatka=(n, i))   # klatka: dla mat_hook.py
         if 'rozgrzanie' in Z:
-            a['heat'] = a['c'][..., Z['rozgrzanie']]
+            a['heat'] = a['c'][..., Z['rozgrzanie']] * Z.get('rozgrzanie_sila', 1.)
         o = mat_look.paint(a, CFG, PRE, HOOK)
         al = o[..., 3] > 0
         if al[:1].any() or al[-1:].any() or al[:, :1].any() or al[:, -1:].any():

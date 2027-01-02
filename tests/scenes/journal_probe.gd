@@ -10,8 +10,7 @@ const MAX_STEPS := 4000
 const DAMAGE := {"horn_crusher": 4820, "salt_pump": 3175, "exorcism_bell": 1240, "relic_mill": 860,
 	"resonance_cage": 300, "soul_separator": 41}
 const SPELLS := {"bolt": [910, 6], "blast": [1480, 4], "mark": [0, 5], "repair": [0, 2], "blood_rain": [0, 3]}
-const DECISIONS := ["pick_reward", "side_deal_decline", "boss_card_done", "descend_floor", "choice_pick",
-	"choose_event_door"]
+const DECISIONS := ["pick_reward", "side_deal_decline", "boss_card_done", "descend_floor", "choice_pick"]
 
 var _dir := ""
 var _panel: SidePanelJ4

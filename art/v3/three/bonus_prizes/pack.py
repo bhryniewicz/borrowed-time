@@ -21,7 +21,7 @@ import mat_post  # noqa: E402
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, HIGH, PAD = 30, 4096, 8192, 2
 SRC = "three.js: art/v3/three/bonus_prizes/%s/"
-IDS = {"jackpot": dict(size=(1200, 1000), scale=1.2, q=84, bloom=4, paint=3, still=89, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
+IDS = {"jackpot": dict(size=(1200, 1000), scale=1.32, q=84, bloom=4, paint=3, still=89, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
                        "drzwi wylatują – złoty blask, fontanna druków UNDEVIL INC. (J-1…J-3) i lakowa pieczęć firmy; ostatnia klatka bez druków w powietrzu (Ogranicz ruch)"),
        "schematic": dict(size=(1000, 1000), q=90, bloom=0, paint=0, still=68, note="schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), "
                          "kreski dorysowują się tuszem (rysunek Maszyny dokłada gra), spada pieczątka")}

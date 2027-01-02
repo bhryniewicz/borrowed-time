@@ -1,5 +1,6 @@
 # Ekran końca życia (podsumowanie) – raport ze zlecenia Undevil Inc. (poprawki wg uwag autora z 23.12.2026).
-# Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni. Lewy górny róg: sztandar wyniku (`_banner_key`)
+# Tło: `summary_bg_win` / `summary_bg_fail` wyłania się z czerni i żyje (LivingArt).
+# Lewy górny róg: sztandar wyniku (`_banner_key`)
 # – ZLECENIE ZAKOŃCZONE / NIEZAKOŃCZONE (boss 5. piętra padł, śmierć niżej; premia i pieczątka jak po wygranej) /
 # NIEUDANE (przegrane do końca) / ZERWANE (porzucone), pod nim pusto. Prawa: druk raportu
 # (SummarySheet) – pasek firmy `R-<Krąg>-<poziom>` pikselowy, reszta pismem druków poziomów (DocFont):
@@ -69,6 +70,7 @@ const SLOT_ROWS_S := 0.85  # wszystkie wiersze razem
 const SLOT_ROW_MAX_S := 0.2
 const SLOT_TOTAL_S := 0.16
 const STAMP_WAIT_S := 0.06
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const HrCall := preload("res://scripts/ui/summary_hr_call.gd")
 const SHARES := &"icon_shares"  # waluta Akt przy kwocie
 const SHARES_BIG := Vector2(66, 66)
@@ -93,6 +95,7 @@ static var mock_gamble := Callable()  # (stake) -> {accepted, won} – sonda roz
 
 var summary: Dictionary = {}
 var _art: TextureRect
+var _living: LIVING  # null = tło nieruchome
 var _art_tw: Tween
 var _banner: ScreenBanner
 var _sheet: SummarySheet
@@ -121,20 +124,11 @@ func _ready() -> void:
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(base)
+	_build_art()
 	var page := Control.new()  # kadr 1920×1080; nadwyżkę ekranu rozkłada ScreenFit
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(page)
-	_art = TextureRect.new()
-	_art.name = "Art"
-	_art.texture = UiAssets.texture(ART_WIN if _won() else ART_FAIL, Vector2i(1920, 1080))
-	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_art.stretch_mode = TextureRect.STRETCH_SCALE
-	_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_art.size = Vector2(1920, 1080)
-	_art.modulate.a = 0.0
-	page.add_child(_art)
 	_build_sheet(page)
 	_banner = ScreenBanner.attach(page, _banner_key())
 	_banner.modulate.a = 0.0
@@ -143,6 +137,24 @@ func _ready() -> void:
 		BossEndStamp.playing.finished.connect(_try_enter)
 	_try_enter()
 	ScreenFit.attach(page)  # Z01: projekt 1920×1080 na wyższym / szerszym ekranie (aspect=expand)
+
+
+## Tło na cały ekran, bez zniekształcenia na innych proporcjach (wycinki LivingArt skalują się razem z obrazem).
+## Żyje, gdy ilustracja ma plik data/living_art/<id>.json; pętla rusza od jej `enter_s`, więc okrzyk tłumu albo
+## wybuch szefa wypada tuż po wejściu.
+func _build_art() -> void:
+	var id := ART_WIN if _won() else ART_FAIL
+	_art = LevelPaper.art(UiAssets.texture(id, Vector2i(1920, 1080)), Rect2())
+	_art.name = "Art"
+	_art.modulate.a = 0.0
+	add_child(_art)
+	_living = LIVING.attach(_art, id) as LIVING
+	resized.connect(_cover)
+	_cover()
+
+
+func _cover() -> void:
+	UiBits.cover(_art, size, Vector2(0.5, 0.5))
 
 
 func _won() -> bool:
@@ -172,6 +184,8 @@ func _try_enter() -> void:
 	if not _waiting or not is_inside_tree() or _covered():
 		return
 	_waiting = false
+	if _living != null:
+		LIVING.seek(float(_living.cfg.get("enter_s", 0.0)))
 	if Settings.reduce_motion:
 		_finish_all()
 		return

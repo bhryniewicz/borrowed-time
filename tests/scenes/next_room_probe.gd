@@ -1,9 +1,9 @@
 # Sonda przejścia do następnego przystanku w prawdziwej grze (main.tscn).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/next_room_probe.tscn -- --shots=<katalog> [--lang=pl|en]
-#     [--only=shop,doors,papers,battle,fight,cleared,tints,board,looks] [--firm=nimbus|sulphur] [--rm]
+#     [--only=shop,papers,battle,fight,cleared,tints,board,looks] [--firm=nimbus|sulphur] [--rm]
 #     [--mystery=gold|violet]
-# shop – Sklep; doors, papers – oferta firmy; battle – przed falą; fight – w walce; cleared – w opróżnionej
+# shop – Sklep; papers – oferta firmy; battle – przed falą; fight – w walce; cleared – w opróżnionej
 # sali; tints – ramka każdego rodzaju przystanku;
 # board – ×3 każdy rodzaj przystanku jako następny (w walce i gdy da się iść), pod kursorem i jako bieżący;
 # looks – „?” obok Sklepu ×3 w każdym stanie;
@@ -26,7 +26,7 @@ const LOOKS := {"przyszly": ["current", "next", "locked", 2], "nastepny": ["curr
 	"kursor": ["current", "next", "locked", 1], "biezacy": ["done", "current", "next", 1],
 	"zaliczony": ["done", "done", "current", 1]}
 
-var _arg := {"shots": "", "lang": "pl", "only": "shop,doors,papers,battle", "firm": "nimbus",
+var _arg := {"shots": "", "lang": "pl", "only": "shop,papers,battle", "firm": "nimbus",
 	"mystery": "violet", "film": ""}
 var _film := false
 var _panel: SidePanelJ4
@@ -101,15 +101,9 @@ func _step_cleared() -> void:
 	await _shot("cleared")
 
 
-func _step_doors() -> void:
-	await _life(PhaseSystem.EVENT)
-	await _shot("doors")
-
-
 func _step_papers() -> void:
 	if Run.phase == null or Run.phase.phase != PhaseSystem.EVENT:
 		await _life(PhaseSystem.EVENT)
-	GameAPI.decide({"id": "choose_event_door", "params": {"door": str(_arg["firm"])}})
 	await _wait(1.5)
 	await _shot("papers")
 

@@ -387,11 +387,23 @@
         "smooth_px": 170, "sample_px": 8, "tolerance_px": 0.2}
     },
     "road_doors": {
-      "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy",
+      "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy. PRÓBA 02.01.2027: style – gates = drzwi, portals = kamienne portale z mgłą (scripts/ui/roads/road_portal.gd; fps i breaches wtedy bez znaczenia): portals.color – barwa mgły (green, red), colors – cztery tony od cienia do światła, każdy [token Pal, token Pal, ile drugiego]; power – siła świecenia: closed = zgasły, gdy tą drogą wszyscy w fali już weszli, asleep = uśpiony, next = zapowiedź, open = stwory wychodzą; rise_s / fall_s – czas od 0 do 1 i z powrotem; speed – tempo mgły; swirl – ile wiru (łuk, krąg w posadzce); stone_light / floor_light – światło mgły na kamieniu i posadzce",
+      "style": "gates",
       "fps": 14,
       "shift_px": {"nw": [0, -16], "n": [0, -23], "n1": [0, -16], "n2": [0, -16], "ne": [0, -16],
         "e": [-46, 14], "w": [56, -4], "w_edge": [6, -14], "s1": [0, -2], "s2": [0, -2]},
-      "breaches": false
+      "breaches": false,
+      "portals": {
+        "color": "green",
+        "colors": {
+          "green": {"deep": ["VOID_DEEP", "GRACE_DARK", 0.3], "low": ["VOID", "GRACE_DARK", 0.8], "mid": ["GRACE", "BONE", 0.0], "high": ["GRACE", "BONE", 0.45]},
+          "red": {"deep": ["VOID_DEEP", "SCAB_DARK", 0.8], "low": ["SCAB_DARK", "SCAB", 0.6], "mid": ["SCAB", "BLOOD", 0.2], "high": ["SCAB", "FLESH", 0.55]}
+        },
+        "power": {"closed": 0.0, "asleep": 0.28, "next": 0.56, "open": 1.0},
+        "rise_s": 1.1, "fall_s": 1.6, "speed": 1.0,
+        "swirl": {"arch": 0.3, "bottom": 0.85},
+        "stone_light": 0.75, "floor_light": 0.5
+      }
     },
     "studio_intro": {
       "_note": "Plansza studia przy starcie gry (27.12.2026, scripts/ui/studio_intro.gd) · ROBOCZE: enabled false = od razu menu; seconds – cały przebieg; fade_s – przenikanie pieczątki (pojawienie i zniknięcie); stamp_delay_s – ile samego tła przed pieczątką; skip_s – zgaśnięcie po pominięciu",

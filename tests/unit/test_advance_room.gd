@@ -115,7 +115,7 @@ func test_horde_without_offer_waits_too() -> void:
 
 func test_field_on_shop_and_event() -> void:
 	_start({"phase.route.shop_every_floors": 1, "phase.route.event.enabled": true,
-		"phase.route.firms.from_floor": 1, "side_deals.doors.enabled": false}, _with_stops(["event", "shop"]))
+		"phase.route.firms.from_floor": 1}, _with_stops(["event", "shop"]))
 	for want: Array in [[PhaseSystem.CLEARED, "advance_room"], [PhaseSystem.EVENT, "side_deal_decline"],
 			[PhaseSystem.SHOP, "leave_shop"]]:
 		assert_true(Flow.until(want[0]), str(want[0]))

@@ -1,0 +1,100 @@
+{
+  "_note": "Sklep: kupiec oddycha, kiwa głową i bębni dłonią o ladę; co 15 s pochyla się, a w kapturze zapalają się dwa światełka; co 15 s okaz w kapsule uderza w szkło, lampa przygasa i się rozkołysuje, kupiec odwraca głowę. Pod ladą stoją towary i druczki – tam tylko słaba mgła przy podłodze. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_shop.py.",
+  "maps": "shop",
+  "air_at": [815, 440],
+  "look_px": [14, 7],
+  "breath_px": 5,
+  "sway_px": 9, "sway_s": 8,
+  "flame_px": 6, "flame_s": 1.1,
+  "flow_px": 50, "flow_s": 7,
+  "mist": 0.36, "mist_back": 0.4, "shafts": 0.4,
+  "glow": 0.14, "glow_s": 6,
+  "bubbles": 0.35,
+  "events": {
+    "stare": {"every_s": 15, "at_s": 1.5},
+    "strike": {"every_s": 15, "at_s": 7.5, "hits_s": [0.95, 1.6], "shake_px": 4, "flash": 0.3, "flash_px": 110,
+      "at_px": [1478, 375], "ripple_px": 9},
+    "turn": {"every_s": 15, "at_s": 8.6}
+  },
+  "curves": {
+    "lean": [[0, 0], [1.3, 1], [3.2, 1], [4.8, 0]],
+    "eyes": [[0.9, 0], [1.5, 1], [2.3, 1], [2.38, 0.05], [2.5, 1], [3.1, 1], [3.8, 0]],
+    "wind": [[0, 0], [0.7, 1], [0.95, 0], [1.3, 0.7], [1.6, 0]],
+    "slam": [[0.72, 0], [0.95, 1], [1.3, 0.35], [1.6, 1], [2.6, 0.8], [4.4, 0]],
+    "dim": [[0.9, 0], [0.96, 1], [1.1, 0.2], [1.2, 0.9], [1.55, 0.3], [1.62, 1], [1.9, 0.3], [2.1, 0.7], [2.9, 0]],
+    "jolt": [[0.9, 0], [1.3, 1], [3, 0.55], [5.6, 0]],
+    "look": [[0, 0], [0.5, 1], [2.6, 1], [4, 0]]
+  },
+  "layers": [
+    {"name": "purple", "file": "purple", "pivot": [225, 300], "depth": 0.3,
+      "motion": [
+        {"do": "sway", "every_s": 6, "px": [0, -7]},
+        {"do": "sway", "every_s": 8.5, "deg": 4, "px": [3, 0]},
+        {"do": "sway", "every_s": 4, "light": 0.2}
+      ]},
+    {"name": "lamp", "file": "lamp", "pivot": [835, -60], "depth": 0.3,
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 2},
+        {"do": "sway", "every_s": 1.67, "event": "strike", "keys": "jolt", "deg": 3},
+        {"event": "strike", "keys": "dim", "light": -0.45}
+      ]},
+    {"name": "beam", "file": "beam", "pivot": [835, -60], "depth": 0.3,
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 2},
+        {"do": "sway", "every_s": 1.67, "event": "strike", "keys": "jolt", "deg": 3},
+        {"event": "strike", "keys": "dim", "alpha": -0.75}
+      ]},
+    {"name": "specimen", "file": "specimen", "pivot": [1510, 400], "depth": 0.4,
+      "motion": [
+        {"do": "sway", "every_s": 6, "px": [0, -7]},
+        {"do": "sway", "every_s": 10, "px": [5, 0], "deg": 4},
+        {"event": "strike", "keys": "wind", "px": [14, -4], "deg": 7},
+        {"event": "strike", "keys": "slam", "px": [-15, 2], "deg": -11, "grow": 0.13, "light": -0.35}
+      ]},
+    {"name": "body", "file": "body", "pivot": [905, 560], "hinge": [905, 541, 905, 478], "depth": 0.5,
+      "motion": [
+        {"do": "rise", "every_s": 5, "px": [0, -3], "grow": [0.012, 0.014]},
+        {"do": "sway", "every_s": 12, "deg": 1.3},
+        {"event": "stare", "keys": "lean", "px": [-4, 5], "deg": -2.2, "grow": 0.045}
+      ]},
+    {"name": "head", "file": "head", "parent": "body", "pivot": [910, 445], "hinge": [908, 470, 908, 410], "depth": 0.55,
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "deg": 3, "hush": ["turn", "look"]},
+        {"do": "roam", "every_s": 6, "px": [3, 1.5]},
+        {"event": "stare", "keys": "lean", "px": [-5, 9], "deg": -6, "grow": 0.05},
+        {"event": "turn", "keys": "look", "px": [9, 2], "deg": 7}
+      ]},
+    {"name": "hand", "file": "hand", "pivot": [796, 540], "hinge": [800, 530, 768, 524], "depth": 0.5,
+      "motion": [
+        {"do": "rise", "every_s": 7.5, "phase": 0.3, "px": [-4, -2], "deg": 4, "hush": ["stare", "lean"]},
+        {"do": "rise", "every_s": 0.5, "pow": 2, "deg": 9, "event": "stare", "keys": [[1.2, 0], [1.5, 1], [3, 1], [3.3, 0]]}
+      ]}
+  ],
+  "lights": [
+    {"at": [835, 120], "r": 62, "force": 0.3, "halo": 0.5, "rgb": "art", "motion": [
+      {"do": "sway", "every_s": 2.3, "light": 0.35}, {"do": "roam", "every_s": 0.4, "light": 0.3},
+      {"event": "strike", "keys": "dim", "light": -0.7}]},
+    {"at": [347, 462], "r": 34, "force": 0.45, "halo": 0.8, "rgb": "art"},
+    {"at": [1505, 400], "r": 75, "force": 0.22, "halo": 0.5, "rgb": [70, 150, 175], "motion": [
+      {"do": "sway", "every_s": 4.3, "light": 0.8}, {"event": "strike", "keys": "slam", "light": 0.5}]},
+    {"at": [1340, 447], "r": 20, "force": 0.4, "halo": 0.6, "rgb": "art", "motion": [
+      {"do": "roam", "every_s": 0.35, "light": 0.9}, {"event": "strike", "keys": "dim", "light": 1.2}]},
+    {"at": [552, 262], "r": 30, "force": 0.35, "halo": 0.6, "rgb": "art", "motion": [{"do": "sway", "every_s": 3.5, "light": 1}]},
+    {"at": [676, 266], "r": 42, "force": 0.3, "halo": 0.5, "rgb": "art", "motion": [{"do": "sway", "every_s": 4.6, "phase": 0.4, "light": 1}]},
+    {"at": [901, 426], "r": 3.4, "force": 2.5, "halo": 1, "rgb": [110, 205, 190], "on": "head", "motion": [{"event": "stare", "keys": "eyes", "light": 1}]},
+    {"at": [924, 425], "r": 3.4, "force": 2.5, "halo": 1, "rgb": [110, 205, 190], "on": "head", "motion": [{"event": "stare", "keys": "eyes", "light": 1}]}
+  ],
+  "smoke": [
+    {"from": [905, 545, 230, 14], "go": [60, -240], "size": [60, 165], "n": 16, "life_s": 9, "alpha": 0.36, "light": 0.8, "under": "body", "seed": 0},
+    {"from": [560, 545, 130, 10], "go": [-50, -170], "size": [45, 130], "n": 9, "life_s": 10, "alpha": 0.3, "light": 0.7, "under": "body", "seed": 1},
+    {"from": [470, 438, 5, 3], "go": [46, -170], "size": [12, 74], "n": 12, "life_s": 6, "alpha": 0.4, "light": 1.0, "over": true, "seed": 2},
+    {"from": [1110, 494, 5, 3], "go": [34, -150], "size": [12, 66], "n": 11, "life_s": 5.5, "alpha": 0.36, "light": 0.9, "over": true, "seed": 3},
+    {"from": [1303, 282, 6, 3], "go": [-60, -150], "size": [14, 80], "n": 10, "life_s": 6.6, "alpha": 0.34, "light": 0.7, "over": true, "seed": 0},
+    {"from": [860, 900, 560, 20], "go": [140, -90], "size": [90, 190], "n": 14, "life_s": 12, "alpha": 0.22, "light": 0.5, "over": true, "seed": 1}
+  ],
+  "bits": [
+    {"kind": "glow", "from": [347, 470, 26, 6], "go": [8, -74], "size": [5, 3], "n": 8, "life_s": 4, "alpha": 0.6, "add": 1, "rgb": [110, 220, 205], "roam_px": 10, "over": true},
+    {"kind": "glow", "from": [835, 150, 45, 12], "go": [10, 150], "size": [5, 3], "n": 9, "life_s": 7, "alpha": 0.4, "add": 1, "rgb": [120, 190, 100], "roam_px": 20, "under": "body"},
+    {"kind": "dust", "from": [860, 330, 640, 200], "go": [50, -50], "size": [3, 3], "n": 34, "life_s": 9, "alpha": 0.3, "light": 1.6, "roam_px": 20}
+  ]
+}

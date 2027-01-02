@@ -26,6 +26,7 @@ signal close_requested
 @warning_ignore("unused_signal")
 signal tab_requested(id: StringName, args: Dictionary)
 
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const GEO_PATH := "res://assets/sprites/v3/alembic_room/alembic-room.json"
 const CHAMBERS := 3
 ## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
@@ -82,6 +83,7 @@ func _ready() -> void:
 	bg.name = "Background"
 	bg.position.x = float(_geo["bg_x"])  # ilustracja szersza od pola: lada na osi, nadmiar poza kadrem
 	_stage.add_child(bg)
+	LIVING.attach(bg, &"alembic_room_bg")  # lada stoi, rusza się to, co nad nią; „Ogranicz ruch” – sam plik
 	for i in CHAMBERS:
 		var slot := AlembicSlot.new()
 		slot.setup(i, (_geo["slots"] as Array)[SLOT_OF[i]])

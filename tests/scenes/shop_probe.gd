@@ -12,9 +12,12 @@
 #   --reset-film – film: najechanie na kamień resetu, klik, wymiana półki; --poor – bez Krwi (kamień wyszarzony);
 #   --note=wall – druczek opisu w stałym miejscu na ścianie (domyślnie pod kamieniem);
 #   --reset-film: wejście z Piwnicy, dwa towary, reset, powrót;
+#   --s=<s> – z --still: tło żyje <s> sekund (film), po drodze najechane dwa towary; --clock=<s> – sekunda pętli tła;
+#   --shots=<katalog> --at=<s,s,…> – z --still: klatki z tych sekund pętli tła;  --reduced – „Ogranicz ruch”;
 #   --shot – z --still: zapis klatki końcowej do pliku.
 extends Node
 
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const MAIN := preload("res://scenes/main/main.tscn")
 
 var _still := ""
@@ -23,12 +26,17 @@ var _reset := false
 var _reset_film := false
 var _hover_reset := false
 var _poor := false
+var _reduced := false
 var _sold := false  # --sold: pierwszy towar kupiony do limitu
 var _blood := -1  # --blood=<n>: tyle Krwi (część towarów za droga)
 var _shot := ""
 var _target_pick := false
 var _locale := ""
 var _hold := 0.0
+var _live_s := 0.0
+var _clock := 0.0
+var _shots := ""
+var _at: PackedFloat64Array = []
 var _shop: ShopScreen
 var _tabs: PanelTabs
 var _cursor: _Cursor
@@ -39,6 +47,16 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--locale="):
 			_locale = a.get_slice("=", 1)
+		elif a.begins_with("--s="):
+			_live_s = float(a.get_slice("=", 1))
+		elif a.begins_with("--clock="):
+			_clock = float(a.get_slice("=", 1))
+		elif a.begins_with("--shots="):
+			_shots = a.get_slice("=", 1)
+		elif a.begins_with("--at="):
+			_at = a.get_slice("=", 1).split_floats(",")
+		elif a == "--reduced":
+			_reduced = true
 		elif a.begins_with("--hold="):
 			_hold = float(a.get_slice("=", 1))
 		elif a == "--target":
@@ -65,6 +83,7 @@ func _ready() -> void:
 			_hover = int(a.get_slice("=", 1))
 	Save.enabled = false
 	Settings.persist = false
+	Settings.reduce_motion = _reduced
 	if _locale != "":
 		Settings.set_value(&"locale", _locale)  # po persist = false – nie zapisuje ustawień gracza
 	add_child(MAIN.instantiate())
@@ -105,6 +124,7 @@ func _run() -> void:
 				Run.machines.build(m, true)
 			_shop.refresh()
 			_shop.buy("w:frenzy")
+		await _live()
 		await _wait(1.5)
 		if _shot != "":
 			get_viewport().get_texture().get_image().save_png(_shot)
@@ -136,6 +156,27 @@ func _run() -> void:
 		_shop.hover("")
 		await _wait(_hold)
 	await _leave()
+
+
+## Ożywione tło pod towarami: klatki z podanych sekund pętli albo odcinek filmu.
+func _live() -> void:
+	LIVING.seek(_clock)
+	var living := _shop.find_child("LivingArt", true, false)
+	for s in _at:
+		if living != null:
+			living.set(&"amount", 1.0)
+			living.set(&"age", s)
+			LIVING.seek(s)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(_shots.path_join("%06.2f.png" % s))
+	if _live_s > 0.0:
+		for i: int in [0, 2]:
+			await _wait(_live_s * 0.3)
+			_shop.hover(_key(i))
+		await _wait(_live_s * 0.3)
+		_shop.hover("")
+		await _wait(maxf(_live_s * 0.1 - 1.5, 0.0))
 
 
 ## Wejście: zaczyna się przystanek, Sklep otwiera się sam.

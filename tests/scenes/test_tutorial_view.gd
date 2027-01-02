@@ -394,26 +394,6 @@ func test_stuck_survivors_leave_tabs_open() -> void:
 	assert_eq(PanelTabs.blocked(), "")
 
 
-## Dwoje drzwi obcych firm: okno staje między skrzydłami, nie zasłania skrzydeł, tabliczek ani OMIŃ.
-func test_window_leaves_both_doors_visible() -> void:
-	var doors: Control = (load("res://scripts/ui/side_deal/side_deal_doors.gd") as GDScript).new()
-	var open := {"open": true, "risk_pct": 15.0, "deals": 3, "chance_before": 1.2, "chance_after": 1.4,
-		"name_key": "TUT_A_EVENT_IDLE"}
-	doors.setup([open.merged({"firm": "nimbus"}), open.merged({"firm": "sulphur"})])
-	add_child_autofree(doors)
-	var soft: Array[Rect2] = _hub.TARGETS.clickable(doors, null, true)
-	var clear: Array[Rect2] = doors.keep_clear()
-	assert_eq(clear.size(), 4)
-	for loc: String in ["en", "pl"]:
-		TranslationServer.set_locale(loc)
-		_hub.live.say(tr("TUT_A_EVENT"), {"next_enabled": false, "next_key": "", "step": "fight",
-			"aside": "a_event"}, Rect2(0, 0, 1920, 1080), [], soft)
-		for r: Rect2 in _hub.live.rects():
-			for d in clear:
-				assert_false(r.intersects(d), "%s: okno %s na drzwiach %s" % [loc, r, d])
-	TranslationServer.set_locale("en")
-
-
 ## Wszystkie kroki na prawdziwej grze: druk ani kamerka nie stoja na wskazanym miejscu.
 func test_window_never_covers_the_target() -> void:
 	TranslationServer.set_locale("pl")  # dluzsze kwestie

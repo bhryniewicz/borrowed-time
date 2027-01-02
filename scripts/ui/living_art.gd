@@ -33,6 +33,7 @@ const CANDLE_BASE := 0.25
 
 ## Zegar wspólny: po powrocie na ekran ruch idzie dalej.
 static var clock := 0.0
+static var _moved_in := -1  # klatka, w której zegar już ruszył: dwa obrazy naraz nie mogą go przyspieszyć
 static var _blank: Dictionary[String, Texture2D] = {}
 
 ## Siła ruchu narasta od 0, więc na wejściu nic nie przeskakuje.
@@ -206,7 +207,10 @@ func _process(delta: float) -> void:
 	_pic.material = _mat
 	scale = _pic.size / _pic.texture.get_size()
 	var loop_s := float(cfg["loop_s"])
-	clock = fposmod(clock + delta, loop_s)
+	var frame := Engine.get_process_frames()
+	if delta > 0.0 and frame != _moved_in:
+		_moved_in = frame
+		clock = fposmod(clock + delta, loop_s)
 	age += delta
 	_moves.clock = clock
 	_moves.age = age

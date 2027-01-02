@@ -14,10 +14,20 @@ const SLACK := 12.0
 const CORNER := 18.0  # Maszyna stoi przed drzwiami i może zasłonić tylko ich róg
 
 
+func after_each() -> void:
+	_style("gates")
+
+
+func _style(style: String) -> void:
+	DB.balance.override(DOOR.CONFIG + ".style", style)
+
+
 func test_every_entry_has_a_spot_and_icons() -> void:
-	for id: String in ROOM.layouts()[0]["entries"]:
-		assert_true(SIGN.SPOTS.has(id), id)
-		assert_not_null(UiAssets.texture(DOOR.art_of(id)), "drzwi " + id)
+	for style: String in ["gates", DOOR.PORTALS]:
+		_style(style)
+		for id: String in ROOM.layouts()[0]["entries"]:
+			assert_true(SIGN.SPOTS.has(id), id)
+			assert_true(UiAssets.has_file(DOOR.art_of(id)), "%s %s" % [style, id])
 	for k: String in KINDS:
 		assert_true(UiAssets.has(StringName("wave_window_%s" % k)), k)
 	for k: String in ["miniboss", "boss"]:
@@ -51,8 +61,32 @@ func test_door_opens_and_closes() -> void:
 	assert_false(d.is_open())
 
 
-## Drzwi nie wchodzą na Maszyny w żadnym układzie i całe mieszczą się w polu.
+## Portal zamiast drzwi (próba 02.01.2027): zapowiedź jaśniejsza niż uśpiony, po wyjściu wszystkich w fali gaśnie.
+func test_portal_states() -> void:
+	_style(DOOR.PORTALS)
+	var d := DOOR.create() as DOOR
+	add_child_autofree(d)
+	d.setup("nw", Vector2(100, 100))
+	var asleep: float = d.get(&"_power")
+	d.sync(false, 5.0, true)
+	assert_gt(d.get(&"_power"), asleep)
+	assert_false(d.is_open())
+	d.sync(true, 5.0, false, true)
+	assert_true(d.is_open())
+	d.sync(false, 5.0, false, true)
+	assert_lt(d.get(&"_power"), asleep)
+	d.sync(false, 5.0)
+	assert_almost_eq(d.get(&"_power"), asleep, 0.001)
+
+
+## Drzwi nie wchodzą na Maszyny w żadnym układzie i całe mieszczą się w polu; portale tak samo.
 func test_doors_stay_off_nests() -> void:
+	for style: String in ["gates", DOOR.PORTALS]:
+		_style(style)
+		_doors_off_nests()
+
+
+func _doors_off_nests() -> void:
 	for l: Dictionary in ROOM.layouts():
 		for id: String in l["entries"]:
 			var p: Array = l["entries"][id]["points"][0]
@@ -67,6 +101,12 @@ func test_doors_stay_off_nests() -> void:
 
 
 func test_signs_fit_and_do_not_overlap() -> void:
+	for style: String in ["gates", DOOR.PORTALS]:
+		_style(style)
+		_signs_fit()
+
+
+func _signs_fit() -> void:
 	var host := Control.new()
 	host.size = FIELD
 	add_child_autofree(host)

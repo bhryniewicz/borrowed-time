@@ -5,7 +5,7 @@ extends GutTest
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const Recorder := preload("res://tests/fixtures/event_recorder.gd")
 const Firm := preload("res://scripts/systems/floor_firm.gd")
-const NAMES := ["descend_offered", "event_doors_offered"]
+const NAMES := ["descend_offered"]
 const DEALS := {"nimbus": ["merit_bonus", "staff_rate"], "sulphur": ["overpressure", "head_contract"]}
 const ROLLS := 10000
 const TWO_FIRMS := {"side_deals.one_firm_per_run": false}
@@ -79,7 +79,7 @@ func test_no_firm_on_first_floor_then_exactly_one() -> void:
 			assert_eq([stops[0]["firm"], stops[0]["door"]], [firm, ""])
 			seen[firm] = true
 			assert_true(Run.side_deals.open(d, firm))
-			assert_eq(Run.side_deals.to_json()["doors"].map(func(x: Dictionary) -> String: return x["firm"]), [firm])
+			assert_eq(str(Run.side_deals.to_json()["offer"]["firm"]["id"]), firm)
 	assert_eq(seen.size(), 2)
 
 

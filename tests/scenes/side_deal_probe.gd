@@ -1,15 +1,13 @@
 # Sonda oferty obcej korporacji w prawdziwej grze (main.tscn): przewija piętro do przystanku `event`.
 # Gra ręczna: godot --path . res://tests/scenes/side_deal_probe.tscn
-# Opcje: --corp=heaven|hell – wchodzi w drzwi tej firmy (bez opcji zostaje przy drzwiach)
-#   --firm=heaven|hell – czyje drzwi stoją (domyślnie jak --corp, bez niej NIMB)
-#   --step=doors|offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
+# Opcje: --corp=heaven|hell – firma piętra (domyślnie NIMB); --firm – to samo (stara nazwa)
+#   --step=offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
 #   --deals=<id,id> – konkretne druki zamiast wylosowanych; --signed=<id,id> – umowy podpisane wcześniej
 #   --bg=<id> – inne tło ekranu umów z ilustracją (np. deal_hell_bg_light)
 #   --coins=<n>; --lang=pl|en; --rm; --tip – przy hud: mysz na znaku firmy obok paska trasy
 extends Node
 
 const MAIN := preload("res://scenes/main/main.tscn")
-const FIRMS := {"heaven": "nimbus", "hell": "sulphur"}
 const MAX_STEPS := 4000
 
 var _arg := {"corp": "", "step": "", "deals": "", "signed": "", "firm": "", "coins": "4000", "lang": "pl",
@@ -43,9 +41,6 @@ func _setup() -> void:
 			break
 		GameAPI.decide({"id": PhaseSystem.ACTION_DEBUG_SKIP})
 		GameAPI.advance(1)
-	if _arg["corp"] == "" or _arg["step"] == "doors":
-		return
-	GameAPI.decide({"id": "choose_event_door", "params": {"door": FIRMS[_arg["corp"]]}})
 	if _arg["deals"] != "":
 		Run.side_deals.offered.assign(Array(str(_arg["deals"]).split(",", false)))
 	var flow := get_tree().root.find_child("PhaseOfferFlow", true, false) as PhaseOfferFlow

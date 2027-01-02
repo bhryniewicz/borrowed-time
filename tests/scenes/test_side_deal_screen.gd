@@ -1,6 +1,7 @@
-# Ekran oferty obcej korporacji (26.12.2026) na prawdziwej logice: otwiera się z nakładką, drzwi → druki, liczby
-# z danych widać na druku i tabliczce, brak waluty blokuje podpis, podpis i odmowa idą przez GameAPI, teksty mieszczą
-# się w polach w EN i PL; wskaźnik w Piwnicy tylko przy umowach.
+# Ekran oferty obcej korporacji (26.12.2026; od 2.01.2027 jeden ekran, bez drzwi) na prawdziwej logice:
+# otwiera się z nakładką od razu z drukami na ilustracji firmy, liczby z danych widać na druku, brak waluty
+# blokuje podpis, podpis i odmowa idą przez GameAPI, teksty mieszczą się w polach w EN i PL; wskaźnik w Piwnicy
+# tylko przy umowach.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
@@ -46,7 +47,6 @@ func _offer(firm: String, coins := 5000) -> Screen:
 		Run.spend(cur, Run.currency_value(cur), &"test")
 		if coins > 0:
 			Run.earn(cur, coins, &"test")
-	s._enter(firm)
 	s.sync(Run.snapshot())
 	return s
 
@@ -58,19 +58,18 @@ func _texts(n: Node) -> String:
 	return out
 
 
-func test_opens_with_door_then_contracts() -> void:
-	var s := _screen()
-	assert_true(s.visible)
-	assert_true(s.at_doors())
-	assert_eq(s.doors.buttons.size(), 1)
-	var t := _texts(s.doors)
-	assert_string_contains(t, Bits.risk(Run.side_deals.risk_of("nimbus")))
-	s.doors.buttons[0].pressed.emit()
-	s.sync(Run.snapshot())
-	assert_false(s.at_doors())
-	assert_between(s.papers.size(), 2, 3)
-	for p in s.papers:
-		assert_eq(str(p.deal["firm"]), "nimbus")
+## Autor 2.01.2027: oferta to jeden ekran – od razu druki firmy piętra, bez kroku „Boczne Drzwi".
+func test_opens_straight_with_contracts() -> void:
+	for firm: String in ["nimbus", "sulphur"]:
+		_start(firm)
+		var s := _screen()
+		assert_true(s.visible)
+		assert_null(s.find_child("Doors", true, false), "drzwi nie ma")
+		assert_between(s.papers.size(), 2, 3)
+		for p in s.papers:
+			assert_eq(str(p.deal["firm"]), firm)
+		assert_ne(s.rep_line(), "", "przedstawiciel wita od razu")
+		Flow.stop()
 
 
 func test_numbers_are_on_the_paper() -> void:
@@ -87,33 +86,24 @@ func test_numbers_are_on_the_paper() -> void:
 		Flow.stop()
 
 
-## Siarka: ilustracja autora z postacią na całym ekranie, bez wycinanej postaci na wierzchu.
-func test_sulphur_illustration() -> void:
-	var s := _offer("sulphur")
-	var bg := s.find_child("SceneBg", true, false) as TextureRect
-	assert_not_null(bg)
-	assert_eq(bg.texture, UiAssets.texture(&"deal_hell_bg"))
-	assert_true(Rect2(bg.position, bg.size).encloses(Rect2(0, 0, 1920, 1080)), "zakrywa ekran")
-	assert_false(s._rep.visible)
-	assert_true(UiAssets.has(&"deal_hell_bg_light"))
+## Obie firmy: ilustracja autora z przedstawicielem na całym ekranie, bez wycinanej postaci, lady i kantorka.
+func test_firm_illustration_fills_the_screen() -> void:
+	for firm: String in ["nimbus", "sulphur"]:
+		var s := _offer(firm)
+		var shown := s._stage.find_children("SceneBg", "TextureRect", true, false)
+		assert_eq(shown.size(), 1, firm)
+		var bg := shown[0] as TextureRect
+		assert_eq(bg.texture, UiAssets.texture(Bits.SCENE[firm]))
+		assert_true(Rect2(bg.position, bg.size).encloses(Rect2(0, 0, 1920, 1080)), "zakrywa ekran: %s" % firm)
+		assert_null(s._stage.find_child("Rep", true, false), "bez wycinanej postaci")
+		assert_eq(s._stage.get_node_or_null(^"Notes") != null, Bits.LIGHT.has(firm), "tabliczka stopki: %s" % firm)
+		Flow.stop()
+	assert_eq(Bits.SCENE, {"nimbus": &"deal_heaven_bg", "sulphur": &"deal_hell_bg"})
 	assert_string_contains(str(UiAssets.entry(&"deal_hell_bg")["file"]), "sulphur_office_amber", "wersja siarkowa")
-
-
-## Drzwi Siarki: ta sama ilustracja w tle i za skrzydłem, bez kantorka i wycinanej postaci.
-func test_sulphur_doors_show_the_illustration() -> void:
-	_start("sulphur")
-	var s := _screen()
-	assert_true(s.at_doors())
-	var tex := UiAssets.texture(&"deal_hell_bg")
-	var shown := s.find_children("SceneBg", "TextureRect", true, false)
-	assert_eq(shown.size(), 2, "tło ekranu i widok za drzwiami")
-	for t: TextureRect in shown:
-		assert_eq(t.texture, tex)
-	assert_true(Rect2(shown[0].position, shown[0].size).encloses(Rect2(0, 0, 1920, 1080)), "tło zakrywa ekran")
-	assert_true(s.doors.is_ancestor_of(shown[1]))
-	assert_true(Rect2(shown[1].position, shown[1].size).encloses(Screen.Doors.LEAF), "zakrywa światło drzwi")
-	for id: StringName in [&"deal_hell_booth", &"deal_hell_rep"]:
-		assert_false(UiAssets.has(id), "stara grafika w archiwum: %s" % id)
+	assert_true(UiAssets.has(&"deal_hell_bg_light"))
+	for id: String in ["deal_hell_booth", "deal_hell_rep", "deal_heaven_booth", "deal_heaven_rep",
+			"deal_hell_door_leaf", "deal_hell_door_frame", "deal_heaven_door_leaf", "deal_heaven_door_frame"]:
+		assert_false(UiAssets.has(StringName(id)), "stara grafika w archiwum: %s" % id)
 
 
 func test_sign_goes_through_logic() -> void:
@@ -133,7 +123,6 @@ func test_sign_goes_through_logic() -> void:
 func test_decline_upsets_and_leaves() -> void:
 	var s := _offer("sulphur")
 	s.refuse()
-	assert_false(s._rep.visible, "postać jest na ilustracji")
 	assert_has(range(Bits.LINES).map(func(i: int) -> String: return Bits.line("sulphur", "DECLINE", i)), s.rep_line())
 	s.hurry()
 	assert_eq(Run.side_deals.signed.size(), 0)
@@ -180,7 +169,6 @@ func test_hud_only_with_contracts() -> void:
 	h.sync(Run.side_deals.to_json(), 0.0)
 	assert_false(h.shown())
 	assert_true(Flow.until(PhaseSystem.EVENT))
-	Run.side_deals.choose_door("sulphur", 2)
 	Run.side_deals.offered.assign(["overpressure"])
 	Run.side_deals.accept("overpressure")
 	h.sync(Run.side_deals.to_json(), 0.0)
@@ -215,19 +203,3 @@ func test_firm_sign_only_with_contracts() -> void:
 	Run.side_deals.on_controller()
 	h.sync(Run.side_deals.to_json())
 	assert_null(h.get_node_or_null("Sign_sulphur"))
-
-
-## NIMB ma za sobą niebo autora w obu krokach, a zdania stopki ciemną tabliczkę; Siarka bez zmian.
-func test_nimbus_stands_in_the_sky() -> void:
-	for firm: String in ["nimbus", "sulphur"]:
-		_start(firm)
-		var s := _screen()
-		for step in 2:
-			var sky := s._stage.get_node_or_null(^"Sky") as TextureRect
-			assert_eq(sky != null, firm == "nimbus", firm)
-			assert_eq(s._stage.get_node_or_null(^"Notes") != null, firm == "nimbus", firm)
-			if step == 0:
-				s._enter(firm)
-				s.sync(Run.snapshot())
-				await get_tree().process_frame
-		Flow.stop()

@@ -1,0 +1,72 @@
+{
+  "_note": "Podsumowanie, wygrana: tłum wiwatuje falami, co ok. 12 s wspólny okrzyk i kartki w górę. Druk raportu zakrywa x od 1080. enter_s: od tej chwili pętli startuje ekran (okrzyk tuż po wejściu).",
+  "enter_s": 0,
+  "air_at": [385, 320],
+  "sway_px": 9, "sway_s": 7.5,
+  "flame_px": 5,
+  "flow_px": 50, "flow_s": 7,
+  "mist": 0.3, "mist_back": 0.35, "shafts": 0.5,
+  "glow": 0.1,
+  "look_px": [12, 7],
+  "events": {"cheer": {"every_s": 12, "at_s": 2.2, "hits_s": [0.75], "flash": 0.5, "at_px": [500, 330], "flash_px": 260}},
+  "curves": {
+    "jump": [[0, 0], [0.35, -0.35], [0.75, 1], [1.15, 0], [1.4, -0.2], [1.75, 0.8], [2.15, 0], [2.4, -0.1], [2.75, 0.5], [3.2, 0]],
+    "jump2": [[0.15, 0], [0.5, -0.35], [0.9, 1], [1.3, 0], [1.55, -0.2], [1.95, 0.8], [2.4, 0], [2.65, -0.1], [3.0, 0.5], [3.5, 0]],
+    "calm": [[0, 0], [0.4, 1], [3, 1], [4, 0]]
+  },
+  "motions": {
+    "body": [
+      {"do": "rise", "every_s": 2.5, "px": [0, -5], "deg": 1.2, "hush": ["cheer", "calm"]},
+      {"do": "sway", "every_s": 5, "deg": 1.8, "hush": ["cheer", "calm"]},
+      {"event": "cheer", "keys": "jump", "px": [0, -13]}],
+    "body2": [
+      {"do": "rise", "every_s": 3, "px": [0, -5], "hush": ["cheer", "calm"]},
+      {"do": "sway", "every_s": 6, "deg": 2, "hush": ["cheer", "calm"]},
+      {"event": "cheer", "keys": "jump2", "px": [0, -12]}],
+    "low": [
+      {"do": "rise", "every_s": 3, "px": [0, -8]},
+      {"event": "cheer", "keys": "jump2", "px": [0, -14]}]
+  },
+  "layers": [
+    {"name": "flag_left", "file": "flag_left", "depth": 0.3, "hinge": [200, 0, 200, 60], "cloth": {"pin": [200, 0, 192, 186], "px": [9, 2], "every_s": 6, "waves": 0.5}},
+    {"name": "flag_mid", "file": "flag_mid", "depth": 0.3, "hinge": [832, 190, 832, 260], "cloth": {"pin": [832, 190, 828, 440], "px": [11, 3], "every_s": 7.5, "waves": 0.6}},
+    {"name": "flag_right", "file": "flag_right", "depth": 0.3, "hinge": [1532, 75, 1534, 160], "cloth": {"pin": [1532, 75, 1540, 470], "px": [12, 3], "every_s": 8.6, "waves": 0.6}},
+    {"name": "small", "file": "small", "hinge": [462, 462, 462, 412], "pivot": [460, 460], "late": 0.5, "motion": "body2"},
+    {"name": "tall", "file": "tall", "hinge": [266, 436, 268, 340], "pivot": [268, 430], "motion": "body"},
+    {"name": "tall_arm", "file": "tall_arm", "parent": "tall", "attach": [236, 312], "hinge": [234, 322, 231, 276], "pivot": [234, 306],
+      "motion": [{"do": "sway", "every_s": 2.5, "deg": 6, "phase": 0.2, "hush": ["cheer", "calm"]}, {"event": "cheer", "keys": "jump", "px": [0, -7], "deg": 6},
+        {"do": "sway", "every_s": 0.8, "deg": 7, "event": "cheer", "keys": "calm"}]},
+    {"name": "bent", "file": "bent", "hinge": [386, 455, 388, 385], "pivot": [386, 450], "late": 0.33, "motion": "body"},
+    {"name": "bent_arm", "file": "bent_arm", "parent": "bent", "attach": [405, 372], "hinge": [402, 374, 428, 347], "pivot": [408, 366],
+      "motion": [{"do": "rise", "every_s": 2.5, "deg": -14, "phase": 0.6, "hush": ["cheer", "calm"]}, {"event": "cheer", "keys": "jump2", "deg": -18, "px": [0, -3]},
+        {"event": "cheer", "keys": "calm", "deg": -8}]},
+    {"name": "hood", "file": "hood", "hinge": [664, 530, 664, 484], "pivot": [664, 524], "late": 0.7, "motion": "body"},
+    {"name": "last", "file": "last", "hinge": [762, 562, 758, 492], "pivot": [762, 556], "late": 0.25, "motion": "body2"},
+    {"name": "big", "file": "big", "hinge": [566, 500, 568, 420], "pivot": [566, 494], "late": 0.15, "motion": "body"},
+    {"name": "big_left", "file": "big_left", "parent": "big", "attach": [535, 404], "hinge": [536, 414, 516, 368], "pivot": [532, 400],
+      "motion": [{"do": "sway", "every_s": 2.5, "deg": 7, "phase": 0.5, "hush": ["cheer", "calm"]}, {"event": "cheer", "keys": "jump", "deg": 8, "px": [0, -5]},
+        {"do": "sway", "every_s": 0.75, "deg": 7, "event": "cheer", "keys": "calm"}]},
+    {"name": "big_right", "file": "big_right", "parent": "big", "attach": [608, 424], "hinge": [602, 424, 642, 398], "pivot": [610, 420],
+      "motion": [{"do": "sway", "every_s": 2.5, "deg": 7, "phase": 0.1, "hush": ["cheer", "calm"]}, {"event": "cheer", "keys": "jump", "deg": -12, "px": [0, -5]},
+        {"do": "sway", "every_s": 0.75, "deg": 7, "phase": 0.3, "event": "cheer", "keys": "calm"}]},
+    {"name": "flag_low", "file": "flag_low", "depth": 0.5, "hinge": [412, 470, 410, 550], "cloth": {"pin": [412, 470, 390, 800], "px": [8, 2], "every_s": 6.6, "waves": 0.6}},
+    {"name": "flag_low2", "file": "flag_low2", "depth": 0.5, "hinge": [698, 545, 698, 620], "cloth": {"pin": [698, 545, 700, 835], "px": [8, 2], "every_s": 7.5, "waves": 0.6}},
+    {"name": "low_side", "file": "low_side", "depth": 0.8, "hinge": [402, 1000, 406, 925], "pivot": [404, 1000], "late": 0.4, "motion": "low"},
+    {"name": "low_head", "file": "low_head", "depth": 0.85, "hinge": [290, 1010, 290, 915], "pivot": [290, 1010], "late": 0.1, "motion": "low"},
+    {"name": "low_arm", "file": "low_arm", "depth": 0.9, "hinge": [112, 862, 165, 812], "pivot": [125, 850],
+      "motion": [{"do": "sway", "every_s": 3, "deg": 6}, {"event": "cheer", "keys": "jump", "deg": -9, "px": [0, -6]}]}
+  ],
+  "lights": [
+    {"at": [102, 214], "r": 26, "force": 0.35, "halo": 0.6, "pace": 0.8},
+    {"at": [910, 545], "r": 28, "force": 0.35, "halo": 0.6, "pace": 1},
+    {"at": [1078, 852], "r": 26, "force": 0.35, "halo": 0.6, "pace": 0.9}
+  ],
+  "smoke": [
+    {"from": [560, 1060, 560, 30], "go": [110, -150], "size": [90, 210], "n": 16, "life_s": 13, "alpha": 0.3, "rgb": [44, 39, 50], "over": true},
+    {"from": [520, 560, 360, 50], "go": [60, -230], "size": [60, 150], "n": 10, "life_s": 12, "alpha": 0.16}
+  ],
+  "bits": [
+    {"kind": "dust", "from": [560, 420, 420, 240], "go": [30, -110], "size": [3, 2], "n": 40, "life_s": 9, "alpha": 0.4, "add": 0.5, "light": 1.2, "roam_px": 30, "over": true},
+    {"kind": "paper", "from": [520, 400, 260, 50], "go": [60, -330], "fall": [30, 760], "size": [11, 11], "n": 14, "life_s": 5, "alpha": 0.85, "light": 1.1, "roam_px": 34, "turns": 1, "flips": 3, "event": "cheer", "delay_s": 0.7, "spread_s": 0.9, "over": true}
+  ]
+}

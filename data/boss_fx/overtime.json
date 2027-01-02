@@ -2,8 +2,8 @@
   "note": "Pan Nadgodzina (scripts/ui/boss_fx/overtime.gd) · ROBOCZE. chest: środek zegara w piersi na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo",
   "mist": {
     "shade": "#0a0b15",
-    "body": "#191d3b",
-    "light": "#3b4676",
+    "body": "#151829",
+    "light": "#2e3650",
     "alpha": 0.8,
     "line_px": 3,
     "tone_px": 13,

@@ -72,7 +72,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 		var kind := str(boss.get("kind", "")) if str(boss.get("path_id", "")) == id else ""
 		(_boards[id] as SIGN).sync(active.get(id, {}), kind, now)
 		var here := active.has(id)
-		(_doors[id] as DOOR).sync((here and now) or near.has(id), delta)
+		(_doors[id] as DOOR).sync((here and now) or near.has(id), delta, here and ahead, now)
 		if _entries.has(id):
 			(_entries[id] as ENTRY).sync(here and not now, (here and now) or near.has(id), kind != "", delta)
 
@@ -120,7 +120,7 @@ func _build(room: Dictionary) -> void:
 	for p: Dictionary in room["paths"]:
 		var id := str(p["path_id"])
 		var start := Vector2(float(p["points"][0][0]), float(p["points"][0][1]))
-		var door := DOOR.new()
+		var door := DOOR.create() as DOOR
 		_ground.add_child(door)
 		door.setup(id, start)
 		_doors[id] = door
