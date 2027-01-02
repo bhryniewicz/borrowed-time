@@ -119,7 +119,7 @@ func _stone(bg_x: float) -> void:
 	m.shader = STONE
 	m.set_shader_parameter(&"region", Vector4(from.x, from.y, part.x, part.y))
 	m.set_shader_parameter(&"tint", Color(Pal.STEEL_DARK, BACK_A))
-	_spot("Back", art, BACK, at).material = m
+	_spot("Rear", art, BACK, at).material = m
 	_spot("Shadow", _blob(Color(Pal.INK, SHADOW_A)), SHADOW, FOOT - Vector2(0, 4))
 
 
