@@ -52,8 +52,8 @@ export function build(name, i) {
   const s = (x, y, z = .9) => { const a = (x - 1066) * K, b = (540 - y) * K; return [SO[0] + a * Math.cos(sr) - b * Math.sin(sr), SO[1] + a * Math.sin(sr) + b * Math.cos(sr), q.staffF ? 2.4 + z * .3 : z]; }, sb = (...p) => p.map(([x, y, w]) => [...s(x, y), w * K]);
   bone(M.iron, sb([1066, 880, 7], [1066, 860, 13], [1066, 640, 13], [1066, 430, 14], [1066, 260, 14], [1066, 222, 12]), { nu: 60 });
   bone(M.iron, sb([1066, 232, 9], [1066, 214, 19], [1066, 192, 12], [1066, 162, 1.5]), { nu: 30 });                                   // grot
-  const sl = (x, y, rx, ry, r, o = 0) => link(M.iron, s(x, y, .78), rx * K, ry * K, r * K, { rz: sr + o });
-  sl(1066, 266, 46, 46, 9); sl(1106, 372, 30, 38, 8.5); sl(992, 350, 17, 52, 8);
+  const sl = (x, y, rx, ry, r, o = 0, z = .78) => link(M.iron, s(x, y, z), rx * K, ry * K, r * K, { rz: sr + o });
+  sl(1066, 266, 46, 46, 9); sl(1106, 372, 30, 38, 8.5); sl(992, 350, 17, 52, 8, 0, .1);   // lewa obręcz za rękawem
   bone(M.iron, sb([980, 300, 12], [1020, 297, 13], [1066, 297, 15], [1112, 304, 11]), { nu: 30 }); bone(M.iron, sb([1034, 418, 12], [1066, 416, 18], [1100, 412, 11]), { nu: 24 }); bone(M.iron, sb([990, 400, 9], [1026, 404, 10], [1066, 412, 11]), { nu: 24 });
   { const top = s(1082, 452, .8), C0 = [[1082, 452], [1104, 480], [1120, 516], [1124, 556], [1112, 592], [1092, 614]].map(([x, y]) => turn(top, q.hang * .6 - sr * .6)(s(x, y, .8)));                // łańcuch berła
     for (let j = 0; j < C0.length - 1; j++) { const a = C0[j], c = C0[j + 1]; link(M.chain, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, a[2] + (j % 2) * .05], .10, Math.hypot(c[0] - a[0], c[1] - a[1]) * .52, .058, { rz: Math.atan2(-(c[0] - a[0]), c[1] - a[1]), edge: j % 2 }); } }
@@ -82,7 +82,7 @@ export function build(name, i) {
   if (q.free >= 0) { const t = q.free / 14, T = .5, y0 = c[1], ye = 1.05, u = t / T, y = u < 1 ? y0 + (ye - y0) * u * u : ye + (t < T + .2 ? .5 * 4 * (t - T) / .2 * (1 - (t - T) / .2) : t < T + .32 ? .12 * 4 * (t - T - .2) / .12 * (1 - (t - T - .2) / .12) : 0), e = Math.min(1, t / .95), w = 1 - (1 - e) ** 2;   // spada, odbija się, leży na boku
     c = [c[0] + (2.75 - c[0]) * w, y]; a3 = a3 * (1 - Math.min(1, u)) + 1.42 * Math.min(1, u * u) + (u > 1 ? .22 * Math.exp(-(t - T) * 7) * Math.sin((t - T) * 22) : 0); c[1] = Math.max(c[1], 2.98 * Math.max(0, Math.cos(a3)) + .95 * Math.abs(Math.sin(a3)) + .05); a1 = q.c1 * Math.exp(-t * 2); m1 = dir(top, a1, L1 * .8); }
   const pts = q.free >= 0 ? [[top, m1], [dir(c, a3 + 3.0, .9), c]] : [[top, m1], [m1, c]];
-  for (const [p, e] of pts) for (let j = 0; j < 4; j++) { const f = (v) => [p[0] + (e[0] - p[0]) * v, p[1] + (e[1] - p[1]) * v], a = f(j / 4), b = f((j + 1) / 4), l = Math.hypot(b[0] - a[0], b[1] - a[1]); link(M.chain, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 2.0 + (j % 2) * .06], .085, l * .56, .055, { rz: Math.atan2(-(b[0] - a[0]), b[1] - a[1]), edge: j % 2 }); }
+  for (const [p, e] of pts) for (let j = 0; j < 4; j++) { const f = (v) => [p[0] + (e[0] - p[0]) * v, p[1] + (e[1] - p[1]) * v], a = f(j / 4), b = f((j + 1) / 4), l = Math.hypot(b[0] - a[0], b[1] - a[1]); link(M.chain, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (p === top ? 2.0 - 1.3 * q.fall : 2.0) + (j % 2) * .06], .085, l * .56, .055, { rz: Math.atan2(-(b[0] - a[0]), b[1] - a[1]), edge: j % 2 }); }
   const cz = 2.2, cs = .98, d = (x, y) => [c[0] + (x * Math.cos(a3) - y * Math.sin(a3)) * cs, c[1] + (x * Math.sin(a3) + y * Math.cos(a3)) * cs], LT = (mat, prof, o = {}) => lathe(mat, prof.map(([r, y]) => [r * cs, y * cs]), [...c, cz], { rz: a3, tilt: -.10, ...o });
   link(M.censer, [...d(0, -.06), cz + .05], .10, .13, .05, { rz: a3 });
   LT(M.censer, [[.02, -.14], [.15, -.18], [.22, -.28], [.16, -.38], [.30, -.46], [.40, -.56], [.33, -.64], [.44, -.74], [.58, -.90], [.68, -1.04], [.70, -1.12], [.5, -1.14]]);      // pokrywa w trzech stopniach

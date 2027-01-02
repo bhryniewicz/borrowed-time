@@ -1,0 +1,52 @@
+{
+  "_note": "Bractwo Siarki – ekran umów. Rogaty ciężko oddycha, głowa powoli się waży, oczy żarzą się bursztynem i mrugają; co 15 s pochyla się ku graczowi, oczy rozbłyskują, z nozdrzy idzie para, a ogień w oknach przygasa i wraca. Płomienie migocą, niebo i dym płyną, lecą bursztynowe iskry – bez czerwonych poświat. Lewa część kadru (x 184–655) jest wolna od druków. Pola: art/v3/living_art/README.md; wycinki: gen_deal_hell.py.",
+  "maps": "deal_hell",
+  "air_at": [620, 300],
+  "look_px": [10, 6],
+  "breath_px": 8, "breath_s": 5, "flame_px": 5, "flame_s": 0.9,
+  "flow_px": 90, "flow_s": 5, "flow_side": [0.6, -0.3], "mist": 0.4, "mist_back": 0.35, "shafts": 0.25,
+  "glow": 0.3, "glow_s": 1.9, "eye_glow": 0.6, "blink_s": 7.5,
+  "events": {"lean": {"every_s": 15, "at_s": 4}},
+  "curves": {
+    "near": [[0, 0], [1.3, 1], [3.4, 1], [5.2, 0]],
+    "flare": [[0.7, 0], [1.4, 1], [3.0, 0.8], [4.6, 0]]
+  },
+  "layers": [
+    {"name": "head", "file": "head", "pivot": [488, 480], "hinge": [488, 505, 488, 445], "depth": 0.6, "breath_at": [488, 440],
+      "eyes": [[462, 437, 9, 8], [515, 437, 10, 8]], "eye_rgb": [235, 165, 40],
+      "motion": [
+        {"do": "sway", "every_s": 10, "phase": 0.05, "deg": 1.8, "px": [2, 0], "hush": ["lean", "near"]},
+        {"do": "roam", "every_s": 8.5, "deg": 1.3, "px": [1.5, 1.5]},
+        {"event": "lean", "keys": "near", "deg": -3.2, "px": [0, 9], "grow": 0.07},
+        {"event": "lean", "keys": "flare", "eyes": 0.45}
+      ]}
+  ],
+  "lights": [
+    {"at": [225, 480], "r": 26, "force": 0.4, "halo": 0.5, "rgb": [200, 120, 50]},
+    {"at": [735, 510], "r": 34, "force": 0.4, "halo": 0.5, "pace": 1.1, "rgb": [205, 130, 50]},
+    {"at": [945, 425], "r": 34, "force": 0.4, "halo": 0.45, "pace": 0.9, "rgb": [205, 130, 50]},
+    {"at": [1130, 505], "r": 36, "force": 0.45, "halo": 0.45, "rgb": [205, 130, 50]},
+    {"at": [1262, 555], "r": 44, "force": 0.45, "halo": 0.45, "pace": 1.2, "rgb": [205, 130, 50]},
+    {"at": [1098, 680], "r": 26, "force": 0.4, "halo": 0.45, "pace": 0.8, "rgb": [205, 130, 50]},
+    {"at": [1210, 345], "r": 24, "force": 0.4, "halo": 0.4, "rgb": [205, 130, 50]},
+    {"at": [1637, 330], "r": 20, "force": 0.4, "halo": 0.4, "pace": 1.1, "rgb": [205, 130, 50]}
+  ],
+  "smoke": [
+    {"from": [330, 330, 170, 60], "go": [210, -230], "size": [80, 190], "n": 14, "life_s": 12, "alpha": 0.4, "rgb": [92, 58, 68], "seed": 0},
+    {"from": [200, 560, 60, 60], "go": [50, -320], "size": [50, 150], "n": 9, "life_s": 10, "alpha": 0.4, "rgb": [78, 48, 58], "seed": 1},
+    {"from": [680, 400, 60, 40], "go": [90, -330], "size": [60, 170], "n": 11, "life_s": 10, "alpha": 0.42, "rgb": [60, 38, 48], "seed": 2},
+    {"from": [1085, 140, 16, 8], "go": [220, -170], "size": [40, 150], "n": 12, "life_s": 8, "alpha": 0.5, "rgb": [44, 30, 40], "seed": 3},
+    {"from": [1010, 268, 12, 6], "go": [170, -220], "size": [34, 140], "n": 11, "life_s": 8, "alpha": 0.45, "rgb": [48, 32, 42], "seed": 4},
+    {"from": [480, 800, 360, 22], "go": [190, -60], "size": [80, 180], "n": 14, "life_s": 12, "alpha": 0.26, "rgb": [70, 46, 58], "seed": 5, "over": true},
+    {"from": [1180, 780, 300, 30], "go": [-130, -90], "size": [70, 180], "n": 12, "life_s": 12, "alpha": 0.3, "rgb": [82, 50, 60], "seed": 6, "over": true},
+    {"from": [476, 472, 4, 3], "go": [-70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.42, "rgb": [104, 76, 82], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 7, "over": true},
+    {"from": [500, 472, 4, 3], "go": [70, 46], "size": [12, 74], "n": 8, "life_s": 2.6, "alpha": 0.42, "rgb": [104, 76, 82], "event": "lean", "delay_s": 1.5, "spread_s": 0.7, "on": "head", "seed": 8, "over": true}
+  ],
+  "bits": [
+    {"kind": "spark", "from": [260, 620, 160, 60], "go": [70, -460], "size": [3, 1.5], "n": 20, "life_s": 6, "alpha": 0.9, "add": 1, "rgb": [245, 170, 70], "roam_px": 30, "seed": 0},
+    {"kind": "spark", "from": [700, 560, 120, 50], "go": [-60, -460], "size": [3, 1.5], "n": 18, "life_s": 5, "alpha": 0.9, "add": 1, "rgb": [245, 170, 70], "roam_px": 28, "seed": 1},
+    {"kind": "spark", "from": [460, 800, 300, 20], "go": [40, -420], "size": [3.5, 2], "n": 14, "life_s": 7, "alpha": 0.75, "add": 1, "rgb": [245, 170, 70], "roam_px": 34, "over": true, "seed": 2},
+    {"kind": "spark", "from": [1200, 620, 250, 60], "go": [60, -440], "size": [3, 1.5], "n": 24, "life_s": 5, "alpha": 0.9, "add": 1, "rgb": [245, 170, 70], "roam_px": 26, "over": true, "seed": 3},
+    {"kind": "ash", "from": [480, 300, 320, 260], "go": [90, 170], "size": [4, 4], "n": 16, "life_s": 8, "alpha": 0.55, "light": 1.3, "roam_px": 30, "turns": 1, "over": true, "seed": 4}
+  ]
+}

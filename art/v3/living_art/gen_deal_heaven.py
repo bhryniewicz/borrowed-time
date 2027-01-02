@@ -56,7 +56,7 @@ rgb = np.clip((rgb * mine + rgb2 * a2[..., None]) / np.maximum(mine + a2[..., No
 flat = np.minimum(np.abs(angle), 180 - np.abs(angle))
 gap = blur(np.float32(np.abs(dist - 99) < 5), 1.5) * (1 - smooth(18, 34, flat)) * 0.3
 whole = np.maximum(whole, gap)
-P.layers[-1] = (name, np.ones_like(rgb) * np.float32([244, 224, 190]), np.minimum(whole * 1.25, 1))
+P.layers[-1] = (name, np.ones_like(rgb) * np.float32([248, 214, 168]), np.minimum(whole * 1.25, 1))
 
 ball = P.disc(1537, 584, 30)
 band = P.line([(1438, 600), (1470, 594), (1505, 589), (1540, 585), (1580, 582), (1615, 584), (1643, 588)], 36)

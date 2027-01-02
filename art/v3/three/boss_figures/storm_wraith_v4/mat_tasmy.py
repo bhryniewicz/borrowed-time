@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Taśmy Inkasenta prądu (wspólna bryła i farba z ../_mat).
 THREE_DIR=<pakiet three> [PX=128] [N=1] [DALEJ=1] python3 -B mat_tasmy.py <wynik> [idle walk:0,6 …]   → <wynik>/kl/<taśma>_<nr>.png (barwa pliku gry)
-  --podglad <plik.png> [skala]: wybrane klatki na posadzce, barwy jak na ekranie;  --gra: taśmy, sprite i .tres do gry (wpisy manifestu: wpisy.py)"""
+  --podglad <plik.png> [skala]: wybrane klatki na posadzce, barwy jak na ekranie;  --gra: taśmy, sprite, .tres i wpisy manifestu do gry (wpisy.py)"""
 import json
 import os
 import re
@@ -38,17 +38,12 @@ def job(b):
     for n, i in b:
         q = J['poza'][f'{n}_{i}']
         o = mat_look.paint(mat_look.z_plikow(f'{d}/{n}_{i}', W, H, J['px'] // 32, klatka=(n, i), fl=q['fl'], glow=q['glow']), CFG, P, farba)
-        o = poswiata(o)
         al = o[..., 3] > 40
         if al[-1:].any() or al[:, :1].any() or al[:, -1:].any() or al[:1].any() and not q['big']:
             bad.append(f'{n}:{i} dotyka brzegu kadru')
         Image.fromarray(mat_look.unshade(o)).save(f'{OUT}/kl/{n}_{i:02d}.png')
     shutil.rmtree(d)
     return ' '.join(bad)
-
-
-def poswiata(o):
-    return o
 
 
 def straight(a):

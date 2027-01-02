@@ -4,8 +4,8 @@
   "air_at": [590, 520],
   "look_px": [10, 6],
   "breath_px": 6, "breath_s": 6,
-  "flow_px": 80, "flow_s": 6, "mist": 0.3, "mist_back": 0.2, "shafts": 0.4,
-  "glow": 0.17, "glow_s": 7.5, "eye_glow": 0.75, "blink_s": 10,
+  "flow_px": 80, "flow_s": 6, "mist": 0.2, "mist_back": 0.16, "shafts": 0.4,
+  "glow": 0.12, "glow_s": 7.5, "eye_glow": 0.75, "blink_s": 10,
   "events": {
     "gaze": {"every_s": 20, "at_s": 4},
     "tap": {"every_s": 7.5, "at_s": 2}

@@ -1,0 +1,102 @@
+{
+  "_note": "Upadły Anioł NIMB-u: skrzydła wolno biją, zębaty nimb obraca się za głową, poły szaty falują, pioruny na berle migoczą. Co 7,5 s (pierwszy raz 1,6 s po wejściu scenki, która trwa 6 s) rozkłada skrzydła i unosi berło, po czym opuszcza je i strzela piorunami. Pola: art/v3/living_art/README.md; generator: gen_boss_live_angel_nimbus.py.",
+  "maps": "boss_live_angel_nimbus",
+  "enter_s": 0,
+  "air_at": [600, 480],
+  "breath_px": 8, "breath_s": 3.75, "sway_px": 9, "sway_s": 6,
+  "flow_px": 90, "flow_s": 5, "flow_side": [0.8, -0.4], "mist": 0.4, "mist_back": 0.3,
+  "glow": 0.45, "glow_s": 2.5, "bubbles": 0, "eye_glow": 0.8, "blink_s": 7.5,
+  "events": {
+    "smite": {"every_s": 7.5, "at_s": 1.6, "hits_s": [1.2, 1.55], "shake_px": 7, "flash": 0.5, "at_px": [1267, 670], "flash_px": 200, "ripple_px": 6}
+  },
+  "curves": {
+    "busy": [[0, 0], [0.5, 1], [2.6, 1], [4.3, 0]],
+    "wind": [[0, 0], [0.95, 1], [1.05, 1], [1.22, 0]],
+    "down": [[1.05, 0], [1.22, 1], [1.5, 0.75], [2.1, 0.9], [3.9, 0]],
+    "quiet": [[0.2, 0], [0.9, 1], [1.15, 1], [1.2, 0]],
+    "blaze": [[1.16, 0], [1.2, 1], [2.1, 0.7], [3.4, 0]],
+    "zap_a": [[1.17, 0], [1.2, 1], [1.28, 0.3], [1.33, 1], [1.48, 0.1], [1.53, 1], [1.64, 0.4], [1.7, 0.9], [1.95, 0]],
+    "zap_b": [[1.22, 0], [1.26, 1], [1.36, 0.1], [1.52, 0], [1.56, 1], [1.7, 0.3], [1.76, 0.8], [2.1, 0]],
+    "zap_c": [[1.17, 0], [1.2, 1], [1.4, 0], [1.72, 0], [1.76, 1], [1.84, 0.2], [1.9, 0.8], [2.2, 0]]
+  },
+  "motions": {
+    "wing": [
+      {"do": "sway", "every_s": 3.75, "deg": 3.6, "bend": [0, 4], "hush": ["smite", "busy"]},
+      {"do": "roam", "every_s": 5, "deg": 0.8, "hush": ["smite", "busy"]},
+      {"event": "smite", "keys": "wind", "deg": 13, "bend": [0, 10]},
+      {"event": "smite", "keys": "down", "deg": -8, "bend": [0, -9]}
+    ],
+    "gear": [{"do": "spin", "every_s": 12, "deg": 360}],
+    "bolt": [
+      {"do": "roam", "every_s": 0.5, "alpha": 0.5, "hush": ["smite", "busy"]},
+      {"do": "sway", "every_s": 0.17, "alpha": 0.25, "hush": ["smite", "busy"]},
+      {"event": "smite", "keys": "quiet", "alpha": -0.85},
+      {"event": "smite", "keys": "blaze", "light": 0.8}
+    ]
+  },
+  "layers": [
+    {"name": "wing_l", "file": "wing_l", "hinge": [778, 300, 690, 285], "chain": [[755, 288], [610, 140], [280, 150]], "soft": [-80, 90], "depth": 0.45, "motion": "wing"},
+    {"name": "drop", "file": "drop", "parent": "wing_l", "pivot": [557, 385], "hinge": [557, 378, 556, 412], "depth": 0.45, "breath_at": [557, 385],
+      "motion": [{"do": "sway", "every_s": 3, "deg": 7}, {"event": "smite", "keys": "wind", "deg": -10}, {"event": "smite", "keys": "down", "deg": 11}]},
+    {"name": "wing_r", "file": "wing_r", "hinge": [992, 320, 1058, 310], "chain": [[1000, 300], [1085, 235], [1330, 250]], "soft": [-50, 70], "depth": 0.45, "motion": "wing", "gain": -1, "late": 0.06},
+    {"name": "halo", "file": "halo", "pivot": [872, 207], "depth": 0.5, "breath_at": [872, 230],
+      "motion": [{"do": "spin", "every_s": 30, "deg": 360}, {"event": "smite", "keys": [[0.1, 0], [1.2, 0.35], [2.6, 1]], "deg": 120},
+        {"event": "smite", "keys": "wind", "px": [0, -8]}, {"event": "smite", "keys": "blaze", "light": 0.35}]},
+    {"name": "rag_a", "file": "rag_a", "pivot": [700, 470], "hinge": [700, 478, 640, 520], "depth": 0.55,
+      "cloth": {"pin": [700, 475, 545, 595], "px": [6, 20], "every_s": 3, "waves": 0.6}, "motion": [{"event": "smite", "keys": "wind", "deg": 7}, {"event": "smite", "keys": "down", "deg": -5}]},
+    {"name": "rag_b", "file": "rag_b", "pivot": [690, 620], "hinge": [690, 622, 622, 645], "depth": 0.6,
+      "cloth": {"pin": [690, 625, 530, 630], "px": [5, 18], "every_s": 3.75, "waves": 0.6}, "motion": [{"event": "smite", "keys": "wind", "deg": 6}, {"event": "smite", "keys": "down", "deg": -5}]},
+    {"name": "rag_c", "file": "rag_c", "pivot": [680, 715], "hinge": [680, 715, 605, 742], "depth": 0.65,
+      "cloth": {"pin": [680, 715, 480, 805], "px": [6, 20], "every_s": 3.33, "waves": 0.6}, "motion": [{"event": "smite", "keys": "wind", "deg": 6}, {"event": "smite", "keys": "down", "deg": -5}]},
+    {"name": "head", "file": "head", "pivot": [885, 285], "hinge": [885, 334, 885, 250], "depth": 0.57,
+      "eyes": [[895, 207, 6, 4], [912, 213, 5, 4]], "eye_rgb": [70, 130, 255],
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.1, "deg": 2, "px": [3, 0], "hush": ["smite", "busy"]},
+        {"event": "smite", "keys": "wind", "deg": -3, "px": [-3, -7]},
+        {"event": "smite", "keys": "down", "deg": 4.5, "px": [6, 5]},
+        {"event": "smite", "keys": "blaze", "eyes": 1}
+      ]},
+    {"name": "staff", "file": "staff", "pivot": [1003, 515], "hinge": [985, 495, 1052, 545], "depth": 0.7,
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "phase": 0.2, "deg": 1.8, "hush": ["smite", "busy"]},
+        {"event": "smite", "keys": "wind", "deg": -13},
+        {"event": "smite", "keys": "down", "deg": 4}
+      ]},
+    {"name": "wheel", "file": "wheel", "parent": "staff", "attach": [1267, 670], "pivot": [1267, 670], "breath_at": [1267, 670],
+      "motion": [{"do": "spin", "every_s": 15, "deg": 360}, {"event": "smite", "keys": [[0.1, 0], [1.2, 0.45], [2.8, 1]], "deg": 360}]},
+    {"name": "hub", "file": "hub", "parent": "staff", "pivot": [1267, 670], "breath_at": [1267, 670],
+      "motion": [{"do": "roam", "every_s": 1, "light": 0.3}, {"event": "smite", "keys": "wind", "light": 0.5}, {"event": "smite", "keys": "blaze", "light": 0.9, "grow": 0.25}]},
+    {"name": "bolt_t", "file": "bolt_t", "parent": "staff", "pivot": [1262, 612], "breath_at": [1267, 670], "motion": "bolt"},
+    {"name": "bolt_r", "file": "bolt_r", "parent": "staff", "pivot": [1318, 650], "breath_at": [1267, 670], "late": 0.4, "motion": "bolt"},
+    {"name": "bolt_s", "file": "bolt_s", "parent": "staff", "pivot": [1200, 625], "breath_at": [1267, 670], "late": 0.7, "motion": "bolt"},
+    {"name": "zap_up", "file": "bolt_r", "parent": "staff", "pivot": [1318, 650], "breath_at": [1267, 670], "alpha": 0,
+      "motion": [{"deg": -62, "grow": 1.1, "px": [-30, -40]}, {"event": "smite", "keys": "zap_a", "alpha": 1, "light": 0.6}]},
+    {"name": "zap_side", "file": "bolt_r", "parent": "staff", "pivot": [1318, 650], "breath_at": [1267, 670], "alpha": 0,
+      "motion": [{"deg": -24, "grow": [0.7, 0.9]}, {"event": "smite", "keys": "zap_b", "alpha": 1, "light": 0.6}]},
+    {"name": "zap_left", "file": "bolt_t", "parent": "staff", "pivot": [1262, 612], "breath_at": [1267, 670], "alpha": 0,
+      "motion": [{"deg": -22, "grow": 1.4}, {"event": "smite", "keys": "zap_c", "alpha": 1, "light": 0.6}]}
+  ],
+  "lights": [
+    {"at": [1267, 670], "r": 46, "force": 0.55, "halo": 0.5, "pace": 2.2, "rgb": [90, 140, 255], "on": "staff"},
+    {"at": [1267, 670], "r": 130, "force": 0.9, "halo": 0.7, "rgb": [110, 155, 255], "on": "staff", "lit": ["wing_r", "head", "wheel"], "motion": [{"event": "smite", "keys": "zap_a", "light": 0.8}, {"event": "smite", "keys": "blaze", "light": 0.4}]},
+    {"at": [922, 345], "r": 34, "force": 0.5, "halo": 0.45, "rgb": [80, 130, 255], "lit": ["head"], "motion": [{"do": "rise", "every_s": 2.5, "light": 1}, {"event": "smite", "keys": "wind", "light": 0.8}, {"event": "smite", "keys": "blaze", "light": 1}]},
+    {"at": [1480, 290], "r": 110, "force": 0.4, "halo": 0.25, "rgb": "art", "motion": [{"do": "rise", "every_s": 6, "light": 0.6}, {"event": "smite", "keys": "zap_b", "light": 0.9}]},
+    {"at": [140, 220], "r": 80, "force": 0.4, "halo": 0.25, "rgb": "art", "motion": [{"do": "rise", "every_s": 5, "phase": 0.3, "light": 0.6}, {"event": "smite", "keys": "zap_c", "light": 1.5}]},
+    {"at": [1585, 740], "r": 75, "force": 0.4, "halo": 0.25, "rgb": "art", "motion": [{"do": "rise", "every_s": 7.5, "phase": 0.6, "light": 0.6}, {"event": "smite", "keys": "zap_a", "light": 1.5}]},
+    {"at": [790, 80], "r": 80, "force": 0.35, "halo": 0.2, "pace": 0.6, "rgb": "art"}
+  ],
+  "smoke": [
+    {"from": [560, 760, 180, 60], "go": [-120, -190], "size": [60, 170], "n": 12, "life_s": 6, "alpha": 0.32, "light": 0.8},
+    {"from": [1120, 800, 90, 40], "go": [170, -170], "size": [55, 150], "n": 10, "life_s": 5, "alpha": 0.3, "light": 0.75},
+    {"from": [840, 885, 720, 25], "go": [170, -60], "size": [80, 190], "n": 16, "life_s": 8, "alpha": 0.3, "light": 0.7, "over": true},
+    {"from": [700, 830, 60, 20], "go": [-330, -40], "size": [40, 170], "n": 10, "life_s": 2.2, "alpha": 0.4, "light": 0.9, "over": true, "event": "smite", "delay_s": 1.15, "spread_s": 0.4},
+    {"from": [1030, 830, 60, 20], "go": [330, -40], "size": [40, 170], "n": 10, "life_s": 2.2, "alpha": 0.4, "light": 0.9, "over": true, "event": "smite", "delay_s": 1.15, "spread_s": 0.4, "seed": 9}
+  ],
+  "bits": [
+    {"kind": "spark", "from": [1267, 670, 40, 40], "go": [30, -120], "fall": [0, 160], "fan_deg": 160, "size": [3, 1.5], "stretch": 2, "n": 9, "life_s": 1.5, "alpha": 0.9, "add": 1, "rgb": [130, 175, 255], "on": "staff", "over": true},
+    {"kind": "spark", "from": [1290, 665, 40, 40], "go": [60, -400], "fall": [0, 420], "fan_deg": 200, "size": [5, 2], "stretch": 4, "n": 46, "life_s": 1.5, "alpha": 1, "add": 1, "rgb": [140, 185, 255], "on": "staff", "over": true, "event": "smite", "delay_s": 1.18, "spread_s": 0.4},
+    {"kind": "ash", "from": [560, 300, 300, 120], "go": [-70, 420], "size": [6, 6], "n": 10, "life_s": 7.5, "alpha": 0.75, "light": 0.6, "roam_px": 40, "turns": 1, "over": true},
+    {"kind": "ash", "from": [1160, 320, 140, 90], "go": [60, 380], "size": [6, 5], "n": 6, "life_s": 6, "alpha": 0.75, "light": 0.6, "roam_px": 35, "turns": 1, "over": true},
+    {"kind": "dust", "from": [836, 560, 760, 300], "go": [60, -70], "size": [3, 3], "n": 26, "life_s": 7.5, "alpha": 0.5, "add": 0.5, "light": 1.5, "roam_px": 25, "over": true}
+  ]
+}

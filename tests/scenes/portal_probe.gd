@@ -26,7 +26,6 @@ func _run() -> void:
 	for at: int in TRAP_AT:
 		Run.machines.build(TRAP_AT[at], true, at)
 	GameAPI.decide({"id": "schematics_mark_seen", "params": {"ids": Run.schematics.new_ids.duplicate()}})
-	GameAPI.decide({"id": "start_wave"})
 	while SceneTransition3D.covering(get_tree()) or Hourglass.is_paused_by(Hourglass.PAUSE_CLOCK_START) \
 			or not StartButton.of(self).ready_to_press():
 		await get_tree().process_frame
@@ -36,12 +35,12 @@ func _run() -> void:
 	if _o.has("film"):
 		print("od klatki ", Engine.get_process_frames())
 		await _wait(BEFORE_S)
-		GameAPI.decide({"id": "start_horde"})
+		GameAPI.decide({"id": "start_wave"})
 		await _wait(float(_o["film"]) - BEFORE_S)
 		print("do klatki ", Engine.get_process_frames())
 	else:
 		await _boards("przed")
-		GameAPI.decide({"id": "start_horde"})
+		GameAPI.decide({"id": "start_wave"})
 		await _wait(float(_o["at"]))
 		await _boards("walka")
 	get_tree().quit()
@@ -88,8 +87,8 @@ func _states() -> void:
 				bg.add_child(p)
 				var id: String = ["n", "w", "e", "s1"][side]
 				p.setup(id, Vector2.ZERO)
-				p.scale = Vector2.ONE * 1.4
-				p.position = Vector2(150 + (side % 2) * 960 + k * 235, [330, 330, 760, 760][side])
+				p.scale = Vector2.ONE * 2.0
+				p.position = Vector2(170 + k * 300, [250, 525, 805, 980][side])
 				p.set(&"_power", float(DB.balance.get_value("ui.road_doors.portals.power." + STATES[k])))
 				p.set(&"_clock", 4.0 + side)
 				p.call(&"_push")

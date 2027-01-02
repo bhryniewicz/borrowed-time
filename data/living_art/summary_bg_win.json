@@ -67,6 +67,6 @@
   ],
   "bits": [
     {"kind": "dust", "from": [560, 420, 420, 240], "go": [30, -110], "size": [3, 2], "n": 40, "life_s": 9, "alpha": 0.4, "add": 0.5, "light": 1.2, "roam_px": 30, "over": true},
-    {"kind": "paper", "from": [520, 400, 260, 50], "go": [60, -330], "fall": [30, 760], "size": [11, 11], "n": 14, "life_s": 5, "alpha": 0.85, "light": 1.1, "roam_px": 34, "turns": 1, "flips": 3, "event": "cheer", "delay_s": 0.7, "spread_s": 0.9, "over": true}
+    {"kind": "paper", "from": [520, 400, 260, 50], "go": [60, -330], "fall": [30, 760], "size": [11, 11], "n": 14, "life_s": 5, "alpha": 0.85, "rgb": [122, 112, 122], "roam_px": 34, "turns": 1, "flips": 3, "event": "cheer", "delay_s": 0.7, "spread_s": 0.9, "over": true}
   ]
 }
