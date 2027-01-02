@@ -2896,6 +2896,75 @@
       "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)",
       "gap_ms": 200
     },
+    "boss_choir_storm_wraith": {
+      "file": "res://assets/sfx/v6/boss_choir_storm_wraith.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – chór demonów, wejście Inkasenta prądu: tryton, głosy po kolei, bucząca sieć"
+    },
+    "boss_choir_chain_brute": {
+      "file": "res://assets/sfx/v6/boss_choir_chain_brute.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – chór demonów, wejście Naczelnika pieczęci: najniższy unison, krok, łańcuch"
+    },
+    "boss_choir_censer_priest": {
+      "file": "res://assets/sfx/v6/boss_choir_censer_priest.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – chór demonów, wejście Kapelana zakładowego: ponury psalm bez słów, dzwonek, dym"
+    },
+    "boss_choir_call_storm_wraith": {
+      "file": "res://assets/sfx/v6/boss_choir_call_storm_wraith.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – krótki akcent chóru na zapowiedź wyładowania (gra obok boss_warn)",
+      "gap_ms": 1500
+    },
+    "boss_choir_call_chain_brute": {
+      "file": "res://assets/sfx/v6/boss_choir_call_chain_brute.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – krótki akcent chóru na zapowiedź ciosu w posadzkę (gra obok boss_warn)",
+      "gap_ms": 1500
+    },
+    "boss_choir_call_censer_priest": {
+      "file": "res://assets/sfx/v6/boss_choir_call_censer_priest.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – cichy akcent chóru na zapowiedź kadzielnicy – co 6 s, dlatego ciszej (gra obok boss_warn)",
+      "gap_ms": 1500
+    },
+    "boss_discharge": {
+      "file": "res://assets/sfx/v6/boss_discharge.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – Inkasent: wyładowanie – trzask, huk, trzy skoki iskry, gasnące buczenie",
+      "gap_ms": 400
+    },
+    "boss_floor_slam": {
+      "file": "res://assets/sfx/v6/boss_floor_slam.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – Naczelnik: pięść w posadzkę – tąpnięcie, pękający kamień, fala, żelazo",
+      "gap_ms": 400
+    },
+    "boss_censer_swing": {
+      "file": "res://assets/sfx/v6/boss_censer_swing.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py) – Kapelan: kadzielnica – łańcuszek, brzęk puszki, syk dymu, westchnienie chóru",
+      "gap_ms": 400
+    },
     "boss_spike_rip": {
       "file": "res://assets/sfx/v6/boss_spike_rip.wav",
       "bus": "SFX",
@@ -3639,10 +3708,30 @@
     "kill_bounty_started": "bounty_start",
     "kill_bounty_ended": "bounty_end",
     "machine_stalled": "machine_stall",
-    "boss_started": "boss_enter",
+    "boss_started": [
+      "boss_enter",
+      {
+        "by": "id",
+        "map": {
+          "storm_wraith": "boss_choir_storm_wraith",
+          "chain_brute": "boss_choir_chain_brute",
+          "censer_priest": "boss_choir_censer_priest"
+        }
+      }
+    ],
     "boss_hit": "boss_hit",
     "boss_killed": "boss_die",
-    "boss_ability_announced": "boss_warn",
+    "boss_ability_announced": [
+      "boss_warn",
+      {
+        "by": "boss",
+        "map": {
+          "storm_wraith": "boss_choir_call_storm_wraith",
+          "chain_brute": "boss_choir_call_chain_brute",
+          "censer_priest": "boss_choir_call_censer_priest"
+        }
+      }
+    ],
     "boss_healed": "boss_heal",
     "boss_teleported": "boss_teleport",
     "boss_shield_changed": [
@@ -3688,9 +3777,9 @@
         "raised": "boss_slot_raise",
         "spike_driven": "boss_spike_drive",
         "spike_ripped": "boss_spike_rip",
-        "discharge": "skill_bolt_strike",
-        "floor_slam": "boss_spike_drive",
-        "censer_swung": "boss_choke"
+        "discharge": "boss_discharge",
+        "floor_slam": "boss_floor_slam",
+        "censer_swung": "boss_censer_swing"
       },
       "default": "boss_ability"
     },

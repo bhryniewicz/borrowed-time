@@ -412,6 +412,134 @@ def boss_spike_rip(r):
                (mod(r, 700, BAR, 0.8, 0.8), 0.38, 0.6), (chain(r, 0.3, 4, 1400), 0.45, 0.3), wet=0.18)
 
 
+# =========================================================== chóry demonów (02.01.2027) – trzej nowi bossowie
+
+def demon_voice(rng, dur, f0, vowel="u", glide=-0.04, growl=0.35, att=0.25, rel=0.6, throat=0.82):
+    """Nieludzki głos bez słów: harmoniczne ważone formantami zsuniętymi w dół (wielka gardziel), wysokość osuwa
+    się o `glide`, pod spodem podoktawa i chropowate warczenie. Czysta synteza – żadnych nagrań."""
+    form = {"a": [(700, 110, 1.0), (1150, 130, 0.5), (2500, 180, 0.3)],
+            "o": [(450, 90, 1.0), (800, 110, 0.5), (2600, 180, 0.2)],
+            "u": [(325, 70, 1.0), (700, 90, 0.3), (2530, 170, 0.12)]}[vowel]
+    n = n_of(dur)
+    t = t_of(n)
+    k_t = np.linspace(0, 1, n)
+    fm = f0 * (1 + glide * k_t ** 1.5) * (1 + 0.005 * np.sin(2 * np.pi * rng.uniform(3.8, 5.0) * t + rng.uniform(0, 6))
+                                          + 0.006 * (ui.smooth_rand(n, rng, 3, -1.0, 1.0)))
+    ph = 2 * np.pi * np.cumsum(fm) / SR
+    out = np.zeros(n)
+    for k in range(1, int(3600 / f0) + 1):
+        g = sum(a / (1 + ((k * f0 - fc * throat) / bw) ** 2) for fc, bw, a in form) * k ** -0.5
+        out += g * np.sin(k * ph + rng.uniform(0, 0.3))
+    out /= np.abs(out).max() + 1e-9
+    if f0 >= 90:  # podoktawa tylko tam, gdzie ją jeszcze słychać (poniżej 45 Hz zjada tylko zapas głośności)
+        out += 0.4 * np.sin(0.5 * ph)
+    out *= 1 - growl + growl * ui.smooth_rand(n, rng, 38, 0.0, 1.0) * (0.5 + 0.5 * np.tanh(3 * np.sin(0.5 * ph)))
+    out += 0.05 * bp(noise(n, rng), 300, 1800)
+    e = np.ones(n)
+    na, nr = n_of(att), n_of(rel)
+    e[:na] = np.sin(np.linspace(0, np.pi / 2, na)) ** 2
+    e[-nr:] *= np.cos(np.linspace(0, np.pi / 2, nr)) ** 2
+    return out * e
+
+
+def demon_choir(rng, dur, notes, vowel="u", glide=-0.04, growl=0.35, att=0.3, rel=0.7, spread=0.5, stagger=0.0):
+    """Chór demonów: po trzy rozstrojone głosy na nutę [Hz], rozłożone w panoramie; stagger – wejścia po kolei."""
+    b = empty(dur)
+    for i, f in enumerate(notes):
+        for j, d in enumerate((-0.011, 0.0, 0.013)):
+            at = stagger * i + rng.uniform(0, 0.04)
+            v = demon_voice(rng, dur - at, f * (1 + d + rng.uniform(-0.003, 0.003)), vowel,
+                            glide * rng.uniform(0.7, 1.3), growl, att * rng.uniform(0.8, 1.3), rel)
+            b = place(b, hp(lp(v, 3000), 45), at, 1.0 / (3 * len(notes)) ** 0.5, spread * (j - 1) * (1 if i % 2 else -1))
+    return b
+
+
+def hum(rng, dur, f=100.0, att=0.05, rel=0.3, rise=0.0):
+    """Buczenie transformatora: nieparzyste harmoniczne sieci + drżenie; rise > 0 – wysokość rośnie (ładowanie)."""
+    n = n_of(dur)
+    t = t_of(n)
+    ph = 2 * np.pi * np.cumsum(f * (1 + rise * np.linspace(0, 1, n) ** 2)) / SR
+    x = sum(np.sin(k * ph + rng.uniform(0, 6)) / k ** 0.8 for k in (1, 2, 3, 5, 7, 9))
+    x *= 0.75 + 0.25 * ui.smooth_rand(n, rng, 25, 0.0, 1.0)
+    return lp(x, 1600) * np.clip(t / att, 0, 1) * np.clip((dur - t) / rel, 0, 1) ** 2
+
+
+def boss_choir_storm_wraith(r):
+    """Wejście Inkasenta: tryton D–As, głosy wchodzą po kolei, pod spodem bucząca sieć i pojedyncze iskry."""
+    return mix((demon_choir(r, 3.4, [73.4, 103.8, 146.8], "o", -0.05, 0.4, 0.5, 1.3, 0.6, 0.22), 0.0, 1.0),
+               (hum(r, 3.0, 50.0, 0.8, 1.2), 0.1, 0.22), (boom(r, 72, 34, 1.2, 0.8, 0.1), 0.0, 0.4),
+               (zap(r, 0.25, 3000), 0.9, 0.14, -0.5), (zap(r, 0.2, 3600), 1.7, 0.12, 0.5),
+               (zap(r, 0.3, 2400), 2.3, 0.1, 0.1), room="cellar", wet=0.4)
+
+
+def boss_choir_chain_brute(r):
+    """Wejście Naczelnika: najniższy unison z oktawą i małą sekundą, ciężki krok, wleczony łańcuch."""
+    return mix((demon_choir(r, 3.4, [55.0, 110.0, 116.5], "u", -0.07, 0.5, 0.35, 1.3, 0.5), 0.0, 1.0),
+               (boom(r, 80, 34, 1.3, 0.9, 0.3), 0.0, 0.55), (boom(r, 72, 32, 1.2, 0.8, 0.3), 1.25, 0.45),
+               (chain(r, 1.6, 14, 520, 0.4), 0.3, 0.2, -0.3), (clank(r, 140, 0.7, 0.7), 1.25, 0.3), room="cellar",
+               wet=0.4)
+
+
+def boss_choir_censer_priest(r):
+    """Wejście Kapelana: pusta kwinta z małą sekundą jak ponury psalm – dwie „sylaby” bez słów, dzwonek, dym."""
+    return mix((demon_choir(r, 1.9, [65.4, 98.0, 130.8], "o", -0.01, 0.25, 0.45, 0.7, 0.6), 0.0, 0.9),
+               (demon_choir(r, 2.4, [61.7, 98.0, 103.8], "u", -0.06, 0.35, 0.4, 1.3, 0.6), 1.45, 1.0),
+               (mod(r, 196.0, HANDBELL, 2.2, 0.9, 2600, 0.5), 0.02, 0.22, 0.3),
+               (chain(r, 0.5, 6, 1700), 1.3, 0.1, 0.3), (steam(r, 2.4, 700, 1500, 0.5, 0.9), 1.2, 0.14),
+               room="cellar", wet=0.45)
+
+
+def boss_choir_call_storm_wraith(r):
+    """Zapowiedź wyładowania: krótki okrzyk chóru w górę, sieć buczy coraz wyżej."""
+    return mix((demon_choir(r, 1.3, [73.4, 103.8], "o", 0.09, 0.4, 0.12, 0.5, 0.5), 0.0, 1.0),
+               (hum(r, 1.3, 50.0, 0.3, 0.3, 0.8), 0.0, 0.3), (zap(r, 0.18, 2200, False), 0.75, 0.16),
+               room="cellar", wet=0.3)
+
+
+def boss_choir_call_chain_brute(r):
+    """Zapowiedź ciosu: chrapliwe stęknięcie chóru, łańcuch idzie w górę z pięścią."""
+    return mix((demon_choir(r, 1.2, [55.0, 82.4], "a", -0.1, 0.6, 0.08, 0.5, 0.4), 0.0, 1.0),
+               (chain(r, 0.8, 9, 600, -0.5), 0.1, 0.25), (creak(r, 0.6, 210, 20, 48), 0.25, 0.2), room="cellar",
+               wet=0.3)
+
+
+def boss_choir_call_censer_priest(r):
+    """Zapowiedź wybicia kadzielnicy: ciche „amen” bez słów (dwa tony w dół), brzęk łańcuszka."""
+    return mix((demon_choir(r, 0.75, [98.0, 130.8], "o", -0.01, 0.2, 0.12, 0.3, 0.5), 0.0, 0.8),
+               (demon_choir(r, 1.1, [92.5, 123.5], "u", -0.04, 0.3, 0.12, 0.7, 0.5), 0.6, 1.0),
+               (chain(r, 0.5, 5, 1800), 0.05, 0.12, 0.3), room="cellar", wet=0.4)
+
+
+def boss_discharge(r):
+    """Wyładowanie: suchy trzask i huk, trzy skoki iskry po Maszynach (lewo–środek–prawo), gasnące buczenie."""
+    return mix((strike(n_of(0.06), r, 9000, 0.012), 0.0, 1.2), (zap(r, 0.55, 4200), 0.0, 1.0),
+               (thump(0.9, 120, 36, r, 0.5, 0.7, 700), 0.01, 0.9), (zap(r, 0.28, 3200), 0.2, 0.7, -0.6),
+               (zap(r, 0.26, 2700), 0.36, 0.6, 0.1), (zap(r, 0.3, 2200), 0.52, 0.55, 0.6),
+               (hum(r, 1.5, 100.0, 0.02, 1.2, -0.35), 0.1, 0.35), (clank(r, 260, 0.5, 0.5), 0.55, 0.3, 0.5),
+               (ui.crackle(n_of(1.2), r, 60 * np.exp(-t_of(n_of(1.2)) * 3), 2500, 9000, 0.003), 0.6, 0.5),
+               room="cellar", wet=0.28)
+
+
+def boss_floor_slam(r):
+    """Pięść w posadzkę: tąpnięcie, pękający kamień, fala sunąca po podłodze, grzechot żelaza, osypujący się gruz."""
+    n = n_of(1.3)
+    wave = sweep_bp(lp(noise(n, r), 900), 70, 420, 0.8, 32) * ui.swell(n, 0.01, 0.8, 0.25)
+    return mix((boom(r, 95, 24, 2.0, 1.3, 0.8), 0.0, 1.0), (thump(0.4, 170, 50, r, 0.18, 0.9, 1400), 0.0, 0.8),
+               (ui.crackle(n_of(0.5), r, 260, 300, 3500, 0.012) * env_ad(n_of(0.5), 0.005, 0.5), 0.02, 0.8),
+               (wave, 0.06, 1.1, -0.4), (np.roll(wave, 2000), 0.09, 1.1, 0.4),
+               (chain(r, 0.7, 10, 800, 0.3), 0.15, 0.22), (clank(r, 190, 0.5, 0.5), 0.22, 0.3, -0.4),
+               (clank(r, 230, 0.5, 0.5), 0.34, 0.25, 0.5), room="cellar", wet=0.3)
+
+
+def boss_censer_swing(r):
+    """Kadzielnica: łańcuszek w zamachu, głuchy brzęk mosiężnej puszki, długi syk dymu, pod spodem westchnienie chóru."""
+    return mix((chain(r, 0.45, 8, 1900, 0.2), 0.0, 0.35, -0.3), (mod(r, 310, HANDBELL, 1.6, 0.6, 2200, 0.7), 0.4, 0.7),
+               (mod(r, 463, TUBE, 1.2, 0.4, 2200, 0.0), 0.4, 0.3), (chain(r, 0.3, 4, 2100), 0.5, 0.2, 0.3),
+               (steam(r, 1.9, 2600, 600, 0.12, 0.8), 0.42, 0.75), (steam(r, 1.5, 900, 350, 0.3, 0.7), 0.6, 0.5),
+               (demon_choir(r, 1.7, [65.4, 98.0], "u", -0.03, 0.2, 0.5, 0.9, 0.5), 0.35, 0.3), room="cellar",
+               wet=0.34)
+
+
 # =========================================================== eventy, drzwi, umowy
 
 def enc_open(r):
@@ -723,6 +851,15 @@ ui.SOUNDS = {
     "boss_slot_raise": (boss_slot_raise, "Trzy siódemki: podbicie stawki"),
     "boss_spike_drive": (boss_spike_drive, "Odwrócony: wbity kolec"),
     "boss_spike_rip": (boss_spike_rip, "Odwrócony: wyrwany kolec"),
+    "boss_choir_storm_wraith": (boss_choir_storm_wraith, "chór demonów: wejście Inkasenta prądu"),
+    "boss_choir_chain_brute": (boss_choir_chain_brute, "chór demonów: wejście Naczelnika pieczęci"),
+    "boss_choir_censer_priest": (boss_choir_censer_priest, "chór demonów: wejście Kapelana zakładowego"),
+    "boss_choir_call_storm_wraith": (boss_choir_call_storm_wraith, "chór – akcent: zapowiedź wyładowania"),
+    "boss_choir_call_chain_brute": (boss_choir_call_chain_brute, "chór – akcent: zapowiedź ciosu w posadzkę"),
+    "boss_choir_call_censer_priest": (boss_choir_call_censer_priest, "chór – akcent: zapowiedź kadzielnicy"),
+    "boss_discharge": (boss_discharge, "Inkasent: wyładowanie, iskra skacze po Maszynach"),
+    "boss_floor_slam": (boss_floor_slam, "Naczelnik: pięść w posadzkę, fala"),
+    "boss_censer_swing": (boss_censer_swing, "Kapelan: kadzielnica, łańcuszek, syk dymu"),
     "enc_open": (enc_open, "event – ogólne wejście"),
     "enc_fence": (enc_fence, "Paser: sukno i kryształy"),
     "enc_gift": (enc_gift, "Dar: papier, dzwonek"),

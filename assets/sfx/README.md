@@ -67,3 +67,12 @@ eventy (wejście per rodzaj – `triggers.encounter_opened`, wymiana, odbiór, p
 Sklep, Alembik, piętra, `sand_out` (koniec czasu – wcześniej wpis bez pliku), dziennik, samouczek, wózek trasy.
 Wszystko wpięte danymi (`data/audio.json → triggers`), bez zmian w ekranach; gęste zdarzenia mają `gap_ms` / `max_voices`.
 Test: `tests/unit/test_audio_soundtrack.gd` (każdy klucz `AudioHub.play` z kodu i każdy trigger ma plik).
+
+## Chóry demonów – trzej nowi bossowie (02.01.2027)
+
+Autor: „i jakieś takie chóry demonów niech się odzywają”. Robocze, nikt ich jeszcze nie odsłuchał. Ten sam generator
+`python3 tools/audio/gen_event_sfx.py [id…]` → `v6/` (klocki `demon_voice`, `demon_choir`, `hum`; czysta synteza,
+bez nagrań i bez słów). Dla `storm_wraith`, `chain_brute`, `censer_priest`: `boss_choir_<id>` (wejście, gra obok
+`boss_enter` – `triggers.boss_started`, pole `id`), `boss_choir_call_<id>` (krótki akcent na zapowiedź, obok
+`boss_warn` – `triggers.boss_ability_announced`, pole `boss`) oraz skutki: `boss_discharge`, `boss_floor_slam`,
+`boss_censer_swing` (`triggers.boss_ability_fired`). Test: `test_new_bosses_have_demon_choirs`.

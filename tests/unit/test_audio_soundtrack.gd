@@ -3,6 +3,7 @@ extends GutTest
 # i plik, nowe zdarzenia maja dzwiek, muzyka idzie za faza gry (phase_music) i przenika plynnie.
 
 const Calm := preload("res://tests/fixtures/calm.gd")
+const Pool := preload("res://scripts/systems/boss_pool.gd")
 const CODE_DIRS: Array[String] = ["res://scripts/ui", "res://scripts/main"]
 ## Stale z id dzwieku: SOUND*, SND*, SFX* = "id" oraz tablice / slowniki takich stalych (lancuchy w nawiasach).
 const CONST_RE := "(?m)^const (?:SOUND|SND|SFX)[A-Z0-9_]*(?:: [A-Za-z\\[\\]]+)? *:?= *(.+)$"
@@ -75,6 +76,27 @@ func test_every_trigger_sound_has_a_file() -> void:
 	for ev: String in DB.audio["triggers"]:
 		for id in DB.audio_trigger_sounds(DB.audio["triggers"][ev]):
 			assert_true(ResourceLoader.exists(str(sounds[id].get("file", ""))), "%s -> %s" % [ev, id])
+
+
+## 02.01.2027: trzej nowi bossowie – chór demonów na wejście i na zapowiedź, własny dźwięk każdej umiejętności.
+func test_new_bosses_have_demon_choirs() -> void:
+	var sounds: Dictionary = DB.audio["sounds"]
+	var fired := {"storm_wraith": ["discharge", "boss_discharge"], "chain_brute": ["floor_slam", "boss_floor_slam"],
+		"censer_priest": ["censer_swung", "boss_censer_swing"]}
+	for boss: String in fired:
+		assert_false(Pool.info(boss).is_empty(), "boss %s w danych" % boss)
+		var enter := AudioHub.resolve(&"boss_started", Pool.info(boss).merged({"kind": "main"}))
+		assert_eq(enter, ["boss_enter", "boss_choir_%s" % boss], "wejście %s" % boss)
+		var ability: String = fired[boss][0]
+		assert_eq(AudioHub.resolve(&"boss_ability_announced", {"boss": boss, "ability": ability, "lead_s": 3.0}),
+			["boss_warn", "boss_choir_call_%s" % boss], "zapowiedź %s" % boss)
+		assert_eq(AudioHub.resolve(&"boss_ability_fired", {"boss": boss, "ability": ability}), [fired[boss][1]])
+		for id: String in ["boss_choir_%s" % boss, "boss_choir_call_%s" % boss, fired[boss][1]]:
+			assert_true(sounds.has(id), "wpis %s" % id)
+			assert_true(ResourceLoader.exists(str(sounds[id]["file"])), "plik %s" % id)
+			assert_true(sounds[id].has("volume_db"), "głośność %s w danych" % id)
+	assert_eq(AudioHub.resolve(&"boss_ability_announced", {"boss": "iron_stoker", "ability": "grate_opened"}),
+		["boss_warn"], "starzy bossowie bez chóru")
 
 
 func test_new_events_have_sounds() -> void:

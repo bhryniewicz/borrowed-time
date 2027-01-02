@@ -29,7 +29,8 @@ const ARC := Color(0.50, 0.64, 1.0)  # wyładowania z ilustracji bossa
 const ARC_CORE := Color(0.90, 0.94, 1.0)
 const ARC_STEP_S := 0.06
 const AIM := Vector2(92, 40)
-const JAM: Array[Vector3] = [Vector3(-46, 2, 50), Vector3(44, 5, 56), Vector3(4, 12, 40)]  # od gniazda Maszyny: x, y, rozmiar
+## Płyty od gniazda Maszyny: x, y, rozmiar.
+const JAM: Array[Vector3] = [Vector3(-46, 2, 50), Vector3(44, 5, 56), Vector3(4, 12, 40)]
 const TRAIL := 46.0
 const SHAKE_PX := 2
 const SHAKE_FRAMES := 8
@@ -66,6 +67,7 @@ func _init() -> void:
 
 func setup(layer: Control) -> void:
 	super(layer)
+	_hud.size = TrapFx.AREA  # zerowy rozmiar znika przy wstrząsie ekranu
 	_hub.hud.add_child(_hud)
 
 

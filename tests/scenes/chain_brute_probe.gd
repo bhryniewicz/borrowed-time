@@ -24,6 +24,9 @@ func _fight() -> void:
 	var lead := float(DB.boss_ability(str(_o["boss"]))["lead_s"])
 	while _state().get("phase", "") != "windup" and float(_state()["next_in_s"]) > float(_o["march"]):
 		await get_tree().process_frame
+	for v: VictimSystem.VictimInst in Run.chute.waiting():  # stwory mają dożyć do biegu po uderzeniu
+		if v.boss == &"":
+			v.hp = 1.0e6
 	# tak, żeby uderzył w miejscu --at
 	var px_s := float(DB.balance.get_value("phase.paths.boss_speed_px_s.mini", 0.0))
 	_boss().dist = _dist_of(_boss().path_id, _spots[0]) - px_s * float(_o["march"])
