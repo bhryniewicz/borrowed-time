@@ -3,9 +3,9 @@ import cv2
 import numpy as np
 from mat_look import ss, vn
 
-EKTO = ['#16312b', '#235440', '#3f7d52', '#82c482']       # przygaszona zieleń; najjaśniejsza tylko w jądrze
-PROGI = [.38, .66, .90]
-ODBLASK = '#3c6f55'
+EKTO = ['#15262a', '#20463c', '#3a6a50', '#7fb584']       # przygaszona zieleń; najjaśniejsza tylko w jądrze
+PROGI = [.44, .74, .95]
+ODBLASK = '#35594a'
 PIORUN = ['#6f93ea', '#dfe9ff']
 
 

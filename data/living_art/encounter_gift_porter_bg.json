@@ -9,7 +9,7 @@
   "sway_px": 8,
   "sway_s": 7.5,
   "events": {
-    "doze": {"every_s": 15, "at_s": 4, "hits_s": [3.0, 3.42], "shake_px": 5, "flash": 0.4, "at_px": [405, 600], "flash_px": 110, "ripple_px": 9}
+    "doze": {"every_s": 15, "at_s": 4, "hits_s": [3.0, 3.42], "shake_px": 5, "flash": 0.22, "at_px": [405, 600], "flash_px": 110, "ripple_px": 9}
   },
   "curves": {
     "away": [[0, 0], [0.8, 1], [7.0, 1], [8.6, 0]],
@@ -63,9 +63,9 @@
   ],
   "lights": [
     {"at": [737, 620], "r": 46, "force": 0.55, "halo": 0.8, "rgb": [110, 165, 225], "lit": ["arm", "head", "torso", "chain_r"],
-      "motion": [{"light": 0.55}, {"do": "roam", "every_s": 1.5, "light": 0.3}, {"do": "roam", "every_s": 0.4, "light": 0.1}, {"event": "doze", "keys": "flare", "light": 0.9}]},
+      "motion": [{"light": 0.55}, {"do": "roam", "every_s": 1.5, "light": 0.3}, {"do": "roam", "every_s": 0.4, "light": 0.1}, {"event": "doze", "keys": "flare", "light": 0.55}]},
     {"at": [480, 510], "r": 120, "force": 0.22, "halo": 0.5, "rgb": [90, 140, 200],
-      "motion": [{"light": 0.5}, {"do": "sway", "every_s": 6, "light": 0.5}, {"event": "doze", "keys": "flare", "light": 0.6}]},
+      "motion": [{"light": 0.5}, {"do": "sway", "every_s": 6, "light": 0.5}, {"event": "doze", "keys": "flare", "light": 0.25}]},
     {"at": [1518, 690], "r": 46, "force": 0.3, "halo": 0.5, "rgb": [120, 60, 140],
       "motion": [{"light": 0.4}, {"do": "roam", "every_s": 2.5, "light": 0.5}]}
   ],
@@ -75,10 +75,10 @@
     {"from": [520, 690, 330, 10], "go": [60, 130], "size": [60, 150], "n": 14, "life_s": 9, "alpha": 0.3, "rgb": [66, 84, 122], "over": true, "seed": 2},
     {"from": [620, 920, 620, 16], "go": [170, -130], "size": [90, 190], "n": 20, "life_s": 11, "alpha": 0.5, "rgb": [58, 62, 90], "over": true, "seed": 3},
     {"from": [1180, 780, 200, 40], "go": [90, -260], "size": [80, 180], "n": 10, "life_s": 12, "alpha": 0.25, "rgb": [62, 78, 110], "seed": 4},
-    {"from": [420, 655, 50, 6], "go": [-20, -90], "size": [30, 110], "n": 8, "life_s": 3.5, "event": "doze", "delay_s": 3.0, "spread_s": 0.5, "alpha": 0.3, "over": true, "seed": 5}
+    {"from": [420, 655, 50, 6], "go": [-20, -90], "size": [50, 140], "n": 7, "life_s": 3.5, "event": "doze", "delay_s": 3.0, "spread_s": 0.7, "alpha": 0.17, "over": true, "seed": 5}
   ],
   "bits": [
-    {"kind": "glow", "from": [530, 560, 220, 90], "go": [30, -130], "size": [12, 8], "n": 18, "life_s": 9, "alpha": 0.32, "add": 1, "rgb": [140, 185, 235], "roam_px": 24, "over": true},
-    {"kind": "glow", "from": [737, 600, 10, 8], "go": [10, -150], "size": [16, 7], "n": 9, "life_s": 2.8, "event": "doze", "delay_s": 3.05, "spread_s": 0.8, "alpha": 0.5, "add": 1, "rgb": [150, 200, 245], "roam_px": 26, "over": true, "seed": 1}
+    {"kind": "glow", "from": [530, 560, 220, 90], "go": [30, -130], "size": [26, 15], "n": 14, "life_s": 9, "alpha": 0.15, "add": 1, "rgb": [140, 185, 235], "roam_px": 24, "under": "torso"},
+    {"kind": "glow", "from": [737, 600, 10, 8], "go": [10, -150], "size": [34, 14], "n": 6, "life_s": 3.2, "event": "doze", "delay_s": 3.05, "spread_s": 1.8, "alpha": 0.24, "add": 1, "rgb": [150, 200, 245], "roam_px": 26, "over": true, "seed": 1}
   ]
 }

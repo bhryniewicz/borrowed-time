@@ -13307,7 +13307,7 @@
       "file": "assets/sprites/v3/encounter/encounter_wager_arm.png",
       "size": [
         142,
-        201
+        223
       ],
       "scale": 1,
       "frames": 1,
@@ -13319,16 +13319,16 @@
       "filter": "linear",
       "art_box": [
         536,
-        497,
+        475,
         142,
-        201
+        223
       ]
     },
     {
       "id": "encounter_wager_hand",
       "file": "assets/sprites/v3/encounter/encounter_wager_hand.png",
       "size": [
-        83,
+        84,
         143
       ],
       "scale": 1,
@@ -13340,9 +13340,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        600,
+        598,
         388,
-        83,
+        84,
         143
       ]
     },
@@ -13513,7 +13513,7 @@
       "file": "assets/sprites/v3/encounter/encounter_gift_porter_torso.png",
       "size": [
         254,
-        152
+        141
       ],
       "scale": 1,
       "frames": 1,
@@ -13525,16 +13525,16 @@
       "filter": "linear",
       "art_box": [
         399,
-        525,
+        536,
         254,
-        152
+        141
       ]
     },
     {
       "id": "encounter_gift_porter_head",
       "file": "assets/sprites/v3/encounter/encounter_gift_porter_head.png",
       "size": [
-        139,
+        161,
         159
       ],
       "scale": 1,
@@ -13546,9 +13546,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        482,
+        460,
         471,
-        139,
+        161,
         159
       ]
     },

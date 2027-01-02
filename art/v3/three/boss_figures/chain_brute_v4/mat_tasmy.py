@@ -32,7 +32,7 @@ NOTE = {
     'attack': 'cios: kula daleko za plecy, potem szeroko w przód; hit_frame = uderzenie',
     'hit': 'trafienie: odrzut w tył, głowa i kable odskakują',
     'charge': 'zapowiedź walnięcia: 0–5 unosi pięść z kulą, 6–11 pętla drżenia, 12–15 pięść leci w dół; prowadzi scripts/ui/boss_fx/chain_brute.gd',
-    'vent': 'walnięcie: 0 = pięść w posadzce, 0–7 przy ziemi (cofa się w kadrze o drogę marszu 35 px/s, więc stoi na posadzce), 8–15 wstaje i dogania krokiem; prowadzi scripts/ui/boss_fx/chain_brute.gd',
+    'vent': 'walnięcie: 0 = pięść w posadzce, 0–7 przy ziemi (cofa się w kadrze o drogę marszu 45 px/s, więc stoi na posadzce), 8–15 wstaje i dogania krokiem; prowadzi scripts/ui/boss_fx/chain_brute.gd',
     'die': 'śmierć: wyładowanie wraca w niego, kula wypada z pięści, kolana puszczają, pada na twarz (hit_frame), światło gaśnie i rozpad'}
 
 

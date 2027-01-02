@@ -3,7 +3,9 @@
 # Demon za stołem: moneta z poświatą, dłoń, przedramię, głowa; stosy monet na blacie, widownia za mgłą, wskazówki zegara.
 import sys
 
-from kit import Picture, grown
+import numpy as np
+
+from kit import Picture, blur, grown
 
 P = Picture("encounter_wager_bg")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
@@ -12,13 +14,14 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else None
 HAND = [(608, 398), (622, 402), (638, 397), (652, 405), (668, 422), (672, 446), (676, 462), (669, 478), (660, 494),
         (649, 506), (647, 530), (616, 530), (615, 505), (612, 480), (611, 470), (606, 450), (606, 434), (618, 433),
         (624, 424), (632, 419), (622, 416), (610, 410)]
-ARM = [(562, 588), (571, 572), (578, 556), (594, 538), (600, 524), (607, 508), (647, 506), (646, 522), (657, 533),
+ARM = [(562, 588), (571, 572), (578, 556), (594, 538), (600, 524), (607, 510), (610, 484), (662, 484),
+       (652, 506), (647, 522), (657, 533),
        (670, 556), (667, 580), (661, 602), (651, 616), (651, 640), (639, 660), (633, 678), (626, 692), (540, 692),
        (550, 640)]
 HEAD = [(332, 262), (336, 240), (348, 222), (364, 213), (380, 216), (382, 228), (368, 228), (361, 240), (361, 256),
         (369, 266), (386, 274), (402, 284), (410, 284), (408, 272), (418, 268), (432, 276), (443, 290), (456, 300),
         (466, 313), (471, 312), (471, 294), (477, 280), (489, 262), (494, 246), (506, 246), (505, 290), (503, 328),
-        (492, 343), (476, 354), (474, 374), (464, 380), (462, 394), (450, 410), (441, 434), (424, 440), (412, 446),
+        (492, 343), (476, 354), (472, 374), (462, 380), (458, 394), (446, 410), (438, 432), (424, 440), (412, 446),
         (376, 448), (364, 400), (354, 362), (344, 336), (340, 322), (348, 315), (366, 328), (370, 318), (352, 302),
         (338, 284)]
 STACK_A = [(684, 620), (694, 611), (716, 608), (736, 611), (745, 622), (745, 690), (688, 690)]
@@ -41,6 +44,13 @@ CLOCK = P.disc(1238, 120, 200)
 
 # --- 2. wycinki od najbliższego widza ---
 P.cut("coin", P.disc(626, 389, 75), behind=P.poly(HAND), kind="glow")
+# po zdjęciu blasku dłoń zostaje fioletowa z żółtym palcem – wyrównanie do barwy jej nieoświetlonej części
+palm = P.plate[470:500, 622:655].reshape(-1, 3).mean(0)
+grey = P.plate.mean(-1, keepdims=True)
+tone = palm * np.clip(grey / palm.mean(), 0.9, 1.35)
+k = blur(P.poly(HAND), 1.5)[..., None] * np.clip((468 - P.Y) / 20, 0, 1)[..., None]
+k = k * np.clip((95 - grey) / 30, 0, 1) * np.where(P.Y < 416, 0.6, 0.9)[..., None]
+P.plate = P.plate * (1 - k) + tone * k
 P.cut("hand", HAND, behind=P.poly(ARM))
 P.cut("arm", ARM, behind=TRUNK)
 P.cut("stack_a", STACK_A, behind=TABLE)
@@ -55,7 +65,9 @@ P.cut("hour", P.line([(1232, 92), (1212, 100), (1190, 122)], 44), kind="haze")
 # --- 3. mapy tego, co zostaje na płycie ---
 P.depth(0.15, 0.42, [(0.25, PILLARS), (0.45, SEAT), (0.55, grown(TRUNK, 20)), (0.62, TABLE), (0.5, RIGHT)])
 P.breathe(TRUNK, x=380, still_y=(500, 665), reach=24)
-P.mist(up=P.poly([(185, 690), (185, 0), (750, 0), (750, 690)]), side=1.0 * (P.X > 750),
+# wąski prześwit za dłonią: słabszy bieg, inaczej mgła ciągnie tam ciemną smugę z filaru
+NARROW = 1 - 0.65 * np.clip((P.X - 620) / 50, 0, 1)
+P.mist(up=P.poly([(185, 690), (185, 0), (750, 0), (750, 690)]) * NARROW, side=1.0 * (P.X > 750),
        hold=[FRONT, PILLARS, RIGHT, CLOCK])
 P.shine((1 - FRONT) * (1 - PILLARS) * (1 - RIGHT), soft=20)
 P.smoke_room((FRONT, 0.75), (RIGHT, 0.6), (PILLARS, 0.45))

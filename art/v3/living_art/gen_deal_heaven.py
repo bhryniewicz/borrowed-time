@@ -52,15 +52,11 @@ rgb2 = cv2.warpAffine(rgb * (a * seen)[..., None], turn, (P.W, P.H)) / np.maximu
 mine = (a * seen)[..., None]
 whole = np.maximum(a * seen, a2)
 rgb = np.clip((rgb * mine + rgb2 * a2[..., None]) / np.maximum(mine + a2[..., None], 0.004), 0, 255)
-# przy poziomie obręcz ginie w jasnej mgle: dopełnia ją jej własny średni przekrój
-full = np.zeros_like(whole)
-for r in range(86, 114):
-    at = np.abs(dist - r) < 0.75
-    full[at] = (whole * at).sum() / at.sum()
-full *= np.float32(np.abs(dist - 100) < 14)
-ring = (rgb * (whole * (dist < 112) * (dist > 88))[..., None]).sum((0, 1)) / (whole * (dist < 112) * (dist > 88)).sum()
-k = smooth(0.0, 0.1, full - whole)[..., None]
-P.layers[-1] = (name, rgb * (1 - k) + ring * k, np.maximum(whole, full))
+# przy poziomie obręcz ginie w jasnej mgle: wąski pierścień domyka ją tylko tam; barwa jednolita (sam blask)
+flat = np.minimum(np.abs(angle), 180 - np.abs(angle))
+gap = blur(np.float32(np.abs(dist - 99) < 5), 1.5) * (1 - smooth(18, 34, flat)) * 0.3
+whole = np.maximum(whole, gap)
+P.layers[-1] = (name, np.ones_like(rgb) * np.float32([244, 224, 190]), np.minimum(whole * 1.25, 1))
 
 ball = P.disc(1537, 584, 30)
 band = P.line([(1438, 600), (1470, 594), (1505, 589), (1540, 585), (1580, 582), (1615, 584), (1643, 588)], 36)
@@ -75,11 +71,12 @@ WINDOWS = P.poly([(50, 210), (82, 210), (82, 320), (50, 320)], [(715, 320), (790
                  [(980, 650), (1075, 650), (1075, 820), (980, 830)])
 glass = WINDOWS * smooth(120, 170, np.float32(light))
 P.depth(0.15, 0.4, [(0.55, np.maximum(body, P.poly(HEAD))), (0.6, ARMREST), (0.68, STEPS)])
-P.breathe(np.maximum(body, P.poly(HEAD)), x=400, still_y=(560, 690), reach=24)
+P.breathe(np.maximum(body, P.poly(HEAD)) * (P.X < 585), x=400, still_y=(560, 690), reach=24)
 P.mist(up=P.poly([(150, 0), (720, 0), (720, 480), (860, 520), (860, 800), (640, 760), (460, 740), (460, 690), (210, 420)]),
        side=P.poly([(860, 560), (1180, 420), (1350, 300), (1672, 200), (1672, 680), (1450, 760), (1200, 830), (960, 825)]),
        hold=[STEPS, grown(WINDOWS, 4), ARMREST, P.disc(*GLOBE, 118)])
-P.shine(1 - STEPS, soft=20)
+ARM = P.poly([(560, 540), (640, 575), (690, 595), (770, 640), (850, 675), (850, 800), (460, 760), (440, 690)])
+P.shine((1 - STEPS) * (1 - grown(ARM, 8)) * (1 - 0.8 * np.maximum(smooth(120, 175, np.float32(light)), P.disc(*HUB, 110))), soft=16)
 P.glow(glass)
 P.smoke_room((STEPS, 0.35), (ARMREST, 0.3))
 P.save(OUT)
