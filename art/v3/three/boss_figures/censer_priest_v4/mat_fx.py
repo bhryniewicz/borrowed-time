@@ -68,14 +68,14 @@ def leczenie():
 
 
 def ikona():
-    lancuch = [(kolo(48, y, 5.5, 6.5) & ~kolo(48, y, 2.2, 3), '#9a8a7c', True) for y in (11, 22)]
-    pokrywa = w((48, 26), (55, 32), (54, 36), (64, 42), (70, 50), (26, 50), (32, 42), (42, 36), (41, 32))
-    zar = w((29, 51), (67, 51), (66, 62), (30, 62))
-    czasza = kolo(48, 62, 26, 20) & (YY * 96 / S > 62) | w((43, 80), (53, 80), (48, 91))
-    krata = w((40, 50), (43, 50), (43, 63), (40, 63)) | w((53, 50), (56, 50), (56, 63), (53, 63))
-    lewo = XX * 96 / S < 42
-    return znak(lancuch + [(zar, '#ee7a2a', True), (w((43, 51), (53, 51), (53, 62), (43, 62)), '#ffd890', False), (krata, '#38232a', False), (czasza, '#694a42', True), (czasza & lewo, '#9c7656', False),
-                           (pokrywa, '#694a42', True), (pokrywa & lewo, '#9c7656', False)], 36)
+    lancuch = [(kolo(48, 10, 8, 8) & ~kolo(48, 10, 3.4, 3.4), '#c4b4a0', True)]
+    pokrywa = w((42, 17), (54, 17), (58, 26), (72, 36), (80, 46), (16, 46), (24, 36), (38, 26))
+    zar = w((18, 46), (78, 46), (76, 60), (20, 60))
+    czasza = kolo(48, 58, 37, 24) & (YY * 96 / S > 58) | w((40, 79), (56, 79), (48, 93))
+    krata = w((34, 46), (39, 46), (39, 60), (34, 60)) | w((57, 46), (62, 46), (62, 60), (57, 60))
+    lewo = XX * 96 / S < 44
+    return znak(lancuch + [(zar, '#f4913f', True), (w((39, 46), (57, 46), (57, 60), (39, 60)), '#ffe6a0', False), (krata, '#38232a', False), (czasza, '#94602f', True), (czasza & lewo, '#c99247', False),
+                           (pokrywa, '#94602f', True), (pokrywa & lewo, '#c99247', False)], 42)
 
 
 if __name__ == '__main__':

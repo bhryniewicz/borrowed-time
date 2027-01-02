@@ -23,17 +23,17 @@ const INK_W := 3.0
 const INK_SIDES := 6
 const PUFFS := 46  # niski dym w zasięgu
 const PUFF_S := 3.6
-const PUFF_PX := Vector2(70, 150)
+const PUFF_PX := Vector2(120, 230)
 const STILL_U := 0.35
-const FLOOR_A := 0.34
+const FLOOR_A := 0.5
 const WAVE := 30  # kłęby pierścienia przy wybiciu
 const WAVE_S := 0.75
 const WAVE_FADE_S := 0.45
-const WAVE_PX := 120.0
-const WAVE_A := 0.8
+const WAVE_PX := 175.0
+const WAVE_A := 0.9
 const TRAIL_STEP_S := 0.07
 const TRAIL_S := 0.8
-const TRAIL_PX := Vector2(26, 64)
+const TRAIL_PX := Vector2(46, 100)
 const TRAIL_RISE := 46.0
 const TRAIL_A := 0.62
 const RIM_DASHES := 72
@@ -54,7 +54,6 @@ var _trail: Array[Dictionary] = []  # {at, t, i}
 var _trail_t := 0.0
 var _born := 0
 var _signs: Array[Dictionary] = []  # {id, at, text, t}
-var _hp: Dictionary = {}  # id stwora → ranny
 var _clouds := {}  # &"floor", &"wave", &"trail" → CanvasGroup
 var _light := Control.new()
 var _glow := GradientTexture2D.new()
@@ -112,9 +111,6 @@ func update(snap: Dictionary) -> void:
 	var delta := get_process_delta_time()
 	var fig: BossFigure = _hub.boss()
 	_reach = float(_s.get("smoke_px", _reach))
-	_hp.clear()
-	for v: Dictionary in snap.get("victims", []):
-		_hp[int(v.get("id", -1))] = float(v.get("hp", 0)) < float(v.get("hp_max", 0))
 	if fig != null:
 		_face = fig.face
 		_pose(fig)
@@ -317,7 +313,7 @@ func _draw_rim() -> void:
 func _draw() -> void:
 	if _swinging():
 		for id: int in _s.get("creatures", []):
-			if bool(_hp.get(id, false)):
+			if _hurt(id):
 				_sign(_over(id), SIGN_PX.x, "")
 	for row in _signs:
 		var now := _over(int(row["id"]))
@@ -325,6 +321,12 @@ func _draw() -> void:
 			row["at"] = now
 		var u := 0.0 if Settings.reduce_motion else 1.0 - pow(1.0 - float(row["t"]) / SIGN_S, 2.0)
 		_sign((row["at"] as Vector2) + Vector2(0, -SIGN_RISE * u), SIGN_PX.y, str(row["text"]))
+
+
+## Ranny stwór na sali: kadzielnica go uleczy.
+func _hurt(id: int) -> bool:
+	var d: Damned = _hub.wall.figure(id)
+	return d != null and float(d.victim.get("hp", 0)) < float(d.victim.get("hp_max", 0))
 
 
 ## Miejsce nad głową stwora, a dla −1 obok głowy bossa.

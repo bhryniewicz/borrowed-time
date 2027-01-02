@@ -6,7 +6,7 @@
   "jump_px": 230,
   "targets_max": 3,
   "disable_s": 4,
-  "icon_discharge": "icon_machine_fear_condenser",
+  "icon_discharge": "boss_fx_storm_wraith_icon",
   "icon_chain": "icon_state_off",
   "preview_discharge_text_key": "BOSS_STORM_WRAITH_DISCHARGE",
   "preview_chain_text_key": "BOSS_STORM_WRAITH_CHAIN",

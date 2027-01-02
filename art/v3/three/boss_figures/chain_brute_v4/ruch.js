@@ -44,5 +44,5 @@ export function pose(name, t) {
   const q = keys({ ...b, hip: [-.3, 4.0], lean: -.12, zap: 1.4, stray: 1, head: -.1 }, [[4, { hip: [-.4, 4.1], lean: -.24, head: -.26, ball: [-4.2, 8.0, 1.9], handC: [4.3, 5.4, .3], stray: 1.4, sway: -1, heat: 1.6 }], [6, { ball: [-4.3, 7.0, 1.9] }], [9.5, { hip: [-.2, 2.3], lean: .22, head: .14, handC: [3.6, 1.6, .2], legN: [-1.9, 0], legF: [1.7, 0], ball: [-4.9, 1.38, 1.9], stray: .5, zap: .9, sway: .8 }, 1], [11.5, { lean: .30 }],
     [14, { hip: [.1, 1.75], lean: 1.12, head: -.35, handC: [5.9, .8, .2], coat: -.6, ball: [-5.3, 1.38, 1.9], stray: 0, zap: .5, flare: .5 }, 1], [16, { lean: 1.07, flare: 0 }], [18, { lean: 1.14, hip: [.15, 1.6], zap: 0, heat: .8 }], [21, { heat: 0 }]], t);
   if (t < 5) { q.hip = add(q.hip, shake(t, .06)); q.mast += shake(t, .02); }
-  if (t > 6) q.free = lin([-3.5, 7.2, 1.6], [1.6, .85, 2.0], sm((t - 6) / 8)); q.ball = add(q.ball, 0, .35 * Math.max(0, S(clamp((t - 9.5) / 2.5) * Math.PI))); q.head += .12 * jolt(t, 14, 1.8, .5); q.dis = Math.max(0, (t - 15.5) / 7.3); return run(q);
+  if (t > 6) q.free = lin([-3.5, 7.2, 1.6], [1.6, .85, 2.0], sm((t - 6) / 8)); q.ball = add(q.ball, 0, .35 * Math.max(0, S(clamp((t - 9.5) / 2.5) * Math.PI))); q.head += .12 * jolt(t, 14, 1.8, .5); q.dis = Math.max(0, (t - 16.5) / 6.9); return run(q);
 }

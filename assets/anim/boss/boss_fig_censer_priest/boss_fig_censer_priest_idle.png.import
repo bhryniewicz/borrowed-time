@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://skyjix635myk"
-path="res://.godot/imported/room_crypt.png-58c468bb12666853634b7e629009891d.ctex"
+uid="uid://b7eb7og2rwj3k"
+path="res://.godot/imported/boss_fig_censer_priest_idle.png-157584aa036773a79fd30f58f6427ae1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/cellar/room_crypt.png"
-dest_files=["res://.godot/imported/room_crypt.png-58c468bb12666853634b7e629009891d.ctex"]
+source_file="res://assets/anim/boss/boss_fig_censer_priest/boss_fig_censer_priest_idle.png"
+dest_files=["res://.godot/imported/boss_fig_censer_priest_idle.png-157584aa036773a79fd30f58f6427ae1.ctex"]
 
 [params]
 

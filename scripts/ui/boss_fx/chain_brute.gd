@@ -17,9 +17,10 @@ const CRACK := &"boss_fx_chain_brute_crack"
 const SLAM_ICON := &"boss_fx_chain_brute_icon"
 const RUSH_ICON := &"boss_fx_chain_brute_icon_rush"
 const KINDS := 4
-const RINGS := 5
-const SLAB_GAP := 76.0
-const SLAB_PX := Vector2(62, 62)
+const RINGS := 4
+const SLAB_GAP := 92.0
+const SLAB_PX := Vector2(88, 88)
+const FLOOR := Rect2(20, 250, 1330, 830)  # posadzka sali; na ścianie płyty nie wyrastają
 const WAVE_S := 0.55  # tyle fala idzie do brzegu
 const POP_S := 0.08
 const SLAB_S := 0.5
@@ -194,6 +195,8 @@ func _draw_wave() -> void:
 		var up := minf(e / POP_S, 1.0) * (1.0 - smoothstep(SLAB_S * 0.4, SLAB_S, e))
 		for i in n:
 			var at := _hit_at.lerp(_center, u) + Vector2.from_angle(TAU * (i + 0.5 * (k % 2)) / n) * r
+			if not FLOOR.has_point(at):
+				continue
 			slabs.append([at, up * (0.75 + 0.25 * fposmod(i * 0.618, 1.0)), (i + k) % KINDS])
 	slabs.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Vector2).y < (b[0] as Vector2).y)
 	for s in slabs:
@@ -221,9 +224,9 @@ func _arc(at: Vector2, r: float) -> void:
 		for j in 8:
 			var a := TAU * (part + j / 9.0) / 6.0 + seed_k * 0.4
 			line.append(at + Vector2.from_angle(a) * (r + (_hash(part * 8 + j, seed_k) - 0.5) * 26.0))
-		_ground.draw_polyline(line, Color(Pal.VOID, 0.6), 9.0, true)
-		_ground.draw_polyline(line, ARC, 5.0, true)
-		_ground.draw_polyline(line, ARC_CORE, 2.0, true)
+		_ground.draw_polyline(line, Color(Pal.VOID, 0.6), 12.0, true)
+		_ground.draw_polyline(line, ARC, 7.0, true)
+		_ground.draw_polyline(line, ARC_CORE, 3.0, true)
 
 
 func _hash(i: int, k: float) -> float:

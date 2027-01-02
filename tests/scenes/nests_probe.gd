@@ -134,7 +134,7 @@ func _rooms() -> void:
 		hub.call(&"show_floor", i + 1)
 		await _wait(0.5)
 		await _shot("sala_%d" % (i + 1))
-	(get_tree().root.find_child("Floor", true, false) as FloorView).set_art(&"room_floor_abyss")
+	(get_tree().root.find_child("Floor", true, false) as FloorView).set_art(&"room_floor_abyss_v3")
 	await _wait(0.3)
 	await _shot("sala_dno")
 	_nests.mode.cancel()

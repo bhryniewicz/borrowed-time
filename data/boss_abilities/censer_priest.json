@@ -6,8 +6,8 @@
   "heal_pct": 25,
   "boss_heal_pct": 0.5,
   "boss_heal_max_pct": 2,
-  "icon_smoke": "icon_repair",
-  "icon_boss_heal": "icon_kill",
+  "icon_smoke": "boss_fx_censer_priest_icon",
+  "icon_boss_heal": "boss_fx_censer_priest_heal",
   "preview_smoke_text_key": "BOSS_CENSER_PRIEST_SMOKE",
   "preview_boss_text_key": "BOSS_CENSER_PRIEST_SELF",
   "warn_text_key": "BOSS_CENSER_PRIEST_WARN"

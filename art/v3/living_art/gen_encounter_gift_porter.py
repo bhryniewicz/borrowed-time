@@ -49,7 +49,7 @@ ROOM = P.poly([(290, 362), (700, 362), (780, 385), (780, 668), (360, 668), (360,
 AROUND = np.maximum(grown(BODY, 12), 1 - ROOM)  # pod postacią ma być tylko poświata okienka
 
 P.cut("flame", P.poly([(722, 600), (752, 600), (752, 636), (722, 636)]), kind="glow", grow=3)
-SHELF = np.maximum(np.float32(P.Y > 666), P.poly([(200, 556), (358, 556), (358, 600), (353, 604), (353, 680), (200, 680)]))  # lada i skrzynia
+SHELF = np.maximum(np.float32(P.Y > 652), P.poly([(200, 556), (358, 556), (358, 600), (353, 604), (353, 680), (200, 680)]))  # lada i skrzynia
 P.cut("bell", BELL, avoid=np.maximum(grown(BODY, 8), 1 - ROOM) * (1 - SHELF), behind=np.maximum(P.poly(TORSO), SHELF), edge=2,
       feather=1.5, soft=1.5)
 P.cut("chain_l", CHAIN_L, kind="haze", avoid=P.Y > 555, grow=3)

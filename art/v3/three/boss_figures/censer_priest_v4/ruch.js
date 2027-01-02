@@ -53,7 +53,7 @@ const base = { idle, walk, charge, vent,
       [6, { dx: b.dx, lean: .1, crouch: .9, headR: -.05 }], [7, { fall: .06, armL: -.2, foreL: 0, curlL: .2, armR: 0 }], [9, { fall: .30, lean: .4, headR: -.2, crouch: .9 }], [12, { fall: .74, crouch: .45, armL: .5, foreL: .2 }], [13, { fall: .93, crouch: .1, headR: -.40, headX: .25, headY: -.14 }], [14, { fall: .97 }], [15, { fall: .89 }], [17, { fall: .97 }], [23, { fall: 1, headR: -.5, headY: -.24 }]], t);
     q.ph = b.ph + t / 24 * 5; q.flick = t / 24 * 2; q.amp = .08 * (1 - sm(t / 18)); q.blood = t < 9 ? t * 1.35 : -1; q.wheel = t < 8 ? t * t * .035 : 2.24 + .30 * sm((t - 8) / 9) * 2;
     q.heat = t < 4 ? 1 : t < 6 ? .6 : t < 8 ? .95 : t < 14 ? .6 : t < 15.5 ? 1.3 : Math.max(0, .8 - (t - 15.5) * .13); q.free = t > 7 ? t - 7 : -1;
-    if (t > 8) { const u = (t - 8) / 6, H = 9.5, G = 1.66; q.drop = 1; let y = H + (G - H) * u * u; if (u > 1) { const s = (t - 14) / 2.6; y = G + (s < 1 ? .34 * 4 * s * (1 - s) : 0); } q.wheelY = y; q.wheelX = -.16 - 1.0 * sm((t - 8) / 12); }
+    if (t > 8) { const u = (t - 8) / 6, H = 7.2, G = 1.66; q.drop = 1; let y = H + (G - H) * u * u; if (u > 1) { const s = (t - 14) / 2.6; y = G + (s < 1 ? .34 * 4 * s * (1 - s) : 0); } q.wheelY = y; q.wheelX = .28 - 1.44 * sm((t - 8) / 12); }
     { const u = clamp((t - 8.5) / 7.5, 0, 1), k = (t - 16) / 2; q.staffF = 1.5 * u * u * u - (k > 0 && k < 1 ? .05 * 4 * k * (1 - k) : 0); }
     return q; } };
 // --- wahadła taśm jednorazowych

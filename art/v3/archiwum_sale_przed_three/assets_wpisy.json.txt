@@ -1,0 +1,154 @@
+[
+  {
+    "id": "room_floor_crypt_v2",
+    "file": "assets/sprites/v3/cellar/room_crypt_v2.webp",
+    "size": [
+      3096,
+      2160
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 0.50318,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards_v2.py",
+    "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Krypta Założycieli”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_crypt)"
+  },
+  {
+    "id": "room_wall_crypt_v2",
+    "file": "assets/sprites/v3/cellar/room_crypt_v2.webp",
+    "size": [
+      3096,
+      310
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 0.50318,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards_v2.py",
+    "note": "pas niższej ściany (górne 310 wierszy), piętro „Krypta Założycieli”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_crypt)",
+    "region": [
+      0,
+      0,
+      3096,
+      310
+    ]
+  },
+  {
+    "id": "room_floor_abyss_v2",
+    "file": "assets/sprites/v3/cellar/room_abyss_v2.webp",
+    "size": [
+      3096,
+      2160
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 0.50318,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards_v2.py",
+    "note": "ostra plansza sali z niższą ścianą (150 px kadru zamiast 232), plik 2×, piętro „Otchłań”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_floor_abyss)"
+  },
+  {
+    "id": "room_wall_abyss_v2",
+    "file": "assets/sprites/v3/cellar/room_abyss_v2.webp",
+    "size": [
+      3096,
+      310
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 0.50318,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards_v2.py",
+    "note": "pas niższej ściany (górne 310 wierszy), piętro „Otchłań”; wybiera transitions/_hub.gd BOARD („” = dawna plansza room_wall_abyss)",
+    "region": [
+      0,
+      0,
+      3096,
+      310
+    ]
+  },
+  {
+    "id": "room_floor_crypt",
+    "file": "assets/sprites/v3/cellar/room_crypt.png",
+    "size": [
+      1548,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1.00636,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards.py",
+    "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Krypta Założycieli” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+  },
+  {
+    "id": "room_wall_crypt",
+    "file": "assets/sprites/v3/cellar/room_crypt.png",
+    "size": [
+      1548,
+      184
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1.00636,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards.py",
+    "note": "pas ściany (górne 184 wiersze) planszy piętra „Krypta Założycieli” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+    "region": [
+      0,
+      0,
+      1548,
+      184
+    ]
+  },
+  {
+    "id": "room_floor_abyss",
+    "file": "assets/sprites/v3/cellar/room_abyss.png",
+    "size": [
+      1548,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1.00636,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards.py",
+    "note": "płaska plansza sali walki z góry, bez gniazd, piętra „Otchłań” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4"
+  },
+  {
+    "id": "room_wall_abyss",
+    "file": "assets/sprites/v3/cellar/room_abyss.png",
+    "size": [
+      1548,
+      184
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Ekrany",
+    "filter": "linear",
+    "display_scale": 1.00636,
+    "status": "placeholder",
+    "source": "art/v3/gen_room_boards.py",
+    "note": "pas ściany (górne 184 wiersze) planszy piętra „Otchłań” (transitions/_hub.gd ROOMS); kadr i skala jak cellar_*_v4",
+    "region": [
+      0,
+      0,
+      1548,
+      184
+    ]
+  }
+]

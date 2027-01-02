@@ -1,0 +1,22 @@
+{
+  "_opis": "Krypta założycieli (piętra 4 i 7): chłodny fiolet. Role materiałów jak w kaplica.json: zielen = kość, wegiel = ryt, papier = stary wosk; zar = chłodny płomyk ogarka, lampa = zimne światło.",
+  "ziarno": 17,
+  "barwy": {
+    "fuga": ["#100e1a", "#141220", "#191626"],
+    "posadzka": ["#232130", "#322e42", "#403b52"],
+    "mur": ["#1e1b2a", "#2d293d", "#3e384f"],
+    "ciosy": ["#252234", "#39354b", "#4e4862"],
+    "zelazo": ["#14131e", "#272638", "#44435a"],
+    "mosiadz": ["#2f2a34", "#564c52", "#7c6d68"],
+    "czern": ["#0c0a14", "#0f0d18", "#131020"],
+    "zar": ["#6f78c8", "#a3aaf0", "#dfe2ff"],
+    "lampa": ["#8883cf", "#bbb5f0", "#e9e5ff"],
+    "wegiel": ["#171426", "#1e1a30", "#26223a"],
+    "zielen": ["#45415a", "#696380", "#8d869c"],
+    "papier": ["#45405a", "#686078", "#8b8296"]
+  },
+  "odmiany": ["#5b5d78", "#665a78", "#605f7a", "#6a5f74", "#585c74"],
+  "plamy": [
+    [300, 470, 120, 30, 0.3, "#2c2b3a"], [980, 560, 140, 34, 0.26, "#2c2b3a"], [520, 820, 150, 34, 0.26, "#2c2b3a"], [1200, 300, 90, 22, 0.35, "#2c2b3a"], [700, 330, 90, 18, 0.35, "#2c2b3a"]
+  ]
+}

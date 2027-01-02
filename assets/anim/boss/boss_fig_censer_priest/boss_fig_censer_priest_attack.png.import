@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkcrp7o5dn1wl"
-path="res://.godot/imported/room_abyss_v2.webp-5332ff572828a0792dff1c8bda1b8903.ctex"
+uid="uid://up06xf4a11np"
+path="res://.godot/imported/boss_fig_censer_priest_attack.png-a2028bd29a7a42d82649183c55e7c199.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/cellar/room_abyss_v2.webp"
-dest_files=["res://.godot/imported/room_abyss_v2.webp-5332ff572828a0792dff1c8bda1b8903.ctex"]
+source_file="res://assets/anim/boss/boss_fig_censer_priest/boss_fig_censer_priest_attack.png"
+dest_files=["res://.godot/imported/boss_fig_censer_priest_attack.png-a2028bd29a7a42d82649183c55e7c199.ctex"]
 
 [params]
 

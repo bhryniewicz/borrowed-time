@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpsfqc832d41a"
-path="res://.godot/imported/room_crypt_v2.webp-60d715e27aa6e4edd58fa82febf94a53.ctex"
+uid="uid://ds3uwe4tw5r4g"
+path="res://.godot/imported/boss_fig_chain_brute_hit.png-830bba4a3290db6d078b2c7d377cc973.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/cellar/room_crypt_v2.webp"
-dest_files=["res://.godot/imported/room_crypt_v2.webp-60d715e27aa6e4edd58fa82febf94a53.ctex"]
+source_file="res://assets/anim/boss/boss_fig_chain_brute/boss_fig_chain_brute_hit.png"
+dest_files=["res://.godot/imported/boss_fig_chain_brute_hit.png-830bba4a3290db6d078b2c7d377cc973.ctex"]
 
 [params]
 

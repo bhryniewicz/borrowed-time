@@ -247,6 +247,12 @@ export function barrel(x, z, r = 30, h = 62) {
   for (const t of [0.2, 0.78]) rod(V(x, h * t - 3, z), V(x, h * t + 3, z), r * 1.03, 'zelazo', { v: 0, seg: 40 });
 }
 export const lump = (x, y, z, r, mat = 'wegiel') => add(new T.IcosahedronGeometry(r, 0), mat, { p: V(x, y, z), r: [rnd(0, 3), rnd(0, 3), 0] });
+/** Obrót gotowego klocka: wszystko, co doda `make`, kręci się o `a` rad wokół pionu w punkcie `p`. */
+export function spin(make, p, a) {
+  const n = sc.children.length; make();
+  const m = new T.Matrix4().makeTranslation(p.x, 0, p.z).multiply(new T.Matrix4().makeRotationY(a)).multiply(new T.Matrix4().makeTranslation(-p.x, 0, -p.z));
+  for (const o of sc.children.slice(n)) o.applyMatrix4(m);
+}
 export { T };
 
 // ---- bufory

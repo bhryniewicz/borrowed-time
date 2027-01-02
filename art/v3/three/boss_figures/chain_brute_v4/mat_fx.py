@@ -14,7 +14,7 @@ sys.path.insert(0, HERE + '/../_mat')
 from mat_look import blur, disk, hx  # noqa: E402
 
 K, TUSZ = 4, hx('#0d0b12')
-KAMIEN = ['#211f2d', '#3b394c', '#5f5c74']
+KAMIEN = ['#242233', '#4a475e', '#84809c']
 SKORA, KOSC = ['#1c1a29', '#353350', '#565577'], ['#4b4352', '#877c8b', '#b9aeb6']
 PRAD = ['#3553b8', '#7fa2ff', '#e4eeff']
 

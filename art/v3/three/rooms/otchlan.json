@@ -1,0 +1,19 @@
+{
+  "_opis": "Otchłań (dno): czarny bazalt i lodowy błękit z dołu. `glebia` = pasmo pod posadzką: od–do w jednostkach świata, barwa mgły, siła, przyciemnienie. zielen = kość, lampa = zimne światło.",
+  "ziarno": 23,
+  "barwy": {
+    "fuga": ["#0b0e14", "#0e1219", "#12171f"],
+    "posadzka": ["#1e232d", "#2b323f", "#39414f"],
+    "mur": ["#151b26", "#222b3a", "#334053"],
+    "ciosy": ["#1f2530", "#313947", "#465062"],
+    "zelazo": ["#12141c", "#252a36", "#434a5a"],
+    "mosiadz": ["#2b2c31", "#504e4c", "#766f64"],
+    "czern": ["#07090e", "#0a0d13", "#0d1118"],
+    "lampa": ["#6b9ad0", "#a4caf0", "#e2f1ff"],
+    "zielen": ["#3e4550", "#616974", "#868c92"],
+    "papier": ["#3e4550", "#616974", "#868c92"]
+  },
+  "odmiany": ["#56606e", "#5c5e70", "#54626c", "#605e6c", "#566070"],
+  "glebia": {"od": -20, "do": -560, "barwa": "#3f6c9c", "sila": 0.85, "ciemno": 0.55, "szum": 60},
+  "plamy": [[420, 560, 130, 32, 0.26, "#262f3c"], [960, 760, 150, 36, 0.26, "#262f3c"], [1120, 420, 110, 26, 0.26, "#262f3c"]]
+}

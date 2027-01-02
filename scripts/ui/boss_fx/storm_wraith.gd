@@ -1,8 +1,8 @@
 # Inkasent prądu (boss losowy 9) – wygląd wyładowania (02.01.2027, ROBOCZE). Logika i pola stanu:
 # scripts/systems/boss_abilities/storm_wraith.gd.
 # Ładowanie: postać przysiada (taśma `charge`), pod nią błękitna plama, a po posadzce od Maszyny do Maszyny
-# zapala się kreskowana droga; cele mają znak z numerem skoku. Uderzenie: taśma `vent`, piorun z przewodnika na plecach skacze po
-# kolei, przy każdej Maszynie błysk; potem po wyłączonych Maszynach biegają iskry.
+# zapala się kreskowana droga; cele mają znak z numerem skoku. Uderzenie: taśma `vent`, piorun z przewodnika
+# na plecach skacze po kolei, przy każdej Maszynie błysk; potem po wyłączonych Maszynach biegają iskry.
 # Wszystko liczone ze stanu (`since_s`), więc pauza zatrzymuje też pioruny. Barwy, czasy i miejsce przewodnika na
 # klatkach taśm: data/boss_fx/storm_wraith.json. „Ogranicz ruch”: jedna poza, jeden rysunek pioruna, iskry stoją.
 extends "res://scripts/ui/boss_fx/_basic.gd"
@@ -179,6 +179,8 @@ func _draw_sparks(at: PackedVector2Array, since: float) -> void:
 		return
 	var tick := 0 if Settings.reduce_motion else int(since / float(_cfg["spark_step_s"]))
 	for i in range(1, at.size()):
+		if since < (i - 1) * float(_cfg["hop_s"]):  # piorun jeszcze tu nie doskoczył
+			break
 		for k in 3:
 			var seed_at := i * 41 + k * 13 + tick * 5
 			if _rnd(seed_at) < 0.4 and tick > 0:
@@ -200,8 +202,11 @@ func _jag(from: Vector2, to: Vector2, seed_at: int, wide: float) -> PackedVector
 	var side := (to - from).orthogonal().normalized() * minf(from.distance_to(to) * wide, 30.0)
 	var out: PackedVector2Array = [from]
 	for i in range(1, n):
-		var off := (_rnd(seed_at * 17 + i) * 0.7 + 0.3) * (1.0 if i % 2 == 0 else -1.0)
-		out.append(from.lerp(to, (i + (_rnd(seed_at + i * 9) - 0.5) * 0.5) / n) + side * off)
+		var turn := 1.0 if i % 2 == 0 else -1.0
+		if _rnd(seed_at * 5 + i * 3) < 0.3:  # czasem dwa razy w tę samą stronę: nierówny zygzak
+			turn = -turn
+		var off := (_rnd(seed_at * 17 + i) * 0.95 + 0.1) * turn
+		out.append(from.lerp(to, (i + (_rnd(seed_at + i * 9) - 0.5) * 0.8) / n) + side * off)
 	out.append(to)
 	return out
 

@@ -1,7 +1,7 @@
 {
   "_note": "Matowy wygląd (../MAT.md), od razu ciemna tonacja. Barwy NA EKRANIE, 3 tony: cień, środek, światło. Dym, fala i pęknięcie: mat_fx.py.",
   "kadr": [576, 480, 272, 456],
-  "ciecie": {"wys": 7},
+  "ciecie": {"od": "gory", "wys": 6},
   "zar": {"sila": "heat"},
   "bryla": {},
   "grupy": {

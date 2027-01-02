@@ -33,7 +33,7 @@
     "finger": [
       {"do": "rise", "every_s": 5, "phase": -0.15, "bend": [-9, -13, -8], "hush": ["extra", "busy"]},
       {"do": "sway", "every_s": 2.5, "late": -3, "bend": [2.5, 4, 3], "hush": ["extra", "busy"]},
-      {"event": "extra", "keys": "lift", "bend": [13, 14, 8]},
+      {"event": "extra", "keys": "lift", "bend": [10, 10, 6]},
       {"event": "extra", "keys": "slam", "bend": [-21, -30, -16]}
     ]
   },
@@ -75,7 +75,7 @@
   "lights": [
     {"at": [941, 380], "r": 45, "force": 0.3, "halo": 0.5, "pace": 0.6, "rgb": [110, 145, 255]},
     {"at": [937, 645], "r": 60, "force": 0.35, "halo": 0.45, "pace": 0.7, "rgb": [110, 145, 255], "on": "pendulum"},
-    {"at": [940, 480], "r": 110, "force": 1, "halo": 0.7, "rgb": [110, 145, 255], "lit": ["hood", "arm_l", "arm_r"], "motion": [{"event": "extra", "keys": "blaze", "light": 0.9}]},
+    {"at": [941, 390], "r": 85, "force": 0.9, "halo": 0.7, "rgb": [110, 145, 255], "lit": ["hood", "arm_l", "arm_r"], "motion": [{"event": "extra", "keys": "blaze", "light": 0.9}]},
     {"at": [176, 625], "r": 45, "force": 0.5, "halo": 0.4, "rgb": "art"},
     {"at": [1525, 585], "r": 50, "force": 0.4, "halo": 0.3, "pace": 0.8, "rgb": "art"},
     {"at": [155, 220], "r": 55, "force": 0.35, "halo": 0.25, "pace": 0.7, "rgb": "art"},

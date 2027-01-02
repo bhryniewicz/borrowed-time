@@ -13,6 +13,11 @@ P = Picture("summary_bg_fail")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 
 
+def past(pts, hinge, body):
+    """Kończyna za zawiasem i poza tułowiem: tam po jej zdjęciu jest już mgła, więc tułów nie może jej zabrać ze sobą."""
+    return grown(P.poly(pts), 4) * (P.along(hinge[:2], hinge[2:]) > 0.9) * (1 - body)
+
+
 def tight(pts, flag=False, red=False):
     """Obrys przyciągnięty do malunku: sama ciemna sylwetka w wielokącie, bez jasnej obwódki mgły. `flag` – chorągiew
     gasnąca ku górze: czerwień liczona względem najczerwieńszego miejsca w okolicy wiersza."""
@@ -76,12 +81,13 @@ for name, shape in PAPERS.items():
     P.cut(name, shape, grow=7)
 P.cut("bolt_a", tight(BOLT_A, red=True), edge=2, grow=9)
 P.cut("bolt_b", tight(BOLT_B, red=True), edge=2, grow=9)
+BOSS_IN = P.poly(BOSS_BODY) * (1 - P.poly([(548, 370), (660, 370), (660, 470), (606, 472)]))
+NO_BOSS = np.maximum(past(ARM, (628, 546, 672, 528), BOSS_IN), past(HEAD, (540, 452, 590, 430), BOSS_IN))
 P.cut("arm", tight(ARM), behind=P.poly(BOSS_BODY), edge=2, grow=9)
-P.cut("head", tight(HEAD),
-      behind=P.poly(BOSS_BODY) * (1 - P.poly([(548, 370), (660, 370), (660, 470), (606, 472)])), edge=2, grow=9)
-P.cut("boss", tight(BOSS), edge=2, grow=9)
+P.cut("head", tight(HEAD), behind=BOSS_IN, edge=2, grow=9)
+P.cut("boss", tight(BOSS) * (1 - NO_BOSS), edge=2, grow=9)
 P.cut("w_head", tight(W_HEAD), behind=W_BODY, edge=2, grow=9)
-P.cut("worker", tight(WORKER), edge=2, grow=9)
+P.cut("worker", tight(WORKER) * (1 - past(W_HEAD, (1070, 722, 1024, 732), W_BODY)), edge=2, grow=9)
 P.cut("flag_left", tight(FLAG_LEFT, True), edge=2, grow=16)
 P.cut("flag", tight(FLAG, True), edge=2, grow=16)
 P.cut("minute", P.line([(1232, 194), (1262, 228), (1290, 256)], 34), kind="haze")

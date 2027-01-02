@@ -118,6 +118,10 @@ def paint(R, cr, band, H, M, S, P):
     def line(e, r): k = max(1, int(round(r * S))); return bl(cv2.dilate(e, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))), .28 * S)
     k = np.where(fl | (mat == 0), K["sila_posadzka"], K["sila"])[..., None]
     img = img + (ink - img) * np.clip(np.maximum(line(e1, K["linia_px"]), line(e2, K["obrys_px"])), 0, 1)[..., None] * k
+    G = P.get("glebia")  # przepaść: im niżej pod posadzką, tym ciemniej, a na dnie chłodna mgła w dwóch płaskich stopniach
+    if G:
+        t = ss(G["od"], G["do"], pos[..., 1] + G["szum"] * nz(150 * S, 3)); m = (ss(.30, .42, t) * .30 + ss(.62, .74, t) * .32 + t * .38)[..., None]
+        img = img * (1 - G["ciemno"] * ss(0, .25, t))[..., None]; img = img * (1 - m * G["sila"]) + hx(G["barwa"]) * m * G["sila"]
     # świecące: żar i lampy na wierzch, z łuną
     for nm in ("zar", "lampa"):
         m = (mat == names.index(nm)).astype(np.float32); t = np.clip(.5 + .22 * br + (.25 if nm == "lampa" else 0), 0, 1)[..., None]; co = tab[names.index(nm)]

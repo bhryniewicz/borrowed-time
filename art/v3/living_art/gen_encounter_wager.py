@@ -44,6 +44,11 @@ CLOCK = P.disc(1238, 120, 200)
 
 # --- 2. wycinki od najbliższego widza ---
 P.cut("coin", P.disc(626, 389, 75), behind=P.poly(HAND), kind="glow")
+# w locie poświata ma być cała: dół monety i blasku (za palcami) to odbicie góry, bez odcisku dłoni
+name, rgb, alpha = P.layers[-1]
+flip = np.clip(2 * 389 - np.arange(alpha.shape[0]), 0, alpha.shape[0] - 1)
+k = blur(np.float32((P.Y > 396) * (abs(P.X - 626) < 90) * (P.Y < 470)), 2.5)
+P.layers[-1] = (name, rgb * (1 - k[..., None]) + rgb[flip] * k[..., None], alpha * (1 - k) + alpha[flip] * k)
 # po zdjęciu blasku dłoń zostaje fioletowa z żółtym palcem – wyrównanie do barwy jej nieoświetlonej części
 palm = P.plate[470:500, 622:655].reshape(-1, 3).mean(0)
 grey = P.plate.mean(-1, keepdims=True)

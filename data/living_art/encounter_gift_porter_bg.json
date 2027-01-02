@@ -30,7 +30,7 @@
         {"do": "sway", "every_s": 12, "deg": 0.8, "hush": ["doze", "away"]},
         {"event": "doze", "keys": "sink", "px": [0, 5], "deg": -1.5},
         {"event": "doze", "keys": "snap", "px": [-2, -13], "deg": 1.5}]},
-    {"name": "head", "file": "head", "parent": "torso", "attach": [548, 592], "pivot": [548, 592], "hinge": [535, 615, 560, 535], "depth": 0.5,
+    {"name": "head", "file": "head", "parent": "torso", "attach": [548, 592], "pivot": [548, 592], "hinge": [497, 590, 560, 535], "depth": 0.5,
       "motion": [
         {"do": "roam", "every_s": 7.5, "deg": 3, "px": [3, 2], "hush": ["doze", "away"]},
         {"do": "rise", "every_s": 5, "phase": 0.15, "deg": -2, "px": [0, 3], "hush": ["doze", "away"]},
@@ -45,7 +45,7 @@
         {"event": "doze", "keys": "snap", "deg": 9, "bend": [0, -12]}]},
     {"name": "bell", "file": "bell", "pivot": [404, 668], "depth": 0.55,
       "motion": [
-        {"event": "doze", "keys": "hop", "px": [0, -9]},
+        {"event": "doze", "keys": "hop", "px": [0, -7]},
         {"do": "sway", "every_s": 0.2, "event": "doze", "keys": "ring", "deg": 4}]},
     {"name": "flame", "file": "flame", "pivot": [737, 634], "depth": 0.5,
       "motion": [

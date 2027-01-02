@@ -1,7 +1,7 @@
 # Dowolny boss (BossFigure: materiał, cień, skala jak w grze) na tle dwóch sal, obok boss główny; zrzut na stan.
 #   GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . res://tests/scenes/boss_figure_probe.tscn -- --shots=<kat>
-#     [--figure=boss_fig_boiler_warden] [--rooms=room_floor_boiler,room_floor_crypt]
+#     [--figure=boss_fig_boiler_warden] [--rooms=room_floor_boiler,room_floor_crypt_v3]
 extends Control
 
 const STATES: Array[StringName] = [&"idle", &"walk", &"attack", &"hit", &"die"]
@@ -9,7 +9,7 @@ const HALF := Vector2(960, 1080)
 const FEET := Vector2(300, 700)
 const GAP := 420.0
 
-var _arg := {"shots": "", "figure": "boss_fig_boiler_warden", "rooms": "room_floor_boiler,room_floor_crypt"}
+var _arg := {"shots": "", "figure": "boss_fig_boiler_warden", "rooms": "room_floor_boiler,room_floor_crypt_v3"}
 var _figs: Array[BossFigure] = []
 
 

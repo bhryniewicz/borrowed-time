@@ -15,17 +15,19 @@ func _run() -> void:
 
 
 func _snap(_name: String) -> void:
-	pass
+	print("PROBA ", _name, " klatka ", Engine.get_process_frames())
 
 
 func _fight() -> void:
 	_o.merge({"every": "2", "march": "3", "after": "5"})
 	get_tree().process_frame.disconnect(_hold)  # boss idzie sam
-	_boss().dist = _dist_of(_boss().path_id, _spots[0])
 	var lead := float(DB.boss_ability(str(_o["boss"]))["lead_s"])
 	while _state().get("phase", "") != "windup" and float(_state()["next_in_s"]) > float(_o["march"]):
 		await get_tree().process_frame
-	await _film(float(_o["march"]) + lead + float(_o["after"]))
+	# tak, żeby uderzył w miejscu --at
+	var px_s := float(DB.balance.get_value("phase.paths.boss_speed_px_s.mini", 0.0))
+	_boss().dist = _dist_of(_boss().path_id, _spots[0]) - px_s * float(_o["march"])
+	await _roll(float(_o["march"]) + lead + float(_o["after"]))
 
 
 func _state() -> Dictionary:
@@ -34,10 +36,11 @@ func _state() -> Dictionary:
 
 func _die() -> void:
 	_boss().hp = 1.0
-	await _film(4.0)
+	await _roll(4.0)
 
 
-func _film(len_s: float) -> void:
+func _roll(len_s: float) -> void:
+	print("FILM ", len_s, " klatka ", Engine.get_process_frames())
 	RenderingServer.render_loop_enabled = true
 	var every := int(_o["every"])
 	for i in int(len_s * 30.0):

@@ -5,12 +5,14 @@ Plansza to samo tło: **gniazda Maszyn, drogi, drzwi, wyrwy i stwory rysuje gra*
 
 | Plik | Co robi |
 | --- | --- |
-| `kit.js` | kamera, bufory i klocki: `ashlar` (mur), `arch`, `niche`, `pillar`, `slabs` (posadzka), `pipe`, `valve`, `chain`, `lamp`, `furnace`, `floorGrate`, `portcullis`, `porch` (obudowa drzwi), `plate` (szyld), `barrel`, `lump` |
+| `kit.js` | kamera, bufory i klocki: `ashlar` (mur), `arch`, `niche`, `pillar`, `slabs` (posadzka), `pipe`, `valve`, `chain`, `lamp`, `furnace`, `floorGrate`, `portcullis`, `porch` (obudowa drzwi), `plate` (szyld), `spin` (obrót gotowego klocka), `barrel`, `lump` |
 | `kotlownia.js` | sala 1 „kotłownia-loch firmy” (sala `cellar`, piętro 1) |
 | `odlewnia.js`, `kit_odlewnia.js` | sala „odlewnia-piec” (sala `boiler`, piętro 3); klocki żeliwa: `ironFloor`, `plateIron`, `rivets`, `channel`, `hearth`, `column`, `stack`, `gauge`, `ladle`, `ingots` |
 | `archiwum.js` | sala 2 „archiwum-piwnica aktowa” (sala `archive`, piętra 2 i 6) |
 | `kit_archiwum.js` | dodatkowe klocki: `bay` (wnęka), `cage` (regał za kratą), `binders`, `drawers` (kartoteka), `pendant` (lampa biurowa), `station` (poczta pneumatyczna), `rails` + `bend` + `buffer` (szyny), `cart`, `carton`, `desk`, `sheets` |
 | `kaplica.js`, `kit_kaplica.js` | sala „zdesakralizowana kaplica-krypta” (sala `chapel`, piętro 5); klocki: `ogive` (ostrołuk), `brickIn` (zamurowanie), `cluster` (filar wiązkowy), `altar`, `skull`, `candle`, `candelabrum`, `epitaph`, `grave` (płyta nagrobna – tylko długa i wąska, kwadratowa wygląda jak miejsce na Maszynę), `mosaic` + `emblem` (godło) |
+| `krypta.js`, `kit_krypta.js` | sala „krypta założycieli” (sala `crypt`, piętra 4 i 7); klocki: `bone`, `litter` (rozrzucone kości), `ossuary` (półka czaszek), `loculus` (nisza grobowa), `coffin` (sarkofag z leżącą figurą), `wisp` (ogarek z zimnym płomykiem) |
+| `otchlan.js`, `kit_otchlan.js` | sala „otchłań” (sala `abyss`, dno): bazaltowa płyta na łańcuchach; klocki: `cells` (komórki Woronoja), `column` (słup bazaltu), `cable` (łańcuch między punktami), `anchor`, `cage`. Obrys płyty = `solid()` w px kadru: pod gniazdami, drogami i drzwiami musi być pełna. Mgła przepaści: `glebia` w `otchlan.json` (sala bez tego pola = bez mgły) |
 | `render.mjs` | Chromium bez okna → `idm`, `nrm`, `dep`, `lit` + `meta.json` |
 | `mat.py` | bufory → plansza; `mat.json` = farba wspólna, `<sala>.json` = plamy i nadpisania sali |
 

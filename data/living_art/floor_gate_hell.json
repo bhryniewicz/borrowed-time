@@ -5,8 +5,8 @@
   "air_at": [700, 560],
   "drift_px": [5, 2], "push": 0.02, "drift_s": 8,
   "flame_px": 5, "flame_s": 1.2,
-  "flow_px": 90, "flow_s": 3, "flow_side": [0.5, -0.25], "flow_up": [1, -1], "mist": 0.4, "mist_back": 0.3, "shafts": 0.25,
-  "glow": 0.16, "glow_s": 1.7,
+  "flow_px": 90, "flow_s": 3, "flow_side": [0.5, -0.25], "flow_up": [1, -1], "mist": 0.4, "mist_back": 0.2, "shafts": 0.25,
+  "glow": 0.12, "glow_s": 1.7,
   "events": {"surge": {"every_s": 6, "at_s": 0.15}},
   "curves": {"swell": [[0, 0], [0.9, 1], [1.7, 0.8], [3.6, 0]]},
   "layers": [
@@ -16,7 +16,7 @@
       "motion": [{"do": "sway", "every_s": 3, "phase": 0.3, "px": [4, 0], "grow": [0, 0.18]}, {"do": "roam", "every_s": 1.7, "px": [0, 1.2], "deg": 0.5}]}
   ],
   "lights": [
-    {"at": [1000, 555], "r": 70, "force": 0.22, "halo": 0.5, "rgb": "art", "motion": [{"event": "surge", "keys": "swell", "light": 1}, {"do": "roam", "every_s": 1.1, "light": 0.25}]},
+    {"at": [1000, 555], "r": 70, "force": 0.15, "halo": 0.5, "rgb": "art", "motion": [{"event": "surge", "keys": "swell", "light": 1}, {"do": "rise", "every_s": 1.5, "light": 0.3}]},
     {"at": [1340, 790], "r": 70, "force": 0.14, "halo": 0.5, "rgb": "art", "motion": [{"do": "rise", "every_s": 2.6, "light": 1}]},
     {"at": [480, 640], "r": 90, "force": 0.12, "halo": 0.5, "rgb": "art", "motion": [{"do": "rise", "every_s": 3.3, "phase": 0.3, "light": 1}]}
   ],

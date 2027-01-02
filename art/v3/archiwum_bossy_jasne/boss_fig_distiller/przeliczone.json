@@ -1,10 +1,10 @@
 {
- "boss_fig_distiller.png": "f9edfd5b3b8de6b44ca47900e1d4e77f32509905131751b998d15f353af797d8",
- "boss_fig_distiller_idle.png": "b7170cd9c3535def5881fc5a85e1a9b67839ee08a941b35ab4283b714b58b6ac",
- "boss_fig_distiller_walk.png": "0c032c5ad7216079595e836621f171b9695109f0934615998684754ea8dd4d8c",
- "boss_fig_distiller_attack.png": "35275511107ce5cc977b4018e39b030f2f7a46018c16eb5b16033e712c4ebe85",
- "boss_fig_distiller_hit.png": "616f2c6ae9b4c39f5518e2e545aa5b14497f552c5f401a7ca2edbe30caee2f5b",
- "boss_fig_distiller_die.png": "e4f10f35e0ab01e42a6b62f62b6daea6eb37a413aa1852ab0bd1ebeb4af5fe08",
+ "boss_fig_distiller.png": "a5fa3122d31474d772e8f01c7ee5f3066b80f5f1cc41ad5419f31b62eb2e5f7a",
+ "boss_fig_distiller_idle.png": "8b7a78a14c76fc347466ffcc0783b73deb13fa20ff2d02329567d03fb45ce587",
+ "boss_fig_distiller_walk.png": "c113f5b27d39402b01273978bdc97e5377a07b30fa81b4f2cb56b63a6a1a0368",
+ "boss_fig_distiller_attack.png": "e6181624d082ed61475f7171aa3fe1047917cf1c238c69390bb6b95a875221f0",
+ "boss_fig_distiller_hit.png": "5c3dfe3768d29b099690aea11a72a6c786e82c8283e527acf4f954b81a6205b3",
+ "boss_fig_distiller_die.png": "482642a9d9d5832eb72e92cddbc2d6de5877188b0916538b59a418f9d73fcc34",
  "boss_fx_distiller_glass.png": "e2085ce8755fb57b768ac60c49f81467e00c814bdc26a94840b4222b787e0f0a",
  "boss_fx_distiller_hose.png": "5ecf63bbb34692dd58167b8a0269f7759bc4031a69dabc17331064657112ed04",
  "boss_fx_distiller_mount.png": "3a8af4f8d0bf3234274005a321fa614c11ba933e4cef881af58e61f57a7bddbb"
