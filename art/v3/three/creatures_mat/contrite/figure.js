@@ -21,12 +21,12 @@ export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   // --- nogi ugięte w kucki: udo, łydka, kopyto
   const noga = (p, mat, ob, uda, lyd, kop, z) => { b.rura(p, mat, uda.map(([x, y, r]) => [x, y, z, r]), ob, { kon: [1, .9] }); b.rura(p, mat, lyd.map(([x, y, r]) => [x, y, z + 1, r]), ob, { kon: [1, .5] }); b.rura(p, 'ciemne', kop.map(([x, y, r, rz]) => [x, y, z + 2, r, rz]), ob + '_kopyto', { kon: [.5, .12] }); };
   noga('legF', 'tyl', 'nogaF', [[50, 71, 9.5], [58, 80, 9.5], [66, 92, 7]], [[66, 92, 7], [65, 101, 6], [62, 110, 4.8]], [[62, 108, 5.4, 5], [64.5, 114, 7, 6], [66, 120, 9.6, 7]], -10);
-  noga('legN', 'cialo', 'nogaN', [[36, 70, 9.5], [32, 81, 9.2], [28, 93, 7]], [[28, 93, 7], [20, 100, 6], [14, 109, 4.8]], [[14, 107, 5.4, 5], [13.5, 114, 7, 6], [13.5, 120, 10, 7]], 5);
+  noga('legN', 'cialo', 'nogaN', [[36, 70, 9.5], [32, 81, 9.2], [28, 93, 7]], [[28, 93, 7], [20, 100, 6], [14, 109, 4.8]], [[14, 107, 5.4, 5], [13, 114, 7.4, 6], [12.3, 120, 11.3, 7]], 5);
   // --- tułów: biodra, wcięta talia, garb pleców, kark w przód
   b.rura('torso', 'cialo', [[42, 67, 0, 10, 9], [43, 56, 0, 9.5, 9], [44, 43, 0, 14.5, 12], [46, 34, 0, 12.5, 11], [56, 30, 1, 8.5, 8]], 'tulow');
   b.rura('torso', 'cialo', [[54, 31, 2, 7.6], [63, 27, 3, 6.4]], 'tulow');
   // --- przepaska i pas
-  b.szmata('cloth', 'szmata', [[42, 62, 15, 12], [44, 76, 17, 11.5], [45, 91, 17, 10]], 'szmata', { zeby: 2, glebia: 9, wypukle: 4 });
+  b.szmata('cloth', 'szmata', [[42, 62, 15, 9.5], [44, 76, 19, 9], [45, 92, 19, 8]], 'szmata', { zeby: 2, glebia: 9, wypukle: 4 });
   b.rura('torso', 'metal', [[32, 62, 6, 3.2], [42, 65, 16, 3.8], [52, 61.5, 5, 3.2]], 'pas');
   // --- głowa: czaszka za duża do ciała, krótki pysk w dół, szerokie rogi
   b.kula('head', 'kosc', [70, 19, 10], [12.5, 11.5, 11], 'czaszka', 12); b.rura('head', 'kosc', [[70, 21, 11, 10.5, 10], [71.5, 30, 12, 7.6, 8], [73, 37, 12, 5.2, 6]], 'czaszka', { kon: [1, .5] });

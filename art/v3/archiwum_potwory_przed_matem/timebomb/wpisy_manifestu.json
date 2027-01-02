@@ -1,0 +1,248 @@
+[
+  {
+    "id": "victim_timebomb",
+    "file": "assets/sprites/v3/cellar/victim_timebomb.png",
+    "size": [
+      200,
+      228
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "source": "ciało: grafika autora fiend_devil_2 (20.12.2026), zegar i dzwony malowane kodem 27.12.2026 · art/v3/gen_creature_timebomb.py",
+    "note": "Tykacz: demon z mechanizmem zegara wrośniętym w klatkę piersiową, na garbie dwa pęknięte dzwony (data/victims/timebomb.tres); pętla victim_timebomb_idle, śmierć victim_timebomb_die",
+    "display_scale": 0.3423,
+    "filter": "linear"
+  },
+  {
+    "id": "victim_timebomb_die",
+    "file": "assets/anim/victim/victim_timebomb_die.png",
+    "category": "Animacje",
+    "size": [
+      360,
+      295
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 9,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 3,
+    "gore": "blood",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "timebomb_die"
+    ],
+    "anchor": [
+      180,
+      295
+    ],
+    "figure_h": 227,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+    "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_timebomb_hit",
+    "file": "assets/anim/victim/victim_timebomb_hit.png",
+    "category": "Animacje",
+    "size": [
+      288,
+      245
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "blood",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "timebomb_hit"
+    ],
+    "anchor": [
+      144,
+      245
+    ],
+    "figure_h": 227,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+    "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_timebomb_attack",
+    "file": "assets/anim/victim/victim_timebomb_attack.png",
+    "category": "Animacje",
+    "size": [
+      320,
+      261
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "timebomb_attack"
+    ],
+    "anchor": [
+      160,
+      261
+    ],
+    "figure_h": 227,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+    "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_timebomb_walk",
+    "file": "assets/anim/victim/victim_timebomb_walk.png",
+    "category": "Animacje",
+    "size": [
+      312,
+      245
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 10.6,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "timebomb_walk"
+    ],
+    "anchor": [
+      156,
+      245
+    ],
+    "figure_h": 227,
+    "loop_px": 100.0,
+    "walk_px_s": 63,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+    "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+  },
+  {
+    "id": "victim_timebomb_idle",
+    "file": "assets/anim/victim/victim_timebomb_idle.png",
+    "category": "Animacje",
+    "size": [
+      200,
+      228
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 12,
+    "fps": 6,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/timebomb.tres",
+    "animations": [
+      "timebomb_idle"
+    ],
+    "status": "placeholder",
+    "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
+    "note": "pętla stania 12 kl. · 6 fps · 4 s: oddech jak u innych stworów, wskazówka drga, lampka miga; klatka 0 = sprite statyczny („Ogranicz ruch”)"
+  },
+  {
+    "id": "victim_timebomb_death",
+    "file": "assets/anim/victim/victim_timebomb_die.png",
+    "category": "Animacje",
+    "size": [
+      360,
+      295
+    ],
+    "scale": 1,
+    "display_scale": 0.3423,
+    "filter": "linear",
+    "frames": 9,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 3,
+    "gore": "blood",
+    "spriteframes": "assets/anim/victim/timebomb.tres",
+    "animations": [
+      "timebomb_death"
+    ],
+    "anchor": [
+      180,
+      295
+    ],
+    "figure_h": 227,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+    "note": "śmierć w miejscu figury (scripts/ui/time_bomb_blast.gd); te same klatki co victim_timebomb_die"
+  }
+]

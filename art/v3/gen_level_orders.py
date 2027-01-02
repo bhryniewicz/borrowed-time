@@ -161,7 +161,8 @@ def ripped(n, seed, deep):
 
 
 def torn_ends(img, level, bottom=1.0):
-    """Oderwana góra i dół druku; każdy poziom ma własny brzeg. `bottom` < 1 – łagodniej wyrwany dół."""
+    """(Od 02.01.2027 w grze są druki z gen_forms_flat.py – wariant C; ta funkcja daje tylko ich podkład do archiwum.)
+    Oderwana góra i dół druku; każdy poziom ma własny brzeg. `bottom` < 1 – łagodniej wyrwany dół."""
     h, w = img.height, img.width
     arr = np.asarray(img).astype(np.float32) / 255.0
     rgb, a = arr[..., :3], arr[..., 3]

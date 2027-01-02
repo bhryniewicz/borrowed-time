@@ -10,11 +10,11 @@ function dzwon(b, x, y, r, kat, z, ob) {
   b.rura('bells', 'metal', [[...p(-r * 1.02, 0), z + 5, 3.6], [...p(0, 0), z + r * .7, 3.8], [...p(r * 1.02, 0), z + 5, 3.6]], ob + '_rant');
 }
 
-export const { build, REST, N } = await stwor(import.meta.url, (b) => {
+const S = await stwor(import.meta.url, (b) => {
   // --- ogon
   b.rura('tail', 'tyl', [[64, 138, -34, 7], [56, 158, -34, 6], [38, 175, -34, 5.4], [18, 176, -34, 5], [8, 164, -34, 4.4], [13, 151, -34, 3.6]], 'ogon');
   // --- dzwony na garbie i młoteczek
-  dzwon(b, 50, 30, 17, -14, -8, 'dzwonN'); dzwon(b, 85, 21, 17.5, 4, -14, 'dzwonF');
+  dzwon(b, 49, 29, 18, -14, -8, 'dzwonN'); dzwon(b, 86, 23, 19, 4, -14, 'dzwonF');
   b.rura('bells', 'kosc', [[68, 30, -4, 3.4], [66, 10, -4, 3.2]], 'mlotek'); b.kula('bells', 'kosc', [65.5, 9, -2], [7, 6, 6], 'mlotek');
   // --- ręka w głębi: długa, szpony do ziemi
   b.rura('armF', 'tyl', [[136, 54, -20, 15], [147, 74, -20, 13], [149, 96, -20, 9.5]], 'rekaF'); b.rura('armF', 'tyl', [[149, 96, -20, 9.5], [154, 114, -20, 10.5], [161, 133, -20, 7.5]], 'rekaF');
@@ -25,7 +25,7 @@ export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   noga('legF', 'tyl', 'nogaF', [[113, 130, 17], [124, 152, 15.5], [133, 171, 11]], [[133, 171, 11], [134, 190, 10], [133, 208, 7.2]], [[133, 206, 8.4, 8], [137, 215, 11, 10], [140, 226, 14.5, 11]], -14);
   noga('legN', 'cialo', 'nogaN', [[72, 130, 18], [66, 152, 16.5], [60, 173, 12]], [[60, 173, 12], [50, 192, 11], [40, 208, 7.6]], [[40, 206, 8.8, 8], [38, 215, 11.5, 10], [36, 226, 15, 11]], 8);
   // --- tułów: biodra, beczkowata pierś, garb
-  b.rura('torso', 'cialo', [[92, 126, 0, 24, 17], [91, 108, 0, 23, 17], [86, 82, 0, 36, 18], [82, 56, 0, 38, 18], [84, 38, 0, 27, 15]], 'tulow', { kon: [1, .7] });
+  b.rura('torso', 'cialo', [[92, 126, 0, 24, 17], [91, 108, 0, 23, 17], [86, 82, 0, 36, 18], [82, 56, 0, 38, 18], [86, 45, 0, 24, 15]], 'tulow', { kon: [1, .7] });
   b.rura('torso', 'cialo', [[92, 44, 0, 15], [116, 42, 6, 12]], 'tulow'); b.kula('torso', 'cialo', [126, 62, -6], [17, 17, 12], 'tulow');
   // --- przepaska i pas
   b.szmata('cloth', 'szmata', [[92, 118, 16, 23], [94, 155, 15, 24], [95, 201, 14, 23]], 'szmata', { zeby: 2, glebia: 20, wypukle: 7 });
@@ -44,13 +44,22 @@ export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   b.kula('armN', 'cialo', [44, 50, 42], [18, 18, 15], 'rekaN'); b.rura('armN', 'cialo', [[42, 54, 43, 15], [33, 70, 44, 13.5], [27, 86, 45, 11]], 'rekaN');
   b.rura('armN', 'cialo', [[27, 86, 45, 11], [20, 104, 46, 13], [18, 121, 47, 9]], 'rekaN'); b.rura('armN', 'cialo', [[18, 120, 47, 9.4], [16, 134, 48, 12]], 'rekaN');
   for (const p of [[[8, 137, 47, 5.2], [3.5, 148, 47, 3.6], [4, 157, 47, 1.5]], [[16, 140, 50, 5.4], [13, 153, 51, 4.6], [17, 164, 51, 1.5]], [[24, 136, 47, 5.2], [28, 147, 47, 4.4], [26, 157, 47, 1.5]]]) b.rura('armN', 'a', p, 'rekaN', { kon: [1, .5] });
-}, { dodatki });
+}, { dodatki, poza });
+export const { REST, N } = S;
+/** Cztery równe stopnie rozpadu (klatki 5–8), wspólne trzy dałyby dwie jednakowe. */
+export const build = (t, i) => { const G = S.build(t, i); if (t === 'die' && i > 4) G.q.dis = [.3, .48, .68, .88][i - 5]; return G; };
+
+/** Leżąca ręka w głębi i kałuża wystawałyby za kadr taśmy: upadek kończy się trochę bliżej środka. */
+function poza(t, i, K) {
+  const d = t !== 'die' ? 0 : i === 3 ? -14 : i > 3 ? -34 : 0; if (!d) return K;
+  return Object.fromEntries(Object.entries(K).map(([p, ms]) => [p, ms.map(([a, b]) => [[a[0], a[1], a[2] + d], b])]));
+}
 
 /** attack: ziarna czasu łukiem ze szponów do tarczy; die: odłamki tarczy i blaszki obręczy rozlatują się i spadają. */
 function dodatki(t, i, { los, punkt, wh }) {
   const r = los(12), L = [];
-  if (t === 'attack' && i >= 3) { const a = punkt(t, i, 'armN', 17, 150), c = punkt(t, i, 'clock', ...TARCZA); for (let k = 0; k < 11; k++) { const s = (i - 2) * .42 - k * .075, off = (r() - .5) * 12, d = 5 + 1.8 * r(); if (s < 0 || s > 1) continue; L.push({ m: k % 3 ? 'b' : 'c', at: [a[0] + (c[0] - a[0]) * s + off * .5, a[1] + (c[1] - a[1]) * s - 34 * Math.sin(Math.PI * s) + off, 92], r: [d * 1.15, d * .85, d * .85], kat: 40 * k }); } }
-  if (t === 'die' && i >= 3) { const c = punkt(t, 3, 'clock', ...TARCZA), s = (i - 3) / 5; for (let k = 0; k < 15; k++) { const a = k / 15 * 2 * Math.PI + r() * .3, v = .5 + .6 * r(), d = 20 + v * (26 + 62 * Math.min(1, s * 1.6)), w = (6 + 3.4 * r()) * (1 - .3 * s), m = k % 5 === 4 ? 'c' : k % 5 === 2 ? 'd' : 'b';
-      L.push({ m, at: [c[0] + Math.cos(a) * d, Math.min(wh[1] - 4 - 5 * v, c[1] + Math.sin(a) * d * .75 + 190 * s * s), 90], r: [w * 1.35, w * .72, w * .7], kat: a * 57.3 + Math.min(s, .6) * 500, lza: .75 }); } }
+  if (t === 'attack' && i >= 3) { const a = punkt(t, i, 'armN', 17, 150), c = punkt(t, i, 'clock', ...TARCZA); for (let k = 0; k < 8; k++) { const s = (i - 2) * .42 - k * .11, off = (r() - .5) * 12, d = 5 + 1.8 * r(); if (s < 0 || s > 1) continue; L.push({ m: k % 3 ? 'b' : 'c', at: [a[0] + (c[0] - a[0]) * s + off * .5, a[1] + (c[1] - a[1]) * s - 34 * Math.sin(Math.PI * s) + off, 92], r: [d * 1.15, d * .85, d * .85], kat: 40 * k }); } }
+  if (t === 'die' && i >= 3) { const c = punkt(t, 3, 'clock', ...TARCZA), s = (i - 3) / 5; for (let k = 0; k < 15; k++) { const a = k / 15 * 2 * Math.PI + r() * .3, v = .35 + .75 * r(), d = 26 + v * (30 + 62 * Math.min(1, s * 1.6)), w = (6 + 3.4 * r()) * (1 - .3 * s), m = k % 5 === 4 ? 'c' : k % 5 === 2 ? 'd' : 'b';
+      L.push({ m, at: [c[0] + Math.cos(a) * d, Math.min(wh[1] - 4 - 5 * v, c[1] + Math.sin(a) * d * .75 + 190 * s * s), 90], r: [w * 1.35, w * .72, w * .7], kat: a * 57.3 + (r() - .5) * 150 + Math.min(s, .6) * 500, lza: .75 }); } }
   return L;
 }

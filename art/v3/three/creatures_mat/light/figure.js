@@ -1,9 +1,20 @@
 // Lekki (victim_light): chudy, zgarbiony demon o długich rękach, z żelazną obręczą w dalszej dłoni. Bryły w pozie dawnego sprite'a (px obrysu 129×185), ruch z pozy.json.
 import { stwor } from '../_wspolne/stwor.mjs';
 
+// --- poprawki pojedynczych klatek (kości z pozy.json zostają bez zmian)
+const ob = (m, [x, y], st) => { const c = Math.cos(st * Math.PI / 180), s = Math.sin(st * Math.PI / 180), [[a, b, e], [d, f, g]] = m; return [[c * a - s * d, c * b - s * f, c * (e - x) - s * (g - y) + x], [s * a + c * d, s * b + c * f, s * (e - x) + c * (g - y) + y]]; };
+const pkt = (m, [x, y]) => m.map((w) => w[0] * x + w[1] * y + w[2]);
+function poza(t, i, K) {
+  if (t === 'attack' && i >= 2 && i <= 4) { const d = pkt(K.armF[1], [107, 113]), st = [-25, -62, -38][i - 2]; return { ...K, armF: [K.armF[0], K.armF[1], ob(K.armF[2], d, st)] }; }      // obręcz idzie w przód, nie pod posadzkę
+  if (t !== 'die' || i < 4) return K;
+  const bark = pkt(K.armN[0], [38, 54]), A = K.armN.map((m) => ob(m, bark, -43)), lok = pkt(A[0], [15, 76]);      // bliższa ręka leży na posadzce, nie pod nią
+  return { ...K, legF: K.legF.map(() => K.torso[0]), armN: [A[0], ob(A[1], lok, 36), ob(A[2], lok, 36)] };
+}
+
 export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   // --- ręka dalsza: cienkie ramię, przedramię, pięść na obręczy
-  b.rura('armF', 'tyl', [[80, 56, -20, 9], [92, 68, -20, 8.4], [97, 89, -18, 6.8]], 'rekaF');
+  b.rura('torso', 'tyl', [[74, 54, -20, 10], [90, 63, -20, 8.6]], 'rekaF');          // bark trzyma się tułowia, więc przy uniesionej ręce nie odpada
+  b.rura('armF', 'tyl', [[91, 64, -20, 8.6], [95, 77, -19, 7.8], [97, 89, -18, 6.8]], 'rekaF');
   b.rura('armF', 'tyl', [[97, 89, -18, 6.8], [102, 102, -16, 7.8], [108, 116, -14, 5.6]], 'rekaF');
   const kolo = Array.from({ length: 17 }, (_, i) => { const a = i / 16 * 2 * Math.PI - Math.PI / 2; return [117 + 14 * Math.cos(a), 146 + 16 * Math.sin(a), -12, 3.7]; });
   b.rura('armF', 'metal', kolo, 'obrecz', { kon: [0, 0], gest: 4 });
@@ -30,4 +41,4 @@ export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   b.kula('armN', 'cialo', [41, 53, 28], [12, 11, 11], 'rekaN'); b.rura('armN', 'cialo', [[39, 54, 29, 10], [26, 65, 31, 8], [15, 77, 32, 7.2]], 'rekaN');
   b.rura('armN', 'cialo', [[15, 77, 32, 7.2], [13, 92, 33, 7.8], [13, 108, 34, 5.6]], 'rekaN'); b.rura('armN', 'cialo', [[13, 107, 34, 6], [13, 119, 35, 8.6]], 'rekaN');
   for (const p of [[[8, 120, 34, 4.2], [4, 129, 34, 3.7], [6, 138, 34, 1.3]], [[13, 123, 37, 4.2], [12, 133, 38, 3.7], [15, 142, 38, 1.3]], [[19, 119, 34, 4], [23.5, 127, 34, 3.5], [22.5, 136, 34, 1.3]]]) b.rura('armN', 'a', p, 'rekaN', { kon: [1, .5] });
-}, { poza: (t, i, K) => (t === 'die' && i >= 4 ? { ...K, legF: K.legF.map(() => K.torso[0]) } : K) });      // leżąca noga prosto, nie w górze
+}, { poza });

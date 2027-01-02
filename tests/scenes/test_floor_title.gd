@@ -89,7 +89,10 @@ func test_floor_path_picks_the_art() -> void:
 
 ## Piętra NIMB-u mają własne nazwy (autor 2.01.2027); inne ścieżki – zwykłe, a sala dalej idzie po starym kluczu.
 func test_nimbus_floors_have_own_names() -> void:
-	FLOW.start({})
+	var real := {}  # piętra z danych: nazwy liczą się od piętra base
+	for k: String in ["phase.floors.base", "phase.floors.deep"]:
+		real[k] = DB.balance.get_value(k)
+	FLOW.start(real)
 	var t := _hub.title
 	var base := PhaseSystem.Depth.base()
 	var seen := {}

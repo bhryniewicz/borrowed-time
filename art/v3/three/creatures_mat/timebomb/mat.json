@@ -10,7 +10,7 @@
   "czaszka": {"mat": [4], "tony": ["#8a7a72", "#cdbba6", "#f0e4cc"], "krawedz": "#fff6e2"},
   "rogi": {"mat": [14], "tony": ["#6a5f5c", "#a59684", "#d4c5aa"], "krawedz": "#efe2c6"},
   "szmata": {"mat": [7], "tony": ["#33292c", "#54454a", "#78666a"], "krawedz": "#a08c8c"},
-  "mosiadz": {"mat": [8], "tony": ["#4a3a2c", "#806548", "#ad8f66"], "krawedz": "#d8bd8e"},
+  "mosiadz": {"mat": [8], "jasniej": 0.14, "tony": ["#4a3a2c", "#806548", "#ad8f66"], "krawedz": "#d8bd8e"},
   "tarcza": {"mat": [18], "tony": ["#cdb997", "#f3e6c8", "#f3e6c8"], "bez_krawedzi": true},
   "oko": {"mat": [9], "tony": ["#f09a3c", "#ffc15a", "#ffe29a"], "zar": true, "srodek_px": 3, "bez_konturu": true},
   "oczodol": {"mat": [10], "tony": ["#14101a"], "bez_krawedzi": true},

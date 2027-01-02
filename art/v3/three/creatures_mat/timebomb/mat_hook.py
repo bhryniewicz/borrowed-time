@@ -39,10 +39,10 @@ def wielokat(x, y, p):
 
 def farba(img, b, grupy, hx):
     X, Y, kl = b['r'][..., 0] * 32 + 90, 227 - b['r'][..., 1] * 32, b['klatka']
-    m = grupy['mosiadz']                                     # pęknięcie na każdym dzwonie
+    m = grupy['mosiadz']                                     # pęknięcie na dzwonie w głębi
     if m.any():
         x, y = X[m], Y[m]
-        d = np.min([odc(x, y, *p)[0] for p in (((46, 12), (51, 19)), ((51, 19), (47, 25)), ((88, 3), (84, 9)), ((84, 9), (89, 15)))], 0)
+        d = np.min([odc(x, y, *p)[0] for p in (((92, 4), (88, 10)), ((88, 10), (93, 16)))], 0)
         img[m] = np.where((d < 1.3)[:, None], hx(TUSZ), img[m])
     m = grupy['tarcza']
     if not m.any():

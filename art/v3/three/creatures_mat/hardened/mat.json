@@ -4,7 +4,7 @@
  "kadr": [352, 280, 176, 265],
  "ciecie": {"pole": "dis", "od": "gory", "calosc": true, "wys": 2.6, "dis_bez": [11, 12, 13]},
  "grupy": {
-  "szata": {"mat": [1], "jasniej": 0.1, "tony": ["#5c3549", "#a2647c", "#d79cab"], "krawedz": "#ecc6cc"},
+  "szata": {"mat": [1], "jasniej": 0.0, "tony": ["#5c3549", "#a2647c", "#d79cab"], "krawedz": "#ecc6cc"},
   "tyl": {"mat": [2], "tony": ["#4a2b3c", "#7b4a60", "#a9728a"], "krawedz": "#cda0b0"},
   "podszewka": {"mat": [3], "tony": ["#2a1f2e", "#453346", "#5f485c"], "krawedz": "#7e657a"},
   "czaszka": {"mat": [4], "tony": ["#8a7a72", "#cdbba6", "#f0e4cc"], "krawedz": "#fff6e2"},

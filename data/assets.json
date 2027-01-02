@@ -3142,7 +3142,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "Stwór z fali, typ Skruszony: demon rangi Imp (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_contrite_idle",
       "display_scale": 0.5785,
       "filter": "linear"
@@ -3183,7 +3183,7 @@
       ],
       "figure_h": 121,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3217,7 +3217,7 @@
       ],
       "figure_h": 121,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3254,7 +3254,7 @@
       ],
       "figure_h": 121,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3295,7 +3295,7 @@
       "loop_px": 76.7,
       "walk_px_s": 70,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_contrite (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -3333,7 +3333,7 @@
         "contrite_idle"
       ],
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_contrite (opis art/anim_v3/victim_idle.json)",
+      "source": "three.js: art/v3/three/creatures_mat/contrite/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/contrite/)",
       "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Skruszony = fiend_imp_3: chochlik"
     },
     {
@@ -6729,7 +6729,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Okólnik przy drzwiach firmy (side_deal_leaflet.gd): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15663,7 +15663,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "druczek opisu towaru w sklepie pod kamieniem: pasek, nazwa, 3 linijki (ShopItemNote)",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15679,7 +15679,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "druczek opisu towaru w stałym miejscu na ścianie sklepu: pasek, nazwa, 5 linijek (ShopItemNote)",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15807,7 +15807,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15823,7 +15823,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15839,7 +15839,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15855,7 +15855,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15871,7 +15871,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -15997,7 +15997,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -16013,7 +16013,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -16651,7 +16651,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk 1. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
       "filter": "linear",
       "display_scale": 1.0
@@ -16667,7 +16667,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk 2. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
       "filter": "linear",
       "display_scale": 1.0
@@ -16683,7 +16683,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk 3. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
       "filter": "linear",
       "display_scale": 1.0
@@ -16699,7 +16699,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Pasek z wybranym poziomem trudności na wyborze postaci (LevelTag).",
       "filter": "linear",
       "display_scale": 1.0
@@ -16715,7 +16715,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk „Zerwanie zlecenia” (AbandonForm): pasek, kreski, linijki treści z lewej, pole stempla z prawej.",
       "filter": "linear",
       "display_scale": 1.0
@@ -16747,7 +16747,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_credit_hour.py warning (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Mały druk pytania przed pierwszym zleceniem (tutorial/ask_form.gd). Bez tekstów.",
       "filter": "linear",
       "display_scale": 1.0
@@ -17499,7 +17499,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 1 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
@@ -17514,7 +17514,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 2 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
@@ -17529,7 +17529,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 3 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
@@ -17544,7 +17544,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 4 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
       "filter": "linear"
     },
@@ -17739,7 +17739,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Wspólny druk wyboru na cały ekran 1 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
@@ -17754,7 +17754,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Wspólny druk wyboru na cały ekran 2 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
@@ -17769,7 +17769,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Wspólny druk wyboru na cały ekran 3 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
       "filter": "linear"
     },
@@ -17784,7 +17784,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
@@ -17799,7 +17799,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
@@ -17814,7 +17814,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
       "filter": "linear"
     },
@@ -17965,7 +17965,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): jeden druk na cały ekran (pasek firmy, margines, oderwane brzegi)."
@@ -17981,7 +17981,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): papier milimetrowy pola wykresu – kafel bez szwu."
@@ -17997,7 +17997,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): karteczka kamienia milowego."
@@ -18013,7 +18013,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): karteczka, inny papier."
@@ -18029,7 +18029,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): karteczka, inny papier."
@@ -18045,7 +18045,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): karta-druk wskazanego kamienia."
@@ -18061,7 +18061,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Kurs udziałów (propozycja): kwit z bieżącym kursem."
@@ -18391,7 +18391,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1.0,
       "filter": "linear",
       "note": "Protokół kontroli – wersja B wejścia (porównanie w sondzie controller_visit_probe, nie w grze)."
@@ -19160,7 +19160,7 @@
       "frames": 1,
       "category": "Interfejs",
       "status": "placeholder",
-      "source": "art/v3/gen_char_forms.py (proceduralnie, 29.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "Karta postaci (CharInfoBody): druk bez linii, skracany w grze do treści. Bez tekstów.",
       "display_scale": 1.0,
       "filter": "linear"
@@ -27287,7 +27287,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
       "filter": "linear"
     },
@@ -27302,7 +27302,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
       "filter": "linear"
     },
@@ -27317,7 +27317,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "pożyczony druk machine_sheet_penance; własny papier rodziny do narysowania",
       "filter": "linear"
     },
@@ -27332,7 +27332,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "pożyczony druk machine_sheet_verdict; własny papier rodziny do narysowania",
       "filter": "linear"
     },
@@ -30195,7 +30195,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "art/v3/gen_form_tutorial.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "samouczek: druk z tekstem punktów (9-patch), pasek na UNDEVIL INC. i numer kroku (T001); band = pole napisu.",
       "band": [
         28,
@@ -30229,7 +30229,7 @@
       "filter": "linear",
       "display_scale": 1.0,
       "status": "placeholder",
-      "source": "art/v3/gen_form_tutorial.py (27.12.2026 – ROBOCZE)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "samouczek: wąski druk obok dużych druków (9-patch).",
       "band": [
         28,
@@ -35254,7 +35254,7 @@
       "filter": "linear",
       "display_scale": 1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "druk umowy NIMB bez tekstu; pola: side_deal_paper.gd"
     },
     {
@@ -35320,7 +35320,7 @@
       "filter": "linear",
       "display_scale": 1,
       "status": "placeholder",
-      "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "note": "druk umowy Bractwo Siarki bez tekstu; pola: side_deal_paper.gd"
     },
     {
@@ -37493,7 +37493,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/boss_splash/gen_splash.py",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "filter": "linear",
       "display_scale": 1.0,
       "note": "druk z zapowiedzią bossa pod scenką; bez tekstów"
@@ -40488,7 +40488,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_journal.py (28.12.2026)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1,
       "filter": "linear",
       "note": "arkusz statystyk Dziennika (stats_sheet.gd)"
@@ -40504,7 +40504,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_journal.py (28.12.2026)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1,
       "filter": "linear",
       "note": "arkusz statystyk Dziennika (stats_sheet.gd)"
@@ -40520,7 +40520,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_journal.py (28.12.2026)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1,
       "filter": "linear",
       "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
@@ -40536,7 +40536,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_journal.py (28.12.2026)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1,
       "filter": "linear",
       "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
@@ -40552,7 +40552,7 @@
       "frames": 1,
       "category": "Ekrany",
       "status": "placeholder",
-      "source": "art/v3/gen_journal.py (28.12.2026)",
+      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
       "display_scale": 1,
       "filter": "linear",
       "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
