@@ -2641,7 +2641,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "Stwór z fali, typ Ciężki: demon rangi Arcydiabeł (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_heavy_idle",
       "display_scale": 0.3593,
       "filter": "linear"
@@ -2682,7 +2682,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2716,7 +2716,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2753,7 +2753,7 @@
       ],
       "figure_h": 216,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2794,7 +2794,7 @@
       "loop_px": 96.7,
       "walk_px_s": 52.5,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_heavy (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -2808,7 +2808,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "Stwór z fali, typ Lekki: demon rangi Demon (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_light_idle",
       "display_scale": 0.3784,
       "filter": "linear"
@@ -2849,7 +2849,7 @@
       ],
       "figure_h": 185,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2883,7 +2883,7 @@
       ],
       "figure_h": 185,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2920,7 +2920,7 @@
       ],
       "figure_h": 185,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -2961,7 +2961,7 @@
       "loop_px": 110.0,
       "walk_px_s": 87.5,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_light (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -3539,7 +3539,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "Stwór z fali, typ Zatwardziały: demon rangi Książę Otchłani (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_hardened_idle",
       "display_scale": 0.3359,
       "filter": "linear"
@@ -3580,7 +3580,7 @@
       ],
       "figure_h": 231,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3614,7 +3614,7 @@
       ],
       "figure_h": 231,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3651,7 +3651,7 @@
       ],
       "figure_h": 231,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -3692,7 +3692,7 @@
       "loop_px": 76.7,
       "walk_px_s": 56,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -3730,7 +3730,7 @@
         "hardened_idle"
       ],
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_hardened (opis art/anim_v3/victim_idle.json)",
+      "source": "three.js: art/v3/three/creatures_mat/hardened/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/hardened/)",
       "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Zatwardziały = fiend_prince_2: książę (masywny, wolniej)"
     },
     {
@@ -5792,7 +5792,7 @@
       "frames": 1,
       "category": "Postacie",
       "status": "placeholder",
-      "source": "ciało: grafika autora fiend_devil_2 (20.12.2026), zegar i dzwony malowane kodem 27.12.2026 · art/v3/gen_creature_timebomb.py",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "Tykacz: demon z mechanizmem zegara wrośniętym w klatkę piersiową, na garbie dwa pęknięte dzwony (data/victims/timebomb.tres); pętla victim_timebomb_idle, śmierć victim_timebomb_die",
       "display_scale": 0.3423,
       "filter": "linear"
@@ -5834,7 +5834,7 @@
       ],
       "figure_h": 227,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -5868,7 +5868,7 @@
       ],
       "figure_h": 227,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -5905,7 +5905,7 @@
       ],
       "figure_h": 227,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
     },
     {
@@ -5946,7 +5946,7 @@
       "loop_px": 100.0,
       "walk_px_s": 63,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
     },
     {
@@ -5984,7 +5984,7 @@
         "timebomb_idle"
       ],
       "status": "placeholder",
-      "source": "malowane kodem 26.12.2026 · art/v3/gen_creature_timebomb.py",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "pętla stania 12 kl. · 6 fps · 4 s: oddech jak u innych stworów, wskazówka drga, lampka miga; klatka 0 = sprite statyczny („Ogranicz ruch”)"
     },
     {
@@ -6024,7 +6024,7 @@
       ],
       "figure_h": 227,
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_timebomb (opis art/anim_v3/creature_states.json)",
+      "source": "three.js: art/v3/three/creatures_mat/timebomb/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/timebomb/)",
       "note": "śmierć w miejscu figury (scripts/ui/time_bomb_blast.gd); te same klatki co victim_timebomb_die"
     },
     {
@@ -6062,7 +6062,7 @@
         "light_idle"
       ],
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_light (opis art/anim_v3/victim_idle.json)",
+      "source": "three.js: art/v3/three/creatures_mat/light/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/light/)",
       "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Lekki = fiend_demon_2: demon"
     },
     {
@@ -6138,7 +6138,7 @@
         "heavy_idle"
       ],
       "status": "placeholder",
-      "source": "generator art/anim_v3/src/victim_idle.py z victim_heavy (opis art/anim_v3/victim_idle.json)",
+      "source": "three.js: art/v3/three/creatures_mat/heavy/ (mat_b2, wygląd matowy; poprzedni: art/v3/archiwum_potwory_przed_matem/heavy/)",
       "note": "pętla stania 12 kl. · 7 fps · 3.43 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Ciężki = fiend_archdevil_2: arcydiabeł z laską (laska rozciąga się z dłonią)"
     },
     {
@@ -19555,6 +19555,54 @@
       "status": "placeholder",
       "note": "Pasek życia bossa (PhaseBossBar): medalion losowego bossa, wybierany po id.",
       "source": "art/v3/three/boss_bar/medals.py z ilustracji boss_splash_turned_back (28.12.2026 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_medal_storm_wraith",
+      "file": "assets/ui/phase/boss_bar_medal_storm_wraith.png",
+      "size": [
+        168,
+        182
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "note": "Pasek życia bossa (PhaseBossBar): medalion losowego bossa, wybierany po id.",
+      "source": "art/v3/boss_splash/nowi_9_11.py z ilustracji boss_splash_storm_wraith (02.01.2027 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_medal_chain_brute",
+      "file": "assets/ui/phase/boss_bar_medal_chain_brute.png",
+      "size": [
+        168,
+        182
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "note": "Pasek życia bossa (PhaseBossBar): medalion losowego bossa, wybierany po id.",
+      "source": "art/v3/boss_splash/nowi_9_11.py z ilustracji boss_splash_chain_brute (02.01.2027 – ROBOCZE)"
+    },
+    {
+      "id": "boss_bar_medal_censer_priest",
+      "file": "assets/ui/phase/boss_bar_medal_censer_priest.png",
+      "size": [
+        168,
+        182
+      ],
+      "scale": 1,
+      "display_scale": 0.5,
+      "filter": "linear",
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "note": "Pasek życia bossa (PhaseBossBar): medalion losowego bossa, wybierany po id.",
+      "source": "art/v3/boss_splash/nowi_9_11.py z ilustracji boss_splash_censer_priest (02.01.2027 – ROBOCZE)"
     },
     {
       "id": "reel_sym_mark",
@@ -36077,6 +36125,54 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_splash_storm_wraith",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_storm_wraith.png",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "autor 02.01.2027 (nowi bossowie, ilustracja 1; oryginał: art/v3/boss_splash/boss_splash_storm_wraith_autor.png)",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_splash_chain_brute",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_chain_brute.png",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "autor 02.01.2027 (nowi bossowie, ilustracja 2; oryginał: art/v3/boss_splash/boss_splash_chain_brute_autor.png)",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_splash_censer_priest",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_censer_priest.png",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "ok",
+      "source": "autor 02.01.2027 (nowi bossowie, ilustracja 3; oryginał: art/v3/boss_splash/boss_splash_censer_priest_autor.png)",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
       "id": "boss_splash_angel_sulphur",
       "file": "assets/sprites/v3/boss_splash/boss_splash_angel_sulphur.png",
       "size": [
@@ -36232,6 +36328,54 @@
       "category": "Ekrany",
       "status": "placeholder",
       "source": "art/v3/boss_splash/gen_splash.py",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "głębia ilustracji do paralaksy (jasne = bliżej)"
+    },
+    {
+      "id": "boss_splash_storm_wraith_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_storm_wraith_depth.png",
+      "size": [
+        418,
+        236
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/boss_splash/nowi_9_11.py",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "głębia ilustracji do paralaksy (jasne = bliżej)"
+    },
+    {
+      "id": "boss_splash_chain_brute_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_chain_brute_depth.png",
+      "size": [
+        418,
+        236
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/boss_splash/nowi_9_11.py",
+      "filter": "linear",
+      "display_scale": 1.0,
+      "note": "głębia ilustracji do paralaksy (jasne = bliżej)"
+    },
+    {
+      "id": "boss_splash_censer_priest_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_splash_censer_priest_depth.png",
+      "size": [
+        418,
+        236
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/boss_splash/nowi_9_11.py",
       "filter": "linear",
       "display_scale": 1.0,
       "note": "głębia ilustracji do paralaksy (jasne = bliżej)"

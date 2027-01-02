@@ -59,6 +59,27 @@ static func on_floor() -> Array:
 	return out.filter(func(v: VictimSystem.VictimInst) -> bool: return v.boss == &"")
 
 
+## Id stworow (bez bossa i bez aresztu), ktorych stopy sa najwyzej px od `at`; pietro bez drog: [].
+static func near(at: Vector2, px: float) -> Array:
+	return _near(at, px).map(func(v: VictimSystem.VictimInst) -> int: return v.id)
+
+
+## Ranne stwory z near() odzyskuja pct (0–1) pelnego zycia; id uleczonych.
+static func heal(at: Vector2, px: float, pct: float) -> Array:
+	var out: Array = []
+	for v: VictimSystem.VictimInst in _near(at, px):
+		if v.hp < v.hp_max:
+			v.hp = minf(v.hp_max, v.hp + v.hp_max * pct)
+			out.append(v.id)
+	return out
+
+
+static func _near(at: Vector2, px: float) -> Array:
+	return Run.chute.waiting().filter(func(v: VictimSystem.VictimInst) -> bool:
+		return v.boss == &"" and v.hp > 0.0 and v.path_id != &"" and at.is_finite() \
+			and RoomLayout.pos(v).distance_to(at) <= px)
+
+
 static func _in_jail(id: int) -> Dictionary:
 	for j: Dictionary in Run.traps.field.jailed:
 		if (j["victim"] as VictimSystem.VictimInst).id == id:

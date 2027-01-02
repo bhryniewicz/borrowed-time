@@ -44,7 +44,8 @@ func to_dict() -> Dictionary:
 		"slow_machine": slow_machine, "hold_machine": hold_machine, "release_machine": release_machine,
 		"restore_machine": restore_machine, "block_nest": block_nest, "unblock_nest": unblock_nest,
 		"free_nests": free_nests, "spawn_creatures": spawn_creatures, "spawn_creature": spawn_creature,
-		"creature": Creatures.info, "remove_creature": remove_creature, "steal_time": steal_time, "add_time": add_time,
+		"creature": Creatures.info, "remove_creature": remove_creature, "creatures_near": Creatures.near,
+		"heal_creatures": heal_creatures, "steal_time": steal_time, "add_time": add_time,
 		"time_left": Hourglass.sand_s, "souls": func() -> int: return Run.souls, "coins": func() -> int: return Run.blood,
 		"take_souls": take_souls, "take_coins": take_coins, "drain_chamber": drain_chamber, "chambers": chambers,
 		"set_boss_shield": set_boss_shield, "set_damage_taken_mult": set_damage_taken_mult, "rng": rng,
@@ -284,6 +285,11 @@ func spawn_creature(weight: String, entrance: int = -1, hp: float = 0.0) -> int:
 ## Znika bez zabojstwa i lupu (z sali, aresztu albo kolejki). false = juz go nie ma.
 func remove_creature(id: int) -> bool:
 	return _can("remove_creature") and Creatures.remove(id)
+
+
+## Kazdy ranny stwor (bez bossa) najwyzej px od `at` odzyskuje pct (0–1) pelnego zycia. Zwraca id uleczonych.
+func heal_creatures(at: Vector2, px: float, pct: float) -> Array:
+	return Creatures.heal(at, px, pct) if _can("heal_creatures") else []
 
 
 ## Tempo marszu wszystkich stworow poza bossem × mult przez s sekund, takze tych, ktore dopiero wejda; zastepuje

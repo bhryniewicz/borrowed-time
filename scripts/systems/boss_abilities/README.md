@@ -49,6 +49,8 @@ walki. Umiejętność nie sięga do `Run`, `Hourglass` ani `EventBus` – brakuj
 | `spawn_creature(weight, entrance = -1, hp = 0)` | id jednego stwora (od razu, choć może czekać na pierścień) albo -1; `hp` 0 = zwykłe życie |
 | `creature(id)` | `{id, state, hp, hp_max, path_id, x, y}`; `state`: `waiting` (kolejka), `out` (sala), `jailed` (areszt), `gone` (zabity albo zabrany) |
 | `remove_creature(id)` | `bool`; znika bez zabójstwa i łupu |
+| `creatures_near(at, px)` | id stworów (bez bossa) najwyżej px od punktu `at` |
+| `heal_creatures(at, px, pct)` | id uleczonych; każdy ranny stwór w tym kole odzyskuje pct (0–1) pełnego życia |
 | `time_left()`, `souls()`, `coins()` | sekundy na zegarze, Dusze i Monety gracza |
 | `steal_time(s)` | ile sekund naprawdę ubyło; `add_time(s)` → `bool` |
 | `take_souls(n)`, `take_coins(n)` | ile zabrał (nie więcej, niż jest) |

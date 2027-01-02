@@ -1,0 +1,32 @@
+{
+  "id": "machine_relic_mill",
+  "kadr": [240, 240, 120, 236],
+  "bryla": {
+    "wyrzuc": [{"mat": [4, 20, 23]}, {"czesci": [13, 15, 17, 19, 79, 84, 32, 33, 38, 39, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 74, 82, 87, 88, 90, 91, 122, 126]}],
+    "blizej": [{"czesci": [89], "o": 0.3}, {"czesci": [132], "o": 0.12}],
+    "grubiej": [{"mat": [18], "o": 0.03}, {"czesci": [124, 125], "o": 0.03}]
+  },
+  "grupy": {
+    "kamien":   {"mat": [1], "tony": ["#2b2833", "#433e4b", "#5d5664"]},
+    "obrecze":  {"czesci": [21, 61, 80, 85, 95, 96, 97, 98, 124], "tony": ["#351c24", "#5a2b33", "#7a4044"]},
+    "zelazo":   {"mat": [2, 9, 21], "tony": ["#211f29", "#35313e", "#4c4757"]},
+    "okucia":   {"mat": [3], "tony": ["#292633", "#413d4d", "#5c5769"]},
+    "zarno":    {"mat": [6, 8], "tony": ["#37333f", "#575161", "#7a7280"]},
+    "lej":      {"mat": [14], "tony": ["#312e3d", "#4c485a", "#6e687b"]},
+    "stal":     {"mat": [10, 26], "tony": ["#3a3743", "#625d6b", "#8b8488"]},
+    "drewno":   {"mat": [12], "tony": ["#2a1c22", "#47292f", "#61393d"]},
+    "plotno":   {"mat": [19], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "ziola":    {"mat": [17], "razem": true, "tony": ["#282b2a", "#3d433b", "#535a4b"]},
+    "srebro":   {"mat": [16], "tony": ["#4a4650", "#77707a", "#9a9294"]},
+    "kosc":     {"mat": [13, 18, 22], "tony": ["#a08d84", "#cdbcae", "#dccdbd"]},
+    "sol":      {"mat": [11, 15, 27], "razem": true, "tony": ["#8c7b78", "#c3b1a5", "#e2d3c3"]},
+    "pyl":      {"mat": [24], "razem": true, "bez_konturu": true, "tony": ["#4a4450", "#665e68", "#80767a"]},
+    "iskra":    {"mat": [25], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "tony": ["#d3352a", "#ee7446", "#f2b184"]},
+    "okno":     {"mat": [5], "zar": true, "srodek_px": 5, "tony": ["#6f1519", "#a3262a", "#d3352a"]},
+    "raczka":   {"czesci": [125], "tony": ["#4a151d", "#731f28", "#8f2c31"]},
+    "zar":      {"mat": [7], "zar": true, "luna": true, "srodek_px": 5, "tony": ["#97191b", "#d3352a", "#ee7446"]}
+  },
+  "luna_barwa": ["#7c2a2a", "#b5402c"],
+  "zar": {"sila": "zar", "faza": "faza"},
+  "preset": {}
+}

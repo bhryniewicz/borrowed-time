@@ -1,0 +1,14 @@
+{
+  "note": "Kapelan zakładowy (boss losowy 11, 02.01.2027) · ROBOCZE wszystkie liczby, bez pomiaru Analityka. KADZIELNICA: idzie bez postojów, co every_s wybija (zapowiedź lead_s wcześniej): każdy ranny stwór w smoke_px odzyskuje heal_pct % pełnego życia, a boss boss_heal_pct % swojego za każdego uleczonego, najwyżej boss_heal_max_pct % na raz",
+  "every_s": 6,
+  "lead_s": 2,
+  "smoke_px": 300,
+  "heal_pct": 25,
+  "boss_heal_pct": 0.5,
+  "boss_heal_max_pct": 2,
+  "icon_smoke": "icon_repair",
+  "icon_boss_heal": "icon_kill",
+  "preview_smoke_text_key": "BOSS_CENSER_PRIEST_SMOKE",
+  "preview_boss_text_key": "BOSS_CENSER_PRIEST_SELF",
+  "warn_text_key": "BOSS_CENSER_PRIEST_WARN"
+}

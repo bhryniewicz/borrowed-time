@@ -21,8 +21,8 @@ import mat_post  # noqa: E402
 DIR = "assets/anim/reels_drum_prize"
 FPS, WIDE, HIGH, PAD = 30, 4096, 8192, 2
 SRC = "three.js: art/v3/three/bonus_prizes/%s/"
-IDS = {"jackpot": dict(size=(1200, 1000), scale=1.2, q=84, bloom=4, paint=3, still=70, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
-                       "drzwi wylatują – złoty blask, fontanna monet i lakowa pieczęć firmy"),
+IDS = {"jackpot": dict(size=(1200, 1000), scale=1.2, q=84, bloom=4, paint=3, still=89, note="jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, "
+                       "drzwi wylatują – złoty blask, fontanna druków UNDEVIL INC. (J-1…J-3) i lakowa pieczęć firmy; ostatnia klatka bez druków w powietrzu (Ogranicz ruch)"),
        "schematic": dict(size=(1000, 1000), q=90, bloom=0, paint=0, still=68, note="schemat z wielkiego bębna: złożony druk firmowy rozkłada się w trzech ruchach (czerwony nagłówek), "
                          "kreski dorysowują się tuszem (rysunek Maszyny dokłada gra), spada pieczątka")}
 
@@ -122,7 +122,7 @@ def main():
     pid, raw = sys.argv[1], Path(sys.argv[2])
     name = sys.argv[3] if len(sys.argv) > 3 else ""
     mat = mat_post.preset(name) if name else None
-    if mat:  # rysunek na papierze i czaszki na monetach są za drobne na pełne wygładzenie; kontur w px gry niezależnie od skali taśmy
+    if mat:  # rysunek na papierze i nagłówki druków są za drobne na pełne wygładzenie; kontur w px gry niezależnie od skali taśmy
         mat["post"].update(paint=IDS[pid]["paint"], ink_px=mat["post"]["ink_px"] / IDS[pid].get("scale", 1.0))
     c, ev = IDS[pid], json.loads((raw / "events.json").read_text())
     n = ev.pop("end")

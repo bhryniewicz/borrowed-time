@@ -1,0 +1,11 @@
+{
+ "boss_fig_angel_sulphur.png": "4e2a3d9e597d79084136bc481853c763641bc00f6b67eb20a66cc4977bff9421",
+ "boss_fig_angel_sulphur_ciemny.png": "d464080862aa18e0a930224cf2fcc3f926743b5fe4dc9409d48d6d9475397f67",
+ "boss_fig_angel_sulphur_ciemny_idle.png": "45778e75f6697a0ea68976c92dfa317385de189b6aa483e3ad18eeebbeb0c20a",
+ "boss_fig_angel_sulphur_ciemny_walk.png": "b28ee17da35d163f2c28db80ec8555145da99f16d25a1ad5b2234914b8359cac",
+ "boss_fig_angel_sulphur_idle.png": "eb9a64a2a6b1c351ca65d904f9d2d14c86ba914c56b6c07fd1bb4ca2fd8f0e21",
+ "boss_fig_angel_sulphur_walk.png": "d690810862156f5f4b7866d2ccc351b5c62d2113bbf11df36679aad55b359dc1",
+ "boss_fig_angel_sulphur_attack.png": "c58c29c97c26d60d57706d09ce7f1a0e970d40668c3a879533a0198579a58b5c",
+ "boss_fig_angel_sulphur_hit.png": "6cb7eabeaceef8341a7df938df915824e494836b85ccf965cdbecad332513a07",
+ "boss_fig_angel_sulphur_die.png": "4cb87f41e99b0077db63833fb1d08159903ce55dd0e0cd9f18d9d7871e7d6000"
+}

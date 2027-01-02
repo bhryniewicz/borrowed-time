@@ -46,13 +46,16 @@ export function build(name, i) {
   // zwisający, podarty rękaw
   [[M.back, -.9, [560, 385, 26], [548, 450, 26], [540, 520, 20], [534, 590, 4]], [M.back, -.8, [610, 400, 30], [606, 480, 28], [612, 560, 14], [606, 610, 3]], [M.cloth, -.7, [580, 385, 38], [574, 470, 40], [575, 570, 27], [570, 676, 4]], [M.cloth, -.55, [556, 395, 13], [545, 455, 14], [540, 510, 10], [545, 552, 2]], [M.cape, -.5, [604, 400, 14], [598, 470, 14], [592, 545, 10], [586, 610, 2]]]
     .forEach(([m, z, ...r]) => cl(m, hang(t2, R(z, ...r)), { bulge: .22, tear: 1.05, wave: wv(sd, 1.6) }));
-  const hand = (T, C, pal, F, side) => { if (W) { const c = T(pal[0][0] < 0 ? WL : WR), o = W(c[0], c[1]); G.ctl.worm = (x, y) => [x + o[0] - c[0], y + o[1] - c[1]]; }   // dłoń jest sztywna: fala tylko ją niesie
+  // `grip`: palce lewej dłoni zaciśnięte na wężu (od góry, czubkami na wierzchu), zmieszane z otwartą dłonią; 4. liczba = wysunięcie do widza
+  const grip = (F, H) => F.map((f, k) => f.map((p, j) => [0, 1, 2, 3].map((i) => (p[i] || 0) + (H[k][j][i] - (p[i] || 0)) * q.grip)));
+  const hand = (T, C, pal, F, side, tight = 0) => { if (W) { const c = T(pal[0][0] < 0 ? WL : WR), o = W(c[0], c[1]); G.ctl.worm = (x, y) => [x + o[0] - c[0], y + o[1] - c[1]]; }   // dłoń jest sztywna: fala tylko ją niesie
     cl(M.hand, pal.map(T), { bulge: .22, fold: .05, folds: 2, tear: -1, nu: 40, nv: 20 });
-    F.forEach((f, k) => { const c0 = P(f[0][0], f[0][1]); bone(M.hand, f.map(([x, y, r], j) => T(rot(c0, side * q.curl * j * .5)([...P(x, y, C + .16 * (k % 2) + .05 * k), r * K]))), { knuckle: .30, seed: 60 + ++sd, tear: -1 });
-      const n = f.length, e = f[n - 1], d = f[n - 2], l = Math.hypot(e[0] - d[0], e[1] - d[1]), ux = (e[0] - d[0]) / l, uy = (e[1] - d[1]) / l, cu = rot(c0, side * q.curl * (n - 1) * .5), tw = side * .5;   // pazur
-      bone(M.claw, [[0, 5.5], [8, 4.4], [15, .8]].map(([t, r]) => { const bx = e[0] + ux * t - uy * tw * t * t * .045, by = e[1] + uy * t + ux * tw * t * t * .045; return T(cu([...P(bx, by, C + .2 + .16 * (k % 2) + .05 * k), r * K])); }), { seed: 80 + sd, tear: -1, nu: 14 }); }); G.ctl.worm = W; };
+    F.forEach((f, k) => { const c0 = P(f[0][0], f[0][1]); bone(M.hand, f.map(([x, y, r, dz = 0], j) => T(rot(c0, side * q.curl * (1 - .85 * tight) * j * .5)([...P(x, y, C + .16 * (k % 2) + .05 * k + dz), r * K]))), { knuckle: .30, seed: 60 + ++sd, tear: -1 });
+      const n = f.length, e = f[n - 1], d = f[n - 2], l = Math.hypot(e[0] - d[0], e[1] - d[1]), ux = (e[0] - d[0]) / l, uy = (e[1] - d[1]) / l, cu = rot(c0, side * q.curl * (1 - .85 * tight) * (n - 1) * .5), ez = e[3] || 0, tw = side * .5;   // pazur
+      bone(M.claw, [[0, 5.5], [8 - 3 * tight, 4.4], [15 - 7 * tight, .8]].map(([t, r]) => { const bx = e[0] + ux * t - uy * tw * t * t * .045, by = e[1] + uy * t + ux * tw * t * t * .045; return T(cu([...P(bx, by, C + .2 + .16 * (k % 2) + .05 * k + ez), r * K])); }), { seed: 80 + sd, tear: -1, nu: 14 }); }); G.ctl.worm = W; };
   rigid([...t3(P(500, 280)).slice(0, 2), .9], () => hand(t3, .1, R(.1, [512, 304, 14], [500, 284, 17], [488, 262, 22], [476, 240, 23], [470, 226, 18]),
-    [[[460, 236, 9], [448, 212, 8], [447, 190, 7.5], [455, 172, 6]], [[468, 226, 10], [464, 196, 9], [474, 172, 8], [494, 157, 6]], [[484, 226, 9.5], [488, 204, 8.5], [504, 192, 7.5], [520, 189, 6]], [[494, 262, 11], [518, 254, 9.5], [536, 240, 8.5], [543, 221, 6]]], -1));
+    grip([[[460, 236, 9], [448, 212, 8], [447, 190, 7.5], [455, 172, 6]], [[468, 226, 10], [464, 196, 9], [474, 172, 8], [494, 157, 6]], [[484, 226, 9.5], [488, 204, 8.5], [504, 192, 7.5], [520, 189, 6]], [[494, 262, 11], [518, 254, 9.5], [536, 240, 8.5], [543, 221, 6]]],
+      [[[452, 232, 9, .1], [444, 205, 10, .5], [449, 218, 10, .8], [453, 244, 8, .8]], [[472, 226, 9, .1], [467, 195, 10.5, .5], [472, 211, 10.5, .8], [475, 243, 8.5, .8]], [[492, 228, 9, .1], [491, 197, 10.5, .5], [495, 212, 10.5, .8], [497, 244, 8.5, .8]], [[494, 268, 11, .1], [518, 262, 10, .5], [516, 248, 9.5, .8], [500, 255, 8, 1.0]]]), -1, q.grip));
   cl(M.cloth, R(-.1, [622, 432, 6], [606, 416, 27], [585, 396, 36], [556, 360, 33], [530, 325, 26], [514, 303, 20], [505, 290, 8]).map(t2), { bulge: .42, fold: .19, folds: 3.6, tear: .5, wave: undefined });
   rags(t2, -.16, M.cloth, [...row([[588, 410], [556, 378], [528, 340], [510, 308]], 7, 3.7, 3.3, 30, 13), ...row([[604, 384], [576, 344], [546, 306]], 5, -.5, -.2, 24, 11)]);
   cl(M.cape, R(.1, [590, 396, 5], [566, 366, 14], [538, 330, 13], [516, 300, 5]).map(t2), { bulge: .2, tear: .4, wave: undefined });
@@ -143,6 +146,14 @@ export function build(name, i) {
   for (let k = 0; k < 9; k++) { const x = -4.9 + k * 1.28, c = Math.max(0, 1 - ((x - .3) / 6.2) ** 2), y = .10 - .34 * c, w = .85 + .25 * S(k * 2.3); lay(k % 2 ? M.back : M.cloth, 250 + k, [[x - w, y + .02, .05, .5 - .8 * (1 - c)], [x - w * .5, y + .05, .19, .55 - .8 * (1 - c)], [x + w * .3, y + .03, .21, .55 - .8 * (1 - c)], [x + w, y + .03, .05, .5 - .8 * (1 - c)]], { bulge: .22, tear: .12 }); }
   // mokry ślad: łaty śluzu przyklejone do posadzki, zostają w tyle i wysychają
   G.ctl.bend = null; G.ctl.post = null; G.ctl.worm = null; for (let k = 0; k < 5; k++) { const u = wrap(q.slu + k / 5), r = q.slime * Math.min(1, (1 - u) * 1.5) * (.62 + .2 * S(k * 2.2)); G.pool(M.pool, r > .05 ? [-4.3 - STEP * u, -.02 - .10 * (k % 2), -2.4] : OFF, r, .13 * r + .02, k); }
+  // ================= wąż do ust w lewej dłoni: z dzioba przez pięść i luzem w szatę (ostatnia część, żeby numery reszty zostały) =================
+  const wl = t3(WL), go = W ? W(wl[0], wl[1]) : wl, hp = (x, y) => { const p = t3(P(x, y)); return [p[0] + go[0] - wl[0], p[1] + go[1] - wl[1]]; }, wp = (x, y) => { const p = P(x, y); return W ? W(p[0], p[1]) : p; };
+  const m0 = nd(P(868, 130)), mo = W ? W(m0[0], m0[1]) : m0, loose = 1 - q.grip, drop = (p, k) => [p[0] + (mo[0] - 1.2 - p[0]) * loose * .6, p[1] + (mo[1] - 3.4 - k - p[1]) * loose];   // puszczony wąż zwisa z dzioba
+  const a0 = drop(hp(530, 234), 0), a1 = drop(hp(484, 226), .4), a2 = drop(hp(438, 232), .8), e0 = wp(700, 520), e1 = wp(610, 500), sag = .62 + .55 * q.hose * .5 + .25 * (1 - Math.min(1, (a0[0] - mo[0]) / -4.4)), sw = .22 * S(q.ph - 1.2) + .3 * q.hose;
+  const mid = (u, d) => [mo[0] + (a0[0] - mo[0]) * u, mo[1] + (a0[1] - mo[1]) * u - sag * d];
+  const tube = [[...mo, 1.95], [mo[0] - .30, mo[1] - .30, 2.0], [...mid(.28, .95), 1.75], [...mid(.52, 1.12), 1.55], [...mid(.78, .62), 1.2], [...a0, .72], [...a1, .62], [...a2, .45], [a2[0] - .42, a2[1] - .55, -.1], [a2[0] - .42 + sw * .5, a2[1] - 1.5, -.7], [(a2[0] + e1[0]) / 2 - .2 + sw, (a2[1] - 1.5 + e1[1]) / 2 - .75, -1.2], [e1[0], e1[1] - .2, -1.5], [...e0, -1.75]];
+  G.ctl.bend = null; G.ctl.worm = null; G.ctl.piv = null; G.ctl.post = POST;
+  bone(M.hose, tube.map((p, j) => [...p, (9 + 1.2 * S(j * 2.2 + q.ph * 2) * (q.pulse >= 0 ? 1 : .3)) * K]), { seed: 300, tear: -1, nu: 260 });
   return G;
 }
 /** oprawa kolby przy pasku życia (kula r = 75 px w środku) i ssawka węża – z tych samych klocków; środek (0, 7) */

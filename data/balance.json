@@ -704,10 +704,10 @@
       "_note": "Rodzaj pięter pod piętrem base (FloorPath; autor 30.12.2026: piętro 8 wynika z wyborów po drodze) · ROBOCZE wszystkie liczby, niezmierzone. Losowany przy zejściu, szanse widać wcześniej (snapshot offer.paths). waga = weight + per_floor × piętra tego rodzaju za nami + per_deal × umowy z firmą firm. final_needs_floor: na dnie tylko po wcześniejszym piętrze tego rodzaju (bez piekła po drodze nie ma Lucyfera). bosses: wagi losowych bossów na piętrach po drodze (reszta puli 1). plain: rodzaj zwykłych pięter. Boss dna: data/bosses.json, pole floor_path",
       "plain": "wander",
       "kinds": {
-        "hell": {"name_key": "UI_FLOOR_PATH_HELL", "weight": 50, "per_floor": 50, "per_deal": 0, "final_needs_floor": true, "bosses": {"boiler_warden": 3, "iron_stoker": 3}},
+        "hell": {"name_key": "UI_FLOOR_PATH_HELL", "weight": 50, "per_floor": 50, "per_deal": 0, "final_needs_floor": true, "bosses": {"boiler_warden": 3, "iron_stoker": 3, "chain_brute": 3}},
         "nimbus": {"name_key": "UI_FLOOR_PATH_NIMBUS", "firm": "nimbus", "weight": 0, "per_floor": 50, "per_deal": 50, "bosses": {"bell_bailiff": 3, "turned_back": 3}},
-        "sulphur": {"name_key": "UI_FLOOR_PATH_SULPHUR", "firm": "sulphur", "weight": 0, "per_floor": 50, "per_deal": 50, "bosses": {"distiller": 3, "the_clog": 3}},
-        "wander": {"name_key": "UI_FLOOR_PATH_WANDER", "weight": 50, "per_floor": 50, "per_deal": 0, "bosses": {"overtime": 3, "triple_seven": 3}}
+        "sulphur": {"name_key": "UI_FLOOR_PATH_SULPHUR", "firm": "sulphur", "weight": 0, "per_floor": 50, "per_deal": 50, "bosses": {"distiller": 3, "the_clog": 3, "censer_priest": 3}},
+        "wander": {"name_key": "UI_FLOOR_PATH_WANDER", "weight": 50, "per_floor": 50, "per_deal": 0, "bosses": {"overtime": 3, "triple_seven": 3, "storm_wraith": 3}}
       }
     },
     "floor_time_s": {

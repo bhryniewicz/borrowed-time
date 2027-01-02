@@ -25,6 +25,7 @@ HEADS = {
     "boiler_warden": (972, 218, 232, .62), "iron_stoker": (812, 236, 350, .7), "overtime": (916, 238, 270, .66),
     "bell_bailiff": (870, 236, 260, .62), "distiller": (858, 140, 270, .6), "the_clog": (842, 138, 270, .6),
     "triple_seven": (906, 168, 270, .66), "turned_back": (936, 184, 330, .6),
+    "storm_wraith": (884, 196, 260, .7), "chain_brute": (894, 190, 300, .6), "censer_priest": (862, 190, 270, .6),
     "main": (967, 212, 270, .6), "mini": (1232, 254, 300, .62)}
 SOFT = 1.0
 K = .875  # wielkość medalionu względem oprawy ze scene.js

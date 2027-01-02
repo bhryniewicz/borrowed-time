@@ -1,0 +1,159 @@
+[
+  {
+    "id": "reel_drum_prize_jackpot_glow",
+    "file": "assets/anim/reels_drum_prize/jackpot_glow.webp",
+    "category": "Animacje",
+    "size": [
+      500,
+      400
+    ],
+    "anchor": [
+      250,
+      200
+    ],
+    "scale": 2.4,
+    "filter": "linear",
+    "frames": 90,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 33,
+    "gore": "none",
+    "spriteframes": "assets/anim/reels_drum_prize/jackpot_glow.tres",
+    "animations": [
+      "jackpot_glow"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/jackpot/ (preset mat_b2)",
+    "note": "łuna i światło za przedmiotem (`reel_drum_prize_jackpot`): ten sam czas i środek"
+  },
+  {
+    "id": "reel_drum_prize_jackpot",
+    "file": "assets/anim/reels_drum_prize/jackpot.webp",
+    "category": "Animacje",
+    "size": [
+      1000,
+      832
+    ],
+    "anchor": [
+      500,
+      416
+    ],
+    "scale": 1.2,
+    "filter": "linear",
+    "frames": 90,
+    "fps": 30,
+    "loop": false,
+    "hit_frame": 33,
+    "gore": "none",
+    "events": {
+      "drop": 8,
+      "spin": 12,
+      "bolt1": 22,
+      "bolt2": 25,
+      "bolt3": 28,
+      "hit": 33,
+      "seal": 50,
+      "out": 82,
+      "still": 70
+    },
+    "show": {
+      "fly": 0,
+      "accent": "gold",
+      "light_r": 820,
+      "fade": true,
+      "shake": [
+        [
+          "drop",
+          10,
+          0.26
+        ],
+        [
+          "bolt3",
+          3,
+          0.12
+        ],
+        [
+          "hit",
+          13,
+          0.42
+        ],
+        [
+          "seal",
+          7,
+          0.2
+        ]
+      ],
+      "cues": [
+        [
+          "transition_portcullis_slam",
+          "drop",
+          0,
+          -1
+        ],
+        [
+          "machine_great_wheel_work",
+          "spin",
+          0,
+          8
+        ],
+        [
+          "crystal_insert",
+          "bolt1",
+          0,
+          -3
+        ],
+        [
+          "crystal_insert",
+          "bolt2",
+          0,
+          -2
+        ],
+        [
+          "crystal_insert",
+          "bolt3",
+          0,
+          -1
+        ],
+        [
+          "reel_bonus_card_hit",
+          "hit",
+          -0.3,
+          0
+        ],
+        [
+          "coin_toss_land",
+          "hit",
+          0.55,
+          -5
+        ],
+        [
+          "bonus_stamp_hit",
+          "seal",
+          0,
+          -6
+        ],
+        [
+          "coin_toss_land",
+          "seal",
+          0.35,
+          -7
+        ],
+        [
+          "alembic_land",
+          "out",
+          0,
+          -4
+        ]
+      ]
+    },
+    "spriteframes": "assets/anim/reels_drum_prize/jackpot.tres",
+    "animations": [
+      "jackpot"
+    ],
+    "layer": "prize_icon",
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/bonus_prizes/jackpot/ (preset mat_b2)",
+    "note": "jackpot wielkiego bębna: pancerny sejf Szefa spada, koło samo się kręci, rygle puszczają, drzwi wylatują – złoty blask, fontanna monet i lakowa pieczęć firmy"
+  }
+]

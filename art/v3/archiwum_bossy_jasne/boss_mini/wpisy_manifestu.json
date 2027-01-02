@@ -1,0 +1,312 @@
+[
+ {
+  "id": "boss_mini",
+  "file": "assets/sprites/v3/cellar/boss_mini.png",
+  "size": [
+   76,
+   93
+  ],
+  "scale": 3,
+  "display_scale": 3,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "Zapasowa figura mini-bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
+  "filter": "linear"
+ },
+ {
+  "id": "boss_mini_ciemny",
+  "file": "assets/sprites/v3/cellar/boss_mini_ciemny.png",
+  "size": [
+   76,
+   93
+  ],
+  "scale": 3,
+  "display_scale": 3,
+  "frames": 1,
+  "category": "Postacie",
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+  "filter": "linear"
+ },
+ {
+  "id": "boss_mini_ciemny_idle",
+  "file": "assets/anim/boss/ciemne/boss_mini_ciemny_idle.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_mini_ciemny.tres",
+  "animations": [
+   "boss_mini_ciemny_idle"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_mini_ciemny_walk",
+  "file": "assets/anim/boss/ciemne/boss_mini_ciemny_walk.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 12,
+  "fps": 6.5,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/ciemne/boss_mini_ciemny.tres",
+  "animations": [
+   "boss_mini_ciemny_walk"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "loop_px": 100.0,
+  "walk_px_s": 45,
+  "status": "placeholder",
+  "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+  "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+ },
+ {
+  "id": "boss_mini_idle",
+  "file": "assets/anim/boss/boss_mini_idle.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_idle"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "stanie (trzymany / zatrzymany), pętla. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_die",
+  "file": "assets/anim/boss/boss_mini_die.png",
+  "category": "Animacje",
+  "size": [
+   528,
+   306
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 8,
+  "fps": 10,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "hit_frame": 4,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_die"
+  ],
+  "anchor": [
+   264,
+   306
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_hit",
+  "file": "assets/anim/boss/boss_mini_hit.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 3,
+  "fps": 12,
+  "loop": false,
+  "durations": [
+   1,
+   1,
+   1
+  ],
+  "hit_frame": 0,
+  "gore": "blood",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_hit"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_attack",
+  "file": "assets/anim/boss/boss_mini_attack.png",
+  "category": "Animacje",
+  "size": [
+   400,
+   320
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "durations": [
+   2,
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "hit_frame": 3,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_attack"
+  ],
+  "anchor": [
+   200,
+   320
+  ],
+  "figure_h": 279,
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+ },
+ {
+  "id": "boss_mini_walk",
+  "file": "assets/anim/boss/boss_mini_walk.png",
+  "category": "Animacje",
+  "size": [
+   312,
+   301
+  ],
+  "scale": 1,
+  "display_scale": 1.0,
+  "filter": "linear",
+  "frames": 12,
+  "fps": 6.5,
+  "loop": true,
+  "durations": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hit_frame": null,
+  "gore": "none",
+  "spriteframes": "assets/anim/boss/creature.tres",
+  "animations": [
+   "boss_mini_walk"
+  ],
+  "anchor": [
+   156,
+   301
+  ],
+  "figure_h": 279,
+  "loop_px": 100.0,
+  "walk_px_s": 45,
+  "status": "placeholder",
+  "source": "three.js (SDF): art/v3/three/boss_figures/mini/ mat.json + _mat/sdf.py, --mat=mat_b2 (wygląd matowy 2.01.2027; poprzedni: art/v3/archiwum_bossy_przed_matem/boss_mini/)",
+  "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+ }
+]

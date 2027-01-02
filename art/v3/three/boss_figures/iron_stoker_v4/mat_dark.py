@@ -40,7 +40,8 @@ def pamiec(f):
     return g
 
 
-L.blur, L.vn = pamiec(L.blur), pamiec(L.vn)
+if len(VAR) > 1:
+    L.blur, L.vn = pamiec(L.blur), pamiec(L.vn)
 
 
 def cfg(v):

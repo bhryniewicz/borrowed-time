@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Przyciemnione warianty figur bossów (próba 2.01.2027) z GOTOWYCH taśm: bez renderu, sam przelicznik barw.
-  python3 -B ciemniej.py <wynik> [id …]         → podgląd <wynik>/<id>.png (spoczynek, klatka 0 i marsz, klatka 6: przed | po)
-  python3 -B ciemniej.py --gra [id …]           → assets/anim/boss/ciemne/*_ciemny_{idle,walk}.png, .tres, sprite, wpisy manifestu
-Zasada (jak „bordo” Palacza, iron_stoker_v4/mat_dark.json): barwa bossa zostaje, ale ciemnieje – cienie mocniej niż światła; czerwień
-ceglana idzie w wino; świecące akcenty (`jasne`: zakres barwy w stopniach, próg nasycenia i jasności, 0…1) zostają jak były.
-Po zmianie taśmy źródłowej wystarczy uruchomić jeszcze raz. Figury domyślne zostają bez zmian."""
+"""Ciemna tonacja figur bossów (decyzja autora 2.01.2027) z GOTOWYCH taśm: bez renderu, sam przelicznik barw.
+  python3 -B ciemniej.py <wynik> [id …]     → podgląd <wynik>/<id>.png (spoczynek i marsz: jasna | ciemna)
+  python3 -B ciemniej.py --gra [id …]       → te same pliki gry, wszystkie taśmy i dodatki bossa; wpisy i .tres bez zmian (poza `source`)
+Jasne oryginały: art/v3/archiwum_bossy_jasne/<id>/ (`SHA256SUMS`, `wpisy_manifestu.json`, `przeliczone.json` = sumy plików po przeliczeniu).
+Można uruchamiać wiele razy: liczy zawsze z archiwum, a gdy plik gry zmienił się od ostatniego razu (nowa taśma z `tasmy.py --gra`), najpierw
+odkłada go jako nowy jasny oryginał. Żelazny palacz ma ciemne barwy od razu w `iron_stoker_v4/mat.json` – tu go nie ma.
+Zasada: barwa bossa zostaje, ale ciemnieje – cienie mocniej niż światła; czerwień ceglana idzie w wino; świecące akcenty (`jasne`) zostają."""
+import fcntl
+import hashlib
 import json
 import os
+import shutil
 import sys
 
 import cv2
@@ -15,7 +19,9 @@ from PIL import Image
 
 import mat_look as L
 
-ROOT, PO, TASMY, NASYC = L.ROOT, '_ciemny', ('idle', 'walk'), 1.2
+ROOT, NASYC = L.ROOT, 1.2
+ARCH = ROOT + '/art/v3/archiwum_bossy_jasne'
+SOURCE = ' · ciemna tonacja: art/v3/three/boss_figures/_mat/ciemniej.py (2.01.2027)'
 # cien, swiatlo: mnożnik najciemniejszych i najjaśniejszych tonów ciała; jasne: [barwa od, do, nasycenie od, jasność od, mnożnik]
 BOSS = {
     'boss_main': {'cien': .56, 'swiatlo': .72, 'jasne': [[28, 55, .6, .75, 1]]},
@@ -30,6 +36,16 @@ BOSS = {
     'boss_fig_triple_seven': {'cien': .58, 'swiatlo': .74, 'jasne': [[18, 55, .55, .75, 1], [80, 165, .3, .4, 1], [350, 372, .7, .72, .86]]},
     'boss_fig_turned_back': {'cien': .74, 'swiatlo': .86, 'jasne': [[350, 375, .6, .6, 1]]},
 }
+
+# grafiki umiejętności, które leżą na figurze albo są z tej samej materii co ona (gra rysuje je bez shadera figury)
+DODATKI = {
+    'boss_fig_bell_bailiff': ['boss_fx_bell_bailiff_bell'],
+    'boss_fig_boiler_warden': ['boss_fx_boiler_warden_lantern', 'boss_fx_boiler_warden_lantern_out', 'boss_fx_boiler_warden_lantern_dark'],
+    'boss_fig_distiller': ['boss_fx_distiller_glass', 'boss_fx_distiller_hose', 'boss_fx_distiller_mount'],
+    'boss_fig_the_clog': ['boss_fx_the_clog_face', 'boss_fx_the_clog_goo'],
+    'boss_fig_turned_back': ['boss_fx_turned_back_spike'],
+}
+BEZ_SHADERA = ['boss_fig_bell_bailiff_bell']
 
 
 def ciemniej(a, P, gain, gamma):
@@ -57,81 +73,75 @@ def ciemniej(a, P, gain, gamma):
     return out
 
 
+def suma(f):
+    return hashlib.sha256(open(f, 'rb').read()).hexdigest()
+
+
+def wgraj(b, man, g):
+    """Wszystkie pliki bossa: jasny oryginał do archiwum (raz albo gdy przyszedł nowy), ciemny do gry."""
+    d = f'{ARCH}/{b}'
+    os.makedirs(d, exist_ok=True)
+    swoje = [e for k, e in man.items() if k == b or k.startswith(b + '_')] + [man[k] for k in DODATKI.get(b, [])]
+    po = json.load(open(d + '/przeliczone.json')) if os.path.exists(d + '/przeliczone.json') else {}
+    if not po:
+        json.dump(swoje, open(d + '/wpisy_manifestu.json', 'w'), ensure_ascii=False, indent=1)
+        for t in {e['spriteframes'] for e in swoje if e.get('spriteframes')}:
+            shutil.copy2(f'{ROOT}/{t}', d)
+    for e in swoje:
+        n, f = os.path.basename(e['file']), f"{ROOT}/{e['file']}"
+        if po.get(n) != suma(f):
+            shutil.copy2(f, f'{d}/{n}')
+        raw = e['id'].startswith('boss_fx_') or e['id'] in BEZ_SHADERA
+        a = np.asarray(Image.open(f'{d}/{n}').convert('RGBA'))
+        Image.fromarray(ciemniej(a, BOSS[b], *((1., 1.) if raw else g))).save(f)
+        po[n] = suma(f)
+        json.dump(po, open(d + '/przeliczone.json', 'w'), indent=1)
+    open(d + '/SHA256SUMS', 'w').write(''.join(f'{suma(f"{d}/{n}")}  {n}\n' for n in sorted(po)))
+    print(b, len(swoje), flush=True)
+    return [e['id'] for e in swoje]
+
+
 def main():
     arg = [x for x in sys.argv[1:] if x != '--gra']
     gra = '--gra' in sys.argv
     wynik = None if gra else os.path.abspath(arg.pop(0))
     path = ROOT + '/data/assets.json'
-    txt = open(path).read()
-    man = {e['id']: e for e in json.loads(txt)['assets']}
+    man = {e['id']: e for e in json.load(open(path))['assets']}
     C = json.load(open(ROOT + '/data/balance.json'))['ui']['creature_look']
-    nowe = {}
+    zmienione = []
     for b in arg or BOSS:
-        P, e = BOSS[b], man[b]
-        g = (e.get('look', {}).get('gain', C['boss_gain']), e.get('look', {}).get('gamma', C['boss_gamma']))
-        rob = lambda f: ciemniej(np.asarray(Image.open(f'{ROOT}/{f}').convert('RGBA')), P, *g)
-        if not gra:
-            r = []
-            for t, n in (('idle', 0), ('walk', 6)):
-                q = man[f'{b}_{t}']
-                w, hh = q['size']
-                im = Image.open(f"{ROOT}/{q['file']}").convert('RGBA')
-                x, y = n % (im.width // w) * w, n // (im.width // w) * hh
-                a = np.asarray(im.crop((x, y, x + w, y + hh)))
-                r += [a, ciemniej(a, P, *g)]
-            K = Image.new('RGBA', (sum(a.shape[1] for a in r), max(a.shape[0] for a in r)), (42, 38, 47, 255))
-            x = 0
-            for a in r:
-                c = a.copy()
-                c[..., :3] = np.clip((a[..., :3] / 255) ** g[1] * g[0] * 255, 0, 255)
-                K.alpha_composite(Image.fromarray(c), (x, 0))
-                x += a.shape[1]
-            K.save(f'{wynik}/{b}.png')
+        g = (man[b].get('look', {}).get('gain', C['boss_gain']), man[b].get('look', {}).get('gamma', C['boss_gamma']))
+        if gra:
+            zmienione += wgraj(b, man, g)
             continue
-        nowe[b] = wgraj(b, e, man, rob)
-    if gra:
-        txt = open(path).read()                                            # świeżo: w trakcie liczenia manifest mógł się zmienić
-        ids = {e['id'] for e in json.loads(txt)['assets']}
-        for b, r in nowe.items():
-            txt = wpisz(txt, b, [x for x in r if x['id'] not in ids])
+        r = []
+        for t, n in (('idle', 0), ('walk', 6)):
+            q = man[f'{b}_{t}']
+            (w, h), f = q['size'], f"{ARCH}/{b}/{os.path.basename(q['file'])}"
+            im = Image.open(f if os.path.exists(f) else f"{ROOT}/{q['file']}").convert('RGBA')
+            x, y = n % (im.width // w) * w, n // (im.width // w) * h
+            a = np.asarray(im.crop((x, y, x + w, y + h)))
+            r += [a, ciemniej(a, BOSS[b], *g)]
+        K, x = Image.new('RGBA', (sum(a.shape[1] for a in r), max(a.shape[0] for a in r)), (42, 38, 47, 255)), 0
+        for a in r:
+            c = a.copy()
+            c[..., :3] = np.clip((a[..., :3] / 255) ** g[1] * g[0] * 255, 0, 255)
+            K.alpha_composite(Image.fromarray(c), (x, 0))
+            x += a.shape[1]
+        K.save(f'{wynik}/{b}.png')
+    if gra:                                                                # `source` punktowo, na świeżo wczytanym manifeście
+        blok = open(os.environ.get('BLOKADA', os.devnull), 'a')             # BLOKADA=<plik> – wspólna blokada zapisu manifestu
+        if 'BLOKADA' in os.environ:
+            fcntl.flock(blok, fcntl.LOCK_EX)
+        txt = open(path).read()
+        for k in zmienione:
+            at = txt.index(f'"id": "{k}",')
+            i = txt.index('"source": ', at) + 10
+            v, n = json.JSONDecoder().raw_decode(txt[i:])
+            if i < txt.index('\n    }', at) and SOURCE not in v:
+                txt = txt[:i] + json.dumps(v + SOURCE, ensure_ascii=False) + txt[i + n:]
         json.loads(txt)
         open(path, 'w').write(txt)
-
-
-def wgraj(b, e, man, rob):
-    n, d = b + PO, 'assets/anim/boss/ciemne'
-    os.makedirs(f'{ROOT}/{d}', exist_ok=True)
-    wspolne = {'status': 'placeholder', 'source': 'art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)',
-               'note': f'Przyciemniony wariant {b}; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.'}
-    nowe = [{**e, 'id': n, 'file': os.path.dirname(e['file']) + f'/{n}.png', **wspolne}]
-    Image.fromarray(rob(e['file'])).save(f"{ROOT}/{nowe[0]['file']}")
-    ext, sub, anim, i = [], [], [], 0
-    for j, t in enumerate(TASMY):
-        q = man[f'{b}_{t}']
-        r = {**q, 'id': f'{n}_{t}', 'file': f'{d}/{n}_{t}.png', 'spriteframes': f'{d}/{n}.tres', 'animations': [f'{n}_{t}'], **wspolne}
-        nowe.append(r)
-        o = Image.fromarray(rob(q['file']))
-        o.save(f"{ROOT}/{r['file']}")
-        ext.append(f'[ext_resource type="Texture2D" path="res://{r["file"]}" id="{j + 1}"]')
-        (w, h), kol, kl = q['size'], o.width // q['size'][0], []
-        for k in range(q['frames']):
-            i += 1
-            sub.append(f'[sub_resource type="AtlasTexture" id="A{i}"]\natlas = ExtResource("{j + 1}")\nregion = Rect2({k % kol * w}, {k // kol * h}, {w}, {h})\nfilter_clip = true\n')
-            kl.append('{\n"duration": %s,\n"texture": SubResource("A%d")\n}' % (float((q.get('durations') or [1] * q['frames'])[k]), i))
-        anim.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s_%s",\n"speed": %s\n}' % (', '.join(kl), str(q['loop']).lower(), n, t, float(q['fps'])))
-    open(f'{ROOT}/{d}/{n}.tres', 'w').write(f'[gd_resource type="SpriteFrames" load_steps={i + len(ext) + 1} format=3]\n\n' + '\n'.join(ext) + '\n\n'
-                                            + '\n'.join(sub) + '\n[resource]\nanimations = [' + ', '.join(anim) + ']\n')
-    print(n)
-    return nowe
-
-
-def wpisz(txt, b, nowe):
-    """Punktowo za wpisem figury, reszta pliku bez zmian."""
-    if nowe:
-        at = txt.index(f'"id": "{b}",')
-        end = txt.index('\n    }', at) + 6
-        txt = txt[:end] + ''.join(',\n' + '\n'.join('    ' + y for y in json.dumps(x, ensure_ascii=False, indent=2).split('\n')) for x in nowe) + txt[end:]
-    return txt
 
 
 if __name__ == '__main__':

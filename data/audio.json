@@ -3687,7 +3687,10 @@
         "spin": "boss_slot_spin",
         "raised": "boss_slot_raise",
         "spike_driven": "boss_spike_drive",
-        "spike_ripped": "boss_spike_rip"
+        "spike_ripped": "boss_spike_rip",
+        "discharge": "skill_bolt_strike",
+        "floor_slam": "boss_spike_drive",
+        "censer_swung": "boss_choke"
       },
       "default": "boss_ability"
     },

@@ -1,0 +1,14 @@
+{
+  "note": "Inkasent prądu (boss losowy 9, 02.01.2027) · ROBOCZE wszystkie liczby, bez pomiaru Analityka. WYŁADOWANIE: co every_s staje i lead_s się ładuje (cele wybrane i pokazane od początku ładowania), potem wyładowanie wyłącza na disable_s najwyżej targets_max Maszyn. reach_px: pierwszy cel od bossa; jump_px: skok z Maszyny na Maszynę – większa przerwa kończy łańcuch (najbliższe gniazda w układach sal: 170–350 px, data/rooms.json). Bez Maszyny w reach_px czeka",
+  "every_s": 12,
+  "lead_s": 3,
+  "reach_px": 360,
+  "jump_px": 230,
+  "targets_max": 3,
+  "disable_s": 4,
+  "icon_discharge": "icon_machine_fear_condenser",
+  "icon_chain": "icon_state_off",
+  "preview_discharge_text_key": "BOSS_STORM_WRAITH_DISCHARGE",
+  "preview_chain_text_key": "BOSS_STORM_WRAITH_CHAIN",
+  "warn_text_key": "BOSS_STORM_WRAITH_WARN"
+}

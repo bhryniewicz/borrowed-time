@@ -1,11 +1,11 @@
-// Jackpot: pancerny sejf Szefa – stal, mosiężne koło, rygle, złoty blask, fontanna monet i lakowa pieczęć firmy.
-// Obrazy: `body` (sejf i monety) oraz `glow` (snopy, blask, kurz za nim).
+// Jackpot: pancerny sejf Szefa – stal, mosiężne koło, rygle, złoty blask, fontanna druków i lakowa pieczęć firmy.
+// Obrazy: `body` (sejf i druki) oraz `glow` (snopy, blask, kurz za nim).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as K from '/kit.js';
 import * as M from '/jackpot/motion.js';
 import { lights, vec } from '/mat/mat_presets.js';
-import { skull } from '/jackpot/skull.js';
+import { PRINT, sheetGeo, VARIANTS, SW, SH } from '/jackpot/print.js';
 
 export const FRAMES = Math.round(M.T.end * M.FPS), EVENTS = Object.fromEntries(Object.entries(M.T).map(([k, v]) => [k, Math.round(v * M.FPS)]));
 const BODY = [1200, 1000], GLOW = [1200, 960];
@@ -21,23 +21,10 @@ const g1 = K.grime(11, 150), g2 = K.grime(77, 70);
 const CALM = P && { ...P, tone: { ...P.tone, brush: 0.10 } };  // duże płyty sejfu: spokojniejsza granica tonów niż na małej kapsule
 const met = (hex, ...a) => (P ? K.flatMat(hex, null, CALM) : K.metal(...a));
 const STEEL = met(P?.metal.steel, 0x74747c, 0.62, g1), DARK = met(P?.metal.steel2, 0x4a4a52, 0.70, g1), EDGE = met('#9094a4', 0xa2a2aa, 0.58, g1), BRASS = met(P?.metal.brass, 0xb98a3f, 0.54, g2), RED = met('#8f1a1a', 0x7c1717, 0.62, g2, { metalness: 0.35 });
-let COIN = K.metal(0xe0a63a, 0.44, null, { envMapIntensity: 1.25, bumpScale: 2.2 });
 
-// --- tekstury: tabliczka firmy, moneta (korona), pieczęć (sakiewka z koroną jak na stemplach gry) ---
+
+// --- tekstury: tabliczka firmy, pieczęć (sakiewka z koroną jak na stemplach gry) ---
 const crown = (x, cx, cy, w) => { const s = w / 2; x.beginPath(); x.moveTo(cx - s, cy - s * 0.55); x.lineTo(cx - s * 0.45, cy - s * 0.05); x.lineTo(cx, cy - s * 0.85); x.lineTo(cx + s * 0.45, cy - s * 0.05); x.lineTo(cx + s, cy - s * 0.55); x.lineTo(cx + s * 0.72, cy + s * 0.55); x.lineTo(cx - s * 0.72, cy + s * 0.55); x.closePath(); x.fill(); };
-const coinBump = K.texture(K.canvas(256, 256, (x) => {
-  x.fillStyle = '#777'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#fff'; x.lineWidth = 16; x.beginPath(); x.arc(128, 128, 112, 0, 7); x.stroke();
-  x.fillStyle = '#fff'; crown(x, 128, 122, 118); x.fillRect(86, 168, 84, 14);
-  x.lineWidth = 4; x.strokeStyle = '#444'; x.beginPath(); x.arc(128, 128, 96, 0, 7); x.stroke();
-}));
-const coinTint = K.texture(K.canvas(256, 256, (x) => {
-  x.fillStyle = '#c9a77a'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#fff'; crown(x, 128, 122, 118); x.fillRect(86, 168, 84, 14); x.strokeStyle = '#fff'; x.lineWidth = 18; x.beginPath(); x.arc(128, 128, 112, 0, 7); x.stroke();
-}), true);
-COIN.map = coinTint; COIN.bumpMap = coinBump;
-if (P) COIN = K.flatMat('#ffffff', K.texture(K.canvas(512, 512, (x) => {  // moneta gry: płaskie lico, rant i rogata czaszka
-  x.fillStyle = '#c99c4c'; x.fillRect(0, 0, 512, 512); x.lineWidth = 16; x.strokeStyle = '#7f5f30'; x.beginPath(); x.arc(256, 256, 206, 0, 7); x.stroke();
-  x.fillStyle = '#1c0d0c'; skull(x, 256, 252, 268); x.fill('evenodd');
-}), true));
 const plate = (fg, bg) => K.canvas(1024, 192, (x) => { x.fillStyle = bg; x.fillRect(0, 0, 1024, 192); x.fillStyle = fg; x.font = '118px Stencil'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('UNDEVIL INC.', 512, 102, 900); });
 const PLATE = P ? K.flatMat('#ffffff', K.texture(plate('#d9b06a', '#7a1a1a'), true)) : new THREE.MeshStandardMaterial({ map: K.texture(plate('#e6b45c', '#6e1414'), true), bumpMap: K.texture(plate('#fff', '#555')), bumpScale: 1.6, roughness: 0.62, metalness: 0.45 });
 const sealArt = (fg, bg, ink) => K.canvas(512, 512, (x) => {
@@ -99,13 +86,15 @@ const bolts = [0.52, 0, -0.52].map((y) => {
   const m = K.add(door, new THREE.CylinderGeometry(0.052, 0.052, 0.36, 20), EDGE, [0, y, 0.20]); m.rotation.z = Math.PI / 2; return m;
 });
 
-// --- monety: stos w sejfie, sztabki, fontanna ---
-const coinGeo = K.lathe([[0.0, 0.017], [0.132, 0.017], [0.140, 0.027], [0.158, 0.027], [0.165, 0.018], [0.165, -0.018], [0.158, -0.027], [0.140, -0.027], [0.132, -0.017], [0, -0.017]], 40, false);
-{ const p = coinGeo.attributes.position, u = coinGeo.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 0.34 + 0.5, p.getZ(i) / 0.34 + 0.5); }
-const swarm = (n, to) => { const m = new THREE.InstancedMesh(coinGeo, COIN, n), o = new THREE.InstancedMesh(coinGeo, K.INK, n); m.instanceMatrix = o.instanceMatrix; m.castShadow = m.receiveShadow = true; m.frustumCulled = o.frustumCulled = false; to.add(m, o); return m; };
-const Q = new THREE.Object3D(), put = (m, i, c) => { if (!c) Q.scale.setScalar(0.0001); else { Q.position.set(c[0], c[1], c[2]); Q.rotation.set(c[3], c[4], c[5]); Q.scale.setScalar(Math.max(0.0001, c[6])); } Q.updateMatrix(); m.setMatrixAt(i, Q.matrix); };
-const heap = swarm(170, safe);
-for (let i = 0; i < 170; i++) { const u = K.h(i, 1), x = (u - 0.5) * (OW - 0.22), z = F - 0.95 + 0.72 * K.h(i, 2), top = 0.62 * (1 - 0.55 * Math.abs(x)) * (1 - 0.65 * (z - F + 0.95)) + 0.05; put(heap, i, [x, OY - OH / 2 + 0.05 + top * Math.sqrt(K.h(i, 3)), z, (K.h(i, 4) - 0.5) * 1.1, 0, (K.h(i, 5) - 0.5) * 1.1, 1]); }
+// --- druki: stos w sejfie i fontanna (obrys = większa, odwrócona kopia arkusza) ---
+const EDGE_INK = P ? P.light.ink * 0.75 : 0.012, INKM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.0048, 0.0045, 0.0062), side: THREE.BackSide });
+const swarm = (n, to) => { const inst = (geo, mat, c) => { const m = new THREE.InstancedMesh(geo, mat, c); m.frustumCulled = false; to.add(m); return m; }, per = Math.ceil(n / VARIANTS);
+  const sets = Array.from({ length: VARIANTS }, (_, v) => { const m = inst(sheetGeo(v), PRINT, per), o = inst(sheetGeo(v, EDGE_INK), INKM, per); o.instanceMatrix = m.instanceMatrix; m.castShadow = m.receiveShadow = true; return m; });
+  sets.forEach((m) => { for (let i = 0; i < per; i++) put(m, i, null); }); return { at: (i, c) => put(sets[i % VARIANTS], Math.floor(i / VARIANTS), c), done: () => sets.forEach((m) => { m.instanceMatrix.needsUpdate = true; }) }; };
+const Q = new THREE.Object3D(), put = (m, i, c) => { if (!c) Q.scale.setScalar(0.0001); else { Q.position.set(c[0], c[1], c[2]); Q.rotation.set(c[3], c[4], c[5], 'ZYX'); Q.scale.setScalar(Math.max(0.0001, c[6])); } Q.updateMatrix(); m.setMatrixAt(i, Q.matrix); };
+const HEAP = 42, heap = swarm(HEAP, safe);  // zsypany stos: z tyłu wyżej, z przodu niżej
+for (let i = 0; i < HEAP; i++) { const u = (i + 0.5) / HEAP, x = (K.h(i, 1) - 0.5) * (OW - SW - 0.06), z = F - 1.0 + 0.62 * u; heap.at(i, [x, OY - OH / 2 + 0.20 + 0.52 * (1 - u) * (1 - 0.3 * Math.abs(x)) + 0.08 * K.h(i, 3), z, -0.72 - 0.35 * K.h(i, 4), (K.h(i, 5) - 0.5) * 0.4, (K.h(i, 6) - 0.5) * 1.5, 0.94]); }
+heap.done();
 const flying = swarm(M.N, scene);
 
 // --- pieczęć: nieregularny wosk z wciśniętym znakiem i dwie wstęgi ---
@@ -150,7 +139,7 @@ export function frame(i) {
   bolts.forEach((m, k) => { m.position.x = DX + DW / 2 + 0.06 - 0.20 * p.bolts[k]; });
   inU.gold.value = p.gold; inU.t.value = p.t; leak.material.uniforms.k.value = p.leak; leak.visible = p.leak > 0.01 && p.a < 0.12;
   gold.intensity = 15 * p.gold + 34 * hot * p.flash; spill.intensity = 3.2 * p.gold + 10 * hot * p.flash;
-  M.coins[i].forEach((c, k) => put(flying, k, c)); flying.instanceMatrix.needsUpdate = true;
+  M.sheets[i].forEach((c, k) => flying.at(k, c)); flying.done();
   mist.material.uniforms.flash.value = p.flash; mist.material.uniforms.c.value.set(0.34, b + 1.2); K.setSpots(sparks, p.motes);
   seal.visible = !!p.seal;
   if (p.seal) { const s = p.seal; seal.position.set(1.04 * (1 - 0.105 * s.z), b + 0.64 + s.y + (p.s > 0 ? p.y : 0), 1.45 + s.z); seal.rotation.set(0.06, 0.16, s.rot + p.rot); seal.scale.set(s.k * (0.86 + 0.14 * s.spread), s.k * (0.86 + 0.14 * s.spread), 1.5 - 0.5 * s.spread);

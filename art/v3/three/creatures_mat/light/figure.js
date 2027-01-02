@@ -16,10 +16,10 @@ export const { build, REST, N } = await stwor(import.meta.url, (b) => {
   b.rura('torso', 'tyl', [[74, 54, -20, 10], [90, 63, -20, 8.6]], 'rekaF');          // bark trzyma się tułowia, więc przy uniesionej ręce nie odpada
   b.rura('armF', 'tyl', [[91, 64, -20, 8.6], [95, 77, -19, 7.8], [97, 89, -18, 6.8]], 'rekaF');
   b.rura('armF', 'tyl', [[97, 89, -18, 6.8], [102, 102, -16, 7.8], [108, 116, -14, 5.6]], 'rekaF');
-  const kolo = Array.from({ length: 17 }, (_, i) => { const a = i / 16 * 2 * Math.PI - Math.PI / 2; return [117 + 14 * Math.cos(a), 146 + 16 * Math.sin(a), -12, 3.7]; });
+  const kolo = Array.from({ length: 17 }, (_, i) => { const a = i / 16 * 2 * Math.PI - Math.PI / 2; return [113 + 12.5 * Math.cos(a), 146 + 15 * Math.sin(a), -12, 3.6]; });
   b.rura('armF', 'metal', kolo, 'obrecz', { kon: [0, 0], gest: 4 });
   b.kula('armF', 'tyl', [111, 125, -6], [9.4, 10.5, 9], 'rekaF', -15);
-  for (const p of [[[105, 128, 0, 4], [109, 136, 2, 3.4]], [[112, 130, 2, 4], [116, 137, 2, 3.4]]]) b.rura('armF', 'a', p, 'dlonF', { kon: [1, .7] });
+  for (const p of [[[105, 128, 0, 4], [109, 136, 2, 3.4]], [[112, 130, 2, 4], [115, 137, 2, 3.4]]]) b.rura('armF', 'a', p, 'dlonF', { kon: [1, .7] });
   // --- nogi: wąskie udo, łydka, kopyto
   const noga = (p, mat, ob, uda, lyd, kop, z) => { b.rura(p, mat, uda.map(([x, y, r]) => [x, y, z, r]), ob, { kon: [1, .9] }); b.rura(p, mat, lyd.map(([x, y, r]) => [x, y, z + 2, r]), ob, { kon: [1, .5] }); b.rura(p, 'ciemne', kop.map(([x, y, r, rz]) => [x, y, z + 3, r, rz]), ob + '_kopyto', { kon: [.5, .12] }); };
   noga('legF', 'tyl', 'nogaF', [[66, 110, 10.5], [75, 124, 10.5], [82, 138, 8]], [[82, 138, 8], [83, 152, 8], [83, 170, 5.6]], [[83, 168, 6.4, 6], [86, 176, 8.6, 8], [88, 184, 11.5, 9]], -14);

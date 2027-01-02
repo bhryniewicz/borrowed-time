@@ -1,10 +1,10 @@
-// Ruch sejfu Szefa – czyste funkcje czasu (s) i jedna z góry policzona symulacja monet. Jednostka = 210 px gry.
+// Ruch sejfu Szefa – czyste funkcje czasu (s) i jedna z góry policzona symulacja druków. Jednostka = 210 px gry.
 // drop – sejf spada, spin – koło rusza, bolt1…3 – rygle, hit – drzwi, seal – lakowa pieczęć, out – wygaszanie.
 import { clamp, seg, smooth, outC, spring, ring, h, P } from '/kit.js';
 const few = P ? P.detail.motes : 1;  // jaka część iskier i pyłu zostaje
 const f = (n) => n / 30;
 export const FPS = 30, T = { drop: f(8), spin: f(12), bolt1: f(22), bolt2: f(25), bolt3: f(28), hit: f(33), seal: f(50), out: f(82), end: f(90) };
-export const FLOOR = -1.55, N = 150;
+export const FLOOR = -1.55, N = 62;
 
 export function pose(t) {
   const p = { t }, d = t - T.drop, a = t - T.hit, s = t - T.seal;
@@ -60,32 +60,31 @@ function motes(t, a, d) {
   return out;
 }
 
-/** Monety: fontanna z sejfu, odbicia i stos przed nim. coins[klatka][i] = [x, y, z, rx, ry, rz, skala] | null. */
-export const coins = (() => {
-  const DT = 1 / 120, frames = Math.round(T.end * FPS), pile = new Float32Array(60), all = [], list = [];
-  for (let i = 0; i < N; i++) {
-    const born = T.hit + (i < 60 ? 0.02 + 0.14 * h(i, 31) : 0.14 + 1.05 * h(i, 32)), burst = i < 60, ang = (h(i, 33) - 0.5) * (burst ? 0.95 : 0.8) + 0.02;
-    const v = burst ? 4.2 + 2.5 * h(i, 34) : 2.5 + 2.0 * h(i, 34);
-    list.push({ born, x: 0.25 + (h(i, 35) - 0.5) * 0.9, y: -0.35 + 0.7 * h(i, 36), z: 0.62 + 0.25 * h(i, 37), vx: Math.sin(ang) * v * 0.62, vy: Math.cos(ang) * v * 0.98, vz: 0.12 + 0.62 * h(i, 38),
-      r: [h(i, 39) * 6.28, h(i, 40) * 6.28, h(i, 41) * 6.28], w: [(h(i, 42) - 0.5) * 34, (h(i, 43) - 0.5) * 10, (h(i, 44) - 0.5) * 26], k: 0.85 + 0.3 * h(i, 45), rest: 0, tilt: [(h(i, 46) - 0.5) * 0.7, (h(i, 47) - 0.5) * 0.7], n: 0 });
-  }
+/** Druki: wystrzelone z sejfu hamuje powietrze, potem kołyszą się i opadają; te, które zdążą, kładą się przed nim.
+ * sheets[klatka][i] = [x, y, z, rx, ry, rz, skala] | null. Ostatnia klatka (`still`, „Ogranicz ruch”) jest bez druków w powietrzu. */
+export const sheets = (() => {
+  const DT = 1 / 120, DRAG = 2.7, FALL = 2.7, BURST = 26, frames = Math.round(T.end * FPS), all = [];
+  const list = Array.from({ length: N }, (_, i) => {
+    const burst = i < BURST, ang = (h(i, 33) - 0.5) * (burst ? 1.5 : 1.7), v = burst ? 6.6 + 4.6 * h(i, 34) : 3.6 + 3.8 * h(i, 34);
+    return { born: T.hit + (burst ? 0.07 + 0.13 * h(i, 31) : 0.18 + 0.74 * h(i, 32)), x: 0.22 + (h(i, 35) - 0.5) * 0.8, y: -0.35 + 0.6 * h(i, 36), z: 0.55 + 0.25 * h(i, 37), vx: Math.sin(ang) * v * 0.80, vy: Math.cos(ang) * v, vz: 0.3 + 1.1 * h(i, 38),
+      turn: (h(i, 39) > 0.5 ? 1 : -1) * 6.2832 * (h(i, 40) > 0.6 ? 2 : h(i, 40) > 0.25 ? 1 : 0), rate: 1.7 + 2.6 * h(i, 50), yaw: (h(i, 41) - 0.5) * (h(i, 40) > 0.25 ? 4 : 12), lean: (h(i, 42) - 0.5) * 1.5, spin: (h(i, 43) - 0.5) * 2.6, ph: h(i, 44) * 6.28, f: 6.5 + 3 * h(i, 45), k: 0.86 + 0.22 * h(i, 46), rest: 0 };
+  });
   for (let fr = 0; fr < frames; fr++) {
     const now = fr / FPS;
-    for (let st = 0; st < 4; st++) for (const c of list) {
-      const t = now - (3 - st) * DT; if (t < c.born) continue;
-      if (c.rest) { c.rest = Math.min(1, c.rest + DT * 9); continue; }
-      c.vy -= 9.8 * DT; if (Math.abs(c.x - 0.12) > 1.35) c.vx *= 0.90; c.x += c.vx * DT; c.y += c.vy * DT; c.z = Math.min(1.36, c.z + c.vz * DT); for (let k = 0; k < 3; k++) c.r[k] += c.w[k] * DT;
-      const b = clamp(Math.floor((c.x + 3) * 10), 0, 59), g = FLOOR + 0.03 + pile[b];
-      if (c.y < g && c.vy < 0) {
-        c.y = g; c.n++;
-        if (c.n >= 3 || c.vy > -1.1) { c.rest = 0.001; c.from = [...c.r]; for (let j = -1; j < 2; j++) if (pile[b + j] !== undefined) pile[b + j] += j ? 0.012 : 0.022; }
-        else { c.vy *= -0.34; c.vx *= 0.34; c.vz *= 0.3; c.w = c.w.map((q) => q * 0.6); }
-      }
-    }
-    all.push(list.map((c) => {
-      if (now < c.born) return null;
-      const q = smooth(c.rest), n = (v) => Math.round(v / Math.PI) * Math.PI, r = c.rest ? c.r.map((v, k) => (k === 1 ? v : v + (n(v) + (k ? c.tilt[1] : c.tilt[0]) - v) * q)) : c.r;
-      return [c.x, c.y, c.z, r[0], r[1], r[2], c.k * outC(seg(now - c.born, -0.01, 0.07))];
+    for (let st = 0; st < 4; st++) list.forEach((c, i) => {
+      const t = now - (3 - st) * DT; if (t < c.born) return;
+      if (c.rest) { c.rest = Math.min(1, c.rest + DT * 7); return; }
+      const e = Math.exp(-DRAG * DT); c.vx *= e; c.vz *= e; c.vy = -FALL + (c.vy + FALL) * e;
+      c.x += c.vx * DT; c.y += c.vy * DT; c.z = Math.min(1.5, c.z + c.vz * DT);
+      if (c.vy < 0 && c.y < FLOOR + 0.16 + 0.16 * h(i, 47)) c.rest = 0.001;
+    });
+    all.push(list.map((c, i) => {
+      if (now < c.born || (fr === frames - 1 && c.rest < 1)) return null;
+      const a = now - c.born, go = 1 - Math.exp(-a * c.rate), sway = seg(a, 0.25, 0.7), s = Math.sin(a * c.f + c.ph), q = smooth(c.rest);
+      const air = [c.turn * go + 0.45 * sway * Math.cos(a * c.f + c.ph) - 0.15, c.yaw * (1 - go) + 0.55 * sway * s, c.lean + c.spin * go + 0.22 * sway * s];
+      const lie = [Math.round(air[0] / 6.2832) * 6.2832 - 1.02 - 0.22 * h(i, 48), 0.3 * (h(i, 49) - 0.5), air[2]];  // leży pochylony ku kamerze, żeby nagłówek był widoczny
+      const r = air.map((v, k) => v + (lie[k] - v) * q);
+      return [c.x + 0.16 * sway * s, c.y, c.z, ...r, c.k * outC(seg(a, -0.01, 0.14))];
     }));
   }
   return all;

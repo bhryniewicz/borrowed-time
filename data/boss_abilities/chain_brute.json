@@ -1,0 +1,14 @@
+{
+  "note": "Naczelnik pieczęci (boss losowy 10, 02.01.2027) · ROBOCZE wszystkie liczby, bez pomiaru Analityka. WALNIĘCIE PIĘŚCIĄ W PODŁOGĘ: co every_s staje i lead_s unosi pięść, potem fala: Maszyny w wave_px stoją stun_s, a wszystkie stwory w sali przez rush_s idą × rush_mult. Bez Maszyny w wave_px czeka",
+  "every_s": 13,
+  "lead_s": 3,
+  "wave_px": 300,
+  "stun_s": 3,
+  "rush_mult": 1.35,
+  "rush_s": 5,
+  "icon_slam": "icon_state_off",
+  "icon_rush": "icon_chip_frenzy",
+  "preview_slam_text_key": "BOSS_CHAIN_BRUTE_SLAM",
+  "preview_rush_text_key": "BOSS_CHAIN_BRUTE_RUSH",
+  "warn_text_key": "BOSS_CHAIN_BRUTE_WARN"
+}

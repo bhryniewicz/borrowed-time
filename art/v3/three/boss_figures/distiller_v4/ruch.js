@@ -5,6 +5,7 @@
 //   worm (chód: fala przez całe ciało), holdL/holdR (dłoń chwyta posadzkę),
 //   tear (postrzępienie), nod (kaptur z dziobem, rad, + w tył), burst/rip (trafienie), dis (rozpad materii od dołu).
 // Ręce (rad, + w lewo): armL/armR bark, foreL/foreR łokieć, wristL/wristR dłoń, curl zaciśnięcie palców.
+//   grip (lewa dłoń na wężu do ust: 1 trzyma, 0 otwarta i wąż zwisa z dzioba).
 // Aparatura: fx/fy (kolba), fr (obrót kolby), hose (bujnięcie węża), pulse (0…1 zgrubienie wędruje wężem, <0 brak),
 //   flow (struga 0…1), level (poziom 0…1), slosh (pochylenie lustra), boil (bąble), stir (kłąb w cieczy), light (światło), crack (pęknięcia).
 // Uchodzi: steam (ile pary), vap (faza kłębów), wind (znoszenie w tył), jetv (jak szybko w górę); jet/jetT/jx chlust z dzioba (głowa, ogon, gdzie pada),
@@ -12,7 +13,7 @@
 // Śmierć: brk (kolba rozbita), shard [[x, y, kąt]], pour strugi, pud kałuża, fall (o ile spadła materia), tumble/hop (dziób, kołnierz), eat (aparatura osiada na posadzce).
 const TAU = 6.28319, S = Math.sin, sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 export const POSE = { a: { ph: .6, amp: .05, dx: 0, lift: 0, lean: 0, sway: 0, crawl: 0, cv: 0, hump: 0, front: 0, rear: 0, heave: 0, slime: 0, slu: 0, tear: 1, nod: 0, rip: 0, dis: 0, burst: 0, thin: 0, dim: 1,
-  armL: 0, foreL: 0, wristL: 0, armR: 0, foreR: 0, wristR: 0, curl: 0, fx: 0, fy: 0, fr: 0, hose: 0, pulse: -1, flow: 1, level: .30, slosh: .0, boil: .35, stir: .5, light: 1, crack: 0,
+  armL: 0, foreL: 0, wristL: 0, armR: 0, foreR: 0, wristR: 0, curl: 0, grip: 1, fx: 0, fy: 0, fr: 0, hose: 0, pulse: -1, flow: 1, level: .30, slosh: .0, boil: .35, stir: .5, light: 1, crack: 0,
   steam: 0, vap: 0, wind: 0, jetv: 1, jet: 0, jetT: 0, jx: 6.9, pudR: 0, brk: 0, pour: 0, pourL: 1, pud: 0, fall: 0, tumble: 0, hop: 0, eat: 0, drops: [], shard: [], worm: 0, holdL: null, holdR: null } };
 // n klatek, fps, pętla, klatka zdarzenia, opóźnienie materii w klatkach, kadr w grze [szer., wys., stopy x, stopy y]
 export const TAPES = [
@@ -54,7 +55,7 @@ const loop = (name, t) => { const h = (((t % 24) + 24) % 24) / 24 * TAU, u = h /
   return Object.assign(q, { worm: 1, amp: .10, crawl: STEP, cv: v, hump: .95, slime: 1, slu: u, front: -.75, rear: -.35, dx: -.55, lean: .10, sway: .16 * S(h - 1), nod: -.02 + .15 * C(v - .98), armL: -.06 + .05 * S(h - 1), foreL: -.05 + .07 * S(h - 1.5), wristL: .12 * S(h - 2.1), armR: .10, foreR: .10, wristR: .1, curl: .30 * C(v - .70),
     holdR: hold(v, .44, .88, 6.7, 1.15, -.05, 0),
     fx: .10 * C(v - .30), fy: .09 * C(v * 2 - .1), fr: -.075 * C(v - .62), hose: .42 * C(v - .72) + .12 * C(v * 2), pulse: (u * 2) % 1, flow: .95 + .15 * S(h * 2 - 1), slosh: .26 * C(v - .40) + .12 * C(v * 2 - .2), stir: .6 + .3 * S(h * 2), light: 1 + .14 * C(v - .8), boil: .6, wind: 1.1 }); };
-const L0 = ['dx', 'lift', 'lean', 'sway', 'front', 'rear', 'heave', 'hump', 'crawl', 'nod', 'armL', 'foreL', 'armR', 'foreR', 'wristL', 'wristR', 'curl', 'fx', 'fy', 'fr', 'hose', 'slosh', 'flow', 'level', 'boil', 'light', 'stir', 'burst', 'rip', 'tear', 'steam'];
+const L0 = ['dx', 'lift', 'lean', 'sway', 'front', 'rear', 'heave', 'hump', 'crawl', 'nod', 'armL', 'foreL', 'grip', 'armR', 'foreR', 'wristL', 'wristR', 'curl', 'fx', 'fy', 'fr', 'hose', 'slosh', 'flow', 'level', 'boil', 'light', 'stir', 'burst', 'rip', 'tear', 'steam'];
 export function pose(name, t) {
   if (POSE[name]) return { ...POSE[name] };
   if (name === 'idle' || name === 'walk') return loop(name, t);
@@ -71,6 +72,7 @@ export function pose(name, t) {
   // śmierć: dławi się, wywar kipi, szkło pęka i strzela (klatka 9), brzuch się wylewa, pusty płaszcz opada w stertę i niszczeje; zostaje aparatura w kałuży
   const q = keys({ ...base, lean: -.6, nod: .18, dx: -.35, burst: .5, rip: .15, flow: .4, slosh: .3, hose: .5, curl: .5, crack: .1, boil: 1, light: 1.2 },
     [[1, { lean: -.8, burst: .6, rear: -.35 }], [3, { lean: .1, nod: -.12, flow: 0, burst: .1, rip: 0, slosh: -.2, crack: .28, armL: -.1, armR: .1 }], [8.9, { pour: 0 }], [8, { lean: .35, nod: .26, level: .97, light: 1.9, crack: 1, armL: -.42, foreL: -.3, armR: .34, foreR: .15, curl: -.4, front: .35, rear: -.3, heave: .30, steam: 2.0, slosh: .1, hose: .3 }],
+      [8.6, { grip: 1 }], [10.4, { grip: 0 }],
       [9, { lean: -.5, nod: .34, burst: .55, hose: .9, dx: -.5, heave: 0, front: .5, rear: -.5, steam: 2.4, pour: .5 }], [11, { pour: 1, lean: .1, nod: -.1, burst: .15, armL: .3, foreL: .5, armR: -.2, curl: .3 }], [14, { pour: 1, lean: .4, nod: -.3 }], [17, { pour: 0 }], [18, { steam: 1.3 }], [23, { steam: .55 }]], t);
   const j = t > 2 && t < 9 ? (t - 2) / 7 : 0; q.dx += .07 * j * S(t * 4.1); q.fx = .06 * j * S(t * 5.3); q.hose += .3 * j * S(t * 3.7); q.pulse = t < 9 ? (t * .31) % 1 : -1; q.ph = base.ph + t / 24 * TAU * 2; q.vap = t / 13; q.jetv = t < 9 ? 1 : 1.15;
   q.brk = t >= 9 ? 1 : 0; q.pourL = Math.min(1, Math.max(0, (t - 8.5) / 1.5)); q.pud = t < 9.5 ? 0 : 5.6 * (1 - Math.exp(-(t - 9.5) / 3.2)); q.fall = t < 10.5 ? 0 : Math.min(12.5, .26 * (t - 10.5) ** 2); q.tumble = sm((t - 12) / 6);

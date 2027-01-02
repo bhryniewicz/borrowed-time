@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../../../..')
 N, S, OUT = 6, 1024, 256
-TONY = [(0x4c, 0x38, 0x47), (0x72, 0x58, 0x65), (0x98, 0x7b, 0x7f)]          # cień, środek, światło: popiół z ciepłem pieca
+TONY = [(0x3c, 0x33, 0x47), (0x5b, 0x50, 0x67), (0x80, 0x72, 0x86)]          # cień, środek, światło: chłodny popiół (2.01.2027, do ciemnego Palacza)
 YY, XX = np.mgrid[0:S, 0:S].astype(np.float32)
 
 

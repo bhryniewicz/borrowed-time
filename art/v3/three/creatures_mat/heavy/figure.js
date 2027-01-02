@@ -7,15 +7,15 @@ const naPodloge = (m) => { const dol = Math.max(...[[119, 21], [139, 21], [131, 
 const naTulow = (m) => { const a = 28 * Math.PI / 180, c = Math.cos(a), d = Math.sin(a), [X, Y] = [33, 56], R = [[c, d, X - c * X - d * Y], [-d, c, Y + d * X - c * Y]]; return m.map((w) => [0, 1, 2].map((q) => w[0] * R[0][q] + w[1] * R[1][q] + (q === 2 ? w[2] : 0))); };
 
 export const { build, REST, N } = await stwor(import.meta.url, (b) => {
-  // --- laska: drzewce z zimnej stali, jasna głowica w kształcie sierpa; dłoń trzyma ją w (131, 58)
-  b.rura('staff', 'metal', [[131, 34, 6, 4], [131, 110, 6, 4], [131, 180, 6, 3.8]], 'laska', { kon: [.5, .5] });
-  b.rura('staff', 'metal', [[131, 168, 6, 5.4], [131, 181, 6, 4.4]], 'okucie', { kon: [.3, .6] });
-  b.rura('staff', 'b', [[121, 12, 8, 1.4], [119.5, 21, 8, 4], [126, 31, 8, 5], [134, 31, 8, 5], [139, 21, 8, 4], [137, 12, 8, 1.4]], 'glowica');
-  b.kula('staff', 'metal', [131, 37, 8], [6.4, 4.6, 6], 'mufa');
+  // --- laska: drzewce z zimnej stali, jasna głowica w kształcie sierpa; dłoń trzyma ją w (129, 58)
+  b.rura('staff', 'metal', [[129, 34, 6, 4], [129, 110, 6, 4], [129, 180, 6, 3.8]], 'laska', { kon: [.5, .5] });
+  b.rura('staff', 'metal', [[129, 168, 6, 5.4], [129, 181, 6, 4.4]], 'okucie', { kon: [.3, .6] });
+  b.rura('staff', 'b', [[123, 12, 8, 1.4], [121.6, 22, 8, 3.5], [126, 31, 8, 4.6], [132, 31, 8, 4.6], [136.2, 22, 8, 3.5], [135, 12, 8, 1.4]], 'glowica');
+  b.kula('staff', 'metal', [129, 37, 8], [6.4, 4.6, 6], 'mufa');
   // --- ręka dalsza, zgięta w łokciu, pięść na lasce
   b.kula('armF', 'tyl', [97, 53, -14], [15, 14, 12], 'rekaF'); b.rura('armF', 'tyl', [[97, 54, -14, 12.5], [102, 66, -12, 11.5], [108, 75, -8, 10]], 'rekaF');
   b.rura('armF', 'tyl', [[107, 75, -8, 10], [118, 69, 0, 9.6], [127, 61, 6, 7]], 'rekaF');
-  b.kula('armF', 'tyl', [130.5, 57.5, 14], [8, 9, 7], 'piesc');
+  b.kula('armF', 'tyl', [129, 57.5, 14], [8, 9, 7], 'piesc');
   // --- nogi: gruba łydka, kopyto
   const noga = (p, mat, ob, uda, lyd, kop, z) => { b.rura(p, mat, uda.map(([x, y, r]) => [x, y, z, r]), ob, { kon: [1, .9] }); b.rura(p, mat, lyd.map(([x, y, r]) => [x, y, z + 2, r]), ob, { kon: [1, .5] }); b.rura(p, 'ciemne', kop.map(([x, y, r, rz]) => [x, y, z + 3, r, rz]), ob + '_kopyto', { kon: [.5, .12] }); };
   noga('legF', 'tyl', 'nogaF', [[85, 122, 17], [91, 144, 16], [95, 165, 11.5]], [[95, 165, 11.5], [97, 182, 11.5], [97, 200, 8.4]], [[97, 197, 9.4, 8], [100, 205, 12, 10], [101, 214, 14.5, 11]], -14);

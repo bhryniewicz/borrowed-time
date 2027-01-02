@@ -943,6 +943,21 @@ BOSS_TURNED_BACK_AIM_TRAP,Spike hits the trap in place {n} in {s} s,Za {s} s kol
 BOSS_TURNED_BACK_AIM_EMPTY,Spike hits empty place {n} in {s} s,Za {s} s kolec trafi w puste miejsce {n}
 BOSS_TURNED_BACK_MARK_AIM,{n} · {s} s,{n} · {s} s
 BOSS_TURNED_BACK_NEXT,{s} s,{s} s
+UI_BOSS_STORM_WRAITH_NAME,The Meter Reader,Inkasent prądu
+UI_BOSS_STORM_WRAITH_INTRO,Your meter has been running since you died. He came to read it.,Licznik bije od twojej śmierci. Przyszedł go odczytać.
+BOSS_STORM_WRAITH_DISCHARGE,Every {every} s he stops and charges for {lead} s. The discharge jumps across up to {n} nearest traps and switches them off for {s} s.,Co {every} s staje i ładuje się przez {lead} s. Wyładowanie przeskakuje po najwyżej {n} najbliższych pułapkach i wyłącza je na {s} s.
+BOSS_STORM_WRAITH_CHAIN,It jumps only between traps standing close together. A gap breaks the chain.,"Przeskakuje tylko między pułapkami, które stoją blisko siebie. Przerwa urywa łańcuch."
+BOSS_STORM_WRAITH_WARN,"Discharge in {lead} s. Traps hit: {count}, off for {s} s.","Wyładowanie za {lead} s. Trafione pułapki: {count}, wyłączone na {s} s."
+UI_BOSS_CHAIN_BRUTE_NAME,Head of Stamps,Naczelnik pieczęci
+UI_BOSS_CHAIN_BRUTE_INTRO,He approves everything with his fist. The floor has already signed.,Wszystko zatwierdza pięścią. Podłoga już podpisała.
+BOSS_CHAIN_BRUTE_SLAM,"Every {every} s he stops, raises his fist and {lead} s later hits the floor. Traps close to him stop for {s} s.","Co {every} s staje, unosi pięść i po {lead} s wali w podłogę. Pułapki blisko niego stają na {s} s."
+BOSS_CHAIN_BRUTE_RUSH,"After the blow, creatures in the room walk {pct}% faster for {s} s.",Po uderzeniu stwory w sali idą o {pct}% szybciej przez {s} s.
+BOSS_CHAIN_BRUTE_WARN,"Fist hits the floor in {lead} s. Traps in the wave: {count}, stopped for {s} s.","Za {lead} s pięść uderzy w podłogę. Pułapki w fali: {count}, staną na {s} s."
+UI_BOSS_CENSER_PRIEST_NAME,Company Chaplain,Kapelan zakładowy
+UI_BOSS_CENSER_PRIEST_INTRO,He blesses every shift. The smoke stays in your lungs for good.,Błogosławi każdą zmianę. Dym zostaje w płucach na stałe.
+BOSS_CENSER_PRIEST_SMOKE,Every {every} s he swings the censer. Creatures in its smoke regain {pct}% life.,Co {every} s kołysze kadzielnicą. Stwory w jej dymie odzyskują {pct}% życia.
+BOSS_CENSER_PRIEST_SELF,"For each healed creature he regains {pct}% of his own life, {max}% at most per swing. With nobody in the smoke he heals nothing.","Za każdego uleczonego stwora sam odzyskuje {pct}% życia, najwyżej {max}% na jedno kołysanie. Gdy w dymie nikogo nie ma, nic nie leczy."
+BOSS_CENSER_PRIEST_WARN,Censer in {lead} s: creatures in the smoke regain {pct}% life.,Kadzielnica za {lead} s: stwory w dymie odzyskają {pct}% życia.
 UI_BOSS_CARD_HINT,Click to go in,"Kliknij, żeby wejść"
 DECREE_BLOCK_PERK_NAME,SUSPENDED PRIVILEGE,ZAWIESZENIE UPRAWNIEŃ
 DECREE_BLOCK_PERK_DESC,Suspended until the end of the floor: {perk}.,Zawieszone do końca piętra: {perk}.
