@@ -58,13 +58,13 @@ func _run() -> void:
 	get_tree().quit()
 
 
-## Skład fali: rodzaje i wejścia na zmianę, a na końcu trzy stwory jedno za drugim tym samym wejściem.
+## Skład fali: rodzaje i wejścia na zmianę; `--mix=pairs` – po dwa stwory jedno za drugim tym samym wejściem.
 func _mix() -> void:
 	var entry := Run.phase.entry()
 	var ids: Array = entry["paths"]
 	var list: Array = entry["spawns"]
 	for i in list.size():
-		var way := i if i < ids.size() * 2 else 0
+		var way := floori(i / 2.0) if _o["mix"] == "pairs" else i
 		list[i] = {"weight": MIX[i % MIX.size()], "path_id": ids[way % ids.size()]}
 
 
