@@ -1,0 +1,18 @@
+{
+  "_note": "Matowy wygląd (../MAT.md), od razu w ciemnej tonacji. Barwy NA EKRANIE: cień, środek, światło. Ektoplazmę (4 płaskie tony: bryła + jądro + smugi płynące w górę) i światło oczu maluje mat_hook.py.",
+  "kadr": [512, 416, 240, 396],
+  "ciecie": {"szpary": 0.35, "wys": 7.5, "calosc": false, "dis_bez": [3, 4, 5, 6, 7, 8, 9], "rip_bez": [3, 4, 5, 6, 7, 8, 9]},
+  "bryla": {},
+  "grupy": {
+    "tyl": {"mat": [2], "tony": ["#17141f", "#211e2c", "#2e2c3c"], "krawedz": "#4b5060", "razem": true},
+    "szata": {"mat": [1], "tony": ["#1b1926", "#292839", "#3b3f50"], "krawedz": "#5f6a78"},
+    "zelazo": {"mat": [4], "tony": ["#2a2734", "#474456", "#747286"], "krawedz": "#a9a8bd", "jasniej": 0.08},
+    "zelazo2": {"mat": [5], "tony": ["#201d29", "#353242", "#56536a"], "krawedz": "#848299"},
+    "zwoj": {"mat": [9], "tony": ["#23304e", "#3a558a", "#6c93d0"], "krawedz": "#a9c6f4"},
+    "pustka": {"mat": [3], "tony": ["#0f1513"], "bez_krawedzi": true, "bez_luny": true},
+    "ekto": {"mat": [6], "tony": ["#1f4336", "#35704c", "#5fa467"], "razem": true, "krawedz": "#9fd695", "bez_luny": true},
+    "oczy": {"mat": [7], "tony": ["#c9f7b0"], "drobne": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true},
+    "piorun": {"mat": [8], "tony": ["#86a8f2"], "drobne": true, "razem": true, "bez_konturu": true, "bez_krawedzi": true, "bez_luny": true}
+  },
+  "skrawek_px": 30
+}

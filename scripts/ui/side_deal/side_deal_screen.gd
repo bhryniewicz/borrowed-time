@@ -14,6 +14,7 @@ const Paper := preload("res://scripts/ui/side_deal/side_deal_paper.gd")
 const SuspicionMeter := preload("res://scripts/ui/side_deal/side_deal_meter.gd")
 const ROUTE_BAR := preload("res://scenes/ui/route/route_bar.tscn")
 const ROUTE := preload("res://scripts/ui/route/route_bar.gd")
+const LIVING := preload("res://scripts/ui/living_art.gd")  # ruch ilustracji firmy: data/living_art/<id>.json
 
 const FIELD := Rect2(608, 0, 1296, 1080)  # prawa część: kwestia, druki, stopka
 const PAPERS_Y := 312.0
@@ -171,7 +172,9 @@ func _board(id: String, r: Rect2) -> Control:
 func _build_offer(offer: Dictionary) -> void:
 	var list: Array = offer.get("deals", [])
 	_firm = str(list[0]["firm"])
-	_stage.add_child(Bits.scene(_firm))
+	var art := Bits.scene(_firm)
+	_stage.add_child(art)
+	LIVING.attach(art, Bits.SCENE[_firm])
 	_build_speech()
 	_talk(Bits.line(_firm, "GREET", _pick()) + "\n" + Bits.line(_firm, "PITCH", _pick() + 1))
 	var w := list.size() * Paper.SIZE.x + (list.size() - 1) * PAPER_GAP

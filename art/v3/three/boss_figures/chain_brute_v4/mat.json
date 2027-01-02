@@ -1,0 +1,25 @@
+{
+  "_note": "Matowy wygląd (../MAT.md), od razu ciemna tonacja. Barwy NA EKRANIE, 3 tony: cień, środek, światło. Dym, fala i pęknięcie: mat_fx.py.",
+  "kadr": [576, 480, 272, 456],
+  "ciecie": {"wys": 7},
+  "zar": {"sila": "heat"},
+  "bryla": {},
+  "grupy": {
+    "cialo": {"mat": [1], "tony": ["#15111f", "#282539", "#424059"], "krawedz": "#7f82a8"},
+    "plyty": {"mat": [2], "tony": ["#1c1728", "#383149", "#5c526c"], "krawedz": "#938aa6"},
+    "poly": {"mat": [3], "tony": ["#1f1320", "#3c2335", "#583549"], "krawedz": "#835a6c"},
+    "tyl": {"mat": [13], "tony": ["#160f1b", "#291a2b", "#3d283c"], "krawedz": "#664a60"},
+    "rogi": {"mat": [4], "tony": ["#39323f", "#675d6c", "#978b97"], "krawedz": "#c2b6bb"},
+    "pazury": {"mat": [12], "tony": ["#332c3a", "#5c5364", "#877c8b"], "krawedz": "#b0a5ae"},
+    "kable": {"mat": [5], "tony": ["#1e141f", "#40293a", "#634454"], "krawedz": "#8f6a78"},
+    "lancuch": {"mat": [6], "tony": ["#2c2836", "#565064", "#857d92"], "krawedz": "#b3abbd", "drobne": true},
+    "krazki": {"mat": [11], "tony": ["#26222f", "#4b4559", "#736b82"], "krawedz": "#a59db2"},
+    "kula": {"mat": [7], "tony": ["#0d0b15", "#1a1828", "#33334e"], "krawedz": "#6c83cc"},
+    "pysk": {"mat": [10], "tony": ["#0d0b14", "#15121f"], "bez_krawedzi": true, "bez_luny": true},
+    "iskry": {"mat": [8], "tony": ["#4468ea", "#86a8ff", "#e4eeff"], "zar": true, "luna": true, "srodek_px": 2, "plomien": 0.25, "bez_konturu": true},
+    "oczy": {"mat": [9], "tony": ["#4f7cf5", "#9cc0ff", "#eef5ff"], "zar": true, "luna": true, "srodek_px": 3, "plomien": 0.15, "bez_konturu": true}
+  },
+  "skrawek_px": 40,
+  "luna_barwa": ["#28356e", "#4059ae"],
+  "preset": {"cien": 0.72, "ao": 0.62, "progi": [0.43, 0.78], "krawedz_px": 1.9, "krawedz": 0.6, "luna": [0.16, 0.40], "luna_px": 12, "luna_sila": 0.5}
+}

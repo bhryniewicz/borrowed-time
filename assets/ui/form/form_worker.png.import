@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwwnrnnx8w1nl"
-path="res://.godot/imported/form_worker.png-d3f2405b9aa0e4b499b22324a0c3f3b3.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dd7vn6w8mtxeu"
+valid=false
 
 [deps]
 
 source_file="res://assets/ui/form/form_worker.png"
-dest_files=["res://.godot/imported/form_worker.png-d3f2405b9aa0e4b499b22324a0c3f3b3.ctex"]
 
 [params]
 

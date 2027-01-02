@@ -29,7 +29,7 @@ UI, ROJ = "assets/ui/", "assets/sprites/v3/roj/"
 # plik → opcje: big – głębokość zębów (1 = do 22 px), slim – drugi ton tylko wąskim paskiem przy prawym brzegu (papier
 # skracany w grze albo 9-patch), window – okno na zdjęcie, tail – ile px u dołu czyścić z resztek nadruku
 FORMS = {
-    UI + "form/form_worker.png": {}, UI + "form/form_worker_card.png": {"cut": True, "slim": True},
+    UI + "form/form_worker_card.png": {"cut": True, "slim": True},
     UI + "form/form_report.png": {}, UI + "form/form_report_fail.png": {},
     UI + "form/form_level_1.png": {}, UI + "form/form_level_2.png": {}, UI + "form/form_level_3.png": {},
     UI + "form/form_level_tag.png": {"big": .5}, UI + "form/form_abandon.png": {}, UI + "form/form_credit_warning.png": {},
@@ -152,6 +152,14 @@ def ink_of(src, o):
     w, h = src.size
     if o.get("firm") == "heaven":
         m = np.clip((p[..., 2] - p[..., 0] - 4) / 34, 0, 1)
+        m[:, :26] *= (np.arange(h) < 40)[:, None]
+        # pasek nagłówka 12 px → 24 px (y 14–37), żeby objął napis gry (side_deal_bits.gd BANDS: y 16–36)
+        bp, bm = p[20:32].copy(), m[20:32].copy()
+        m[:40] = 0
+        p[14:38] = cv2.resize(bp, (w, 24), interpolation=cv2.INTER_LINEAR)
+        m[14:38] = cv2.resize(bm, (w, 24), interpolation=cv2.INTER_LINEAR)
+        for x in (12, 15):  # linie marginesu
+            p[6:h - 24, x, :3], m[6:h - 24, x] = (132, 116, 150), .6
     else:
         lo = 24 if o.get("firm") == "hell" else 30
         rg = p[..., 0] - p[..., 1]
@@ -178,7 +186,7 @@ def ink_of(src, o):
         hole = np.clip(2.4 - np.hypot(xx - 61.5, (yy - 6) % 7 - 3), 0, 1) * (yy > 5) * (yy < 6 + (h - 11) // 7 * 7)
         m = np.maximum(m, hole)
         p[hole > 0, :3] = INK
-    elif top:  # dwie linie marginesu dociągnięte do nowych krawędzi
+    elif top and o.get("firm") != "heaven":  # dwie linie marginesu dociągnięte do nowych krawędzi
         left = 27
         mid = m[top + 40:h - 50, :left] if h > 160 else m[top + 34:h - 24, :left]
         src_rows = p[top + 40:h - 50, :left, :3] if h > 160 else p[top + 34:h - 24, :left, :3]
@@ -190,7 +198,7 @@ def ink_of(src, o):
         m[h - 22:] = 0
         for y in [*range(0, top - 4), *range(h - 22, h)]:
             m[y, :left], p[y, :left, :3] = row, rc
-    else:
+    elif o.get("firm") != "heaven":
         m[:5] = 0
         m[h - 16:] = 0
     return p[..., :3], m

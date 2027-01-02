@@ -1,0 +1,90 @@
+{
+  "_note": "Zakład diabła: demon waży w palcach świecącą monetę i kiwa głową; co 15 s podrzuca ją wysoko, moneta wiruje i oświetla mgłę, wskazówki zegara szaleją, a przy złapaniu jest rozbłysk, stosy monet podskakują i widownia w tle się zrywa. Pola: art/v3/living_art/README.md; mapy i wycinki: gen_encounter_wager.py.",
+  "maps": "encounter_wager",
+  "air_at": [690, 560],
+  "breath_px": 8,
+  "breath_s": 5,
+  "flow_px": 90,
+  "mist": 0.5,
+  "mist_back": 0.3,
+  "bubbles": 0,
+  "events": {
+    "toss": {"every_s": 15, "at_s": 5, "hits_s": [2.75], "shake_px": 6, "flash": 0.55, "flash_px": 120, "at_px": [630, 395], "ripple_px": 8}
+  },
+  "curves": {
+    "away": [[0, 0], [0.5, 1], [3.4, 1], [4.8, 0]],
+    "dip": [[0, 0], [0.55, 1], [0.78, 0]],
+    "flick": [[0.55, 0], [0.74, 1], [1.5, 0.3], [2.6, 0]],
+    "fly": [[0.68, 0], [1.72, 1], [2.75, 0]],
+    "spin": [[0.68, 0], [0.8, 1], [2.55, 1], [2.72, 0]],
+    "catch": [[2.72, 0], [2.86, 1], [3.5, 0]],
+    "look": [[0.6, 0], [1.5, 1], [1.9, 1], [2.75, 0]],
+    "smirk": [[2.9, 0], [3.5, 1], [4.6, 1], [6.0, 0]],
+    "blaze": [[0.6, 0], [1.0, 0.45], [2.7, 0.45], [2.78, 1], [3.5, 0.6], [5.5, 0]],
+    "ring": [[2.72, 0], [2.8, 1], [3.4, 0.6], [4.6, 0]],
+    "crowd": [[0.8, 0], [1.6, 0.35], [2.75, 0.35], [2.95, 1], [5.0, 0.8], [6.5, 0]],
+    "wild": [[0.7, 0], [3.1, 1], [3.101, 0]]
+  },
+  "layers": [
+    {"name": "hour", "file": "hour", "pivot": [1238, 88], "depth": 0.15,
+      "motion": [{"do": "tick", "every_s": 240, "steps": 240, "deg": 360}, {"event": "toss", "keys": "wild", "deg": 360}]},
+    {"name": "minute", "file": "minute", "pivot": [1238, 88], "depth": 0.15,
+      "motion": [{"do": "tick", "every_s": 30, "steps": 30, "deg": 360}, {"event": "toss", "keys": "wild", "deg": 1080}]},
+    {"name": "crowd_a", "file": "crowd_a", "pivot": [676, 345], "hinge": [676, 345, 676, 308], "depth": 0.22,
+      "motion": [{"do": "sway", "every_s": 6, "deg": 5}, {"do": "rise", "every_s": 0.6, "event": "toss", "keys": "crowd", "px": [0, -11], "deg": 4}]},
+    {"name": "crowd_b", "file": "crowd_b", "pivot": [714, 348], "hinge": [714, 348, 714, 314], "depth": 0.22,
+      "motion": [{"do": "sway", "every_s": 4.3, "phase": 0.4, "deg": -5}, {"do": "rise", "every_s": 0.5, "phase": 0.3, "event": "toss", "keys": "crowd", "px": [0, -12], "deg": -5}]},
+    {"name": "head", "file": "head", "pivot": [395, 418], "hinge": [378, 446, 402, 366], "depth": 0.55, "breath_at": [400, 440],
+      "eyes": [[432, 360, 13, 8]], "eye_rgb": [255, 176, 92],
+      "motion": [
+        {"do": "roam", "every_s": 8, "deg": 5, "px": [5, 2], "hush": ["toss", "away"]},
+        {"do": "sway", "every_s": 5, "deg": 1.6},
+        {"event": "toss", "keys": "dip", "deg": 5, "px": [4, 3]},
+        {"event": "toss", "keys": "look", "deg": -13, "px": [-7, -2]},
+        {"event": "toss", "keys": "catch", "deg": 5, "px": [3, 3]},
+        {"event": "toss", "keys": "smirk", "deg": 4, "px": [6, 2]},
+        {"event": "toss", "keys": "blaze", "eyes": 0.8}]},
+    {"name": "stack_c", "file": "stack_c", "pivot": [670, 688], "depth": 0.6,
+      "motion": [{"do": "rise", "every_s": 0.35, "event": "toss", "keys": "ring", "px": [0, -3], "deg": 2}]},
+    {"name": "stack_b", "file": "stack_b", "pivot": [770, 690], "depth": 0.6,
+      "motion": [{"do": "sway", "every_s": 0.5, "event": "toss", "keys": "ring", "deg": 2.6}, {"do": "rise", "every_s": 0.3, "event": "toss", "keys": "ring", "px": [0, -4]}]},
+    {"name": "stack_a", "file": "stack_a", "pivot": [716, 690], "depth": 0.6,
+      "motion": [{"do": "sway", "every_s": 0.6, "event": "toss", "keys": "ring", "deg": -3}, {"do": "rise", "every_s": 0.35, "event": "toss", "keys": "ring", "px": [0, -4]}]},
+    {"name": "arm", "file": "arm", "pivot": [598, 682], "hinge": [596, 690, 616, 575], "depth": 0.55, "breath_at": [620, 900],
+      "motion": [
+        {"do": "sway", "every_s": 6, "deg": 3.2, "hush": ["toss", "away"]},
+        {"do": "sway", "every_s": 3.75, "px": [0, 3]},
+        {"event": "toss", "keys": "dip", "deg": 5, "px": [0, 11]},
+        {"event": "toss", "keys": "flick", "deg": -3, "px": [0, -12]},
+        {"event": "toss", "keys": "catch", "deg": 2, "px": [0, 11]}]},
+    {"name": "hand", "file": "hand", "parent": "arm", "attach": [632, 520], "pivot": [632, 516], "hinge": [632, 524, 634, 484],
+      "depth": 0.55, "breath_at": [620, 900], "chain": [[640, 470], [652, 432], [622, 406]], "soft": [-16, 18],
+      "motion": [
+        {"do": "sway", "every_s": 4.3, "phase": 0.2, "deg": 7, "bend": [3], "hush": ["toss", "away"]},
+        {"event": "toss", "keys": "dip", "deg": 12, "bend": [6, 4]},
+        {"event": "toss", "keys": "flick", "deg": -12, "bend": [-8, 14]},
+        {"event": "toss", "keys": "catch", "deg": 6, "bend": [4, 3]}]},
+    {"name": "coin", "file": "coin", "parent": "hand", "attach": [626, 404], "pivot": [626, 389], "depth": 0.55, "breath_at": [620, 900],
+      "motion": [
+        {"event": "toss", "keys": "fly", "px": [0, -212], "pow": 0.6},
+        {"do": "rise", "every_s": 0.3, "event": "toss", "keys": "spin", "grow": [-0.78, 0]}]}
+  ],
+  "lights": [
+    {"at": [626, 389], "r": 34, "force": 0.85, "halo": 0.7, "rgb": [235, 172, 84], "on": "coin", "lit": ["head", "hand", "arm", "stack_a"],
+      "motion": [{"light": 0.28}, {"do": "sway", "every_s": 3.3, "light": 0.14}, {"do": "roam", "every_s": 1.1, "light": 0.07}, {"event": "toss", "keys": "blaze", "light": 0.85}]}
+  ],
+  "smoke": [
+    {"from": [330, 560, 90, 40], "go": [50, -420], "size": [70, 180], "n": 13, "life_s": 11, "alpha": 0.4, "light": 0.95, "seed": 0},
+    {"from": [560, 620, 50, 30], "go": [70, -330], "size": [60, 150], "n": 9, "life_s": 10, "alpha": 0.36, "light": 0.95, "seed": 1},
+    {"from": [860, 660, 90, 30], "go": [120, -300], "size": [70, 170], "n": 12, "life_s": 11, "alpha": 0.4, "light": 0.85, "seed": 2},
+    {"from": [1230, 760, 220, 40], "go": [-120, -220], "size": [90, 190], "n": 12, "life_s": 12, "alpha": 0.34, "light": 0.6, "seed": 3},
+    {"from": [560, 925, 520, 16], "go": [150, -100], "size": [80, 180], "n": 18, "life_s": 11, "alpha": 0.42, "rgb": [82, 38, 54], "over": true, "seed": 4},
+    {"from": [626, 384, 6, 6], "go": [40, -130], "size": [22, 110], "n": 9, "life_s": 3.4, "event": "toss", "delay_s": 2.75, "spread_s": 0.5, "alpha": 0.36, "rgb": [176, 112, 72], "seed": 5}
+  ],
+  "bits": [
+    {"kind": "glow", "from": [626, 388, 12, 12], "go": [0, -30], "fall": [0, 110], "fan_deg": 360, "size": [15, 6], "n": 18, "life_s": 1.7, "event": "toss", "delay_s": 2.75, "spread_s": 0.25, "alpha": 0.55, "add": 1, "rgb": [240, 180, 96], "roam_px": 26, "over": true, "seed": 0},
+    {"kind": "glow", "from": [626, 389, 5, 5], "go": [0, 36], "size": [13, 4], "n": 16, "life_s": 1.1, "event": "toss", "delay_s": 0.75, "spread_s": 1.8, "alpha": 0.4, "add": 1, "rgb": [235, 170, 84], "roam_px": 10, "on": "coin", "under": "coin", "seed": 1},
+    {"kind": "glow", "from": [626, 392, 22, 16], "go": [14, -110], "size": [10, 5], "n": 7, "life_s": 5, "alpha": 0.32, "add": 1, "rgb": [225, 160, 84], "roam_px": 18, "seed": 2},
+    {"kind": "dust", "from": [560, 470, 420, 260], "go": [40, -90], "size": [3.5, 3.5], "n": 30, "life_s": 9, "alpha": 0.4, "light": 1.5, "roam_px": 24, "over": true, "seed": 3}
+  ]
+}

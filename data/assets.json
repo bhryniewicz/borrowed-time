@@ -6719,22 +6719,6 @@
       "display_scale": 0.5
     },
     {
-      "id": "form_worker",
-      "file": "assets/ui/form/form_worker.png",
-      "size": [
-        600,
-        568
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Interfejs",
-      "status": "placeholder",
-      "source": "art/v3/gen_forms_flat.py (02.01.2027: wariant C; oryginał w art/v3/archiwum_druki_rwane/ – ROBOCZE)",
-      "note": "Papier okólnika z dawnego ekranu drzwi firmy (usunięty 2.01.2027) – NIEUŻYWANY w grze, do decyzji przy porządkach druków. Papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "icon_charge_skull",
       "file": "assets/ui/form/icon_charge_skull.png",
       "size": [
@@ -13079,6 +13063,328 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_wager_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_wager_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_wager_move",
+      "file": "assets/sprites/v3/encounter/encounter_wager_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_wager_light",
+      "file": "assets/sprites/v3/encounter/encounter_wager_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_wager_depth",
+      "file": "assets/sprites/v3/encounter/encounter_wager_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_wager_hour",
+      "file": "assets/sprites/v3/encounter/encounter_wager_hour.png",
+      "size": [
+        99,
+        83
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1163,
+        63,
+        99,
+        83
+      ]
+    },
+    {
+      "id": "encounter_wager_minute",
+      "file": "assets/sprites/v3/encounter/encounter_wager_minute.png",
+      "size": [
+        157,
+        108
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1215,
+        63,
+        157,
+        108
+      ]
+    },
+    {
+      "id": "encounter_wager_crowd_b",
+      "file": "assets/sprites/v3/encounter/encounter_wager_crowd_b.png",
+      "size": [
+        63,
+        67
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        687,
+        272,
+        63,
+        67
+      ]
+    },
+    {
+      "id": "encounter_wager_crowd_a",
+      "file": "assets/sprites/v3/encounter/encounter_wager_crowd_a.png",
+      "size": [
+        70,
+        73
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        637,
+        261,
+        70,
+        73
+      ]
+    },
+    {
+      "id": "encounter_wager_head",
+      "file": "assets/sprites/v3/encounter/encounter_wager_head.png",
+      "size": [
+        191,
+        251
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        325,
+        204,
+        191,
+        251
+      ]
+    },
+    {
+      "id": "encounter_wager_stack_c",
+      "file": "assets/sprites/v3/encounter/encounter_wager_stack_c.png",
+      "size": [
+        64,
+        47
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        640,
+        652,
+        64,
+        47
+      ]
+    },
+    {
+      "id": "encounter_wager_stack_b",
+      "file": "assets/sprites/v3/encounter/encounter_wager_stack_b.png",
+      "size": [
+        78,
+        83
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        732,
+        619,
+        78,
+        83
+      ]
+    },
+    {
+      "id": "encounter_wager_stack_a",
+      "file": "assets/sprites/v3/encounter/encounter_wager_stack_a.png",
+      "size": [
+        78,
+        98
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        677,
+        602,
+        78,
+        98
+      ]
+    },
+    {
+      "id": "encounter_wager_arm",
+      "file": "assets/sprites/v3/encounter/encounter_wager_arm.png",
+      "size": [
+        142,
+        201
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        536,
+        497,
+        142,
+        201
+      ]
+    },
+    {
+      "id": "encounter_wager_hand",
+      "file": "assets/sprites/v3/encounter/encounter_wager_hand.png",
+      "size": [
+        83,
+        143
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        600,
+        388,
+        83,
+        143
+      ]
+    },
+    {
+      "id": "encounter_wager_coin",
+      "file": "assets/sprites/v3/encounter/encounter_wager_coin.png",
+      "size": [
+        145,
+        157
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        562,
+        311,
+        145,
+        157
+      ]
+    },
+    {
+      "id": "encounter_wager_plate",
+      "file": "assets/sprites/v3/encounter/encounter_wager_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_wager.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_gift_porter_bg",
       "file": "assets/sprites/v3/encounter/encounter_gift_porter.webp",
       "size": [
@@ -13092,6 +13398,284 @@
       "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_portier.webp); art/v3/gen_encounter_gifts.py",
       "note": "tło Daru – Portier: postać w budce lekko rozmyta, światło lampki w barwie poświaty (prośba autora)",
       "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_porter_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_porter_move",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_porter_light",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_porter_depth",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_porter_minute",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_minute.png",
+      "size": [
+        101,
+        99
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1273,
+        201,
+        101,
+        99
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_hour",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_hour.png",
+      "size": [
+        145,
+        122
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1213,
+        134,
+        145,
+        122
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_torso",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_torso.png",
+      "size": [
+        253,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        400,
+        517,
+        253,
+        160
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_head",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_head.png",
+      "size": [
+        139,
+        159
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        482,
+        471,
+        139,
+        159
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_arm",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_arm.png",
+      "size": [
+        129,
+        173
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        554,
+        516,
+        129,
+        173
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_chain_r",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_chain_r.png",
+      "size": [
+        109,
+        126
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        693,
+        352,
+        109,
+        126
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_chain_l",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_chain_l.png",
+      "size": [
+        154,
+        206
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        300,
+        356,
+        154,
+        206
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_bell",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_bell.png",
+      "size": [
+        120,
+        99
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        346,
+        578,
+        120,
+        99
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_flame",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_flame.png",
+      "size": [
+        49,
+        55
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        713,
+        591,
+        49,
+        55
+      ]
+    },
+    {
+      "id": "encounter_gift_porter_plate",
+      "file": "assets/sprites/v3/encounter/encounter_gift_porter_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_porter.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
@@ -16462,8 +17046,8 @@
       "id": "summary_bg_win_flag_right",
       "file": "assets/sprites/v3/summary/summary_bg_win_flag_right.png",
       "size": [
-        151,
-        414
+        147,
+        410
       ],
       "scale": 1,
       "frames": 1,
@@ -16474,18 +17058,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        1465,
+        1467,
         70,
-        151,
-        414
+        147,
+        410
       ]
     },
     {
       "id": "summary_bg_win_flag_mid",
       "file": "assets/sprites/v3/summary/summary_bg_win_flag_mid.png",
       "size": [
-        115,
-        267
+        114,
+        262
       ],
       "scale": 1,
       "frames": 1,
@@ -16496,18 +17080,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        775,
+        776,
         186,
-        115,
-        267
+        114,
+        262
       ]
     },
     {
       "id": "summary_bg_win_flag_left",
       "file": "assets/sprites/v3/summary/summary_bg_win_flag_left.png",
       "size": [
-        104,
-        196
+        101,
+        191
       ],
       "scale": 1,
       "frames": 1,
@@ -16518,18 +17102,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        147,
+        150,
         0,
-        104,
-        196
+        101,
+        191
       ]
     },
     {
       "id": "summary_bg_win_tall",
       "file": "assets/sprites/v3/summary/summary_bg_win_tall.png",
       "size": [
-        151,
-        192
+        149,
+        189
       ],
       "scale": 1,
       "frames": 1,
@@ -16540,18 +17124,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        195,
-        250,
-        151,
-        192
+        196,
+        253,
+        149,
+        189
       ]
     },
     {
       "id": "summary_bg_win_tall_arm",
       "file": "assets/sprites/v3/summary/summary_bg_win_tall_arm.png",
       "size": [
-        75,
-        150
+        71,
+        146
       ],
       "scale": 1,
       "frames": 1,
@@ -16562,10 +17146,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        197,
-        180,
-        75,
-        150
+        201,
+        183,
+        71,
+        146
       ]
     },
     {
@@ -16573,7 +17157,7 @@
       "file": "assets/sprites/v3/summary/summary_bg_win_small.png",
       "size": [
         88,
-        92
+        91
       ],
       "scale": 1,
       "frames": 1,
@@ -16585,17 +17169,17 @@
       "filter": "linear",
       "art_box": [
         415,
-        376,
+        377,
         88,
-        92
+        91
       ]
     },
     {
       "id": "summary_bg_win_bent",
       "file": "assets/sprites/v3/summary/summary_bg_win_bent.png",
       "size": [
-        120,
-        139
+        119,
+        136
       ],
       "scale": 1,
       "frames": 1,
@@ -16606,18 +17190,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        329,
-        323,
-        120,
-        139
+        330,
+        326,
+        119,
+        136
       ]
     },
     {
       "id": "summary_bg_win_bent_arm",
       "file": "assets/sprites/v3/summary/summary_bg_win_bent_arm.png",
       "size": [
-        81,
-        80
+        76,
+        77
       ],
       "scale": 1,
       "frames": 1,
@@ -16628,18 +17212,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        386,
-        314,
-        81,
-        80
+        387,
+        317,
+        76,
+        77
       ]
     },
     {
       "id": "summary_bg_win_last",
       "file": "assets/sprites/v3/summary/summary_bg_win_last.png",
       "size": [
-        139,
-        128
+        137,
+        127
       ],
       "scale": 1,
       "frames": 1,
@@ -16651,9 +17235,9 @@
       "filter": "linear",
       "art_box": [
         691,
-        440,
-        139,
-        128
+        441,
+        137,
+        127
       ]
     },
     {
@@ -16661,7 +17245,7 @@
       "file": "assets/sprites/v3/summary/summary_bg_win_hood.png",
       "size": [
         100,
-        96
+        92
       ],
       "scale": 1,
       "frames": 1,
@@ -16673,17 +17257,17 @@
       "filter": "linear",
       "art_box": [
         612,
-        440,
+        444,
         100,
-        96
+        92
       ]
     },
     {
       "id": "summary_bg_win_big",
       "file": "assets/sprites/v3/summary/summary_bg_win_big.png",
       "size": [
-        139,
-        169
+        137,
+        167
       ],
       "scale": 1,
       "frames": 1,
@@ -16694,18 +17278,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        499,
-        338,
-        139,
-        169
+        500,
+        340,
+        137,
+        167
       ]
     },
     {
       "id": "summary_bg_win_big_right",
       "file": "assets/sprites/v3/summary/summary_bg_win_big_right.png",
       "size": [
-        89,
-        108
+        85,
+        103
       ],
       "scale": 1,
       "frames": 1,
@@ -16717,17 +17301,17 @@
       "filter": "linear",
       "art_box": [
         583,
-        345,
-        89,
-        108
+        350,
+        85,
+        103
       ]
     },
     {
       "id": "summary_bg_win_big_left",
       "file": "assets/sprites/v3/summary/summary_bg_win_big_left.png",
       "size": [
-        80,
-        139
+        74,
+        133
       ],
       "scale": 1,
       "frames": 1,
@@ -16738,18 +17322,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        482,
-        293,
-        80,
-        139
+        487,
+        295,
+        74,
+        133
       ]
     },
     {
       "id": "summary_bg_win_flag_low2",
       "file": "assets/sprites/v3/summary/summary_bg_win_flag_low2.png",
       "size": [
-        83,
-        306
+        77,
+        295
       ],
       "scale": 1,
       "frames": 1,
@@ -16760,18 +17344,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        655,
+        658,
         541,
-        83,
-        306
+        77,
+        295
       ]
     },
     {
       "id": "summary_bg_win_flag_low",
       "file": "assets/sprites/v3/summary/summary_bg_win_flag_low.png",
       "size": [
-        102,
-        352
+        99,
+        343
       ],
       "scale": 1,
       "frames": 1,
@@ -16782,10 +17366,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        353,
+        356,
         465,
-        102,
-        352
+        99,
+        343
       ]
     },
     {
@@ -16976,8 +17560,8 @@
       "id": "summary_bg_fail_flag",
       "file": "assets/sprites/v3/summary/summary_bg_fail_flag.png",
       "size": [
-        99,
-        372
+        90,
+        368
       ],
       "scale": 1,
       "frames": 1,
@@ -16988,18 +17572,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        749,
+        754,
         156,
-        99,
-        372
+        90,
+        368
       ]
     },
     {
       "id": "summary_bg_fail_flag_left",
       "file": "assets/sprites/v3/summary/summary_bg_fail_flag_left.png",
       "size": [
-        158,
-        272
+        155,
+        264
       ],
       "scale": 1,
       "frames": 1,
@@ -17010,40 +17594,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        85,
+        88,
         0,
-        158,
-        272
+        155,
+        264
       ]
     },
     {
       "id": "summary_bg_fail_worker",
       "file": "assets/sprites/v3/summary/summary_bg_fail_worker.png",
       "size": [
-        301,
-        312
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "status": "placeholder",
-      "source": "art/v3/living_art/gen_summary_bg_fail.py",
-      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "art_box": [
-        957,
-        642,
-        301,
-        312
-      ]
-    },
-    {
-      "id": "summary_bg_fail_w_head",
-      "file": "assets/sprites/v3/summary/summary_bg_fail_w_head.png",
-      "size": [
-        117,
-        189
+        299,
+        306
       ],
       "scale": 1,
       "frames": 1,
@@ -17055,17 +17617,17 @@
       "filter": "linear",
       "art_box": [
         959,
-        643,
-        117,
-        189
+        648,
+        299,
+        306
       ]
     },
     {
-      "id": "summary_bg_fail_boss",
-      "file": "assets/sprites/v3/summary/summary_bg_fail_boss.png",
+      "id": "summary_bg_fail_w_head",
+      "file": "assets/sprites/v3/summary/summary_bg_fail_w_head.png",
       "size": [
-        426,
-        236
+        114,
+        182
       ],
       "scale": 1,
       "frames": 1,
@@ -17076,18 +17638,40 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        317,
-        369,
-        426,
-        236
+        962,
+        648,
+        114,
+        182
+      ]
+    },
+    {
+      "id": "summary_bg_fail_boss",
+      "file": "assets/sprites/v3/summary/summary_bg_fail_boss.png",
+      "size": [
+        424,
+        233
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_summary_bg_fail.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        318,
+        372,
+        424,
+        233
       ]
     },
     {
       "id": "summary_bg_fail_head",
       "file": "assets/sprites/v3/summary/summary_bg_fail_head.png",
       "size": [
-        121,
-        127
+        119,
+        123
       ],
       "scale": 1,
       "frames": 1,
@@ -17099,17 +17683,17 @@
       "filter": "linear",
       "art_box": [
         526,
-        370,
-        121,
-        127
+        374,
+        119,
+        123
       ]
     },
     {
       "id": "summary_bg_fail_arm",
       "file": "assets/sprites/v3/summary/summary_bg_fail_arm.png",
       "size": [
-        138,
-        105
+        133,
+        101
       ],
       "scale": 1,
       "frames": 1,
@@ -17121,17 +17705,17 @@
       "filter": "linear",
       "art_box": [
         608,
-        472,
-        138,
-        105
+        476,
+        133,
+        101
       ]
     },
     {
       "id": "summary_bg_fail_bolt_b",
       "file": "assets/sprites/v3/summary/summary_bg_fail_bolt_b.png",
       "size": [
-        79,
-        76
+        74,
+        69
       ],
       "scale": 1,
       "frames": 1,
@@ -17143,17 +17727,17 @@
       "filter": "linear",
       "art_box": [
         651,
-        351,
-        79,
-        76
+        355,
+        74,
+        69
       ]
     },
     {
       "id": "summary_bg_fail_bolt_a",
       "file": "assets/sprites/v3/summary/summary_bg_fail_bolt_a.png",
       "size": [
-        93,
-        86
+        82,
+        80
       ],
       "scale": 1,
       "frames": 1,
@@ -17164,10 +17748,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        617,
-        313,
-        93,
-        86
+        621,
+        316,
+        82,
+        80
       ]
     },
     {
@@ -35202,6 +35786,218 @@
       "status": "ok",
       "source": "ilustracja autora, 2.01.2027 (assets/sprites/v3/encounter/nimbus_office_autor.png); art/v3/gen_nimbus_hell_art.py",
       "note": "ilustracja NIMB-u: niebieska katedra we mgle, po lewej zakapturzona postać w aureoli (pan Klemens). Tło jedynego ekranu oferty firmy (side_deal_screen.gd; kadr: side_deal_bits.gd SCENE_AT). Barwy: globalnie mniej nasycenia, cień w chłodny fiolet; kształty bez zmian. Dawny kantorek, wycinana postać i drzwi: art/v3/archiwum_postacie/"
+    },
+    {
+      "id": "deal_heaven_smoke",
+      "file": "assets/sprites/v3/encounter/deal_heaven_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "deal_heaven_move",
+      "file": "assets/sprites/v3/encounter/deal_heaven_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "deal_heaven_light",
+      "file": "assets/sprites/v3/encounter/deal_heaven_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "deal_heaven_depth",
+      "file": "assets/sprites/v3/encounter/deal_heaven_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "deal_heaven_ring",
+      "file": "assets/sprites/v3/encounter/deal_heaven_ring.png",
+      "size": [
+        195,
+        196
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1443,
+        487,
+        195,
+        196
+      ]
+    },
+    {
+      "id": "deal_heaven_band",
+      "file": "assets/sprites/v3/encounter/deal_heaven_band.png",
+      "size": [
+        250,
+        68
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1413,
+        557,
+        250,
+        68
+      ]
+    },
+    {
+      "id": "deal_heaven_halo",
+      "file": "assets/sprites/v3/encounter/deal_heaven_halo.png",
+      "size": [
+        389,
+        431
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        221,
+        145,
+        389,
+        431
+      ]
+    },
+    {
+      "id": "deal_heaven_body",
+      "file": "assets/sprites/v3/encounter/deal_heaven_body.png",
+      "size": [
+        487,
+        311
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        213,
+        391,
+        487,
+        311
+      ]
+    },
+    {
+      "id": "deal_heaven_head",
+      "file": "assets/sprites/v3/encounter/deal_heaven_head.png",
+      "size": [
+        181,
+        160
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        329,
+        319,
+        181,
+        160
+      ]
+    },
+    {
+      "id": "deal_heaven_hand",
+      "file": "assets/sprites/v3/encounter/deal_heaven_hand.png",
+      "size": [
+        111,
+        94
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        666,
+        588,
+        111,
+        94
+      ]
+    },
+    {
+      "id": "deal_heaven_plate",
+      "file": "assets/sprites/v3/encounter/deal_heaven_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_deal_heaven.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "floor_gate_hell",
