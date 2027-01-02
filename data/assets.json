@@ -20389,6 +20389,744 @@
       "note": "śmierć: przegrzanie, rozsadza kratę, kocioł wali się o posadzkę (hit_frame), komin, głowa, ręce i nogi odpadają, żar gaśnie, popiół"
     },
     {
+      "id": "boss_fig_iron_stoker_dark1",
+      "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker_dark1.png",
+      "size": [
+        129,
+        108
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_idle",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_idle.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_idle"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_walk",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_walk.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12.35,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_walk"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "loop_px": 68.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_attack",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_attack.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 16,
+      "fps": 14.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 10,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_attack"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_hit",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_hit.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_hit"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_charge",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_charge.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_charge"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_vent",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_vent.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 22,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_vent"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark1_die",
+      "file": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1_die.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 28,
+      "fps": 14.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 11,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark1/boss_fig_iron_stoker_dark1.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark1_die"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark1, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2",
+      "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker_dark2.png",
+      "size": [
+        129,
+        108
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_idle",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_idle.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_idle"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_walk",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_walk.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12.35,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_walk"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "loop_px": 68.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_attack",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_attack.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 16,
+      "fps": 14.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 10,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_attack"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_hit",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_hit.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_hit"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_charge",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_charge.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_charge"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_vent",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_vent.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 22,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_vent"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_dark2_die",
+      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_die.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 28,
+      "fps": 14.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 11,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
+      "animations": [
+        "boss_fig_iron_stoker_dark2_die"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
       "id": "boss_fx_triple_seven_frame",
       "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_frame.png",
       "size": [

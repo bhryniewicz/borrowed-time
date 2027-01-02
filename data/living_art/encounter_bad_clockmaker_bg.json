@@ -55,6 +55,13 @@
       ]
     },
     {
+      "name": "frame",
+      "file": "frame",
+      "pivot": [1060, 398],
+      "depth": 0.34,
+      "motion": [{"event": "heave", "keys": "dim", "light": -0.15}]
+    },
+    {
       "name": "gear_low",
       "file": "gear_low",
       "pivot": [1178, 782],
@@ -64,13 +71,6 @@
         {"event": "heave", "keys": "pull", "deg": -30},
         {"event": "heave", "keys": "dim", "light": -0.15}
       ]
-    },
-    {
-      "name": "frame",
-      "file": "frame",
-      "pivot": [1060, 398],
-      "depth": 0.34,
-      "motion": [{"event": "heave", "keys": "dim", "light": -0.15}]
     },
     {
       "name": "stones",
