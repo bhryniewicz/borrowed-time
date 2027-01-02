@@ -66,7 +66,8 @@ func test_door_opens_and_closes() -> void:
 	assert_false(d.is_open())
 
 
-## Portale są domyślne (decyzja autora 02.01.2027): zapowiedź jaśniejsza niż uśpiony, po wyjściu wszystkich w fali gaśnie.
+## Portale są domyślne (decyzja autora 02.01.2027): zapowiedź jaśniejsza niż uśpiony,
+## po wyjściu wszystkich w fali gaśnie.
 func test_portal_states() -> void:
 	assert_true(_default)
 	_style(DOOR.PORTALS)
@@ -106,6 +107,25 @@ func test_creature_comes_out_of_the_portal() -> void:
 		assert_eq(fig.scale, Vector2.ONE, id)
 		assert_eq(float(mat.get_shader_parameter(&"gate")), 0.0, id)
 		assert_eq(float(mat.get_shader_parameter(&"fog")), 0.0, id)
+
+
+## „Ogranicz ruch”: samo przenikanie, bez zmiany wielkości, przycinania i barwy mgły.
+func test_calm_exit_only_fades() -> void:
+	var before := Settings.reduce_motion
+	Settings.reduce_motion = true
+	var host := Control.new()
+	add_child_autofree(host)
+	var fig := Control.new()
+	host.add_child(fig)
+	var mat := ShaderMaterial.new()
+	var e := EMERGE.new()
+	e.begin(fig, mat, "nw", 3)
+	Settings.reduce_motion = before
+	assert_eq(fig.scale, Vector2.ONE)
+	assert_eq(fig.modulate.a, 0.0)
+	assert_null(mat.get_shader_parameter(&"gate"))
+	e._process(0.2)
+	assert_eq(fig.modulate.a, 1.0)
 
 
 ## Stwór, który już idzie (wczytana gra), nie wychodzi drugi raz; przy drzwiach – po dawnemu.
