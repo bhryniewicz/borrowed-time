@@ -27,6 +27,9 @@ var nests: Dictionary = {}
 ## Tempo wszystkich stworow poza bossem.
 var creatures_mult: float = 1.0
 var creatures_until: int = 0
+## Polisa: id stwora -> tick konca; pulapki zadaja mu × cover_mult, zaklecia pelne obrazenia.
+var cover: Dictionary = {}
+var cover_mult: float = 1.0
 ## Skutki na czas od tego bossa: id Maszyny -> {disable | slow: tick konca}. Po nich restore_machine poznaje swoje.
 var put: Dictionary = {}
 ## Trwajace zapowiedzi od najstarszej: [{ability, text_key, args, until}]; jedna na umiejetnosc.
@@ -45,7 +48,8 @@ func to_dict() -> Dictionary:
 		"restore_machine": restore_machine, "block_nest": block_nest, "unblock_nest": unblock_nest,
 		"free_nests": free_nests, "spawn_creatures": spawn_creatures, "spawn_creature": spawn_creature,
 		"creature": Creatures.info, "remove_creature": remove_creature, "creatures_near": Creatures.near,
-		"heal_creatures": heal_creatures, "steal_time": steal_time, "add_time": add_time,
+		"heal_creatures": heal_creatures, "insure_creatures": _insure, "steal_time": steal_time,
+		"add_time": add_time,
 		"time_left": Hourglass.sand_s, "souls": func() -> int: return Run.souls, "coins": func() -> int: return Run.blood,
 		"take_souls": take_souls, "take_coins": take_coins, "drain_chamber": drain_chamber, "chambers": chambers,
 		"set_boss_shield": set_boss_shield, "set_damage_taken_mult": set_damage_taken_mult, "rng": rng,
@@ -148,10 +152,12 @@ func set_damage_taken_mult(mult: float, s: float) -> bool:
 	return true
 
 
-## TrapSystem.hurt: przez ile mnozyc obrazenia tego stwora.
-func damage_factor(v: VictimSystem.VictimInst) -> float:
-	if not live or v.id != Run.phase.boss_id:
+## TrapSystem.hurt: przez ile mnozyc obrazenia tego stwora; spell = nie z pulapki.
+func damage_factor(v: VictimSystem.VictimInst, spell: bool = false) -> float:
+	if not live:
 		return 1.0
+	if v.id != Run.phase.boss_id:
+		return cover_mult if not spell and int(cover.get(v.id, 0)) > Run.life_time_ticks else 1.0
 	return 0.0 if shield else taken_mult
 
 
@@ -386,6 +392,9 @@ func tick() -> void:
 	for i: int in nests.keys():
 		if not is_nest_blocked(i):
 			nests.erase(i)
+	for id: int in cover.keys():
+		if int(cover[id]) <= now:
+			cover.erase(id)
 	_apply_speed()
 
 
@@ -400,6 +409,8 @@ func clear() -> void:
 	taken_until = 0
 	creatures_mult = 1.0
 	creatures_until = 0
+	cover = {}
+	cover_mult = 1.0
 	nests = {}
 	told = []
 	if Run.machines != null:
@@ -427,6 +438,18 @@ func _can(what: String) -> bool:
 	if not live:
 		push_warning("boss_abilities/%s: %s poza walka – pominiete" % [boss, what])
 	return live
+
+
+## insure_creatures: te stwory dostaja od pulapek × mult obrazen przez s sekund (zaklecia bija pelna sila); zastepuje
+## poprzednia polise.
+func _insure(ids: Array, mult: float, s: float) -> bool:
+	if not _can("insure_creatures"):
+		return false
+	cover = {}
+	cover_mult = maxf(0.0, mult)
+	for id: int in ids:
+		cover[id] = _until(s)
+	return true
 
 
 func _shield(on: bool) -> void:

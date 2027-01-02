@@ -1,0 +1,27 @@
+{
+  "_note": "Próba v5 (płyty wg wzoru autora z 2.01.2027). Barwy NA EKRANIE, 3 tony: cień, środek, światło; od razu ciemna tonacja. Preset: ostrzejsze granice tonów i cieńsze linie wewnętrzne niż mat_b2.",
+  "kadr": [576, 480, 272, 456],
+  "ciecie": {"od": "gory", "wys": 6},
+  "zar": {"sila": "heat"},
+  "bryla": {},
+  "grupy": {
+    "stal": {"mat": [1], "tony": ["#1b1725", "#393345", "#5f596d"], "krawedz": "#a29db2"},
+    "rekawica": {"mat": [15], "tony": ["#1d1926", "#413b4b", "#6b6475"], "krawedz": "#a9a3b6"},
+    "okucia": {"mat": [2], "tony": ["#3a3236", "#776b65", "#aa9d8d"], "krawedz": "#d8ccb8", "jasniej": 0.07},
+    "podklad": {"mat": [3], "tony": ["#0d0b13", "#171320", "#262132"], "krawedz": "#5a5468"},
+    "szata": {"mat": [4], "tony": ["#151018", "#2a212b", "#42353f"], "krawedz": "#6c5c66"},
+    "szata_tyl": {"mat": [5], "tony": ["#100c13", "#1f1721", "#33262f"], "krawedz": "#5d4b56"},
+    "rury": {"mat": [6], "tony": ["#211b25", "#463c43", "#6e625f"], "krawedz": "#998c84"},
+    "lancuch": {"mat": [7], "tony": ["#2a242d", "#5b5053", "#8a7d77"], "krawedz": "#b9ab9f", "drobne": true},
+    "rogi": {"mat": [8], "tony": ["#1a1620", "#38323d", "#5d5560"], "krawedz": "#8f8790"},
+    "czaszka": {"mat": [9], "tony": ["#2b2631", "#5d5661", "#928a90"], "krawedz": "#c4bcbc"},
+    "zeby": {"mat": [10], "tony": ["#6f675d", "#a59b8b", "#cdc3b1"], "krawedz": "#ece4d2", "drobne": true, "jasniej": 0.2},
+    "mrok": {"mat": [11], "tony": ["#08070c", "#0e0b13"], "bez_krawedzi": true, "bez_luny": true},
+    "kopyta": {"mat": [12], "tony": ["#261f25", "#50464a", "#7d7069"], "krawedz": "#a89a8e"},
+    "iskry": {"mat": [13], "tony": ["#4468ea", "#86a8ff", "#e4eeff"], "zar": true, "luna": true, "srodek_px": 2, "plomien": 0.25, "bez_konturu": true},
+    "oczy": {"mat": [14], "tony": ["#4f7cf5", "#9cc0ff", "#eef5ff"], "zar": true, "luna": true, "srodek_px": 3, "plomien": 0.15, "bez_konturu": true}
+  },
+  "skrawek_px": 14,
+  "luna_barwa": ["#28356e", "#4059ae"],
+  "preset": {"cien": 0.62, "ao": 0.55, "progi": [0.42, 0.76], "miekko": 0.02, "pedzel": 0.05, "gladko_px": 0.7, "malarsko_px": 1.0, "obrys_px": 3.2, "linia_px": 1.7, "styk_px": 1.1, "krawedz_px": 1.6, "krawedz": 0.65, "luna": [0.16, 0.40], "luna_px": 12, "luna_sila": 0.34}
+}

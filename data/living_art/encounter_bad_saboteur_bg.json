@@ -9,7 +9,7 @@
   "flow_s": 6,
   "eye_glow": 0.7,
   "mist": 0.45,
-  "mist_back": 0.35,
+  "mist_back": 0.45,
   "events": {
     "spike": {"every_s": 15, "at_s": 5, "hits_s": [2.3], "shake_px": 7, "flash": 0.8, "at_px": [620, 560], "flash_px": 130, "ripple_px": 8}
   },
@@ -84,8 +84,8 @@
   ],
   "smoke": [
     {"from": [965, 880, 170, 25], "go": [50, -290], "size": [80, 180], "n": 15, "life_s": 10, "alpha": 0.42, "light": 0.8},
-    {"from": [380, 700, 130, 130], "go": [20, -330], "size": [70, 150], "n": 9, "life_s": 12, "alpha": 0.3, "light": 0.8},
-    {"from": [672, 590, 45, 6], "go": [25, -250], "size": [26, 105], "n": 14, "life_s": 6, "alpha": 0.4, "light": 0.95,
+    {"from": [380, 700, 130, 130], "go": [20, -330], "size": [70, 150], "n": 9, "life_s": 12, "alpha": 0.45, "light": 1.05},
+    {"from": [672, 590, 45, 6], "go": [25, -250], "size": [26, 105], "n": 14, "life_s": 6, "alpha": 0.52, "light": 1.15,
       "under": "flask", "out": 1},
     {"from": [650, 590, 42, 6], "go": [95, -320], "size": [34, 130], "n": 22, "life_s": 4, "alpha": 0.45, "light": 1.1,
       "event": "spike", "delay_s": 2.3, "spread_s": 0.9, "under": "flask"},

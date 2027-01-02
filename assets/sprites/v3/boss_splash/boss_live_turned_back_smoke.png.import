@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4verwisxfrqw"
-path="res://.godot/imported/alembic-slot-work-c.png-6ca95e0bee17505788155e83c66848f6.ctex"
+uid="uid://14atf067r07e"
+path="res://.godot/imported/boss_live_turned_back_smoke.png-13de45b1191119245103c535eed1876a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/alembic_room/alembic-slot-work-c.png"
-dest_files=["res://.godot/imported/alembic-slot-work-c.png-6ca95e0bee17505788155e83c66848f6.ctex"]
+source_file="res://assets/sprites/v3/boss_splash/boss_live_turned_back_smoke.png"
+dest_files=["res://.godot/imported/boss_live_turned_back_smoke.png-13de45b1191119245103c535eed1876a.ctex"]
 
 [params]
 

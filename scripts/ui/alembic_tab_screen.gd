@@ -1,12 +1,12 @@
-# AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 21.12.2026: przebudowany wg makiety A2 (wybór autora) –
-# malowane tło autora z JEDNĄ kolbą (`alembic_room_bg`), pod nią lada z trzema przegrodami = komory (AlembicSlot: mały
+# AlembicTabScreen – ekran ALEMBIKU (zakładka prawego panelu). 02.01.2027: nowa ilustracja autora (`alembic_room_bg`,
+# wielki kocioł z zieloną kipielą), a na kamieniach na dole trzy naczynia w rzędzie = komory (AlembicSlot: mała
 # kapsuła – pusta / z mgłą rosnącą jak postęp / gotowa, z demonem wg stopnia destylacji), w lewym górnym rogu sztandar
 # ScreenBanner, w prawym górnym rząd tabliczek kryształów (AlembicStore). Prawy panel zostaje; warstwa PanelTabs (bez
 # własnej CanvasLayer). Szans nie pokazuje nigdzie (autor 24.12.2026).
 # Trzy naczynia są otwarte od początku życia, nic się nie kupuje (autor 29.12.2026).
 # Bez przycisków (autor 21.12.2026): klika się tylko gotowe naczynie, puste i warzące nie reagują.
 # Ocalonego wkłada się drukiem losu (SurvivorForms), nie tutaj. Wyjście: ikona zakładki w panelu albo Esc.
-# Kolejność przegród: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
+# Kolejność naczyń: kocioł 0 – środek, 1 – lewa, 2 – prawa. Czas płynie (D237).
 #
 # Dane (tylko odczyt): `Run.snapshot().alembic` – `chambers[]` (zapasowo `cauldrons[]`), `tables`;
 # `GameAPI.available_actions()` – `alembic_collect`, `alembic_distill` (enabled, preview).
@@ -29,7 +29,7 @@ signal tab_requested(id: StringName, args: Dictionary)
 const LIVING := preload("res://scripts/ui/living_art.gd")
 const GEO_PATH := "res://assets/sprites/v3/alembic_room/alembic-room.json"
 const CHAMBERS := 3
-## kocioł → indeks przegrody w alembic-room.json (slots: lewa, środek, prawa)
+## kocioł → indeks miejsca w alembic-room.json (slots: lewa, środek, prawa)
 const SLOT_OF: Array[int] = [1, 0, 2]
 const STORE_M := 24.0  # magazyn: odstęp od prawej krawędzi pola; górna krawędź na linii tkaniny sztandaru
 const CLOTH_TOP := 8.0  # malowany sztandar (BannerCloth): od góry węzła do widocznej krawędzi tkaniny
@@ -38,7 +38,7 @@ const SND_BUBBLE := "alembic_bubble_loop"  # bulgot w tle – cały czas na tym 
 
 
 var _field: Control
-var _stage: Control  # tło i przegrody
+var _stage: Control  # tło i naczynia
 var _store: AlembicStore
 var _banner: ScreenBanner
 var _wins: Dictionary = {}  # kocioł → AlembicWinFx w toku
@@ -81,12 +81,12 @@ func _ready() -> void:
 	_field.add_child(_stage)
 	var bg := UiAssets.sprite(&"alembic_room_bg")
 	bg.name = "Background"
-	bg.position.x = float(_geo["bg_x"])  # ilustracja szersza od pola: lada na osi, nadmiar poza kadrem
+	bg.position.x = float(_geo["bg_x"])  # ilustracja szersza od pola, nadmiar poza kadrem
 	_stage.add_child(bg)
-	LIVING.attach(bg, &"alembic_room_bg")  # lada stoi, rusza się to, co nad nią; „Ogranicz ruch” – sam plik
+	LIVING.attach(bg, &"alembic_room_bg")  # kamienie pod naczyniami stoją; „Ogranicz ruch” – sam plik
 	for i in CHAMBERS:
 		var slot := AlembicSlot.new()
-		slot.setup(i, (_geo["slots"] as Array)[SLOT_OF[i]])
+		slot.setup(i, (_geo["slots"] as Array)[SLOT_OF[i]], bg.position.x)
 		slot.pressed.connect(_on_chamber)
 		_stage.add_child(slot)
 		_slots.append(slot)
@@ -224,7 +224,7 @@ func _add_crystal(to: Array[String], id: String) -> void:
 		to.append(id)
 
 
-## Przegroda wg stanu; klika się tylko gotowe naczynie, które można odebrać.
+## Naczynie wg stanu; klika się tylko gotowe naczynie, które można odebrać.
 func _fill_slot(ch: Dictionary) -> void:
 	var idx := int(ch["idx"])
 	_slots[idx].sync(ch, ch["state"] == "ready" and bool(_collect_action(idx).get("enabled", false)))
@@ -232,7 +232,7 @@ func _fill_slot(ch: Dictionary) -> void:
 
 # --- akcje ----------------------------------------------------------------------------------------------------------
 
-## Klik w przegrodę: gotowe naczynie – destylacja albo odbiór.
+## Klik: gotowe naczynie – destylacja albo odbiór.
 func _on_chamber(idx: int) -> void:
 	if _flow != null:
 		return

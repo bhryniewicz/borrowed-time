@@ -841,6 +841,21 @@ UI_BOSS_ANGEL_NIMBUS_NAME,Fallen Angel of NIMBUS,Upadły Anioł NIMB-u
 UI_BOSS_ANGEL_NIMBUS_INTRO,Your policy has matured. He came to collect.,"Twoja polisa dojrzała. Przyszedł ją rozliczyć."
 UI_BOSS_ANGEL_SULPHUR_NAME,Angel of Sulphur,Anioł Siarki
 UI_BOSS_ANGEL_SULPHUR_INTRO,The Brotherhood sends its regards. And him.,"Bractwo przesyła pozdrowienia. I jego."
+BOSS_ANGEL_NIMBUS_POLICY,"Every {every} s he insures up to {n} creatures nearest to him. For {s} s traps deal them {pct}% less damage.","Co {every} s ubezpiecza najwyżej {n} stworów najbliżej siebie. Przez {s} s pułapki zadają im o {pct}% mniej obrażeń."
+BOSS_ANGEL_NIMBUS_SPELL,The policy does not cover spells: they hit at full strength. He shows whom he will insure {lead} s ahead; kill them first and they drop out.,"Polisa nie obejmuje zaklęć: biją pełną siłą. Kogo ubezpieczy, pokazuje {lead} s wcześniej; zabity przed czasem wypada z polisy."
+BOSS_ANGEL_NIMBUS_SUSPEND,"With no creature near him he suspends your most expensive working trap instead, for {s} s.","Gdy nie ma przy nim żadnego stwora, zamiast tego zawiesza na {s} s Twoją najdroższą działającą pułapkę."
+BOSS_ANGEL_NIMBUS_WARN_POLICY,"Policy in {lead} s: traps deal {pct}% less to the marked creatures for {s} s. Spells hit in full.","Polisa za {lead} s: pułapki biją wskazanych o {pct}% słabiej przez {s} s. Zaklęcia biją w pełni."
+BOSS_ANGEL_NIMBUS_WARN_SUSPEND,"Nobody to insure. In {lead} s he suspends the marked trap for {s} s.","Nie ma kogo ubezpieczyć. Za {lead} s zawiesi wskazaną pułapkę na {s} s."
+BOSS_ANGEL_NIMBUS_HUD_NEXT,Policy in {s} s,Polisa za {s} s
+BOSS_ANGEL_NIMBUS_HUD_POLICY,"Insured: {n}, {s} s","Ubezpieczeni: {n}, {s} s"
+BOSS_ANGEL_NIMBUS_HUD_SUSPEND,Suspended: {s} s,Zawieszona: {s} s
+BOSS_ANGEL_SULPHUR_CLOUD,"Every {every} s he stops and {lead} s later leaves a sulphur cloud on the spot. Traps inside work {pct}% slower for {s} s.","Co {every} s staje i po {lead} s zostawia w tym miejscu chmurę siarki. Pułapki w środku działają o {pct}% wolniej przez {s} s."
+BOSS_ANGEL_SULPHUR_BURN,"Sulphur burns. Any spell you cast clears the cloud, even before it spreads, and he takes {pct}% more damage for {s} s.","Siarka się pali. Każde Twoje zaklęcie usuwa chmurę, także zanim się rozejdzie, a on przez {s} s dostaje o {pct}% więcej obrażeń."
+BOSS_ANGEL_SULPHUR_WARN,"Sulphur cloud in {lead} s. Traps inside: {count}, {pct}% slower. Any spell burns it off.","Chmura siarki za {lead} s. Pułapki w środku: {count}, o {pct}% wolniej. Zaklęcie ją spali."
+BOSS_ANGEL_SULPHUR_HUD_NEXT,Sulphur in {s} s,Siarka za {s} s
+BOSS_ANGEL_SULPHUR_HUD_WAIT,Sulphur: no trap near,Siarka: brak pułapek
+BOSS_ANGEL_SULPHUR_HUD_CLOUD,Cloud: {s} s,Chmura: {s} s
+BOSS_ANGEL_SULPHUR_HUD_BURN,"Damage +{pct}%, {s} s","Obrażenia +{pct}%, {s} s"
 UI_BOSS_MOST_WANTED_NAME,The Biggest Order,Największe zlecenie
 UI_BOSS_MOST_WANTED_INTRO,"Nobody ever caught him. The file is older than the company.","Nikt go jeszcze nie złapał. Akta są starsze niż firma."
 UI_BOSS_RANDOM_NAME,Demon at random,Losowy demon

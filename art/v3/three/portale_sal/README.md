@@ -1,4 +1,4 @@
-# Portale wejść stworów (PRÓBA, 02.01.2027)
+# Portale wejść stworów (02.01.2027, domyślne)
 
 Kamienny łuk z barwną mgłą zamiast drzwi `../road_doors/`: `top` pod ścianą, `left` / `right` boczne, `bottom` krąg w posadzce. Kadry i progi jak u drzwi, więc drogi i tabliczki się nie zmieniają. Gładkie bryły z konturem (`mat_b2`, patrz `../boss_figures/MAT.md`).
 

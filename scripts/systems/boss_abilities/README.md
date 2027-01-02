@@ -51,6 +51,7 @@ walki. Umiejętność nie sięga do `Run`, `Hourglass` ani `EventBus` – brakuj
 | `remove_creature(id)` | `bool`; znika bez zabójstwa i łupu |
 | `creatures_near(at, px)` | id stworów (bez bossa) najwyżej px od punktu `at` |
 | `heal_creatures(at, px, pct)` | id uleczonych; każdy ranny stwór w tym kole odzyskuje pct (0–1) pełnego życia |
+| `insure_creatures(ids, m, s)` | `bool`; te stwory dostają od pułapek × m obrażeń przez s sekund, zaklęcia biją pełną siłą; zastępuje poprzednią polisę |
 | `time_left()`, `souls()`, `coins()` | sekundy na zegarze, Dusze i Monety gracza |
 | `steal_time(s)` | ile sekund naprawdę ubyło; `add_time(s)` → `bool` |
 | `take_souls(n)`, `take_coins(n)` | ile zabrał (nie więcej, niż jest) |

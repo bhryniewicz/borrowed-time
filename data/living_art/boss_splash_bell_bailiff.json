@@ -64,19 +64,22 @@
       "motion": [
         {"do": "sway", "every_s": 3.75, "deg": 5, "hush": ["toll", "busy"]},
         {"event": "toll", "keys": "ring1", "deg": 17},
-        {"event": "toll", "keys": "blaze", "light": 0.14}
+        {"do": "hold", "light": 0.12},
+        {"event": "toll", "keys": "blaze", "light": 0.5}
       ]},
     {"name": "bell2", "file": "bell2", "parent": "bell1", "attach": [928, 474], "pivot": [933, 484], "breath_at": [902, 374],
       "motion": [
         {"do": "sway", "every_s": 3.75, "phase": -0.14, "deg": 5, "hush": ["toll", "busy"]},
         {"event": "toll", "keys": "ring2", "deg": 9},
-        {"event": "toll", "keys": "blaze", "light": 0.14}
+        {"do": "hold", "light": 0.12},
+        {"event": "toll", "keys": "blaze", "light": 0.5}
       ]},
     {"name": "bell3", "file": "bell3", "parent": "bell2", "attach": [946, 584], "pivot": [948, 596], "breath_at": [902, 374],
       "motion": [
         {"do": "sway", "every_s": 3.75, "phase": -0.28, "deg": 6, "hush": ["toll", "busy"]},
         {"event": "toll", "keys": "ring3", "deg": 10},
-        {"event": "toll", "keys": "blaze", "light": 0.14}
+        {"do": "hold", "light": 0.12},
+        {"event": "toll", "keys": "blaze", "light": 0.5}
       ]},
     {"name": "head", "file": "head", "pivot": [885, 315], "depth": 0.64,
       "eyes": [[880, 318, 10, 26], [895, 294, 6, 8]], "eye_rgb": [130, 235, 110],
@@ -90,7 +93,7 @@
   "lights": [
     {"at": [880, 318], "r": 34, "force": 0.22, "halo": 0.35, "pace": 1.1, "rgb": [110, 220, 100], "on": "head"},
     {"at": [880, 330], "r": 85, "force": 0.26, "halo": 0.3, "rgb": [110, 220, 100], "on": "head", "lit": ["bell1", "bell2", "bell3", "arm_l"], "motion": [{"event": "toll", "keys": "blaze", "light": 1}]},
-    {"at": [925, 540], "r": 130, "force": 0.16, "halo": 0.8, "rgb": [255, 180, 110], "lit": ["bell1", "bell2", "bell3", "arm_r"], "motion": [{"event": "toll", "keys": "blaze", "light": 0.8}]},
+    {"at": [925, 540], "r": 130, "force": 0.22, "halo": 0.8, "rgb": [255, 180, 110], "lit": ["bell1", "bell2", "bell3", "arm_r"], "motion": [{"event": "toll", "keys": "blaze", "light": 0.8}]},
     {"at": [165, 440], "r": 70, "force": 0.45, "halo": 0.3, "pace": 0.8, "rgb": "art"},
     {"at": [275, 810], "r": 60, "force": 0.45, "halo": 0.3, "pace": 1.1, "rgb": "art"},
     {"at": [1590, 375], "r": 60, "force": 0.4, "halo": 0.25, "pace": 0.7, "rgb": "art"},

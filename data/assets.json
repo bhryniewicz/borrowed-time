@@ -16394,15 +16394,15 @@
       "id": "alembic_room_bg",
       "file": "assets/sprites/v3/alembic_room/alembic-room-bg.png",
       "size": [
-        1919,
+        1920,
         1080
       ],
       "scale": 1,
       "frames": 1,
       "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "tło ekranu Alembiku (v2): obraz autora z JEDNĄ kolbą bez zmian, trzy przegrody lady puste i otwarte (środek bez zieleni, boki – otwór z materiału środka); stany przegród osobno (alembic_slot_*); pole zakładki 1920−519 × 1080; geometria w alembic-room.json",
+      "status": "ok",
+      "source": "art/v3/gen_alembic_bg_v3.py (ilustracja autora, 02.01.2027)",
+      "note": "tło ekranu Alembiku (v3): ilustracja autora – wielki kocioł z zieloną kipielą, cztery zakapturzone postacie; kształty bez zmian, przygaszone barwy; oryginał art/v3/autor/alembik/alembik_sala_autor.png; przesunięcie kadru i miejsca naczyń (AlembicSlot) w alembic-room.json; ożywione (LivingArt)",
       "display_scale": 1.0,
       "filter": "linear"
     },
@@ -16474,8 +16474,8 @@
       "id": "alembic_room_flag_r",
       "file": "assets/sprites/v3/alembic_room/alembic_room_flag_r.png",
       "size": [
-        140,
-        325
+        125,
+        507
       ],
       "scale": 1,
       "frames": 1,
@@ -16486,18 +16486,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        1516,
-        118,
-        140,
-        325
+        1649,
+        0,
+        125,
+        507
       ]
     },
     {
       "id": "alembic_room_flag_l",
       "file": "assets/sprites/v3/alembic_room/alembic_room_flag_l.png",
       "size": [
-        137,
-        358
+        131,
+        479
       ],
       "scale": 1,
       "frames": 1,
@@ -16508,18 +16508,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        558,
-        88,
-        137,
-        358
+        515,
+        0,
+        131,
+        479
       ]
     },
     {
-      "id": "alembic_room_head_r",
-      "file": "assets/sprites/v3/alembic_room/alembic_room_head_r.png",
+      "id": "alembic_room_head_far",
+      "file": "assets/sprites/v3/alembic_room/alembic_room_head_far.png",
       "size": [
-        97,
-        101
+        55,
+        56
       ],
       "scale": 1,
       "frames": 1,
@@ -16530,18 +16530,62 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        1291,
-        576,
-        97,
-        101
+        1527,
+        742,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "alembic_room_head_mid",
+      "file": "assets/sprites/v3/alembic_room/alembic_room_head_mid.png",
+      "size": [
+        52,
+        61
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_alembic_room.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1241,
+        741,
+        52,
+        61
+      ]
+    },
+    {
+      "id": "alembic_room_head_near",
+      "file": "assets/sprites/v3/alembic_room/alembic_room_head_near.png",
+      "size": [
+        56,
+        64
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Zaplecze",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_alembic_room.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        895,
+        705,
+        56,
+        64
       ]
     },
     {
       "id": "alembic_room_head_l",
       "file": "assets/sprites/v3/alembic_room/alembic_room_head_l.png",
       "size": [
-        105,
-        115
+        67,
+        83
       ],
       "scale": 1,
       "frames": 1,
@@ -16552,18 +16596,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        415,
-        521,
-        105,
-        115
+        507,
+        592,
+        67,
+        83
       ]
     },
     {
-      "id": "alembic_room_arm_l",
-      "file": "assets/sprites/v3/alembic_room/alembic_room_arm_l.png",
+      "id": "alembic_room_book",
+      "file": "assets/sprites/v3/alembic_room/alembic_room_book.png",
       "size": [
-        117,
-        145
+        77,
+        65
       ],
       "scale": 1,
       "frames": 1,
@@ -16574,17 +16618,17 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        504,
-        501,
-        117,
-        145
+        541,
+        639,
+        77,
+        65
       ]
     },
     {
       "id": "alembic_room_plate",
       "file": "assets/sprites/v3/alembic_room/alembic_room_plate.webp",
       "size": [
-        1919,
+        1920,
         1080
       ],
       "scale": 1,
@@ -16594,38 +16638,6 @@
       "source": "art/v3/living_art/gen_alembic_room.py",
       "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
       "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_work_c",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-work-c.png",
-      "size": [
-        316,
-        246
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "przegroda środkowa – DZIAŁA (zielone palenisko z poświatą na ramie, dokładnie jak w źródle); na tle (przegroda pusta) daje obraz autora; pozycja work_pos w alembic-room.json",
-      "display_scale": 1.1477,
-      "filter": "linear"
-    },
-    {
-      "id": "alembic_slot_work_side",
-      "file": "assets/sprites/v3/alembic_room/alembic-slot-work-side.png",
-      "size": [
-        214,
-        186
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Zaplecze",
-      "status": "placeholder",
-      "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
-      "note": "przegroda boczna – DZIAŁA (wnętrze środkowej przegrody przeskalowane do bocznego otworu; lewa i prawa); pozycja slots[].pos w alembic-room.json",
-      "display_scale": 1.1477,
       "filter": "linear"
     },
     {
@@ -39110,6 +39122,366 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_live_turned_back_rig",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_rig.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): R nr części (·40), G luz w stawie 0, B luz w dalszych",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_turned_back_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_turned_back_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_turned_back_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_turned_back_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_turned_back_chain",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_chain.png",
+      "size": [
+        74,
+        234
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1403,
+        95,
+        74,
+        234
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_pupil",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_pupil.png",
+      "size": [
+        128,
+        129
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        272,
+        135,
+        128,
+        129
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_orbit",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_orbit.png",
+      "size": [
+        354,
+        140
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        162,
+        172,
+        354,
+        140
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_halo",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_halo.png",
+      "size": [
+        401,
+        324
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        662,
+        60,
+        401,
+        324
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_spike_b",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_spike_b.png",
+      "size": [
+        160,
+        116
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        570,
+        302,
+        160,
+        116
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_spike_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_spike_l.png",
+      "size": [
+        159,
+        164
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        632,
+        177,
+        159,
+        164
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_spike_c",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_spike_c.png",
+      "size": [
+        88,
+        273
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        782,
+        2,
+        88,
+        273
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_spike_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_spike_r.png",
+      "size": [
+        141,
+        104
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        982,
+        259,
+        141,
+        104
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_head.png",
+      "size": [
+        159,
+        176
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        871,
+        134,
+        159,
+        176
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_hand_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_hand_l.png",
+      "size": [
+        89,
+        142
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        541,
+        575,
+        89,
+        142
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_arm_r.png",
+      "size": [
+        113,
+        164
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1080,
+        562,
+        113,
+        164
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_claws",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_claws.png",
+      "size": [
+        101,
+        118
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1093,
+        697,
+        101,
+        118
+      ]
+    },
+    {
+      "id": "boss_live_turned_back_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_turned_back_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_turned_back.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "boss_splash_storm_wraith",
       "file": "assets/sprites/v3/boss_splash/boss_splash_storm_wraith.png",
       "size": [
@@ -39124,6 +39496,394 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_live_storm_wraith_zap_tower",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_zap_tower.png",
+      "size": [
+        526,
+        217
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        240,
+        41,
+        526,
+        217
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_zap_gear",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_zap_gear.png",
+      "size": [
+        317,
+        265
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1191,
+        373,
+        317,
+        265
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_zap_cage",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_zap_cage.png",
+      "size": [
+        523,
+        234
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        705,
+        11,
+        523,
+        234
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_storm_wraith_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_storm_wraith_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_storm_wraith_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_storm_wraith_cage",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_cage.png",
+      "size": [
+        117,
+        225
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1160,
+        205,
+        117,
+        225
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_ring",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_ring.png",
+      "size": [
+        150,
+        158
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        629,
+        175,
+        150,
+        158
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_coil",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_coil.png",
+      "size": [
+        105,
+        106
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        709,
+        116,
+        105,
+        106
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_tail_c",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_tail_c.png",
+      "size": [
+        201,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        412,
+        517,
+        201,
+        110
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_tail_b",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_tail_b.png",
+      "size": [
+        270,
+        188
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        309,
+        393,
+        270,
+        188
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_tail_a",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_tail_a.png",
+      "size": [
+        177,
+        84
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        503,
+        298,
+        177,
+        84
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_claws",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_claws.png",
+      "size": [
+        163,
+        195
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        620,
+        617,
+        163,
+        195
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_arm_r.png",
+      "size": [
+        224,
+        189
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1021,
+        524,
+        224,
+        189
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_head.png",
+      "size": [
+        263,
+        251
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        764,
+        66,
+        263,
+        251
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_bolt_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_bolt_l.png",
+      "size": [
+        142,
+        100
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        610,
+        95,
+        142,
+        100
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_bolt_up",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_bolt_up.png",
+      "size": [
+        104,
+        153
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        655,
+        0,
+        104,
+        153
+      ]
+    },
+    {
+      "id": "boss_live_storm_wraith_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_storm_wraith_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_storm_wraith.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "boss_fx_chain_brute_wave",
@@ -39193,7 +39953,7 @@
       "id": "boss_fig_chain_brute",
       "file": "assets/sprites/v3/cellar/boss_fig_chain_brute.png",
       "size": [
-        148,
+        170,
         138
       ],
       "scale": 1,
@@ -39202,8 +39962,8 @@
       "category": "Postacie",
       "status": "ok",
       "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "Boss losowy 10 na polu (BossFigure): rogaty olbrzym w łańcuchach z kulą w pięści; taśmy _idle, _walk, _attack, _hit, _charge, _vent, _die."
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "Boss losowy 10 na polu (BossFigure): rogaty olbrzym w zbroi płytowej z pięścią w wyładowaniach i łańcuchem; taśmy _idle, _walk, _attack, _hit, _charge, _vent, _die."
     },
     {
       "id": "boss_fig_chain_brute_idle",
@@ -39255,10 +40015,10 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "stanie: ciężki oddech, kula z wyładowaniami kołysze się z opóźnieniem, kable i poły dolatują"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "stanie: ciężki oddech, wyciągnięta pięść z wyładowaniami kołysze się z opóźnieniem, łańcuch i szata dolatują"
     },
     {
       "id": "boss_fig_chain_brute_walk",
@@ -39310,12 +40070,12 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "loop_px": 70.0,
       "walk_px_s": 35,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "marsz: wali się z nogi na nogę, osiada po kroku; kable wloką się po posadzce, stopa w podporze cofa się równo z marszem"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "marsz: wali się z nogi na nogę, osiada po kroku; łańcuch wlecze się po posadzce, stopa w podporze cofa się równo z marszem"
     },
     {
       "id": "boss_fig_chain_brute_attack",
@@ -39359,10 +40119,10 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "cios: kula daleko za plecy, potem szeroko w przód; hit_frame = uderzenie"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "cios: pięść daleko w tył, potem szeroko w przód; hit_frame = uderzenie"
     },
     {
       "id": "boss_fig_chain_brute_hit",
@@ -39398,10 +40158,10 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "trafienie: odrzut w tył, głowa i kable odskakują"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "trafienie: odrzut w tył, głowa i rury odskakują"
     },
     {
       "id": "boss_fig_chain_brute_charge",
@@ -39445,10 +40205,10 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "zapowiedź walnięcia: 0–5 unosi pięść z kulą, 6–11 pętla drżenia, 12–15 pięść leci w dół; prowadzi scripts/ui/boss_fx/chain_brute.gd"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "zapowiedź walnięcia: 0–5 unosi pięść z wyładowaniami, 6–11 pętla drżenia, 12–15 pięść leci w dół; prowadzi scripts/ui/boss_fx/chain_brute.gd"
     },
     {
       "id": "boss_fig_chain_brute_vent",
@@ -39492,9 +40252,9 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
       "note": "walnięcie: 0 = pięść w posadzce, 0–7 przy ziemi (cofa się w kadrze o drogę marszu 45 px/s, więc stoi na posadzce), 8–15 wstaje i dogania krokiem; prowadzi scripts/ui/boss_fx/chain_brute.gd"
     },
     {
@@ -39547,10 +40307,10 @@
         272,
         456
       ],
-      "figure_h": 369,
+      "figure_h": 373,
       "status": "ok",
-      "source": "three.js: art/v3/three/boss_figures/chain_brute_v4/ (matowe bryły z konturem, mat_b2, od razu ciemna tonacja; 2.01.2027 – ROBOCZE)",
-      "note": "śmierć: wyładowanie wraca w niego, kula wypada z pięści, kolana puszczają, pada na twarz (hit_frame), światło gaśnie i rozpad"
+      "source": "three.js: art/v3/three/boss_figures/chain_brute_v5/ (próba v5: zbroja z rozdzielonych płyt wg wzoru autora z 2.01.2027, mat_b2 z ostrzejszymi tonami, od razu ciemna tonacja – ROBOCZE; powrót do v4: art/v3/archiwum_bossy_przed_v5/wroc.py chain_brute)",
+      "note": "śmierć: wyładowanie wraca w niego, kolana puszczają, pada na twarz (hit_frame), światło gaśnie i rozpad"
     },
     {
       "id": "boss_splash_chain_brute",
@@ -39567,6 +40327,262 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_live_chain_brute_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_chain_brute_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_chain_brute_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_chain_brute_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_chain_brute_loop",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_loop.png",
+      "size": [
+        126,
+        142
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        961,
+        511,
+        126,
+        142
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_chains",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_chains.png",
+      "size": [
+        177,
+        239
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1041,
+        606,
+        177,
+        239
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_arm",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_arm.png",
+      "size": [
+        212,
+        352
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        929,
+        318,
+        212,
+        352
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_head.png",
+      "size": [
+        205,
+        227
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        795,
+        90,
+        205,
+        227
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_fist",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_fist.png",
+      "size": [
+        337,
+        253
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        384,
+        197,
+        337,
+        253
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_bolt",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_bolt.png",
+      "size": [
+        190,
+        230
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        312,
+        48,
+        190,
+        230
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_arc",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_arc.png",
+      "size": [
+        337,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        335,
+        145,
+        337,
+        340
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_vein",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_vein.png",
+      "size": [
+        161,
+        153
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        452,
+        228,
+        161,
+        153
+      ]
+    },
+    {
+      "id": "boss_live_chain_brute_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_chain_brute_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_chain_brute.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "boss_fig_censer_priest",
@@ -39976,6 +40992,70 @@
       "note": "znak leczenia nad stworem w dymie"
     },
     {
+      "id": "boss_fx_angel_sulphur_smoke",
+      "file": "assets/sprites/v3/boss_fx/boss_fx_angel_sulphur_smoke.png",
+      "size": [
+        1536,
+        256
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 6,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/angels_fx/efekty.py (02.01.2027 – ROBOCZE)",
+      "note": "kłęby chmury siarki bez konturu (kontur chmury rysuje skrypt)"
+    },
+    {
+      "id": "boss_fx_angel_sulphur_icon",
+      "file": "assets/sprites/v3/boss_fx/boss_fx_angel_sulphur_icon.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/angels_fx/efekty.py (02.01.2027 – ROBOCZE)",
+      "note": "chmura siarki: zapowiedź przed PLAY i zdanie w walce"
+    },
+    {
+      "id": "boss_fx_angel_sulphur_icon_burn",
+      "file": "assets/sprites/v3/boss_fx/boss_fx_angel_sulphur_icon_burn.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/angels_fx/efekty.py (02.01.2027 – ROBOCZE)",
+      "note": "płonąca siarka: zaklęcie spala chmurę"
+    },
+    {
+      "id": "boss_fx_angel_nimbus_icon",
+      "file": "assets/sprites/v3/boss_fx/boss_fx_angel_nimbus_icon.png",
+      "size": [
+        96,
+        96
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Interfejs",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/angels_fx/efekty.py (02.01.2027 – ROBOCZE)",
+      "note": "tarcza polisy: zapowiedź i znak nad ubezpieczonym stworem"
+    },
+    {
       "id": "boss_fx_censer_priest_icon",
       "file": "assets/sprites/v3/boss_fx/boss_fx_censer_priest_icon.png",
       "size": [
@@ -40006,6 +41086,284 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_live_censer_priest_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_censer_priest_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_censer_priest_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_censer_priest_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_censer_priest_rag_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_rag_r.png",
+      "size": [
+        166,
+        184
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1061,
+        662,
+        166,
+        184
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_rag_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_rag_l.png",
+      "size": [
+        242,
+        143
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        247,
+        579,
+        242,
+        143
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_arm",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_arm.png",
+      "size": [
+        245,
+        137
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        403,
+        461,
+        245,
+        137
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_wheel",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_wheel.png",
+      "size": [
+        294,
+        292
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        693,
+        46,
+        294,
+        292
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_bust",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_bust.png",
+      "size": [
+        309,
+        180
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        681,
+        218,
+        309,
+        180
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_head.png",
+      "size": [
+        122,
+        201
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        796,
+        96,
+        122,
+        201
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_staff",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_staff.png",
+      "size": [
+        189,
+        322
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        956,
+        159,
+        189,
+        322
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_ember",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_ember.png",
+      "size": [
+        237,
+        247
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        824,
+        441,
+        237,
+        247
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_censer",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_censer.png",
+      "size": [
+        153,
+        431
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        854,
+        293,
+        153,
+        431
+      ]
+    },
+    {
+      "id": "boss_live_censer_priest_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_censer_priest_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_censer_priest.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "boss_splash_angel_sulphur",
@@ -44345,9 +45703,19 @@
         132,
         125
       ],
+      "sill": [
+        119,
+        246,
+        281,
+        246
+      ],
+      "mouth": [
+        200,
+        242
+      ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
-      "note": "PRÓBA: portal drogi stworów (ui.road_doors.style = portals); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata)",
+      "note": "portal drogi stworów (ui.road_doors.style = portals, domyślny od 02.01.2027); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata), sill = próg otworu, mouth = stopy wychodzącego, pit = krąg w posadzce (px kadru)",
       "filter": "linear"
     },
     {
@@ -44371,9 +45739,19 @@
         104,
         135
       ],
+      "sill": [
+        106,
+        276,
+        187,
+        239
+      ],
+      "mouth": [
+        148,
+        250
+      ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
-      "note": "PRÓBA: portal drogi stworów (ui.road_doors.style = portals); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata)",
+      "note": "portal drogi stworów (ui.road_doors.style = portals, domyślny od 02.01.2027); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata), sill = próg otworu, mouth = stopy wychodzącego, pit = krąg w posadzce (px kadru)",
       "filter": "linear"
     },
     {
@@ -44397,9 +45775,19 @@
         104,
         135
       ],
+      "sill": [
+        173,
+        239,
+        254,
+        276
+      ],
+      "mouth": [
+        212,
+        250
+      ],
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
-      "note": "PRÓBA: portal drogi stworów (ui.road_doors.style = portals); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata)",
+      "note": "portal drogi stworów (ui.road_doors.style = portals, domyślny od 02.01.2027); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata), sill = próg otworu, mouth = stopy wychodzącego, pit = krąg w posadzce (px kadru)",
       "filter": "linear"
     },
     {
@@ -44423,9 +45811,20 @@
         122,
         71
       ],
+      "sill": [
+        121,
+        158,
+        294,
+        158
+      ],
+      "mouth": [
+        207,
+        166
+      ],
+      "pit": true,
       "display_scale": 0.5,
       "source": "art/v3/three/portale_sal/",
-      "note": "PRÓBA: portal drogi stworów (ui.road_doors.style = portals); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata)",
+      "note": "portal drogi stworów (ui.road_doors.style = portals, domyślny od 02.01.2027); pola: kamień, współrzędne mgły, maska i światło – składa shaders/road_portal.gdshader; anchor = próg, box = obrys (px świata), sill = próg otworu, mouth = stopy wychodzącego, pit = krąg w posadzce (px kadru)",
       "filter": "linear"
     },
     {

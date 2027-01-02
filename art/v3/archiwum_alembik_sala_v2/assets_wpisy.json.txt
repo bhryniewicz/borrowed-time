@@ -1,0 +1,240 @@
+[
+  {
+    "id": "alembic_room_bg",
+    "file": "assets/sprites/v3/alembic_room/alembic-room-bg.png",
+    "size": [
+      1919,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
+    "note": "tło ekranu Alembiku (v2): obraz autora z JEDNĄ kolbą bez zmian, trzy przegrody lady puste i otwarte (środek bez zieleni, boki – otwór z materiału środka); stany przegród osobno (alembic_slot_*); pole zakładki 1920−519 × 1080; geometria w alembic-room.json",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_room_smoke",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_smoke.png",
+    "size": [
+      960,
+      540
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_room_move",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_move.png",
+    "size": [
+      960,
+      540
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_room_light",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_light.png",
+    "size": [
+      960,
+      540
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_room_depth",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_depth.png",
+    "size": [
+      960,
+      540
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_room_flag_r",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_flag_r.png",
+    "size": [
+      140,
+      325
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+    "display_scale": 1.0,
+    "filter": "linear",
+    "art_box": [
+      1516,
+      118,
+      140,
+      325
+    ]
+  },
+  {
+    "id": "alembic_room_flag_l",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_flag_l.png",
+    "size": [
+      137,
+      358
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+    "display_scale": 1.0,
+    "filter": "linear",
+    "art_box": [
+      558,
+      88,
+      137,
+      358
+    ]
+  },
+  {
+    "id": "alembic_room_head_r",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_head_r.png",
+    "size": [
+      97,
+      101
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+    "display_scale": 1.0,
+    "filter": "linear",
+    "art_box": [
+      1291,
+      576,
+      97,
+      101
+    ]
+  },
+  {
+    "id": "alembic_room_head_l",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_head_l.png",
+    "size": [
+      105,
+      115
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+    "display_scale": 1.0,
+    "filter": "linear",
+    "art_box": [
+      415,
+      521,
+      105,
+      115
+    ]
+  },
+  {
+    "id": "alembic_room_arm_l",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_arm_l.png",
+    "size": [
+      117,
+      145
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+    "display_scale": 1.0,
+    "filter": "linear",
+    "art_box": [
+      504,
+      501,
+      117,
+      145
+    ]
+  },
+  {
+    "id": "alembic_room_plate",
+    "file": "assets/sprites/v3/alembic_room/alembic_room_plate.webp",
+    "size": [
+      1919,
+      1080
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/living_art/gen_alembic_room.py",
+    "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+    "display_scale": 1.0,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_slot_work_c",
+    "file": "assets/sprites/v3/alembic_room/alembic-slot-work-c.png",
+    "size": [
+      316,
+      246
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
+    "note": "przegroda środkowa – DZIAŁA (zielone palenisko z poświatą na ramie, dokładnie jak w źródle); na tle (przegroda pusta) daje obraz autora; pozycja work_pos w alembic-room.json",
+    "display_scale": 1.1477,
+    "filter": "linear"
+  },
+  {
+    "id": "alembic_slot_work_side",
+    "file": "assets/sprites/v3/alembic_room/alembic-slot-work-side.png",
+    "size": [
+      214,
+      186
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Zaplecze",
+    "status": "placeholder",
+    "source": "art/v3/gen_alembic_bg_v2.py (ilustracja autora, 23.12.2026)",
+    "note": "przegroda boczna – DZIAŁA (wnętrze środkowej przegrody przeskalowane do bocznego otworu; lewa i prawa); pozycja slots[].pos w alembic-room.json",
+    "display_scale": 1.1477,
+    "filter": "linear"
+  }
+]

@@ -10,6 +10,7 @@ const MACHINE := preload("res://scenes/ui/components/machine_view.tscn")
 const TRAPS: Array[StringName] = [&"salt_pump", &"sigil_projector", &"exorcism_bell"]
 const SPOTS: Array[Vector2] = [Vector2(520, 560), Vector2(800, 640), Vector2(1080, 560)]
 const PAUSE_S := 0.4
+const TAIL_S := 1.0
 const ZOOM := 3.0
 
 var _room := &"room_floor_cellar_v3"
@@ -50,6 +51,7 @@ func _run() -> void:
 	position = get_viewport_rect().size * Vector2(0.5, 0.6) - (SPOTS[1] + Vector2(0, -20)) * ZOOM
 	await _wait(PAUSE_S)
 	await _build(1, TRAPS[0])
+	await _wait(TAIL_S)  # dźwięk wybrzmiewa
 	get_tree().quit()
 
 

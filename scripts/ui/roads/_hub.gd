@@ -1,8 +1,8 @@
 # Drogi i zapowiedź fali w Piwnicy (27.12.2026, pętla piętra z drogami): na posadzce świetlna trasa (path_glow,
-# 29.12.2026), drzwi na początku każdej drogi (road_door, 01.01.2027; dawne wyrwy entry_view wracają przełącznikiem
-# `ui.road_doors.breaches`), a nad światem okienka ze stworami przy drzwiach (wave_sign). Trasa świeci, gdy horda stoi
-# (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia i obchód; w walce zostaje cienka szara
-# linia.
+# 29.12.2026), portal (road_portal, 02.01.2027) albo drzwi na początku każdej drogi (road_door, 01.01.2027; dawne wyrwy
+# entry_view wracają przełącznikiem `ui.road_doors.breaches`), a nad światem okienka ze stworami przy drzwiach
+# (wave_sign). Trasa świeci, gdy horda stoi (przed każdą falą), i w trybie wskazywania gniazda – tylko czynne wejścia
+# i obchód; w walce zostaje cienka szara linia.
 # Czyta `run.room`, `run.phase.incoming` i `run.chute.rings` ze snapshotu; bez dróg (puste `run.room`) nic nie rysuje.
 extends Node
 
@@ -24,6 +24,7 @@ var _entries: Dictionary = {}  # id -> ENTRY
 var _doors: Dictionary = {}  # id -> DOOR
 var _boards: Dictionary = {}  # id -> SIGN
 var _walked: Dictionary = {}  # wejścia trwającej fali; zapowiedź gubi te, którymi wszyscy już weszli
+var _out: Dictionary = {}  # id stworów, które już wyszły na salę
 var _sig := ""
 
 
@@ -68,6 +69,7 @@ func sync(snap: Dictionary, delta: float) -> void:
 	_track_walked(active, rings, ahead, now)
 	_glow.sync(active, planning or ahead, int(phase.get("depth", 1)), delta, _walked if now else {})
 	var near := _near_entry(rings)
+	_burst(rings)
 	for id: String in _boards:
 		var kind := str(boss.get("kind", "")) if str(boss.get("path_id", "")) == id else ""
 		(_boards[id] as SIGN).sync(active.get(id, {}), kind, now)
@@ -104,6 +106,20 @@ func _near_entry(rings: Array) -> Dictionary:
 		if v is Dictionary and int(v.get("lap", 0)) == 0 and float(v.get("dist", INF)) < LEAVE_PX:
 			out[str(v.get("path_id", ""))] = true
 	return out
+
+
+## Portal rozbłyska, gdy wychodzi z niego nowy stwór.
+func _burst(rings: Array) -> void:
+	var now := {}
+	for v: Variant in rings:
+		if not v is Dictionary or float(v.get("dist", -1.0)) < 0.0 or str(v.get("state", "")) == "enter":
+			continue
+		var vid := int(v.get("id", -1))
+		now[vid] = true
+		var door: DOOR = _doors.get(str(v.get("path_id", "")), null)
+		if door != null and not _out.has(vid) and int(v.get("lap", 0)) == 0 and float(v["dist"]) < LEAVE_PX:
+			door.burst()
+	_out = now
 
 
 func _build(room: Dictionary) -> void:

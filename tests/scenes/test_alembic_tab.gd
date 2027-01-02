@@ -1,5 +1,5 @@
 # Zakładka ALEMBIK (24.12.2026): rząd kryształów bez Dusz i bez szans, wydobycie odsłaniane przy naczyniu, naczynia
-# bez liczb – postęp na linii wokół wnęki, co robią klawisze maszyny – w dymku.
+# bez liczb – postęp na linii wokół podstawy, co robią klawisze maszyny – w dymku.
 extends GutTest
 
 var _reduced := false
@@ -85,7 +85,7 @@ func test_new_life_shows_three_open_empty_vessels() -> void:
 	for i in AlembicTabScreen.CHAMBERS:
 		var slot := al.find_child("Chamber_%d" % i, true, false) as AlembicSlot
 		assert_eq(slot._state(), "empty", "naczynie %d puste" % i)
-		assert_true(slot._still.is_visible_in_tree(), "naczynie %d stoi we wnęce" % i)
+		assert_true(slot._still.is_visible_in_tree(), "naczynie %d stoi na kamieniu" % i)
 		assert_eq(slot._row(), 0, "bez płynu")
 		assert_eq(slot.tooltip_text, "", "bez ceny w dymku")
 		assert_null(slot.find_child("Lock", true, false), "bez kłódki")

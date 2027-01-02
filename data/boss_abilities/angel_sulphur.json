@@ -1,0 +1,16 @@
+{
+  "note": "Anioł Siarki (boss dna głębi, 02.01.2027) · ROBOCZE wszystkie liczby, bez pomiaru Analityka. CHMURA SIARKI: every_s po poprzedniej chmurze staje i lead_s rozgrzewa palenisko (Maszyny w cloud_px już wskazane), potem zostawia w tym miejscu chmurę na cloud_s (mniej niż every_s): te Maszyny pracują wolniej o slow_pct (0–1). Dowolne zaklęcie w zapowiedzi albo przy wiszącej chmurze spala siarkę: Maszyny od razu wracają, a boss przez burn_s dostaje burn_taken_mult obrażeń. pause_to_burn: przy zapowiedzi walka i zegar stoją, aż poleci zaklęcie albo gracz odpuści (boss_pass), a lead_s leci dopiero potem; bez Dusz na kręcenie i bez gotowej komory postoju nie ma. Bez Maszyny w cloud_px czeka",
+  "every_s": 13,
+  "lead_s": 3,
+  "cloud_px": 300,
+  "cloud_s": 7,
+  "slow_pct": 0.5,
+  "pause_to_burn": true,
+  "burn_taken_mult": 1.5,
+  "burn_s": 4,
+  "icon_cloud": "boss_fx_angel_sulphur_icon",
+  "icon_burn": "boss_fx_angel_sulphur_icon_burn",
+  "preview_cloud_text_key": "BOSS_ANGEL_SULPHUR_CLOUD",
+  "preview_burn_text_key": "BOSS_ANGEL_SULPHUR_BURN",
+  "warn_text_key": "BOSS_ANGEL_SULPHUR_WARN"
+}

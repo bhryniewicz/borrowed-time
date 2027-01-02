@@ -1,0 +1,89 @@
+{
+  "_note": "Kapłan z kadzielnicą: kadzielnica buja się na łańcuchu i dymi, zębate koło wolno obraca się za głową, strzępy szaty falują, szponiasta ręka sięga. Co 7,5 s (pierwszy raz 1,6 s po wejściu scenki, która trwa 6 s) bierze zamach kadzielnicą i wyrzuca z niej chmurę dymu z żarem. Pola: art/v3/living_art/README.md; generator: gen_boss_live_censer_priest.py.",
+  "maps": "boss_live_censer_priest",
+  "enter_s": 0,
+  "air_at": [600, 420],
+  "breath_px": 7, "breath_s": 3.75, "sway_px": 9, "sway_s": 6,
+  "flow_px": 90, "flow_s": 5, "flow_side": [0.8, -0.4], "mist": 0.4, "mist_back": 0.3,
+  "glow": 0, "bubbles": 0, "eye_glow": 0.8, "blink_s": 7.5,
+  "events": {
+    "cense": {"every_s": 7.5, "at_s": 1.6, "hits_s": [1.42], "shake_px": 6, "flash": 0.06, "at_px": [1000, 600], "flash_px": 200, "ripple_px": 6}
+  },
+  "curves": {
+    "busy": [[0, 0], [0.5, 1], [3.0, 1], [4.4, 0]],
+    "swing": [[0, 0], [0.9, 1.4], [1.02, 1.4], [1.45, -1.3], [1.6, -1.3], [2.3, 0.65], [3.0, -0.35], [3.7, 0.12], [4.2, 0]],
+    "lag": [[0, 0], [0.5, -0.5], [1.0, 0.5], [1.25, 1], [1.55, -1.2], [2.0, -0.6], [2.5, 0.5], [3.2, -0.3], [4.0, 0]],
+    "wind": [[0, 0], [0.9, 1], [1.05, 1], [1.4, 0]],
+    "down": [[1.05, 0], [1.42, 1], [1.8, 0.8], [2.4, 0.8], [3.9, 0]],
+    "blaze": [[0.9, 0], [1.42, 1], [2.3, 0.7], [3.6, 0]]
+  },
+  "layers": [
+    {"name": "rag_l", "file": "rag_l", "pivot": [480, 660], "hinge": [480, 662, 405, 655], "depth": 0.6,
+      "cloth": {"pin": [470, 660, 265, 605], "px": [5, 17], "every_s": 3.33, "waves": 0.6}, "motion": [{"event": "cense", "keys": "wind", "deg": 4}, {"event": "cense", "keys": "down", "deg": -6}]},
+    {"name": "rag_r", "file": "rag_r", "pivot": [1085, 690], "hinge": [1082, 690, 1135, 725], "depth": 0.6,
+      "cloth": {"pin": [1090, 695, 1212, 830], "px": [15, 7], "every_s": 3.75, "waves": 0.6}, "motion": [{"event": "cense", "keys": "down", "deg": -5}]},
+    {"name": "arm", "file": "arm", "chain": [[640, 515], [515, 508], [450, 585]], "hinge": [640, 515, 555, 522], "soft": [-25, 25], "depth": 0.6,
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.3, "deg": 2, "bend": [0, 3], "hush": ["cense", "busy"]},
+        {"do": "rise", "every_s": 3.75, "bend": [0, 6], "hush": ["cense", "busy"]},
+        {"event": "cense", "keys": "wind", "deg": -3, "bend": [0, -7]},
+        {"event": "cense", "keys": "down", "deg": 9, "bend": [0, 15]}
+      ]},
+    {"name": "wheel", "file": "wheel", "pivot": [836, 193], "depth": 0.5, "breath_at": [836, 240],
+      "motion": [{"do": "spin", "every_s": 30, "deg": 360}, {"event": "cense", "keys": [[0.1, 0], [1.4, 0.35], [3.2, 1]], "deg": 120}]},
+    {"name": "bust", "file": "bust", "pivot": [840, 385], "hinge": [840, 392, 840, 335], "depth": 0.57,
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.1, "deg": 0.7, "hush": ["cense", "busy"]},
+        {"event": "cense", "keys": "wind", "deg": -1.6},
+        {"event": "cense", "keys": "down", "deg": 2}
+      ]},
+    {"name": "staff", "file": "staff", "pivot": [1064, 490], "hinge": [1064, 476, 1064, 405], "depth": 0.6,
+      "motion": [
+        {"do": "sway", "every_s": 6, "phase": 0.6, "deg": 0.9, "hush": ["cense", "busy"]},
+        {"event": "cense", "keys": "wind", "deg": 1.6},
+        {"event": "cense", "keys": "down", "deg": -1.4}
+      ]},
+    {"name": "head", "file": "head", "parent": "bust", "pivot": [865, 285], "hinge": [865, 292, 862, 235], "depth": 0.57,
+      "eyes": [[870, 225, 15, 5]], "eye_rgb": [255, 90, 70],
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.2, "deg": 2, "hush": ["cense", "busy"]},
+        {"event": "cense", "keys": "wind", "deg": -4},
+        {"event": "cense", "keys": "down", "deg": 5},
+        {"event": "cense", "keys": "blaze", "eyes": 1}
+      ]},
+    {"name": "ember", "file": "ember", "parent": "bust", "pivot": [886, 306], "depth": 0.62, "breath_at": [886, 306],
+      "motion": [
+        {"do": "sway", "every_s": 3, "deg": 4, "hush": ["cense", "busy"]},
+        {"do": "roam", "every_s": 1.2, "light": 0.12},
+        {"event": "cense", "keys": "swing", "deg": 13},
+        {"event": "cense", "keys": "blaze", "light": 0.25}
+      ]},
+    {"name": "censer", "file": "censer", "parent": "bust", "chain": [[886, 306], [922, 462], [937, 714]], "soft": [-12, 12], "depth": 0.66, "breath_at": [886, 306],
+      "motion": [
+        {"do": "sway", "every_s": 3, "deg": 4, "bend": [0, 2], "hush": ["cense", "busy"]},
+        {"event": "cense", "keys": "swing", "deg": 13},
+        {"event": "cense", "keys": "lag", "bend": [0, 5]},
+        {"event": "cense", "keys": "blaze", "light": 0.05}
+      ]}
+  ],
+  "lights": [
+    {"at": [935, 545], "r": 40, "force": 0.4, "halo": 0.18, "pace": 1.5, "rgb": [255, 165, 80], "on": "censer"},
+    {"at": [940, 560], "r": 110, "force": 0.8, "halo": 0.12, "rgb": [255, 165, 85], "on": "censer", "lit": ["bust", "arm", "staff", "head"], "motion": [{"do": "rise", "every_s": 3, "light": 0.3}, {"event": "cense", "keys": "blaze", "light": 0.7}]},
+    {"at": [272, 190], "r": 70, "force": 0.4, "halo": 0.2, "rgb": "art"},
+    {"at": [1480, 320], "r": 80, "force": 0.4, "halo": 0.2, "pace": 0.8, "rgb": "art"},
+    {"at": [1515, 530], "r": 70, "force": 0.35, "halo": 0.2, "pace": 0.7, "rgb": "art"},
+    {"at": [275, 690], "r": 70, "force": 0.35, "halo": 0.2, "rgb": "art"}
+  ],
+  "smoke": [
+    {"from": [925, 478, 20, 8], "go": [70, -270], "size": [22, 120], "n": 16, "life_s": 4, "alpha": 0.42, "light": 1, "on": "censer", "over": true},
+    {"from": [975, 590, 20, 20], "go": [180, -120], "size": [24, 120], "n": 10, "life_s": 5, "alpha": 0.32, "light": 0.95, "on": "censer", "under": "censer"},
+    {"from": [1000, 555, 16, 24], "go": [420, -150], "size": [36, 210], "n": 22, "life_s": 2.6, "alpha": 0.6, "light": 1.15, "on": "censer", "over": true, "event": "cense", "delay_s": 1.22, "spread_s": 0.6},
+    {"from": [920, 590, 26, 20], "go": [-330, 90], "size": [36, 180], "n": 14, "life_s": 2.6, "alpha": 0.5, "light": 1, "on": "censer", "under": "censer", "event": "cense", "delay_s": 1.3, "spread_s": 0.6, "seed": 9},
+    {"from": [836, 885, 740, 25], "go": [150, -60], "size": [80, 190], "n": 14, "life_s": 8, "alpha": 0.28, "light": 0.75, "over": true}
+  ],
+  "bits": [
+    {"kind": "spark", "from": [935, 540, 30, 10], "go": [30, -260], "size": [3, 1.5], "n": 12, "life_s": 3, "alpha": 0.9, "add": 1, "rgb": [255, 175, 90], "roam_px": 20, "on": "censer", "over": true},
+    {"kind": "spark", "from": [950, 560, 40, 30], "go": [420, -240], "fall": [0, 380], "fan_deg": 80, "size": [5, 2], "stretch": 4, "n": 44, "life_s": 1.6, "alpha": 1, "add": 1, "rgb": [255, 180, 95], "on": "censer", "over": true, "event": "cense", "delay_s": 1.3, "spread_s": 0.35},
+    {"kind": "ash", "from": [840, 400, 760, 380], "go": [80, 170], "size": [5, 4], "n": 18, "life_s": 7.5, "alpha": 0.6, "light": 1.2, "roam_px": 30, "turns": 1, "over": true}
+  ]
+}

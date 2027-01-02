@@ -387,8 +387,8 @@
         "smooth_px": 170, "sample_px": 8, "tolerance_px": 0.2}
     },
     "road_doors": {
-      "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy. PRÓBA 02.01.2027: style – gates = drzwi, portals = kamienne portale z mgłą (scripts/ui/roads/road_portal.gd; fps i breaches wtedy bez znaczenia): portals.color – barwa mgły (green, red), colors – cztery tony od cienia do światła, każdy [token Pal, token Pal, ile drugiego]; power – siła świecenia: closed = zgasły, gdy tą drogą wszyscy w fali już weszli, asleep = uśpiony, next = zapowiedź, open = stwory wychodzą; rise_s / fall_s – czas od 0 do 1 i z powrotem; speed – tempo mgły; swirl – ile wiru (łuk, krąg w posadzce); stone_light / floor_light – światło mgły na kamieniu i posadzce",
-      "style": "gates",
+      "_note": "Drzwi na początku dróg stworów (01.01.2027, prośba autora; scripts/ui/roads/road_door.gd) · ROBOCZE, sam obraz: fps – tempo otwierania i zamykania, shift_px – przesunięcie progu względem początku drogi (px świata; przy brzegu sali do środka, żeby drzwi było widać w całości; u góry ku ścianie, z dala od gniazd), breaches – true przywraca pod drzwiami dawne wyrwy. DECYZJA AUTORA 02.01.2027: style – portals = kamienne portale z mgłą (domyślne), gates = dawne drzwi (scripts/ui/roads/road_portal.gd; fps i breaches wtedy bez znaczenia): portals.color – barwa mgły (green, red), colors – cztery tony od cienia do światła, każdy [token Pal, token Pal, ile drugiego]; power – siła świecenia: closed = zgasły, gdy tą drogą wszyscy w fali już weszli, asleep = uśpiony, next = zapowiedź, open = stwory wychodzą; rise_s / fall_s – czas od 0 do 1 i z powrotem; speed – tempo mgły; swirl – ile wiru (łuk, krąg w posadzce); stone_light / floor_light – światło mgły na kamieniu i posadzce",
+      "style": "portals",
       "fps": 14,
       "shift_px": {"nw": [0, -16], "n": [0, -23], "n1": [0, -16], "n2": [0, -16], "ne": [0, -16],
         "e": [-46, 14], "w": [56, -4], "w_edge": [6, -14], "s1": [0, -2], "s2": [0, -2]},
@@ -402,7 +402,16 @@
         "power": {"closed": 0.0, "asleep": 0.28, "next": 0.56, "open": 1.0},
         "rise_s": 1.1, "fall_s": 1.6, "speed": 1.0,
         "swirl": {"arch": 0.3, "bottom": 0.85},
-        "stone_light": 0.75, "floor_light": 0.5
+        "stone_light": 0.75, "floor_light": 0.5,
+        "emerge": {
+          "_note": "Wyjście stwora z portalu (02.01.2027, prośba autora; scripts/ui/roads/portal_emerge.gd) · ROBOCZE, sam obraz, nie opóźnia stwora: on – false = dawne nagłe pojawienie; near_px – dalej od wejścia (wczytana gra) bez wynurzania; s / boss_s – czas; scale / boss_scale – wielkość na starcie; fade_s – narastanie z mgły; fog – siła barwy mgły na figurze, fog_hold – część czasu, przez którą trzyma; clip_from / clip_to – część czasu, w której figura przestaje być przycięta do otworu; way_px – po tylu px drogi figura jest dokładnie na swoim miejscu; sink_px – z jak głęboka podnosi się w kręgu w posadzce; pulse / pulse_s – siła i czas rozbłysku mgły; wisps / sparks – ile kłębów i iskier, wisp_s – ich życie, wisp_px / spark_px – jak daleko lecą, wisp_alpha – krycie kłębów, boss_wisp – ile razy większe przy bossie",
+          "on": true, "near_px": 40,
+          "s": 0.6, "boss_s": 0.9, "scale": 0.55, "boss_scale": 0.35, "fade_s": 0.16,
+          "fog": 0.95, "fog_hold": 0.3, "clip_from": 0.3, "clip_to": 0.62,
+          "way_px": 110, "sink_px": 70,
+          "pulse": 1.0, "pulse_s": 0.7,
+          "wisps": 7, "sparks": 8, "wisp_s": 0.7, "wisp_px": 34, "spark_px": 60, "wisp_alpha": 0.75, "boss_wisp": 1.8
+        }
       }
     },
     "studio_intro": {

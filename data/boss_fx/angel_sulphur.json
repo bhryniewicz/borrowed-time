@@ -1,5 +1,5 @@
 {
-  "note": "Anioł Siarki (nazwa robocza) · ROBOCZE. mist: siarkowy dym za postacią (scripts/ui/boss_mist.gd). Punkty (jeszcze nic ich nie czyta) na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo: chest – palenisko, head – twarz, strike – prawa dłoń (cios: attack, klatka 10). Liczy je model: art/v3/three/boss_figures/angel_sulphur_v4/",
+  "note": "Anioł Siarki (nazwa robocza) · ROBOCZE. mist: siarkowy dym za postacią (scripts/ui/boss_mist.gd). Efekty umiejętności: scripts/ui/boss_fx/angel_sulphur.gd. Punkty na każdej klatce taśm figury, px taśmy od stóp, figura zwrócona w prawo: chest – palenisko, head – twarz, strike – prawa dłoń (cios: attack, klatka 10). Liczy je model: art/v3/three/boss_figures/angel_sulphur_v4/",
   "mist": {
     "shade": "#0e0b0f",
     "body": "#2b241b",

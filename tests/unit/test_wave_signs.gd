@@ -5,6 +5,7 @@ extends GutTest
 
 const SIGN := preload("res://scripts/ui/roads/wave_sign.gd")
 const DOOR := preload("res://scripts/ui/roads/road_door.gd")
+const EMERGE := preload("res://scripts/ui/roads/portal_emerge.gd")
 const ROOM := preload("res://scripts/systems/room_layout.gd")
 const FIELD := Vector2(1401, 1080)
 const BODY := Vector2(110, 138)  # bryła Maszyny nad podstawą
@@ -14,8 +15,11 @@ const SLACK := 12.0
 const CORNER := 18.0  # Maszyna stoi przed drzwiami i może zasłonić tylko ich róg
 
 
+var _default := DOOR.portals()
+
+
 func after_each() -> void:
-	_style("gates")
+	_style(DOOR.PORTALS)
 
 
 func _style(style: String) -> void:
@@ -50,6 +54,7 @@ func test_windows_show_pictures_only() -> void:
 
 
 func test_door_opens_and_closes() -> void:
+	_style("gates")
 	var d := DOOR.new()
 	add_child_autofree(d)
 	d.setup("nw", Vector2(100, 100))
@@ -61,8 +66,9 @@ func test_door_opens_and_closes() -> void:
 	assert_false(d.is_open())
 
 
-## Portal zamiast drzwi (próba 02.01.2027): zapowiedź jaśniejsza niż uśpiony, po wyjściu wszystkich w fali gaśnie.
+## Portale są domyślne (decyzja autora 02.01.2027): zapowiedź jaśniejsza niż uśpiony, po wyjściu wszystkich w fali gaśnie.
 func test_portal_states() -> void:
+	assert_true(_default)
 	_style(DOOR.PORTALS)
 	var d := DOOR.create() as DOOR
 	add_child_autofree(d)
@@ -77,6 +83,38 @@ func test_portal_states() -> void:
 	assert_lt(d.get(&"_power"), asleep)
 	d.sync(false, 5.0)
 	assert_almost_eq(d.get(&"_power"), asleep, 0.001)
+
+
+## Stwór rusza z otworu portalu, a po `way_px` drogi stoi dokładnie na swoim miejscu, pełny i w swoich barwach.
+func test_creature_comes_out_of_the_portal() -> void:
+	for id: String in ROOM.layouts()[0]["entries"]:
+		var host := Control.new()
+		add_child_autofree(host)
+		var fig := Control.new()
+		host.add_child(fig)
+		var p: Array = ROOM.layout()["entries"][id]["points"][0]
+		var start := Vector2(p[0], p[1])
+		var mat := ShaderMaterial.new()
+		var e := EMERGE.new()
+		e.begin(fig, mat, id, 3)
+		assert_lt(fig.scale.x, 1.0, id)
+		assert_eq(float(mat.get_shader_parameter(&"gate")), 1.0, id)
+		var at := start + e.shift(start, 0.0)
+		assert_true(DOOR.rect_of(id, start).grow(70.0).has_point(at), "%s %s" % [id, at])
+		e._process(5.0)
+		assert_eq(e.shift(start, 500.0), Vector2.ZERO, id)
+		assert_eq(fig.scale, Vector2.ONE, id)
+		assert_eq(float(mat.get_shader_parameter(&"gate")), 0.0, id)
+		assert_eq(float(mat.get_shader_parameter(&"fog")), 0.0, id)
+
+
+## Stwór, który już idzie (wczytana gra), nie wychodzi drugi raz; przy drzwiach – po dawnemu.
+func test_who_comes_out_of_the_portal() -> void:
+	assert_true(EMERGE.wanted({"dist": 2.0, "lap": 0}))
+	assert_false(EMERGE.wanted({"dist": 400.0, "lap": 0}))
+	assert_false(EMERGE.wanted({"dist": 2.0, "lap": 1}))
+	_style("gates")
+	assert_false(EMERGE.wanted({"dist": 2.0, "lap": 0}))
 
 
 ## Drzwi nie wchodzą na Maszyny w żadnym układzie i całe mieszczą się w polu; portale tak samo.

@@ -18,6 +18,7 @@ extends Control
 const TRACK := preload("res://scripts/ui/walk_track.gd")
 const LAYOUT := preload("res://scripts/systems/room_layout.gd")
 const CURVE := preload("res://scripts/ui/roads/road_curve.gd")
+const EMERGE := preload("res://scripts/ui/roads/portal_emerge.gd")  # wyjście z portalu (02.01.2027)
 const SIDE := Vector2(14, 8)  # rozsunięcie stworów na drodze (px w obie strony)
 const DAMNED := preload("res://scenes/ui/components/damned.tscn")
 const TIME_BOMB_TAG := preload("res://scripts/ui/time_bomb_tag.gd")
@@ -64,6 +65,8 @@ var _rings: Array[TextureRect] = []
 var _free: Array[Label] = []
 var _victims: Dictionary = {}  # victim id → Damned
 var _tracks: Dictionary = {}  # victim id → TRACK (tylko na drodze)
+var _emerging: Dictionary = {}  # victim id → EMERGE, także boss
+var _boss_out: Dictionary = {}  # id bossa, który już wyszedł
 var _gone: Dictionary = {}  # victim id zabitych, które jeszcze nie zniknęły z sali
 var _dying: Array[Node] = []
 var _layer: Control = self  # rodzic stworów
@@ -136,6 +139,7 @@ func _reset() -> void:
 			(n as Node).queue_free()
 	_dying.clear()
 	_tracks.clear()
+	_emerging.clear()
 	_gone.clear()
 	_victims.clear()
 	_late.clear()
@@ -170,7 +174,10 @@ func sync(chute: Dictionary, delta: float) -> void:
 			_boss.on_ring(v)
 			if (v as Dictionary).has("path_id"):
 				var b := _walk(vid, v, Vector2.ZERO, ticked, delta)
-				_boss.walk_to(b.at, b.moved, b.face)
+				if not _boss_out.has(vid) and str(v.get("state", "")) != LAYOUT.STATE_ENTER:
+					_boss_out = {vid: true}
+					_start_emerge(vid, v, _boss, null)
+				_boss.walk_to(b.at + _emerge_shift(vid, b), b.moved, b.face)
 			continue
 		var d: Damned = _victims.get(vid, null)
 		if d == null:
@@ -261,15 +268,35 @@ func delay_slide(vid: int, s: float) -> void:
 		(_tracks[vid] as TRACK).wait = s
 
 
-## Stwór za wejściem (`enter`) jest niewidoczny; gdy wchodzi na salę – krótkie pojawienie.
+## Figura wychodzi z portalu (roads/portal_emerge.gd); false – wejście bez portalu.
+func _start_emerge(vid: int, v: Dictionary, fig: Control, mat: ShaderMaterial) -> bool:
+	if not EMERGE.wanted(v):
+		return false
+	var e := EMERGE.new()
+	e.begin(fig, mat, str(v["path_id"]), vid)
+	_emerging[vid] = e
+	return true
+
+
+## O ile figura stoi jeszcze bliżej portalu niż jej miejsce na drodze.
+func _emerge_shift(vid: int, t: TRACK) -> Vector2:
+	var e: Variant = _emerging.get(vid, null)
+	if not is_instance_valid(e):
+		_emerging.erase(vid)
+		return Vector2.ZERO
+	return (e as EMERGE).shift(t.at, t.moved)
+
+
+## Stwór za wejściem (`enter`) jest niewidoczny; gdy wchodzi na salę – wynurza się z portalu albo krótko pojawia.
 func _place_on_road(d: Damned, v: Dictionary, ticked: bool, delta: float) -> void:
 	var t := _walk(d.victim_id, v, side_of(d.victim_id), ticked, delta)
-	d.position = t.at
-	d.walk(t.moved, t.face)
 	if d.outside and str(v.get("state", "")) != LAYOUT.STATE_ENTER:
 		d.outside = false
 		d.visible = true
-		d.appear()
+		if not _start_emerge(d.victim_id, v, d, d.look_material()):
+			d.appear()
+	d.position = t.at + _emerge_shift(d.victim_id, t)
+	d.walk(t.moved, t.face)
 
 
 ## Stałe przesunięcie w bok wg id – stwory z jednego wejścia nie idą gęsiego co do piksela.

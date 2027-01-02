@@ -1,5 +1,5 @@
 {
-  "note": "Anioł NIMB-u (figura boss_fig_angel_nimbus; umiejętności i skryptu efektów jeszcze nie ma) · ROBOCZE. chest: kryształ na piersi, head: twarz, staff: zębatka laski (skąd bije piorun) na każdej klatce taśm; strike: gdzie piorun trafia w posadzkę w klatce ciosu 11. Px taśmy od stóp, figura zwrócona w prawo; punkty.mjs w katalogu źródła",
+  "note": "Anioł NIMB-u (figura boss_fig_angel_nimbus; umiejętność: scripts/systems/boss_abilities/angel_nimbus.gd, efekty: scripts/ui/boss_fx/angel_nimbus.gd) · ROBOCZE. chest: kryształ na piersi, head: twarz, staff: zębatka laski (skąd bije piorun) na każdej klatce taśm; strike: gdzie piorun trafia w posadzkę w klatce ciosu 11. Px taśmy od stóp, figura zwrócona w prawo; punkty.mjs w katalogu źródła",
   "mist": {
     "shade": "#0a0c16",
     "body": "#191f30",

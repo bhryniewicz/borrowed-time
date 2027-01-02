@@ -3,7 +3,8 @@
 # wejść. Taśmy `road_door_<strona>` (data/assets.json, art/v3/three/road_doors/): klatka 0 zamknięte, ostatnia otwarte,
 # `anchor` = próg, `box` = obrys zamkniętych drzwi. Liczby: balance.json `ui.road_doors`. „Ogranicz ruch”: od razu stan
 # końcowy.
-# PRÓBA 02.01.2027: `ui.road_doors.style` = portals stawia zamiast drzwi portale z mgłą (road_portal.gd).
+# Od 02.01.2027 (decyzja autora) domyślnie stoją portale z mgłą (road_portal.gd): `ui.road_doors.style` = portals;
+# `gates` przywraca te drzwi.
 extends Control
 
 const CONFIG := "ui.road_doors"
@@ -50,6 +51,11 @@ static func art_of(id: String) -> StringName:
 static func rect_of(id: String, start: Vector2) -> Rect2:
 	var b: Array = UiAssets.entry(art_of(id)).get("box", [0, 0, 0, 0])
 	return Rect2(threshold(id, start) + Vector2(float(b[0]), float(b[1])), Vector2(float(b[2]), float(b[3])))
+
+
+## Stwór właśnie wychodzi (rusza tylko portal).
+func burst() -> void:
+	pass
 
 
 func is_open() -> bool:

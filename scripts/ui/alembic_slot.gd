@@ -1,9 +1,10 @@
-# AlembicSlot – jedna komora w ladzie ekranu Alembiku: we wnęce stoi małe naczynie – żelazna kapsuła w obręczach,
-# za szkłem zielona mgła i czarna sylwetka demona (wzorzec autora 01.01.2027; art/v3/three/alembik_naczynia/;
-# wcześniej pikselowa kolba – art/v3/archiwum_alembik_naczynia/). Położenie z alembic-room.json. Bez przycisków –
-# klika się samą komorę. Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
+# AlembicSlot – jedna komora ekranu Alembiku: małe naczynie – żelazna kapsuła w obręczach, za szkłem zielona mgła
+# i czarna sylwetka demona (wzorzec autora 01.01.2027; art/v3/three/alembik_naczynia/). Stoi na kamieniu z ilustracji
+# (autor 02.01.2027: zamiast wnęk w ladzie – art/v3/archiwum_alembik_sala_v2/): pod nim cień, za nim nikła poświata,
+# żeby żelazo odcinało się od mroku. Miejsce podstawy z alembic-room.json. Bez przycisków – klika się samą komorę.
+# Stany (wpis `run.alembic.chambers[]` znormalizowany przez AlembicTabScreen):
 #  - `empty`   – ciemne szkło, bez poświaty,
-#  - `brewing` – poziom mgły = postęp, w niej rosnący cień, słaba poświata, linia dookoła (AlembicTimer),
+#  - `brewing` – poziom mgły = postęp, w niej rosnący cień, słaba poświata, linia wokół podstawy (AlembicTimer),
 #  - `ready`   – pełna poświata i demon; `level` (udane ponowne destylacje) wybiera stopień 0…3: demon większy
 #                i wścieklejszy, dłoń na szkle, pęknięcia, łańcuchy, dłoń na zewnątrz. Poświata stoi za naczyniem
 #                i pulsuje (PULSE_S), z zaworu idą iskry; wskazane świeci mocniej, klik odbiera (AlembicWinFx).
@@ -15,7 +16,8 @@ extends Control
 signal pressed(idx: int)
 
 const VESSEL := preload("res://shaders/alembic_vessel.gdshader")
-const FRAME := Vector2(192, 184)  # naczynie na ekranie (komórka arkusza `alembic_still` ×1,5)
+const STONE := preload("res://shaders/alembic_stone.gdshader")
+const FRAME := Vector2(216, 207)  # naczynie na ekranie (komórka arkusza `alembic_still` ×0,75)
 const FRAMES := 6  # kolumny: pętla mgły
 const BREW_ROWS := 6  # wiersze 1…BREW_ROWS = poziom mgły; 0 – pusta
 const ROW_READY := BREW_ROWS + 1  # gotowa bez ponownej destylacji, dalej kolejne stopnie
@@ -23,12 +25,16 @@ const TIERS := 4  # stopnie gotowej: 0, 1, 2 i 3+ udanych ponownych destylacji
 const MIST_FPS := Vector2(2.4, 1.1)  # klatki/s pętli: podstawa i przyrost na stopień
 const CHARGE_S := 0.55  # przejście w wyższy stopień
 const CHARGE_JOLT := 5.0
-const FOOT_GAP := 9.0
-const CENTER_DX := 20.0  # środkowa wnęka jest namalowana w prawo od pola z alembic-room.json
-const BULB := Vector2(96, 92)  # środek szkła (px naczynia) – stąd świeci
+const SIZE := Vector2(252, 240)  # pole klikania i pokazu wygranej
+const FOOT := Vector2(126, 212)  # środek podstawy w polu
+const SHADOW := Vector2(300, 74)  # cień na kamieniu
+const SHADOW_A := 0.9
+const BACK := Vector2(470, 400)  # nikłe światło za naczyniem i na kamieniu – także pod pustym
+const BACK_A := 0.2
+const BULB := Vector2(108, 103)  # środek szkła (px naczynia) – stąd świeci
 const FX_FPS := 6.0
 const PULSE_S := 2.4
-const GLOW := 480.0  # bok poświaty na ekranie
+const GLOW := 540.0  # bok poświaty na ekranie
 const GLOW_TIER := Vector2(0.10, 0.07)  # na stopień: siła i wielkość poświaty
 const GLOW_WORK := 0.30
 const GLOW_READY := 0.42  # do GLOW_READY + GLOW_PULSE w rytmie oddechu
@@ -42,12 +48,11 @@ const MOTES_TIER := 4  # na każdy stopień więcej
 const MOTE_S := 2.2  # tyle leci jedna
 const MOTE_RISE := 96.0
 const MOTE_PX := 1.6
+const LIFT := 1.5  # żelazo jaśniejsze niż w arkuszu – stoi na czerni
 const DRAIN := 0.8  # przyciemnienie pustego naczynia za pokazaną wygraną
 
 var idx := 0
-var center := false
 var chamber: Dictionary = {}
-var _work: TextureRect
 var _still: Control
 var _glow: Control
 var _motes: Control
@@ -67,27 +72,23 @@ var _surge := 1.0  # mnożnik stałego światła w napięciu przed wydobyciem
 var _home := Vector2.ZERO
 
 
-func setup(index: int, geo: Dictionary) -> void:
+## `geo` – miejsce z alembic-room.json, `bg_x` – przesunięcie ilustracji w polu.
+func setup(index: int, geo: Dictionary, bg_x: float) -> void:
 	idx = index
-	center = str(geo["key"]) == "c"
 	name = "Chamber_%d" % index
-	position = Vector2(geo["pos"][0], geo["pos"][1]).round()
-	if center:
-		position.x += CENTER_DX
-	size = Vector2(geo["size"][0], geo["size"][1]).round()
+	size = SIZE
+	position = Vector2(geo["foot"][0], geo["foot"][1]).round() - FOOT
 	_home = position
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_work = UiAssets.sprite(&"alembic_slot_work_c" if center else &"alembic_slot_work_side")
-	if center:
-		_work.position = (Vector2(geo["work_pos"][0], geo["work_pos"][1]) - position).round()
-	add_child(_work)
+	_stone(bg_x)
 	_glow = _layer("Glow", Vector2(GLOW, GLOW), CanvasItem.TEXTURE_FILTER_LINEAR)
 	_timer = AlembicTimer.new()
-	_timer.setup(size)
+	_timer.setup(FOOT)
 	add_child(_timer)
 	_still = _layer("Still", FRAME, UiAssets.texture_filter(&"alembic_still"))
-	_still.position = Vector2(roundf((size.x - _still.size.x) * 0.5), size.y - _still.size.y - FOOT_GAP)
+	_still.position = (FOOT - Vector2(_still.size.x * 0.5, _still.size.y)).round()
 	_mat.shader = VESSEL
+	_mat.set_shader_parameter(&"lift", LIFT)
 	_mat.set_shader_parameter(&"cells", Vector2(FRAMES, BREW_ROWS + 1 + TIERS))
 	_still.material = _mat
 	_still.draw.connect(_draw_still)
@@ -106,6 +107,50 @@ func setup(index: int, geo: Dictionary) -> void:
 		_hover = true)
 	mouse_exited.connect(func() -> void:
 		_hover = false)
+
+
+## Cień i nikłe światło na kamieniu – stoją, nie zależą od stanu.
+func _stone(bg_x: float) -> void:
+	var art := UiAssets.texture(&"alembic_room_bg")
+	var at := FOOT - Vector2(0, FRAME.y * 0.4)
+	var from := (position + at - BACK * 0.5 - Vector2(bg_x, 0)) / art.get_size()
+	var part := BACK / art.get_size()
+	var m := ShaderMaterial.new()
+	m.shader = STONE
+	m.set_shader_parameter(&"region", Vector4(from.x, from.y, part.x, part.y))
+	m.set_shader_parameter(&"tint", Color(Pal.STEEL_DARK, BACK_A))
+	_spot("Back", art, BACK, at).material = m
+	_spot("Shadow", _blob(Color(Pal.INK, SHADOW_A)), SHADOW, FOOT - Vector2(0, 4))
+
+
+## Miękka okrągła plama.
+static func _blob(col: Color) -> Texture2D:
+	var g := Gradient.new()
+	g.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
+	g.set_color(0, col)
+	g.set_color(1, Color(col, 0.0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 128
+	return tex
+
+
+## Obraz rozciągnięty na `s`, środek w `at` (px pola).
+func _spot(id: String, tex: Texture2D, s: Vector2, at: Vector2) -> TextureRect:
+	var r := TextureRect.new()
+	r.name = id
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	r.size = s
+	r.position = (at - s * 0.5).round()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(r)
+	return r
 
 
 func _layer(id: String, s: Vector2, filter: CanvasItem.TextureFilter) -> Control:
@@ -219,28 +264,22 @@ func _process(delta: float) -> void:
 	_light(delta)
 
 
-## Światło komory: malowana zieleń wnęki i poświata kolby wg stanu, wskazania i rozbłysku.
+## Poświata naczynia wg stanu, wskazania i rozbłysku.
 func _light(delta: float) -> void:
 	var st := _state()
 	var aim := 1.0 if _hover and st == "ready" else 0.0
 	_hover_k = aim if Settings.reduce_motion or delta <= 0.0 else move_toward(_hover_k, aim, delta * HOVER_K)
-	var room := 0.0
 	var a := 0.0
 	match st:
 		"brewing":
-			room = 0.45
 			a = GLOW_WORK * (0.9 + 0.1 * absf(sin(float(_step + idx * 3) * 1.7)))
 		"ready":
-			room = 1.0
 			a = minf(1.0, lerpf(GLOW_READY + GLOW_TIER.x * _tier + GLOW_PULSE * _pulse(), GLOW_HOVER, _hover_k))
 	var extra := _flare
 	_glow.modulate.a = minf(1.0, snappedf(a, GLOW_STEP) * _surge + extra)
 	_glow.visible = _glow.modulate.a > 0.0
 	_glow.scale = Vector2.ONE * (lerpf(1.0, HOVER_ZOOM, maxf(_hover_k, extra)) * maxf(1.0, _surge)
 		+ GLOW_TIER.y * _tier if st == "ready" or extra > 0.0 else 0.8)
-	var k := 1.0 + 0.35 * _hover_k + extra * 0.6
-	_work.modulate = Color(k, k, k, maxf(room * minf(1.0, _surge), minf(1.0, extra)))
-	_work.visible = _work.modulate.a > 0.0
 
 
 ## Oddech gotowej komory 0…1 („Ogranicz ruch” – stałe światło).

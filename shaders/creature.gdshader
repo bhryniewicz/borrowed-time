@@ -22,12 +22,23 @@ uniform float edge_low : hint_range(0.0, 1.0) = 0.5;  // część siły jasnej k
 uniform float halo_px = 7.0;
 uniform float halo_alpha : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 windows[4];  // x, y, rx, ry w px węzła; rx 0 = brak
+// Wyjście z portalu (scripts/ui/roads/portal_emerge.gd): przycięcie do otworu i barwa mgły; 0 = wyłączone.
+uniform float gate : hint_range(0.0, 1.0) = 0.0;
+uniform sampler2D gate_tex : filter_linear, repeat_disable;  // plik portalu, trzecie pole = maska otworu
+uniform vec4 gate_map;  // róg kadru portalu w px ekranu i 1 / rozmiar
+uniform vec4 gate_sill;  // próg otworu w kadrze 0–1: x1, y1, x2, y2
+uniform bool gate_pit = false;  // krąg w posadzce: widać wszystko nad progiem
+uniform vec4 fog_low : source_color = vec4(0.0);
+uniform vec4 fog_high : source_color = vec4(1.0);
+uniform float fog : hint_range(0.0, 1.0) = 0.0;
 uniform float window_alpha : hint_range(0.0, 1.0) = 1.0;
 
 varying vec2 at;
+varying vec2 world;
 
 void vertex() {
 	at = VERTEX;
+	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 // Krycie sylwetki w punkcie; poza kadrem klatki 0. Makro, bo TEXTURE nie może być argumentem funkcji; jawne pochodne,
@@ -38,6 +49,19 @@ void vertex() {
 float inside(vec2 uv, vec4 region) {
 	vec2 k = step(region.xy, uv) * step(uv, region.xy + region.zw);
 	return k.x * k.y;
+}
+
+// Ile figury widać w otworze: przed progiem słup szerokości otworu, nad nim sam otwór. Gdy `gate` maleje, figura
+// wychodzi przed łuk od nóg w górę; z kręgu w posadzce – cała naraz.
+float through_gate(vec2 p) {
+	float sill = mix(gate_sill.y, gate_sill.w, (p.x - gate_sill.x) / (gate_sill.z - gate_sill.x));
+	if (gate_pit && p.y < sill) {
+		return 1.0;
+	}
+	float y = gate_pit ? p.y : min(p.y, sill - 0.012);
+	float open = textureLod(gate_tex, vec2((2.0 + clamp(p.x, 0.01, 0.99)) / 3.0, clamp(y, 0.0, 1.0)), 0.0).r;
+	float front = mix(-0.1, sill + 0.15, gate);
+	return max(open, gate_pit ? 1.0 - gate : smoothstep(front - 0.04, front + 0.04, p.y));
 }
 
 void fragment() {
@@ -74,5 +98,10 @@ void fragment() {
 			alpha *= mix(window_alpha, 1.0, smoothstep(0.55, 1.0, length((at - w.xy) / w.zw)));
 		}
 	}
+	if (gate > 0.0) {
+		alpha *= through_gate((world - gate_map.xy) * gate_map.zw);
+	}
+	float luma = dot(c, vec3(0.3, 0.59, 0.11));
+	c = mix(c, mix(fog_low.rgb, fog_high.rgb, clamp(luma * 1.6, 0.0, 1.0)), fog);
 	COLOR = vec4(c, alpha);
 }

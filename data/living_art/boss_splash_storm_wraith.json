@@ -1,0 +1,117 @@
+{
+  "_note": "Burzowa Zjawa: unosi się i faluje – smugi ciała, kaptur z płomieni i szpony rękawów płyną, izolator i obręcz na plecach kołyszą się osobno, klatka na łańcuchu buja się. Co 7,5 s (pierwszy raz 1,6 s po wejściu scenki, która trwa 6 s) odchyla się i zbiera ładunek, po czym z izolatora strzela piorun łańcuchowy: izolator → klatka → koło zębate oraz izolator → wieża po lewej. Pola: art/v3/living_art/README.md; generator: gen_boss_live_storm_wraith.py.",
+  "maps": "boss_live_storm_wraith",
+  "enter_s": 0,
+  "air_at": [400, 690],
+  "breath_px": 8, "breath_s": 3.75, "sway_px": 9, "sway_s": 6, "flame_px": 6,
+  "flow_px": 90, "flow_s": 4, "flow_side": [0.8, -0.5], "mist": 0.42, "mist_back": 0.28,
+  "glow": 0.22, "glow_s": 2.5, "bubbles": 0, "eye_glow": 0.55, "blink_s": 7.5,
+  "events": {
+    "storm": {"every_s": 7.5, "at_s": 1.6, "hits_s": [1.2, 1.62], "shake_px": 7, "flash": 0.22, "at_px": [735, 130], "flash_px": 190, "ripple_px": 5}
+  },
+  "curves": {
+    "busy": [[0, 0], [0.5, 1], [2.6, 1], [4.3, 0]],
+    "wind": [[0, 0], [0.9, 1], [1.05, 1], [1.2, 0]],
+    "down": [[1.05, 0], [1.2, 1], [1.5, 0.78], [2.1, 0.9], [3.8, 0]],
+    "quiet": [[0.2, 0], [0.7, 1], [1.14, 1], [1.18, 0]],
+    "charge": [[0.1, 0], [1.1, 1], [1.2, 0]],
+    "blaze": [[1.16, 0], [1.2, 1], [2.1, 0.7], [3.3, 0]],
+    "shiver": [[1.16, 0], [1.2, 1], [1.9, 0.6], [2.7, 0]],
+    "jolt": [[1.2, 0], [1.66, 0.12], [2.0, 1], [2.55, -0.7], [3.1, 0.45], [3.65, -0.25], [4.2, 0]],
+    "zap_a": [[1.17, 0], [1.2, 1], [1.34, 0.45], [1.42, 0.85], [1.58, 0.2], [1.62, 1], [1.78, 0.5], [2.1, 0]],
+    "zap_b": [[1.27, 0], [1.3, 1], [1.46, 0.4], [1.58, 0.15], [1.66, 1], [1.84, 0.5], [2.2, 0]],
+    "zap_c": [[1.58, 0], [1.62, 1], [1.8, 0.45], [1.9, 0.85], [2.3, 0]]
+  },
+  "motions": {
+    "bolt": [
+      {"do": "roam", "every_s": 0.5, "alpha": 0.5, "hush": ["storm", "busy"]},
+      {"do": "sway", "every_s": 0.17, "alpha": 0.25, "hush": ["storm", "busy"]},
+      {"event": "storm", "keys": "quiet", "alpha": -0.8},
+      {"event": "storm", "keys": "blaze", "light": 0.8}
+    ]
+  },
+  "layers": [
+    {"name": "cage", "file": "cage", "pivot": [1213, 208], "depth": 0.45,
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "deg": 4.5, "hush": ["storm", "busy"]},
+        {"event": "storm", "keys": "jolt", "deg": -10},
+        {"do": "sway", "every_s": 0.12, "event": "storm", "keys": "shiver", "deg": 0.8}
+      ]},
+    {"name": "zap_gear", "file": "zap_gear", "pivot": [1222, 405], "depth": 0.45, "alpha": 0,
+      "motion": [{"event": "storm", "keys": "zap_b", "alpha": 1, "light": 0.5}]},
+    {"name": "ring", "file": "ring", "pivot": [765, 235], "hinge": [772, 238, 716, 242], "depth": 0.52, "breath_at": [750, 240],
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.2, "deg": 3.5, "hush": ["storm", "busy"]},
+        {"event": "storm", "keys": "wind", "deg": 7},
+        {"event": "storm", "keys": "down", "deg": -4},
+        {"do": "sway", "every_s": 0.12, "event": "storm", "keys": "shiver", "deg": 1.1}
+      ]},
+    {"name": "coil", "file": "coil", "pivot": [782, 204], "hinge": [786, 212, 766, 176], "depth": 0.52, "breath_at": [770, 210],
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.35, "deg": 3, "hush": ["storm", "busy"]},
+        {"event": "storm", "keys": "wind", "deg": 9},
+        {"event": "storm", "keys": "down", "deg": -3},
+        {"do": "sway", "every_s": 0.12, "event": "storm", "keys": "shiver", "deg": 0.9}
+      ]},
+    {"name": "bolt_up", "file": "bolt_up", "parent": "coil", "attach": [748, 145], "pivot": [734, 130], "motion": "bolt"},
+    {"name": "bolt_l", "file": "bolt_l", "parent": "coil", "attach": [748, 145], "pivot": [734, 130], "late": 0.5, "motion": "bolt"},
+    {"name": "zap_cage", "file": "zap_cage", "parent": "coil", "attach": [748, 145], "pivot": [748, 128], "alpha": 0,
+      "motion": [{"event": "storm", "keys": "zap_a", "alpha": 1, "light": 0.5}]},
+    {"name": "zap_tower", "file": "zap_tower", "parent": "coil", "attach": [748, 145], "pivot": [734, 130], "alpha": 0,
+      "motion": [{"event": "storm", "keys": "zap_c", "alpha": 1, "light": 0.5}]},
+    {"name": "tail_c", "file": "tail_c", "pivot": [630, 535], "hinge": [640, 528, 560, 565], "depth": 0.55,
+      "cloth": {"pin": [630, 535, 430, 600], "px": [6, 18], "every_s": 3.75, "waves": 0.7},
+      "motion": [{"event": "storm", "keys": "wind", "deg": -5}, {"event": "storm", "keys": "down", "deg": 7}]},
+    {"name": "tail_b", "file": "tail_b", "pivot": [600, 425], "hinge": [608, 425, 520, 435], "depth": 0.57,
+      "cloth": {"pin": [600, 425, 340, 510], "px": [8, 22], "every_s": 3, "waves": 0.7},
+      "motion": [{"do": "sway", "every_s": 5, "deg": 2.5, "hush": ["storm", "busy"]}, {"event": "storm", "keys": "wind", "deg": -11}, {"event": "storm", "keys": "down", "deg": 12}]},
+    {"name": "tail_a", "file": "tail_a", "pivot": [690, 350], "hinge": [700, 352, 628, 345], "depth": 0.57,
+      "cloth": {"pin": [690, 350, 520, 350], "px": [5, 16], "every_s": 3.33, "waves": 0.6},
+      "motion": [{"event": "storm", "keys": "wind", "deg": -10}, {"event": "storm", "keys": "down", "deg": 11}]},
+    {"name": "claws", "file": "claws", "pivot": [780, 655], "hinge": [800, 645, 712, 678], "depth": 0.6,
+      "cloth": {"pin": [790, 650, 640, 720], "px": [8, 14], "every_s": 3.75, "waves": 0.5},
+      "motion": [{"do": "sway", "every_s": 5, "deg": 3, "hush": ["storm", "busy"]}, {"event": "storm", "keys": "wind", "deg": -8}, {"event": "storm", "keys": "down", "deg": 10}]},
+    {"name": "arm_r", "file": "arm_r", "pivot": [1050, 530], "hinge": [1040, 512, 1084, 562], "depth": 0.6,
+      "cloth": {"pin": [1060, 545, 1215, 630], "px": [5, 14], "every_s": 3.33, "waves": 0.5},
+      "motion": [
+        {"do": "rise", "every_s": 5, "deg": -6, "px": [8, 0], "hush": ["storm", "busy"]},
+        {"event": "storm", "keys": "wind", "deg": 13},
+        {"event": "storm", "keys": "down", "deg": -19, "px": [8, 0]}
+      ]},
+    {"name": "head", "file": "head", "pivot": [852, 285], "hinge": [815, 292, 868, 217], "depth": 0.57,
+      "eyes": [[888, 193, 9, 9], [911, 202, 6, 7]], "eye_rgb": [70, 255, 100],
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.1, "deg": 2.6, "px": [4, 0], "hush": ["storm", "busy"]},
+        {"do": "rise", "every_s": 3.75, "px": [0, -5]},
+        {"event": "storm", "keys": "wind", "deg": -8, "px": [-9, -12]},
+        {"event": "storm", "keys": "down", "deg": 6, "px": [12, 11], "grow": 0.06, "eyes": 0.6}
+      ]}
+  ],
+  "lights": [
+    {"at": [734, 130], "r": 46, "force": 0.55, "halo": 0.5, "pace": 2.2, "rgb": [90, 140, 255], "on": "coil"},
+    {"at": [734, 130], "r": 130, "force": 0.9, "halo": 0.7, "rgb": [110, 155, 255], "on": "coil", "lit": ["coil", "ring", "head"], "motion": [{"event": "storm", "keys": "charge", "light": 0.5}, {"event": "storm", "keys": "zap_a", "light": 0.9}]},
+    {"at": [890, 330], "r": 90, "force": 0.38, "halo": 0.3, "rgb": [80, 220, 95], "lit": ["head"], "motion": [{"do": "rise", "every_s": 2.5, "light": 0.4}, {"event": "storm", "keys": "charge", "light": 0.9}, {"event": "storm", "keys": "blaze", "light": 0.6}]},
+    {"at": [1213, 300], "r": 110, "force": 1, "halo": 0.7, "rgb": [110, 155, 255], "lit": ["cage"], "motion": [{"event": "storm", "keys": "zap_a", "light": 1}]},
+    {"at": [1482, 600], "r": 110, "force": 1, "halo": 0.7, "rgb": [110, 155, 255], "motion": [{"event": "storm", "keys": "zap_b", "light": 1}]},
+    {"at": [262, 232], "r": 110, "force": 1, "halo": 0.7, "rgb": [110, 155, 255], "motion": [{"event": "storm", "keys": "zap_c", "light": 1}]},
+    {"at": [1500, 455], "r": 80, "force": 0.35, "halo": 0.2, "pace": 0.7, "rgb": "art"},
+    {"at": [185, 500], "r": 80, "force": 0.35, "halo": 0.2, "rgb": "art"}
+  ],
+  "smoke": [
+    {"from": [600, 760, 120, 50], "go": [-150, -190], "size": [55, 160], "n": 14, "life_s": 5, "alpha": 0.34, "light": 0.8, "air_at": [600, 700]},
+    {"from": [1010, 690, 60, 40], "go": [130, -170], "size": [45, 130], "n": 10, "life_s": 5, "alpha": 0.3, "light": 0.8, "air_at": [600, 700]},
+    {"from": [880, 130, 50, 20], "go": [110, -130], "size": [26, 90], "n": 10, "life_s": 3, "alpha": 0.34, "light": 0.8, "air_at": [600, 700], "under": "head"},
+    {"from": [840, 890, 720, 25], "go": [170, -60], "size": [80, 190], "n": 16, "life_s": 8, "alpha": 0.3, "light": 0.75, "over": true},
+    {"from": [700, 800, 60, 20], "go": [-330, -40], "size": [40, 170], "n": 10, "life_s": 2.2, "alpha": 0.28, "light": 0.8, "air_at": [600, 700], "over": true, "event": "storm", "delay_s": 1.15, "spread_s": 0.4},
+    {"from": [960, 800, 60, 20], "go": [330, -40], "size": [40, 170], "n": 10, "life_s": 2.2, "alpha": 0.28, "light": 0.8, "air_at": [600, 700], "over": true, "event": "storm", "delay_s": 1.15, "spread_s": 0.4, "seed": 9}
+  ],
+  "bits": [
+    {"kind": "spark", "from": [734, 130, 16, 12], "go": [-20, -90], "fall": [0, 190], "fan_deg": 170, "size": [3, 1.5], "stretch": 2, "n": 9, "life_s": 1.5, "alpha": 0.9, "add": 1, "rgb": [130, 175, 255], "on": "coil", "over": true},
+    {"kind": "spark", "from": [736, 130, 14, 10], "go": [0, -380], "fall": [0, 440], "fan_deg": 200, "size": [5, 2], "stretch": 4, "n": 34, "life_s": 1.5, "alpha": 1, "add": 1, "rgb": [140, 185, 255], "over": true, "event": "storm", "delay_s": 1.18, "spread_s": 0.45},
+    {"kind": "spark", "from": [1213, 300, 36, 60], "go": [0, -230], "fall": [0, 430], "fan_deg": 220, "size": [4, 2], "stretch": 3, "n": 26, "life_s": 1.5, "alpha": 1, "add": 1, "rgb": [140, 185, 255], "over": true, "event": "storm", "delay_s": 1.22, "spread_s": 0.45, "seed": 5},
+    {"kind": "spark", "from": [1482, 600, 24, 14], "go": [0, -230], "fall": [0, 400], "fan_deg": 180, "size": [4, 2], "stretch": 3, "n": 20, "life_s": 1.3, "alpha": 1, "add": 1, "rgb": [140, 185, 255], "over": true, "event": "storm", "delay_s": 1.3, "spread_s": 0.4, "seed": 6},
+    {"kind": "spark", "from": [262, 232, 24, 14], "go": [0, -230], "fall": [0, 400], "fan_deg": 180, "size": [4, 2], "stretch": 3, "n": 20, "life_s": 1.3, "alpha": 1, "add": 1, "rgb": [140, 185, 255], "over": true, "event": "storm", "delay_s": 1.62, "spread_s": 0.35, "seed": 8},
+    {"kind": "dust", "from": [820, 640, 330, 170], "go": [40, -260], "size": [4, 2], "n": 30, "life_s": 5, "alpha": 0.75, "add": 1, "rgb": [140, 240, 150], "roam_px": 34, "over": true},
+    {"kind": "ash", "from": [840, 480, 800, 400], "go": [90, 140], "size": [4, 4], "n": 14, "life_s": 7.5, "alpha": 0.5, "light": 1.2, "roam_px": 30, "turns": 1, "over": true}
+  ]
+}

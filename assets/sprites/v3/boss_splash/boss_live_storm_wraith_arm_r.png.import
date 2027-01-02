@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dauqjp4qcko4f"
-path="res://.godot/imported/alembic-slot-work-side.png-a25431adb9f0a479abafbe53ea1bbbf5.ctex"
+uid="uid://chutme4buqsyu"
+path="res://.godot/imported/boss_live_storm_wraith_arm_r.png-5181dad7d5f1fa67853eaf3c205b36e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/alembic_room/alembic-slot-work-side.png"
-dest_files=["res://.godot/imported/alembic-slot-work-side.png-a25431adb9f0a479abafbe53ea1bbbf5.ctex"]
+source_file="res://assets/sprites/v3/boss_splash/boss_live_storm_wraith_arm_r.png"
+dest_files=["res://.godot/imported/boss_live_storm_wraith_arm_r.png-5181dad7d5f1fa67853eaf3c205b36e0.ctex"]
 
 [params]
 

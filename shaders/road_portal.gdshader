@@ -1,4 +1,4 @@
-// Portal wejścia stworów (próba 02.01.2027, scripts/ui/roads/road_portal.gd). TEXTURE ma trzy pola obok siebie (węzeł
+// Portal wejścia stworów (02.01.2027, scripts/ui/roads/road_portal.gd). TEXTURE ma trzy pola obok siebie (węzeł
 // rysuje pierwsze): 0 kamień, 1 współrzędne mgły (R, G) i odległość od brzegu otworu (B), 2 maska mgły (R), światło
 // mgły na kamieniu (G), łuna na posadzce (B). `power` 0 – zgasły i pusty, 1 – stwory wychodzą; `clock` stoi przy
 // „Ogranicz ruch”; `swirl` – 1 wir (krąg w posadzce), mniej – kłęby idące w górę.
@@ -11,6 +11,7 @@ uniform vec4 mid : source_color;
 uniform vec4 high : source_color;
 uniform float clock = 0.0;
 uniform float power = 0.0;
+uniform float pulse = 0.0;  // ktoś wychodzi: mgła pęcznieje od środka i rozbłyska
 uniform float swirl = 0.3;
 uniform float stone_light = 0.8;
 uniform float floor_light = 0.5;
@@ -56,16 +57,17 @@ void fragment() {
 	vec3 data = texture(TEXTURE, UV + cell).rgb;
 	vec3 aux = texture(TEXTURE, UV + cell * 2.0).rgb;
 	vec2 q = data.rg - 0.5;
+	q *= 1.0 - pulse * 0.45 * exp(-dot(q, q) * 6.0);
 	float n = mist_at(q);
 	float rim = exp(-data.b * 9.0);
 	float base = smoothstep(0.1, -0.35, q.y) * (1.0 - swirl);
 	// zgasły portal: mgła opada do progu i przy brzegu, środek pusty
-	float body = clamp(n * 1.25 + rim * 0.8 + base * 0.45, 0.0, 2.2);
+	float body = clamp(n * 1.25 + rim * 0.8 + base * 0.45 + pulse * 0.45 * exp(-dot(q, q) * 9.0), 0.0, 2.4);
 	float fill = smoothstep(0.9 - power * 1.6, 2.1 - power * 1.3, body + 0.3);
 	vec3 fog = tone(body * (0.3 + power * 1.0)) * fill * smoothstep(0.0, 0.75, power);
 	vec3 rgb = mix(stone.rgb, stone.rgb * 0.5 + fog, aux.r);
 	float breathe = 0.9 + 0.1 * sin(clock * 1.7);
-	float shine = power * power * breathe;
+	float shine = power * power * breathe + pulse * 0.55;
 	rgb += mid.rgb * aux.g * stone_light * shine * (1.0 - aux.r);
 	vec3 halo = mid.rgb * aux.b * floor_light * shine;
 	COLOR = vec4(rgb * stone.a + halo, stone.a);

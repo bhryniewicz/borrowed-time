@@ -489,7 +489,7 @@ func _draw_sparks(t: float, salt: float) -> void:
 		dot(_front, p, n, _cols[0] if u < 0.3 else _cols[1 + i % 2])
 
 
-## Najlepsza wygrana: deszcz iskier tylko w obrębie wnęki.
+## Najlepsza wygrana: deszcz iskier tylko w obrębie naczynia.
 func _draw_rain(t: float) -> void:
 	var r := Rect2(_slot.position, _slot.size).grow(-12.0)
 	for i in RAIN:

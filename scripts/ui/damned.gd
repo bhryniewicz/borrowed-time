@@ -151,10 +151,15 @@ func walk(px: float, side: float) -> void:
 	face = side
 
 
-## Wejście na salę: krótkie pojawienie zamiast spadku ze Zsypu.
+## Wejście na salę bez portalu: krótkie pojawienie zamiast spadku ze Zsypu.
 func appear() -> void:
 	_fade = 0.0 if Settings.reduce_motion else APPEAR_S
 	modulate.a = 0.0 if _fade > 0.0 else 1.0
+
+
+## Materiał figury dla wyjścia z portalu (roads/portal_emerge.gd).
+func look_material() -> ShaderMaterial:
+	return _mat
 
 
 ## Trafiony pułapką albo zaklęciem.

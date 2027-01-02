@@ -1,0 +1,18 @@
+{
+  "note": "Upadły Anioł NIMB-u (boss dna głębi, 02.01.2027) · ROBOCZE wszystkie liczby, bez pomiaru Analityka. POLISA: every_s po poprzedniej zapowiada na lead_s, kogo obejmie: najwyżej creatures_max najbliższych stworów w aura_px. Potem przez policy_s (mniej niż every_s) pułapki zadają im o cover_pct (0–1) mniej obrażeń, a zaklęcia pełne. Ubezpieczony zabity w zapowiedzi wypada z polisy. ZAWIESZENIE: gdy w aura_px nie ma żadnego stwora, zapowiada i wyłącza na suspend_s najdroższą działającą Maszynę",
+  "every_s": 12,
+  "lead_s": 3,
+  "aura_px": 340,
+  "creatures_max": 5,
+  "cover_pct": 0.6,
+  "policy_s": 7,
+  "suspend_s": 5,
+  "icon_policy": "boss_fx_angel_nimbus_icon",
+  "icon_spell": "icon_charge_skull",
+  "icon_suspend": "icon_state_off",
+  "preview_policy_text_key": "BOSS_ANGEL_NIMBUS_POLICY",
+  "preview_spell_text_key": "BOSS_ANGEL_NIMBUS_SPELL",
+  "preview_suspend_text_key": "BOSS_ANGEL_NIMBUS_SUSPEND",
+  "warn_policy_text_key": "BOSS_ANGEL_NIMBUS_WARN_POLICY",
+  "warn_suspend_text_key": "BOSS_ANGEL_NIMBUS_WARN_SUSPEND"
+}
