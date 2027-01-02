@@ -13512,8 +13512,8 @@
       "id": "encounter_gift_porter_torso",
       "file": "assets/sprites/v3/encounter/encounter_gift_porter_torso.png",
       "size": [
-        253,
-        160
+        254,
+        152
       ],
       "scale": 1,
       "frames": 1,
@@ -13524,10 +13524,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        400,
-        517,
-        253,
-        160
+        399,
+        525,
+        254,
+        152
       ]
     },
     {
@@ -13578,7 +13578,7 @@
       "id": "encounter_gift_porter_chain_r",
       "file": "assets/sprites/v3/encounter/encounter_gift_porter_chain_r.png",
       "size": [
-        109,
+        108,
         126
       ],
       "scale": 1,
@@ -13592,7 +13592,7 @@
       "art_box": [
         693,
         352,
-        109,
+        108,
         126
       ]
     },
@@ -13622,8 +13622,8 @@
       "id": "encounter_gift_porter_bell",
       "file": "assets/sprites/v3/encounter/encounter_gift_porter_bell.png",
       "size": [
-        120,
-        99
+        122,
+        101
       ],
       "scale": 1,
       "frames": 1,
@@ -13634,10 +13634,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        346,
+        344,
         578,
-        120,
-        99
+        122,
+        101
       ]
     },
     {
@@ -35921,8 +35921,8 @@
       "id": "deal_heaven_body",
       "file": "assets/sprites/v3/encounter/deal_heaven_body.png",
       "size": [
-        487,
-        311
+        495,
+        298
       ],
       "scale": 1,
       "frames": 1,
@@ -35933,10 +35933,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        213,
-        391,
-        487,
-        311
+        205,
+        404,
+        495,
+        298
       ]
     },
     {

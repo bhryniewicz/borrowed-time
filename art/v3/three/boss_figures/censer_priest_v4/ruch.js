@@ -34,8 +34,8 @@ const march = (t, A, n, o) => { const p = t / 24, h = p * TAU, [xl, yl] = leg(p,
   hem: -.07 + .06 * S(h * 2 - 2), tail: -.16 + .20 * S(h - 1.4), hang: .22 * S(h * 2 - 1.4), ...sway(A, h * n + o) }; };
 const walk = (t) => march(t, .36, 1, .9);
 // zapowiedź: dwa coraz szersze wahnięcia, wybicie w prawym szczycie (czasza nad berłem); wolna ręka idzie w górę, żar się rozpala
-const charge = (t) => { const u = t / 24, q = march(t, .36 + .62 * sm(u * 1.05), 2, .9), e = sm(u * 1.5); q.lean -= .34 * e; q.headR += -.04 * e; q.armL -= .95 * e; q.foreL -= .55 * e; q.curlL -= .30 * e; q.dx -= .12 * S(t / 24 * TAU * 2 + .9) * e; q.heat = 1 + .5 * sm(u); q.amp += .03 * e; return q; };
-const vent = (t) => { const q = { ...march(t * .75, .36, 1, .9) }, e = 1 - sm((t - 3) / 12), h = .9 + t / 16 * TAU * 1.5, A = .36 + .62 * (1 - sm(t / 15)); q.lean -= .34 * e - .55 * S(Math.min(1, t / 5) * 3.1416) * e; q.armL -= .95 * e + .25 * S(Math.min(1, t / 6) * 3.1416); q.foreL -= .55 * e; q.curlL -= .5 * e; q.headR -= .04 * e;
+const charge = (t) => { const u = t / 24, q = march(t, .36 + .74 * sm(u * 1.05), 2, .9), e = sm(u * 1.5); q.lean -= .34 * e; q.headR += -.04 * e; q.armL -= .95 * e; q.foreL -= .55 * e; q.curlL -= .30 * e; q.dx -= .12 * S(t / 24 * TAU * 2 + .9) * e; q.heat = 1 + .5 * sm(u); q.amp += .03 * e; return q; };
+const vent = (t) => { const q = { ...march(t * .75, .36, 1, .9) }, e = 1 - sm((t - 3) / 12), h = .9 + t / 16 * TAU * 1.5, A = .36 + .74 * (1 - sm(t / 15)); q.lean -= .34 * e - .55 * S(Math.min(1, t / 5) * 3.1416) * e; q.armL -= .95 * e + .25 * S(Math.min(1, t / 6) * 3.1416); q.foreL -= .55 * e; q.curlL -= .5 * e; q.headR -= .04 * e;
   q.heat = 1 + .5 * (1 - sm(t / 10)) + .5 * Math.exp(-t * .5); q.amp += .05 * e; q.burst = .5 * Math.exp(-t * .45); return Object.assign(q, sway(A, h)); };
 const MID = () => mix(idle(0), { ...walk(0), legL: 0, legR: 0, upL: 0, upR: 0, crouch: .15, staffY: 0 }, .5), T0 = { legL: 0, legR: 0 };
 const BACK = (b, ...f) => Object.fromEntries(f.map((k) => [k, b[k]]));

@@ -13,8 +13,9 @@ export function build(name, i) {
   const wv = (k, a = 1) => (u) => [q.live * S(u * 4.2 - q.ph + k) * q.amp * a * u * .6 - q.trail * .25 * u * u, q.burst * u * .2, .05 * S(u * 6 + k)];
   /** smuga ektoplazmy: r = [x, y, pół szerokości, dz]; koniec faluje, `fade` gasi ją od dołu; T – obrót (ręka) */
   const dim = (y) => Math.max(0, Math.min(1, 1 - q.fade * 1.9 + .9 * Math.max(0, Math.min(1, (FY - y) / 750))));
-  function ecto(z, r, sd, { a = 1, T = (p) => p, k = 1, nv = 12, free = 0 } = {}) { const n = r.length - 1; bone(M.ecto, r.map(([x, y, w, dz = 0], j) => { const u = j / n, p = T(P(x, y, z + dz)), s = q.amp * a * (free ? 1 : u) * u * q.live; const e = dim(y);
-      return [p[0] + s * S(q.ph - u * 3.1 + sd * 1.7) + q.burst * .10 * u * (x - CX) * K * .5, p[1] + s * .55 * S(q.ph * 2 - u * 2.6 + sd) + q.fade * u * .6, p[2], w * K * k * e]; }), { seed: sd, nv }); }
+  const gone = (ys) => q.fade > 0 && Math.max(...ys.map(dim)) < .30 ? 90 : 0;
+  function ecto(z, r, sd, { a = 1, T = (p) => p, k = 1, nv = 12, free = 0 } = {}) { const n = r.length - 1, far = gone(r.map((p) => p[1])); bone(M.ecto, r.map(([x, y, w, dz = 0], j) => { const u = j / n, p = T(P(x, y, z + dz)), s = q.amp * a * (free ? 1 : u) * u * q.live; const e = dim(y); 
+      return [p[0] + far + s * S(q.ph - u * 3.1 + sd * 1.7) + q.burst * .10 * u * (x - CX) * K * .5, p[1] + s * .55 * S(q.ph * 2 - u * 2.6 + sd) + q.fade * u * .6, p[2], w * K * k * e]; }), { seed: sd, nv }); }
   const off = (p) => [p[0] + 90, p[1]];
 
   // --- szata: ciemny, podarty płaszcz odchylony w tył; z przodu i na dole strzępy jak pazury
@@ -31,7 +32,7 @@ export function build(name, i) {
   seg(M.ironlo, -20, 34, 27, 27); seg(M.iron, 30, 46, 38, 38, -.05); seg(M.coil, 46, 96, 21, 21); seg(M.iron, 62, 70, 26, 26, 0); seg(M.iron, 80, 88, 26, 26, 0); seg(M.iron, 94, 112, 36, 38, -.05); seg(M.ironlo, 112, 120, 24, 20, 0); ball(M.iron, [...TC([...I(0, 128), .05]), ].slice(0, 3), [.24, .24, .24]);
   const tip = TC([...I(0, 140), .3]); G.tip = tip;
   const shackle = (x, y, r, ax, ay, a, z, F) => { const o = P(ax, ay), c = F(turn(o, a)([...P(x, y), z])); const n = 26; bone(M.iron, Array.from({ length: n + 1 }, (_, j) => { const h = j / n * TAU + .3; const e = F(turn(o, a)([P(x, y)[0] + C(h) * r * K, P(x, y)[1] + S(h) * r * K, z + .25 * S(h * .5)])); return [...e, 12.5 * K]; }), { nu: 78, nv: 12 }); return c; };
-  const OL = P(740, 262), FL = fly(OL, -3.6, .95, 1.5), FR = fly(P(950, 330), 3.1, .9, -1.4);
+  const OL = P(740, 262), FL = fly(OL, -3.4, 1.62, 1.5), FR = fly(P(950, 330), 3.1, 1.5, -1.4);
   shackle(690, 236, 54, 742, 262, q.ringL, -.55, FL); ball(M.ironlo, FL(turn(OL, q.ringL)([...P(736, 262), -.35])), [.36, .36, .3]);
   bone(M.ironlo, [[...FL([...P(690, 300), -.6]), .2], [...FL([...P(735, 280), -.5]), .24], [...FL([...P(790, 262), -.45]), .26]], {});
   shackle(950, 338, 52, 905, 330, q.ringR, -.5, FR);
@@ -53,10 +54,10 @@ export function build(name, i) {
   // --- ręce: smugi ektoplazmy od barku, na końcu długie, cienkie palce
   const SR = P(915, 330), ER = P(1040, 470), WR = P(1130, 545), TR = turn(SR, q.armR), T2 = (p) => TR(turn(ER, q.foreR)(p)), T3 = (p) => T2(turn(WR, q.curlR * .6)(p));
   const mixT = (A, B) => { let j = -1; return A.map((t, n) => t); };
-  const limb = (z, pts, Ts, sd) => bone(M.ecto, pts.map(([x, y, w, dz = 0], j) => { const p = Ts[j](P(x, y, z + dz)); return [p[0], p[1] + .05 * S(q.ph + j) * q.live, p[2], w * K * dim(y)]; }), { seed: sd, nv: 14 });
+  const limb = (z, pts, Ts, sd) => bone(M.ecto, pts.map(([x, y, w, dz = 0], j) => { const p = Ts[j](P(x, y, z + dz)); return [p[0] + gone(pts.map((p) => p[1])), p[1] + .05 * S(q.ph + j) * q.live, p[2], w * K * dim(y)]; }), { seed: sd, nv: 14 });
   const id = (p) => p;
   limb(.5, [[880, 320, 40], [950, 370, 40], [1040, 470, 32], [1085, 515, 24], [1135, 550, 21], [1160, 566, 16]], [id, TR, TR, T2, T2, T3], 20);
-  const finger = (z, pts, c, a, T, sd) => bone(M.ecto, pts.map(([x, y, w], j) => { const p = T(turn(P(...c), a * j * .35)(P(x, y, z))); return [...p, w * K * dim(y)]; }), { seed: sd, nv: 10, nu: 30 });
+  const finger = (z, pts, c, a, T, sd) => bone(M.ecto, pts.map(([x, y, w], j) => { const p = T(turn(P(...c), a * j * .35)(P(x, y, z))); p[0] += gone(pts.map((p) => p[1] + 120)); return [...p, w * K * dim(y)]; }), { seed: sd, nv: 10, nu: 30 });
   [[[1150, 552, 11], [1195, 556, 9], [1222, 585, 7], [1226, 622, 1.5]], [[1150, 562, 11], [1186, 588, 9], [1200, 626, 7], [1188, 664, 1.5]], [[1142, 568, 11], [1158, 610, 9], [1158, 650, 7], [1140, 680, 1.5]], [[1130, 560, 10], [1122, 596, 8], [1108, 622, 1.5]]].forEach((p, k) => finger(.6 + k * .06, p, p[0], -q.curlR, T3, 21 + k));
   ecto(.4, [[1040, 470, 26], [1040, 530, 22], [1062, 590, 14], [1058, 650, 2]], 25, { T: TR, a: 1 });
   const SL = P(770, 320), EL = P(630, 395), WL = P(515, 420), L1 = turn(SL, -q.armL), L2 = (p) => L1(turn(EL, -q.foreL)(p)), L3 = (p) => L2(turn(WL, -q.curlL * .6)(p));
@@ -71,9 +72,10 @@ export function build(name, i) {
   [[[850, 180, 34], [826, 140, 27], [788, 122, 15], [752, 140, 2]], [[866, 160, 34], [860, 116, 28], [838, 84 - 8 * f, 14], [806, 74 - 16 * f, 2]], [[884, 150, 32], [896, 108, 24], [890, 76 - 6 * f, 12], [862, 46 - 20 * f, 2]], [[904, 160, 27], [926, 126, 19], [940, 104, 10], [936, 74 - 10 * f, 2]], [[918, 190, 20], [952, 166, 14], [984, 160, 8], [1012, 138, 1.5]], [[840, 225, 32], [798, 210, 22], [764, 212, 12], [728, 192, 2]]].forEach((p, k) => ecto(.2 + (k % 2) * .12, p, 41 + k, { T: HD, a: .55 }));
   ecto(1.0, [[844, 268, 13], [836, 220, 13], [846, 176, 13], [874, 148, 12], [906, 156, 10], [924, 186, 8], [928, 214, 5]], 48, { T: HD, a: .05 });
   ecto(1.0, [[848, 262, 15], [872, 296, 17], [900, 292, 12], [918, 262, 8], [928, 226, 5]], 49, { T: HD, a: .05 });
-  ball(M.void, HD([...P(886, 221), 1.1]), [.56, .98, .30]);
-  const eye = (x, y, r, k) => { const c = HD([...P(x, y), 1.75]); if (q.eye < .15) c[0] += 90; ball(M.eye, c, [r * K * (.7 + .3 * q.eye), r * K * k * (.6 + .4 * q.eye), .1]); };
-  eye(882, 200, 14, 1.0); eye(910, 208, 10, 1.15);
+  { const v = q.fade > .78 ? 0 : 1 - q.fade * .7, c = HD([...P(886, 226), 1.1]); if (!v) c[0] += 90; ball(M.void, c, [.56 * Math.max(v, .1), 1.06 * Math.max(v, .1), .30]); }
+  const eye = (pts, k) => bone(M.eye, pts.map(([x, y, w]) => { const c = HD([...P(x, y), 1.75]); if (q.eye < .15) c[0] += 90; return [...c, w * K * (.55 + .45 * q.eye)]; }), { seed: k, nv: 12, nu: 16 });   // skośne szpary, groźne
+  eye([[868, 193, 3], [878, 201, 8.5], [892, 212, 7.5], [897, 219, 3]], 1); eye([[925, 201, 2], [919, 206, 6.5], [910, 215, 6], [906, 220, 2.5]], 2);
+  ecto(1.45, [[838, 176, 9], [862, 180, 12], [884, 194, 9], [901, 212, 3]], 50, { T: HD, a: .03 }); ecto(1.45, [[934, 180, 6], [924, 188, 8], [912, 200, 6], [903, 212, 2]], 51, { T: HD, a: .03 });   // brwi kaptura
 
   // --- iskry z przewodnika, łuki po ciele, słup pioruna; nowy rysunek co klatkę (seed)
   const jag = (a, b, n, amp, sd) => Array.from({ length: n + 1 }, (_, j) => { const u = j / n, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = j && j < n ? (rnd(sd * 7.3 + j * 3.1) - .5) * 2 * amp * (j % 2 ? 1 : -.8) : 0; return [a[0] + (b[0] - a[0]) * u - (b[1] - a[1]) / L * d, a[1] + (b[1] - a[1]) * u + (b[0] - a[0]) / L * d]; });

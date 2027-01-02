@@ -5,8 +5,8 @@
   "zar": {"sila": "heat", "faza": "flick"},
   "bryla": {"scal": true},
   "grupy": {
-    "kolo": {"mat": [14], "tony": ["#2a212e", "#4b3d47", "#746066"], "krawedz": "#a48e8a", "bez_luny": true},
-    "zelazo": {"mat": [6], "tony": ["#211c2b", "#3d3546", "#62576a"], "krawedz": "#988a9e", "bez_luny": true},
+    "kolo": {"mat": [14], "tony": ["#2e2431", "#54454d", "#7e6a6c"], "krawedz": "#ae9892", "jasniej": 0.22, "bez_luny": true},
+    "zelazo": {"mat": [6], "tony": ["#241e2e", "#443b4e", "#6c6074"], "krawedz": "#a294a8", "jasniej": 0.12, "bez_luny": true},
     "tyl": {"mat": [3], "tony": ["#150f1a", "#241828", "#38243a"], "krawedz": "#5d4460"},
     "szata": {"mat": [1], "tony": ["#130f18", "#201826", "#32263a"], "krawedz": "#584862"},
     "plaszcz": {"mat": [2], "tony": ["#231021", "#44182c", "#67293f"], "krawedz": "#9a566a"},
