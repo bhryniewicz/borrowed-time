@@ -176,7 +176,7 @@ func sync(chute: Dictionary, delta: float) -> void:
 				var b := _walk(vid, v, Vector2.ZERO, ticked, delta)
 				if not _boss_out.has(vid) and str(v.get("state", "")) != LAYOUT.STATE_ENTER:
 					_boss_out = {vid: true}
-					_start_emerge(vid, v, _boss, null)
+					_start_emerge(vid, v, _boss, _boss.get(&"_mat") as ShaderMaterial)
 				_boss.walk_to(b.at + _emerge_shift(vid, b), b.moved, b.face)
 			continue
 		var d: Damned = _victims.get(vid, null)
@@ -273,7 +273,7 @@ func _start_emerge(vid: int, v: Dictionary, fig: Control, mat: ShaderMaterial) -
 	if not EMERGE.wanted(v):
 		return false
 	var e := EMERGE.new()
-	e.begin(fig, mat, str(v["path_id"]), vid)
+	e.begin(fig, mat, str(v["path_id"]), vid, fig == _boss)
 	_emerging[vid] = e
 	return true
 

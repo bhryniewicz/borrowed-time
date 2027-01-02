@@ -406,7 +406,7 @@
         "emerge": {
           "_note": "Wyjście stwora z portalu (02.01.2027, prośba autora; scripts/ui/roads/portal_emerge.gd) · ROBOCZE, sam obraz, nie opóźnia stwora: on – false = dawne nagłe pojawienie; near_px – dalej od wejścia (wczytana gra) bez wynurzania; s / boss_s – czas; scale / boss_scale – wielkość na starcie; fade_s – narastanie z mgły; fog – siła barwy mgły na figurze, fog_hold – część czasu, przez którą trzyma; clip_from / clip_to – część czasu, w której figura przestaje być przycięta do otworu; way_px – po tylu px drogi figura jest dokładnie na swoim miejscu; sink_px – z jak głęboka podnosi się w kręgu w posadzce; pulse / pulse_s – siła i czas rozbłysku mgły; wisps / sparks – ile kłębów i iskier, wisp_s – ich życie, wisp_px / spark_px – jak daleko lecą, wisp_alpha – krycie kłębów, boss_wisp – ile razy większe przy bossie",
           "on": true, "near_px": 40,
-          "s": 0.6, "boss_s": 0.9, "scale": 0.55, "boss_scale": 0.35, "fade_s": 0.16,
+          "s": 0.6, "boss_s": 0.9, "scale": 0.55, "boss_scale": 0.28, "fade_s": 0.16,
           "fog": 0.95, "fog_hold": 0.3, "clip_from": 0.3, "clip_to": 0.62,
           "way_px": 110, "sink_px": 70,
           "pulse": 1.0, "pulse_s": 0.7,

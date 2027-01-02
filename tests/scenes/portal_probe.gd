@@ -44,6 +44,8 @@ func _run() -> void:
 		print("od klatki ", Engine.get_process_frames())
 		if _o.has("mix"):
 			_mix()
+		if _o.has("boss"):
+			GameAPI.decide({"id": "start_wave"})  # z budowy do przygotowań przed hordą
 		await _wait(BEFORE_S)
 		GameAPI.decide({"id": "start_horde" if _o.has("boss") else "start_wave"})
 		await _wait(float(_o["film"]) - BEFORE_S)

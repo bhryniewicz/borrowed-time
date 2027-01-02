@@ -17,7 +17,7 @@ static var _puff: GradientTexture2D
 
 var _d: Dictionary = {}
 var _fig: Control
-var _mat: ShaderMaterial  # null – figura bez przycinania (boss większy niż otwór)
+var _mat: ShaderMaterial
 var _entry: Dictionary = {}
 var _art := &""
 var _sill_at := Vector2.ZERO  # lewy górny róg kadru portalu (px świata)
@@ -29,7 +29,7 @@ var _t := 0.0
 var _seed := 0
 var _from := 1.0
 var _calm := false
-var _boss := false
+var _boss := false  # większy niż otwór: bez przycinania, własne liczby
 
 
 ## Portale z nowym wyjściem; stwór, który już odszedł od wejścia (wczytana gra), pojawia się po dawnemu.
@@ -39,14 +39,14 @@ static func wanted(v: Dictionary) -> bool:
 		and float(v["dist"]) < float(DB.balance.get_value(CONFIG + ".near_px", 0.0))
 
 
-## Węzeł doczepia się do figury; `mat` – jej materiał (creature.gdshader) albo null dla bossa.
-func begin(fig: Control, mat: ShaderMaterial, path_id: String, seed_id: int) -> void:
+## Węzeł doczepia się do figury; `mat` – jej materiał (creature.gdshader; boss z dymu ma inny i barwy mgły nie dostaje).
+func begin(fig: Control, mat: ShaderMaterial, path_id: String, seed_id: int, boss := false) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name = "Emerge"
 	_d = DB.balance.get_value(CONFIG, {})
 	_fig = fig
 	_mat = mat
-	_boss = mat == null
+	_boss = boss
 	_seed = seed_id
 	_calm = Settings.reduce_motion
 	_art = DOOR.art_of(path_id)
@@ -57,8 +57,11 @@ func begin(fig: Control, mat: ShaderMaterial, path_id: String, seed_id: int) -> 
 	_sill_at = DOOR.threshold(path_id, Vector2(float(first[0]), float(first[1]))) - foot * _k
 	_mouth = _sill_at + Vector2(float(_entry["mouth"][0]), float(_entry["mouth"][1])) * _k
 	_from = 1.0 if _calm else _num("boss_scale" if _boss else "scale")
-	if _mat != null and not _calm:
-		_open_gate()
+	if not _calm:
+		_mat.set_shader_parameter(&"fog_low", PORTAL.tone("deep"))
+		_mat.set_shader_parameter(&"fog_high", PORTAL.tone("mid"))
+		if not _boss:
+			_open_gate()
 	fig.add_child(self)
 	_pose()
 
@@ -94,15 +97,15 @@ func _pose() -> void:
 	_fig.scale = Vector2.ONE * size_k
 	scale = Vector2.ONE / size_k  # strzępy mgły nie rosną z figurą
 	_fig.self_modulate.a = smoothstep(0.35, 0.9, u)  # cień na posadzce
-	if _boss:
-		_fig.modulate = Color(Color.WHITE.lerp(PORTAL.tone("mid"), fog), _fig.modulate.a)
+	if not _calm:
+		_mat.set_shader_parameter(&"fog", fog)
+	if _boss:  # przenikanie ma własne (boss_figure.gd)
 		return
 	if _t <= _num("fade_s") * 1.5:
 		_fig.modulate.a = smoothstep(0.0, _num("fade_s"), _t)
-	if _calm or _mat == null:
+	if _calm:
 		return
 	_mat.set_shader_parameter(&"gate", 1.0 - smoothstep(_num("clip_from"), _num("clip_to"), u))
-	_mat.set_shader_parameter(&"fog", fog)
 	_map_gate()
 
 
@@ -113,8 +116,6 @@ func _open_gate() -> void:
 	_mat.set_shader_parameter(&"gate_pit", bool(_entry.get("pit", false)))
 	_mat.set_shader_parameter(&"gate_sill", Vector4(float(s[0]) / px.x, float(s[1]) / px.y,
 		float(s[2]) / px.x, float(s[3]) / px.y))
-	_mat.set_shader_parameter(&"fog_low", PORTAL.tone("deep"))
-	_mat.set_shader_parameter(&"fog_high", PORTAL.tone("mid"))
 
 
 ## Kadr portalu w px ekranu: pole świata bywa przeskalowane i przesunięte.

@@ -18968,9 +18968,9 @@
       "category": "Zaplecze",
       "status": "placeholder",
       "source": "art/v3/three/alembik_naczynia (three.js) → post.py (01.01.2027 – ROBOCZE)",
-      "note": "małe naczynie w komorze – kapsuła z demonem: siatka klatek 288×276 px (na ekranie 192×184): kolumny 0–5 pętla mgły, wiersze 0 pusta, 1–6 poziom mgły = postęp, 7–10 gotowa po 0, 1, 2, 3+ ponownych destylacjach; składa AlembicSlot (shaders/alembic_vessel)",
+      "note": "małe naczynie w komorze – kapsuła z demonem: siatka klatek 288×276 px (na ekranie 216×207): kolumny 0–5 pętla mgły, wiersze 0 pusta, 1–6 poziom mgły = postęp, 7–10 gotowa po 0, 1, 2, 3+ ponownych destylacjach; składa AlembicSlot (shaders/alembic_vessel)",
       "filter": "linear",
-      "display_scale": 0.66667
+      "display_scale": 0.75
     },
     {
       "id": "alembic_still_glow",

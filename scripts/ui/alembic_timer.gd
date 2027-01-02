@@ -1,7 +1,8 @@
 # AlembicTimer – czas warzenia przy naczyniu Alembiku (linia: wybór autora 24.12.2026; od 02.01.2027, gdy nie ma już
 # wnęk w ladzie, leży na kamieniu): gładki łuk wokół podstawy, od lewej przez przód do prawej, zapala się zielenią
-# wraz z postępem. Gotowe naczynie: cała linia świeci i spokojnie oddycha. Czasu liczbą nie ma (autor 24.12.2026: linia i poziom płynu wystarczą). Dostaje gotowe dane,
-# nic nie liczy. Linia jest efektem świata (antyaliasing), kolory tylko z tokenów.
+# wraz z postępem. Gotowe naczynie: cała linia świeci i spokojnie oddycha. Czasu liczbą nie ma (autor 24.12.2026: linia
+# i poziom płynu wystarczą). Dostaje gotowe dane, nic nie liczy. Linia jest efektem świata (antyaliasing), kolory tylko
+# z tokenów.
 class_name AlembicTimer
 extends Control
 
