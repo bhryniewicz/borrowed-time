@@ -1,7 +1,7 @@
 # Pierwszy krok przystanku: malowane drzwi firmy piętra (NIMB albo Siarka, zawsze jedne) na środku ekranu. Wskazane
-# uchylają się i widać za nimi kantorek z przedstawicielem. Na tabliczce: firma, ryzyko kontroli liczbą i przycisk;
-# klik w same drzwi robi to samo. Po bokach dwa druki (SideDealLeaflet): ulotka firmy z jej pieczęcią i okólnik
-# UNDEVIL INC. z szansą kontroli; w tle przygaszony kantorek tej samej firmy.
+# uchylają się i widać za nimi przedstawiciela na tle ilustracji firmy. Na tabliczce: firma, ryzyko kontroli liczbą
+# i przycisk; klik w same drzwi robi to samo. Po bokach dwa druki (SideDealLeaflet): ulotka firmy z jej pieczęcią
+# i okólnik UNDEVIL INC. z szansą kontroli; w tle ta sama ilustracja firmy (niebo NIMB-u, biuro Bractwa Siarki).
 # Wybór → `entered(firma)`. Dane: run.side_deals.doors; nic nie liczy.
 extends Control
 
@@ -13,9 +13,8 @@ const DOOR := Vector2(924, 762)  # próg obrazka (850) zasłania tabliczka, niż
 const DOOR_ART := Vector2(924, 850)
 const AT := Vector2(498, 118)
 const FRAME := 8.0
-const BOOTH_AT := {"nimbus": Vector2(230, 20), "sulphur": Vector2(-63, 20)}
-const BOOTH := Vector2(1050, 810)
 const SKY_VIEW := Rect2(-61, 20, 1046, 589)  # wielkie okno katedry za przedstawicielem
+const SCENE_VIEW := {"sulphur": Rect2(-23, -130, 1672, 941)}  # ilustracja z postacią: głowa i barki w świetle drzwi
 const REP := Rect2(254, 126, 416, 512)
 const LEAF := Rect2(246, 40, 432, 600)
 const OPEN_FRAMES := 5
@@ -26,8 +25,6 @@ const TEXT_W := 520.0
 const CALM := Color(0.82, 0.82, 0.86)
 const LEAFLET_AT := Vector2(35, 200)
 const NOTICE_AT := Vector2(1461, 236)
-const BACK := Vector2(1400, 1080)
-const BACK_LIGHT := Color(0.4, 0.4, 0.44)
 
 var buttons: Array[PlaqueButton] = []
 var _doors: Array[Dictionary] = []  # {firm, room, view, rim, leaf, button, at, t}
@@ -49,26 +46,11 @@ func setup(doors: Array) -> void:
 		add_child(notice)
 
 
-## Tło ekranu: ilustracja firmy w pełnym świetle (Bits.SKY) albo kantorek firmy i jego odbicie,
-## przygaszone – drzwi zostają najjaśniejsze. Kładzie je ekran pod spodem.
-static func backdrop(firm: String) -> Array[TextureRect]:
-	var out: Array[TextureRect] = []
-	var sky := Bits.sky(firm, Rect2(0, 0, 1920, 1080))
-	if sky != null:
-		out.append(sky)
-		return out
-	for flip: bool in [true, false]:
-		var t := LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")),
-			Rect2(Vector2(1920.0 - BACK.x if flip else 0.0, 0), BACK if flip else Vector2(960, BACK.y)))
-		if not flip:  # lewa połowa kończy się na środku, za drzwiami
-			var half := AtlasTexture.new()
-			half.atlas = t.texture
-			half.region = Rect2(0, 0, 960, BACK.y)
-			t.texture = half
-		t.flip_h = flip
-		t.modulate = BACK_LIGHT
-		out.append(t)
-	return out
+## Tło ekranu: ilustracja firmy w pełnym świetle – sama (Bits.SKY) albo z postacią, w tym samym kadrze co ekran
+## umów (Bits.SCENE), żeby po wejściu tło nie skakało. Kładzie je ekran pod spodem.
+static func backdrop(firm: String) -> TextureRect:
+	var scene := Bits.scene(firm)
+	return scene if scene != null else Bits.sky(firm, Rect2(0, 0, 1920, 1080))
 
 
 ## Klatka skrzydła: 0 – zamknięte, ostatnia – otwarte na oścież (testy, sonda).
@@ -138,10 +120,11 @@ func _door(d: Dictionary, at: Vector2) -> void:
 	view.modulate = CALM
 	room.add_child(view)
 	view.add_child(LevelPaper.rect(Rect2(Vector2.ZERO, DOOR), Pal.VOID_DEEP))
-	var sky := Bits.sky(firm, SKY_VIEW)
-	view.add_child(sky if sky != null else LevelPaper.art(UiAssets.texture(Bits.art(firm, "booth")),
-		Rect2(BOOTH_AT[firm], BOOTH)))
-	view.add_child(LevelPaper.art(Bits.frame(Bits.art(firm, "rep"), Bits.POLITE), REP))
+	if Bits.SCENE.has(firm):  # postać jest już na ilustracji
+		view.add_child(Bits.scene(firm, SCENE_VIEW[firm]))
+	else:
+		view.add_child(Bits.sky(firm, SKY_VIEW))
+		view.add_child(LevelPaper.art(Bits.frame(Bits.art(firm, "rep"), Bits.POLITE), REP))
 	var leaf := LevelPaper.art(Bits.frame(Bits.art(firm, "door_leaf"), 0), LEAF)
 	leaf.name = "Leaf"
 	view.add_child(leaf)

@@ -52,12 +52,13 @@ Stare `paint.py`, `render.mjs`, `tasmy.py` bossa dają stary wygląd jak dotąd.
 8. **Sprawdź:** `python3 -B _mat/plansza.py $B art/v3/archiwum_bossy_przed_matem/<boss> $W/przed_po.png idle:0 walk:6 attack:<hit> die:<n>`,
    film: `tests/scenes/boss_film_probe.tscn -- --boss=<id> --hp=9000`, testy `test_boss_figure_art`, `test_boss_look`, `test_boss_fx_<boss>`, harness `grafika`.
 
-## Mgła wokół bossa
+## Dym za bossem
 
-Sekcja `mist` w `data/boss_fx/<boss>.json`, pole `shader`: `res://shaders/boss_mist_plume.gdshader` – smugi kłębów i wał przy posadzce, trzy płaskie
-tony z konturem. Od odbioru 1.01.2027 używają go wszyscy matowi bossowie poza `angel_nimbus` (`mat: true`, drugi shader: `boss_mist_mat`, z przodu wygląda jak bańki).
-Ton środkowy ok. `#43…` w barwie bossa, światło o jeden stopień wyżej; `alpha` 0.68, `front_alpha` 0.6, `base` 0.8. Stare sekcje:
-`art/v3/archiwum_bossy_przed_matem/wspolne/fx/mgla_przed_odbiorem_1_01.json`.
+Od 2.01.2027 (autor: „nowy dym, tylko troszeczkę osobno od postaci”) wspólny dla wszystkich bossów: `scripts/ui/boss_mist.gd` (ruch, opis pól) +
+`shaders/boss_mist.gdshader` (wygląd: te same matowe kłęby z konturem, trzy płaskie tony). Kłęby rodzą się przy bossie i żyją na sali, więc za idącym zostaje
+smuga; poza i taśmy ich nie ruszają, przed postacią nic nie ma. Sekcja `mist` w `data/boss_fx/<boss>.json`, a `mist_of` = dym innego bossa (`lucifer`, `most_wanted`).
+Barwy: kłąb ciemniejszy od posadzki sali (ok. `#1f1a26`) z odcieniem bossa, światło wyraźnie jaśniejsze (ok. `#4d4258`), bez żywej czerwieni; rozmiar kłębów w px ekranu.
+Poprzednie wersje: `art/v3/archiwum_mgla_bossow/`.
 
 ## Bossowie
 

@@ -1,7 +1,7 @@
 """Tło ekranu umów Bractwa Siarki z ilustracji autora (1.01.2027): globalna korekta barw, kształty bez zmian.
 Czerń i cień jak w reszcie ilustracji (chłodny fiolet), czerwień przygaszona. Dwa stopnie:
-  lekka    – czerwień zostaje, ciemniejsza i spokojniejsza (w grze: deal_hell_bg)
-  siarkowa – czerwień → bordo i fiolet, żar pieców i oczy → bursztyn (deal_hell_bg_amber, do podmiany)
+  lekka    – czerwień zostaje, ciemniejsza i spokojniejsza (zapasowa: deal_hell_bg_light)
+  siarkowa – czerwień → bordo i fiolet, żar pieców i oczy → bursztyn (w grze od 2.01.2027: deal_hell_bg)
 Liczone w OKLCh z krzywych po jasności; zapis bezstratny z drobnym ditherem (bez pasów w mgle).
 Użycie: python3 art/v3/gen_sulphur_office.py [--podglad plansza.png (oryginał | lekka | siarkowa)]
 """

@@ -56,8 +56,9 @@ func _ready() -> void:
 
 func _setup() -> void:
 	var trap := str(_o["trap"])
-	if _o.has("frames"):
+	if _o.has("film"):
 		RenderingServer.render_loop_enabled = false
+		Engine.time_scale = 6.0  # dojście stworów; od START zwykłe tempo
 	var over := {"phase.traps.abilities": true, "phase.traps.abilities_only": [] if _o.has("all") else [trap]}
 	if _o.has("attack"):
 		over["phase.reach.enabled"] = false  # stwory biją, zamiast wyłączać i spowalniać
@@ -124,7 +125,8 @@ func _process(delta: float) -> void:
 func _arm(a: ABILITY, delta: float) -> void:
 	if _o.has("film"):
 		if _lead == 0.0:
-			print("START klatka %d" % Engine.get_process_frames())
+			Engine.time_scale = 1.0
+			print("START klatka %d po %d ms" % [Engine.get_process_frames(), Time.get_ticks_msec()])
 		_lead += delta
 		if _lead < LEAD_S:
 			return

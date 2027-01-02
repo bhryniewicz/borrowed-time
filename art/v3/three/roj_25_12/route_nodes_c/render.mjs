@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => {
 await new Promise((ok) => srv.on('listening', ok));
 const br = await pw.chromium.launch(), page = await br.newPage();
 page.on('console', (m) => console.log('[page]', m.text())); page.on('pageerror', (e) => console.log('[err]', e.message));
-for (const k of (process.argv[3] || 'battle,mini_boss,floor_boss,boss,shop,event,choice,event_nimbus,event_sulphur,mystery,crystal,gift_palm,gift_parcel,gift_flame,wager,good_horseshoe,good_clover,good_halo,bad_warning,bad_skull,bad_seal,bad_claw,bad_gear,bad_hourglass,bad_eye,bad_candle,bad_horseshoe,bad_raven,bad_cat,wager_coin,regroup,' + ['skull', 'helm', 'beast', 'shade'].map((s) => `mini_boss_${s},floor_boss_${s},boss_${s}`).join(',') + ',link,cap_l,cap_r,here').split(',')) {
+for (const k of (process.argv[3] || 'battle,mini_boss,floor_boss,boss,shop,event,portal,event_nimbus,event_sulphur,mystery,crystal,gift_palm,gift_parcel,gift_flame,wager,good_horseshoe,good_clover,good_halo,bad_warning,bad_skull,bad_seal,bad_claw,bad_gear,bad_hourglass,bad_eye,bad_candle,bad_horseshoe,bad_raven,bad_cat,wager_coin,regroup,' + ['skull', 'helm', 'beast', 'shade'].map((s) => `mini_boss_${s},floor_boss_${s},boss_${s}`).join(',') + ',link,cap_l,cap_r,here').split(',')) {
   await page.goto(`http://127.0.0.1:${srv.address().port}/?kind=${k}`);
   await page.waitForFunction('window.ready || window.failed', null, { timeout: 300000 });
   const bad = await page.evaluate('window.failed'); if (bad) { console.error(k, bad); process.exitCode = 1; break; }

@@ -4,7 +4,7 @@
 #   --firm=heaven|hell – czyje drzwi stoją (domyślnie jak --corp, bez niej NIMB)
 #   --step=doors|offer|hover|sign|decline|hud|void – gdzie się zatrzymać (hud: po podpisie w Piwnicy; void: po kontroli)
 #   --deals=<id,id> – konkretne druki zamiast wylosowanych; --signed=<id,id> – umowy podpisane wcześniej
-#   --bg=<id> – inne tło ekranu umów z ilustracją (np. deal_hell_bg_amber)
+#   --bg=<id> – inne tło ekranu umów z ilustracją (np. deal_hell_bg_light)
 #   --coins=<n>; --lang=pl|en; --rm; --tip – przy hud: mysz na znaku firmy obok paska trasy
 extends Node
 

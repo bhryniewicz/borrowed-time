@@ -87,6 +87,38 @@ func test_floor_path_picks_the_art() -> void:
 	t.drop()
 
 
+## Piętra NIMB-u mają własne nazwy (autor 2.01.2027); inne ścieżki – zwykłe, a sala dalej idzie po starym kluczu.
+func test_nimbus_floors_have_own_names() -> void:
+	FLOW.start({})
+	var t := _hub.title
+	var base := PhaseSystem.Depth.base()
+	var seen := {}
+	for d in range(base + 1, PhaseSystem.Depth.deep() + 1):
+		var key := PhaseSystem.Moves.name_key(d)
+		var room := str(_hub.ROOMS.get(key, ""))
+		var plain := ScreenBanner.title_case(LevelPaper.circle_name(key))
+		var own := "UI_FLOOR_NAME_NIMBUS_%d" % (d - base)
+		Run.phase.paths.walked.assign(["nimbus"])
+		for lang: String in ["en", "pl"]:
+			TranslationServer.set_locale(lang)
+			t.play({"to_depth": d, "name": key, "seconds": 1.0})
+			assert_ne(tr(own), own, "brak tekstu %s" % own)
+			assert_eq(t._title.text, ScreenBanner.title_case(tr(own)), "piętro %d %s" % [d, lang])
+			assert_false(seen.has(lang + t._title.text), "nazwa się nie powtarza")
+			seen[lang + t._title.text] = true
+			assert_lte(t._title.get_minimum_size().x, HUB.CARD.TITLE.size.x, "mieści się: %s" % t._title.text)
+		assert_eq(LevelPaper.floor_name(d), tr(own), "sztandar i karta bossa")
+		assert_eq(PhaseSystem.Moves.name_key(d), key, "klucz sali bez zmian")
+		assert_eq(str(_hub.ROOMS.get(PhaseSystem.Moves.name_key(d), "")), room)
+		for path: String in ["hell", "sulphur", "wander"]:
+			Run.phase.paths.walked.assign([path])
+			t.play({"to_depth": d, "name": key, "seconds": 1.0})
+			assert_eq(t._title.text, plain, "%s, piętro %d" % [path, d])
+	Run.phase.paths.walked.clear()
+	assert_eq(LevelPaper.floor_name(base + 1), LevelPaper.circle_name(PhaseSystem.Moves.name_key(base + 1)))
+	t.drop()
+
+
 func test_ends_with_the_logic() -> void:
 	_descend()
 	var sand := Run.sand_ticks

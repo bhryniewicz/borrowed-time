@@ -44,7 +44,7 @@ func _ready() -> void:
 		announce(FIRST_FLOOR, LevelPaper.circle_name(PhaseSystem.Moves.name_key(FIRST_FLOOR))))
 	EventBus.floor_entered.connect(func(p: Dictionary) -> void:  # pętla piętra: zejście niżej
 		if int(p.get("depth", FIRST_FLOOR)) > FIRST_FLOOR and not replaced.call():
-			announce(int(p["depth"]), LevelPaper.circle_name(PhaseSystem.Moves.name_key(int(p["depth"])))))
+			announce(int(p["depth"]), LevelPaper.floor_name(int(p["depth"]))))
 	for sig: Signal in [EventBus.run_loaded, EventBus.life_ended]:
 		sig.connect(func(_p: Dictionary) -> void: clear())
 

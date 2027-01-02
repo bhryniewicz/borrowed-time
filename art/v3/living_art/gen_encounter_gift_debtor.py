@@ -77,6 +77,8 @@ fog = P.poly([(232, 0), (815, 0), (815, 560), (690, 620), (690, 890), (232, 890)
 P.mist(up=np.maximum(fog, P.poly([(110, 0), (205, 0), (205, 560), (160, 400)])),
        side=P.poly([(1040, 0), (1290, 0), (1290, 560), (1225, 560), (1150, 380)]),
        hold=[GROUND, grown(LEGS, 6), ARCH, RIGHT, PILLARS])
-P.shine((1 - GROUND) * (1 - RIGHT) * (1 - PILLARS) * (1 - LEGS))
+# za połami i laską mgła nie ciemnieje, bo ich sylwetka ginęłaby w tle
+LOW = P.poly([(200, 560), (700, 560), (700, 900), (200, 900)])
+P.shine((1 - GROUND) * (1 - RIGHT) * (1 - PILLARS) * (1 - LEGS) * (1 - LOW), soft=24)
 P.smoke_room((GROUND, 0.72), (grown(LEGS, 4), 0.85), (RIGHT, 0.6), (ARCH, 0.35), (PILLARS, 0.6))
 P.save(OUT)

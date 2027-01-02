@@ -11,7 +11,6 @@ const LAYOUT := preload("res://scripts/systems/room_layout.gd")
 const PLANS := [[{"kind": "wave", "count": 2}, {"kind": "horde", "count": 1}]]
 const MAX_OFF := 75.0  # px, przy nawrocie wejścia
 const MAX_TURN := 15.0  # stopni na 10 px drogi (łamana: 45–90)
-const HUG := 10.0  # px, końcówka wejścia położona na obchodzie
 const LONG := 5.0  # dłużej niż zapalanie i gaśnięcie
 
 var _roads: Node
@@ -168,20 +167,18 @@ func test_curve_is_smooth_and_stays_by_the_logic_road() -> void:
 		assert_lt(rad_to_deg(turn), MAX_TURN, "%s: załamanie" % l["id"])
 
 
-## Kanciasta: figury i linia idą dokładnie po łamanej, po której liczy logika (poza końcówką wejścia położoną na
-## obchodzie), a narysowany obchód ma naroża tylko tam, gdzie ona.
+## Kanciasta: figury i linia idą dokładnie po łamanej, po której liczy logika, a narysowany obchód ma naroża
+## tylko tam, gdzie ona.
 func test_sharp_road_is_the_logic_road() -> void:
 	_use_shape("sharp")
 	for l: Dictionary in DB.rooms["layouts"]:
 		_use_layout(str(l["id"]))
 		for name: String in l["entries"]:
 			var id := StringName(name)
-			var hugs := CURVE.entry_marks(id).size() > (l["entries"][name]["points"] as Array).size()
-			assert_eq(hugs, l["id"] == "stairs" and name == "e", "%s %s" % [l["id"], name])
 			var far := 0.0
 			for s in range(0, int(LAYOUT.entry_len(id) + LAYOUT.loop_len()) + 400, 5):
 				far = maxf(far, CURVE.point_at(id, s).distance_to(LAYOUT.point_at(id, s)))
-			assert_lt(far, HUG if hugs else 0.05, "%s %s" % [l["id"], name])
+			assert_lt(far, 0.05, "%s %s" % [l["id"], name])
 		var n := int(_glow._strips[GLOW.LOOP_ID].mat.get_shader_parameter(&"count"))
 		assert_lt(n, LAYOUT.loop().size() + 2)
 

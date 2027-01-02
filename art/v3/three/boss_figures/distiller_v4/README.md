@@ -1,6 +1,6 @@
 # Główny destylator v4 – figura z ilustracji autora (29.12.2026, w grze)
 PEŁZNIE CAŁYM CIAŁEM (decyzja autora 29.12.2026), wciąż stojąc: poza i pozostałe taśmy bez zmian, tylko `walk`. `skirt()` rozkłada szatę, `lay()` na końcu `build` dokłada podstawę (na końcu, bo farba zależy od numeru części), `crawl()`/`hump()` puszczają falę przez dół.
-Falę przez całą sylwetkę daje `worm()` w `ruch.js` (rozciągnięcie, skurcz, pochylenie, garb; działa na każdy gotowy wierzchołek, kolba najmniej, dłonie sztywne), ręce na posadzce: `hold()` (kiedy i gdzie) i `limb()` (kąty i wyciągnięcie).
+Falę przez całą sylwetkę daje `worm()` w `ruch.js` (rozciągnięcie, skurcz, pochylenie, garb; działa na każdy gotowy wierzchołek, kolba najmniej, dłonie sztywne), ręka na posadzce: `hold()` (kiedy i gdzie) i `limb()` (kąty i wyciągnięcie). Od 2.01.2027 chwyta tylko prawa; lewa w chodzie jest cały czas uniesiona i lekko się kołysze (prośba autora), poprzednia taśma: `art/v3/archiwum_bossy_przed_matem/distiller/walk_reka_w_dol/`.
 Po zmianie `walk_px_s` albo skali przelicz `STEP` w `ruch.js` (droga na pętlę, jeden skok). Leżąca wersja była pomyłką – nie wracać.
 Postać i barwy: `boss_splash_distiller`; z małych demonów tylko kreska i cieniowanie. Siatki three.js, własny raster (bez przeglądarki), farba w Pythonie.
 ```

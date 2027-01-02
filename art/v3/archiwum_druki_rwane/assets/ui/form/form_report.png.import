@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b65c1ioyokorh"
-path="res://.godot/imported/deal_hell_rep.png-6a6868fa9432551545b6f636e2ce84a8.ctex"
+uid="uid://bp3meur3oufo7"
+path="res://.godot/imported/form_report.png-aa64a0b055da79c1413ab81f8d4ccbb7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/deal_hell_rep.png"
-dest_files=["res://.godot/imported/deal_hell_rep.png-6a6868fa9432551545b6f636e2ce84a8.ctex"]
+source_file="res://art/v3/archiwum_druki_rwane/assets/ui/form/form_report.png"
+dest_files=["res://.godot/imported/form_report.png-aa64a0b055da79c1413ab81f8d4ccbb7.ctex"]
 
 [params]
 

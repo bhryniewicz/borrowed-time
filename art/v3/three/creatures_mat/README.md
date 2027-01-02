@@ -39,8 +39,10 @@ cd art/v3/three/creatures_mat; W=<własny katalog roboczy>; M="python3 -B _wspol
 
 ```
 HOME=<osobny> GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path . \
-  --write-movie <x.avi> --fixed-fps 10 res://tests/scenes/creature_mat_probe.tscn -- --kinds=<rodzaj>,medium --boss=bell_bailiff --limit=12
+  --write-movie <x.avi> --fixed-fps 10 res://tests/scenes/creature_mat_probe.tscn -- --kinds=<rodzaj>,<rodzaj>,medium --boss=bell_bailiff --count=24 --batch=3 --every=2 --vhp=2 --warm=9 --limit=21.5
 ```
+`--warm=9` – pierwsze 9 s walki bez obrazu (stwory zdążą wejść); film zaczyna się od klatki z „ZNAK … obraz” w wypisie: `ffmpeg -ss 9.4 -i x.avi -t 12 film.mp4`. Rodzaj wpisany dwa razy
+losuje się dwa razy częściej. Komplet trwa ok. 7–10 min.
 Cała szóstka: bez `--kinds`. Boss z fioletowym dymem (`bell_bailiff`) to najtrudniejsze tło. Testy: `test_creature_look`, `test_paths_view`, `test_cellar_v4`,
 `test_time_bomb_art`; harness `grafika`, `dane`.
 

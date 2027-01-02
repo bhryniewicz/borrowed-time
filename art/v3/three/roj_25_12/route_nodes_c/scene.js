@@ -5,7 +5,7 @@ T.ColorManagement.enabled = false;
 const S = 8, H = 84, kind = new URLSearchParams(location.search).get('kind');
 const W = { link: 12, cap_l: 24, cap_r: 24, here: 28 }[kind] || (/^(floor_)?boss/.test(kind) ? 80 : 64), HH = kind === 'here' ? 24 : H;
 const M = { iron: 1, rail: 2, recess: 3, enamel: 4, line: 5, steel: 6, bone: 7, ink: 8, eye: 9, cloth: 10, gold: 11, wood: 12,
-  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29, fur: 30, ear: 31 };
+  red: 14, leather: 15, rivet: 16, horn: 17, grip: 18, paper: 19, blue: 20, crown: 21, skin: 22, glow: 23, violet: 24, kraft: 25, ghost: 26, stone: 27, light: 28, cord: 29, fur: 30, ear: 31, mist: 32, swirl: 33, heart: 34 };
 const scene = new T.Scene(), meshes = [];
 let part = 0, sym = 0, keep = false;
 function add(geo, mat, x = 0, y = 0, z = 0, o = {}) {
@@ -122,13 +122,21 @@ function firmDoor(hell) {
   if (hell) { for (const x of [-2.2, 2.2]) box(x - .8, -7, x + .8, 3.8, 1, 'iron', 8.4); for (const y of [9, 16.4]) box(-12, y - 1.5, 12, y + 1.5, 1.6, 'iron', 7.4); }
   else { for (const s of [-1, 1]) ext([[s * 6.2 - 3.4, 8], [s * 6.2 + 3.4, 8], [s * 6.2 + 3.4, 17.6], [s * 6.2 - 3.4, 17.6]], .6, .3, 'bone', 0, 0, 6.8); }
 }
-/** „Co dalej?”: jedne grube drzwi w kamiennym łuku, uchylone; w szparze samo światło, nic nie zdradza, co za nimi. */
-function doors() {
-  const BOT = 19, arc = (w, top) => { const p = [[-w, BOT]]; for (let i = 0; i <= 28; i++) { const a = Math.PI * i / 28; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, BOT]); return p; };
-  ext(arc(13.4, -16.4), .6, 0, 'glow', 0, 0, 0);                            // światło za drzwiami
-  ext([...arc(19.4, -22.6), ...arc(12.6, -15.6).reverse()], 4, 1.4, 'crown', 0, 0, 0, { t: 2 });
-  ext([[-12.6, BOT], ...arc(12.6, -15.6).slice(1, 17).map(([x, y]) => [x, y + Math.max(0, x + 4) * .3]), [3, 22.4]], 2, 1.6, 'wood', 0, 0, 7, { t: 2 });
-  ball(2.8, 'gold', -1.2, 4.6, 12);
+/** „Co dalej?” (02.01.2027): kamienny łuk portalu na progu, w środku wir mgły – dwa ramiona schodzące się do jasnego serca. */
+function portal() {
+  const BOT = 17, arc = (w, top) => { const p = [[-w, BOT]]; for (let i = 0; i <= 28; i++) { const a = Math.PI * i / 28; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, BOT]); return p; };
+  ext(arc(15.4, -18.4), .6, 0, 'mist', 0, 0, 0);
+  for (const turn of [0, Math.PI]) {
+    const L = [], R = [], at2 = (t) => { const a = turn + .5 + t * 4.3, r = 3 + 14.5 * t ** 1.15; return [Math.cos(a) * r, .4 + Math.sin(a) * r * 1.16]; };
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60, [x, y] = at2(t), [u, v] = at2(t + .01), n = Math.hypot(u - x, v - y), w = .5 + 2.5 * Math.sin(Math.PI * Math.min(1, .12 + t * .72));
+      L.push([x + (v - y) / n * w, y - (u - x) / n * w]); R.push([x - (v - y) / n * w, y + (u - x) / n * w]);
+    }
+    ext([...L, ...R.reverse()], .4, .5, 'swirl', 0, 0, 1, { t: .9 });
+  }
+  ball(4.1, 'heart', 0, .4, 1.4, { s: [1, 1.12, .5] });
+  ext([...arc(20.8, -24), ...arc(14.4, -17.4).reverse()], 4, 1.4, 'crown', 0, 0, 1, { t: 2 });
+  ext([[-23.6, 16], [23.6, 16], [23.6, 21.4], [-23.6, 21.4]], 6, 1.2, 'crown', 0, 0, 1, { t: 1.8 });
 }
 /** Pokój „?” (30.12.2026): sam wielki mosiężny znak zapytania z nitem w kropce; nic nie zdradza, co jest w środku. */
 function mystery() {
@@ -509,7 +517,7 @@ else if (kind.startsWith('cap')) {
   if (BOSSES[kind]) at(W / 2, mid + BOSSES[kind][0], BOSSES[kind][1], BOSSES[kind][2]);
   if (kind === 'shop') at(W / 2 - 1, mid + .4, .92, sack);
   if (kind === 'event') at(W / 2, mid - .2, .9, briefcase);
-  if (kind === 'choice') at(W / 2, mid + 1.2, .92, doors);
+  if (kind === 'portal') at(W / 2, mid + 1.8, .9, portal);
   if (kind === 'mystery') at(W / 2, mid + 2.2, .77, mystery);
   if (kind === 'crystal') at(W / 2, mid + 2, .9, crystal);
   if (kind === 'gift_palm') at(W / 2 - 1.15, mid - 1.7, .88, giftPalm);

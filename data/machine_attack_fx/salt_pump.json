@@ -7,9 +7,9 @@
     "salt_pile_heap": {"texture": "res://assets/sprites/v3/machine_attacks/mech/salt_pile_heap.png", "frame_w": 80, "frame_h": 56, "frames": 12, "fps": 8, "anchor": [40, 42], "still": 4, "scale": 1, "filter": "linear"}
   },
   "strike": [
-    {"kind": "fly", "tape": "salt_lump_big", "each": "cast", "time_s": 0.16, "arc_px": 70},
-    {"kind": "fly", "tape": "salt_lump_small", "time_s": 0.18, "arc_px": 105},
-    {"kind": "place", "tape": "salt_burst_hit", "at": "chest", "delay_s": 0.15, "fit_h": 130, "fit_max": 1.8},
+    {"kind": "fly", "tape": "salt_lump_big", "each": "cast", "time_s": 0.16, "arc_px": 70, "follow": true},
+    {"kind": "fly", "tape": "salt_lump_small", "time_s": 0.18, "arc_px": 105, "follow": true},
+    {"kind": "place", "tape": "salt_burst_hit", "at": "chest", "delay_s": 0.15, "follow": true, "fit_h": 130, "fit_max": 1.8},
     {"kind": "place", "tape": "salt_pile_heap", "at": "feet", "from_off": [0, 4], "delay_s": 0.4, "layer": "ground", "after": true, "fit_h": 130, "fit_max": 1.8}
   ]
 }

@@ -1,0 +1,858 @@
+{
+ "opis": "Papier druków z rwanymi brzegami sprzed wdrożenia wariantu C (02.01.2027). Ścieżki jak w grze; źródło dla art/v3/gen_forms_flat.py. Powrót: skopiować assets/ na swoje miejsce i zaimportować.",
+ "sha256": {
+  "assets/sprites/v3/boss_splash/boss_splash_note.png": "c1c044b9247cb92da9ec3a88e602cf2e2e40e70e61a44f98831d2fa5585c8bdc",
+  "assets/sprites/v3/roj/deal_heaven_paper.png": "e672d5ce884a71048b36171d41548115b24097ec45ab644d8399fdcb3022f0c0",
+  "assets/sprites/v3/roj/deal_hell_paper.png": "9d32a686996041a8866fa9cfea1036ac90a37087bfd088798806f96eb8b25712",
+  "assets/ui/form/choice_sheet_1.png": "d0705575f02d42ea37d779b94203c0220c9b133472351b604154c8a71b199634",
+  "assets/ui/form/choice_sheet_2.png": "def4c0c1b045be0561d8b1dcfefed4d4c3d14c0236a85ee914455f050b63e8a4",
+  "assets/ui/form/choice_sheet_3.png": "395b954ddbe0ac96688e9f2eaa0ae3028fffc93a4c4a0c71436000ef1c188b32",
+  "assets/ui/form/controller_form.png": "454199e5f4023f523f6b67a9ad06199e210007694445e3fd684ab9bb66cce882",
+  "assets/ui/form/form_abandon.png": "44c34847de745ba23ae0b8dea2c799a9947d548fb077ed3272713094315d7aad",
+  "assets/ui/form/form_credit_warning.png": "9afb42af439f033a0879c7dd1e52847d42d69c4d751077ca01da63359649d850",
+  "assets/ui/form/form_level_1.png": "fdac24fb0228fdae0d8c02424bb3375ccbbd7c0f91194479272e7f6eeace9d9f",
+  "assets/ui/form/form_level_2.png": "6671101db75031469e2d5d4e343964be72a01b3e8ef07dd6e3f078d1f5cf7fba",
+  "assets/ui/form/form_level_3.png": "04217e478b4b63996292b8d1e16920fae0661279a731b142a684839a592aea56",
+  "assets/ui/form/form_level_tag.png": "7738e3eef6d9e70ce0950a9c93330e98b592d321cd50d551c600c789314d958f",
+  "assets/ui/form/form_report.png": "c9c5aa2fa10e99d31ff9da2231a1914158937d0a96b676410a47292a91be9c95",
+  "assets/ui/form/form_report_fail.png": "ebdd22f1b1ea407f1df3412fccb8af167ef27c741beb14dbe65b1435ab890bb1",
+  "assets/ui/form/form_tutorial.png": "494f2c794735d6d0495971aec1268aa1bf0eb5551ec0825a940b08a2710b37ab",
+  "assets/ui/form/form_tutorial_slim.png": "dbd8ae1ca1957a2442a8f40c8024978ca12eea7d3a962aa8b2d7b37fc4343aa9",
+  "assets/ui/form/form_worker.png": "348e5bacdf7a04fb6065746733ea8f4ce8578a78f91dc7ed269ae3b15e26afc1",
+  "assets/ui/form/form_worker_card.png": "6bf4b488647b91f4360a61e9d8615a4a249e664367e3bdbfcdc92cb9fca3b786",
+  "assets/ui/form/machine_sheet_penance.png": "189075ffd0b14ef51782f04d5df259ce9774f7c38514300010dabdeb48d50ccd",
+  "assets/ui/form/machine_sheet_trial.png": "8385d5731738ed4218acaac59bbd7cba1ad9caa8f57771488d56cd724267428c",
+  "assets/ui/form/machine_sheet_verdict.png": "80f145f55a71d5fbba3b7306a317c4a3b2c2a1616ab7b0e15928e759b27b9c3a",
+  "assets/ui/journal/card_1.png": "ac25100190c01d08056d0b6919415f044299fc2feb5c9eda02e21512aed91013",
+  "assets/ui/journal/card_2.png": "2483c4dec2d02a53535791c35d25f215d24fdfb543d28a274d0030d31486ed7d",
+  "assets/ui/journal/card_3.png": "0973232378891e60ebdc55376f2a239e5dbd810c1ba9b3ebb96007594315a11f",
+  "assets/ui/journal/sheet_1.png": "a1cd8a4f10bfa03c9b5e4aff920e8714f73128c53063fdd9de36b5bb123e69fc",
+  "assets/ui/journal/sheet_2.png": "baa39463469929a54eaa545f70b8992132b439c197891402b3f8d9b4057149c3",
+  "assets/ui/machines/build/permit_1.png": "6d952e1fa6480e47c571e57da6839939daa7dc774d0070f219c76896d57c7300",
+  "assets/ui/machines/build/permit_2.png": "a9c4f17479128c91a7a5e87a1f2f268a8f891d77cc067314fe90cd2aff5a0034",
+  "assets/ui/machines/build/permit_3.png": "684f1a98ae99eef2115c7caf7b6cd7467c728d8edaf5d0895be06e5099f1a185",
+  "assets/ui/machines/build/permit_4.png": "a23971e6820e8bae6c5ccded61f85a7f3667cb99d5ea5296fe94de6b8139b49f",
+  "assets/ui/menu/btn/slip_1.png": "fe9645a72db190f7c83fc802e1c4eca1c29b813035d5df099d6f099f55cb8e1c",
+  "assets/ui/menu/btn/slip_2.png": "12d8e8bced2696c62b78758d3e3c56bc91d97e27d1267094a59663fb39bee794",
+  "assets/ui/menu/btn/slip_3.png": "1a62d96ea52b160657a48032b134c1b019937be5c9a751cc22e8976f23872f11",
+  "assets/ui/menu/btn/slip_4.png": "cc8bf29e7775f171bc1f1104c386c226297d4beb927083d568136332e86f52cd",
+  "assets/ui/menu/btn/slip_large.png": "e0c13e0360a57008cc77ed6f06ee369ebfbc08ece9dec0afda406655be7efffc",
+  "assets/ui/share_track/share_board.png": "bef4a6ad70eb53e658769705b45d25c4cfecc6c523e3cff2d3c4a1fe38d59b56",
+  "assets/ui/share_track/share_card.png": "51244f179487e7f346f50a6c90b76fa30eb9aeae0f54726964b19b04a7016695",
+  "assets/ui/share_track/share_grid.png": "e1d34e5861fb7aa3af08322cf246617509e115609c5dfde4784eccdf01944071",
+  "assets/ui/share_track/share_quote.png": "0a88cce792d076106d34222f07d59465394f7b46e002441161cdd2f19e63f3c2",
+  "assets/ui/share_track/share_slip_1.png": "7833ed27e204f9679b8ba1f4f3406d14b24b18daf178efbf7755584e9e112263",
+  "assets/ui/share_track/share_slip_2.png": "94a7e90b12d0c28e3e8ccb4e7bed98860fca2ae784f88a79fb884094f4921c94",
+  "assets/ui/share_track/share_slip_3.png": "15fa3b3a4f427e9962f0c1d67e36c5acd6f8e6da280b39c73737ef7a01780037",
+  "assets/ui/shop/shop_note_tall.png": "f22a29c4f4fe7074aa2c7ebc55444cdbce24bf7434b8c7c2abddd54416282e58",
+  "assets/ui/shop/shop_note_wide.png": "4c659bfe186b13c43f8562d8e243624e272f0007eeef60580b79a9b5ab810545"
+ },
+ "assets": [
+  {
+   "id": "form_worker",
+   "file": "assets/ui/form/form_worker.png",
+   "size": [
+    600,
+    568
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_char_forms.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Okólnik przy drzwiach firmy (side_deal_leaflet.gd): papier, pasek i oderwane brzegi jak druk poziomu. Bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "shop_note_wide",
+   "file": "assets/ui/shop/shop_note_wide.png",
+   "size": [
+    620,
+    204
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+   "note": "druczek opisu towaru w sklepie pod kamieniem: pasek, nazwa, 3 linijki (ShopItemNote)",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "shop_note_tall",
+   "file": "assets/ui/shop/shop_note_tall.png",
+   "size": [
+    430,
+    256
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_shop_note.py (proceduralnie, papier druków UNDEVIL INC., 23.12.2026 – ROBOCZE)",
+   "note": "druczek opisu towaru w stałym miejscu na ścianie sklepu: pasek, nazwa, 5 linijek (ShopItemNote)",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "menu_slip_1",
+   "file": "assets/ui/menu/btn/slip_1.png",
+   "size": [
+    440,
+    66
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+   "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "menu_slip_2",
+   "file": "assets/ui/menu/btn/slip_2.png",
+   "size": [
+    440,
+    66
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+   "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "menu_slip_3",
+   "file": "assets/ui/menu/btn/slip_3.png",
+   "size": [
+    440,
+    66
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+   "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "menu_slip_4",
+   "file": "assets/ui/menu/btn/slip_4.png",
+   "size": [
+    440,
+    66
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+   "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "menu_slip_large",
+   "file": "assets/ui/menu/btn/slip_large.png",
+   "size": [
+    440,
+    100
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/menu/gen_menu_buttons.py (22.12.2026 – ROBOCZE)",
+   "note": "Kwitek UNDEVIL INC. – przycisk menu głównego (MenuSlipButton); bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "form_report",
+   "file": "assets/ui/form/form_report.png",
+   "size": [
+    800,
+    1032
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+   "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "form_report_fail",
+   "file": "assets/ui/form/form_report_fail.png",
+   "size": [
+    800,
+    1032
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_summary_art.py (proceduralnie, 22.12.2026 – ROBOCZE)",
+   "note": "Druk UNDEVIL INC. 800 px – raport ze zlecenia (SummarySheet): papier jak form_choice, bez kresek działów i tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "form_level_1",
+   "file": "assets/ui/form/form_level_1.png",
+   "size": [
+    440,
+    560
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+   "note": "Druk 1. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "form_level_2",
+   "file": "assets/ui/form/form_level_2.png",
+   "size": [
+    440,
+    560
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+   "note": "Druk 2. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "form_level_3",
+   "file": "assets/ui/form/form_level_3.png",
+   "size": [
+    440,
+    560
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+   "note": "Druk 3. poziomu trudności (LevelSheet): pasek, nazwa, trzy wiersze liczb, pole stempla.",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "form_level_tag",
+   "file": "assets/ui/form/form_level_tag.png",
+   "size": [
+    360,
+    108
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_level_forms.py (proceduralnie, 26.12.2026 – ROBOCZE)",
+   "note": "Pasek z wybranym poziomem trudności na wyborze postaci (LevelTag).",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "form_abandon",
+   "file": "assets/ui/form/form_abandon.png",
+   "size": [
+    880,
+    400
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_abandon_form.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Druk „Zerwanie zlecenia” (AbandonForm): pasek, kreski, linijki treści z lewej, pole stempla z prawej.",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "form_credit_warning",
+   "file": "assets/ui/form/form_credit_warning.png",
+   "size": [
+    880,
+    420
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_credit_hour.py warning (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Mały druk pytania przed pierwszym zleceniem (tutorial/ask_form.gd). Bez tekstów.",
+   "filter": "linear",
+   "display_scale": 1.0
+  },
+  {
+   "id": "mbuild_permit_1",
+   "file": "assets/ui/machines/build/permit_1.png",
+   "size": [
+    300,
+    568
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+   "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 1 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
+   "filter": "linear"
+  },
+  {
+   "id": "mbuild_permit_2",
+   "file": "assets/ui/machines/build/permit_2.png",
+   "size": [
+    300,
+    568
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+   "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 2 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
+   "filter": "linear"
+  },
+  {
+   "id": "mbuild_permit_3",
+   "file": "assets/ui/machines/build/permit_3.png",
+   "size": [
+    300,
+    568
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+   "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 3 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
+   "filter": "linear"
+  },
+  {
+   "id": "mbuild_permit_4",
+   "file": "assets/ui/machines/build/permit_4.png",
+   "size": [
+    300,
+    568
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_permits.py (27.12.2026 – ROBOCZE)",
+   "note": "Ekran MASZYNY v3: druk B-nn (MachinePermit), papier 4 – okno na zdjęcie, linie informacji, kreska, pole stempla.",
+   "filter": "linear"
+  },
+  {
+   "id": "choice_sheet_1",
+   "file": "assets/ui/form/choice_sheet_1.png",
+   "size": [
+    436,
+    796
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Wspólny druk wyboru na cały ekran 1 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
+   "filter": "linear"
+  },
+  {
+   "id": "choice_sheet_2",
+   "file": "assets/ui/form/choice_sheet_2.png",
+   "size": [
+    436,
+    796
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Wspólny druk wyboru na cały ekran 2 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
+   "filter": "linear"
+  },
+  {
+   "id": "choice_sheet_3",
+   "file": "assets/ui/form/choice_sheet_3.png",
+   "size": [
+    436,
+    796
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_choice_sheet.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "note": "Wspólny druk wyboru na cały ekran 3 (ChoiceSheet: perk, Ocalony, nieprawidłowości) – okno na zdjęcie, kreska, pole pieczątki.",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_verdict",
+   "file": "assets/ui/form/machine_sheet_verdict.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_trial",
+   "file": "assets/ui/form/machine_sheet_trial.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_penance",
+   "file": "assets/ui/form/machine_sheet_penance.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "Druk KARTA MASZYNY M-nn (MachineSheet): papier druków poziomów, małe zdjęcie pustej hali, dwie kreski działów; bez tekstów i cienia.",
+   "filter": "linear"
+  },
+  {
+   "id": "share_board",
+   "file": "assets/ui/share_track/share_board.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): jeden druk na cały ekran (pasek firmy, margines, oderwane brzegi)."
+  },
+  {
+   "id": "share_grid",
+   "file": "assets/ui/share_track/share_grid.png",
+   "size": [
+    1600,
+    1200
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (24.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): papier milimetrowy pola wykresu – kafel bez szwu."
+  },
+  {
+   "id": "share_slip_1",
+   "file": "assets/ui/share_track/share_slip_1.png",
+   "size": [
+    168,
+    240
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): karteczka kamienia milowego."
+  },
+  {
+   "id": "share_slip_2",
+   "file": "assets/ui/share_track/share_slip_2.png",
+   "size": [
+    168,
+    240
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): karteczka, inny papier."
+  },
+  {
+   "id": "share_slip_3",
+   "file": "assets/ui/share_track/share_slip_3.png",
+   "size": [
+    168,
+    240
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): karteczka, inny papier."
+  },
+  {
+   "id": "share_card",
+   "file": "assets/ui/share_track/share_card.png",
+   "size": [
+    560,
+    350
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): karta-druk wskazanego kamienia."
+  },
+  {
+   "id": "share_quote",
+   "file": "assets/ui/share_track/share_quote.png",
+   "size": [
+    470,
+    170
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_share_track.py (23.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Kurs udziałów (propozycja): kwit z bieżącym kursem."
+  },
+  {
+   "id": "controller_form",
+   "file": "assets/ui/form/controller_form.png",
+   "size": [
+    1040,
+    800
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_controller_visit.py (proceduralnie, 24.12.2026 – ROBOCZE)",
+   "display_scale": 1.0,
+   "filter": "linear",
+   "note": "Protokół kontroli – wersja B wejścia (porównanie w sondzie controller_visit_probe, nie w grze)."
+  },
+  {
+   "id": "form_worker_card",
+   "file": "assets/ui/form/form_worker_card.png",
+   "size": [
+    600,
+    640
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Interfejs",
+   "status": "placeholder",
+   "source": "art/v3/gen_char_forms.py (proceduralnie, 29.12.2026 – ROBOCZE)",
+   "note": "Karta postaci (CharInfoBody): druk bez linii, skracany w grze do treści. Bez tekstów.",
+   "display_scale": 1.0,
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_mech",
+   "file": "assets/ui/form/machine_sheet_trial.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_tesla",
+   "file": "assets/ui/form/machine_sheet_trial.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "pożyczony druk machine_sheet_trial; własny papier rodziny do narysowania",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_ecto",
+   "file": "assets/ui/form/machine_sheet_penance.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "pożyczony druk machine_sheet_penance; własny papier rodziny do narysowania",
+   "filter": "linear"
+  },
+  {
+   "id": "machine_sheet_seal",
+   "file": "assets/ui/form/machine_sheet_verdict.png",
+   "size": [
+    540,
+    1030
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_machine_sheet.py (proceduralnie, 22.12.2026 – ROBOCZE; docelowo grafika autora)",
+   "note": "pożyczony druk machine_sheet_verdict; własny papier rodziny do narysowania",
+   "filter": "linear"
+  },
+  {
+   "id": "form_tutorial",
+   "file": "assets/ui/form/form_tutorial.png",
+   "size": [
+    540,
+    240
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "filter": "linear",
+   "display_scale": 1.0,
+   "status": "placeholder",
+   "source": "art/v3/gen_form_tutorial.py (27.12.2026 – ROBOCZE)",
+   "note": "samouczek: druk z tekstem punktów (9-patch), pasek na UNDEVIL INC. i numer kroku (T001); band = pole napisu.",
+   "band": [
+    28,
+    18,
+    490,
+    28
+   ],
+   "patch_margin": {
+    "left": 30,
+    "top": 56,
+    "right": 24,
+    "bottom": 30
+   },
+   "content_margin": {
+    "left": 40,
+    "top": 62,
+    "right": 30,
+    "bottom": 24
+   }
+  },
+  {
+   "id": "form_tutorial_slim",
+   "file": "assets/ui/form/form_tutorial_slim.png",
+   "size": [
+    260,
+    300
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "filter": "linear",
+   "display_scale": 1.0,
+   "status": "placeholder",
+   "source": "art/v3/gen_form_tutorial.py (27.12.2026 – ROBOCZE)",
+   "note": "samouczek: wąski druk obok dużych druków (9-patch).",
+   "band": [
+    28,
+    18,
+    210,
+    28
+   ],
+   "patch_margin": {
+    "left": 30,
+    "top": 56,
+    "right": 24,
+    "bottom": 30
+   },
+   "content_margin": {
+    "left": 32,
+    "top": 60,
+    "right": 20,
+    "bottom": 24
+   }
+  },
+  {
+   "id": "deal_heaven_paper",
+   "file": "assets/sprites/v3/roj/deal_heaven_paper.png",
+   "size": [
+    420,
+    560
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "source": "three.js: art/v3/three/roj_25_12/deal_heaven/",
+   "note": "druk umowy NIMB bez tekstu; pola: side_deal_paper.gd"
+  },
+  {
+   "id": "deal_hell_paper",
+   "file": "assets/sprites/v3/roj/deal_hell_paper.png",
+   "size": [
+    420,
+    560
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "filter": "linear",
+   "display_scale": 1,
+   "status": "placeholder",
+   "source": "three.js: art/v3/three/roj_25_12/deal_hell/",
+   "note": "druk umowy Bractwo Siarki bez tekstu; pola: side_deal_paper.gd"
+  },
+  {
+   "id": "boss_splash_note",
+   "file": "assets/sprites/v3/boss_splash/boss_splash_note.png",
+   "size": [
+    1240,
+    112
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/boss_splash/gen_splash.py",
+   "filter": "linear",
+   "display_scale": 1.0,
+   "note": "druk z zapowiedzią bossa pod scenką; bez tekstów"
+  },
+  {
+   "id": "journal_sheet_1",
+   "file": "assets/ui/journal/sheet_1.png",
+   "size": [
+    600,
+    716
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_journal.py (28.12.2026)",
+   "display_scale": 1,
+   "filter": "linear",
+   "note": "arkusz statystyk Dziennika (stats_sheet.gd)"
+  },
+  {
+   "id": "journal_sheet_2",
+   "file": "assets/ui/journal/sheet_2.png",
+   "size": [
+    600,
+    716
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_journal.py (28.12.2026)",
+   "display_scale": 1,
+   "filter": "linear",
+   "note": "arkusz statystyk Dziennika (stats_sheet.gd)"
+  },
+  {
+   "id": "journal_card_1",
+   "file": "assets/ui/journal/card_1.png",
+   "size": [
+    140,
+    232
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_journal.py (28.12.2026)",
+   "display_scale": 1,
+   "filter": "linear",
+   "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
+  },
+  {
+   "id": "journal_card_2",
+   "file": "assets/ui/journal/card_2.png",
+   "size": [
+    140,
+    232
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_journal.py (28.12.2026)",
+   "display_scale": 1,
+   "filter": "linear",
+   "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
+  },
+  {
+   "id": "journal_card_3",
+   "file": "assets/ui/journal/card_3.png",
+   "size": [
+    140,
+    232
+   ],
+   "scale": 1,
+   "frames": 1,
+   "category": "Ekrany",
+   "status": "placeholder",
+   "source": "art/v3/gen_journal.py (28.12.2026)",
+   "display_scale": 1,
+   "filter": "linear",
+   "note": "kartoteka stwora w Dzienniku (creature_card.gd)"
+  }
+ ]
+}

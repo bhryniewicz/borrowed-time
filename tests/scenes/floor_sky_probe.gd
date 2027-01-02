@@ -2,7 +2,8 @@
 # base na pierwsze piętro głębi, rodzaj piętra wymuszony wagami.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     --fixed-fps 10 res://tests/scenes/floor_sky_probe.tscn -- --real --path=nimbus --shot=<plik.png>
-# --path=hell|nimbus|sulphur|wander; --lang=pl|en; bez --shot gra zostaje.
+# --path=hell|nimbus|sulphur|wander; --floor=<n> – piętro docelowe (domyślnie pierwsze pod base); --lang=pl|en;
+# bez --shot gra zostaje.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const HUB := preload("res://scripts/ui/transitions/_hub.gd")
@@ -10,7 +11,7 @@ const KEY := "phase.floor_paths.kinds.%s.weight"
 
 
 func _setup() -> void:
-	_arg.merge({"path": "nimbus", "shot": ""}, false)
+	_arg.merge({"path": "nimbus", "shot": "", "floor": "0"}, false)
 	await super._setup()
 	_hud.sign_view.clear()
 	for id: String in PhaseSystem.FloorPath.kinds():
@@ -18,7 +19,7 @@ func _setup() -> void:
 	var p := Run.phase
 	p.deep_open = true
 	p.depths_total = PhaseSystem.Depth.deep()
-	p.depth = PhaseSystem.Depth.base()
+	p.depth = maxi(PhaseSystem.Depth.base(), int(_arg["floor"]) - 1)
 	p.wave_idx = p.plan.size() - 1
 	p._open_offer()
 	await _wait(0.5)

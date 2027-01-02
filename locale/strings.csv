@@ -729,6 +729,9 @@ UI_FLOOR_NAME_5,COMPANY CHAPEL,KAPLICA ZAKŁADOWA
 UI_FLOOR_NAME_6,DISMISSALS OFFICE,DZIAŁ ZWOLNIEŃ
 UI_FLOOR_NAME_7,BOARD VAULT,SKARBIEC ZARZĄDU
 UI_FLOOR_NAME_BOTTOM,THE ABYSS,OTCHŁAŃ
+UI_FLOOR_NAME_NIMBUS_1,GRACE WAITING ROOM,POCZEKALNIA ŁASKI
+UI_FLOOR_NAME_NIMBUS_2,CLAIMS DEPARTMENT,DZIAŁ LIKWIDACJI SZKÓD
+UI_FLOOR_NAME_NIMBUS_3,HEAD CATHEDRAL,KATEDRA GŁÓWNA
 LORE_BOSS_5,"The Auditor General stamped floor five and stopped breathing, in that order. Head Office thanks you for the vacancy. The floors below were never on any plan. Please do not ask who drew them.","Audytor generalny podbił piąte piętro i przestał oddychać, w tej kolejności. Centrala dziękuje za wolny etat. Niższych pięter nie było na żadnym planie. Prosimy nie pytać, kto je narysował."
 UI_STAY_TITLE,WHAT NEXT?,CO DALEJ?
 UI_STAY_DOC_FMT,5-{n},5-{n}

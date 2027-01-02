@@ -4,6 +4,7 @@
 #   1. kadr pustej sali:  xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #      --audio-driver Dummy --path . --fixed-fps 10 res://tests/scenes/boss_mist_probe.tscn -- --hall=<png>
 #   2. klatki: jak wyżej, -- --bg=<png z 1.> --out=<kat> [--boss=<id,id>] [--limit=<s>] [--every=<n>]
+#      [--solo] (sama prawa strona, szybciej)
 #      Zapis <kat>/<boss>_<nnn>.jpg, 30 kl./s; gotowe klatki pomija, więc po `limit` sekundach można wznowić.
 extends "res://tests/scenes/boss_r1_probe.gd"
 
@@ -51,7 +52,7 @@ func _frames() -> void:
 				get_tree().quit()
 				return
 			if halves.is_empty():
-				for side in 2:
+				for side in [1] if _o.has("solo") else [0, 1]:
 					halves.append(_half(hall, side, id))
 			_advance(i + int(WARM_S * FPS))
 			await RenderingServer.frame_post_draw

@@ -1,5 +1,5 @@
 # Plansza tytułowa piętra (26.12.2026), na cały ekran: malowane tło `floorcard_*`
-# (na piętrach NIMB-u niebo, SKIES), nazwa Kręgu (bez numeru) i numer
+# (na piętrach NIMB-u niebo, SKIES, i własne nazwy pięter – LevelPaper.floor_name), nazwa Kręgu (bez numeru) i numer
 # piętra. Stoi od pierwszej klatki, tytuł dobija się jak stempel, na końcu plansza przenika w grę.
 #   play(p)  – zdarzenie `floor_transition`: pauzę piasku trzyma i zdejmuje logika, klik = `skip_transition`;
 #   start(p) – pierwsze piętro życia (tylko przy `start_title`): logika nie ma tu przejścia, więc pauzę
@@ -130,7 +130,7 @@ func _open(p: Dictionary) -> void:
 	else:
 		prepare(depth)
 	_tapes.take()
-	_set_text(_title, ScreenBanner.title_case(LevelPaper.circle_name(str(p.get("name", "")))), TITLE_PX, TITLE_MIN)
+	_set_text(_title, ScreenBanner.title_case(LevelPaper.floor_name(depth, str(p.get("name", "")))), TITLE_PX, TITLE_MIN)
 	_set_text(_number, ScreenBanner.title_case(tr("UI_FLOOR_NO_FMT").format({"n": depth})), NUMBER_PX, NUMBER_PX)
 	_t = 0.0
 	_said = false

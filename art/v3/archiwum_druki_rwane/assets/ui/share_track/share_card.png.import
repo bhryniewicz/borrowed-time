@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvf66axs2ekv6"
-path="res://.godot/imported/deal_hell_booth.png-ac09095211bf6f1b5fab2e6014e4f5bc.ctex"
+uid="uid://8utcl0cc0q48"
+path="res://.godot/imported/share_card.png-f34e1e3d0e4655d928da39036cb2d1d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/v3/roj/deal_hell_booth.png"
-dest_files=["res://.godot/imported/deal_hell_booth.png-ac09095211bf6f1b5fab2e6014e4f5bc.ctex"]
+source_file="res://art/v3/archiwum_druki_rwane/assets/ui/share_track/share_card.png"
+dest_files=["res://.godot/imported/share_card.png-f34e1e3d0e4655d928da39036cb2d1d1.ctex"]
 
 [params]
 

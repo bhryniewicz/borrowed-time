@@ -58,6 +58,21 @@ func test_dark_figures_are_brighter_and_die_without_outline() -> void:
 		assert_false(fig._mat.get_shader_parameter(&"outline"), "rozpad bez konturu")
 
 
+## Próbne przyciemnione figury (2.01.2027, art/v3/three/boss_figures/_mat/ciemniej.py): chód i postój jak w zwykłych.
+func test_darker_figures_match_the_usual_tapes() -> void:
+	for b: Dictionary in DB.bosses:
+		var usual := String(BossFigure.art_of(b))
+		var dark := usual + "_ciemny"
+		if usual == "boss_fig_iron_stoker":  # ma własny wariant: bordo
+			continue
+		assert_eq(BossFigure.art_of({"figure": dark}), StringName(dark), dark)
+		for s: String in ["idle", "walk"]:
+			var e := UiAssets.entry("%s_%s" % [dark, s])
+			for key: String in ["size", "frames", "fps", "anchor", "figure_h"]:
+				assert_eq(e[key], UiAssets.entry("%s_%s" % [usual, s])[key], "%s %s %s" % [dark, s, key])
+			assert_eq(UiAssets.sprite_frames(e["id"]).get_frame_count(UiAssets.anim_name(e["id"])), int(e["frames"]), dark)
+
+
 ## Bez bossa albo umiejętności dyspozytor nic nie otwiera i nie zgłasza błędów.
 func test_hub_without_a_boss_stays_quiet() -> void:
 	var hub: Control = autofree(HUB.new())

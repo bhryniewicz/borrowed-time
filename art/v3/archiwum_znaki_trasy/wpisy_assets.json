@@ -1,0 +1,66 @@
+[
+  {
+    "id": "route_choice_done",
+    "file": "assets/sprites/v3/roj/route_nodes_c_choice_done.png",
+    "size": [
+      128,
+      168
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "HUD",
+    "filter": "linear",
+    "display_scale": 0.45,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+    "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+  },
+  {
+    "id": "route_choice_current",
+    "file": "assets/sprites/v3/roj/route_nodes_c_choice_current.png",
+    "size": [
+      128,
+      168
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "HUD",
+    "filter": "linear",
+    "display_scale": 0.45,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+    "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+  },
+  {
+    "id": "route_choice_next",
+    "file": "assets/sprites/v3/roj/route_nodes_c_choice_next.png",
+    "size": [
+      128,
+      168
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "HUD",
+    "filter": "linear",
+    "display_scale": 0.45,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+    "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+  },
+  {
+    "id": "route_choice_locked",
+    "file": "assets/sprites/v3/roj/route_nodes_c_choice_locked.png",
+    "size": [
+      128,
+      168
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "HUD",
+    "filter": "linear",
+    "display_scale": 0.45,
+    "status": "placeholder",
+    "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
+    "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+  }
+]

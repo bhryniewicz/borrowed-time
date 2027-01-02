@@ -84,7 +84,8 @@ static func art_ids(id: StringName) -> Array[StringName]:
 	if values.is_empty():
 		return out
 	var tags := ["plate", "depth", "move", "light", "smoke", "rig", "puffs"]
-	tags.append_array((values.get("layers", []) as Array).map(func(l: Dictionary) -> String: return str(l.get("file", ""))))
+	for l: Dictionary in values.get("layers", []):
+		tags.append(str(l.get("file", "")))
 	for tag: String in tags:
 		var one := StringName("%s_%s" % [values["maps"], tag])
 		if tag != "" and not one in out and UiAssets.has_file(one):

@@ -95,7 +95,25 @@ func test_sulphur_illustration() -> void:
 	assert_eq(bg.texture, UiAssets.texture(&"deal_hell_bg"))
 	assert_true(Rect2(bg.position, bg.size).encloses(Rect2(0, 0, 1920, 1080)), "zakrywa ekran")
 	assert_false(s._rep.visible)
-	assert_true(UiAssets.has(&"deal_hell_bg_amber"))
+	assert_true(UiAssets.has(&"deal_hell_bg_light"))
+	assert_string_contains(str(UiAssets.entry(&"deal_hell_bg")["file"]), "sulphur_office_amber", "wersja siarkowa")
+
+
+## Drzwi Siarki: ta sama ilustracja w tle i za skrzydłem, bez kantorka i wycinanej postaci.
+func test_sulphur_doors_show_the_illustration() -> void:
+	_start("sulphur")
+	var s := _screen()
+	assert_true(s.at_doors())
+	var tex := UiAssets.texture(&"deal_hell_bg")
+	var shown := s.find_children("SceneBg", "TextureRect", true, false)
+	assert_eq(shown.size(), 2, "tło ekranu i widok za drzwiami")
+	for t: TextureRect in shown:
+		assert_eq(t.texture, tex)
+	assert_true(Rect2(shown[0].position, shown[0].size).encloses(Rect2(0, 0, 1920, 1080)), "tło zakrywa ekran")
+	assert_true(s.doors.is_ancestor_of(shown[1]))
+	assert_true(Rect2(shown[1].position, shown[1].size).encloses(Screen.Doors.LEAF), "zakrywa światło drzwi")
+	for id: StringName in [&"deal_hell_booth", &"deal_hell_rep"]:
+		assert_false(UiAssets.has(id), "stara grafika w archiwum: %s" % id)
 
 
 func test_sign_goes_through_logic() -> void:
@@ -115,7 +133,8 @@ func test_sign_goes_through_logic() -> void:
 func test_decline_upsets_and_leaves() -> void:
 	var s := _offer("sulphur")
 	s.refuse()
-	assert_eq(s._rep.texture, Bits.frame(&"deal_hell_rep", Bits.UPSET))
+	assert_false(s._rep.visible, "postać jest na ilustracji")
+	assert_has(range(Bits.LINES).map(func(i: int) -> String: return Bits.line("sulphur", "DECLINE", i)), s.rep_line())
 	s.hurry()
 	assert_eq(Run.side_deals.signed.size(), 0)
 	assert_ne(Run.phase.phase, PhaseSystem.EVENT)

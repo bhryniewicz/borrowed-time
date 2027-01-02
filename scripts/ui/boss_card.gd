@@ -155,7 +155,7 @@ func open(p: Dictionary) -> void:
 		title = BossIntro.name_of({"kind": kind})
 	_set_text(_boss, ScreenBanner.title_case(title), float(_text_area().size.x))
 	var depth := int(p.get("depth", 1))
-	var place := LevelPaper.circle_name(PhaseSystem.Moves.name_key(depth))
+	var place := LevelPaper.floor_name(depth)
 	_floor.text = ScreenBanner.title_case("%s · %s" % [
 		tr("UI_FLOOR_NO_FMT").format({"n": depth}), place])
 	if _splash.art != "":

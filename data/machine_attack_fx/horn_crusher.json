@@ -7,6 +7,6 @@
   },
   "strike": [
     {"kind": "script", "script": "horn_crusher", "each": "cast", "out_s": 0.15, "grip_s": 0.24, "reel_s": 0.3, "link_px": 13, "sag_px": 26, "fit_h": 130, "fit_max": 1.8},
-    {"kind": "place", "tape": "horn_chips_burst", "each": "cast", "at": "chest", "delay_s": 0.15, "fit_h": 130, "fit_max": 1.8}
+    {"kind": "place", "tape": "horn_chips_burst", "each": "cast", "at": "chest", "delay_s": 0.15, "follow": true, "fit_h": 130, "fit_max": 1.8}
   ]
 }

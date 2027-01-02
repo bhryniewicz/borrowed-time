@@ -64,6 +64,22 @@ ma plik JSON. Bez commitów.
 
    Druki zasłaniają zwykle prawą stronę: najważniejszy ruch ma być po lewej, a drobiny nie mogą przeszkadzać w czytaniu.
 
+## Ilustracje bossów (`boss_splash_*`)
+
+Pilot: `boss_splash_iron_stoker` – `data/living_art/boss_splash_iron_stoker.json` + `gen_boss_live_iron_stoker.py`.
+
+- **`"maps": "boss_live_<boss>"` w JSON jest obowiązkowe** (wpisz je przed pierwszym uruchomieniem generatora):
+  `boss_splash_<boss>_depth.png` to już mapa scenki i nie wolno jej nadpisać. Generator: `gen_boss_live_<boss>.py`,
+  w środku `Picture("boss_splash_<boss>")`; nazwy plików same wezmą się z `maps`.
+- Ekran: `scripts/ui/boss_splash.gd` ożywia każdą ilustrację z plikiem JSON. LivingArt rysuje w SubViewport, scenka
+  nakłada na to swój najazd, głębię za myszą i mgłę – `look_px` jest tam wyłączone, własne liczby mgły dawaj łagodniej.
+- Scenka trwa **6 s**, a pętla startuje zawsze od `enter_s` (domyślnie 0). Zdarzenie musi wypaść w tych 6 s: początek
+  1,5–2 s, uderzenie ok. 2,8 s, powrót przed 6 s (`"every_s": 7.5, "at_s": 1.6`). Przez pierwsze 0,7 s obraz zasłania mgła.
+- Sztandar zajmuje lewy górny róg (400×100 px ekranu), druk dół środka (x 340–1580, y od 905) – ruch ma być nad nim.
+- Prawdziwy ekran (`<boss>` = id z `data/bosses.json`; `--s` wydłuża scenkę do filmu, bez `--shots` gra zostaje):
+  `… godot … --fixed-fps 30 res://tests/scenes/boss_card_probe.tscn -- --boss=mini --id=<boss> --lang=pl --shots=$S/ekran --at=0.3,1.5,2.5,2.9,3.3,5 --click=5.2`
+  Film: `--write-movie $S/f.avi --quit-after 365` przed sceną i `--s=12` zamiast `--shots/--at/--click`.
+
 ## Dane: `data/living_art/<id>.json`
 
 JSON bez komentarzy (opis w polu `"_note"`). Wszystko poza tym, co chcesz zmienić, można pominąć.

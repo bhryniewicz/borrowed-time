@@ -1,0 +1,10 @@
+// Dawny znak „Co dalej?” (drzwi) z art/v3/three/roj_25_12/route_nodes_c/scene.js, do 02.01.2027
+/** „Co dalej?”: jedne grube drzwi w kamiennym łuku, uchylone; w szparze samo światło, nic nie zdradza, co za nimi. */
+function doors() {
+  const BOT = 19, arc = (w, top) => { const p = [[-w, BOT]]; for (let i = 0; i <= 28; i++) { const a = Math.PI * i / 28; p.push([-Math.cos(a) * w, top + w * (1 - Math.sin(a))]); } p.push([w, BOT]); return p; };
+  ext(arc(13.4, -16.4), .6, 0, 'glow', 0, 0, 0);                            // światło za drzwiami
+  ext([...arc(19.4, -22.6), ...arc(12.6, -15.6).reverse()], 4, 1.4, 'crown', 0, 0, 0, { t: 2 });
+  ext([[-12.6, BOT], ...arc(12.6, -15.6).slice(1, 17).map(([x, y]) => [x, y + Math.max(0, x + 4) * .3]), [3, 22.4]], 2, 1.6, 'wood', 0, 0, 7, { t: 2 });
+  ball(2.8, 'gold', -1.2, 4.6, 12);
+}
+  if (kind === 'choice') at(W / 2, mid + 1.2, .92, doors);

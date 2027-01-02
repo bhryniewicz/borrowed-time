@@ -1,4 +1,4 @@
-# Oferta obcej korporacji (przystanek `event` na trasie piętra), postać po lewej, druk po prawej: kantorek
+# Oferta obcej korporacji (przystanek `event` na trasie piętra), postać po lewej, druk po prawej: ilustracja
 # firmy na całym ekranie, przedstawiciel z kwestią, druki umów. Dwa kroki: drzwi (SideDealDoors, gdy logika je daje),
 # potem 2–3 druki i PODPISZ na każdym. Odmowa = przejście dalej (route/go_next.gd): klik w następny przystanek
 # na pasku trasy. Na górze sztandar i pasek trasy,
@@ -26,14 +26,8 @@ const RULE := Rect2(1500, 984, 388, 72)
 const SIGNED := Rect2(32, 892, 578, 166)  # stopka drzwi: podpisane umowy (przy drukach stoi tu przedstawiciel)
 const ROUTE_LEFT := 470.0  # za sztandarem; tyle samo wolnego z prawej
 const REP := Vector2(520, 640)
-const REP_AT := {"nimbus": Vector2(50, 272), "sulphur": Vector2(50, 212)}
-const BOOTH := Vector2(1400, 1080)
-const BOOTH_X := {"nimbus": 0.0, "sulphur": -390.0}  # Siarka: ciemny środek boazerii za postacią
-# Ilustracja autora z postacią na całym ekranie (zamiast kantorka i wycinanej postaci). Kadr powiększony tak, żeby
-# głowa i ręce stały w wolnej lewej części, a blat kończył się nad stopką.
-const SCENE_BG := {"sulphur": &"deal_hell_bg"}
-const SCENE_AT := {"sulphur": Rect2(-237, -106, 2157, 1214)}
-const DESK := Rect2(0, 884, 626, 196)  # lada wycięta z kantorka: stoi przed ilustracją firmy (Bits.SKY)
+const REP_AT := Vector2(50, 272)
+const DESK := Rect2(0, 884, 626, 196)  # lada wycięta z kantorka NIMB-u: stoi przed ilustracją firmy (Bits.SKY)
 const NOTES := Rect2(1488, 892, 408, 166)  # tabliczka pod zdaniami stopki, gdy tło jest jasne
 const NOTES_DY := 16.0  # o tyle niżej stoi wtedy pierwsze zdanie
 const FADE_S := 0.2
@@ -164,8 +158,7 @@ func _build(phase: Dictionary) -> void:
 
 
 func _build_doors(list: Array) -> void:
-	for t in Doors.backdrop(str(list[0]["firm"])):
-		_stage.add_child(t)
+	_stage.add_child(Doors.backdrop(str(list[0]["firm"])))
 	doors = Doors.new()
 	doors.setup(list)
 	doors.entered.connect(_enter)
@@ -217,9 +210,9 @@ func _build_offer(offer: Dictionary) -> void:
 	var list: Array = offer.get("deals", [])
 	_firm = str(list[0]["firm"])
 	_build_back()
-	_rep = LevelPaper.art(null, Rect2(REP_AT[_firm], REP))
+	_rep = LevelPaper.art(null, Rect2(REP_AT, REP))
 	_rep.name = "Rep"
-	_rep.visible = not SCENE_BG.has(_firm)  # na ilustracji postać już siedzi za biurkiem
+	_rep.visible = not Bits.SCENE.has(_firm)  # na ilustracji postać już siedzi za biurkiem
 	if Bits.SKY.has(_firm):
 		ScreenFit.mark(_rep, &"start", &"end")  # przy swojej ladzie
 	_stage.add_child(_rep)
@@ -238,28 +231,17 @@ func _build_offer(offer: Dictionary) -> void:
 	_build_foot(_firm)
 
 
-## Tło pod drukami: ilustracja z postacią, ilustracja świata firmy z ladą na dole albo kantorek firmy.
+## Tło pod drukami: ilustracja z postacią albo ilustracja świata firmy z ladą na dole.
 func _build_back() -> void:
-	if SCENE_BG.has(_firm):
-		var bg := LevelPaper.art(UiAssets.texture(SCENE_BG[_firm]), SCENE_AT[_firm])
-		bg.name = "SceneBg"
-		_stage.add_child(bg)
+	var scene := Bits.scene(_firm)
+	if scene != null:
+		_stage.add_child(scene)
 		return
-	var booth := UiAssets.texture(Bits.art(_firm, "booth"))
-	var sky := Bits.sky(_firm, Rect2(0, 0, 1920, 1080))
-	if sky != null:
-		_stage.add_child(sky)
-		var desk := AtlasTexture.new()
-		desk.atlas = booth
-		desk.region = DESK
-		_stage.add_child(LevelPaper.art(desk, DESK))
-		return
-	var x := float(BOOTH_X[_firm])
-	_stage.add_child(LevelPaper.art(booth, Rect2(Vector2(x, 0), BOOTH)))
-	if x < 0.0:  # ściana ciągnie się dalej w prawo odbiciem tego samego kantorka
-		var more := LevelPaper.art(booth, Rect2(Vector2(x + BOOTH.x, 0), BOOTH))
-		more.flip_h = true
-		_stage.add_child(more)
+	_stage.add_child(Bits.sky(_firm, Rect2(0, 0, 1920, 1080)))
+	var desk := AtlasTexture.new()
+	desk.atlas = UiAssets.texture(Bits.art(_firm, "booth"))
+	desk.region = DESK
+	_stage.add_child(LevelPaper.art(desk, DESK))
 
 
 ## Karteczka z kwestią; klin wskazuje mówiącego.
@@ -288,7 +270,8 @@ func _build_speech() -> void:
 
 func _talk(line: String, mood := Bits.POLITE) -> void:
 	_speech.text = line
-	_rep.texture = Bits.frame(Bits.art(_firm, "rep"), mood)
+	if _rep.visible:  # postać z ilustracji (Bits.SCENE) nie ma klatek nastroju
+		_rep.texture = Bits.frame(Bits.art(_firm, "rep"), mood)
 
 
 ## Która wersja kwestii: zmienia się z piętrem i liczbą umów, bez losowania w UI.

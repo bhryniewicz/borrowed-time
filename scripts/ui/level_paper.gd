@@ -3,6 +3,8 @@
 class_name LevelPaper
 extends RefCounted
 
+const PATH_NAME_FMT := "UI_FLOOR_NAME_%s_%d"  # własne nazwy pięter ścieżki (floor_name)
+
 static var _scaled: Dictionary = {}
 static var _stamps: Dictionary = {}  # id → odcisk (Image) przycięty do ramki
 
@@ -106,6 +108,21 @@ static func rect(r: Rect2, col: Color) -> ColorRect:
 static func circle_name(name_key: String) -> String:
 	var parts := String(TranslationServer.translate(name_key)).split(" · ")
 	return parts[parts.size() - 1]
+
+
+## Nazwa piętra `depth` dla gracza. Ścieżka pięter z własnymi nazwami (NIMB: UI_FLOOR_NAME_NIMBUS_<n>, n = które
+## piętro pod piętrem base; głębiej niż lista = ostatnia) pokazuje je zamiast zwykłych. Tylko napis: salę i układ
+## piętra dalej wybiera klucz `name_key` (FloorMoves.name_key).
+static func floor_name(depth: int, name_key := "") -> String:
+	var path := Run.phase.paths.current() if Run.phase != null else ""
+	var n := depth - PhaseSystem.Depth.base()
+	while path != "" and n > 0:
+		var own := PATH_NAME_FMT % [path.to_upper(), n]
+		var said := String(TranslationServer.translate(own))
+		if said != own:
+			return said
+		n -= 1
+	return circle_name(PhaseSystem.Moves.name_key(depth) if name_key == "" else name_key)
 
 
 ## Warunek blokady {key, args} jako zdanie: tekst w `args` to klucz tłumaczenia, `n` – numer Kręgu (rzymski).

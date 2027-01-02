@@ -58,6 +58,20 @@ func _walk(l: Dictionary) -> void:
 			before = now
 
 
+## Trasa jest rysowana kanciasto: każdy odcinek poziomy, pionowy albo pod 45° (prośba autora 02.01.2027).
+func test_roads_are_level_plumb_or_diagonal() -> void:
+	for l: Dictionary in RoomLayout.layouts():
+		var roads := {"loop": (l["loop"] as Array) + [l["loop"][0]]}
+		for id: String in l["entries"]:
+			roads[id] = l["entries"][id]["points"]
+		for id: String in roads:
+			var line: Array = roads[id]
+			for i in range(1, line.size()):
+				var d := Vector2(line[i][0], line[i][1]) - Vector2(line[i - 1][0], line[i - 1][1])
+				assert_ne(d, Vector2.ZERO, "%s %s: punkt powtórzony" % [l["id"], id])
+				assert_true(d.x == 0.0 or d.y == 0.0 or absf(d.x) == absf(d.y), "%s %s: krzywy odcinek %d" % [l["id"], id, i])
+
+
 func test_lap_and_progress() -> void:
 	var entry := RoomLayout.entry_len(&"n")
 	var loop := RoomLayout.loop_len()

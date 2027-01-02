@@ -20,7 +20,7 @@ ROOT, PO, TASMY, NASYC = L.ROOT, '_ciemny', ('idle', 'walk'), 1.2
 BOSS = {
     'boss_main': {'cien': .56, 'swiatlo': .72, 'jasne': [[28, 55, .6, .75, 1]]},
     'boss_mini': {'cien': .55, 'swiatlo': .70, 'jasne': [[22, 50, .7, .8, 1]]},
-    'boss_fig_angel_nimbus': {'cien': .58, 'swiatlo': .70, 'jasne': [[195, 230, .45, .82, 1]]},
+    'boss_fig_angel_nimbus': {'cien': .58, 'swiatlo': .70, 'jasne': [[195, 230, .45, .82, 1], [180, 240, .02, .97, 1]]},
     'boss_fig_angel_sulphur': {'cien': .64, 'swiatlo': .78, 'jasne': [[8, 50, .68, .7, 1]]},
     'boss_fig_boiler_warden': {'cien': .52, 'swiatlo': .68, 'jasne': [[85, 165, .24, .5, .96], [70, 165, .06, .88, 1]]},
     'boss_fig_overtime': {'cien': .50, 'swiatlo': .68, 'jasne': [[200, 230, .2, .84, 1]]},

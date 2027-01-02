@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TOK = {t["name"]: t["value"] for t in json.loads((ROOT / "assets/palette/tokens.json").read_text())["color"]["tokens"]}
 C = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)], float) for k, v in TOK.items() if v[0] == "#" and len(v) == 7}
 S = 8
-KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "choice", "event_nimbus", "event_sulphur", "mystery",
+KINDS = ("battle", "mini_boss", "floor_boss", "boss", "shop", "event", "portal", "event_nimbus", "event_sulphur", "mystery",
          "crystal", "gift_palm", "gift_parcel", "gift_flame", "wager", "good_horseshoe", "good_clover", "good_halo",
          "bad_warning", "bad_skull", "bad_seal", "bad_claw", "bad_gear", "bad_hourglass", "bad_eye",
          "bad_candle", "bad_horseshoe", "bad_raven", "bad_cat", "wager_coin", "regroup")
@@ -47,7 +47,7 @@ ENAMEL = {"battle": [C["void-2"], C["panel"], mid("panel", "ash-light", .5), C["
           "shop": [C["void-2"], mid("void-2", "flesh-dark", .15), mid("panel", "flesh-dark", .24), mid("panel", "flesh-dark", .42)],
           "event": [mid("void", "volt-dark", .2), mid("void-2", "volt-dark", .28), mid("panel", "volt-dark", .34), mid("panel", "volt-dark", .5)]}
 ENAMEL["mini_boss"] = ENAMEL["floor_boss"] = ENAMEL["battle"]
-ENAMEL["choice"] = ENAMEL["mystery"] = ENAMEL["battle"]
+ENAMEL["portal"] = ENAMEL["mystery"] = ENAMEL["battle"]
 ENAMEL["event_nimbus"] = ENAMEL["event"]
 ENAMEL["event_sulphur"] = ENAMEL["boss"]
 GAP, MY = .82, 47.75  # skala okienka względem listwy i jego środek (te same co w scene.js)
@@ -62,7 +62,10 @@ RAMP |= {24: [AMETHYST[0] * .55, AMETHYST[0], AMETHYST[1], (AMETHYST[1] + AMETHY
          27: IRON[1:], 28: [C["flesh-dark"], C["flesh"], mid("flesh", "bone-shade", .6), C["bone-shade"], mid("bone-shade", "bone", .4)],
          29: [C["flesh-dark"], C["flesh"], C["bone-shade"], C["bone-shade"]],
          # czarny kot (decyzja autora 31.12.2026): sierść prawie czarna, wnętrze uszu i nos o ton jaśniejsze
-         30: [C["void-deep"], C["void-deep"], C["iron-shadow"], mid("iron-shadow", "void", .6)], 31: [C["void-2"], C["panel"], mid("panel", "ash-light", .5)]}
+         30: [C["void-deep"], C["void-deep"], C["iron-shadow"], mid("iron-shadow", "void", .6)], 31: [C["void-2"], C["panel"], mid("panel", "ash-light", .5)],
+         # portal „Co dalej?” (02.01.2027): głąb, ramiona wiru, jasne serce – błękit środkowego portalu z tokenów volt
+         32: [mid("void-deep", "volt-dark", .55), mid("void-deep", "volt-dark", .85), C["volt-dark"]],
+         33: [mid("volt-dark", "volt", .7), C["volt"], C["volt"], mid("volt", "bone", .35)], 34: [mid("volt", "bone", .6), C["bone"]]}
 ENAMEL["crystal"] = [C["void"] * .7 + AMETHYST[0] * .1, C["void-2"] * .7 + AMETHYST[0] * .2, C["panel"] * .55 + AMETHYST[0] * .35,
                      C["panel"] * .45 + AMETHYST[0] * .55]
 ENAMEL["gift_palm"] = ENAMEL["gift_parcel"] = ENAMEL["gift_flame"] = ENAMEL["battle"]
@@ -185,14 +188,14 @@ def paint(d, state, mark=None):
             rgb = np.where(inner[..., None], rgb * .94, rgb)
         elif state == "done":                                             # zielone pole i ten sam znak w zieleni
             t = np.clip(lit * .85 + small * .1, 0, 1)
-            dark = np.isin(m, (8, 18, 23, 31) + ((9,) if name.endswith("_shade") else ())) & d["sym"]
+            dark = np.isin(m, (8, 18, 23, 31, 32) + ((9,) if name.endswith("_shade") else ())) & d["sym"]
             rgb[plate] = tone(SEEN_PLATE, np.clip(lit * .8 + big * .4, 0, 1)[plate])
             rgb[d["sym"]] = tone(SEEN, np.clip(t * .55 + (rgb @ LUM) / 255 * .55, 0, 1)[d["sym"]])
             rgb[dark] = C["void"]
         elif state == "locked":                                           # sama sylwetka z jaśniejszą krawędzią
             rgb[plate] = tone([C["void-deep"], C["iron-shadow"], C["void"]], np.clip(lit * .8 + big * .3, 0, 1)[plate])
             rgb[d["sym"]] = tone(FAR_SYM, np.clip(lit * .8, 0, 1)[d["sym"]])
-            rgb[np.isin(m, (8, 9, 23, 31)) & d["sym"]] = C["void-deep"]
+            rgb[np.isin(m, (8, 9, 23, 31, 32)) & d["sym"]] = C["void-deep"]
             deep = nd.distance_transform_edt(d["sym"]) / S
             shift = np.roll(d["sym"], (int(1.5 * S), int(1.1 * S)), (0, 1))
             lip = np.clip((1.7 - deep) / .6, 0, 1) * d["sym"] * np.where(shift, .3, 1)

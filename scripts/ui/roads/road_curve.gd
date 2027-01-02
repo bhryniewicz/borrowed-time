@@ -1,9 +1,9 @@
 # Kształt drogi stworów: jedno miejsce, z którego bierze go i rysunek trasy (path_glow.gd), i pozycje figur
 # (wall_view.gd). Sam obraz – logika (czas, kolejność, zasięg) zawsze liczy po łamanej z RoomLayout.
-# `shape` w danych: „sharp” (decyzja autora 01.01.2027) – kanciasta, ta sama łamana co w logice; wejście, które pod sam
-# koniec biegnie tuż obok obchodu (do `snap_px`), kładzie się na nim, żeby nie było dwóch linii. „round” – zaokrąglona,
-# jak wcześniej; punkt na łuku to średnia ważona łamanej w oknie ±`smooth_px` wokół tej samej przebytej drogi: proste
-# zostają co do piksela, naroża robią się okrągłe, a wejście wpływa w obchód po stycznej, w stronę marszu.
+# `shape` w danych: „sharp” (decyzja autora 01.01.2027) – kanciasta, ta sama łamana co w logice (odcinki w danych są
+# poziome, pionowe albo pod 45°). „round” – zaokrąglona, jak wcześniej; punkt na łuku to średnia ważona łamanej w oknie
+# ±`smooth_px` wokół tej samej przebytej drogi: proste zostają co do piksela, naroża robią się okrągłe, a wejście wpływa
+# w obchód po stycznej, w stronę marszu.
 # Liczby: balance.json `ui.path_glow.curve`.
 extends RefCounted
 
@@ -115,7 +115,7 @@ static func _entry(path_id: StringName) -> Dictionary:
 	var total := float(line["len"])
 	var join := float((_ring["at"] as PackedFloat32Array)[int(def["join"])])
 	if _sharp:
-		_entries[path_id] = {"len": total, "join": join, "line": _snapped(line)}
+		_entries[path_id] = {"len": total, "join": join, "line": line}
 		return _entries[path_id]
 	var n := maxi(1, ceili((total + _smooth) / _step))
 	var h := (total + _smooth) / n
@@ -135,34 +135,6 @@ static func _even(total: float) -> PackedFloat32Array:
 	for i in ceili(total / _step) + 1:
 		out.append(minf(i * _step, total))
 	return out
-
-
-## Ostatni odcinek wejścia, który od pewnego miejsca biegnie tuż obok obchodu (do `snap_px`), wchodzi na obchód w tym
-## miejscu i dalej leży na nim. Długość drogi zostaje ta sama, więc figury nie gubią kroku.
-static func _snapped(line: Dictionary) -> Dictionary:
-	var near := float(DB.balance.get_value(CONFIG + ".snap_px", 0.0))
-	var points: PackedVector2Array = line["points"]
-	var at: PackedFloat32Array = line["at"]
-	var total := float(line["len"])
-	var s := total
-	while s - _step > at[-2] and _ring_point(_along(line, s - _step)).distance_to(_along(line, s - _step)) < near:
-		s -= _step
-	if total - s < near * 4.0:  # zwykłe dojście pod kątem
-		return line
-	points.insert(points.size() - 1, _ring_point(_along(line, s)))
-	at.insert(at.size() - 1, s)
-	return {"points": points, "at": at, "len": total}
-
-
-## Najbliższe miejsce obchodu.
-static func _ring_point(p: Vector2) -> Vector2:
-	var points: PackedVector2Array = _ring["points"]
-	var best := points[0]
-	for i in range(1, points.size()):
-		var q := Geometry2D.get_closest_point_to_segment(p, points[i - 1], points[i])
-		if p.distance_squared_to(q) < p.distance_squared_to(best):
-			best = q
-	return best
 
 
 static func _side(h: float) -> int:

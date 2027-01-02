@@ -13688,8 +13688,8 @@
       "id": "encounter_gift_courier_roll",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier_roll.png",
       "size": [
-        98,
-        71
+        91,
+        66
       ],
       "scale": 1,
       "frames": 1,
@@ -13702,8 +13702,8 @@
       "art_box": [
         262,
         261,
-        98,
-        71
+        91,
+        66
       ]
     },
     {
@@ -21705,6 +21705,375 @@
       "note": "śmierć: przegrzanie, rozsadza kratę, kocioł wali się o posadzkę (hit_frame), komin, głowa, ręce i nogi odpadają, żar gaśnie, popiół"
     },
     {
+      "id": "boss_fig_iron_stoker_bordo",
+      "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker_bordo.png",
+      "size": [
+        129,
+        108
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_idle",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_idle.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_idle"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_walk",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_walk.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12.35,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_walk"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "loop_px": 68.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_attack",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_attack.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 16,
+      "fps": 14.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 10,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_attack"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_hit",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_hit.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 0,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_hit"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_charge",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_charge.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_charge"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_vent",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_vent.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 22,
+      "fps": 16.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 4,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_vent"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
+      "id": "boss_fig_iron_stoker_bordo_die",
+      "file": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo_die.png",
+      "category": "Animacje",
+      "size": [
+        486,
+        405
+      ],
+      "scale": 1,
+      "display_scale": 0.7849,
+      "filter": "linear",
+      "frames": 28,
+      "fps": 14.0,
+      "loop": false,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": 11,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/iron_stoker_bordo/boss_fig_iron_stoker_bordo.tres",
+      "animations": [
+        "boss_fig_iron_stoker_bordo_die"
+      ],
+      "anchor": [
+        227,
+        380
+      ],
+      "figure_h": 344,
+      "status": "placeholder",
+      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (bordo, 1.01.2027 – PRÓBA do oceny)",
+      "note": "Mroczny wariant Żelaznego Palacza: bordo. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
+    },
+    {
       "id": "boss_fig_iron_stoker_dark1",
       "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker_dark1.png",
       "size": [
@@ -24070,7 +24439,7 @@
       "walk_px_s": 35,
       "status": "ok",
       "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
-      "note": "pełznięcie w prawo całym ciałem, jeden długi skok na pętlę: ciało wyciąga się i pochyla, przód podstawy i obie dłonie chwytają posadzkę, ciało kurczy się i garbi, kolba dojeżdża z bezwładnością, tył płaszcza dociąga; zostaje ślad śluzu; podstawa i dłoń nie ślizgają się przy walk_px_s"
+      "note": "pełznięcie w prawo całym ciałem, jeden długi skok na pętlę: ciało wyciąga się i pochyla, przód podstawy i prawa dłoń chwytają posadzkę (lewa ręka cały czas uniesiona, 2.01.2027), ciało kurczy się i garbi, kolba dojeżdża z bezwładnością, tył płaszcza dociąga; zostaje ślad śluzu; podstawa i dłoń nie ślizgają się przy walk_px_s"
     },
     {
       "id": "boss_fig_distiller_attack",
@@ -31619,7 +31988,7 @@
     },
     {
       "id": "route_choice_done",
-      "file": "assets/sprites/v3/roj/route_nodes_c_choice_done.png",
+      "file": "assets/sprites/v3/roj/route_nodes_c_portal_done.png",
       "size": [
         128,
         168
@@ -31631,11 +32000,11 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+      "note": "„Co dalej?” – portal z wirem mgły (02.01.2027); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
       "id": "route_choice_current",
-      "file": "assets/sprites/v3/roj/route_nodes_c_choice_current.png",
+      "file": "assets/sprites/v3/roj/route_nodes_c_portal_current.png",
       "size": [
         128,
         168
@@ -31647,11 +32016,11 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+      "note": "„Co dalej?” – portal z wirem mgły (02.01.2027); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
       "id": "route_choice_next",
-      "file": "assets/sprites/v3/roj/route_nodes_c_choice_next.png",
+      "file": "assets/sprites/v3/roj/route_nodes_c_portal_next.png",
       "size": [
         128,
         168
@@ -31663,11 +32032,11 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+      "note": "„Co dalej?” – portal z wirem mgły (02.01.2027); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
       "id": "route_choice_locked",
-      "file": "assets/sprites/v3/roj/route_nodes_c_choice_locked.png",
+      "file": "assets/sprites/v3/roj/route_nodes_c_portal_locked.png",
       "size": [
         128,
         168
@@ -31679,7 +32048,7 @@
       "display_scale": 0.45,
       "status": "placeholder",
       "source": "three.js: art/v3/three/roj_25_12/route_nodes_c/",
-      "note": "wybór drzwi „Co dalej?”; pasek trasy piętra (scripts/ui/route/route_bar.gd)"
+      "note": "„Co dalej?” – portal z wirem mgły (02.01.2027); pasek trasy piętra (scripts/ui/route/route_bar.gd)"
     },
     {
       "id": "route_mystery_done",
@@ -34936,10 +35305,10 @@
       "display_scale": 1.29,
       "status": "ok",
       "source": "ilustracja autora, 1.01.2027 (assets/sprites/v3/encounter/sulphur_office_autor.png); art/v3/gen_sulphur_office.py",
-      "note": "tło ekranu umów Bractwa Siarki z postacią (side_deal_screen.gd), barwy lekkie; wersja siarkowa: podmienić file na sulphur_office_amber.webp; przedtem deal_hell_booth + deal_hell_rep"
+      "note": "ilustracja Bractwa Siarki z rogatą postacią, wersja siarkowa (bordo i bursztynowy żar; wybór autora 2.01.2027): tło ekranu umów (side_deal_screen.gd) oraz tło i widok za drzwiami na ekranie drzwi (side_deal_doors.gd); kadry w side_deal_bits.gd SCENE_AT i side_deal_doors.gd SCENE_VIEW. Wersja lekka: deal_hell_bg_light. Dawny kantorek i postać: art/v3/archiwum_postacie/bractwo_kantorek/"
     },
     {
-      "id": "deal_hell_bg_amber",
+      "id": "deal_hell_bg_light",
       "file": "assets/sprites/v3/encounter/sulphur_office.webp",
       "size": [
         1672,
@@ -34952,47 +35321,7 @@
       "display_scale": 1.29,
       "status": "ok",
       "source": "ilustracja autora, 1.01.2027 (assets/sprites/v3/encounter/sulphur_office_autor.png); art/v3/gen_sulphur_office.py",
-      "note": "wariant siarkowy tła deal_hell_bg (bordo i bursztynowy żar) – nieużywany, do podmiany"
-    },
-    {
-      "id": "deal_hell_booth",
-      "file": "assets/sprites/v3/roj/deal_hell_booth.png",
-      "size": [
-        1400,
-        1080
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Ekrany",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
-      "note": "stary kantorek Bractwa Siarki: od 1.01.2027 tylko ekran drzwi (side_deal_doors.gd); ekran umów ma deal_hell_bg"
-    },
-    {
-      "id": "deal_hell_rep",
-      "file": "assets/sprites/v3/roj/deal_hell_rep.png",
-      "size": [
-        520,
-        640
-      ],
-      "scale": 1,
-      "frames": 2,
-      "category": "Postacie",
-      "filter": "linear",
-      "display_scale": 1,
-      "status": "placeholder",
-      "source": "malowane 2D: art/v3/three/roj_25_12/deal_reps2/",
-      "animations": [
-        "idle",
-        "upset"
-      ],
-      "place": [
-        50,
-        210
-      ],
-      "note": "przedstawiciel Bractwo Siarki: klatka 0 uprzejmy, 1 urażony"
+      "note": "wersja lekka ilustracji deal_hell_bg (czerwień zostaje, ciemniejsza i spokojniejsza) – zapasowa, gra jej nie pokazuje; podgląd: side_deal_probe --bg=deal_hell_bg_light"
     },
     {
       "id": "deal_hell_paper",

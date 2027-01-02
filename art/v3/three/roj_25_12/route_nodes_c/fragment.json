@@ -546,8 +546,8 @@
     8
    ]
   },
-  "choice_done": {
-   "file": "assets/sprites/v3/roj/route_nodes_c_choice_done.png",
+  "portal_done": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_portal_done.png",
    "size": [
     128,
     168
@@ -563,8 +563,8 @@
     84
    ]
   },
-  "choice_current": {
-   "file": "assets/sprites/v3/roj/route_nodes_c_choice_current.png",
+  "portal_current": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_portal_current.png",
    "size": [
     128,
     168
@@ -580,8 +580,8 @@
     84
    ]
   },
-  "choice_next": {
-   "file": "assets/sprites/v3/roj/route_nodes_c_choice_next.png",
+  "portal_next": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_portal_next.png",
    "size": [
     128,
     168
@@ -597,8 +597,8 @@
     84
    ]
   },
-  "choice_locked": {
-   "file": "assets/sprites/v3/roj/route_nodes_c_choice_locked.png",
+  "portal_locked": {
+   "file": "assets/sprites/v3/roj/route_nodes_c_portal_locked.png",
    "size": [
     128,
     168
