@@ -13207,6 +13207,306 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_gift_courier_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_courier_move",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_courier_light",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_courier_depth",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_courier_hang",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_hang.png",
+      "size": [
+        53,
+        198
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        796,
+        0,
+        53,
+        198
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_chain",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_chain.png",
+      "size": [
+        74,
+        155
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        664,
+        250,
+        74,
+        155
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_loop",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_loop.png",
+      "size": [
+        110,
+        110
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        566,
+        204,
+        110,
+        110
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_roll",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_roll.png",
+      "size": [
+        110,
+        92
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        253,
+        264,
+        110,
+        92
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_pack",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_pack.png",
+      "size": [
+        270,
+        340
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        173,
+        262,
+        270,
+        340
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_torso",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_torso.png",
+      "size": [
+        340,
+        419
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        256,
+        321,
+        340,
+        419
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_scarf",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_scarf.png",
+      "size": [
+        131,
+        131
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        392,
+        403,
+        131,
+        131
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_head",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_head.png",
+      "size": [
+        141,
+        171
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        388,
+        244,
+        141,
+        171
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_hand_r",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_hand_r.png",
+      "size": [
+        67,
+        118
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        502,
+        357,
+        67,
+        118
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_hand_l",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_hand_l.png",
+      "size": [
+        84,
+        137
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        334,
+        336,
+        84,
+        137
+      ]
+    },
+    {
+      "id": "encounter_gift_courier_plate",
+      "file": "assets/sprites/v3/encounter/encounter_gift_courier_plate.webp",
+      "size": [
+        1671,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_courier.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "encounter_gift_debtor_bg",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor.webp",
       "size": [
@@ -13220,6 +13520,284 @@
       "source": "ilustracja autora, 30.12.2026 (art/v3/autor/encounter/autor_dluznik.webp); art/v3/gen_encounter_gifts.py",
       "note": "tło Daru – Stary dłużnik: bez zmian",
       "display_scale": 1.1477,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_debtor_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_debtor_move",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_debtor_light",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_debtor_depth",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_debtor_chain_b",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_chain_b.png",
+      "size": [
+        57,
+        292
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        733,
+        210,
+        57,
+        292
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_chain_a",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_chain_a.png",
+      "size": [
+        61,
+        211
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        636,
+        166,
+        61,
+        211
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_trunk",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_trunk.png",
+      "size": [
+        378,
+        502
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        227,
+        267,
+        378,
+        502
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_tail",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_tail.png",
+      "size": [
+        122,
+        172
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        233,
+        614,
+        122,
+        172
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_hem",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_hem.png",
+      "size": [
+        112,
+        247
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        473,
+        584,
+        112,
+        247
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_arm",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_arm.png",
+      "size": [
+        131,
+        162
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        535,
+        424,
+        131,
+        162
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_staff",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_staff.png",
+      "size": [
+        68,
+        326
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        581,
+        557,
+        68,
+        326
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_purse",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_purse.png",
+      "size": [
+        111,
+        159
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        570,
+        559,
+        111,
+        159
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_head",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_head.png",
+      "size": [
+        164,
+        141
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        438,
+        221,
+        164,
+        141
+      ]
+    },
+    {
+      "id": "encounter_gift_debtor_plate",
+      "file": "assets/sprites/v3/encounter/encounter_gift_debtor_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_debtor.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
