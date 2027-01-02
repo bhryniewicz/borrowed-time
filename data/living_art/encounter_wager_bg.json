@@ -79,10 +79,10 @@
     {"from": [860, 660, 90, 30], "go": [120, -300], "size": [70, 170], "n": 12, "life_s": 11, "alpha": 0.4, "light": 0.85, "seed": 2},
     {"from": [1230, 760, 220, 40], "go": [-120, -220], "size": [90, 190], "n": 12, "life_s": 12, "alpha": 0.34, "light": 0.6, "seed": 3},
     {"from": [560, 925, 520, 16], "go": [150, -100], "size": [80, 180], "n": 18, "life_s": 11, "alpha": 0.26, "rgb": [66, 30, 42], "over": true, "seed": 4},
-    {"from": [626, 384, 6, 6], "go": [40, -130], "size": [36, 150], "n": 10, "life_s": 4, "event": "toss", "delay_s": 2.75, "spread_s": 0.9, "alpha": 0.2, "rgb": [140, 78, 62], "seed": 5}
+    {"from": [626, 384, 6, 6], "go": [40, -130], "size": [36, 150], "n": 10, "life_s": 4, "event": "toss", "delay_s": 2.75, "spread_s": 0.9, "alpha": 0.2, "rgb": [140, 78, 62], "on": "coin", "seed": 5}
   ],
   "bits": [
-    {"kind": "glow", "from": [626, 388, 12, 12], "go": [0, -78], "fall": [0, 120], "fan_deg": 360, "size": [11, 4], "n": 18, "life_s": 1.7, "event": "toss", "delay_s": 2.75, "spread_s": 0.25, "alpha": 0.55, "add": 1, "rgb": [240, 180, 96], "roam_px": 26, "over": true, "seed": 0},
+    {"kind": "glow", "from": [626, 388, 12, 12], "go": [0, -78], "fall": [0, 120], "fan_deg": 360, "size": [11, 4], "n": 18, "life_s": 1.7, "event": "toss", "delay_s": 2.75, "spread_s": 0.25, "alpha": 0.55, "add": 1, "rgb": [240, 180, 96], "roam_px": 26, "on": "coin", "over": true, "seed": 0},
     {"kind": "glow", "from": [626, 389, 5, 5], "go": [0, 36], "size": [13, 4], "n": 16, "life_s": 1.1, "event": "toss", "delay_s": 0.75, "spread_s": 1.8, "alpha": 0.4, "add": 1, "rgb": [235, 170, 84], "roam_px": 10, "on": "coin", "under": "coin", "seed": 1},
     {"kind": "glow", "from": [626, 392, 22, 16], "go": [14, -110], "size": [10, 5], "n": 7, "life_s": 5, "alpha": 0.32, "add": 1, "rgb": [225, 160, 84], "roam_px": 18, "seed": 2},
     {"kind": "dust", "from": [560, 470, 420, 260], "go": [40, -90], "size": [3.5, 3.5], "n": 30, "life_s": 9, "alpha": 0.4, "light": 1.5, "roam_px": 24, "over": true, "seed": 3}

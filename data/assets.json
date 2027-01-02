@@ -35921,8 +35921,8 @@
       "id": "deal_heaven_body",
       "file": "assets/sprites/v3/encounter/deal_heaven_body.png",
       "size": [
-        495,
-        298
+        452,
+        306
       ],
       "scale": 1,
       "frames": 1,
@@ -35935,8 +35935,8 @@
       "art_box": [
         205,
         404,
-        495,
-        298
+        452,
+        306
       ]
     },
     {

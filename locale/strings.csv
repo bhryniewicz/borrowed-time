@@ -953,6 +953,9 @@ UI_BOSS_CHAIN_BRUTE_INTRO,He approves everything with his fist. The floor has al
 BOSS_CHAIN_BRUTE_SLAM,"Every {every} s he stops, raises his fist and {lead} s later hits the floor. Traps close to him stop for {s} s.","Co {every} s staje, unosi pięść i po {lead} s wali w podłogę. Pułapki blisko niego stają na {s} s."
 BOSS_CHAIN_BRUTE_RUSH,"After the blow, creatures in the room walk {pct}% faster for {s} s.",Po uderzeniu stwory w sali idą o {pct}% szybciej przez {s} s.
 BOSS_CHAIN_BRUTE_WARN,"Fist hits the floor in {lead} s. Traps in the wave: {count}, stopped for {s} s.","Za {lead} s pięść uderzy w podłogę. Pułapki w fali: {count}, staną na {s} s."
+BOSS_CHAIN_BRUTE_HUD_NEXT,Fist in {s} s,Pięść za {s} s
+BOSS_CHAIN_BRUTE_HUD_WAIT,Fist ready: no trap nearby,Pięść gotowa: brak pułapki obok
+BOSS_CHAIN_BRUTE_HUD_RUSH,"Creatures +{pct}%, {s} s","Stwory +{pct}%, {s} s"
 UI_BOSS_CENSER_PRIEST_NAME,Company Chaplain,Kapelan zakładowy
 UI_BOSS_CENSER_PRIEST_INTRO,He blesses every shift. The smoke stays in your lungs for good.,Błogosławi każdą zmianę. Dym zostaje w płucach na stałe.
 BOSS_CENSER_PRIEST_SMOKE,Every {every} s he swings the censer. Creatures in its smoke regain {pct}% life.,Co {every} s kołysze kadzielnicą. Stwory w jej dymie odzyskują {pct}% życia.

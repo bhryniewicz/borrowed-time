@@ -50,6 +50,7 @@ export function build(name, i) {
   ecto(.3, [[930, 350, 28], [975, 430, 26], [1030, 510, 20], [1066, 590, 12], [1072, 660, 2]], 9, { a: 1 });
   ecto(.5, [[905, 410, 14], [862, 470, 12], [842, 540, 8], [850, 600, 2]], 10, { a: 1 });
   ecto(.4, [[985, 540, 16], [962, 620, 14], [940, 690, 9], [948, 750, 2]], 11, { a: 1 });
+  ecto(.2, [[930, 400, 30], [975, 470, 32], [1004, 530, 24], [1008, 580, 8]], 12, { a: .9 });   // domyka lukę między smugami
 
   // --- ręce: smugi ektoplazmy od barku, na końcu długie, cienkie palce
   const SR = P(915, 330), ER = P(1040, 470), WR = P(1130, 545), TR = turn(SR, q.armR), T2 = (p) => TR(turn(ER, q.foreR)(p)), T3 = (p) => T2(turn(WR, q.curlR * .6)(p));
@@ -80,7 +81,7 @@ export function build(name, i) {
   const jag = (a, b, n, amp, sd) => Array.from({ length: n + 1 }, (_, j) => { const u = j / n, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = j && j < n ? (rnd(sd * 7.3 + j * 3.1) - .5) * 2 * amp * (j % 2 ? 1 : -.8) : 0; return [a[0] + (b[0] - a[0]) * u - (b[1] - a[1]) / L * d, a[1] + (b[1] - a[1]) * u + (b[0] - a[0]) / L * d]; });
   const bolt = (on, a, b, n, amp, sd, w) => zig(M.bolt, on ? jag(a, b, n, amp, sd) : jag([90, 1], [91, 3], n, .1, 1), 2.4, w, w * .22);
   for (let k = 0; k < 4; k++) { const sd = q.seed * 5 + k, h = 1.95 + (k - 1.5) * .62 + (rnd(sd) - .5) * .5, l = (k < 2 ? 1.5 : 1.15) * q.zap * (.8 + .5 * rnd(sd + 9)); bolt(q.zap > 0 && (k < 2 || q.zap > .65), tip, [tip[0] + C(h) * l, tip[1] + S(h) * l], 5, .17, sd, .085); }
-  const on = q.arcs > 0, w1 = T3(P(1150, 560)), w0 = L3(P(500, 424)), n0 = HD(P(885, 300));
+  const on = q.arcs > 0, w1 = T3(P(1150, 560)), w0 = L3(P(500, 424)), n0 = P(852, 345);
   bolt(on, tip, w0, 8, .32, q.seed * 3 + 1, .09); bolt(on, tip, n0, 6, .25, q.seed * 3 + 2, .08); bolt(on, n0, w1, 8, .30, q.seed * 3 + 3, .09); bolt(on && name === 'charge', w1, [tip[0] + .4, tip[1]], 9, .34, q.seed * 3 + 4, .08);
   const top = [tip[0] - .5, 12.15]; bolt(q.big > 0, tip, top, 7, .40, q.seed * 3 + 5, .26 * q.big + .02); bolt(q.big > 0, [tip[0] - .1, tip[1] + .5], [tip[0] - 2.2, tip[1] + 1.7], 5, .25, q.seed * 3 + 6, .12); bolt(q.big > 0, [tip[0], tip[1] + .6], [tip[0] + 1.9, tip[1] + 1.8], 5, .25, q.seed * 3 + 7, .12);
 

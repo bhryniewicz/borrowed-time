@@ -21,7 +21,9 @@ def farba(img, b, grupy, hx):
         fl = b.get('fl', 0.)
         f = lambda d: vn(b['c'][..., 3] * 3.2 + 5, s * .8 - d * 3, 11)
         smuga = f(fl % 1) * (1 - fl % 1) + f(fl % 1 - 1) * (fl % 1)
-        v = .60 * lam + .42 * bryla - .22 * ss(.45, 1, u) + .42 * (smuga - .5) + .02 + (glow - 1) * .55
+        x, y = b['r'][..., 0], b['r'][..., 1]                              # jasny strumień od gardła w dół (jak na ilustracji), gaśnie ku dołowi
+        nurt = np.exp(-((x - 1.15 - .30 * np.clip(7.2 - y, 0, 6)) / .55) ** 2) * ss(2.2, 5.5, y) * (1 - ss(7.6, 8.6, y))
+        v = .30 * nurt + .60 * lam + .42 * bryla - .22 * ss(.45, 1, u) + .42 * (smuga - .5) + .02 + (glow - 1) * .55
         v = blur(np.where(m, v, 0), 1.5 * K) / np.maximum(blur(w, 1.5 * K), 1e-3)
         c = np.repeat(hx(EKTO[0])[None], m.sum(), 0)
         for i, p in enumerate(PROGI):

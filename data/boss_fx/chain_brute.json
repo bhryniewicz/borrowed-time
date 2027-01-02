@@ -1,6 +1,9 @@
 {
   "note": "Naczelnik pieczęci (scripts/ui/boss_fx/chain_brute.gd) · ROBOCZE. mist: mgiełka wokół postaci – pola opisane w scripts/ui/boss_mist.gd. events: opis chwil umiejętności dla efektów (zdarzenia EventBus i pola run.phase.boss.ability.state); czasy w data/boss_abilities/chain_brute.json",
   "events": {"ability": "floor_slam", "warn": "boss_ability_announced", "hit": "boss_ability_fired", "end": "since_s >= rush_s"},
+  "fist_note": "miejsce uderzenia pięści od stóp bossa (px świata, zwrot w prawo): klatka 0 taśmy vent",
+  "fist": [101, 2],
+  "vent": {"frames": 16, "px_per_frame": 2.8125, "max_s": 1.6, "note": "taśma vent idzie z drogą bossa (45 px/s ÷ 16 kl./s), więc pięść nie jedzie po posadzce; max_s = koniec pozy, gdy boss stoi"},
   "mist": {
     "shade": "#0c0b13",
     "body": "#1f1e2c",

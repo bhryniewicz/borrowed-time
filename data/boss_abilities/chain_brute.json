@@ -6,8 +6,8 @@
   "stun_s": 3,
   "rush_mult": 1.35,
   "rush_s": 5,
-  "icon_slam": "icon_state_off",
-  "icon_rush": "icon_chip_frenzy",
+  "icon_slam": "boss_fx_chain_brute_icon",
+  "icon_rush": "boss_fx_chain_brute_icon_rush",
   "preview_slam_text_key": "BOSS_CHAIN_BRUTE_SLAM",
   "preview_rush_text_key": "BOSS_CHAIN_BRUTE_RUSH",
   "warn_text_key": "BOSS_CHAIN_BRUTE_WARN"

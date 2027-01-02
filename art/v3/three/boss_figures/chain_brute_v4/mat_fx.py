@@ -118,17 +118,16 @@ def znak(rush):
         for x, t in ((6, 0), (30, 1), (54, 2)):
             P.bryla(P.maska([(x, 16), (x + 16, 16), (x + 38, 48), (x + 16, 80), (x, 80), (x + 20, 48)]), hx(PRAD[t] if t < 2 else '#c9d8ff'), 3.4)
         return P.plik()
-    for p in ([(48, 72), (30, 80), (22, 76), (4, 88)], [(48, 72), (66, 80), (74, 75), (92, 87)], [(48, 74), (44, 84), (52, 88), (47, 95)]):
-        P.bryla(lamana(P, p, 7), TUSZ)
-        P.swiatlo(lamana(P, p, 3.6), PRAD)
-    P.bryla(P.maska([(30, 2), (68, 2), (72, 34), (26, 34)]), hx(SKORA[0]), 3.2)          # przedramię z góry
-    for y in (9, 21):
-        P.bryla(P.maska([(25, y), (73, y), (74, y + 9), (24, y + 9)]), hx(KOSC[1]), 3)   # obręcze
-    P.bryla(P.maska([(20, 36), (28, 30), (70, 30), (78, 37), (80, 60), (70, 72), (26, 72), (16, 60)]), hx(SKORA[1]), 3.4)
+    J = ['#474566', '#7c7a9e', '#b3b0d2']                                  # jaśniej niż figura: czytelna przy 30 px na ciemnej płytce
+    for p in ([(48, 74), (28, 80), (18, 75), (1, 90)], [(48, 74), (68, 80), (78, 75), (95, 90)], [(48, 76), (43, 85), (52, 88), (47, 96)]):
+        P.bryla(lamana(P, p, 9), TUSZ)
+        P.swiatlo(lamana(P, p, 5.5), PRAD)
+    P.bryla(P.maska([(24, 0), (72, 0), (76, 24), (20, 24)]), hx(J[0]), 3.4)               # przedramię z góry
+    P.bryla(P.maska([(17, 9), (79, 9), (80, 20), (16, 20)]), hx(KOSC[2]), 3.4)            # obręcz
+    P.bryla(P.maska([(10, 30), (20, 22), (76, 22), (86, 30), (90, 58), (80, 74), (16, 74), (6, 58)]), hx(J[1]), 3.8)
     for i in range(4):                                                     # palce zaciśniętej pięści
-        x = 17 + i * 15.5
-        P.bryla(P.maska([(x + 2, 50), (x + 14, 50), (x + 16, 62), (x + 12, 75), (x + 3, 75), (x, 62)]), hx(SKORA[2]), 2.8)
-    P.bryla(P.maska([(14, 44), (24, 38), (52, 46), (50, 56), (30, 56), (16, 54)]), hx(SKORA[1]), 2.8)
+        x = 7 + i * 20.5
+        P.bryla(P.maska([(x + 2, 47), (x + 18, 47), (x + 20, 62), (x + 16, 77), (x + 4, 77), (x, 62)]), hx(J[2]), 3.4)
     return P.plik()
 
 
