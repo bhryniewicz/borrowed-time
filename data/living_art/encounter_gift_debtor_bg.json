@@ -7,7 +7,8 @@
   "sway_px": 6,
   "sway_s": 7.5,
   "flow_px": 90,
-  "mist": 0.5,
+  "mist": 0.42,
+  "mist_back": 0.28,
   "events": {
     "knock": {"every_s": 15, "at_s": 5, "hits_s": [1.05, 1.95], "shake_px": 6, "flash": 0.7, "at_px": [600, 862],
       "flash_px": 130, "ripple_px": 9}
@@ -68,24 +69,24 @@
       ]}
   ],
   "lights": [
-    {"at": [627, 655], "r": 34, "force": 0.55, "halo": 0.9, "rgb": [214, 168, 96], "on": "purse", "lit": ["arm", "staff", "hem"],
-      "motion": [{"do": "hold", "light": 0.12}, {"do": "rise", "every_s": 5, "light": 0.16}, {"event": "knock", "keys": "shine", "light": 0.9}]},
-    {"at": [1083, 690], "r": 40, "force": 0.35, "rgb": "art", "motion": [{"do": "sway", "every_s": 5, "light": 0.7}, {"do": "roam", "every_s": 1.6, "light": 0.3}]},
-    {"at": [1495, 300], "r": 70, "force": 0.3, "rgb": "art", "motion": [{"do": "sway", "every_s": 7.5, "light": 0.8}, {"do": "roam", "every_s": 2.2, "light": 0.25}]}
+    {"at": [627, 655], "r": 27, "force": 0.5, "halo": 1.3, "rgb": [226, 152, 84], "on": "purse", "lit": ["arm", "staff", "hem"],
+      "motion": [{"do": "hold", "light": 0.12}, {"do": "rise", "every_s": 5, "light": 0.16}, {"event": "knock", "keys": "shine", "light": 0.75}]},
+    {"at": [1083, 690], "r": 40, "force": 0.35, "rgb": "art", "motion": [{"do": "hold", "light": 0.5}, {"do": "sway", "every_s": 5, "light": 0.5}, {"do": "roam", "every_s": 1.6, "light": 0.3}]},
+    {"at": [1495, 300], "r": 70, "force": 0.3, "rgb": "art", "motion": [{"do": "hold", "light": 0.5}, {"do": "sway", "every_s": 7.5, "light": 0.5}, {"do": "roam", "every_s": 2.2, "light": 0.25}]}
   ],
   "smoke": [
     {"from": [560, 820, 150, 40], "go": [60, -430], "size": [70, 180], "n": 15, "life_s": 11, "alpha": 0.42, "light": 1.0, "seed": 0},
     {"from": [270, 720, 30, 60], "go": [-40, -420], "size": [50, 130], "n": 9, "life_s": 12, "alpha": 0.4, "light": 1.0, "seed": 1},
-    {"from": [740, 840, 90, 30], "go": [190, -260], "size": [70, 180], "n": 10, "life_s": 12, "alpha": 0.32, "light": 0.72, "seed": 2},
-    {"from": [420, 890, 330, 22], "go": [190, -60], "size": [60, 150], "n": 15, "life_s": 10, "alpha": 0.5, "light": 0.95, "seed": 3, "over": true},
-    {"from": [594, 352, 3, 3], "go": [95, -22], "size": [8, 44], "n": 8, "life_s": 2.6, "burst_s": 5, "at_s": 1, "alpha": 0.5, "light": 1.25, "on": "head", "seed": 4, "over": true},
+    {"from": [790, 840, 80, 30], "go": [170, -260], "size": [70, 180], "n": 10, "life_s": 12, "alpha": 0.32, "light": 0.88, "seed": 2},
+    {"from": [420, 912, 330, 14], "go": [190, -40], "size": [45, 95], "n": 18, "life_s": 10, "alpha": 0.42, "light": 0.95, "seed": 3, "over": true},
+    {"from": [594, 352, 3, 3], "go": [95, -22], "size": [16, 64], "n": 9, "life_s": 3, "burst_s": 5, "at_s": 1, "alpha": 0.3, "light": 1.15, "on": "head", "seed": 4, "over": true},
     {"from": [600, 866, 14, 3], "go": [-120, -34], "size": [14, 75], "n": 8, "life_s": 2.4, "event": "knock", "delay_s": 1.95, "spread_s": 0.12, "alpha": 0.55, "light": 1.25, "seed": 5, "over": true},
     {"from": [600, 866, 14, 3], "go": [130, -30], "size": [14, 75], "n": 8, "life_s": 2.4, "event": "knock", "delay_s": 1.95, "spread_s": 0.12, "alpha": 0.55, "light": 1.25, "seed": 6, "over": true},
     {"from": [600, 866, 30, 3], "go": [0, -40], "size": [12, 50], "n": 6, "life_s": 1.5, "event": "knock", "delay_s": 1.05, "spread_s": 0.1, "alpha": 0.45, "light": 1.2, "seed": 7, "over": true}
   ],
   "bits": [
     {"kind": "dust", "from": [520, 560, 300, 330], "go": [40, -130], "size": [2.5, 3.5], "n": 34, "life_s": 9, "alpha": 0.55, "light": 2.0, "roam_px": 26, "over": true, "seed": 0},
-    {"kind": "dust", "from": [627, 700, 20, 5], "go": [8, 20], "fall": [4, 170], "size": [3.6, 3.6], "n": 7, "life_s": 0.75, "event": "knock", "delay_s": 2.0, "spread_s": 0.9, "alpha": 1, "add": 0.6, "rgb": [232, 188, 112], "over": true, "seed": 1},
-    {"kind": "spark", "from": [625, 868, 26, 2], "go": [0, -34], "fall": [0, 40], "fan_deg": 75, "size": [2, 1.4], "n": 12, "life_s": 0.8, "event": "knock", "delay_s": 2.4, "spread_s": 1.1, "alpha": 0.9, "add": 0.8, "rgb": [232, 188, 112], "over": true, "seed": 2}
+    {"kind": "dust", "from": [627, 700, 20, 5], "go": [8, 20], "fall": [4, 170], "size": [9, 9], "n": 9, "life_s": 0.75, "event": "knock", "delay_s": 2.0, "spread_s": 0.9, "alpha": 1, "add": 0.6, "rgb": [232, 188, 112], "over": true, "seed": 1},
+    {"kind": "dust", "from": [632, 868, 26, 2], "go": [0, -40], "fall": [0, 42], "fan_deg": 75, "size": [7, 5], "n": 12, "life_s": 0.8, "event": "knock", "delay_s": 2.4, "spread_s": 1.1, "alpha": 0.9, "add": 0.8, "rgb": [232, 188, 112], "over": true, "seed": 2}
   ]
 }

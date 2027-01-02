@@ -13175,6 +13175,306 @@
       "filter": "linear"
     },
     {
+      "id": "encounter_gift_cleaner_smoke",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_cleaner_move",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_cleaner_light",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_cleaner_depth",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "encounter_gift_cleaner_banner",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_banner.png",
+      "size": [
+        156,
+        276
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        132,
+        0,
+        156,
+        276
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_chain",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_chain.png",
+      "size": [
+        92,
+        378
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        338,
+        0,
+        92,
+        378
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_cart",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_cart.png",
+      "size": [
+        382,
+        460
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        750,
+        423,
+        382,
+        460
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_towel",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_towel.png",
+      "size": [
+        125,
+        189
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        877,
+        573,
+        125,
+        189
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_head",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_head.png",
+      "size": [
+        187,
+        203
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        512,
+        156,
+        187,
+        203
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_elbow",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_elbow.png",
+      "size": [
+        141,
+        284
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        652,
+        364,
+        141,
+        284
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_arm",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_arm.png",
+      "size": [
+        127,
+        280
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        363,
+        318,
+        127,
+        280
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_mop",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_mop.png",
+      "size": [
+        153,
+        619
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        433,
+        191,
+        153,
+        619
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_mophead",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_mophead.png",
+      "size": [
+        178,
+        123
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        460,
+        759,
+        178,
+        123
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_hand",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_hand.png",
+      "size": [
+        85,
+        102
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        435,
+        328,
+        85,
+        102
+      ]
+    },
+    {
+      "id": "encounter_gift_cleaner_plate",
+      "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_cleaner.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "regroup_bg",
       "file": "assets/sprites/v3/encounter/encounter_gift_cleaner.webp",
       "size": [
@@ -13340,8 +13640,8 @@
       "id": "encounter_gift_courier_roll",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier_roll.png",
       "size": [
-        110,
-        92
+        98,
+        71
       ],
       "scale": 1,
       "frames": 1,
@@ -13352,18 +13652,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        253,
-        264,
-        110,
-        92
+        262,
+        261,
+        98,
+        71
       ]
     },
     {
       "id": "encounter_gift_courier_pack",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier_pack.png",
       "size": [
-        270,
-        340
+        273,
+        327
       ],
       "scale": 1,
       "frames": 1,
@@ -13374,18 +13674,18 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        173,
-        262,
-        270,
-        340
+        171,
+        275,
+        273,
+        327
       ]
     },
     {
       "id": "encounter_gift_courier_torso",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier_torso.png",
       "size": [
-        340,
-        419
+        341,
+        409
       ],
       "scale": 1,
       "frames": 1,
@@ -13397,9 +13697,9 @@
       "filter": "linear",
       "art_box": [
         256,
-        321,
-        340,
-        419
+        331,
+        341,
+        409
       ]
     },
     {
@@ -13428,7 +13728,7 @@
       "id": "encounter_gift_courier_head",
       "file": "assets/sprites/v3/encounter/encounter_gift_courier_head.png",
       "size": [
-        141,
+        137,
         171
       ],
       "scale": 1,
@@ -13442,7 +13742,7 @@
       "art_box": [
         388,
         244,
-        141,
+        137,
         171
       ]
     },
@@ -13634,8 +13934,8 @@
       "id": "encounter_gift_debtor_trunk",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor_trunk.png",
       "size": [
-        378,
-        502
+        391,
+        504
       ],
       "scale": 1,
       "frames": 1,
@@ -13646,10 +13946,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        227,
-        267,
-        378,
-        502
+        234,
+        265,
+        391,
+        504
       ]
     },
     {
@@ -15086,8 +15386,8 @@
       "id": "encounter_gift_mentor_head",
       "file": "assets/sprites/v3/encounter/encounter_gift_mentor_head.png",
       "size": [
-        218,
-        189
+        351,
+        265
       ],
       "scale": 1,
       "frames": 1,
@@ -15098,10 +15398,10 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        429,
-        326,
-        218,
-        189
+        353,
+        324,
+        351,
+        265
       ]
     },
     {
@@ -15109,7 +15409,7 @@
       "file": "assets/sprites/v3/encounter/encounter_gift_mentor_arm_r.png",
       "size": [
         197,
-        329
+        320
       ],
       "scale": 1,
       "frames": 1,
@@ -15120,18 +15420,62 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        608,
-        539,
+        612,
+        545,
         197,
-        329
+        320
       ]
     },
     {
       "id": "encounter_gift_mentor_arm_l",
       "file": "assets/sprites/v3/encounter/encounter_gift_mentor_arm_l.png",
       "size": [
-        210,
-        332
+        199,
+        325
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        246,
+        522,
+        199,
+        325
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_hand_r",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_r.png",
+      "size": [
+        112,
+        117
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        726,
+        527,
+        112,
+        117
+      ]
+    },
+    {
+      "id": "encounter_gift_mentor_hand_l",
+      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_l.png",
+      "size": [
+        116,
+        112
       ],
       "scale": 1,
       "frames": 1,
@@ -15143,53 +15487,9 @@
       "filter": "linear",
       "art_box": [
         241,
-        520,
-        210,
-        332
-      ]
-    },
-    {
-      "id": "encounter_gift_mentor_hand_r",
-      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_r.png",
-      "size": [
-        118,
-        119
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
-      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "art_box": [
-        725,
-        521,
-        118,
-        119
-      ]
-    },
-    {
-      "id": "encounter_gift_mentor_hand_l",
-      "file": "assets/sprites/v3/encounter/encounter_gift_mentor_hand_l.png",
-      "size": [
-        110,
-        118
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "placeholder",
-      "source": "art/v3/living_art/gen_encounter_gift_mentor.py",
-      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
-      "display_scale": 1.0,
-      "filter": "linear",
-      "art_box": [
-        243,
-        502,
-        110,
-        118
+        511,
+        116,
+        112
       ]
     },
     {

@@ -5,35 +5,55 @@ import sys
 
 import numpy as np
 
-from kit import Picture, blur, grown
+from kit import Picture, blur, fill_in, grown, inner, smooth
 
-P = Picture("encounter_gift_mentor_bg")
+
+class SoftPicture(Picture):
+    """Własne krycie brzegu: liniowe w całym miękkim pasie (`edge` px od obrysu), bez ucinania półcienia – inaczej
+    wokół ruszającej się części zostaje jasna albo ciemna kreska."""
+
+    def _matte(self, m, back, under, edge, feather):
+        core = grown(m, -feather)
+        ink = fill_in(self.plate, 1 - core)
+        gap = back - ink
+        a = np.sum((back - self.plate) * gap, -1) / np.maximum(np.sum(gap * gap, -1), 1)
+        weak = blur(1 - smooth(16, 36, np.linalg.norm(gap, axis=-1)), 3)  # ciemne na ciemnym: brzeg z obrysu
+        a = np.clip(a, 0, 1) * (1 - weak) + blur(m, 6) * weak
+        a = np.maximum(a, blur(core, 2)) * smooth(0, 1, inner(grown(m, edge), edge))
+        col = (self.plate - under * (1 - a[..., None])) / np.maximum(a, 0.02)[..., None]
+        trust = smooth(0.35, 0.8, a)[..., None]
+        return np.clip(col, 0, 255) * trust + ink * (1 - trust), a
+
+
+P = SoftPicture("encounter_gift_mentor_bg")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 
 BODY = P.poly([(540, 328), (512, 342), (494, 376), (462, 430), (400, 490), (360, 548), (333, 558), (318, 540), (285, 522),
                (258, 536), (268, 566), (296, 582), (290, 650), (276, 760), (250, 941), (705, 941), (765, 830), (784, 760),
                (790, 700), (778, 622), (782, 600), (808, 588), (822, 558), (784, 542), (752, 566), (735, 588), (705, 586),
                (656, 500), (612, 452), (590, 385), (572, 346)])
-HAND_L = [(350, 548), (332, 553), (320, 536), (300, 524), (282, 516), (276, 524), (256, 530), (256, 560), (272, 576), (294, 588),
-          (300, 606), (350, 606)]
-HAND_R = [(728, 584), (742, 582), (752, 560), (772, 544), (790, 536), (796, 550), (822, 550), (826, 568), (808, 594), (786, 606),
-          (780, 626), (728, 626)]
+HAND_L = [(350, 552), (334, 556), (321, 538), (301, 529), (284, 520), (280, 526), (285, 538), (274, 540), (262, 532), (258, 537),
+          (263, 554), (268, 565), (278, 575), (294, 584), (300, 606), (350, 606)]
+HAND_R = [(728, 588), (742, 583), (752, 561), (770, 548), (789, 540), (792, 548), (784, 562), (800, 562), (819, 556), (822, 562),
+          (812, 579), (800, 592), (783, 601), (778, 626), (728, 626)]
 ARM_L = [(425, 545), (385, 540), (362, 552), (340, 556), (324, 548), (300, 560), (290, 582), (297, 596), (290, 640), (280, 700),
          (272, 760), (262, 830), (430, 830)]
 ARM_R = [(640, 560), (680, 568), (702, 584), (724, 588), (746, 578), (768, 580), (786, 600), (776, 622), (784, 670), (792, 720),
          (786, 770), (766, 850), (620, 850)]
-HEAD = [(541, 328), (512, 342), (498, 370), (480, 400), (460, 432), (452, 444), (450, 520), (640, 520), (616, 460), (609, 446),
-        (597, 412), (583, 368), (570, 345)]
+HEAD = [(541, 328), (512, 342), (498, 370), (480, 400), (462, 432), (436, 444), (424, 458), (408, 468), (400, 490), (384, 510), (366, 545),
+        (366, 600), (700, 600), (690, 565), (668, 528), (656, 505), (655, 484), (634, 468), (612, 454), (609, 440), (597, 412),
+        (583, 368), (570, 345)]
 TORSO = blur(P.poly([(395, 500), (372, 560), (366, 640), (350, 740), (318, 860), (290, 941), (720, 941), (742, 860), (722, 740),
                      (700, 650), (690, 590), (655, 505)]), 7)
-SHOULDERS = blur(P.poly([(450, 452), (500, 462), (590, 466), (620, 460), (700, 590), (700, 800), (380, 800), (395, 495)]), 5)
+SHOULDERS = blur(P.poly([(440, 490), (500, 470), (590, 474), (640, 510), (672, 570), (700, 620), (700, 800), (380, 800), (380, 600),
+                         (405, 530)]), 8)
 AROUND = grown(BODY, 14)  # stąd nie brać barwy mgły
 
-P.cut("hand_l", HAND_L, avoid=AROUND, behind=P.poly(ARM_L) * (P.X > 312), edge=7, feather=4)
-P.cut("hand_r", HAND_R, avoid=AROUND, behind=P.poly(ARM_R) * (P.X < 764), edge=7, feather=4)
-P.cut("arm_l", ARM_L, avoid=AROUND, behind=TORSO, edge=9, feather=6)
-P.cut("arm_r", ARM_R, avoid=AROUND, behind=TORSO, edge=9, feather=6)
-P.cut("head", HEAD, avoid=AROUND, behind=SHOULDERS, edge=8, feather=6)
+P.cut("hand_l", HAND_L, avoid=AROUND, behind=P.poly(ARM_L) * (P.X > 312), edge=13, feather=5, grow=15)
+P.cut("hand_r", HAND_R, avoid=AROUND, behind=P.poly(ARM_R) * (P.X < 764), edge=13, feather=5, grow=15)
+P.cut("arm_l", ARM_L, avoid=AROUND, behind=TORSO, edge=13, feather=9, grow=15)
+P.cut("arm_r", ARM_R, avoid=AROUND, behind=TORSO, edge=13, feather=9, grow=15)
+P.cut("head", HEAD, avoid=AROUND, behind=SHOULDERS, edge=13, feather=9, grow=15)
 
 BOOKS_L = P.poly([(0, 350), (70, 375), (92, 500), (165, 520), (172, 600), (212, 630), (216, 720), (190, 790), (140, 941), (0, 941)])
 BOOKS_R = P.poly([(1671, 325), (1560, 335), (1490, 380), (1500, 580), (1410, 610), (1390, 560), (1310, 565), (1305, 740), (1420, 790),

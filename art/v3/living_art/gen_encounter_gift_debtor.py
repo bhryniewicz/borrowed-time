@@ -3,9 +3,10 @@
 # Starzec chwieje się na nogach, w dłoni laska i przywiązana sakiewka; za nim łańcuchy, wokół fioletowa mgła.
 import sys
 
+import cv2
 import numpy as np
 
-from kit import Picture, grown
+from kit import Picture, blur, fill_in, grown
 
 P = Picture("encounter_gift_debtor_bg")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
@@ -31,7 +32,7 @@ AREA = P.poly([(236, 575), (236, 480), (246, 440), (258, 380), (300, 352), (322,
                (580, 815), (600, 858), (360, 852), (336, 795), (236, 800), (236, 712), (270, 640), (268, 580)])
 GROUND = P.poly([(0, 250), (110, 262), (155, 280), (160, 400), (188, 430), (190, 550), (232, 570), (232, 700), (258, 715),
                  (260, 790), (350, 800), (372, 850), (500, 858), (605, 872), (860, 896), (1100, 941), (0, 941)])
-LEGS = P.poly([(338, 735), (420, 660), (480, 700), (515, 765), (495, 815), (482, 840), (500, 858), (370, 856), (336, 800)])
+LEGS = P.poly([(338, 735), (420, 660), (500, 680), (540, 730), (540, 790), (500, 812), (482, 840), (500, 858), (370, 856), (336, 800)])
 ARCH = P.poly([(200, 0), (1040, 0), (1060, 210), (1150, 380), (1222, 420), (1225, 560), (1050, 760), (820, 740), (690, 765),
                (690, 870), (690, 610), (815, 540), (800, 440), (815, 360), (812, 260), (780, 200), (680, 150), (520, 110),
                (400, 100), (330, 130), (290, 210), (280, 370), (200, 560)])
@@ -45,14 +46,23 @@ body = np.maximum(P.dark(AREA, 50), P.poly([(300, 380), (540, 360), (560, 420), 
                                             (290, 600)]))
 staff = P.poly(STAFF)
 P.cut("head", HEAD, behind=SHOULDERS)
-P.cut("purse", PURSE, behind=staff)
-P.cut("staff", staff, avoid=GROUND)
+P.cut("purse", PURSE, behind=np.maximum(staff, P.poly(ARM)))
+P.cut("staff", staff, behind=GROUND)
 P.cut("arm", ARM, behind=body * (P.X < 578))
 hem = P.poly(HEM)
 P.cut("hem", hem, behind=LEGS, avoid=GROUND)
-P.cut("tail", TAIL, behind=LEGS, avoid=GROUND)
-trunk = np.maximum(body * (P.Y < 800), SHOULDERS * (P.Y > 300) * (P.X < 570))
+P.cut("tail", TAIL, behind=np.maximum(LEGS, GROUND))
+# tułów: wszystko, co z postaci zostało ciemne na płycie po zdjęciu głowy, ręki i poł płaszcza
+left = blur(cv2.cvtColor(np.uint8(P.plate), cv2.COLOR_BGR2GRAY), 1.2)
+trunk = np.float32(left < 52) * np.maximum.reduce([AREA, P.poly(HEAD), P.poly(ARM)]) * (P.Y < 800) * (1 - GROUND)
+trunk = cv2.morphologyEx(np.uint8(trunk), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+trunk = np.float32(cv2.morphologyEx(trunk, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))
 P.cut("trunk", trunk, avoid=np.maximum(LEGS, GROUND))
+# brzeg wycinków w barwie ich wnętrza: w ruchu, na ściemniałej mgle, nie świeci jasna obwódka
+for i, (name, rgb, a) in enumerate(P.layers):
+    core = grown(a > 0.97, -3)
+    k = blur(1 - grown(core, 1), 1)[..., None]
+    P.layers[i] = (name, rgb * (1 - k) + fill_in(rgb, 1 - core) * k, a)
 P.cut("chain_a", P.line([(666, 130), (666, 350)], 46), kind="haze")
 P.cut("chain_b", P.line([(762, 185), (762, 474)], 42), kind="haze")
 
@@ -65,5 +75,5 @@ P.mist(up=np.maximum(fog, P.poly([(110, 0), (205, 0), (205, 560), (160, 400)])),
        side=P.poly([(1040, 0), (1290, 0), (1290, 560), (1225, 560), (1150, 380)]),
        hold=[GROUND, grown(LEGS, 6), ARCH, RIGHT, PILLARS])
 P.shine((1 - GROUND) * (1 - RIGHT) * (1 - PILLARS) * (1 - LEGS))
-P.smoke_room((GROUND, 0.72), (RIGHT, 0.6), (ARCH, 0.35), (PILLARS, 0.6))
+P.smoke_room((GROUND, 0.72), (grown(LEGS, 4), 0.85), (RIGHT, 0.6), (ARCH, 0.35), (PILLARS, 0.6))
 P.save(OUT)

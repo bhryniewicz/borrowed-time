@@ -45,12 +45,6 @@
         {"do": "sway", "every_s": 6, "deg": 2.4},
         {"do": "sway", "every_s": 1.875, "event": "hitch", "keys": "rattle", "deg": 2.6}]},
     {"name": "waist", "pivot": [440, 720], "depth": 0.56, "motion": "body"},
-    {"name": "roll", "file": "roll", "parent": "waist", "attach": [330, 400], "pivot": [340, 320], "breath_at": [330, 350],
-      "motion": [
-        {"do": "sway", "every_s": 7.5, "phase": -0.1, "deg": 2, "hush": ["hitch", "away"]},
-        {"event": "hitch", "keys": "sag", "deg": -3, "px": [-3, 7]},
-        {"event": "hitch", "keys": "crouch", "px": [0, 4]},
-        {"event": "hitch", "keys": "roll", "deg": 8, "px": [0, -38]}]},
     {"name": "pack", "file": "pack", "parent": "waist", "attach": [330, 400], "pivot": [350, 400], "breath_at": [330, 350],
       "motion": [
         {"do": "sway", "every_s": 7.5, "phase": -0.08, "deg": 1.4, "hush": ["hitch", "away"]},
@@ -58,6 +52,12 @@
         {"event": "hitch", "keys": "crouch", "deg": -1.5, "px": [0, 5]},
         {"event": "hitch", "keys": "fly", "deg": 5, "px": [3, -27]},
         {"event": "hitch", "keys": "land", "px": [-1, 5], "grow": [0.02, -0.035]}]},
+    {"name": "roll", "file": "roll", "parent": "waist", "attach": [330, 400], "pivot": [340, 320], "breath_at": [330, 350],
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "phase": -0.1, "deg": 2, "hush": ["hitch", "away"]},
+        {"event": "hitch", "keys": "sag", "deg": -3, "px": [-3, 7]},
+        {"event": "hitch", "keys": "crouch", "px": [0, 4]},
+        {"event": "hitch", "keys": "roll", "deg": 8, "px": [0, -38]}]},
     {"name": "torso", "file": "torso", "pivot": [440, 720], "hinge": [440, 735, 440, 615], "depth": 0.56, "motion": "body"},
     {"name": "scarf", "file": "scarf", "parent": "torso", "attach": [456, 430], "pivot": [456, 410], "hinge": [456, 408, 456, 445],
       "cloth": {"pin": [456, 410, 456, 520], "px": [7, 2], "every_s": 3.75, "waves": 0.4},
@@ -104,14 +104,17 @@
     {"from": [490, 372, 5, 5], "go": [95, 22], "size": [9, 46], "n": 7, "life_s": 2.6, "burst_s": 5, "at_s": 2.4, "alpha": 0.4, "light": 0.8,
       "out": 1, "on": "head", "over": true, "seed": 3},
     {"from": [270, 330, 80, 30], "go": [-26, -120], "size": [24, 110], "n": 12, "life_s": 3.6, "event": "hitch", "delay_s": 1.48,
-      "spread_s": 0.25, "alpha": 0.5, "light": 0.75, "over": true, "seed": 2},
+      "spread_s": 0.25, "alpha": 0.36, "light": 0.62, "over": true, "seed": 2},
     {"from": [450, 850, 130, 8], "go": [40, -70], "size": [30, 130], "n": 12, "life_s": 3.6, "event": "hitch", "delay_s": 1.5,
-      "spread_s": 0.25, "alpha": 0.5, "light": 0.8, "over": true, "seed": 0}
+      "spread_s": 0.25, "alpha": 0.4, "light": 0.7, "over": true, "seed": 0}
   ],
   "bits": [
-    {"kind": "paper", "from": [325, 285, 40, 8], "go": [300, -190], "fall": [60, 560], "size": [13, 13], "n": 6, "life_s": 5.5,
-      "event": "hitch", "delay_s": 1.25, "spread_s": 0.5, "alpha": 0.95, "rgb": [176, 190, 150], "turns": 0.7, "flips": 2.5,
-      "roam_px": 26, "over": true},
+    {"kind": "paper", "from": [335, 300, 60, 14], "go": [300, -330], "fall": [70, 520], "size": [12, 12], "n": 5, "life_s": 6,
+      "event": "hitch", "delay_s": 1.1, "spread_s": 0.9, "alpha": 0.9, "rgb": [140, 156, 120], "turns": 0.8, "flips": 2.5,
+      "roam_px": 48, "under": "pack", "seed": 1},
+    {"kind": "paper", "from": [520, 300, 70, 30], "go": [180, -60], "fall": [60, 590], "size": [14, 14], "n": 3, "life_s": 6,
+      "event": "hitch", "delay_s": 1.5, "spread_s": 1.2, "alpha": 0.95, "rgb": [140, 156, 120], "turns": 0.7, "flips": 2,
+      "roam_px": 50, "under": "pack", "seed": 2},
     {"kind": "dust", "from": [270, 400, 90, 130], "go": [-10, 60], "fall": [0, 190], "size": [3, 3], "n": 26, "life_s": 2.8,
       "event": "hitch", "delay_s": 1.5, "spread_s": 0.3, "alpha": 0.6, "light": 1.1, "roam_px": 8, "over": true},
     {"kind": "dust", "from": [520, 480, 360, 300], "go": [60, -80], "size": [3, 3], "n": 30, "life_s": 9, "alpha": 0.4, "light": 1.4,
