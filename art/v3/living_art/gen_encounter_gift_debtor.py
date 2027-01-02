@@ -6,7 +6,7 @@ import sys
 import cv2
 import numpy as np
 
-from kit import Picture, blur, fill_in, grown
+from kit import Picture, blur, fill_in, grown, smooth
 
 P = Picture("encounter_gift_debtor_bg")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
@@ -59,8 +59,11 @@ trunk = cv2.morphologyEx(np.uint8(trunk), cv2.MORPH_CLOSE, np.ones((9, 9), np.ui
 trunk = np.float32(cv2.morphologyEx(trunk, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))
 P.cut("trunk", trunk, avoid=np.maximum(LEGS, GROUND))
 # brzeg wycinków w barwie ich wnętrza: w ruchu, na ściemniałej mgle, nie świeci jasna obwódka
+# (postać ma jasność do ~52, mgła za nią od ~70)
+light = cv2.cvtColor(np.uint8(P.art), cv2.COLOR_BGR2GRAY)
 for i, (name, rgb, a) in enumerate(P.layers):
-    core = grown(a > 0.97, -3)
+    a = a * (1 - smooth(54, 72, np.float32(light)))
+    core = grown((a > 0.97) & (light < 53), -2)
     k = blur(1 - grown(core, 1), 1)[..., None]
     P.layers[i] = (name, rgb * (1 - k) + fill_in(rgb, 1 - core) * k, a)
 P.cut("chain_a", P.line([(666, 130), (666, 350)], 46), kind="haze")

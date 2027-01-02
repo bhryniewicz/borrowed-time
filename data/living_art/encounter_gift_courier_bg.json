@@ -101,7 +101,7 @@
     {"from": [650, 862, 90, 12], "go": [360, -10], "size": [60, 180], "n": 14, "life_s": 10, "alpha": 0.42, "light": 0.72, "seed": 2},
     {"from": [560, 905, 420, 14], "go": [170, -70], "size": [80, 170], "n": 14, "life_s": 11, "alpha": 0.3, "light": 0.42, "over": true,
       "seed": 1},
-    {"from": [490, 372, 5, 5], "go": [95, 22], "size": [9, 46], "n": 7, "life_s": 2.6, "burst_s": 5, "at_s": 2.4, "alpha": 0.4, "light": 0.8,
+    {"from": [490, 372, 5, 5], "go": [95, 22], "size": [15, 62], "n": 7, "life_s": 3, "burst_s": 5, "at_s": 2.4, "alpha": 0.24, "light": 0.72,
       "out": 1, "on": "head", "over": true, "seed": 3},
     {"from": [270, 330, 80, 30], "go": [-26, -120], "size": [24, 110], "n": 12, "life_s": 3.6, "event": "hitch", "delay_s": 1.48,
       "spread_s": 0.25, "alpha": 0.36, "light": 0.62, "over": true, "seed": 2},

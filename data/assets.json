@@ -13286,7 +13286,7 @@
       "id": "encounter_gift_cleaner_cart",
       "file": "assets/sprites/v3/encounter/encounter_gift_cleaner_cart.png",
       "size": [
-        382,
+        385,
         460
       ],
       "scale": 1,
@@ -13298,9 +13298,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        750,
+        747,
         423,
-        382,
+        385,
         460
       ]
     },
@@ -13956,7 +13956,7 @@
       "id": "encounter_gift_debtor_tail",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor_tail.png",
       "size": [
-        122,
+        121,
         172
       ],
       "scale": 1,
@@ -13968,9 +13968,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        233,
+        234,
         614,
-        122,
+        121,
         172
       ]
     },
@@ -13978,8 +13978,8 @@
       "id": "encounter_gift_debtor_hem",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor_hem.png",
       "size": [
-        112,
-        247
+        108,
+        244
       ],
       "scale": 1,
       "frames": 1,
@@ -13992,15 +13992,15 @@
       "art_box": [
         473,
         584,
-        112,
-        247
+        108,
+        244
       ]
     },
     {
       "id": "encounter_gift_debtor_arm",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor_arm.png",
       "size": [
-        131,
+        129,
         162
       ],
       "scale": 1,
@@ -14014,7 +14014,7 @@
       "art_box": [
         535,
         424,
-        131,
+        129,
         162
       ]
     },
@@ -14044,7 +14044,7 @@
       "id": "encounter_gift_debtor_purse",
       "file": "assets/sprites/v3/encounter/encounter_gift_debtor_purse.png",
       "size": [
-        111,
+        108,
         159
       ],
       "scale": 1,
@@ -14056,9 +14056,9 @@
       "display_scale": 1.0,
       "filter": "linear",
       "art_box": [
-        570,
+        572,
         559,
-        111,
+        108,
         159
       ]
     },

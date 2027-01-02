@@ -81,8 +81,8 @@
   ],
   "smoke": [
     {"from": [350, 560, 40, 60], "go": [20, -400], "size": [60, 140], "n": 11, "life_s": 9, "alpha": 0.42, "light": 1.05, "seed": 0},
-    {"from": [760, 820, 70, 30], "go": [-20, -420], "size": [80, 170], "n": 14, "life_s": 9, "alpha": 0.42, "rgb": [84, 110, 160], "seed": 1},
-    {"from": [905, 552, 40, 6], "go": [-34, -230], "size": [34, 130], "n": 10, "life_s": 7, "alpha": 0.28, "rgb": [96, 124, 172], "seed": 2},
+    {"from": [760, 820, 70, 30], "go": [-50, -400], "size": [80, 160], "n": 14, "life_s": 9, "alpha": 0.36, "rgb": [84, 110, 160], "seed": 1},
+    {"from": [905, 552, 40, 6], "go": [75, -240], "size": [34, 130], "n": 10, "life_s": 7, "alpha": 0.28, "rgb": [96, 124, 172], "seed": 2},
     {"from": [650, 130, 20, 10], "go": [-90, -140], "size": [26, 120], "n": 10, "life_s": 4, "burst_s": 7.5, "at_s": 2, "alpha": 0.4,
       "rgb": [84, 106, 126], "seed": 3},
     {"from": [420, 905, 380, 18], "go": [170, -80], "size": [90, 190], "n": 16, "life_s": 11, "alpha": 0.42, "rgb": [58, 70, 104], "out": 0.2, "over": true,
@@ -95,9 +95,9 @@
   "bits": [
     {"kind": "dust", "from": [520, 480, 420, 340], "go": [40, -80], "size": [3, 3], "n": 26, "life_s": 9, "alpha": 0.35, "light": 1.5, "roam_px": 20},
     {"kind": "glow", "from": [555, 862, 60, 4], "go": [-60, -150], "fall": [0, 190], "size": [13, 9], "add": 0.5, "n": 16, "life_s": 0.9, "event": "thump",
-      "delay_s": 1.1, "spread_s": 0.06, "alpha": 0.8, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 1},
+      "delay_s": 1.1, "spread_s": 0.06, "alpha": 0.55, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 1},
     {"kind": "glow", "from": [555, 862, 60, 4], "go": [70, -130], "fall": [0, 170], "size": [13, 9], "add": 0.5, "n": 16, "life_s": 0.9, "event": "thump",
-      "delay_s": 1.8, "spread_s": 0.06, "alpha": 0.8, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 2},
+      "delay_s": 1.8, "spread_s": 0.06, "alpha": 0.55, "rgb": [130, 156, 205], "roam_px": 50, "over": true, "seed": 2},
     {"kind": "glow", "from": [868, 470, 50, 10], "go": [-30, -190], "size": [15, 7], "n": 14, "life_s": 2.4, "event": "thump", "delay_s": 1.15,
       "spread_s": 1, "alpha": 0.45, "add": 1, "rgb": [110, 150, 215], "roam_px": 26}
   ]
