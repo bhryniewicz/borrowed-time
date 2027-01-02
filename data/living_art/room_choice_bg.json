@@ -1,15 +1,15 @@
 {
-  "_note": "Tło „Co dalej?”: mgła w portalach płynie (wir i kłęby dokłada shaders/room_portals.gdshader), poświata oddycha na murze, mgła spływa po stopniach, sztandar i rura lekko się kołyszą. Wszystkie portale tak samo. Środek kadru i portale stoją (głębia 0.4), żeby maska się nie rozjeżdżała.",
+  "_note": "Tło „Co dalej?”: namalowana mgła w portalach ledwo płynie (bez zmiany barw i bez nowej tekstury – autor 2.01.2027: „te kolory na portalach były ok, nie musisz robić, że to światło się kręci”), poświata delikatnie oddycha, mgła spływa po stopniach, sztandar i rura lekko się kołyszą. Wszystkie portale tak samo.",
   "air_at": [1180, 560],
   "look_px": [18, 10],
   "sway_px": 9, "sway_s": 8,
-  "flow_px": 70, "flow_s": 5, "flow_up": [1.2, -1], "flow_side": [0.5, -0.25],
-  "mist": 0.4, "mist_back": 0.9, "shafts": 0.7,
-  "glow": 0.13, "glow_s": 5,
+  "flow_px": 30, "flow_s": 8, "flow_up": [1.2, -1], "flow_side": [0.5, -0.25],
+  "mist": 0.08, "mist_back": 0.9, "shafts": 0.7,
+  "glow": 0.04, "glow_s": 5,
   "lights": [
-    {"at": [225, 470], "r": 190, "force": 0.3, "halo": 0.75, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]},
-    {"at": [608, 540], "r": 165, "force": 0.3, "halo": 0.75, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]},
-    {"at": [912, 590], "r": 140, "force": 0.3, "halo": 1.0, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]}
+    {"at": [225, 470], "r": 190, "force": 0.1, "halo": 0.75, "rgb": "art", "motion": [{"do": "sway", "every_s": 5, "light": 1}]},
+    {"at": [608, 540], "r": 165, "force": 0.1, "halo": 0.75, "rgb": "art", "motion": [{"do": "sway", "every_s": 5, "light": 1}]},
+    {"at": [912, 590], "r": 140, "force": 0.1, "halo": 1.0, "rgb": "art", "motion": [{"do": "sway", "every_s": 5, "light": 1}]}
   ],
   "smoke": [
     {"from": [265, 625, 55, 8], "go": [95, 75], "size": [34, 105], "n": 14, "life_s": 7.5, "alpha": 0.34, "rgb": [52, 128, 66], "seed": 1},

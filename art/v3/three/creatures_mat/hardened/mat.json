@@ -1,0 +1,20 @@
+{
+ "_note": "Matowy wygląd Zatwardziałego (../README.md). Barwy NA EKRANIE: cień, środek, światło. Szata = ciało (cialo), dalsza poła i rękaw = tyl, podszewka = ciemne.",
+ "id": "victim_hardened",
+ "kadr": [352, 280, 176, 265],
+ "ciecie": {"pole": "dis", "od": "gory", "calosc": true, "wys": 2.6, "dis_bez": [11, 12, 13]},
+ "grupy": {
+  "szata": {"mat": [1], "jasniej": 0.1, "tony": ["#5c3549", "#a2647c", "#d79cab"], "krawedz": "#ecc6cc"},
+  "tyl": {"mat": [2], "tony": ["#4a2b3c", "#7b4a60", "#a9728a"], "krawedz": "#cda0b0"},
+  "podszewka": {"mat": [3], "tony": ["#2a1f2e", "#453346", "#5f485c"], "krawedz": "#7e657a"},
+  "czaszka": {"mat": [4], "tony": ["#8a7a72", "#cdbba6", "#f0e4cc"], "krawedz": "#fff6e2"},
+  "kolnierz": {"mat": [16], "tony": ["#857468", "#c4b19b", "#eadcc2"], "krawedz": "#fff6e2"},
+  "rogi": {"mat": [14], "tony": ["#6a5f5c", "#a59684", "#d4c5aa"], "krawedz": "#efe2c6"},
+  "dlonie": {"mat": [15], "tony": ["#6d6570", "#a39ba2", "#d6cecd"], "krawedz": "#efe8e4"},
+  "oko": {"mat": [9], "tony": ["#f09a3c", "#ffc15a", "#ffe29a"], "zar": true, "srodek_px": 3, "bez_konturu": true},
+  "oczodol": {"mat": [10], "tony": ["#14101a"], "bez_krawedzi": true},
+  "krew": {"mat": [11], "tony": ["#6a141c", "#a3262a", "#d0504a"], "krawedz": "#e58a7c", "razem": true, "drobne": true},
+  "kaluza": {"mat": [12], "tony": ["#5c141c", "#8a2024", "#8a2024"], "krawedz": "#b8463e", "razem": true, "drobne": true},
+  "popiol": {"mat": [13], "tony": ["#2f2b38", "#4f4a58", "#777180"], "drobne": true}
+ }
+}

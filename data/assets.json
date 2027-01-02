@@ -13191,22 +13191,6 @@
       "filter": "linear"
     },
     {
-      "id": "room_choice_portals_mask",
-      "file": "assets/sprites/v3/route/room_choice_portals_mask.png",
-      "size": [
-        836,
-        470
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "art/v3/living_art/gen_room_choice.py",
-      "note": "maska wnętrza portali dla shaders/room_portals.gdshader (R, G, B = lewy, środkowy, prawy)",
-      "display_scale": 1.0,
-      "filter": "linear"
-    },
-    {
       "id": "encounter_gift_cleaner_bg",
       "file": "assets/sprites/v3/encounter/encounter_gift_cleaner.webp",
       "size": [

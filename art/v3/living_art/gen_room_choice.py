@@ -1,10 +1,10 @@
 # Ożywione tło „Co dalej?” (room_choice_bg, trzy portale). Ilustracji NIE zmienia, tylko ją czyta. Mapy ruchu dla
-# LivingArt (data/living_art/room_choice_bg.json) i maska wnętrza portali dla shaders/room_portals.gdshader.
+# LivingArt (data/living_art/room_choice_bg.json).
 #   python3 art/v3/living_art/gen_room_choice.py [<katalog na podgląd mapy.png>]
 import sys
 
 import numpy as np
-from kit import Picture, blur, inner, near, register
+from kit import Picture, blur, inner, near
 
 P = Picture("room_choice_bg")
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
@@ -30,7 +30,7 @@ HALL = P.poly([(770, 0), (1672, 0), (1672, 480), (1400, 520), (1395, 600), (1230
                (1060, 470), (1050, 290), (940, 190), (770, 130)])
 FLOOR = P.poly([(430, 800), (960, 790), (1080, 700), (1420, 660), (1470, 760), (1470, 941), (590, 941)])
 
-P.depth(0.3, 0.55, [(0.12, HALL), (0.9, ROCKS), (0.4, near(LIGHT, 90))], soft=9)  # portale stoją: maska się nie rozjeżdża
+P.depth(0.3, 0.55, [(0.12, HALL), (0.9, ROCKS), (0.4, near(LIGHT, 90))], soft=9)  # portale stoją
 P.sway(P.poly([(1272, 60), (1352, 60), (1356, 250), (1276, 256)]), (1312, 50), (1312, 255), x=1.0, y=0.1, waves=0.35)
 P.sway(P.poly([(920, 130), (960, 190), (1010, 212), (1060, 196), (1092, 120), (1070, 100), (1000, 180), (945, 110)]),
        (1085, 90), (985, 205), x=0.9, y=0.5)
@@ -41,10 +41,3 @@ P.shine(np.maximum(HALL, FLOOR * 0.6) * (1 - near(LIGHT, 60)), soft=45)
 P.glow(LIGHT, soft=6)
 P.smoke_room((ROCKS, 0.75))
 P.save(OUT)
-
-# R, G, B = wnętrze lewego, środkowego, prawego portalu
-out = []
-P._put(out, "portals_mask", P._half(np.dstack([blur(m, 5) for m in INSIDE]) * 255), ".png")
-out[0][1].update({"status": "ok", "note": "maska wnętrza portali dla shaders/room_portals.gdshader "
-                  "(R, G, B = lewy, środkowy, prawy)"})
-register(out)

@@ -529,13 +529,17 @@
         "crystal": {"required": false, "after": "auto"}
       }
     },
+    "bonus_stamp": {
+      "_note": "Odcisk wejścia w bonus (02.01.2027, decyzja autora: jaśniejszy w spoczynku; scripts/ui/j4/bonus_stamp_entry.gd) · ROBOCZE, sam obraz: rest_light – mnożnik jasności tuszu, gdy odcisk stoi (1 = jak w pliku), rest_lift – o ile mocniej mnożona zieleń i błękit tuszu (rozjaśnia czerwień, 0 = bez zmian), word_light – domieszka kości w nazwie bonusu 0…1",
+      "rest_light": 1.15,
+      "rest_lift": 1.6,
+      "word_light": 0.1
+    },
     "room_portals": {
-      "_note": "Portale „Co dalej?” (2.01.2027, scripts/ui/route/room_portals.gd, shaders/room_portals.gdshader) · ROBOCZE, sam obraz: rest_s – s od stempla do wejścia w portal, enter_s – s wejścia, zoom – przybliżenie na końcu; mist – siła wiru mgły w portalach, turn_s – s jednego obrotu wiru. Reszta ruchu tła: data/living_art/room_choice_bg.json. „Ogranicz ruch”: sama ilustracja, bez wejścia",
+      "_note": "Portale „Co dalej?” (2.01.2027, scripts/ui/route/room_portals.gd, shaders/room_portals.gdshader) · ROBOCZE, sam obraz: rest_s – s od stempla do wejścia w portal, enter_s – s wejścia, zoom – przybliżenie na końcu. Ruch tła: data/living_art/room_choice_bg.json. „Ogranicz ruch”: sama ilustracja, bez wejścia",
       "rest_s": 0.35,
       "enter_s": 0.85,
-      "zoom": 4.0,
-      "mist": 0.6,
-      "turn_s": 26.0
+      "zoom": 4.0
     },
     "_note_route_hint": "Napis pod paskiem trasy na pełnym ekranie (Sklep, spotkanie; autor 31.12.2026, scripts/ui/route/route_stop.gd) · ROBOCZE: route_hint_times – przez tyle pierwszych takich przystanków w całej grze widać go od razu (licznik Meta.full_stops), później dopiero po route_hint_idle_s sekundach bez żadnego ruchu, gdy można już iść dalej",
     "route_hint_times": 3,

@@ -1,0 +1,24 @@
+{
+ "_note": "Matowy wygląd Tykacza (../README.md). Barwy NA EKRANIE: cień, środek, światło. Tarczę, pęknięcia i żar maluje mat_hook.py.",
+ "id": "victim_timebomb",
+ "kadr": [368, 304, 184, 295],
+ "ciecie": {"pole": "dis", "od": "gory", "calosc": true, "wys": 2.6, "dis_bez": [11, 12, 13, 15, 16, 17]},
+ "grupy": {
+  "cialo": {"mat": [1], "jasniej": 0.1, "tony": ["#3f4135", "#6b6d57", "#9c9d80"], "krawedz": "#c6c7a8"},
+  "tyl": {"mat": [2], "tony": ["#33352d", "#525444", "#747660"], "krawedz": "#9fa086"},
+  "kopyta": {"mat": [3], "tony": ["#25222f", "#45414f", "#6d6875"], "krawedz": "#9a94a0"},
+  "czaszka": {"mat": [4], "tony": ["#8a7a72", "#cdbba6", "#f0e4cc"], "krawedz": "#fff6e2"},
+  "rogi": {"mat": [14], "tony": ["#6a5f5c", "#a59684", "#d4c5aa"], "krawedz": "#efe2c6"},
+  "szmata": {"mat": [7], "tony": ["#33292c", "#54454a", "#78666a"], "krawedz": "#a08c8c"},
+  "mosiadz": {"mat": [8], "tony": ["#4a3a2c", "#806548", "#ad8f66"], "krawedz": "#d8bd8e"},
+  "tarcza": {"mat": [18], "tony": ["#cdb997", "#f3e6c8", "#f3e6c8"], "bez_krawedzi": true},
+  "oko": {"mat": [9], "tony": ["#f09a3c", "#ffc15a", "#ffe29a"], "zar": true, "srodek_px": 3, "bez_konturu": true},
+  "oczodol": {"mat": [10], "tony": ["#14101a"], "bez_krawedzi": true},
+  "odlamki": {"mat": [15], "tony": ["#a8957c", "#f3e6c8", "#f3e6c8"], "drobne": true},
+  "ziarna": {"mat": [16], "tony": ["#f09a3c", "#ffc15a", "#ffe29a"], "zar": true, "srodek_px": 3},
+  "blaszki": {"mat": [17], "tony": ["#4a3a2c", "#806548", "#ad8f66"], "drobne": true},
+  "krew": {"mat": [11], "tony": ["#6a141c", "#a3262a", "#d0504a"], "krawedz": "#e58a7c", "razem": true, "drobne": true},
+  "kaluza": {"mat": [12], "tony": ["#5c141c", "#8a2024", "#8a2024"], "krawedz": "#b8463e", "razem": true, "drobne": true},
+  "popiol": {"mat": [13], "tony": ["#2f2b38", "#4f4a58", "#777180"], "drobne": true}
+ }
+}

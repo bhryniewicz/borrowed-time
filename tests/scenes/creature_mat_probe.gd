@@ -1,8 +1,10 @@
-# Fala stworów z bossem na prawdziwej sali, z Maszynami (odbiór matowych stworów, 1.01.2027; art/v3/three/creatures_mat/README.md).
+# Fala stworów z bossem na prawdziwej sali, z Maszynami (odbiór matowych stworów, 1.01.2027).
+# Opis: art/v3/three/creatures_mat/README.md, „W sali”.
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
 #     res://tests/scenes/creature_mat_probe.tscn --write-movie <avi> --fixed-fps 10
-#     -- [--kinds=medium,light] [--count=<n>] [--boss=<id z data/bosses.json>] [--hp=<życie bossa>] [--vhp=<mnożnik życia stworów>] [--limit=<s>]
-#        [--warm=<s>] (tyle walki bez renderowania; początek filmu obetnij wg „ZNAK … obraz”) [--batch=<n> --every=<s>] (stworów naraz, co ile)
+#     -- [--kinds=medium,light] [--count=<n>] [--boss=<id z data/bosses.json>] [--hp=<życie bossa>]
+#        [--vhp=<mnożnik życia stworów>] [--limit=<s>] [--batch=<n> --every=<s>] (stworów naraz, co ile)
+#        [--warm=<s>] (tyle walki bez renderowania; początek filmu obetnij wg „ZNAK … obraz”)
 # Bez --kinds: wszystkie sześć rodzajów. Rodzaj wpisany dwa razy (medium,medium,light) losuje się dwa razy częściej.
 extends "res://tests/scenes/boss_r1_probe.gd"
 
@@ -10,7 +12,8 @@ const KINDS := "light,medium,heavy,contrite,hardened,timebomb"
 
 
 func _run() -> void:
-	_o.merge({"boss": "bell_bailiff", "hp": "5000", "limit": "12", "count": "6", "kinds": KINDS, "vhp": "1", "warm": "0", "batch": "2", "every": "4"})
+	_o.merge({"boss": "bell_bailiff", "hp": "5000", "limit": "12", "count": "6", "kinds": KINDS,
+		"vhp": "1", "warm": "0", "batch": "2", "every": "4"})
 	var kinds := str(_o["kinds"]).split(",", false)
 	var pool := {}
 	for k in kinds:

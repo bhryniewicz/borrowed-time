@@ -1,0 +1,207 @@
+[
+  {
+    "id": "victim_hardened",
+    "file": "assets/sprites/v3/cellar/fiends/fiend_prince_2.png",
+    "size": [
+      178,
+      242
+    ],
+    "scale": 1,
+    "frames": 1,
+    "category": "Postacie",
+    "status": "placeholder",
+    "source": "grafika autora (20.12.2026) · art/v3/src/demony_rangi_20_12/demony_rangi_src.png → art/v3/cut_fiend_ranks_20_12.py",
+    "note": "Stwór z fali, typ Zatwardziały: demon rangi Książę Otchłani (25.12.2026, zamiast człowieka); czyste wycięcie, piksele autora 1:1; display_scale = wysokość dawnej postaci na polu; pętla victim_hardened_idle",
+    "display_scale": 0.3359,
+    "filter": "linear"
+  },
+  {
+    "id": "victim_hardened_die",
+    "file": "assets/anim/victim/victim_hardened_die.png",
+    "category": "Animacje",
+    "size": [
+      352,
+      254
+    ],
+    "scale": 1,
+    "display_scale": 0.3359,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 10,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": 4,
+    "gore": "blood",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "hardened_die"
+    ],
+    "anchor": [
+      176,
+      254
+    ],
+    "figure_h": 231,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+    "note": "śmierć, jednorazowo: upadek (hit_frame = uderzenie o posadzkę), rozpad w popiół; po ostatniej klatce figura znika. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_hardened_hit",
+    "file": "assets/anim/victim/victim_hardened_hit.png",
+    "category": "Animacje",
+    "size": [
+      280,
+      249
+    ],
+    "scale": 1,
+    "display_scale": 0.3359,
+    "filter": "linear",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "durations": [
+      1,
+      1,
+      1
+    ],
+    "hit_frame": 0,
+    "gore": "blood",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "hardened_hit"
+    ],
+    "anchor": [
+      140,
+      249
+    ],
+    "figure_h": 231,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+    "note": "trafienie, jednorazowo: odrzut i krew. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_hardened_attack",
+    "file": "assets/anim/victim/victim_hardened_attack.png",
+    "category": "Animacje",
+    "size": [
+      304,
+      265
+    ],
+    "scale": 1,
+    "display_scale": 0.3359,
+    "filter": "linear",
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hit_frame": 3,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "hardened_attack"
+    ],
+    "anchor": [
+      152,
+      265
+    ],
+    "figure_h": 231,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+    "note": "cios w marszu, pętla ok. 0,9 s; hit_frame = uderzenie. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h"
+  },
+  {
+    "id": "victim_hardened_walk",
+    "file": "assets/anim/victim/victim_hardened_walk.png",
+    "category": "Animacje",
+    "size": [
+      296,
+      249
+    ],
+    "scale": 1,
+    "display_scale": 0.3359,
+    "filter": "linear",
+    "frames": 8,
+    "fps": 12.5,
+    "loop": true,
+    "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/creature.tres",
+    "animations": [
+      "hardened_walk"
+    ],
+    "anchor": [
+      148,
+      249
+    ],
+    "figure_h": 231,
+    "loop_px": 76.7,
+    "walk_px_s": 56,
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/creature_states.py z grafiki victim_hardened (opis art/anim_v3/creature_states.json)",
+    "note": "chód, pętla; zwrot w prawo (jak sprite), stopa w podporze cofa się równo z marszem. Kadr większy od sprite'a: `anchor` = stopy (środek dolnej krawędzi), `figure_h` = wysokość obrysu sprite'a w px taśmy – skala na ekranie = wysokość figury / figure_h; `loop_px` = droga na pętlę w px taśmy, `walk_px_s` = marsz (px ekranu/s), do którego policzono fps"
+  },
+  {
+    "id": "victim_hardened_idle",
+    "file": "assets/anim/victim/victim_hardened_idle.png",
+    "category": "Animacje",
+    "size": [
+      178,
+      242
+    ],
+    "scale": 1,
+    "display_scale": 0.3359,
+    "filter": "linear",
+    "frames": 12,
+    "fps": 5,
+    "loop": true,
+    "durations": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "hit_frame": null,
+    "gore": "none",
+    "spriteframes": "assets/anim/victim/victim.tres",
+    "animations": [
+      "hardened_idle"
+    ],
+    "status": "placeholder",
+    "source": "generator art/anim_v3/src/victim_idle.py z victim_hardened (opis art/anim_v3/victim_idle.json)",
+    "note": "pętla stania 12 kl. · 5 fps · 4.80 s; oddech przesunięciem pikseli, stopy nieruchome, kadr 1:1 ze sprite'em (poświaty _glow_1/2 pasują); klatka 0 = sprite statyczny („Ogranicz ruch”). Zatwardziały = fiend_prince_2: książę (masywny, wolniej)"
+  }
+]

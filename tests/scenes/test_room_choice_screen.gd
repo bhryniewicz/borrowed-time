@@ -144,19 +144,13 @@ func test_portals_are_only_a_picture() -> void:
 
 func _look(s: SCREEN) -> Array:
 	var bg := s.get_node(^"Field/Background") as Control
-	var mat := s.portals.material as ShaderMaterial
-	return [bg.scale, mat.get_shader_parameter(&"flood"), mat.get_shader_parameter(&"mist")]
+	return [bg.scale, s.portals.visible]
 
 
-func test_background_lives_unless_motion_is_reduced() -> void:
+func test_background_is_alive_without_overlay() -> void:
 	var s: SCREEN = _open(["swarm", "elite"])
-	var bg := s.get_node(^"Field/Background") as TextureRect
-	assert_not_null(bg.get_node_or_null(^"LivingArt"), "ma plik data/living_art/room_choice_bg.json")
-	s.portals.advance(0.1)
-	assert_false(s.portals.visible, "Ogranicz ruch: sama ilustracja")
-	Settings.reduce_motion = false
-	s.portals.advance(0.1)
-	assert_true(s.portals.visible)
+	assert_not_null(s.get_node_or_null(^"Field/Background/LivingArt"), "ma plik data/living_art/room_choice_bg.json")
+	assert_false(s.portals.visible, "nic nie leży na portalach")
 
 
 func test_pointing_lights_the_sheet_and_click_picks() -> void:
@@ -202,6 +196,7 @@ func test_camera_enters_the_portal_before_the_decision() -> void:
 	assert_eq(s.state, ChoiceFullscreen.St.OUT)
 	s._process(SCREEN.PORTALS.value("enter_s") * 0.8)
 	assert_gt(bg.scale.x, 1.5)
+	assert_true(s.portals.visible)
 	assert_gt(float((s.portals.material as ShaderMaterial).get_shader_parameter(&"flood")), 0.3)
 	assert_eq(Run.phase.phase, PhaseSystem.CHOICE)
 	s._process(SCREEN.PORTALS.value("enter_s"))

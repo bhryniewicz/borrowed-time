@@ -376,13 +376,20 @@ func _draw_marks() -> void:
 	var rm := Settings.reduce_motion
 	var live := _live()
 	var hot := 0.0 if rm else exp(-_t * 6.0)
-	var glow := 1.0 + hot * 0.25 + (0.0 if rm else 0.05 * sin(_t * 2.1))
+	var rest := rest_ink()
+	var glow := rest.x + hot * 0.25 + (0.0 if rm else 0.05 * sin(_t * 2.1))
 	var heat := _heat()
 	_ink.position = _c()
 	_ink.rotation = deg_to_rad(STAMP_DEG)
 	_ink.scale = Vector2.ONE * STAMP_PX.x / BonusStampInk.PX.x * SCALE * (1.0 + 0.035 * heat) \
 		* (1.0 - 0.12 * (0.0 if rm else _gone()))
-	_ink.paint(Color(glow, glow + hot, glow + hot, live), heat * 0.9)
+	_ink.paint(Color(glow, glow + rest.y + hot, glow + rest.y + hot, live), maxf(heat * 0.9, rest.z))
+
+
+## Tusz w spoczynku (`ui.bonus_stamp`): [mnożnik jasności, dodatek do zieleni i błękitu, domieszka kości w nazwie].
+static func rest_ink() -> Vector3:
+	var d: Dictionary = DB.balance.get_value("ui.bonus_stamp", {})
+	return Vector3(float(d.get("rest_light", 1.0)), float(d.get("rest_lift", 0.0)), float(d.get("word_light", 0.0)))
 
 
 ## Żar unoszący się znad odcisku; po pociągnięciu wajchy ciągnie do bębna.
