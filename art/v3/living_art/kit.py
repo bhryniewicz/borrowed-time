@@ -170,6 +170,8 @@ class Picture:
         self.rng = np.random.default_rng(seed)
         path = "data/living_art/%s.json" % art_id
         self.cfg = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+        self.name = self.cfg.get("maps", self.name)  # bossowie: boss_live_<boss>, bo boss_splash_<boss>_depth jest zajęte
+        self.base = os.path.join(os.path.dirname(self.file), self.name)
         zero = np.zeros((self.H, self.W), np.float32)
         self.m = {k: zero.copy() for k in ("depth", "rhythm", "glow", "x", "y", "phase", "up", "side", "shine")}
         self.m["depth"] += 0.4

@@ -2,6 +2,7 @@
 #   GALLIUM_OVERRIDE_CPU_CAPS=avx xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #     --audio-driver Dummy --path . --fixed-fps 60 res://tests/scenes/boss_card_probe.tscn -- --boss=main --shots=<kat>
 # Opcje: --boss=mini|main (mini = piętro 1 z 2, main = ostatnie); --id=<boss z data/bosses.json>; --no=<numer piętra>;
+#   --s=<s> – ile trwa plansza (film ożywionej ilustracji dłuższy niż 6 s);
 #   --click=<s> – klik po tylu s planszy (domyślnie 2);
 #   --at=0,1.5 – chwile zrzutów planszy; --out=0.08,0.2,0.4 – chwile po kliknięciu; --mouse=<x> – mysz, 0…1;
 #   --fight – jeszcze start walki i zapowiedź w sali; --rm – „Ogranicz ruch”; --lang=pl|en. Bez --shots gra zostaje.
@@ -26,6 +27,8 @@ func _setup() -> void:
 	DB.balance.override("phase.route.event.enabled", false)
 	DB.balance.override("phase.route.shop_every_floors", 0)
 	DB.balance.override("phase.boss_card.enabled", true)
+	if _arg.has("s"):
+		DB.balance.override("phase.boss_card.seconds", float(_arg["s"]))
 	Run.phase.depths_total = 1 if kind == "main" else 2
 	if _arg.has("no"):  # numer piętra na planszy
 		Run.phase.depth = int(_arg["no"])

@@ -10,7 +10,7 @@ extends "res://tests/scenes/nests_probe.gd"
 const BOSS := "iron_stoker"
 const TRAP_AT := {3: &"fear_condenser", 1: &"salt_pump", 4: &"relic_mill", 8: &"exorcism_bell", 11: &"salt_pump",
 	6: &"sigil_projector"}
-const LOOKS: Array[StringName] = [&"boss_fig_iron_stoker", &"boss_fig_iron_stoker_dark1", &"boss_fig_iron_stoker_dark2"]
+const LOOKS: Array[StringName] = [&"boss_fig_iron_stoker", &"boss_fig_iron_stoker_dark1", &"boss_fig_iron_stoker_bordo"]
 
 
 func _run() -> void:

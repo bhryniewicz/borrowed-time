@@ -2,10 +2,13 @@
 # z powolnym najazdem, paralaksą i mgłą (shaders/boss_splash.gdshader), sztandar z nazwą w lewym górnym rogu jak na
 # innych ekranach (ScreenBanner) i jedno zdanie zapowiedzi na druku firmy u dołu. Prowadzi ją BossCard (czas, klik,
 # wyjście); bossowie bez ilustracji `boss_splash_*` mają nadal dawną planszę warstwową.
+# Ilustracja z plikiem data/living_art/<id>.json żyje: LivingArt rusza nią w osobnym polu (SubViewport) o rozmiarze
+# pliku, a scenka bierze stamtąd obraz zamiast pliku – najazd, mgła i wyjście działają na nim tak samo.
 # „Ogranicz ruch”: obraz, sztandar i druk stoją od razu na miejscu.
 extends Control
 
 const TAPES := preload("res://scripts/ui/transitions/_tapes.gd")
+const LIVING := preload("res://scripts/ui/living_art.gd")
 const PREFIX := "boss_splash_"
 const DEPTH := "_depth"
 const FOG: StringName = &"boss_splash_fog"
@@ -37,6 +40,7 @@ const LINE_Y := 27.0
 var art := ""  # id ilustracji, "" = boss bez niej
 
 var _tapes: TAPES
+var _live: SubViewport  # ożywiona ilustracja; null = stoi sam plik
 var _mat: ShaderMaterial
 var _banner: ScreenBanner
 var _place: Label
@@ -75,7 +79,10 @@ func prepare(id: String) -> void:
 	if id != art or _tapes == null:
 		drop()
 		art = id
-		_tapes = TAPES.new([StringName(id), StringName(id + DEPTH), FOG, NOTE] as Array[StringName])
+		var ids: Array[StringName] = [StringName(id), StringName(id + DEPTH), FOG, NOTE]
+		if not Settings.reduce_motion:
+			ids.append_array(LIVING.art_ids(StringName(id)))
+		_tapes = TAPES.new(ids)
 	_tapes.prepare()
 
 
@@ -83,7 +90,8 @@ func open(id: String, name_key: String, intro_key: String, place: String) -> voi
 	prepare(id)
 	_tapes.take()
 	var pic := _tapes.texture(StringName(id))
-	_mat.set_shader_parameter(&"art", pic)
+	_mat.set_shader_parameter(&"art", _enliven(id, pic))
+	_mat.set_shader_parameter(&"still", pic)
 	_mat.set_shader_parameter(&"art_px", pic.get_size())
 	_mat.set_shader_parameter(&"depth", _tapes.texture(StringName(id + DEPTH)))
 	_mat.set_shader_parameter(&"fog", _tapes.texture(FOG))
@@ -99,13 +107,45 @@ func open(id: String, name_key: String, intro_key: String, place: String) -> voi
 	show()
 
 
+## Obraz dla scenki: ożywiona ilustracja albo sam plik. Pętla zaczyna od `enter_s` ilustracji, żeby jej zdarzenie
+## (`events`) wypadło w czasie scenki.
+func _enliven(id: String, pic: Texture2D) -> Texture2D:
+	_still()
+	if Settings.reduce_motion:
+		return pic
+	var rect := LevelPaper.art(pic, Rect2(Vector2.ZERO, pic.get_size()))
+	var living := LIVING.attach(rect, StringName(id)) as LIVING
+	if living == null:
+		rect.free()
+		return pic
+	LIVING.seek(float(living.cfg.get("enter_s", 0.0)))
+	living.amount = 1.0  # wejście zasłania mgła scenki
+	living.cfg["look_px"] = [0, 0]  # za myszą rusza cały obraz scenka
+	_live = SubViewport.new()
+	_live.name = "Live"
+	_live.size = Vector2i(pic.get_size())
+	_live.disable_3d = true
+	_live.gui_disable_input = true
+	_live.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_live.add_child(rect)
+	add_child(_live)
+	return _live.get_texture()
+
+
+func _still() -> void:
+	if _live != null:
+		_live.queue_free()
+		_live = null
+
+
 func drop() -> void:
 	art = ""
 	hide()
+	_still()
 	if _tapes != null:
 		_tapes.release()
 		_tapes = null
-	for p: StringName in [&"art", &"depth", &"fog"]:
+	for p: StringName in [&"art", &"still", &"depth", &"fog"]:
 		if _mat != null:
 			_mat.set_shader_parameter(p, null)
 	if _note != null:

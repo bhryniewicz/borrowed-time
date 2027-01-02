@@ -1,9 +1,10 @@
 // Scenka przed salą bossa (BossSplash): ilustracja autora na cały ekran. Obrazu nie zmienia – tylko go przybliża,
 // przesuwa bliższe miejsca mocniej od dalszych (mapa `depth`) i puszcza przed nim i za postacią mgłę w barwie samej
-// ilustracji. `mist` 0…1 zalewa ekran mgłą (wejście i wyjście), `light` 0…1 wygasza do `dark`.
+// ilustracji. `art` bywa ożywiona (LivingArt w SubViewport, bez mipmap), barwa mgły idzie zawsze z pliku `still`. `mist` 0…1 zalewa ekran mgłą (wejście i wyjście), `light` 0…1 wygasza do `dark`.
 shader_type canvas_item;
 
 uniform sampler2D art : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D still : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth : filter_linear, repeat_disable;
 uniform sampler2D fog : filter_linear, repeat_enable;
 uniform vec2 size_px = vec2(1920.0, 1080.0);
@@ -38,7 +39,7 @@ void fragment() {
 	float curl = texture(fog, q * 0.8 + vec2(0.3, t * 0.02)).r;
 	// barwa powietrza: rozmyta ilustracja skręcona kłębami, żeby w pełnej mgle nie było widać siatki pomniejszenia
 	vec2 swirl = at + (vec2(wisp, curl) - 0.5) * vec2(0.2, 0.3);
-	vec3 air = textureLod(art, swirl, 5.0).rgb * 0.6 + textureLod(art, swirl.yx * vec2(-0.1, 0.1) + swirl, 7.0).rgb * 0.65;
+	vec3 air = textureLod(still, swirl, 5.0).rgb * 0.6 + textureLod(still, swirl.yx * vec2(-0.1, 0.1) + swirl, 7.0).rgb * 0.65;
 	air = (air + 0.015) * (0.6 + 0.85 * mix(near, wisp, 0.5));
 	col = mix(col, air, clamp(veil, 0.0, 1.0));
 	COLOR = vec4(mix(dark.rgb, col, light), COLOR.a);

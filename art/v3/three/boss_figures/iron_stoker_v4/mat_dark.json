@@ -20,24 +20,24 @@
       "dym": {"tony": ["#1b1823", "#2b2737", "#423c50"], "krawedz": "#6c637c"}
     }
   },
-  "dark2": {
-    "nazwa": "bardzo ciemny",
-    "preset": {"cien": 0.8, "ao": 0.72, "progi": [0.52, 0.86], "krawedz_px": 2.0, "krawedz": 0.78, "luna": [0.22, 0.52], "luna_px": 19, "luna_sila": 0.52},
+  "bordo": {
+    "nazwa": "bordo",
+    "preset": {"cien": 0.72, "ao": 0.66, "progi": [0.45, 0.80], "krawedz_px": 1.9, "krawedz": 0.62, "luna": [0.22, 0.52], "luna_px": 19, "luna_sila": 0.5},
+    "luna_barwa": ["#8a3c26", "#ee8238"],
     "nagrzanie": 0.5,
-    "luna_barwa": ["#74301f", "#e87a30"],
     "oczy": {"blask_px": [5, 11], "sila": [0.46, 0.24], "barwa": "#e8823a"},
     "grupy": {
-      "kociol": {"tony": ["#16131d", "#241f2e", "#393247"], "krawedz": "#857a9b"},
-      "skorupa": {"tony": ["#14111b", "#201c29", "#332d3f"], "krawedz": "#7b7191"},
-      "twarz": {"tony": ["#19141f", "#2a2331", "#433847"], "krawedz": "#93869f"},
-      "okucia": {"tony": ["#1a1822", "#2d2937", "#484254"], "krawedz": "#968ca8"},
-      "rury": {"tony": ["#16121a", "#261d24", "#3a2b32"], "krawedz": "#6f5f6e"},
-      "rogi": {"tony": ["#2c262d", "#4e4447", "#74675d"], "krawedz": "#b3a48b"},
-      "kola": {"tony": ["#1e1016", "#38181f", "#54232b"], "krawedz": "#8f544e"},
+      "kociol": {"tony": ["#211220", "#4b1a2c", "#722a3c"], "krawedz": "#a8606c"},
+      "skorupa": {"tony": ["#1c1628", "#342a42", "#544762"], "krawedz": "#8a7c9a"},
+      "twarz": {"tony": ["#261421", "#561f2f", "#803542"], "krawedz": "#b06a70"},
+      "okucia": {"tony": ["#241f2e", "#443c50", "#6a6076"], "krawedz": "#a298ae"},
+      "rury": {"tony": ["#1c111c", "#3a1c2a", "#57303c"], "krawedz": "#86545f"},
+      "rogi": {"tony": ["#463a40", "#7d6b66", "#b09c84"], "krawedz": "#d6c5a6"},
+      "kola": {"tony": ["#30101b", "#651c2a", "#8e2f3a"], "krawedz": "#b8605c"},
       "ogien": {"tony": ["#8a2a18", "#e0641f", "#ffa23a", "#ffdf8c"]},
       "oczy": {"tony": ["#ff9a3c", "#ffc860", "#fff0b0"]},
-      "tarcza": {"tony": ["#443b3f", "#65594f", "#807360"]},
-      "dym": {"tony": ["#14121a", "#1f1c28", "#312c3b"], "krawedz": "#5d556c"}
+      "tarcza": {"tony": ["#6e6058", "#9c8a76", "#bcaa8e"]},
+      "dym": {"tony": ["#1c1726", "#302940", "#4a4258"], "krawedz": "#70667f"}
     }
   }
 }

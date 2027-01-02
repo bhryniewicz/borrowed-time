@@ -1,17 +1,15 @@
-# Porównanie mgły bossów (1.01.2027): ten sam marsz (3 s) i postój (3 s), lewa połowa okna – poprzednia mgła z archiwum,
-# prawa – mgła z gry. Figury i mgły to BossFigure z gry; tłem jest kadr sali zrobiony raz w prawdziwej grze.
-# Stara mgła żyje tylko w pamięci sondy; boss bez starej sekcji (main, mini) ma po obu stronach to samo.
+# Porównanie dymu bossów (2.01.2027): ten sam marsz (3 s) i postój (3 s), lewa połowa okna – poprzednia mgła
+# z art/v3/archiwum_mgla_bossow/, prawa – dym z gry. Figury to BossFigure z gry; tłem jest kadr sali zrobiony raz
+# w prawdziwej grze. Poprzednia mgła żyje tylko w pamięci sondy; boss bez niej (lucifer, most_wanted) ma lewą pustą.
 #   1. kadr pustej sali:  xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3
 #      --audio-driver Dummy --path . --fixed-fps 10 res://tests/scenes/boss_mist_probe.tscn -- --hall=<png>
 #   2. klatki: jak wyżej, -- --bg=<png z 1.> --out=<kat> [--boss=<id,id>] [--limit=<s>] [--every=<n>]
 #      Zapis <kat>/<boss>_<nnn>.jpg, 30 kl./s; gotowe klatki pomija, więc po `limit` sekundach można wznowić.
 extends "res://tests/scenes/boss_r1_probe.gd"
 
-const ARCHIVE := "res://art/v3/archiwum_bossy_przed_matem/"
-const COMMON := ARCHIVE + "wspolne/fx/mgla_przed_odbiorem_1_01.json"
-const OWN := ARCHIVE + "%s/fx/%s.json"  # bossowie pilotażowi: sekcja sprzed całego matu
+const ARCHIVE := "res://art/v3/archiwum_mgla_bossow/"
 const ALL := "bell_bailiff,boiler_warden,distiller,overtime,the_clog,triple_seven,turned_back,iron_stoker," \
-	+ "angel_sulphur,angel_nimbus,main,mini"
+	+ "angel_sulphur,angel_nimbus,main,mini,lucifer,most_wanted"
 const FPS := 30
 const WALK_S := 3.0
 const ALL_S := 6.0
@@ -22,6 +20,7 @@ const CUT_X := 220.0  # lewa krawędź wycinka sali
 const FEET := Vector2(632, 590)  # stopy na początku filmu, układ sali
 
 var _figs: Array[BossFigure] = []
+var _old: Control  # poprzednia mgła na lewej figurze
 var _step_n := 0
 
 
@@ -61,12 +60,13 @@ func _frames() -> void:
 		for h in halves:
 			h.free()
 		_figs.clear()
+		_old = null
 		_step_n = 0
 	print("KONIEC")
 	get_tree().quit()
 
 
-## Połowa okna z wycinkiem sali; `side` 0 – stara mgła, 1 – z gry.
+## Połowa okna z wycinkiem sali; `side` 0 – poprzednia mgła, 1 – z gry.
 func _half(hall: Texture2D, side: int, id: String) -> Control:
 	var clip := Control.new()
 	clip.clip_contents = true
@@ -83,13 +83,12 @@ func _half(hall: Texture2D, side: int, id: String) -> Control:
 	for b: Dictionary in DB.bosses:
 		if b["id"] == id:
 			fig.enter(b.merged({"kind": id if id == "main" else "mini"}))
+	print("%s px=%s" % [id, fig._px])
 	if side == 0:
-		var cfg := _section(OWN % [id, id], "mist")
-		if cfg.is_empty():
-			cfg = _section(COMMON, id)
-		print("STARA %s px=%s %s" % [id, fig._px, JSON.stringify(cfg)])
-		if not cfg.is_empty():
-			fig.mist.setup(cfg, fig._px)
+		if fig.mist != null:
+			fig.mist.free()
+			fig.mist = null
+		_old = _old_mist(id, fig)
 	_figs.append(fig)
 	return clip
 
@@ -103,12 +102,24 @@ func _advance(to: int) -> void:
 		for f in _figs:
 			f.walk_to(FEET + Vector2(SPEED * minf(t, WALK_S) - CUT_X, 0), px, 1.0)
 			f._process(1.0 / FPS)
+		if _old != null:
+			_old.call("step", 1.0 / FPS, _figs[0].position)
 
 
-func _section(path: String, key: String) -> Dictionary:
+func _old_mist(id: String, fig: BossFigure) -> Control:
+	var path := ARCHIVE + "boss_fx/%s.json" % id
 	if not FileAccess.file_exists(path):
-		return {}
-	return (JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary).get(key, {})
+		return null
+	var code := GDScript.new()
+	code.source_code = FileAccess.get_file_as_string(ARCHIVE + "boss_mist.gd.txt").replace("res://shaders/", ARCHIVE)
+	code.reload()
+	var m: Control = code.new()
+	fig.add_child(m)
+	var cfg: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary)["mist"]
+	if cfg.has("shader"):
+		cfg["shader"] = str(cfg["shader"]).replace("res://shaders/", ARCHIVE)
+	m.call("setup", cfg, fig._px)
+	return m
 
 
 ## Kadr sali: prawdziwa walka z bossem mini, figura schowana.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mroczne warianty Żelaznego Palacza: ta sama bryła i ruch, inna farba (mat_dark.json na mat.json). Bufory liczone raz na oba.
-THREE_DIR=<pakiet three> [PX=128] [N=1] [DALEJ=1] python3 -B mat_dark.py <wynik> [idle:0 walk:6 …]   → <wynik>/<wariant>/kl/*.png
+THREE_DIR=<pakiet three> [PX=128] [N=1] [DALEJ=1] [WARIANT=bordo] python3 -B mat_dark.py <wynik> [idle:0 walk:6 …]   → <wynik>/<wariant>/kl/*.png
 python3 -B mat_dark.py <wynik> --gra   → assets/anim/boss/iron_stoker_<wariant>/, sprite'y i wpisy manifestu (kopie wpisów Palacza)
 Zwykły Palacz (mat.json, pliki boss_fig_iron_stoker*) zostaje bez zmian."""
 import json
@@ -24,7 +24,7 @@ import mat_look as L                                                       # noq
 import tasmy as T                                                          # noqa: E402
 
 ROOT, ID = L.ROOT, T.ID
-VAR = {k: v for k, v in json.load(open(HERE + '/mat_dark.json')).items() if k[0] != '_'}
+VAR = {k: v for k, v in json.load(open(HERE + '/mat_dark.json')).items() if k[0] != '_' and k in (os.environ.get('WARIANT') or k)}   # WARIANT=bordo – tylko ten
 
 
 PAM = {}

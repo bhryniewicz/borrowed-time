@@ -37,7 +37,7 @@ func test_figure_plays_ability_pose() -> void:
 
 ## Próbne mroczne wyglądy (1.01.2027): te same taśmy co zwykły; zmienia je tylko pole `figure` w data/bosses.json.
 func test_dark_looks_match_the_usual_tapes() -> void:
-	for look: String in ["%s_dark1" % ART, "%s_dark2" % ART]:
+	for look: String in ["%s_dark1" % ART, "%s_bordo" % ART]:
 		assert_eq(BossFigure.art_of({"id": "iron_stoker", "figure": look, "kind": "mini"}), StringName(look))
 		for s: String in ["idle", "walk", "attack", "hit", "charge", "vent", "die"]:
 			var usual := UiAssets.entry("%s_%s" % [ART, s])

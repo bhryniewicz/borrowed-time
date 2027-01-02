@@ -1,10 +1,11 @@
-# „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (tło, sztandar, pasek trasy), każda
-# opcja to portal ilustracji i tabliczka pod nim (znak pokoju z paska trasy, nazwa, opis, liczba stworów); klik w portal
-# albo tabliczkę, strzałki i Enter → stempel → wejście w portal → `choice_pick`; menu pauzy, teksty EN i PL.
+# „Co dalej?” (RoomChoiceScreen + ChoiceOffers.room): scena jak na spotkaniach (ożywione tło, sztandar, pasek trasy),
+# druki opcji po prawej w miejscu druków Pasera (znak pokoju z paska trasy, nazwa, opis, liczba stworów); portale to
+# samo tło. Klik w druk, strzałki i Enter → stempel → wejście w portal → `choice_pick`; menu pauzy, teksty EN i PL.
 extends GutTest
 
 const Flow := preload("res://tests/fixtures/phase_flow.gd")
 const SCREEN := preload("res://scripts/ui/route/room_choice_screen.gd")
+const BITS := preload("res://scripts/ui/encounter/encounter_bits.gd")
 const PATH := "phase.route.choice."
 const PLAN := [
 	{"kind": "wave", "count": 1, "stops": [], "template": "standard"},
@@ -96,7 +97,7 @@ func test_scene_looks_like_an_encounter() -> void:
 		assert_null(s._stop, "pasek znika z ekranem")
 
 
-## Portale i tabliczki: po jednym na opcję, tabliczka pod swoim portalem, nic nie nachodzi i nie wystaje.
+## Druki stoją tam, gdzie druki Pasera, także w oknie wyższym niż 16:9; nic nie nachodzi i nie wystaje.
 func _check_row(s: SCREEN) -> void:
 	s.set_anchors_preset(Control.PRESET_TOP_LEFT, true)
 	for px: Vector2 in [Vector2(1920, 1080), Vector2(1920, 1200), Vector2(1920, 1440)]:  # 16:9, 16:10, 4:3
@@ -105,21 +106,20 @@ func _check_row(s: SCREEN) -> void:
 
 
 func _check_row_at(s: SCREEN) -> void:
-	var gates := s.portals.gates()
 	var row := s.forms()
-	assert_eq(gates.size(), row.size())
 	var screen := Rect2(Vector2.ZERO, s.size)
+	var stage := (s.get_node(^"Field/Stage") as Control).position
 	for i in row.size():
-		var slip := Rect2(row[i].position, SCREEN.SLIP.BOX)
-		var gate: Rect2 = (gates[i] as Control).get_rect()
-		assert_true(screen.encloses(slip) and screen.encloses(gate), "na ekranie")
-		assert_almost_eq(slip.get_center().x, s.portals.base_of(i).x, 1.0, "pod swoim portalem")
-		assert_gt(slip.position.y, gate.end.y, "nie zasłania portalu")
+		assert_eq(row[i].size, BITS.TRADE_BOX, "druk jak u Pasera")
+		var slip := Rect2(s._box.position + row[i].position, row[i].size)
+		assert_true(screen.encloses(slip), "na ekranie")
+		assert_almost_eq(slip.get_center().y, stage.y + BITS.TRADE_MID, 1.0)
 		if i > 0:
-			assert_gt(slip.position.x, row[i - 1].position.x + SCREEN.SLIP.BOX.x)
+			assert_eq(row[i].position.x, row[i - 1].position.x + BITS.TRADE_BOX.x + BITS.TRADE_GAP)
+	assert_eq(row[-1].position.x + BITS.TRADE_BOX.x, BITS.TRADE_RIGHT, "rząd przy prawym brzegu")
 
 
-func test_one_option_has_the_middle_portal() -> void:
+func test_one_option_enters_the_middle_portal() -> void:
 	var s: SCREEN = _open(["swarm", "elite"])
 	s.drop()
 	s.open({}, [ChoiceOffers.room(_options()[0])])
@@ -127,27 +127,58 @@ func test_one_option_has_the_middle_portal() -> void:
 	_check_row(s)
 
 
-func test_portal_points_and_picks() -> void:
+## Przed wyborem portale to samo tło: nie łapią myszy, a wskazanie druku i liczba opcji nic w nich nie zmienia.
+func test_portals_are_only_a_picture() -> void:
+	var looks: Array = []
+	for ids: Array in [["swarm", "elite"], ["swarm", "elite", "shop"]]:
+		var s: SCREEN = _open(ids)
+		assert_eq(s.portals.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_eq(s.portals.get_child_count(), 0)
+		for at: int in [-1, 0, 1]:
+			s._point(at)
+			s.portals.advance(0.0)
+			looks.append(_look(s))
+			assert_eq(looks[-1], looks[0])
+		_flow.drop()
+
+
+func _look(s: SCREEN) -> Array:
+	var bg := s.get_node(^"Field/Background") as Control
+	var mat := s.portals.material as ShaderMaterial
+	return [bg.scale, mat.get_shader_parameter(&"flood"), mat.get_shader_parameter(&"mist")]
+
+
+func test_background_lives_unless_motion_is_reduced() -> void:
+	var s: SCREEN = _open(["swarm", "elite"])
+	var bg := s.get_node(^"Field/Background") as TextureRect
+	assert_not_null(bg.get_node_or_null(^"LivingArt"), "ma plik data/living_art/room_choice_bg.json")
+	s.portals.advance(0.1)
+	assert_false(s.portals.visible, "Ogranicz ruch: sama ilustracja")
+	Settings.reduce_motion = false
+	s.portals.advance(0.1)
+	assert_true(s.portals.visible)
+
+
+func test_pointing_lights_the_sheet_and_click_picks() -> void:
 	var s: SCREEN = _open(["swarm", "elite", "shop"])
-	var gate := s.portals.gates()[2] as Control
-	gate.mouse_entered.emit()
+	var form := s.forms()[2]
+	form.mouse_entered.emit()
 	assert_eq(s._cursor, 2)
-	assert_eq(s.portals._cursor, 2)
-	gate.mouse_exited.emit()
+	form.mouse_exited.emit()
 	assert_eq(s._cursor, -1)
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
-	gate.gui_input.emit(click)
+	form._gui_input(click)
 	assert_eq(s.state, ChoiceFullscreen.St.PICK)
 	assert_eq(s._cursor, 2)
 
 
-func test_keys_move_between_portals_and_enter_picks() -> void:
+func test_keys_move_between_sheets_and_enter_picks() -> void:
 	var s: SCREEN = _open(["swarm", "elite"])
 	for at: int in [0, 1, 0]:
 		s._input(_press(&"ui_right"))
-		assert_eq(s.portals._cursor, at)
+		assert_eq(s._cursor, at)
 	s._input(_press(&"ui_accept"))
 	assert_eq(s.state, ChoiceFullscreen.St.PICK)
 
@@ -163,18 +194,20 @@ func _press(action: StringName) -> InputEventAction:
 func test_camera_enters_the_portal_before_the_decision() -> void:
 	var s: SCREEN = _open(["swarm", "elite"])
 	Settings.reduce_motion = false
-	var mat := (s.get_node(^"Field/Background") as TextureRect).material as ShaderMaterial
+	var bg := s.get_node(^"Field/Background") as Control
 	s._on_hit(1)
 	s._point(1)
 	s.state = ChoiceFullscreen.St.PICK
 	s._process(SCREEN.PORTALS.value("rest_s"))
 	assert_eq(s.state, ChoiceFullscreen.St.OUT)
 	s._process(SCREEN.PORTALS.value("enter_s") * 0.8)
-	assert_gt(float(mat.get_shader_parameter(&"zoom")), 1.5)
-	assert_gt(float(mat.get_shader_parameter(&"flood")), 0.3)
+	assert_gt(bg.scale.x, 1.5)
+	assert_gt(float((s.portals.material as ShaderMaterial).get_shader_parameter(&"flood")), 0.3)
 	assert_eq(Run.phase.phase, PhaseSystem.CHOICE)
 	s._process(SCREEN.PORTALS.value("enter_s"))
 	assert_ne(Run.phase.phase, PhaseSystem.CHOICE)
+	s.portals.open(3)
+	assert_eq(bg.scale, Vector2.ONE, "następny wybór od spoczynku")
 
 
 ## Powrót z menu pauzy: wózek nie podjeżdża drugi raz.

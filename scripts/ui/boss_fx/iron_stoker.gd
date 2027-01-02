@@ -152,8 +152,7 @@ func update(snap: Dictionary) -> void:
 		_pose(fig)
 	_step_steam(delta)
 	if fig != null and fig.mist != null:
-		for c in fig.mist._layers:
-			c.modulate.a = lerpf(1.0, MIST_LEFT, _a)
+		fig.mist.layer.modulate.a = lerpf(1.0, MIST_LEFT, _a)
 	_ghost_at = _ghost_step(delta) if _planned else Vector2.INF
 	_hud.visible = _alive and _hub.hud.boss.visible
 	for c: Control in [self, _ground, _light, _hud]:

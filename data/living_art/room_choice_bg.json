@@ -1,0 +1,27 @@
+{
+  "_note": "Tło „Co dalej?”: mgła w portalach płynie (wir i kłęby dokłada shaders/room_portals.gdshader), poświata oddycha na murze, mgła spływa po stopniach, sztandar i rura lekko się kołyszą. Wszystkie portale tak samo. Środek kadru i portale stoją (głębia 0.4), żeby maska się nie rozjeżdżała.",
+  "air_at": [1180, 560],
+  "look_px": [18, 10],
+  "sway_px": 9, "sway_s": 8,
+  "flow_px": 70, "flow_s": 5, "flow_up": [1.2, -1], "flow_side": [0.5, -0.25],
+  "mist": 0.4, "mist_back": 0.9, "shafts": 0.7,
+  "glow": 0.13, "glow_s": 5,
+  "lights": [
+    {"at": [225, 470], "r": 190, "force": 0.3, "halo": 0.75, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]},
+    {"at": [608, 540], "r": 165, "force": 0.3, "halo": 0.75, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]},
+    {"at": [912, 590], "r": 140, "force": 0.3, "halo": 1.0, "rgb": "art", "motion": [{"light": 0.35}, {"do": "sway", "every_s": 5, "light": 0.5}]}
+  ],
+  "smoke": [
+    {"from": [265, 625, 55, 8], "go": [95, 75], "size": [34, 105], "n": 14, "life_s": 7.5, "alpha": 0.34, "rgb": [52, 128, 66], "seed": 1},
+    {"from": [615, 668, 60, 8], "go": [75, 70], "size": [32, 100], "n": 14, "life_s": 7.5, "alpha": 0.34, "rgb": [44, 112, 134], "seed": 2},
+    {"from": [925, 692, 45, 8], "go": [90, 62], "size": [28, 95], "n": 14, "life_s": 7.5, "alpha": 0.36, "rgb": [92, 54, 138], "seed": 3},
+    {"from": [880, 905, 560, 22], "go": [170, -60], "size": [90, 190], "n": 18, "life_s": 12, "alpha": 0.34, "rgb": [50, 47, 68], "over": true, "seed": 4},
+    {"from": [1240, 640, 170, 30], "go": [70, -150], "size": [60, 150], "n": 10, "life_s": 12, "alpha": 0.25, "rgb": [44, 58, 62], "seed": 5}
+  ],
+  "bits": [
+    {"kind": "glow", "from": [235, 560, 70, 50], "go": [60, -210], "size": [9, 4], "n": 12, "life_s": 5.5, "alpha": 0.55, "add": 1, "rgb": [110, 230, 120], "roam_px": 26, "over": true},
+    {"kind": "glow", "from": [610, 610, 62, 45], "go": [50, -200], "size": [9, 4], "n": 12, "life_s": 6, "alpha": 0.55, "add": 1, "rgb": [95, 215, 235], "roam_px": 26, "over": true},
+    {"kind": "glow", "from": [912, 640, 48, 40], "go": [55, -190], "size": [9, 4], "n": 12, "life_s": 5, "alpha": 0.6, "add": 1, "rgb": [170, 105, 235], "roam_px": 24, "over": true},
+    {"kind": "dust", "from": [760, 430, 720, 340], "go": [45, -50], "size": [3, 3], "n": 34, "life_s": 9, "alpha": 0.35, "light": 2, "roam_px": 22}
+  ]
+}

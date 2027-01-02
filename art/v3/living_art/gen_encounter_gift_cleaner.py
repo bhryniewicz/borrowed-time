@@ -79,8 +79,8 @@ P.mist(up=P.poly([(295, 20), (470, 20), (470, 330), (420, 560), (430, 830), (395
                  [(680, 200), (830, 300), (830, 500), (1000, 480), (1060, 600), (1090, 700), (1180, 860), (740, 870), (700, 650),
                   (790, 490), (690, 340)]),
        side=P.poly([(740, 760), (1250, 700), (1250, 880), (740, 870)]), hold=[FRONT, BEAMS, PILLARS, grown(WINDOWS, 16)])
-P.shine(1 - np.maximum(FRONT, RIGHT))
+P.shine(1 - np.maximum.reduce([FRONT, RIGHT, grown(WINDOWS, 10)]))  # okna pieca nie gasną, tylko pulsują
 P.glow(WINDOWS, soft=7)
-P.smoke_room((CRATES, 0.9), (BODY, 0.85), (RIGHT, 0.6), full=np.clip((P.Y - 840) / 40, 0, 1))
+P.smoke_room((grown(WINDOWS, 12), 0.75), (CRATES, 0.9), (BODY, 0.85), (RIGHT, 0.6), full=np.clip((P.Y - 840) / 40, 0, 1))
 
 P.save(OUT)

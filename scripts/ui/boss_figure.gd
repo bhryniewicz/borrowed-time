@@ -47,7 +47,7 @@ var attack_to := 0.0  # bije Maszynę: −1 w lewo, 1 w prawo (WallView)
 
 var act := &""  # poza umiejętności (taśma) i jej klatka – ustawia boss_fx/<id>.gd; przed ciosem i marszem
 var act_frame := 0
-var mist: MIST  # mgiełka wokół postaci; null = boss bez sekcji `mist` w data/boss_fx/<id>.json
+var mist: MIST  # dym za postacią; null = boss bez sekcji `mist` w data/boss_fx/<id>.json
 var on_road := false
 var face := 1.0
 
@@ -143,7 +143,6 @@ func enter(boss: Dictionary, wait_s := 0.0) -> void:
 func clear() -> void:
 	_art = &""
 	if mist != null:
-		mist.drop_layers()
 		mist.free()
 	mist = null
 	_die_t = -1.0
@@ -266,7 +265,7 @@ func _process(delta: float) -> void:
 	_step_swing()
 	_step_tape(delta)
 	if mist != null:
-		mist.step(delta, position)
+		mist.step(delta, position, face)
 	if _die_t >= 0.0:
 		_die_t += delta
 		if _die_t >= (_tape.length_s(&"die") if _tape.state == &"die" else DIE_S):

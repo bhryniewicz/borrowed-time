@@ -119,3 +119,23 @@ func test_reduced_motion_stands_still() -> void:
 	assert_eq(mat.get_shader_parameter(&"light"), 1.0)
 	_enter()
 	assert_false(_card.visible, "bez przenikania")
+
+
+## Ilustracja z plikiem data/living_art/<id>.json żyje w osobnym polu, mgła bierze barwę z pliku; reszta stoi jak dotąd.
+func test_living_art_moves_the_picture() -> void:
+	FLOW.start()
+	_card.open(_payload("iron_stoker"))
+	var mat := _splash._pic.material as ShaderMaterial
+	assert_true(mat.get_shader_parameter(&"art") is ViewportTexture)
+	assert_false(mat.get_shader_parameter(&"still") is ViewportTexture)
+	assert_eq(_splash._live.find_children("LivingArt", "", true, false).size(), 1)
+	_card.drop()
+	assert_null(_splash._live)
+	Settings.reduce_motion = true
+	_card.open(_payload("iron_stoker"))
+	assert_null(_splash._live, "ogranicz ruch: sam plik")
+	assert_eq(mat.get_shader_parameter(&"art"), mat.get_shader_parameter(&"still"))
+	_card.drop()
+	Settings.reduce_motion = false
+	var plain := PlaceholderTexture2D.new()
+	assert_eq(_splash._enliven("nie_ma_takiej", plain), plain, "bez pliku danych stoi sam obraz")

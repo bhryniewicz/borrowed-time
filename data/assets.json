@@ -13127,6 +13127,70 @@
       "filter": "linear"
     },
     {
+      "id": "room_choice_smoke",
+      "file": "assets/sprites/v3/route/room_choice_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_room_choice.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_move",
+      "file": "assets/sprites/v3/route/room_choice_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_room_choice.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_light",
+      "file": "assets/sprites/v3/route/room_choice_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_room_choice.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "room_choice_depth",
+      "file": "assets/sprites/v3/route/room_choice_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Lada",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_room_choice.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "room_choice_portals_mask",
       "file": "assets/sprites/v3/route/room_choice_portals_mask.png",
       "size": [
@@ -13137,25 +13201,9 @@
       "frames": 1,
       "category": "Lada",
       "status": "ok",
-      "source": "art/v3/gen_room_portals.py",
+      "source": "art/v3/living_art/gen_room_choice.py",
       "note": "maska wnętrza portali dla shaders/room_portals.gdshader (R, G, B = lewy, środkowy, prawy)",
-      "display_scale": 2.2967,
-      "filter": "linear"
-    },
-    {
-      "id": "room_choice_portals_near",
-      "file": "assets/sprites/v3/route/room_choice_portals_near.png",
-      "size": [
-        836,
-        470
-      ],
-      "scale": 1,
-      "frames": 1,
-      "category": "Lada",
-      "status": "ok",
-      "source": "art/v3/gen_room_portals.py",
-      "note": "bliskość portalu dla shaders/room_portals.gdshader (poświata)",
-      "display_scale": 2.2967,
+      "display_scale": 1.0,
       "filter": "linear"
     },
     {
@@ -20668,6 +20716,106 @@
       "filter": "linear"
     },
     {
+      "id": "boss_mini_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_mini_ciemny.png",
+      "size": [
+        76,
+        93
+      ],
+      "scale": 3,
+      "display_scale": 3,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+      "filter": "linear"
+    },
+    {
+      "id": "boss_mini_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_mini_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        312,
+        301
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_mini_ciemny.tres",
+      "animations": [
+        "boss_mini_ciemny_idle"
+      ],
+      "anchor": [
+        156,
+        301
+      ],
+      "figure_h": 279,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_mini_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_mini_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        312,
+        301
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 6.5,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_mini_ciemny.tres",
+      "animations": [
+        "boss_mini_ciemny_walk"
+      ],
+      "anchor": [
+        156,
+        301
+      ],
+      "figure_h": 279,
+      "loop_px": 100.0,
+      "walk_px_s": 45,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_mini; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
       "id": "boss_mini_idle",
       "file": "assets/anim/boss/boss_mini_idle.png",
       "category": "Animacje",
@@ -20876,6 +21024,106 @@
       "source": "three.js: art/v3/three/boss_figures/main/ (SDF → mat/ → farba _mat/mat_look.py, preset mat_b2, 01.01.2027 – ROBOCZE; poprzednie: art/v3/archiwum_bossy_przed_matem/boss_main/)",
       "note": "Zapasowa figura głównego bossa na polu (BossFigure); własny boss = wpis boss_<id>.",
       "filter": "linear"
+    },
+    {
+      "id": "boss_main_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_main_ciemny.png",
+      "size": [
+        164,
+        101
+      ],
+      "scale": 4,
+      "display_scale": 4,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+      "filter": "linear"
+    },
+    {
+      "id": "boss_main_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_main_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        327
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_main_ciemny.tres",
+      "animations": [
+        "boss_main_ciemny_idle"
+      ],
+      "anchor": [
+        336,
+        327
+      ],
+      "figure_h": 303,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_main_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_main_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        327
+      ],
+      "scale": 1,
+      "display_scale": 1.3333,
+      "filter": "linear",
+      "frames": 12,
+      "fps": 7.2,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_main_ciemny.tres",
+      "animations": [
+        "boss_main_ciemny_walk"
+      ],
+      "anchor": [
+        336,
+        327
+      ],
+      "figure_h": 303,
+      "loop_px": 70.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_main; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_main_idle",
@@ -21826,375 +22074,6 @@
       "note": "Mroczny wariant Żelaznego Palacza: ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
     },
     {
-      "id": "boss_fig_iron_stoker_dark2",
-      "file": "assets/sprites/v3/cellar/boss_fig_iron_stoker_dark2.png",
-      "size": [
-        129,
-        108
-      ],
-      "scale": 1,
-      "display_scale": 1,
-      "frames": 1,
-      "category": "Postacie",
-      "status": "placeholder",
-      "filter": "linear",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_idle",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_idle.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 24,
-      "fps": 10.0,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_idle"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_walk",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_walk.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 24,
-      "fps": 12.35,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_walk"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "loop_px": 68.0,
-      "walk_px_s": 35,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_attack",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_attack.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 16,
-      "fps": 14.0,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 10,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_attack"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_hit",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_hit.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 8,
-      "fps": 24.0,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 0,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_hit"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_charge",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_charge.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 12,
-      "fps": 16.0,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": null,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_charge"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_vent",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_vent.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 22,
-      "fps": 16.0,
-      "loop": true,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 4,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_vent"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
-      "id": "boss_fig_iron_stoker_dark2_die",
-      "file": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2_die.png",
-      "category": "Animacje",
-      "size": [
-        486,
-        405
-      ],
-      "scale": 1,
-      "display_scale": 0.7849,
-      "filter": "linear",
-      "frames": 28,
-      "fps": 14.0,
-      "loop": false,
-      "durations": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "hit_frame": 11,
-      "gore": "none",
-      "spriteframes": "assets/anim/boss/iron_stoker_dark2/boss_fig_iron_stoker_dark2.tres",
-      "animations": [
-        "boss_fig_iron_stoker_dark2_die"
-      ],
-      "anchor": [
-        227,
-        380
-      ],
-      "figure_h": 344,
-      "status": "placeholder",
-      "source": "three.js: art/v3/three/boss_figures/iron_stoker_v4/mat_dark.py (dark2, 1.01.2027 – PRÓBA do oceny)",
-      "note": "Mroczny wariant Żelaznego Palacza: bardzo ciemny. Włącza go pole figure wiersza iron_stoker w data/bosses.json."
-    },
-    {
       "id": "boss_fx_triple_seven_frame",
       "file": "assets/sprites/v3/boss_fx/boss_fx_triple_seven_frame.png",
       "size": [
@@ -22338,6 +22217,134 @@
       "source": "art/v3/three/boss_figures/triple_seven_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_hook.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/triple_seven/)",
       "note": "Boss losowy 7 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die.",
       "filter": "linear"
+    },
+    {
+      "id": "boss_fig_triple_seven_ciemny",
+      "no_flip": true,
+      "file": "assets/sprites/v3/cellar/boss_fig_triple_seven_ciemny.png",
+      "size": [
+        172,
+        115
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+      "filter": "linear"
+    },
+    {
+      "id": "boss_fig_triple_seven_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        576,
+        400
+      ],
+      "scale": 1,
+      "display_scale": 0.816,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny.tres",
+      "animations": [
+        "boss_fig_triple_seven_ciemny_idle"
+      ],
+      "anchor": [
+        288,
+        390
+      ],
+      "figure_h": 352.3,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_triple_seven_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        576,
+        400
+      ],
+      "scale": 1,
+      "display_scale": 0.816,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_triple_seven_ciemny.tres",
+      "animations": [
+        "boss_fig_triple_seven_ciemny_walk"
+      ],
+      "anchor": [
+        288,
+        390
+      ],
+      "figure_h": 352.3,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_triple_seven; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_triple_seven_idle",
@@ -22616,6 +22623,134 @@
       "note": "Główny boss Braci Siarki, nazwa robocza (BossFigure): chodzący piec ze skrzydłami-klapami; taśmy _idle, _walk, _attack, _hit, _die. Jeszcze nie w data/bosses.json."
     },
     {
+      "id": "boss_fig_angel_sulphur_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_angel_sulphur_ciemny.png",
+      "size": [
+        190,
+        137
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_angel_sulphur_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_angel_sulphur_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        500
+      ],
+      "scale": 1,
+      "display_scale": 0.8,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_angel_sulphur_ciemny.tres",
+      "animations": [
+        "boss_fig_angel_sulphur_ciemny_idle"
+      ],
+      "anchor": [
+        352,
+        484
+      ],
+      "figure_h": 428.1,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_angel_sulphur_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_angel_sulphur_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        672,
+        500
+      ],
+      "scale": 1,
+      "display_scale": 0.8,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_angel_sulphur_ciemny.tres",
+      "animations": [
+        "boss_fig_angel_sulphur_ciemny_walk"
+      ],
+      "anchor": [
+        352,
+        484
+      ],
+      "figure_h": 428.1,
+      "loop_px": 70.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_sulphur; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
       "id": "boss_fig_angel_sulphur_idle",
       "file": "assets/anim/boss/boss_fig_angel_sulphur/boss_fig_angel_sulphur_idle.png",
       "category": "Animacje",
@@ -22892,6 +23027,133 @@
       "note": "Boss losowy 3 na polu (BossFigure): postać z matowych kłębów z litym zegarem w piersi, wspólny shader i kontur gry; taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
+      "id": "boss_fig_overtime_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_overtime_ciemny.png",
+      "size": [
+        177,
+        119
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_overtime_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        544,
+        366
+      ],
+      "scale": 1,
+      "display_scale": 0.8881,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny.tres",
+      "animations": [
+        "boss_fig_overtime_ciemny_idle"
+      ],
+      "anchor": [
+        272,
+        340
+      ],
+      "figure_h": 335,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_overtime_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        544,
+        366
+      ],
+      "scale": 1,
+      "display_scale": 0.8881,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_overtime_ciemny.tres",
+      "animations": [
+        "boss_fig_overtime_ciemny_walk"
+      ],
+      "anchor": [
+        272,
+        340
+      ],
+      "figure_h": 335,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_overtime; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
       "id": "boss_fig_overtime_idle",
       "file": "assets/anim/boss/boss_fig_overtime/boss_fig_overtime_idle.png",
       "category": "Animacje",
@@ -23158,6 +23420,134 @@
       "filter": "linear",
       "source": "three.js: art/v3/three/boss_figures/bell_bailiff_v4/ (matowe bryły z konturem, mat_b2: mat.json, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/bell_bailiff/)",
       "note": "Boss losowy 4 na polu (BossFigure): rogaty z trzema dzwonami i sztandarem; taśmy _idle, _walk, _attack, _hit, _die."
+    },
+    {
+      "id": "boss_fig_bell_bailiff_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_bell_bailiff_ciemny.png",
+      "size": [
+        114,
+        136
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_bell_bailiff_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_bell_bailiff_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        512,
+        416
+      ],
+      "scale": 1,
+      "display_scale": 0.9444,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_bell_bailiff_ciemny.tres",
+      "animations": [
+        "boss_fig_bell_bailiff_ciemny_idle"
+      ],
+      "anchor": [
+        240,
+        396
+      ],
+      "figure_h": 360,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_bell_bailiff_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_bell_bailiff_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        512,
+        416
+      ],
+      "scale": 1,
+      "display_scale": 0.9444,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_bell_bailiff_ciemny.tres",
+      "animations": [
+        "boss_fig_bell_bailiff_ciemny_walk"
+      ],
+      "anchor": [
+        240,
+        396
+      ],
+      "figure_h": 360,
+      "loop_px": 70.0,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_bell_bailiff; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_bell_bailiff_bell",
@@ -23443,6 +23833,133 @@
       "filter": "linear",
       "source": "three.js: art/v3/three/boss_figures/distiller_v4/ (mat.json, ../_mat/tasmy.py – matowy wygląd mat_b2, 31.12.2026)",
       "note": "Boss losowy 5 na polu (BossFigure): zakapturzony destylator z kolbą w brzuchu, pełznie całym ciałem po posadzce; taśmy _idle, _walk, _attack, _hit, _die."
+    },
+    {
+      "id": "boss_fig_distiller_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_distiller_ciemny.png",
+      "size": [
+        128,
+        116
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_distiller_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_distiller_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        448,
+        412
+      ],
+      "scale": 1,
+      "display_scale": 0.7552,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_distiller_ciemny.tres",
+      "animations": [
+        "boss_fig_distiller_ciemny_idle"
+      ],
+      "anchor": [
+        224,
+        392
+      ],
+      "figure_h": 384,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_distiller_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_distiller_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        544,
+        448
+      ],
+      "scale": 1,
+      "display_scale": 0.7552,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_distiller_ciemny.tres",
+      "animations": [
+        "boss_fig_distiller_ciemny_walk"
+      ],
+      "anchor": [
+        272,
+        424
+      ],
+      "figure_h": 384,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_distiller; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_distiller_idle",
@@ -34407,7 +34924,7 @@
     },
     {
       "id": "deal_hell_bg",
-      "file": "assets/sprites/v3/encounter/sulphur_office.webp",
+      "file": "assets/sprites/v3/encounter/sulphur_office_amber.webp",
       "size": [
         1672,
         941
@@ -34423,7 +34940,7 @@
     },
     {
       "id": "deal_hell_bg_amber",
-      "file": "assets/sprites/v3/encounter/sulphur_office_amber.webp",
+      "file": "assets/sprites/v3/encounter/sulphur_office.webp",
       "size": [
         1672,
         941
@@ -34544,6 +35061,218 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_live_iron_stoker_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_iron_stoker_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_iron_stoker_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_iron_stoker_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_iron_stoker_dome",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_dome.png",
+      "size": [
+        474,
+        360
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        660,
+        81,
+        474,
+        360
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_arm_r.png",
+      "size": [
+        234,
+        268
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1071,
+        397,
+        234,
+        268
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_arm_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_arm_l.png",
+      "size": [
+        261,
+        268
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        404,
+        382,
+        261,
+        268
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_wheel_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_wheel_r.png",
+      "size": [
+        191,
+        204
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1177,
+        575,
+        191,
+        204
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_wheel_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_wheel_l.png",
+      "size": [
+        206,
+        183
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        361,
+        548,
+        206,
+        183
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_needle",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_needle.png",
+      "size": [
+        39,
+        34
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        973,
+        352,
+        39,
+        34
+      ]
+    },
+    {
+      "id": "boss_live_iron_stoker_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_iron_stoker_plate.webp",
+      "size": [
+        1671,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_iron_stoker.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "boss_splash_overtime",
       "file": "assets/sprites/v3/boss_splash/boss_splash_overtime.png",
       "size": [
@@ -34622,6 +35351,133 @@
       "source": "three.js: art/v3/three/boss_figures/the_clog_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_sprzataj.py, 31.12.2026; poprzednie: art/v3/archiwum_bossy_przed_matem/the_clog/)",
       "note": "Boss losowy 6 na polu (BossFigure): zapchana masa z oknem i zaworem; taśmy _idle, _walk, _attack, _hit, _die.",
       "filter": "linear"
+    },
+    {
+      "id": "boss_fig_the_clog_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_the_clog_ciemny.png",
+      "size": [
+        158,
+        104
+      ],
+      "scale": 1,
+      "display_scale": 2.5,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk.",
+      "filter": "linear"
+    },
+    {
+      "id": "boss_fig_the_clog_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_the_clog_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        552,
+        400
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_the_clog_ciemny.tres",
+      "animations": [
+        "boss_fig_the_clog_ciemny_idle"
+      ],
+      "anchor": [
+        242,
+        384
+      ],
+      "figure_h": 322,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_the_clog_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_the_clog_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        552,
+        400
+      ],
+      "scale": 1,
+      "display_scale": 1.0,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_the_clog_ciemny.tres",
+      "animations": [
+        "boss_fig_the_clog_ciemny_walk"
+      ],
+      "anchor": [
+        242,
+        384
+      ],
+      "figure_h": 322,
+      "walk_px_s": 45,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_the_clog; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_the_clog_idle",
@@ -35520,6 +36376,137 @@
       "note": "Boss losowy 8 na polu (BossFigure); taśmy _idle, _walk, _attack, _hit, _die."
     },
     {
+      "id": "boss_fig_turned_back_ciemny",
+      "look": {
+        "gain": 1.35,
+        "gamma": 0.78
+      },
+      "file": "assets/sprites/v3/cellar/boss_fig_turned_back_ciemny.png",
+      "size": [
+        97,
+        116
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_turned_back_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        544,
+        398
+      ],
+      "scale": 1,
+      "display_scale": 0.8382,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny.tres",
+      "animations": [
+        "boss_fig_turned_back_ciemny_idle"
+      ],
+      "anchor": [
+        272,
+        392
+      ],
+      "figure_h": 346,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_turned_back_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        544,
+        398
+      ],
+      "scale": 1,
+      "display_scale": 0.8382,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_turned_back_ciemny.tres",
+      "animations": [
+        "boss_fig_turned_back_ciemny_walk"
+      ],
+      "anchor": [
+        272,
+        392
+      ],
+      "figure_h": 346,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_turned_back; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
       "id": "boss_fig_turned_back_idle",
       "file": "assets/anim/boss/boss_fig_turned_back/boss_fig_turned_back_idle.png",
       "category": "Animacje",
@@ -35786,6 +36773,133 @@
       "filter": "linear",
       "source": "three.js: art/v3/three/boss_figures/boiler_warden_v4/ (matowe bryły z konturem, mat_b2: mat.json, mat_dym.py, 1.01.2027; poprzednie: art/v3/archiwum_bossy_przed_matem/boiler_warden/)",
       "note": "Boss losowy na polu (BossFigure): widmo z dymu (matowa chmura z konturem) z latarnią i maszynerią; taśmy _idle, _walk, _attack, _hit, _die."
+    },
+    {
+      "id": "boss_fig_boiler_warden_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_boiler_warden_ciemny.png",
+      "size": [
+        120,
+        116
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_boiler_warden_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_boiler_warden_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        616,
+        449
+      ],
+      "scale": 1,
+      "display_scale": 0.8011,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 10,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_boiler_warden_ciemny.tres",
+      "animations": [
+        "boss_fig_boiler_warden_ciemny_idle"
+      ],
+      "anchor": [
+        308,
+        386
+      ],
+      "figure_h": 362,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_boiler_warden_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_boiler_warden_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        616,
+        449
+      ],
+      "scale": 1,
+      "display_scale": 0.8011,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 12,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_boiler_warden_ciemny.tres",
+      "animations": [
+        "boss_fig_boiler_warden_ciemny_walk"
+      ],
+      "anchor": [
+        308,
+        386
+      ],
+      "figure_h": 362,
+      "walk_px_s": 45,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_boiler_warden; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_boiler_warden_idle",
@@ -39333,6 +40447,133 @@
       "filter": "linear",
       "source": "three.js: art/v3/three/boss_figures/angel_nimbus_v4/mat/ (koncept autora nr 1; wygląd matowy 31.12.2026, wcześniejszy w art/v3/archiwum_bossy_przed_matem/angel_nimbus/)",
       "note": "Główny boss NIMB-u na polu (BossFigure), jeszcze poza data/bosses.json: skrzydlaty anioł z aureolą-zębatką, unosi się nad posadzką; taśmy _idle, _walk, _attack, _hit, _die i biała aura pod figurą: _aura_<taśma>."
+    },
+    {
+      "id": "boss_fig_angel_nimbus_ciemny",
+      "file": "assets/sprites/v3/cellar/boss_fig_angel_nimbus_ciemny.png",
+      "size": [
+        174,
+        154
+      ],
+      "scale": 1,
+      "display_scale": 1,
+      "frames": 1,
+      "category": "Postacie",
+      "status": "placeholder",
+      "filter": "linear",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_angel_nimbus_ciemny_idle",
+      "file": "assets/anim/boss/ciemne/boss_fig_angel_nimbus_ciemny_idle.png",
+      "category": "Animacje",
+      "size": [
+        820,
+        650
+      ],
+      "scale": 1,
+      "display_scale": 0.72,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 13,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_angel_nimbus_ciemny.tres",
+      "animations": [
+        "boss_fig_angel_nimbus_ciemny_idle"
+      ],
+      "anchor": [
+        420,
+        592
+      ],
+      "figure_h": 531,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
+    },
+    {
+      "id": "boss_fig_angel_nimbus_ciemny_walk",
+      "file": "assets/anim/boss/ciemne/boss_fig_angel_nimbus_ciemny_walk.png",
+      "category": "Animacje",
+      "size": [
+        826,
+        646
+      ],
+      "scale": 1,
+      "display_scale": 0.72,
+      "filter": "linear",
+      "frames": 24,
+      "fps": 18,
+      "loop": true,
+      "durations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_frame": null,
+      "gore": "none",
+      "spriteframes": "assets/anim/boss/ciemne/boss_fig_angel_nimbus_ciemny.tres",
+      "animations": [
+        "boss_fig_angel_nimbus_ciemny_walk"
+      ],
+      "anchor": [
+        390,
+        588
+      ],
+      "figure_h": 531,
+      "walk_px_s": 35,
+      "status": "placeholder",
+      "source": "art/v3/three/boss_figures/_mat/ciemniej.py z taśm figury domyślnej (2.01.2027 – PRÓBA do oceny)",
+      "note": "Przyciemniony wariant boss_fig_angel_nimbus; włącza go pole figure bossa w data/bosses.json. Na razie tylko idle i walk."
     },
     {
       "id": "boss_fig_angel_nimbus_idle",

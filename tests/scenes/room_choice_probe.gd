@@ -3,13 +3,13 @@
 #     --path . res://tests/scenes/room_choice_probe.tscn -- --shots=<katalog>
 #     [--only=trzy,dwoje,siarka,najechanie,wybor,premia,samouczek,znak] [--lang=pl|en] [--rm]
 # trzy – sala, Sklep, oferta; dwoje – dwie sale; jedne – jedna opcja (logika daje 2–3, tu sam ekran); siarka – oferta
-# drugiej firmy; najechanie – wskazany portal Sklepu;
+# drugiej firmy; najechanie – wskazany druk Sklepu;
 # wybor – pieczątka na Sklepie; premia – premia uznaniowa do porównania; samouczek – wtrącenie a_choice;
 # znak – jedne drzwi „?”.
 # Film (--write-movie zamiast --shots): --film-door=swarm|shop|event|mystery [--film-floor=<n>]
 # [--room=<co za „?”>] – fala przed „Co dalej?” →
 # wybór drzwi kursorem → pokój w miejscu klocka z drzwiami, kursor na pasku trasy → następny przystanek.
-# Krótki film: --film-portale – wjazd ekranu → kursor po portalach → klik w portal Sklepu → wejście w portal i roleta.
+# Krótki film: --film-portale – wjazd ekranu → kursor po drukach → klik w druk Sklepu → wejście w portal i roleta.
 extends "res://tests/scenes/phase_hud_probe.gd"
 
 const ALL := "trzy,dwoje,siarka,najechanie,wybor,premia,samouczek"
@@ -110,7 +110,7 @@ func _film_portals() -> void:
 		if o["kind"] == "shop":
 			shop = int(o["index"])
 	for i: int in range(rooms.forms().size()).filter(func(k: int) -> bool: return k != shop) + [shop]:
-		_target = rooms.portals.gates()[i].get_global_rect().get_center()
+		_target = rooms.forms()[i].get_global_rect().get_center()
 		await _wait(1.5)
 	_mark("klik")
 	_click()

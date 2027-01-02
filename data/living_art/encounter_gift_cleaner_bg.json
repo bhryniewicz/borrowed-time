@@ -3,10 +3,10 @@
   "maps": "encounter_gift_cleaner",
   "air_at": [345, 480],
   "breath_px": 6,
-  "glow": 0.3,
+  "glow": 0.16,
   "mist": 0.5,
   "events": {
-    "thump": {"every_s": 15, "at_s": 5, "hits_s": [1.1, 1.8], "shake_px": 6, "flash": 0.8, "flash_px": 150, "at_px": [868, 405],
+    "thump": {"every_s": 15, "at_s": 5, "hits_s": [1.1, 1.8], "shake_px": 6, "flash": 0.55, "flash_px": 150, "at_px": [868, 405],
       "ripple_px": 0}
   },
   "curves": {
@@ -74,10 +74,12 @@
         {"do": "sway", "every_s": 1.25, "event": "thump", "keys": "scrub", "deg": -5}]}
   ],
   "lights": [
-    {"at": [842, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "pace": 1, "lit": ["elbow", "head"], "halo": 0.8},
-    {"at": [896, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "pace": 1.3, "halo": 0.8},
+    {"at": [842, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "lit": ["elbow", "head"], "halo": 0.8,
+      "motion": [{"light": 0.45}, {"do": "sway", "every_s": 2.6, "light": 0.22}, {"do": "roam", "every_s": 0.7, "light": 0.2}]},
+    {"at": [896, 410], "r": 46, "force": 0.55, "rgb": [92, 128, 190], "halo": 0.8,
+      "motion": [{"light": 0.45}, {"do": "sway", "every_s": 3.3, "phase": 0.4, "light": 0.22}, {"do": "roam", "every_s": 0.55, "phase": 0.3, "light": 0.2}]},
     {"at": [868, 430], "r": 95, "force": 0.7, "rgb": [84, 120, 185], "lit": ["elbow", "head"],
-      "motion": [{"event": "thump", "keys": "blaze", "light": 1}]}
+      "motion": [{"event": "thump", "keys": "blaze", "light": 0.45}]}
   ],
   "smoke": [
     {"from": [350, 560, 40, 60], "go": [20, -400], "size": [60, 140], "n": 11, "life_s": 9, "alpha": 0.42, "light": 1.05, "seed": 0},

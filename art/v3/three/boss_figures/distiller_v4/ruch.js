@@ -47,11 +47,12 @@ export const limb = (W, A, E, H, free, side, g) => { let p = [g.x, g.y]; for (le
 const loop = (name, t) => { const h = (((t % 24) + 24) % 24) / 24 * TAU, u = h / TAU, q = { ...POSE.a }; q.ph = .6 + h; q.vap = u; q.steam = 1;
   if (name === 'idle') return Object.assign(q, { amp: .07, crawl: .14, cv: u, hump: .30, lift: .05 * S(h), lean: .07 * S(h - .4), sway: .10 * S(h - 1), nod: .035 * S(h - .9), armL: .05 * S(h - 1.1), foreL: .06 * S(h - 1.6), wristL: .10 * S(h - 2.1), armR: -.05 * S(h - 1), foreR: .06 * S(h - 1.5), wristR: .09 * S(h - 2.2), curl: .16 * S(h * 2 - 1),
     fy: .03 * S(h - .5), fr: .015 * S(h - 1.4), hose: .10 * S(h - 1.3), pulse: u, flow: .92 + .16 * S(h * 2), slosh: .07 * S(h - 1.8) + .02 * S(h * 2), stir: .5 + .3 * S(h - .6), light: 1 + .14 * S(h - .2), boil: .45, wind: .1 });
-  // pełznięcie całym ciałem, jeden długi skok na pętlę (v): 0,12–0,48 wyciąga się i pochyla, przód podstawy i dłonie chwytają posadzkę;
+  // pełznięcie całym ciałem, jeden długi skok na pętlę (v): 0,12–0,48 wyciąga się i pochyla, przód podstawy i prawa dłoń chwytają posadzkę;
+  // lewa ręka cały czas uniesiona, tylko lekko się kołysze (autor, 2.01.2027); ciągnie sama prawa (`holdR`)
   // 0,5–0,95 ciało kurczy się i garbi, kolba dojeżdża, tył płaszcza dociąga i się rozpłaszcza
   const v = u;
-  return Object.assign(q, { worm: 1, amp: .10, crawl: STEP, cv: v, hump: .95, slime: 1, slu: u, front: -.75, rear: -.35, dx: -.55, lean: .10, sway: .16 * S(h - 1), nod: -.02 + .15 * C(v - .98), armL: .10 * S(h - 1), foreL: -.14 * S(h - 1.4), wristL: .2 * S(h - 2), armR: .10, foreR: .10, wristR: .1, curl: .30 * C(v - .70),
-    holdL: hold(v, .36, .70, -4.7, 1.45, 2.9, .9), holdR: hold(v, .44, .88, 6.7, 1.15, -.05, 0),
+  return Object.assign(q, { worm: 1, amp: .10, crawl: STEP, cv: v, hump: .95, slime: 1, slu: u, front: -.75, rear: -.35, dx: -.55, lean: .10, sway: .16 * S(h - 1), nod: -.02 + .15 * C(v - .98), armL: -.06 + .05 * S(h - 1), foreL: -.05 + .07 * S(h - 1.5), wristL: .12 * S(h - 2.1), armR: .10, foreR: .10, wristR: .1, curl: .30 * C(v - .70),
+    holdR: hold(v, .44, .88, 6.7, 1.15, -.05, 0),
     fx: .10 * C(v - .30), fy: .09 * C(v * 2 - .1), fr: -.075 * C(v - .62), hose: .42 * C(v - .72) + .12 * C(v * 2), pulse: (u * 2) % 1, flow: .95 + .15 * S(h * 2 - 1), slosh: .26 * C(v - .40) + .12 * C(v * 2 - .2), stir: .6 + .3 * S(h * 2), light: 1 + .14 * C(v - .8), boil: .6, wind: 1.1 }); };
 const L0 = ['dx', 'lift', 'lean', 'sway', 'front', 'rear', 'heave', 'hump', 'crawl', 'nod', 'armL', 'foreL', 'armR', 'foreR', 'wristL', 'wristR', 'curl', 'fx', 'fy', 'fr', 'hose', 'slosh', 'flow', 'level', 'boil', 'light', 'stir', 'burst', 'rip', 'tear', 'steam'];
 export function pose(name, t) {

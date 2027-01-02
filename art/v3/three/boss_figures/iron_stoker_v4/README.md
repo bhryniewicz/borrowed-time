@@ -21,8 +21,9 @@ python3 pokaz.py <wynik> <kadr sali>                                  # klatki.p
 Śmierć: `fall` części oderwane (body, chim, head, armN/F, legN/F: x, y, r; opadają najwyżej do podłogi), `shed` czas odpadania łusek, `dis` kruszenie w popiół.
 `REST` = poza, z której liczona jest farba. Liczba i siatka części musi być w każdej pozie ta sama.
 
-## Mroczne warianty (próba, 1.01.2027)
+## Mroczne warianty (próba, 2.01.2027)
 
-`mat_dark.json` (nakładka barw na `mat.json`) i `mat_dark.py`: ta sama bryła i ruch, korpus z sadzy, jasne tylko żar i oczy; `dark1` ciemny,
-`dark2` bardzo ciemny (render PX=64). Pliki `assets/anim/boss/iron_stoker_dark1|2/`, wpisy `boss_fig_iron_stoker_dark1|2*`. Włącza je pole `figure`
-wiersza `iron_stoker` w `data/bosses.json`; domyślnie zostaje `boss_fig_iron_stoker`. Podgląd: `tests/scenes/stoker_dark_probe.tscn`.
+`mat_dark.json` (nakładka barw na `mat.json`) i `mat_dark.py`: ta sama bryła i ruch. `dark1` – sadza, jasne tylko żar i oczy; `bordo` – barwy
+obecnego Palacza w ciemnym winie, głębsze cienie (render PX=64). Pliki `assets/anim/boss/iron_stoker_<wariant>/`, wpisy
+`boss_fig_iron_stoker_<wariant>*`. Włącza je pole `figure` wiersza `iron_stoker` w `data/bosses.json`; domyślnie zostaje
+`boss_fig_iron_stoker`. Podgląd: `tests/scenes/stoker_dark_probe.tscn`. Pozostali bossowie: `_mat/ciemniej.py` (przeliczenie gotowych taśm).

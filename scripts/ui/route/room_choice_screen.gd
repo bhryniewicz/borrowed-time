@@ -1,9 +1,9 @@
-# RoomChoiceScreen – „Co dalej?” (autor 31.12.2026; portale zamiast drzwi: 1.01.2027): scena na cały ekran jak spotkania
-# na trasie – ilustracja trzech portali, sztandar i pasek trasy (FullField, RouteStop). Każda opcja to portal
-# (RoomPortals), a pod nim tabliczka (RoomSlip). Wybiera klik w portal albo w tabliczkę, strzałki i Enter, klawisz 1–3
-# (ChoiceFullscreen). Po stemplu kadr wchodzi w portal, barwa portalu zalewa ekran i dopiero wtedy rusza roleta
-# (StopShutter), po której zapada decyzja. Esc otwiera menu pauzy; po powrocie z menu nic nie wjeżdża drugi raz.
-# Czasy: `ui.room_portals`.
+# RoomChoiceScreen – „Co dalej?” (autor 31.12.2026; portale 1.01.2027; druki z boku jak u Pasera 2.01.2027): scena na
+# cały ekran jak spotkania na trasie – ożywiona ilustracja trzech portali, sztandar i pasek trasy (FullField,
+# RouteStop), a po prawej rząd druków (RoomSlip) w miejscu druków Pasera. Przed wyborem portale to samo tło. Wybiera
+# klik w druk, strzałki i Enter, klawisz 1–3 (ChoiceFullscreen). Po stemplu kadr wchodzi w portal (RoomPortals), barwa
+# portalu zalewa ekran i dopiero wtedy rusza roleta (StopShutter), po której zapada decyzja. Esc otwiera menu pauzy;
+# po powrocie z menu nic nie wjeżdża drugi raz. Czasy: `ui.room_portals`.
 extends ChoiceFullscreen
 
 const FIELD := preload("res://scripts/ui/encounter/full_field.gd")
@@ -13,10 +13,11 @@ const PORTALS := preload("res://scripts/ui/route/room_portals.gd")
 const SLIP := preload("res://scripts/ui/route/room_slip.gd")
 const TITLE := "UI_ROUTE_CHOICE"
 const BG := &"room_choice_bg"
-const MARGIN := Vector2(24, 26)  # tabliczki od brzegów ekranu
-const CAST_OUT := 0.3  # w tej części wejścia w portal znikają tabliczki i sztandar
+const BG_ZOOM := 1.04  # tło lekko przesunięte w lewo: środkowy portal cały obok trzech druków
+const CAST_OUT := 0.3  # w tej części wejścia w portal znikają druki i sztandar
 
 var portals: PORTALS
+var _stage: Control
 var _stop: ROUTE_STOP
 var _seen := ""  # przystanek, na który gracz już wszedł
 
@@ -25,15 +26,14 @@ func _ready() -> void:
 	super()
 	_dim.visible = false
 	_head.visible = false
-	var field := FIELD.new(BG, TITLE)
+	var field := FIELD.new(BG, TITLE, BG_ZOOM)
 	add_child(field)
 	move_child(field, _dim.get_index())
-	portals = PORTALS.new(field.get_node(^"Background"))
-	field.add_child(portals)
-	field.move_child(portals, 1)
-	portals.pointed.connect(_point)
-	portals.pressed.connect(pick)
-	field.resized.connect(_place)  # tło ma już nowy rozmiar
+	_stage = field.stage
+	var bg := field.get_node(^"Background") as TextureRect
+	portals = PORTALS.new(bg)
+	bg.add_child(portals)
+	field.resized.connect(_place)  # `stage` stoi już na nowym miejscu
 	closed.connect(_roll)
 
 
@@ -70,21 +70,14 @@ func _alpha() -> float:
 	return 1.0
 
 
-func _point(i: int) -> void:
-	super(i)
-	portals.point(_cursor)
-
-
-## Tabliczki w jednym rzędzie przy dole ekranu, każda pod swoim portalem.
+## Druki w jednym rzędzie, dokładnie tam, gdzie trzy druki Pasera; mniej druków – bliżej prawego brzegu.
 func _place() -> void:
-	_box.position = Vector2.ZERO
-	if _forms.is_empty() or portals.gates().size() != _forms.size():
-		return
-	portals.place()
+	_box.position = _stage.position
+	var step := SLIP.BOX.x + SLIP.Bits.TRADE_GAP
+	var row := Vector2(_forms.size() * step - SLIP.Bits.TRADE_GAP, SLIP.BOX.y)
+	var at := SLIP.Bits.sheet_at(row, SLIP.Bits.TRADE_MID, SLIP.Bits.TRADE_RIGHT)
 	for i in _forms.size():
-		var x := portals.base_of(i).x - SLIP.BOX.x * 0.5
-		_forms[i].position = Vector2(clampf(x, MARGIN.x, size.x - SLIP.BOX.x - MARGIN.x),
-			size.y - SLIP.BOX.y - MARGIN.y).round()
+		_forms[i].position = at + Vector2(i * step, 0)
 
 
 func _input(e: InputEvent) -> void:
@@ -93,7 +86,7 @@ func _input(e: InputEvent) -> void:
 	super(e)
 
 
-## Tabliczki wjeżdżają po otwarciu rolety (StopShutter).
+## Druki wjeżdżają po otwarciu rolety (StopShutter).
 func stop_sheets() -> Array:
 	return _forms
 
@@ -117,7 +110,7 @@ func _process(delta: float) -> void:
 	_cast(u / CAST_OUT)
 
 
-## Tabliczki gasną, sztandar odjeżdża w lewo; `u` 0…1.
+## Druki gasną, sztandar odjeżdża w lewo; `u` 0…1.
 func _cast(u: float) -> void:
 	_box.modulate.a = 1.0 - clampf(u, 0.0, 1.0)
 	var banner := get_node(^"Field/ScreenBanner") as Control
