@@ -3,7 +3,8 @@
 # (Meta.intro_seen), nad gotowym już ekranem pytania o szkolenie / wyboru pracownika – intro niczego nie wstrzymuje.
 # `closing` – kadr czarny (koniec albo pominięcie), `finished` – nakładka znikła. Dowolny klawisz, klik albo pad pomija.
 # „Ogranicz ruch”: stojące kadry przenikające przez czerń. Czasy i wyłącznik: data/balance.json → ui.intro.
-# Ujęcia: shot_*.gd (intro_stage.gd), grafiki `intro_*` (art/v3/three/intro/), dźwięki `intro_*` (brak pliku = cisza).
+# Ujęcia: shot_*.gd (intro_stage.gd), grafiki `intro_*` (art/v3/three/intro/), dźwięki `intro_*` (data/audio.json,
+# tools/audio/gen_intro_sfx.py – każdy plik zaczyna się w chwili swojego `cue`; pominięcie je ucina).
 extends CanvasLayer
 
 signal closing
@@ -146,6 +147,8 @@ func shot_id() -> String:
 func skip() -> void:
 	if _out < 0.0 and _open < 0.0 and _age >= _sec("guard_s"):
 		_out = _sec("skip_s")
+		if _shot != null:
+			_shot.hush()
 
 
 ## Nic nie przechodzi do ekranu pod spodem; naciśnięcie pomija. Pełny ekran (F11) działa jak zawsze.

@@ -76,3 +76,15 @@ bez nagrań i bez słów). Dla `storm_wraith`, `chain_brute`, `censer_priest`: `
 `boss_enter` – `triggers.boss_started`, pole `id`), `boss_choir_call_<id>` (krótki akcent na zapowiedź, obok
 `boss_warn` – `triggers.boss_ability_announced`, pole `boss`) oraz skutki: `boss_discharge`, `boss_floor_slam`,
 `boss_censer_swing` (`triggers.boss_ability_fired`). Test: `test_new_bosses_have_demon_choirs`.
+
+## Intro gry i wbudowanie Maszyny – zestaw v7 (02.01.2027)
+
+Autor: „Intro i animacja budowy maszyny. Tak, dorobić dźwięk.” Robocze, nikt ich jeszcze nie odsłuchał.
+`python3 tools/audio/gen_intro_sfx.py [id…] [--list]` → `v7/` (20 plików; te same klocki, pogłos i normalizacja co v6,
+czysta synteza, bez nagrań). Czasy zgrania z obrazem – w docstringu generatora.
+- Intro (`scripts/ui/intro/shot_*.gd`, `cue`): 16 dźwięków `intro_*` – każdy plik zaczyna się w chwili swojego `cue`;
+  pominięcie intra je ucina (`hush`), „Ogranicz ruch” = stojące kadry bez dźwięków ujęć. Stempel tytułu gra `title_stamp`.
+- Wbudowanie Maszyny (`scripts/ui/machine_build_fx.gd`): `machine_build_rise` / `_lock` / `_steam` / `_ready`, klatki
+  w `data/balance.json → ui.machine_build.cues` (`frame` albo `after_hit` od klatki osiadania), „Ogranicz ruch” –
+  sam `reduced_cue`. Zakup dalej gra `build` i dźwięk rodziny (`triggers.machine_built`) – w chwili kliknięcia.
+Testy: `test_every_cue_has_a_sound_file` (test_intro_film), `test_cues_have_files_and_fit_the_tape` (test_machine_build_fx).

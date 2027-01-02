@@ -14,6 +14,7 @@ var zoom := 1.0
 
 var _canvas := Vector2(2112, 1188)
 var _last := -1.0
+var _cued: Array[String] = []
 var _layers: Array[Dictionary] = []  # {node, base, depth}
 
 
@@ -41,6 +42,14 @@ func step(t: float) -> void:
 func cue(t: float, at: float, id: String, opts: Dictionary = {}) -> void:
 	if _last < at and t >= at and not Settings.reduce_motion:
 		AudioHub.play(id, opts)
+		_cued.append(id)
+
+
+## Ucina dźwięki ujęcia (pominięcie intra).
+func hush() -> void:
+	for id in _cued:
+		AudioHub.stop(id)
+	_cued.clear()
 
 
 static func tex(id: StringName) -> Texture2D:

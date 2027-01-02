@@ -28,6 +28,7 @@ func still() -> float:
 
 
 func apply(t: float) -> void:
+	cue(t, 0.0, "intro_title")
 	var dim := lerpf(0.42, 0.16, soft(t, 0.0, 0.6))
 	_bg.modulate = Color(dim, dim, dim)
 	_press.modulate = _bg.modulate

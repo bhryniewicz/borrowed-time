@@ -4,7 +4,7 @@
 # Maszyna (dowolna, po id definicji), prowadzona polem `lift` wpisu taśmy i przycięta krawędzią otworu.
 # Użycie: dodaj węzeł nad posadzką, play(punkt podstawy Maszyny w układzie rodzica, id) → `finished`, węzeł znika sam.
 # Prawdziwą Maszynę na ten czas chowa wołający. „Ogranicz ruch”: Maszyna stoi od razu, sam krótki błysk obrysu.
-# Czasy: balance `ui.machine_build`. Tylko rysuje.
+# Czasy: balance `ui.machine_build`. Rysuje i gra dźwięki wbudowania (`cues`: klatka taśmy → id z data/audio.json).
 extends Control
 
 signal finished
@@ -29,6 +29,7 @@ var _hit := 0
 var _count := 0
 var _len := 1.0  # czas całości (s)
 var _squash: Array = []
+var _cues: Array = []  # [klatka, id dźwięku] – jeszcze nie zagrane, rosnąco
 var _tape: Dictionary = {}  # taśma → TextureRect
 var _ring: TextureRect
 var _body: TextureRect
@@ -53,6 +54,7 @@ func play(slot_position: Vector2, machine_id: String) -> void:
 	_squash = DB.balance.get_value(CFG + "squash", [])
 	if _count == 0 or UiAssets.sprite_frames(BACK) == null or UiAssets.sprite_frames(FRONT) == null:
 		_reduced = true  # brak taśm: sam błysk
+	_cues = cues(_reduced, _hit)
 	_len = _cfg("reduced_s" if _reduced else "duration_s", 0.5)
 	if not _reduced:
 		_add_tape(BACK, e)
@@ -79,6 +81,7 @@ func _process(delta: float) -> void:
 
 func _step() -> void:
 	if _reduced:
+		_sound(0)
 		var a := 1.0 - _t / _len
 		_ring.self_modulate.a = a
 		_flash(a)
@@ -86,6 +89,7 @@ func _step() -> void:
 	var f := mini(int(_t / _len * _count), _count - 1)
 	if f != frame:
 		frame = f
+		_sound(f)
 		for id: StringName in _tape:
 			var fr := UiAssets.sprite_frames(id)
 			(_tape[id] as TextureRect).texture = fr.get_frame_texture(UiAssets.anim_name(id), f)
@@ -96,6 +100,23 @@ func _step() -> void:
 		(_tape[id] as TextureRect).self_modulate.a = k
 	var since := _t - _len * _hit / _count
 	_flash(clampf(1.0 - since / _cfg("flash_s", 0.2), 0.0, 1.0) if since >= 0.0 else 0.0)
+
+
+## Dźwięki wbudowania: [klatka, id] rosnąco. „Ogranicz ruch” – jeden, od razu.
+static func cues(reduced: bool, hit: int) -> Array:
+	var out: Array = []
+	if reduced:
+		out.append([0, str(DB.balance.get_value(CFG + "reduced_cue", ""))])
+		return out
+	for c: Dictionary in DB.balance.get_value(CFG + "cues", []):
+		out.append([int(c.get("frame", hit + int(c.get("after_hit", 0)))), str(c.get("sound", ""))])
+	out.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
+	return out
+
+
+func _sound(f: int) -> void:
+	while not _cues.is_empty() and int(_cues[0][0]) <= f:
+		AudioHub.play(str(_cues.pop_front()[1]))
 
 
 ## Maszyna na podeście: `lift` px nad posadzką (ujemny – w szybie), `sy` – ugięcie przy osiadaniu.

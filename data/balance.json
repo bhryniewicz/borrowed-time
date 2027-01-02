@@ -654,7 +654,15 @@
       "flash_power": 0.5,
       "squash": [0.94, 0.95, 0.99, 1.02, 1.01],
       "shaft_dim": 0.75,
-      "reduced_s": 0.35
+      "reduced_s": 0.35,
+      "_cues_note": "02.01.2027 (autor: dorobić dźwięk) · dźwięki wbudowania (data/audio.json, tools/audio/gen_intro_sfx.py): cues – sound gra, gdy taśma dojdzie do klatki frame albo do klatki osiadania + after_hit; reduced_cue – jedyny dźwięk przy „Ogranicz ruch” · ROBOCZE",
+      "cues": [
+        {"sound": "machine_build_rise", "frame": 0},
+        {"sound": "machine_build_lock", "after_hit": 0},
+        {"sound": "machine_build_steam", "after_hit": 1},
+        {"sound": "machine_build_ready", "after_hit": 8}
+      ],
+      "reduced_cue": "machine_build_lock"
     },
     "living_art": {
       "_note": "1.01.2027 (autor: próba – ożywić jedną ilustrację eventu; potem: dym bardziej animowany, większe animacje, wszystkie eventy w tym stylu) · LivingArt (scripts/ui/living_art.gd) · ROBOCZE. To są liczby WSPÓLNE; każda ilustracja ma własny plik data/living_art/<id>.json, który może nadpisać każdą z nich (opis pól: art/v3/living_art/README.md). on: false wyłącza wszystko.",

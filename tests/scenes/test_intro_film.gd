@@ -138,3 +138,28 @@ func test_flag_is_saved() -> void:
 	assert_true(Meta.intro_seen, "flaga w zapisie")
 	assert_false(bool(Meta.migrate({"schema": 13}).get("intro_seen", false)), "stary zapis – jeszcze nieobejrzane")
 	Save.delete_save()
+
+
+## Każdy dźwięk wołany przez ujęcia (`cue`) ma wpis i plik; każde ujęcie coś gra.
+func test_every_cue_has_a_sound_file() -> void:
+	var re := RegEx.create_from_string("cue\\(t, [^\"]*\"([a-z0-9_]+)\"")
+	var sounds: Dictionary = DB.audio["sounds"]
+	var ids := {}
+	for shot: String in FILM.SHOTS:
+		var found := re.search_all(FileAccess.get_file_as_string((FILM.SHOTS[shot] as GDScript).resource_path))
+		assert_gt(found.size(), 0, "%s: ujęcie bez dźwięku" % shot)
+		for m in found:
+			ids[m.get_string(1)] = shot
+	assert_gte(ids.size(), 16)
+	for id: String in ids:
+		assert_true(sounds.has(id), "%s (%s): brak wpisu w audio.json" % [id, ids[id]])
+		if sounds.has(id):
+			assert_true(ResourceLoader.exists(str(sounds[id]["file"])), "%s: brak pliku" % id)
+
+
+func test_skip_forgets_the_cued_sounds() -> void:
+	var f := _open()
+	_run(f, 1.0)
+	assert_gt(f._shot._cued.size(), 0, "ujęcie zagrało dźwięk")
+	f.skip()
+	assert_eq(f._shot._cued.size(), 0)

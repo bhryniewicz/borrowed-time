@@ -71,3 +71,28 @@ func test_reduced_motion_is_a_still_machine_with_a_flash() -> void:
 
 func test_unknown_machine_still_finishes() -> void:
 	_finish(_play("no_such_machine"))
+
+
+## Dźwięki wbudowania: wpis i plik, klatki w taśmie, osiadanie gra dokładnie w klatce `hit_frame`.
+func test_cues_have_files_and_fit_the_tape() -> void:
+	var back := UiAssets.entry(BACK)
+	var list := FX.cues(false, int(back["hit_frame"]))
+	assert_gte(list.size(), 3)
+	var sounds: Dictionary = DB.audio["sounds"]
+	var last := -1
+	for c: Array in list + FX.cues(true, 0):
+		assert_true(sounds.has(c[1]), "%s: brak wpisu w audio.json" % c[1])
+		assert_true(sounds.has(c[1]) and ResourceLoader.exists(str(sounds[c[1]]["file"])), "%s: brak pliku" % c[1])
+		assert_between(int(c[0]), 0, int(back["frames"]) - 1, str(c[1]))
+	for c: Array in list:
+		assert_gte(int(c[0]), last, "rosnąco")
+		last = int(c[0])
+	assert_eq(list.filter(func(c: Array) -> bool: return int(c[0]) == int(back["hit_frame"])).size(), 1)
+	assert_eq(FX.cues(true, 0).size(), 1, "Ogranicz ruch: jeden dźwięk")
+
+
+func test_every_cue_is_played_once() -> void:
+	var fx := _play()
+	assert_lt(fx._cues.size(), FX.cues(false, fx._hit).size(), "pierwszy dźwięk od klatki 0")
+	_finish(fx)
+	assert_eq(fx._cues.size(), 0)

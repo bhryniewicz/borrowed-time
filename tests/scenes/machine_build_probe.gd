@@ -1,7 +1,7 @@
 # Sonda wbudowania Maszyny (machine_build_fx.gd) na posadzce sali: trzy różne Maszyny po kolei w swoich gniazdach,
 # potem pierwsza z bliska. Po `finished` w tym samym miejscu stoi zwykły MachineView (widać, czy coś przeskakuje).
 #   xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-driver opengl3 --audio-driver Dummy --path .
-#     res://tests/scenes/machine_build_probe.tscn --write-movie <avi> [-- --rm --room=room_floor_crypt_v3]
+#     res://tests/scenes/machine_build_probe.tscn --write-movie <avi> [-- --rm --room=room_floor_crypt_v3 --audio=1]
 extends Node2D
 
 const FX := preload("res://scripts/ui/machine_build_fx.gd")
@@ -23,6 +23,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a == "--rm":
 			Settings.reduce_motion = true
+		elif a == "--audio=1":
+			add_child(AudioHub.new())
 		elif a.begins_with("--room="):
 			_room = StringName(a.get_slice("=", 1))
 	add_child(UiAssets.sprite(_room))

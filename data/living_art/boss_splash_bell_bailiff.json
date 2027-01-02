@@ -1,0 +1,113 @@
+{
+  "_note": "Komornik z dzwonami: trzy dzwony na łańcuszku bujają się jeden za drugim, lewa ręka kiwa szponami, prawa potrząsa łańcuchem, rogata głowa się przechyla, strzępy rękawa falują; co 7,5 s (pierwszy raz 1,5 s po wejściu scenki, która trwa 6 s) unosi rękę i trzy razy bije w dzwony – każde uderzenie to krąg, wstrząs i błysk w szczelinie maski. Pola: art/v3/living_art/README.md; generator: gen_boss_live_bell_bailiff.py.",
+  "maps": "boss_live_bell_bailiff",
+  "enter_s": 0,
+  "air_at": [690, 700],
+  "breath_px": 8, "breath_s": 5, "sway_px": 7, "sway_s": 7.5, "flame_px": 5,
+  "flow_px": 90, "flow_s": 4.6, "flow_side": [0.8, -0.4], "mist": 0.42, "mist_back": 0.3,
+  "glow": 0.34, "glow_s": 2.5, "bubbles": 0, "eye_glow": 0.12, "blink_s": 7.5,
+  "events": {
+    "toll": {"every_s": 7.5, "at_s": 1.5, "hits_s": [1.2, 1.75, 2.3], "shake_px": 6, "flash": 0.4, "at_px": [925, 540], "flash_px": 170, "ripple_px": 9}
+  },
+  "curves": {
+    "busy": [[0, 0], [0.5, 1], [2.9, 1], [4.4, 0]],
+    "ring1": [[0, 0], [0.7, 0.9], [1.2, -1], [1.75, 1], [2.3, -1], [2.85, 0.6], [3.4, -0.35], [3.95, 0.15], [4.4, 0]],
+    "ring2": [[0.1, 0], [0.8, 0.9], [1.32, -1], [1.87, 1], [2.42, -1], [2.97, 0.65], [3.52, -0.4], [4.07, 0.18], [4.5, 0]],
+    "ring3": [[0.2, 0], [0.9, 0.9], [1.44, -1], [1.99, 1], [2.54, -1], [3.09, 0.7], [3.64, -0.45], [4.19, 0.2], [4.6, 0]],
+    "raise": [[0, 0], [0.9, 1], [1.05, 1], [1.2, -0.7], [1.5, 0.45], [1.6, 0.45], [1.75, -0.8], [2.05, 0.5], [2.15, 0.5], [2.3, -1], [2.9, -0.7], [4.3, 0]],
+    "grip": [[0, 0], [0.9, -0.7], [1.05, -0.7], [1.2, 1], [1.5, -0.2], [1.6, -0.2], [1.75, 1], [2.05, -0.2], [2.15, -0.2], [2.3, 1], [3.1, 0.8], [4.3, 0]],
+    "nod": [[0, 0], [0.9, -0.8], [1.05, -0.8], [1.22, 0.7], [1.6, 0.1], [1.78, 0.8], [2.15, 0.2], [2.34, 1], [3.0, 0.8], [4.3, 0]],
+    "blaze": [[0, 0], [0.9, -0.3], [1.12, -0.3], [1.22, 1], [1.6, 0.3], [1.77, 1], [2.15, 0.35], [2.32, 1.2], [3.2, 0.5], [4.3, 0]],
+    "jolt": [[1.1, 0], [1.25, 1], [2.5, 1], [3.8, 0]]
+  },
+  "motions": {
+    "finger": [
+      {"do": "rise", "every_s": 3.75, "phase": -0.2, "late": 2, "pow": 1.4, "bend": [9, 17], "hush": ["toll", "busy"]},
+      {"do": "sway", "every_s": 2.5, "late": -2, "bend": [2, 4]},
+      {"event": "toll", "keys": "grip", "bend": [13, 22]}
+    ]
+  },
+  "layers": [
+    {"name": "fringe", "file": "fringe", "pivot": [680, 480], "hinge": [680, 472, 680, 565], "depth": 0.6,
+      "cloth": {"pin": [680, 500, 670, 760], "px": [13, 4], "every_s": 3.75, "waves": 0.8},
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.3, "deg": 1.6, "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "raise", "deg": -2.5, "px": [0, -9]},
+        {"do": "sway", "every_s": 0.3, "event": "toll", "keys": "jolt", "deg": 0.7}
+      ]},
+    {"name": "arm_l", "file": "arm_l", "pivot": [612, 425], "hinge": [618, 438, 568, 335], "depth": 0.65,
+      "motion": [
+        {"do": "sway", "every_s": 5, "phase": 0.4, "deg": 4, "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "raise", "deg": -9, "px": [0, -7]}
+      ]},
+    {"name": "finger0", "file": "hand", "piece": 0, "parent": "arm_l", "attach": [557, 322], "motion": "finger", "chain": [[532, 250], [540, 205], [575, 177]], "late": 0},
+    {"name": "finger1", "file": "hand", "piece": 1, "parent": "arm_l", "attach": [557, 322], "motion": "finger", "chain": [[550, 245], [572, 213], [600, 207]], "late": 0.1},
+    {"name": "finger2", "file": "hand", "piece": 2, "parent": "arm_l", "attach": [557, 322], "motion": "finger", "chain": [[565, 282], [600, 268], [611, 240]], "late": 0.2, "gain": -0.7},
+    {"name": "rag", "file": "rag", "pivot": [1176, 596], "hinge": [1176, 610, 1180, 648], "depth": 0.6,
+      "cloth": {"pin": [1176, 612, 1181, 668], "px": [7, 2], "every_s": 3, "waves": 0.6},
+      "motion": [{"do": "sway", "every_s": 0.3, "event": "toll", "keys": "jolt", "deg": 4}]},
+    {"name": "arm_r", "file": "arm_r", "pivot": [1208, 510], "hinge": [1202, 498, 1235, 595], "depth": 0.7,
+      "chain": [[1252, 655], [1278, 735], [1284, 872]], "soft": [-20, 26],
+      "motion": [
+        {"do": "sway", "every_s": 5, "deg": 2.6, "hush": ["toll", "busy"]},
+        {"do": "rise", "every_s": 3.75, "bend": [5, 9], "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "ring1", "deg": 4.5, "bend": [5, 9]}
+      ]},
+    {"name": "chain", "file": "chain", "parent": "arm_r", "attach": [1285, 650], "pivot": [1294, 664], "hinge": [1290, 652, 1318, 686],
+      "chain": [[1305, 675], [1350, 742], [1372, 800], [1385, 880]], "soft": [-22, 24],
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "deg": 3, "bend": [3, 5, 7], "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "ring2", "deg": -4, "bend": [-6, -9, -12]},
+        {"do": "sway", "every_s": 0.25, "event": "toll", "keys": "jolt", "bend": [1.5, -3, 4]}
+      ]},
+    {"name": "bell1", "file": "bell1", "pivot": [902, 374], "depth": 0.66, "breath_at": [902, 374],
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "deg": 5, "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "ring1", "deg": 17},
+        {"event": "toll", "keys": "blaze", "light": 0.14}
+      ]},
+    {"name": "bell2", "file": "bell2", "parent": "bell1", "attach": [928, 474], "pivot": [933, 484], "breath_at": [902, 374],
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "phase": -0.14, "deg": 5, "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "ring2", "deg": 9},
+        {"event": "toll", "keys": "blaze", "light": 0.14}
+      ]},
+    {"name": "bell3", "file": "bell3", "parent": "bell2", "attach": [946, 584], "pivot": [948, 596], "breath_at": [902, 374],
+      "motion": [
+        {"do": "sway", "every_s": 3.75, "phase": -0.28, "deg": 6, "hush": ["toll", "busy"]},
+        {"event": "toll", "keys": "ring3", "deg": 10},
+        {"event": "toll", "keys": "blaze", "light": 0.14}
+      ]},
+    {"name": "head", "file": "head", "pivot": [885, 315], "depth": 0.64,
+      "eyes": [[880, 318, 10, 26], [895, 294, 6, 8]], "eye_rgb": [130, 235, 110],
+      "motion": [
+        {"do": "sway", "every_s": 7.5, "phase": 0.15, "deg": 4, "px": [3, 0], "hush": ["toll", "busy"]},
+        {"do": "rise", "every_s": 5, "px": [0, -4]},
+        {"event": "toll", "keys": "nod", "deg": 6, "px": [3, 8]},
+        {"event": "toll", "keys": "blaze", "eyes": 0.15}
+      ]}
+  ],
+  "lights": [
+    {"at": [880, 318], "r": 34, "force": 0.22, "halo": 0.35, "pace": 1.1, "rgb": [110, 220, 100], "on": "head"},
+    {"at": [880, 330], "r": 85, "force": 0.26, "halo": 0.3, "rgb": [110, 220, 100], "on": "head", "lit": ["bell1", "bell2", "bell3", "arm_l"], "motion": [{"event": "toll", "keys": "blaze", "light": 1}]},
+    {"at": [925, 540], "r": 130, "force": 0.16, "halo": 0.8, "rgb": [255, 180, 110], "lit": ["bell1", "bell2", "bell3", "arm_r"], "motion": [{"event": "toll", "keys": "blaze", "light": 0.8}]},
+    {"at": [165, 440], "r": 70, "force": 0.45, "halo": 0.3, "pace": 0.8, "rgb": "art"},
+    {"at": [275, 810], "r": 60, "force": 0.45, "halo": 0.3, "pace": 1.1, "rgb": "art"},
+    {"at": [1590, 375], "r": 60, "force": 0.4, "halo": 0.25, "pace": 0.7, "rgb": "art"},
+    {"at": [1275, 390], "r": 80, "force": 0.3, "halo": 0.2, "pace": 0.6, "rgb": "art"}
+  ],
+  "smoke": [
+    {"from": [620, 800, 130, 40], "go": [-190, -90], "size": [70, 170], "n": 13, "life_s": 7.5, "alpha": 0.36, "light": 0.85},
+    {"from": [1330, 830, 150, 40], "go": [170, -120], "size": [70, 180], "n": 12, "life_s": 7.5, "alpha": 0.32, "light": 0.8},
+    {"from": [900, 905, 420, 20], "go": [-130, -70], "size": [80, 180], "n": 14, "life_s": 10, "alpha": 0.3, "light": 0.8, "over": true},
+    {"from": [880, 640, 60, 120], "go": [-460, 60], "size": [50, 180], "n": 16, "life_s": 2.6, "alpha": 0.2, "over": true, "event": "toll", "delay_s": 1.2, "spread_s": 1.2},
+    {"from": [1040, 640, 60, 120], "go": [460, 60], "size": [50, 180], "n": 16, "life_s": 2.6, "alpha": 0.2, "over": true, "event": "toll", "delay_s": 1.2, "spread_s": 1.2, "seed": 9}
+  ],
+  "bits": [
+    {"kind": "spark", "from": [270, 840, 50, 20], "go": [60, -380], "size": [3, 1.5], "n": 12, "life_s": 5, "alpha": 0.8, "add": 1, "rgb": [140, 235, 130], "roam_px": 26},
+    {"kind": "spark", "from": [170, 480, 60, 20], "go": [70, -260], "size": [3, 1.5], "n": 9, "life_s": 5, "alpha": 0.7, "add": 1, "rgb": [140, 235, 130], "roam_px": 26},
+    {"kind": "spark", "from": [1420, 560, 180, 60], "go": [-60, -300], "size": [3, 1.5], "n": 11, "life_s": 5, "alpha": 0.7, "add": 1, "rgb": [140, 235, 130], "roam_px": 26},
+    {"kind": "spark", "from": [925, 560, 30, 110], "go": [0, -260], "fall": [0, 340], "fan_deg": 200, "size": [4, 1.5], "stretch": 3, "n": 36, "life_s": 1.3, "alpha": 0.9, "add": 1, "rgb": [255, 195, 120], "over": true, "event": "toll", "delay_s": 1.2, "spread_s": 1.15},
+    {"kind": "dust", "from": [840, 500, 800, 420], "go": [80, 130], "size": [3, 3], "n": 24, "life_s": 7.5, "alpha": 0.5, "light": 1.5, "roam_px": 30, "over": true}
+  ]
+}

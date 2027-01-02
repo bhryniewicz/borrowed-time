@@ -37206,6 +37206,322 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_live_bell_bailiff_rig",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_rig.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): R nr części (·40), G luz w stawie 0, B luz w dalszych",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_bell_bailiff_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_bell_bailiff_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_bell_bailiff_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_bell_bailiff_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_bell_bailiff_rag",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_rag.png",
+      "size": [
+        52,
+        75
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1154,
+        603,
+        52,
+        75
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_arm_r.png",
+      "size": [
+        159,
+        403
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1171,
+        488,
+        159,
+        403
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_chain",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_chain.png",
+      "size": [
+        129,
+        253
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1279,
+        644,
+        129,
+        253
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_fringe",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_fringe.png",
+      "size": [
+        208,
+        315
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        554,
+        468,
+        208,
+        315
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_arm_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_arm_l.png",
+      "size": [
+        160,
+        165
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        524,
+        297,
+        160,
+        165
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_hand",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_hand.png",
+      "size": [
+        130,
+        193
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        494,
+        162,
+        130,
+        193
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_head.png",
+      "size": [
+        228,
+        242
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        758,
+        129,
+        228,
+        242
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_bell3",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_bell3.png",
+      "size": [
+        89,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        909,
+        580,
+        89,
+        128
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_bell2",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_bell2.png",
+      "size": [
+        98,
+        133
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        890,
+        468,
+        98,
+        133
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_bell1",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_bell1.png",
+      "size": [
+        100,
+        135
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        861,
+        359,
+        100,
+        135
+      ]
+    },
+    {
+      "id": "boss_live_bell_bailiff_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_bell_bailiff_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_bell_bailiff.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "boss_splash_distiller",
       "file": "assets/sprites/v3/boss_splash/boss_splash_distiller.png",
       "size": [
@@ -37222,6 +37538,344 @@
       "note": "scenka przed salą bossa (BossSplash)"
     },
     {
+      "id": "boss_live_distiller_rig",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_rig.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): R nr części (·40), G luz w stawie 0, B luz w dalszych",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_distiller_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_distiller_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_distiller_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_distiller_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_distiller_armilla",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_armilla.png",
+      "size": [
+        338,
+        231
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1164,
+        99,
+        338,
+        231
+      ]
+    },
+    {
+      "id": "boss_live_distiller_level",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_level.png",
+      "size": [
+        278,
+        67
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        777,
+        389,
+        278,
+        67
+      ]
+    },
+    {
+      "id": "boss_live_distiller_foam",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_foam.png",
+      "size": [
+        175,
+        93
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        869,
+        527,
+        175,
+        93
+      ]
+    },
+    {
+      "id": "boss_live_distiller_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_head.png",
+      "size": [
+        344,
+        269
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        681,
+        25,
+        344,
+        269
+      ]
+    },
+    {
+      "id": "boss_live_distiller_hose",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_hose.png",
+      "size": [
+        186,
+        153
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        883,
+        141,
+        186,
+        153
+      ]
+    },
+    {
+      "id": "boss_live_distiller_stream",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_stream.png",
+      "size": [
+        56,
+        94
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        846,
+        130,
+        56,
+        94
+      ]
+    },
+    {
+      "id": "boss_live_distiller_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_arm_r.png",
+      "size": [
+        169,
+        132
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1126,
+        498,
+        169,
+        132
+      ]
+    },
+    {
+      "id": "boss_live_distiller_fing_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_fing_r.png",
+      "size": [
+        126,
+        122
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1196,
+        580,
+        126,
+        122
+      ]
+    },
+    {
+      "id": "boss_live_distiller_sleeve",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_sleeve.png",
+      "size": [
+        123,
+        284
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        501,
+        396,
+        123,
+        284
+      ]
+    },
+    {
+      "id": "boss_live_distiller_arm_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_arm_l.png",
+      "size": [
+        182,
+        219
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        432,
+        212,
+        182,
+        219
+      ]
+    },
+    {
+      "id": "boss_live_distiller_fing_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_fing_l.png",
+      "size": [
+        122,
+        147
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        438,
+        139,
+        122,
+        147
+      ]
+    },
+    {
+      "id": "boss_live_distiller_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_distiller_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_distiller.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
       "id": "boss_splash_the_clog",
       "file": "assets/sprites/v3/boss_splash/boss_splash_the_clog.png",
       "size": [
@@ -37236,6 +37890,454 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "scenka przed salą bossa (BossSplash); obraz autora bez zmian: boss_splash_the_clog_orig.png"
+    },
+    {
+      "id": "boss_live_the_clog_rig",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_rig.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): R nr części (·40), G luz w stawie 0, B luz w dalszych",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_the_clog_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_the_clog_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_the_clog_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_the_clog_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_the_clog_bolt_c",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_bolt_c.png",
+      "size": [
+        154,
+        158
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1220,
+        277,
+        154,
+        158
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_bolt_b",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_bolt_b.png",
+      "size": [
+        91,
+        143
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1099,
+        136,
+        91,
+        143
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_bolt_a",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_bolt_a.png",
+      "size": [
+        65,
+        102
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        595,
+        142,
+        65,
+        102
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_head.png",
+      "size": [
+        339,
+        247
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        681,
+        56,
+        339,
+        247
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_belly",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_belly.png",
+      "size": [
+        315,
+        315
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        809,
+        325,
+        315,
+        315
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_wheel",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_wheel.png",
+      "size": [
+        210,
+        212
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        861,
+        374,
+        210,
+        212
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_f",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_f.png",
+      "size": [
+        102,
+        185
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1059,
+        279,
+        102,
+        185
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_e",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_e.png",
+      "size": [
+        121,
+        186
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1014,
+        699,
+        121,
+        186
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_d",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_d.png",
+      "size": [
+        124,
+        273
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1111,
+        471,
+        124,
+        273
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_c",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_c.png",
+      "size": [
+        118,
+        233
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        804,
+        555,
+        118,
+        233
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_b",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_b.png",
+      "size": [
+        116,
+        226
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        676,
+        378,
+        116,
+        226
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_mouth_a",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_mouth_a.png",
+      "size": [
+        128,
+        209
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        578,
+        229,
+        128,
+        209
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_arm_r.png",
+      "size": [
+        249,
+        211
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1207,
+        479,
+        249,
+        211
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_arm_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_arm_l.png",
+      "size": [
+        290,
+        261
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        310,
+        327,
+        290,
+        261
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_claws_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_claws_r.png",
+      "size": [
+        167,
+        137
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1303,
+        631,
+        167,
+        137
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_claws_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_claws_l.png",
+      "size": [
+        155,
+        205
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        252,
+        422,
+        155,
+        205
+      ]
+    },
+    {
+      "id": "boss_live_the_clog_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_the_clog_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_the_clog.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "boss_fig_the_clog",
@@ -38920,6 +40022,344 @@
       "filter": "linear",
       "display_scale": 1.0,
       "note": "scenka przed salą bossa (BossSplash)"
+    },
+    {
+      "id": "boss_live_angel_sulphur_rig",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_rig.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): R nr części (·40), G luz w stawie 0, B luz w dalszych",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_angel_sulphur_smoke",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_smoke.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): gdzie widać dym: R pełno, G razy `out` źródła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_angel_sulphur_move",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_move.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): RG kierunek i siła ruchu (128 = stoi), B faza",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_angel_sulphur_light",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_light.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): R mgła płynąca w górę, G mgła płynąca w bok, B poświata tła",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_angel_sulphur_depth",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_depth.png",
+      "size": [
+        836,
+        470
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): R głębia (jasne = bliżej), G rytm (0 oddech, 0.5 kołysanie, 1 płomień), B świecące pole",
+      "display_scale": 1.0,
+      "filter": "linear"
+    },
+    {
+      "id": "boss_live_angel_sulphur_blade_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_blade_r.png",
+      "size": [
+        306,
+        237
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        966,
+        219,
+        306,
+        237
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_blade_3",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_blade_3.png",
+      "size": [
+        262,
+        310
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        437,
+        394,
+        262,
+        310
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_blade_2",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_blade_2.png",
+      "size": [
+        290,
+        295
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        318,
+        179,
+        290,
+        295
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_arm_l",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_arm_l.png",
+      "size": [
+        179,
+        240
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        545,
+        96,
+        179,
+        240
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_blade_1",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_blade_1.png",
+      "size": [
+        447,
+        231
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        199,
+        17,
+        447,
+        231
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_halo",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_halo.png",
+      "size": [
+        228,
+        231
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        742,
+        83,
+        228,
+        231
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_bust",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_bust.png",
+      "size": [
+        244,
+        182
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        735,
+        201,
+        244,
+        182
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_head",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_head.png",
+      "size": [
+        154,
+        143
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        778,
+        148,
+        154,
+        143
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_valve",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_valve.png",
+      "size": [
+        85,
+        85
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        890,
+        601,
+        85,
+        85
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_arm_r",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_arm_r.png",
+      "size": [
+        187,
+        128
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1038,
+        499,
+        187,
+        128
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_fingers",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_fingers.png",
+      "size": [
+        115,
+        91
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): wycinek z przezroczystością",
+      "display_scale": 1.0,
+      "filter": "linear",
+      "art_box": [
+        1130,
+        455,
+        115,
+        91
+      ]
+    },
+    {
+      "id": "boss_live_angel_sulphur_plate",
+      "file": "assets/sprites/v3/boss_splash/boss_live_angel_sulphur_plate.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 1,
+      "frames": 1,
+      "category": "Ekrany",
+      "status": "placeholder",
+      "source": "art/v3/living_art/gen_boss_live_angel_sulphur.py",
+      "note": "ożywienie ilustracji (LivingArt): ilustracja z domalowanym tłem pod wycinkami",
+      "display_scale": 1.0,
+      "filter": "linear"
     },
     {
       "id": "boss_splash_angel_sulphur_depth",

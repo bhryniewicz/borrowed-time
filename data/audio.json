@@ -3281,6 +3281,172 @@
       "volume_db": -13,
       "status": "placeholder",
       "note": "01.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_event_sfx.py)"
+    },
+    "intro_eyes": {
+      "file": "res://assets/sfx/v7/intro_eyes.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 1: oczy w mroku, mignięcia światła"
+    },
+    "intro_roar": {
+      "file": "res://assets/sfx/v7/intro_roar.wav",
+      "bus": "SFX",
+      "volume_db": -4,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 1: ryk demona"
+    },
+    "intro_crash": {
+      "file": "res://assets/sfx/v7/intro_crash.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 1: krzesło w drzazgi"
+    },
+    "intro_door": {
+      "file": "res://assets/sfx/v7/intro_door.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 2: drzwi wywalone"
+    },
+    "intro_steps": {
+      "file": "res://assets/sfx/v7/intro_steps.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 2: dwóch idzie przez salę"
+    },
+    "intro_vacuum": {
+      "file": "res://assets/sfx/v7/intro_vacuum.wav",
+      "bus": "SFX",
+      "volume_db": -9,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 3: ssawka – silnik i ciąg (korek w 3,15 s pliku)"
+    },
+    "intro_pull": {
+      "file": "res://assets/sfx/v7/intro_pull.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 3: demon wyciągany, wycie w górę, urwane w 1,25 s"
+    },
+    "intro_gulp": {
+      "file": "res://assets/sfx/v7/intro_gulp.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 3: wessanie, bulwa w wężu, połknięcie w 0,60 s"
+    },
+    "intro_splash": {
+      "file": "res://assets/sfx/v7/intro_splash.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 4: demon wpada do kapsuły"
+    },
+    "intro_lid": {
+      "file": "res://assets/sfx/v7/intro_lid.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 4: pokrywa i rygiel"
+    },
+    "intro_bang": {
+      "file": "res://assets/sfx/v7/intro_bang.wav",
+      "bus": "SFX",
+      "volume_db": -7,
+      "pitch_var": 0.06,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 4: łapa w szkło (6 razy)",
+      "gap_ms": 100
+    },
+    "intro_paper": {
+      "file": "res://assets/sfx/v7/intro_paper.wav",
+      "bus": "SFX",
+      "volume_db": -12,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 4: druk wjeżdża"
+    },
+    "intro_stamp": {
+      "file": "res://assets/sfx/v7/intro_stamp.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 4: pieczątka"
+    },
+    "intro_cart": {
+      "file": "res://assets/sfx/v7/intro_cart.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 5: wózek z kapsułą, 5,1 s"
+    },
+    "intro_press": {
+      "file": "res://assets/sfx/v7/intro_press.wav",
+      "bus": "SFX",
+      "volume_db": -5,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 5: prasa uderza (3 razy)",
+      "gap_ms": 300
+    },
+    "intro_title": {
+      "file": "res://assets/sfx/v7/intro_title.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – intro 6: sala gaśnie (stempel tytułu gra title_stamp)"
+    },
+    "machine_build_rise": {
+      "file": "res://assets/sfx/v7/machine_build_rise.wav",
+      "bus": "SFX",
+      "volume_db": -10,
+      "pitch_var": 0.0,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – wbudowanie Maszyny: klapa 0,00–0,20 s, podest na śrubach 0,20–0,62 s (od klatki 0)",
+      "max_voices": 2
+    },
+    "machine_build_lock": {
+      "file": "res://assets/sfx/v7/machine_build_lock.wav",
+      "bus": "SFX",
+      "volume_db": -6,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – wbudowanie Maszyny: cztery kotwy w posadzkę i osiadanie (klatka osiadania)",
+      "max_voices": 2
+    },
+    "machine_build_steam": {
+      "file": "res://assets/sfx/v7/machine_build_steam.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – wbudowanie Maszyny: para spod podestu i iskry",
+      "max_voices": 2
+    },
+    "machine_build_ready": {
+      "file": "res://assets/sfx/v7/machine_build_ready.wav",
+      "bus": "SFX",
+      "volume_db": -11,
+      "pitch_var": 0.03,
+      "status": "placeholder",
+      "note": "02.01.2027 · ROBOCZE, nikt nie odsłuchał (tools/audio/gen_intro_sfx.py) – wbudowanie Maszyny: zatrzask i dzwonek – stoi",
+      "max_voices": 2
     }
   },
   "music": {
