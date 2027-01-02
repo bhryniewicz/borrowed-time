@@ -180,13 +180,15 @@ func _build_foot(firm: String) -> void:
 	meter.position = METER_AT
 	_stage.add_child(meter)
 	meter.show_deals(_deals)
-	var out := OUT
+	var to := _stage  # na jasnym tle zdania leżą na tabliczce i przesuwają się razem z nią (ScreenFit)
+	var at := Vector2.ZERO
 	if Bits.SKY.has(firm):
-		_board("Notes", NOTES)
-		out.position.y += NOTES_DY
-	_out = Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE, out)
-	_stage.add_child(_out)
-	_stage.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, RULE))
+		to = _board("Notes", NOTES)
+		at = -NOTES.position
+	_out = Bits.typed(tr("SIDE_UI_GO_ROUTE"), 22, Pal.BONE,
+		Rect2(OUT.position + at + Vector2(0, NOTES_DY if to != _stage else 0.0), OUT.size))
+	to.add_child(_out)
+	to.add_child(Bits.typed(tr("SIDE_UI_RULE"), 20, Pal.BONE_SHADE, Rect2(RULE.position + at, RULE.size)))
 
 
 ## Tabliczka jak wskaźnik obok: umowy, które już obowiązują.
@@ -218,6 +220,8 @@ func _build_offer(offer: Dictionary) -> void:
 	_rep = LevelPaper.art(null, Rect2(REP_AT[_firm], REP))
 	_rep.name = "Rep"
 	_rep.visible = not SCENE_BG.has(_firm)  # na ilustracji postać już siedzi za biurkiem
+	if Bits.SKY.has(_firm):
+		ScreenFit.mark(_rep, &"start", &"end")  # przy swojej ladzie
 	_stage.add_child(_rep)
 	_build_speech()
 	_talk(Bits.line(_firm, "GREET", _pick()) + "\n" + Bits.line(_firm, "PITCH", _pick() + 1))
